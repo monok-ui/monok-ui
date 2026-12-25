@@ -38,7 +38,7 @@ native/
     ├── rn-native/     # @monok-ui/rn-native Expo Modules bridge + graceful JS fallback
     └── uni-native/    # uni_modules/monok-native-services UTS plugin (iOS/Android/MP-Weixin/Web)
 
-registry/              # 21 MIT manifests, SHA-256 source templates, verifications, index.json & llms.txt
+registry/              # 31 MIT manifests, SHA-256 source templates, verifications, index.json & llms.txt
 website/               # Independent lightweight static marketplace website prototype (zero backend DB)
 skills/                # Official distributable Agent Skills (monok-use, monok-author)
 scripts/               # Mechanical verification gates (agent-notes, md-links, package-boundaries, token-contrast)

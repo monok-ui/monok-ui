@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-number-input",
+  "name": "Sculpted Solid Number Input",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "behaviorContract": {
+    "id": "@monok/number-input",
+    "version": "1.0.0"
+  },
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Bounded numeric stepper control backed by @monok-ui/core createNumberInputMachine (exported from ./stepper) with min/max clamping, step and precision formatting, large Shift-step adjustments, and spinbutton ARIA semantics.",
+    "useWhen": [
+      "Adjusting discrete counts, quantities, timeouts, or decimal parameters within defined min/max bounds",
+      "Inline settings controls where +/- increment buttons and arrow/Home/End keys feel faster than typing"
+    ],
+    "avoidWhen": [
+      "Visual proportion scrubbing over a wide continuous range (use @monok/solid-slider)",
+      "Arbitrary codes, phone numbers, or OTP sequences (use @monok/solid-input or @monok/solid-pin-input)"
+    ],
+    "composition": [
+      "Align inline inside settings rows next to @monok/solid-switch and descriptive labels",
+      "Format displayed values with tabular numerals for jitter-free stepping"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/react",
+        "version": "^0.2.0",
+        "subpath": "./interactive"
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.2.0"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": ["spinbutton-aria", "min-max-clamping", "precision-formatting", "shift-large-step", "keyboard-bound-shortcuts"]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/vue",
+        "version": "^0.2.0",
+        "subpath": "./interactive"
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.2.0"
+      },
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": ["spinbutton-aria", "v-model-sync", "min-max-clamping", "precision-formatting"]
+    }
+  ]
+}

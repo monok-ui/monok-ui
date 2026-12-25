@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-swipe-row",
+  "name": "Sculpted Solid Swipe Row Contract",
+  "version": "0.2.0",
+  "kind": "behavior-contract",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "behaviorContract": {
+    "id": "@monok/swipe-row",
+    "version": "1.0.0"
+  },
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Core discrete state machine contract (@monok-ui/core ./swipe-row) for consumer-mobile swipe-to-reveal rows. Keeps continuous drag physics on the UI thread (Reanimated / Animated) while Core stores only discrete closed, revealed-left, and revealed-right states.",
+    "useWhen": [
+      "Building React Native iOS/mobile list rows that reveal left or right quick actions (archive, pin, delete) on horizontal swipe",
+      "Separating UI-thread gesture translation from deterministic controlled/uncontrolled reveal state"
+    ],
+    "avoidWhen": [
+      "Standard desktop web lists where inline hover buttons or @monok/solid-popover menus are more discoverable",
+      "Expecting a pre-built React Web or Vue DOM wrapper (this artifact currently ships only the @monok-ui/core contract)"
+    ],
+    "composition": [
+      "Wire SETTLE_DRAG, REVEAL, and CLOSE events from a Reanimated or Animated pan gesture handler",
+      "Pair revealed destructive actions with @monok/solid-hold-to-confirm or @monok/solid-toast undo feedback"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "core-contract-rn-ios",
+      "target": {
+        "framework": "react-native",
+        "platform": "ios",
+        "renderer": "reanimated"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/core",
+        "version": "^0.2.0",
+        "subpath": "./swipe-row"
+      },
+      "nativeCapabilities": {
+        "optional": ["reanimated", "haptics"],
+        "requiresNativeRebuild": false,
+        "fallback": "Core contract ships pure TypeScript state logic (@monok-ui/core/swipe-row); experimental RN iOS integration keeps continuous drag on the UI thread via Reanimated or JS Animated fallback without serializing drag frames across the JS bridge."
+      },
+      "features": ["discrete-reveal-states", "threshold-settle-drag", "allow-left-right-guards", "controlled-uncontrolled", "core-contract-only"]
+    }
+  ]
+}

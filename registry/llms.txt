@@ -4,7 +4,7 @@
 > Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
 
 Generated: 2026-12-26T00:00:00.000Z
-Total Indexed Items: 21
+Total Indexed Items: 31
 
 ## AI Discovery & Installation
 
@@ -102,6 +102,14 @@ Total Indexed Items: 21
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web:angular-standalone (package, preview); react-native/ios:fabric (package, experimental)
 - Manifest: `manifests/solid-checkbox.manifest.json`
 
+### @monok/solid-collapsible (Sculpted Solid Collapsible v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/collapsible@1.0.0`
+- Summary: Single-region disclosure container backed by @monok-ui/core createCollapsibleMachine with controlled/uncontrolled open state, Presence transition phases, disabled support, and aria-expanded/aria-controls trigger linkage.
+- Use when: Toggling a single optional details section, advanced settings block, or debug payload inline; Lightweight progressive disclosure without multi-item coordination
+- Avoid when: Multiple coordinated FAQ or panel sections requiring single-open or shared navigation (use @monok/solid-accordion); Transient floating content anchored over other elements (use @monok/solid-popover)
+- Targets: react/web (package, preview); vue/web (package, preview)
+- Manifest: `manifests/solid-collapsible.manifest.json`
+
 ### @monok/solid-command-palette (Sculpted Solid Command Palette v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/command-palette@1.0.0`
 - Summary: Keyboard-first command palette modal backed by @monok-ui/core CommandPaletteMachine with global Cmd/Ctrl+K shortcut binding, live filtering, group labels, ArrowUp/ArrowDown navigation, and Enter execution.
@@ -109,6 +117,14 @@ Total Indexed Items: 21
 - Avoid when: Simple inline text filtering of a visible table or list (use @monok/solid-input); Mobile-only screens without hardware keyboard expectations (prefer @monok/solid-sheet)
 - Targets: react/web (package, preview)
 - Manifest: `manifests/solid-command-palette.manifest.json`
+
+### @monok/solid-hold-to-confirm (Sculpted Solid Hold To Confirm v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/hold-to-confirm@1.0.0`
+- Summary: Press-and-hold confirmation button backed by @monok-ui/core createHoldToConfirmMachine requiring a sustained hold duration (pointer or Space/Enter key) before confirming, cancelling cleanly on early release and auto-resetting afterward.
+- Use when: High-impact or irreversible consumer actions (e.g., cancelling an order, deleting a key, or ending a live session) where accidental taps must be prevented; Touch-first flows on iOS/Web where a single deliberate gesture replaces an extra confirmation modal
+- Avoid when: Routine navigation, submit, or save actions (use @monok/solid-button); Multi-field or complex confirmation reviews requiring explanatory content (use @monok/solid-sheet)
+- Targets: react/web (package, preview); vue/web (package, preview); react-native/ios:fabric (package, experimental)
+- Manifest: `manifests/solid-hold-to-confirm.manifest.json`
 
 ### @monok/solid-input (Sculpted Solid Input v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/input@1.0.0`
@@ -126,6 +142,22 @@ Total Indexed Items: 21
 - Targets: react/web (package, preview)
 - Manifest: `manifests/solid-live-pill.manifest.json`
 
+### @monok/solid-number-input (Sculpted Solid Number Input v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/number-input@1.0.0`
+- Summary: Bounded numeric stepper control backed by @monok-ui/core createNumberInputMachine (exported from ./stepper) with min/max clamping, step and precision formatting, large Shift-step adjustments, and spinbutton ARIA semantics.
+- Use when: Adjusting discrete counts, quantities, timeouts, or decimal parameters within defined min/max bounds; Inline settings controls where +/- increment buttons and arrow/Home/End keys feel faster than typing
+- Avoid when: Visual proportion scrubbing over a wide continuous range (use @monok/solid-slider); Arbitrary codes, phone numbers, or OTP sequences (use @monok/solid-input or @monok/solid-pin-input)
+- Targets: react/web (package, preview); vue/web (package, preview)
+- Manifest: `manifests/solid-number-input.manifest.json`
+
+### @monok/solid-pagination (Sculpted Solid Pagination v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/pagination@1.0.0`
+- Summary: Page navigation bar backed by @monok-ui/core createPaginationMachine with automatic ellipsis token generation, sibling count windowing, prev/next boundary guards, and aria-current page indication.
+- Use when: Navigating multi-page tables, search results, catalogs, or activity logs with known total item counts; Interfaces needing deterministic page clamping and shareable page state
+- Avoid when: Switching between distinct content sections or views (use @monok/solid-tabs); Linear multi-step wizard progress (use Steps or @monok/solid-progress)
+- Targets: react/web (package, preview); vue/web (package, preview)
+- Manifest: `manifests/solid-pagination.manifest.json`
+
 ### @monok/solid-pin-input (Sculpted Solid Pin Input v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/pin-input@1.0.0`
 - Summary: Fixed-length OTP and passcode cell input with recessed groove cells, tabular numerals, automatic focus advance, backspace retreat, paste handling, and onComplete callback.
@@ -133,6 +165,38 @@ Total Indexed Items: 21
 - Avoid when: Variable-length passwords, emails, or general search text (use @monok/solid-input)
 - Targets: react/web (package, preview); vue/web (package, preview)
 - Manifest: `manifests/solid-pin-input.manifest.json`
+
+### @monok/solid-popover (Sculpted Solid Popover v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/popover@1.0.0`
+- Summary: Click-triggered floating popover container backed by @monok-ui/core createPopoverMachine with controlled/uncontrolled open state, Presence transition phases, Escape close, and dialog ARIA semantics.
+- Use when: Contextual inline controls, quick filters, or rich details anchored to a button trigger; Lightweight interactive overlays that do not require blocking the entire viewport
+- Avoid when: Short non-interactive hover labels (use @monok/solid-tooltip); Large mobile forms or modal confirmations (use @monok/solid-sheet or Drawer)
+- Targets: react/web (package, preview)
+- Manifest: `manifests/solid-popover.manifest.json`
+
+### @monok/solid-progress (Sculpted Solid Progress v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/progress@1.0.0`
+- Summary: Linear progress bar backed by @monok-ui/core createProgressMachine supporting determinate min/max percentage clamping and indeterminate loading states with role=progressbar ARIA attributes.
+- Use when: Showing completion ratio for uploads, builds, onboarding steps, or quota usage; Communicating ongoing background work with indeterminate mode when total duration is unknown
+- Avoid when: User-adjustable numeric range selection (use @monok/solid-slider); Transient completion messages after a task ends (use @monok/solid-toast)
+- Targets: react/web (package, preview); vue/web (package, preview)
+- Manifest: `manifests/solid-progress.manifest.json`
+
+### @monok/solid-rating (Sculpted Solid Rating v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/rating@1.0.0`
+- Summary: Interactive star rating control backed by @monok-ui/core createRatingMachine with hover preview, optional half-star normalization, read-only/disabled states, and radiogroup keyboard stepping (Arrow/Home/End).
+- Use when: Collecting user satisfaction scores, product reviews, or quality feedback on a compact 1–5 (or custom max) scale; Displaying read-only star ratings with consistent ARIA semantics
+- Avoid when: Continuous numeric adjustments or percentages (use @monok/solid-slider or @monok/solid-number-input); Binary like/favorite toggles (use @monok/solid-switch or @monok/solid-button)
+- Targets: react/web (package, preview); vue/web (package, preview)
+- Manifest: `manifests/solid-rating.manifest.json`
+
+### @monok/solid-select (Sculpted Solid Select v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/select@1.0.0`
+- Summary: Accessible combobox-style dropdown select backed by @monok-ui/core createSelectMachine with controlled/uncontrolled value and open states, arrow/Escape/Enter navigation, typeahead highlighting, and Presence transitions.
+- Use when: Choosing one option from a medium or long list of predefined items without cluttering the layout; Form fields needing keyboard navigation, typeahead matching, and disabled option handling
+- Avoid when: Quick toggling between 2–4 mutually exclusive options (use SegmentedControl or @monok/solid-tabs); Free-form text entry or fuzzy command search (use @monok/solid-input or @monok/solid-command-palette)
+- Targets: react/web (package, preview); vue/web (package, preview)
+- Manifest: `manifests/solid-select.manifest.json`
 
 ### @monok/solid-sheet (Sculpted Solid Sheet v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/sheet@1.0.0`
@@ -149,6 +213,14 @@ Total Indexed Items: 21
 - Avoid when: Exact arbitrary numbers or currency amounts where typing is faster (use @monok/solid-input); Discrete 2–4 option mode switches (use SegmentedControl or @monok/solid-tabs)
 - Targets: react/web (package, preview); vue/web (package, preview)
 - Manifest: `manifests/solid-slider.manifest.json`
+
+### @monok/solid-swipe-row (Sculpted Solid Swipe Row Contract v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/swipe-row@1.0.0`
+- Summary: Core discrete state machine contract (@monok-ui/core ./swipe-row) for consumer-mobile swipe-to-reveal rows. Keeps continuous drag physics on the UI thread (Reanimated / Animated) while Core stores only discrete closed, revealed-left, and revealed-right states.
+- Use when: Building React Native iOS/mobile list rows that reveal left or right quick actions (archive, pin, delete) on horizontal swipe; Separating UI-thread gesture translation from deterministic controlled/uncontrolled reveal state
+- Avoid when: Standard desktop web lists where inline hover buttons or @monok/solid-popover menus are more discoverable; Expecting a pre-built React Web or Vue DOM wrapper (this artifact currently ships only the @monok-ui/core contract)
+- Targets: react-native/ios:reanimated (package, experimental)
+- Manifest: `manifests/solid-swipe-row.manifest.json`
 
 ### @monok/solid-switch (Sculpted Solid Switch v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/switch@1.0.0`
@@ -173,6 +245,14 @@ Total Indexed Items: 21
 - Avoid when: Destructive confirmations requiring explicit user decision (use @monok/solid-sheet or Dialog); Persistent inline form validation messages (use @monok/solid-input description state)
 - Targets: react/web (package, preview); vue/web (package, preview)
 - Manifest: `manifests/solid-toast.manifest.json`
+
+### @monok/solid-tooltip (Sculpted Solid Tooltip v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/tooltip@1.0.0`
+- Summary: Delayed hover and focus tooltip backed by @monok-ui/core createTooltipMachine with configurable open/close delays, Escape dismissal, disabled suppression, and aria-describedby linkage.
+- Use when: Brief clarifying labels for icon-only buttons, truncated badges, or compact toolbar actions; Supplemental hints triggered on hover or keyboard focus without requiring a click
+- Avoid when: Interactive content such as buttons, links, or forms (use @monok/solid-popover); Critical instructions needed on touch devices where hover does not exist (render inline copy instead)
+- Targets: react/web (package, preview)
+- Manifest: `manifests/solid-tooltip.manifest.json`
 
 ### @monok/wc-primitives (Tier-2 Light DOM Web Components v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`

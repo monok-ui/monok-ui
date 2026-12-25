@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-hold-to-confirm",
+  "name": "Sculpted Solid Hold To Confirm",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "behaviorContract": {
+    "id": "@monok/hold-to-confirm",
+    "version": "1.0.0"
+  },
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Press-and-hold confirmation button backed by @monok-ui/core createHoldToConfirmMachine requiring a sustained hold duration (pointer or Space/Enter key) before confirming, cancelling cleanly on early release and auto-resetting afterward.",
+    "useWhen": [
+      "High-impact or irreversible consumer actions (e.g., cancelling an order, deleting a key, or ending a live session) where accidental taps must be prevented",
+      "Touch-first flows on iOS/Web where a single deliberate gesture replaces an extra confirmation modal"
+    ],
+    "avoidWhen": [
+      "Routine navigation, submit, or save actions (use @monok/solid-button)",
+      "Multi-field or complex confirmation reviews requiring explanatory content (use @monok/solid-sheet)"
+    ],
+    "composition": [
+      "Follow confirmed callbacks with a @monok/solid-toast notification",
+      "Place inside @monok/solid-card or @monok/solid-sheet footers with clear idle, holding, and confirmed labels"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/react",
+        "version": "^0.2.0",
+        "subpath": "./interactive"
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.2.0"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": ["sustained-hold-timer", "cancel-on-early-release", "keyboard-hold", "auto-reset", "aria-pressed"]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/vue",
+        "version": "^0.2.0",
+        "subpath": "./interactive"
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.2.0"
+      },
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": ["sustained-hold-timer", "cancel-on-early-release", "auto-reset", "confirm-cancel-events"]
+    },
+    {
+      "id": "rn-ios",
+      "target": {
+        "framework": "react-native",
+        "platform": "ios",
+        "renderer": "fabric"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/react-native",
+        "version": "^0.2.0",
+        "subpath": "./mobile"
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.2.0"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0",
+        "react-native": ">=0.73.0"
+      },
+      "nativeCapabilities": {
+        "optional": ["haptics"],
+        "requiresNativeRebuild": false,
+        "fallback": "Uses React Native Pressable onPressIn/onPressOut with Core hold timer; degrades haptics silently when native service is not linked."
+      },
+      "features": ["sustained-hold-timer", "cancel-on-early-release", "auto-reset", "optional-haptics"]
+    }
+  ]
+}

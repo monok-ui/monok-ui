@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-popover",
+  "name": "Sculpted Solid Popover",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "behaviorContract": {
+    "id": "@monok/popover",
+    "version": "1.0.0"
+  },
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Click-triggered floating popover container backed by @monok-ui/core createPopoverMachine with controlled/uncontrolled open state, Presence transition phases, Escape close, and dialog ARIA semantics.",
+    "useWhen": [
+      "Contextual inline controls, quick filters, or rich details anchored to a button trigger",
+      "Lightweight interactive overlays that do not require blocking the entire viewport"
+    ],
+    "avoidWhen": [
+      "Short non-interactive hover labels (use @monok/solid-tooltip)",
+      "Large mobile forms or modal confirmations (use @monok/solid-sheet or Drawer)"
+    ],
+    "composition": [
+      "Trigger from @monok/solid-button and compose compact controls like @monok/solid-checkbox, @monok/solid-switch, or @monok/solid-slider inside the content panel"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/react",
+        "version": "^0.2.0",
+        "subpath": "./overlays"
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.2.0"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": ["controlled-uncontrolled", "presence-transitions", "escape-dismiss", "role-dialog-aria"]
+    }
+  ]
+}
