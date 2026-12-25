@@ -5,6 +5,7 @@ import {
   presentNativeActionSheet,
   presentNativeAlert,
   presentNativeDatePicker,
+  presentNativeShare,
   serializeThemePayload,
   type ActionSheetEvent,
   type ActionSheetRequest,
@@ -225,5 +226,28 @@ describe('@monok-ui/rn-native', () => {
       )
     ).toEqual({ outcome: 'selected', valueIso: '14:30', usedNative: true });
     expect(capturedMode).toBe('time');
+  });
+
+  it('validates Share URL schemes and degrades gracefully without throwing', async () => {
+    expect(
+      await presentNativeShare({ presentationId: 'sh-1', url: 'javascript:alert(1)' }, { bridge: null })
+    ).toEqual({ outcome: 'invalid', usedNative: false });
+    expect(
+      await presentNativeShare({ presentationId: 'sh-2', url: 'https://monok.ui' }, { bridge: null })
+    ).toEqual({ outcome: 'unavailable', usedNative: false });
+
+    const bridge: MonokRnNativeModuleInterface = {
+      isAvailable: () => true,
+      triggerHaptic: () => true,
+      presentActionSheet: async () => true,
+      dismissActionSheet: () => {},
+      presentShare: async () => 'shared',
+    };
+    expect(
+      await presentNativeShare(
+        { presentationId: 'sh-3', text: 'Monok UI', url: 'https://monok.ui' },
+        { bridge }
+      )
+    ).toEqual({ outcome: 'shared', usedNative: true });
   });
 });

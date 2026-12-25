@@ -212,3 +212,14 @@ export {
   type MonokToolbarToggleMode,
   type MonokToolbarChangeDetail,
 } from './toolbar.js';
+export {
+  MONOK_BREADCRUMBS_TAG,
+  MonokBreadcrumbsElement,
+  registerMonokBreadcrumbs,
+} from './breadcrumbs.js';
+export {
+  MONOK_TAG_INPUT_TAG,
+  MonokTagInputElement,
+  registerMonokTagInput,
+  type MonokTagInputChangeDetail,
+} from './tag-input.js';

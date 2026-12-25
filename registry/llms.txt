@@ -4,7 +4,7 @@
 > Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
 
 Generated: 2026-12-26T00:00:00.000Z
-Total Indexed Items: 108
+Total Indexed Items: 111
 
 ## AI Discovery & Installation
 
@@ -14,6 +14,14 @@ Total Indexed Items: 108
 
 ## Components & Sparse Target Matrix
 
+### @community/activity-feed-item (Activity Feed Item v0.1.0)
+- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Independent community zero-blur activity feed row with Unicode-safe initials avatar, semantic tone stripe, RTL logical CSS, and forced-colors mode.
+- Use when: Showing team audit logs, deployment updates, or collaboration timelines; Verifying multi-author marketplace source installation without modifying @monok-ui/core
+- Avoid when: Full analytics event charts or rich-text comment editors (out of scope)
+- Targets: react/web (source, preview); vue/web (source, preview)
+- Manifest: `manifests/activity-feed-item.manifest.json`
+
 ### @community/ai-status-card (AI Agent Status Card v0.1.0)
 - Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Independent community AI-agent run status card (idle, thinking, running, awaiting-approval, completed, failed) distributed via zero-core-coupling source files with RTL logical CSS and forced-colors mode.
@@ -21,6 +29,14 @@ Total Indexed Items: 108
 - Avoid when: Full chat message threads or markdown rendering (use @monok/solid-ai-suite); Rich-text editors or analytics token-burn charts (out of scope)
 - Targets: react/web (source, preview); vue/web (source, preview)
 - Manifest: `manifests/ai-status-card.manifest.json`
+
+### @monok/async-validator (Race-Free Async Field Validator v0.2.0)
+- Tier: `official` | License: `MIT` | Contract: `@monok/async-validator@1.0.0`
+- Summary: Zero-DOM async field validation controller (@monok-ui/core ./async-validator) combining debounce coalescing, AbortController transport cancellation, AbortError suppression, and monotonic sequence stale-response protection.
+- Use when: Username/email availability checks, coupon validation, or server-side form checks subject to out-of-order responses
+- Avoid when: Pure synchronous client-side rules (use FormField / @monok-ui/mp form-validation)
+- Targets: react-native/ios:fabric (package, preview)
+- Manifest: `manifests/async-validator.manifest.json`
 
 ### @monok/breadcrumbs-fieldset (Breadcrumbs & Fieldset v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/breadcrumbs@1.0.0`
@@ -181,6 +197,14 @@ Total Indexed Items: 108
 - Avoid when: Multi-select checklists (use @monok/solid-checkbox or @monok/selection)
 - Targets: react/web (package, preview)
 - Manifest: `manifests/radio-group-contract.manifest.json`
+
+### @monok/relative-time-avatar (RelativeTime & Avatar Initials Utilities v0.2.0)
+- Tier: `official` | License: `MIT` | Contract: `@monok/relative-time@1.0.0`
+- Summary: Zero-DOM Hermes/Mini-Program-safe relative time formatter (@monok-ui/core ./relative-time with en-US/zh-CN/ar pure-JS fallback) and Unicode-safe Avatar initials + deterministic WCAG-AA tone color helper (./avatar).
+- Use when: Displaying human-friendly timestamps across Web, RN Hermes, and WeChat Mini-Programs; Rendering CJK/Latin Avatar initials fallbacks cleanly
+- Avoid when: Full calendar arithmetic or timezone conversion pipelines
+- Targets: react-native/ios:fabric (package, preview); react-native/ios:fabric (package, preview)
+- Manifest: `manifests/relative-time-avatar.manifest.json`
 
 ### @monok/reorderable-list (WCAG 2.5.7 Accessible Reorderable List v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/reorder@1.0.0`
@@ -856,7 +880,7 @@ Total Indexed Items: 108
 
 ### @monok/uni-app-sfc (uni-app Easycom SFCs & Zero-DOM Models v0.3.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination models, and 42 easycom Vue 3 SFC templates.
+- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput models, and 46 easycom Vue 3 SFC templates.
 - Use when: Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals
 - Avoid when: Browser-only React/Vue apps (use @monok-ui/react or @monok-ui/vue)
 - Targets: uni-app/mp-weixin-webview (package, preview); uni-app/h5 (package, preview)
@@ -864,7 +888,7 @@ Total Indexed Items: 108
 
 ### @monok/wc-primitives (Tier-2 Light DOM Web Components v0.4.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: 34 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
+- Summary: 36 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
 - Use when: Integrating Sculpted Solid primitives into Svelte 5, SolidJS, Astro, Angular, or plain HTML without wrapper overhead
 - Avoid when: React or Vue applications where Tier-1 packages (@monok-ui/react, @monok-ui/vue) provide tighter ergonomics
 - Targets: wc/web:light-dom (package, preview)

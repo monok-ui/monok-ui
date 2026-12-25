@@ -13,6 +13,7 @@
 | **Fixed-Data DatePicker / WheelPicker** | ✅ Shared | Expo Module bridge | App: UTS bridge · MP: `<picker>` |
 | **MediaPreview** (native image/video lightbox) | ✅ Shared | Expo Module bridge | App: UTS bridge · MP: `uni.previewImage` |
 | **Data-Driven Native Sheet** (predefined rows/actions) | ✅ Shared | Expo Module bridge | App: UTS bridge · MP: `<page-container>` |
+| **Native Share Sheet** (`http`/`https` validated) | ✅ Shared (`MonokShareService`) | Expo Module bridge (`presentShare`) | App: UTS bridge · MP: `open-type="share"` |
 | **Simple Text Native Toast** | ✅ Shared | Expo Module bridge | App: UTS bridge · MP: `uni.showToast` |
 | **Arbitrary-Children `<Sheet>` / `<Dialog>`** | ❌ (not over JSON bridge) | RN tree + Gesture Handler + Reanimated UI thread | App-Vue: WebView container · MP: single page `OverlayHost` (`<page-container>` + `<root-portal>`) |
 | **Inline Native Views** (`ContextMenu` anchor, `SquircleView`) | ❌ (layout engines incompatible) | Deferred RN-only Fabric views | Vue + CSS / MP native tags |
@@ -49,8 +50,10 @@ native/
 ## 4. macOS Tahoe Local Verification Workflow
 
 - **First two native milestones (P2)**: Validate **`Haptics`** and **data-driven `NativeActionSheet`** end-to-end across Swift/Kotlin shared source → Expo Dev Client (`apps/rn-playground`) + uni-app UTS (`apps/uni-playground`) before expanding to `DatePicker`.
-- **Live Tahoe Verification Status (2026-12-26)**:
-  - Host: macOS Tahoe `26.7.2` (`x86_64`), `Swift 6.3.3`, `Xcode 26.6`, `iPhoneSimulator26.5.sdk` (persistent checkout at `~/Projects/monok-ui-native`).
-  - `MonokNativeCore` expanded with `MonokAlertService` (`.alert` destructive/cancel presenter) and `MonokToastService` (`NativeToastMessage` + bounded thread-safe `MonokToastQueue`), plus pre-present `UIAdaptivePresentationControllerDelegate` ordering fix in `MonokActionSheetService.swift`.
-  - **Verified**: `swift test` passed **6/6** unit tests (0.003s); `xcodebuild -scheme MonokNativeCore -destination 'generic/platform=iOS Simulator' build` succeeded for universal **`arm64 + x86_64`**. `swift-ios-core` upgraded honestly to `preview` in [`registry/manifests/native-services.manifest.json`](../registry/manifests/native-services.manifest.json).
-  - **Pending**: Physical iPhone verification (required before `stable`), Android SDK / Gradle compilation (Tahoe lacks nested virtualization `kern.hv_support = 0`), and HBuilderX UTS compilation.
+- **Live Tahoe Verification Status (2026-12-26, Wave 28–29)**:
+  - Host: macOS Tahoe `26.7.2` (`x86_64`), `Swift 6.3.3`, `Xcode 26.6`, `iPhoneSimulator26.5.sdk`, Temurin JDK `17.0.21.1`, `kotlinc` + `android-36/android.jar` (persistent checkouts at `~/Projects/monok-ui-native` and `~/Projects/monok-ui-native-android`).
+  - **9 shared `MonokNativeCore` modules** (zero RN/UTS imports): `ThemePayload`, `Haptics`, `ActionSheet`, `Alert`, `Toast`, `DatePicker` (`.date`/`.time`/`.datetime`), `WheelPicker`, `MediaPreview`, and **`Share`** (`http`/`https` URL allowlist + iPad popover anchor).
+  - **Verified iOS**: `swift test` passed **10/10** unit tests (0.005s); `xcodebuild -scheme MonokNativeCore -destination 'generic/platform=iOS Simulator' build` succeeded (`** BUILD SUCCEEDED **`).
+  - **Verified Android**: `kotlinc -jvm-target 17 -Werror -cp android-36/android.jar` passed with zero warnings; standalone JDK 17 JVM suite passed **32/32** assertions (`KOTLIN_JVM_RUNTIME_TESTS_PASSED=32`, incl. `toAndroidArgbHex`, `DatePicker` time parity, and `ShareService` URL security).
+  - **Verified Bridges**: `@monok-ui/rn-native` exposes `presentActionSheet`, `presentAlert`, `presentDatePicker`, and `presentShare` (**6/6** Vitest tests); `monok-native-services` UTS plugin mirrors `triggerHaptic`, `presentActionSheet`, `dismissActionSheet`, and `presentShare` across `app-ios`, `app-android`, `mp-weixin`, and `web`.
+  - **Pending before `stable`**: Physical iPhone/iPad & Android API 26–36 runtime validation (Tahoe lacks nested virtualization `kern.hv_support = 0`), full Expo/Gradle linking, and HBuilderX UTS build.

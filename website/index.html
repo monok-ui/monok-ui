@@ -246,6 +246,7 @@
               <a class="mk-gallery-link" href="../examples/interop/vanilla-html-example.html">Vanilla WC Interop →</a>
               <a class="mk-gallery-link" href="../examples/interop/wizard-and-errors-demo.html">Wizard &amp; Errors →</a>
               <a class="mk-gallery-link" href="../examples/interop/toolbar-meter-demo.html">Toolbar &amp; Meter →</a>
+              <a class="mk-gallery-link" href="../examples/interop/breadcrumbs-tags-demo.html">Breadcrumbs &amp; Tags →</a>
             </div>
           </nav>
           <p id="fallback-notice" class="mk-notice" role="status" hidden></p>
@@ -533,7 +534,19 @@
         </section>
 
         <section class="mk-detail-section" aria-labelledby="ai-meta-heading">
-          <h3 id="ai-meta-heading" class="mk-section-title">AI Metadata</h3>
+          <div class="mk-section-head">
+            <h3 id="ai-meta-heading" class="mk-section-title">AI Metadata</h3>
+            <button
+              type="button"
+              id="copy-ai-context-btn"
+              data-scope="button"
+              data-part="root"
+              data-variant="surface"
+              data-size="sm"
+            >
+              Copy AI Context
+            </button>
+          </div>
           <div class="mk-ai-list" data-scope="list-group" data-part="root" id="detail-ai-list"></div>
         </section>
 

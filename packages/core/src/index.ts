@@ -61,3 +61,6 @@ export * from './machines/toolbar.js';
 export * from './machines/breadcrumbs.js';
 export * from './machines/long-press.js';
 export * from './machines/tag-input.js';
+export * from './machines/async-validator.js';
+export * from './machines/relative-time.js';
+export * from './machines/avatar.js';

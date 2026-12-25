@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/async-validator",
+  "name": "Race-Free Async Field Validator",
+  "version": "0.2.0",
+  "kind": "behavior-contract",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "behaviorContract": { "id": "@monok/async-validator", "version": "1.0.0" },
+  "ai": {
+    "summary": "Zero-DOM async field validation controller (@monok-ui/core ./async-validator) combining debounce coalescing, AbortController transport cancellation, AbortError suppression, and monotonic sequence stale-response protection.",
+    "useWhen": ["Username/email availability checks, coupon validation, or server-side form checks subject to out-of-order responses"],
+    "avoidWhen": ["Pure synchronous client-side rules (use FormField / @monok-ui/mp form-validation)"]
+  },
+  "implementations": [
+    {
+      "id": "core-rn",
+      "target": { "framework": "react-native", "platform": "ios", "renderer": "fabric" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./async-validator" },
+      "features": ["debounce", "abort-controller", "stale-response-guard", "zero-dom"]
+    }
+  ]
+}

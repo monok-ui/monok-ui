@@ -262,6 +262,18 @@
     "./tag-input": {
       "types": "./dist/machines/tag-input.d.ts",
       "import": "./dist/machines/tag-input.js"
+    },
+    "./async-validator": {
+      "types": "./dist/machines/async-validator.d.ts",
+      "import": "./dist/machines/async-validator.js"
+    },
+    "./relative-time": {
+      "types": "./dist/machines/relative-time.d.ts",
+      "import": "./dist/machines/relative-time.js"
+    },
+    "./avatar": {
+      "types": "./dist/machines/avatar.d.ts",
+      "import": "./dist/machines/avatar.js"
     }
   },
   "scripts": {

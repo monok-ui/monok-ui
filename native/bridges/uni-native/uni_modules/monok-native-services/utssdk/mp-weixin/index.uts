@@ -4,7 +4,10 @@ import {
   ActionSheetCallbacks,
   TriggerHaptic,
   PresentActionSheet,
-  DismissActionSheet
+  DismissActionSheet,
+  ShareOutcome,
+  ShareRequest,
+  PresentShare
 } from '../interface.uts';
 
 export const triggerHaptic: TriggerHaptic = function (style: MonokHapticStyle): boolean {
@@ -65,4 +68,19 @@ export const presentActionSheet: PresentActionSheet = function (
 
 export const dismissActionSheet: DismissActionSheet = function (_presentationId: string): void {
   // uni.showActionSheet is controlled by the WeChat runtime and cannot be dismissed imperatively.
+};
+
+export const presentShare: PresentShare = function (
+  request: ShareRequest,
+  completion: (presentationId: string, outcome: ShareOutcome) => void
+): void {
+  const rawUrl = (request.url ?? '').trim();
+  const validUrl = rawUrl.length > 0 && /^https?:\/\/[^\s]+$/i.test(rawUrl);
+  const hasText = (request.text ?? '').trim().length > 0;
+  if (!hasText && !validUrl) {
+    completion(request.presentationId, 'invalid');
+    return;
+  }
+  // WeChat Mini-Programs restrict programmatic share sheets to button open-type="share".
+  completion(request.presentationId, 'unavailable');
 };

@@ -5,7 +5,10 @@ import {
   ActionSheetCallbacks,
   TriggerHaptic,
   PresentActionSheet,
-  DismissActionSheet
+  DismissActionSheet,
+  ShareOutcome,
+  ShareRequest,
+  PresentShare
 } from '../interface.uts';
 import MonokHapticsService from 'monok.core.MonokHapticsService';
 import MonokHapticStyleKt from 'monok.core.MonokHapticStyle';
@@ -15,6 +18,9 @@ import ActionSheetItemStyleKt from 'monok.core.ActionSheetItemStyle';
 import ActionSheetRequestKt from 'monok.core.ActionSheetRequest';
 import ActionSheetCallbacksKt from 'monok.core.ActionSheetCallbacks';
 import ActionSheetDismissReasonKt from 'monok.core.ActionSheetDismissReason';
+import MonokShareService from 'monok.core.MonokShareService';
+import ShareOutcomeKt from 'monok.core.ShareOutcome';
+import ShareRequestKt from 'monok.core.ShareRequest';
 import MonokThemePayloadKt from 'monok.core.MonokThemePayload';
 
 function mapDismissReason(reason: ActionSheetDismissReasonKt): ActionSheetDismissReason {
@@ -93,4 +99,27 @@ export const presentActionSheet: PresentActionSheet = function (
 
 export const dismissActionSheet: DismissActionSheet = function (presentationId: string): void {
   MonokActionSheetService.dismiss(presentationId, ActionSheetDismissReasonKt.PROGRAMMATIC);
+};
+
+function mapShareOutcome(outcome: ShareOutcomeKt): ShareOutcome {
+  if (outcome.wireName == 'shared') return 'shared';
+  if (outcome.wireName == 'dismissed') return 'dismissed';
+  if (outcome.wireName == 'invalid') return 'invalid';
+  return 'unavailable';
+}
+
+export const presentShare: PresentShare = function (
+  request: ShareRequest,
+  completion: (presentationId: string, outcome: ShareOutcome) => void
+): void {
+  const activity = UTSAndroid.getUniActivity();
+  const ktReq = new ShareRequestKt(
+    request.presentationId,
+    request.title ?? null,
+    request.text ?? null,
+    request.url ?? null
+  );
+  MonokShareService.present(activity, ktReq, (id: string, outcome: ShareOutcomeKt) => {
+    completion(id, mapShareOutcome(outcome));
+  });
 };

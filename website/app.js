@@ -35,6 +35,10 @@ const LOCALE_STRINGS = {
     emptyTitle: 'No matching components',
     emptyDesc:
       'Try clearing a filter, searching another keyword, or requesting a new component on GitHub.',
+    copyAiContext: 'Copy AI Context',
+    copyAiContextDone: 'Copied',
+    copyAiContextToast: 'AI context snippet copied to clipboard',
+    copyAiContextError: 'Could not copy AI context snippet',
     countAll: (n) => `${n} items`,
     countFiltered: (shown, total) => `Showing ${shown} of ${total}`,
   },
@@ -67,6 +71,10 @@ const LOCALE_STRINGS = {
     requestTitle: '在 GitHub 提交申请',
     emptyTitle: '没有匹配的组件',
     emptyDesc: '请尝试清空筛选条件、更换关键词，或在 GitHub 提交新组件申请。',
+    copyAiContext: '复制 AI 上下文',
+    copyAiContextDone: '已复制',
+    copyAiContextToast: '已复制 AI 上下文片段到剪贴板',
+    copyAiContextError: '无法复制 AI 上下文片段',
     countAll: (n) => `共 ${n} 项`,
     countFiltered: (shown, total) => `显示 ${shown} / ${total} 项`,
   },
@@ -99,6 +107,10 @@ const LOCALE_STRINGS = {
     requestTitle: 'تقديم طلب على GitHub',
     emptyTitle: 'لا توجد مكوّنات مطابقة',
     emptyDesc: 'جرّب مسح المرشحات أو البحث بكلمة أخرى أو طلب مكوّن جديد عبر GitHub.',
+    copyAiContext: 'نسخ سياق AI',
+    copyAiContextDone: 'تم النسخ',
+    copyAiContextToast: 'تم نسخ سياق AI إلى الحافظة',
+    copyAiContextError: 'تعذر نسخ سياق AI',
     countAll: (n) => `${n} عنصر`,
     countFiltered: (shown, total) => `عرض ${shown} من ${total}`,
   },
@@ -260,6 +272,7 @@ const state = {
   activeTargetIndex: 0,
   lastFocused: null,
   copyTimer: null,
+  aiCopyTimer: null,
 };
 
 const CATEGORY_LABELS = {
@@ -445,6 +458,7 @@ function applyLocale(locale, options = {}) {
   setTextById('request-title', strings.requestTitle);
   setTextById('empty-title', strings.emptyTitle);
   setTextById('empty-desc', strings.emptyDesc);
+  setTextById('copy-ai-context-btn', strings.copyAiContext);
 
   const searchInput = document.getElementById('search-input');
   if (searchInput instanceof HTMLInputElement) {
@@ -925,15 +939,15 @@ function openDetailModal(item) {
   });
 
   updateCliSelection(item, initialIndex);
+  const copyAiBtn = document.getElementById('copy-ai-context-btn');
+  if (copyAiBtn) {
+    copyAiBtn.textContent = getLocaleStrings().copyAiContext;
+    copyAiBtn.removeAttribute('data-state');
+  }
   openModalBackdrop(backdrop);
 }
 
-async function copyCliCommand() {
-  const cmdEl = document.getElementById('detail-cli-command');
-  const copyBtn = document.getElementById('copy-cli-btn');
-  const text = cmdEl?.textContent?.trim();
-  if (!text || !copyBtn) return;
-
+async function copyTextToClipboard(text) {
   let copied = false;
   if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
     try {
@@ -950,7 +964,7 @@ async function copyCliCommand() {
       textarea.value = text;
       textarea.setAttribute('readonly', '');
       textarea.style.position = 'fixed';
-      textarea.style.left = '-9999px';
+      textarea.style.insetInlineStart = '-9999px';
       document.body.appendChild(textarea);
       textarea.select();
       copied = document.execCommand('copy');
@@ -960,6 +974,49 @@ async function copyCliCommand() {
     }
   }
 
+  return copied;
+}
+
+function buildAiContextSnippet(item, targetIndex) {
+  const impls = Array.isArray(item.implementations) ? item.implementations : [];
+  const safeIndex = targetIndex >= 0 && targetIndex < impls.length ? targetIndex : 0;
+  const activeImpl = impls[safeIndex];
+  const targets = impls
+    .map((impl) => {
+      const fw = impl.target?.framework || 'unknown';
+      const plat = impl.target?.platform || 'unknown';
+      return `${fw}/${plat}`;
+    })
+    .filter((entry, idx, arr) => arr.indexOf(entry) === idx);
+  const cliCommand =
+    activeImpl?.target?.framework && activeImpl?.target?.platform
+      ? `monok add ${item.id} --framework ${activeImpl.target.framework} --platform ${activeImpl.target.platform}`
+      : `monok inspect ${item.id}`;
+  const useWhen = Array.isArray(item.ai?.useWhen) && item.ai.useWhen.length > 0
+    ? item.ai.useWhen.join('; ')
+    : 'Not specified';
+  const avoidWhen = Array.isArray(item.ai?.avoidWhen) && item.ai.avoidWhen.length > 0
+    ? item.ai.avoidWhen.join('; ')
+    : 'Not specified';
+
+  return [
+    `id: ${item.id}`,
+    `name: ${item.name}`,
+    `designPack: ${item.designPack || 'core/native-service'}`,
+    `useWhen: ${useWhen}`,
+    `avoidWhen: ${avoidWhen}`,
+    `targets: ${targets.length > 0 ? targets.join(', ') : 'none'}`,
+    `install: ${cliCommand}`,
+  ].join('\n');
+}
+
+async function copyCliCommand() {
+  const cmdEl = document.getElementById('detail-cli-command');
+  const copyBtn = document.getElementById('copy-cli-btn');
+  const text = cmdEl?.textContent?.trim();
+  if (!text || !copyBtn) return;
+
+  const copied = await copyTextToClipboard(text);
   if (copied) {
     copyBtn.textContent = 'Copied';
     copyBtn.setAttribute('data-state', 'completed');
@@ -971,6 +1028,29 @@ async function copyCliCommand() {
     }, 1800);
   } else {
     showToast('Select the command manually to copy', 'error');
+  }
+}
+
+async function copyAiContext() {
+  const item = state.activeItem;
+  const btn = document.getElementById('copy-ai-context-btn');
+  if (!item || !btn) return;
+
+  const strings = getLocaleStrings();
+  const snippet = buildAiContextSnippet(item, state.activeTargetIndex);
+  const copied = await copyTextToClipboard(snippet);
+
+  if (copied) {
+    btn.textContent = strings.copyAiContextDone;
+    btn.setAttribute('data-state', 'completed');
+    showToast(strings.copyAiContextToast, 'success');
+    if (state.aiCopyTimer) window.clearTimeout(state.aiCopyTimer);
+    state.aiCopyTimer = window.setTimeout(() => {
+      btn.textContent = getLocaleStrings().copyAiContext;
+      btn.removeAttribute('data-state');
+    }, 1800);
+  } else {
+    showToast(strings.copyAiContextError, 'error');
   }
 }
 
@@ -1099,6 +1179,7 @@ function bindEvents() {
   const detailModal = document.getElementById('detail-modal');
   document.getElementById('detail-close-btn')?.addEventListener('click', () => closeModalBackdrop(detailModal));
   document.getElementById('copy-cli-btn')?.addEventListener('click', copyCliCommand);
+  document.getElementById('copy-ai-context-btn')?.addEventListener('click', copyAiContext);
 
   // Backdrop click dismissal
   for (const modal of [detailModal, requestModal, shortcutsModal]) {

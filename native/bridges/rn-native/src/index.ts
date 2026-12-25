@@ -101,6 +101,16 @@ export interface DatePickerResult {
   valueIso?: string;
 }
 
+export interface ShareRequest {
+  presentationId: string;
+  title?: string;
+  text?: string;
+  url?: string;
+  anchor?: ActionSheetAnchor;
+}
+
+export type ShareOutcome = 'shared' | 'dismissed' | 'invalid' | 'unavailable';
+
 export interface MonokRnNativeModuleInterface {
   isAvailable(): boolean;
   triggerHaptic(style: HapticStyle): boolean;
@@ -108,6 +118,7 @@ export interface MonokRnNativeModuleInterface {
   dismissActionSheet(presentationId: string): void;
   presentAlert?(request: AlertRequest): Promise<AlertOutcome>;
   presentDatePicker?(request: DatePickerRequest): Promise<DatePickerResult>;
+  presentShare?(request: ShareRequest): Promise<ShareOutcome>;
   addListener?(
     eventName: 'onActionSheetEvent',
     listener: (event: ActionSheetEvent) => void
@@ -418,6 +429,42 @@ export async function presentNativeDatePicker(
     };
     const result = await bridge.presentDatePicker(normalized);
     return { ...result, usedNative: true };
+  } catch {
+    return { outcome: 'unavailable', usedNative: false };
+  }
+}
+
+function isSafeHttpUrl(raw?: string): boolean {
+  if (!raw) return false;
+  const trimmed = raw.trim();
+  return /^https?:\/\/[^\s]+$/i.test(trimmed);
+}
+
+/**
+ * Presents a native OS Share Sheet backed by shared Swift/Kotlin `MonokShareService`.
+ * Rejects unsafe URL schemes (`javascript:`, `file:`, `data:`) before touching native code.
+ */
+export async function presentNativeShare(
+  request: ShareRequest,
+  options: { bridge?: MonokRnNativeModuleInterface | null } = {}
+): Promise<{ outcome: ShareOutcome; usedNative: boolean }> {
+  const hasText = Boolean(request.text?.trim());
+  const hasValidUrl = isSafeHttpUrl(request.url);
+  if (!hasText && !hasValidUrl) {
+    return { outcome: 'invalid', usedNative: false };
+  }
+  const bridge = options.bridge !== undefined ? options.bridge : registeredBridge;
+  if (!isNativeServiceAvailable(bridge) || !bridge?.presentShare) {
+    return { outcome: 'unavailable', usedNative: false };
+  }
+  try {
+    const normalized: ShareRequest = {
+      ...request,
+      text: hasText ? request.text!.trim() : undefined,
+      url: hasValidUrl ? request.url!.trim() : undefined,
+    };
+    const outcome = await bridge.presentShare(normalized);
+    return { outcome, usedNative: true };
   } catch {
     return { outcome: 'unavailable', usedNative: false };
   }

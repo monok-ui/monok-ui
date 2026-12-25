@@ -1884,6 +1884,327 @@ const toolbarCss = `@layer monok.components {
 }
 `;
 
+const breadcrumbsCss = `@layer monok.components {
+  [data-mk-design="glass"] [data-scope="breadcrumbs"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    padding-block: 6px;
+    padding-inline: 12px;
+    border-radius: var(--mk-glass-radius-pill);
+    border: 1px solid var(--mk-glass-border);
+    background:
+      linear-gradient(180deg, var(--mk-glass-specular-top) 0%, var(--mk-glass-specular-bottom) 42%, transparent 100%),
+      var(--mk-glass-surface);
+    backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    box-shadow: var(--mk-glass-shadow-lens);
+    font-family: var(--mk-glass-font-sans);
+    font-size: var(--mk-glass-text-sm);
+    color: var(--mk-glass-fg-secondary);
+  }
+
+  [data-mk-design="glass"] [data-scope="breadcrumbs"] [data-part="nav"],
+  [data-mk-design="glass"] [data-scope="breadcrumbs"] [data-part="list"] {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  [data-mk-design="glass"] [data-scope="breadcrumbs"] [data-part="item"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--mk-glass-fg-secondary);
+  }
+
+  [data-mk-design="glass"] [data-scope="breadcrumbs"] [data-part="item"] a {
+    color: inherit;
+    text-decoration: none;
+    padding-block: 2px;
+    padding-inline: 6px;
+    border-radius: var(--mk-glass-radius-pill);
+    transition:
+      background var(--mk-glass-dur-optical) var(--mk-glass-ease-optical),
+      color var(--mk-glass-dur-optical) var(--mk-glass-ease-optical);
+  }
+
+  [data-mk-design="glass"] [data-scope="breadcrumbs"] [data-part="item"] a:hover {
+    background: var(--mk-glass-tint);
+    color: var(--mk-glass-fg-primary);
+  }
+
+  [data-mk-design="glass"] [data-scope="breadcrumbs"] [data-part="item"] a:focus-visible,
+  [data-mk-design="glass"] [data-scope="breadcrumbs"] [data-part="ellipsis"]:focus-visible {
+    outline: 2px solid var(--mk-glass-accent);
+    outline-offset: 2px;
+  }
+
+  [data-mk-design="glass"] [data-scope="breadcrumbs"] [data-part="item"][aria-current="page"],
+  [data-mk-design="glass"] [data-scope="breadcrumbs"] [data-part="item"][data-current="true"] {
+    color: var(--mk-glass-fg-primary);
+    font-weight: 600;
+  }
+
+  [data-mk-design="glass"] [data-scope="breadcrumbs"] [data-part="item"][hidden],
+  [data-mk-design="glass"] [data-scope="breadcrumbs"] [data-part="ellipsis"][hidden] {
+    display: none;
+  }
+
+  [data-mk-design="glass"] [data-scope="breadcrumbs"] [data-part="separator"] {
+    color: var(--mk-glass-fg-muted);
+    user-select: none;
+  }
+
+  [data-mk-design="glass"] [data-scope="breadcrumbs"] [data-part="ellipsis"] {
+    display: inline-flex;
+    align-items: center;
+    padding-block: 1px;
+    padding-inline: 6px;
+    border-radius: var(--mk-glass-radius-pill);
+    border: 1px solid var(--mk-glass-border);
+    background: var(--mk-glass-well);
+    color: var(--mk-glass-fg-secondary);
+    font-size: var(--mk-glass-text-xs);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="glass"] [data-scope="breadcrumbs"] [data-part="item"] a {
+      transition: none;
+    }
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    [data-mk-design="glass"] [data-scope="breadcrumbs"][data-part="root"] {
+      background: var(--mk-glass-solid-fallback-bg);
+      border-color: var(--mk-glass-solid-fallback-border);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    [data-mk-design="glass"] [data-scope="breadcrumbs"][data-part="root"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: var(--mk-glass-reduced-bg);
+      border-color: var(--mk-glass-reduced-border);
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="glass"] [data-scope="breadcrumbs"][data-part="root"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: Canvas;
+      color: CanvasText;
+      border-color: ButtonText;
+      box-shadow: none;
+    }
+
+    [data-mk-design="glass"] [data-scope="breadcrumbs"] [data-part="item"] a {
+      color: LinkText;
+    }
+
+    [data-mk-design="glass"] [data-scope="breadcrumbs"] [data-part="item"][aria-current="page"],
+    [data-mk-design="glass"] [data-scope="breadcrumbs"] [data-part="item"][data-current="true"] {
+      color: CanvasText;
+    }
+
+    [data-mk-design="glass"] [data-scope="breadcrumbs"] [data-part="ellipsis"] {
+      background: Canvas;
+      color: ButtonText;
+      border-color: ButtonText;
+    }
+
+    [data-mk-design="glass"] [data-scope="breadcrumbs"] [data-part="item"] a:focus-visible,
+    [data-mk-design="glass"] [data-scope="breadcrumbs"] [data-part="ellipsis"]:focus-visible {
+      outline: 2px solid Highlight;
+    }
+  }
+}
+`;
+
+const tagInputCss = `@layer monok.components {
+  [data-mk-design="glass"] [data-scope="tag-input"][data-part="root"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-block-size: 42px;
+    padding-block: 6px;
+    padding-inline: 10px;
+    border-radius: var(--mk-glass-radius-inner);
+    border: 1px solid var(--mk-glass-border);
+    background:
+      linear-gradient(180deg, var(--mk-glass-specular-bottom) 0%, transparent 45%),
+      var(--mk-glass-well);
+    backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    box-shadow: inset 0 1px 2px var(--mk-glass-hairline);
+    color: var(--mk-glass-fg-primary);
+    font-family: var(--mk-glass-font-sans);
+    font-size: var(--mk-glass-text-sm);
+    transition: border-color var(--mk-glass-dur-optical) var(--mk-glass-ease-optical);
+  }
+
+  [data-mk-design="glass"] [data-scope="tag-input"][data-part="root"]:focus-within {
+    border-color: var(--mk-glass-accent);
+  }
+
+  [data-mk-design="glass"] [data-scope="tag-input"][data-part="root"][data-disabled="true"] {
+    opacity: 0.48;
+  }
+
+  [data-mk-design="glass"] [data-scope="tag-input"] [data-part="list"] {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  [data-mk-design="glass"] [data-scope="tag-input"] [data-part="tag"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    block-size: 26px;
+    padding-block: 0;
+    padding-inline: 10px 6px;
+    border-radius: var(--mk-glass-radius-pill);
+    border: 1px solid var(--mk-glass-specular-top);
+    background: var(--mk-glass-surface-strong);
+    box-shadow: var(--mk-glass-shadow-thumb);
+    color: var(--mk-glass-fg-primary);
+    font-size: var(--mk-glass-text-xs);
+    font-weight: 600;
+  }
+
+  [data-mk-design="glass"] [data-scope="tag-input"] [data-part="remove"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 18px;
+    block-size: 18px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--mk-glass-radius-pill);
+    background: transparent;
+    color: var(--mk-glass-fg-secondary);
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1;
+    touch-action: manipulation;
+  }
+
+  [data-mk-design="glass"] [data-scope="tag-input"] [data-part="remove"]:hover {
+    background: var(--mk-glass-tint);
+    color: var(--mk-glass-fg-primary);
+  }
+
+  [data-mk-design="glass"] [data-scope="tag-input"] [data-part="remove"]:focus-visible {
+    outline: 2px solid var(--mk-glass-accent);
+    outline-offset: 1px;
+  }
+
+  [data-mk-design="glass"] [data-scope="tag-input"] [data-part="input"] {
+    flex: 1 1 120px;
+    min-inline-size: 96px;
+    block-size: 28px;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--mk-glass-fg-primary);
+    font-family: inherit;
+    font-size: var(--mk-glass-text-sm);
+    text-align: start;
+  }
+
+  [data-mk-design="glass"] [data-scope="tag-input"] [data-part="input"]::placeholder {
+    color: var(--mk-glass-fg-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="glass"] [data-scope="tag-input"][data-part="root"] {
+      transition: none;
+    }
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    [data-mk-design="glass"] [data-scope="tag-input"][data-part="root"] {
+      background: var(--mk-glass-solid-fallback-bg);
+      border-color: var(--mk-glass-solid-fallback-border);
+    }
+
+    [data-mk-design="glass"] [data-scope="tag-input"] [data-part="tag"] {
+      background: var(--mk-glass-solid-fallback-bg);
+      border-color: var(--mk-glass-solid-fallback-border);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    [data-mk-design="glass"] [data-scope="tag-input"][data-part="root"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: var(--mk-glass-reduced-bg);
+      border-color: var(--mk-glass-reduced-border);
+    }
+
+    [data-mk-design="glass"] [data-scope="tag-input"] [data-part="tag"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: var(--mk-glass-reduced-bg);
+      border-color: var(--mk-glass-reduced-border);
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="glass"] [data-scope="tag-input"][data-part="root"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: Canvas;
+      color: CanvasText;
+      border-color: ButtonText;
+      box-shadow: none;
+    }
+
+    [data-mk-design="glass"] [data-scope="tag-input"][data-part="root"]:focus-within {
+      border-color: Highlight;
+    }
+
+    [data-mk-design="glass"] [data-scope="tag-input"] [data-part="tag"] {
+      background: Canvas;
+      color: CanvasText;
+      border-color: ButtonText;
+      box-shadow: none;
+    }
+
+    [data-mk-design="glass"] [data-scope="tag-input"] [data-part="remove"] {
+      color: ButtonText;
+    }
+
+    [data-mk-design="glass"] [data-scope="tag-input"] [data-part="remove"]:focus-visible {
+      outline: 2px solid Highlight;
+    }
+
+    [data-mk-design="glass"] [data-scope="tag-input"] [data-part="input"] {
+      color: CanvasText;
+    }
+
+    [data-mk-design="glass"] [data-scope="tag-input"] [data-part="input"]::placeholder {
+      color: GrayText;
+    }
+
+    [data-mk-design="glass"] [data-scope="tag-input"][data-part="root"][data-disabled="true"] {
+      opacity: 1;
+      color: GrayText;
+      border-color: GrayText;
+    }
+  }
+}
+`;
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const pkgDir = path.resolve(__dirname, '..');
 const distDir = path.join(pkgDir, 'dist');
@@ -1911,6 +2232,8 @@ const componentFiles: Record<string, string> = {
   'error-summary.css': errorSummaryCss,
   'meter.css': meterCss,
   'toolbar.css': toolbarCss,
+  'breadcrumbs.css': breadcrumbsCss,
+  'tag-input.css': tagInputCss,
 };
 const indexCss = [
   '@layer monok.tokens, monok.components;',
@@ -1925,4 +2248,4 @@ for (const [fileName, css] of Object.entries(componentFiles)) {
 }
 fs.writeFileSync(path.join(distDir, 'index.css'), indexCss, 'utf8');
 
-console.log('[design-liquid-glass] Built scoped optical lens tokens, 15 component stylesheets, RTL logical rules, forced-colors, and graded fallbacks.');
+console.log('[design-liquid-glass] Built scoped optical lens tokens, 17 component stylesheets, RTL logical rules, forced-colors, and graded fallbacks.');

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1",
+  "id": "@community/activity-feed-item",
+  "name": "Activity Feed Item",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok Community Example",
+  "repository": "https://github.com/monok-ui-community/activity-feed-item",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Independent community zero-blur activity feed row with Unicode-safe initials avatar, semantic tone stripe, RTL logical CSS, and forced-colors mode.",
+    "useWhen": [
+      "Showing team audit logs, deployment updates, or collaboration timelines",
+      "Verifying multi-author marketplace source installation without modifying @monok-ui/core"
+    ],
+    "avoidWhen": [
+      "Full analytics event charts or rich-text comment editors (out of scope)"
+    ],
+    "composition": [
+      "Pair timestamp strings with @monok-ui/core ./relative-time and initials with ./avatar"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/activity-feed-item/react-web/ActivityFeedItem.tsx",
+          "target": "src/components/monok/ActivityFeedItem.tsx",
+          "sha256": "8cdb648a19a4e690bfcaec48411c933106aed9ac4cc0949d2a5e8a4264b4443a"
+        },
+        {
+          "source": "sources/activity-feed-item/react-web/activity-feed-item.css",
+          "target": "src/components/monok/activity-feed-item.css",
+          "sha256": "ddd66200efc40bfc3715e4cece3bbde0b820651075e5861bfb23359107cf38ac"
+        }
+      ],
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "rtl-logical-css",
+        "forced-colors-hcm",
+        "unicode-initials"
+      ]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/activity-feed-item/vue-web/ActivityFeedItem.vue",
+          "target": "src/components/monok/ActivityFeedItem.vue",
+          "sha256": "c5ce053aa3054af5a9b4fe3f3bc114c478ba43aed7f31764fceb31f64ed87b40"
+        },
+        {
+          "source": "sources/activity-feed-item/react-web/activity-feed-item.css",
+          "target": "src/components/monok/activity-feed-item.css",
+          "sha256": "ddd66200efc40bfc3715e4cece3bbde0b820651075e5861bfb23359107cf38ac"
+        }
+      ],
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "rtl-logical-css",
+        "forced-colors-hcm",
+        "unicode-initials"
+      ]
+    }
+  ]
+}

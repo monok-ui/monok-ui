@@ -56,3 +56,17 @@ export type PresentActionSheet = (
   callbacks: ActionSheetCallbacks
 ) => boolean;
 export type DismissActionSheet = (presentationId: string) => void;
+
+export type ShareOutcome = 'shared' | 'dismissed' | 'invalid' | 'unavailable';
+
+export type ShareRequest = {
+  presentationId: string;
+  title?: string;
+  text?: string;
+  url?: string;
+};
+
+export type PresentShare = (
+  request: ShareRequest,
+  completion: (presentationId: string, outcome: ShareOutcome) => void
+) => void;

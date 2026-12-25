@@ -9,6 +9,7 @@ import {
   createMpOverlayHost,
   createMpPaginationModel,
   createMpSelectionModel,
+  createMpTagInputModel,
   createMpWizardModel,
   createPickerModel,
   createSwipeCellModel,
@@ -857,5 +858,75 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
       { page: 1, rangeLabel: '1-18 of 18' },
       { page: 1, rangeLabel: '0 of 0' },
     ]);
+  });
+
+  it('adds, deduplicates case-insensitively, and enforces maxTags in MpTagInputModel', () => {
+    const snapshots: Array<{ tags: string[]; atLimit: boolean }> = [];
+    const model = createMpTagInputModel({
+      initialTags: ['React', 'react', '  Vue  '],
+      maxTags: 3,
+      onChange: (snap) => snapshots.push({ tags: snap.tags, atLimit: snap.atLimit }),
+    });
+
+    expect(model.tags).toEqual(['React', 'Vue']);
+    expect(model.count).toBe(2);
+    expect(model.maxTags).toBe(3);
+    expect(model.atLimit).toBe(false);
+
+    // Blank and case-insensitive duplicates are ignored
+    expect(model.add('   ')).toBe(false);
+    expect(model.add('VUE')).toBe(false);
+
+    // Third tag hits maxTags=3
+    expect(model.add('Angular')).toBe(true);
+    expect(model.tags).toEqual(['React', 'Vue', 'Angular']);
+    expect(model.atLimit).toBe(true);
+
+    // Fourth tag is rejected at limit
+    expect(model.add('Svelte')).toBe(false);
+    expect(model.getSnapshot()).toEqual({
+      tags: ['React', 'Vue', 'Angular'],
+      count: 3,
+      maxTags: 3,
+      atLimit: true,
+    });
+    expect(snapshots).toEqual([{ tags: ['React', 'Vue', 'Angular'], atLimit: true }]);
+  });
+
+  it('splits delimiters in addMany and supports remove, removeLast, clear, and subscribe in MpTagInputModel', () => {
+    const model = createMpTagInputModel();
+    const seen: number[] = [];
+    const unsub = model.subscribe((snap) => seen.push(snap.count));
+
+    const added = model.addMany('Core, DOM; wc\nWC,  mp\r\nTokens, ');
+    expect(added).toEqual(['Core', 'DOM', 'wc', 'mp', 'Tokens']);
+    expect(model.tags).toEqual(['Core', 'DOM', 'wc', 'mp', 'Tokens']);
+
+    // Case-insensitive remove
+    expect(model.remove('dom')).toBe(true);
+    expect(model.remove('missing')).toBe(false);
+    expect(model.tags).toEqual(['Core', 'wc', 'mp', 'Tokens']);
+
+    // removeLast & clear
+    expect(model.removeLast()).toBe('Tokens');
+    expect(model.tags).toEqual(['Core', 'wc', 'mp']);
+    expect(model.clear()).toBe(true);
+    expect(model.clear()).toBe(false);
+    expect(model.removeLast()).toBeNull();
+    expect(model.tags).toEqual([]);
+
+    unsub();
+    expect(seen).toEqual([5, 4, 3, 0]);
+  });
+
+  it('supports allowDuplicates and custom delimiters in MpTagInputModel', () => {
+    const model = createMpTagInputModel({
+      allowDuplicates: true,
+      delimiters: ['|'],
+    });
+    expect(model.addMany('alpha | beta | ALPHA')).toEqual(['alpha', 'beta', 'ALPHA']);
+    expect(model.tags).toEqual(['alpha', 'beta', 'ALPHA']);
+    expect(model.maxTags).toBeNull();
+    expect(model.atLimit).toBe(false);
   });
 });

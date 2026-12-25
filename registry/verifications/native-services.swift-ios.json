@@ -2,7 +2,7 @@
   "schemaVersion": "1",
   "artifactId": "@monok/native-services",
   "version": "0.2.0",
-  "integrity": "sha256-0eb25937360124af2bc33be7c6eae9ef1567e4c2c97a40a4f95cce04cc183336",
+  "integrity": "sha256-a1a61cc6cb7172f63c60e53fe570abc9ac8fd8f63e75c54c10c42b74991affee",
   "target": {
     "framework": "swift",
     "platform": "ios",
@@ -10,11 +10,11 @@
   },
   "environment": "macos-tahoe-26.7.2-swift-6.3.3-xcode-26.6-iphonesimulator-26.5",
   "tier": "verified",
-  "verifiedAt": "2026-12-25T22:57:13.929Z",
+  "verifiedAt": "2026-12-25T23:11:43.544Z",
   "checks": {
     "swift-test": {
       "status": "pass",
-      "detail": "9/9 XCTest unit tests passed in 0.005s on macOS Tahoe (incl. DatePicker .date/.time/.datetime formatting)"
+      "detail": "10/10 XCTest unit tests passed in 0.005s on macOS Tahoe (incl. DatePicker .date/.time/.datetime formatting & ShareService URL guard)"
     },
     "ios-simulator-build": {
       "status": "pass",

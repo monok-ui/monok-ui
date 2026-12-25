@@ -162,4 +162,25 @@ final class MonokNativeCoreTests: XCTestCase {
             "2026-12-28"
         )
     }
+
+    func testShareRequestValidationBlocksUnsafeSchemes() throws {
+        let valid = ShareRequest(
+            presentationId: "sh-1",
+            title: "Monok UI",
+            text: "Check out Sculpted Solid",
+            url: "https://monok.ui/marketplace"
+        )
+        XCTAssertTrue(valid.hasValidPayload)
+        XCTAssertEqual(valid.validatedURL()?.host, "monok.ui")
+
+        let unsafe = ShareRequest(presentationId: "sh-2", url: "javascript:alert(1)")
+        XCTAssertNil(unsafe.validatedURL())
+        XCTAssertFalse(unsafe.hasValidPayload)
+
+        let empty = ShareRequest(presentationId: "sh-3", text: "   ", url: "file:///etc/passwd")
+        XCTAssertFalse(empty.hasValidPayload)
+
+        let decoded = try JSONDecoder().decode(ShareRequest.self, from: JSONEncoder().encode(valid))
+        XCTAssertEqual(decoded, valid)
+    }
 }

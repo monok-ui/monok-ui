@@ -4,7 +4,10 @@ import {
   ActionSheetCallbacks,
   TriggerHaptic,
   PresentActionSheet,
-  DismissActionSheet
+  DismissActionSheet,
+  ShareOutcome,
+  ShareRequest,
+  PresentShare
 } from '../interface.uts';
 
 export const triggerHaptic: TriggerHaptic = function (_style: MonokHapticStyle): boolean {
@@ -24,4 +27,18 @@ export const presentActionSheet: PresentActionSheet = function (
 
 export const dismissActionSheet: DismissActionSheet = function (_presentationId: string): void {
   // No-op on Web.
+};
+
+export const presentShare: PresentShare = function (
+  request: ShareRequest,
+  completion: (presentationId: string, outcome: ShareOutcome) => void
+): void {
+  const rawUrl = (request.url ?? '').trim();
+  const validUrl = rawUrl.length > 0 && /^https?:\/\/[^\s]+$/i.test(rawUrl);
+  const hasText = (request.text ?? '').trim().length > 0;
+  if (!hasText && !validUrl) {
+    completion(request.presentationId, 'invalid');
+    return;
+  }
+  completion(request.presentationId, 'unavailable');
 };

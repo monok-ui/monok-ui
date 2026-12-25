@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en" data-mk-design="solid" data-mk-preset="crisp" data-mk-mode="light" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Monok UI — Breadcrumbs &amp; Tag Input Light DOM Interop Demo</title>
+    <link rel="stylesheet" href="../../design-packs/sculpted-solid/dist/index.css" />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding-block: 36px;
+        padding-inline: 20px;
+        background: var(--mk-solid-canvas);
+        color: var(--mk-solid-fg-primary);
+        font-family: var(--mk-solid-font-sans);
+        line-height: 1.5;
+      }
+
+      .shell {
+        max-inline-size: 820px;
+        margin-inline: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .card {
+        background: var(--mk-solid-surface);
+        border: 1px solid var(--mk-solid-border);
+        border-radius: var(--mk-solid-radius-card);
+        box-shadow: var(--mk-solid-shadow-card);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .card h2 {
+        margin: 0;
+        font-size: 16px;
+        letter-spacing: -0.02em;
+      }
+
+      .muted {
+        margin: 0;
+        font-size: 13px;
+        color: var(--mk-solid-fg-secondary);
+      }
+
+      /* Breadcrumbs styles */
+      mk-wc-breadcrumbs {
+        display: flex;
+        align-items: center;
+        padding-block: 10px;
+        padding-inline: 14px;
+        border-radius: var(--mk-solid-radius-inner);
+        border: 1px solid var(--mk-solid-hairline);
+        background: var(--mk-solid-hover);
+      }
+
+      mk-wc-breadcrumbs nav {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 13px;
+      }
+
+      mk-wc-breadcrumbs [data-part="item"] {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--mk-solid-fg-secondary);
+      }
+
+      mk-wc-breadcrumbs [data-part="item"] a {
+        color: inherit;
+        text-decoration: none;
+        padding-block: 2px;
+        padding-inline: 6px;
+        border-radius: var(--mk-solid-radius-pill);
+      }
+
+      mk-wc-breadcrumbs [data-part="item"] a:hover {
+        background: var(--mk-solid-well);
+        color: var(--mk-solid-fg-primary);
+      }
+
+      mk-wc-breadcrumbs [data-part="item"] a:focus-visible {
+        outline: 2px solid var(--mk-solid-accent);
+        outline-offset: 2px;
+      }
+
+      mk-wc-breadcrumbs [data-part="item"][aria-current="page"] {
+        color: var(--mk-solid-fg-primary);
+        font-weight: 700;
+      }
+
+      mk-wc-breadcrumbs [data-part="item"][hidden],
+      mk-wc-breadcrumbs [data-part="ellipsis"][hidden] {
+        display: none;
+      }
+
+      mk-wc-breadcrumbs [data-part="ellipsis"] {
+        display: inline-flex;
+        align-items: center;
+        padding-block: 1px;
+        padding-inline: 7px;
+        border-radius: var(--mk-solid-radius-pill);
+        border: 1px solid var(--mk-solid-border);
+        background: var(--mk-solid-well);
+        color: var(--mk-solid-fg-secondary);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .crumb-sep {
+        color: var(--mk-solid-fg-muted);
+        user-select: none;
+      }
+
+      .scrubber {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        font-size: 13px;
+      }
+
+      .scrubber input[type="range"] {
+        flex: 1 1 200px;
+        accent-color: var(--mk-solid-action-background);
+      }
+
+      /* Tag Input styles */
+      mk-wc-tag-input {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        min-block-size: 46px;
+        padding-block: 8px;
+        padding-inline: 12px;
+        border-radius: var(--mk-solid-radius-inner);
+        border: 1px solid var(--mk-solid-border);
+        background: var(--mk-solid-well);
+        box-shadow: var(--mk-solid-shadow-groove);
+      }
+
+      mk-wc-tag-input:focus-within {
+        border-color: var(--mk-solid-accent);
+        outline: 2px solid var(--mk-solid-action-soft);
+        outline-offset: 1px;
+      }
+
+      mk-wc-tag-input [data-part="list"] {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+
+      mk-wc-tag-input [data-part="tag"] {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        block-size: 26px;
+        padding-block: 0;
+        padding-inline: 10px 6px;
+        border-radius: var(--mk-solid-radius-pill);
+        border: 1px solid var(--mk-solid-border);
+        background: var(--mk-solid-surface);
+        color: var(--mk-solid-fg-primary);
+        box-shadow: var(--mk-solid-shadow-card);
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      mk-wc-tag-input [data-part="remove"] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        inline-size: 18px;
+        block-size: 18px;
+        padding: 0;
+        border: 0;
+        border-radius: var(--mk-solid-radius-pill);
+        background: transparent;
+        color: var(--mk-solid-fg-muted);
+        cursor: pointer;
+        font-size: 14px;
+        line-height: 1;
+      }
+
+      mk-wc-tag-input [data-part="remove"]:hover {
+        background: var(--mk-solid-hover);
+        color: var(--mk-solid-fg-primary);
+      }
+
+      mk-wc-tag-input [data-part="remove"]:focus-visible {
+        outline: 2px solid var(--mk-solid-accent);
+        outline-offset: 1px;
+      }
+
+      mk-wc-tag-input [data-part="input"] {
+        flex: 1 1 160px;
+        min-inline-size: 120px;
+        block-size: 28px;
+        padding: 0;
+        border: 0;
+        outline: none;
+        background: transparent;
+        color: var(--mk-solid-fg-primary);
+        font-family: inherit;
+        font-size: 13px;
+        text-align: start;
+      }
+
+      mk-wc-tag-input [data-part="input"]::placeholder {
+        color: var(--mk-solid-fg-muted);
+      }
+
+      .log {
+        margin: 0;
+        padding-block: 10px;
+        padding-inline: 14px;
+        border-radius: var(--mk-solid-radius-inner);
+        border: 1px solid var(--mk-solid-hairline);
+        background: var(--mk-solid-hover);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 12px;
+        color: var(--mk-solid-fg-secondary);
+      }
+
+      @media (forced-colors: active) {
+        .card,
+        mk-wc-breadcrumbs,
+        mk-wc-tag-input,
+        mk-wc-tag-input [data-part="tag"],
+        mk-wc-breadcrumbs [data-part="ellipsis"],
+        .log {
+          border: 1px solid CanvasText;
+          background: Canvas;
+          color: CanvasText;
+          box-shadow: none;
+        }
+
+        mk-wc-breadcrumbs [data-part="item"] a {
+          color: LinkText;
+        }
+
+        mk-wc-breadcrumbs [data-part="item"][aria-current="page"] {
+          color: CanvasText;
+        }
+
+        mk-wc-tag-input [data-part="remove"] {
+          color: ButtonText;
+        }
+
+        mk-wc-tag-input [data-part="input"] {
+          color: CanvasText;
+        }
+
+        mk-wc-tag-input [data-part="input"]::placeholder {
+          color: GrayText;
+        }
+
+        mk-wc-tag-input:focus-within,
+        mk-wc-breadcrumbs [data-part="item"] a:focus-visible,
+        mk-wc-tag-input [data-part="remove"]:focus-visible {
+          outline: 2px solid Highlight;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1 style="margin: 0; font-size: 22px; letter-spacing: -0.03em;">
+            Breadcrumbs &amp; Tag Input (@monok-ui/wc)
+          </h1>
+          <p class="muted">
+            Zero-Shadow-DOM Light DOM demo · Styled with
+            <code>design-packs/sculpted-solid/dist/index.css</code> (zero <code>backdrop-filter</code>)
+          </p>
+        </div>
+        <div class="row">
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" data-preset="crisp">Crisp</button>
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" data-preset="matte">Matte</button>
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" data-preset="warm">Warm</button>
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" id="dir-toggle">LTR / RTL</button>
+          <button type="button" data-scope="button" data-part="root" data-variant="ink" data-size="sm" id="mode-toggle">Light / Dark</button>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>Non-Destructive Breadcrumbs (<code>mk-wc-breadcrumbs</code>)</h2>
+        <p class="muted">
+          Adjust <code>max-items</code> to collapse middle items non-destructively via
+          <code>hidden</code> and reveal <code>[data-part="ellipsis"]</code> while keeping
+          <code>aria-current="page"</code> on the last item and <code>aria-label="Breadcrumb"</code>
+          on <code>&lt;nav&gt;</code>.
+        </p>
+
+        <div class="scrubber">
+          <label for="crumb-limit"><strong>max-items:</strong> <span id="crumb-limit-out">3</span> (6 total items)</label>
+          <input id="crumb-limit" type="range" min="2" max="6" value="3" />
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" id="crumb-expand-btn">Expand all</button>
+        </div>
+
+        <mk-wc-breadcrumbs id="demo-breadcrumbs" max-items="3">
+          <nav>
+            <span data-part="item"><a href="#workspace">Workspace</a><span class="crumb-sep" aria-hidden="true">/</span></span>
+            <span data-part="ellipsis">…</span>
+            <span data-part="item"><a href="#packages">Packages</a><span class="crumb-sep" aria-hidden="true">/</span></span>
+            <span data-part="item"><a href="#wc">wc</a><span class="crumb-sep" aria-hidden="true">/</span></span>
+            <span data-part="item"><a href="#src">src</a><span class="crumb-sep" aria-hidden="true">/</span></span>
+            <span data-part="item"><a href="#navigation">Navigation</a><span class="crumb-sep" aria-hidden="true">/</span></span>
+            <span data-part="item">Breadcrumbs</span>
+          </nav>
+        </mk-wc-breadcrumbs>
+
+        <p class="log" id="crumb-log">Collapsed middle items: 3 · aria-current="page" on Breadcrumbs</p>
+      </section>
+
+      <section class="card">
+        <h2>IME-Safe Tag Input (<code>mk-wc-tag-input</code>)</h2>
+        <p class="muted">
+          Type a tag and press <kbd>Enter</kbd> or <kbd>,</kbd> (IME composition safe via
+          <code>isComposing || keyCode === 229</code>). Paste comma/semicolon/newline-separated
+          lists, press <kbd>Backspace</kbd> on an empty input to remove the last tag. Case-insensitive
+          duplicates are ignored and <code>max-tags="6"</code> is enforced.
+        </p>
+
+        <div class="row">
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" id="bulk-add-btn">Bulk add "Solid, Svelte, Astro"</button>
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" id="clear-tags-btn">Clear tags</button>
+        </div>
+
+        <mk-wc-tag-input id="demo-tag-input" value="React, Vue, Angular" max-tags="6">
+          <div data-part="list" id="tag-list"></div>
+          <input
+            type="text"
+            data-part="input"
+            aria-label="Add framework tag"
+            placeholder="Add tag, press Enter or paste list..."
+          />
+        </mk-wc-tag-input>
+
+        <p class="log" id="tag-log">Tags (3/6): React, Vue, Angular</p>
+      </section>
+    </main>
+
+    <script type="module">
+      import '../../packages/wc/dist/breadcrumbs-register.js';
+      import '../../packages/wc/dist/tag-input-register.js';
+
+      const root = document.documentElement;
+      for (const btn of document.querySelectorAll('[data-preset]')) {
+        btn.addEventListener('click', () => {
+          root.setAttribute('data-mk-preset', btn.getAttribute('data-preset'));
+        });
+      }
+
+      document.getElementById('mode-toggle')?.addEventListener('click', () => {
+        root.setAttribute(
+          'data-mk-mode',
+          root.getAttribute('data-mk-mode') === 'light' ? 'dark' : 'light'
+        );
+      });
+
+      document.getElementById('dir-toggle')?.addEventListener('click', () => {
+        const nextDir = root.getAttribute('dir') === 'rtl' ? 'ltr' : 'rtl';
+        root.setAttribute('dir', nextDir);
+        root.dir = nextDir;
+      });
+
+      // Breadcrumbs controls
+      const crumbs = document.getElementById('demo-breadcrumbs');
+      const limitSlider = document.getElementById('crumb-limit');
+      const limitOut = document.getElementById('crumb-limit-out');
+      const crumbLog = document.getElementById('crumb-log');
+
+      const syncCrumbLog = () => {
+        if (!crumbs || !crumbLog) return;
+        const collapsed = crumbs.getAttribute('data-collapsed-count') || '0';
+        const limit = crumbs.getAttribute('max-items') || 'none';
+        crumbLog.textContent = `max-items=${limit} · Collapsed middle items: ${collapsed} · aria-current="page" on Breadcrumbs`;
+      };
+
+      limitSlider?.addEventListener('input', () => {
+        if (!(limitSlider instanceof HTMLInputElement) || !crumbs) return;
+        crumbs.setAttribute('max-items', limitSlider.value);
+        if (limitOut) limitOut.textContent = limitSlider.value;
+        syncCrumbLog();
+      });
+
+      document.getElementById('crumb-expand-btn')?.addEventListener('click', () => {
+        if (!crumbs) return;
+        crumbs.removeAttribute('max-items');
+        if (limitSlider instanceof HTMLInputElement) limitSlider.value = '6';
+        if (limitOut) limitOut.textContent = 'all';
+        syncCrumbLog();
+      });
+      syncCrumbLog();
+
+      // Tag input rendering (safe DOM APIs only)
+      const tagInput = document.getElementById('demo-tag-input');
+      const tagList = document.getElementById('tag-list');
+      const tagLog = document.getElementById('tag-log');
+
+      const renderTags = (tags) => {
+        if (!tagList || !tagLog) return;
+        tagList.textContent = '';
+        for (const tag of tags) {
+          const pill = document.createElement('span');
+          pill.setAttribute('data-part', 'tag');
+          pill.setAttribute('data-value', tag);
+
+          const label = document.createElement('span');
+          label.setAttribute('data-part', 'label');
+          label.textContent = tag;
+
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.setAttribute('data-part', 'remove');
+          removeBtn.setAttribute('data-value', tag);
+          removeBtn.setAttribute('aria-label', `Remove ${tag}`);
+          removeBtn.textContent = '×';
+
+          pill.append(label, removeBtn);
+          tagList.appendChild(pill);
+        }
+        const limit = tagInput?.getAttribute('max-tags') || '∞';
+        const atLimit = tagInput?.getAttribute('data-at-limit') === 'true';
+        tagLog.textContent = `Tags (${tags.length}/${limit})${atLimit ? ' [limit reached]' : ''}: ${tags.join(', ') || '(empty)'}`;
+      };
+
+      tagInput?.addEventListener('mk-change', (ev) => {
+        const detail = ev.detail;
+        if (detail && Array.isArray(detail.tags)) {
+          renderTags(detail.tags);
+        }
+      });
+
+      document.getElementById('bulk-add-btn')?.addEventListener('click', () => {
+        tagInput?.addMany?.('Solid, Svelte, Astro');
+      });
+
+      document.getElementById('clear-tags-btn')?.addEventListener('click', () => {
+        tagInput?.clear?.();
+      });
+
+      if (tagInput && Array.isArray(tagInput.tags)) {
+        renderTags(tagInput.tags);
+      }
+    </script>
+  </body>
+</html>

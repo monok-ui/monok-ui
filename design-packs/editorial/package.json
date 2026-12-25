@@ -26,7 +26,9 @@
     "./empty-state.css": "./dist/empty-state.css",
     "./error-summary.css": "./dist/error-summary.css",
     "./meter.css": "./dist/meter.css",
-    "./toolbar.css": "./dist/toolbar.css"
+    "./toolbar.css": "./dist/toolbar.css",
+    "./breadcrumbs.css": "./dist/breadcrumbs.css",
+    "./tag-input.css": "./dist/tag-input.css"
   },
   "files": [
     "dist",

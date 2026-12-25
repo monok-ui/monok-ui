@@ -2,7 +2,7 @@
   "schemaVersion": "1",
   "artifactId": "@monok/native-services",
   "version": "0.2.0",
-  "integrity": "sha256-a1390af0b1a5ac0246070c65f331cf566a100d247ab552dffd2fa70b8d973794",
+  "integrity": "sha256-cbbcf908ba60b2adc56163d5ab070638c931a1657747de5b14401bb2a4b25c7a",
   "target": {
     "framework": "kotlin",
     "platform": "android",
@@ -10,15 +10,15 @@
   },
   "environment": "macos-tahoe-26.7.2-temurin-17-kotlinc-android-sdk-36",
   "tier": "verified",
-  "verifiedAt": "2026-12-25T22:57:13.930Z",
+  "verifiedAt": "2026-12-25T23:11:43.544Z",
   "checks": {
     "kotlin-compile-werror": {
       "status": "pass",
-      "detail": "kotlinc -jvm-target 17 -Werror against android-36/android.jar (35 .class files, 0 warnings)"
+      "detail": "kotlinc -jvm-target 17 -Werror against android-36/android.jar (9 shared modules, 0 warnings)"
     },
     "kotlin-jvm-runtime": {
       "status": "pass",
-      "detail": "26/26 standalone JVM assertions passed on macOS Tahoe JDK 17 (DatePicker date/time parity, MediaPreview, WheelPicker, ToastQueue, ThemePayload radius & pure toAndroidArgbHex rotation)"
+      "detail": "32/32 standalone JVM assertions passed on macOS Tahoe JDK 17 (incl. ShareService URL security & payload builder parity)"
     },
     "android-runtime": {
       "status": "skip",

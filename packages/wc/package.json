@@ -353,6 +353,26 @@
       "types": "./dist/toolbar-register.d.ts",
       "import": "./dist/toolbar-register.js",
       "default": "./dist/toolbar-register.js"
+    },
+    "./breadcrumbs": {
+      "types": "./dist/breadcrumbs.d.ts",
+      "import": "./dist/breadcrumbs.js",
+      "default": "./dist/breadcrumbs.js"
+    },
+    "./breadcrumbs/register": {
+      "types": "./dist/breadcrumbs-register.d.ts",
+      "import": "./dist/breadcrumbs-register.js",
+      "default": "./dist/breadcrumbs-register.js"
+    },
+    "./tag-input": {
+      "types": "./dist/tag-input.d.ts",
+      "import": "./dist/tag-input.js",
+      "default": "./dist/tag-input.js"
+    },
+    "./tag-input/register": {
+      "types": "./dist/tag-input-register.d.ts",
+      "import": "./dist/tag-input-register.js",
+      "default": "./dist/tag-input-register.js"
     }
   },
   "files": [

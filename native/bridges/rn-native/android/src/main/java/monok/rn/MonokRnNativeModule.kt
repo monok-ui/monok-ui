@@ -17,10 +17,12 @@ import monok.core.MonokDatePickerService
 import monok.core.MonokHapticStyle
 import monok.core.MonokHapticsService
 import monok.core.MonokMediaPreviewService
+import monok.core.MonokShareService
 import monok.core.MonokThemePayload
 import monok.core.MonokToastService
 import monok.core.NativeToastMessage
 import monok.core.NativeToastTone
+import monok.core.ShareRequest
 
 /**
  * Expo Modules API bridge wrapping pure-Kotlin `monok.core` services.
@@ -190,6 +192,23 @@ class MonokRnNativeModule : Module() {
 
         Function("isAllowedMediaUrl") { url: String ->
             MonokMediaPreviewService.isAllowedMediaUrl(url)
+        }
+
+        AsyncFunction("presentShare") { rawRequest: Map<String, Any?>, promise: expo.modules.kotlin.Promise ->
+            val presentationId = rawRequest["presentationId"] as? String
+            if (presentationId == null) {
+                promise.resolve("invalid")
+                return@AsyncFunction
+            }
+            val request = ShareRequest(
+                presentationId = presentationId,
+                title = rawRequest["title"] as? String,
+                text = rawRequest["text"] as? String,
+                url = rawRequest["url"] as? String
+            )
+            MonokShareService.present(appContext.currentActivity, request) { _, outcome ->
+                promise.resolve(outcome.wireName)
+            }
         }
     }
 }

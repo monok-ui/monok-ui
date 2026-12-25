@@ -64,6 +64,10 @@
       "types": "./dist/pagination.d.ts",
       "import": "./dist/pagination.js"
     },
+    "./tag-input": {
+      "types": "./dist/tag-input.d.ts",
+      "import": "./dist/tag-input.js"
+    },
     "./sfc/*": "./sfc/*"
   },
   "scripts": {

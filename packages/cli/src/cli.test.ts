@@ -260,4 +260,25 @@ describe('@monok-ui/cli', () => {
     expect(stats.byTarget['react/web']).toBeGreaterThan(50);
     expect(stats.formatted).toContain('Monok UI Marketplace Stats');
   });
+
+  it('ranks searchRegistry matches with exact slug/id ahead of summary mentions and installs @community/activity-feed-item', () => {
+    const rankedToast = searchRegistry({ query: 'toast', registryDir });
+    expect(rankedToast.items[0]?.id).toBe('@monok/solid-toast');
+
+    const rankedButton = searchRegistry({ query: 'solid-button', registryDir });
+    expect(rankedButton.items[0]?.id).toBe('@monok/solid-button');
+
+    const actDir = makeTempDir('monok-cli-activity-');
+    const res = addComponent('@community/activity-feed-item', {
+      framework: 'react',
+      platform: 'web',
+      yes: true,
+      cwd: actDir,
+      registryDir,
+    });
+    expect(res.writtenFiles).toEqual([
+      'src/components/monok/ActivityFeedItem.tsx',
+      'src/components/monok/activity-feed-item.css',
+    ]);
+  });
 });

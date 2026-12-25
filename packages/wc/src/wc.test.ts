@@ -4,6 +4,7 @@ import {
   MONOK_ALERT_DIALOG_TAG,
   MONOK_AVATAR_GROUP_TAG,
   MONOK_BADGE_TAG,
+  MONOK_BREADCRUMBS_TAG,
   MONOK_BUTTON_TAG,
   MONOK_CAROUSEL_TAG,
   MONOK_CHECKBOX_TAG,
@@ -29,6 +30,7 @@ import {
   MONOK_STEPS_BAR_TAG,
   MONOK_SWITCH_TAG,
   MONOK_TABS_TAG,
+  MONOK_TAG_INPUT_TAG,
   MONOK_TAG_TAG,
   MONOK_TIMELINE_TAG,
   MONOK_TOOLBAR_TAG,
@@ -38,6 +40,7 @@ import {
   registerMonokAlertDialog,
   registerMonokAvatarGroup,
   registerMonokBadge,
+  registerMonokBreadcrumbs,
   registerMonokButton,
   registerMonokCarousel,
   registerMonokCheckbox,
@@ -64,6 +67,7 @@ import {
   registerMonokSwitch,
   registerMonokTabs,
   registerMonokTag,
+  registerMonokTagInput,
   registerMonokTimeline,
   registerMonokToolbar,
   registerMonokTooltip,
@@ -71,6 +75,7 @@ import {
   type MonokAccordionElement,
   type MonokAlertDialogElement,
   type MonokAvatarGroupElement,
+  type MonokBreadcrumbsElement,
   type MonokCarouselChangeDetail,
   type MonokCarouselElement,
   type MonokCheckboxElement,
@@ -104,6 +109,8 @@ import {
   type MonokSwitchElement,
   type MonokTabsElement,
   type MonokTagElement,
+  type MonokTagInputChangeDetail,
+  type MonokTagInputElement,
   type MonokTimelineElement,
   type MonokToolbarChangeDetail,
   type MonokToolbarElement,
@@ -148,6 +155,8 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     registerMonokHistoryControls();
     registerMonokMeter();
     registerMonokToolbar();
+    registerMonokBreadcrumbs();
+    registerMonokTagInput();
     document.body.innerHTML = '';
   });
 
@@ -175,6 +184,8 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(customElements.get(MONOK_HISTORY_CONTROLS_TAG)).toBeDefined();
     expect(customElements.get(MONOK_METER_TAG)).toBeDefined();
     expect(customElements.get(MONOK_TOOLBAR_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_BREADCRUMBS_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_TAG_INPUT_TAG)).toBeDefined();
     expect(customElements.get(MONOK_TIMELINE_TAG)).toBeDefined();
     expect(customElements.get(MONOK_CODE_BLOCK_TAG)).toBeDefined();
     expect(customElements.get(MONOK_PASSWORD_INPUT_TAG)).toBeDefined();
@@ -2096,5 +2107,200 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
       { value: null, pressed: ['bold', 'italic'], toggled: 'italic' },
       { value: null, pressed: ['italic'], toggled: 'bold' },
     ]);
+  });
+
+  it('guards disconnected attributeChangedCallback on Wave 28 WC elements', () => {
+    const breadcrumbs = document.createElement(MONOK_BREADCRUMBS_TAG) as MonokBreadcrumbsElement;
+    breadcrumbs.setAttribute('max-items', '3');
+    breadcrumbs.setAttribute('label', 'Path');
+    expect(breadcrumbs.hasAttribute('data-scope')).toBe(false);
+    expect(breadcrumbs.hasAttribute('data-collapsed-count')).toBe(false);
+
+    const tagInput = document.createElement(MONOK_TAG_INPUT_TAG) as MonokTagInputElement;
+    tagInput.setAttribute('value', 'alpha,beta');
+    tagInput.setAttribute('max-tags', '5');
+    expect(tagInput.hasAttribute('data-scope')).toBe(false);
+    expect(tagInput.hasAttribute('data-count')).toBe(false);
+  });
+
+  it('sets aria-label, marks last item aria-current="page", and collapses middle items non-destructively on mk-wc-breadcrumbs', () => {
+    const crumbs = document.createElement(MONOK_BREADCRUMBS_TAG) as MonokBreadcrumbsElement;
+    const nav = document.createElement('nav');
+    const items = ['Home', 'Products', 'UI', 'Components', 'Breadcrumbs'].map((label) => {
+      const item = document.createElement('span');
+      item.setAttribute('data-part', 'item');
+      item.textContent = label;
+      return item;
+    });
+    const ellipsis = document.createElement('span');
+    ellipsis.setAttribute('data-part', 'ellipsis');
+    ellipsis.textContent = '…';
+    nav.append(items[0]!, ellipsis, items[1]!, items[2]!, items[3]!, items[4]!);
+    crumbs.appendChild(nav);
+    document.body.appendChild(crumbs);
+
+    // Exact DOM identity preserved, default aria-label stamped, last item marked
+    expect(crumbs.firstChild).toBe(nav);
+    expect(nav.getAttribute('aria-label')).toBe('Breadcrumb');
+    expect(items[0]!.hasAttribute('aria-current')).toBe(false);
+    expect(items[4]!.getAttribute('aria-current')).toBe('page');
+    expect(ellipsis.hidden).toBe(true);
+    expect(crumbs.collapsedCount).toBe(0);
+
+    // Collapse middle items with max-items="3": keeps Home (0) and Components/Breadcrumbs (3, 4)
+    crumbs.setAttribute('max-items', '3');
+    expect(crumbs.collapsedCount).toBe(2);
+    expect(crumbs.getAttribute('data-collapsed-count')).toBe('2');
+    expect(items[0]!.hidden).toBe(false);
+    expect(items[1]!.hidden).toBe(true);
+    expect(items[2]!.hidden).toBe(true);
+    expect(items[1]!.getAttribute('data-collapsed')).toBe('true');
+    expect(items[3]!.hidden).toBe(false);
+    expect(items[4]!.hidden).toBe(false);
+    expect(ellipsis.hidden).toBe(false);
+    expect(ellipsis.getAttribute('data-collapsed-count')).toBe('2');
+
+    // Raising max-items restores all items without deleting or moving nodes
+    crumbs.setAttribute('max-items', '5');
+    expect(crumbs.collapsedCount).toBe(0);
+    expect(items[1]!.hidden).toBe(false);
+    expect(items[2]!.hidden).toBe(false);
+    expect(ellipsis.hidden).toBe(true);
+    expect(nav.contains(items[2]!)).toBe(true);
+
+    // Hand-authored nav aria-label is preserved
+    const customCrumbs = document.createElement(MONOK_BREADCRUMBS_TAG) as MonokBreadcrumbsElement;
+    const customNav = document.createElement('nav');
+    customNav.setAttribute('aria-label', 'Documentation trail');
+    const leaf = document.createElement('span');
+    leaf.setAttribute('data-part', 'item');
+    leaf.textContent = 'Intro';
+    customNav.appendChild(leaf);
+    customCrumbs.appendChild(customNav);
+    document.body.appendChild(customCrumbs);
+    expect(customNav.getAttribute('aria-label')).toBe('Documentation trail');
+    expect(leaf.getAttribute('aria-current')).toBe('page');
+  });
+
+  it('commits tags on Enter/comma with IME safety, case-insensitive dedupe, max-tags, and Backspace remove on mk-wc-tag-input', () => {
+    const host = document.createElement(MONOK_TAG_INPUT_TAG) as MonokTagInputElement;
+    host.setAttribute('max-tags', '3');
+    const input = document.createElement('input');
+    input.setAttribute('data-part', 'input');
+    host.appendChild(input);
+    document.body.appendChild(host);
+
+    expect(host.firstChild).toBe(input);
+    expect(host.getAttribute('data-scope')).toBe('tag-input');
+    expect(host.getAttribute('data-count')).toBe('0');
+
+    const events: MonokTagInputChangeDetail[] = [];
+    host.addEventListener('mk-change', (ev) => {
+      events.push((ev as CustomEvent<MonokTagInputChangeDetail>).detail);
+    });
+
+    // IME composing Enter/comma must be ignored
+    input.value = '日本語';
+    input.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', isComposing: true, bubbles: true })
+    );
+    input.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', keyCode: 229, bubbles: true })
+    );
+    input.dispatchEvent(
+      new KeyboardEvent('keydown', { key: ',', isComposing: true, bubbles: true })
+    );
+    expect(host.tags).toEqual([]);
+    expect(input.value).toBe('日本語');
+
+    // Enter commits tag and clears input
+    input.value = '  React  ';
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    expect(host.tags).toEqual(['React']);
+    expect(input.value).toBe('');
+
+    // Comma commits second tag
+    input.value = 'Vue';
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: ',', bubbles: true }));
+    expect(host.tags).toEqual(['React', 'Vue']);
+
+    // Case-insensitive duplicate is ignored
+    input.value = 'react';
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    expect(host.tags).toEqual(['React', 'Vue']);
+    expect(input.value).toBe('');
+
+    // Third tag hits max-tags=3
+    input.value = 'Angular';
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    expect(host.tags).toEqual(['React', 'Vue', 'Angular']);
+    expect(host.getAttribute('data-at-limit')).toBe('true');
+
+    // Fourth tag is blocked by max-tags
+    input.value = 'Svelte';
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    expect(host.tags).toEqual(['React', 'Vue', 'Angular']);
+
+    // Backspace on empty input removes last tag
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Backspace', bubbles: true }));
+    expect(host.tags).toEqual(['React', 'Vue']);
+    expect(host.getAttribute('data-at-limit')).toBe('false');
+    expect(host.firstChild).toBe(input);
+    expect(events.map((e) => e.tags)).toEqual([
+      ['React'],
+      ['React', 'Vue'],
+      ['React', 'Vue', 'Angular'],
+      ['React', 'Vue'],
+    ]);
+  });
+
+  it('splits pasted delimiters cleanly and preserves host DOM nodes on mk-wc-tag-input', () => {
+    const host = document.createElement(MONOK_TAG_INPUT_TAG) as MonokTagInputElement;
+    host.setAttribute('value', 'Core, DOM');
+    const list = document.createElement('div');
+    list.setAttribute('data-part', 'list');
+    const input = document.createElement('input');
+    input.setAttribute('data-part', 'input');
+    host.append(list, input);
+    document.body.appendChild(host);
+
+    expect(host.tags).toEqual(['Core', 'DOM']);
+    expect(host.children[0]).toBe(list);
+    expect(host.children[1]).toBe(input);
+
+    const emitted: MonokTagInputChangeDetail[] = [];
+    host.addEventListener('mk-change', (ev) => {
+      emitted.push((ev as CustomEvent<MonokTagInputChangeDetail>).detail);
+    });
+
+    const pasteEvent = new Event('paste', { bubbles: true, cancelable: true }) as ClipboardEvent;
+    Object.defineProperty(pasteEvent, 'clipboardData', {
+      configurable: true,
+      value: {
+        getData: (type: string) => (type === 'text' ? 'wc, core; mp\nTokens,  ' : ''),
+      },
+    });
+    input.dispatchEvent(pasteEvent);
+
+    expect(pasteEvent.defaultPrevented).toBe(true);
+    expect(host.tags).toEqual(['Core', 'DOM', 'wc', 'mp', 'Tokens']);
+    expect(emitted).toEqual([
+      {
+        tags: ['Core', 'DOM', 'wc', 'mp', 'Tokens'],
+        added: ['wc', 'mp', 'Tokens'],
+      },
+    ]);
+
+    // Single token without delimiter does NOT intercept paste
+    const plainPaste = new Event('paste', { bubbles: true, cancelable: true }) as ClipboardEvent;
+    Object.defineProperty(plainPaste, 'clipboardData', {
+      configurable: true,
+      value: {
+        getData: (type: string) => (type === 'text' ? 'single-word' : ''),
+      },
+    });
+    input.dispatchEvent(plainPaste);
+    expect(plainPaste.defaultPrevented).toBe(false);
+    expect(host.tags).toEqual(['Core', 'DOM', 'wc', 'mp', 'Tokens']);
   });
 });

@@ -163,5 +163,34 @@ public final class MonokRnNativeModule: Module {
         Function("isAllowedMediaUrl") { (url: String) -> Bool in
             return MonokMediaPreviewService.isAllowedMediaUrl(url)
         }
+
+        AsyncFunction("presentShare") { (rawRequest: [String: Any], promise: Promise) in
+            guard let presentationId = rawRequest["presentationId"] as? String else {
+                promise.resolve("invalid")
+                return
+            }
+            let title = rawRequest["title"] as? String
+            let text = rawRequest["text"] as? String
+            let url = rawRequest["url"] as? String
+            let anchor: ShareAnchorRect? = (rawRequest["anchor"] as? [String: Any]).flatMap { dict in
+                guard let x = (dict["x"] as? NSNumber)?.doubleValue,
+                      let y = (dict["y"] as? NSNumber)?.doubleValue,
+                      let width = (dict["width"] as? NSNumber)?.doubleValue,
+                      let height = (dict["height"] as? NSNumber)?.doubleValue else {
+                    return nil
+                }
+                return ShareAnchorRect(x: x, y: y, width: width, height: height)
+            }
+            let request = ShareRequest(
+                presentationId: presentationId,
+                title: title,
+                text: text,
+                url: url,
+                anchor: anchor
+            )
+            MonokShareService.shared.present(request: request) { _, outcome in
+                promise.resolve(outcome.rawValue)
+            }
+        }
     }
 }

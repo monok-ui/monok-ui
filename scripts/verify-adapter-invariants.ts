@@ -63,7 +63,21 @@ export function runVerifyAdapterInvariants(rootDir: string = process.cwd()): Che
       const inlineBlock = inline ? (inline[0].split(/\breduce\s*\(/)[0] ?? '') : '';
 
       const allocRe = /(Array\.from\(|\.filter\(|\.map\(|\.slice\()/;
-      if ((allocRe.test(namedBlock) && !/cachedKey/.test(namedBlock)) || (allocRe.test(inlineBlock) && !/cachedKey/.test(inlineBlock))) {
+      const helperCallRe = /\b((?:build|filter|compute|derive)[A-Z]\w*)\(/g;
+      const hasMemo = /cachedKey/.test(text) || /last[A-Z]\w*Key/.test(text);
+      const callsArrayHelper = (block: string): boolean => {
+        if (!block) return false;
+        const names = [...block.matchAll(helperCallRe)].map((m) => m[1]!);
+        for (const fnName of names) {
+          const defMatch = text.match(new RegExp(`function\\s+${fnName}\\b[\\s\\S]{0,1400}`));
+          if (defMatch && allocRe.test(defMatch[0])) return true;
+        }
+        return false;
+      };
+      if (
+        ((allocRe.test(namedBlock) || callsArrayHelper(namedBlock)) && !hasMemo) ||
+        ((allocRe.test(inlineBlock) || callsArrayHelper(inlineBlock)) && !hasMemo)
+      ) {
         diagnostics.push({
           file: `packages/core/src/machines/${file}`,
           message: 'Allocates derived array inside project/projectSnapshot without cachedKey memoization',

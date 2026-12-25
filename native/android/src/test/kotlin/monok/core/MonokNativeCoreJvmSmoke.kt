@@ -74,5 +74,17 @@ fun main() {
     assertEq("time-bad-min", null, MonokDatePickerService.parseIsoTime("12:60"))
     assertEq("time-format-clamp", "23:59", MonokDatePickerService.formatIsoTime(99, 75))
 
-    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=26")
+    // 8. ShareService URL security & payload builder parity with iOS
+    assertEq("share-https", "https://monok.ui/m", validateShareUrl("  https://monok.ui/m  "))
+    assertEq("share-http", "http://example.com", validateShareUrl("http://example.com"))
+    assertEq("share-block-js", null, validateShareUrl("javascript:alert(1)"))
+    assertEq("share-block-file", null, validateShareUrl("file:///etc/passwd"))
+    assertEq("share-empty", null, buildShareBody(ShareRequest("s1", text = "   ", url = "data:text/html,hi")))
+    assertEq(
+        "share-combined",
+        "Check Monok\nhttps://monok.ui",
+        buildShareBody(ShareRequest("s2", text = "Check Monok", url = "https://monok.ui"))
+    )
+
+    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=32")
 }

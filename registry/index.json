@@ -3,6 +3,53 @@
   "generatedAt": "2026-12-26T00:00:00.000Z",
   "items": [
     {
+      "id": "@community/activity-feed-item",
+      "name": "Activity Feed Item",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok Community Example",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/activity-feed-item.manifest.json",
+      "ai": {
+        "summary": "Independent community zero-blur activity feed row with Unicode-safe initials avatar, semantic tone stripe, RTL logical CSS, and forced-colors mode.",
+        "useWhen": [
+          "Showing team audit logs, deployment updates, or collaboration timelines",
+          "Verifying multi-author marketplace source installation without modifying @monok-ui/core"
+        ],
+        "avoidWhen": [
+          "Full analytics event charts or rich-text comment editors (out of scope)"
+        ],
+        "composition": [
+          "Pair timestamp strings with @monok-ui/core ./relative-time and initials with ./avatar"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "community",
+        "records": []
+      }
+    },
+    {
       "id": "@community/ai-status-card",
       "name": "AI Agent Status Card",
       "version": "0.1.0",
@@ -52,6 +99,44 @@
         "records": [
           "verifications/ai-status-card.react-web.json"
         ]
+      }
+    },
+    {
+      "id": "@monok/async-validator",
+      "name": "Race-Free Async Field Validator",
+      "version": "0.2.0",
+      "kind": "behavior-contract",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "behaviorContract": {
+        "id": "@monok/async-validator",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/async-validator.manifest.json",
+      "ai": {
+        "summary": "Zero-DOM async field validation controller (@monok-ui/core ./async-validator) combining debounce coalescing, AbortController transport cancellation, AbortError suppression, and monotonic sequence stale-response protection.",
+        "useWhen": [
+          "Username/email availability checks, coupon validation, or server-side form checks subject to out-of-order responses"
+        ],
+        "avoidWhen": [
+          "Pure synchronous client-side rules (use FormField / @monok-ui/mp form-validation)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "core-rn",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios",
+            "renderer": "fabric"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
       }
     },
     {
@@ -1000,6 +1085,55 @@
           "target": {
             "framework": "react",
             "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/relative-time-avatar",
+      "name": "RelativeTime & Avatar Initials Utilities",
+      "version": "0.2.0",
+      "kind": "behavior-contract",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "behaviorContract": {
+        "id": "@monok/relative-time",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/relative-time-avatar.manifest.json",
+      "ai": {
+        "summary": "Zero-DOM Hermes/Mini-Program-safe relative time formatter (@monok-ui/core ./relative-time with en-US/zh-CN/ar pure-JS fallback) and Unicode-safe Avatar initials + deterministic WCAG-AA tone color helper (./avatar).",
+        "useWhen": [
+          "Displaying human-friendly timestamps across Web, RN Hermes, and WeChat Mini-Programs",
+          "Rendering CJK/Latin Avatar initials fallbacks cleanly"
+        ],
+        "avoidWhen": [
+          "Full calendar arithmetic or timezone conversion pipelines"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "core-relative-time-rn",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios",
+            "renderer": "fabric"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "core-avatar-rn",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios",
+            "renderer": "fabric"
           },
           "distribution": "package",
           "maturity": "preview"
@@ -5451,7 +5585,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/uni-app-sfc.manifest.json",
       "ai": {
-        "summary": "Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination models, and 42 easycom Vue 3 SFC templates.",
+        "summary": "Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput models, and 46 easycom Vue 3 SFC templates.",
         "useWhen": [
           "Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals"
         ],
@@ -5496,7 +5630,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/wc-primitives.manifest.json",
       "ai": {
-        "summary": "34 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.",
+        "summary": "36 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.",
         "useWhen": [
           "Integrating Sculpted Solid primitives into Svelte 5, SolidJS, Astro, Angular, or plain HTML without wrapper overhead"
         ],

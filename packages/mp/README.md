@@ -1,6 +1,6 @@
 # `@monok-ui/mp`
 
-Official **uni-app & Mini-Program** platform connector for Monok UI: single page-level `OverlayHost`, WXSS-safe class helpers, pure zero-DOM ES2022 headless state/utility modules (including `pagination`, `wizard`, `selection`, `number-format`, and `date-range`), and **42** `easycom`-ready Vue 3 SFC templates.
+Official **uni-app & Mini-Program** platform connector for Monok UI: single page-level `OverlayHost`, WXSS-safe class helpers, pure zero-DOM ES2022 headless state/utility modules (including `tag-input`, `pagination`, `wizard`, `selection`, `number-format`, and `date-range`), and **46** `easycom`-ready Vue 3 SFC templates.
 
 ## Subpath Exports (Pure Zero-DOM ES2022)
 
@@ -18,13 +18,14 @@ Official **uni-app & Mini-Program** platform connector for Monok UI: single page
 - `@monok-ui/mp/selection` — `createMpSelectionModel()` (`single` / `multiple`, `toggle`, `toggleAll`, `selectAll`, `clear`, `allSelected`, `indeterminate`, disabled key exclusion)
 - `@monok-ui/mp/wizard` — `createMpWizardModel()` (step validation gate, disabled step skip, linear jump guard, `progressPercent`, `reset`)
 - `@monok-ui/mp/pagination` — `createMpPaginationModel()` (`total`, `pageSize`, `page`, `pageCount`, `offset`, `hasPrev`, `hasNext`, `rangeLabel`, `next()`, `prev()`, `goTo(p)`, `setTotal(t)`, `setPageSize(size)`)
-- `@monok-ui/mp/sfc/*` — **42** easycom Vue 3 SFC templates
+- `@monok-ui/mp/tag-input` — `createMpTagInputModel()` (`tags`, `add(raw)`, `addMany(text)`, `remove(tag)`, `removeLast()`, `clear()`, case-insensitive dedupe, `maxTags`, `subscribe()`)
+- `@monok-ui/mp/sfc/*` — **46** easycom Vue 3 SFC templates
 
-## Vue 3 Easycom SFC Templates (42 Total)
+## Vue 3 Easycom SFC Templates (46 Total)
 
 | Category | Templates under `packages/mp/sfc/` |
 | :--- | :--- |
-| **Controls & Forms (13)** | `mk-button.vue`, `mk-switch.vue`, `mk-checkbox.vue`, `mk-stepper.vue`, `mk-search-bar.vue`, `mk-password-input.vue`, `mk-form-field.vue`, `mk-date-range.vue`, `mk-editable.vue`, `mk-wizard.vue`, `mk-kbd.vue`, `mk-toolbar.vue`, `mk-pagination.vue` |
+| **Controls & Forms (17)** | `mk-button.vue`, `mk-switch.vue`, `mk-checkbox.vue`, `mk-stepper.vue`, `mk-search-bar.vue`, `mk-password-input.vue`, `mk-form-field.vue`, `mk-fieldset.vue`, `mk-date-range.vue`, `mk-editable.vue`, `mk-tag-input.vue`, `mk-chip.vue`, `mk-breadcrumbs.vue`, `mk-wizard.vue`, `mk-kbd.vue`, `mk-toolbar.vue`, `mk-pagination.vue` |
 | **Layout & Display (12)** | `mk-card.vue`, `mk-list-cell.vue`, `mk-descriptions.vue`, `mk-divider.vue`, `mk-timeline.vue`, `mk-avatar-group.vue`, `mk-tag.vue`, `mk-price.vue`, `mk-code-block.vue`, `mk-collapse-item.vue`, `mk-metric-tile.vue`, `mk-reorder-row.vue` |
 | **Feedback & Status (13)** | `mk-banner.vue`, `mk-notice-bar.vue`, `mk-error-summary.vue`, `mk-progress.vue`, `mk-meter.vue`, `mk-count-down.vue`, `mk-result.vue`, `mk-empty.vue`, `mk-empty-card.vue`, `mk-skeleton.vue`, `mk-live-region.vue`, `mk-pull-hint.vue`, `mk-load-more.vue` |
 | **Overlays & Actions (4)** | `mk-sheet.vue`, `mk-action-sheet.vue`, `mk-fab.vue`, `mk-back-top.vue` |
@@ -65,6 +66,7 @@ When `allowInteractiveDismiss` is `false`, `handleLeaveAttempt()` emits `request
 ## `wizard`, `selection`, `date-range` & `number-format` Examples
 
 ```ts
+import { createMpTagInputModel } from '@monok-ui/mp/tag-input';
 import { createMpWizardModel } from '@monok-ui/mp/wizard';
 import { createMpSelectionModel } from '@monok-ui/mp/selection';
 import { createDateRangeModel, createDateRangePresets } from '@monok-ui/mp/date-range';
@@ -95,6 +97,9 @@ range.applyPreset(presets[1]!);
 formatCurrency(1234.5, { currency: 'USD' }); // "$1,234.50" (falls back safely without Intl)
 formatCompactNumber(1500); // "1.5K"
 clampStepValue(5.3, 0, 10, 0.5); // 5.5
+
+const tags = createMpTagInputModel({ maxTags: 5 });
+tags.addMany('React, vue; Angular\nreact'); // ['React', 'vue', 'Angular']
 ```
 
 ## Testing

@@ -163,6 +163,7 @@ if (fs.existsSync(htmlPath)) {
     '../examples/interop/vanilla-html-example.html',
     '../examples/interop/wizard-and-errors-demo.html',
     '../examples/interop/toolbar-meter-demo.html',
+    '../examples/interop/breadcrumbs-tags-demo.html',
   ]) {
     check(
       `live gallery link ${galleryHref}`,
@@ -186,6 +187,12 @@ if (fs.existsSync(htmlPath)) {
       html.includes('data-locale="zh"') &&
       html.includes('data-locale="ar"'),
     'Missing #locale-switcher EN / 中文 / العربية controls',
+  );
+  // Detail modal Copy AI Context button
+  check(
+    'detail modal copy AI context button',
+    html.includes('id="copy-ai-context-btn"') && html.includes('Copy AI Context'),
+    'Missing #copy-ai-context-btn inside detail modal',
   );
 }
 
@@ -237,6 +244,25 @@ if (fs.existsSync(appJsPath)) {
     js.includes('scoreSearchMatch') && js.includes('filtered.sort('),
     'Missing ranked search sorting logic',
   );
+  check(
+    'copy AI context snippet builds structured fields',
+    js.includes('function buildAiContextSnippet') &&
+      js.includes('id:') &&
+      js.includes('designPack:') &&
+      js.includes('useWhen:') &&
+      js.includes('avoidWhen:') &&
+      js.includes('targets:') &&
+      js.includes('install:'),
+    'Missing structured AI context snippet builder',
+  );
+  check(
+    'copy AI context button localized across EN/ZH/AR with toast',
+    js.includes("copyAiContext: 'Copy AI Context'") &&
+      js.includes("copyAiContext: '复制 AI 上下文'") &&
+      js.includes("copyAiContext: 'نسخ سياق AI'") &&
+      js.includes('showToast(strings.copyAiContextToast'),
+    'Missing localized copy AI context strings or toast feedback',
+  );
 }
 
 // 5d. Validate examples/editorial-and-glass-gallery.html stylesheets resolve on disk
@@ -258,6 +284,7 @@ for (const interopFile of [
   'vanilla-html-example.html',
   'wizard-and-errors-demo.html',
   'toolbar-meter-demo.html',
+  'breadcrumbs-tags-demo.html',
 ]) {
   const interopPath = path.join(repoRoot, 'examples', 'interop', interopFile);
   check(`exists examples/interop/${interopFile}`, fs.existsSync(interopPath), interopPath);
@@ -276,7 +303,11 @@ for (const interopFile of [
       const resolved = path.resolve(interopDir, spec);
       check(`module ${interopFile} -> ${spec}`, fs.existsSync(resolved), resolved);
     }
-    if (interopFile === 'wizard-and-errors-demo.html' || interopFile === 'toolbar-meter-demo.html') {
+    if (
+      interopFile === 'wizard-and-errors-demo.html' ||
+      interopFile === 'toolbar-meter-demo.html' ||
+      interopFile === 'breadcrumbs-tags-demo.html'
+    ) {
       const styleBlocks = [...interopHtml.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)]
         .map((m) => m[1])
         .join('\n')
@@ -287,6 +318,19 @@ for (const interopFile of [
         !hasBackdrop,
         hasBackdrop ? 'Found backdrop-filter declaration in style block' : '',
       );
+      if (interopFile === 'breadcrumbs-tags-demo.html') {
+        const physicalMatch = styleBlocks.match(/\b(?:margin|padding|border)-(?:left|right)\s*:/i);
+        check(
+          `policy ${interopFile} uses logical CSS`,
+          !physicalMatch,
+          physicalMatch ? `Found physical property "${physicalMatch[0]}"` : '',
+        );
+        check(
+          `a11y ${interopFile} includes forced-colors fallback`,
+          /@media\s*\(\s*forced-colors\s*:\s*active\s*\)/i.test(styleBlocks),
+          'Missing @media (forced-colors: active) block',
+        );
+      }
     }
   }
 }
