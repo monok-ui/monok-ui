@@ -1,11 +1,14 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   buildMpDesignClasses,
+  createCarouselModel,
   createCountdownModel,
   createIndexBarModel,
   createMpOverlayHost,
+  createPickerModel,
   createSwipeCellModel,
   formatCountdownTime,
+  getCarouselIndicators,
   getMpButtonProps,
   getMpSwitchProps,
   getMpTargetCapabilities,
@@ -223,5 +226,129 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     expect(cell.open('right')).toBe(true);
     expect(cell.close()).toBe(true);
     expect(onStateChange).toHaveBeenCalledWith('right');
+  });
+
+  it('handles loop wrapping, clamping, swipe release, and indicators in CarouselModel', () => {
+    const onChange = vi.fn();
+    const carousel = createCarouselModel({ count: 3, loop: true, onChange });
+
+    expect(carousel.getSnapshot().index).toBe(0);
+    expect(carousel.getSnapshot().canPrev).toBe(true);
+    expect(carousel.getSnapshot().canNext).toBe(true);
+    expect(carousel.getSnapshot().indicators).toEqual([
+      { index: 0, active: true, label: 'Slide 1 of 3' },
+      { index: 1, active: false, label: 'Slide 2 of 3' },
+      { index: 2, active: false, label: 'Slide 3 of 3' },
+    ]);
+
+    // Loop wrap backward and forward
+    expect(carousel.prev()).toBe(true);
+    expect(carousel.getSnapshot().index).toBe(2);
+    expect(carousel.next()).toBe(true);
+    expect(carousel.getSnapshot().index).toBe(0);
+    expect(carousel.goTo(4)).toBe(true);
+    expect(carousel.getSnapshot().index).toBe(1);
+
+    // Swipe release: small drag stays, threshold drag advances, fast flick overrides
+    expect(carousel.resolveSwipeRelease(-40, 300)).toBe(1);
+    expect(carousel.resolveSwipeRelease(-90, 300)).toBe(2);
+    expect(carousel.resolveSwipeRelease(10, 300, 0.5)).toBe(1);
+    expect(carousel.resolveSwipeRelease(0, 300, -0.6)).toBe(2);
+
+    // Non-loop clamps at edges
+    carousel.setLoop(false);
+    expect(carousel.getSnapshot().canNext).toBe(false);
+    expect(carousel.next()).toBe(false);
+    expect(carousel.getSnapshot().index).toBe(2);
+    expect(carousel.goTo(-5)).toBe(true);
+    expect(carousel.getSnapshot().index).toBe(0);
+    expect(carousel.getSnapshot().canPrev).toBe(false);
+
+    // Empty count helper and shrink safety
+    expect(getCarouselIndicators(0, 0)).toEqual([]);
+    carousel.setCount(0);
+    expect(carousel.getSnapshot().count).toBe(0);
+    expect(carousel.next()).toBe(false);
+    expect(onChange).toHaveBeenCalled();
+  });
+
+  it('supports independent and cascading dependent columns in PickerModel', () => {
+    const independent = createPickerModel<string>({
+      columns: [
+        [
+          { value: 'am', label: 'AM' },
+          { value: 'pm', label: 'PM' },
+        ],
+        [
+          { value: '09', label: '09:00' },
+          { value: '10', label: '10:00', disabled: true },
+          { value: '11', label: '11:00' },
+        ],
+      ],
+    });
+
+    // Disabled index 1 skips forward to enabled index 2
+    expect(independent.setColumnIndex(1, 1)).toBe(true);
+    expect(independent.getSnapshot().indices).toEqual([0, 2]);
+    expect(independent.setValues(['pm', '09'])).toBe(true);
+    expect(independent.getSelectedTuples()).toEqual([
+      { value: 'pm', label: 'PM', index: 1 },
+      { value: '09', label: '09:00', index: 0 },
+    ]);
+
+    const onConfirm = vi.fn();
+    const cascade = createPickerModel<string>({
+      depth: 3,
+      tree: [
+        {
+          value: 'ca',
+          label: 'California',
+          children: [
+            {
+              value: 'sf',
+              label: 'San Francisco',
+              children: [
+                { value: 'soma', label: 'SoMa' },
+                { value: 'mission', label: 'Mission' },
+              ],
+            },
+            {
+              value: 'la',
+              label: 'Los Angeles',
+              children: [{ value: 'venice', label: 'Venice' }],
+            },
+          ],
+        },
+        {
+          value: 'ny',
+          label: 'New York',
+          children: [
+            {
+              value: 'nyc',
+              label: 'New York City',
+              children: [{ value: 'soho', label: 'SoHo' }],
+            },
+          ],
+        },
+      ],
+      onConfirm,
+    });
+
+    expect(cascade.getSnapshot().values).toEqual(['ca', 'sf', 'soma']);
+    expect(cascade.setColumnIndex(2, 1)).toBe(true);
+    expect(cascade.getSnapshot().labels).toEqual(['California', 'San Francisco', 'Mission']);
+
+    // Changing parent column updates downstream columns and resets child indices to 0
+    expect(cascade.setColumnIndex(1, 1)).toBe(true);
+    expect(cascade.getSnapshot().values).toEqual(['ca', 'la', 'venice']);
+    expect(cascade.setColumnIndex(0, 1)).toBe(true);
+    expect(cascade.getSnapshot().values).toEqual(['ny', 'nyc', 'soho']);
+
+    const confirmed = cascade.confirm();
+    expect(confirmed.labels).toEqual(['New York', 'New York City', 'SoHo']);
+    expect(onConfirm).toHaveBeenCalledTimes(1);
+
+    cascade.reset();
+    expect(cascade.getSnapshot().values).toEqual(['ca', 'sf', 'soma']);
   });
 });

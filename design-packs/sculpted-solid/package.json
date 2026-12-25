@@ -42,6 +42,7 @@
     "./menus-and-calendar.css": "./dist/menus-and-calendar.css",
     "./consumer-mobile.css": "./dist/consumer-mobile.css",
     "./wave4.css": "./dist/wave4.css",
+    "./wave7.css": "./dist/wave7.css",
     "./tokens.json": "./dist/tokens.native.json"
   },
   "scripts": {

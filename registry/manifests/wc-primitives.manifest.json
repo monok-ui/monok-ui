@@ -2,25 +2,16 @@
   "schemaVersion": "1",
   "id": "@monok/wc-primitives",
   "name": "Tier-2 Light DOM Web Components",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "kind": "component",
   "license": "MIT",
   "author": "Monok UI Core Team",
   "repository": "https://github.com/monok-ui/monok-ui",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "Tier-2 non-destructive Light DOM Web Components (mk-wc-button, mk-wc-switch, mk-wc-badge, mk-wc-checkbox, mk-wc-tabs, mk-wc-accordion, mk-wc-dialog, mk-wc-slider, mk-wc-tooltip, mk-wc-rating) providing zero-Shadow-DOM interoperability for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.",
-    "useWhen": [
-      "Integrating Sculpted Solid interactive primitives into Svelte, SolidJS, Astro, Angular, or plain HTML without framework wrapper overhead",
-      "Ensuring global Monok Design Pack CSS tokens apply seamlessly without Shadow DOM encapsulation barriers"
-    ],
-    "avoidWhen": [
-      "React or Vue applications where native Tier-1 packages (@monok-ui/react, @monok-ui/vue) provide tighter ergonomics"
-    ],
-    "composition": [
-      "Load @monok-ui/design-sculpted-solid/index.css on the host document so Light DOM elements inherit --mk-solid-* tokens automatically",
-      "Import subpath ./<component>/register (e.g. ./dialog/register, ./slider/register, ./tooltip/register, ./rating/register) for explicit side-effect registration"
-    ]
+    "summary": "14 Tier-2 non-destructive Light DOM Web Components (button, switch, badge, checkbox, tabs, accordion, dialog, slider, tooltip, rating, progress, countdown, number-input, alert-dialog) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.",
+    "useWhen": ["Integrating Sculpted Solid primitives into Svelte 5, SolidJS, Astro, Angular, or plain HTML without wrapper overhead"],
+    "avoidWhen": ["React or Vue applications where Tier-1 packages (@monok-ui/react, @monok-ui/vue) provide tighter ergonomics"]
   },
   "implementations": [
     {
@@ -28,7 +19,7 @@
       "target": { "framework": "wc", "platform": "web", "renderer": "light-dom" },
       "distribution": "package",
       "maturity": "preview",
-      "package": { "name": "@monok-ui/wc", "version": "^0.3.0", "subpath": "." },
+      "package": { "name": "@monok-ui/wc", "version": "^0.4.0", "subpath": "." },
       "nativeCapabilities": {
         "requiresNativeRebuild": false,
         "fallback": "Non-destructive Light DOM upgrade preserves server-rendered markup and works in SSR/hydration environments."
@@ -36,7 +27,8 @@
       "features": [
         "mk-wc-button", "mk-wc-switch", "mk-wc-badge", "mk-wc-checkbox",
         "mk-wc-tabs", "mk-wc-accordion", "mk-wc-dialog", "mk-wc-slider",
-        "mk-wc-tooltip", "mk-wc-rating", "light-dom", "ssr-hydration-safe"
+        "mk-wc-tooltip", "mk-wc-rating", "mk-wc-progress", "mk-wc-countdown",
+        "mk-wc-number-input", "mk-wc-alert-dialog", "light-dom", "ssr-hydration-safe"
       ]
     }
   ]

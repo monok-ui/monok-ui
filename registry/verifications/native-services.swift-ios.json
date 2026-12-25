@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1",
+  "artifactId": "@monok/native-services",
+  "version": "0.2.0",
+  "integrity": "sha256-ed15d2f73de2951acedabc52d7b6c16f1577420a7d17866c979a2cfe82a4ca79",
+  "target": {
+    "framework": "swift",
+    "platform": "ios",
+    "renderer": "uikit"
+  },
+  "environment": "macos-tahoe-26.7.2-swift-6.3.3-xcode-26.6-iphonesimulator-26.5",
+  "tier": "verified",
+  "verifiedAt": "2026-12-26T06:17:27.000Z",
+  "checks": {
+    "swift-test": {
+      "status": "pass",
+      "detail": "8/8 XCTest unit tests passed in 0.003s on macOS Tahoe"
+    },
+    "ios-simulator-build": {
+      "status": "pass",
+      "detail": "xcodebuild arm64+x86_64 generic/platform=iOS Simulator BUILD SUCCEEDED"
+    },
+    "physical-device": {
+      "status": "skip",
+      "detail": "Required before promoting maturity from preview to stable"
+    }
+  }
+}

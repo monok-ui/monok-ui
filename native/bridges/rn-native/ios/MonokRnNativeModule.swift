@@ -42,10 +42,10 @@ public final class MonokRnNativeModule: Module {
 
             let theme = (rawRequest["theme"] as? [String: Any]).flatMap { MonokThemePayload.decode(from: $0) }
             let anchor: ActionSheetAnchor? = (rawRequest["anchor"] as? [String: Any]).flatMap { dict in
-                guard let x = dict["x"] as? Double,
-                      let y = dict["y"] as? Double,
-                      let width = dict["width"] as? Double,
-                      let height = dict["height"] as? Double else {
+                guard let x = (dict["x"] as? NSNumber)?.doubleValue,
+                      let y = (dict["y"] as? NSNumber)?.doubleValue,
+                      let width = (dict["width"] as? NSNumber)?.doubleValue,
+                      let height = (dict["height"] as? NSNumber)?.doubleValue else {
                     return nil
                 }
                 return ActionSheetAnchor(x: x, y: y, width: width, height: height)
@@ -97,6 +97,40 @@ public final class MonokRnNativeModule: Module {
 
         Function("dismissActionSheet") { (presentationId: String) in
             MonokActionSheetService.shared.dismiss(presentationId: presentationId, reason: .programmatic)
+        }
+
+        AsyncFunction("presentAlert") { (rawRequest: [String: Any], promise: Promise) in
+            guard let presentationId = rawRequest["presentationId"] as? String,
+                  let title = rawRequest["title"] as? String else {
+                promise.resolve("unavailable")
+                return
+            }
+            let message = rawRequest["message"] as? String
+            let confirmLabel = rawRequest["confirmLabel"] as? String ?? "OK"
+            let cancelLabel = rawRequest["cancelLabel"] as? String
+            let destructive = rawRequest["destructive"] as? Bool ?? false
+            let theme = (rawRequest["theme"] as? [String: Any]).flatMap { MonokThemePayload.decode(from: $0) }
+
+            let request = AlertRequest(
+                presentationId: presentationId,
+                title: title,
+                message: message,
+                confirmLabel: confirmLabel,
+                cancelLabel: cancelLabel,
+                destructive: destructive,
+                theme: theme
+            )
+            MonokAlertService.shared.present(request: request) { _, outcome in
+                promise.resolve(outcome.rawValue)
+            }
+        }
+
+        Function("clampDateIso") { (valueIso: String, minIso: String?, maxIso: String?) -> String in
+            return MonokDatePickerService.clampIsoDate(valueIso: valueIso, minIso: minIso, maxIso: maxIso)
+        }
+
+        Function("isAllowedMediaUrl") { (url: String) -> Bool in
+            return MonokMediaPreviewService.isAllowedMediaUrl(url)
         }
     }
 }

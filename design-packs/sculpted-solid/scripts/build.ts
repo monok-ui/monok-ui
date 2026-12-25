@@ -45,6 +45,7 @@ const componentFiles = [
   'menus-and-calendar.css',
   'consumer-mobile.css',
   'wave4.css',
+  'wave7.css',
 ];
 const componentCssChunks: string[] = [];
 

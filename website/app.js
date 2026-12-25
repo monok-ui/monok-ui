@@ -32,6 +32,7 @@ const PACK_LABELS = {
 
 const TIER_LABELS = {
   official: 'Official',
+  curated: 'Curated',
   verified: 'Verified',
   community: 'Community',
 };
@@ -432,6 +433,11 @@ function renderCatalog() {
       : `Showing ${filtered.length} of ${state.items.length}`;
   resetBtn.hidden = !hasActiveFilter;
 
+  const emptyResetBtn = document.getElementById('empty-reset-btn');
+  if (emptyResetBtn) {
+    emptyResetBtn.hidden = !hasActiveFilter;
+  }
+
   grid.textContent = '';
 
   if (filtered.length === 0) {
@@ -739,8 +745,10 @@ function resetAllFilters() {
 
   const input = document.getElementById('search-input');
   const clearBtn = document.getElementById('search-clear');
+  const searchKbd = document.getElementById('search-kbd');
   if (input instanceof HTMLInputElement) input.value = '';
   if (clearBtn) clearBtn.hidden = true;
+  if (searchKbd) searchKbd.hidden = false;
 
   for (const pill of document.querySelectorAll('.mk-pill[data-filter]')) {
     pill.setAttribute('aria-pressed', String(pill.getAttribute('data-value') === 'all'));
@@ -762,13 +770,28 @@ function bindEvents() {
   const searchInput = document.getElementById('search-input');
   const searchField = document.getElementById('search-field');
   const searchClear = document.getElementById('search-clear');
+  const searchKbd = document.getElementById('search-kbd');
+
+  const syncSearchHint = () => {
+    if (!(searchInput instanceof HTMLInputElement)) return;
+    const hasText = searchInput.value.trim().length > 0;
+    const isFocused = document.activeElement === searchInput;
+    if (searchClear) searchClear.hidden = !hasText;
+    if (searchKbd) searchKbd.hidden = hasText || isFocused;
+  };
 
   if (searchInput instanceof HTMLInputElement) {
-    searchInput.addEventListener('focus', () => searchField?.setAttribute('data-focus', 'true'));
-    searchInput.addEventListener('blur', () => searchField?.setAttribute('data-focus', 'false'));
+    searchInput.addEventListener('focus', () => {
+      searchField?.setAttribute('data-focus', 'true');
+      syncSearchHint();
+    });
+    searchInput.addEventListener('blur', () => {
+      searchField?.setAttribute('data-focus', 'false');
+      syncSearchHint();
+    });
     searchInput.addEventListener('input', () => {
       state.query = searchInput.value.trim();
-      if (searchClear) searchClear.hidden = state.query.length === 0;
+      syncSearchHint();
       renderCatalog();
     });
   }
@@ -780,7 +803,7 @@ function bindEvents() {
         searchInput.focus();
       }
       state.query = '';
-      searchClear.hidden = true;
+      syncSearchHint();
       renderCatalog();
     });
   }
@@ -822,13 +845,47 @@ function bindEvents() {
     });
   }
 
-  // Escape dismissal
+  // Global keyboard shortcuts: '/' focuses search; Escape closes modal or clears/blurs search
   document.addEventListener('keydown', (event) => {
+    if (event.isComposing) return;
+
+    const modalOpen =
+      Boolean(detailModal && !detailModal.hidden) ||
+      Boolean(requestModal && !requestModal.hidden);
+
+    if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      if (modalOpen) return;
+      const target = event.target;
+      if (
+        target instanceof HTMLElement &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (searchInput instanceof HTMLInputElement) {
+        event.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      }
+      return;
+    }
+
     if (event.key !== 'Escape') return;
     if (detailModal && !detailModal.hidden) {
       closeModalBackdrop(detailModal);
     } else if (requestModal && !requestModal.hidden) {
       closeModalBackdrop(requestModal);
+    } else if (searchInput instanceof HTMLInputElement && document.activeElement === searchInput) {
+      if (searchInput.value.length > 0 || state.query.length > 0) {
+        searchInput.value = '';
+        state.query = '';
+        renderCatalog();
+      }
+      searchInput.blur();
+      syncSearchHint();
     }
   });
 }

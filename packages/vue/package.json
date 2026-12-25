@@ -54,6 +54,14 @@
     "./wave5": {
       "types": "./dist/wave5.d.ts",
       "import": "./dist/wave5.js"
+    },
+    "./wave7": {
+      "types": "./dist/wave7.d.ts",
+      "import": "./dist/wave7.js"
+    },
+    "./wave8": {
+      "types": "./dist/wave8.d.ts",
+      "import": "./dist/wave8.js"
     }
   },
   "scripts": {

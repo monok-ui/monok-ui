@@ -36,12 +36,13 @@
       "distribution": "package",
       "maturity": "preview",
       "package": {
-        "name": "@monok-ui/design-pack-editorial",
-        "version": "^0.1.0",
-        "subpath": "./react/button"
+        "name": "@monok-ui/react",
+        "version": "^0.2.0",
+        "subpath": "./components"
       },
       "dependencies": {
-        "@monok-ui/core": "^0.1.0"
+        "@monok-ui/core": "^0.2.0",
+        "@monok-ui/design-editorial": "^0.3.0"
       },
       "peerDependencies": {
         "react": "^18.0.0 || ^19.0.0"

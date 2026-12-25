@@ -21,6 +21,14 @@ Every custom element in `@monok-ui/wc`:
 | Checkbox | `<mk-wc-checkbox>` | `@monok-ui/wc/checkbox` | `@monok-ui/wc/checkbox/register` |
 | Tabs | `<mk-wc-tabs>` | `@monok-ui/wc/tabs` | `@monok-ui/wc/tabs/register` |
 | Accordion | `<mk-wc-accordion>` | `@monok-ui/wc/accordion` | `@monok-ui/wc/accordion/register` |
+| Dialog | `<mk-wc-dialog>` | `@monok-ui/wc/dialog` | `@monok-ui/wc/dialog/register` |
+| Slider | `<mk-wc-slider>` | `@monok-ui/wc/slider` | `@monok-ui/wc/slider/register` |
+| Tooltip | `<mk-wc-tooltip>` | `@monok-ui/wc/tooltip` | `@monok-ui/wc/tooltip/register` |
+| Rating | `<mk-wc-rating>` | `@monok-ui/wc/rating` | `@monok-ui/wc/rating/register` |
+| Progress | `<mk-wc-progress>` | `@monok-ui/wc/progress` | `@monok-ui/wc/progress/register` |
+| Countdown | `<mk-wc-countdown>` | `@monok-ui/wc/countdown` | `@monok-ui/wc/countdown/register` |
+| Number Input | `<mk-wc-number-input>` | `@monok-ui/wc/number-input` | `@monok-ui/wc/number-input/register` |
+| Alert Dialog | `<mk-wc-alert-dialog>` | `@monok-ui/wc/alert-dialog` | `@monok-ui/wc/alert-dialog/register` |
 
 `package.json` keeps `"sideEffects": ["**/*register.js", "**/*.css"]` so bundlers never tree-shake `/register` entrypoints.
 

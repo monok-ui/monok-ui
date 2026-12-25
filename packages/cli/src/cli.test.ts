@@ -7,9 +7,11 @@ import {
   addComponent,
   diffProject,
   getProjectStatus,
+  initProject,
   inspectComponent,
   planAdd,
   resolveContainedPath,
+  searchRegistry,
   validateManifestFile,
 } from './index.js';
 
@@ -153,5 +155,24 @@ describe('@monok-ui/cli', () => {
     const projectDir = makeTempDir('monok-cli-traversal-');
     expect(() => resolveContainedPath(projectDir, '../escape.ts', 'target')).toThrow(/Unsafe target path/);
     expect(() => resolveContainedPath(projectDir, '/etc/passwd', 'target')).toThrow(/Unsafe target path/);
+  });
+
+  it('lists and searches registry artifacts by query, framework, and design pack', () => {
+    const all = searchRegistry({ registryDir });
+    expect(all.total).toBeGreaterThanOrEqual(70);
+
+    const glass = searchRegistry({ design: 'glass', registryDir });
+    expect(glass.items.some((i) => i.id === '@monok/liquid-glass-pack')).toBe(true);
+
+    const vueMatches = searchRegistry({ query: 'carousel', framework: 'vue', registryDir });
+    expect(vueMatches.items.some((i) => i.id === '@monok/solid-carousel')).toBe(true);
+  });
+
+  it('bootstraps a schema-valid monok.json via initProject', () => {
+    const dir = makeTempDir('monok-cli-init-');
+    const res = initProject({ framework: 'uni-app', platform: 'mp-weixin-webview', cwd: dir });
+    expect(fs.existsSync(res.configPath)).toBe(true);
+    expect(res.config.paths.uniModules).toBe('uni_modules');
+    expect(res.config.defaultDesignPack).toBe('@monok/sculpted-solid');
   });
 });

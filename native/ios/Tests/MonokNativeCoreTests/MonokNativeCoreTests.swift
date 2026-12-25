@@ -127,4 +127,17 @@ final class MonokNativeCoreTests: XCTestCase {
         let decoded = try JSONDecoder().decode(DatePickerRequest.self, from: JSONEncoder().encode(req))
         XCTAssertEqual(decoded, req)
     }
+
+    func testMediaPreviewAndWheelPickerNormalization() {
+        XCTAssertTrue(MonokMediaPreviewService.isAllowedMediaUrl("https://monok.ui/a.png"))
+        XCTAssertFalse(MonokMediaPreviewService.isAllowedMediaUrl("javascript:alert(1)"))
+        XCTAssertEqual(MonokMediaPreviewService.clampIndex(9, count: 3), 2)
+        XCTAssertEqual(MonokMediaPreviewService.clampIndex(-2, count: 3), 0)
+
+        let cols = [
+            [WheelPickerOption(value: "a", label: "A"), WheelPickerOption(value: "b", label: "B")],
+            [WheelPickerOption(value: "1", label: "1")],
+        ]
+        XCTAssertEqual(MonokWheelPickerService.normalizeIndices([99, -5], columns: cols), [1, 0])
+    }
 }

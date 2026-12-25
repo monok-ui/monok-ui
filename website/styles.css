@@ -300,6 +300,24 @@ body.mk-modal-open {
   color: var(--mk-solid-fg-muted);
 }
 
+.mk-search-kbd {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding-inline: 6px;
+  border-radius: 6px;
+  border: 1px solid var(--mk-solid-border);
+  background: var(--mk-solid-well);
+  color: var(--mk-solid-fg-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: var(--mk-solid-text-xs);
+  font-weight: 600;
+  line-height: 1;
+}
+
 .mk-result-meta {
   display: inline-flex;
   align-items: center;
@@ -412,6 +430,47 @@ body.mk-modal-open {
 .mk-pill:focus-visible {
   outline: 2px solid var(--mk-solid-accent);
   outline-offset: 2px;
+}
+
+/* Verification Tier Legend Strip */
+.mk-tier-legend {
+  display: flex;
+  align-items: center;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+  padding: 10px 14px;
+  border-radius: var(--mk-solid-radius-inner);
+  border: 1px solid var(--mk-solid-hairline);
+  background: var(--mk-solid-surface);
+}
+
+.mk-legend-title {
+  font-size: var(--mk-solid-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--mk-solid-fg-muted);
+  white-space: nowrap;
+}
+
+.mk-legend-items {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+}
+
+.mk-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.mk-legend-desc {
+  font-size: var(--mk-solid-text-xs);
+  color: var(--mk-solid-fg-secondary);
+  line-height: 1.35;
 }
 
 /* Catalog Grid */
@@ -528,6 +587,11 @@ body.mk-modal-open {
 .mk-badge-official {
   background: var(--mk-solid-action-soft);
   color: var(--mk-solid-action-background);
+}
+
+.mk-badge-curated {
+  background: var(--mk-solid-success-soft);
+  color: var(--mk-solid-success-background);
 }
 
 .mk-badge-verified {

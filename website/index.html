@@ -165,8 +165,10 @@
                   data-part="control"
                   type="search"
                   placeholder="Search components, IDs, use cases, frameworks..."
+                  aria-keyshortcuts="/"
                   autocomplete="off"
                 />
+                <kbd class="mk-search-kbd" id="search-kbd" aria-hidden="true">/</kbd>
                 <button
                   type="button"
                   id="search-clear"
@@ -182,7 +184,7 @@
             <div class="mk-result-meta">
               <span id="result-count" class="mk-result-count">0 items</span>
               <button type="button" id="reset-filters-btn" class="mk-reset-btn" hidden>
-                Reset
+                Reset filters
               </button>
             </div>
           </div>
@@ -251,6 +253,28 @@
                   <button type="button" class="mk-pill" data-filter="tier" data-value="official" aria-pressed="false">Official</button>
                   <button type="button" class="mk-pill" data-filter="tier" data-value="verified" aria-pressed="false">Verified</button>
                   <button type="button" class="mk-pill" data-filter="tier" data-value="community" aria-pressed="false">Community</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mk-tier-legend" id="tier-legend" role="note" aria-label="Verification tier legend">
+              <span class="mk-legend-title">Verification tiers</span>
+              <div class="mk-legend-items">
+                <div class="mk-legend-item">
+                  <span data-scope="badge" data-part="root" class="mk-badge-official">Official</span>
+                  <span class="mk-legend-desc">Maintained by the Monok core team.</span>
+                </div>
+                <div class="mk-legend-item">
+                  <span data-scope="badge" data-part="root" class="mk-badge-curated">Curated</span>
+                  <span class="mk-legend-desc">Passed human visual craft &amp; motion review.</span>
+                </div>
+                <div class="mk-legend-item">
+                  <span data-scope="badge" data-part="root" class="mk-badge-verified">Verified</span>
+                  <span class="mk-legend-desc">Automated CI passed (build, behavior, ARIA, WCAG AA).</span>
+                </div>
+                <div class="mk-legend-item">
+                  <span data-scope="badge" data-part="root" class="mk-badge-community">Community</span>
+                  <span class="mk-legend-desc">Valid MIT manifest, traceable repo &amp; hash.</span>
                 </div>
               </div>
             </div>

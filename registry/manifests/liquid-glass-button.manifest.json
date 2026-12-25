@@ -36,12 +36,12 @@
       "distribution": "package",
       "maturity": "experimental",
       "package": {
-        "name": "@monok-ui/design-pack-liquid-glass",
-        "version": "^0.1.0",
-        "subpath": "./react/button"
+        "name": "@monok-ui/design-liquid-glass",
+        "version": "^0.3.0",
+        "subpath": "./button.css"
       },
       "dependencies": {
-        "@monok-ui/core": "^0.1.0"
+        "@monok-ui/core": "^0.2.0"
       },
       "peerDependencies": {
         "react": "^18.0.0 || ^19.0.0"
@@ -62,13 +62,13 @@
       "distribution": "package",
       "maturity": "experimental",
       "package": {
-        "name": "@monok-ui/design-pack-liquid-glass",
-        "version": "^0.1.0",
-        "subpath": "./rn/button"
+        "name": "@monok-ui/rn-native",
+        "version": "^0.2.0",
+        "subpath": "."
       },
       "dependencies": {
-        "@monok-ui/core": "^0.1.0",
-        "@monok-ui/rn-native": "^0.1.0"
+        "@monok-ui/core": "^0.2.0",
+        "@monok-ui/design-liquid-glass": "^0.3.0"
       },
       "nativeCapabilities": {
         "required": ["ios-visual-effect-glass"],

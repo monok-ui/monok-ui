@@ -1,0 +1,63 @@
+# `@monok-ui/design-liquid-glass`
+
+Optional optical Liquid Glass Design Pack for Monok UI with specular inner highlights and graded solid fallbacks (`0.3.0`, MIT).
+
+## Design Language
+
+- **Scope attribute**: `data-mk-design="glass"`
+- **Presets & modes**: `frost` (default) and `obsidian`, each in `light` and `dark`
+- **Token prefix**: strictly isolated `--mk-glass-*` CSS custom properties
+- **Optical effects**: `backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate))` (`20px` blur, `180%` saturation) with specular top/bottom edge highlights
+- **Graded fallbacks**: every translucent component stylesheet includes:
+  - `@supports not (backdrop-filter: blur(1px))` → opaque `--mk-glass-solid-fallback-bg` / `--mk-glass-solid-fallback-border`
+  - `@media (prefers-reduced-transparency: reduce)` → disables blur and uses high-contrast `--mk-glass-reduced-bg` / `--mk-glass-reduced-border`
+- **CSS cascade**: wrapped in `@layer monok.tokens` and `@layer monok.components` so it coexists cleanly alongside `sculpted-solid` and `editorial` on the same page
+
+## Subpath Exports
+
+| Export | Output File |
+| :--- | :--- |
+| `@monok-ui/design-liquid-glass/index.css` | `./dist/index.css` (layers + tokens + all 9 components) |
+| `@monok-ui/design-liquid-glass/tokens.css` | `./dist/tokens.web.css` |
+| `@monok-ui/design-liquid-glass/tokens.json` | `./dist/tokens.native.json` |
+| `@monok-ui/design-liquid-glass/button.css` | `./dist/button.css` |
+| `@monok-ui/design-liquid-glass/switch.css` | `./dist/switch.css` |
+| `@monok-ui/design-liquid-glass/sheet.css` | `./dist/sheet.css` |
+| `@monok-ui/design-liquid-glass/dock.css` | `./dist/dock.css` |
+| `@monok-ui/design-liquid-glass/pill.css` | `./dist/pill.css` |
+| `@monok-ui/design-liquid-glass/card.css` | `./dist/card.css` |
+| `@monok-ui/design-liquid-glass/tabs.css` | `./dist/tabs.css` |
+| `@monok-ui/design-liquid-glass/alert-dialog.css` | `./dist/alert-dialog.css` |
+| `@monok-ui/design-liquid-glass/toast.css` | `./dist/toast.css` |
+
+`package.json` sets `"sideEffects": ["**/*.css"]` so bundlers preserve CSS imports.
+
+## Usage
+
+```html
+<link rel="stylesheet" href="design-packs/liquid-glass/dist/index.css" />
+
+<section data-mk-design="glass" data-mk-preset="frost" data-mk-mode="light">
+  <div data-scope="card" data-part="root">
+    <div data-scope="live-pill" data-part="root">
+      <span data-part="dot"></span>
+      <span>Live</span>
+    </div>
+    <button type="button" data-scope="button" data-part="root" data-variant="glass">
+      Continue
+    </button>
+  </div>
+</section>
+```
+
+Switch to `data-mk-preset="obsidian"` or `data-mk-mode="dark"` on any scoped container to theme that subtree independently.
+
+## Build
+
+```sh
+pnpm --filter @monok-ui/design-liquid-glass run build
+```
+
+## License
+
+MIT

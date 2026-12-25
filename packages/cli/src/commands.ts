@@ -138,6 +138,93 @@ export function validateManifestFile(manifestPath: string): ValidateCommandResul
   return { ok: true, manifestPath: abs, manifest: result.value, errors: [] };
 }
 
+export interface SearchRegistryOptions {
+  query?: string;
+  framework?: TargetFramework;
+  design?: string;
+  kind?: string;
+  registryDir?: string;
+}
+
+export function searchRegistry(options: SearchRegistryOptions = {}) {
+  const registryDir = options.registryDir ?? resolveDefaultRegistryDir();
+  const index = loadRegistryIndex(registryDir);
+  const q = options.query?.trim().toLowerCase() ?? '';
+  const designFilter = options.design?.trim().toLowerCase();
+
+  const items = index.items.filter((item) => {
+    if (options.kind && item.kind !== options.kind) return false;
+    if (options.framework) {
+      const hasFw = item.implementations.some((impl) => impl.target.framework === options.framework);
+      if (!hasFw) return false;
+    }
+    if (designFilter) {
+      const hay = (item.designPack ?? '').toLowerCase();
+      if (!hay.includes(designFilter)) return false;
+    }
+    if (q) {
+      const text = [
+        item.id,
+        item.name,
+        item.kind,
+        item.designPack ?? '',
+        item.ai.summary,
+        ...item.ai.useWhen,
+      ]
+        .join(' ')
+        .toLowerCase();
+      if (!text.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const lines = items.map(
+    (item) =>
+      `${item.id}@${item.version} [${item.kind}] — ${item.implementations
+        .map((i) => `${i.target.framework}/${i.target.platform}`)
+        .join(', ')}`
+  );
+
+  return {
+    total: items.length,
+    items,
+    formatted:
+      items.length === 0
+        ? 'No matching artifacts found.'
+        : `Found ${items.length} artifact(s):\n${lines.map((l) => `  - ${l}`).join('\n')}`,
+  };
+}
+
+export interface InitProjectOptions {
+  framework: TargetFramework;
+  platform: TargetPlatform;
+  defaultDesignPack?: string;
+  cwd?: string;
+}
+
+export function initProject(options: InitProjectOptions) {
+  const cwd = path.resolve(options.cwd ?? process.cwd());
+  const configPath = path.join(cwd, 'monok.json');
+  const config = {
+    schemaVersion: '1' as const,
+    framework: options.framework,
+    platform: options.platform,
+    defaultDesignPack: options.defaultDesignPack ?? '@monok/sculpted-solid',
+    paths: {
+      components: 'src/components/monok',
+      styles: 'src/styles/monok',
+      ...(options.framework === 'uni-app' ? { uniModules: 'uni_modules' } : undefined),
+    },
+  };
+  fs.mkdirSync(cwd, { recursive: true });
+  fs.writeFileSync(configPath, `${JSON.stringify(config, null, 2)}\n`, 'utf8');
+  return {
+    configPath,
+    config,
+    formatted: `[INITIALIZED] Wrote ${configPath} (${config.framework}/${config.platform}, design: ${config.defaultDesignPack})`,
+  };
+}
+
 export interface InspectCommandResult {
   manifest: MonokManifest;
   highestTier: VerificationTier;

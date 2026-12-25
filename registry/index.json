@@ -3,6 +3,43 @@
   "generatedAt": "2026-12-26T00:00:00.000Z",
   "items": [
     {
+      "id": "@monok/date-range",
+      "name": "UTC DateRange Presets Contract",
+      "version": "0.2.0",
+      "kind": "behavior-contract",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "behaviorContract": {
+        "id": "@monok/date-range",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/date-range.manifest.json",
+      "ai": {
+        "summary": "Timezone-deterministic UTC ISO-8601 preset resolver (@monok-ui/core ./date-range) supporting today, last7d, last30d, and thisMonth.",
+        "useWhen": [
+          "Quick range shortcuts alongside @monok/solid-calendar"
+        ],
+        "avoidWhen": [
+          "Complex localized fiscal calendar calculations"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "core-contract-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/editorial-button",
       "name": "Editorial Roll-Up Button",
       "version": "0.1.0",
@@ -369,6 +406,43 @@
       }
     },
     {
+      "id": "@monok/mentions",
+      "name": "Mentions Trigger Contract",
+      "version": "0.2.0",
+      "kind": "behavior-contract",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "behaviorContract": {
+        "id": "@monok/mentions",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/mentions.manifest.json",
+      "ai": {
+        "summary": "Pure zero-DOM cursor @mention/#tag trigger detector and safe replacement helper (@monok-ui/core ./mentions), ignoring mid-word emails.",
+        "useWhen": [
+          "AI prompt composers (@file / @tool), chat mentions, and comment inputs"
+        ],
+        "avoidWhen": [
+          "Rich-text WYSIWYG editors (explicitly out of scope)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "core-contract-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/native-services",
       "name": "Monok Native Core Services",
       "version": "0.2.0",
@@ -377,7 +451,7 @@
       "author": "Monok UI Core Team",
       "manifestPath": "manifests/native-services.manifest.json",
       "ai": {
-        "summary": "Shared Swift/Kotlin MonokNativeCore services (Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker ISO validation/clamping, and theme payload) bridged to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 7/7 tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, 0 warnings) cores are verified live on macOS Tahoe.",
+        "summary": "Shared Swift/Kotlin MonokNativeCore services (Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker, MediaPreview, WheelPicker, and theme payload) bridged to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 8/8 tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, 35 classes, -Werror 0 warnings) cores are verified live on macOS Tahoe.",
         "useWhen": [
           "Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program",
           "Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees"
@@ -401,7 +475,7 @@
           "distribution": "source",
           "maturity": "preview",
           "requiresNativeRebuild": true,
-          "fallback": "Verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, arm64+x86_64 iPhoneSimulator26.5.sdk, 7/7 swift test passing); physical device check still required for stable."
+          "fallback": "Verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, arm64+x86_64 iPhoneSimulator26.5.sdk, 8/8 swift test passing); physical device check still required for stable."
         },
         {
           "id": "kotlin-android-core",
@@ -413,7 +487,7 @@
           "distribution": "source",
           "maturity": "preview",
           "requiresNativeRebuild": true,
-          "fallback": "Compiled cleanly on macOS Tahoe with kotlinc + JDK 17 + Android SDK 36 (android.jar); physical device / emulator runtime check still required for stable."
+          "fallback": "Compiled cleanly on macOS Tahoe with kotlinc + JDK 17 + Android SDK 36 (android.jar, 35 classes, -Werror 0 warnings); runtime check still required for stable."
         },
         {
           "id": "rn-expo-ios",
@@ -441,8 +515,11 @@
         }
       ],
       "verification": {
-        "highestTier": "official",
-        "records": []
+        "highestTier": "verified",
+        "records": [
+          "verifications/native-services.kotlin-android.json",
+          "verifications/native-services.swift-ios.json"
+        ]
       }
     },
     {
@@ -739,6 +816,49 @@
       }
     },
     {
+      "id": "@monok/solid-aspect-ratio",
+      "name": "Sculpted Solid Aspect Ratio",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/solid-aspect-ratio.manifest.json",
+      "ai": {
+        "summary": "Lightweight CSS aspect-ratio container preventing layout shift for media frames and cards.",
+        "useWhen": [
+          "Thumbnails, video previews, cover art, and responsive card frames"
+        ],
+        "avoidWhen": [
+          "Free-height text containers"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/solid-avatar-group",
       "name": "Sculpted Solid Avatar Group",
       "version": "0.2.0",
@@ -757,6 +877,49 @@
         ],
         "composition": [
           "Pair inside @monok/solid-card header or @monok/solid-data-table cells"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/solid-banner",
+      "name": "Sculpted Solid Banner",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/solid-banner.manifest.json",
+      "ai": {
+        "summary": "Full-width high-contrast ink announcement banner with optional action CTA and dismiss control.",
+        "useWhen": [
+          "Top-of-site release announcements, beta notices, or system-wide updates"
+        ],
+        "avoidWhen": [
+          "Inline card notices (use @monok/solid-notice-bar)"
         ]
       },
       "implementations": [
@@ -977,6 +1140,91 @@
       }
     },
     {
+      "id": "@monok/solid-carousel",
+      "name": "Sculpted Solid Carousel",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "behaviorContract": {
+        "id": "@monok/carousel",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/solid-carousel.manifest.json",
+      "ai": {
+        "summary": "Looping accessible slide Carousel with aria-roledescription='carousel', dot tab indicators, arrow key navigation, and swipe release resolver.",
+        "useWhen": [
+          "Media galleries, onboarding slides, and featured product banners"
+        ],
+        "avoidWhen": [
+          "Dense tabular comparison lists (use @monok/solid-data-table)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/solid-cascader",
+      "name": "Sculpted Solid Cascader",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "behaviorContract": {
+        "id": "@monok/cascader",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/solid-cascader.manifest.json",
+      "ai": {
+        "summary": "Multi-column dependent hierarchical selector (AntD / TDesign / Vant pattern) projecting columns dynamically and signaling leaf completion.",
+        "useWhen": [
+          "Region/address pickers, nested category selectors, and multi-level taxonomies"
+        ],
+        "avoidWhen": [
+          "Flat single-column option lists (use @monok/solid-select or @monok/solid-combobox)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/solid-checkbox",
       "name": "Sculpted Solid Checkbox",
       "version": "0.2.0",
@@ -1044,6 +1292,49 @@
           "maturity": "experimental",
           "requiresNativeRebuild": false,
           "fallback": "Skips selection haptic feedback silently when @monok-ui/rn-native is absent."
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/solid-code-block",
+      "name": "Sculpted Solid Code Block",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/solid-code-block.manifest.json",
+      "ai": {
+        "summary": "Plain monospace copyable snippet container with header label and clipboard button (zero rich-text WYSIWYG editor bloat).",
+        "useWhen": [
+          "CLI install commands, JSON manifest snippets, and API usage examples"
+        ],
+        "avoidWhen": [
+          "Interactive code editors or rich-text authoring (out of scope)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -1447,6 +1738,96 @@
           "id": "react-web",
           "target": {
             "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/solid-date-range-presets",
+      "name": "Sculpted Solid Date Range Presets",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "behaviorContract": {
+        "id": "@monok/date-range",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/solid-date-range-presets.manifest.json",
+      "ai": {
+        "summary": "Quick preset pill bar (Today, Last 7d, Last 30d, This month) backed by timezone-deterministic UTC ISO date math.",
+        "useWhen": [
+          "Pairing quick range shortcuts above @monok/solid-calendar"
+        ],
+        "avoidWhen": [
+          "Single date inputs without ranges"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/solid-descriptions",
+      "name": "Sculpted Solid Descriptions",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/solid-descriptions.manifest.json",
+      "ai": {
+        "summary": "Responsive multi-column semantic definition list (dl/dt/dd) for metadata summaries and inspection panels.",
+        "useWhen": [
+          "Detail views, order receipts, artifact metadata, and settings overviews"
+        ],
+        "avoidWhen": [
+          "Tabular sortable multi-row datasets (use @monok/solid-data-table)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
             "platform": "web"
           },
           "distribution": "package",
@@ -1886,6 +2267,44 @@
       }
     },
     {
+      "id": "@monok/solid-mention-input",
+      "name": "Sculpted Solid Mention Input",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "behaviorContract": {
+        "id": "@monok/mentions",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/solid-mention-input.manifest.json",
+      "ai": {
+        "summary": "AI-friendly text input detecting cursor @mention/#tag triggers (email-safe) with filtered dropdown insertion.",
+        "useWhen": [
+          "AI prompt references (@file, @tool), comment mentions, and tagging bars"
+        ],
+        "avoidWhen": [
+          "Full rich-text editors (explicitly out of scope)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/solid-notice-bar",
       "name": "Sculpted Solid Notice Bar",
       "version": "0.2.0",
@@ -1931,6 +2350,49 @@
           "target": {
             "framework": "react-native",
             "platform": "ios"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/solid-number-flow",
+      "name": "Sculpted Solid Number Flow",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/solid-number-flow.manifest.json",
+      "ai": {
+        "summary": "NumberFlow inspired locale-aware tabular numeric display with Intl.NumberFormat, prefix/suffix slots, and jitter-free layout transitions.",
+        "useWhen": [
+          "Live pricing toggles, KPI tickers, and metric values that update dynamically"
+        ],
+        "avoidWhen": [
+          "Charts or sparklines (explicitly out of scope)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
           },
           "distribution": "package",
           "maturity": "preview"
@@ -2019,6 +2481,49 @@
         ],
         "composition": [
           "Place below list or table containers inside @monok/solid-card layouts alongside item range summaries"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/solid-password-input",
+      "name": "Sculpted Solid Password Input",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/solid-password-input.manifest.json",
+      "ai": {
+        "summary": "Origin UI inspired password field with accessible aria-pressed show/hide visibility toggle.",
+        "useWhen": [
+          "Authentication forms, API secret inputs, and token configuration fields"
+        ],
+        "avoidWhen": [
+          "Short numeric verification codes (use @monok/solid-pin-input)"
         ]
       },
       "implementations": [
@@ -3244,6 +3749,129 @@
       }
     },
     {
+      "id": "@monok/solid-tour",
+      "name": "Sculpted Solid Tour",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "behaviorContract": {
+        "id": "@monok/tour",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/solid-tour.manifest.json",
+      "ai": {
+        "summary": "Guided onboarding walkthrough dialog tracking step index, total progress, Prev/Next/Skip/Finish transitions.",
+        "useWhen": [
+          "First-run feature introductions and interactive product walkthroughs"
+        ],
+        "avoidWhen": [
+          "Static documentation lists (use @monok/solid-timeline or Steps)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/solid-transfer",
+      "name": "Sculpted Solid Transfer",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "behaviorContract": {
+        "id": "@monok/transfer",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/solid-transfer.manifest.json",
+      "ai": {
+        "summary": "Dual-list shuttle Transfer component moving items between source and target lists with move-all buttons and disabled guards.",
+        "useWhen": [
+          "Permission assignment, column visibility editors, and bulk membership lists"
+        ],
+        "avoidWhen": [
+          "Simple single checklist (use @monok/solid-checkbox)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/solid-tree-view",
+      "name": "Sculpted Solid Tree View",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "behaviorContract": {
+        "id": "@monok/tree-view",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/solid-tree-view.manifest.json",
+      "ai": {
+        "summary": "Accessible hierarchical TreeView (role='tree'/'treeitem') with flattened visible projection and ArrowUp/Down/Left/Right/Home/End navigation.",
+        "useWhen": [
+          "File explorers, nested docs navigation, and organizational hierarchies"
+        ],
+        "avoidWhen": [
+          "Flat single-level lists or tabs (use ListGroup or @monok/solid-tabs)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/solid-virtual-list",
       "name": "Sculpted Solid Virtual List",
       "version": "0.2.0",
@@ -3325,25 +3953,58 @@
       }
     },
     {
-      "id": "@monok/uni-app-sfc",
-      "name": "uni-app Easycom SFCs, IndexBar, CountDown & SwipeCell",
+      "id": "@monok/transfer",
+      "name": "Transfer Shuttle Contract",
       "version": "0.2.0",
+      "kind": "behavior-contract",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "behaviorContract": {
+        "id": "@monok/transfer",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/transfer.manifest.json",
+      "ai": {
+        "summary": "Pure zero-DOM dual-list shuttle transfer contract (@monok-ui/core ./transfer) with disabled guards and memoized source/target projections.",
+        "useWhen": [
+          "Permission assignment, column visibility pickers, and bulk membership lists"
+        ],
+        "avoidWhen": [
+          "Simple single checkbox groups (use @monok/solid-toggle-group)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "core-contract-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/uni-app-sfc",
+      "name": "uni-app Easycom SFCs & Zero-DOM Models",
+      "version": "0.3.0",
       "kind": "component",
       "license": "MIT",
       "author": "Monok UI Core Team",
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/uni-app-sfc.manifest.json",
       "ai": {
-        "summary": "Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single page-level <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, and 10 easycom Vue 3 SFC templates (mk-button, mk-switch, mk-checkbox, mk-sheet, mk-action-sheet, mk-notice-bar, mk-price, mk-result, mk-count-down, mk-avatar-group).",
+        "summary": "Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker models, and 15 easycom Vue 3 SFC templates.",
         "useWhen": [
           "Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals"
         ],
         "avoidWhen": [
           "Browser-only React/Vue apps (use @monok-ui/react or @monok-ui/vue)"
-        ],
-        "composition": [
-          "Mount one <mk-sheet> / OverlayHost per page to respect WeChat's single active <page-container> limit",
-          "Pair with uni_modules/monok-native-services on App-iOS/App-Android builds for native Haptics and ActionSheet"
         ]
       },
       "implementations": [
@@ -3376,24 +4037,19 @@
     {
       "id": "@monok/wc-primitives",
       "name": "Tier-2 Light DOM Web Components",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "kind": "component",
       "license": "MIT",
       "author": "Monok UI Core Team",
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/wc-primitives.manifest.json",
       "ai": {
-        "summary": "Tier-2 non-destructive Light DOM Web Components (mk-wc-button, mk-wc-switch, mk-wc-badge, mk-wc-checkbox, mk-wc-tabs, mk-wc-accordion, mk-wc-dialog, mk-wc-slider, mk-wc-tooltip, mk-wc-rating) providing zero-Shadow-DOM interoperability for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.",
+        "summary": "14 Tier-2 non-destructive Light DOM Web Components (button, switch, badge, checkbox, tabs, accordion, dialog, slider, tooltip, rating, progress, countdown, number-input, alert-dialog) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.",
         "useWhen": [
-          "Integrating Sculpted Solid interactive primitives into Svelte, SolidJS, Astro, Angular, or plain HTML without framework wrapper overhead",
-          "Ensuring global Monok Design Pack CSS tokens apply seamlessly without Shadow DOM encapsulation barriers"
+          "Integrating Sculpted Solid primitives into Svelte 5, SolidJS, Astro, Angular, or plain HTML without wrapper overhead"
         ],
         "avoidWhen": [
-          "React or Vue applications where native Tier-1 packages (@monok-ui/react, @monok-ui/vue) provide tighter ergonomics"
-        ],
-        "composition": [
-          "Load @monok-ui/design-sculpted-solid/index.css on the host document so Light DOM elements inherit --mk-solid-* tokens automatically",
-          "Import subpath ./<component>/register (e.g. ./dialog/register, ./slider/register, ./tooltip/register, ./rating/register) for explicit side-effect registration"
+          "React or Vue applications where Tier-1 packages (@monok-ui/react, @monok-ui/vue) provide tighter ergonomics"
         ]
       },
       "implementations": [

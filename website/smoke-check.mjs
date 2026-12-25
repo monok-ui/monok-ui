@@ -101,9 +101,26 @@ if (fs.existsSync(htmlPath)) {
   for (const statId of ['stat-artifacts', 'stat-frameworks', 'stat-packs']) {
     check(`summary stat #${statId}`, html.includes(`id="${statId}"`), `Missing #${statId}`);
   }
+  // Verification tier legend strip (Official, Curated, Verified, Community)
+  check('tier legend container', html.includes('id="tier-legend"'), 'Missing #tier-legend');
+  for (const tierLabel of ['Official', 'Curated', 'Verified', 'Community']) {
+    check(
+      `tier legend ${tierLabel}`,
+      html.includes(`>${tierLabel}</span>`),
+      `Missing legend badge for "${tierLabel}"`,
+    );
+  }
+  // Empty state Reset filters button
+  check(
+    'empty state reset button',
+    html.includes('id="empty-reset-btn"') && html.includes('Reset filters'),
+    'Missing #empty-reset-btn ("Reset filters")',
+  );
+  // Search shortcut hint
+  check('search keyboard hint', html.includes('id="search-kbd"'), 'Missing #search-kbd');
 }
 
-// 5c. Ensure app.js uses safe DOM creation (no innerHTML / outerHTML)
+// 5c. Ensure app.js uses safe DOM creation (no innerHTML / outerHTML) and supports '/' shortcut
 if (fs.existsSync(appJsPath)) {
   const js = fs.readFileSync(appJsPath, 'utf8');
   const hasUnsafeDom = /\.(?:innerHTML|outerHTML)\s*=/.test(js);
@@ -111,6 +128,16 @@ if (fs.existsSync(appJsPath)) {
     'policy website/app.js avoids innerHTML/outerHTML',
     !hasUnsafeDom,
     hasUnsafeDom ? 'Found innerHTML/outerHTML assignment' : '',
+  );
+  check(
+    'keyboard shortcut / focuses search',
+    js.includes("event.key === '/'") && js.includes('searchInput.focus()'),
+    'Missing global / search focus handler',
+  );
+  check(
+    'Escape clears/blurs search input',
+    js.includes("document.activeElement === searchInput") && js.includes('searchInput.blur()'),
+    'Missing Escape clear/blur handler for search input',
   );
 }
 
@@ -125,6 +152,25 @@ if (fs.existsSync(galleryPath)) {
     if (!href || href.startsWith('http://') || href.startsWith('https://')) continue;
     const resolved = path.resolve(galleryDir, href);
     check(`asset gallery -> ${href}`, fs.existsSync(resolved), resolved);
+  }
+}
+
+// 5e. Validate examples/interop/vanilla-html-example.html asset & module imports resolve
+const vanillaInteropPath = path.join(repoRoot, 'examples', 'interop', 'vanilla-html-example.html');
+if (fs.existsSync(vanillaInteropPath)) {
+  const interopHtml = fs.readFileSync(vanillaInteropPath, 'utf8');
+  const interopDir = path.dirname(vanillaInteropPath);
+  for (const match of interopHtml.matchAll(/<link\s+[^>]*href="([^"]+)"/g)) {
+    const href = match[1];
+    if (!href || href.startsWith('http://') || href.startsWith('https://')) continue;
+    const resolved = path.resolve(interopDir, href);
+    check(`asset interop -> ${href}`, fs.existsSync(resolved), resolved);
+  }
+  for (const match of interopHtml.matchAll(/import\s+['"]([^'"]+)['"]/g)) {
+    const spec = match[1];
+    if (!spec || !spec.startsWith('.')) continue;
+    const resolved = path.resolve(interopDir, spec);
+    check(`module interop -> ${spec}`, fs.existsSync(resolved), resolved);
   }
 }
 

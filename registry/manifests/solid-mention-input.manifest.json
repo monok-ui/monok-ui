@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-mention-input",
+  "name": "Sculpted Solid Mention Input",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "behaviorContract": { "id": "@monok/mentions", "version": "1.0.0" },
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "AI-friendly text input detecting cursor @mention/#tag triggers (email-safe) with filtered dropdown insertion.",
+    "useWhen": ["AI prompt references (@file, @tool), comment mentions, and tagging bars"],
+    "avoidWhen": ["Full rich-text editors (explicitly out of scope)"]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave8" },
+      "dependencies": { "@monok-ui/core": "^0.2.0" },
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["cursor-trigger-detect", "email-safe", "filtered-listbox"]
+    }
+  ]
+}

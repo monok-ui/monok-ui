@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-code-block",
+  "name": "Sculpted Solid Code Block",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Plain monospace copyable snippet container with header label and clipboard button (zero rich-text WYSIWYG editor bloat).",
+    "useWhen": ["CLI install commands, JSON manifest snippets, and API usage examples"],
+    "avoidWhen": ["Interactive code editors or rich-text authoring (out of scope)"]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave7" },
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["copy-button", "monospace-pre", "zero-editor-bloat"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave7" },
+      "peerDependencies": { "vue": "^3.5.0" },
+      "features": ["monospace-pre"]
+    }
+  ]
+}

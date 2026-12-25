@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-aspect-ratio",
+  "name": "Sculpted Solid Aspect Ratio",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Lightweight CSS aspect-ratio container preventing layout shift for media frames and cards.",
+    "useWhen": ["Thumbnails, video previews, cover art, and responsive card frames"],
+    "avoidWhen": ["Free-height text containers"]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave7" },
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["zero-cls", "configurable-ratio"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave7" },
+      "peerDependencies": { "vue": "^3.5.0" },
+      "features": ["zero-cls"]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+# `@monok-ui/design-editorial`
+
+Zero-blur Editorial ink & serif Design Pack for Monok UI (`0.3.0`, MIT).
+
+## Design Language
+
+- **Scope attribute**: `data-mk-design="editorial"`
+- **Presets & modes**: `ink` (default) in `light` and `dark`
+- **Token prefix**: strictly isolated `--mk-editorial-*` CSS custom properties
+- **Surface philosophy**: zero `backdrop-filter`, zero corner radii (`0px`), crisp hairlines (`rgba(17, 17, 17, 0.12)` light / `rgba(250, 249, 246, 0.14)` dark), flat card elevation, and serif display typography (`"Instrument Serif", Georgia, "Times New Roman", serif`)
+- **Motion safety**: dual-layer button roll-up transform respects `@media (prefers-reduced-motion: reduce)`
+- **CSS cascade**: wrapped in `@layer monok.tokens` and `@layer monok.components` so it coexists safely alongside `sculpted-solid` and `liquid-glass` on the same page
+
+## Subpath Exports
+
+| Export | Output File |
+| :--- | :--- |
+| `@monok-ui/design-editorial/index.css` | `./dist/index.css` (layers + tokens + all 8 components) |
+| `@monok-ui/design-editorial/tokens.css` | `./dist/tokens.web.css` |
+| `@monok-ui/design-editorial/tokens.json` | `./dist/tokens.native.json` |
+| `@monok-ui/design-editorial/button.css` | `./dist/button.css` |
+| `@monok-ui/design-editorial/card.css` | `./dist/card.css` |
+| `@monok-ui/design-editorial/tabs.css` | `./dist/tabs.css` |
+| `@monok-ui/design-editorial/accordion.css` | `./dist/accordion.css` |
+| `@monok-ui/design-editorial/input.css` | `./dist/input.css` |
+| `@monok-ui/design-editorial/badge.css` | `./dist/badge.css` |
+| `@monok-ui/design-editorial/dialog.css` | `./dist/dialog.css` |
+| `@monok-ui/design-editorial/toast.css` | `./dist/toast.css` |
+
+`package.json` sets `"sideEffects": ["**/*.css"]` so bundlers preserve CSS imports.
+
+## Usage
+
+```html
+<link rel="stylesheet" href="design-packs/editorial/dist/index.css" />
+
+<section data-mk-design="editorial" data-mk-preset="ink" data-mk-mode="light">
+  <div data-scope="card" data-part="root">
+    <h2 data-part="title">Autumn Issue</h2>
+    <button type="button" data-scope="button" data-part="root">
+      <span data-part="rollup-track">
+        <span data-part="rollup-line">Read Essay</span>
+        <span data-part="rollup-line" aria-hidden="true">Read Essay</span>
+      </span>
+    </button>
+  </div>
+</section>
+```
+
+## Build
+
+Tokens compile from `tokens.json` via `@monok-ui/tokens`:
+
+```sh
+pnpm --filter @monok-ui/design-editorial run build
+```
+
+## License
+
+MIT

@@ -4,7 +4,9 @@ import {
   addComponent,
   diffProject,
   getProjectStatus,
+  initProject,
   inspectComponent,
+  searchRegistry,
   validateManifestFile,
 } from './commands.js';
 
@@ -43,6 +45,9 @@ function printHelp(): void {
   console.log(`Monok UI CLI (monok)
 
 Commands:
+  monok init --framework <fw> --platform <plat> [--design <pack>] [--cwd <dir>]
+  monok list [--framework <fw>] [--design <pack>] [--kind <k>] [--json] [--registry <dir>]
+  monok search <query> [--framework <fw>] [--design <pack>] [--kind <k>] [--json] [--registry <dir>]
   monok validate <manifestPath>
   monok inspect <id> [--registry <dir>]
   monok add <id> --framework <fw> --platform <plat> [--renderer <r>] [--dry-run] [--yes] [--cwd <dir>] [--registry <dir>]
@@ -61,6 +66,40 @@ export function runCli(argv: string[] = process.argv.slice(2)): number {
   }
 
   try {
+    if (cmd === 'init') {
+      const framework = getStringFlag(flags, 'framework') as TargetFramework | undefined;
+      const platform = getStringFlag(flags, 'platform') as TargetPlatform | undefined;
+      if (!framework || !platform) {
+        console.error('Usage: monok init --framework <fw> --platform <plat> [--design <pack>] [--cwd <dir>]');
+        return 1;
+      }
+      const res = initProject({
+        framework,
+        platform,
+        defaultDesignPack: getStringFlag(flags, 'design'),
+        cwd: getStringFlag(flags, 'cwd'),
+      });
+      console.log(res.formatted);
+      return 0;
+    }
+
+    if (cmd === 'list' || cmd === 'search') {
+      const query = cmd === 'search' ? positional.slice(1).join(' ') : undefined;
+      const res = searchRegistry({
+        query,
+        framework: getStringFlag(flags, 'framework') as TargetFramework | undefined,
+        design: getStringFlag(flags, 'design'),
+        kind: getStringFlag(flags, 'kind'),
+        registryDir: getStringFlag(flags, 'registry'),
+      });
+      if (flags['json'] === true) {
+        console.log(JSON.stringify({ total: res.total, items: res.items }, null, 2));
+      } else {
+        console.log(res.formatted);
+      }
+      return 0;
+    }
+
     if (cmd === 'validate') {
       const targetPath = positional[1];
       if (!targetPath) {

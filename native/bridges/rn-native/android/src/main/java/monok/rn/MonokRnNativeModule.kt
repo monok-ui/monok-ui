@@ -7,10 +7,17 @@ import monok.core.ActionSheetDismissReason
 import monok.core.ActionSheetItem
 import monok.core.ActionSheetItemStyle
 import monok.core.ActionSheetRequest
+import monok.core.AlertRequest
 import monok.core.MonokActionSheetService
+import monok.core.MonokAlertService
+import monok.core.MonokDatePickerService
 import monok.core.MonokHapticStyle
 import monok.core.MonokHapticsService
+import monok.core.MonokMediaPreviewService
 import monok.core.MonokThemePayload
+import monok.core.MonokToastService
+import monok.core.NativeToastMessage
+import monok.core.NativeToastTone
 
 /**
  * Expo Modules API bridge wrapping pure-Kotlin `monok.core` services.
@@ -110,6 +117,42 @@ class MonokRnNativeModule : Module() {
 
         Function("dismissActionSheet") { presentationId: String ->
             MonokActionSheetService.dismiss(presentationId, ActionSheetDismissReason.PROGRAMMATIC)
+        }
+
+        AsyncFunction("presentAlert") { rawRequest: Map<String, Any?>, promise: expo.modules.kotlin.Promise ->
+            val presentationId = rawRequest["presentationId"] as? String
+            val title = rawRequest["title"] as? String
+            if (presentationId == null || title == null) {
+                promise.resolve("unavailable")
+                return@AsyncFunction
+            }
+            @Suppress("UNCHECKED_CAST")
+            val theme = MonokThemePayload.fromMap(rawRequest["theme"] as? Map<String, Any?>)
+            val request = AlertRequest(
+                presentationId = presentationId,
+                title = title,
+                message = rawRequest["message"] as? String,
+                confirmLabel = rawRequest["confirmLabel"] as? String ?: "OK",
+                cancelLabel = rawRequest["cancelLabel"] as? String,
+                destructive = rawRequest["destructive"] as? Boolean ?: false,
+                theme = theme
+            )
+            MonokAlertService.present(appContext.currentActivity, request) { _, outcome ->
+                promise.resolve(outcome.wireName)
+            }
+        }
+
+        Function("showToast") { id: String, text: String, durationMs: Int ->
+            val msg = NativeToastMessage(id = id, text = text, tone = NativeToastTone.NEUTRAL, rawDurationMs = durationMs)
+            MonokToastService.showSystemToast(appContext.currentActivity, msg)
+        }
+
+        Function("clampDateIso") { valueIso: String, minIso: String?, maxIso: String? ->
+            MonokDatePickerService.clampIsoDate(valueIso, minIso, maxIso)
+        }
+
+        Function("isAllowedMediaUrl") { url: String ->
+            MonokMediaPreviewService.isAllowedMediaUrl(url)
         }
     }
 }

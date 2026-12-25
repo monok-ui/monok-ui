@@ -1,6 +1,6 @@
 {
   "name": "@monok-ui/wc",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "license": "MIT",
   "type": "module",
   "description": "Tier-2 non-destructive Light DOM Web Components for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.",
@@ -113,6 +113,46 @@
       "types": "./dist/rating-register.d.ts",
       "import": "./dist/rating-register.js",
       "default": "./dist/rating-register.js"
+    },
+    "./progress": {
+      "types": "./dist/progress.d.ts",
+      "import": "./dist/progress.js",
+      "default": "./dist/progress.js"
+    },
+    "./progress/register": {
+      "types": "./dist/progress-register.d.ts",
+      "import": "./dist/progress-register.js",
+      "default": "./dist/progress-register.js"
+    },
+    "./countdown": {
+      "types": "./dist/countdown.d.ts",
+      "import": "./dist/countdown.js",
+      "default": "./dist/countdown.js"
+    },
+    "./countdown/register": {
+      "types": "./dist/countdown-register.d.ts",
+      "import": "./dist/countdown-register.js",
+      "default": "./dist/countdown-register.js"
+    },
+    "./number-input": {
+      "types": "./dist/number-input.d.ts",
+      "import": "./dist/number-input.js",
+      "default": "./dist/number-input.js"
+    },
+    "./number-input/register": {
+      "types": "./dist/number-input-register.d.ts",
+      "import": "./dist/number-input-register.js",
+      "default": "./dist/number-input-register.js"
+    },
+    "./alert-dialog": {
+      "types": "./dist/alert-dialog.d.ts",
+      "import": "./dist/alert-dialog.js",
+      "default": "./dist/alert-dialog.js"
+    },
+    "./alert-dialog/register": {
+      "types": "./dist/alert-dialog-register.d.ts",
+      "import": "./dist/alert-dialog-register.js",
+      "default": "./dist/alert-dialog-register.js"
     }
   },
   "files": [

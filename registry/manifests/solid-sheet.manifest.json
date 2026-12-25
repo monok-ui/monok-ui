@@ -38,8 +38,8 @@
       "maturity": "preview",
       "package": {
         "name": "@monok-ui/react",
-        "version": "^0.1.0",
-        "subpath": "./sheet"
+        "version": "^0.2.0",
+        "subpath": "./components"
       },
       "dependencies": {
         "@monok-ui/core": "^0.1.0",
@@ -61,8 +61,8 @@
       "maturity": "experimental",
       "package": {
         "name": "@monok-ui/react-native",
-        "version": "^0.1.0",
-        "subpath": "./sheet"
+        "version": "^0.2.0",
+        "subpath": "."
       },
       "dependencies": {
         "@monok-ui/core": "^0.1.0"
@@ -84,8 +84,8 @@
       "maturity": "experimental",
       "package": {
         "name": "@monok-ui/mp",
-        "version": "^0.1.0",
-        "subpath": "./sheet"
+        "version": "^0.2.0",
+        "subpath": "./overlay-host"
       },
       "dependencies": {
         "@monok-ui/core": "^0.1.0"

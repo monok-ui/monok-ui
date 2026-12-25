@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/mentions",
+  "name": "Mentions Trigger Contract",
+  "version": "0.2.0",
+  "kind": "behavior-contract",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "behaviorContract": { "id": "@monok/mentions", "version": "1.0.0" },
+  "ai": {
+    "summary": "Pure zero-DOM cursor @mention/#tag trigger detector and safe replacement helper (@monok-ui/core ./mentions), ignoring mid-word emails.",
+    "useWhen": ["AI prompt composers (@file / @tool), chat mentions, and comment inputs"],
+    "avoidWhen": ["Rich-text WYSIWYG editors (explicitly out of scope)"]
+  },
+  "implementations": [
+    {
+      "id": "core-contract-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./mentions" },
+      "features": ["cursor-trigger-detect", "email-safe", "safe-replacement"]
+    }
+  ]
+}

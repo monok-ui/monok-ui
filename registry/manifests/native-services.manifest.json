@@ -8,7 +8,7 @@
   "author": "Monok UI Core Team",
   "repository": "https://github.com/monok-ui/monok-ui",
   "ai": {
-    "summary": "Shared Swift/Kotlin MonokNativeCore services (Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker ISO validation/clamping, and theme payload) bridged to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 7/7 tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, 0 warnings) cores are verified live on macOS Tahoe.",
+    "summary": "Shared Swift/Kotlin MonokNativeCore services (Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker, MediaPreview, WheelPicker, and theme payload) bridged to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 8/8 tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, 35 classes, -Werror 0 warnings) cores are verified live on macOS Tahoe.",
     "useWhen": [
       "Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program",
       "Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees"
@@ -57,14 +57,22 @@
           "target": "native/ios/Sources/MonokNativeCore/MonokDatePickerService.swift"
         },
         {
+          "source": "native/ios/Sources/MonokNativeCore/MonokMediaPreviewService.swift",
+          "target": "native/ios/Sources/MonokNativeCore/MonokMediaPreviewService.swift"
+        },
+        {
+          "source": "native/ios/Sources/MonokNativeCore/MonokWheelPickerService.swift",
+          "target": "native/ios/Sources/MonokNativeCore/MonokWheelPickerService.swift"
+        },
+        {
           "source": "native/ios/Sources/MonokNativeCore/MonokThemePayload.swift",
           "target": "native/ios/Sources/MonokNativeCore/MonokThemePayload.swift"
         }
       ],
       "nativeCapabilities": {
-        "optional": ["haptics", "uikit-action-sheet", "uikit-alert", "native-toast-queue", "iso-date-picker"],
+        "optional": ["haptics", "uikit-action-sheet", "uikit-alert", "native-toast-queue", "iso-date-picker", "media-preview", "wheel-picker"],
         "requiresNativeRebuild": true,
-        "fallback": "Verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, arm64+x86_64 iPhoneSimulator26.5.sdk, 7/7 swift test passing); physical device check still required for stable."
+        "fallback": "Verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, arm64+x86_64 iPhoneSimulator26.5.sdk, 8/8 swift test passing); physical device check still required for stable."
       },
       "features": ["haptics-service", "data-driven-action-sheet", "alert-service", "toast-queue", "date-picker-contract", "theme-payload", "tahoe-simulator-verified"]
     },
@@ -103,14 +111,22 @@
           "target": "native/android/src/main/kotlin/monok/core/MonokDatePickerService.kt"
         },
         {
+          "source": "native/android/src/main/kotlin/monok/core/MonokMediaPreviewService.kt",
+          "target": "native/android/src/main/kotlin/monok/core/MonokMediaPreviewService.kt"
+        },
+        {
+          "source": "native/android/src/main/kotlin/monok/core/MonokWheelPickerService.kt",
+          "target": "native/android/src/main/kotlin/monok/core/MonokWheelPickerService.kt"
+        },
+        {
           "source": "native/android/src/main/kotlin/monok/core/MonokThemePayload.kt",
           "target": "native/android/src/main/kotlin/monok/core/MonokThemePayload.kt"
         }
       ],
       "nativeCapabilities": {
-        "optional": ["haptics", "android-action-sheet", "android-alert", "native-toast-queue", "android-date-picker"],
+        "optional": ["haptics", "android-action-sheet", "android-alert", "native-toast-queue", "android-date-picker", "media-preview", "wheel-picker"],
         "requiresNativeRebuild": true,
-        "fallback": "Compiled cleanly on macOS Tahoe with kotlinc + JDK 17 + Android SDK 36 (android.jar); physical device / emulator runtime check still required for stable."
+        "fallback": "Compiled cleanly on macOS Tahoe with kotlinc + JDK 17 + Android SDK 36 (android.jar, 35 classes, -Werror 0 warnings); runtime check still required for stable."
       },
       "features": ["haptics-service", "data-driven-action-sheet", "alert-service", "toast-queue", "date-picker-service", "theme-payload", "android-sdk36-bytecode-verified"]
     },

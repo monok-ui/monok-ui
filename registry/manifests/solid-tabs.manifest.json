@@ -37,8 +37,8 @@
       "maturity": "preview",
       "package": {
         "name": "@monok-ui/react",
-        "version": "^0.1.0",
-        "subpath": "./tabs"
+        "version": "^0.2.0",
+        "subpath": "./components"
       },
       "dependencies": {
         "@monok-ui/core": "^0.1.0",
@@ -59,8 +59,8 @@
       "maturity": "preview",
       "package": {
         "name": "@monok-ui/vue",
-        "version": "^0.1.0",
-        "subpath": "./tabs"
+        "version": "^0.2.0",
+        "subpath": "./components"
       },
       "dependencies": {
         "@monok-ui/core": "^0.1.0",

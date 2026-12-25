@@ -158,6 +158,34 @@
     "./signature": {
       "types": "./dist/machines/signature.d.ts",
       "import": "./dist/machines/signature.js"
+    },
+    "./tree-view": {
+      "types": "./dist/machines/tree-view.d.ts",
+      "import": "./dist/machines/tree-view.js"
+    },
+    "./carousel": {
+      "types": "./dist/machines/carousel.d.ts",
+      "import": "./dist/machines/carousel.js"
+    },
+    "./cascader": {
+      "types": "./dist/machines/cascader.d.ts",
+      "import": "./dist/machines/cascader.js"
+    },
+    "./tour": {
+      "types": "./dist/machines/tour.d.ts",
+      "import": "./dist/machines/tour.js"
+    },
+    "./transfer": {
+      "types": "./dist/machines/transfer.d.ts",
+      "import": "./dist/machines/transfer.js"
+    },
+    "./mentions": {
+      "types": "./dist/machines/mentions.d.ts",
+      "import": "./dist/machines/mentions.js"
+    },
+    "./date-range": {
+      "types": "./dist/machines/date-range.d.ts",
+      "import": "./dist/machines/date-range.js"
     }
   },
   "scripts": {

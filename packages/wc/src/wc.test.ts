@@ -1,29 +1,41 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
   MONOK_ACCORDION_TAG,
+  MONOK_ALERT_DIALOG_TAG,
   MONOK_BADGE_TAG,
   MONOK_BUTTON_TAG,
   MONOK_CHECKBOX_TAG,
+  MONOK_COUNTDOWN_TAG,
   MONOK_DIALOG_TAG,
+  MONOK_NUMBER_INPUT_TAG,
+  MONOK_PROGRESS_TAG,
   MONOK_RATING_TAG,
   MONOK_SLIDER_TAG,
   MONOK_SWITCH_TAG,
   MONOK_TABS_TAG,
   MONOK_TOOLTIP_TAG,
   registerMonokAccordion,
+  registerMonokAlertDialog,
   registerMonokBadge,
   registerMonokButton,
   registerMonokCheckbox,
+  registerMonokCountdown,
   registerMonokDialog,
+  registerMonokNumberInput,
+  registerMonokProgress,
   registerMonokRating,
   registerMonokSlider,
   registerMonokSwitch,
   registerMonokTabs,
   registerMonokTooltip,
   type MonokAccordionElement,
+  type MonokAlertDialogElement,
   type MonokCheckboxElement,
   type MonokCheckboxState,
+  type MonokCountdownElement,
   type MonokDialogElement,
+  type MonokNumberInputElement,
+  type MonokProgressElement,
   type MonokRatingElement,
   type MonokSliderElement,
   type MonokSwitchElement,
@@ -43,6 +55,10 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     registerMonokSlider();
     registerMonokTooltip();
     registerMonokRating();
+    registerMonokProgress();
+    registerMonokCountdown();
+    registerMonokNumberInput();
+    registerMonokAlertDialog();
     document.body.innerHTML = '';
   });
 
@@ -57,6 +73,10 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(customElements.get(MONOK_SLIDER_TAG)).toBeDefined();
     expect(customElements.get(MONOK_TOOLTIP_TAG)).toBeDefined();
     expect(customElements.get(MONOK_RATING_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_PROGRESS_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_COUNTDOWN_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_NUMBER_INPUT_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_ALERT_DIALOG_TAG)).toBeDefined();
     expect(registerMonokButton()).toBe(false);
     expect(registerMonokSwitch()).toBe(false);
     expect(registerMonokBadge()).toBe(false);
@@ -67,6 +87,10 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(registerMonokSlider()).toBe(false);
     expect(registerMonokTooltip()).toBe(false);
     expect(registerMonokRating()).toBe(false);
+    expect(registerMonokProgress()).toBe(false);
+    expect(registerMonokCountdown()).toBe(false);
+    expect(registerMonokNumberInput()).toBe(false);
+    expect(registerMonokAlertDialog()).toBe(false);
   });
 
   it('preserves child DOM node identity inside mk-wc-button and dispatches mk-press', () => {
@@ -628,5 +652,231 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     stars[0]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
     expect(rating.value).toBe(4);
     expect(changes).toEqual([3, 4, 1, 4]);
+  });
+
+  it('syncs progressbar ARIA, bounds, and indeterminate state on mk-wc-progress', () => {
+    const progress = document.createElement(MONOK_PROGRESS_TAG) as MonokProgressElement;
+    progress.setAttribute('min', '10');
+    progress.setAttribute('max', '60');
+    progress.setAttribute('value', '35');
+    progress.setAttribute('label', 'Upload progress');
+
+    const track = document.createElement('div');
+    track.setAttribute('data-part', 'track');
+    const indicator = document.createElement('div');
+    indicator.setAttribute('data-part', 'indicator');
+    track.appendChild(indicator);
+    progress.appendChild(track);
+    document.body.appendChild(progress);
+
+    expect(progress.firstChild).toBe(track);
+    expect(progress.getAttribute('role')).toBe('progressbar');
+    expect(progress.getAttribute('aria-valuemin')).toBe('10');
+    expect(progress.getAttribute('aria-valuemax')).toBe('60');
+    expect(progress.getAttribute('aria-valuenow')).toBe('35');
+    expect(progress.getAttribute('aria-label')).toBe('Upload progress');
+    expect(progress.getAttribute('data-state')).toBe('loading');
+    expect(indicator.style.width).toBe('50%');
+
+    // Values clamp and reach complete state
+    progress.setAttribute('value', '999');
+    expect(progress.value).toBe(60);
+    expect(progress.getAttribute('aria-valuenow')).toBe('60');
+    expect(progress.getAttribute('data-state')).toBe('complete');
+    expect(indicator.style.width).toBe('100%');
+
+    // Indeterminate removes aria-valuenow and clears indicator width
+    progress.setAttribute('indeterminate', '');
+    expect(progress.indeterminate).toBe(true);
+    expect(progress.hasAttribute('aria-valuenow')).toBe(false);
+    expect(progress.getAttribute('data-state')).toBe('indeterminate');
+    expect(indicator.style.width).toBe('');
+  });
+
+  it('formats tabular timer output and supports start/pause/reset/step on mk-wc-countdown', () => {
+    const countdown = document.createElement(MONOK_COUNTDOWN_TAG) as MonokCountdownElement;
+    countdown.setAttribute('duration-ms', '65000');
+    countdown.setAttribute('format', 'mm:ss');
+    countdown.setAttribute('label', 'Session timer');
+
+    const valueNode = document.createElement('span');
+    valueNode.setAttribute('data-part', 'value');
+    countdown.appendChild(valueNode);
+    document.body.appendChild(countdown);
+
+    expect(countdown.firstChild).toBe(valueNode);
+    expect(countdown.getAttribute('role')).toBe('timer');
+    expect(countdown.getAttribute('aria-label')).toBe('Session timer');
+    expect(valueNode.style.fontVariantNumeric).toBe('tabular-nums');
+    expect(valueNode.textContent).toBe('01:05');
+
+    let finishedCount = 0;
+    countdown.addEventListener('mk-finish', () => {
+      finishedCount += 1;
+    });
+
+    // Paused countdown ignores step
+    expect(countdown.step(5_000)).toBe(false);
+    expect(countdown.remainingMs).toBe(65_000);
+
+    expect(countdown.start()).toBe(true);
+    expect(countdown.getAttribute('data-state')).toBe('running');
+    expect(countdown.step(10_000)).toBe(true);
+    expect(valueNode.textContent).toBe('00:55');
+
+    expect(countdown.pause()).toBe(true);
+    expect(countdown.getAttribute('data-state')).toBe('paused');
+    expect(countdown.step(5_000)).toBe(false);
+    expect(countdown.remainingMs).toBe(55_000);
+
+    expect(countdown.start()).toBe(true);
+    expect(countdown.step(60_000)).toBe(true);
+    expect(countdown.remainingMs).toBe(0);
+    expect(countdown.completed).toBe(true);
+    expect(countdown.running).toBe(false);
+    expect(valueNode.textContent).toBe('00:00');
+    expect(finishedCount).toBe(1);
+
+    countdown.reset(12_000);
+    expect(countdown.remainingMs).toBe(12_000);
+    expect(countdown.completed).toBe(false);
+    expect(valueNode.textContent).toBe('00:12');
+    countdown.pause();
+  });
+
+  it('supports spinbutton keys, Shift step, clamping, and disabled buttons on mk-wc-number-input', () => {
+    const ni = document.createElement(MONOK_NUMBER_INPUT_TAG) as MonokNumberInputElement;
+    ni.setAttribute('min', '0');
+    ni.setAttribute('max', '20');
+    ni.setAttribute('step', '1');
+    ni.setAttribute('shift-step', '5');
+    ni.setAttribute('default-value', '1');
+    ni.setAttribute('label', 'Quantity');
+
+    const decBtn = document.createElement('button');
+    decBtn.setAttribute('data-part', 'decrement');
+    decBtn.textContent = '-';
+    const input = document.createElement('input');
+    input.setAttribute('data-part', 'input');
+    const incBtn = document.createElement('button');
+    incBtn.setAttribute('data-part', 'increment');
+    incBtn.textContent = '+';
+    ni.append(decBtn, input, incBtn);
+    document.body.appendChild(ni);
+
+    expect(ni.children[1]).toBe(input);
+    expect(input.getAttribute('role')).toBe('spinbutton');
+    expect(input.getAttribute('aria-valuemin')).toBe('0');
+    expect(input.getAttribute('aria-valuemax')).toBe('20');
+    expect(input.getAttribute('aria-valuenow')).toBe('1');
+    expect(input.getAttribute('aria-label')).toBe('Quantity');
+    expect(decBtn.disabled).toBe(false);
+    expect(incBtn.disabled).toBe(false);
+
+    const changes: number[] = [];
+    ni.addEventListener('mk-change', (ev) => {
+      changes.push((ev as CustomEvent<{ value: number }>).detail.value);
+    });
+
+    // Decrement button hits min=0 and disables itself
+    decBtn.click();
+    expect(ni.value).toBe(0);
+    expect(decBtn.disabled).toBe(true);
+    expect(decBtn.getAttribute('aria-disabled')).toBe('true');
+
+    // ArrowUp and Shift+ArrowUp
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true }));
+    expect(ni.value).toBe(1);
+    expect(decBtn.disabled).toBe(false);
+    input.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowUp', shiftKey: true, bubbles: true })
+    );
+    expect(ni.value).toBe(6);
+
+    // End jumps to max=20 and disables increment button
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true }));
+    expect(ni.value).toBe(20);
+    expect(incBtn.disabled).toBe(true);
+
+    // Shift+ArrowDown steps down by 5, Home jumps to min=0
+    input.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowDown', shiftKey: true, bubbles: true })
+    );
+    expect(ni.value).toBe(15);
+    expect(incBtn.disabled).toBe(false);
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
+    expect(ni.value).toBe(0);
+
+    // IME composing keydown is ignored
+    input.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowUp', isComposing: true, bubbles: true })
+    );
+    expect(ni.value).toBe(0);
+    expect(changes).toEqual([0, 1, 6, 20, 15, 0]);
+  });
+
+  it('locks backdrop and Escape by default and emits confirm/cancel on mk-wc-alert-dialog', () => {
+    const opener = document.createElement('button');
+    opener.textContent = 'Delete';
+    document.body.appendChild(opener);
+    opener.focus();
+
+    const alertDialog = document.createElement(MONOK_ALERT_DIALOG_TAG) as MonokAlertDialogElement;
+    const backdrop = document.createElement('div');
+    backdrop.setAttribute('data-part', 'backdrop');
+    const content = document.createElement('div');
+    content.setAttribute('data-part', 'content');
+    const cancelBtn = document.createElement('button');
+    cancelBtn.setAttribute('data-part', 'cancel-trigger');
+    cancelBtn.textContent = 'Cancel';
+    const confirmBtn = document.createElement('button');
+    confirmBtn.setAttribute('data-part', 'confirm-trigger');
+    confirmBtn.textContent = 'Confirm';
+    content.append(cancelBtn, confirmBtn);
+    backdrop.appendChild(content);
+    alertDialog.appendChild(backdrop);
+    document.body.appendChild(alertDialog);
+
+    expect(alertDialog.firstChild).toBe(backdrop);
+    expect(content.getAttribute('role')).toBe('alertdialog');
+    expect(content.getAttribute('aria-modal')).toBe('true');
+    expect(backdrop.hidden).toBe(true);
+    expect(alertDialog.closeOnBackdrop).toBe(false);
+    expect(alertDialog.closeOnEscape).toBe(false);
+
+    const actions: string[] = [];
+    alertDialog.addEventListener('confirm', () => actions.push('confirm'));
+    alertDialog.addEventListener('cancel', () => actions.push('cancel'));
+
+    // Open focuses cancel-trigger by default
+    alertDialog.showModal();
+    expect(alertDialog.open).toBe(true);
+    expect(backdrop.hidden).toBe(false);
+    expect(document.activeElement).toBe(cancelBtn);
+
+    // Locked backdrop click and Escape do NOT close by default
+    backdrop.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(alertDialog.open).toBe(true);
+    expect(actions).toEqual([]);
+
+    // Confirm emits 'confirm', closes, and restores focus
+    confirmBtn.click();
+    expect(alertDialog.open).toBe(false);
+    expect(document.activeElement).toBe(opener);
+    expect(actions).toEqual(['confirm']);
+
+    // Cancel emits 'cancel'
+    alertDialog.showModal();
+    cancelBtn.click();
+    expect(alertDialog.open).toBe(false);
+    expect(actions).toEqual(['confirm', 'cancel']);
+
+    // Explicit close-on-escape unlocks Escape and emits cancel
+    alertDialog.setAttribute('close-on-escape', '');
+    alertDialog.showModal();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(alertDialog.open).toBe(false);
+    expect(actions).toEqual(['confirm', 'cancel', 'cancel']);
   });
 });
