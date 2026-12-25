@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 6c31352
 
 ## Summary
 - Added compact `#pack-compare-strip` inside `website/index.html`, styled with logical CSS and `@media (forced-colors: active)` (zero `backdrop-filter`) in `website/styles.css`, comparing:

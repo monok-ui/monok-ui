@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 6c31352
 
 ## Summary
 - Added `examples/interop/reorder-and-fieldset-demo.html` demonstrating `<mk-wc-fieldset>` (`aria-describedby` linking + live `disabled` toggle) and `<mk-wc-reorder-list>` (Move Up / Move Down buttons, keyboard `Space`/`Enter` grab -> `ArrowUp`/`ArrowDown` move -> `Space`/`Enter` drop -> `Escape` revert, live `[data-part="announcer"]`, `mk-reorder` event log) styled with `design-packs/sculpted-solid/dist/index.css` (zero `backdrop-filter`, logical CSS, `@media (forced-colors: active)`, safe DOM APIs).

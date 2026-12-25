@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 6c31352
 
 ## Goal
 - Align `packages/core/src/machines/color.ts` sRGB linearization threshold from legacy `0.03928` to WCAG 2.1 **`0.04045`** (matching `@monok-ui/tokens/contrast.ts`) and guard `formatHexColor` against `NaN`.

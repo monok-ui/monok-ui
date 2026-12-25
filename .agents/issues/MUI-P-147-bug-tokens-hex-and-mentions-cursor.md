@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 6c31352
 
 ## Goal
 Reject malformed non-hex 3/6-char strings (e.g. `#zzzzzz`) loudly in `packages/tokens/src/contrast.ts` instead of silently producing `NaN`, and guard `detectActiveMention` against non-finite `cursorIndex`.

@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 6c31352
 
 ## Summary
 - Added `fieldset.css` and `reorder-list.css` to `design-packs/editorial/scripts/build.ts` and `design-packs/editorial/package.json` (**20 component stylesheets**, zero `backdrop-filter`, logical CSS only, `@media (prefers-reduced-motion: reduce)`, `@media (forced-colors: active)`).

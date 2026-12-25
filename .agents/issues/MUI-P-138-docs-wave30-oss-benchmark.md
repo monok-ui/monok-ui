@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 6c31352
 
 ## Goal
 Document accessible mobile patterns from `Vant 4`, `Material 3`, and `Mantine v8`: `PullRefresh` FSM + `aria-live`, `BackTop` (`safe-area-inset-bottom`, `prefers-reduced-motion`), `ReadMore`/`TextEllipsis` (`aria-expanded` + `aria-controls`), and `PasswordStrength` paired with WHATWG `Meter`.

@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 6c31352
 
 ## Summary
 - Added pure zero-DOM ES2022 `packages/mp/src/relative-time.ts` exporting `formatMpRelativeTime()` (safe fallback when `Intl.RelativeTimeFormat` is absent in WeChat Mini-Program runtimes, supporting `en-US`, `zh-CN`, and `ar`, with unit rounding promotion and `just now` / `yesterday` / `tomorrow` natural forms).
