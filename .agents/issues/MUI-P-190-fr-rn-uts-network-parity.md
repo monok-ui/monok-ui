@@ -5,7 +5,7 @@
 - Owner: parent
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: 90a4c56
 
 ## Summary
 Exposed `getNativeNetworkSnapshot` on `@monok-ui/rn-native` (**9/9** Vitest tests, recomputing `shouldDegradeMedia` defensively) and `getNetworkSnapshot` across all 5 `monok-native-services` UTS files for full **13/13** `MonokNativeCore` bridge parity.

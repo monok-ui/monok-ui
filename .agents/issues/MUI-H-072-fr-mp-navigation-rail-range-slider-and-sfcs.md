@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: 90a4c56
 
 ## Summary
 Added zero-DOM ES2022 headless models `packages/mp/src/navigation-rail.ts` (`createMpNavigationRailModel`, `resolveMpNavigationRailMode`) and `packages/mp/src/range-slider.ts` (`createMpRangeSliderModel`), exported both via `packages/mp/src/index.ts` and `packages/mp/package.json` (`./navigation-rail`, `./range-slider`), extended `packages/mp/src/mp.test.ts` with 6 new test suites, and added 4 Vue 3 easycom SFCs under `packages/mp/sfc/` (62 -> 66 total): `mk-release-banner.vue`, `mk-pricing-tier.vue`, `mk-range-slider.vue`, and `mk-progress-circle.vue` (zero Vue reserved prop collisions).

@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: 90a4c56
 
 ## Summary
 Added `navigation-rail.css` and `range-slider.css` to both `design-packs/editorial` (26 -> 28 component CSS modules) and `design-packs/liquid-glass` (25 -> 27 component CSS modules), updated `package.json` exports and `README.md` tables for both packs, and rebuilt both packs cleanly.

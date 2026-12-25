@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: 90a4c56
 
 ## Summary
 Added non-destructive Light DOM Web Components `<mk-wc-navigation-rail>` (`packages/wc/src/navigation-rail.ts`, `navigation-rail-register.ts`) and `<mk-wc-range-slider>` (`packages/wc/src/range-slider.ts`, `range-slider-register.ts`), exported both in `packages/wc/src/index.ts` and `packages/wc/package.json` while preserving `"sideEffects": ["**/*register.js", "**/*.css"]`, and added unit tests in `packages/wc/src/wc.test.ts` (68 -> 76 tests).

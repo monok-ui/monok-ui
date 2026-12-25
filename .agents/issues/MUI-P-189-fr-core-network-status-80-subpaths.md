@@ -5,7 +5,7 @@
 - Owner: parent
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: 90a4c56
 
 ## Summary
 Added zero-DOM anti-flapping `network-status.ts` FSM (`offlineDebounceMs` default `1500ms`, immediate `online` recovery, `isExpensive`/`isConstrained`/`shouldDegradeMedia` hints), bringing `@monok-ui/core` to **80 named subpaths / 81 exports milestone**!
