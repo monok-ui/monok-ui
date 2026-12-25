@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 3f15cb7
 
 ## Summary
 - Added `breadcrumbs.css` and `tag-input.css` to `design-packs/editorial/scripts/build.ts`, `design-packs/editorial/package.json`, and `design-packs/editorial/README.md` (**18 component stylesheets**), keeping zero `backdrop-filter`, strictly `--mk-editorial-*` tokens, logical CSS properties, `@media (prefers-reduced-motion: reduce)`, and `@media (forced-colors: active)`.

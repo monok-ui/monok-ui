@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 3f15cb7
 
 ## Summary
 - Added `#copy-ai-context-btn` inside the component detail modal (`website/index.html` + `website/app.js`), copying a structured snippet (`id`, `name`, `designPack`, `useWhen`, `avoidWhen`, `targets`, `install`) via a shared `copyTextToClipboard()` helper (using logical `insetInlineStart` on the hidden textarea fallback).

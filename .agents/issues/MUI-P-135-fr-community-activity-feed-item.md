@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 3f15cb7
 
 ## Goal
 Ship the 4th independent zero-core-coupling MIT community source template (`@community/activity-feed-item`) with React + Vue + RTL logical zero-blur CSS (`forced-colors: active`), real SHA-256 digests, and full `verify-manifest-hashes` verification.

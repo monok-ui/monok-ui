@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 3f15cb7
 
 ## Goal
 Document Wave 28 OSS research covering `TanStack Form` / `React Hook Form` async validation (`AbortController` + debounce + sequence guard) and `SwiftUI ShareLink` / Android `Intent.ACTION_SEND` native share sheet design.

@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 3f15cb7
 
 ## Goal
 Upgrade Gate 7 rule #3 so it catches unmemoized helper calls (`build*`, `filter*`, `compute*`, `derive*`) inside `project`/`projectSnapshot` when neither `cachedKey` nor closure `last*Key` memoization is present.

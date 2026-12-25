@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 3f15cb7
 
 ## Goal
 Test both native `Intl.RelativeTimeFormat` and stubbed `Intl: undefined` fallback paths (`en-US`, `zh-CN`, `ar`), Unicode/CJK/empty Avatar initials, and add `registry/manifests/relative-time-avatar.manifest.json`.

@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 3f15cb7
 
 ## Summary
 - Added pure zero-DOM ES2022 `packages/mp/src/tag-input.ts` (`createMpTagInputModel`: `tags`, `count`, `maxTags`, `atLimit`, `add(raw)`, `addMany(text)`, `remove(tag)`, `removeLast()`, `clear()`, case-insensitive dedupe, custom delimiters, `allowDuplicates`, `getSnapshot()`, `subscribe()`) with zero `window`/`document`/`HTMLElement` references.

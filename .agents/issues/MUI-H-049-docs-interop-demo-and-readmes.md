@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 3f15cb7
 
 ## Summary
 - Added `examples/interop/breadcrumbs-tags-demo.html` demonstrating `<mk-wc-breadcrumbs>` (live `max-items` collapse & expand-all) and `<mk-wc-tag-input>` (IME-safe Enter/comma/paste, `Backspace` remove-last, bulk add, `max-tags="6"`, safe DOM pill rendering) styled with `design-packs/sculpted-solid/dist/index.css` (zero `backdrop-filter`, logical CSS, `@media (forced-colors: active)`).

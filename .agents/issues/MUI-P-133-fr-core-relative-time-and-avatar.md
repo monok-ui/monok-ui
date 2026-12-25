@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 3f15cb7
 
 ## Goal
 Add zero-DOM Hermes/Mini-Program-safe `relative-time.ts` (`Intl.RelativeTimeFormat` + pure-JS `en-US`/`zh-CN`/`ar` fallback) and Unicode-safe `avatar.ts` (`getAvatarInitials`, `getAvatarToneColor`) to `@monok-ui/core` (**66 named subpaths / 67 exports**).
