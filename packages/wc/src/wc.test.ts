@@ -13,7 +13,10 @@ import {
   MONOK_DIALOG_TAG,
   MONOK_EDITABLE_TAG,
   MONOK_EMPTY_STATE_TAG,
+  MONOK_ERROR_SUMMARY_TAG,
+  MONOK_KBD_SHORTCUT_TAG,
   MONOK_LIVE_REGION_TAG,
+  MONOK_METRIC_TILE_TAG,
   MONOK_NOTICE_BAR_TAG,
   MONOK_NUMBER_INPUT_TAG,
   MONOK_PASSWORD_INPUT_TAG,
@@ -26,6 +29,7 @@ import {
   MONOK_TAG_TAG,
   MONOK_TIMELINE_TAG,
   MONOK_TOOLTIP_TAG,
+  MONOK_WIZARD_TAG,
   registerMonokAccordion,
   registerMonokAlertDialog,
   registerMonokAvatarGroup,
@@ -39,7 +43,10 @@ import {
   registerMonokDialog,
   registerMonokEditable,
   registerMonokEmptyState,
+  registerMonokErrorSummary,
+  registerMonokKbdShortcut,
   registerMonokLiveRegion,
+  registerMonokMetricTile,
   registerMonokNoticeBar,
   registerMonokNumberInput,
   registerMonokPasswordInput,
@@ -52,6 +59,7 @@ import {
   registerMonokTag,
   registerMonokTimeline,
   registerMonokTooltip,
+  registerMonokWizard,
   type MonokAccordionElement,
   type MonokAlertDialogElement,
   type MonokAvatarGroupElement,
@@ -68,8 +76,11 @@ import {
   type MonokEditableCommitDetail,
   type MonokEditableElement,
   type MonokEmptyStateElement,
+  type MonokErrorSummaryElement,
+  type MonokKbdShortcutElement,
   type MonokLiveRegionAnnounceDetail,
   type MonokLiveRegionElement,
+  type MonokMetricTileElement,
   type MonokNoticeBarElement,
   type MonokNumberInputElement,
   type MonokPasswordInputElement,
@@ -83,6 +94,8 @@ import {
   type MonokTagElement,
   type MonokTimelineElement,
   type MonokTooltipElement,
+  type MonokWizardElement,
+  type MonokWizardStepChangeDetail,
 } from './index.js';
 
 describe('@monok-ui/wc (non-destructive Light DOM)', () => {
@@ -113,6 +126,10 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     registerMonokEmptyState();
     registerMonokLiveRegion();
     registerMonokScrollArea();
+    registerMonokErrorSummary();
+    registerMonokKbdShortcut();
+    registerMonokWizard();
+    registerMonokMetricTile();
     document.body.innerHTML = '';
   });
 
@@ -143,6 +160,10 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(customElements.get(MONOK_EMPTY_STATE_TAG)).toBeDefined();
     expect(customElements.get(MONOK_LIVE_REGION_TAG)).toBeDefined();
     expect(customElements.get(MONOK_SCROLL_AREA_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_ERROR_SUMMARY_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_KBD_SHORTCUT_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_WIZARD_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_METRIC_TILE_TAG)).toBeDefined();
     expect(registerMonokButton()).toBe(false);
     expect(registerMonokSwitch()).toBe(false);
     expect(registerMonokBadge()).toBe(false);
@@ -169,6 +190,10 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(registerMonokEmptyState()).toBe(false);
     expect(registerMonokLiveRegion()).toBe(false);
     expect(registerMonokScrollArea()).toBe(false);
+    expect(registerMonokErrorSummary()).toBe(false);
+    expect(registerMonokKbdShortcut()).toBe(false);
+    expect(registerMonokWizard()).toBe(false);
+    expect(registerMonokMetricTile()).toBe(false);
   });
 
   it('preserves child DOM node identity inside mk-wc-button and dispatches mk-press', () => {
@@ -1538,5 +1563,201 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     scrollTop = 400;
     viewport.dispatchEvent(new Event('scroll'));
     expect(area.style.getPropertyValue('--mk-scroll-progress')).toBe('1');
+  });
+
+  it('guards disconnected attributeChangedCallback on all Wave 20 WC elements', () => {
+    const summary = document.createElement(MONOK_ERROR_SUMMARY_TAG) as MonokErrorSummaryElement;
+    summary.setAttribute('label', 'Form errors');
+    expect(summary.hasAttribute('role')).toBe(false);
+    expect(summary.hasAttribute('tabindex')).toBe(false);
+
+    const kbd = document.createElement(MONOK_KBD_SHORTCUT_TAG) as MonokKbdShortcutElement;
+    kbd.setAttribute('hotkey', 'Mod+Shift+K');
+    kbd.setAttribute('platform', 'mac');
+    expect(kbd.hasAttribute('data-platform')).toBe(false);
+    expect(kbd.textContent).toBe('');
+
+    const wizard = document.createElement(MONOK_WIZARD_TAG) as MonokWizardElement;
+    wizard.setAttribute('step', '1');
+    wizard.setAttribute('linear', '');
+    expect(wizard.hasAttribute('data-step')).toBe(false);
+
+    const metric = document.createElement(MONOK_METRIC_TILE_TAG) as MonokMetricTileElement;
+    metric.setAttribute('trend', 'up');
+    metric.setAttribute('label', 'Revenue');
+    expect(metric.hasAttribute('data-trend')).toBe(false);
+  });
+
+  it('sets alert ARIA, focusSummary(), and focuses target fields on href click in mk-wc-error-summary', () => {
+    const field = document.createElement('input');
+    field.id = 'billing-email';
+    const scrollIntoView = vi.fn();
+    Object.defineProperty(field, 'scrollIntoView', { configurable: true, value: scrollIntoView });
+    document.body.appendChild(field);
+
+    const summary = document.createElement(MONOK_ERROR_SUMMARY_TAG) as MonokErrorSummaryElement;
+    const list = document.createElement('ul');
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.setAttribute('href', '#billing-email');
+    link.setAttribute('data-part', 'link');
+    link.textContent = 'Enter a valid billing email';
+    item.appendChild(link);
+    list.appendChild(item);
+    summary.appendChild(list);
+    document.body.appendChild(summary);
+
+    // Non-destructive child identity & ARIA defaults
+    expect(summary.firstChild).toBe(list);
+    expect(summary.getAttribute('data-scope')).toBe('error-summary');
+    expect(summary.getAttribute('role')).toBe('alert');
+    expect(summary.getAttribute('tabindex')).toBe('-1');
+
+    summary.focusSummary();
+    expect(document.activeElement).toBe(summary);
+
+    const clickEvent = new MouseEvent('click', { bubbles: true, cancelable: true });
+    link.dispatchEvent(clickEvent);
+    expect(clickEvent.defaultPrevented).toBe(true);
+    expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'center' });
+    expect(document.activeElement).toBe(field);
+  });
+
+  it('formats Mod+Shift+K for mac vs other non-destructively in mk-wc-kbd-shortcut', () => {
+    const macKbd = document.createElement(MONOK_KBD_SHORTCUT_TAG) as MonokKbdShortcutElement;
+    macKbd.setAttribute('hotkey', 'Mod+Shift+K');
+    macKbd.setAttribute('platform', 'mac');
+    const labelSpan = document.createElement('span');
+    labelSpan.setAttribute('data-part', 'label');
+    macKbd.appendChild(labelSpan);
+    document.body.appendChild(macKbd);
+
+    expect(macKbd.firstChild).toBe(labelSpan);
+    expect(labelSpan.textContent).toBe('⇧⌘K');
+    expect(macKbd.getAttribute('data-platform')).toBe('mac');
+    expect(macKbd.formatted).toBe('⇧⌘K');
+
+    macKbd.setAttribute('platform', 'other');
+    expect(labelSpan.textContent).toBe('Ctrl+Shift+K');
+    expect(macKbd.formatted).toBe('Ctrl+Shift+K');
+
+    // Empty host writes directly to host textContent
+    const bareKbd = document.createElement(MONOK_KBD_SHORTCUT_TAG) as MonokKbdShortcutElement;
+    bareKbd.setAttribute('hotkey', 'Mod+K');
+    document.body.appendChild(bareKbd);
+    expect(bareKbd.textContent).toBe('Ctrl+K');
+    bareKbd.setAttribute('platform', 'mac');
+    expect(bareKbd.textContent).toBe('⌘K');
+  });
+
+  it('syncs step statuses, panels, next/prev controls, and emits stepchange on mk-wc-wizard', () => {
+    const wizard = document.createElement(MONOK_WIZARD_TAG) as MonokWizardElement;
+    wizard.setAttribute('step', '0');
+
+    const stepIds = ['account', 'billing', 'confirm'];
+    const steps = stepIds.map((id) => {
+      const btn = document.createElement('button');
+      btn.setAttribute('data-part', 'step');
+      btn.setAttribute('data-step-id', id);
+      btn.textContent = id;
+      return btn;
+    });
+    const panels = stepIds.map((id) => {
+      const p = document.createElement('div');
+      p.setAttribute('data-part', 'panel');
+      p.textContent = `${id} panel`;
+      return p;
+    });
+    const prevBtn = document.createElement('button');
+    prevBtn.setAttribute('data-part', 'prev');
+    prevBtn.textContent = 'Back';
+    const nextBtn = document.createElement('button');
+    nextBtn.setAttribute('data-part', 'next');
+    nextBtn.textContent = 'Continue';
+
+    wizard.append(...steps, ...panels, prevBtn, nextBtn);
+    document.body.appendChild(wizard);
+
+    expect(steps[0]!.getAttribute('data-status')).toBe('active');
+    expect(steps[0]!.getAttribute('aria-current')).toBe('step');
+    expect(steps[1]!.getAttribute('data-status')).toBe('pending');
+    expect(panels[0]!.hidden).toBe(false);
+    expect(panels[1]!.hidden).toBe(true);
+    expect(prevBtn.disabled).toBe(true);
+    expect(nextBtn.disabled).toBe(false);
+
+    const events: MonokWizardStepChangeDetail[] = [];
+    wizard.addEventListener('stepchange', (ev) => {
+      events.push((ev as CustomEvent<MonokWizardStepChangeDetail>).detail);
+    });
+
+    nextBtn.click();
+    expect(wizard.step).toBe(1);
+    expect(wizard.getAttribute('step')).toBe('1');
+    expect(steps[0]!.getAttribute('data-status')).toBe('completed');
+    expect(steps[0]!.hasAttribute('aria-current')).toBe(false);
+    expect(steps[1]!.getAttribute('data-status')).toBe('active');
+    expect(steps[1]!.getAttribute('aria-current')).toBe('step');
+    expect(panels[0]!.hidden).toBe(true);
+    expect(panels[1]!.hidden).toBe(false);
+    expect(prevBtn.disabled).toBe(false);
+
+    nextBtn.click();
+    expect(wizard.step).toBe(2);
+    expect(nextBtn.disabled).toBe(true);
+
+    prevBtn.click();
+    expect(wizard.step).toBe(1);
+
+    // Linear mode blocks clicking ahead but permits stepping backward
+    wizard.setAttribute('linear', '');
+    steps[2]!.click();
+    expect(wizard.step).toBe(1);
+    steps[0]!.click();
+    expect(wizard.step).toBe(0);
+
+    expect(events).toEqual([
+      { step: 1, previousStep: 0, total: 3, stepId: 'billing' },
+      { step: 2, previousStep: 1, total: 3, stepId: 'confirm' },
+      { step: 1, previousStep: 2, total: 3, stepId: 'billing' },
+      { step: 0, previousStep: 1, total: 3, stepId: 'account' },
+    ]);
+    expect(wizard.querySelectorAll('[data-part="panel"]')[2]).toBe(panels[2]);
+  });
+
+  it('syncs data-trend and dynamic aria-label on [data-part="delta"] in mk-wc-metric-tile', () => {
+    const tile = document.createElement(MONOK_METRIC_TILE_TAG) as MonokMetricTileElement;
+    tile.setAttribute('trend', 'up');
+    tile.setAttribute('label', 'Active seats');
+
+    const delta = document.createElement('span');
+    delta.setAttribute('data-part', 'delta');
+    delta.textContent = '+12.4%';
+    tile.appendChild(delta);
+    document.body.appendChild(tile);
+
+    expect(tile.firstChild).toBe(delta);
+    expect(tile.getAttribute('data-scope')).toBe('metric-tile');
+    expect(tile.getAttribute('data-trend')).toBe('up');
+    expect(tile.getAttribute('aria-label')).toBe('Active seats');
+    expect(delta.getAttribute('data-trend')).toBe('up');
+    expect(delta.getAttribute('aria-label')).toBe('Trending up: +12.4%');
+
+    tile.setAttribute('trend', 'down');
+    delta.textContent = '-3.1%';
+    tile.refresh();
+    expect(tile.getAttribute('data-trend')).toBe('down');
+    expect(delta.getAttribute('data-trend')).toBe('down');
+    expect(delta.getAttribute('aria-label')).toBe('Trending down: -3.1%');
+
+    tile.setAttribute('trend', 'invalid');
+    expect(tile.trend).toBe('flat');
+    expect(delta.getAttribute('data-trend')).toBe('flat');
+    expect(delta.getAttribute('aria-label')).toBe('No change: -3.1%');
+
+    // Hand-authored aria-label on delta is preserved
+    delta.setAttribute('aria-label', 'Custom delta label');
+    tile.setAttribute('trend', 'up');
+    expect(delta.getAttribute('aria-label')).toBe('Custom delta label');
   });
 });

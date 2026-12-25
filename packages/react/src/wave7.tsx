@@ -84,7 +84,7 @@ export function TreeView({ className, ...coreProps }: CoreTreeViewProps & { clas
             aria-disabled={node.disabled ? 'true' : undefined}
             data-scope="tree-view"
             data-part="item"
-            style={{ paddingLeft: node.depth * 16 + 4 }}
+            style={{ paddingInlineStart: node.depth * 16 + 4 }}
           >
             <button
               ref={(el) => {
@@ -107,7 +107,7 @@ export function TreeView({ className, ...coreProps }: CoreTreeViewProps & { clas
                 else if (e.key === 'Home') { e.preventDefault(); keyboardNavRef.current = true; send({ type: 'NAVIGATE', direction: 'first' }); }
                 else if (e.key === 'End') { e.preventDefault(); keyboardNavRef.current = true; send({ type: 'NAVIGATE', direction: 'last' }); }
               }}
-              style={{ border: 0, background: selected ? 'var(--mk-solid-well, #F1F3F6)' : 'transparent', padding: '5px 8px', borderRadius: 8, width: '100%', textAlign: 'left', cursor: 'pointer', display: 'flex', gap: 6, alignItems: 'center' }}
+              style={{ border: 0, background: selected ? 'var(--mk-solid-well, #F1F3F6)' : 'transparent', padding: '5px 8px', borderRadius: 8, width: '100%', textAlign: 'start', cursor: 'pointer', display: 'flex', gap: 6, alignItems: 'center' }}
             >
               <span aria-hidden="true" style={{ width: 12, fontSize: 10 }}>
                 {node.hasChildren ? (node.expanded ? '▾' : '▸') : ''}
@@ -204,7 +204,7 @@ export function Cascader({ className, ...coreProps }: CoreCascaderProps & { clas
                     background: selected ? 'var(--mk-solid-well, #F1F3F6)' : 'transparent',
                     padding: '6px 10px',
                     borderRadius: 8,
-                    textAlign: 'left',
+                    textAlign: 'start',
                     fontWeight: selected ? 600 : 400,
                     cursor: 'pointer',
                   }}

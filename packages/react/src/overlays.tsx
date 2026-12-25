@@ -9,6 +9,7 @@ import {
   type ProgressProps as CoreProgressProps,
   type TooltipProps as CoreTooltipProps,
 } from '@monok-ui/core';
+import { isImeComposing } from '@monok-ui/dom';
 import { useMachine } from './use-machine.js';
 
 export function Progress({
@@ -112,6 +113,7 @@ export function Tooltip({
       onFocus={() => send({ type: 'FOCUS' })}
       onBlur={() => send({ type: 'BLUR' })}
       onKeyDown={(e) => {
+        if (isImeComposing(e.nativeEvent)) return;
         if (e.key === 'Escape') send({ type: 'ESCAPE' });
       }}
     >
@@ -139,6 +141,7 @@ export function Popover({
       data-part="root"
       style={{ position: 'relative', display: 'inline-flex' }}
       onKeyDown={(e) => {
+        if (isImeComposing(e.nativeEvent)) return;
         if (e.key === 'Escape' && snapshot.open) {
           e.preventDefault();
           send({ type: 'CLOSE' });

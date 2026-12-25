@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui/monok-ui",
   "designPack": "@monok/liquid-glass",
   "ai": {
-    "summary": "Optional optical glass Design Pack scoped under [data-mk-design='glass'] (--mk-glass-*) covering 11 component stylesheets (button, switch, sheet, dock, pill, card, tabs, alert-dialog, toast, carousel, avatar-group) with RTL logical CSS, forced-colors blur-disable, and @supports/prefers-reduced-transparency solid fallbacks.",
+    "summary": "Optional optical glass Design Pack scoped under [data-mk-design='glass'] (--mk-glass-*) covering 13 component stylesheets (incl. carousel, avatar-group, editable, error-summary) with RTL logical CSS, forced-colors blur-disable, and @supports/prefers-reduced-transparency solid fallbacks.",
     "useWhen": ["Opt-in consumer media, dock, or showcase surfaces layered over vibrant imagery"],
     "avoidWhen": ["Default high-density productivity screens (prefer official zero-blur Sculpted Solid)"]
   },
@@ -20,7 +20,7 @@
       "distribution": "package",
       "maturity": "preview",
       "package": { "name": "@monok-ui/design-liquid-glass", "version": "^0.3.0", "subpath": "./index.css" },
-      "features": ["optical-lens", "reduced-transparency-fallback", "supports-fallback", "rtl-logical-css", "forced-colors-hcm", "wcag-aa", "dock", "pill", "card", "tabs", "alert-dialog", "toast", "carousel", "avatar-group"]
+      "features": ["optical-lens", "reduced-transparency-fallback", "supports-fallback", "rtl-logical-css", "forced-colors-hcm", "wcag-aa", "dock", "pill", "card", "tabs", "alert-dialog", "toast", "carousel", "avatar-group", "editable", "error-summary"]
     }
   ]
 }

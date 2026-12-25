@@ -31,7 +31,7 @@ export function AiMessageBubble({
         {children}
       </div>
       {meta ? (
-        <div style={{ fontSize: 11.5, opacity: 0.72, paddingLeft: 4, paddingRight: 4 }}>
+        <div style={{ fontSize: 11.5, opacity: 0.72, paddingInline: 4 }}>
           {meta}
         </div>
       ) : null}

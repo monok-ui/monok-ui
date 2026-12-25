@@ -4,7 +4,19 @@ All notable changes to **Monok UI** are recorded here chronologically.
 
 ## Unreleased (2026-12-26)
 
-### Waves 17–19 (`MUI-P-067..083`, `MUI-H-026..030`)
+### Waves 20–21 (`MUI-P-084..101`, `MUI-H-031..035`)
+- **Gate 7 Permanent Runtime Safety Invariants**: Added [`scripts/verify-adapter-invariants.ts`](./scripts/verify-adapter-invariants.ts) enforcing `'use client';`, `isImeComposing`, `cachedKey` projection memoization, and zero inline physical directional styles (**135/135 PASS**). Upgraded CI and quality docs to **7 gates**.
+- **Deep Bug-Hunt Fixes**:
+  - `pin-input.ts` & React `PinInput`: memoized `cells`, added `numericOnly` SMS OTP sanitization (`"Code: 123-456"` → `"123456"`), mid-code splice paste (`index`), duplicate `onComplete` suppression, and Safari `autocomplete="one-time-code"` multi-char `onChange` routing.
+  - `combobox.ts`: memoized `filteredItems` and rejected disabled `HIGHLIGHT`.
+  - Fixed 6 missing `isImeComposing` guards in `overlays.tsx`/`wave4.tsx` + `Alt+T` in `ToastViewport`; converted all remaining inline physical directional styles across React/Vue/Angular (`0` remaining) + RN `AvatarGroup` `marginStart` + React `Slider` `insetInlineStart`.
+  - Aligned `packages/tokens/src/contrast.ts` sRGB threshold from `0.03928` to WCAG 2.1 `0.04045`.
+  - Reused shared `copyTextToClipboard` inside React `CopyButton`.
+- **SSR-Safe Hooks, Viewport & RN Wizard**: Added `@monok-ui/core/viewport` (**53** subpaths), `@monok-ui/dom/media`, React/Vue `useMediaQuery`/`useReducedMotion`/`useColorScheme`/`useForcedColors`/`useClipboard`, and RN `Wizard`; refreshed `skills/monok-author/SKILL.md`.
+- **Helium Platforms & Authoring Guides**: `Editorial` reached **14** modules, `Liquid Glass` reached **13** optical modules, `@monok-ui/wc` reached **30 elements (36/36)**, `@monok-ui/mp` added `selection.ts` and reached **35 SFCs (11/11)**, and added `COMMUNITY_SUBMISSION_GUIDE.md` + `DESIGN_PACK_AUTHORING.md`.
+- **Verified Totals**: **101 MIT manifests**, **231 target impls**, **219 verified exports**, **193 Vitest tests (35 files)**, **160 website checks**, **7 mechanical gates ALL PASS**.
+
+### Waves 17–19 (`f2d16bd` / `6ef3c7e`)
 - **Cross-Platform Hotkeys Engine**: Added zero-DOM `@monok-ui/core/hotkeys` (`Mod` → `Cmd`/`Ctrl`, IME guard, macOS `Meta` keyup-drop reset tracker), DOM `bindHotkeys`, and React/Vue/Angular `useHotkeys` / `KbdShortcut` parity (`goal-w17-hotkeys.test.ts` **6/6**).
 - **Enterprise Forms, History & Selection**: Added zero-DOM `wizard`, `history`, `error-summary`, and `selection` contracts (**52** core subpaths), DOM GOV.UK focus recovery helpers, three-framework `MkErrorSummary`, and Sculpted Solid `wave18.css` (**24** CSS modules).
 - **RN Native Bridge Parity**: Exposed `presentDatePicker` on Swift & Kotlin `MonokRnNativeModule` and added typed `presentNativeAlert` / `presentNativeDatePicker` safe-fallback JS helpers (`rn-native.test.ts` **5/5**).

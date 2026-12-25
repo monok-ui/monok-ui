@@ -29,7 +29,7 @@ export function Transfer({ className, ...coreProps }: CoreTransferProps & { clas
             type="button"
             disabled={item.disabled}
             onClick={() => send({ type: 'MOVE_TO_TARGET', ids: [item.id] })}
-            style={{ border: 0, background: 'var(--mk-solid-well, #F3F4F8)', padding: '6px 10px', borderRadius: 8, textAlign: 'left', cursor: 'pointer' }}
+            style={{ border: 0, background: 'var(--mk-solid-well, #F3F4F8)', padding: '6px 10px', borderRadius: 8, textAlign: 'start', cursor: 'pointer' }}
           >
             {item.label} →
           </button>
@@ -46,7 +46,7 @@ export function Transfer({ className, ...coreProps }: CoreTransferProps & { clas
             type="button"
             disabled={item.disabled}
             onClick={() => send({ type: 'MOVE_TO_SOURCE', ids: [item.id] })}
-            style={{ border: 0, background: 'var(--mk-solid-well, #F3F4F8)', padding: '6px 10px', borderRadius: 8, textAlign: 'left', cursor: 'pointer' }}
+            style={{ border: 0, background: 'var(--mk-solid-well, #F3F4F8)', padding: '6px 10px', borderRadius: 8, textAlign: 'start', cursor: 'pointer' }}
           >
             ← {item.label}
           </button>

@@ -94,6 +94,10 @@
     "./wave18": {
       "types": "./dist/wave18.d.ts",
       "import": "./dist/wave18.js"
+    },
+    "./wave20-hooks": {
+      "types": "./dist/wave20-hooks.d.ts",
+      "import": "./dist/wave20-hooks.js"
     }
   },
   "scripts": {

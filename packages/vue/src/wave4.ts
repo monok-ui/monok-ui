@@ -231,7 +231,7 @@ export const MkTimeline = defineComponent({
             h('span', { 'data-scope': 'timeline', 'data-part': 'dot', 'aria-hidden': 'true' }),
             h('div', [
               h('strong', item.title),
-              item.timestamp ? h('span', { style: { marginLeft: '8px', opacity: 0.6, fontSize: '11.5px' } }, item.timestamp) : null,
+              item.timestamp ? h('span', { style: { marginInlineStart: '8px', opacity: 0.6, fontSize: '11.5px' } }, item.timestamp) : null,
               item.description ? h('p', { style: { margin: '2px 0 0', fontSize: '12.5px', opacity: 0.76 } }, item.description) : null,
             ]),
           ])

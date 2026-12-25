@@ -28,6 +28,8 @@ interface ComboboxInternalState {
   inputValue: string;
   open: boolean;
   highlightedValue: string | null;
+  cachedKey: string;
+  cachedFiltered: ComboboxOption[];
 }
 
 export interface ComboboxSnapshot {
@@ -73,7 +75,12 @@ export function createComboboxMachine(initialProps: ComboboxProps): ComboboxMach
     const value = props.value !== undefined ? props.value : internal.value;
     const inputValue = props.inputValue !== undefined ? props.inputValue : internal.inputValue;
     const open = props.open !== undefined ? props.open : internal.open;
-    const filteredItems = filterOptions(props.items, inputValue);
+    const cacheKey = `${inputValue}::${JSON.stringify(props.items)}`;
+    if (internal.cachedKey !== cacheKey) {
+      internal.cachedKey = cacheKey;
+      internal.cachedFiltered = filterOptions(props.items, inputValue);
+    }
+    const filteredItems = internal.cachedFiltered;
     const selectedOption = props.items.find((i) => i.value === value) ?? null;
     const highlightValid =
       internal.highlightedValue !== null &&
@@ -104,6 +111,8 @@ export function createComboboxMachine(initialProps: ComboboxProps): ComboboxMach
       inputValue: initialLabel,
       open: initialProps.open ?? initialProps.defaultOpen ?? false,
       highlightedValue: initialValue,
+      cachedKey: '',
+      cachedFiltered: [],
     },
     projectSnapshot: project,
     onPropsChange(state, _prev, next) {
@@ -142,8 +151,11 @@ export function createComboboxMachine(initialProps: ComboboxProps): ComboboxMach
             highlightedValue: nextFiltered.find((i) => !i.disabled)?.value ?? null,
           };
         }
-        case 'HIGHLIGHT':
+        case 'HIGHLIGHT': {
+          const target = props.items.find((i) => i.value === event.value);
+          if (!target || target.disabled) return state;
           return { ...state, highlightedValue: event.value };
+        }
         case 'NAVIGATE': {
           if (enabled.length === 0) return state;
           const idx = enabled.findIndex((i) => i.value === snap.highlightedValue);
@@ -168,10 +180,12 @@ export function createComboboxMachine(initialProps: ComboboxProps): ComboboxMach
             props.onOpenChange?.(false);
           });
           return {
+            ...state,
             value: props.value !== undefined ? state.value : option.value,
             inputValue: props.inputValue !== undefined ? state.inputValue : option.label,
             open: props.open !== undefined ? state.open : false,
             highlightedValue: option.value,
+            cachedKey: '',
           };
         }
         case 'CLEAR':

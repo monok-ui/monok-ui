@@ -52,6 +52,10 @@
       "types": "./dist/number-format.d.ts",
       "import": "./dist/number-format.js"
     },
+    "./selection": {
+      "types": "./dist/selection.d.ts",
+      "import": "./dist/selection.js"
+    },
     "./sfc/*": "./sfc/*"
   },
   "scripts": {

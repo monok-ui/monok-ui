@@ -15,7 +15,7 @@ Zero-blur Editorial ink & serif Design Pack for Monok UI (`0.3.0`, MIT).
 
 | Export | Output File |
 | :--- | :--- |
-| `@monok-ui/design-editorial/index.css` | `./dist/index.css` (layers + tokens + all 8 components) |
+| `@monok-ui/design-editorial/index.css` | `./dist/index.css` (layers + tokens + all 14 components) |
 | `@monok-ui/design-editorial/tokens.css` | `./dist/tokens.web.css` |
 | `@monok-ui/design-editorial/tokens.json` | `./dist/tokens.native.json` |
 | `@monok-ui/design-editorial/button.css` | `./dist/button.css` |
@@ -26,6 +26,12 @@ Zero-blur Editorial ink & serif Design Pack for Monok UI (`0.3.0`, MIT).
 | `@monok-ui/design-editorial/badge.css` | `./dist/badge.css` |
 | `@monok-ui/design-editorial/dialog.css` | `./dist/dialog.css` |
 | `@monok-ui/design-editorial/toast.css` | `./dist/toast.css` |
+| `@monok-ui/design-editorial/carousel.css` | `./dist/carousel.css` |
+| `@monok-ui/design-editorial/timeline.css` | `./dist/timeline.css` |
+| `@monok-ui/design-editorial/code-block.css` | `./dist/code-block.css` |
+| `@monok-ui/design-editorial/editable.css` | `./dist/editable.css` |
+| `@monok-ui/design-editorial/empty-state.css` | `./dist/empty-state.css` |
+| `@monok-ui/design-editorial/error-summary.css` | `./dist/error-summary.css` |
 
 `package.json` sets `"sideEffects": ["**/*.css"]` so bundlers preserve CSS imports.
 

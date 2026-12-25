@@ -57,7 +57,7 @@ export function Textarea({
         onChange={(e) => handleChange(e.target.value)}
       />
       {maxLength !== undefined ? (
-        <span style={{ fontSize: 11.5, opacity: 0.65, textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>
+        <span style={{ fontSize: 11.5, opacity: 0.65, textAlign: 'end', fontVariantNumeric: 'tabular-nums' }}>
           {current.length} / {maxLength}
         </span>
       ) : null}

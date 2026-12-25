@@ -8,3 +8,4 @@ export * from './picker.js';
 export * from './form-validation.js';
 export * from './date-range.js';
 export * from './number-format.js';
+export * from './selection.js';

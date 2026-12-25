@@ -50,3 +50,4 @@ export * from './machines/wizard.js';
 export * from './machines/history.js';
 export * from './machines/error-summary.js';
 export * from './machines/selection.js';
+export * from './machines/viewport.js';

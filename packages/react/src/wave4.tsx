@@ -12,6 +12,7 @@ import {
   type FileUploadProps as CoreFileUploadProps,
   type HoverCardProps as CoreHoverCardProps,
 } from '@monok-ui/core';
+import { copyTextToClipboard, isImeComposing } from '@monok-ui/dom';
 import { useMachine } from './use-machine.js';
 
 export interface CountDownProps extends CoreCountdownProps {
@@ -215,6 +216,7 @@ export function HoverCard({ trigger, children, className, ...coreProps }: HoverC
       onFocus={() => send({ type: 'FOCUS' })}
       onBlur={() => send({ type: 'BLUR' })}
       onKeyDown={(e) => {
+        if (isImeComposing(e.nativeEvent)) return;
         if (e.key === 'Escape') send({ type: 'ESCAPE' });
       }}
     >
@@ -260,6 +262,7 @@ export function ContextMenu({
       }
     };
     const onKeyDown = (e: KeyboardEvent) => {
+      if (isImeComposing(e)) return;
       if (e.key === 'Escape') send({ type: 'CLOSE' });
       else if (e.key === 'ArrowDown') {
         e.preventDefault();
@@ -358,6 +361,7 @@ export function FileUpload({
           if (snapshot.canAddMore) inputRef.current?.click();
         }}
         onKeyDown={(e) => {
+          if (isImeComposing(e.nativeEvent)) return;
           if ((e.key === 'Enter' || e.key === ' ') && snapshot.canAddMore) {
             e.preventDefault();
             inputRef.current?.click();
@@ -446,9 +450,7 @@ export function CopyButton({
       data-state={copied ? 'completed' : 'idle'}
       className={className}
       onClick={() => {
-        if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-          void navigator.clipboard.writeText(value).catch(() => {});
-        }
+        void copyTextToClipboard(value);
         setCopied(true);
         onCopy?.(value);
       }}
@@ -503,6 +505,7 @@ export function Fab({
       data-part="root"
       className={className}
       onKeyDown={(e) => {
+        if (isImeComposing(e.nativeEvent)) return;
         if (e.key === 'Escape' && open) {
           e.preventDefault();
           setOpen(false);

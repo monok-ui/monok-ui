@@ -15,3 +15,4 @@ export * from './wave9-parity.js';
 export * from './wave15.js';
 export * from './wave17-hotkeys.js';
 export * from './wave18.js';
+export * from './wave20-hooks.js';

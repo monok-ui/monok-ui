@@ -11,13 +11,14 @@ Optional optical Liquid Glass Design Pack for Monok UI with specular inner highl
 - **Graded fallbacks**: every translucent component stylesheet includes:
   - `@supports not (backdrop-filter: blur(1px))` → opaque `--mk-glass-solid-fallback-bg` / `--mk-glass-solid-fallback-border`
   - `@media (prefers-reduced-transparency: reduce)` → disables blur and uses high-contrast `--mk-glass-reduced-bg` / `--mk-glass-reduced-border`
+  - `@media (forced-colors: active)` → disables blur (`backdrop-filter: none`) and maps colors to system keywords (`Canvas`, `CanvasText`, `ButtonText`, `Highlight`, `LinkText`, `GrayText`)
 - **CSS cascade**: wrapped in `@layer monok.tokens` and `@layer monok.components` so it coexists cleanly alongside `sculpted-solid` and `editorial` on the same page
 
 ## Subpath Exports
 
 | Export | Output File |
 | :--- | :--- |
-| `@monok-ui/design-liquid-glass/index.css` | `./dist/index.css` (layers + tokens + all 9 components) |
+| `@monok-ui/design-liquid-glass/index.css` | `./dist/index.css` (layers + tokens + all 13 components) |
 | `@monok-ui/design-liquid-glass/tokens.css` | `./dist/tokens.web.css` |
 | `@monok-ui/design-liquid-glass/tokens.json` | `./dist/tokens.native.json` |
 | `@monok-ui/design-liquid-glass/button.css` | `./dist/button.css` |
@@ -29,6 +30,10 @@ Optional optical Liquid Glass Design Pack for Monok UI with specular inner highl
 | `@monok-ui/design-liquid-glass/tabs.css` | `./dist/tabs.css` |
 | `@monok-ui/design-liquid-glass/alert-dialog.css` | `./dist/alert-dialog.css` |
 | `@monok-ui/design-liquid-glass/toast.css` | `./dist/toast.css` |
+| `@monok-ui/design-liquid-glass/carousel.css` | `./dist/carousel.css` |
+| `@monok-ui/design-liquid-glass/avatar-group.css` | `./dist/avatar-group.css` |
+| `@monok-ui/design-liquid-glass/editable.css` | `./dist/editable.css` |
+| `@monok-ui/design-liquid-glass/error-summary.css` | `./dist/error-summary.css` |
 
 `package.json` sets `"sideEffects": ["**/*.css"]` so bundlers preserve CSS imports.
 

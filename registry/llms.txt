@@ -4,7 +4,7 @@
 > Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
 
 Generated: 2026-12-26T00:00:00.000Z
-Total Indexed Items: 100
+Total Indexed Items: 101
 
 ## AI Discovery & Installation
 
@@ -48,7 +48,7 @@ Total Indexed Items: 100
 
 ### @monok/editorial-pack (Editorial Design Pack v0.3.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/editorial`
-- Summary: Zero-blur high-craft editorial Design Pack scoped under [data-mk-design='editorial'] (--mk-editorial-*) covering 11 component stylesheets (button, card, tabs, accordion, input, badge, dialog, toast, carousel, timeline, code-block) with RTL logical CSS, forced-colors HCM, and WCAG 2.1 AA contrast.
+- Summary: Zero-blur high-craft editorial Design Pack scoped under [data-mk-design='editorial'] (--mk-editorial-*) covering 14 component stylesheets (incl. carousel, timeline, code-block, editable, empty-state, error-summary) with RTL logical CSS, forced-colors HCM, and WCAG 2.1 AA contrast.
 - Use when: Editorial landing pages, portfolios, magazine layouts, and expressive contrast-first products coexisting alongside Sculpted Solid
 - Avoid when: Apps expecting optical frosted backdrop-filter surfaces (use @monok/liquid-glass-pack)
 - Targets: css/web (package, preview)
@@ -104,11 +104,19 @@ Total Indexed Items: 100
 
 ### @monok/liquid-glass-pack (Liquid Glass Design Pack v0.3.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/liquid-glass`
-- Summary: Optional optical glass Design Pack scoped under [data-mk-design='glass'] (--mk-glass-*) covering 11 component stylesheets (button, switch, sheet, dock, pill, card, tabs, alert-dialog, toast, carousel, avatar-group) with RTL logical CSS, forced-colors blur-disable, and @supports/prefers-reduced-transparency solid fallbacks.
+- Summary: Optional optical glass Design Pack scoped under [data-mk-design='glass'] (--mk-glass-*) covering 13 component stylesheets (incl. carousel, avatar-group, editable, error-summary) with RTL logical CSS, forced-colors blur-disable, and @supports/prefers-reduced-transparency solid fallbacks.
 - Use when: Opt-in consumer media, dock, or showcase surfaces layered over vibrant imagery
 - Avoid when: Default high-density productivity screens (prefer official zero-blur Sculpted Solid)
 - Targets: css/web (package, preview)
 - Manifest: `manifests/liquid-glass-pack.manifest.json`
+
+### @monok/media-hooks (SSR-Safe Media, Clipboard & Viewport Hooks v0.2.0)
+- Tier: `official` | License: `MIT` | Contract: `@monok/viewport@1.0.0`
+- Summary: SSR-hydration-safe useMediaQuery, useReducedMotion, useColorScheme, useForcedColors, and useClipboard hooks (React & Vue) backed by @monok-ui/dom/media and pure @monok-ui/core/viewport breakpoint & infinite-scroll helpers.
+- Use when: Respecting OS reduced-motion, color-scheme, and forced-colors preferences without SSR hydration mismatches; Safe clipboard copy with hidden-textarea execCommand fallback in restricted WebViews
+- Avoid when: Mini-Program runtimes lacking matchMedia/document globals (use @monok-ui/mp helpers)
+- Targets: react/web (package, preview); vue/web (package, preview); react-native/ios:fabric (package, preview)
+- Manifest: `manifests/media-hooks.manifest.json`
 
 ### @monok/mentions (Mentions Trigger Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/mentions@1.0.0`
@@ -792,7 +800,7 @@ Total Indexed Items: 100
 
 ### @monok/uni-app-sfc (uni-app Easycom SFCs & Zero-DOM Models v0.3.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, FormValidation models, and 30 easycom Vue 3 SFC templates.
+- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation models, and 35 easycom Vue 3 SFC templates.
 - Use when: Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals
 - Avoid when: Browser-only React/Vue apps (use @monok-ui/react or @monok-ui/vue)
 - Targets: uni-app/mp-weixin-webview (package, preview); uni-app/h5 (package, preview)
@@ -800,7 +808,7 @@ Total Indexed Items: 100
 
 ### @monok/wc-primitives (Tier-2 Light DOM Web Components v0.4.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: 26 Tier-2 non-destructive Light DOM Web Components (button, switch, badge, checkbox, tabs, accordion, dialog, slider, tooltip, rating, progress, countdown, number-input, alert-dialog, copy-button, tag, notice-bar, avatar-group, carousel, timeline, code-block, password-input, editable, empty-state, live-region, scroll-area) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
+- Summary: 30 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
 - Use when: Integrating Sculpted Solid primitives into Svelte 5, SolidJS, Astro, Angular, or plain HTML without wrapper overhead
 - Avoid when: React or Vue applications where Tier-1 packages (@monok-ui/react, @monok-ui/vue) provide tighter ergonomics
 - Targets: wc/web:light-dom (package, preview)
@@ -811,5 +819,5 @@ Total Indexed Items: 100
 - Summary: Zero-DOM ES2022 state contracts for step-gated multi-step Wizards (@monok-ui/core ./wizard) and bounded Undo/Redo History stacks (@monok-ui/core ./history).
 - Use when: Onboarding flows, checkout wizards, settings forms, and signature/canvas undo stacks
 - Avoid when: Full client-side router navigation
-- Targets: react/web (package, preview); vue/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); react-native/ios:fabric (package, experimental)
 - Manifest: `manifests/wizard-history.manifest.json`

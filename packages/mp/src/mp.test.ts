@@ -7,6 +7,7 @@ import {
   createDateRangePresets,
   createIndexBarModel,
   createMpOverlayHost,
+  createMpSelectionModel,
   createPickerModel,
   createSwipeCellModel,
   calculateDayCount,
@@ -573,5 +574,97 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     expect(clampStepValue(7, 10, 0, 2)).toBe(8);
     expect(clampStepValue(Number.NaN, 2, 10, 1)).toBe(2);
     expect(clampStepValue(3.33, 0, 10, 0)).toBe(3.33);
+  });
+
+  it('supports single/multiple, toggle, toggleAll, clear, indeterminate, and disabled exclusion in MpSelectionModel', () => {
+    const changes: string[][] = [];
+    const multi = createMpSelectionModel({
+      keys: ['a', 'b', 'c', 'd'],
+      disabledKeys: ['c'],
+      initialSelectedKeys: ['a', 'c', 'missing'],
+      onSelectionChange: (keys) => changes.push(keys),
+    });
+
+    // Disabled and unknown initial keys are filtered out
+    expect(multi.getSnapshot()).toEqual({
+      mode: 'multiple',
+      selectedKeys: ['a'],
+      selectedCount: 1,
+      selectableCount: 3,
+      allSelected: false,
+      someSelected: true,
+      indeterminate: true,
+    });
+    expect(multi.isSelected('a')).toBe(true);
+    expect(multi.isSelected('c')).toBe(false);
+
+    // Disabled and unknown keys are ignored on toggle
+    expect(multi.toggle('c')).toBe(false);
+    expect(multi.toggle('z')).toBe(false);
+
+    // toggleAll selects all enabled keys (excludes disabled 'c')
+    expect(multi.toggleAll()).toBe(true);
+    expect(multi.getSnapshot()).toEqual({
+      mode: 'multiple',
+      selectedKeys: ['a', 'b', 'd'],
+      selectedCount: 3,
+      selectableCount: 3,
+      allSelected: true,
+      someSelected: true,
+      indeterminate: false,
+    });
+
+    // toggleAll again clears all
+    expect(multi.toggleAll()).toBe(true);
+    expect(multi.getSnapshot().selectedKeys).toEqual([]);
+    expect(multi.getSnapshot().allSelected).toBe(false);
+    expect(multi.getSnapshot().indeterminate).toBe(false);
+
+    // Clear when empty is a no-op
+    expect(multi.clear()).toBe(false);
+
+    // Toggle individual items & subscribe
+    const seen: number[] = [];
+    const unsub = multi.subscribe((snap) => seen.push(snap.selectedCount));
+    expect(multi.toggle('b')).toBe(true);
+    expect(multi.toggle('d')).toBe(true);
+    expect(multi.getSnapshot().indeterminate).toBe(true);
+    expect(multi.clear()).toBe(true);
+    unsub();
+    expect(seen).toEqual([1, 2, 0]);
+
+    // Pruning via setKeys removes newly-disabled key
+    expect(multi.selectAll()).toBe(true);
+    multi.setKeys(['a', 'b', 'd'], ['b']);
+    expect(multi.getSnapshot().selectedKeys).toEqual(['a', 'd']);
+    expect(multi.getSnapshot().allSelected).toBe(true);
+    expect(multi.getSnapshot().selectableCount).toBe(2);
+
+    // Single mode replaces selection, toggles off same key, blocks toggleAll
+    const single = createMpSelectionModel({
+      mode: 'single',
+      keys: ['x', 'y', 'z'],
+      disabledKeys: ['z'],
+    });
+    expect(single.toggleAll()).toBe(false);
+    expect(single.selectAll()).toBe(false);
+    expect(single.toggle('z')).toBe(false);
+    expect(single.toggle('x')).toBe(true);
+    expect(single.getSnapshot().selectedKeys).toEqual(['x']);
+    expect(single.getSnapshot().indeterminate).toBe(true);
+    expect(single.toggle('y')).toBe(true);
+    expect(single.getSnapshot().selectedKeys).toEqual(['y']);
+    expect(single.toggle('y')).toBe(true);
+    expect(single.getSnapshot().selectedKeys).toEqual([]);
+
+    expect(changes).toEqual([
+      ['a', 'b', 'd'],
+      [],
+      ['b'],
+      ['b', 'd'],
+      [],
+      ['a', 'b', 'd'],
+      ['a', 'd'],
+    ]);
   });
 });

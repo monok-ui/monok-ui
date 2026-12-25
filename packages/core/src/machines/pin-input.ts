@@ -7,6 +7,8 @@ export interface PinInputProps {
   length?: number;
   value?: string;
   defaultValue?: string;
+  /** Strips non-digit characters on SET_CHAR and PASTE (recommended for SMS OTP). */
+  numericOnly?: boolean;
   disabled?: boolean;
   readOnly?: boolean;
   onValueChange?: (value: string) => void;
@@ -16,6 +18,8 @@ export interface PinInputProps {
 interface PinInputInternalState {
   value: string;
   activeIndex: number;
+  cachedKey: string;
+  cachedCells: string[];
 }
 
 export interface PinInputSnapshot {
@@ -30,25 +34,37 @@ export interface PinInputSnapshot {
 
 export type PinInputEvent =
   | { type: 'SET_CHAR'; index: number; char: string }
-  | { type: 'PASTE'; text: string }
+  | { type: 'PASTE'; text: string; index?: number }
   | { type: 'BACKSPACE'; index: number }
   | { type: 'FOCUS'; index: number }
   | { type: 'CLEAR' };
 
 export type PinInputMachine = Machine<PinInputSnapshot, PinInputEvent, PinInputProps>;
 
+function sanitizePinText(raw: string, numericOnly: boolean): string {
+  return numericOnly ? raw.replace(/\D+/g, '') : raw.replace(/\s+/g, '');
+}
+
 export function createPinInputMachine(initialProps: PinInputProps = {}): PinInputMachine {
   const length = Math.max(1, initialProps.length ?? 6);
-  const initialValue = (initialProps.value ?? initialProps.defaultValue ?? '').slice(0, length);
+  const numericOnly = Boolean(initialProps.numericOnly);
+  const initialValue = sanitizePinText(
+    initialProps.value ?? initialProps.defaultValue ?? '',
+    numericOnly
+  ).slice(0, length);
 
   const project = (internal: PinInputInternalState, props: PinInputProps): PinInputSnapshot => {
     const len = Math.max(1, props.length ?? 6);
     const val = (props.value !== undefined ? props.value : internal.value).slice(0, len);
-    const cells = Array.from({ length: len }, (_, i) => val[i] ?? '');
+    const key = `${len}:${val}`;
+    if (internal.cachedKey !== key) {
+      internal.cachedKey = key;
+      internal.cachedCells = Array.from({ length: len }, (_, i) => val[i] ?? '');
+    }
     return {
       length: len,
       value: val,
-      cells,
+      cells: internal.cachedCells,
       activeIndex: Math.min(len - 1, Math.max(0, internal.activeIndex)),
       complete: val.length === len,
       disabled: Boolean(props.disabled),
@@ -58,29 +74,42 @@ export function createPinInputMachine(initialProps: PinInputProps = {}): PinInpu
 
   return createStoreMachine<PinInputInternalState, PinInputEvent, PinInputProps, PinInputSnapshot>({
     initialProps,
-    initialState: { value: initialValue, activeIndex: Math.min(length - 1, initialValue.length) },
+    initialState: {
+      value: initialValue,
+      activeIndex: Math.min(length - 1, initialValue.length),
+      cachedKey: '',
+      cachedCells: [],
+    },
     projectSnapshot: project,
     onPropsChange(state, _prev, next) {
       if (next.value === undefined) return state;
       const len = Math.max(1, next.length ?? 6);
       const val = next.value.slice(0, len);
-      return val === state.value ? state : { ...state, value: val };
+      return val === state.value ? state : { ...state, value: val, cachedKey: '' };
     },
     reduce(state, event, props, effects) {
       const snap = project(state, props);
-      if ((event.type === 'SET_CHAR' || event.type === 'PASTE' || event.type === 'BACKSPACE' || event.type === 'CLEAR') && (snap.disabled || snap.readOnly)) {
+      if (
+        (event.type === 'SET_CHAR' ||
+          event.type === 'PASTE' ||
+          event.type === 'BACKSPACE' ||
+          event.type === 'CLEAR') &&
+        (snap.disabled || snap.readOnly)
+      ) {
         return state;
       }
+
+      const isNumeric = Boolean(props.numericOnly);
 
       switch (event.type) {
         case 'FOCUS':
           return { ...state, activeIndex: Math.min(snap.length - 1, Math.max(0, event.index)) };
         case 'SET_CHAR': {
-          const ch = event.char.slice(-1);
-          if (!ch) return state;
+          const cleanChar = sanitizePinText(event.char, isNumeric).slice(-1);
+          if (!cleanChar) return state;
           const cells = [...snap.cells];
           const idx = Math.min(snap.length - 1, Math.max(0, event.index));
-          cells[idx] = ch;
+          cells[idx] = cleanChar;
           const nextValue = cells.join('').slice(0, snap.length);
           const nextActive = Math.min(snap.length - 1, idx + 1);
           effects.defer(() => {
@@ -91,18 +120,40 @@ export function createPinInputMachine(initialProps: PinInputProps = {}): PinInpu
           });
           return props.value !== undefined
             ? { ...state, activeIndex: nextActive }
-            : { value: nextValue, activeIndex: nextActive };
+            : { ...state, value: nextValue, activeIndex: nextActive, cachedKey: '' };
         }
         case 'PASTE': {
-          const clean = event.text.replace(/\s+/g, '').slice(0, snap.length);
-          const nextActive = Math.min(snap.length - 1, clean.length);
+          const clean = sanitizePinText(event.text, isNumeric);
+          if (!clean) return state;
+          const startIdx =
+            event.index !== undefined
+              ? Math.min(snap.length - 1, Math.max(0, event.index))
+              : 0;
+          let nextValue: string;
+          if (startIdx === 0) {
+            nextValue = clean.slice(0, snap.length);
+          } else {
+            const cells = [...snap.cells];
+            for (let i = 0; i < clean.length && startIdx + i < snap.length; i += 1) {
+              cells[startIdx + i] = clean[i]!;
+            }
+            nextValue = cells.join('').slice(0, snap.length);
+          }
+          const nextActive = Math.min(
+            snap.length - 1,
+            startIdx === 0 ? clean.length : startIdx + clean.length
+          );
           effects.defer(() => {
-            props.onValueChange?.(clean);
-            if (clean.length === snap.length) props.onComplete?.(clean);
+            if (nextValue !== snap.value) {
+              props.onValueChange?.(nextValue);
+            }
+            if (nextValue.length === snap.length && nextValue !== snap.value) {
+              props.onComplete?.(nextValue);
+            }
           });
           return props.value !== undefined
             ? { ...state, activeIndex: nextActive }
-            : { value: clean, activeIndex: nextActive };
+            : { ...state, value: nextValue, activeIndex: nextActive, cachedKey: '' };
         }
         case 'BACKSPACE': {
           const idx = Math.min(snap.length - 1, Math.max(0, event.index));
@@ -118,11 +169,13 @@ export function createPinInputMachine(initialProps: PinInputProps = {}): PinInpu
           effects.defer(() => props.onValueChange?.(nextValue));
           return props.value !== undefined
             ? { ...state, activeIndex: nextActive }
-            : { value: nextValue, activeIndex: nextActive };
+            : { ...state, value: nextValue, activeIndex: nextActive, cachedKey: '' };
         }
         case 'CLEAR': {
           effects.defer(() => props.onValueChange?.(''));
-          return props.value !== undefined ? { ...state, activeIndex: 0 } : { value: '', activeIndex: 0 };
+          return props.value !== undefined
+            ? { ...state, activeIndex: 0 }
+            : { ...state, value: '', activeIndex: 0, cachedKey: '' };
         }
         default:
           return state;

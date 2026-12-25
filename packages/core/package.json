@@ -218,6 +218,10 @@
     "./selection": {
       "types": "./dist/machines/selection.d.ts",
       "import": "./dist/machines/selection.js"
+    },
+    "./viewport": {
+      "types": "./dist/machines/viewport.d.ts",
+      "import": "./dist/machines/viewport.js"
     }
   },
   "scripts": {

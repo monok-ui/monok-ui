@@ -30,7 +30,7 @@ export const MkTreeView = defineComponent({
     return () =>
       h('ul', { role: 'tree', 'data-scope': 'tree-view', 'data-part': 'root', style: { listStyle: 'none', margin: 0, padding: 0 } },
         snapshot.value.visibleNodes.map((n) =>
-          h('li', { key: n.id, role: 'treeitem', 'aria-level': n.depth + 1, 'aria-expanded': n.hasChildren ? String(n.expanded) : undefined, style: { paddingLeft: `${n.depth * 16 + 4}px` } }, [
+          h('li', { key: n.id, role: 'treeitem', 'aria-level': n.depth + 1, 'aria-expanded': n.hasChildren ? String(n.expanded) : undefined, style: { paddingInlineStart: `${n.depth * 16 + 4}px` } }, [
             h('button', { type: 'button', disabled: n.disabled, onClick: () => { if (n.hasChildren) send({ type: 'TOGGLE', id: n.id }); send({ type: 'SELECT', id: n.id }); } }, `${n.hasChildren ? (n.expanded ? '▾ ' : '▸ ') : ''}${n.label}`),
           ])
         )

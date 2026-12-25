@@ -2,7 +2,7 @@
 
 This document summarizes Monok UI's automated verification gates, Vitest suites, static website smoke checks, and native macOS Tahoe Swift/Kotlin verification workflows.
 
-## 1. Six Mechanical Verification Gates
+## 1. Seven Mechanical Verification Gates
 
 Run the full mechanical matrix from the repository root with:
 
@@ -10,7 +10,7 @@ Run the full mechanical matrix from the repository root with:
 pnpm run verify
 ```
 
-`pnpm run verify` executes [`scripts/verify-all.ts`](../scripts/verify-all.ts), which aggregates six standalone checks:
+`pnpm run verify` executes [`scripts/verify-all.ts`](../scripts/verify-all.ts), which aggregates seven standalone checks:
 
 | Gate | Script | What It Enforces | Standalone Command |
 | :--- | :--- | :--- | :--- |
@@ -20,6 +20,7 @@ pnpm run verify
 | **`verify-token-contrast`** | [`scripts/verify-token-contrast.ts`](../scripts/verify-token-contrast.ts) | Normal-text color pairs across Design Pack token files meet WCAG AA contrast ratio (`>= 4.5:1`) using relative luminance math. | `pnpm exec tsx scripts/verify-token-contrast.ts` |
 | **`verify-registry-exports`** | [`scripts/verify-registry-exports.ts`](../scripts/verify-registry-exports.ts) | Every `implementations[].package` reference in `registry/manifests/*.manifest.json` resolves to a known workspace package, declares the referenced subpath in `exports`, and has a built artifact on disk. | `pnpm exec tsx scripts/verify-registry-exports.ts` |
 | **`verify-manifest-hashes`** | [`scripts/verify-manifest-hashes.ts`](../scripts/verify-manifest-hashes.ts) | Every `files[].source` entry in `registry/manifests/*.manifest.json` resolves on disk and every declared `sha256` digest matches exact file contents. | `pnpm exec tsx scripts/verify-manifest-hashes.ts` |
+| **`verify-adapter-invariants`** | [`scripts/verify-adapter-invariants.ts`](../scripts/verify-adapter-invariants.ts) | React `.tsx` modules declare `'use client';`, `Enter`/`Escape` handlers invoke `isImeComposing`, core machine projections memoize arrays via `cachedKey`, and Web adapter inline styles avoid physical left/right properties. | `pnpm exec tsx scripts/verify-adapter-invariants.ts` |
 
 ## 2. Vitest Suites
 

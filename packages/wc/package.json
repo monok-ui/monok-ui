@@ -273,6 +273,46 @@
       "types": "./dist/scroll-area-register.d.ts",
       "import": "./dist/scroll-area-register.js",
       "default": "./dist/scroll-area-register.js"
+    },
+    "./error-summary": {
+      "types": "./dist/error-summary.d.ts",
+      "import": "./dist/error-summary.js",
+      "default": "./dist/error-summary.js"
+    },
+    "./error-summary/register": {
+      "types": "./dist/error-summary-register.d.ts",
+      "import": "./dist/error-summary-register.js",
+      "default": "./dist/error-summary-register.js"
+    },
+    "./kbd-shortcut": {
+      "types": "./dist/kbd-shortcut.d.ts",
+      "import": "./dist/kbd-shortcut.js",
+      "default": "./dist/kbd-shortcut.js"
+    },
+    "./kbd-shortcut/register": {
+      "types": "./dist/kbd-shortcut-register.d.ts",
+      "import": "./dist/kbd-shortcut-register.js",
+      "default": "./dist/kbd-shortcut-register.js"
+    },
+    "./wizard": {
+      "types": "./dist/wizard.d.ts",
+      "import": "./dist/wizard.js",
+      "default": "./dist/wizard.js"
+    },
+    "./wizard/register": {
+      "types": "./dist/wizard-register.d.ts",
+      "import": "./dist/wizard-register.js",
+      "default": "./dist/wizard-register.js"
+    },
+    "./metric-tile": {
+      "types": "./dist/metric-tile.d.ts",
+      "import": "./dist/metric-tile.js",
+      "default": "./dist/metric-tile.js"
+    },
+    "./metric-tile/register": {
+      "types": "./dist/metric-tile-register.d.ts",
+      "import": "./dist/metric-tile-register.js",
+      "default": "./dist/metric-tile-register.js"
     }
   },
   "files": [

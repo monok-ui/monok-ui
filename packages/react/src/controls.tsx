@@ -70,7 +70,7 @@ export function Slider({ label, className, ...coreProps }: SliderProps) {
       >
         <div ref={trackRef} {...toReactProps(parts.track)}>
           <div {...toReactProps(parts.range)} style={{ width: pct }} />
-          <div {...toReactProps(parts.thumb)} style={{ left: pct }} />
+          <div {...toReactProps(parts.thumb)} style={{ insetInlineStart: pct }} />
         </div>
       </div>
     </div>
@@ -93,9 +93,22 @@ export function PinInput({ className, ...coreProps }: PinInputProps) {
           <input
             key={index}
             {...cellProps}
+            autoComplete={index === 0 ? 'one-time-code' : 'off'}
+            inputMode={coreProps.numericOnly ? 'numeric' : undefined}
+            onPaste={(event) => {
+              const pasted = event.clipboardData?.getData('text') ?? '';
+              if (!pasted) return;
+              event.preventDefault();
+              send({ type: 'PASTE', text: pasted, index });
+            }}
             onChange={(event) => {
               if (isImeComposing(event as unknown as { nativeEvent?: { isComposing?: boolean } })) return;
-              send({ type: 'SET_CHAR', index, char: event.target.value });
+              const val = event.target.value;
+              if (val.length > 1) {
+                send({ type: 'PASTE', text: val, index });
+              } else {
+                send({ type: 'SET_CHAR', index, char: val });
+              }
             }}
           />
         );
@@ -135,6 +148,7 @@ export function ToastViewport({
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const onKeyDown = (e: KeyboardEvent) => {
+      if (isImeComposing(e)) return;
       if (e.altKey && e.key.toLowerCase() === 't') {
         e.preventDefault();
         send({ type: 'SET_EXPANDED', value: true });

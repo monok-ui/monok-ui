@@ -29,6 +29,15 @@
       "maturity": "preview",
       "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./history" },
       "features": ["bounded-undo-redo", "equality-dedup"]
+    },
+    {
+      "id": "wizard-rn-ios",
+      "target": { "framework": "react-native", "platform": "ios", "renderer": "fabric" },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": { "name": "@monok-ui/react-native", "version": "^0.2.0", "subpath": "." },
+      "dependencies": { "@monok-ui/core": "^0.2.0" },
+      "features": ["step-gated-validation", "optional-haptics"]
     }
   ]
 }

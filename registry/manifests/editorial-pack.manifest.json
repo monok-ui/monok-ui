@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui/monok-ui",
   "designPack": "@monok/editorial",
   "ai": {
-    "summary": "Zero-blur high-craft editorial Design Pack scoped under [data-mk-design='editorial'] (--mk-editorial-*) covering 11 component stylesheets (button, card, tabs, accordion, input, badge, dialog, toast, carousel, timeline, code-block) with RTL logical CSS, forced-colors HCM, and WCAG 2.1 AA contrast.",
+    "summary": "Zero-blur high-craft editorial Design Pack scoped under [data-mk-design='editorial'] (--mk-editorial-*) covering 14 component stylesheets (incl. carousel, timeline, code-block, editable, empty-state, error-summary) with RTL logical CSS, forced-colors HCM, and WCAG 2.1 AA contrast.",
     "useWhen": ["Editorial landing pages, portfolios, magazine layouts, and expressive contrast-first products coexisting alongside Sculpted Solid"],
     "avoidWhen": ["Apps expecting optical frosted backdrop-filter surfaces (use @monok/liquid-glass-pack)"]
   },
@@ -20,7 +20,7 @@
       "distribution": "package",
       "maturity": "preview",
       "package": { "name": "@monok-ui/design-editorial", "version": "^0.3.0", "subpath": "./index.css" },
-      "features": ["zero-blur", "wcag-aa", "rtl-logical-css", "forced-colors-hcm", "button", "card", "tabs", "accordion", "input", "badge", "dialog", "toast", "carousel", "timeline", "code-block"]
+      "features": ["zero-blur", "wcag-aa", "rtl-logical-css", "forced-colors-hcm", "button", "card", "tabs", "accordion", "input", "badge", "dialog", "toast", "carousel", "timeline", "code-block", "editable", "empty-state", "error-summary"]
     }
   ]
 }
