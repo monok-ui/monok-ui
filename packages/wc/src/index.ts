@@ -198,3 +198,17 @@ export {
   type MonokHistoryAction,
   type MonokHistoryActionDetail,
 } from './history-controls.js';
+export {
+  MONOK_METER_TAG,
+  MonokMeterElement,
+  registerMonokMeter,
+  type MonokMeterStatus,
+} from './meter.js';
+export {
+  MONOK_TOOLBAR_TAG,
+  MonokToolbarElement,
+  registerMonokToolbar,
+  type MonokToolbarOrientation,
+  type MonokToolbarToggleMode,
+  type MonokToolbarChangeDetail,
+} from './toolbar.js';

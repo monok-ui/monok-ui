@@ -250,6 +250,18 @@
     "./toolbar": {
       "types": "./dist/machines/toolbar.d.ts",
       "import": "./dist/machines/toolbar.js"
+    },
+    "./breadcrumbs": {
+      "types": "./dist/machines/breadcrumbs.d.ts",
+      "import": "./dist/machines/breadcrumbs.js"
+    },
+    "./long-press": {
+      "types": "./dist/machines/long-press.d.ts",
+      "import": "./dist/machines/long-press.js"
+    },
+    "./tag-input": {
+      "types": "./dist/machines/tag-input.d.ts",
+      "import": "./dist/machines/tag-input.js"
     }
   },
   "scripts": {

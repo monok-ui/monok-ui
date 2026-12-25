@@ -4,7 +4,7 @@
 > Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
 
 Generated: 2026-12-26T00:00:00.000Z
-Total Indexed Items: 105
+Total Indexed Items: 108
 
 ## AI Discovery & Installation
 
@@ -21,6 +21,14 @@ Total Indexed Items: 105
 - Avoid when: Full chat message threads or markdown rendering (use @monok/solid-ai-suite); Rich-text editors or analytics token-burn charts (out of scope)
 - Targets: react/web (source, preview); vue/web (source, preview)
 - Manifest: `manifests/ai-status-card.manifest.json`
+
+### @monok/breadcrumbs-fieldset (Breadcrumbs & Fieldset v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/breadcrumbs@1.0.0`
+- Summary: Overflow-collapsing Breadcrumbs (@monok-ui/core ./breadcrumbs) with aria-current='page' semantics and semantic native <fieldset>/<legend> Fieldset grouping across React, Vue, Angular, and React Native.
+- Use when: Hierarchical path navigation with deterministic ellipsis collapsing; Grouping related checkboxes, radios, or form inputs under a single accessible legend
+- Avoid when: Step-by-step wizard progress (use Wizard) or tab switching (use Tabs)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios:fabric (package, preview)
+- Manifest: `manifests/breadcrumbs-fieldset.manifest.json`
 
 ### @monok/color-contract (Color Parsing & Contrast Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/color@1.0.0`
@@ -117,6 +125,14 @@ Total Indexed Items: 105
 - Avoid when: Default high-density productivity screens (prefer official zero-blur Sculpted Solid)
 - Targets: css/web (package, preview)
 - Manifest: `manifests/liquid-glass-pack.manifest.json`
+
+### @monok/long-press (LongPress Gesture Contract v0.2.0)
+- Tier: `official` | License: `MIT` | Contract: `@monok/long-press@1.0.0`
+- Summary: Zero-DOM LongPress gesture state machine (@monok-ui/core ./long-press) modeled on React Aria useLongPress with configurable thresholdMs, scroll/pointer drift cancellation (maxMovePx), and clean timer disposal.
+- Use when: Touch context menus, press-and-hold actions, or mobile quick previews that must cancel during scroll gestures
+- Avoid when: Hover-only interactions on desktop without keyboard alternatives (pair with Shift+F10 or action buttons)
+- Targets: react-native/ios:fabric (package, preview)
+- Manifest: `manifests/long-press.manifest.json`
 
 ### @monok/media-hooks (SSR-Safe Media, Clipboard & Viewport Hooks v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/viewport@1.0.0`
@@ -806,6 +822,14 @@ Total Indexed Items: 105
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios:fabric (package, preview)
 - Manifest: `manifests/table-and-positioner.manifest.json`
 
+### @monok/tag-input (Tokenized TagInput v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/tag-input@1.0.0`
+- Summary: IME-safe multi-value TagInput (@monok-ui/core ./tag-input) with delimiter/paste tokenization, case-insensitive deduplication, maxTags limit, and direct remove buttons across React and Vue.
+- Use when: Entering keywords, recipients, labels, or filter tokens separated by Enter, comma, semicolon, or newline
+- Avoid when: Single-line plain text inputs or searchable option pickers (use Combobox)
+- Targets: react/web (package, preview); vue/web (package, preview)
+- Manifest: `manifests/tag-input.manifest.json`
+
 ### @monok/tokens (Open 3-Tier Token Compiler & Diff v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/tokens@1.0.0`
 - Summary: Open zero-closed-union Design Pack token compiler emitting Web CSS, MP WXSS, RN TS, and Native JSON plus WCAG 2.1 contrast helpers and diffDesignPackTokens parity auditor.
@@ -832,7 +856,7 @@ Total Indexed Items: 105
 
 ### @monok/uni-app-sfc (uni-app Easycom SFCs & Zero-DOM Models v0.3.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard models, and 38 easycom Vue 3 SFC templates.
+- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination models, and 42 easycom Vue 3 SFC templates.
 - Use when: Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals
 - Avoid when: Browser-only React/Vue apps (use @monok-ui/react or @monok-ui/vue)
 - Targets: uni-app/mp-weixin-webview (package, preview); uni-app/h5 (package, preview)
@@ -840,7 +864,7 @@ Total Indexed Items: 105
 
 ### @monok/wc-primitives (Tier-2 Light DOM Web Components v0.4.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: 32 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
+- Summary: 34 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
 - Use when: Integrating Sculpted Solid primitives into Svelte 5, SolidJS, Astro, Angular, or plain HTML without wrapper overhead
 - Avoid when: React or Vue applications where Tier-1 packages (@monok-ui/react, @monok-ui/vue) provide tighter ergonomics
 - Targets: wc/web:light-dom (package, preview)

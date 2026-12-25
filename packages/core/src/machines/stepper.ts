@@ -43,8 +43,9 @@ export type NumberInputMachine = Machine<NumberInputSnapshot, NumberInputEvent, 
 function clampNumber(raw: number, min: number, max: number, precision?: number): number {
   const safeMin = Math.min(min, max);
   const safeMax = Math.max(min, max);
-  const clamped = Math.min(safeMax, Math.max(safeMin, Number.isFinite(raw) ? raw : safeMin));
-  if (precision !== undefined && precision >= 0) {
+  const fallback = Number.isFinite(safeMin) ? safeMin : Number.isFinite(safeMax) ? safeMax : 0;
+  const clamped = Math.min(safeMax, Math.max(safeMin, Number.isFinite(raw) ? raw : fallback));
+  if (precision !== undefined && Number.isFinite(precision) && precision >= 0) {
     return Number(clamped.toFixed(precision));
   }
   return Number(clamped.toFixed(6));

@@ -37,8 +37,9 @@ export type RatingEvent =
 export type RatingMachine = Machine<RatingSnapshot, RatingEvent, RatingProps>;
 
 function normalizeRating(raw: number, max: number, allowHalf: boolean): number {
-  const safeMax = Math.max(1, max);
-  const clamped = Math.min(safeMax, Math.max(0, raw));
+  const safeMax = Number.isFinite(max) ? Math.max(1, max) : 5;
+  const finiteRaw = Number.isFinite(raw) ? raw : 0;
+  const clamped = Math.min(safeMax, Math.max(0, finiteRaw));
   return allowHalf ? Math.round(clamped * 2) / 2 : Math.round(clamped);
 }
 
@@ -52,7 +53,8 @@ export function createRatingMachine(initialProps: RatingProps = {}): RatingMachi
   );
 
   const project = (internal: RatingInternalState, props: RatingProps): RatingSnapshot => {
-    const pMax = Math.max(1, props.max ?? 5);
+    const rawMax = props.max ?? 5;
+    const pMax = Number.isFinite(rawMax) ? Math.max(1, rawMax) : 5;
     const pHalf = Boolean(props.allowHalf);
     const value = normalizeRating(
       props.value !== undefined ? props.value : internal.value,

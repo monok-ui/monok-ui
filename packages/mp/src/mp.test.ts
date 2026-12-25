@@ -7,6 +7,7 @@ import {
   createDateRangePresets,
   createIndexBarModel,
   createMpOverlayHost,
+  createMpPaginationModel,
   createMpSelectionModel,
   createMpWizardModel,
   createPickerModel,
@@ -772,6 +773,89 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
       { idx: 2, id: 'billing', prev: 3 },
       { idx: 0, id: 'account', prev: 2 },
       { idx: 3, id: 'review', prev: 0 },
+    ]);
+  });
+
+  it('computes pageCount, offset, hasPrev/hasNext, rangeLabel, clamping, and updates in MpPaginationModel', () => {
+    const snapshots: Array<{ page: number; rangeLabel: string }> = [];
+    const pager = createMpPaginationModel({
+      total: 45,
+      pageSize: 10,
+      onChange: (snap) => snapshots.push({ page: snap.page, rangeLabel: snap.rangeLabel }),
+    });
+
+    expect(pager.getSnapshot()).toEqual({
+      total: 45,
+      pageSize: 10,
+      page: 1,
+      pageCount: 5,
+      offset: 0,
+      hasPrev: false,
+      hasNext: true,
+      rangeLabel: '1-10 of 45',
+    });
+    expect(pager.total).toBe(45);
+    expect(pager.pageSize).toBe(10);
+    expect(pager.page).toBe(1);
+    expect(pager.pageCount).toBe(5);
+    expect(pager.offset).toBe(0);
+    expect(pager.hasPrev).toBe(false);
+    expect(pager.hasNext).toBe(true);
+    expect(pager.rangeLabel).toBe('1-10 of 45');
+
+    // prev() at page 1 is a no-op
+    expect(pager.prev()).toBe(false);
+
+    // subscribe + next()
+    const seenOffsets: number[] = [];
+    const unsub = pager.subscribe((snap) => seenOffsets.push(snap.offset));
+    expect(pager.next()).toBe(true);
+    expect(pager.page).toBe(2);
+    expect(pager.offset).toBe(10);
+    expect(pager.hasPrev).toBe(true);
+    expect(pager.rangeLabel).toBe('11-20 of 45');
+
+    // goTo clamps to last page
+    expect(pager.goTo(99)).toBe(true);
+    expect(pager.page).toBe(5);
+    expect(pager.offset).toBe(40);
+    expect(pager.hasNext).toBe(false);
+    expect(pager.rangeLabel).toBe('41-45 of 45');
+    expect(pager.next()).toBe(false);
+
+    // setTotal shrinks pageCount and clamps active page cleanly
+    expect(pager.setTotal(18)).toBe(true);
+    expect(pager.pageCount).toBe(2);
+    expect(pager.page).toBe(2);
+    expect(pager.offset).toBe(10);
+    expect(pager.rangeLabel).toBe('11-18 of 18');
+
+    // setPageSize recalculates bounds
+    expect(pager.setPageSize(20)).toBe(true);
+    expect(pager.pageCount).toBe(1);
+    expect(pager.page).toBe(1);
+    expect(pager.rangeLabel).toBe('1-18 of 18');
+
+    // Zero total reports '0 of 0'
+    expect(pager.setTotal(0)).toBe(true);
+    expect(pager.getSnapshot()).toMatchObject({
+      total: 0,
+      page: 1,
+      pageCount: 1,
+      offset: 0,
+      hasPrev: false,
+      hasNext: false,
+      rangeLabel: '0 of 0',
+    });
+
+    unsub();
+    expect(seenOffsets).toEqual([10, 40, 10, 0, 0]);
+    expect(snapshots).toEqual([
+      { page: 2, rangeLabel: '11-20 of 45' },
+      { page: 5, rangeLabel: '41-45 of 45' },
+      { page: 2, rangeLabel: '11-18 of 18' },
+      { page: 1, rangeLabel: '1-18 of 18' },
+      { page: 1, rangeLabel: '0 of 0' },
     ]);
   });
 });

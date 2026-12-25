@@ -9,11 +9,21 @@ export interface ToastItem {
   tone: ToastTone;
   durationMs: number;
   createdAt: number;
+  /** Accumulated repeat count when `dedupe` is enabled on the queue. */
+  count: number;
 }
 
 export interface ToastEnqueueInput {
   id?: string;
   title: string;
+  description?: string;
+  tone?: ToastTone;
+  durationMs?: number;
+}
+
+export interface ToastUpdateInput {
+  id: string;
+  title?: string;
   description?: string;
   tone?: ToastTone;
   durationMs?: number;
@@ -40,6 +50,8 @@ export function shouldDismissSwipe(
 export interface ToastQueueProps {
   maxVisible?: number;
   defaultDurationMs?: number;
+  /** When true, matching `tone + title` entries increment `count` in place instead of stacking duplicates. */
+  dedupe?: boolean;
   onDismiss?: (id: string) => void;
 }
 
@@ -60,6 +72,7 @@ export interface ToastQueueSnapshot {
 
 export type ToastQueueEvent =
   | { type: 'ENQUEUE'; toast: ToastEnqueueInput }
+  | { type: 'UPDATE'; toast: ToastUpdateInput }
   | { type: 'DISMISS'; id: string }
   | { type: 'DISMISS_ALL' }
   | { type: 'PAUSE' }
@@ -116,16 +129,43 @@ export function createToastQueueMachine(
 
       switch (event.type) {
         case 'ENQUEUE': {
+          const tone: ToastTone = event.toast.tone ?? 'neutral';
+          const durationMs = event.toast.durationMs ?? defaultDuration;
+          if (props.dedupe && !event.toast.id) {
+            const matchIdx = state.items.findIndex(
+              (t) => t.tone === tone && t.title === event.toast.title
+            );
+            if (matchIdx !== -1) {
+              const existing = state.items[matchIdx]!;
+              const nextItems = state.items.slice();
+              nextItems[matchIdx] = {
+                ...existing,
+                description: event.toast.description ?? existing.description,
+                durationMs,
+                count: existing.count + 1,
+              };
+              effects.cancelTimer(`toast:${existing.id}`);
+              if (!wasPaused && durationMs > 0) {
+                effects.schedule(
+                  `toast:${existing.id}`,
+                  () => machine.send({ type: 'DISMISS', id: existing.id }),
+                  durationMs
+                );
+              }
+              return { ...state, items: nextItems };
+            }
+          }
+
           const nextSeq = state.seq + 1;
           const id = event.toast.id ?? `toast-${nextSeq}`;
-          const durationMs = event.toast.durationMs ?? defaultDuration;
           const item: ToastItem = {
             id,
             title: event.toast.title,
             description: event.toast.description,
-            tone: event.toast.tone ?? 'neutral',
+            tone,
             durationMs,
             createdAt: Date.now(),
+            count: 1,
           };
 
           const filtered = state.items.filter((t) => t.id !== id);
@@ -142,6 +182,33 @@ export function createToastQueueMachine(
             );
           }
           return { ...state, items: kept, seq: nextSeq };
+        }
+        case 'UPDATE': {
+          const idx = state.items.findIndex((t) => t.id === event.toast.id);
+          if (idx === -1) return state;
+          const existing = state.items[idx]!;
+          const durationMs = event.toast.durationMs ?? existing.durationMs;
+          const updated: ToastItem = {
+            ...existing,
+            title: event.toast.title ?? existing.title,
+            description:
+              event.toast.description !== undefined
+                ? event.toast.description
+                : existing.description,
+            tone: event.toast.tone ?? existing.tone,
+            durationMs,
+          };
+          const nextItems = state.items.slice();
+          nextItems[idx] = updated;
+          effects.cancelTimer(`toast:${updated.id}`);
+          if (!wasPaused && durationMs > 0) {
+            effects.schedule(
+              `toast:${updated.id}`,
+              () => machine.send({ type: 'DISMISS', id: updated.id }),
+              durationMs
+            );
+          }
+          return { ...state, items: nextItems };
         }
         case 'DISMISS': {
           if (!state.items.some((t) => t.id === event.id)) return state;
@@ -182,4 +249,51 @@ export function createToastQueueMachine(
   });
 
   return machine;
+}
+
+export interface PromiseToastMessages<T> {
+  id?: string;
+  loading: string;
+  success: string | ((value: T) => string);
+  error: string | ((reason: unknown) => string);
+  durationMs?: number;
+}
+
+let promiseToastSeq = 0;
+
+/**
+ * Sonner-style async toast helper: enqueues a persistent loading toast
+ * (`durationMs: 0`) and updates the same toast in place on settle.
+ */
+export async function enqueuePromiseToast<T>(
+  machine: ToastQueueMachine,
+  promise: Promise<T>,
+  messages: PromiseToastMessages<T>
+): Promise<T> {
+  promiseToastSeq += 1;
+  const id = messages.id ?? `toast-promise-${promiseToastSeq}`;
+  const settleDuration = messages.durationMs ?? 3600;
+
+  machine.send({
+    type: 'ENQUEUE',
+    toast: { id, title: messages.loading, tone: 'info', durationMs: 0 },
+  });
+
+  try {
+    const result = await promise;
+    const title =
+      typeof messages.success === 'function' ? messages.success(result) : messages.success;
+    machine.send({
+      type: 'UPDATE',
+      toast: { id, title, tone: 'success', durationMs: settleDuration },
+    });
+    return result;
+  } catch (err) {
+    const title = typeof messages.error === 'function' ? messages.error(err) : messages.error;
+    machine.send({
+      type: 'UPDATE',
+      toast: { id, title, tone: 'error', durationMs: settleDuration },
+    });
+    throw err;
+  }
 }

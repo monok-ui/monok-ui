@@ -142,6 +142,10 @@ body.mk-modal-open {
   outline-offset: 1px;
 }
 
+.mk-locale-switcher [data-locale="ar"] {
+  unicode-bidi: isolate;
+}
+
 .mk-header-link {
   display: inline-flex;
   align-items: center;

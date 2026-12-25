@@ -25,6 +25,8 @@ interface CommandInternalState {
   open: boolean;
   query: string;
   activeId: string | null;
+  cachedKey: string;
+  cachedItems: CommandItemSpec[];
 }
 
 export interface CommandPaletteSnapshot {
@@ -76,7 +78,15 @@ export function createCommandPaletteMachine(
   ): CommandPaletteSnapshot => {
     const open = props.open !== undefined ? props.open : internal.open;
     const query = props.query !== undefined ? props.query : internal.query;
-    const filteredItems = filterItems(props.items, query);
+    const cachedKey = JSON.stringify({
+      q: query,
+      items: props.items.map((i) => [i.id, i.label, i.group ?? '', Boolean(i.disabled), i.keywords ?? []]),
+    });
+    if (internal.cachedKey !== cachedKey) {
+      internal.cachedKey = cachedKey;
+      internal.cachedItems = filterItems(props.items, query);
+    }
+    const filteredItems = internal.cachedItems;
     const activeValid =
       internal.activeId !== null &&
       filteredItems.some((item) => item.id === internal.activeId && !item.disabled);
@@ -99,6 +109,8 @@ export function createCommandPaletteMachine(
       open: initialOpen,
       query: initialQuery,
       activeId: firstEnabledId(initialFiltered),
+      cachedKey: '',
+      cachedItems: [],
     },
     projectSnapshot: project,
     onPropsChange(state, _prev, next) {

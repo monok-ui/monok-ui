@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui/monok-ui",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "32 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.",
+    "summary": "34 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.",
     "useWhen": ["Integrating Sculpted Solid primitives into Svelte 5, SolidJS, Astro, Angular, or plain HTML without wrapper overhead"],
     "avoidWhen": ["React or Vue applications where Tier-1 packages (@monok-ui/react, @monok-ui/vue) provide tighter ergonomics"]
   },
@@ -33,7 +33,7 @@
         "mk-wc-code-block", "mk-wc-password-input", "mk-wc-editable", "mk-wc-empty-state",
         "mk-wc-live-region", "mk-wc-scroll-area", "mk-wc-error-summary", "mk-wc-kbd-shortcut",
         "mk-wc-wizard", "mk-wc-metric-tile", "mk-wc-steps-bar", "mk-wc-history-controls",
-        "light-dom", "ssr-hydration-safe"
+        "mk-wc-meter", "mk-wc-toolbar", "light-dom", "ssr-hydration-safe"
       ]
     }
   ]

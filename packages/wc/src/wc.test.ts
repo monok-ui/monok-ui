@@ -17,6 +17,7 @@ import {
   MONOK_HISTORY_CONTROLS_TAG,
   MONOK_KBD_SHORTCUT_TAG,
   MONOK_LIVE_REGION_TAG,
+  MONOK_METER_TAG,
   MONOK_METRIC_TILE_TAG,
   MONOK_NOTICE_BAR_TAG,
   MONOK_NUMBER_INPUT_TAG,
@@ -30,6 +31,7 @@ import {
   MONOK_TABS_TAG,
   MONOK_TAG_TAG,
   MONOK_TIMELINE_TAG,
+  MONOK_TOOLBAR_TAG,
   MONOK_TOOLTIP_TAG,
   MONOK_WIZARD_TAG,
   registerMonokAccordion,
@@ -49,6 +51,7 @@ import {
   registerMonokHistoryControls,
   registerMonokKbdShortcut,
   registerMonokLiveRegion,
+  registerMonokMeter,
   registerMonokMetricTile,
   registerMonokNoticeBar,
   registerMonokNumberInput,
@@ -62,6 +65,7 @@ import {
   registerMonokTabs,
   registerMonokTag,
   registerMonokTimeline,
+  registerMonokToolbar,
   registerMonokTooltip,
   registerMonokWizard,
   type MonokAccordionElement,
@@ -86,6 +90,7 @@ import {
   type MonokKbdShortcutElement,
   type MonokLiveRegionAnnounceDetail,
   type MonokLiveRegionElement,
+  type MonokMeterElement,
   type MonokMetricTileElement,
   type MonokNoticeBarElement,
   type MonokNumberInputElement,
@@ -100,6 +105,8 @@ import {
   type MonokTabsElement,
   type MonokTagElement,
   type MonokTimelineElement,
+  type MonokToolbarChangeDetail,
+  type MonokToolbarElement,
   type MonokTooltipElement,
   type MonokWizardElement,
   type MonokWizardStepChangeDetail,
@@ -139,6 +146,8 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     registerMonokMetricTile();
     registerMonokStepsBar();
     registerMonokHistoryControls();
+    registerMonokMeter();
+    registerMonokToolbar();
     document.body.innerHTML = '';
   });
 
@@ -164,6 +173,8 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(customElements.get(MONOK_CAROUSEL_TAG)).toBeDefined();
     expect(customElements.get(MONOK_STEPS_BAR_TAG)).toBeDefined();
     expect(customElements.get(MONOK_HISTORY_CONTROLS_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_METER_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_TOOLBAR_TAG)).toBeDefined();
     expect(customElements.get(MONOK_TIMELINE_TAG)).toBeDefined();
     expect(customElements.get(MONOK_CODE_BLOCK_TAG)).toBeDefined();
     expect(customElements.get(MONOK_PASSWORD_INPUT_TAG)).toBeDefined();
@@ -205,6 +216,10 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(registerMonokKbdShortcut()).toBe(false);
     expect(registerMonokWizard()).toBe(false);
     expect(registerMonokMetricTile()).toBe(false);
+    expect(registerMonokStepsBar()).toBe(false);
+    expect(registerMonokHistoryControls()).toBe(false);
+    expect(registerMonokMeter()).toBe(false);
+    expect(registerMonokToolbar()).toBe(false);
   });
 
   it('preserves child DOM node identity inside mk-wc-button and dispatches mk-press', () => {
@@ -1886,5 +1901,200 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     undoBtn.click();
     redoBtn.click();
     expect(emitted).toEqual([{ action: 'undo' }, { action: 'redo' }]);
+  });
+
+  it('guards disconnected attributeChangedCallback on Wave 25 WC elements', () => {
+    const meter = document.createElement(MONOK_METER_TAG) as MonokMeterElement;
+    meter.setAttribute('value', '75');
+    meter.setAttribute('max', '100');
+    expect(meter.hasAttribute('role')).toBe(false);
+    expect(meter.hasAttribute('data-status')).toBe(false);
+
+    const toolbar = document.createElement(MONOK_TOOLBAR_TAG) as MonokToolbarElement;
+    toolbar.setAttribute('orientation', 'vertical');
+    toolbar.setAttribute('toggle-mode', 'single');
+    expect(toolbar.hasAttribute('role')).toBe(false);
+    expect(toolbar.hasAttribute('data-orientation')).toBe(false);
+  });
+
+  it('applies WHATWG meter algorithm, ARIA range, --mk-meter-percent, and non-destructive indicator sync on mk-wc-meter', () => {
+    const meter = document.createElement(MONOK_METER_TAG) as MonokMeterElement;
+    meter.setAttribute('min', '0');
+    meter.setAttribute('max', '100');
+    meter.setAttribute('low', '30');
+    meter.setAttribute('high', '70');
+    meter.setAttribute('optimum', '85');
+    meter.setAttribute('value', '80');
+    meter.setAttribute('label', 'Battery level');
+
+    const track = document.createElement('div');
+    track.setAttribute('data-part', 'track');
+    const indicator = document.createElement('div');
+    indicator.setAttribute('data-part', 'indicator');
+    track.appendChild(indicator);
+    meter.appendChild(track);
+    document.body.appendChild(meter);
+
+    // Child DOM identity preserved
+    expect(meter.firstChild).toBe(track);
+    expect(track.firstChild).toBe(indicator);
+    expect(meter.getAttribute('role')).toBe('meter');
+    expect(meter.getAttribute('aria-label')).toBe('Battery level');
+    expect(meter.getAttribute('aria-valuemin')).toBe('0');
+    expect(meter.getAttribute('aria-valuemax')).toBe('100');
+    expect(meter.getAttribute('aria-valuenow')).toBe('80');
+    expect(meter.getAttribute('aria-valuetext')).toBe('80% (optimal)');
+    expect(meter.getAttribute('data-status')).toBe('optimum');
+    expect(meter.style.getPropertyValue('--mk-meter-percent')).toBe('80%');
+    expect(indicator.style.inlineSize).toBe('80%');
+
+    // High optimum: mid = suboptimum, below low = even-less-good
+    meter.setAttribute('value', '50');
+    expect(meter.status).toBe('suboptimum');
+    expect(meter.getAttribute('data-status')).toBe('suboptimum');
+    expect(meter.getAttribute('aria-valuetext')).toBe('50% (suboptimal)');
+    meter.setAttribute('value', '10');
+    expect(meter.status).toBe('even-less-good');
+    expect(meter.getAttribute('aria-valuetext')).toBe('10% (critical)');
+
+    // Low optimum (e.g. error rate / latency): low = optimum, mid = suboptimum, high = even-less-good
+    meter.setAttribute('optimum', '10');
+    meter.setAttribute('value', '20');
+    expect(meter.status).toBe('optimum');
+    meter.setAttribute('value', '55');
+    expect(meter.status).toBe('suboptimum');
+    meter.setAttribute('value', '90');
+    expect(meter.status).toBe('even-less-good');
+
+    // Mid optimum: inside [low, high] = optimum, outside = suboptimum
+    meter.setAttribute('optimum', '50');
+    meter.setAttribute('value', '50');
+    expect(meter.status).toBe('optimum');
+    meter.setAttribute('value', '5');
+    expect(meter.status).toBe('suboptimum');
+    meter.setAttribute('value', '95');
+    expect(meter.status).toBe('suboptimum');
+
+    // Clamping & value-text override
+    meter.setAttribute('value', '250');
+    expect(meter.value).toBe(100);
+    expect(meter.getAttribute('aria-valuenow')).toBe('100');
+    expect(meter.style.getPropertyValue('--mk-meter-percent')).toBe('100%');
+    meter.setAttribute('value-text', 'Full capacity');
+    expect(meter.getAttribute('aria-valuetext')).toBe('Full capacity');
+  });
+
+  it('implements single-tab-stop roving tabindex, RTL arrow mirroring, Home/End, and disabled skip on mk-wc-toolbar', () => {
+    const wrapper = document.createElement('div');
+    wrapper.setAttribute('dir', 'ltr');
+
+    const toolbar = document.createElement(MONOK_TOOLBAR_TAG) as MonokToolbarElement;
+    toolbar.setAttribute('label', 'Formatting');
+    const b1 = document.createElement('button');
+    b1.textContent = 'Cut';
+    const b2 = document.createElement('button');
+    b2.textContent = 'Copy';
+    b2.disabled = true;
+    const b3 = document.createElement('button');
+    b3.textContent = 'Paste';
+    const b4 = document.createElement('button');
+    b4.textContent = 'Share';
+    toolbar.append(b1, b2, b3, b4);
+    wrapper.appendChild(toolbar);
+    document.body.appendChild(wrapper);
+
+    expect(toolbar.children[0]).toBe(b1);
+    expect(toolbar.getAttribute('role')).toBe('toolbar');
+    expect(toolbar.getAttribute('aria-orientation')).toBe('horizontal');
+    expect(b1.getAttribute('tabindex')).toBe('0');
+    expect(b2.getAttribute('tabindex')).toBe('-1');
+    expect(b3.getAttribute('tabindex')).toBe('-1');
+    expect(b4.getAttribute('tabindex')).toBe('-1');
+
+    // LTR ArrowRight skips disabled b2 -> b3
+    b1.focus();
+    b1.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    expect(document.activeElement).toBe(b3);
+    expect(b1.getAttribute('tabindex')).toBe('-1');
+    expect(b3.getAttribute('tabindex')).toBe('0');
+
+    // End / Home
+    b3.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true }));
+    expect(document.activeElement).toBe(b4);
+    b4.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
+    expect(document.activeElement).toBe(b1);
+
+    // RTL mirroring: ArrowLeft advances forward (skips disabled b2 -> b3), ArrowRight moves backward
+    wrapper.setAttribute('dir', 'rtl');
+    toolbar.refresh();
+    expect(toolbar.getAttribute('data-dir')).toBe('rtl');
+    b1.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+    expect(document.activeElement).toBe(b3);
+    b3.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    expect(document.activeElement).toBe(b1);
+
+    // Vertical orientation uses ArrowDown / ArrowUp
+    toolbar.setAttribute('orientation', 'vertical');
+    expect(toolbar.getAttribute('aria-orientation')).toBe('vertical');
+    b1.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+    expect(document.activeElement).toBe(b3);
+    b3.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true }));
+    expect(document.activeElement).toBe(b1);
+  });
+
+  it('syncs aria-pressed and emits mk-change across single and multiple toggle modes on mk-wc-toolbar', () => {
+    const single = document.createElement(MONOK_TOOLBAR_TAG) as MonokToolbarElement;
+    single.setAttribute('toggle-mode', 'single');
+    const left = document.createElement('button');
+    left.setAttribute('data-value', 'left');
+    left.setAttribute('aria-pressed', 'true');
+    const center = document.createElement('button');
+    center.setAttribute('data-value', 'center');
+    const right = document.createElement('button');
+    right.setAttribute('data-value', 'right');
+    single.append(left, center, right);
+    document.body.appendChild(single);
+
+    const singleEvents: MonokToolbarChangeDetail[] = [];
+    single.addEventListener('mk-change', (ev) => {
+      singleEvents.push((ev as CustomEvent<MonokToolbarChangeDetail>).detail);
+    });
+
+    expect(left.getAttribute('aria-pressed')).toBe('true');
+    expect(center.getAttribute('aria-pressed')).toBe('false');
+    center.click();
+    expect(left.getAttribute('aria-pressed')).toBe('false');
+    expect(center.getAttribute('aria-pressed')).toBe('true');
+    expect(center.getAttribute('data-state')).toBe('on');
+    expect(singleEvents[0]).toEqual({ value: 'center', pressed: ['center'], toggled: 'center' });
+
+    // Multiple mode toggles independently
+    const multi = document.createElement(MONOK_TOOLBAR_TAG) as MonokToolbarElement;
+    multi.setAttribute('toggle-mode', 'multiple');
+    const bold = document.createElement('button');
+    bold.setAttribute('data-value', 'bold');
+    const italic = document.createElement('button');
+    italic.setAttribute('data-value', 'italic');
+    multi.append(bold, italic);
+    document.body.appendChild(multi);
+
+    const multiEvents: MonokToolbarChangeDetail[] = [];
+    multi.addEventListener('mk-change', (ev) => {
+      multiEvents.push((ev as CustomEvent<MonokToolbarChangeDetail>).detail);
+    });
+
+    bold.click();
+    italic.click();
+    expect(bold.getAttribute('aria-pressed')).toBe('true');
+    expect(italic.getAttribute('aria-pressed')).toBe('true');
+    expect(multi.getPressedValues()).toEqual(['bold', 'italic']);
+    bold.click();
+    expect(bold.getAttribute('aria-pressed')).toBe('false');
+    expect(italic.getAttribute('aria-pressed')).toBe('true');
+    expect(multiEvents).toEqual([
+      { value: null, pressed: ['bold'], toggled: 'bold' },
+      { value: null, pressed: ['bold', 'italic'], toggled: 'italic' },
+      { value: null, pressed: ['italic'], toggled: 'bold' },
+    ]);
   });
 });

@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <a class="mk-skip-link" href="#catalog">Skip to components</a>
+    <a class="mk-skip-link" id="skip-link" href="#catalog">Skip to components</a>
 
     <header class="mk-header">
       <div class="mk-container mk-header-inner">
@@ -126,6 +126,46 @@
             </button>
           </div>
 
+          <div
+            id="locale-switcher"
+            class="mk-toggle-group mk-locale-switcher"
+            data-scope="segmented"
+            data-part="root"
+            role="radiogroup"
+            aria-label="Language"
+          >
+            <button
+              type="button"
+              role="radio"
+              aria-checked="true"
+              data-part="item"
+              data-state="checked"
+              data-locale="en"
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              role="radio"
+              aria-checked="false"
+              data-part="item"
+              data-state="unchecked"
+              data-locale="zh"
+            >
+              中文
+            </button>
+            <button
+              type="button"
+              role="radio"
+              aria-checked="false"
+              data-part="item"
+              data-state="unchecked"
+              data-locale="ar"
+            >
+              العربية
+            </button>
+          </div>
+
           <a class="mk-header-link" href="../registry/llms.txt">llms.txt</a>
 
           <button
@@ -137,7 +177,7 @@
             aria-keyshortcuts="?"
             title="Keyboard shortcuts (?)"
           >
-            <span>Shortcuts</span>
+            <span id="shortcuts-btn-label">Shortcuts</span>
             <kbd class="mk-trigger-kbd" aria-hidden="true">?</kbd>
           </button>
 
@@ -164,7 +204,7 @@
             <span class="mk-hero-meta" id="registry-summary">Loading static registry index...</span>
           </div>
           <h1 id="hero-title" class="mk-hero-title">Open Component Marketplace</h1>
-          <p class="mk-hero-lead">
+          <p id="hero-lead" class="mk-hero-lead">
             Cross-platform UI primitives, AI/Agent components, and native services built on
             zero-DOM behavior contracts. Browse the sparse target matrix, inspect AI guidance, and
             install only the platforms you ship.
@@ -173,19 +213,19 @@
             <div class="mk-stats-strip" role="status" aria-live="polite" aria-label="Registry summary">
               <div class="mk-stat-cell">
                 <span class="mk-stat-value" id="stat-artifacts">—</span>
-                <span class="mk-stat-label">Artifacts</span>
+                <span class="mk-stat-label" id="stat-label-artifacts">Artifacts</span>
               </div>
               <div class="mk-stat-cell">
                 <span class="mk-stat-value" id="stat-frameworks">—</span>
-                <span class="mk-stat-label">Frameworks</span>
+                <span class="mk-stat-label" id="stat-label-frameworks">Frameworks</span>
               </div>
               <div class="mk-stat-cell">
                 <span class="mk-stat-value" id="stat-packs">—</span>
-                <span class="mk-stat-label">Design Packs</span>
+                <span class="mk-stat-label" id="stat-label-packs">Design Packs</span>
               </div>
               <div class="mk-stat-cell">
                 <span class="mk-stat-value" id="stat-community">—</span>
-                <span class="mk-stat-label">Community</span>
+                <span class="mk-stat-label" id="stat-label-community">Community</span>
               </div>
             </div>
             <button
@@ -194,17 +234,18 @@
               class="mk-pill mk-community-toggle"
               aria-pressed="false"
             >
-              Community Templates (<code>@community/*</code>)
+              <span id="community-filter-label">Community Templates</span> (<code>@community/*</code>)
             </button>
           </div>
           <nav class="mk-galleries-bar" id="live-galleries" aria-label="Live Galleries">
-            <span class="mk-galleries-label">Live Galleries</span>
+            <span class="mk-galleries-label" id="live-galleries-label">Live Galleries</span>
             <div class="mk-galleries-links">
               <a class="mk-gallery-link" href="../examples/flagship-app.html">Flagship App →</a>
               <a class="mk-gallery-link" href="../examples/marketplace-catalog.html">Marketplace Catalog →</a>
               <a class="mk-gallery-link" href="../examples/editorial-and-glass-gallery.html">Editorial &amp; Glass →</a>
               <a class="mk-gallery-link" href="../examples/interop/vanilla-html-example.html">Vanilla WC Interop →</a>
               <a class="mk-gallery-link" href="../examples/interop/wizard-and-errors-demo.html">Wizard &amp; Errors →</a>
+              <a class="mk-gallery-link" href="../examples/interop/toolbar-meter-demo.html">Toolbar &amp; Meter →</a>
             </div>
           </nav>
           <p id="fallback-notice" class="mk-notice" role="status" hidden></p>
@@ -213,7 +254,7 @@
         <section class="mk-toolbar" aria-label="Search and filter marketplace">
           <div class="mk-search-row">
             <div class="mk-search-wrap" data-scope="input" data-part="root">
-              <label class="mk-sr-only" for="search-input">Search components</label>
+              <label class="mk-sr-only" id="search-label" for="search-input">Search components</label>
               <div class="mk-search-field" data-part="field" data-focus="false" id="search-field">
                 <svg
                   class="mk-search-icon"
@@ -338,7 +379,7 @@
             </div>
 
             <div class="mk-tier-legend" id="tier-legend" role="note" aria-label="Verification tier legend">
-              <span class="mk-legend-title">Verification tiers</span>
+              <span class="mk-legend-title" id="tier-legend-title">Verification tiers</span>
               <div class="mk-legend-items">
                 <div class="mk-legend-item">
                   <span data-scope="badge" data-part="root" class="mk-badge-official">Official</span>
@@ -365,8 +406,8 @@
           <div id="catalog-grid" class="mk-grid" aria-live="polite"></div>
 
           <div id="empty-state" class="mk-empty" hidden>
-            <p class="mk-empty-title">No matching components</p>
-            <p class="mk-empty-desc">
+            <p id="empty-title" class="mk-empty-title">No matching components</p>
+            <p id="empty-desc" class="mk-empty-desc">
               Try clearing a filter, searching another keyword, or requesting a new component on
               GitHub.
             </p>

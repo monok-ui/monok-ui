@@ -1,6 +1,6 @@
 # `@monok-ui/wc`
 
-Tier-2 **non-destructive Light DOM Web Components** (**32** elements) for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.
+Tier-2 **non-destructive Light DOM Web Components** (**34** elements) for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.
 
 ## Non-Destructive Invariant
 
@@ -12,7 +12,7 @@ Every custom element in `@monok-ui/wc`:
 - Never reads `window`, `document`, or `HTMLElement` at module evaluation time (SSR-safe via `SafeHTMLElement`).
 - Registers idempotently via `defineCustomElementOnce()`.
 
-## Elements & Subpath Exports (32 Total)
+## Elements & Subpath Exports (34 Total)
 
 | Element | Tag | Class Import | Auto-Register Import |
 | :--- | :--- | :--- | :--- |
@@ -48,6 +48,8 @@ Every custom element in `@monok-ui/wc`:
 | Metric Tile | `<mk-wc-metric-tile>` | `@monok-ui/wc/metric-tile` | `@monok-ui/wc/metric-tile/register` |
 | Steps Bar | `<mk-wc-steps-bar>` | `@monok-ui/wc/steps-bar` | `@monok-ui/wc/steps-bar/register` |
 | History Controls | `<mk-wc-history-controls>` | `@monok-ui/wc/history-controls` | `@monok-ui/wc/history-controls/register` |
+| Meter | `<mk-wc-meter>` | `@monok-ui/wc/meter` | `@monok-ui/wc/meter/register` |
+| Toolbar | `<mk-wc-toolbar>` | `@monok-ui/wc/toolbar` | `@monok-ui/wc/toolbar/register` |
 
 `package.json` keeps `"sideEffects": ["**/*register.js", "**/*.css"]` so bundlers never tree-shake `/register` entrypoints.
 
@@ -62,6 +64,8 @@ import '@monok-ui/wc/wizard/register';
 import '@monok-ui/wc/metric-tile/register';
 import '@monok-ui/wc/steps-bar/register';
 import '@monok-ui/wc/history-controls/register';
+import '@monok-ui/wc/meter/register';
+import '@monok-ui/wc/toolbar/register';
 ```
 
 ### Explicit registration
@@ -74,6 +78,8 @@ import {
   registerMonokMetricTile,
   registerMonokStepsBar,
   registerMonokHistoryControls,
+  registerMonokMeter,
+  registerMonokToolbar,
 } from '@monok-ui/wc';
 
 registerMonokErrorSummary();
@@ -82,6 +88,8 @@ registerMonokWizard();
 registerMonokMetricTile();
 registerMonokStepsBar();
 registerMonokHistoryControls();
+registerMonokMeter();
+registerMonokToolbar();
 ```
 
 ### Example HTML
@@ -101,7 +109,7 @@ registerMonokHistoryControls();
 
 Controlled mode activates whenever the host sets `checked` (switch/checkbox) or `value` (tabs/accordion/editable). User interactions emit intent events (`mk-change`, `mk-press`, `commit`, `cancel`, `announce`, `stepchange`, `undo`, `redo`, etc.) without overwriting host-owned attributes until the host commits the update.
 
-See standalone browser demos in [`examples/interop/vanilla-html-example.html`](../../examples/interop/vanilla-html-example.html) and [`examples/interop/wizard-and-errors-demo.html`](../../examples/interop/wizard-and-errors-demo.html).
+See standalone browser demos in [`examples/interop/vanilla-html-example.html`](../../examples/interop/vanilla-html-example.html), [`examples/interop/wizard-and-errors-demo.html`](../../examples/interop/wizard-and-errors-demo.html), and [`examples/interop/toolbar-meter-demo.html`](../../examples/interop/toolbar-meter-demo.html).
 
 ## Testing
 

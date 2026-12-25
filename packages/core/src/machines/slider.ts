@@ -42,10 +42,13 @@ export type SliderEvent =
 export type SliderMachine = Machine<SliderSnapshot, SliderEvent, SliderProps>;
 
 function clampAndStep(raw: number, min: number, max: number, step: number): number {
-  const safeMin = Math.min(min, max);
-  const safeMax = Math.max(min, max);
-  const safeStep = step > 0 ? step : 1;
-  const clamped = Math.min(safeMax, Math.max(safeMin, raw));
+  const finiteMin = Number.isFinite(min) ? min : 0;
+  const finiteMax = Number.isFinite(max) ? max : 100;
+  const safeMin = Math.min(finiteMin, finiteMax);
+  const safeMax = Math.max(finiteMin, finiteMax);
+  const safeStep = Number.isFinite(step) && step > 0 ? step : 1;
+  const finiteRaw = Number.isFinite(raw) ? raw : safeMin;
+  const clamped = Math.min(safeMax, Math.max(safeMin, finiteRaw));
   const stepped = Math.round((clamped - safeMin) / safeStep) * safeStep + safeMin;
   return Number(Math.min(safeMax, Math.max(safeMin, stepped)).toFixed(6));
 }
@@ -60,9 +63,12 @@ export function createSliderMachine(initialProps: SliderProps = {}): SliderMachi
   const initialVal = clampAndStep(initialProps.value ?? initialProps.defaultValue ?? min, min, max, step);
 
   const project = (internal: SliderInternalState, props: SliderProps): SliderSnapshot => {
-    const pMin = props.min ?? 0;
-    const pMax = props.max ?? 100;
-    const pStep = props.step ?? 1;
+    const rawMin = props.min ?? 0;
+    const rawMax = props.max ?? 100;
+    const pMin = Math.min(Number.isFinite(rawMin) ? rawMin : 0, Number.isFinite(rawMax) ? rawMax : 100);
+    const pMax = Math.max(Number.isFinite(rawMin) ? rawMin : 0, Number.isFinite(rawMax) ? rawMax : 100);
+    const rawStep = props.step ?? 1;
+    const pStep = Number.isFinite(rawStep) && rawStep > 0 ? rawStep : 1;
     const value = clampAndStep(props.value !== undefined ? props.value : internal.value, pMin, pMax, pStep);
     const span = pMax - pMin;
     const disabled = Boolean(props.disabled);

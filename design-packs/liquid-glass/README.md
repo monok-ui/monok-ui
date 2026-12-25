@@ -18,7 +18,7 @@ Optional optical Liquid Glass Design Pack for Monok UI with specular inner highl
 
 | Export | Output File |
 | :--- | :--- |
-| `@monok-ui/design-liquid-glass/index.css` | `./dist/index.css` (layers + tokens + all 13 components) |
+| `@monok-ui/design-liquid-glass/index.css` | `./dist/index.css` (layers + tokens + all 15 components) |
 | `@monok-ui/design-liquid-glass/tokens.css` | `./dist/tokens.web.css` |
 | `@monok-ui/design-liquid-glass/tokens.json` | `./dist/tokens.native.json` |
 | `@monok-ui/design-liquid-glass/button.css` | `./dist/button.css` |
@@ -34,6 +34,8 @@ Optional optical Liquid Glass Design Pack for Monok UI with specular inner highl
 | `@monok-ui/design-liquid-glass/avatar-group.css` | `./dist/avatar-group.css` |
 | `@monok-ui/design-liquid-glass/editable.css` | `./dist/editable.css` |
 | `@monok-ui/design-liquid-glass/error-summary.css` | `./dist/error-summary.css` |
+| `@monok-ui/design-liquid-glass/meter.css` | `./dist/meter.css` |
+| `@monok-ui/design-liquid-glass/toolbar.css` | `./dist/toolbar.css` |
 
 `package.json` sets `"sideEffects": ["**/*.css"]` so bundlers preserve CSS imports.
 

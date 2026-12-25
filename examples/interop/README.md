@@ -22,14 +22,15 @@ Every element in `@monok-ui/wc` is a **non-destructive Light DOM enhancer**:
 | `astro-example.astro` | Astro static island + module `<script>` | `mk-wc-accordion`, `mk-wc-tooltip` |
 | `vanilla-html-example.html` | Standalone HTML + ES modules (no build step) | `mk-wc-button`, `mk-wc-switch`, `mk-wc-progress`, `mk-wc-number-input`, `mk-wc-countdown`, `mk-wc-alert-dialog` |
 | `wizard-and-errors-demo.html` | Standalone HTML + ES modules (zero `backdrop-filter`, RTL-ready) | `mk-wc-error-summary`, `mk-wc-kbd-shortcut`, `mk-wc-wizard`, `mk-wc-metric-tile` |
+| `toolbar-meter-demo.html` | Standalone HTML + ES modules (zero `backdrop-filter`, RTL arrow mirroring) | `mk-wc-meter`, `mk-wc-toolbar` |
 
-## All Available `@monok-ui/wc` Elements (32 Total)
+## All Available `@monok-ui/wc` Elements (34 Total)
 
 Every element ships a class export (`@monok-ui/wc/<name>`) and an auto-register side-effect module (`@monok-ui/wc/<name>/register`):
 
-- **Actions & Form Controls**: `mk-wc-button`, `mk-wc-switch`, `mk-wc-checkbox`, `mk-wc-slider`, `mk-wc-rating`, `mk-wc-number-input`, `mk-wc-password-input`, `mk-wc-copy-button`, `mk-wc-editable`, `mk-wc-history-controls`
+- **Actions & Form Controls**: `mk-wc-button`, `mk-wc-switch`, `mk-wc-checkbox`, `mk-wc-slider`, `mk-wc-rating`, `mk-wc-number-input`, `mk-wc-password-input`, `mk-wc-copy-button`, `mk-wc-editable`, `mk-wc-history-controls`, `mk-wc-toolbar`
 - **Navigation & Multi-Step**: `mk-wc-tabs`, `mk-wc-accordion`, `mk-wc-carousel`, `mk-wc-wizard`, `mk-wc-steps-bar`, `mk-wc-scroll-area`
-- **Display & Feedback**: `mk-wc-badge`, `mk-wc-tag`, `mk-wc-avatar-group`, `mk-wc-progress`, `mk-wc-countdown`, `mk-wc-timeline`, `mk-wc-code-block`, `mk-wc-notice-bar`, `mk-wc-empty-state`, `mk-wc-live-region`, `mk-wc-error-summary`, `mk-wc-kbd-shortcut`, `mk-wc-metric-tile`
+- **Display & Feedback**: `mk-wc-badge`, `mk-wc-tag`, `mk-wc-avatar-group`, `mk-wc-progress`, `mk-wc-meter`, `mk-wc-countdown`, `mk-wc-timeline`, `mk-wc-code-block`, `mk-wc-notice-bar`, `mk-wc-empty-state`, `mk-wc-live-region`, `mk-wc-error-summary`, `mk-wc-kbd-shortcut`, `mk-wc-metric-tile`
 - **Overlays**: `mk-wc-dialog`, `mk-wc-alert-dialog`, `mk-wc-tooltip`
 
 See [`packages/wc/README.md`](../../packages/wc/README.md) for the complete subpath export table and usage snippets.
@@ -43,6 +44,7 @@ pnpm --filter @monok-ui/wc run build
 npx serve .
 # http://localhost:3000/examples/interop/vanilla-html-example.html
 # http://localhost:3000/examples/interop/wizard-and-errors-demo.html
+# http://localhost:3000/examples/interop/toolbar-meter-demo.html
 ```
 
 > Direct `file://` URLs block ES module imports in browsers due to CORS; always serve over HTTP.

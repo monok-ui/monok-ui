@@ -146,37 +146,43 @@ export interface SearchRegistryOptions {
   registryDir?: string;
 }
 
+function scoreCliItem(item: RegistryIndex['items'][number], q: string): number {
+  const idLower = item.id.toLowerCase();
+  const slugLower = idLower.split('/')[1] ?? idLower;
+  const nameLower = item.name.toLowerCase();
+  if (idLower === q || slugLower === q || nameLower === q) return 100;
+  if (slugLower.startsWith(q) || nameLower.startsWith(q)) return 80;
+  if (idLower.includes(q) || nameLower.includes(q)) return 60;
+  if (item.kind.toLowerCase().includes(q) || (item.designPack ?? '').toLowerCase().includes(q)) return 40;
+  const secondary = [item.ai.summary, ...item.ai.useWhen].join(' ').toLowerCase();
+  return secondary.includes(q) ? 20 : 0;
+}
+
 export function searchRegistry(options: SearchRegistryOptions = {}) {
   const registryDir = options.registryDir ?? resolveDefaultRegistryDir();
   const index = loadRegistryIndex(registryDir);
   const q = options.query?.trim().toLowerCase() ?? '';
   const designFilter = options.design?.trim().toLowerCase();
 
-  const items = index.items.filter((item) => {
-    if (options.kind && item.kind !== options.kind) return false;
+  const scored: Array<{ score: number; item: RegistryIndex['items'][number] }> = [];
+  for (const item of index.items) {
+    if (options.kind && item.kind !== options.kind) continue;
     if (options.framework) {
       const hasFw = item.implementations.some((impl) => impl.target.framework === options.framework);
-      if (!hasFw) return false;
+      if (!hasFw) continue;
     }
     if (designFilter) {
       const hay = (item.designPack ?? '').toLowerCase();
-      if (!hay.includes(designFilter)) return false;
+      if (!hay.includes(designFilter)) continue;
     }
-    if (q) {
-      const text = [
-        item.id,
-        item.name,
-        item.kind,
-        item.designPack ?? '',
-        item.ai.summary,
-        ...item.ai.useWhen,
-      ]
-        .join(' ')
-        .toLowerCase();
-      if (!text.includes(q)) return false;
-    }
-    return true;
-  });
+    const score = q ? scoreCliItem(item, q) : 1;
+    if (q && score <= 0) continue;
+    scored.push({ score, item });
+  }
+  if (q) {
+    scored.sort((a, b) => (b.score !== a.score ? b.score - a.score : a.item.id.localeCompare(b.item.id)));
+  }
+  const items = scored.map((entry) => entry.item);
 
   const lines = items.map(
     (item) =>

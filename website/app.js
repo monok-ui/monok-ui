@@ -2,6 +2,107 @@ const REGISTRY_INDEX_URL = '../registry/index.json';
 const STORAGE_PRESET_KEY = 'monok-marketplace-preset';
 const STORAGE_MODE_KEY = 'monok-marketplace-mode';
 const STORAGE_DIR_KEY = 'monok-marketplace-dir';
+const STORAGE_LOCALE_KEY = 'monok-marketplace-locale';
+
+const LOCALE_STRINGS = {
+  en: {
+    langAttr: 'en',
+    skipLink: 'Skip to components',
+    heroTitle: 'Open Component Marketplace',
+    heroLead:
+      'Cross-platform UI primitives, AI/Agent components, and native services built on zero-DOM behavior contracts. Browse the sparse target matrix, inspect AI guidance, and install only the platforms you ship.',
+    statArtifacts: 'Artifacts',
+    statFrameworks: 'Frameworks',
+    statPacks: 'Design Packs',
+    statCommunity: 'Community',
+    communityToggle: 'Community Templates',
+    liveGalleries: 'Live Galleries',
+    searchLabel: 'Search components',
+    searchPlaceholder: 'Search components, IDs, use cases, frameworks...',
+    searchClear: 'Clear',
+    catLabel: 'Category',
+    fwLabel: 'Framework',
+    packLabel: 'Design Pack',
+    tierLabel: 'Tier',
+    maturityLabel: 'Maturity',
+    tierLegendTitle: 'Verification tiers',
+    resetFilters: 'Reset filters',
+    shortcutsBtn: 'Shortcuts',
+    shortcutsTitle: 'Keyboard Shortcuts',
+    shortcutsDesc: 'Quick keys for navigating the Monok UI marketplace catalog.',
+    requestCta: 'Request Component',
+    requestTitle: 'Request on GitHub',
+    emptyTitle: 'No matching components',
+    emptyDesc:
+      'Try clearing a filter, searching another keyword, or requesting a new component on GitHub.',
+    countAll: (n) => `${n} items`,
+    countFiltered: (shown, total) => `Showing ${shown} of ${total}`,
+  },
+  zh: {
+    langAttr: 'zh-CN',
+    skipLink: '跳转到组件列表',
+    heroTitle: '开源组件市场',
+    heroLead:
+      '基于零 DOM 行为契约构建的跨平台 UI 原语、AI/Agent 组件与原生服务。浏览稀疏目标矩阵、查阅 AI 选型指引，只安装你要发布的平台。',
+    statArtifacts: '产物数',
+    statFrameworks: '框架数',
+    statPacks: '设计包',
+    statCommunity: '社区模板',
+    communityToggle: '社区模板',
+    liveGalleries: '在线示例',
+    searchLabel: '搜索组件',
+    searchPlaceholder: '搜索组件名、ID、使用场景、框架...',
+    searchClear: '清除',
+    catLabel: '分类',
+    fwLabel: '框架',
+    packLabel: '设计包',
+    tierLabel: '验证等级',
+    maturityLabel: '成熟度',
+    tierLegendTitle: '验证等级说明',
+    resetFilters: '重置筛选',
+    shortcutsBtn: '快捷键',
+    shortcutsTitle: '键盘快捷键',
+    shortcutsDesc: '快速浏览与检索 Monok UI 组件市场的常用按键。',
+    requestCta: '申请组件',
+    requestTitle: '在 GitHub 提交申请',
+    emptyTitle: '没有匹配的组件',
+    emptyDesc: '请尝试清空筛选条件、更换关键词，或在 GitHub 提交新组件申请。',
+    countAll: (n) => `共 ${n} 项`,
+    countFiltered: (shown, total) => `显示 ${shown} / ${total} 项`,
+  },
+  ar: {
+    langAttr: 'ar',
+    skipLink: 'الانتقال إلى المكوّنات',
+    heroTitle: 'سوق المكوّنات المفتوحة',
+    heroLead:
+      'عناصر واجهة متعددة المنصات ومكوّنات ذكاء اصطناعي وخدمات أصلية مبنية على عقود سلوك خالية من DOM. استعرض مصفوفة المنصات وثبّت ما تحتاجه فقط.',
+    statArtifacts: 'العناصر',
+    statFrameworks: 'الأُطُر',
+    statPacks: 'حزم التصميم',
+    statCommunity: 'المجتمع',
+    communityToggle: 'قوالب المجتمع',
+    liveGalleries: 'المعارض الحية',
+    searchLabel: 'البحث عن المكوّنات',
+    searchPlaceholder: 'ابحث عن المكوّنات أو المعرّفات أو الأُطُر...',
+    searchClear: 'مسح',
+    catLabel: 'الفئة',
+    fwLabel: 'إطار العمل',
+    packLabel: 'حزمة التصميم',
+    tierLabel: 'المستوى',
+    maturityLabel: 'النضج',
+    tierLegendTitle: 'مستويات التحقق',
+    resetFilters: 'إعادة ضبط المرشحات',
+    shortcutsBtn: 'الاختصارات',
+    shortcutsTitle: 'اختصارات لوحة المفاتيح',
+    shortcutsDesc: 'مفاتيح سريعة للتنقل والبحث داخل سوق Monok UI.',
+    requestCta: 'اطلب مكوّناً',
+    requestTitle: 'تقديم طلب على GitHub',
+    emptyTitle: 'لا توجد مكوّنات مطابقة',
+    emptyDesc: 'جرّب مسح المرشحات أو البحث بكلمة أخرى أو طلب مكوّن جديد عبر GitHub.',
+    countAll: (n) => `${n} عنصر`,
+    countFiltered: (shown, total) => `عرض ${shown} من ${total}`,
+  },
+};
 
 const FRAMEWORK_LABELS = {
   react: 'React',
@@ -154,6 +255,7 @@ const state = {
   tier: 'all',
   maturity: 'all',
   communityOnly: false,
+  locale: 'en',
   activeItem: null,
   activeTargetIndex: 0,
   lastFocused: null,
@@ -278,15 +380,89 @@ function applyTheme(preset, mode) {
   }
 }
 
-function applyDirection(dir) {
+function applyDirection(dir, persist = true) {
   const nextDir = dir === 'rtl' ? 'rtl' : 'ltr';
   document.documentElement.dir = nextDir;
   document.documentElement.setAttribute('dir', nextDir);
-  writeStorage(STORAGE_DIR_KEY, nextDir);
+  if (persist) {
+    writeStorage(STORAGE_DIR_KEY, nextDir);
+  }
   for (const btn of document.querySelectorAll('[data-dir]')) {
     const checked = btn.getAttribute('data-dir') === nextDir;
     btn.setAttribute('aria-checked', String(checked));
     btn.setAttribute('data-state', checked ? 'checked' : 'unchecked');
+  }
+}
+
+function getLocaleStrings() {
+  return LOCALE_STRINGS[state.locale] || LOCALE_STRINGS.en;
+}
+
+function setTextById(id, text) {
+  const node = document.getElementById(id);
+  if (node) node.textContent = text;
+}
+
+function applyLocale(locale, options = {}) {
+  const nextLocale = locale === 'zh' || locale === 'ar' ? locale : 'en';
+  const strings = LOCALE_STRINGS[nextLocale];
+  const syncDir = options.syncDir !== false;
+
+  state.locale = nextLocale;
+  document.documentElement.lang = strings.langAttr;
+  writeStorage(STORAGE_LOCALE_KEY, nextLocale);
+
+  for (const btn of document.querySelectorAll('[data-locale]')) {
+    const checked = btn.getAttribute('data-locale') === nextLocale;
+    btn.setAttribute('aria-checked', String(checked));
+    btn.setAttribute('data-state', checked ? 'checked' : 'unchecked');
+  }
+
+  setTextById('skip-link', strings.skipLink);
+  setTextById('hero-title', strings.heroTitle);
+  setTextById('hero-lead', strings.heroLead);
+  setTextById('stat-label-artifacts', strings.statArtifacts);
+  setTextById('stat-label-frameworks', strings.statFrameworks);
+  setTextById('stat-label-packs', strings.statPacks);
+  setTextById('stat-label-community', strings.statCommunity);
+  setTextById('community-filter-label', strings.communityToggle);
+  setTextById('live-galleries-label', strings.liveGalleries);
+  setTextById('search-label', strings.searchLabel);
+  setTextById('search-clear', strings.searchClear);
+  setTextById('filter-cat-label', strings.catLabel);
+  setTextById('filter-fw-label', strings.fwLabel);
+  setTextById('filter-pack-label', strings.packLabel);
+  setTextById('filter-tier-label', strings.tierLabel);
+  setTextById('filter-maturity-label', strings.maturityLabel);
+  setTextById('tier-legend-title', strings.tierLegendTitle);
+  setTextById('reset-filters-btn', strings.resetFilters);
+  setTextById('empty-reset-btn', strings.resetFilters);
+  setTextById('shortcuts-btn-label', strings.shortcutsBtn);
+  setTextById('shortcuts-title', strings.shortcutsTitle);
+  setTextById('shortcuts-desc', strings.shortcutsDesc);
+  setTextById('open-request-btn', strings.requestCta);
+  setTextById('empty-request-btn', strings.requestCta);
+  setTextById('request-title', strings.requestTitle);
+  setTextById('empty-title', strings.emptyTitle);
+  setTextById('empty-desc', strings.emptyDesc);
+
+  const searchInput = document.getElementById('search-input');
+  if (searchInput instanceof HTMLInputElement) {
+    searchInput.placeholder = strings.searchPlaceholder;
+  }
+
+  const shortcutsBtn = document.getElementById('open-shortcuts-btn');
+  if (shortcutsBtn) {
+    shortcutsBtn.setAttribute('title', `${strings.shortcutsTitle} (?)`);
+  }
+
+  if (syncDir) {
+    // Auto-switch to RTL for Arabic (while explicit LTR/RTL toggle still overrides).
+    applyDirection(nextLocale === 'ar' ? 'rtl' : 'ltr', true);
+  }
+
+  if (state.items.length > 0) {
+    renderCatalog();
   }
 }
 
@@ -356,6 +532,24 @@ function makeBadge(text, className) {
     className,
     textContent: text,
   });
+}
+
+function scoreSearchMatch(item, queryLower) {
+  const id = String(item.id || '').toLowerCase();
+  const name = String(item.name || '').toLowerCase();
+  const slashIdx = id.indexOf('/');
+  const idSlug = slashIdx >= 0 ? id.slice(slashIdx + 1) : id;
+
+  // Tier 0: exact id, slug, or name match
+  if (id === queryLower || name === queryLower || idSlug === queryLower) {
+    return 0;
+  }
+  // Tier 1: prefix match on id, slug, or name
+  if (id.startsWith(queryLower) || name.startsWith(queryLower) || idSlug.startsWith(queryLower)) {
+    return 1;
+  }
+  // Tier 2: tag, feature, summary, framework, or contract substring match
+  return 2;
 }
 
 function matchesFilters(item) {
@@ -450,6 +644,16 @@ function renderCatalog() {
   if (!grid || !empty || !countEl || !resetBtn) return;
 
   const filtered = state.items.filter(matchesFilters);
+  if (state.query) {
+    const q = state.query.toLowerCase();
+    filtered.sort((a, b) => {
+      const rankDiff = scoreSearchMatch(a, q) - scoreSearchMatch(b, q);
+      if (rankDiff !== 0) return rankDiff;
+      const nameDiff = String(a.name || '').localeCompare(String(b.name || ''));
+      if (nameDiff !== 0) return nameDiff;
+      return String(a.id || '').localeCompare(String(b.id || ''));
+    });
+  }
   const hasActiveFilter =
     Boolean(state.query) ||
     state.category !== 'all' ||
@@ -459,10 +663,11 @@ function renderCatalog() {
     state.maturity !== 'all' ||
     state.communityOnly;
 
+  const strings = getLocaleStrings();
   countEl.textContent =
     filtered.length === state.items.length
-      ? `${filtered.length} items`
-      : `Showing ${filtered.length} of ${state.items.length}`;
+      ? strings.countAll(filtered.length)
+      : strings.countFiltered(filtered.length, state.items.length);
   resetBtn.hidden = !hasActiveFilter;
 
   const emptyResetBtn = document.getElementById('empty-reset-btn');
@@ -804,7 +1009,10 @@ function bindEvents() {
     btn.addEventListener('click', () => applyTheme(null, btn.getAttribute('data-mode')));
   }
   for (const btn of document.querySelectorAll('[data-dir]')) {
-    btn.addEventListener('click', () => applyDirection(btn.getAttribute('data-dir')));
+    btn.addEventListener('click', () => applyDirection(btn.getAttribute('data-dir'), true));
+  }
+  for (const btn of document.querySelectorAll('[data-locale]')) {
+    btn.addEventListener('click', () => applyLocale(btn.getAttribute('data-locale'), { syncDir: true }));
   }
 
   // Search input
@@ -983,6 +1191,7 @@ async function loadRegistry() {
 function init() {
   const savedPreset = readStorage(STORAGE_PRESET_KEY);
   const savedMode = readStorage(STORAGE_MODE_KEY);
+  const savedLocale = readStorage(STORAGE_LOCALE_KEY);
   const savedDir = readStorage(STORAGE_DIR_KEY);
   applyTheme(
     savedPreset === 'crisp' || savedPreset === 'matte' || savedPreset === 'warm'
@@ -990,7 +1199,13 @@ function init() {
       : 'crisp',
     savedMode === 'light' || savedMode === 'dark' ? savedMode : 'light',
   );
-  applyDirection(savedDir === 'rtl' ? 'rtl' : 'ltr');
+  const initialLocale = savedLocale === 'zh' || savedLocale === 'ar' ? savedLocale : 'en';
+  applyLocale(initialLocale, { syncDir: false });
+  if (savedDir === 'rtl' || savedDir === 'ltr') {
+    applyDirection(savedDir, false);
+  } else {
+    applyDirection(initialLocale === 'ar' ? 'rtl' : 'ltr', false);
+  }
   bindEvents();
   loadRegistry();
 }

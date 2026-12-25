@@ -48,6 +48,7 @@ const componentFiles = [
   'wave7.css',
   'wave15.css',
   'wave18.css',
+  'wave26.css',
   'a11y-webview.css',
 ];
 const componentCssChunks: string[] = [];
@@ -77,8 +78,7 @@ fs.writeFileSync(path.join(distDir, 'index.css'), fullWebCss, 'utf8');
  * - Adds WeChat `<button>::after { border: none; }` reset
  * - Never globally converts `px` to `rpx`
  */
-function stripForcedColorsMedia(css: string): string {
-  const marker = '@media (forced-colors: active)';
+function stripMediaBlock(css: string, marker: string): string {
   let out = css;
   while (true) {
     const start = out.indexOf(marker);
@@ -100,9 +100,16 @@ function stripForcedColorsMedia(css: string): string {
   return out;
 }
 
+function stripUnsupportedMpMedia(css: string): string {
+  return stripMediaBlock(
+    stripMediaBlock(css, '@media (forced-colors: active)'),
+    '@media (prefers-contrast: more)'
+  );
+}
+
 function transformToMpWxss(tokensWxss: string, componentCss: string[]): string {
   const transformedComponents = componentCss.map((chunk) =>
-    stripForcedColorsMedia(chunk)
+    stripUnsupportedMpMedia(chunk)
       .replace(/@layer\s+[\w.]+\s*\{/g, '')
       .replace(/\n\}\s*$/g, '\n')
       .replace(/\[data-mk-design="solid"\]/g, '.mk-design-solid')

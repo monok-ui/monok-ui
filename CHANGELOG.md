@@ -4,7 +4,15 @@ All notable changes to **Monok UI** are recorded here chronologically.
 
 ## Unreleased (2026-12-26)
 
-### Waves 22–24 (`MUI-P-102..113`, `MUI-H-036..040`)
+### Waves 25–27 (`MUI-P-114..127`, `MUI-H-041..045`)
+- **Toast Promise/Dedupe & Core Contracts (`@monok-ui/core` → 63 named subpaths / 64 exports)**: Hardened `toast.ts` (`UPDATE`, `dedupe`, `count`, `enqueuePromiseToast`); added `breadcrumbs` (overflow ellipsis + `aria-current="page"`), `long-press` (scroll-drift `maxMovePx` cancellation), and `tag-input` (paste/delimiter tokenization, case-insensitive dedupe, `maxTags`).
+- **Finite-Number & Memoization Bug Fixes**: Fixed `NaN`/`Infinity` leaks in `slider.ts`, `stepper.ts` (`-Infinity` fallback), `rating.ts`, and `pagination.ts`; memoized `pagination.tokens` and `command.filteredItems` via `cachedKey` for strict React 19 `useSyncExternalStore` stability (`goal-w27-finite-and-pagination-memo.test.ts`).
+- **Adapters & Official `wave26.css`**: Shipped React/Vue/Angular/RN `wave25` (`Breadcrumbs`, `Fieldset`, `TagInput`, RN `Meter` & `Breadcrumbs`, Angular → **32 standalone components**); added `design-packs/sculpted-solid/src/styles/wave26.css` (**25** modules, `scrollbar-gutter: stable`, `field-sizing: content`, `prefers-contrast: more`, stripping unsupported `@media` blocks from MP WXSS); upgraded `examples/flagship-app.html`.
+- **Ranked Search (`@monok-ui/mcp` & `@monok-ui/cli`)**: Added exact/prefix/slug/contract/summary relevance ranking to both MCP `search_components` and CLI `monok search`.
+- **Helium Platforms & Website (`MUI-H-041..045`)**: `Editorial` **16** zero-blur CSS modules, `Liquid Glass` **15** optical modules, `@monok-ui/wc` **34 elements (43/43)** (`meter`, `toolbar`), `@monok-ui/mp` `pagination.ts` + **42 easycom SFCs (13/13)**, `website/` `EN / 中文 / العربية` locale switcher + auto-RTL + ranked search (**192 smoke checks**), and `examples/interop/toolbar-meter-demo.html`.
+- **Verified Totals**: **108 MIT manifests**, **250 target impls** (`226 preview`, `24 experimental`), **238 verified exports**, **222 Vitest tests (40 files)**, **192 website checks**, **7 mechanical gates ALL PASS** (`adapter-invariants` 161/161).
+
+### Waves 22–24 (`2377d90` / `7deeecb`)
 - **Zero-DOM Pipeline & Primitives (`@monok-ui/core` → 60 named subpaths / 61 exports)**: Added `table-sort` (nulls-last stable sort + pagination), `positioner` (collision flip, viewport clamp, RTL mirroring), `search-rank`, `i18n` (`en-US` / `zh-CN` / `ar` + RTL language detection + overrides), `meter` (WHATWG HTML `<meter>` optimum/low/high algorithm), `reorder` (WCAG 2.5.7 keyboard pickup/arrow/drop/Escape-revert + symmetric single-pointer `MOVE_ITEM` buttons), and `toolbar` (WAI-ARIA APG roving tabindex, RTL arrow mirroring, ToggleGroup modes).
 - **Cross-Framework Adapters**: Added `wave22` (`SortableDataTable` across React/Vue/Angular) and `wave24` (`MonokI18nProvider` / `provideMonokI18n`, `Meter`, `Toolbar`, `ReorderableList` across React/Vue + `MkMeterComponent` / `MkToolbarComponent` in Angular → **30 standalone components**).
 - **Native Verification Integrity**: Refreshed SHA-256 `integrity` digests on `registry/verifications/native-services.{swift-ios,kotlin-android}.json`.

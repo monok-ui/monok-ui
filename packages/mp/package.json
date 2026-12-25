@@ -60,6 +60,10 @@
       "types": "./dist/wizard.d.ts",
       "import": "./dist/wizard.js"
     },
+    "./pagination": {
+      "types": "./dist/pagination.d.ts",
+      "import": "./dist/pagination.js"
+    },
     "./sfc/*": "./sfc/*"
   },
   "scripts": {

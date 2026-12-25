@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en" data-mk-design="solid" data-mk-preset="crisp" data-mk-mode="light" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Monok UI — Meter &amp; Toolbar Light DOM Interop Demo</title>
+    <link rel="stylesheet" href="../../design-packs/sculpted-solid/dist/index.css" />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding-block: 36px;
+        padding-inline: 20px;
+        background: var(--mk-solid-canvas);
+        color: var(--mk-solid-fg-primary);
+        font-family: var(--mk-solid-font-sans);
+        line-height: 1.5;
+      }
+
+      .shell {
+        max-inline-size: 820px;
+        margin-inline: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .card {
+        background: var(--mk-solid-surface);
+        border: 1px solid var(--mk-solid-border);
+        border-radius: var(--mk-solid-radius-card);
+        box-shadow: var(--mk-solid-shadow-card);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .card h2 {
+        margin: 0;
+        font-size: 16px;
+        letter-spacing: -0.02em;
+      }
+
+      .muted {
+        margin: 0;
+        font-size: 13px;
+        color: var(--mk-solid-fg-secondary);
+      }
+
+      /* Meter styles */
+      .meter-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+      }
+
+      mk-wc-meter {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding-block: 14px;
+        padding-inline: 16px;
+        border-radius: var(--mk-solid-radius-inner);
+        border: 1px solid var(--mk-solid-hairline);
+        background: var(--mk-solid-hover);
+      }
+
+      .meter-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .meter-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--mk-solid-fg-primary);
+      }
+
+      .meter-status {
+        font-size: 11.5px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        color: var(--mk-solid-fg-secondary);
+      }
+
+      mk-wc-meter[data-status="optimum"] .meter-status {
+        color: var(--mk-solid-success-background);
+      }
+
+      mk-wc-meter[data-status="suboptimum"] .meter-status {
+        color: var(--mk-solid-amber);
+      }
+
+      mk-wc-meter[data-status="even-less-good"] .meter-status {
+        color: #b91c1c;
+      }
+
+      mk-wc-meter [data-part="track"] {
+        inline-size: 100%;
+        block-size: 10px;
+        border-radius: var(--mk-solid-radius-pill);
+        background: var(--mk-solid-well);
+        box-shadow: var(--mk-solid-shadow-groove);
+        overflow: hidden;
+      }
+
+      mk-wc-meter [data-part="indicator"] {
+        block-size: 100%;
+        inline-size: var(--mk-meter-percent, 0%);
+        border-radius: var(--mk-solid-radius-pill);
+        background: var(--mk-solid-action-background);
+        transition:
+          inline-size var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy),
+          background var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy);
+      }
+
+      mk-wc-meter[data-status="optimum"] [data-part="indicator"] {
+        background: var(--mk-solid-success-background);
+      }
+
+      mk-wc-meter[data-status="suboptimum"] [data-part="indicator"] {
+        background: var(--mk-solid-amber);
+      }
+
+      mk-wc-meter[data-status="even-less-good"] [data-part="indicator"] {
+        background: #b91c1c;
+      }
+
+      .scrubber {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        font-size: 13px;
+      }
+
+      .scrubber input[type="range"] {
+        flex: 1 1 200px;
+        accent-color: var(--mk-solid-action-background);
+      }
+
+      /* Toolbar styles */
+      mk-wc-toolbar {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 4px;
+        border-radius: var(--mk-solid-radius-pill);
+        border: 1px solid var(--mk-solid-border);
+        background: var(--mk-solid-well);
+      }
+
+      mk-wc-toolbar[data-orientation="vertical"] {
+        flex-direction: column;
+        align-items: stretch;
+        border-radius: var(--mk-solid-radius-inner);
+      }
+
+      mk-wc-toolbar [data-part="item"] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-block-size: 34px;
+        padding-block: 0;
+        padding-inline: 14px;
+        border: 1px solid transparent;
+        border-radius: var(--mk-solid-radius-pill);
+        background: transparent;
+        color: var(--mk-solid-fg-secondary);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      mk-wc-toolbar [data-part="item"]:hover:not(:disabled) {
+        background: var(--mk-solid-hover);
+        color: var(--mk-solid-fg-primary);
+      }
+
+      mk-wc-toolbar [data-part="item"][aria-pressed="true"] {
+        background: linear-gradient(180deg, var(--mk-solid-ink-top) 0%, var(--mk-solid-ink-bottom) 100%);
+        color: var(--mk-solid-ink-foreground);
+        box-shadow: var(--mk-solid-shadow-ink-button);
+      }
+
+      mk-wc-toolbar [data-part="item"]:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      mk-wc-toolbar [data-part="item"]:focus-visible {
+        outline: 2px solid var(--mk-solid-accent);
+        outline-offset: 2px;
+      }
+
+      .toolbar-stack {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .log {
+        margin: 0;
+        padding-block: 10px;
+        padding-inline: 14px;
+        border-radius: var(--mk-solid-radius-inner);
+        border: 1px solid var(--mk-solid-hairline);
+        background: var(--mk-solid-hover);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 12px;
+        color: var(--mk-solid-fg-secondary);
+      }
+
+      @media (forced-colors: active) {
+        .card,
+        mk-wc-meter,
+        mk-wc-toolbar,
+        .log {
+          border: 1px solid CanvasText;
+          background: Canvas;
+          color: CanvasText;
+          box-shadow: none;
+        }
+
+        mk-wc-meter [data-part="track"] {
+          background: Canvas;
+          border: 1px solid ButtonText;
+          box-shadow: none;
+        }
+
+        mk-wc-meter [data-part="indicator"],
+        mk-wc-meter[data-status="optimum"] [data-part="indicator"],
+        mk-wc-meter[data-status="suboptimum"] [data-part="indicator"],
+        mk-wc-meter[data-status="even-less-good"] [data-part="indicator"] {
+          background: Highlight;
+        }
+
+        mk-wc-toolbar [data-part="item"] {
+          color: ButtonText;
+        }
+
+        mk-wc-toolbar [data-part="item"][aria-pressed="true"] {
+          background: Highlight;
+          color: HighlightText;
+          border-color: Highlight;
+          box-shadow: none;
+        }
+
+        mk-wc-toolbar [data-part="item"]:disabled {
+          opacity: 1;
+          color: GrayText;
+        }
+
+        mk-wc-toolbar [data-part="item"]:focus-visible {
+          outline: 2px solid Highlight;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1 style="margin: 0; font-size: 22px; letter-spacing: -0.03em;">
+            Meter &amp; Toolbar (@monok-ui/wc)
+          </h1>
+          <p class="muted">
+            Zero-Shadow-DOM Light DOM demo · Styled with
+            <code>design-packs/sculpted-solid/dist/index.css</code> (zero <code>backdrop-filter</code>)
+          </p>
+        </div>
+        <div class="row">
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" data-preset="crisp">Crisp</button>
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" data-preset="matte">Matte</button>
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" data-preset="warm">Warm</button>
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" id="dir-toggle">LTR / RTL</button>
+          <button type="button" data-scope="button" data-part="root" data-variant="ink" data-size="sm" id="mode-toggle">Light / Dark</button>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>Semantic Meters (<code>mk-wc-meter</code>)</h2>
+        <p class="muted">
+          Scrub the slider to watch the WHATWG <code>&lt;meter&gt;</code> algorithm update
+          <code>data-status</code> (<code>optimum</code>, <code>suboptimum</code>,
+          <code>even-less-good</code>) and <code>--mk-meter-percent</code> across low, mid, and high
+          optimal targets.
+        </p>
+
+        <div class="scrubber">
+          <label for="meter-scrubber"><strong>Shared value:</strong> <span id="meter-value-out">65</span> / 100</label>
+          <input id="meter-scrubber" type="range" min="0" max="100" value="65" />
+        </div>
+
+        <div class="meter-grid">
+          <mk-wc-meter
+            class="demo-meter"
+            min="0"
+            max="100"
+            low="30"
+            high="70"
+            optimum="15"
+            value="65"
+            label="Error rate (low optimal)"
+          >
+            <div class="meter-head">
+              <span class="meter-title">Low optimal (opt=15)</span>
+              <span class="meter-status">suboptimum</span>
+            </div>
+            <div data-part="track">
+              <div data-part="indicator"></div>
+            </div>
+          </mk-wc-meter>
+
+          <mk-wc-meter
+            class="demo-meter"
+            min="0"
+            max="100"
+            low="30"
+            high="70"
+            optimum="50"
+            value="65"
+            label="CPU utilization (mid optimal)"
+          >
+            <div class="meter-head">
+              <span class="meter-title">Mid optimal (opt=50)</span>
+              <span class="meter-status">optimum</span>
+            </div>
+            <div data-part="track">
+              <div data-part="indicator"></div>
+            </div>
+          </mk-wc-meter>
+
+          <mk-wc-meter
+            class="demo-meter"
+            min="0"
+            max="100"
+            low="30"
+            high="70"
+            optimum="90"
+            value="65"
+            label="Battery reserve (high optimal)"
+          >
+            <div class="meter-head">
+              <span class="meter-title">High optimal (opt=90)</span>
+              <span class="meter-status">suboptimum</span>
+            </div>
+            <div data-part="track">
+              <div data-part="indicator"></div>
+            </div>
+          </mk-wc-meter>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Roving Tabindex Toolbars (<code>mk-wc-toolbar</code>)</h2>
+        <p class="muted">
+          Focus any toolbar with <kbd>Tab</kbd> (single tab stop), move with Arrow keys /
+          <kbd>Home</kbd> / <kbd>End</kbd> (disabled items are skipped), and flip
+          <strong>LTR / RTL</strong> to verify horizontal arrow mirroring.
+        </p>
+
+        <div class="toolbar-stack">
+          <div>
+            <p class="muted" style="margin-block-end: 6px;">Single toggle mode (<code>toggle-mode="single"</code>, disabled item skipped)</p>
+            <mk-wc-toolbar id="align-toolbar" label="Text alignment" toggle-mode="single">
+              <button type="button" data-value="start" aria-pressed="true">Align Start</button>
+              <button type="button" data-value="center">Center</button>
+              <button type="button" data-value="justify" disabled>Justify (Disabled)</button>
+              <button type="button" data-value="end">Align End</button>
+            </mk-wc-toolbar>
+          </div>
+
+          <div>
+            <p class="muted" style="margin-block-end: 6px;">Multiple toggle mode (<code>toggle-mode="multiple"</code>)</p>
+            <mk-wc-toolbar id="format-toolbar" label="Text formatting" toggle-mode="multiple">
+              <button type="button" data-value="bold" aria-pressed="true">Bold</button>
+              <button type="button" data-value="italic">Italic</button>
+              <button type="button" data-value="underline">Underline</button>
+            </mk-wc-toolbar>
+          </div>
+
+          <div>
+            <p class="muted" style="margin-block-end: 6px;">Vertical orientation (<code>orientation="vertical"</code>)</p>
+            <mk-wc-toolbar id="view-toolbar" label="View controls" orientation="vertical" toggle-mode="single">
+              <button type="button" data-value="grid" aria-pressed="true">Grid</button>
+              <button type="button" data-value="list">List</button>
+              <button type="button" data-value="compact">Compact</button>
+            </mk-wc-toolbar>
+          </div>
+        </div>
+
+        <p class="log" id="toolbar-log">Last change: waiting for interaction (dir=ltr)</p>
+      </section>
+    </main>
+
+    <script type="module">
+      import '../../packages/wc/dist/meter-register.js';
+      import '../../packages/wc/dist/toolbar-register.js';
+
+      const root = document.documentElement;
+      const logEl = document.getElementById('toolbar-log');
+
+      for (const btn of document.querySelectorAll('[data-preset]')) {
+        btn.addEventListener('click', () => {
+          root.setAttribute('data-mk-preset', btn.getAttribute('data-preset'));
+        });
+      }
+
+      document.getElementById('mode-toggle')?.addEventListener('click', () => {
+        root.setAttribute(
+          'data-mk-mode',
+          root.getAttribute('data-mk-mode') === 'light' ? 'dark' : 'light'
+        );
+      });
+
+      document.getElementById('dir-toggle')?.addEventListener('click', () => {
+        const nextDir = root.getAttribute('dir') === 'rtl' ? 'ltr' : 'rtl';
+        root.setAttribute('dir', nextDir);
+        root.dir = nextDir;
+        for (const toolbar of document.querySelectorAll('mk-wc-toolbar')) {
+          toolbar.refresh?.();
+        }
+        if (logEl) {
+          logEl.textContent = `Direction switched to dir=${nextDir} (horizontal ArrowLeft/ArrowRight mirrored)`;
+        }
+      });
+
+      const syncMeterBadges = () => {
+        for (const meter of document.querySelectorAll('.demo-meter')) {
+          const badge = meter.querySelector('.meter-status');
+          if (badge) {
+            badge.textContent = meter.getAttribute('data-status') || '';
+          }
+        }
+      };
+
+      const scrubber = document.getElementById('meter-scrubber');
+      const valueOut = document.getElementById('meter-value-out');
+      scrubber?.addEventListener('input', () => {
+        if (!(scrubber instanceof HTMLInputElement)) return;
+        if (valueOut) valueOut.textContent = scrubber.value;
+        for (const meter of document.querySelectorAll('.demo-meter')) {
+          meter.setAttribute('value', scrubber.value);
+        }
+        syncMeterBadges();
+      });
+      syncMeterBadges();
+
+      for (const toolbar of document.querySelectorAll('mk-wc-toolbar')) {
+        toolbar.addEventListener('mk-change', (ev) => {
+          const detail = ev.detail;
+          if (logEl && detail) {
+            logEl.textContent = `${toolbar.id}: pressed=[${detail.pressed.join(', ')}] toggled=${detail.toggled ?? 'none'} (dir=${root.dir || 'ltr'})`;
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

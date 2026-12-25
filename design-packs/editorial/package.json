@@ -24,7 +24,9 @@
     "./code-block.css": "./dist/code-block.css",
     "./editable.css": "./dist/editable.css",
     "./empty-state.css": "./dist/empty-state.css",
-    "./error-summary.css": "./dist/error-summary.css"
+    "./error-summary.css": "./dist/error-summary.css",
+    "./meter.css": "./dist/meter.css",
+    "./toolbar.css": "./dist/toolbar.css"
   },
   "files": [
     "dist",

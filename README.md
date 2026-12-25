@@ -11,25 +11,25 @@
 
 ```text
 packages/
-├── core/              # Zero-DOM behavior kernel + 60 named subpaths (61 exports incl. table-sort, positioner, search-rank, i18n, meter, reorder, toolbar, Hotkeys, Wizard, History, Selection, Viewport) + interruptible Presence
+├── core/              # Zero-DOM behavior kernel + 63 named subpaths (64 exports incl. toast promise/dedupe, breadcrumbs, long-press, tag-input, i18n, meter, reorder, toolbar, table-sort, positioner, search-rank) + interruptible Presence
 ├── dom/               # Shared per-document OverlayManager + LiveAnnouncer ZWSP singleton + Hotkeys binder + ErrorSummary focus + SSR media/clipboard helpers + IME guards
 ├── tokens/            # Open 3-tier Token Compiler (Web CSS, MP WXSS, RN TS, Native JSON) + Design Pack diff + WCAG 2.1 (0.04045) checker
 ├── styles/            # Official default Sculpted Solid CSS/WXSS & compact RN style re-exports
-├── react/             # React 18/19 adapter ('use client' 100%, IME 100%, 0 physical inline styles, Waves 1–24 incl. SortableDataTable, I18nProvider, Meter, Toolbar, ReorderableList, 97 registry targets)
-├── vue/               # Vue 3.5+ adapter (useId, IME 100%, 0 physical inline styles, Waves 1–24 parity, 70 registry targets)
-├── angular/           # Angular 17–19 Signals adapter + real CVA (30 standalone components incl. SortableDataTable, Meter, Toolbar, 28 registry targets)
-├── react-native/      # RN adapter (34 registry targets incl. 120Hz Sheet, ActionSheet JS/Native bridge, Wizard, Editable, LiveRegion, RTL marginStart AvatarGroup)
-├── mp/                # uni-app & Mini-Program connector (OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, 38 easycom SFCs)
-├── wc/                # Tier-2 non-destructive Light DOM Web Components (32 elements + /register; Svelte 5/Solid/Astro/Vanilla interop)
+├── react/             # React 18/19 adapter ('use client' 100%, IME 100%, 0 physical inline styles, Waves 1–25 incl. Breadcrumbs, Fieldset, TagInput, 99 registry targets)
+├── vue/               # Vue 3.5+ adapter (useId, IME 100%, 0 physical inline styles, Waves 1–25 parity, 72 registry targets)
+├── angular/           # Angular 17–19 Signals adapter + real CVA (32 standalone components incl. SortableDataTable, Meter, Toolbar, Breadcrumbs, Fieldset, 29 registry targets)
+├── react-native/      # RN adapter (36 registry targets incl. 120Hz Sheet, ActionSheet JS/Native bridge, Wizard, Meter, Breadcrumbs, Editable, LiveRegion, RTL marginStart AvatarGroup)
+├── mp/                # uni-app & Mini-Program connector (OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, 42 easycom SFCs)
+├── wc/                # Tier-2 non-destructive Light DOM Web Components (34 elements + /register; Svelte 5/Solid/Astro/Vanilla interop)
 ├── registry-schema/   # Strict TypeScript schemas & validators (monok.manifest.json, monok.lock, VerificationRecord)
-├── cli/               # Declarative monok CLI (init, list, search --json, stats --json, doctor, validate, inspect, add, status, diff)
-├── mcp/               # Read-only stdio JSON-RPC 2.0 MCP server (5 tools incl. compare_design_packs) + llms.txt generator
-└── conformance/       # Automated cross-framework, IME, Hotkeys, Wizard, History, Selection, Sort/Position/Search, i18n/Meter/Reorder/Toolbar Vitest suite (127 tests; 207 repo-wide)
+├── cli/               # Declarative monok CLI (init, list, search ranked --json, stats --json, doctor, validate, inspect, add, status, diff)
+├── mcp/               # Read-only stdio JSON-RPC 2.0 MCP server (5 tools incl. ranked search_components & compare_design_packs) + llms.txt generator
+└── conformance/       # Automated cross-framework, IME, Hotkeys, Wizard, History, Selection, Toast/Breadcrumbs/LongPress/TagInput, Finite/Memo Vitest suite (137 tests; 222 repo-wide)
 
 design-packs/
-├── sculpted-solid/    # Official zero-blur flagship Design Pack (crisp/matte/warm, 24 component CSS modules + WXSS, RTL logical CSS, forced-colors HCM, mobile WebView)
-├── editorial/         # Second Design Pack (zero-blur, 14 component stylesheets under --mk-editorial-*, RTL logical CSS, forced-colors HCM)
-└── liquid-glass/      # Optional 3rd Design Pack (13 optical stylesheets + @supports / reduced-transparency / forced-colors fallbacks)
+├── sculpted-solid/    # Official zero-blur flagship Design Pack (crisp/matte/warm, 25 component CSS modules + WXSS, prefers-contrast, scrollbar-gutter, field-sizing, RTL logical CSS, forced-colors HCM)
+├── editorial/         # Second Design Pack (zero-blur, 16 component stylesheets under --mk-editorial-*, RTL logical CSS, forced-colors HCM)
+└── liquid-glass/      # Optional 3rd Design Pack (15 optical stylesheets + @supports / reduced-transparency / forced-colors fallbacks)
 
 native/
 ├── ios/               # Pure Swift MonokNativeCore (8 modules; Tahoe Swift 6.3.3 9/9 + Simulator + UIKit DatePicker date/time/datetime verified)
@@ -38,8 +38,8 @@ native/
     ├── rn-native/     # @monok-ui/rn-native Expo Modules bridge (NSNumber anchor fix + ActionSheet/Alert/DatePicker/Toast/Media guards)
     └── uni-native/    # uni_modules/monok-native-services UTS plugin (iOS/Android/MP-Weixin/Web)
 
-registry/              # 105 MIT manifests (243 target impls, 231 verified exports, 39 hashed/verified source files, 3 community templates), index.json & llms.txt
-website/               # Independent lightweight static marketplace website prototype (zero backend DB, live RTL toggle, ? shortcuts modal, @community filter, 179 smoke checks)
+registry/              # 108 MIT manifests (250 target impls, 238 verified exports, 39 hashed/verified source files, 3 community templates), index.json & llms.txt
+website/               # Independent lightweight static marketplace website prototype (zero backend DB, EN/中文/العربية locale switcher, auto-RTL, ranked search, ? shortcuts modal, @community filter, 192 smoke checks)
 skills/                # Official distributable Agent Skills (monok-use, monok-author)
 scripts/               # 7 mechanical verification gates (agent-notes, md-links, package-boundaries, token-contrast, registry-exports, manifest-hashes, adapter-invariants)
 ```

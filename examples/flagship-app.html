@@ -276,7 +276,7 @@
         <p class="section-eyebrow">AI Agent Console · Human-in-the-Loop</p>
         <div data-scope="card" data-part="header">
           <div>
-            <h2 data-scope="card" data-part="title">Wave 14 Release Auditor</h2>
+            <h2 data-scope="card" data-part="title">Wave 26 Release Auditor</h2>
             <p data-scope="card" data-part="description">Streaming output respects reduced motion and CJK IME composition.</p>
           </div>
           <span data-scope="tag" data-part="root">verified · MIT</span>
@@ -284,8 +284,8 @@
 
         <div class="agent-log">
           <div id="approval-box" data-scope="approval-banner" data-part="root">
-            <div style="font-weight: 700; font-size: 13px;">Approval required: publish 2nd community template <code>@community/ai-status-card</code></div>
-            <p class="muted">SHA-256 verified across 3 source files. Zero install scripts. Zero changes to @monok-ui/core.</p>
+            <div style="font-weight: 700; font-size: 13px;">Verified: 3 independent community templates in open marketplace</div>
+            <p class="muted">SHA-256 verified across 39 hashed source files. Zero install scripts. Zero closed design unions.</p>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
               <button type="button" id="approve-btn" data-scope="button" data-part="root" data-size="sm">Approve &amp; Queue</button>
               <button type="button" id="reset-approval-btn" data-scope="button" data-part="root" data-variant="ghost" data-size="sm">Defer</button>
@@ -294,7 +294,7 @@
 
           <div class="tool-row">
             <code>kotlinc -jvm-target 17 -Werror MonokThemePayload.kt</code>
-            <strong style="color: var(--mk-solid-success-background);">PASS · 22/22</strong>
+            <strong style="color: var(--mk-solid-success-background);">PASS · 26/26</strong>
           </div>
           <div class="tool-row">
             <code>verify-token-contrast.ts</code>
@@ -302,7 +302,7 @@
           </div>
 
           <p class="muted" id="stream-line" style="line-height: 1.55;">
-            Ready to validate RTL logical properties across 22 stylesheet modules<span data-scope="streaming-cursor" aria-hidden="true"></span>
+            Ready to validate RTL logical properties across 25 Sculpted Solid stylesheet modules<span data-scope="streaming-cursor" aria-hidden="true"></span>
           </p>
         </div>
 
@@ -370,6 +370,64 @@
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
           <button type="button" id="toast-success-btn" data-scope="button" data-part="root" data-size="sm">Trigger Success Toast</button>
           <button type="button" id="toast-info-btn" data-scope="button" data-part="root" data-variant="surface" data-size="sm">Trigger Info Toast</button>
+        </div>
+      </section>
+
+      <!-- Wave 24-26 Interactive Primitives -->
+      <section class="span-12" data-scope="card" data-part="root">
+        <p class="section-eyebrow">Wave 24–26 · Sculpted Solid wave26.css (Zero-Blur · RTL Logical · WCAG 2.5.7)</p>
+        <nav data-scope="breadcrumbs" data-part="root" aria-label="Console breadcrumb" style="margin-block-end: 14px;">
+          <ol style="list-style: none; margin: 0; padding: 0; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <li><a href="#top" data-part="link">Monok UI</a></li>
+            <li aria-hidden="true" style="opacity: 0.5;">/</li>
+            <li><a href="#top" data-part="link">Design Packs</a></li>
+            <li aria-hidden="true" style="opacity: 0.5;">/</li>
+            <li><span aria-current="page" data-part="current">Sculpted Solid v0.2</span></li>
+          </ol>
+        </nav>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+          <fieldset data-scope="fieldset" data-part="root">
+            <legend data-part="legend">Release Tags &amp; Labels</legend>
+            <p data-part="description" style="margin-block: 4px 10px;">Press Enter or comma to add (IME-safe). Backspace removes last.</p>
+            <div id="demo-tag-input" data-scope="tag-input" data-part="root">
+              <input id="demo-tag-field" type="text" data-part="input" aria-label="Add release tag" placeholder="Add tag…" />
+            </div>
+          </fieldset>
+
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div>
+              <div style="font-size: 12.5px; font-weight: 700; margin-block-end: 6px;">APG Toolbar (Single Tab Stop · RTL Arrows)</div>
+              <div id="demo-toolbar" role="toolbar" data-scope="toolbar" data-part="root" aria-orientation="horizontal" aria-label="Formatting toolbar">
+                <button type="button" data-part="item" tabindex="0" aria-pressed="true">Bold</button>
+                <button type="button" data-part="item" tabindex="-1" aria-pressed="false">Italic</button>
+                <button type="button" data-part="item" tabindex="-1" aria-pressed="false">Code</button>
+              </div>
+            </div>
+
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-block-end: 6px;">
+                <span>WHATWG Scalar Meter (Quota)</span>
+                <span id="demo-meter-label">82% · Optimal</span>
+              </div>
+              <div id="demo-meter" role="meter" data-scope="meter" data-part="root" data-status="optimum" aria-valuemin="0" aria-valuemax="100" aria-valuenow="82" aria-label="Battery health">
+                <div data-part="track">
+                  <div id="demo-meter-fill" data-part="indicator" style="inline-size: 82%; background: var(--mk-solid-success-background, #16a34a);"></div>
+                </div>
+              </div>
+              <div style="display: flex; gap: 6px; margin-block-start: 8px;">
+                <button type="button" data-meter-val="88" data-scope="button" data-part="root" data-variant="ghost" data-size="sm">Optimal (88%)</button>
+                <button type="button" data-meter-val="48" data-scope="button" data-part="root" data-variant="ghost" data-size="sm">Warning (48%)</button>
+                <button type="button" data-meter-val="16" data-scope="button" data-part="root" data-variant="ghost" data-size="sm">Low (16%)</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size: 12.5px; font-weight: 700; margin-block-end: 6px;">WCAG 2.5.7 Reorderable Queue</div>
+            <ul id="demo-reorder-list" data-scope="reorder-list" aria-label="Build pipeline order" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px;"></ul>
+            <div id="demo-reorder-live" role="status" aria-live="polite" style="font-size: 11.5px; opacity: 0.72; margin-block-start: 6px; min-block-size: 16px;"></div>
+          </div>
         </div>
       </section>
     </main>
@@ -536,6 +594,127 @@
         closePalette();
       })
     );
+
+    // Wave 26 TagInput (IME-safe)
+    const tagRoot = document.getElementById('demo-tag-input');
+    const tagField = document.getElementById('demo-tag-field');
+    const tagValues = ['MIT', 'Zero-Blur', 'RTL'];
+    function renderTags() {
+      tagRoot.querySelectorAll('[data-part="tag"]').forEach((el) => el.remove());
+      tagValues.forEach((val) => {
+        const chip = document.createElement('span');
+        chip.setAttribute('data-part', 'tag');
+        const label = document.createElement('span');
+        label.textContent = val;
+        const rm = document.createElement('button');
+        rm.type = 'button';
+        rm.setAttribute('data-part', 'remove');
+        rm.setAttribute('aria-label', 'Remove ' + val);
+        rm.textContent = '×';
+        rm.addEventListener('click', () => {
+          const idx = tagValues.indexOf(val);
+          if (idx !== -1) { tagValues.splice(idx, 1); renderTags(); }
+        });
+        chip.append(label, rm);
+        tagRoot.insertBefore(chip, tagField);
+      });
+    }
+    renderTags();
+    tagField.addEventListener('keydown', (e) => {
+      if (e.isComposing || e.keyCode === 229) return;
+      if (e.key === 'Enter' || e.key === ',') {
+        const clean = tagField.value.replace(/,/g, '').trim();
+        if (clean) {
+          e.preventDefault();
+          if (!tagValues.some((t) => t.toLowerCase() === clean.toLowerCase())) tagValues.push(clean);
+          tagField.value = '';
+          renderTags();
+        }
+      } else if (e.key === 'Backspace' && tagField.value === '' && tagValues.length > 0) {
+        tagValues.pop();
+        renderTags();
+      }
+    });
+
+    // Wave 26 APG Toolbar (roving tabindex + RTL arrow mirroring)
+    const toolbarBtns = Array.from(document.querySelectorAll('#demo-toolbar [data-part="item"]'));
+    toolbarBtns.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        const next = btn.getAttribute('aria-pressed') !== 'true';
+        btn.setAttribute('aria-pressed', String(next));
+      });
+      btn.addEventListener('keydown', (e) => {
+        if (e.isComposing || e.keyCode === 229) return;
+        const isRtl = html.getAttribute('dir') === 'rtl';
+        let target = -1;
+        if (e.key === 'ArrowRight') target = (idx + (isRtl ? -1 : 1) + toolbarBtns.length) % toolbarBtns.length;
+        if (e.key === 'ArrowLeft') target = (idx + (isRtl ? 1 : -1) + toolbarBtns.length) % toolbarBtns.length;
+        if (e.key === 'Home') target = 0;
+        if (e.key === 'End') target = toolbarBtns.length - 1;
+        if (target >= 0) {
+          e.preventDefault();
+          toolbarBtns.forEach((b, i) => b.setAttribute('tabindex', i === target ? '0' : '-1'));
+          toolbarBtns[target].focus();
+        }
+      });
+    });
+
+    // Wave 26 WHATWG Meter controls
+    const meterEl = document.getElementById('demo-meter');
+    const meterFill = document.getElementById('demo-meter-fill');
+    const meterLabel = document.getElementById('demo-meter-label');
+    document.querySelectorAll('[data-meter-val]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const v = Number(btn.getAttribute('data-meter-val'));
+        const status = v > 70 ? 'optimum' : v >= 25 ? 'suboptimum' : 'even-less-good';
+        const color = status === 'optimum' ? '#16a34a' : status === 'suboptimum' ? '#d97706' : '#dc2626';
+        meterEl.setAttribute('aria-valuenow', String(v));
+        meterEl.setAttribute('data-status', status);
+        meterFill.style.inlineSize = v + '%';
+        meterFill.style.background = color;
+        meterLabel.textContent = v + '% · ' + (status === 'optimum' ? 'Optimal' : status === 'suboptimum' ? 'Warning' : 'Low');
+      })
+    );
+
+    // Wave 26 WCAG 2.5.7 Reorderable List
+    const reorderUl = document.getElementById('demo-reorder-list');
+    const reorderLive = document.getElementById('demo-reorder-live');
+    const queueItems = ['1. Build tokens & packs', '2. Run Vitest suites', '3. Verify 7 gates'];
+    function renderQueue(msg) {
+      reorderUl.replaceChildren();
+      queueItems.forEach((text, i) => {
+        const li = document.createElement('li');
+        li.setAttribute('data-part', 'item');
+        const label = document.createElement('span');
+        label.textContent = text;
+        label.style.flex = '1';
+        label.style.fontSize = '12.5px';
+        const up = document.createElement('button');
+        up.type = 'button';
+        up.setAttribute('data-part', 'move-up');
+        up.setAttribute('aria-label', 'Move up: ' + text);
+        up.disabled = i === 0;
+        up.textContent = '↑';
+        up.addEventListener('click', () => {
+          [queueItems[i - 1], queueItems[i]] = [queueItems[i], queueItems[i - 1]];
+          renderQueue('Moved "' + text + '" to position ' + i + '.');
+        });
+        const down = document.createElement('button');
+        down.type = 'button';
+        down.setAttribute('data-part', 'move-down');
+        down.setAttribute('aria-label', 'Move down: ' + text);
+        down.disabled = i === queueItems.length - 1;
+        down.textContent = '↓';
+        down.addEventListener('click', () => {
+          [queueItems[i + 1], queueItems[i]] = [queueItems[i], queueItems[i + 1]];
+          renderQueue('Moved "' + text + '" to position ' + (i + 2) + '.');
+        });
+        li.append(label, up, down);
+        reorderUl.appendChild(li);
+      });
+      if (msg) reorderLive.textContent = msg;
+    }
+    renderQueue('');
   </script>
 </body>
 </html>

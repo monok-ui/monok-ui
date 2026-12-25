@@ -333,6 +333,26 @@
       "types": "./dist/history-controls-register.d.ts",
       "import": "./dist/history-controls-register.js",
       "default": "./dist/history-controls-register.js"
+    },
+    "./meter": {
+      "types": "./dist/meter.d.ts",
+      "import": "./dist/meter.js",
+      "default": "./dist/meter.js"
+    },
+    "./meter/register": {
+      "types": "./dist/meter-register.d.ts",
+      "import": "./dist/meter-register.js",
+      "default": "./dist/meter-register.js"
+    },
+    "./toolbar": {
+      "types": "./dist/toolbar.d.ts",
+      "import": "./dist/toolbar.js",
+      "default": "./dist/toolbar.js"
+    },
+    "./toolbar/register": {
+      "types": "./dist/toolbar-register.d.ts",
+      "import": "./dist/toolbar-register.js",
+      "default": "./dist/toolbar-register.js"
     }
   },
   "files": [

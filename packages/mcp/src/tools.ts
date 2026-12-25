@@ -141,7 +141,7 @@ export class RegistryStore {
     const queryLower = args.query?.trim().toLowerCase();
     const designLower = args.design?.trim().toLowerCase();
 
-    const filtered: SearchComponentsResult['items'] = [];
+    const scored: Array<{ score: number; entry: SearchComponentsResult['items'][number] }> = [];
 
     for (const item of index.items) {
       if (args.verifiedOnly && item.verification.highestTier === 'community') {
@@ -166,33 +166,42 @@ export class RegistryStore {
         continue;
       }
 
-      if (queryLower && !matchesQuery(item, queryLower)) {
+      const score = queryLower ? scoreRegistryQuery(item, queryLower) : 1;
+      if (queryLower && score <= 0) {
         continue;
       }
 
-      filtered.push({
-        id: item.id,
-        name: item.name,
-        version: item.version,
-        kind: item.kind,
-        ...(item.designPack ? { designPack: item.designPack } : {}),
-        verificationTier: item.verification.highestTier,
-        summary: item.ai.summary,
-        useWhen: item.ai.useWhen,
-        avoidWhen: item.ai.avoidWhen,
-        matchingTargets: matchingImpls.map((impl) => ({
-          id: impl.id,
-          framework: impl.target.framework,
-          platform: impl.target.platform,
-          ...(impl.target.renderer ? { renderer: impl.target.renderer } : {}),
-          distribution: impl.distribution,
-          maturity: impl.maturity,
-          ...(impl.requiresNativeRebuild !== undefined
-            ? { requiresNativeRebuild: impl.requiresNativeRebuild }
-            : {}),
-        })),
+      scored.push({
+        score,
+        entry: {
+          id: item.id,
+          name: item.name,
+          version: item.version,
+          kind: item.kind,
+          ...(item.designPack ? { designPack: item.designPack } : {}),
+          verificationTier: item.verification.highestTier,
+          summary: item.ai.summary,
+          useWhen: item.ai.useWhen,
+          avoidWhen: item.ai.avoidWhen,
+          matchingTargets: matchingImpls.map((impl) => ({
+            id: impl.id,
+            framework: impl.target.framework,
+            platform: impl.target.platform,
+            ...(impl.target.renderer ? { renderer: impl.target.renderer } : {}),
+            distribution: impl.distribution,
+            maturity: impl.maturity,
+            ...(impl.requiresNativeRebuild !== undefined
+              ? { requiresNativeRebuild: impl.requiresNativeRebuild }
+              : {}),
+          })),
+        },
       });
     }
+
+    if (queryLower) {
+      scored.sort((a, b) => (b.score !== a.score ? b.score - a.score : a.entry.id.localeCompare(b.entry.id)));
+    }
+    const filtered = scored.map((s) => s.entry);
 
     return { total: filtered.length, items: filtered };
   }
@@ -334,12 +343,20 @@ export class RegistryStore {
   }
 }
 
-function matchesQuery(item: RegistryIndexItem, queryLower: string): boolean {
-  const haystack = [
-    item.id,
-    item.name,
-    item.designPack ?? '',
-    item.behaviorContract?.id ?? '',
+function scoreRegistryQuery(item: RegistryIndexItem, queryLower: string): number {
+  const idLower = item.id.toLowerCase();
+  const slugLower = idLower.split('/')[1] ?? idLower;
+  const nameLower = item.name.toLowerCase();
+
+  if (idLower === queryLower || slugLower === queryLower || nameLower === queryLower) return 100;
+  if (slugLower.startsWith(queryLower) || nameLower.startsWith(queryLower)) return 80;
+  if (idLower.includes(queryLower) || nameLower.includes(queryLower)) return 60;
+
+  const contractLower = (item.behaviorContract?.id ?? '').toLowerCase();
+  const packLower = (item.designPack ?? '').toLowerCase();
+  if (contractLower.includes(queryLower) || packLower.includes(queryLower)) return 40;
+
+  const secondary = [
     item.ai.summary,
     ...item.ai.useWhen,
     ...item.ai.avoidWhen,
@@ -347,7 +364,7 @@ function matchesQuery(item: RegistryIndexItem, queryLower: string): boolean {
   ]
     .join(' ')
     .toLowerCase();
-  return haystack.includes(queryLower);
+  return secondary.includes(queryLower) ? 20 : 0;
 }
 
 export const MCP_TOOL_DEFINITIONS = [

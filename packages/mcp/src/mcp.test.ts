@@ -52,6 +52,12 @@ describe('@monok-ui/mcp', () => {
 
     const withCommunity = store.searchComponents({ query: 'flight', verifiedOnly: false });
     expect(withCommunity.items.some((i) => i.id === '@community/flight-card')).toBe(true);
+
+    const ranked = store.searchComponents({ query: 'solid-button' });
+    expect(ranked.items[0]?.id).toBe('@monok/solid-button');
+
+    const rankedToast = store.searchComponents({ query: 'toast' });
+    expect(rankedToast.items[0]?.id).toBe('@monok/solid-toast');
   });
 
   it('returns full manifest and verification records via get_component_manifest', () => {

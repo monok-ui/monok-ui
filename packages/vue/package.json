@@ -90,6 +90,10 @@
     "./wave24": {
       "types": "./dist/wave24.d.ts",
       "import": "./dist/wave24.js"
+    },
+    "./wave25": {
+      "types": "./dist/wave25.d.ts",
+      "import": "./dist/wave25.js"
     }
   },
   "scripts": {

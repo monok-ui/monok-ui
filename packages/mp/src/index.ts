@@ -10,3 +10,4 @@ export * from './date-range.js';
 export * from './number-format.js';
 export * from './selection.js';
 export * from './wizard.js';
+export * from './pagination.js';

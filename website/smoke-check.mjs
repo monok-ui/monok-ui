@@ -162,6 +162,7 @@ if (fs.existsSync(htmlPath)) {
     '../examples/editorial-and-glass-gallery.html',
     '../examples/interop/vanilla-html-example.html',
     '../examples/interop/wizard-and-errors-demo.html',
+    '../examples/interop/toolbar-meter-demo.html',
   ]) {
     check(
       `live gallery link ${galleryHref}`,
@@ -176,6 +177,15 @@ if (fs.existsSync(htmlPath)) {
       html.includes('data-dir="ltr"') &&
       html.includes('data-dir="rtl"'),
     'Missing LTR / RTL toggle controls',
+  );
+  // Locale switcher (EN / 中文 / العربية)
+  check(
+    'locale switcher EN / 中文 / العربية',
+    html.includes('id="locale-switcher"') &&
+      html.includes('data-locale="en"') &&
+      html.includes('data-locale="zh"') &&
+      html.includes('data-locale="ar"'),
+    'Missing #locale-switcher EN / 中文 / العربية controls',
   );
 }
 
@@ -215,6 +225,18 @@ if (fs.existsSync(appJsPath)) {
     js.includes('STORAGE_DIR_KEY') && js.includes('document.documentElement.dir'),
     'Missing RTL toggle persistence handler',
   );
+  check(
+    'locale switcher persists locale and auto-sets RTL for Arabic',
+    js.includes('STORAGE_LOCALE_KEY') &&
+      js.includes('LOCALE_STRINGS') &&
+      js.includes("nextLocale === 'ar' ? 'rtl' : 'ltr'"),
+    'Missing locale persistence or Arabic auto-RTL logic',
+  );
+  check(
+    'ranked search sorts exact > prefix > substring matches',
+    js.includes('scoreSearchMatch') && js.includes('filtered.sort('),
+    'Missing ranked search sorting logic',
+  );
 }
 
 // 5d. Validate examples/editorial-and-glass-gallery.html stylesheets resolve on disk
@@ -232,7 +254,11 @@ if (fs.existsSync(galleryPath)) {
 }
 
 // 5e. Validate examples/interop HTML demos asset & module imports resolve (and zero backdrop-filter)
-for (const interopFile of ['vanilla-html-example.html', 'wizard-and-errors-demo.html']) {
+for (const interopFile of [
+  'vanilla-html-example.html',
+  'wizard-and-errors-demo.html',
+  'toolbar-meter-demo.html',
+]) {
   const interopPath = path.join(repoRoot, 'examples', 'interop', interopFile);
   check(`exists examples/interop/${interopFile}`, fs.existsSync(interopPath), interopPath);
   if (fs.existsSync(interopPath)) {
@@ -250,7 +276,7 @@ for (const interopFile of ['vanilla-html-example.html', 'wizard-and-errors-demo.
       const resolved = path.resolve(interopDir, spec);
       check(`module ${interopFile} -> ${spec}`, fs.existsSync(resolved), resolved);
     }
-    if (interopFile === 'wizard-and-errors-demo.html') {
+    if (interopFile === 'wizard-and-errors-demo.html' || interopFile === 'toolbar-meter-demo.html') {
       const styleBlocks = [...interopHtml.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)]
         .map((m) => m[1])
         .join('\n')

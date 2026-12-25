@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/tag-input",
+  "name": "Tokenized TagInput",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "behaviorContract": { "id": "@monok/tag-input", "version": "1.0.0" },
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "IME-safe multi-value TagInput (@monok-ui/core ./tag-input) with delimiter/paste tokenization, case-insensitive deduplication, maxTags limit, and direct remove buttons across React and Vue.",
+    "useWhen": ["Entering keywords, recipients, labels, or filter tokens separated by Enter, comma, semicolon, or newline"],
+    "avoidWhen": ["Single-line plain text inputs or searchable option pickers (use Combobox)"]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave25" },
+      "dependencies": { "@monok-ui/core": "^0.2.0", "@monok-ui/dom": "^0.2.0" },
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["paste-splitting", "case-insensitive-dedupe", "max-tags", "ime-safe"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave25" },
+      "dependencies": { "@monok-ui/core": "^0.2.0", "@monok-ui/dom": "^0.2.0" },
+      "peerDependencies": { "vue": "^3.5.0" },
+      "features": ["paste-splitting", "case-insensitive-dedupe", "max-tags", "ime-safe"]
+    }
+  ]
+}

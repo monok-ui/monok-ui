@@ -58,3 +58,6 @@ export * from './machines/i18n.js';
 export * from './machines/meter.js';
 export * from './machines/reorder.js';
 export * from './machines/toolbar.js';
+export * from './machines/breadcrumbs.js';
+export * from './machines/long-press.js';
+export * from './machines/tag-input.js';

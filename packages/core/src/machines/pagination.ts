@@ -65,41 +65,63 @@ function buildPageTokens(current: number, total: number, siblingCount: number): 
   ];
 }
 
+interface PaginationInternalState {
+  page: number;
+  cachedKey: string;
+  cachedTokens: PaginationToken[];
+}
+
 export function createPaginationMachine(initialProps: PaginationProps): PaginationMachine {
-  const project = (internal: { page: number }, props: PaginationProps): PaginationSnapshot => {
-    const pageSize = Math.max(1, props.pageSize ?? 10);
-    const totalPages = Math.max(1, Math.ceil(Math.max(0, props.totalItems) / pageSize));
+  const project = (internal: PaginationInternalState, props: PaginationProps): PaginationSnapshot => {
+    const rawPageSize = props.pageSize ?? 10;
+    const pageSize = Number.isFinite(rawPageSize) ? Math.max(1, rawPageSize) : 10;
+    const totalItems = Number.isFinite(props.totalItems) ? Math.max(0, props.totalItems) : 0;
+    const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
     const rawPage = props.page !== undefined ? props.page : internal.page;
-    const page = Math.min(totalPages, Math.max(1, Math.floor(rawPage)));
+    const safeRawPage = Number.isFinite(rawPage) ? rawPage : 1;
+    const page = Math.min(totalPages, Math.max(1, Math.floor(safeRawPage)));
+    const rawSibling = props.siblingCount ?? 1;
+    const siblingCount = Number.isFinite(rawSibling) ? Math.max(0, Math.floor(rawSibling)) : 1;
+    const cachedKey = `${page}:${totalPages}:${siblingCount}`;
+    if (internal.cachedKey !== cachedKey) {
+      internal.cachedKey = cachedKey;
+      internal.cachedTokens = buildPageTokens(page, totalPages, siblingCount);
+    }
     return {
       page,
       totalPages,
-      totalItems: Math.max(0, props.totalItems),
+      totalItems,
       pageSize,
       canPrev: page > 1,
       canNext: page < totalPages,
-      tokens: buildPageTokens(page, totalPages, props.siblingCount ?? 1),
+      tokens: internal.cachedTokens,
     };
   };
 
   return createStoreMachine<
-    { page: number },
+    PaginationInternalState,
     PaginationEvent,
     PaginationProps,
     PaginationSnapshot
   >({
     initialProps,
-    initialState: { page: initialProps.page ?? initialProps.defaultPage ?? 1 },
+    initialState: {
+      page: Number.isFinite(initialProps.page ?? initialProps.defaultPage ?? 1)
+        ? (initialProps.page ?? initialProps.defaultPage ?? 1)
+        : 1,
+      cachedKey: '',
+      cachedTokens: [],
+    },
     projectSnapshot: project,
     onPropsChange(state, _prev, next) {
-      if (next.page === undefined || next.page === state.page) return state;
-      return { page: next.page };
+      if (next.page === undefined || !Number.isFinite(next.page) || next.page === state.page) return state;
+      return { ...state, page: next.page };
     },
     reduce(state, event, props, effects) {
       const snap = project(state, props);
       let nextPage = snap.page;
 
-      if (event.type === 'SET_PAGE') nextPage = event.page;
+      if (event.type === 'SET_PAGE') nextPage = Number.isFinite(event.page) ? event.page : snap.page;
       else if (event.type === 'NEXT') nextPage = snap.page + 1;
       else if (event.type === 'PREV') nextPage = snap.page - 1;
       else if (event.type === 'FIRST') nextPage = 1;
@@ -108,7 +130,7 @@ export function createPaginationMachine(initialProps: PaginationProps): Paginati
       const clamped = Math.min(snap.totalPages, Math.max(1, Math.floor(nextPage)));
       if (clamped === snap.page) return state;
       effects.defer(() => props.onPageChange?.(clamped));
-      return props.page !== undefined ? state : { page: clamped };
+      return props.page !== undefined ? state : { ...state, page: clamped };
     },
   });
 }
