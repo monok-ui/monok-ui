@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: f233fd1
 
 ## Summary
 - Added pure ES2022 zero-DOM `packages/mp/src/date-range.ts` (`createDateRangeModel`, `createDateRangePresets`, `isValidIsoDate`, `compareIsoDates`, `clampIsoDate`, `addDaysToIsoDate`, `calculateDayCount`) with strict ISO `YYYY-MM-DD` validation (including leap years), automatic start/end swap when selecting an earlier end date, min/max clamping, `clear`, and inclusive `dayCount`.

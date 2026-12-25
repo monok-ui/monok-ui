@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: f233fd1
 
 ## Bug
 In `native/ios/Sources/MonokNativeCore/MonokDatePickerService.swift`, `present(request:completion:)` hardcoded `dateFormat = "yyyy-MM-dd"` even when `request.mode` was `.time` or `.datetime`, causing initial values like `"14:30"` to be ignored and confirmed results to drop time components. Also clamping compared non-date strings against `minIso`/`maxIso`.

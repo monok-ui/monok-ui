@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: f233fd1
 
 ## Verification
 - Added `packages/dom/src/live-announcer.ts` (`announce`, `clearAnnouncements`, `destroyLiveAnnouncer`) exported from `packages/dom/src/index.ts`.

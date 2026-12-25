@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: f233fd1
 
 ## Verification
 - Created `registry/sources/ai-status-card/{react-web/AiStatusCard.tsx,react-web/ai-status-card.css,vue-web/AiStatusCard.vue}`, `registry/manifests/ai-status-card.manifest.json`, and `registry/verifications/ai-status-card.react-web.json` with real SHA-256 digests.

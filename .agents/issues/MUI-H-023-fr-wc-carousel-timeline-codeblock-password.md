@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: f233fd1
 
 ## Summary
 - Added 4 non-destructive Light DOM Web Components and `/register` entrypoints under `packages/wc/src/` (bringing `@monok-ui/wc` to 22 custom elements):

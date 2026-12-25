@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: f233fd1
 
 ## Verification
 - Replaced physical `margin-left/right`, `padding-left/right`, `border-left/right`, `left`/`right`, and `text-align: left` across 11 `design-packs/sculpted-solid/src/styles/*.css` files with logical properties (`inset-inline-*`, `padding-inline`, `margin-inline-start`, `border-inline-*`, `text-align: start`) plus `[dir="rtl"]` flip on `notice-bar` warning bar.

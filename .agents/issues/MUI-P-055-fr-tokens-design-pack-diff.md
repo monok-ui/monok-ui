@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: f233fd1
 
 ## Verification
 - Added `packages/tokens/src/diff.ts` (`diffDesignPackTokens`, `formatTokenDiffReport`) and exported via `packages/tokens/src/index.ts`.

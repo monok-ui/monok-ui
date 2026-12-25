@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: f233fd1
 
 ## Goal
 Add `Editable` (zero-DOM `createEditableMachine`) and `LiveRegion` (`accessibilityLiveRegion`) under `packages/react-native/src/wave15.tsx` (reusing existing `EmptyState` from `wave8.tsx`) and export from `packages/react-native/src/index.ts`.

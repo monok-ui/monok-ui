@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: f233fd1
 
 ## Summary
 - Audited `design-packs/editorial/scripts/build.ts` to replace physical directional CSS properties with CSS logical properties (`margin-block-*`, `padding-block-*`, `padding-inline-*`, `border-block-*`, `border-inline-*`, `inset-inline-end`, `inset-block-end`, `text-align: start`) plus `[dir="rtl"]` safe-area mirroring for toast viewports and mobile WebView `touch-action` / `safe-area-inset-bottom` ergonomics.

@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: f233fd1
 
 ## Bug
 `native/android/src/main/kotlin/monok/core/MonokDatePickerService.kt` ignored `DatePickerMode.TIME` and always displayed `DatePickerDialog`.

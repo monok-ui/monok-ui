@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: f233fd1
 
 ## Summary
 - Created `packages/styles/README.md` accurately documenting `@monok-ui/styles` exports (`./monok.css`, `./mp/monok.wxss`, `./rn`), re-exported React Native symbols from `src/rn.ts`, `sideEffects`, and asset copy build step.

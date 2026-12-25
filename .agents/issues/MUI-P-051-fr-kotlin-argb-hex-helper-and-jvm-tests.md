@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: f233fd1
 
 ## Goal
 Extract pure Kotlin `toAndroidArgbHex(hex: String): String?` in `native/android/src/main/kotlin/monok/core/MonokThemePayload.kt`, route `parseColorOrNull` through it, add thorough `#RGB`, `#RRGGBB`, `#RRGGBBAA -> #AARRGGBB`, and invalid-input assertions to `MonokNativeCoreJvmSmoke.kt`, and verify live on the macOS Tahoe VM (`kotlinc -Werror` + JDK 17 runtime).

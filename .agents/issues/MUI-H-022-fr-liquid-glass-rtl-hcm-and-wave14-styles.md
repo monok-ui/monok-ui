@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: f233fd1
 
 ## Summary
 - Audited `design-packs/liquid-glass/scripts/build.ts` to replace physical directional CSS properties with CSS logical properties (`border-end-*-radius`, `inset-inline-end`, `inset-block-end`, `border-inline-start`, `margin-block-*`, `padding-inline-*`), `[dir="rtl"]` switch thumb transform flipping, and `[dir="rtl"]` toast safe-area inset mirroring.
