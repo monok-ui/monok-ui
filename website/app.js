@@ -1,0 +1,792 @@
+const REGISTRY_INDEX_URL = '../registry/index.json';
+const STORAGE_PRESET_KEY = 'monok-marketplace-preset';
+const STORAGE_MODE_KEY = 'monok-marketplace-mode';
+
+const FRAMEWORK_LABELS = {
+  react: 'React',
+  vue: 'Vue',
+  angular: 'Angular',
+  'react-native': 'React Native',
+  'uni-app': 'uni-app',
+  wc: 'WC',
+  swift: 'Swift',
+  kotlin: 'Kotlin',
+};
+
+const FRAMEWORK_SHORT = {
+  react: 'React',
+  vue: 'Vue',
+  angular: 'Angular',
+  'react-native': 'RN',
+  'uni-app': 'uni-app',
+  wc: 'WC',
+  swift: 'Swift',
+  kotlin: 'Kotlin',
+};
+
+const PACK_LABELS = {
+  '@monok/sculpted-solid': 'Sculpted Solid',
+  '@monok/editorial': 'Editorial',
+  '@monok/liquid-glass': 'Liquid Glass',
+};
+
+const TIER_LABELS = {
+  official: 'Official',
+  verified: 'Verified',
+  community: 'Community',
+};
+
+// Minimal fallback snippet used ONLY if fetch('../registry/index.json') fails
+// (for example, when index.html is opened directly over file://).
+const FILE_FALLBACK_REGISTRY = {
+  schemaVersion: '1',
+  generatedAt: 'embedded-fallback',
+  items: [
+    {
+      id: '@monok/solid-button',
+      name: 'Sculpted Solid Button',
+      version: '0.1.0',
+      kind: 'component',
+      license: 'MIT',
+      author: 'Monok UI Core Team',
+      designPack: '@monok/sculpted-solid',
+      behaviorContract: { id: '@monok/button', version: '1.0.0' },
+      manifestPath: 'manifests/solid-button.manifest.json',
+      ai: {
+        summary:
+          'Zero-blur sculpted solid action button with inset top rim highlight, WCAG AA calibrated action surface, and async pending/done feedback.',
+        useWhen: [
+          'Primary form submissions and CTA triggers',
+          'Async save, confirm, or payment actions needing pending/complete feedback',
+        ],
+        avoidWhen: [
+          'Standard navigation links where an anchor or router Link should be used',
+        ],
+        composition: [
+          'Pair with @monok/solid-sheet footer action bars',
+        ],
+      },
+      implementations: [
+        { target: { framework: 'react', platform: 'web' }, distribution: 'source', maturity: 'preview' },
+        { target: { framework: 'vue', platform: 'web' }, distribution: 'source', maturity: 'preview' },
+        {
+          target: { framework: 'react-native', platform: 'ios', renderer: 'fabric' },
+          distribution: 'package',
+          maturity: 'experimental',
+          requiresNativeRebuild: false,
+          fallback: 'Skips Taptic feedback when @monok-ui/rn-native haptics is absent.',
+        },
+        {
+          target: { framework: 'uni-app', platform: 'mp-weixin-webview' },
+          distribution: 'uni-module',
+          maturity: 'experimental',
+          requiresNativeRebuild: false,
+          fallback: 'Uses native hover-class tactile feedback with zero JS press lag.',
+        },
+      ],
+      verification: { highestTier: 'official', records: [] },
+    },
+    {
+      id: '@monok/editorial-button',
+      name: 'Editorial Roll-Up Button',
+      version: '0.1.0',
+      kind: 'component',
+      license: 'MIT',
+      author: 'Monok UI Core Team',
+      designPack: '@monok/editorial',
+      behaviorContract: { id: '@monok/button', version: '1.0.0' },
+      manifestPath: 'manifests/editorial-button.manifest.json',
+      ai: {
+        summary:
+          'High-craft Editorial button with two-layer clipped roll-up typography and rotating directional glyph over @monok/button.',
+        useWhen: ['Editorial galleries, brand landing pages, and studio showcase CTAs'],
+        avoidWhen: ['Dense productivity toolbars or React Native / WeChat Mini-Program screens'],
+        composition: ['Coexists safely on the same page as @monok/solid-button via --mk-editorial-* token isolation'],
+      },
+      implementations: [
+        {
+          target: { framework: 'react', platform: 'web' },
+          distribution: 'package',
+          maturity: 'preview',
+          requiresNativeRebuild: false,
+          fallback: 'Disables dual-layer roll-up transform under prefers-reduced-motion.',
+        },
+      ],
+      verification: { highestTier: 'verified', records: [] },
+    },
+    {
+      id: '@community/flight-card',
+      name: 'Flight Status Card',
+      version: '0.1.0',
+      kind: 'component',
+      license: 'MIT',
+      author: 'Community',
+      designPack: '@monok/sculpted-solid',
+      manifestPath: 'manifests/flight-card.manifest.json',
+      ai: {
+        summary:
+          'Independent community consumer-mobile boarding and flight-status card installed via source distribution.',
+        useWhen: ['Travel, itinerary, and live departure status cards on Web or React Native'],
+        avoidWhen: ['Interactive charting or live radar map visualizations (charts are out of scope)'],
+        composition: ['Pair with @monok/solid-live-pill for live boarding updates'],
+      },
+      implementations: [
+        { target: { framework: 'react', platform: 'web' }, distribution: 'source', maturity: 'preview' },
+        {
+          target: { framework: 'react-native', platform: 'ios', renderer: 'fabric' },
+          distribution: 'source',
+          maturity: 'experimental',
+        },
+      ],
+      verification: { highestTier: 'community', records: [] },
+    },
+  ],
+};
+
+const state = {
+  items: [],
+  query: '',
+  framework: 'all',
+  pack: 'all',
+  tier: 'all',
+  activeItem: null,
+  activeTargetIndex: 0,
+  lastFocused: null,
+  copyTimer: null,
+};
+
+function el(tag, attrs = {}, children = []) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs)) {
+    if (value === undefined || value === null || value === false) continue;
+    if (key === 'className') {
+      node.className = value;
+    } else if (key === 'textContent') {
+      node.textContent = value;
+    } else if (key.startsWith('on') && typeof value === 'function') {
+      node.addEventListener(key.slice(2).toLowerCase(), value);
+    } else {
+      node.setAttribute(key, String(value));
+    }
+  }
+  for (const child of children) {
+    if (child === undefined || child === null || child === false) continue;
+    node.appendChild(typeof child === 'string' ? document.createTextNode(child) : child);
+  }
+  return node;
+}
+
+function readStorage(key) {
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function writeStorage(key, value) {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    // Ignore storage errors (e.g. private mode or restricted file:// origins).
+  }
+}
+
+function applyTheme(preset, mode) {
+  const root = document.documentElement;
+  if (preset) {
+    root.setAttribute('data-mk-preset', preset);
+    writeStorage(STORAGE_PRESET_KEY, preset);
+    for (const btn of document.querySelectorAll('[data-preset]')) {
+      const checked = btn.getAttribute('data-preset') === preset;
+      btn.setAttribute('aria-checked', String(checked));
+      btn.setAttribute('data-state', checked ? 'checked' : 'unchecked');
+    }
+  }
+  if (mode) {
+    root.setAttribute('data-mk-mode', mode);
+    writeStorage(STORAGE_MODE_KEY, mode);
+    for (const btn of document.querySelectorAll('[data-mode]')) {
+      const checked = btn.getAttribute('data-mode') === mode;
+      btn.setAttribute('aria-checked', String(checked));
+      btn.setAttribute('data-state', checked ? 'checked' : 'unchecked');
+    }
+  }
+}
+
+function showToast(message, tone = 'info') {
+  const viewport = document.getElementById('toast-viewport');
+  if (!viewport) return;
+
+  const toast = el('div', {
+    'data-part': 'item',
+    'data-tone': tone,
+    role: 'status',
+  });
+
+  const text = el('span', { textContent: message });
+  const closeBtn = el('button', {
+    type: 'button',
+    'data-part': 'close-trigger',
+    'aria-label': 'Dismiss notification',
+    textContent: '×',
+    onClick: () => toast.remove(),
+  });
+
+  toast.append(text, closeBtn);
+  viewport.appendChild(toast);
+
+  window.setTimeout(() => {
+    toast.remove();
+  }, 2800);
+}
+
+function formatFrameworkLabel(fw) {
+  return FRAMEWORK_LABELS[fw] || fw;
+}
+
+function formatPackLabel(pack) {
+  if (!pack) return 'Core / Native Service';
+  return PACK_LABELS[pack] || pack;
+}
+
+function getItemTier(item) {
+  return item.verification?.highestTier || 'community';
+}
+
+function summarizeTargets(implementations = []) {
+  const seen = new Set();
+  const labels = [];
+  for (const impl of implementations) {
+    const fw = impl.target?.framework || '';
+    const plat = impl.target?.platform || '';
+    const shortFw = FRAMEWORK_SHORT[fw] || fw;
+    let label = shortFw;
+    if (fw === 'react-native' && plat === 'ios') label = 'RN iOS';
+    else if (fw === 'react-native' && plat === 'android') label = 'RN Android';
+    else if (fw === 'uni-app' && plat.startsWith('mp-weixin')) label = 'uni-app MP';
+    if (!seen.has(label)) {
+      seen.add(label);
+      labels.push(label);
+    }
+  }
+  return labels.join(' · ') || 'No targets listed';
+}
+
+function makeBadge(text, className) {
+  return el('span', {
+    'data-scope': 'badge',
+    'data-part': 'root',
+    className,
+    textContent: text,
+  });
+}
+
+function matchesFilters(item) {
+  if (state.tier !== 'all' && getItemTier(item) !== state.tier) {
+    return false;
+  }
+
+  if (state.pack !== 'all' && item.designPack !== state.pack) {
+    return false;
+  }
+
+  if (state.framework !== 'all') {
+    const hasFw = (item.implementations || []).some(
+      (impl) => impl.target?.framework === state.framework,
+    );
+    if (!hasFw) return false;
+  }
+
+  if (state.query) {
+    const q = state.query.toLowerCase();
+    const haystack = [
+      item.id,
+      item.name,
+      item.author,
+      item.designPack || '',
+      formatPackLabel(item.designPack),
+      item.behaviorContract?.id || '',
+      item.ai?.summary || '',
+      ...(item.ai?.useWhen || []),
+      ...(item.implementations || []).map(
+        (impl) => `${impl.target?.framework || ''} ${impl.target?.platform || ''} ${impl.target?.renderer || ''}`,
+      ),
+    ]
+      .join(' ')
+      .toLowerCase();
+    if (!haystack.includes(q)) return false;
+  }
+
+  return true;
+}
+
+function renderSummary() {
+  const summaryEl = document.getElementById('registry-summary');
+  if (!summaryEl) return;
+  const frameworks = new Set();
+  const packs = new Set();
+  for (const item of state.items) {
+    if (item.designPack) packs.add(item.designPack);
+    for (const impl of item.implementations || []) {
+      if (impl.target?.framework) frameworks.add(impl.target.framework);
+    }
+  }
+  summaryEl.textContent = `${state.items.length} items · ${frameworks.size} frameworks/runtimes · ${packs.size} design packs`;
+}
+
+function renderCatalog() {
+  const grid = document.getElementById('catalog-grid');
+  const empty = document.getElementById('empty-state');
+  const countEl = document.getElementById('result-count');
+  const resetBtn = document.getElementById('reset-filters-btn');
+  if (!grid || !empty || !countEl || !resetBtn) return;
+
+  const filtered = state.items.filter(matchesFilters);
+  const hasActiveFilter =
+    Boolean(state.query) || state.framework !== 'all' || state.pack !== 'all' || state.tier !== 'all';
+
+  countEl.textContent =
+    filtered.length === state.items.length
+      ? `${filtered.length} items`
+      : `Showing ${filtered.length} of ${state.items.length}`;
+  resetBtn.hidden = !hasActiveFilter;
+
+  grid.textContent = '';
+
+  if (filtered.length === 0) {
+    empty.hidden = false;
+    return;
+  }
+  empty.hidden = true;
+
+  for (const item of filtered) {
+    const tier = getItemTier(item);
+    const card = el(
+      'button',
+      {
+        type: 'button',
+        className: 'mk-card',
+        'data-scope': 'card',
+        'data-part': 'root',
+        'aria-label': `Inspect ${item.name} (${item.id})`,
+        onClick: () => openDetailModal(item),
+      },
+      [
+        el('div', { className: 'mk-card-top' }, [
+          el('div', { className: 'mk-card-titles' }, [
+            el('h2', { className: 'mk-card-name', textContent: item.name }),
+            el('p', {
+              className: 'mk-card-id',
+              textContent: `${item.id} · v${item.version}`,
+            }),
+          ]),
+          makeBadge(TIER_LABELS[tier] || tier, `mk-badge-${tier}`),
+        ]),
+        el('p', { className: 'mk-card-summary', textContent: item.ai?.summary || '' }),
+        el('div', { className: 'mk-card-footer' }, [
+          el('div', { className: 'mk-card-targets' }, [
+            document.createTextNode(summarizeTargets(item.implementations)),
+            el('span', {
+              className: 'mk-card-pack',
+              textContent: item.kind === 'native-service'
+                ? 'Shared Native Service'
+                : formatPackLabel(item.designPack),
+            }),
+          ]),
+          el('span', { className: 'mk-card-cta', textContent: 'Inspect →' }),
+        ]),
+      ],
+    );
+    grid.appendChild(card);
+  }
+}
+
+function updateCliSelection(item, targetIndex) {
+  const impls = item.implementations || [];
+  const safeIndex = targetIndex >= 0 && targetIndex < impls.length ? targetIndex : 0;
+  state.activeTargetIndex = safeIndex;
+  const impl = impls[safeIndex];
+  const cmdEl = document.getElementById('detail-cli-command');
+  const copyBtn = document.getElementById('copy-cli-btn');
+
+  if (cmdEl) {
+    if (impl?.target?.framework && impl?.target?.platform) {
+      cmdEl.textContent = `monok add ${item.id} --framework ${impl.target.framework} --platform ${impl.target.platform}`;
+    } else {
+      cmdEl.textContent = `monok inspect ${item.id}`;
+    }
+  }
+
+  if (copyBtn) {
+    copyBtn.textContent = 'Copy';
+    copyBtn.removeAttribute('data-state');
+  }
+
+  for (const pill of document.querySelectorAll('#detail-target-picker .mk-pill')) {
+    pill.setAttribute('aria-pressed', String(Number(pill.dataset.index) === safeIndex));
+  }
+
+  for (const row of document.querySelectorAll('#detail-matrix-body tr')) {
+    row.setAttribute('data-selected', String(Number(row.dataset.index) === safeIndex));
+  }
+}
+
+function renderAiRow(label, entries) {
+  const listItems = (entries && entries.length > 0 ? entries : ['None documented']).map((text) =>
+    el('li', { textContent: text }),
+  );
+  return el('div', { 'data-part': 'row', className: 'mk-ai-row' }, [
+    el('div', { className: 'mk-ai-label', textContent: label }),
+    el('ul', { className: 'mk-ai-bullets' }, listItems),
+  ]);
+}
+
+function openModalBackdrop(backdrop) {
+  if (!backdrop) return;
+  state.lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  backdrop.hidden = false;
+  backdrop.setAttribute('aria-hidden', 'false');
+  const content = backdrop.querySelector('[data-part="content"]');
+  if (content) {
+    content.setAttribute('data-phase', 'open');
+  }
+  document.body.classList.add('mk-modal-open');
+  const closeBtn = backdrop.querySelector('.mk-close-btn');
+  if (closeBtn instanceof HTMLElement) {
+    closeBtn.focus();
+  } else if (content instanceof HTMLElement) {
+    content.focus();
+  }
+}
+
+function closeModalBackdrop(backdrop) {
+  if (!backdrop || backdrop.hidden) return;
+  const content = backdrop.querySelector('[data-part="content"]');
+  if (content) {
+    content.setAttribute('data-phase', 'closed');
+  }
+  backdrop.hidden = true;
+  backdrop.setAttribute('aria-hidden', 'true');
+
+  const anyOpen =
+    !document.getElementById('detail-modal')?.hidden ||
+    !document.getElementById('request-modal')?.hidden;
+  if (!anyOpen) {
+    document.body.classList.remove('mk-modal-open');
+  }
+  if (state.lastFocused && typeof state.lastFocused.focus === 'function') {
+    state.lastFocused.focus();
+    state.lastFocused = null;
+  }
+}
+
+function openDetailModal(item) {
+  const backdrop = document.getElementById('detail-modal');
+  const badgesEl = document.getElementById('detail-badges');
+  const titleEl = document.getElementById('detail-title');
+  const metaEl = document.getElementById('detail-meta');
+  const summaryEl = document.getElementById('detail-summary');
+  const manifestLink = document.getElementById('detail-manifest-link');
+  const pickerEl = document.getElementById('detail-target-picker');
+  const aiListEl = document.getElementById('detail-ai-list');
+  const matrixBody = document.getElementById('detail-matrix-body');
+
+  if (!backdrop || !badgesEl || !titleEl || !metaEl || !summaryEl || !pickerEl || !aiListEl || !matrixBody) {
+    return;
+  }
+
+  state.activeItem = item;
+  const tier = getItemTier(item);
+
+  badgesEl.textContent = '';
+  badgesEl.appendChild(makeBadge(TIER_LABELS[tier] || tier, `mk-badge-${tier}`));
+  if (item.designPack) {
+    badgesEl.appendChild(makeBadge(formatPackLabel(item.designPack), 'mk-badge-neutral'));
+  }
+  if (item.kind === 'native-service') {
+    badgesEl.appendChild(makeBadge('Native Service', 'mk-badge-neutral'));
+  }
+  badgesEl.appendChild(makeBadge(item.license || 'MIT', 'mk-badge-neutral'));
+
+  titleEl.textContent = item.name;
+  const metaParts = [item.id, `v${item.version}`];
+  if (item.author) metaParts.push(`by ${item.author}`);
+  if (item.behaviorContract?.id) {
+    metaParts.push(`contract ${item.behaviorContract.id}@${item.behaviorContract.version}`);
+  }
+  metaEl.textContent = metaParts.join(' · ');
+  summaryEl.textContent = item.ai?.summary || '';
+
+  if (manifestLink) {
+    manifestLink.setAttribute(
+      'href',
+      item.manifestPath ? `../registry/${item.manifestPath}` : '../registry/index.json',
+    );
+  }
+
+  aiListEl.textContent = '';
+  aiListEl.append(
+    renderAiRow('Use when', item.ai?.useWhen),
+    renderAiRow('Avoid when', item.ai?.avoidWhen),
+    renderAiRow('Composition', item.ai?.composition),
+  );
+
+  pickerEl.textContent = '';
+  matrixBody.textContent = '';
+
+  const impls = item.implementations || [];
+  let initialIndex = 0;
+  if (state.framework !== 'all') {
+    const matchedIndex = impls.findIndex((impl) => impl.target?.framework === state.framework);
+    if (matchedIndex !== -1) initialIndex = matchedIndex;
+  }
+
+  impls.forEach((impl, idx) => {
+    const fw = impl.target?.framework || '—';
+    const plat = impl.target?.platform || '—';
+    const renderer = impl.target?.renderer;
+    const maturity = impl.maturity || 'experimental';
+    const nativeRebuild = Boolean(impl.requiresNativeRebuild);
+
+    const pill = el('button', {
+      type: 'button',
+      className: 'mk-pill',
+      'data-index': idx,
+      'aria-pressed': String(idx === initialIndex),
+      textContent: `${FRAMEWORK_SHORT[fw] || fw} / ${plat}`,
+      onClick: () => updateCliSelection(item, idx),
+    });
+    pickerEl.appendChild(pill);
+
+    const row = el(
+      'tr',
+      {
+        'data-index': idx,
+        'data-selected': String(idx === initialIndex),
+        onClick: () => updateCliSelection(item, idx),
+      },
+      [
+        el('td', {}, [
+          document.createTextNode(formatFrameworkLabel(fw)),
+          renderer ? el('span', { className: 'mk-cell-sub', textContent: renderer }) : null,
+        ]),
+        el('td', { className: 'mk-cell-mono', textContent: plat }),
+        el('td', { className: 'mk-cell-mono', textContent: impl.distribution || '—' }),
+        el('td', {}, [
+          makeBadge(
+            maturity.charAt(0).toUpperCase() + maturity.slice(1),
+            maturity === 'preview' || maturity === 'stable'
+              ? 'mk-badge-preview'
+              : 'mk-badge-experimental',
+          ),
+        ]),
+        el('td', {}, [
+          makeBadge(
+            nativeRebuild ? 'Required' : 'No',
+            nativeRebuild ? 'mk-badge-experimental' : 'mk-badge-neutral',
+          ),
+        ]),
+        el('td', {
+          className: 'mk-cell-fallback',
+          textContent: impl.fallback || '—',
+        }),
+      ],
+    );
+    matrixBody.appendChild(row);
+  });
+
+  updateCliSelection(item, initialIndex);
+  openModalBackdrop(backdrop);
+}
+
+async function copyCliCommand() {
+  const cmdEl = document.getElementById('detail-cli-command');
+  const copyBtn = document.getElementById('copy-cli-btn');
+  const text = cmdEl?.textContent?.trim();
+  if (!text || !copyBtn) return;
+
+  let copied = false;
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    try {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    } catch {
+      copied = false;
+    }
+  }
+
+  if (!copied) {
+    try {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.left = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.select();
+      copied = document.execCommand('copy');
+      textarea.remove();
+    } catch {
+      copied = false;
+    }
+  }
+
+  if (copied) {
+    copyBtn.textContent = 'Copied';
+    copyBtn.setAttribute('data-state', 'completed');
+    showToast('Install command copied to clipboard', 'success');
+    if (state.copyTimer) window.clearTimeout(state.copyTimer);
+    state.copyTimer = window.setTimeout(() => {
+      copyBtn.textContent = 'Copy';
+      copyBtn.removeAttribute('data-state');
+    }, 1800);
+  } else {
+    showToast('Select the command manually to copy', 'error');
+  }
+}
+
+function resetAllFilters() {
+  state.query = '';
+  state.framework = 'all';
+  state.pack = 'all';
+  state.tier = 'all';
+
+  const input = document.getElementById('search-input');
+  const clearBtn = document.getElementById('search-clear');
+  if (input instanceof HTMLInputElement) input.value = '';
+  if (clearBtn) clearBtn.hidden = true;
+
+  for (const pill of document.querySelectorAll('.mk-pill[data-filter]')) {
+    pill.setAttribute('aria-pressed', String(pill.getAttribute('data-value') === 'all'));
+  }
+
+  renderCatalog();
+}
+
+function bindEvents() {
+  // Preset & Mode toggles
+  for (const btn of document.querySelectorAll('[data-preset]')) {
+    btn.addEventListener('click', () => applyTheme(btn.getAttribute('data-preset'), null));
+  }
+  for (const btn of document.querySelectorAll('[data-mode]')) {
+    btn.addEventListener('click', () => applyTheme(null, btn.getAttribute('data-mode')));
+  }
+
+  // Search input
+  const searchInput = document.getElementById('search-input');
+  const searchField = document.getElementById('search-field');
+  const searchClear = document.getElementById('search-clear');
+
+  if (searchInput instanceof HTMLInputElement) {
+    searchInput.addEventListener('focus', () => searchField?.setAttribute('data-focus', 'true'));
+    searchInput.addEventListener('blur', () => searchField?.setAttribute('data-focus', 'false'));
+    searchInput.addEventListener('input', () => {
+      state.query = searchInput.value.trim();
+      if (searchClear) searchClear.hidden = state.query.length === 0;
+      renderCatalog();
+    });
+  }
+
+  if (searchClear) {
+    searchClear.addEventListener('click', () => {
+      if (searchInput instanceof HTMLInputElement) {
+        searchInput.value = '';
+        searchInput.focus();
+      }
+      state.query = '';
+      searchClear.hidden = true;
+      renderCatalog();
+    });
+  }
+
+  // Filter pills
+  for (const pill of document.querySelectorAll('.mk-pill[data-filter]')) {
+    pill.addEventListener('click', () => {
+      const group = pill.getAttribute('data-filter');
+      const value = pill.getAttribute('data-value');
+      if (!group || !value) return;
+
+      state[group] = value;
+      for (const peer of document.querySelectorAll(`.mk-pill[data-filter="${group}"]`)) {
+        peer.setAttribute('aria-pressed', String(peer === pill));
+      }
+      renderCatalog();
+    });
+  }
+
+  // Reset buttons
+  document.getElementById('reset-filters-btn')?.addEventListener('click', resetAllFilters);
+  document.getElementById('empty-reset-btn')?.addEventListener('click', resetAllFilters);
+
+  // Request modal triggers
+  const requestModal = document.getElementById('request-modal');
+  document.getElementById('open-request-btn')?.addEventListener('click', () => openModalBackdrop(requestModal));
+  document.getElementById('empty-request-btn')?.addEventListener('click', () => openModalBackdrop(requestModal));
+  document.getElementById('request-close-btn')?.addEventListener('click', () => closeModalBackdrop(requestModal));
+
+  // Detail modal triggers
+  const detailModal = document.getElementById('detail-modal');
+  document.getElementById('detail-close-btn')?.addEventListener('click', () => closeModalBackdrop(detailModal));
+  document.getElementById('copy-cli-btn')?.addEventListener('click', copyCliCommand);
+
+  // Backdrop click dismissal
+  for (const modal of [detailModal, requestModal]) {
+    modal?.addEventListener('click', (event) => {
+      if (event.target === modal) closeModalBackdrop(modal);
+    });
+  }
+
+  // Escape dismissal
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (detailModal && !detailModal.hidden) {
+      closeModalBackdrop(detailModal);
+    } else if (requestModal && !requestModal.hidden) {
+      closeModalBackdrop(requestModal);
+    }
+  });
+}
+
+async function loadRegistry() {
+  const noticeEl = document.getElementById('fallback-notice');
+  try {
+    const response = await fetch(REGISTRY_INDEX_URL, { cache: 'no-store' });
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    const data = await response.json();
+    if (!data || !Array.isArray(data.items)) {
+      throw new Error('Invalid registry index format');
+    }
+    state.items = data.items;
+    if (noticeEl) noticeEl.hidden = true;
+  } catch {
+    state.items = FILE_FALLBACK_REGISTRY.items;
+    if (noticeEl) {
+      const isFile = window.location.protocol === 'file:';
+      noticeEl.textContent = isFile
+        ? 'Opened over file:// — browsers block local fetch(), so an embedded 3-item fallback snippet is shown. Run `npx serve .` from the repo root and open /website/ to load the full registry/index.json.'
+        : 'Could not fetch ../registry/index.json — showing the embedded fallback snippet.';
+      noticeEl.hidden = false;
+    }
+  }
+
+  renderSummary();
+  renderCatalog();
+}
+
+function init() {
+  const savedPreset = readStorage(STORAGE_PRESET_KEY);
+  const savedMode = readStorage(STORAGE_MODE_KEY);
+  applyTheme(
+    savedPreset === 'crisp' || savedPreset === 'matte' || savedPreset === 'warm'
+      ? savedPreset
+      : 'crisp',
+    savedMode === 'light' || savedMode === 'dark' ? savedMode : 'light',
+  );
+  bindEvents();
+  loadRegistry();
+}
+
+init();

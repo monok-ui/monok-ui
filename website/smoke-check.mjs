@@ -1,0 +1,126 @@
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const websiteDir = path.dirname(__filename);
+const repoRoot = path.resolve(websiteDir, '..');
+
+const errors = [];
+const checks = [];
+
+function check(label, ok, detail = '') {
+  checks.push({ label, ok, detail });
+  if (!ok) {
+    errors.push(`${label}${detail ? `: ${detail}` : ''}`);
+  }
+}
+
+// 1. Required files exist
+for (const file of ['index.html', 'app.js', 'styles.css', 'README.md']) {
+  const fullPath = path.join(websiteDir, file);
+  check(`exists website/${file}`, fs.existsSync(fullPath), fullPath);
+}
+
+// 2. app.js passes node --check
+const appJsPath = path.join(websiteDir, 'app.js');
+if (fs.existsSync(appJsPath)) {
+  const result = spawnSync(process.execPath, ['--check', appJsPath], {
+    encoding: 'utf8',
+  });
+  check(
+    'syntax node --check website/app.js',
+    result.status === 0,
+    (result.stderr || '').trim(),
+  );
+}
+
+// 3. Referenced relative asset paths in index.html exist on disk
+const htmlPath = path.join(websiteDir, 'index.html');
+if (fs.existsSync(htmlPath)) {
+  const html = fs.readFileSync(htmlPath, 'utf8');
+  const attrRegex = /\b(?:href|src)="([^"]+)"/g;
+  const seen = new Set();
+  for (const match of html.matchAll(attrRegex)) {
+    const raw = match[1];
+    if (
+      !raw ||
+      raw.startsWith('#') ||
+      raw.startsWith('http://') ||
+      raw.startsWith('https://') ||
+      raw.startsWith('mailto:') ||
+      raw.startsWith('data:')
+    ) {
+      continue;
+    }
+    const clean = raw.split(/[?#]/)[0];
+    if (!clean || seen.has(clean)) continue;
+    seen.add(clean);
+    const resolved = path.resolve(websiteDir, clean);
+    check(`asset index.html -> ${clean}`, fs.existsSync(resolved), resolved);
+  }
+}
+
+// 4. Relative fetch URL in app.js exists on disk
+if (fs.existsSync(appJsPath)) {
+  const js = fs.readFileSync(appJsPath, 'utf8');
+  const fetchConst = js.match(/const\s+REGISTRY_INDEX_URL\s*=\s*['"]([^'"]+)['"]/);
+  if (fetchConst && fetchConst[1]) {
+    const target = path.resolve(websiteDir, fetchConst[1]);
+    check(`asset app.js -> ${fetchConst[1]}`, fs.existsSync(target), target);
+  } else {
+    check('asset app.js -> REGISTRY_INDEX_URL', false, 'Constant not found');
+  }
+}
+
+// 5. Ensure styles.css has zero backdrop-filter declarations
+const cssPath = path.join(websiteDir, 'styles.css');
+if (fs.existsSync(cssPath)) {
+  const css = fs.readFileSync(cssPath, 'utf8');
+  // Strip CSS comments before checking
+  const uncommented = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  const hasBackdropFilter = /\bbackdrop-filter\s*:/i.test(uncommented);
+  check(
+    'policy website/styles.css has zero backdrop-filter',
+    !hasBackdropFilter,
+    hasBackdropFilter ? 'Found backdrop-filter declaration' : '',
+  );
+}
+
+// 6. Validate ../registry/index.json and manifest references
+const registryPath = path.join(repoRoot, 'registry', 'index.json');
+if (fs.existsSync(registryPath)) {
+  try {
+    const data = JSON.parse(fs.readFileSync(registryPath, 'utf8'));
+    const validItems = Array.isArray(data.items) && data.items.length > 0;
+    check('registry/index.json has items', validItems, `count=${data.items?.length ?? 0}`);
+    if (validItems) {
+      for (const item of data.items) {
+        if (item.manifestPath) {
+          const manifestAbs = path.join(repoRoot, 'registry', item.manifestPath);
+          check(
+            `manifest ${item.id}`,
+            fs.existsSync(manifestAbs),
+            manifestAbs,
+          );
+        }
+      }
+    }
+  } catch (err) {
+    check('registry/index.json valid JSON', false, err instanceof Error ? err.message : String(err));
+  }
+} else {
+  check('exists registry/index.json', false, registryPath);
+}
+
+for (const c of checks) {
+  console.log(`${c.ok ? 'PASS' : 'FAIL'}  ${c.label}${!c.ok && c.detail ? ` (${c.detail})` : ''}`);
+}
+
+if (errors.length > 0) {
+  console.error(`\nSmoke check failed with ${errors.length} error(s).`);
+  process.exit(1);
+}
+
+console.log(`\nSmoke check passed (${checks.length} checks).`);

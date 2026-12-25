@@ -19,3 +19,6 @@ export * from './machines/tooltip.js';
 export * from './machines/progress.js';
 export * from './machines/popover.js';
 export * from './machines/swipe-row.js';
+export * from './machines/rating.js';
+export * from './machines/pagination.js';
+export * from './machines/collapsible.js';

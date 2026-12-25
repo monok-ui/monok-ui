@@ -42,6 +42,10 @@
     "./overlays": {
       "types": "./dist/overlays.d.ts",
       "import": "./dist/overlays.js"
+    },
+    "./batch6": {
+      "types": "./dist/batch6.d.ts",
+      "import": "./dist/batch6.js"
     }
   },
   "scripts": {

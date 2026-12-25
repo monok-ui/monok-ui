@@ -18,6 +18,7 @@
     "test:marketplace": "pnpm --filter @monok-ui/registry-schema run test && pnpm --filter @monok-ui/cli run test && pnpm --filter @monok-ui/mcp run test",
     "test:platforms": "pnpm --filter @monok-ui/wc run test && pnpm --filter @monok-ui/mp run test && pnpm --filter @monok-ui/rn-native run test",
     "test": "pnpm run test:conformance && pnpm run test:marketplace && pnpm run test:platforms",
+    "build:registry": "tsx scripts/build-registry-index.ts",
     "verify": "tsx scripts/verify-all.ts"
   },
   "pnpm": {

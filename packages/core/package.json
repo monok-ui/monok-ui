@@ -94,6 +94,18 @@
     "./swipe-row": {
       "types": "./dist/machines/swipe-row.d.ts",
       "import": "./dist/machines/swipe-row.js"
+    },
+    "./rating": {
+      "types": "./dist/machines/rating.d.ts",
+      "import": "./dist/machines/rating.js"
+    },
+    "./pagination": {
+      "types": "./dist/machines/pagination.d.ts",
+      "import": "./dist/machines/pagination.js"
+    },
+    "./collapsible": {
+      "types": "./dist/machines/collapsible.d.ts",
+      "import": "./dist/machines/collapsible.js"
     }
   },
   "scripts": {

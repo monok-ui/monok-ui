@@ -34,6 +34,10 @@
     "./saas": {
       "types": "./dist/saas.d.ts",
       "import": "./dist/saas.js"
+    },
+    "./interactive": {
+      "types": "./dist/interactive.d.ts",
+      "import": "./dist/interactive.js"
     }
   },
   "scripts": {

@@ -41,6 +41,7 @@ const componentFiles = [
   'saas.css',
   'interactive.css',
   'overlays.css',
+  'batch6.css',
 ];
 const componentCssChunks: string[] = [];
 

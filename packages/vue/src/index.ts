@@ -4,3 +4,4 @@ export * from './primitives.js';
 export * from './controls.js';
 export * from './ai.js';
 export * from './saas.js';
+export * from './interactive.js';

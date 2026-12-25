@@ -70,7 +70,7 @@ Dependency direction strictly points inward: **Marketplace knows Components → 
 
 Detailed rationale lives in [`.agents/notes/proposed/`](../.agents/notes/README.md):
 1. **Identity & Versioning**: Open namespaces for Component, Contract, Design Pack, Implementation, Release; remove closed enums from core.
-2. **Pure Headless Core**: Remediate Phase 1 P0 defects ([remediation note](../.agents/notes/proposed/bug-fix/2026-12-26-phase1-prototype-p0-p1-remediation.md)) and strip visual props from core behavior contracts.
+2. **Pure Headless Core**: Remediate Phase 1 P0 defects ([remediation note](../.agents/notes/implemented/bug-fix/2026-12-26-phase1-prototype-p0-p1-remediation.md)) and strip visual props from core behavior contracts.
 3. **Design Pack & 3-Tier Token Scoping**: `--mk-app-*` → `--mk-<design>-*` → component tokens; WCAG AA `actionBackground` split; shared `OverlayManager`.
 4. **Registry Manifest, Lockfile & AI Metadata**: `monok.manifest.json` (with `ai` block), `monok.json`, `monok.lock`, and minimal CLI (`add / inspect / diff / status / validate`).
 5. **Quality Evidence & Sparse Validation Prototype**: Prove the full ecosystem with 5 components (`Button`, `Switch`, `Sheet`, `Tabs`, external community `FlightCard`) across 3 design languages + 2 shared native services (`Haptics`, data-driven `ActionSheet`) verified on macOS Tahoe.

@@ -1,0 +1,89 @@
+@layer monok.components {
+  [data-mk-design="solid"] [data-scope="rating"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--mk-solid-font-sans);
+  }
+
+  [data-mk-design="solid"] [data-scope="rating"][data-part="star"] {
+    border: 0;
+    background: transparent;
+    padding: 2px;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--mk-solid-well);
+    transition: transform var(--mk-solid-dur-bouncy) var(--mk-solid-ease-bouncy),
+      color var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy);
+  }
+
+  [data-mk-design="solid"] [data-scope="rating"][data-part="star"][data-filled="true"] {
+    color: var(--mk-solid-amber);
+  }
+
+  [data-mk-design="solid"] [data-scope="pagination"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--mk-solid-font-sans);
+  }
+
+  [data-mk-design="solid"] [data-scope="pagination"][data-part="btn"] {
+    min-width: 32px;
+    height: 32px;
+    padding: 0 9px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--mk-solid-fg-secondary);
+    font-family: var(--mk-solid-font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  [data-mk-design="solid"] [data-scope="pagination"][data-part="btn"][aria-current="page"] {
+    background: var(--mk-solid-surface);
+    color: var(--mk-solid-fg-primary);
+    border-color: var(--mk-solid-border);
+    box-shadow: var(--mk-solid-shadow-card);
+  }
+
+  [data-mk-design="solid"] [data-scope="breadcrumb"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--mk-solid-font-sans);
+    font-size: 13px;
+    color: var(--mk-solid-fg-secondary);
+  }
+
+  [data-mk-design="solid"] [data-scope="breadcrumb"][data-part="current"] {
+    font-weight: 600;
+    color: var(--mk-solid-fg-primary);
+  }
+
+  [data-mk-design="solid"] [data-scope="drawer"][data-part="panel"] {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    z-index: 65;
+    width: min(400px, 92vw);
+    padding: 22px;
+    background: var(--mk-solid-surface);
+    color: var(--mk-solid-fg-primary);
+    border-left: 1px solid var(--mk-solid-border);
+    box-shadow: var(--mk-solid-shadow-floating);
+    font-family: var(--mk-solid-font-sans);
+    overflow-y: auto;
+  }
+
+  [data-mk-design="solid"] [data-scope="drawer"][data-part="panel"][data-side="left"] {
+    right: auto;
+    left: 0;
+    border-left: 0;
+    border-right: 1px solid var(--mk-solid-border);
+  }
+}

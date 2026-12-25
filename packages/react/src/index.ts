@@ -8,3 +8,4 @@ export * from './ai.js';
 export * from './saas.js';
 export * from './interactive.js';
 export * from './overlays.js';
+export * from './batch6.js';
