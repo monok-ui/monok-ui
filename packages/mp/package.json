@@ -56,6 +56,10 @@
       "types": "./dist/selection.d.ts",
       "import": "./dist/selection.js"
     },
+    "./wizard": {
+      "types": "./dist/wizard.d.ts",
+      "import": "./dist/wizard.js"
+    },
     "./sfc/*": "./sfc/*"
   },
   "scripts": {

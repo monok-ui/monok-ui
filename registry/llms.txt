@@ -4,7 +4,7 @@
 > Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
 
 Generated: 2026-12-26T00:00:00.000Z
-Total Indexed Items: 101
+Total Indexed Items: 105
 
 ## AI Discovery & Installation
 
@@ -94,6 +94,14 @@ Total Indexed Items: 101
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/hotkeys.manifest.json`
 
+### @monok/i18n-provider (Monok I18n & RTL Direction Provider v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/i18n@1.0.0`
+- Summary: Lightweight zero-DOM UI chrome i18n dictionary and automatic RTL direction resolver (en-US, zh-CN, ar built in, plus custom overrides for i18next/react-intl/vue-i18n), paired with React MonokI18nProvider and Vue provideMonokI18n.
+- Use when: Localizing accessible UI chrome labels (Close, Cancel, Move up, Error summary titles) across LTR and RTL locales; Auto-deriving dir='rtl' for ar/he/fa/ur/yi/dv/ps/ku without bundling a heavy i18n runtime
+- Avoid when: Full app translation extraction pipelines or ICU plural compilation
+- Targets: react-native/ios:fabric (package, preview); react/web (package, preview); vue/web (package, preview)
+- Manifest: `manifests/i18n-provider.manifest.json`
+
 ### @monok/liquid-glass-button (Liquid Glass Button v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/liquid-glass` | Contract: `@monok/button@1.0.0`
 - Summary: Optical refraction and specular lens button intentionally restricted to Web and React Native iOS, demonstrating Monok's sparse target matrix and graded visual fallback.
@@ -157,6 +165,14 @@ Total Indexed Items: 101
 - Avoid when: Multi-select checklists (use @monok/solid-checkbox or @monok/selection)
 - Targets: react/web (package, preview)
 - Manifest: `manifests/radio-group-contract.manifest.json`
+
+### @monok/reorderable-list (WCAG 2.5.7 Accessible Reorderable List v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/reorder@1.0.0`
+- Summary: Zero-DOM WCAG 2.5.7 compliant list reordering contract (@monok-ui/core ./reorder) with keyboard pickup/arrow/drop/Escape-revert, single-pointer Move Up/Down alternatives, IME guards, and polite live-region announcements.
+- Use when: Ordered queues, task lists, playlist tracks, or form field builders requiring keyboard and button-based reordering; WCAG 2.2 SC 2.5.7 compliance where drag gestures must have a single-pointer alternative
+- Avoid when: 2D kanban swimlanes or free-form canvas positioning
+- Targets: react/web (package, preview); vue/web (package, preview)
+- Manifest: `manifests/reorderable-list.manifest.json`
 
 ### @monok/sculpted-solid-pack (Sculpted Solid Design Pack v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -782,6 +798,14 @@ Total Indexed Items: 101
 - Targets: react/web (package, preview); vue/web (package, preview)
 - Manifest: `manifests/solid-watermark.manifest.json`
 
+### @monok/table-and-positioner (Sortable DataTable & Floating Positioner v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/table-sort@1.0.0`
+- Summary: Deterministic nulls-last stable table sorting/pagination pipeline (@monok-ui/core ./table-sort) and RTL-aware collision-flipping floating positioner (./positioner), paired with React SortableDataTable and Vue MkSortableDataTable.
+- Use when: Sortable paginated tables with Shift-range selection and indeterminate select-all; Cross-platform tooltip/popover/menu collision flipping across Web, RN, and Mini-Programs
+- Avoid when: Spreadsheet formulas or multi-million-row charting grids
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios:fabric (package, preview)
+- Manifest: `manifests/table-and-positioner.manifest.json`
+
 ### @monok/tokens (Open 3-Tier Token Compiler & Diff v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/tokens@1.0.0`
 - Summary: Open zero-closed-union Design Pack token compiler emitting Web CSS, MP WXSS, RN TS, and Native JSON plus WCAG 2.1 contrast helpers and diffDesignPackTokens parity auditor.
@@ -789,6 +813,14 @@ Total Indexed Items: 101
 - Avoid when: Runtime CSS-in-JS theming inside individual leaf components
 - Targets: css/web (package, preview)
 - Manifest: `manifests/tokens-compiler.manifest.json`
+
+### @monok/toolbar-and-meter (Toolbar (ToggleGroup) & Scalar Meter v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/toolbar@1.0.0`
+- Summary: WAI-ARIA APG roving-tabindex Toolbar/ToggleGroup with RTL horizontal arrow mirroring (@monok-ui/core ./toolbar) and WHATWG HTML <meter> optimum/low/high scalar gauge computation (./meter) across React, Vue, and Angular.
+- Use when: Single-tab-stop action toolbars and single/multi pressed toggle button groups with RTL support; Bounded scalar measurements (storage quota, battery, signal quality, password strength)
+- Avoid when: Loading progress tasks (use Progress) or charting/data-visualization dashboards
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/toolbar-and-meter.manifest.json`
 
 ### @monok/transfer (Transfer Shuttle Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/transfer@1.0.0`
@@ -800,7 +832,7 @@ Total Indexed Items: 101
 
 ### @monok/uni-app-sfc (uni-app Easycom SFCs & Zero-DOM Models v0.3.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation models, and 35 easycom Vue 3 SFC templates.
+- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard models, and 38 easycom Vue 3 SFC templates.
 - Use when: Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals
 - Avoid when: Browser-only React/Vue apps (use @monok-ui/react or @monok-ui/vue)
 - Targets: uni-app/mp-weixin-webview (package, preview); uni-app/h5 (package, preview)
@@ -808,7 +840,7 @@ Total Indexed Items: 101
 
 ### @monok/wc-primitives (Tier-2 Light DOM Web Components v0.4.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: 30 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
+- Summary: 32 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
 - Use when: Integrating Sculpted Solid primitives into Svelte 5, SolidJS, Astro, Angular, or plain HTML without wrapper overhead
 - Avoid when: React or Vue applications where Tier-1 packages (@monok-ui/react, @monok-ui/vue) provide tighter ergonomics
 - Targets: wc/web:light-dom (package, preview)

@@ -109,9 +109,26 @@ if (fs.existsSync(htmlPath)) {
       `Missing category filter pill for "${cat}"`,
     );
   }
-  for (const statId of ['stat-artifacts', 'stat-frameworks', 'stat-packs']) {
+  for (const statId of ['stat-artifacts', 'stat-frameworks', 'stat-packs', 'stat-community']) {
     check(`summary stat #${statId}`, html.includes(`id="${statId}"`), `Missing #${statId}`);
   }
+  // Community Templates (@community/*) quick filter toggle
+  check(
+    'community templates quick toggle',
+    html.includes('id="community-filter-btn"') && html.includes('@community/*'),
+    'Missing #community-filter-btn toggle for @community/*',
+  );
+  // Keyboard shortcuts modal
+  check(
+    'keyboard shortcuts modal',
+    html.includes('id="shortcuts-modal"') &&
+      html.includes('id="shortcuts-title"') &&
+      html.includes('role="dialog"') &&
+      html.includes('>?</kbd>') &&
+      html.includes('>/</kbd>') &&
+      html.includes('>Escape</kbd>'),
+    'Missing #shortcuts-modal dialog listing /, ?, and Escape',
+  );
   // Verification tier legend strip (Official, Curated, Verified, Community)
   check('tier legend container', html.includes('id="tier-legend"'), 'Missing #tier-legend');
   for (const tierLabel of ['Official', 'Curated', 'Verified', 'Community']) {
@@ -144,6 +161,7 @@ if (fs.existsSync(htmlPath)) {
     '../examples/marketplace-catalog.html',
     '../examples/editorial-and-glass-gallery.html',
     '../examples/interop/vanilla-html-example.html',
+    '../examples/interop/wizard-and-errors-demo.html',
   ]) {
     check(
       `live gallery link ${galleryHref}`,
@@ -176,6 +194,18 @@ if (fs.existsSync(appJsPath)) {
     'Missing global / search focus handler',
   );
   check(
+    'keyboard shortcut ? opens shortcuts modal',
+    js.includes("event.key === '?'") &&
+      js.includes('openModalBackdrop(shortcutsModal)') &&
+      js.includes('isEditable'),
+    'Missing global ? keyboard shortcuts handler',
+  );
+  check(
+    'community filter filters @community/* items',
+    js.includes('state.communityOnly') && js.includes("startsWith('@community/')"),
+    'Missing @community/* quick filter logic',
+  );
+  check(
     'Escape clears/blurs search input',
     js.includes("document.activeElement === searchInput") && js.includes('searchInput.blur()'),
     'Missing Escape clear/blur handler for search input',
@@ -201,22 +231,37 @@ if (fs.existsSync(galleryPath)) {
   }
 }
 
-// 5e. Validate examples/interop/vanilla-html-example.html asset & module imports resolve
-const vanillaInteropPath = path.join(repoRoot, 'examples', 'interop', 'vanilla-html-example.html');
-if (fs.existsSync(vanillaInteropPath)) {
-  const interopHtml = fs.readFileSync(vanillaInteropPath, 'utf8');
-  const interopDir = path.dirname(vanillaInteropPath);
-  for (const match of interopHtml.matchAll(/<link\s+[^>]*href="([^"]+)"/g)) {
-    const href = match[1];
-    if (!href || href.startsWith('http://') || href.startsWith('https://')) continue;
-    const resolved = path.resolve(interopDir, href);
-    check(`asset interop -> ${href}`, fs.existsSync(resolved), resolved);
-  }
-  for (const match of interopHtml.matchAll(/import\s+['"]([^'"]+)['"]/g)) {
-    const spec = match[1];
-    if (!spec || !spec.startsWith('.')) continue;
-    const resolved = path.resolve(interopDir, spec);
-    check(`module interop -> ${spec}`, fs.existsSync(resolved), resolved);
+// 5e. Validate examples/interop HTML demos asset & module imports resolve (and zero backdrop-filter)
+for (const interopFile of ['vanilla-html-example.html', 'wizard-and-errors-demo.html']) {
+  const interopPath = path.join(repoRoot, 'examples', 'interop', interopFile);
+  check(`exists examples/interop/${interopFile}`, fs.existsSync(interopPath), interopPath);
+  if (fs.existsSync(interopPath)) {
+    const interopHtml = fs.readFileSync(interopPath, 'utf8');
+    const interopDir = path.dirname(interopPath);
+    for (const match of interopHtml.matchAll(/<link\s+[^>]*href="([^"]+)"/g)) {
+      const href = match[1];
+      if (!href || href.startsWith('http://') || href.startsWith('https://')) continue;
+      const resolved = path.resolve(interopDir, href);
+      check(`asset ${interopFile} -> ${href}`, fs.existsSync(resolved), resolved);
+    }
+    for (const match of interopHtml.matchAll(/import\s+['"]([^'"]+)['"]/g)) {
+      const spec = match[1];
+      if (!spec || !spec.startsWith('.')) continue;
+      const resolved = path.resolve(interopDir, spec);
+      check(`module ${interopFile} -> ${spec}`, fs.existsSync(resolved), resolved);
+    }
+    if (interopFile === 'wizard-and-errors-demo.html') {
+      const styleBlocks = [...interopHtml.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)]
+        .map((m) => m[1])
+        .join('\n')
+        .replace(/\/\*[\s\S]*?\*\//g, '');
+      const hasBackdrop = /\bbackdrop-filter\s*:/i.test(styleBlocks);
+      check(
+        `policy ${interopFile} has zero backdrop-filter`,
+        !hasBackdrop,
+        hasBackdrop ? 'Found backdrop-filter declaration in style block' : '',
+      );
+    }
   }
 }
 

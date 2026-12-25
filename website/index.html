@@ -130,6 +130,19 @@
 
           <button
             type="button"
+            id="open-shortcuts-btn"
+            class="mk-shortcuts-trigger"
+            aria-haspopup="dialog"
+            aria-controls="shortcuts-modal"
+            aria-keyshortcuts="?"
+            title="Keyboard shortcuts (?)"
+          >
+            <span>Shortcuts</span>
+            <kbd class="mk-trigger-kbd" aria-hidden="true">?</kbd>
+          </button>
+
+          <button
+            type="button"
             id="open-request-btn"
             data-scope="button"
             data-part="root"
@@ -156,19 +169,33 @@
             zero-DOM behavior contracts. Browse the sparse target matrix, inspect AI guidance, and
             install only the platforms you ship.
           </p>
-          <div class="mk-stats-strip" role="status" aria-live="polite" aria-label="Registry summary">
-            <div class="mk-stat-cell">
-              <span class="mk-stat-value" id="stat-artifacts">—</span>
-              <span class="mk-stat-label">Artifacts</span>
+          <div class="mk-stats-row">
+            <div class="mk-stats-strip" role="status" aria-live="polite" aria-label="Registry summary">
+              <div class="mk-stat-cell">
+                <span class="mk-stat-value" id="stat-artifacts">—</span>
+                <span class="mk-stat-label">Artifacts</span>
+              </div>
+              <div class="mk-stat-cell">
+                <span class="mk-stat-value" id="stat-frameworks">—</span>
+                <span class="mk-stat-label">Frameworks</span>
+              </div>
+              <div class="mk-stat-cell">
+                <span class="mk-stat-value" id="stat-packs">—</span>
+                <span class="mk-stat-label">Design Packs</span>
+              </div>
+              <div class="mk-stat-cell">
+                <span class="mk-stat-value" id="stat-community">—</span>
+                <span class="mk-stat-label">Community</span>
+              </div>
             </div>
-            <div class="mk-stat-cell">
-              <span class="mk-stat-value" id="stat-frameworks">—</span>
-              <span class="mk-stat-label">Frameworks</span>
-            </div>
-            <div class="mk-stat-cell">
-              <span class="mk-stat-value" id="stat-packs">—</span>
-              <span class="mk-stat-label">Design Packs</span>
-            </div>
+            <button
+              type="button"
+              id="community-filter-btn"
+              class="mk-pill mk-community-toggle"
+              aria-pressed="false"
+            >
+              Community Templates (<code>@community/*</code>)
+            </button>
           </div>
           <nav class="mk-galleries-bar" id="live-galleries" aria-label="Live Galleries">
             <span class="mk-galleries-label">Live Galleries</span>
@@ -177,6 +204,7 @@
               <a class="mk-gallery-link" href="../examples/marketplace-catalog.html">Marketplace Catalog →</a>
               <a class="mk-gallery-link" href="../examples/editorial-and-glass-gallery.html">Editorial &amp; Glass →</a>
               <a class="mk-gallery-link" href="../examples/interop/vanilla-html-example.html">Vanilla WC Interop →</a>
+              <a class="mk-gallery-link" href="../examples/interop/wizard-and-errors-demo.html">Wizard &amp; Errors →</a>
             </div>
           </nav>
           <p id="fallback-notice" class="mk-notice" role="status" hidden></p>
@@ -584,6 +612,60 @@
           Scope reminder: charts / data-viz engines and rich-text (WYSIWYG) editors are explicitly
           out of scope.
         </p>
+      </div>
+    </div>
+
+    <!-- Keyboard Shortcuts Modal -->
+    <div
+      id="shortcuts-modal"
+      data-scope="dialog"
+      data-part="backdrop"
+      hidden
+      aria-hidden="true"
+    >
+      <div
+        class="mk-shortcuts-dialog"
+        data-part="content"
+        data-phase="closed"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="shortcuts-title"
+        aria-describedby="shortcuts-desc"
+        tabindex="-1"
+      >
+        <div class="mk-modal-header">
+          <div class="mk-modal-heading">
+            <h2 id="shortcuts-title" data-part="title" class="mk-detail-title">Keyboard Shortcuts</h2>
+            <p id="shortcuts-desc" data-part="description" class="mk-detail-summary mk-request-desc">
+              Quick keys for navigating the Monok UI marketplace catalog.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="mk-close-btn"
+            id="shortcuts-close-btn"
+            aria-label="Close keyboard shortcuts"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="mk-shortcuts-list" data-scope="list-group" data-part="root">
+          <div class="mk-shortcut-row" data-part="row">
+            <span class="mk-shortcut-desc">Focus component search</span>
+            <kbd class="mk-shortcut-kbd">/</kbd>
+          </div>
+          <div class="mk-shortcut-row" data-part="row">
+            <span class="mk-shortcut-desc">Open keyboard shortcuts</span>
+            <kbd class="mk-shortcut-kbd">?</kbd>
+          </div>
+          <div class="mk-shortcut-row" data-part="row">
+            <span class="mk-shortcut-desc">Close active modal, or clear &amp; blur search</span>
+            <kbd class="mk-shortcut-kbd">Escape</kbd>
+          </div>
+        </div>
       </div>
     </div>
 

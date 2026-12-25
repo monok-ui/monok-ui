@@ -153,6 +153,7 @@ const state = {
   pack: 'all',
   tier: 'all',
   maturity: 'all',
+  communityOnly: false,
   activeItem: null,
   activeTargetIndex: 0,
   lastFocused: null,
@@ -358,6 +359,10 @@ function makeBadge(text, className) {
 }
 
 function matchesFilters(item) {
+  if (state.communityOnly && !String(item.id || '').startsWith('@community/')) {
+    return false;
+  }
+
   if (state.category !== 'all') {
     const categories = inferCategories(item);
     if (!categories.includes(state.category)) {
@@ -415,10 +420,13 @@ function renderSummary() {
   const artifactsEl = document.getElementById('stat-artifacts');
   const frameworksEl = document.getElementById('stat-frameworks');
   const packsEl = document.getElementById('stat-packs');
+  const communityEl = document.getElementById('stat-community');
 
   const frameworks = new Set();
   const packs = new Set();
+  let communityCount = 0;
   for (const item of state.items) {
+    if (String(item.id || '').startsWith('@community/')) communityCount += 1;
     if (item.designPack) packs.add(item.designPack);
     for (const impl of item.implementations || []) {
       if (impl.target?.framework) frameworks.add(impl.target.framework);
@@ -426,11 +434,12 @@ function renderSummary() {
   }
 
   if (summaryEl) {
-    summaryEl.textContent = `${state.items.length} artifacts · ${frameworks.size} frameworks/runtimes · ${packs.size} design packs`;
+    summaryEl.textContent = `${state.items.length} artifacts · ${frameworks.size} frameworks/runtimes · ${packs.size} design packs · ${communityCount} community`;
   }
   if (artifactsEl) artifactsEl.textContent = String(state.items.length);
   if (frameworksEl) frameworksEl.textContent = String(frameworks.size);
   if (packsEl) packsEl.textContent = String(packs.size);
+  if (communityEl) communityEl.textContent = String(communityCount);
 }
 
 function renderCatalog() {
@@ -447,7 +456,8 @@ function renderCatalog() {
     state.framework !== 'all' ||
     state.pack !== 'all' ||
     state.tier !== 'all' ||
-    state.maturity !== 'all';
+    state.maturity !== 'all' ||
+    state.communityOnly;
 
   countEl.textContent =
     filtered.length === state.items.length
@@ -579,7 +589,8 @@ function closeModalBackdrop(backdrop) {
 
   const anyOpen =
     !document.getElementById('detail-modal')?.hidden ||
-    !document.getElementById('request-modal')?.hidden;
+    !document.getElementById('request-modal')?.hidden ||
+    !document.getElementById('shortcuts-modal')?.hidden;
   if (!anyOpen) {
     document.body.classList.remove('mk-modal-open');
   }
@@ -765,6 +776,10 @@ function resetAllFilters() {
   state.pack = 'all';
   state.tier = 'all';
   state.maturity = 'all';
+  state.communityOnly = false;
+
+  const communityBtn = document.getElementById('community-filter-btn');
+  if (communityBtn) communityBtn.setAttribute('aria-pressed', 'false');
 
   const input = document.getElementById('search-input');
   const clearBtn = document.getElementById('search-clear');
@@ -853,11 +868,24 @@ function bindEvents() {
   document.getElementById('reset-filters-btn')?.addEventListener('click', resetAllFilters);
   document.getElementById('empty-reset-btn')?.addEventListener('click', resetAllFilters);
 
+  // Community Templates (@community/*) quick toggle
+  const communityBtn = document.getElementById('community-filter-btn');
+  communityBtn?.addEventListener('click', () => {
+    state.communityOnly = !state.communityOnly;
+    communityBtn.setAttribute('aria-pressed', String(state.communityOnly));
+    renderCatalog();
+  });
+
   // Request modal triggers
   const requestModal = document.getElementById('request-modal');
   document.getElementById('open-request-btn')?.addEventListener('click', () => openModalBackdrop(requestModal));
   document.getElementById('empty-request-btn')?.addEventListener('click', () => openModalBackdrop(requestModal));
   document.getElementById('request-close-btn')?.addEventListener('click', () => closeModalBackdrop(requestModal));
+
+  // Keyboard shortcuts modal triggers
+  const shortcutsModal = document.getElementById('shortcuts-modal');
+  document.getElementById('open-shortcuts-btn')?.addEventListener('click', () => openModalBackdrop(shortcutsModal));
+  document.getElementById('shortcuts-close-btn')?.addEventListener('click', () => closeModalBackdrop(shortcutsModal));
 
   // Detail modal triggers
   const detailModal = document.getElementById('detail-modal');
@@ -865,32 +893,38 @@ function bindEvents() {
   document.getElementById('copy-cli-btn')?.addEventListener('click', copyCliCommand);
 
   // Backdrop click dismissal
-  for (const modal of [detailModal, requestModal]) {
+  for (const modal of [detailModal, requestModal, shortcutsModal]) {
     modal?.addEventListener('click', (event) => {
       if (event.target === modal) closeModalBackdrop(modal);
     });
   }
 
-  // Global keyboard shortcuts: '/' focuses search; Escape closes modal or clears/blurs search
+  // Global keyboard shortcuts: '/' focuses search; '?' opens shortcuts modal; Escape closes modal or clears/blurs search
   document.addEventListener('keydown', (event) => {
     if (event.isComposing) return;
 
     const modalOpen =
       Boolean(detailModal && !detailModal.hidden) ||
-      Boolean(requestModal && !requestModal.hidden);
+      Boolean(requestModal && !requestModal.hidden) ||
+      Boolean(shortcutsModal && !shortcutsModal.hidden);
+
+    const target = event.target;
+    const isEditable =
+      target instanceof HTMLElement &&
+      (target.tagName === 'INPUT' ||
+        target.tagName === 'TEXTAREA' ||
+        target.tagName === 'SELECT' ||
+        target.isContentEditable);
+
+    if (event.key === '?' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      if (modalOpen || isEditable) return;
+      event.preventDefault();
+      openModalBackdrop(shortcutsModal);
+      return;
+    }
 
     if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey) {
-      if (modalOpen) return;
-      const target = event.target;
-      if (
-        target instanceof HTMLElement &&
-        (target.tagName === 'INPUT' ||
-          target.tagName === 'TEXTAREA' ||
-          target.tagName === 'SELECT' ||
-          target.isContentEditable)
-      ) {
-        return;
-      }
+      if (modalOpen || isEditable) return;
       if (searchInput instanceof HTMLInputElement) {
         event.preventDefault();
         searchInput.focus();
@@ -904,6 +938,8 @@ function bindEvents() {
       closeModalBackdrop(detailModal);
     } else if (requestModal && !requestModal.hidden) {
       closeModalBackdrop(requestModal);
+    } else if (shortcutsModal && !shortcutsModal.hidden) {
+      closeModalBackdrop(shortcutsModal);
     } else if (searchInput instanceof HTMLInputElement && document.activeElement === searchInput) {
       if (searchInput.value.length > 0 || state.query.length > 0) {
         searchInput.value = '';

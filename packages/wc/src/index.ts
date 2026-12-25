@@ -185,3 +185,16 @@ export {
   registerMonokMetricTile,
   type MonokMetricTrend,
 } from './metric-tile.js';
+export {
+  MONOK_STEPS_BAR_TAG,
+  MonokStepsBarElement,
+  registerMonokStepsBar,
+  type MonokStepsBarState,
+} from './steps-bar.js';
+export {
+  MONOK_HISTORY_CONTROLS_TAG,
+  MonokHistoryControlsElement,
+  registerMonokHistoryControls,
+  type MonokHistoryAction,
+  type MonokHistoryActionDetail,
+} from './history-controls.js';

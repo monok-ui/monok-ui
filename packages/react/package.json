@@ -98,6 +98,14 @@
     "./wave20-hooks": {
       "types": "./dist/wave20-hooks.d.ts",
       "import": "./dist/wave20-hooks.js"
+    },
+    "./wave22": {
+      "types": "./dist/wave22.d.ts",
+      "import": "./dist/wave22.js"
+    },
+    "./wave24": {
+      "types": "./dist/wave24.d.ts",
+      "import": "./dist/wave24.js"
     }
   },
   "scripts": {

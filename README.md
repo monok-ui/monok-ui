@@ -11,20 +11,20 @@
 
 ```text
 packages/
-├── core/              # Zero-DOM behavior kernel + 53 subpaths (incl. Hotkeys, Wizard, History, Selection, Viewport, Editable, LiveAnnouncer, ScrollArea, hardened PinInput/Combobox) + interruptible Presence
+├── core/              # Zero-DOM behavior kernel + 60 named subpaths (61 exports incl. table-sort, positioner, search-rank, i18n, meter, reorder, toolbar, Hotkeys, Wizard, History, Selection, Viewport) + interruptible Presence
 ├── dom/               # Shared per-document OverlayManager + LiveAnnouncer ZWSP singleton + Hotkeys binder + ErrorSummary focus + SSR media/clipboard helpers + IME guards
 ├── tokens/            # Open 3-tier Token Compiler (Web CSS, MP WXSS, RN TS, Native JSON) + Design Pack diff + WCAG 2.1 (0.04045) checker
 ├── styles/            # Official default Sculpted Solid CSS/WXSS & compact RN style re-exports
-├── react/             # React 18/19 adapter ('use client' 100%, IME 100%, 0 physical inline styles, Waves 1–20 incl. SSR media/clipboard hooks, 93 registry targets)
-├── vue/               # Vue 3.5+ adapter (useId, IME 100%, 0 physical inline styles, Waves 1–20 parity incl. SSR media/clipboard hooks, 66 registry targets)
-├── angular/           # Angular 17–19 Signals adapter + real CVA (27 standalone components, 26 registry targets)
-├── react-native/      # RN adapter (32 registry targets incl. 120Hz Sheet, ActionSheet JS/Native bridge, Wizard, Editable, LiveRegion, RTL marginStart AvatarGroup)
-├── mp/                # uni-app & Mini-Program connector (OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, form validation, 35 easycom SFCs)
-├── wc/                # Tier-2 non-destructive Light DOM Web Components (30 elements + /register; Svelte 5/Solid/Astro/Vanilla interop)
+├── react/             # React 18/19 adapter ('use client' 100%, IME 100%, 0 physical inline styles, Waves 1–24 incl. SortableDataTable, I18nProvider, Meter, Toolbar, ReorderableList, 97 registry targets)
+├── vue/               # Vue 3.5+ adapter (useId, IME 100%, 0 physical inline styles, Waves 1–24 parity, 70 registry targets)
+├── angular/           # Angular 17–19 Signals adapter + real CVA (30 standalone components incl. SortableDataTable, Meter, Toolbar, 28 registry targets)
+├── react-native/      # RN adapter (34 registry targets incl. 120Hz Sheet, ActionSheet JS/Native bridge, Wizard, Editable, LiveRegion, RTL marginStart AvatarGroup)
+├── mp/                # uni-app & Mini-Program connector (OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, 38 easycom SFCs)
+├── wc/                # Tier-2 non-destructive Light DOM Web Components (32 elements + /register; Svelte 5/Solid/Astro/Vanilla interop)
 ├── registry-schema/   # Strict TypeScript schemas & validators (monok.manifest.json, monok.lock, VerificationRecord)
 ├── cli/               # Declarative monok CLI (init, list, search --json, stats --json, doctor, validate, inspect, add, status, diff)
 ├── mcp/               # Read-only stdio JSON-RPC 2.0 MCP server (5 tools incl. compare_design_packs) + llms.txt generator
-└── conformance/       # Automated cross-framework, IME, Hotkeys, Wizard, History, Selection, OTP, RTL/HCM & Wave 1–21 Vitest suite (117 tests; 193 repo-wide)
+└── conformance/       # Automated cross-framework, IME, Hotkeys, Wizard, History, Selection, Sort/Position/Search, i18n/Meter/Reorder/Toolbar Vitest suite (127 tests; 207 repo-wide)
 
 design-packs/
 ├── sculpted-solid/    # Official zero-blur flagship Design Pack (crisp/matte/warm, 24 component CSS modules + WXSS, RTL logical CSS, forced-colors HCM, mobile WebView)
@@ -38,8 +38,8 @@ native/
     ├── rn-native/     # @monok-ui/rn-native Expo Modules bridge (NSNumber anchor fix + ActionSheet/Alert/DatePicker/Toast/Media guards)
     └── uni-native/    # uni_modules/monok-native-services UTS plugin (iOS/Android/MP-Weixin/Web)
 
-registry/              # 101 MIT manifests (231 target impls, 219 verified exports, 39 hashed/verified source files, 3 community templates), index.json & llms.txt
-website/               # Independent lightweight static marketplace website prototype (zero backend DB, live RTL toggle, 160 smoke checks)
+registry/              # 105 MIT manifests (243 target impls, 231 verified exports, 39 hashed/verified source files, 3 community templates), index.json & llms.txt
+website/               # Independent lightweight static marketplace website prototype (zero backend DB, live RTL toggle, ? shortcuts modal, @community filter, 179 smoke checks)
 skills/                # Official distributable Agent Skills (monok-use, monok-author)
 scripts/               # 7 mechanical verification gates (agent-notes, md-links, package-boundaries, token-contrast, registry-exports, manifest-hashes, adapter-invariants)
 ```

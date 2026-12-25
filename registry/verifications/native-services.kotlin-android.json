@@ -2,7 +2,7 @@
   "schemaVersion": "1",
   "artifactId": "@monok/native-services",
   "version": "0.2.0",
-  "integrity": "sha256-2cd1f78836f88e07e638d30314b64c5f2801e5fc227a1a3767d54205248128aa",
+  "integrity": "sha256-a1390af0b1a5ac0246070c65f331cf566a100d247ab552dffd2fa70b8d973794",
   "target": {
     "framework": "kotlin",
     "platform": "android",
@@ -10,7 +10,7 @@
   },
   "environment": "macos-tahoe-26.7.2-temurin-17-kotlinc-android-sdk-36",
   "tier": "verified",
-  "verifiedAt": "2026-12-26T06:17:27.000Z",
+  "verifiedAt": "2026-12-25T22:57:13.930Z",
   "checks": {
     "kotlin-compile-werror": {
       "status": "pass",

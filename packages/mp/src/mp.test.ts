@@ -8,6 +8,7 @@ import {
   createIndexBarModel,
   createMpOverlayHost,
   createMpSelectionModel,
+  createMpWizardModel,
   createPickerModel,
   createSwipeCellModel,
   calculateDayCount,
@@ -665,6 +666,112 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
       [],
       ['a', 'b', 'd'],
       ['a', 'd'],
+    ]);
+  });
+
+  it('enforces validation gate, disabled step skip, linear jump guard, progressPercent, and reset in MpWizardModel', () => {
+    let emailValid = false;
+    const changes: Array<{ idx: number; id: string; prev: number }> = [];
+    const errors: Array<{ id: string; msg: string }> = [];
+    const onComplete = vi.fn();
+
+    const wizard = createMpWizardModel({
+      steps: [
+        { id: 'account', label: 'Account' },
+        { id: 'legacy', label: 'Legacy', disabled: true },
+        { id: 'billing', label: 'Billing', optional: true },
+        { id: 'review', label: 'Review' },
+      ],
+      linear: true,
+      validateStep: (stepId) => {
+        if (stepId === 'account' && !emailValid) {
+          return 'Enter a valid email';
+        }
+        return null;
+      },
+      onStepChange: (idx, id, prev) => changes.push({ idx, id, prev }),
+      onError: (id, msg) => errors.push({ id, msg }),
+      onComplete,
+    });
+
+    expect(wizard.getSnapshot().currentIndex).toBe(0);
+    expect(wizard.getSnapshot().progressPercent).toBe(25);
+    expect(wizard.getSnapshot().canPrev).toBe(false);
+    expect(wizard.getSnapshot().canNext).toBe(true);
+
+    // Linear guard blocks jumping past incomplete required step 0
+    expect(wizard.goTo(2)).toBe(false);
+    expect(wizard.goTo(3)).toBe(false);
+    expect(wizard.goTo(1)).toBe(false);
+
+    // Validation gate blocks next() and marks step error
+    expect(wizard.next()).toBe(false);
+    expect(wizard.getSnapshot().currentIndex).toBe(0);
+    expect(wizard.getSnapshot().steps[0]?.status).toBe('error');
+    expect(wizard.getSnapshot().steps[0]?.error).toBe('Enter a valid email');
+    expect(errors).toEqual([{ id: 'account', msg: 'Enter a valid email' }]);
+
+    // Passing validation completes step 0 and skips disabled step 1 -> lands on billing (2)
+    emailValid = true;
+    expect(wizard.next()).toBe(true);
+    expect(wizard.getSnapshot().currentIndex).toBe(2);
+    expect(wizard.getSnapshot().currentStepId).toBe('billing');
+    expect(wizard.getSnapshot().progressPercent).toBe(75);
+    expect(wizard.getSnapshot().steps[0]?.status).toBe('completed');
+    expect(wizard.getSnapshot().steps[1]?.status).toBe('disabled');
+    expect(wizard.getSnapshot().steps[2]?.status).toBe('active');
+    expect(wizard.getSnapshot().canPrev).toBe(true);
+
+    // Optional billing step allows jumping forward to review (3) in linear mode
+    expect(wizard.goTo(3)).toBe(true);
+    expect(wizard.getSnapshot().isLastStep).toBe(true);
+    expect(wizard.getSnapshot().progressPercent).toBe(100);
+
+    // prev() goes back to billing (2), then skips disabled legacy (1) to account (0)
+    expect(wizard.prev()).toBe(true);
+    expect(wizard.getSnapshot().currentIndex).toBe(2);
+    expect(wizard.prev()).toBe(true);
+    expect(wizard.getSnapshot().currentIndex).toBe(0);
+    expect(wizard.prev()).toBe(false);
+
+    // Complete wizard from last step
+    expect(wizard.goTo(3)).toBe(true);
+    expect(wizard.next()).toBe(true);
+    expect(wizard.getSnapshot().completed).toBe(true);
+    expect(wizard.getSnapshot().progressPercent).toBe(100);
+    expect(wizard.getSnapshot().canNext).toBe(false);
+    expect(onComplete).toHaveBeenCalledTimes(1);
+
+    // Reset clears completed state, errors, and returns to initial enabled step
+    wizard.setError('account', 'Manual error');
+    wizard.reset();
+    expect(wizard.getSnapshot()).toMatchObject({
+      currentIndex: 0,
+      currentStepId: 'account',
+      progressPercent: 25,
+      completed: false,
+      canPrev: false,
+      canNext: true,
+    });
+    expect(wizard.getSnapshot().steps[0]?.status).toBe('active');
+    expect(wizard.getSnapshot().steps[0]?.error).toBeNull();
+
+    // Initial disabled step snaps forward cleanly
+    const skippedStart = createMpWizardModel({
+      steps: [
+        { id: 'disabled-first', label: 'Skipped', disabled: true },
+        { id: 'real-start', label: 'Start' },
+      ],
+    });
+    expect(skippedStart.getSnapshot().currentIndex).toBe(1);
+    expect(skippedStart.getSnapshot().currentStepId).toBe('real-start');
+    expect(skippedStart.getSnapshot().canPrev).toBe(false);
+    expect(changes).toEqual([
+      { idx: 2, id: 'billing', prev: 0 },
+      { idx: 3, id: 'review', prev: 2 },
+      { idx: 2, id: 'billing', prev: 3 },
+      { idx: 0, id: 'account', prev: 2 },
+      { idx: 3, id: 'review', prev: 0 },
     ]);
   });
 });

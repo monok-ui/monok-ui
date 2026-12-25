@@ -1,6 +1,6 @@
 # `@monok-ui/wc`
 
-Tier-2 **non-destructive Light DOM Web Components** (26 elements) for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.
+Tier-2 **non-destructive Light DOM Web Components** (**32** elements) for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.
 
 ## Non-Destructive Invariant
 
@@ -12,7 +12,7 @@ Every custom element in `@monok-ui/wc`:
 - Never reads `window`, `document`, or `HTMLElement` at module evaluation time (SSR-safe via `SafeHTMLElement`).
 - Registers idempotently via `defineCustomElementOnce()`.
 
-## Elements & Subpath Exports (26 Total)
+## Elements & Subpath Exports (32 Total)
 
 | Element | Tag | Class Import | Auto-Register Import |
 | :--- | :--- | :--- | :--- |
@@ -42,6 +42,12 @@ Every custom element in `@monok-ui/wc`:
 | Empty State | `<mk-wc-empty-state>` | `@monok-ui/wc/empty-state` | `@monok-ui/wc/empty-state/register` |
 | Live Region | `<mk-wc-live-region>` | `@monok-ui/wc/live-region` | `@monok-ui/wc/live-region/register` |
 | Scroll Area | `<mk-wc-scroll-area>` | `@monok-ui/wc/scroll-area` | `@monok-ui/wc/scroll-area/register` |
+| Error Summary | `<mk-wc-error-summary>` | `@monok-ui/wc/error-summary` | `@monok-ui/wc/error-summary/register` |
+| Kbd Shortcut | `<mk-wc-kbd-shortcut>` | `@monok-ui/wc/kbd-shortcut` | `@monok-ui/wc/kbd-shortcut/register` |
+| Wizard | `<mk-wc-wizard>` | `@monok-ui/wc/wizard` | `@monok-ui/wc/wizard/register` |
+| Metric Tile | `<mk-wc-metric-tile>` | `@monok-ui/wc/metric-tile` | `@monok-ui/wc/metric-tile/register` |
+| Steps Bar | `<mk-wc-steps-bar>` | `@monok-ui/wc/steps-bar` | `@monok-ui/wc/steps-bar/register` |
+| History Controls | `<mk-wc-history-controls>` | `@monok-ui/wc/history-controls` | `@monok-ui/wc/history-controls/register` |
 
 `package.json` keeps `"sideEffects": ["**/*register.js", "**/*.css"]` so bundlers never tree-shake `/register` entrypoints.
 
@@ -50,44 +56,52 @@ Every custom element in `@monok-ui/wc`:
 ### Auto-register (side-effect import)
 
 ```ts
-import '@monok-ui/wc/button/register';
-import '@monok-ui/wc/editable/register';
-import '@monok-ui/wc/live-region/register';
-import '@monok-ui/wc/scroll-area/register';
+import '@monok-ui/wc/error-summary/register';
+import '@monok-ui/wc/kbd-shortcut/register';
+import '@monok-ui/wc/wizard/register';
+import '@monok-ui/wc/metric-tile/register';
+import '@monok-ui/wc/steps-bar/register';
+import '@monok-ui/wc/history-controls/register';
 ```
 
 ### Explicit registration
 
 ```ts
 import {
-  registerMonokEditable,
-  registerMonokEmptyState,
-  registerMonokLiveRegion,
-  registerMonokScrollArea,
+  registerMonokErrorSummary,
+  registerMonokKbdShortcut,
+  registerMonokWizard,
+  registerMonokMetricTile,
+  registerMonokStepsBar,
+  registerMonokHistoryControls,
 } from '@monok-ui/wc';
 
-registerMonokEditable();
-registerMonokEmptyState();
-registerMonokLiveRegion();
-registerMonokScrollArea();
+registerMonokErrorSummary();
+registerMonokKbdShortcut();
+registerMonokWizard();
+registerMonokMetricTile();
+registerMonokStepsBar();
+registerMonokHistoryControls();
 ```
 
 ### Example HTML
 
 ```html
-<mk-wc-editable default-value="Monok Wave 17" trim-on-commit>
-  <button type="button" data-part="preview">Monok Wave 17</button>
-  <input type="text" data-part="input" />
-</mk-wc-editable>
+<mk-wc-steps-bar current="1">
+  <div data-part="step">Account</div>
+  <div data-part="step">Billing</div>
+  <div data-part="step">Review</div>
+</mk-wc-steps-bar>
 
-<mk-wc-scroll-area label="Release items">
-  <div data-part="viewport">
-    <p>Scrollable content</p>
-  </div>
-</mk-wc-scroll-area>
+<mk-wc-history-controls can-undo>
+  <button type="button" data-part="undo">Undo</button>
+  <button type="button" data-part="redo">Redo</button>
+</mk-wc-history-controls>
 ```
 
-Controlled mode activates whenever the host sets `checked` (switch/checkbox) or `value` (tabs/accordion/editable). User interactions emit intent events (`mk-change`, `mk-press`, `commit`, `cancel`, `announce`, etc.) without overwriting host-owned attributes until the host commits the update.
+Controlled mode activates whenever the host sets `checked` (switch/checkbox) or `value` (tabs/accordion/editable). User interactions emit intent events (`mk-change`, `mk-press`, `commit`, `cancel`, `announce`, `stepchange`, `undo`, `redo`, etc.) without overwriting host-owned attributes until the host commits the update.
+
+See standalone browser demos in [`examples/interop/vanilla-html-example.html`](../../examples/interop/vanilla-html-example.html) and [`examples/interop/wizard-and-errors-demo.html`](../../examples/interop/wizard-and-errors-demo.html).
 
 ## Testing
 

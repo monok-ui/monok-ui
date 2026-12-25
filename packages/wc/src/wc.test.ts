@@ -14,6 +14,7 @@ import {
   MONOK_EDITABLE_TAG,
   MONOK_EMPTY_STATE_TAG,
   MONOK_ERROR_SUMMARY_TAG,
+  MONOK_HISTORY_CONTROLS_TAG,
   MONOK_KBD_SHORTCUT_TAG,
   MONOK_LIVE_REGION_TAG,
   MONOK_METRIC_TILE_TAG,
@@ -24,6 +25,7 @@ import {
   MONOK_RATING_TAG,
   MONOK_SCROLL_AREA_TAG,
   MONOK_SLIDER_TAG,
+  MONOK_STEPS_BAR_TAG,
   MONOK_SWITCH_TAG,
   MONOK_TABS_TAG,
   MONOK_TAG_TAG,
@@ -44,6 +46,7 @@ import {
   registerMonokEditable,
   registerMonokEmptyState,
   registerMonokErrorSummary,
+  registerMonokHistoryControls,
   registerMonokKbdShortcut,
   registerMonokLiveRegion,
   registerMonokMetricTile,
@@ -54,6 +57,7 @@ import {
   registerMonokRating,
   registerMonokScrollArea,
   registerMonokSlider,
+  registerMonokStepsBar,
   registerMonokSwitch,
   registerMonokTabs,
   registerMonokTag,
@@ -77,6 +81,8 @@ import {
   type MonokEditableElement,
   type MonokEmptyStateElement,
   type MonokErrorSummaryElement,
+  type MonokHistoryActionDetail,
+  type MonokHistoryControlsElement,
   type MonokKbdShortcutElement,
   type MonokLiveRegionAnnounceDetail,
   type MonokLiveRegionElement,
@@ -89,6 +95,7 @@ import {
   type MonokRatingElement,
   type MonokScrollAreaElement,
   type MonokSliderElement,
+  type MonokStepsBarElement,
   type MonokSwitchElement,
   type MonokTabsElement,
   type MonokTagElement,
@@ -130,6 +137,8 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     registerMonokKbdShortcut();
     registerMonokWizard();
     registerMonokMetricTile();
+    registerMonokStepsBar();
+    registerMonokHistoryControls();
     document.body.innerHTML = '';
   });
 
@@ -153,6 +162,8 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(customElements.get(MONOK_NOTICE_BAR_TAG)).toBeDefined();
     expect(customElements.get(MONOK_AVATAR_GROUP_TAG)).toBeDefined();
     expect(customElements.get(MONOK_CAROUSEL_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_STEPS_BAR_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_HISTORY_CONTROLS_TAG)).toBeDefined();
     expect(customElements.get(MONOK_TIMELINE_TAG)).toBeDefined();
     expect(customElements.get(MONOK_CODE_BLOCK_TAG)).toBeDefined();
     expect(customElements.get(MONOK_PASSWORD_INPUT_TAG)).toBeDefined();
@@ -1759,5 +1770,121 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     delta.setAttribute('aria-label', 'Custom delta label');
     tile.setAttribute('trend', 'up');
     expect(delta.getAttribute('aria-label')).toBe('Custom delta label');
+  });
+
+  it('guards disconnected attributeChangedCallback on Wave 22 WC elements', () => {
+    const stepsBar = document.createElement(MONOK_STEPS_BAR_TAG) as MonokStepsBarElement;
+    stepsBar.setAttribute('current', '2');
+    expect(stepsBar.hasAttribute('data-current')).toBe(false);
+    expect(stepsBar.hasAttribute('role')).toBe(false);
+
+    const history = document.createElement(MONOK_HISTORY_CONTROLS_TAG) as MonokHistoryControlsElement;
+    history.setAttribute('can-undo', '');
+    history.setAttribute('can-redo', '');
+    expect(history.hasAttribute('data-can-undo')).toBe(false);
+    expect(history.hasAttribute('role')).toBe(false);
+  });
+
+  it('syncs done/active/pending states and aria-current="step" non-destructively on mk-wc-steps-bar', () => {
+    const bar = document.createElement(MONOK_STEPS_BAR_TAG) as MonokStepsBarElement;
+    bar.setAttribute('current', '1');
+
+    const s0 = document.createElement('div');
+    s0.setAttribute('data-part', 'step');
+    s0.textContent = 'Account';
+    const s1 = document.createElement('div');
+    s1.setAttribute('data-part', 'step');
+    s1.textContent = 'Shipping';
+    const s2 = document.createElement('div');
+    s2.setAttribute('data-part', 'step');
+    s2.textContent = 'Review';
+
+    bar.append(s0, s1, s2);
+    document.body.appendChild(bar);
+
+    expect(bar.children[0]).toBe(s0);
+    expect(bar.children[1]).toBe(s1);
+    expect(bar.children[2]).toBe(s2);
+    expect(bar.getAttribute('data-scope')).toBe('steps-bar');
+    expect(bar.getAttribute('role')).toBe('list');
+    expect(bar.getAttribute('data-count')).toBe('3');
+    expect(bar.getAttribute('data-current')).toBe('1');
+    expect(s0.getAttribute('role')).toBe('listitem');
+    expect(s0.getAttribute('data-state')).toBe('done');
+    expect(s0.hasAttribute('aria-current')).toBe(false);
+    expect(s1.getAttribute('data-state')).toBe('active');
+    expect(s1.getAttribute('aria-current')).toBe('step');
+    expect(s2.getAttribute('data-state')).toBe('pending');
+    expect(s2.hasAttribute('aria-current')).toBe(false);
+
+    // Clamps out-of-range values
+    bar.setAttribute('current', '99');
+    expect(bar.current).toBe(2);
+    expect(s0.getAttribute('data-state')).toBe('done');
+    expect(s1.getAttribute('data-state')).toBe('done');
+    expect(s2.getAttribute('data-state')).toBe('active');
+    expect(s2.getAttribute('aria-current')).toBe('step');
+
+    bar.setAttribute('current', '-5');
+    expect(bar.current).toBe(0);
+    expect(s0.getAttribute('data-state')).toBe('active');
+    expect(s0.getAttribute('aria-current')).toBe('step');
+    expect(s1.getAttribute('data-state')).toBe('pending');
+    expect(s2.getAttribute('data-state')).toBe('pending');
+    expect(bar.children[2]).toBe(s2);
+  });
+
+  it('syncs can-undo/can-redo disabled state and emits undo/redo events on mk-wc-history-controls', () => {
+    const controls = document.createElement(MONOK_HISTORY_CONTROLS_TAG) as MonokHistoryControlsElement;
+    const undoBtn = document.createElement('button');
+    undoBtn.setAttribute('data-part', 'undo');
+    undoBtn.textContent = 'Undo';
+    const redoBtn = document.createElement('button');
+    redoBtn.setAttribute('data-part', 'redo');
+    redoBtn.textContent = 'Redo';
+    controls.append(undoBtn, redoBtn);
+    document.body.appendChild(controls);
+
+    expect(controls.children[0]).toBe(undoBtn);
+    expect(controls.children[1]).toBe(redoBtn);
+    expect(controls.getAttribute('data-scope')).toBe('history-controls');
+    expect(controls.getAttribute('role')).toBe('group');
+    expect(undoBtn.disabled).toBe(true);
+    expect(undoBtn.getAttribute('aria-disabled')).toBe('true');
+    expect(redoBtn.disabled).toBe(true);
+    expect(redoBtn.getAttribute('aria-disabled')).toBe('true');
+
+    const emitted: MonokHistoryActionDetail[] = [];
+    controls.addEventListener('undo', (ev) => {
+      emitted.push((ev as CustomEvent<MonokHistoryActionDetail>).detail);
+    });
+    controls.addEventListener('redo', (ev) => {
+      emitted.push((ev as CustomEvent<MonokHistoryActionDetail>).detail);
+    });
+
+    // Disabled clicks and programmatic calls emit nothing
+    undoBtn.click();
+    redoBtn.click();
+    expect(controls.undo()).toBe(false);
+    expect(controls.redo()).toBe(false);
+    expect(emitted).toEqual([]);
+
+    // Enable undo only
+    controls.setAttribute('can-undo', '');
+    expect(undoBtn.disabled).toBe(false);
+    expect(undoBtn.getAttribute('aria-disabled')).toBe('false');
+    expect(redoBtn.disabled).toBe(true);
+    undoBtn.click();
+    redoBtn.click();
+    expect(emitted).toEqual([{ action: 'undo' }]);
+
+    // Enable redo and explicitly set can-undo="false"
+    controls.setAttribute('can-undo', 'false');
+    controls.setAttribute('can-redo', '');
+    expect(undoBtn.disabled).toBe(true);
+    expect(redoBtn.disabled).toBe(false);
+    undoBtn.click();
+    redoBtn.click();
+    expect(emitted).toEqual([{ action: 'undo' }, { action: 'redo' }]);
   });
 });

@@ -167,6 +167,53 @@ body.mk-modal-open {
   outline-offset: 2px;
 }
 
+.mk-shortcuts-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding-inline: 10px;
+  border-radius: var(--mk-solid-radius-pill);
+  border: 1px solid var(--mk-solid-border);
+  background: var(--mk-solid-surface);
+  color: var(--mk-solid-fg-secondary);
+  font-family: var(--mk-solid-font-sans);
+  font-size: var(--mk-solid-text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy),
+    color var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy),
+    border-color var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy);
+}
+
+.mk-shortcuts-trigger:hover {
+  background: var(--mk-solid-hover);
+  color: var(--mk-solid-fg-primary);
+}
+
+.mk-shortcuts-trigger:focus-visible {
+  outline: 2px solid var(--mk-solid-accent);
+  outline-offset: 2px;
+}
+
+.mk-trigger-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding-inline: 4px;
+  border-radius: 5px;
+  border: 1px solid var(--mk-solid-border);
+  background: var(--mk-solid-well);
+  color: var(--mk-solid-fg-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
 /* Main */
 .mk-main {
   flex: 1;
@@ -211,16 +258,46 @@ body.mk-modal-open {
   letter-spacing: -0.01em;
 }
 
+.mk-stats-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: var(--mk-solid-space-5);
+}
+
 .mk-stats-strip {
   display: inline-flex;
   align-items: stretch;
   gap: 0;
-  margin-top: var(--mk-solid-space-5);
   border-radius: var(--mk-solid-radius-inner);
   border: 1px solid var(--mk-solid-border);
   background: var(--mk-solid-surface);
   box-shadow: var(--mk-solid-shadow-card);
   overflow: hidden;
+  flex-wrap: wrap;
+}
+
+.mk-community-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding-inline: 14px;
+  border: 1px solid var(--mk-solid-border);
+  background: var(--mk-solid-surface);
+  color: var(--mk-solid-fg-primary);
+  box-shadow: var(--mk-solid-shadow-card);
+}
+
+.mk-community-toggle code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: var(--mk-solid-text-xs);
+  opacity: 0.85;
+}
+
+.mk-community-toggle[aria-pressed="true"] {
+  border-color: transparent;
 }
 
 .mk-stat-cell {
@@ -796,13 +873,53 @@ body.mk-modal-open {
   gap: 22px;
 }
 
-[data-mk-design="solid"] .mk-request-dialog[data-part="content"] {
+[data-mk-design="solid"] .mk-request-dialog[data-part="content"],
+[data-mk-design="solid"] .mk-shortcuts-dialog[data-part="content"] {
   max-width: 480px;
   width: min(480px, calc(100vw - 32px));
   padding: 24px;
   display: flex;
   flex-direction: column;
   gap: 18px;
+}
+
+[data-mk-design="solid"] .mk-shortcuts-list[data-scope="list-group"][data-part="root"] {
+  box-shadow: none;
+  border-radius: var(--mk-solid-radius-inner);
+  background: var(--mk-solid-hover);
+}
+
+[data-mk-design="solid"] .mk-shortcut-row[data-part="row"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mk-solid-space-4);
+  padding-block: 12px;
+  padding-inline: 16px;
+}
+
+.mk-shortcut-desc {
+  font-size: var(--mk-solid-text-sm);
+  font-weight: 500;
+  color: var(--mk-solid-fg-primary);
+}
+
+.mk-shortcut-kbd {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 26px;
+  padding-inline: 8px;
+  border-radius: 7px;
+  border: 1px solid var(--mk-solid-border);
+  background: var(--mk-solid-surface);
+  color: var(--mk-solid-fg-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: var(--mk-solid-text-xs);
+  font-weight: 700;
+  box-shadow: 0 1px 0 var(--mk-solid-border);
 }
 
 .mk-modal-header {
@@ -1170,7 +1287,9 @@ body.mk-modal-open {
   [data-mk-design="solid"] .mk-search-field[data-part="field"],
   [data-mk-design="solid"] .mk-card[data-scope="card"][data-part="root"],
   [data-mk-design="solid"] .mk-detail-dialog[data-part="content"],
-  [data-mk-design="solid"] .mk-request-dialog[data-part="content"] {
+  [data-mk-design="solid"] .mk-request-dialog[data-part="content"],
+  [data-mk-design="solid"] .mk-shortcuts-dialog[data-part="content"],
+  .mk-shortcut-kbd {
     border: 1px solid CanvasText;
     background: Canvas;
     color: CanvasText;
@@ -1180,7 +1299,8 @@ body.mk-modal-open {
   .mk-pill,
   .mk-close-btn,
   .mk-reset-btn,
-  .mk-header-link {
+  .mk-header-link,
+  .mk-shortcuts-trigger {
     border: 1px solid ButtonText;
     background: ButtonFace;
     color: ButtonText;

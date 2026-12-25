@@ -1,0 +1,196 @@
+export type TextDirection = 'ltr' | 'rtl';
+export type MonokLocale = 'en-US' | 'zh-CN' | 'ar';
+
+export interface MonokMessages {
+  close: string;
+  cancel: string;
+  confirm: string;
+  next: string;
+  previous: string;
+  clear: string;
+  copy: string;
+  copied: string;
+  loading: string;
+  empty: string;
+  search: string;
+  resetFilters: string;
+  selectAll: string;
+  sortAscending: string;
+  sortDescending: string;
+  errorSummaryTitle: string;
+  moveUp: string;
+  moveDown: string;
+  reorderInstructions: string;
+  reorderPickedUp: string;
+  reorderMoved: string;
+  reorderDropped: string;
+  reorderCancelled: string;
+  meterLow: string;
+  meterOptimum: string;
+  meterHigh: string;
+  toolbarLabel: string;
+  pageIndicator: string;
+}
+
+const RTL_LANG_PREFIXES = new Set(['ar', 'he', 'fa', 'ur', 'yi', 'dv', 'ps', 'ku']);
+
+export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages>>> = {
+  'en-US': {
+    close: 'Close',
+    cancel: 'Cancel',
+    confirm: 'Confirm',
+    next: 'Next',
+    previous: 'Previous',
+    clear: 'Clear',
+    copy: 'Copy',
+    copied: 'Copied',
+    loading: 'Loading...',
+    empty: 'No items found',
+    search: 'Search',
+    resetFilters: 'Reset filters',
+    selectAll: 'Select all',
+    sortAscending: 'Sorted ascending',
+    sortDescending: 'Sorted descending',
+    errorSummaryTitle: 'There is a problem',
+    moveUp: 'Move up',
+    moveDown: 'Move down',
+    reorderInstructions:
+      'Press Space or Enter to pick up, Arrow keys to move, Space or Enter to drop, or Escape to cancel.',
+    reorderPickedUp: 'Picked up {label} at position {position} of {total}.',
+    reorderMoved: 'Moved {label} to position {position} of {total}.',
+    reorderDropped: 'Dropped {label} at position {position} of {total}.',
+    reorderCancelled: 'Reordering cancelled. {label} returned to position {position}.',
+    meterLow: 'Low',
+    meterOptimum: 'Optimal',
+    meterHigh: 'High',
+    toolbarLabel: 'Toolbar',
+    pageIndicator: 'Page {page} of {pageCount}',
+  },
+  'zh-CN': {
+    close: '关闭',
+    cancel: '取消',
+    confirm: '确认',
+    next: '下一步',
+    previous: '上一步',
+    clear: '清除',
+    copy: '复制',
+    copied: '已复制',
+    loading: '加载中...',
+    empty: '暂无内容',
+    search: '搜索',
+    resetFilters: '重置筛选',
+    selectAll: '全选',
+    sortAscending: '已升序排列',
+    sortDescending: '已降序排列',
+    errorSummaryTitle: '请检查以下问题',
+    moveUp: '上移',
+    moveDown: '下移',
+    reorderInstructions: '按空格或回车拿起项目，使用方向键移动，再次按空格或回车放下，按 Esc 取消。',
+    reorderPickedUp: '已拿起 {label}，当前位置第 {position} 项，共 {total} 项。',
+    reorderMoved: '已将 {label} 移至第 {position} 项，共 {total} 项。',
+    reorderDropped: '已将 {label} 放在第 {position} 项，共 {total} 项。',
+    reorderCancelled: '已取消排序，{label} 已回到第 {position} 项。',
+    meterLow: '偏低',
+    meterOptimum: '良好',
+    meterHigh: '偏高',
+    toolbarLabel: '工具栏',
+    pageIndicator: '第 {page} / {pageCount} 页',
+  },
+  ar: {
+    close: 'إغلاق',
+    cancel: 'إلغاء',
+    confirm: 'تأكيد',
+    next: 'التالي',
+    previous: 'السابق',
+    clear: 'مسح',
+    copy: 'نسخ',
+    copied: 'تم النسخ',
+    loading: 'جارٍ التحميل...',
+    empty: 'لا توجد عناصر',
+    search: 'بحث',
+    resetFilters: 'إعادة ضبط المرشحات',
+    selectAll: 'تحديد الكل',
+    sortAscending: 'مرتب تصاعديًا',
+    sortDescending: 'مرتب تنازليًا',
+    errorSummaryTitle: 'توجد مشكلة',
+    moveUp: 'تحريك لأعلى',
+    moveDown: 'تحريك لأسفل',
+    reorderInstructions:
+      'اضغط على مسافة أو إدخال لالتقاط العنصر، ومفاتيح الأسهم للتحريك، ومسافة أو إدخال للإفلات، أو Esc للإلغاء.',
+    reorderPickedUp: 'تم التقاط {label} في الموضع {position} من {total}.',
+    reorderMoved: 'تم نقل {label} إلى الموضع {position} من {total}.',
+    reorderDropped: 'تم وضع {label} في الموضع {position} من {total}.',
+    reorderCancelled: 'تم إلغاء إعادة الترتيب وعاد {label} إلى الموضع {position}.',
+    meterLow: 'منخفض',
+    meterOptimum: 'مثالي',
+    meterHigh: 'مرتفع',
+    toolbarLabel: 'شريط الأدوات',
+    pageIndicator: 'صفحة {page} من {pageCount}',
+  },
+};
+
+/**
+ * Resolves writing direction (`ltr` / `rtl`) from any BCP-47 locale tag.
+ */
+export function resolveDirection(locale?: string): TextDirection {
+  if (!locale) return 'ltr';
+  const lang = locale.trim().toLowerCase().split(/[-_]/)[0] ?? '';
+  return RTL_LANG_PREFIXES.has(lang) ? 'rtl' : 'ltr';
+}
+
+/**
+ * Normalizes a BCP-47 locale tag to the closest built-in Monok UI message bundle.
+ */
+export function normalizeLocale(locale?: string): MonokLocale {
+  if (!locale) return 'en-US';
+  const cleaned = locale.trim().replace(/_/g, '-');
+  const lower = cleaned.toLowerCase();
+  if (lower === 'zh-cn' || lower.startsWith('zh')) return 'zh-CN';
+  if (lower === 'ar' || lower.startsWith('ar-')) return 'ar';
+  return 'en-US';
+}
+
+/**
+ * Replaces `{token}` placeholders in a message template without mutating unmatched tokens.
+ */
+export function formatMessage(
+  template: string,
+  params?: Readonly<Record<string, string | number>>
+): string {
+  if (!params) return template;
+  return template.replace(/\{([a-zA-Z0-9_]+)\}/g, (match, key: string) => {
+    const value = params[key];
+    return value === undefined ? match : String(value);
+  });
+}
+
+export interface MonokTranslator {
+  locale: string;
+  bundleLocale: MonokLocale;
+  direction: TextDirection;
+  messages: MonokMessages;
+  t: (key: keyof MonokMessages, params?: Readonly<Record<string, string | number>>) => string;
+}
+
+/**
+ * Creates a lightweight zero-DOM translator compatible with Web, RN, and Mini-Programs.
+ * Supports partial dictionary overrides for integrating `i18next`, `react-intl`, or `vue-i18n`.
+ */
+export function createTranslator(
+  locale = 'en-US',
+  overrides?: Partial<MonokMessages>
+): MonokTranslator {
+  const bundleLocale = normalizeLocale(locale);
+  const direction = resolveDirection(locale);
+  const base = MONOK_MESSAGES[bundleLocale];
+  const messages: MonokMessages = overrides ? { ...base, ...overrides } : { ...base };
+  return {
+    locale,
+    bundleLocale,
+    direction,
+    messages,
+    t(key, params) {
+      return formatMessage(messages[key], params);
+    },
+  };
+}

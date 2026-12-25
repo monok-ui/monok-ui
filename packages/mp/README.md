@@ -1,6 +1,6 @@
 # `@monok-ui/mp`
 
-Official **uni-app & Mini-Program** platform connector for Monok UI: single page-level `OverlayHost`, WXSS-safe class helpers, pure zero-DOM ES2022 headless state/utility modules (including `date-range` and `number-format`), and **30** `easycom`-ready Vue 3 SFC templates.
+Official **uni-app & Mini-Program** platform connector for Monok UI: single page-level `OverlayHost`, WXSS-safe class helpers, pure zero-DOM ES2022 headless state/utility modules (including `wizard`, `selection`, `number-format`, and `date-range`), and **38** `easycom`-ready Vue 3 SFC templates.
 
 ## Subpath Exports (Pure Zero-DOM ES2022)
 
@@ -15,16 +15,18 @@ Official **uni-app & Mini-Program** platform connector for Monok UI: single page
 - `@monok-ui/mp/form-validation` — `validateField()`, `validateForm()` zero-DOM field/form validator
 - `@monok-ui/mp/date-range` — `createDateRangeModel()`, `createDateRangePresets()`, `isValidIsoDate()`, `compareIsoDates()`, `addDaysToIsoDate()`, `clampIsoDate()`, `calculateDayCount()`
 - `@monok-ui/mp/number-format` — `formatCurrency()`, `formatCompactNumber()`, `clampStepValue()` with safe pure-JS fallback when `Intl` is unavailable
-- `@monok-ui/mp/sfc/*` — 30 easycom Vue 3 SFC templates
+- `@monok-ui/mp/selection` — `createMpSelectionModel()` (`single` / `multiple`, `toggle`, `toggleAll`, `selectAll`, `clear`, `allSelected`, `indeterminate`, disabled key exclusion)
+- `@monok-ui/mp/wizard` — `createMpWizardModel()` (step validation gate, disabled step skip, linear jump guard, `progressPercent`, `reset`)
+- `@monok-ui/mp/sfc/*` — **38** easycom Vue 3 SFC templates
 
-## Vue 3 Easycom SFC Templates (30 Total)
+## Vue 3 Easycom SFC Templates (38 Total)
 
 | Category | Templates under `packages/mp/sfc/` |
 | :--- | :--- |
-| **Controls & Forms** | `mk-button.vue`, `mk-switch.vue`, `mk-checkbox.vue`, `mk-stepper.vue`, `mk-search-bar.vue`, `mk-password-input.vue`, `mk-form-field.vue`, `mk-date-range.vue`, `mk-editable.vue` |
-| **Layout & Display** | `mk-card.vue`, `mk-list-cell.vue`, `mk-descriptions.vue`, `mk-divider.vue`, `mk-timeline.vue`, `mk-avatar-group.vue`, `mk-tag.vue`, `mk-price.vue`, `mk-code-block.vue`, `mk-collapse-item.vue` |
-| **Feedback & Status** | `mk-banner.vue`, `mk-notice-bar.vue`, `mk-progress.vue`, `mk-count-down.vue`, `mk-result.vue`, `mk-empty.vue`, `mk-skeleton.vue`, `mk-live-region.vue` |
-| **Overlays & Actions** | `mk-sheet.vue`, `mk-action-sheet.vue`, `mk-fab.vue` |
+| **Controls & Forms (11)** | `mk-button.vue`, `mk-switch.vue`, `mk-checkbox.vue`, `mk-stepper.vue`, `mk-search-bar.vue`, `mk-password-input.vue`, `mk-form-field.vue`, `mk-date-range.vue`, `mk-editable.vue`, `mk-wizard.vue`, `mk-kbd.vue` |
+| **Layout & Display (11)** | `mk-card.vue`, `mk-list-cell.vue`, `mk-descriptions.vue`, `mk-divider.vue`, `mk-timeline.vue`, `mk-avatar-group.vue`, `mk-tag.vue`, `mk-price.vue`, `mk-code-block.vue`, `mk-collapse-item.vue`, `mk-metric-tile.vue` |
+| **Feedback & Status (12)** | `mk-banner.vue`, `mk-notice-bar.vue`, `mk-error-summary.vue`, `mk-progress.vue`, `mk-count-down.vue`, `mk-result.vue`, `mk-empty.vue`, `mk-empty-card.vue`, `mk-skeleton.vue`, `mk-live-region.vue`, `mk-pull-hint.vue`, `mk-load-more.vue` |
+| **Overlays & Actions (4)** | `mk-sheet.vue`, `mk-action-sheet.vue`, `mk-fab.vue`, `mk-back-top.vue` |
 
 ## `easycom` Setup (uni-app Vue 3)
 
@@ -59,11 +61,31 @@ export const overlayHost = createMpOverlayHost();
 
 When `allowInteractiveDismiss` is `false`, `handleLeaveAttempt()` emits `request-close` without popping the stack; the host app must call `overlayHost.approveDismiss(presentationId)` explicitly.
 
-## `date-range` & `number-format` Examples
+## `wizard`, `selection`, `date-range` & `number-format` Examples
 
 ```ts
+import { createMpWizardModel } from '@monok-ui/mp/wizard';
+import { createMpSelectionModel } from '@monok-ui/mp/selection';
 import { createDateRangeModel, createDateRangePresets } from '@monok-ui/mp/date-range';
 import { formatCurrency, formatCompactNumber, clampStepValue } from '@monok-ui/mp/number-format';
+
+const wizard = createMpWizardModel({
+  steps: [
+    { id: 'account', label: 'Account' },
+    { id: 'billing', label: 'Billing', optional: true },
+    { id: 'review', label: 'Review' },
+  ],
+  linear: true,
+  validateStep: (stepId) => (stepId === 'account' ? null : null),
+});
+wizard.next(); // advances, skipping disabled steps and updating progressPercent
+
+const selection = createMpSelectionModel({
+  keys: ['a', 'b', 'c'],
+  disabledKeys: ['c'],
+  mode: 'multiple',
+});
+selection.toggleAll(); // selects ['a', 'b']
 
 const presets = createDateRangePresets('2026-12-26', { min: '2026-12-01', max: '2026-12-31' });
 const range = createDateRangeModel({ min: '2026-12-01', max: '2026-12-31' });

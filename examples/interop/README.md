@@ -10,7 +10,8 @@ Every element in `@monok-ui/wc` is a **non-destructive Light DOM enhancer**:
 2. **Framework-Owned DOM Identity**: Custom elements never call `innerHTML = ''`, move, wrap, or delete child nodes. Svelte 5 Runes, SolidJS signals, Angular Hydration, and Astro static HTML keep full ownership of every child element and text node.
 3. **SSR-Safe Imports**: Classes inherit from `SafeHTMLElement` and guard `customElements` access, so importing `@monok-ui/wc` in Node/SSR never throws.
 4. **Bundler-Safe Registration**: `@monok-ui/wc/package.json` declares `"sideEffects": ["**/*register.js", "**/*.css"]` so tree-shaking never strips `/*-register` imports.
-5. **Predictable Event Contract**: Controlled attributes (`value`, `checked`, `open`) reflect host-owned state; user actions emit `mk-change`, `mk-press`, `mk-open-change`, `confirm`, or `cancel` without silently mutating host-controlled state.
+5. **Predictable Event Contract**: Controlled attributes (`value`, `checked`, `open`, `step`) reflect host-owned state; user actions emit `mk-change`, `mk-press`, `mk-open-change`, `confirm`, `cancel`, `stepchange`, `undo`, or `redo` without silently mutating host-controlled state.
+6. **Zero `backdrop-filter` Demos**: Interop HTML examples consume `design-packs/sculpted-solid/dist/index.css` directly with zero `backdrop-filter` rules.
 
 ## Files
 
@@ -20,15 +21,28 @@ Every element in `@monok-ui/wc` is a **non-destructive Light DOM enhancer**:
 | `solid-example.tsx` | SolidJS (`createSignal`) | `mk-wc-tabs`, `mk-wc-slider`, `mk-wc-rating` |
 | `astro-example.astro` | Astro static island + module `<script>` | `mk-wc-accordion`, `mk-wc-tooltip` |
 | `vanilla-html-example.html` | Standalone HTML + ES modules (no build step) | `mk-wc-button`, `mk-wc-switch`, `mk-wc-progress`, `mk-wc-number-input`, `mk-wc-countdown`, `mk-wc-alert-dialog` |
+| `wizard-and-errors-demo.html` | Standalone HTML + ES modules (zero `backdrop-filter`, RTL-ready) | `mk-wc-error-summary`, `mk-wc-kbd-shortcut`, `mk-wc-wizard`, `mk-wc-metric-tile` |
 
-## Previewing `vanilla-html-example.html`
+## All Available `@monok-ui/wc` Elements (32 Total)
 
-Build `@monok-ui/wc` (if not already built), serve the repository root over HTTP so relative ES module imports resolve, and open the example:
+Every element ships a class export (`@monok-ui/wc/<name>`) and an auto-register side-effect module (`@monok-ui/wc/<name>/register`):
+
+- **Actions & Form Controls**: `mk-wc-button`, `mk-wc-switch`, `mk-wc-checkbox`, `mk-wc-slider`, `mk-wc-rating`, `mk-wc-number-input`, `mk-wc-password-input`, `mk-wc-copy-button`, `mk-wc-editable`, `mk-wc-history-controls`
+- **Navigation & Multi-Step**: `mk-wc-tabs`, `mk-wc-accordion`, `mk-wc-carousel`, `mk-wc-wizard`, `mk-wc-steps-bar`, `mk-wc-scroll-area`
+- **Display & Feedback**: `mk-wc-badge`, `mk-wc-tag`, `mk-wc-avatar-group`, `mk-wc-progress`, `mk-wc-countdown`, `mk-wc-timeline`, `mk-wc-code-block`, `mk-wc-notice-bar`, `mk-wc-empty-state`, `mk-wc-live-region`, `mk-wc-error-summary`, `mk-wc-kbd-shortcut`, `mk-wc-metric-tile`
+- **Overlays**: `mk-wc-dialog`, `mk-wc-alert-dialog`, `mk-wc-tooltip`
+
+See [`packages/wc/README.md`](../../packages/wc/README.md) for the complete subpath export table and usage snippets.
+
+## Previewing the Standalone HTML Demos
+
+Build `@monok-ui/wc` (if not already built), serve the repository root over HTTP so relative ES module imports resolve, and open either demo:
 
 ```sh
 pnpm --filter @monok-ui/wc run build
 npx serve .
-# Open http://localhost:3000/examples/interop/vanilla-html-example.html
+# http://localhost:3000/examples/interop/vanilla-html-example.html
+# http://localhost:3000/examples/interop/wizard-and-errors-demo.html
 ```
 
 > Direct `file://` URLs block ES module imports in browsers due to CORS; always serve over HTTP.

@@ -313,6 +313,26 @@
       "types": "./dist/metric-tile-register.d.ts",
       "import": "./dist/metric-tile-register.js",
       "default": "./dist/metric-tile-register.js"
+    },
+    "./steps-bar": {
+      "types": "./dist/steps-bar.d.ts",
+      "import": "./dist/steps-bar.js",
+      "default": "./dist/steps-bar.js"
+    },
+    "./steps-bar/register": {
+      "types": "./dist/steps-bar-register.d.ts",
+      "import": "./dist/steps-bar-register.js",
+      "default": "./dist/steps-bar-register.js"
+    },
+    "./history-controls": {
+      "types": "./dist/history-controls.d.ts",
+      "import": "./dist/history-controls.js",
+      "default": "./dist/history-controls.js"
+    },
+    "./history-controls/register": {
+      "types": "./dist/history-controls-register.d.ts",
+      "import": "./dist/history-controls-register.js",
+      "default": "./dist/history-controls-register.js"
     }
   },
   "files": [

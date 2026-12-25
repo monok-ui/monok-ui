@@ -222,6 +222,34 @@
     "./viewport": {
       "types": "./dist/machines/viewport.d.ts",
       "import": "./dist/machines/viewport.js"
+    },
+    "./table-sort": {
+      "types": "./dist/machines/table-sort.d.ts",
+      "import": "./dist/machines/table-sort.js"
+    },
+    "./positioner": {
+      "types": "./dist/machines/positioner.d.ts",
+      "import": "./dist/machines/positioner.js"
+    },
+    "./search-rank": {
+      "types": "./dist/machines/search-rank.d.ts",
+      "import": "./dist/machines/search-rank.js"
+    },
+    "./i18n": {
+      "types": "./dist/machines/i18n.d.ts",
+      "import": "./dist/machines/i18n.js"
+    },
+    "./meter": {
+      "types": "./dist/machines/meter.d.ts",
+      "import": "./dist/machines/meter.js"
+    },
+    "./reorder": {
+      "types": "./dist/machines/reorder.d.ts",
+      "import": "./dist/machines/reorder.js"
+    },
+    "./toolbar": {
+      "types": "./dist/machines/toolbar.d.ts",
+      "import": "./dist/machines/toolbar.js"
     }
   },
   "scripts": {

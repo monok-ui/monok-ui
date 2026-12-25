@@ -4,7 +4,14 @@ All notable changes to **Monok UI** are recorded here chronologically.
 
 ## Unreleased (2026-12-26)
 
-### Waves 20–21 (`MUI-P-084..101`, `MUI-H-031..035`)
+### Waves 22–24 (`MUI-P-102..113`, `MUI-H-036..040`)
+- **Zero-DOM Pipeline & Primitives (`@monok-ui/core` → 60 named subpaths / 61 exports)**: Added `table-sort` (nulls-last stable sort + pagination), `positioner` (collision flip, viewport clamp, RTL mirroring), `search-rank`, `i18n` (`en-US` / `zh-CN` / `ar` + RTL language detection + overrides), `meter` (WHATWG HTML `<meter>` optimum/low/high algorithm), `reorder` (WCAG 2.5.7 keyboard pickup/arrow/drop/Escape-revert + symmetric single-pointer `MOVE_ITEM` buttons), and `toolbar` (WAI-ARIA APG roving tabindex, RTL arrow mirroring, ToggleGroup modes).
+- **Cross-Framework Adapters**: Added `wave22` (`SortableDataTable` across React/Vue/Angular) and `wave24` (`MonokI18nProvider` / `provideMonokI18n`, `Meter`, `Toolbar`, `ReorderableList` across React/Vue + `MkMeterComponent` / `MkToolbarComponent` in Angular → **30 standalone components**).
+- **Native Verification Integrity**: Refreshed SHA-256 `integrity` digests on `registry/verifications/native-services.{swift-ios,kotlin-android}.json`.
+- **Helium Platforms & Community UX (`MUI-H-036..040`)**: Added `examples/interop/wizard-and-errors-demo.html`, `website/` `@community/*` filter + `#shortcuts-modal` (`?` key) (**179 smoke checks**), `@monok-ui/wc` **32 elements (39/39)** (`steps-bar`, `history-controls`), `@monok-ui/mp` `wizard.ts` + **38 SFCs (12/12)**, and [`docs/ROADMAP_AND_STABILITY.md`](./docs/ROADMAP_AND_STABILITY.md).
+- **Verified Totals**: **105 MIT manifests**, **243 target impls** (`219 preview`, `24 experimental`), **231 verified exports**, **207 Vitest tests (38 files)**, **179 website checks**, **7 mechanical gates ALL PASS** (`adapter-invariants` 152/152).
+
+### Waves 20–21 (`4cf6538` / `0bbf77b`)
 - **Gate 7 Permanent Runtime Safety Invariants**: Added [`scripts/verify-adapter-invariants.ts`](./scripts/verify-adapter-invariants.ts) enforcing `'use client';`, `isImeComposing`, `cachedKey` projection memoization, and zero inline physical directional styles (**135/135 PASS**). Upgraded CI and quality docs to **7 gates**.
 - **Deep Bug-Hunt Fixes**:
   - `pin-input.ts` & React `PinInput`: memoized `cells`, added `numericOnly` SMS OTP sanitization (`"Code: 123-456"` → `"123456"`), mid-code splice paste (`index`), duplicate `onComplete` suppression, and Safari `autocomplete="one-time-code"` multi-char `onChange` routing.
