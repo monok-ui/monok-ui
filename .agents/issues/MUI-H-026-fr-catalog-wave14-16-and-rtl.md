@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: f2d16bd
 
 ## Summary
 - Added a live **`LTR / RTL`** segmented radiogroup toggle in `examples/marketplace-catalog.html` setting `document.documentElement.dir` (click + arrow-key navigation).

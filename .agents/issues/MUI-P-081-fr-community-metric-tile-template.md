@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: f2d16bd
 
 ## Verification
 - Created `registry/sources/metric-tile/{react-web/MetricTile.tsx,react-web/metric-tile.css,vue-web/MetricTile.vue}`, `registry/manifests/metric-tile.manifest.json`, and `registry/verifications/metric-tile.react-web.json`.

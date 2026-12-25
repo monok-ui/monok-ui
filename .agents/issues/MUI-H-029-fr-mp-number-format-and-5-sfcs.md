@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: f2d16bd
 
 ## Summary
 - Added pure zero-DOM ES2022 `packages/mp/src/number-format.ts` exporting `formatCurrency`, `formatCompactNumber`, and `clampStepValue` with pure-JS fallbacks when `Intl` is unavailable or throws.

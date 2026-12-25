@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: f2d16bd
 
 ## Goal
 Implement zero-DOM cross-platform shortcut chord parsing, matching (`Mod` -> `Meta` on Apple, `Control` elsewhere), display formatting (`⌘K` vs `Ctrl+K`), editable-target policy, and `createKeyStateTracker()` mitigating macOS `Meta` keyup drops.

@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: f2d16bd
 
 ## Verification
 - Wired `runVerifyManifestHashes` as the **6th mechanical gate** in `scripts/verify-all.ts`.

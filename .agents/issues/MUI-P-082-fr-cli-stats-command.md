@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: f2d16bd
 
 ## Verification
 - Added `getRegistryStats()` & `monok stats [--registry <dir>] [--json]` in `packages/cli/src/{commands,bin}.ts`.

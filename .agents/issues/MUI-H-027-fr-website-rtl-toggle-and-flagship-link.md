@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: f2d16bd
 
 ## Summary
 - Added a live **`LTR / RTL`** segmented toggle (`aria-label="Text direction"`, `data-dir="ltr|rtl"`) to `website/index.html` and persisted selection safely via `try/catch localStorage` (`STORAGE_DIR_KEY`) in `website/app.js` with zero `innerHTML`/`outerHTML`.

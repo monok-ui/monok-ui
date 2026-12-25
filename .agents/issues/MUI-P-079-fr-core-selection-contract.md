@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: f2d16bd
 
 ## Goal
 Add pure zero-DOM `createSelectionMachine` (`single` / `multiple`, Shift-click range selection using anchor key, toggle-all with `allSelected`/`someSelected`/`indeterminate`, disabled key exclusion, memoized `selectedKeys` array) for DataTable, TreeView, Transfer, and List views, plus conformance tests.

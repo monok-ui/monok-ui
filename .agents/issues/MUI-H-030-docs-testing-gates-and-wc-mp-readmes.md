@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: f2d16bd
 
 ## Summary
 - Created `docs/TESTING_AND_QUALITY_GATES.md` documenting Monok UI's 5 mechanical verification gates (`verify-agent-notes`, `verify-md-links`, `verify-package-boundaries`, `verify-token-contrast`, `verify-registry-exports`), Vitest suites, `website/smoke-check.mjs`, and macOS Tahoe Swift/Kotlin verification workflows (noting pending physical device, Gradle, and UTS evidence).

@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: f2d16bd
 
 ## Goal
 Expose `presentDatePicker` in both `MonokRnNativeModule.swift` and `MonokRnNativeModule.kt` (matching our fixed `.date`/`.time`/`.datetime` Swift/Kotlin services), and add typed `presentNativeAlert` and `presentNativeDatePicker` JS helpers with non-throwing fallback to `@monok-ui/rn-native`.

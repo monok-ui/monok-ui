@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: f2d16bd
 
 ## Summary
 Researched shadcn CLI v3/v4 namespaced registries, `--dry-run`/`--diff` conflict resolution, and supply-chain hash verification. Recorded in `docs/benchmarks/2026-12-26-oss-wave19-shadcn-registry-integrity.md`.

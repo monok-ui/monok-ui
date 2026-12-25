@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: f2d16bd
 
 ## Goal
 Add `packages/conformance/src/goal-w18-wizard-history-errors.test.ts` and register MIT manifests for `solid-error-summary` and `wizard-history`.
