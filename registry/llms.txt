@@ -4,7 +4,7 @@
 > Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
 
 Generated: 2026-12-26T00:00:00.000Z
-Total Indexed Items: 113
+Total Indexed Items: 115
 
 ## AI Discovery & Installation
 
@@ -45,6 +45,14 @@ Total Indexed Items: 113
 - Avoid when: Step-by-step wizard progress (use Wizard) or tab switching (use Tabs)
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios:fabric (package, preview)
 - Manifest: `manifests/breadcrumbs-fieldset.manifest.json`
+
+### @monok/callout-datalist (Callout & Semantic DataList v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/callout@1.0.0`
+- Summary: Radix Themes-inspired semantic Callout banner (tone -> ARIA role/aria-live via @monok-ui/core ./callout) and native <dl>/<dt>/<dd> DataList across React, Vue, and Angular.
+- Use when: Surfacing inline notices, warnings, or alerts with exact screen-reader politeness; Presenting structured key-value metadata cleanly with semantic definition lists
+- Avoid when: Transient stacked notifications (use Toast)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/callout-datalist.manifest.json`
 
 ### @monok/color-contract (Color Parsing & Contrast Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/color@1.0.0`
@@ -870,6 +878,14 @@ Total Indexed Items: 113
 - Targets: react/web (package, preview); vue/web (package, preview)
 - Manifest: `manifests/tag-input.manifest.json`
 
+### @monok/time-field (Segmented TimeField v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/time-field@1.0.0`
+- Summary: Zero-DOM segmented TimeField (@monok-ui/core ./time-field) modeled on React Aria with RTL-mirrored Arrow segment traversal, spinbutton wrap-around, and two-digit entry across React and Vue.
+- Use when: Accessible keyboard-first HH:mm / HH:mm:ss time inputs without brittle regex masks
+- Avoid when: Native mobile OS wheel pickers (use @monok/native-services DatePicker mode='time')
+- Targets: react/web (package, preview); vue/web (package, preview)
+- Manifest: `manifests/time-field.manifest.json`
+
 ### @monok/tokens (Open 3-Tier Token Compiler & Diff v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/tokens@1.0.0`
 - Summary: Open zero-closed-union Design Pack token compiler emitting Web CSS, MP WXSS, RN TS, and Native JSON plus WCAG 2.1 contrast helpers and diffDesignPackTokens parity auditor.
@@ -896,7 +912,7 @@ Total Indexed Items: 113
 
 ### @monok/uni-app-sfc (uni-app Easycom SFCs & Zero-DOM Models v0.3.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime models, and 50 easycom Vue 3 SFC templates.
+- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength models, and 54 easycom Vue 3 SFC templates.
 - Use when: Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals
 - Avoid when: Browser-only React/Vue apps (use @monok-ui/react or @monok-ui/vue)
 - Targets: uni-app/mp-weixin-webview (package, preview); uni-app/h5 (package, preview)
@@ -904,7 +920,7 @@ Total Indexed Items: 113
 
 ### @monok/wc-primitives (Tier-2 Light DOM Web Components v0.4.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: 38 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
+- Summary: 40 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
 - Use when: Integrating Sculpted Solid primitives into Svelte 5, SolidJS, Astro, Angular, or plain HTML without wrapper overhead
 - Avoid when: React or Vue applications where Tier-1 packages (@monok-ui/react, @monok-ui/vue) provide tighter ergonomics
 - Targets: wc/web:light-dom (package, preview)

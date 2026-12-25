@@ -393,6 +393,26 @@
       "types": "./dist/reorder-list-register.d.ts",
       "import": "./dist/reorder-list-register.js",
       "default": "./dist/reorder-list-register.js"
+    },
+    "./read-more": {
+      "types": "./dist/read-more.d.ts",
+      "import": "./dist/read-more.js",
+      "default": "./dist/read-more.js"
+    },
+    "./read-more/register": {
+      "types": "./dist/read-more-register.d.ts",
+      "import": "./dist/read-more-register.js",
+      "default": "./dist/read-more-register.js"
+    },
+    "./password-strength": {
+      "types": "./dist/password-strength.d.ts",
+      "import": "./dist/password-strength.js",
+      "default": "./dist/password-strength.js"
+    },
+    "./password-strength/register": {
+      "types": "./dist/password-strength-register.d.ts",
+      "import": "./dist/password-strength-register.js",
+      "default": "./dist/password-strength-register.js"
     }
   },
   "files": [

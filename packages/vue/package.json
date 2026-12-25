@@ -98,6 +98,10 @@
     "./wave30": {
       "types": "./dist/wave30.d.ts",
       "import": "./dist/wave30.js"
+    },
+    "./wave32": {
+      "types": "./dist/wave32.d.ts",
+      "import": "./dist/wave32.js"
     }
   },
   "scripts": {

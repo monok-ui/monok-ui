@@ -282,6 +282,14 @@
     "./pull-refresh": {
       "types": "./dist/machines/pull-refresh.d.ts",
       "import": "./dist/machines/pull-refresh.js"
+    },
+    "./time-field": {
+      "types": "./dist/machines/time-field.d.ts",
+      "import": "./dist/machines/time-field.js"
+    },
+    "./callout": {
+      "types": "./dist/machines/callout.d.ts",
+      "import": "./dist/machines/callout.js"
     }
   },
   "scripts": {

@@ -234,3 +234,17 @@ export {
   registerMonokReorderList,
   type MonokReorderDetail,
 } from './reorder-list.js';
+export {
+  MONOK_READ_MORE_TAG,
+  MonokReadMoreElement,
+  registerMonokReadMore,
+  type MonokReadMoreToggleDetail,
+} from './read-more.js';
+export {
+  MONOK_PASSWORD_STRENGTH_TAG,
+  MonokPasswordStrengthElement,
+  registerMonokPasswordStrength,
+  type MonokPasswordStrengthLevel,
+  type MonokPasswordStrengthChecks,
+  type MonokPasswordStrengthResult,
+} from './password-strength.js';

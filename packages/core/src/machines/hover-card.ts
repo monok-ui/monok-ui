@@ -74,7 +74,10 @@ export function createHoverCardMachine(initialProps: HoverCardProps = {}): Hover
           const nextSeq = state.opSeq + 1;
           effects.cancelTimer('hover-card-delay');
           if (snap.open) return { ...state, pending: null, opSeq: nextSeq };
-          const delay = Math.max(0, props.openDelayMs ?? 300);
+          const delay =
+            props.openDelayMs !== undefined && Number.isFinite(props.openDelayMs)
+              ? Math.max(0, props.openDelayMs)
+              : 300;
           if (delay === 0) {
             effects.defer(() => props.onOpenChange?.(true));
             return {
@@ -97,7 +100,10 @@ export function createHoverCardMachine(initialProps: HoverCardProps = {}): Hover
           if (!snap.open) {
             return { ...state, pending: null, opSeq: nextSeq };
           }
-          const delay = Math.max(0, props.closeDelayMs ?? 150);
+          const delay =
+            props.closeDelayMs !== undefined && Number.isFinite(props.closeDelayMs)
+              ? Math.max(0, props.closeDelayMs)
+              : 150;
           if (delay === 0) {
             effects.defer(() => props.onOpenChange?.(false));
             return {

@@ -42,17 +42,25 @@ const LOCALE_STRINGS = {
     packCompareTitle: 'Design Packs',
     packCompareSub: 'Isolated CSS token layers — mix safely on one page',
     packSolidName: 'Sculpted Solid',
-    packSolidSpec: '25 CSS · zero-blur',
+    packSolidSpec: '26 CSS · zero-blur',
     packSolidDesc:
       'Tactile zero-blur surfaces with inset top highlights and Crisp / Matte / Warm presets.',
     packEditorialName: 'Editorial',
-    packEditorialSpec: '20 CSS · zero-blur',
+    packEditorialSpec: '22 CSS · zero-blur',
     packEditorialDesc:
       'Ink & serif hairlines, zero corner radii, and calm editorial motion with zero blur.',
     packGlassName: 'Liquid Glass',
-    packGlassSpec: '19 CSS · optical + fallbacks',
+    packGlassSpec: '21 CSS · optical + fallbacks',
     packGlassDesc:
       'Optional specular lens surfaces with reduced-transparency, no-supports, and forced-colors fallbacks.',
+    trustMitLabel: 'MIT',
+    trustMitDetail: '100% open source',
+    trustScriptsLabel: '0 install scripts',
+    trustScriptsDetail: 'Zero postinstall hooks',
+    trustScopeLabel: 'No Charts / Rich-Text',
+    trustScopeDetail: 'Explicitly out of scope',
+    trustGatesLabel: '7 Gates PASS',
+    trustGatesDetail: 'Automated checks verified',
     countAll: (n) => `${n} items`,
     countFiltered: (shown, total) => `Showing ${shown} of ${total}`,
   },
@@ -92,14 +100,22 @@ const LOCALE_STRINGS = {
     packCompareTitle: '设计包对比',
     packCompareSub: '严格隔离的 CSS Token 层，可在同一页面安全混用',
     packSolidName: 'Sculpted Solid',
-    packSolidSpec: '25 CSS · 零模糊',
+    packSolidSpec: '26 CSS · 零模糊',
     packSolidDesc: '零模糊实体立体表面，内置 Crisp / Matte / Warm 三套预设。',
     packEditorialName: 'Editorial',
-    packEditorialSpec: '20 CSS · 零模糊',
+    packEditorialSpec: '22 CSS · 零模糊',
     packEditorialDesc: '墨水与衬线细线排版、零圆角与克制动效，全程零模糊。',
     packGlassName: 'Liquid Glass',
-    packGlassSpec: '19 CSS · 光学 + 降级',
+    packGlassSpec: '21 CSS · 光学 + 降级',
     packGlassDesc: '可选高光透镜表面，内置降透明度、无 supports 与 forced-colors 完整降级。',
+    trustMitLabel: 'MIT',
+    trustMitDetail: '100% 开源许可',
+    trustScriptsLabel: '0 安装脚本',
+    trustScriptsDetail: '无 postinstall 钩子',
+    trustScopeLabel: '不含图表 / 富文本',
+    trustScopeDetail: '明确划出范围边界',
+    trustGatesLabel: '7 项门禁通过',
+    trustGatesDetail: '自动化检查全绿',
     countAll: (n) => `共 ${n} 项`,
     countFiltered: (shown, total) => `显示 ${shown} / ${total} 项`,
   },
@@ -139,14 +155,22 @@ const LOCALE_STRINGS = {
     packCompareTitle: 'مقارنة حزم التصميم',
     packCompareSub: 'طبقات CSS معزولة بالكامل يمكن مزجها بأمان في صفحة واحدة',
     packSolidName: 'Sculpted Solid',
-    packSolidSpec: '25 CSS · بدون تمويه',
+    packSolidSpec: '26 CSS · بدون تمويه',
     packSolidDesc: 'أسطح ملموسة بدون تمويه مع إعدادات Crisp وMatte وWarm.',
     packEditorialName: 'Editorial',
-    packEditorialSpec: '20 CSS · بدون تمويه',
+    packEditorialSpec: '22 CSS · بدون تمويه',
     packEditorialDesc: 'خطوط تحريرية دقيقة وزوايا حادة وحركة هادئة بدون تمويه.',
     packGlassName: 'Liquid Glass',
-    packGlassSpec: '19 CSS · بصري + بدائل',
+    packGlassSpec: '21 CSS · بصري + بدائل',
     packGlassDesc: 'أسطح بصرية اختيارية مع بدائل كاملة لتقليل الشفافية والتباين العالي.',
+    trustMitLabel: 'MIT',
+    trustMitDetail: 'مفتوح المصدر 100%',
+    trustScriptsLabel: '0 سكربتات تثبيت',
+    trustScriptsDetail: 'بلا أوامر postinstall',
+    trustScopeLabel: 'بلا مخططات أو محرر نصوص',
+    trustScopeDetail: 'خارج النطاق عمداً',
+    trustGatesLabel: 'اجتياز 7 بوابات',
+    trustGatesDetail: 'فحوصات آلية مكتملة',
     countAll: (n) => `${n} عنصر`,
     countFiltered: (shown, total) => `عرض ${shown} من ${total}`,
   },
@@ -506,6 +530,14 @@ function applyLocale(locale, options = {}) {
   setTextById('pack-glass-name', strings.packGlassName);
   setTextById('pack-glass-spec', strings.packGlassSpec);
   setTextById('pack-glass-desc', strings.packGlassDesc);
+  setTextById('trust-mit-label', strings.trustMitLabel);
+  setTextById('trust-mit-detail', strings.trustMitDetail);
+  setTextById('trust-scripts-label', strings.trustScriptsLabel);
+  setTextById('trust-scripts-detail', strings.trustScriptsDetail);
+  setTextById('trust-scope-label', strings.trustScopeLabel);
+  setTextById('trust-scope-detail', strings.trustScopeDetail);
+  setTextById('trust-gates-label', strings.trustGatesLabel);
+  setTextById('trust-gates-detail', strings.trustGatesDetail);
 
   const searchInput = document.getElementById('search-input');
   if (searchInput instanceof HTMLInputElement) {

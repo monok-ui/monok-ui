@@ -45,11 +45,15 @@ export function computeBreadcrumbItems(
     }));
   }
 
-  const headCount = Math.max(1, Math.min(lastIndex, options.itemsBeforeCollapse ?? 1));
-  const tailCount = Math.max(
-    1,
-    Math.min(items.length - headCount - 1, options.itemsAfterCollapse ?? Math.max(1, maxItems - headCount - 1))
-  );
+  const rawBefore = options.itemsBeforeCollapse;
+  const safeBefore =
+    rawBefore !== undefined && Number.isFinite(rawBefore) ? Math.floor(rawBefore) : 1;
+  const headCount = Math.max(1, Math.min(lastIndex, safeBefore));
+  const rawAfter = options.itemsAfterCollapse;
+  const defaultAfter = Math.max(1, maxItems - headCount - 1);
+  const safeAfter =
+    rawAfter !== undefined && Number.isFinite(rawAfter) ? Math.floor(rawAfter) : defaultAfter;
+  const tailCount = Math.max(1, Math.min(items.length - headCount - 1, safeAfter));
   const head = items.slice(0, headCount);
   const hidden = items.slice(headCount, items.length - tailCount);
   const tail = items.slice(items.length - tailCount);

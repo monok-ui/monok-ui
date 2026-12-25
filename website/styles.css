@@ -494,6 +494,47 @@ body.mk-modal-open {
   color: var(--mk-solid-fg-secondary);
 }
 
+/* Trust & Scope Ribbon */
+.mk-trust-ribbon {
+  margin-block-end: 24px;
+  padding-block: 10px;
+  padding-inline: 14px;
+  border-radius: var(--mk-solid-radius-inner);
+  border: 1px solid var(--mk-solid-hairline);
+  background: var(--mk-solid-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  flex-wrap: wrap;
+}
+
+.mk-trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-inline-size: 0;
+}
+
+.mk-trust-pill {
+  display: inline-flex;
+  align-items: center;
+  padding-block: 2px;
+  padding-inline: 9px;
+  border-radius: var(--mk-solid-radius-pill);
+  border: 1px solid var(--mk-solid-border);
+  background: var(--mk-solid-well);
+  color: var(--mk-solid-fg-primary);
+  font-size: var(--mk-solid-text-xs);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mk-trust-detail {
+  font-size: var(--mk-solid-text-xs);
+  color: var(--mk-solid-fg-secondary);
+}
+
 /* Toolbar & Filters */
 .mk-toolbar {
   display: flex;
@@ -1382,6 +1423,8 @@ body.mk-modal-open {
   .mk-pack-compare,
   .mk-pack-card,
   .mk-pack-card-spec,
+  .mk-trust-ribbon,
+  .mk-trust-pill,
   .mk-tier-legend,
   .mk-gallery-link,
   .mk-empty,

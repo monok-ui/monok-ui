@@ -30,7 +30,9 @@
     "./breadcrumbs.css": "./dist/breadcrumbs.css",
     "./tag-input.css": "./dist/tag-input.css",
     "./fieldset.css": "./dist/fieldset.css",
-    "./reorder-list.css": "./dist/reorder-list.css"
+    "./reorder-list.css": "./dist/reorder-list.css",
+    "./read-more.css": "./dist/read-more.css",
+    "./password-strength.css": "./dist/password-strength.css"
   },
   "files": [
     "dist",

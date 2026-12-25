@@ -36,11 +36,16 @@ export type PullRefreshMachine = Machine<PullRefreshSnapshot, PullRefreshEvent, 
 export function createPullRefreshMachine(
   initialProps: PullRefreshProps = {}
 ): PullRefreshMachine {
+  const safeThreshold = (props: PullRefreshProps) =>
+    props.thresholdPx !== undefined && Number.isFinite(props.thresholdPx)
+      ? Math.max(16, props.thresholdPx)
+      : 64;
+
   const project = (
     state: { phase: PullRefreshPhase; distancePx: number },
     props: PullRefreshProps
   ): PullRefreshSnapshot => {
-    const threshold = Math.max(16, props.thresholdPx ?? 64);
+    const threshold = safeThreshold(props);
     const progress = Math.min(1, Math.max(0, state.distancePx / threshold));
     return {
       phase: state.phase,
@@ -67,9 +72,15 @@ export function createPullRefreshMachine(
           : { phase: 'idle', distancePx: 0 };
       }
 
-      const threshold = Math.max(16, props.thresholdPx ?? 64);
-      const maxPull = Math.max(threshold, props.maxPullPx ?? 110);
-      const damping = Math.min(1, Math.max(0.1, props.damping ?? 0.55));
+      const threshold = safeThreshold(props);
+      const maxPull =
+        props.maxPullPx !== undefined && Number.isFinite(props.maxPullPx)
+          ? Math.max(threshold, props.maxPullPx)
+          : Math.max(threshold, 110);
+      const damping =
+        props.damping !== undefined && Number.isFinite(props.damping)
+          ? Math.min(1, Math.max(0.1, props.damping))
+          : 0.55;
 
       if (event.type === 'PULL') {
         if (state.phase === 'refreshing') return state;

@@ -2170,6 +2170,188 @@ const reorderListCss = `@layer monok.components {
 }
 `;
 
+const readMoreCss = `@layer monok.components {
+  [data-mk-design="editorial"] [data-scope="read-more"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--mk-editorial-space-2);
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    color: var(--mk-editorial-fg-primary);
+  }
+
+  [data-mk-design="editorial"] [data-scope="read-more"] [data-part="content"] {
+    margin: 0;
+    inline-size: 100%;
+    font-size: var(--mk-editorial-text-sm);
+    line-height: 1.65;
+    color: var(--mk-editorial-fg-secondary);
+  }
+
+  [data-mk-design="editorial"] [data-scope="read-more"] [data-part="trigger"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding-block: 4px;
+    padding-inline: 0;
+    border: 0;
+    border-block-end: 1px solid var(--mk-editorial-border-strong);
+    border-radius: var(--mk-editorial-radius-control);
+    background: transparent;
+    color: var(--mk-editorial-fg-primary);
+    font-family: inherit;
+    font-size: var(--mk-editorial-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      color var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet),
+      border-color var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet);
+  }
+
+  [data-mk-design="editorial"] [data-scope="read-more"] [data-part="trigger"]:hover:not(:disabled):not([aria-disabled="true"]) {
+    color: var(--mk-editorial-fg-secondary);
+    border-block-end-color: var(--mk-editorial-accent);
+  }
+
+  [data-mk-design="editorial"] [data-scope="read-more"] [data-part="trigger"]:disabled,
+  [data-mk-design="editorial"] [data-scope="read-more"] [data-part="trigger"][aria-disabled="true"],
+  [data-mk-design="editorial"] [data-scope="read-more"][data-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  [data-mk-design="editorial"] [data-scope="read-more"] [data-part="trigger"]:focus-visible {
+    outline: 2px solid var(--mk-editorial-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="editorial"] [data-scope="read-more"] [data-part="trigger"] {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="editorial"] [data-scope="read-more"] [data-part="content"] {
+      color: CanvasText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="read-more"] [data-part="trigger"] {
+      color: LinkText;
+      border-block-end-color: LinkText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="read-more"] [data-part="trigger"]:disabled,
+    [data-mk-design="editorial"] [data-scope="read-more"] [data-part="trigger"][aria-disabled="true"],
+    [data-mk-design="editorial"] [data-scope="read-more"][data-disabled="true"] {
+      opacity: 1;
+      color: GrayText;
+      border-block-end-color: GrayText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="read-more"] [data-part="trigger"]:focus-visible {
+      outline: 2px solid Highlight;
+    }
+  }
+}
+`;
+
+const passwordStrengthCss = `@layer monok.components {
+  [data-mk-design="editorial"] [data-scope="password-strength"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mk-editorial-space-2);
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    color: var(--mk-editorial-fg-primary);
+  }
+
+  [data-mk-design="editorial"] [data-scope="password-strength"] [data-part="track"] {
+    position: relative;
+    inline-size: 100%;
+    block-size: 6px;
+    border-radius: var(--mk-editorial-radius-badge);
+    border: 1px solid var(--mk-editorial-border-strong);
+    background: var(--mk-editorial-well);
+    overflow: hidden;
+  }
+
+  [data-mk-design="editorial"] [data-scope="password-strength"] [data-part="indicator"] {
+    block-size: 100%;
+    inline-size: var(--mk-password-strength-percent, 0%);
+    background: var(--mk-editorial-fg-muted);
+    transition:
+      inline-size var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet),
+      background var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet);
+  }
+
+  [data-mk-design="editorial"] [data-scope="password-strength"][data-level="very-weak"] [data-part="indicator"],
+  [data-mk-design="editorial"] [data-scope="password-strength"][data-level="weak"] [data-part="indicator"],
+  [data-mk-design="editorial"] [data-scope="password-strength"] [data-part="indicator"][data-level="very-weak"],
+  [data-mk-design="editorial"] [data-scope="password-strength"] [data-part="indicator"][data-level="weak"] {
+    background: var(--mk-editorial-danger-background);
+  }
+
+  [data-mk-design="editorial"] [data-scope="password-strength"][data-level="fair"] [data-part="indicator"],
+  [data-mk-design="editorial"] [data-scope="password-strength"] [data-part="indicator"][data-level="fair"] {
+    background: var(--mk-editorial-fg-secondary);
+  }
+
+  [data-mk-design="editorial"] [data-scope="password-strength"][data-level="strong"] [data-part="indicator"],
+  [data-mk-design="editorial"] [data-scope="password-strength"][data-level="very-strong"] [data-part="indicator"],
+  [data-mk-design="editorial"] [data-scope="password-strength"] [data-part="indicator"][data-level="strong"],
+  [data-mk-design="editorial"] [data-scope="password-strength"] [data-part="indicator"][data-level="very-strong"] {
+    background: var(--mk-editorial-success-background);
+  }
+
+  [data-mk-design="editorial"] [data-scope="password-strength"] [data-part="level"] {
+    font-size: var(--mk-editorial-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mk-editorial-fg-secondary);
+  }
+
+  [data-mk-design="editorial"] [data-scope="password-strength"][data-level="very-weak"] [data-part="level"],
+  [data-mk-design="editorial"] [data-scope="password-strength"][data-level="weak"] [data-part="level"] {
+    color: var(--mk-editorial-danger-text);
+  }
+
+  [data-mk-design="editorial"] [data-scope="password-strength"][data-level="strong"] [data-part="level"],
+  [data-mk-design="editorial"] [data-scope="password-strength"][data-level="very-strong"] [data-part="level"] {
+    color: var(--mk-editorial-success-text);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="editorial"] [data-scope="password-strength"] [data-part="indicator"] {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="editorial"] [data-scope="password-strength"] [data-part="track"] {
+      background: Canvas;
+      border-color: ButtonText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="password-strength"] [data-part="indicator"],
+    [data-mk-design="editorial"] [data-scope="password-strength"][data-level="very-weak"] [data-part="indicator"],
+    [data-mk-design="editorial"] [data-scope="password-strength"][data-level="weak"] [data-part="indicator"],
+    [data-mk-design="editorial"] [data-scope="password-strength"][data-level="fair"] [data-part="indicator"],
+    [data-mk-design="editorial"] [data-scope="password-strength"][data-level="strong"] [data-part="indicator"],
+    [data-mk-design="editorial"] [data-scope="password-strength"][data-level="very-strong"] [data-part="indicator"] {
+      background: Highlight;
+    }
+
+    [data-mk-design="editorial"] [data-scope="password-strength"] [data-part="level"] {
+      color: CanvasText;
+    }
+  }
+}
+`;
+
 const parts: Record<string, string> = {
   'button.css': buttonCss,
   'card.css': cardCss,
@@ -2191,6 +2373,8 @@ const parts: Record<string, string> = {
   'tag-input.css': tagInputCss,
   'fieldset.css': fieldsetCss,
   'reorder-list.css': reorderListCss,
+  'read-more.css': readMoreCss,
+  'password-strength.css': passwordStrengthCss,
 };
 
 fs.writeFileSync(path.join(distDir, 'tokens.web.css'), compiled.webCss, 'utf8');
@@ -2203,4 +2387,4 @@ fs.writeFileSync(
   ['@layer monok.tokens, monok.components;', compiled.webCss, ...Object.values(parts)].join('\n'),
   'utf8'
 );
-console.log('[design-editorial] Built scoped editorial tokens & 20 component stylesheets (zero-blur, RTL logical, forced-colors).');
+console.log('[design-editorial] Built scoped editorial tokens & 22 component stylesheets (zero-blur, RTL logical, forced-colors).');

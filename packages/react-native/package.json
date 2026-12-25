@@ -30,6 +30,30 @@
     "./mobile": {
       "types": "./dist/mobile.d.ts",
       "import": "./dist/mobile.js"
+    },
+    "./wave4": {
+      "types": "./dist/wave4.d.ts",
+      "import": "./dist/wave4.js"
+    },
+    "./wave8": {
+      "types": "./dist/wave8.d.ts",
+      "import": "./dist/wave8.js"
+    },
+    "./wave15": {
+      "types": "./dist/wave15.d.ts",
+      "import": "./dist/wave15.js"
+    },
+    "./wave20": {
+      "types": "./dist/wave20.d.ts",
+      "import": "./dist/wave20.js"
+    },
+    "./wave25": {
+      "types": "./dist/wave25.d.ts",
+      "import": "./dist/wave25.js"
+    },
+    "./wave30": {
+      "types": "./dist/wave30.d.ts",
+      "import": "./dist/wave30.js"
     }
   },
   "scripts": {

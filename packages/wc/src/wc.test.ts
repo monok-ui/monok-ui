@@ -24,8 +24,10 @@ import {
   MONOK_NOTICE_BAR_TAG,
   MONOK_NUMBER_INPUT_TAG,
   MONOK_PASSWORD_INPUT_TAG,
+  MONOK_PASSWORD_STRENGTH_TAG,
   MONOK_PROGRESS_TAG,
   MONOK_RATING_TAG,
+  MONOK_READ_MORE_TAG,
   MONOK_REORDER_LIST_TAG,
   MONOK_SCROLL_AREA_TAG,
   MONOK_SLIDER_TAG,
@@ -62,8 +64,10 @@ import {
   registerMonokNoticeBar,
   registerMonokNumberInput,
   registerMonokPasswordInput,
+  registerMonokPasswordStrength,
   registerMonokProgress,
   registerMonokRating,
+  registerMonokReadMore,
   registerMonokReorderList,
   registerMonokScrollArea,
   registerMonokSlider,
@@ -105,9 +109,12 @@ import {
   type MonokNoticeBarElement,
   type MonokNumberInputElement,
   type MonokPasswordInputElement,
+  type MonokPasswordStrengthElement,
   type MonokPasswordVisibilityDetail,
   type MonokProgressElement,
   type MonokRatingElement,
+  type MonokReadMoreElement,
+  type MonokReadMoreToggleDetail,
   type MonokReorderDetail,
   type MonokReorderListElement,
   type MonokScrollAreaElement,
@@ -166,6 +173,8 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     registerMonokTagInput();
     registerMonokFieldset();
     registerMonokReorderList();
+    registerMonokReadMore();
+    registerMonokPasswordStrength();
     document.body.innerHTML = '';
   });
 
@@ -2579,5 +2588,186 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(host.hasAttribute('data-grabbing')).toBe(false);
     expect(announcer.textContent).toContain('Cancelled move');
     expect(events).toEqual([]);
+  });
+
+  it('guards disconnected attributeChangedCallback on Wave 32 WC elements', () => {
+    const readMore = document.createElement(MONOK_READ_MORE_TAG) as MonokReadMoreElement;
+    readMore.setAttribute('expanded', '');
+    readMore.setAttribute('lines', '2');
+    expect(readMore.hasAttribute('data-scope')).toBe(false);
+    expect(readMore.hasAttribute('data-expanded')).toBe(false);
+
+    const strength = document.createElement(
+      MONOK_PASSWORD_STRENGTH_TAG
+    ) as MonokPasswordStrengthElement;
+    strength.setAttribute('value', 'Str0ng!Pass#2026');
+    strength.setAttribute('min-length', '10');
+    expect(strength.hasAttribute('data-scope')).toBe(false);
+    expect(strength.hasAttribute('data-score')).toBe(false);
+
+    expect(registerMonokReadMore()).toBe(false);
+    expect(registerMonokPasswordStrength()).toBe(false);
+  });
+
+  it('toggles expanded, links aria-expanded/aria-controls, clamps only while collapsed, and emits mk-toggle on mk-wc-read-more', () => {
+    const host = document.createElement(MONOK_READ_MORE_TAG) as MonokReadMoreElement;
+    host.setAttribute('lines', '2');
+    host.setAttribute('expand-label', 'Read more');
+    host.setAttribute('collapse-label', 'Show less');
+
+    const content = document.createElement('p');
+    content.setAttribute('data-part', 'content');
+    content.textContent = 'Long body copy that collapses to two lines cleanly.';
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.setAttribute('data-part', 'trigger');
+    trigger.textContent = 'Initial';
+
+    host.append(content, trigger);
+    document.body.appendChild(host);
+
+    // Non-destructive child identity preserved and ARIA wired
+    expect(host.children[0]).toBe(content);
+    expect(host.children[1]).toBe(trigger);
+    expect(content.id.length).toBeGreaterThan(0);
+    expect(trigger.getAttribute('aria-controls')).toBe(content.id);
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    expect(trigger.textContent).toBe('Read more');
+    expect(host.getAttribute('data-expanded')).toBe('false');
+    expect(host.getAttribute('data-state')).toBe('collapsed');
+    expect(content.style.getPropertyValue('-webkit-line-clamp')).toBe('2');
+    expect(content.style.getPropertyValue('line-clamp')).toBe('2');
+    expect(content.style.getPropertyValue('overflow')).toBe('hidden');
+
+    const seen: boolean[] = [];
+    host.addEventListener('mk-toggle', (ev) => {
+      seen.push((ev as CustomEvent<MonokReadMoreToggleDetail>).detail.expanded);
+    });
+
+    // Click expands: clears line-clamp and emits mk-toggle
+    trigger.click();
+    expect(host.hasAttribute('expanded')).toBe(true);
+    expect(host.getAttribute('data-expanded')).toBe('true');
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    expect(trigger.textContent).toBe('Show less');
+    expect(content.style.getPropertyValue('-webkit-line-clamp')).toBe('');
+    expect(content.style.getPropertyValue('line-clamp')).toBe('');
+    expect(content.style.getPropertyValue('overflow')).toBe('');
+
+    // Click again collapses and restores line-clamp
+    trigger.click();
+    expect(host.hasAttribute('expanded')).toBe(false);
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    expect(content.style.getPropertyValue('-webkit-line-clamp')).toBe('2');
+    expect(seen).toEqual([true, false]);
+
+    // Disabled blocks toggle
+    host.setAttribute('disabled', '');
+    trigger.click();
+    expect(host.expanded).toBe(false);
+    expect(trigger.disabled).toBe(true);
+    expect(seen).toEqual([true, false]);
+  });
+
+  it('preserves hand-authored content id and trigger text when label attrs are omitted on mk-wc-read-more', () => {
+    const host = document.createElement(MONOK_READ_MORE_TAG) as MonokReadMoreElement;
+    host.setAttribute('expanded', '');
+    const content = document.createElement('div');
+    content.id = 'release-notes-body';
+    content.setAttribute('data-part', 'content');
+    content.textContent = 'Already expanded copy.';
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.setAttribute('data-part', 'trigger');
+    const triggerIcon = document.createElement('span');
+    triggerIcon.textContent = 'Collapse notes';
+    trigger.appendChild(triggerIcon);
+    host.append(content, trigger);
+    document.body.appendChild(host);
+
+    expect(trigger.getAttribute('aria-controls')).toBe('release-notes-body');
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    expect(trigger.firstChild).toBe(triggerIcon);
+    expect(content.style.getPropertyValue('line-clamp')).toBe('');
+  });
+
+  it('scores live child input changes and syncs indicator inlineSize and level text on mk-wc-password-strength', () => {
+    const host = document.createElement(MONOK_PASSWORD_STRENGTH_TAG) as MonokPasswordStrengthElement;
+    const input = document.createElement('input');
+    input.type = 'password';
+    const track = document.createElement('div');
+    track.setAttribute('data-part', 'track');
+    const indicator = document.createElement('div');
+    indicator.setAttribute('data-part', 'indicator');
+    track.appendChild(indicator);
+    const level = document.createElement('span');
+    level.setAttribute('data-part', 'level');
+    host.append(input, track, level);
+    document.body.appendChild(host);
+
+    // Non-destructive child identity preserved and initial empty score is 0
+    expect(host.children[0]).toBe(input);
+    expect(host.children[1]).toBe(track);
+    expect(track.firstChild).toBe(indicator);
+    expect(host.getAttribute('role')).toBe('meter');
+    expect(host.getAttribute('data-score')).toBe('0');
+    expect(host.getAttribute('data-level')).toBe('very-weak');
+    expect(host.getAttribute('aria-valuenow')).toBe('0');
+    expect(indicator.style.inlineSize).toBe('0%');
+    expect(level.textContent).toBe('Very weak');
+
+    // Fair password (8+ chars, mixed case + digit -> 3 points = strong; let's test fair = 2)
+    input.value = 'abcdefgh1';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(host.score).toBe(2);
+    expect(host.getAttribute('data-score')).toBe('2');
+    expect(host.getAttribute('data-level')).toBe('fair');
+    expect(host.getAttribute('aria-valuenow')).toBe('2');
+    expect(indicator.style.inlineSize).toBe('50%');
+    expect(level.textContent).toBe('Fair');
+
+    // Very strong password (12+ chars, lower+upper+digit+symbol -> score 4)
+    input.value = 'Monok!UI#2026';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(host.score).toBe(4);
+    expect(host.level).toBe('very-strong');
+    expect(host.getAttribute('data-level')).toBe('very-strong');
+    expect(host.getAttribute('aria-valuenow')).toBe('4');
+    expect(indicator.style.inlineSize).toBe('100%');
+    expect(level.textContent).toBe('Very strong');
+  });
+
+  it('evaluates value attribute and enforces common-password cap on mk-wc-password-strength', () => {
+    const host = document.createElement(MONOK_PASSWORD_STRENGTH_TAG) as MonokPasswordStrengthElement;
+    host.setAttribute('value', '123456789');
+    host.setAttribute('label', 'Account password strength');
+    const indicator = document.createElement('div');
+    indicator.setAttribute('data-part', 'indicator');
+    const level = document.createElement('span');
+    level.setAttribute('data-part', 'level');
+    host.append(indicator, level);
+    document.body.appendChild(host);
+
+    // Common password capped at score 1 even though length >= 8 and has digits
+    expect(host.score).toBe(1);
+    expect(host.level).toBe('weak');
+    expect(host.getAttribute('data-score')).toBe('1');
+    expect(host.getAttribute('data-level')).toBe('weak');
+    expect(host.getAttribute('aria-label')).toBe('Account password strength');
+    expect(host.getAttribute('aria-valuenow')).toBe('1');
+    expect(indicator.style.inlineSize).toBe('25%');
+    expect(level.textContent).toBe('Weak');
+    expect(host.evaluate().checks.notCommon).toBe(false);
+
+    // Custom min-length updates score live
+    host.setAttribute('value', 'Ab1!xy');
+    host.setAttribute('min-length', '6');
+    expect(host.score).toBe(4);
+    expect(indicator.style.inlineSize).toBe('100%');
+    host.setAttribute('min-length', '10');
+    expect(host.score).toBe(3);
+    expect(host.getAttribute('data-level')).toBe('strong');
+    expect(indicator.style.inlineSize).toBe('75%');
+    expect(level.textContent).toBe('Strong');
   });
 });

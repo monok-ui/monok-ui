@@ -23,7 +23,7 @@ export type TagInputEvent =
   | { type: 'CHANGE_DRAFT'; value: string }
   | { type: 'COMMIT'; raw?: string }
   | { type: 'PASTE'; text: string }
-  | { type: 'REMOVE_TAG'; tag: string }
+  | { type: 'REMOVE_TAG'; tag: string; index?: number }
   | { type: 'REMOVE_LAST' }
   | { type: 'CLEAR' };
 
@@ -37,7 +37,10 @@ interface TagInputInternalState {
 }
 
 function splitTokens(raw: string, delimiters: readonly string[]): string[] {
-  const escaped = delimiters.map((d) => d.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  const escaped = delimiters
+    .filter((d) => d.length > 0)
+    .map((d) => d.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+    .join('|');
   const re = escaped.length > 0 ? new RegExp(`(?:${escaped}|\\r?\\n)+`) : /\r?\n+/;
   return raw
     .split(re)
@@ -136,8 +139,16 @@ export function createTagInputMachine(initialProps: TagInputProps = {}): TagInpu
       }
 
       if (event.type === 'REMOVE_TAG') {
-        const nextTags = state.tags.filter((t) => t !== event.tag);
-        if (nextTags.length === state.tags.length) return state;
+        const targetIdx =
+          event.index !== undefined &&
+          Number.isInteger(event.index) &&
+          event.index >= 0 &&
+          event.index < state.tags.length &&
+          state.tags[event.index] === event.tag
+            ? event.index
+            : state.tags.indexOf(event.tag);
+        if (targetIdx < 0) return state;
+        const nextTags = state.tags.filter((_, i) => i !== targetIdx);
         effects.defer(() => props.onTagsChange?.(nextTags));
         return { ...state, tags: nextTags, cachedKey: '' };
       }

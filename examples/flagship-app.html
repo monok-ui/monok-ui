@@ -430,6 +430,74 @@
           </div>
         </div>
       </section>
+
+      <!-- Wave 30-32 Interactive Primitives -->
+      <section class="span-12" data-scope="card" data-part="root">
+        <p class="section-eyebrow">Wave 30–32 · Sculpted Solid wave32.css (Callout · DataList · TimeField · ReadMore · PasswordStrength)</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div id="demo-callout" role="status" aria-live="polite" data-scope="callout" data-part="root" data-tone="info">
+              <div id="demo-callout-title" style="font-weight: 700; font-size: 13.5px; margin-block-end: 4px;">Zero-blur Sculpted Solid active</div>
+              <div id="demo-callout-body" style="font-size: 12.5px;">26 CSS modules, RTL logical properties, and 7 mechanical verification gates passing.</div>
+            </div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <button type="button" data-callout-tone="info" data-scope="button" data-part="root" data-variant="ghost" data-size="sm">Info</button>
+              <button type="button" data-callout-tone="success" data-scope="button" data-part="root" data-variant="ghost" data-size="sm">Success</button>
+              <button type="button" data-callout-tone="warning" data-scope="button" data-part="root" data-variant="ghost" data-size="sm">Warning</button>
+              <button type="button" data-callout-tone="danger" data-scope="button" data-part="root" data-variant="ghost" data-size="sm">Danger</button>
+            </div>
+            <div data-scope="read-more" data-part="root" data-expanded="false" style="font-size: 12.5px;">
+              <p id="demo-readmore-content" data-part="content" style="margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                Monok UI separates zero-DOM behavior contracts from open Design Packs so Web (React, Vue, Angular, Light DOM WC), React Native, and uni-app Mini-Programs share deterministic state machines with zero framework coupling or closed design unions.
+              </p>
+              <button type="button" id="demo-readmore-btn" data-part="trigger" aria-expanded="false" aria-controls="demo-readmore-content" style="margin-block-start: 4px; padding: 0; border: 0; background: transparent; color: var(--mk-solid-accent); font-weight: 600; cursor: pointer;">Read more</button>
+            </div>
+          </div>
+
+          <dl data-scope="data-list" data-part="root">
+            <div data-part="item">
+              <dt data-part="label">Core Subpaths</dt>
+              <dd data-part="value">70 named (71 exports)</dd>
+            </div>
+            <div data-part="item">
+              <dt data-part="label">Angular Signals</dt>
+              <dd data-part="value">35 standalone components</dd>
+            </div>
+            <div data-part="item">
+              <dt data-part="label">Native Services</dt>
+              <dd data-part="value">9 shared Swift/Kotlin (Tahoe verified)</dd>
+            </div>
+            <div data-part="item">
+              <dt data-part="label">License</dt>
+              <dd data-part="value">100% MIT · 0 install scripts</dd>
+            </div>
+          </dl>
+
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div>
+              <div style="font-size: 12.5px; font-weight: 700; margin-block-end: 6px;">Segmented TimeField (Arrows · RTL-Aware)</div>
+              <div id="demo-time-field" role="group" aria-label="Deployment window" data-scope="time-field" data-part="root">
+                <span role="spinbutton" data-part="segment" data-seg="hour" tabindex="0" aria-label="Hour" aria-valuemin="0" aria-valuemax="23" aria-valuenow="14">14</span>
+                <span aria-hidden="true">:</span>
+                <span role="spinbutton" data-part="segment" data-seg="minute" tabindex="-1" aria-label="Minute" aria-valuemin="0" aria-valuemax="59" aria-valuenow="30">30</span>
+              </div>
+            </div>
+
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-block-end: 6px;">
+                <label for="demo-pw-input">Password Strength</label>
+                <span id="demo-pw-level">very-weak</span>
+              </div>
+              <input id="demo-pw-input" type="password" data-scope="input" data-part="control" placeholder="Try: Str0ng!Pass#2026" style="inline-size: 100%; margin-block-end: 6px;" />
+              <div id="demo-pw-meter" role="meter" data-scope="meter" data-part="root" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Password strength">
+                <div data-part="track">
+                  <div id="demo-pw-fill" data-part="indicator" style="inline-size: 0%; background: #dc2626;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -715,6 +783,87 @@
       if (msg) reorderLive.textContent = msg;
     }
     renderQueue('');
+
+    // Wave 32 Callout tone switcher
+    const calloutEl = document.getElementById('demo-callout');
+    const calloutTitle = document.getElementById('demo-callout-title');
+    const calloutMeta = {
+      info: { role: 'status', live: 'polite', title: 'Zero-blur Sculpted Solid active' },
+      success: { role: 'status', live: 'polite', title: 'All 7 mechanical gates passing' },
+      warning: { role: 'alert', live: 'polite', title: 'Hardware sign-off pending for stable' },
+      danger: { role: 'alert', live: 'assertive', title: 'Unsafe URL scheme blocked by allowlist' },
+    };
+    document.querySelectorAll('[data-callout-tone]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const tone = btn.getAttribute('data-callout-tone');
+        const meta = calloutMeta[tone];
+        calloutEl.setAttribute('data-tone', tone);
+        calloutEl.setAttribute('role', meta.role);
+        calloutEl.setAttribute('aria-live', meta.live);
+        calloutTitle.textContent = meta.title;
+      })
+    );
+
+    // Wave 32 ReadMore toggle
+    const rmBtn = document.getElementById('demo-readmore-btn');
+    const rmContent = document.getElementById('demo-readmore-content');
+    rmBtn.addEventListener('click', () => {
+      const next = rmBtn.getAttribute('aria-expanded') !== 'true';
+      rmBtn.setAttribute('aria-expanded', String(next));
+      rmBtn.textContent = next ? 'Collapse' : 'Read more';
+      rmContent.style.display = next ? 'block' : '-webkit-box';
+      rmContent.style.webkitLineClamp = next ? 'unset' : '2';
+    });
+
+    // Wave 32 Segmented TimeField (RTL-aware Arrow nav + spin wrap)
+    const timeSegs = Array.from(document.querySelectorAll('#demo-time-field [data-part="segment"]'));
+    const timeState = { hour: 14, minute: 30 };
+    const pad2 = (n) => String(n).padStart(2, '0');
+    timeSegs.forEach((seg, idx) => {
+      seg.addEventListener('keydown', (e) => {
+        if (e.isComposing || e.keyCode === 229) return;
+        const isRtl = html.getAttribute('dir') === 'rtl';
+        const kind = seg.getAttribute('data-seg');
+        const max = kind === 'hour' ? 23 : 59;
+        if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          const delta = e.key === 'ArrowUp' ? 1 : -1;
+          timeState[kind] = (timeState[kind] + delta + (max + 1)) % (max + 1);
+          seg.textContent = pad2(timeState[kind]);
+          seg.setAttribute('aria-valuenow', String(timeState[kind]));
+        } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const step = e.key === 'ArrowRight' ? (isRtl ? -1 : 1) : (isRtl ? 1 : -1);
+          const targetIdx = Math.max(0, Math.min(timeSegs.length - 1, idx + step));
+          timeSegs.forEach((s, i) => s.setAttribute('tabindex', i === targetIdx ? '0' : '-1'));
+          timeSegs[targetIdx].focus();
+        }
+      });
+    });
+
+    // Wave 32 PasswordStrengthMeter
+    const pwInput = document.getElementById('demo-pw-input');
+    const pwLevel = document.getElementById('demo-pw-level');
+    const pwMeter = document.getElementById('demo-pw-meter');
+    const pwFill = document.getElementById('demo-pw-fill');
+    const pwCommon = new Set(['password', '123456', 'qwerty', 'admin', 'letmein']);
+    const pwLevels = ['very-weak', 'weak', 'fair', 'strong', 'very-strong'];
+    pwInput.addEventListener('input', () => {
+      const val = pwInput.value;
+      let pts = 0;
+      if (val.length >= 8) pts += 1;
+      if (val.length >= 12) pts += 1;
+      if (/[a-z]/.test(val) && /[A-Z]/.test(val)) pts += 1;
+      if (/\d/.test(val)) pts += 1;
+      if (/[^a-zA-Z0-9]/.test(val)) pts += 1;
+      if (pwCommon.has(val.trim().toLowerCase())) pts = Math.min(pts, 1);
+      const score = val.length === 0 ? 0 : Math.min(4, pts);
+      const pct = score * 25;
+      pwLevel.textContent = pwLevels[score];
+      pwMeter.setAttribute('aria-valuenow', String(pct));
+      pwFill.style.inlineSize = pct + '%';
+      pwFill.style.background = score >= 3 ? '#15803d' : score === 2 ? '#d97706' : '#dc2626';
+    });
   </script>
 </body>
 </html>

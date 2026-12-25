@@ -13,6 +13,7 @@ import {
   createMpWizardModel,
   createPickerModel,
   createSwipeCellModel,
+  evaluateMpPasswordStrength,
   calculateDayCount,
   clampIsoDate,
   clampStepValue,
@@ -987,5 +988,71 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     } finally {
       vi.unstubAllGlobals();
     }
+  });
+
+  it('scores empty and weak passwords with meterInput projection in evaluateMpPasswordStrength', () => {
+    const empty = evaluateMpPasswordStrength('');
+    expect(empty).toMatchObject({
+      score: 0,
+      level: 'very-weak',
+      label: 'Very weak',
+      percent: 0,
+      meterInput: { value: 0, min: 0, max: 100, low: 25, high: 75, optimum: 100 },
+    });
+    expect(empty.checks.notCommon).toBe(false);
+
+    const shortDigits = evaluateMpPasswordStrength('42');
+    expect(shortDigits.score).toBe(1);
+    expect(shortDigits.level).toBe('weak');
+    expect(shortDigits.percent).toBe(25);
+    expect(shortDigits.checks.minLength).toBe(false);
+    expect(shortDigits.checks.hasDigit).toBe(true);
+    expect(shortDigits.checks.notCommon).toBe(true);
+  });
+
+  it('caps common passwords at score 1 regardless of length or digits in evaluateMpPasswordStrength', () => {
+    for (const candidate of ['password', '123456789', 'qwerty123', '  Password1  ']) {
+      const result = evaluateMpPasswordStrength(candidate);
+      expect(result.checks.notCommon).toBe(false);
+      expect(result.score).toBeLessThanOrEqual(1);
+      expect(result.percent).toBeLessThanOrEqual(25);
+    }
+  });
+
+  it('scores fair, strong, and very-strong passwords accurately in evaluateMpPasswordStrength', () => {
+    const fair = evaluateMpPasswordStrength('abcdefgh1');
+    expect(fair.score).toBe(2);
+    expect(fair.level).toBe('fair');
+    expect(fair.percent).toBe(50);
+
+    const strong = evaluateMpPasswordStrength('Abcdefg1');
+    expect(strong.score).toBe(3);
+    expect(strong.level).toBe('strong');
+    expect(strong.percent).toBe(75);
+    expect(strong.meterInput.value).toBe(75);
+
+    const veryStrong = evaluateMpPasswordStrength('Monok!UI#2026');
+    expect(veryStrong.score).toBe(4);
+    expect(veryStrong.level).toBe('very-strong');
+    expect(veryStrong.label).toBe('Very strong');
+    expect(veryStrong.percent).toBe(100);
+    expect(veryStrong.checks).toEqual({
+      minLength: true,
+      hasLower: true,
+      hasUpper: true,
+      hasDigit: true,
+      hasSymbol: true,
+      notCommon: true,
+    });
+  });
+
+  it('clamps minLength >= 4 and falls back to 8 for non-finite values in evaluateMpPasswordStrength', () => {
+    const tooSmall = evaluateMpPasswordStrength('Ab1!', 1);
+    expect(tooSmall.checks.minLength).toBe(true);
+    expect(tooSmall.score).toBe(4);
+
+    const nonFinite = evaluateMpPasswordStrength('Ab1!xy', Number.NaN);
+    expect(nonFinite.checks.minLength).toBe(false);
+    expect(nonFinite.score).toBe(3);
   });
 });

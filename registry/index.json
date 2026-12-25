@@ -207,6 +207,63 @@
       }
     },
     {
+      "id": "@monok/callout-datalist",
+      "name": "Callout & Semantic DataList",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "behaviorContract": {
+        "id": "@monok/callout",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/callout-datalist.manifest.json",
+      "ai": {
+        "summary": "Radix Themes-inspired semantic Callout banner (tone -> ARIA role/aria-live via @monok-ui/core ./callout) and native <dl>/<dt>/<dd> DataList across React, Vue, and Angular.",
+        "useWhen": [
+          "Surfacing inline notices, warnings, or alerts with exact screen-reader politeness",
+          "Presenting structured key-value metadata cleanly with semantic definition lists"
+        ],
+        "avoidWhen": [
+          "Transient stacked notifications (use Toast)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/color-contract",
       "name": "Color Parsing & Contrast Contract",
       "version": "0.2.0",
@@ -5569,6 +5626,53 @@
       }
     },
     {
+      "id": "@monok/time-field",
+      "name": "Segmented TimeField",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "behaviorContract": {
+        "id": "@monok/time-field",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/time-field.manifest.json",
+      "ai": {
+        "summary": "Zero-DOM segmented TimeField (@monok-ui/core ./time-field) modeled on React Aria with RTL-mirrored Arrow segment traversal, spinbutton wrap-around, and two-digit entry across React and Vue.",
+        "useWhen": [
+          "Accessible keyboard-first HH:mm / HH:mm:ss time inputs without brittle regex masks"
+        ],
+        "avoidWhen": [
+          "Native mobile OS wheel pickers (use @monok/native-services DatePicker mode='time')"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/tokens",
       "name": "Open 3-Tier Token Compiler & Diff",
       "version": "0.2.0",
@@ -5709,7 +5813,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/uni-app-sfc.manifest.json",
       "ai": {
-        "summary": "Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime models, and 50 easycom Vue 3 SFC templates.",
+        "summary": "Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength models, and 54 easycom Vue 3 SFC templates.",
         "useWhen": [
           "Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals"
         ],
@@ -5754,7 +5858,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/wc-primitives.manifest.json",
       "ai": {
-        "summary": "38 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.",
+        "summary": "40 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.",
         "useWhen": [
           "Integrating Sculpted Solid primitives into Svelte 5, SolidJS, Astro, Angular, or plain HTML without wrapper overhead"
         ],

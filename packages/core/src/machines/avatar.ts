@@ -13,7 +13,11 @@ export interface AvatarInitialsOptions {
  */
 export function getAvatarInitials(name: string, options: AvatarInitialsOptions = {}): string {
   const fallback = options.fallback ?? '?';
-  const maxChars = Math.max(1, Math.min(2, Math.floor(options.maxChars ?? 2)));
+  const rawMax = options.maxChars;
+  const maxChars =
+    rawMax !== undefined && Number.isFinite(rawMax)
+      ? Math.max(1, Math.min(2, Math.floor(rawMax)))
+      : 2;
   const trimmed = name.trim();
   if (!trimmed) return fallback;
 

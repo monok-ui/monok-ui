@@ -165,6 +165,7 @@ if (fs.existsSync(htmlPath)) {
     '../examples/interop/toolbar-meter-demo.html',
     '../examples/interop/breadcrumbs-tags-demo.html',
     '../examples/interop/reorder-and-fieldset-demo.html',
+    '../examples/interop/readmore-password-demo.html',
   ]) {
     check(
       `live gallery link ${galleryHref}`,
@@ -179,9 +180,9 @@ if (fs.existsSync(htmlPath)) {
     'Missing #pack-compare-strip',
   );
   for (const [packId, label, spec] of [
-    ['sculpted-solid', 'Sculpted Solid', '25 CSS · zero-blur'],
-    ['editorial', 'Editorial', '20 CSS · zero-blur'],
-    ['liquid-glass', 'Liquid Glass', '19 CSS · optical + fallbacks'],
+    ['sculpted-solid', 'Sculpted Solid', '26 CSS · zero-blur'],
+    ['editorial', 'Editorial', '22 CSS · zero-blur'],
+    ['liquid-glass', 'Liquid Glass', '21 CSS · optical + fallbacks'],
   ]) {
     check(
       `pack compare card ${packId}`,
@@ -189,6 +190,24 @@ if (fs.existsSync(htmlPath)) {
         html.includes(label) &&
         html.includes(spec),
       `Missing pack compare card "${packId}" (${spec})`,
+    );
+  }
+  // Trust & scope ribbon
+  check(
+    'trust ribbon container',
+    html.includes('id="trust-ribbon"'),
+    'Missing #trust-ribbon',
+  );
+  for (const [trustId, label] of [
+    ['mit', 'MIT'],
+    ['install-scripts', '0 install scripts'],
+    ['scope', 'No Charts / Rich-Text'],
+    ['gates', '7 Gates PASS'],
+  ]) {
+    check(
+      `trust ribbon item ${trustId}`,
+      html.includes(`data-trust-id="${trustId}"`) && html.includes(label),
+      `Missing trust ribbon item "${trustId}" (${label})`,
     );
   }
   // Live LTR / RTL direction toggle
@@ -293,6 +312,20 @@ if (fs.existsSync(appJsPath)) {
       js.includes("setTextById('pack-glass-spec'"),
     'Missing localized pack compare strings or safe textContent updates',
   );
+  check(
+    'trust ribbon localized across EN/ZH/AR via textContent',
+    js.includes("trustScriptsLabel: '0 install scripts'") &&
+      js.includes("trustScriptsLabel: '0 安装脚本'") &&
+      js.includes("trustScriptsLabel: '0 سكربتات تثبيت'") &&
+      js.includes("trustGatesLabel: '7 Gates PASS'") &&
+      js.includes("trustGatesLabel: '7 项门禁通过'") &&
+      js.includes("trustGatesLabel: 'اجتياز 7 بوابات'") &&
+      js.includes("setTextById('trust-mit-label'") &&
+      js.includes("setTextById('trust-scripts-label'") &&
+      js.includes("setTextById('trust-scope-label'") &&
+      js.includes("setTextById('trust-gates-label'"),
+    'Missing localized trust ribbon strings or safe textContent updates',
+  );
 }
 
 // 5d. Validate examples/editorial-and-glass-gallery.html stylesheets resolve on disk
@@ -316,6 +349,7 @@ for (const interopFile of [
   'toolbar-meter-demo.html',
   'breadcrumbs-tags-demo.html',
   'reorder-and-fieldset-demo.html',
+  'readmore-password-demo.html',
 ]) {
   const interopPath = path.join(repoRoot, 'examples', 'interop', interopFile);
   check(`exists examples/interop/${interopFile}`, fs.existsSync(interopPath), interopPath);
@@ -338,7 +372,8 @@ for (const interopFile of [
       interopFile === 'wizard-and-errors-demo.html' ||
       interopFile === 'toolbar-meter-demo.html' ||
       interopFile === 'breadcrumbs-tags-demo.html' ||
-      interopFile === 'reorder-and-fieldset-demo.html'
+      interopFile === 'reorder-and-fieldset-demo.html' ||
+      interopFile === 'readmore-password-demo.html'
     ) {
       const styleBlocks = [...interopHtml.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)]
         .map((m) => m[1])
@@ -352,7 +387,8 @@ for (const interopFile of [
       );
       if (
         interopFile === 'breadcrumbs-tags-demo.html' ||
-        interopFile === 'reorder-and-fieldset-demo.html'
+        interopFile === 'reorder-and-fieldset-demo.html' ||
+        interopFile === 'readmore-password-demo.html'
       ) {
         const physicalMatch = styleBlocks.match(/\b(?:margin|padding|border)-(?:left|right)\s*:/i);
         check(
@@ -366,7 +402,10 @@ for (const interopFile of [
           'Missing @media (forced-colors: active) block',
         );
       }
-      if (interopFile === 'reorder-and-fieldset-demo.html') {
+      if (
+        interopFile === 'reorder-and-fieldset-demo.html' ||
+        interopFile === 'readmore-password-demo.html'
+      ) {
         const hasUnsafeDom = /\.(?:innerHTML|outerHTML)\s*=/.test(interopHtml);
         check(
           `policy ${interopFile} avoids innerHTML/outerHTML`,
@@ -380,9 +419,9 @@ for (const interopFile of [
 
 // 5f. Verify design pack dist component counts match compare strip
 for (const [packDir, expectedCount] of [
-  ['sculpted-solid', 25],
-  ['editorial', 20],
-  ['liquid-glass', 19],
+  ['sculpted-solid', 26],
+  ['editorial', 22],
+  ['liquid-glass', 21],
 ]) {
   const distPath = path.join(repoRoot, 'design-packs', packDir, 'dist');
   if (fs.existsSync(distPath)) {

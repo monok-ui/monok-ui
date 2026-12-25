@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/callout-datalist",
+  "name": "Callout & Semantic DataList",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "behaviorContract": { "id": "@monok/callout", "version": "1.0.0" },
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Radix Themes-inspired semantic Callout banner (tone -> ARIA role/aria-live via @monok-ui/core ./callout) and native <dl>/<dt>/<dd> DataList across React, Vue, and Angular.",
+    "useWhen": ["Surfacing inline notices, warnings, or alerts with exact screen-reader politeness", "Presenting structured key-value metadata cleanly with semantic definition lists"],
+    "avoidWhen": ["Transient stacked notifications (use Toast)"]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave32" },
+      "dependencies": { "@monok-ui/core": "^0.2.0" },
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["callout", "data-list", "semantic-dl", "aria-live"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave32" },
+      "dependencies": { "@monok-ui/core": "^0.2.0" },
+      "peerDependencies": { "vue": "^3.5.0" },
+      "features": ["callout", "data-list", "semantic-dl", "aria-live"]
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "subpath": "." },
+      "dependencies": { "@monok-ui/core": "^0.2.0" },
+      "peerDependencies": { "@angular/core": ">=17.0.0" },
+      "features": ["callout", "data-list", "standalone-component"]
+    }
+  ]
+}
