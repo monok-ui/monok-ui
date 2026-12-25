@@ -5,7 +5,7 @@
 - Owner: parent
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: bf022c4
 
 ## Bugs Fixed
 1. `time-field.ts`: `SET_VALUE` silently reset malformed strings to `09:00` and emitted `onValueChange('09:00')`; toggling `includeSeconds` `true -> false` while `activeSegment === 'second'` caused `STEP`/`SET_DIGIT`/`KEY` to mutate hidden `second`.

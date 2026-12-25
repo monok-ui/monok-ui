@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: bf022c4
 
 ## Summary
 - Added `read-more.css` and `password-strength.css` to `design-packs/editorial/scripts/build.ts` and `design-packs/editorial/package.json` (**22 component stylesheets**, zero `backdrop-filter`, logical CSS only, `@media (prefers-reduced-motion: reduce)`, `@media (forced-colors: active)`).

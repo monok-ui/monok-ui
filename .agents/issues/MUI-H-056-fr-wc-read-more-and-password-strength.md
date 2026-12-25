@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: bf022c4
 
 ## Summary
 - Added 2 non-destructive Light DOM Web Components and `/register` entrypoints under `packages/wc/src/` (**40 total WC elements**):

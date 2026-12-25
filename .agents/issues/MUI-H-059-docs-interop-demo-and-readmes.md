@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: bf022c4
 
 ## Summary
 - Added `examples/interop/readmore-password-demo.html` demonstrating `<mk-wc-read-more>` (line-clamp collapse/expand toggle, `aria-controls`, `mk-toggle` event log, disabled toggle) and `<mk-wc-password-strength>` (live `<input>` scoring, common-password / fair / very-strong sample buttons, `data-level`/`data-score`/`aria-valuenow` log) styled with `design-packs/sculpted-solid/dist/index.css` (zero `backdrop-filter`, logical CSS, `@media (forced-colors: active)`, safe DOM APIs, valid `--mk-solid-*` tokens).

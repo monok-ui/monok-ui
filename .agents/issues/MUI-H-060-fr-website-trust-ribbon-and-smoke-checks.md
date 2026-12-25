@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: bf022c4
 
 ## Summary
 - Added compact `#trust-ribbon` inside `website/index.html`, styled with logical CSS and `@media (forced-colors: active)` (zero `backdrop-filter`) in `website/styles.css`, highlighting:
