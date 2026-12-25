@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 2ffd617
 
 ## Goal
 - Guard `Number.isFinite` in `slider.ts` (`raw`, `step`), `stepper.ts` (`raw` fallback when `min === -Infinity`), `rating.ts` (`raw`, `max`), and `pagination.ts` (`rawPage`, `totalItems`, `pageSize`, `nextPage`).

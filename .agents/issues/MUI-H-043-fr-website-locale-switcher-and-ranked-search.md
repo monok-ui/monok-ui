@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 2ffd617
 
 ## Summary
 - Added compact `#locale-switcher` (`EN / 中文 / العربية`) segmented radiogroup in `website/index.html` and `website/app.js` with `localStorage` persistence (`try/catch`), localizing key UI chrome (hero copy, stat labels, community toggle, live galleries label, search placeholder/label/clear, filter labels, tier legend title, reset buttons, shortcuts modal, request CTA/title, empty state, and result counts) via safe `textContent` updates only (zero `innerHTML`/`outerHTML`).

@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 2ffd617
 
 ## Goal
 Showcase `wave26.css` live in `examples/flagship-app.html` (`Breadcrumbs`, `Fieldset`, IME-safe `TagInput`, RTL-aware `Toolbar`, WHATWG `Meter`, and WCAG 2.5.7 `ReorderableList`), refresh stale Wave 14 metrics, and verify zero `backdrop-filter` and valid JS syntax.

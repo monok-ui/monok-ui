@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 2ffd617
 
 ## Summary
 - Added pure zero-DOM ES2022 `packages/mp/src/pagination.ts` (`createMpPaginationModel`): exposes `total`, `pageSize`, `page`, `pageCount`, `offset`, `hasPrev`, `hasNext`, `rangeLabel`, `getSnapshot()`, `subscribe()`, `next()`, `prev()`, `goTo(p)`, `setTotal(t)`, and `setPageSize(size)` with zero `window`/`document`/`HTMLElement` references.

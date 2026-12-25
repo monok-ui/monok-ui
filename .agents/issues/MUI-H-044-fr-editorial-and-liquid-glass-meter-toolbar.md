@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 2ffd617
 
 ## Summary
 - Added `meter.css` and `toolbar.css` to `design-packs/editorial/scripts/build.ts`, `package.json` exports, and `README.md` (**14 → 16 component stylesheets**). Zero `backdrop-filter`, strictly logical CSS, `--mk-editorial-*` scoped tokens, `@media (prefers-reduced-motion: reduce)`, and `@media (forced-colors: active)`.

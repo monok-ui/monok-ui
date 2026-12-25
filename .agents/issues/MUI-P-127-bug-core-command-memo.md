@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 2ffd617
 
 ## Goal
 Memoize `filteredItems` inside `createCommandPaletteMachine` (`packages/core/src/machines/command.ts`) via `cachedKey` so repeated `getSnapshot()` calls with a non-empty query return the exact same array reference, preventing React 19 `useSyncExternalStore` render loops.

@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 2ffd617
 
 ## Summary
 - Added `examples/interop/toolbar-meter-demo.html` demonstrating `<mk-wc-meter>` (low/mid/high optimal targets with a live scrubber updating `data-status` and `--mk-meter-percent`) and `<mk-wc-toolbar>` (single toggle with disabled skipping, multiple toggle, vertical orientation, and live LTR/RTL arrow mirroring) styled with `design-packs/sculpted-solid/dist/index.css` (zero `backdrop-filter`, logical CSS only, `@media (forced-colors: active)`).

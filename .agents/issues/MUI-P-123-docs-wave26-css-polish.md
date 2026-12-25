@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 2ffd617
 
 ## Goal
 Record Wave 26 modern CSS progressive enhancement standards (zero-JS auto-grow textarea, CLS-free scrollbar gutter, high-contrast media polish) under `docs/benchmarks/`.

@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 2ffd617
 
 ## Goal
 Verify `UPDATE`/`dedupe`/`enqueuePromiseToast` (resolve & reject), `computeBreadcrumbItems`, `long-press` timer + drift cancellation, `tag-input` paste/dedupe/maxTags/Backspace, React DOM (IME-safe `TagInput`), Vue SSR, and Angular component metadata.
