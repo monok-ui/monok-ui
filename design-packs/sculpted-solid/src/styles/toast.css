@@ -1,0 +1,52 @@
+@layer monok.components {
+  [data-mk-design="solid"] [data-scope="toast"][data-part="viewport"] {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: min(360px, calc(100vw - 32px));
+    pointer-events: none;
+    font-family: var(--mk-solid-font-sans);
+  }
+
+  [data-mk-design="solid"] [data-scope="toast"][data-part="item"] {
+    pointer-events: auto;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 14px;
+    border-radius: var(--mk-solid-radius-inner);
+    border: 1px solid var(--mk-solid-border);
+    background: var(--mk-solid-surface);
+    color: var(--mk-solid-fg-primary);
+    box-shadow: var(--mk-solid-shadow-floating);
+    transition: transform var(--mk-solid-dur-bouncy) var(--mk-solid-ease-bouncy),
+      opacity var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy);
+  }
+
+  [data-mk-design="solid"] [data-scope="toast"][data-part="item"][data-tone="success"] {
+    border-left: 3px solid var(--mk-solid-success-background);
+  }
+
+  [data-mk-design="solid"] [data-scope="toast"][data-part="item"][data-tone="error"] {
+    border-left: 3px solid #C4341E;
+  }
+
+  [data-mk-design="solid"] [data-scope="toast"][data-part="item"][data-tone="info"] {
+    border-left: 3px solid var(--mk-solid-action-background);
+  }
+
+  [data-mk-design="solid"] [data-scope="toast"][data-part="close-trigger"] {
+    border: 0;
+    background: transparent;
+    color: var(--mk-solid-fg-muted);
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1;
+    padding: 2px 4px;
+  }
+}

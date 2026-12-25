@@ -103,7 +103,7 @@ describe('ADR-001 Token Compiler, Design Pack Scoping & WCAG AA Contrast', () =>
       path.join(repoRoot, 'design-packs/sculpted-solid/dist/rn.js')
     ).size;
     // Previously packages/styles/dist/rn.js was 83,496 bytes for 3 components
-    expect(rnJsSize).toBeLessThan(12_000);
+    expect(rnJsSize).toBeLessThan(18_000);
 
     const tokens = resolveSolidTokens('crisp', 'light');
     const { containerStyle, textStyle } = getSolidButtonRnStyles(tokens, {

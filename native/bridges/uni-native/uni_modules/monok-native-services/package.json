@@ -1,0 +1,41 @@
+{
+  "id": "monok-native-services",
+  "displayName": "Monok Native Services",
+  "version": "0.2.0",
+  "description": "Shared native OS services bridge (Haptics & data-driven ActionSheet) wrapping MonokNativeCore for uni-app App-UTS, MP-Weixin, and Web.",
+  "license": "MIT",
+  "keywords": ["monok-ui", "haptics", "actionsheet", "uts", "native-services"],
+  "engines": {
+    "HBuilderX": "^4.0.0"
+  },
+  "uni_modules": {
+    "dependencies": [],
+    "encrypt": [],
+    "platforms": {
+      "cloud": {
+        "tcb": "n",
+        "aliyun": "n",
+        "alipay": "n"
+      },
+      "client": {
+        "Vue": {
+          "vue2": "n",
+          "vue3": "y"
+        },
+        "App": {
+          "app-vue": "y",
+          "app-nvue": "n",
+          "app-uvue": "y"
+        },
+        "H5-mobile": {
+          "Safari": "y",
+          "Android Browser": "y",
+          "WeChat": "y"
+        },
+        "MP": {
+          "weixin": "y"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@monok-ui/rn-native",
+  "version": "0.2.0",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "description": "Expo Modules API bridge wrapping shared Swift/Kotlin MonokNativeCore services (Haptics, ActionSheet).",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "ios",
+    "android",
+    "expo-module.config.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run src/rn-native.test.ts"
+  }
+}

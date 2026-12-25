@@ -3,8 +3,8 @@
 > 100% MIT-licensed, open-source, cross-platform component marketplace spanning Web (React, Vue), uni-app (Mini-Programs, H5, App), and React Native.
 > Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
 
-Generated: 2026-12-26T00:00:00.000Z
-Total Indexed Items: 7
+Generated: 2026-12-26T00:55:00.000Z
+Total Indexed Items: 21
 
 ## AI Discovery & Installation
 
@@ -69,3 +69,115 @@ Total Indexed Items: 7
 - Avoid when: Generic key-value stat panels unrelated to origin-to-destination itineraries; Interactive charting or live radar map visualizations (charts are out of scope)
 - Targets: react/web (source, preview); react-native/ios:fabric (source, experimental)
 - Manifest: `manifests/flight-card.manifest.json`
+
+### @monok/solid-card (Sculpted Solid Card v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Zero-blur sculpted solid surface container with default, flat, and floating elevations, plus an Apple / Things 3 style ListGroup inset-hairline variant for avoiding nested box-in-box clutter.
+- Use when: Grouping related consumer-app content, settings summaries, or action panels on a clean surface; Using the ListGroup / ListRow inset hairline variant for dense preference lists instead of nesting cards inside cards; Cross-platform layouts needing consistent sculpted elevation across Web (React/Vue) and React Native
+- Avoid when: Wrapping every individual list item in its own bordered card (use ListGroup with inset hairlines instead); Transient modal overlays requiring focus trapping and Escape dismissal (use @monok/solid-sheet)
+- Targets: react/web (package, preview); vue/web (package, preview); react-native/ios:fabric (package, experimental)
+- Manifest: `manifests/solid-card.manifest.json`
+
+### @monok/solid-checkbox (Sculpted Solid Checkbox v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/checkbox@1.0.0`
+- Summary: Tactile inset-groove checkbox supporting checked, unchecked, and indeterminate states with strict controlled/uncontrolled semantics, Angular ControlValueAccessor support, and WCAG ARIA tri-state behavior.
+- Use when: Multi-option selections, consent agreements, or bulk-selection rows requiring indeterminate state; Cross-framework forms needing identical tri-state semantics across React, Vue, Angular, and React Native
+- Avoid when: Immediate binary on/off system settings toggles (use @monok/solid-switch); Mutually exclusive choices within a single group (use SegmentedControl or RadioGroup)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web:angular-standalone (package, preview); react-native/ios:fabric (package, experimental)
+- Manifest: `manifests/solid-checkbox.manifest.json`
+
+### @monok/solid-input (Sculpted Solid Input v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/input@1.0.0`
+- Summary: Recessed inset-groove text input with focus lift, validation state styling, clearable trigger, Angular ControlValueAccessor support, and full label/description ARIA wiring.
+- Use when: Single-line text, search, email, or configuration fields across forms and sheets; Inputs requiring an inline clear button, invalid state messaging, or controlled value syncing
+- Avoid when: Fixed-length verification codes or OTP digits (use @monok/solid-pin-input); Multi-line AI chat prompts with inline submit toolbars (use @monok/solid-ai-suite PromptComposer)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web:angular-standalone (package, preview); react-native/ios:fabric (package, experimental)
+- Manifest: `manifests/solid-input.manifest.json`
+
+### @monok/solid-accordion (Sculpted Solid Accordion v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/accordion@1.0.0`
+- Summary: Inset-hairline collapsible disclosure stack built on @monok-ui/core AccordionMachine with single/multiple expansion modes, keyboard navigation, and rotating chevron indicator.
+- Use when: FAQs, progressive-disclosure settings sections, and compact inspector panels; Keeping dense mobile or desktop screens calm until a user requests deeper details
+- Avoid when: Switching between peer views that share the same visual stage (use @monok/solid-tabs); AI reasoning traces with duration badges (prefer ThinkingAccordion from @monok/solid-ai-suite)
+- Targets: react/web (package, preview); vue/web (package, preview); react-native/ios:fabric (package, experimental)
+- Manifest: `manifests/solid-accordion.manifest.json`
+
+### @monok/solid-slider (Sculpted Solid Slider v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/slider@1.0.0`
+- Summary: Inset-groove range slider with sculpted thumb, gradient fill track, step snapping, and accessible arrow/Home/End/Page keyboard adjustments.
+- Use when: Adjusting continuous or stepped numeric values such as volume, brightness, zoom, or radius; Controls requiring immediate visual proportion feedback with commit events on release
+- Avoid when: Exact arbitrary numbers or currency amounts where typing is faster (use @monok/solid-input); Discrete 2�? option mode switches (use SegmentedControl or @monok/solid-tabs)
+- Targets: react/web (package, preview); vue/web (package, preview)
+- Manifest: `manifests/solid-slider.manifest.json`
+
+### @monok/solid-pin-input (Sculpted Solid Pin Input v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/pin-input@1.0.0`
+- Summary: Fixed-length OTP and passcode cell input with recessed groove cells, tabular numerals, automatic focus advance, backspace retreat, paste handling, and onComplete callback.
+- Use when: One-time SMS/email verification codes, 2FA tokens, or short numeric PIN entry; High-trust confirmation steps needing clear per-character visual feedback
+- Avoid when: Variable-length passwords, emails, or general search text (use @monok/solid-input)
+- Targets: react/web (package, preview); vue/web (package, preview)
+- Manifest: `manifests/solid-pin-input.manifest.json`
+
+### @monok/solid-toast (Sculpted Solid Toast v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/toast-queue@1.0.0`
+- Summary: Non-blocking floating toast queue and viewport backed by @monok-ui/core ToastQueueMachine with info, success, and error tones, auto-dismiss timers, and manual close controls.
+- Use when: Brief transient confirmations after copying, saving, uploading, or queueing background actions; Non-blocking error notifications that should not interrupt the user's current task
+- Avoid when: Destructive confirmations requiring explicit user decision (use @monok/solid-sheet or Dialog); Persistent inline form validation messages (use @monok/solid-input description state)
+- Targets: react/web (package, preview); vue/web (package, preview)
+- Manifest: `manifests/solid-toast.manifest.json`
+
+### @monok/solid-command-palette (Sculpted Solid Command Palette v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/command-palette@1.0.0`
+- Summary: Keyboard-first command palette modal backed by @monok-ui/core CommandPaletteMachine with global Cmd/Ctrl+K shortcut binding, live filtering, group labels, ArrowUp/ArrowDown navigation, and Enter execution.
+- Use when: Desktop and web productivity apps offering rapid Cmd/Ctrl+K navigation and action execution; Power-user jump menus paired with visible Kbd shortcut hints
+- Avoid when: Simple inline text filtering of a visible table or list (use @monok/solid-input); Mobile-only screens without hardware keyboard expectations (prefer @monok/solid-sheet)
+- Targets: react/web (package, preview)
+- Manifest: `manifests/solid-command-palette.manifest.json`
+
+### @monok/solid-ai-suite (Sculpted Solid AI Suite v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Zero-blur Sculpted Solid AI and Agent UI component suite for React Web comprising AiMessageBubble, ThinkingAccordion, ToolCallCard, CitationPill, and PromptComposer.
+- Use when: Conversational AI assistants, copilot sidebars, and agent execution timelines; Displaying streaming assistant replies alongside collapsible reasoning steps, tool status cards, and inline source citations
+- Avoid when: Rich-text WYSIWYG document authoring or chart/data visualization engines (explicitly out of scope); Generic marketing FAQ lists (use @monok/solid-accordion instead)
+- Targets: react/web (package, preview)
+- Manifest: `manifests/solid-ai-suite.manifest.json`
+
+### @monok/solid-live-pill (Sculpted Solid Live Pill v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Consumer-mobile capsule status pill with an active/inactive indicator dot for live sessions, streaming replies, sync indicators, and real-time departures.
+- Use when: Compact live-activity capsules in headers, cards, or consumer mobile views; Signaling active/paused status without noisy banners or heavy dashboards
+- Avoid when: Interactive toggle switches requiring user click input (use @monok/solid-switch); Long explanatory status text or multi-line warnings (use @monok/solid-toast or inline copy)
+- Targets: react/web (package, preview)
+- Manifest: `manifests/solid-live-pill.manifest.json`
+
+### @monok/glass-switch (Liquid Glass Switch v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/liquid-glass` | Contract: `@monok/switch@1.0.0`
+- Summary: Optional optical Liquid Glass toggle switch for React Web featuring translucent blurred groove, specular rim highlight, and automatic graded fallback to solid surface under unsupported backdrop-filter or prefers-reduced-transparency.
+- Use when: Floating controls placed over vibrant photography, gradients, or media surfaces on Web; Demonstrating token-isolated @monok/liquid-glass coexistence alongside @monok/solid-switch
+- Avoid when: Android, React Native, or WeChat Mini-Program targets where this CSS lens pack is not shipped (use @monok/solid-switch); Dense forms over plain flat white backgrounds where optical refraction adds no contrast or craft
+- Targets: react/web (package, experimental)
+- Manifest: `manifests/glass-switch.manifest.json`
+
+### @monok/glass-sheet (Liquid Glass Sheet v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/liquid-glass` | Contract: `@monok/sheet@1.0.0`
+- Summary: Optional optical Liquid Glass bottom sheet restricted to React Web and React Native iOS. Uses translucent specular surfaces on Web and requires native rebuild for iOS optical glass material while keeping arbitrary children platform-owned.
+- Use when: iOS-first or media-rich Web experiences opting into @monok/liquid-glass overlays; Presenting contextual controls over vibrant underlying content with graded solid fallbacks
+- Avoid when: Android or WeChat Mini-Program targets (use @monok/solid-sheet instead); Simple fixed-option native OS action sheets without custom child trees (use @monok/native-services)
+- Targets: react/web (package, experimental); react-native/ios:fabric (package, experimental, native-rebuild)
+- Manifest: `manifests/glass-sheet.manifest.json`
+
+### @monok/native-services (Monok Native Core Services v0.2.0)
+- Tier: `official` | License: `MIT`
+- Summary: Shared Swift/Kotlin MonokNativeCore services (Haptics, data-driven ActionSheet, and theme payload) bridged to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Marked experimental pending live Tahoe Xcode and Android SDK compilation checks.
+- Use when: Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program; Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees
+- Avoid when: Rendering arbitrary custom child trees inside sheets or dialogs (use platform-owned @monok/solid-sheet or @monok/glass-sheet); Assuming production readiness before completing live Tahoe Xcode / Android SDK native build verification
+- Targets: swift/ios:uikit (source, experimental, native-rebuild); kotlin/android:android-view (source, experimental, native-rebuild); react-native/ios:expo-modules (package, experimental, native-rebuild); uni-app/mp-weixin-webview:uts (uni-module, experimental)
+- Manifest: `manifests/native-services.manifest.json`
+
+### @monok/wc-primitives (Tier-2 Light DOM Web Components v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Tier-2 non-destructive Light DOM Web Components (mk-wc-button, mk-wc-switch, mk-wc-badge) providing zero-Shadow-DOM interoperability for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.
+- Use when: Integrating Sculpted Solid button, switch, or badge primitives into Svelte, SolidJS, Astro, Angular, or plain HTML without framework wrapper overhead; Ensuring global Monok Design Pack CSS tokens apply seamlessly without Shadow DOM encapsulation barriers
+- Avoid when: React or Vue applications where native Tier-1 packages (@monok-ui/react, @monok-ui/vue) provide tighter ergonomics; Complex overlay or AI suites that are currently React Web / Tier-1 only
+- Targets: wc/web:light-dom (package, preview)
+- Manifest: `manifests/wc-primitives.manifest.json`

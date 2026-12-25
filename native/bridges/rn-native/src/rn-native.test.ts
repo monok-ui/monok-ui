@@ -1,0 +1,194 @@
+import { describe, expect, it } from 'vitest';
+import {
+  createHapticsService,
+  isNativeServiceAvailable,
+  presentNativeActionSheet,
+  serializeThemePayload,
+  type ActionSheetEvent,
+  type ActionSheetRequest,
+  type MonokRnNativeModuleInterface,
+} from './index.js';
+
+function createMockNativeBridge() {
+  let listener: ((event: ActionSheetEvent) => void) | null = null;
+  let lastRequest: ActionSheetRequest | null = null;
+  const triggeredHaptics: string[] = [];
+
+  const bridge: MonokRnNativeModuleInterface = {
+    isAvailable: () => true,
+    triggerHaptic(style) {
+      triggeredHaptics.push(style);
+      return true;
+    },
+    async presentActionSheet(request) {
+      lastRequest = request;
+      return true;
+    },
+    dismissActionSheet(presentationId) {
+      listener?.({ type: 'willDismiss', presentationId, reason: 'programmatic' });
+      listener?.({ type: 'didDismiss', presentationId, reason: 'programmatic' });
+    },
+    addListener(_eventName, cb) {
+      listener = cb;
+      return {
+        remove() {
+          listener = null;
+        },
+      };
+    },
+  };
+
+  return {
+    bridge,
+    emit(event: ActionSheetEvent) {
+      listener?.(event);
+    },
+    getLastRequest: () => lastRequest,
+    triggeredHaptics,
+  };
+}
+
+describe('@monok-ui/rn-native', () => {
+  it('gracefully degrades without throwing when native bridge is absent', async () => {
+    expect(isNativeServiceAvailable(null)).toBe(false);
+
+    const haptics = createHapticsService(null);
+    expect(haptics.available).toBe(false);
+    expect(haptics.impactLight()).toBe(false);
+    expect(haptics.notificationSuccess()).toBe(false);
+
+    const events: ActionSheetEvent[] = [];
+    let fallbackCalled = false;
+    const handle = await presentNativeActionSheet(
+      {
+        presentationId: 'sheet-fallback-1',
+        title: 'Export',
+        items: [{ id: 'pdf', label: 'Save as PDF' }],
+      },
+      {
+        bridge: null,
+        onEvent: (event) => events.push(event),
+        onFallback: () => {
+          fallbackCalled = true;
+        },
+      }
+    );
+
+    expect(fallbackCalled).toBe(true);
+    expect(handle.usedNative).toBe(false);
+    expect(handle.selectItem('pdf')).toBe(true);
+    expect(events.map((e) => e.type)).toEqual([
+      'select',
+      'requestClose',
+      'willDismiss',
+      'didDismiss',
+    ]);
+  });
+
+  it('tracks 3-phase lifecycle tagged with presentationId and ignores foreign IDs', async () => {
+    const mock = createMockNativeBridge();
+    const events: ActionSheetEvent[] = [];
+
+    const handle = await presentNativeActionSheet(
+      {
+        presentationId: 'sheet-native-1',
+        title: 'Options',
+        items: [
+          { id: 'share', label: 'Share' },
+          { id: 'delete', label: 'Delete', style: 'destructive' },
+          { id: 'cancel', label: 'Cancel', style: 'cancel' },
+        ],
+        allowInteractiveDismiss: true,
+      },
+      {
+        bridge: mock.bridge,
+        onEvent: (event) => events.push(event),
+      }
+    );
+
+    expect(handle.usedNative).toBe(true);
+    // Foreign presentationId must be ignored
+    mock.emit({ type: 'select', presentationId: 'sheet-other', itemId: 'share' });
+    expect(events).toHaveLength(0);
+
+    // Real 3-phase close lifecycle
+    mock.emit({ type: 'requestClose', presentationId: 'sheet-native-1', reason: 'backdrop' });
+    mock.emit({ type: 'willDismiss', presentationId: 'sheet-native-1', reason: 'backdrop' });
+    mock.emit({ type: 'didDismiss', presentationId: 'sheet-native-1', reason: 'backdrop' });
+    // After didDismiss, further events are ignored
+    mock.emit({ type: 'select', presentationId: 'sheet-native-1', itemId: 'delete' });
+
+    expect(events).toEqual([
+      { type: 'requestClose', presentationId: 'sheet-native-1', reason: 'backdrop' },
+      { type: 'willDismiss', presentationId: 'sheet-native-1', reason: 'backdrop' },
+      { type: 'didDismiss', presentationId: 'sheet-native-1', reason: 'backdrop' },
+    ]);
+  });
+
+  it('rejects interactive dismiss when allowInteractiveDismiss is false', async () => {
+    const mock = createMockNativeBridge();
+    const events: ActionSheetEvent[] = [];
+
+    const handle = await presentNativeActionSheet(
+      {
+        presentationId: 'sheet-locked-1',
+        title: 'Unsaved Changes',
+        items: [{ id: 'discard', label: 'Discard', style: 'destructive' }],
+        allowInteractiveDismiss: false,
+      },
+      {
+        bridge: mock.bridge,
+        onEvent: (event) => events.push(event),
+      }
+    );
+
+    expect(handle.requestInteractiveDismiss()).toBe(false);
+    expect(events).toEqual([
+      { type: 'requestClose', presentationId: 'sheet-locked-1', reason: 'backdrop' },
+    ]);
+
+    // Explicit programmatic dismiss still works
+    expect(handle.dismiss('programmatic')).toBe(true);
+    expect(events.map((e) => e.type)).toEqual(['requestClose', 'willDismiss', 'didDismiss']);
+  });
+
+  it('serializes compact MonokNativeThemePayload into the bridge request', async () => {
+    const mock = createMockNativeBridge();
+    const theme = serializeThemePayload({
+      mode: 'dark',
+      canvas: '#0C1018',
+      surface: '#171C28',
+      actionBackground: '#0A5BD3',
+      radiusCard: 24,
+    });
+
+    await presentNativeActionSheet(
+      {
+        presentationId: 'sheet-themed-1',
+        title: 'Theme Test',
+        items: [{ id: 'ok', label: 'Confirm' }],
+        theme,
+      },
+      { bridge: mock.bridge }
+    );
+
+    const sent = mock.getLastRequest();
+    expect(sent?.theme).toEqual({
+      mode: 'dark',
+      isDark: true,
+      canvas: '#0C1018',
+      surface: '#171C28',
+      fgPrimary: '#F5F7FC',
+      fgSecondary: '#A0A7B8',
+      actionBackground: '#0A5BD3',
+      actionForeground: '#FFFFFF',
+      destructive: '#DC2626',
+      radiusCard: 24,
+    });
+
+    const haptics = createHapticsService(mock.bridge);
+    expect(haptics.available).toBe(true);
+    expect(haptics.selection()).toBe(true);
+    expect(mock.triggeredHaptics).toEqual(['selection']);
+  });
+});

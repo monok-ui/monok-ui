@@ -235,3 +235,149 @@ export function getSolidTabsRnStyles(
     },
   };
 }
+
+export type SolidBadgeTone = 'neutral' | 'accent' | 'success' | 'solid' | 'ink';
+
+export function getSolidCardRnStyles(
+  tokens: DesignPackModeTokens,
+  elevation: 'default' | 'flat' | 'floating' = 'default'
+): RnStyleRecord {
+  const base: RnStyleRecord = {
+    backgroundColor: elevation === 'flat' ? tokens.colors.hover : tokens.colors.surface,
+    borderRadius: tokens.radii.card ?? 22,
+    borderWidth: 1,
+    borderColor: tokens.colors.border,
+    padding: tokens.spacing['5'] ?? 20,
+  };
+  if (elevation === 'floating') {
+    Object.assign(base, pickShadow(tokens.elevations.floating));
+  } else if (elevation === 'default') {
+    Object.assign(base, pickShadow(tokens.elevations.card));
+  }
+  return base;
+}
+
+export function getSolidBadgeRnStyles(
+  tokens: DesignPackModeTokens,
+  tone: SolidBadgeTone = 'neutral'
+): { containerStyle: RnStyleRecord; textStyle: RnStyleRecord } {
+  let backgroundColor = tokens.colors.well;
+  let color = tokens.colors.fgPrimary;
+  if (tone === 'accent') {
+    backgroundColor = tokens.colors.actionSoft ?? tokens.colors.well;
+    color = tokens.colors.actionBackground ?? tokens.colors.fgPrimary;
+  } else if (tone === 'success') {
+    backgroundColor = tokens.colors.successSoft ?? tokens.colors.well;
+    color = tokens.colors.successBackground ?? tokens.colors.fgPrimary;
+  } else if (tone === 'solid') {
+    backgroundColor = tokens.colors.actionBackground ?? tokens.colors.well;
+    color = tokens.colors.actionForeground ?? '#FFFFFF';
+  } else if (tone === 'ink') {
+    backgroundColor = tokens.colors.inkBottom ?? tokens.colors.fgPrimary;
+    color = tokens.colors.inkForeground ?? '#FFFFFF';
+  }
+  return {
+    containerStyle: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      height: 22,
+      paddingHorizontal: 9,
+      borderRadius: 9999,
+      backgroundColor,
+    },
+    textStyle: {
+      fontSize: 11,
+      fontWeight: '600',
+      color,
+    },
+  };
+}
+
+export function getSolidCheckboxRnStyles(
+  tokens: DesignPackModeTokens,
+  options: { checked: boolean; indeterminate: boolean; pressed: boolean; disabled: boolean }
+): {
+  rootStyle: RnStyleRecord;
+  controlStyle: RnStyleRecord;
+  indicatorStyle: RnStyleRecord;
+  labelStyle: RnStyleRecord;
+} {
+  const active = options.checked || options.indeterminate;
+  return {
+    rootStyle: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 9,
+      ...(options.disabled ? { opacity: 0.45 } : undefined),
+    },
+    controlStyle: {
+      width: 20,
+      height: 20,
+      borderRadius: 6,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderWidth: active ? 0 : 1.5,
+      borderColor: tokens.colors.border,
+      backgroundColor: active ? tokens.colors.actionBackground : tokens.colors.surface,
+      ...(options.pressed ? { transform: [{ scale: 0.9 }] } : undefined),
+    },
+    indicatorStyle: {
+      color: tokens.colors.actionForeground,
+      fontSize: 12,
+      fontWeight: '800',
+    },
+    labelStyle: {
+      fontSize: tokens.typography.sizes.md ?? 14,
+      fontWeight: '500',
+      color: tokens.colors.fgPrimary,
+    },
+  };
+}
+
+export function getSolidInputRnStyles(
+  tokens: DesignPackModeTokens,
+  options: { focused: boolean; invalid: boolean; disabled: boolean }
+): {
+  rootStyle: RnStyleRecord;
+  labelStyle: RnStyleRecord;
+  fieldStyle: RnStyleRecord;
+  inputStyle: RnStyleRecord;
+  descriptionStyle: RnStyleRecord;
+} {
+  return {
+    rootStyle: {
+      flexDirection: 'column',
+      gap: 6,
+      ...(options.disabled ? { opacity: 0.5 } : undefined),
+    },
+    labelStyle: {
+      fontSize: 12.5,
+      fontWeight: '600',
+      color: tokens.colors.fgPrimary,
+    },
+    fieldStyle: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+      height: 40,
+      paddingHorizontal: 12,
+      borderRadius: tokens.radii.control ?? 12,
+      borderWidth: 1,
+      borderColor: options.invalid
+        ? '#C4341E'
+        : options.focused
+          ? tokens.colors.accent
+          : tokens.colors.border,
+      backgroundColor: options.focused ? tokens.colors.surface : tokens.colors.well,
+    },
+    inputStyle: {
+      flex: 1,
+      fontSize: tokens.typography.sizes.md ?? 14,
+      color: tokens.colors.fgPrimary,
+    },
+    descriptionStyle: {
+      fontSize: 12,
+      color: options.invalid ? '#C4341E' : tokens.colors.fgSecondary,
+    },
+  };
+}

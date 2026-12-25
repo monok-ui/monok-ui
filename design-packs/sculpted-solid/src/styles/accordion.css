@@ -1,0 +1,65 @@
+@layer monok.components {
+  [data-mk-design="solid"] [data-scope="accordion"][data-part="root"] {
+    background: var(--mk-solid-surface);
+    border-radius: var(--mk-solid-radius-card);
+    border: 1px solid var(--mk-solid-border);
+    box-shadow: var(--mk-solid-shadow-card);
+    overflow: hidden;
+    font-family: var(--mk-solid-font-sans);
+  }
+
+  [data-mk-design="solid"] [data-scope="accordion"][data-part="item"] {
+    position: relative;
+  }
+
+  [data-mk-design="solid"] [data-scope="accordion"][data-part="item"] + [data-part="item"]::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 16px;
+    right: 0;
+    height: 1px;
+    background: var(--mk-solid-hairline);
+  }
+
+  [data-mk-design="solid"] [data-scope="accordion"][data-part="trigger"] {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 0;
+    background: transparent;
+    color: var(--mk-solid-fg-primary);
+    font-family: var(--mk-solid-font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  [data-mk-design="solid"] [data-scope="accordion"][data-part="trigger"]:focus-visible {
+    outline: 2px solid var(--mk-solid-accent);
+    outline-offset: -2px;
+  }
+
+  [data-mk-design="solid"] [data-scope="accordion"][data-part="content"] {
+    padding: 0 16px 14px 16px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--mk-solid-fg-secondary);
+  }
+
+  [data-mk-design="solid"] [data-scope="accordion"][data-part="trigger"] [data-part="chevron"] {
+    display: inline-block;
+    font-size: 11px;
+    color: var(--mk-solid-fg-muted);
+    transition: transform var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy);
+  }
+
+  [data-mk-design="solid"] [data-scope="accordion"][data-part="trigger"][data-state="open"] [data-part="chevron"] {
+    transform: rotate(180deg);
+  }
+}

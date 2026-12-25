@@ -1,0 +1,26 @@
+{
+  "name": "@monok-ui/design-liquid-glass",
+  "version": "0.2.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Optional optical Liquid Glass design pack for Monok UI with specular inner highlights and graded solid fallbacks.",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./index.css": "./dist/index.css",
+    "./tokens.css": "./dist/tokens.web.css",
+    "./tokens.json": "./dist/tokens.native.json",
+    "./button.css": "./dist/button.css",
+    "./switch.css": "./dist/switch.css",
+    "./sheet.css": "./dist/sheet.css"
+  },
+  "files": [
+    "dist",
+    "tokens.json"
+  ],
+  "scripts": {
+    "build": "tsx scripts/build.ts",
+    "typecheck": "echo \"@monok-ui/design-liquid-glass uses CSS + standalone build script\""
+  }
+}

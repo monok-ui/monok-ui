@@ -1,0 +1,51 @@
+@layer monok.components {
+  [data-mk-design="solid"] [data-scope="slider"][data-part="root"] {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 28px;
+    font-family: var(--mk-solid-font-sans);
+  }
+
+  [data-mk-design="solid"] [data-scope="slider"][data-part="track"] {
+    position: relative;
+    flex: 1;
+    height: 6px;
+    border-radius: var(--mk-solid-radius-pill);
+    background: var(--mk-solid-well);
+    box-shadow: var(--mk-solid-shadow-groove);
+  }
+
+  [data-mk-design="solid"] [data-scope="slider"][data-part="range"] {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    border-radius: var(--mk-solid-radius-pill);
+    background: linear-gradient(180deg, var(--mk-solid-action-top) 0%, var(--mk-solid-action-bottom) 100%);
+  }
+
+  [data-mk-design="solid"] [data-scope="slider"][data-part="thumb"] {
+    position: absolute;
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    border-radius: var(--mk-solid-radius-pill);
+    background: #FFFFFF;
+    border: 1px solid var(--mk-solid-border);
+    box-shadow: var(--mk-solid-shadow-thumb);
+    transform: translate(-50%, -50%);
+    cursor: grab;
+    transition: transform var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy);
+  }
+
+  [data-mk-design="solid"] [data-scope="slider"][data-part="thumb"]:focus-visible {
+    outline: 2px solid var(--mk-solid-accent);
+    outline-offset: 2px;
+  }
+
+  [data-mk-design="solid"] [data-scope="slider"][data-part="root"][data-disabled="true"] {
+    opacity: 0.45;
+  }
+}

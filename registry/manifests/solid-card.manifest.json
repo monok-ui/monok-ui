@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-card",
+  "name": "Sculpted Solid Card",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Zero-blur sculpted solid surface container with default, flat, and floating elevations, plus an Apple / Things 3 style ListGroup inset-hairline variant for avoiding nested box-in-box clutter.",
+    "useWhen": [
+      "Grouping related consumer-app content, settings summaries, or action panels on a clean surface",
+      "Using the ListGroup / ListRow inset hairline variant for dense preference lists instead of nesting cards inside cards",
+      "Cross-platform layouts needing consistent sculpted elevation across Web (React/Vue) and React Native"
+    ],
+    "avoidWhen": [
+      "Wrapping every individual list item in its own bordered card (use ListGroup with inset hairlines instead)",
+      "Transient modal overlays requiring focus trapping and Escape dismissal (use @monok/solid-sheet)"
+    ],
+    "composition": [
+      "Pair Card headers with @monok/solid-button or @monok/solid-live-pill status indicators",
+      "Place @monok/solid-switch and @monok/solid-checkbox rows inside ListGroup using inset hairlines"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/react",
+        "version": "^0.2.0",
+        "subpath": "./primitives"
+      },
+      "dependencies": {
+        "@monok-ui/design-sculpted-solid": "^0.2.0"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": ["elevations-default-flat-floating", "list-group-inset-hairline", "zero-blur-solid"]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/vue",
+        "version": "^0.2.0",
+        "subpath": "./primitives"
+      },
+      "dependencies": {
+        "@monok-ui/design-sculpted-solid": "^0.2.0"
+      },
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": ["elevations-default-flat-floating", "list-group-inset-hairline", "zero-blur-solid"]
+    },
+    {
+      "id": "rn-ios",
+      "target": {
+        "framework": "react-native",
+        "platform": "ios",
+        "renderer": "fabric"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/react-native",
+        "version": "^0.2.0",
+        "subpath": "./primitives"
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.2.0",
+        "@monok-ui/styles": "^0.2.0"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0",
+        "react-native": ">=0.73.0"
+      },
+      "nativeCapabilities": {
+        "requiresNativeRebuild": false,
+        "fallback": "Renders native RN View surface using sculpted solid elevation tokens; ListGroup inset hairline variant is web CSS first and composes via Divider on RN."
+      },
+      "features": ["elevations-default-flat-floating", "zero-blur-solid"]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "name": "@monok-ui/wc",
+  "version": "0.2.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Tier-2 non-destructive Light DOM Web Components for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.",
+  "sideEffects": [
+    "**/*register.js",
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./button": {
+      "types": "./dist/button.d.ts",
+      "import": "./dist/button.js",
+      "default": "./dist/button.js"
+    },
+    "./button/register": {
+      "types": "./dist/button-register.d.ts",
+      "import": "./dist/button-register.js",
+      "default": "./dist/button-register.js"
+    },
+    "./switch": {
+      "types": "./dist/switch.d.ts",
+      "import": "./dist/switch.js",
+      "default": "./dist/switch.js"
+    },
+    "./switch/register": {
+      "types": "./dist/switch-register.d.ts",
+      "import": "./dist/switch-register.js",
+      "default": "./dist/switch-register.js"
+    },
+    "./badge": {
+      "types": "./dist/badge.d.ts",
+      "import": "./dist/badge.js",
+      "default": "./dist/badge.js"
+    },
+    "./badge/register": {
+      "types": "./dist/badge-register.d.ts",
+      "import": "./dist/badge-register.js",
+      "default": "./dist/badge-register.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --environment happy-dom src/wc.test.ts"
+  }
+}

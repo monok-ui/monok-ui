@@ -15,6 +15,10 @@
       "types": "./dist/components.d.ts",
       "import": "./dist/components.js"
     },
+    "./primitives": {
+      "types": "./dist/primitives.d.ts",
+      "import": "./dist/primitives.js"
+    },
     "./machine-signal": {
       "types": "./dist/machine-signal.d.ts",
       "import": "./dist/machine-signal.js"

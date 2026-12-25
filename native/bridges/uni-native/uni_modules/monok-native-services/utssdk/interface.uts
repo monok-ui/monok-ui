@@ -1,0 +1,58 @@
+export type MonokHapticStyle =
+  | 'impactLight'
+  | 'impactMedium'
+  | 'selection'
+  | 'notificationSuccess'
+  | 'notificationWarning'
+  | 'notificationError';
+
+export type ActionSheetItemStyle = 'default' | 'cancel' | 'destructive';
+
+export type ActionSheetDismissReason =
+  | 'item_select'
+  | 'cancel'
+  | 'backdrop'
+  | 'programmatic';
+
+export type MonokThemePayload = {
+  mode: string;
+  isDark: boolean;
+  canvas: string;
+  surface: string;
+  fgPrimary: string;
+  fgSecondary: string;
+  actionBackground: string;
+  actionForeground: string;
+  destructive: string;
+  radiusCard: number;
+};
+
+export type ActionSheetItem = {
+  id: string;
+  label: string;
+  style?: ActionSheetItemStyle;
+  disabled?: boolean;
+};
+
+export type ActionSheetRequest = {
+  presentationId: string;
+  title?: string;
+  message?: string;
+  items: ActionSheetItem[];
+  allowInteractiveDismiss?: boolean;
+  theme?: MonokThemePayload;
+};
+
+export type ActionSheetCallbacks = {
+  onRequestClose?: (presentationId: string, reason: ActionSheetDismissReason) => void;
+  onWillDismiss?: (presentationId: string, reason: ActionSheetDismissReason) => void;
+  onDidDismiss?: (presentationId: string, reason: ActionSheetDismissReason) => void;
+  onSelect?: (presentationId: string, itemId: string) => void;
+};
+
+export type TriggerHaptic = (style: MonokHapticStyle) => boolean;
+export type PresentActionSheet = (
+  request: ActionSheetRequest,
+  callbacks: ActionSheetCallbacks
+) => boolean;
+export type DismissActionSheet = (presentationId: string) => void;

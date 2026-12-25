@@ -11,6 +11,7 @@ export type ArtifactKind = (typeof ARTIFACT_KINDS)[number];
 export const TARGET_FRAMEWORKS = [
   'react',
   'vue',
+  'angular',
   'uni-app',
   'react-native',
   'wc',

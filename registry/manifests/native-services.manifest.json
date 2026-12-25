@@ -1,0 +1,156 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/native-services",
+  "name": "Monok Native Core Services",
+  "version": "0.2.0",
+  "kind": "native-service",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "ai": {
+    "summary": "Shared Swift/Kotlin MonokNativeCore services (Haptics, data-driven ActionSheet, and theme payload) bridged to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Marked experimental pending live Tahoe Xcode and Android SDK compilation checks.",
+    "useWhen": [
+      "Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program",
+      "Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees"
+    ],
+    "avoidWhen": [
+      "Rendering arbitrary custom child trees inside sheets or dialogs (use platform-owned @monok/solid-sheet or @monok/glass-sheet)",
+      "Assuming production readiness before completing live Tahoe Xcode / Android SDK native build verification"
+    ],
+    "composition": [
+      "Inject optionally into @monok/solid-button, @monok/solid-switch, or @community/flight-card so apps work cleanly even when native modules are omitted"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "swift-ios-core",
+      "target": {
+        "framework": "swift",
+        "platform": "ios",
+        "renderer": "uikit"
+      },
+      "distribution": "source",
+      "maturity": "experimental",
+      "files": [
+        {
+          "source": "native/ios/Package.swift",
+          "target": "native/ios/Package.swift"
+        },
+        {
+          "source": "native/ios/Sources/MonokNativeCore/MonokHapticsService.swift",
+          "target": "native/ios/Sources/MonokNativeCore/MonokHapticsService.swift"
+        },
+        {
+          "source": "native/ios/Sources/MonokNativeCore/MonokActionSheetService.swift",
+          "target": "native/ios/Sources/MonokNativeCore/MonokActionSheetService.swift"
+        },
+        {
+          "source": "native/ios/Sources/MonokNativeCore/MonokThemePayload.swift",
+          "target": "native/ios/Sources/MonokNativeCore/MonokThemePayload.swift"
+        }
+      ],
+      "nativeCapabilities": {
+        "optional": ["haptics", "uikit-action-sheet"],
+        "requiresNativeRebuild": true,
+        "fallback": "Experimental — pending live Tahoe Xcode build verification."
+      },
+      "features": ["haptics-service", "data-driven-action-sheet", "theme-payload", "pending-tahoe-xcode-build"]
+    },
+    {
+      "id": "kotlin-android-core",
+      "target": {
+        "framework": "kotlin",
+        "platform": "android",
+        "renderer": "android-view"
+      },
+      "distribution": "source",
+      "maturity": "experimental",
+      "files": [
+        {
+          "source": "native/android/build.gradle.kts",
+          "target": "native/android/build.gradle.kts"
+        },
+        {
+          "source": "native/android/src/main/kotlin/monok/core/MonokHapticsService.kt",
+          "target": "native/android/src/main/kotlin/monok/core/MonokHapticsService.kt"
+        },
+        {
+          "source": "native/android/src/main/kotlin/monok/core/MonokActionSheetService.kt",
+          "target": "native/android/src/main/kotlin/monok/core/MonokActionSheetService.kt"
+        },
+        {
+          "source": "native/android/src/main/kotlin/monok/core/MonokThemePayload.kt",
+          "target": "native/android/src/main/kotlin/monok/core/MonokThemePayload.kt"
+        }
+      ],
+      "nativeCapabilities": {
+        "optional": ["haptics", "android-action-sheet"],
+        "requiresNativeRebuild": true,
+        "fallback": "Experimental — pending live Android SDK / Gradle build verification."
+      },
+      "features": ["haptics-service", "data-driven-action-sheet", "theme-payload", "pending-android-sdk-build"]
+    },
+    {
+      "id": "rn-expo-ios",
+      "target": {
+        "framework": "react-native",
+        "platform": "ios",
+        "renderer": "expo-modules"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/rn-native",
+        "version": "^0.2.0"
+      },
+      "nativeCapabilities": {
+        "optional": ["haptics", "action-sheet"],
+        "requiresNativeRebuild": true,
+        "fallback": "Experimental — pending Tahoe Xcode live build; JS adapter degrades gracefully to no-op haptics when the native module is absent."
+      },
+      "features": ["expo-modules-bridge", "haptics-service", "data-driven-action-sheet", "pending-tahoe-xcode-build"]
+    },
+    {
+      "id": "uni-uts-mp-weixin",
+      "target": {
+        "framework": "uni-app",
+        "platform": "mp-weixin-webview",
+        "renderer": "uts"
+      },
+      "distribution": "uni-module",
+      "maturity": "experimental",
+      "files": [
+        {
+          "source": "native/bridges/uni-native/uni_modules/monok-native-services/package.json",
+          "target": "uni_modules/monok-native-services/package.json"
+        },
+        {
+          "source": "native/bridges/uni-native/uni_modules/monok-native-services/utssdk/interface.uts",
+          "target": "uni_modules/monok-native-services/utssdk/interface.uts"
+        },
+        {
+          "source": "native/bridges/uni-native/uni_modules/monok-native-services/utssdk/mp-weixin/index.uts",
+          "target": "uni_modules/monok-native-services/utssdk/mp-weixin/index.uts"
+        },
+        {
+          "source": "native/bridges/uni-native/uni_modules/monok-native-services/utssdk/app-ios/index.uts",
+          "target": "uni_modules/monok-native-services/utssdk/app-ios/index.uts"
+        },
+        {
+          "source": "native/bridges/uni-native/uni_modules/monok-native-services/utssdk/app-android/index.uts",
+          "target": "uni_modules/monok-native-services/utssdk/app-android/index.uts"
+        },
+        {
+          "source": "native/bridges/uni-native/uni_modules/monok-native-services/utssdk/web/index.uts",
+          "target": "uni_modules/monok-native-services/utssdk/web/index.uts"
+        }
+      ],
+      "nativeCapabilities": {
+        "optional": ["wx.vibrateShort", "wx.showActionSheet", "haptics"],
+        "requiresNativeRebuild": false,
+        "fallback": "Experimental — App-iOS/Android UTS targets pending live Tahoe Xcode / Android SDK builds; WeChat MP delegates to native wx.* APIs."
+      },
+      "features": ["uts-bridge", "haptics-service", "data-driven-action-sheet", "pending-native-sdk-build"]
+    }
+  ]
+}

@@ -1,10 +1,16 @@
 import type {
+  AccordionEvent,
+  AccordionSnapshot,
   AsyncActionEvent,
   AsyncActionSnapshot,
   ButtonBehaviorEvent,
   ButtonBehaviorSnapshot,
+  CheckboxEvent,
+  CheckboxSnapshot,
   DialogEvent,
   DialogSnapshot,
+  InputEvent,
+  InputSnapshot,
   SwitchEvent,
   SwitchSnapshot,
   TabsEvent,
@@ -333,6 +339,283 @@ export function connectTabs(
 }
 
 let autoLayerSeq = 0;
+
+export function connectCheckbox(
+  snapshot: CheckboxSnapshot,
+  send: (event: CheckboxEvent) => void,
+  options?: { labelId?: string; name?: string; value?: string }
+): {
+  root: DomPartProps;
+  control: DomPartProps;
+  indicator: DomPartProps;
+  label: DomPartProps;
+  hiddenInput?: DomPartProps;
+} {
+  const ariaChecked = snapshot.indeterminate
+    ? 'mixed'
+    : snapshot.checked
+      ? 'true'
+      : 'false';
+
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (event.key === ' ') {
+      event.preventDefault();
+      send({ type: 'TOGGLE' });
+    }
+  };
+
+  return {
+    root: {
+      attrs: {
+        'data-scope': 'checkbox',
+        'data-part': 'root',
+        'data-state': snapshot.state,
+        'data-disabled': snapshot.disabled ? 'true' : undefined,
+      },
+    },
+    control: {
+      attrs: {
+        type: 'button',
+        role: 'checkbox',
+        'aria-checked': ariaChecked,
+        'aria-disabled': snapshot.disabled ? 'true' : undefined,
+        'aria-readonly': snapshot.readOnly ? 'true' : undefined,
+        'aria-required': snapshot.required ? 'true' : undefined,
+        'aria-labelledby': options?.labelId,
+        disabled: snapshot.disabled,
+        'data-scope': 'checkbox',
+        'data-part': 'control',
+        'data-state': snapshot.state,
+        'data-pressed': snapshot.pressed ? 'true' : 'false',
+        'data-focus': snapshot.focused ? 'true' : undefined,
+      },
+      events: {
+        pointerdown: () => send({ type: 'PRESS_START' }),
+        pointerup: () => send({ type: 'PRESS_END' }),
+        pointerleave: () => send({ type: 'PRESS_END' }),
+        focus: () => send({ type: 'FOCUS' }),
+        blur: () => send({ type: 'BLUR' }),
+        click: () => send({ type: 'TOGGLE' }),
+        keydown: onKeyDown,
+      },
+    },
+    indicator: {
+      attrs: {
+        'aria-hidden': 'true',
+        'data-scope': 'checkbox',
+        'data-part': 'indicator',
+        'data-state': snapshot.state,
+      },
+    },
+    label: {
+      attrs: {
+        id: options?.labelId,
+        'data-scope': 'checkbox',
+        'data-part': 'label',
+      },
+      events: {
+        click: () => send({ type: 'TOGGLE' }),
+      },
+    },
+    hiddenInput: options?.name
+      ? {
+          attrs: {
+            type: 'checkbox',
+            name: options.name,
+            value: options.value ?? 'on',
+            checked: snapshot.checked === true,
+            disabled: snapshot.disabled,
+            required: snapshot.required,
+            'aria-hidden': 'true',
+            tabindex: -1,
+            'data-scope': 'checkbox',
+            'data-part': 'hidden-input',
+          },
+        }
+      : undefined,
+  };
+}
+
+export function connectInput(
+  snapshot: InputSnapshot,
+  send: (event: InputEvent) => void,
+  options?: { id?: string; labelId?: string; descriptionId?: string; name?: string; type?: string; placeholder?: string }
+): {
+  root: DomPartProps;
+  label: DomPartProps;
+  field: DomPartProps;
+  input: DomPartProps;
+  clearTrigger: DomPartProps;
+  description: DomPartProps;
+} {
+  return {
+    root: {
+      attrs: {
+        'data-scope': 'input',
+        'data-part': 'root',
+        'data-focus': snapshot.focused ? 'true' : undefined,
+        'data-invalid': snapshot.invalid ? 'true' : undefined,
+        'data-disabled': snapshot.disabled ? 'true' : undefined,
+        'data-filled': snapshot.filled ? 'true' : undefined,
+      },
+    },
+    label: {
+      attrs: {
+        id: options?.labelId,
+        for: options?.id,
+        'data-scope': 'input',
+        'data-part': 'label',
+      },
+    },
+    field: {
+      attrs: {
+        'data-scope': 'input',
+        'data-part': 'field',
+        'data-focus': snapshot.focused ? 'true' : undefined,
+        'data-invalid': snapshot.invalid ? 'true' : undefined,
+        'data-disabled': snapshot.disabled ? 'true' : undefined,
+      },
+    },
+    input: {
+      attrs: {
+        id: options?.id,
+        type: options?.type ?? 'text',
+        name: options?.name,
+        value: snapshot.value,
+        placeholder: options?.placeholder,
+        disabled: snapshot.disabled,
+        readonly: snapshot.readOnly,
+        required: snapshot.required,
+        'aria-invalid': snapshot.invalid ? 'true' : undefined,
+        'aria-describedby': options?.descriptionId,
+        'data-scope': 'input',
+        'data-part': 'control',
+      },
+      events: {
+        focus: () => send({ type: 'FOCUS' }),
+        blur: () => send({ type: 'BLUR' }),
+        input: (event: Event) => {
+          const target = event.target as HTMLInputElement | null;
+          if (target) send({ type: 'CHANGE', value: target.value });
+        },
+        keydown: (event: KeyboardEvent) => {
+          if (event.key === 'Escape' && snapshot.showClear) {
+            event.preventDefault();
+            send({ type: 'CLEAR' });
+          }
+        },
+      },
+    },
+    clearTrigger: {
+      attrs: {
+        type: 'button',
+        'aria-label': 'Clear input',
+        hidden: !snapshot.showClear,
+        'data-scope': 'input',
+        'data-part': 'clear-trigger',
+      },
+      events: {
+        click: () => send({ type: 'CLEAR' }),
+      },
+    },
+    description: {
+      attrs: {
+        id: options?.descriptionId,
+        'data-scope': 'input',
+        'data-part': 'description',
+        'data-invalid': snapshot.invalid ? 'true' : undefined,
+      },
+    },
+  };
+}
+
+export function connectAccordion(
+  snapshot: AccordionSnapshot,
+  send: (event: AccordionEvent) => void,
+  baseId: string
+): {
+  root: DomPartProps;
+  getItemProps: (value: string, disabled?: boolean) => DomPartProps;
+  getTriggerProps: (item: { value: string; disabled?: boolean }) => DomPartProps;
+  getContentProps: (value: string) => DomPartProps;
+} {
+  return {
+    root: {
+      attrs: {
+        'data-scope': 'accordion',
+        'data-part': 'root',
+      },
+    },
+    getItemProps(value, disabled) {
+      const open = snapshot.value.includes(value);
+      return {
+        attrs: {
+          'data-scope': 'accordion',
+          'data-part': 'item',
+          'data-state': open ? 'open' : 'closed',
+          'data-value': value,
+          'data-disabled': disabled ? 'true' : undefined,
+        },
+      };
+    },
+    getTriggerProps(item) {
+      const open = snapshot.value.includes(item.value);
+      const triggerId = `${baseId}-acc-trigger-${item.value}`;
+      const contentId = `${baseId}-acc-content-${item.value}`;
+      return {
+        attrs: {
+          id: triggerId,
+          type: 'button',
+          'aria-expanded': open ? 'true' : 'false',
+          'aria-controls': contentId,
+          'aria-disabled': item.disabled ? 'true' : undefined,
+          disabled: item.disabled,
+          'data-scope': 'accordion',
+          'data-part': 'trigger',
+          'data-state': open ? 'open' : 'closed',
+          'data-value': item.value,
+        },
+        events: {
+          click: () => send({ type: 'TOGGLE', value: item.value }),
+          focus: () => send({ type: 'FOCUS', value: item.value }),
+          blur: () => send({ type: 'BLUR' }),
+          keydown: (event: KeyboardEvent) => {
+            if (event.key === 'ArrowDown') {
+              event.preventDefault();
+              send({ type: 'NAVIGATE', direction: 'next' });
+            } else if (event.key === 'ArrowUp') {
+              event.preventDefault();
+              send({ type: 'NAVIGATE', direction: 'prev' });
+            } else if (event.key === 'Home') {
+              event.preventDefault();
+              send({ type: 'NAVIGATE', direction: 'first' });
+            } else if (event.key === 'End') {
+              event.preventDefault();
+              send({ type: 'NAVIGATE', direction: 'last' });
+            }
+          },
+        },
+      };
+    },
+    getContentProps(value) {
+      const open = snapshot.value.includes(value);
+      const triggerId = `${baseId}-acc-trigger-${value}`;
+      const contentId = `${baseId}-acc-content-${value}`;
+      return {
+        attrs: {
+          id: contentId,
+          role: 'region',
+          'aria-labelledby': triggerId,
+          hidden: !open,
+          'data-scope': 'accordion',
+          'data-part': 'content',
+          'data-state': open ? 'open' : 'closed',
+          'data-value': value,
+        },
+      };
+    },
+  };
+}
 
 /**
  * Convenience wrapper registering a Dialog/Sheet with the per-document shared `OverlayManager`.

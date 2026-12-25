@@ -24,7 +24,24 @@ fs.writeFileSync(path.join(distDir, 'tokens.mp.wxss'), compiled.mpWxss, 'utf8');
 fs.writeFileSync(path.join(distDir, 'tokens.native.json'), compiled.nativeJson, 'utf8');
 fs.writeFileSync(path.join(pkgDir, 'src', 'generated-tokens.ts'), compiled.rnTs, 'utf8');
 
-const componentFiles = ['button.css', 'switch.css', 'dialog.css', 'tabs.css'];
+const componentFiles = [
+  'layout.css',
+  'display.css',
+  'button.css',
+  'switch.css',
+  'checkbox.css',
+  'input.css',
+  'slider.css',
+  'pin-input.css',
+  'dialog.css',
+  'tabs.css',
+  'accordion.css',
+  'toast.css',
+  'ai.css',
+  'saas.css',
+  'interactive.css',
+  'overlays.css',
+];
 const componentCssChunks: string[] = [];
 
 for (const file of componentFiles) {

@@ -1,0 +1,107 @@
+@layer monok.components {
+  [data-mk-design="solid"] [data-scope="box"][data-part="root"] {
+    box-sizing: border-box;
+    font-family: var(--mk-solid-font-sans);
+  }
+
+  [data-mk-design="solid"] [data-scope="stack"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mk-solid-space-3);
+    box-sizing: border-box;
+    font-family: var(--mk-solid-font-sans);
+  }
+
+  [data-mk-design="solid"] [data-scope="stack"][data-part="root"][data-direction="row"] {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  [data-mk-design="solid"] [data-scope="divider"][data-part="root"] {
+    height: 1px;
+    width: 100%;
+    border: 0;
+    margin: 0;
+    background: var(--mk-solid-hairline);
+  }
+
+  [data-mk-design="solid"] [data-scope="divider"][data-part="root"][data-orientation="vertical"] {
+    width: 1px;
+    height: auto;
+    align-self: stretch;
+  }
+
+  [data-mk-design="solid"] [data-scope="card"][data-part="root"] {
+    background: var(--mk-solid-surface);
+    color: var(--mk-solid-fg-primary);
+    border-radius: var(--mk-solid-radius-card);
+    border: 1px solid var(--mk-solid-border);
+    box-shadow: var(--mk-solid-shadow-card);
+    padding: var(--mk-solid-space-5);
+    box-sizing: border-box;
+    font-family: var(--mk-solid-font-sans);
+    transition: transform var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy),
+      box-shadow var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy);
+  }
+
+  [data-mk-design="solid"] [data-scope="card"][data-part="root"][data-elevation="flat"] {
+    box-shadow: none;
+    background: var(--mk-solid-hover);
+  }
+
+  [data-mk-design="solid"] [data-scope="card"][data-part="root"][data-elevation="floating"] {
+    box-shadow: var(--mk-solid-shadow-floating);
+  }
+
+  [data-mk-design="solid"] [data-scope="card"][data-part="header"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--mk-solid-space-3);
+    margin-bottom: var(--mk-solid-space-3);
+  }
+
+  [data-mk-design="solid"] [data-scope="card"][data-part="title"] {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--mk-solid-fg-primary);
+  }
+
+  [data-mk-design="solid"] [data-scope="card"][data-part="description"] {
+    margin: 4px 0 0 0;
+    font-size: 12.5px;
+    color: var(--mk-solid-fg-secondary);
+  }
+
+  /* Apple / Things 3 inset-hairline ListGroup (avoids nested box-in-box clutter) */
+  [data-mk-design="solid"] [data-scope="list-group"][data-part="root"] {
+    background: var(--mk-solid-surface);
+    border-radius: var(--mk-solid-radius-card);
+    border: 1px solid var(--mk-solid-border);
+    box-shadow: var(--mk-solid-shadow-card);
+    overflow: hidden;
+    font-family: var(--mk-solid-font-sans);
+  }
+
+  [data-mk-design="solid"] [data-scope="list-group"][data-part="row"] {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--mk-solid-space-3);
+    padding: 13px 16px;
+    color: var(--mk-solid-fg-primary);
+  }
+
+  [data-mk-design="solid"] [data-scope="list-group"][data-part="row"] + [data-part="row"]::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 16px;
+    right: 0;
+    height: 1px;
+    background: var(--mk-solid-hairline);
+  }
+}

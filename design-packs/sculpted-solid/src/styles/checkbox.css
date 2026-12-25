@@ -1,0 +1,71 @@
+@layer monok.components {
+  [data-mk-design="solid"] [data-scope="checkbox"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--mk-solid-font-sans);
+  }
+
+  [data-mk-design="solid"] [data-scope="checkbox"][data-part="control"] {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border-radius: 6px;
+    border: 1.5px solid var(--mk-solid-border);
+    background: var(--mk-solid-surface);
+    box-shadow: var(--mk-solid-shadow-groove);
+    cursor: pointer;
+    color: var(--mk-solid-action-foreground);
+    transition: background var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy),
+      border-color var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy),
+      transform var(--mk-solid-dur-bouncy) var(--mk-solid-ease-bouncy);
+  }
+
+  [data-mk-design="solid"] [data-scope="checkbox"][data-part="control"][data-state="checked"],
+  [data-mk-design="solid"] [data-scope="checkbox"][data-part="control"][data-state="indeterminate"] {
+    border-color: transparent;
+    background: linear-gradient(180deg, var(--mk-solid-action-top) 0%, var(--mk-solid-action-bottom) 100%);
+    box-shadow: var(--mk-solid-shadow-primary-button);
+  }
+
+  [data-mk-design="solid"] [data-scope="checkbox"][data-part="control"][data-pressed="true"] {
+    transform: scale(0.9);
+  }
+
+  [data-mk-design="solid"] [data-scope="checkbox"][data-part="control"]:focus-visible {
+    outline: 2px solid var(--mk-solid-accent);
+    outline-offset: 2px;
+  }
+
+  [data-mk-design="solid"] [data-scope="checkbox"][data-part="indicator"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1;
+    transform: scale(0);
+    transition: transform var(--mk-solid-dur-bouncy) var(--mk-solid-ease-bouncy);
+  }
+
+  [data-mk-design="solid"] [data-scope="checkbox"][data-part="indicator"][data-state="checked"],
+  [data-mk-design="solid"] [data-scope="checkbox"][data-part="indicator"][data-state="indeterminate"] {
+    transform: scale(1);
+  }
+
+  [data-mk-design="solid"] [data-scope="checkbox"][data-part="label"] {
+    font-size: var(--mk-solid-text-md);
+    font-weight: 500;
+    color: var(--mk-solid-fg-primary);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  [data-mk-design="solid"] [data-scope="checkbox"][data-part="root"][data-disabled="true"] {
+    opacity: 0.45;
+  }
+}

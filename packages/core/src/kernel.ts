@@ -63,8 +63,20 @@ export interface StoreConfig<TState, TEvent, TProps, TSnapshot = TState> {
  * - Named cancellable timers & monotonic opSeq for async race/unmount safety
  * - Pure render-time `deriveSnapshot` for zero-lag controlled rendering
  */
-function shallowEqual(a: unknown, b: unknown): boolean {
+function shallowValueEqual(a: unknown, b: unknown): boolean {
   if (Object.is(a, b)) return true;
+  if (Array.isArray(a) && Array.isArray(b)) {
+    if (a.length !== b.length) return false;
+    for (let i = 0; i < a.length; i += 1) {
+      if (!Object.is(a[i], b[i])) return false;
+    }
+    return true;
+  }
+  return false;
+}
+
+function shallowEqual(a: unknown, b: unknown): boolean {
+  if (shallowValueEqual(a, b)) return true;
   if (typeof a !== 'object' || a === null || typeof b !== 'object' || b === null) {
     return false;
   }
@@ -74,7 +86,7 @@ function shallowEqual(a: unknown, b: unknown): boolean {
   for (const key of keysA) {
     if (
       !Object.prototype.hasOwnProperty.call(b, key) ||
-      !Object.is((a as Record<string, unknown>)[key], (b as Record<string, unknown>)[key])
+      !shallowValueEqual((a as Record<string, unknown>)[key], (b as Record<string, unknown>)[key])
     ) {
       return false;
     }

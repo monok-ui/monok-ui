@@ -1,0 +1,112 @@
+import {
+  MonokHapticStyle,
+  ActionSheetRequest,
+  ActionSheetCallbacks,
+  TriggerHaptic,
+  PresentActionSheet,
+  DismissActionSheet
+} from '../interface.uts';
+import {
+  MonokHapticsService,
+  MonokHapticStyle as SwiftHapticStyle,
+  MonokActionSheetService,
+  ActionSheetItem as SwiftActionSheetItem,
+  ActionSheetItemStyle as SwiftItemStyle,
+  ActionSheetRequest as SwiftActionSheetRequest,
+  ActionSheetCallbacks as SwiftActionSheetCallbacks,
+  MonokThemePayload as SwiftThemePayload
+} from 'MonokNativeCore';
+
+function mapHapticStyle(style: MonokHapticStyle): SwiftHapticStyle | null {
+  switch (style) {
+    case 'impactLight':
+      return SwiftHapticStyle.impactLight;
+    case 'impactMedium':
+      return SwiftHapticStyle.impactMedium;
+    case 'selection':
+      return SwiftHapticStyle.selection;
+    case 'notificationSuccess':
+      return SwiftHapticStyle.notificationSuccess;
+    case 'notificationWarning':
+      return SwiftHapticStyle.notificationWarning;
+    case 'notificationError':
+      return SwiftHapticStyle.notificationError;
+    default:
+      return null;
+  }
+}
+
+export const triggerHaptic: TriggerHaptic = function (style: MonokHapticStyle): boolean {
+  const mapped = mapHapticStyle(style);
+  if (mapped == null) {
+    return false;
+  }
+  return MonokHapticsService.shared.trigger(mapped);
+};
+
+export const presentActionSheet: PresentActionSheet = function (
+  request: ActionSheetRequest,
+  callbacks: ActionSheetCallbacks
+): boolean {
+  const items: SwiftActionSheetItem[] = request.items.map((item): SwiftActionSheetItem => {
+    let style = SwiftItemStyle.default;
+    if (item.style == 'cancel') {
+      style = SwiftItemStyle.cancel;
+    } else if (item.style == 'destructive') {
+      style = SwiftItemStyle.destructive;
+    }
+    return new SwiftActionSheetItem(
+      id: item.id,
+      label: item.label,
+      style: style,
+      disabled: item.disabled ?? false
+    );
+  });
+
+  const theme: SwiftThemePayload | null =
+    request.theme != null
+      ? new SwiftThemePayload(
+          mode: request.theme!.mode,
+          isDark: request.theme!.isDark,
+          canvas: request.theme!.canvas,
+          surface: request.theme!.surface,
+          fgPrimary: request.theme!.fgPrimary,
+          fgSecondary: request.theme!.fgSecondary,
+          actionBackground: request.theme!.actionBackground,
+          actionForeground: request.theme!.actionForeground,
+          destructive: request.theme!.destructive,
+          radiusCard: request.theme!.radiusCard
+        )
+      : null;
+
+  const swiftRequest = new SwiftActionSheetRequest(
+    presentationId: request.presentationId,
+    title: request.title,
+    message: request.message,
+    items: items,
+    allowInteractiveDismiss: request.allowInteractiveDismiss ?? true,
+    theme: theme,
+    anchor: null
+  );
+
+  const swiftCallbacks = new SwiftActionSheetCallbacks(
+    onRequestClose: (id, reason) => {
+      callbacks.onRequestClose?.(id, reason.rawValue);
+    },
+    onWillDismiss: (id, reason) => {
+      callbacks.onWillDismiss?.(id, reason.rawValue);
+    },
+    onDidDismiss: (id, reason) => {
+      callbacks.onDidDismiss?.(id, reason.rawValue);
+    },
+    onSelect: (id, itemId) => {
+      callbacks.onSelect?.(id, itemId);
+    }
+  );
+
+  return MonokActionSheetService.shared.present(request: swiftRequest, callbacks: swiftCallbacks);
+};
+
+export const dismissActionSheet: DismissActionSheet = function (presentationId: string): void {
+  MonokActionSheetService.shared.dismiss(presentationId: presentationId, reason: .programmatic);
+};

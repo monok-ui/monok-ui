@@ -6,24 +6,49 @@ export interface DomPartProps {
   events?: CanonicalEvents;
 }
 
+const REACT_ATTR_MAP: Record<string, string> = {
+  class: 'className',
+  for: 'htmlFor',
+  tabindex: 'tabIndex',
+  readonly: 'readOnly',
+  maxlength: 'maxLength',
+  minlength: 'minLength',
+  inputmode: 'inputMode',
+  autocomplete: 'autoComplete',
+};
+
 const REACT_EVENT_MAP: Record<string, string> = {
   click: 'onClick',
   keydown: 'onKeyDown',
+  keyup: 'onKeyUp',
   pointerdown: 'onPointerDown',
   pointerup: 'onPointerUp',
+  pointerenter: 'onPointerEnter',
   pointerleave: 'onPointerLeave',
   focus: 'onFocus',
   blur: 'onBlur',
+  focusin: 'onFocus',
+  focusout: 'onBlur',
+  input: 'onInput',
+  change: 'onChange',
+  paste: 'onPaste',
 };
 
 const VUE_EVENT_MAP: Record<string, string> = {
   click: 'onClick',
   keydown: 'onKeydown',
+  keyup: 'onKeyup',
   pointerdown: 'onPointerdown',
   pointerup: 'onPointerup',
+  pointerenter: 'onPointerenter',
   pointerleave: 'onPointerleave',
   focus: 'onFocus',
   blur: 'onBlur',
+  focusin: 'onFocusin',
+  focusout: 'onFocusout',
+  input: 'onInput',
+  change: 'onChange',
+  paste: 'onPaste',
 };
 
 /**
@@ -33,10 +58,7 @@ export function toReactProps(part: DomPartProps): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(part.attrs)) {
     if (v === undefined) continue;
-    if (k === 'class') out.className = v;
-    else if (k === 'for') out.htmlFor = v;
-    else if (k === 'tabindex') out.tabIndex = v;
-    else out[k] = v;
+    out[REACT_ATTR_MAP[k] ?? k] = v;
   }
   if (part.events) {
     for (const [ev, fn] of Object.entries(part.events)) {

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-live-pill",
+  "name": "Sculpted Solid Live Pill",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Consumer-mobile capsule status pill with an active/inactive indicator dot for live sessions, streaming replies, sync indicators, and real-time departures.",
+    "useWhen": [
+      "Compact live-activity capsules in headers, cards, or consumer mobile views",
+      "Signaling active/paused status without noisy banners or heavy dashboards"
+    ],
+    "avoidWhen": [
+      "Interactive toggle switches requiring user click input (use @monok/solid-switch)",
+      "Long explanatory status text or multi-line warnings (use @monok/solid-toast or inline copy)"
+    ],
+    "composition": [
+      "Pair inside @monok/solid-card headers or above @monok/solid-ai-suite assistant threads"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/react",
+        "version": "^0.2.0",
+        "subpath": "./saas"
+      },
+      "dependencies": {
+        "@monok-ui/design-sculpted-solid": "^0.2.0"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": ["consumer-mobile-capsule", "active-inactive-dot", "zero-blur-solid"]
+    }
+  ]
+}

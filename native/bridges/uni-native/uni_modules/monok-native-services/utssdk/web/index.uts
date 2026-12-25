@@ -1,0 +1,27 @@
+import {
+  MonokHapticStyle,
+  ActionSheetRequest,
+  ActionSheetCallbacks,
+  TriggerHaptic,
+  PresentActionSheet,
+  DismissActionSheet
+} from '../interface.uts';
+
+export const triggerHaptic: TriggerHaptic = function (_style: MonokHapticStyle): boolean {
+  return false;
+};
+
+export const presentActionSheet: PresentActionSheet = function (
+  request: ActionSheetRequest,
+  callbacks: ActionSheetCallbacks
+): boolean {
+  // Web has no native OS ActionSheet presenter; emit clean 3-phase fallback signal.
+  callbacks.onRequestClose?.(request.presentationId, 'programmatic');
+  callbacks.onWillDismiss?.(request.presentationId, 'programmatic');
+  callbacks.onDidDismiss?.(request.presentationId, 'programmatic');
+  return false;
+};
+
+export const dismissActionSheet: DismissActionSheet = function (_presentationId: string): void {
+  // No-op on Web.
+};

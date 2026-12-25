@@ -1,0 +1,33 @@
+@layer monok.components {
+  [data-mk-design="solid"] [data-scope="pin-input"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mk-solid-font-sans);
+  }
+
+  [data-mk-design="solid"] [data-scope="pin-input"][data-part="cell"] {
+    width: 42px;
+    height: 48px;
+    text-align: center;
+    border-radius: var(--mk-solid-radius-control);
+    border: 1px solid var(--mk-solid-border);
+    background: var(--mk-solid-well);
+    color: var(--mk-solid-fg-primary);
+    box-shadow: var(--mk-solid-shadow-groove);
+    font-size: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    outline: none;
+    transition: background var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy),
+      border-color var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy),
+      box-shadow var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy);
+  }
+
+  [data-mk-design="solid"] [data-scope="pin-input"][data-part="cell"]:focus,
+  [data-mk-design="solid"] [data-scope="pin-input"][data-part="cell"][data-active="true"] {
+    background: var(--mk-solid-surface);
+    border-color: var(--mk-solid-accent);
+    box-shadow: 0 0 0 3px var(--mk-solid-action-soft);
+  }
+}

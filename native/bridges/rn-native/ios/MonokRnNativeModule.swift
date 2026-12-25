@@ -1,0 +1,102 @@
+import ExpoModulesCore
+import MonokNativeCore
+
+/// Expo Modules API bridge wrapping pure-Swift `MonokNativeCore` services.
+/// Keeps zero visual component logic or duplicate native service copies.
+public final class MonokRnNativeModule: Module {
+    public func definition() -> ModuleDefinition {
+        Name("MonokRnNative")
+
+        Events("onActionSheetEvent")
+
+        Function("isAvailable") { () -> Bool in
+            return true
+        }
+
+        Function("triggerHaptic") { (styleName: String) -> Bool in
+            guard let style = MonokHapticStyle(rawValue: styleName) else {
+                return false
+            }
+            return MonokHapticsService.shared.trigger(style)
+        }
+
+        AsyncFunction("presentActionSheet") { (rawRequest: [String: Any]) -> Bool in
+            guard let presentationId = rawRequest["presentationId"] as? String else {
+                return false
+            }
+            let title = rawRequest["title"] as? String
+            let message = rawRequest["message"] as? String
+            let allowInteractiveDismiss = rawRequest["allowInteractiveDismiss"] as? Bool ?? true
+
+            let rawItems = rawRequest["items"] as? [[String: Any]] ?? []
+            let items: [ActionSheetItem] = rawItems.compactMap { dict in
+                guard let id = dict["id"] as? String,
+                      let label = dict["label"] as? String else {
+                    return nil
+                }
+                let styleRaw = dict["style"] as? String ?? "default"
+                let style = ActionSheetItemStyle(rawValue: styleRaw) ?? .default
+                let disabled = dict["disabled"] as? Bool ?? false
+                return ActionSheetItem(id: id, label: label, style: style, disabled: disabled)
+            }
+
+            let theme = (rawRequest["theme"] as? [String: Any]).flatMap { MonokThemePayload.decode(from: $0) }
+            let anchor: ActionSheetAnchor? = (rawRequest["anchor"] as? [String: Any]).flatMap { dict in
+                guard let x = dict["x"] as? Double,
+                      let y = dict["y"] as? Double,
+                      let width = dict["width"] as? Double,
+                      let height = dict["height"] as? Double else {
+                    return nil
+                }
+                return ActionSheetAnchor(x: x, y: y, width: width, height: height)
+            }
+
+            let request = ActionSheetRequest(
+                presentationId: presentationId,
+                title: title,
+                message: message,
+                items: items,
+                allowInteractiveDismiss: allowInteractiveDismiss,
+                theme: theme,
+                anchor: anchor
+            )
+
+            let callbacks = ActionSheetCallbacks(
+                onRequestClose: { [weak self] id, reason in
+                    self?.sendEvent("onActionSheetEvent", [
+                        "type": "requestClose",
+                        "presentationId": id,
+                        "reason": reason.rawValue
+                    ])
+                },
+                onWillDismiss: { [weak self] id, reason in
+                    self?.sendEvent("onActionSheetEvent", [
+                        "type": "willDismiss",
+                        "presentationId": id,
+                        "reason": reason.rawValue
+                    ])
+                },
+                onDidDismiss: { [weak self] id, reason in
+                    self?.sendEvent("onActionSheetEvent", [
+                        "type": "didDismiss",
+                        "presentationId": id,
+                        "reason": reason.rawValue
+                    ])
+                },
+                onSelect: { [weak self] id, itemId in
+                    self?.sendEvent("onActionSheetEvent", [
+                        "type": "select",
+                        "presentationId": id,
+                        "itemId": itemId
+                    ])
+                }
+            )
+
+            return MonokActionSheetService.shared.present(request: request, callbacks: callbacks)
+        }
+
+        Function("dismissActionSheet") { (presentationId: String) in
+            MonokActionSheetService.shared.dismiss(presentationId: presentationId, reason: .programmatic)
+        }
+    }
+}

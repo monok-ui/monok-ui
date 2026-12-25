@@ -12,11 +12,12 @@
     "build:tokens": "pnpm --filter @monok-ui/tokens run build",
     "build:designs": "pnpm --filter \"./design-packs/*\" run build",
     "build:styles": "pnpm --filter @monok-ui/styles run build",
-    "build": "pnpm run build:tokens && pnpm run build:designs && pnpm run build:styles && pnpm --filter @monok-ui/registry-schema run build && pnpm -r --filter \"./packages/*\" --filter \"!@monok-ui/conformance\" run build",
+    "build": "pnpm run build:tokens && pnpm run build:designs && pnpm run build:styles && pnpm --filter @monok-ui/registry-schema run build && pnpm -r --filter \"./packages/*\" --filter \"!@monok-ui/conformance\" run build && pnpm --filter @monok-ui/rn-native run build",
     "typecheck": "pnpm -r run typecheck",
     "test:conformance": "pnpm --filter @monok-ui/conformance run test",
     "test:marketplace": "pnpm --filter @monok-ui/registry-schema run test && pnpm --filter @monok-ui/cli run test && pnpm --filter @monok-ui/mcp run test",
-    "test": "pnpm run test:conformance && pnpm run test:marketplace",
+    "test:platforms": "pnpm --filter @monok-ui/wc run test && pnpm --filter @monok-ui/mp run test && pnpm --filter @monok-ui/rn-native run test",
+    "test": "pnpm run test:conformance && pnpm run test:marketplace && pnpm run test:platforms",
     "verify": "tsx scripts/verify-all.ts"
   },
   "pnpm": {

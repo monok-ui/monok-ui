@@ -68,6 +68,7 @@ export interface RnPanResponderLike {
 export interface RnPrimitives {
   View: ComponentType<any>;
   Text: ComponentType<any>;
+  TextInput?: ComponentType<any>;
   Pressable: ComponentType<any>;
   Animated?: RnAnimatedLike;
   PanResponder?: RnPanResponderLike;
@@ -102,6 +103,7 @@ function makeStableFallbackHost(tag: string): ComponentType<any> {
  */
 const FallbackView = makeStableFallbackHost('rn-view');
 const FallbackText = makeStableFallbackHost('rn-text');
+const FallbackTextInput = makeStableFallbackHost('rn-text-input');
 const FallbackPressable = makeStableFallbackHost('rn-pressable');
 
 const FALLBACK_ANIMATED: RnAnimatedLike = {
@@ -126,6 +128,7 @@ const FALLBACK_PAN_RESPONDER: RnPanResponderLike = {
 const FALLBACK_PRIMITIVES: RnPrimitives = {
   View: FallbackView,
   Text: FallbackText,
+  TextInput: FallbackTextInput,
   Pressable: FallbackPressable,
   Animated: FALLBACK_ANIMATED,
   PanResponder: FALLBACK_PAN_RESPONDER,
@@ -151,6 +154,7 @@ function tryLoadRealReactNative(): RnPrimitives | null {
         resolvedNativePrimitives = {
           View: rn.View,
           Text: rn.Text,
+          TextInput: rn.TextInput,
           Pressable: rn.Pressable,
           Animated: rn.Animated,
           PanResponder: rn.PanResponder,

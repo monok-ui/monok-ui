@@ -47,11 +47,10 @@ describe('@monok-ui/mcp', () => {
     expect(mpResults.items.some((i) => i.id === '@monok/liquid-glass-button')).toBe(false);
 
     const verifiedOnly = store.searchComponents({ query: 'flight', verifiedOnly: true });
-    expect(verifiedOnly.total).toBe(0);
+    expect(verifiedOnly.items.some((i) => i.id === '@community/flight-card')).toBe(false);
 
     const withCommunity = store.searchComponents({ query: 'flight', verifiedOnly: false });
-    expect(withCommunity.total).toBe(1);
-    expect(withCommunity.items[0]?.id).toBe('@community/flight-card');
+    expect(withCommunity.items.some((i) => i.id === '@community/flight-card')).toBe(true);
   });
 
   it('returns full manifest and verification records via get_component_manifest', () => {

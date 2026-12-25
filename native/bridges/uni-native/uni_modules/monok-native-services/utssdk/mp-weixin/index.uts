@@ -1,0 +1,68 @@
+import {
+  MonokHapticStyle,
+  ActionSheetRequest,
+  ActionSheetCallbacks,
+  TriggerHaptic,
+  PresentActionSheet,
+  DismissActionSheet
+} from '../interface.uts';
+
+export const triggerHaptic: TriggerHaptic = function (style: MonokHapticStyle): boolean {
+  const type = style == 'impactMedium' || style == 'notificationError' ? 'medium' : 'light';
+  try {
+    uni.vibrateShort({
+      type,
+      fail: () => {
+        // Non-fatal on simulators or devices without vibration motor.
+      }
+    });
+    return true;
+  } catch (_err) {
+    return false;
+  }
+};
+
+export const presentActionSheet: PresentActionSheet = function (
+  request: ActionSheetRequest,
+  callbacks: ActionSheetCallbacks
+): boolean {
+  const selectable = request.items.filter((item) => item.style != 'cancel' && item.disabled != true);
+  if (selectable.length == 0) {
+    callbacks.onRequestClose?.(request.presentationId, 'cancel');
+    callbacks.onWillDismiss?.(request.presentationId, 'cancel');
+    callbacks.onDidDismiss?.(request.presentationId, 'cancel');
+    return false;
+  }
+
+  try {
+    uni.showActionSheet({
+      title: request.title ?? '',
+      itemList: selectable.map((item) => item.label),
+      itemColor: request.theme?.fgPrimary ?? '#111318',
+      success: (res) => {
+        const chosen = selectable[res.tapIndex];
+        if (chosen != null) {
+          callbacks.onSelect?.(request.presentationId, chosen.id);
+        }
+        callbacks.onRequestClose?.(request.presentationId, 'item_select');
+        callbacks.onWillDismiss?.(request.presentationId, 'item_select');
+        callbacks.onDidDismiss?.(request.presentationId, 'item_select');
+      },
+      fail: () => {
+        callbacks.onRequestClose?.(request.presentationId, 'cancel');
+        callbacks.onWillDismiss?.(request.presentationId, 'cancel');
+        callbacks.onDidDismiss?.(request.presentationId, 'cancel');
+      }
+    });
+    return true;
+  } catch (_err) {
+    callbacks.onRequestClose?.(request.presentationId, 'programmatic');
+    callbacks.onWillDismiss?.(request.presentationId, 'programmatic');
+    callbacks.onDidDismiss?.(request.presentationId, 'programmatic');
+    return false;
+  }
+};
+
+export const dismissActionSheet: DismissActionSheet = function (_presentationId: string): void {
+  // uni.showActionSheet is controlled by the WeChat runtime and cannot be dismissed imperatively.
+};

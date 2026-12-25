@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-slider",
+  "name": "Sculpted Solid Slider",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "behaviorContract": {
+    "id": "@monok/slider",
+    "version": "1.0.0"
+  },
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Inset-groove range slider with sculpted thumb, gradient fill track, step snapping, and accessible arrow/Home/End/Page keyboard adjustments.",
+    "useWhen": [
+      "Adjusting continuous or stepped numeric values such as volume, brightness, zoom, or radius",
+      "Controls requiring immediate visual proportion feedback with commit events on release"
+    ],
+    "avoidWhen": [
+      "Exact arbitrary numbers or currency amounts where typing is faster (use @monok/solid-input)",
+      "Discrete 2–4 option mode switches (use SegmentedControl or @monok/solid-tabs)"
+    ],
+    "composition": [
+      "Display the live numeric value using tabular numerals alongside the label"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/react",
+        "version": "^0.2.0",
+        "subpath": "./controls"
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.2.0",
+        "@monok-ui/dom": "^0.2.0"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": ["step-snapping", "role-slider-aria", "keyboard-range-control", "value-commit"]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/vue",
+        "version": "^0.2.0",
+        "subpath": "./controls"
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.2.0",
+        "@monok-ui/dom": "^0.2.0"
+      },
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": ["step-snapping", "v-model-sync", "role-slider-aria", "value-commit"]
+    }
+  ]
+}

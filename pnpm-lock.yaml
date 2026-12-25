@@ -57,11 +57,15 @@ importers:
         specifier: workspace:*
         version: link:../../packages/tokens
 
+  design-packs/liquid-glass: {}
+
   design-packs/sculpted-solid:
     dependencies:
       '@monok-ui/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
+
+  native/bridges/rn-native: {}
 
   packages/angular:
     dependencies:
@@ -137,6 +141,12 @@ importers:
         specifier: workspace:*
         version: link:../registry-schema
 
+  packages/mp:
+    dependencies:
+      '@monok-ui/core':
+        specifier: workspace:*
+        version: link:../core
+
   packages/react:
     dependencies:
       '@monok-ui/core':
@@ -200,6 +210,8 @@ importers:
       vue:
         specifier: '>=3.5.0'
         version: 3.5.48(typescript@5.9.3)
+
+  packages/wc: {}
 
 packages:
 

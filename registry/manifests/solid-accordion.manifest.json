@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-accordion",
+  "name": "Sculpted Solid Accordion",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "behaviorContract": {
+    "id": "@monok/accordion",
+    "version": "1.0.0"
+  },
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Inset-hairline collapsible disclosure stack built on @monok-ui/core AccordionMachine with single/multiple expansion modes, keyboard navigation, and rotating chevron indicator.",
+    "useWhen": [
+      "FAQs, progressive-disclosure settings sections, and compact inspector panels",
+      "Keeping dense mobile or desktop screens calm until a user requests deeper details"
+    ],
+    "avoidWhen": [
+      "Switching between peer views that share the same visual stage (use @monok/solid-tabs)",
+      "AI reasoning traces with duration badges (prefer ThinkingAccordion from @monok/solid-ai-suite)"
+    ],
+    "composition": [
+      "Renders its own sculpted surface container with inset hairlines; avoid wrapping inside another bordered Card"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/react",
+        "version": "^0.2.0",
+        "subpath": "./primitives"
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.2.0",
+        "@monok-ui/dom": "^0.2.0"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": ["single-or-multiple", "inset-hairlines", "aria-expanded", "keyboard-navigation"]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/vue",
+        "version": "^0.2.0",
+        "subpath": "./primitives"
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.2.0",
+        "@monok-ui/dom": "^0.2.0"
+      },
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": ["single-or-multiple", "inset-hairlines", "aria-expanded", "keyboard-navigation"]
+    },
+    {
+      "id": "rn-ios",
+      "target": {
+        "framework": "react-native",
+        "platform": "ios",
+        "renderer": "fabric"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/react-native",
+        "version": "^0.2.0",
+        "subpath": "./primitives"
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.2.0",
+        "@monok-ui/styles": "^0.2.0"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0",
+        "react-native": ">=0.73.0"
+      },
+      "nativeCapabilities": {
+        "optional": ["haptics"],
+        "requiresNativeRebuild": false,
+        "fallback": "Skips selection haptics silently when @monok-ui/rn-native is unavailable."
+      },
+      "features": ["single-or-multiple", "accessibility-expanded", "optional-haptics"]
+    }
+  ]
+}

@@ -19,6 +19,10 @@
       "types": "./dist/connectors.d.ts",
       "import": "./dist/connectors.js"
     },
+    "./connectors-extra": {
+      "types": "./dist/connectors-extra.d.ts",
+      "import": "./dist/connectors-extra.js"
+    },
     "./normalize": {
       "types": "./dist/normalize.d.ts",
       "import": "./dist/normalize.js"

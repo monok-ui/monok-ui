@@ -1,0 +1,88 @@
+import {
+  MonokHapticStyle,
+  ActionSheetRequest,
+  ActionSheetCallbacks,
+  TriggerHaptic,
+  PresentActionSheet,
+  DismissActionSheet
+} from '../interface.uts';
+import MonokHapticsService from 'monok.core.MonokHapticsService';
+import MonokHapticStyleKt from 'monok.core.MonokHapticStyle';
+import MonokActionSheetService from 'monok.core.MonokActionSheetService';
+import ActionSheetItemKt from 'monok.core.ActionSheetItem';
+import ActionSheetItemStyleKt from 'monok.core.ActionSheetItemStyle';
+import ActionSheetRequestKt from 'monok.core.ActionSheetRequest';
+import ActionSheetCallbacksKt from 'monok.core.ActionSheetCallbacks';
+import ActionSheetDismissReasonKt from 'monok.core.ActionSheetDismissReason';
+import MonokThemePayloadKt from 'monok.core.MonokThemePayload';
+
+export const triggerHaptic: TriggerHaptic = function (style: MonokHapticStyle): boolean {
+  const activity = UTSAndroid.getUniActivity();
+  const rootView = activity?.window?.decorView;
+  const resolved = MonokHapticStyleKt.fromWireName(style);
+  if (rootView == null || resolved == null) {
+    return false;
+  }
+  return MonokHapticsService.trigger(rootView, resolved);
+};
+
+export const presentActionSheet: PresentActionSheet = function (
+  request: ActionSheetRequest,
+  callbacks: ActionSheetCallbacks
+): boolean {
+  const activity = UTSAndroid.getUniActivity();
+  if (activity == null) {
+    return false;
+  }
+
+  const items = request.items.map((item) => {
+    const style = ActionSheetItemStyleKt.fromWireName(item.style);
+    return new ActionSheetItemKt(item.id, item.label, style, item.disabled ?? false);
+  });
+
+  const theme =
+    request.theme != null
+      ? new MonokThemePayloadKt(
+          request.theme!.mode,
+          request.theme!.isDark,
+          request.theme!.canvas,
+          request.theme!.surface,
+          request.theme!.fgPrimary,
+          request.theme!.fgSecondary,
+          request.theme!.actionBackground,
+          request.theme!.actionForeground,
+          request.theme!.destructive,
+          request.theme!.radiusCard
+        )
+      : null;
+
+  const kotlinRequest = new ActionSheetRequestKt(
+    request.presentationId,
+    request.title,
+    request.message,
+    items,
+    request.allowInteractiveDismiss ?? true,
+    theme
+  );
+
+  const kotlinCallbacks: ActionSheetCallbacksKt = {
+    onRequestClose(presentationId: string, reason: ActionSheetDismissReasonKt) {
+      callbacks.onRequestClose?.(presentationId, reason.wireName);
+    },
+    onWillDismiss(presentationId: string, reason: ActionSheetDismissReasonKt) {
+      callbacks.onWillDismiss?.(presentationId, reason.wireName);
+    },
+    onDidDismiss(presentationId: string, reason: ActionSheetDismissReasonKt) {
+      callbacks.onDidDismiss?.(presentationId, reason.wireName);
+    },
+    onSelect(presentationId: string, itemId: string) {
+      callbacks.onSelect?.(presentationId, itemId);
+    }
+  };
+
+  return MonokActionSheetService.present(activity, kotlinRequest, kotlinCallbacks);
+};
+
+export const dismissActionSheet: DismissActionSheet = function (presentationId: string): void {
+  MonokActionSheetService.dismiss(presentationId, ActionSheetDismissReasonKt.PROGRAMMATIC);
+};

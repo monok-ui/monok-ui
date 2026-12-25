@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-pin-input",
+  "name": "Sculpted Solid Pin Input",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "behaviorContract": {
+    "id": "@monok/pin-input",
+    "version": "1.0.0"
+  },
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Fixed-length OTP and passcode cell input with recessed groove cells, tabular numerals, automatic focus advance, backspace retreat, paste handling, and onComplete callback.",
+    "useWhen": [
+      "One-time SMS/email verification codes, 2FA tokens, or short numeric PIN entry",
+      "High-trust confirmation steps needing clear per-character visual feedback"
+    ],
+    "avoidWhen": [
+      "Variable-length passwords, emails, or general search text (use @monok/solid-input)"
+    ],
+    "composition": [
+      "Pair with @monok/solid-button async submit morph inside verification cards or sheets"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/react",
+        "version": "^0.2.0",
+        "subpath": "./controls"
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.2.0",
+        "@monok-ui/dom": "^0.2.0"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": ["auto-advance", "paste-fill", "on-complete-callback", "tabular-nums"]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/vue",
+        "version": "^0.2.0",
+        "subpath": "./controls"
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.2.0",
+        "@monok-ui/dom": "^0.2.0"
+      },
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": ["auto-advance", "v-model-sync", "on-complete-callback", "tabular-nums"]
+    }
+  ]
+}

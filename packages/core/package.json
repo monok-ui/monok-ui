@@ -34,6 +34,66 @@
     "./tabs": {
       "types": "./dist/machines/tabs.d.ts",
       "import": "./dist/machines/tabs.js"
+    },
+    "./checkbox": {
+      "types": "./dist/machines/checkbox.d.ts",
+      "import": "./dist/machines/checkbox.js"
+    },
+    "./input": {
+      "types": "./dist/machines/input.d.ts",
+      "import": "./dist/machines/input.js"
+    },
+    "./accordion": {
+      "types": "./dist/machines/accordion.d.ts",
+      "import": "./dist/machines/accordion.js"
+    },
+    "./toast": {
+      "types": "./dist/machines/toast.d.ts",
+      "import": "./dist/machines/toast.js"
+    },
+    "./slider": {
+      "types": "./dist/machines/slider.d.ts",
+      "import": "./dist/machines/slider.js"
+    },
+    "./pin-input": {
+      "types": "./dist/machines/pin-input.d.ts",
+      "import": "./dist/machines/pin-input.js"
+    },
+    "./command": {
+      "types": "./dist/machines/command.d.ts",
+      "import": "./dist/machines/command.js"
+    },
+    "./radio-group": {
+      "types": "./dist/machines/radio-group.d.ts",
+      "import": "./dist/machines/radio-group.js"
+    },
+    "./select": {
+      "types": "./dist/machines/select.d.ts",
+      "import": "./dist/machines/select.js"
+    },
+    "./stepper": {
+      "types": "./dist/machines/stepper.d.ts",
+      "import": "./dist/machines/stepper.js"
+    },
+    "./hold-to-confirm": {
+      "types": "./dist/machines/hold-to-confirm.d.ts",
+      "import": "./dist/machines/hold-to-confirm.js"
+    },
+    "./tooltip": {
+      "types": "./dist/machines/tooltip.d.ts",
+      "import": "./dist/machines/tooltip.js"
+    },
+    "./progress": {
+      "types": "./dist/machines/progress.d.ts",
+      "import": "./dist/machines/progress.js"
+    },
+    "./popover": {
+      "types": "./dist/machines/popover.d.ts",
+      "import": "./dist/machines/popover.js"
+    },
+    "./swipe-row": {
+      "types": "./dist/machines/swipe-row.d.ts",
+      "import": "./dist/machines/swipe-row.js"
     }
   },
   "scripts": {

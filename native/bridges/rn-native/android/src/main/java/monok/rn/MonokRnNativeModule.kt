@@ -1,0 +1,115 @@
+package monok.rn
+
+import expo.modules.kotlin.modules.Module
+import expo.modules.kotlin.modules.ModuleDefinition
+import monok.core.ActionSheetCallbacks
+import monok.core.ActionSheetDismissReason
+import monok.core.ActionSheetItem
+import monok.core.ActionSheetItemStyle
+import monok.core.ActionSheetRequest
+import monok.core.MonokActionSheetService
+import monok.core.MonokHapticStyle
+import monok.core.MonokHapticsService
+import monok.core.MonokThemePayload
+
+/**
+ * Expo Modules API bridge wrapping pure-Kotlin `monok.core` services.
+ * Visual marketplace components never bundle private copies of `monok.core`.
+ */
+class MonokRnNativeModule : Module() {
+    override fun definition() = ModuleDefinition {
+        Name("MonokRnNative")
+
+        Events("onActionSheetEvent")
+
+        Function("isAvailable") { true }
+
+        Function("triggerHaptic") { styleName: String ->
+            val style = MonokHapticStyle.fromWireName(styleName) ?: return@Function false
+            val rootView = appContext.currentActivity?.window?.decorView
+            MonokHapticsService.trigger(rootView, style)
+        }
+
+        AsyncFunction("presentActionSheet") { rawRequest: Map<String, Any?> ->
+            val presentationId = rawRequest["presentationId"] as? String ?: return@AsyncFunction false
+            val title = rawRequest["title"] as? String
+            val message = rawRequest["message"] as? String
+            val allowInteractiveDismiss = rawRequest["allowInteractiveDismiss"] as? Boolean ?: true
+
+            @Suppress("UNCHECKED_CAST")
+            val rawItems = rawRequest["items"] as? List<Map<String, Any?>> ?: emptyList()
+            val items = rawItems.mapNotNull { itemMap ->
+                val id = itemMap["id"] as? String ?: return@mapNotNull null
+                val label = itemMap["label"] as? String ?: return@mapNotNull null
+                val style = ActionSheetItemStyle.fromWireName(itemMap["style"] as? String)
+                val disabled = itemMap["disabled"] as? Boolean ?: false
+                ActionSheetItem(id = id, label = label, style = style, disabled = disabled)
+            }
+
+            @Suppress("UNCHECKED_CAST")
+            val rawTheme = rawRequest["theme"] as? Map<String, Any?>
+            val theme = MonokThemePayload.fromMap(rawTheme)
+
+            val request = ActionSheetRequest(
+                presentationId = presentationId,
+                title = title,
+                message = message,
+                items = items,
+                allowInteractiveDismiss = allowInteractiveDismiss,
+                theme = theme
+            )
+
+            val callbacks = object : ActionSheetCallbacks {
+                override fun onRequestClose(presentationId: String, reason: ActionSheetDismissReason) {
+                    sendEvent(
+                        "onActionSheetEvent",
+                        mapOf(
+                            "type" to "requestClose",
+                            "presentationId" to presentationId,
+                            "reason" to reason.wireName
+                        )
+                    )
+                }
+
+                override fun onWillDismiss(presentationId: String, reason: ActionSheetDismissReason) {
+                    sendEvent(
+                        "onActionSheetEvent",
+                        mapOf(
+                            "type" to "willDismiss",
+                            "presentationId" to presentationId,
+                            "reason" to reason.wireName
+                        )
+                    )
+                }
+
+                override fun onDidDismiss(presentationId: String, reason: ActionSheetDismissReason) {
+                    sendEvent(
+                        "onActionSheetEvent",
+                        mapOf(
+                            "type" to "didDismiss",
+                            "presentationId" to presentationId,
+                            "reason" to reason.wireName
+                        )
+                    )
+                }
+
+                override fun onSelect(presentationId: String, itemId: String) {
+                    sendEvent(
+                        "onActionSheetEvent",
+                        mapOf(
+                            "type" to "select",
+                            "presentationId" to presentationId,
+                            "itemId" to itemId
+                        )
+                    )
+                }
+            }
+
+            MonokActionSheetService.present(appContext.currentActivity, request, callbacks)
+        }
+
+        Function("dismissActionSheet") { presentationId: String ->
+            MonokActionSheetService.dismiss(presentationId, ActionSheetDismissReason.PROGRAMMATIC)
+        }
+    }
+}
