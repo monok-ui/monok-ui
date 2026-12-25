@@ -19,11 +19,14 @@ export interface VirtualWindowResult {
 }
 
 export function computeVirtualWindow(input: VirtualWindowInput): VirtualWindowResult {
-  const totalCount = Math.max(0, Math.floor(input.totalCount));
-  const itemHeight = Math.max(1, input.itemHeight);
-  const viewportHeight = Math.max(0, input.viewportHeight);
-  const scrollTop = Math.max(0, input.scrollTop);
-  const overscan = Math.max(0, Math.floor(input.overscan ?? 3));
+  const totalCount = Number.isFinite(input.totalCount) ? Math.max(0, Math.floor(input.totalCount)) : 0;
+  const itemHeight = Number.isFinite(input.itemHeight) ? Math.max(1, input.itemHeight) : 1;
+  const viewportHeight = Number.isFinite(input.viewportHeight) ? Math.max(0, input.viewportHeight) : 0;
+  const scrollTop = Number.isFinite(input.scrollTop) ? Math.max(0, input.scrollTop) : 0;
+  const overscan =
+    input.overscan !== undefined && Number.isFinite(input.overscan)
+      ? Math.max(0, Math.floor(input.overscan))
+      : 3;
 
   const totalHeight = totalCount * itemHeight;
   if (totalCount === 0) {

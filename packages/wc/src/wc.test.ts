@@ -15,6 +15,7 @@ import {
   MONOK_EDITABLE_TAG,
   MONOK_EMPTY_STATE_TAG,
   MONOK_ERROR_SUMMARY_TAG,
+  MONOK_FIELDSET_TAG,
   MONOK_HISTORY_CONTROLS_TAG,
   MONOK_KBD_SHORTCUT_TAG,
   MONOK_LIVE_REGION_TAG,
@@ -25,6 +26,7 @@ import {
   MONOK_PASSWORD_INPUT_TAG,
   MONOK_PROGRESS_TAG,
   MONOK_RATING_TAG,
+  MONOK_REORDER_LIST_TAG,
   MONOK_SCROLL_AREA_TAG,
   MONOK_SLIDER_TAG,
   MONOK_STEPS_BAR_TAG,
@@ -51,6 +53,7 @@ import {
   registerMonokEditable,
   registerMonokEmptyState,
   registerMonokErrorSummary,
+  registerMonokFieldset,
   registerMonokHistoryControls,
   registerMonokKbdShortcut,
   registerMonokLiveRegion,
@@ -61,6 +64,7 @@ import {
   registerMonokPasswordInput,
   registerMonokProgress,
   registerMonokRating,
+  registerMonokReorderList,
   registerMonokScrollArea,
   registerMonokSlider,
   registerMonokStepsBar,
@@ -90,6 +94,7 @@ import {
   type MonokEditableElement,
   type MonokEmptyStateElement,
   type MonokErrorSummaryElement,
+  type MonokFieldsetElement,
   type MonokHistoryActionDetail,
   type MonokHistoryControlsElement,
   type MonokKbdShortcutElement,
@@ -103,6 +108,8 @@ import {
   type MonokPasswordVisibilityDetail,
   type MonokProgressElement,
   type MonokRatingElement,
+  type MonokReorderDetail,
+  type MonokReorderListElement,
   type MonokScrollAreaElement,
   type MonokSliderElement,
   type MonokStepsBarElement,
@@ -157,6 +164,8 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     registerMonokToolbar();
     registerMonokBreadcrumbs();
     registerMonokTagInput();
+    registerMonokFieldset();
+    registerMonokReorderList();
     document.body.innerHTML = '';
   });
 
@@ -2302,5 +2311,273 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     input.dispatchEvent(plainPaste);
     expect(plainPaste.defaultPrevented).toBe(false);
     expect(host.tags).toEqual(['Core', 'DOM', 'wc', 'mp', 'Tokens']);
+  });
+
+  it('guards disconnected attributeChangedCallback on Wave 30 WC elements', () => {
+    const fs = document.createElement(MONOK_FIELDSET_TAG) as MonokFieldsetElement;
+    fs.setAttribute('disabled', '');
+    fs.setAttribute('label', 'Shipping');
+    expect(fs.hasAttribute('data-scope')).toBe(false);
+    expect(fs.hasAttribute('data-disabled')).toBe(false);
+
+    const list = document.createElement(MONOK_REORDER_LIST_TAG) as MonokReorderListElement;
+    list.setAttribute('disabled', '');
+    list.setAttribute('label', 'Priority queue');
+    expect(list.hasAttribute('data-scope')).toBe(false);
+    expect(list.hasAttribute('data-count')).toBe(false);
+
+    expect(registerMonokFieldset()).toBe(false);
+    expect(registerMonokReorderList()).toBe(false);
+  });
+
+  it('links [data-part="description"] via aria-describedby and syncs disabled cleanly on mk-wc-fieldset', () => {
+    const host = document.createElement(MONOK_FIELDSET_TAG) as MonokFieldsetElement;
+    const fieldset = document.createElement('fieldset');
+    fieldset.setAttribute('aria-describedby', 'existing-hint');
+    const legend = document.createElement('legend');
+    legend.textContent = 'Notifications';
+    const desc = document.createElement('p');
+    desc.setAttribute('data-part', 'description');
+    desc.textContent = 'Choose how release updates arrive.';
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    fieldset.append(legend, desc, input);
+    host.appendChild(fieldset);
+    document.body.appendChild(host);
+
+    // Non-destructive child identity preserved and aria-describedby merged
+    expect(host.firstChild).toBe(fieldset);
+    expect(fieldset.contains(desc)).toBe(true);
+    expect(desc.id.length).toBeGreaterThan(0);
+    expect(fieldset.getAttribute('aria-describedby')).toBe(`existing-hint ${desc.id}`);
+    expect(fieldset.disabled).toBe(false);
+    expect(host.getAttribute('data-disabled')).toBe('false');
+
+    // Enabling disabled syncs onto inner fieldset and ARIA
+    host.setAttribute('disabled', '');
+    expect(fieldset.disabled).toBe(true);
+    expect(fieldset.getAttribute('aria-disabled')).toBe('true');
+    expect(host.getAttribute('data-disabled')).toBe('true');
+
+    // Explicit disabled="false" and attribute removal both re-enable cleanly
+    host.setAttribute('disabled', 'false');
+    expect(fieldset.disabled).toBe(false);
+    expect(fieldset.hasAttribute('aria-disabled')).toBe(false);
+    expect(host.getAttribute('data-disabled')).toBe('false');
+
+    host.setAttribute('disabled', '');
+    host.removeAttribute('disabled');
+    expect(fieldset.disabled).toBe(false);
+    expect(host.getAttribute('data-disabled')).toBe('false');
+
+    // Preserves hand-authored disabled on <fieldset> when host omits disabled attr
+    const manualHost = document.createElement(MONOK_FIELDSET_TAG) as MonokFieldsetElement;
+    const manualFs = document.createElement('fieldset');
+    manualFs.disabled = true;
+    const manualDesc = document.createElement('p');
+    manualDesc.id = 'custom-desc';
+    manualDesc.setAttribute('data-part', 'description');
+    manualDesc.textContent = 'Locked by policy.';
+    manualFs.appendChild(manualDesc);
+    manualHost.appendChild(manualFs);
+    document.body.appendChild(manualHost);
+    expect(manualFs.disabled).toBe(true);
+    expect(manualFs.getAttribute('aria-describedby')).toBe('custom-desc');
+    expect(manualHost.getAttribute('data-disabled')).toBe('true');
+  });
+
+  it('reorders via move-up/move-down buttons, updates boundary disabled states, emits mk-reorder, and announces on mk-wc-reorder-list', () => {
+    const host = document.createElement(MONOK_REORDER_LIST_TAG) as MonokReorderListElement;
+    const list = document.createElement('ul');
+    list.setAttribute('data-part', 'list');
+
+    const makeItem = (id: string, title: string) => {
+      const li = document.createElement('li');
+      li.setAttribute('data-part', 'item');
+      li.setAttribute('data-id', id);
+      const label = document.createElement('span');
+      label.setAttribute('data-part', 'label');
+      label.textContent = title;
+      const up = document.createElement('button');
+      up.type = 'button';
+      up.setAttribute('data-part', 'move-up');
+      up.textContent = 'Up';
+      const down = document.createElement('button');
+      down.type = 'button';
+      down.setAttribute('data-part', 'move-down');
+      down.textContent = 'Down';
+      li.append(label, up, down);
+      return { li, up, down };
+    };
+
+    const a = makeItem('a', 'Alpha');
+    const b = makeItem('b', 'Beta');
+    const c = makeItem('c', 'Gamma');
+    list.append(a.li, b.li, c.li);
+
+    const announcer = document.createElement('div');
+    announcer.setAttribute('data-part', 'announcer');
+    host.append(list, announcer);
+    document.body.appendChild(host);
+
+    // Initial boundary states
+    expect(a.up.disabled).toBe(true);
+    expect(a.down.disabled).toBe(false);
+    expect(b.up.disabled).toBe(false);
+    expect(b.down.disabled).toBe(false);
+    expect(c.up.disabled).toBe(false);
+    expect(c.down.disabled).toBe(true);
+    expect(announcer.getAttribute('aria-live')).toBe('polite');
+    expect(host.getOrderedIds()).toEqual(['a', 'b', 'c']);
+
+    const events: MonokReorderDetail[] = [];
+    host.addEventListener('mk-reorder', (ev) => {
+      events.push((ev as CustomEvent<MonokReorderDetail>).detail);
+    });
+
+    // Move Beta up -> [b, a, c]
+    b.up.focus();
+    b.up.click();
+    expect(host.getOrderedIds()).toEqual(['b', 'a', 'c']);
+    expect(b.up.disabled).toBe(true);
+    expect(a.up.disabled).toBe(false);
+    expect(c.down.disabled).toBe(true);
+    // Focus stays inside Beta on opposite enabled button when move-up becomes disabled
+    expect(document.activeElement).toBe(b.down);
+    expect(announcer.textContent).toContain('Moved Beta to position 1 of 3');
+    expect(events[0]).toEqual({
+      orderedIds: ['b', 'a', 'c'],
+      movedId: 'b',
+      fromIndex: 1,
+      toIndex: 0,
+    });
+
+    // Move Alpha down -> [b, c, a]
+    a.down.click();
+    expect(host.getOrderedIds()).toEqual(['b', 'c', 'a']);
+    expect(a.down.disabled).toBe(true);
+    expect(c.down.disabled).toBe(false);
+
+    // Disabled host disables all move buttons and blocks clicks
+    host.setAttribute('disabled', '');
+    expect(b.down.disabled).toBe(true);
+    expect(a.up.disabled).toBe(true);
+    a.up.click();
+    expect(host.getOrderedIds()).toEqual(['b', 'c', 'a']);
+    expect(events).toHaveLength(2);
+  });
+
+  it('supports IME-safe keyboard Space/Enter pick up, ArrowUp/ArrowDown move, and drop on mk-wc-reorder-list', () => {
+    const host = document.createElement(MONOK_REORDER_LIST_TAG) as MonokReorderListElement;
+    const list = document.createElement('div');
+    list.setAttribute('data-part', 'list');
+    const items = [
+      ['one', 'First'],
+      ['two', 'Second'],
+      ['three', 'Third'],
+    ].map(([id, title]) => {
+      const el = document.createElement('div');
+      el.setAttribute('data-part', 'item');
+      el.setAttribute('data-id', id!);
+      const label = document.createElement('span');
+      label.setAttribute('data-part', 'label');
+      label.textContent = title!;
+      el.appendChild(label);
+      return el;
+    });
+    list.append(...items);
+    const announcer = document.createElement('div');
+    announcer.setAttribute('data-part', 'announcer');
+    host.append(list, announcer);
+    document.body.appendChild(host);
+
+    const events: MonokReorderDetail[] = [];
+    host.addEventListener('mk-reorder', (ev) => {
+      events.push((ev as CustomEvent<MonokReorderDetail>).detail);
+    });
+
+    // IME composing Space/Enter must be ignored
+    items[0]!.dispatchEvent(
+      new KeyboardEvent('keydown', { key: ' ', isComposing: true, bubbles: true, cancelable: true })
+    );
+    items[0]!.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', keyCode: 229, bubbles: true, cancelable: true })
+    );
+    expect(items[0]!.hasAttribute('data-grabbed')).toBe(false);
+
+    // Space picks up item 0, ArrowDown twice moves to position 3, Enter drops and emits once
+    items[0]!.dispatchEvent(
+      new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true })
+    );
+    expect(items[0]!.getAttribute('data-grabbed')).toBe('true');
+    expect(host.getAttribute('data-grabbing')).toBe('true');
+    expect(announcer.textContent).toContain('Picked up First');
+
+    items[0]!.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true })
+    );
+    items[0]!.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true })
+    );
+    expect(host.getOrderedIds()).toEqual(['two', 'three', 'one']);
+    expect(events).toHaveLength(0);
+
+    items[0]!.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })
+    );
+    expect(items[0]!.hasAttribute('data-grabbed')).toBe(false);
+    expect(host.hasAttribute('data-grabbing')).toBe(false);
+    expect(announcer.textContent).toContain('Dropped First at position 3 of 3');
+    expect(events).toEqual([
+      {
+        orderedIds: ['two', 'three', 'one'],
+        movedId: 'one',
+        fromIndex: 0,
+        toIndex: 2,
+      },
+    ]);
+  });
+
+  it('reverts grabbed item to origin index on Escape without emitting mk-reorder on mk-wc-reorder-list', () => {
+    const host = document.createElement(MONOK_REORDER_LIST_TAG) as MonokReorderListElement;
+    const list = document.createElement('div');
+    list.setAttribute('data-part', 'list');
+    const items = ['x', 'y', 'z'].map((id) => {
+      const el = document.createElement('div');
+      el.setAttribute('data-part', 'item');
+      el.setAttribute('data-id', id);
+      el.textContent = id.toUpperCase();
+      return el;
+    });
+    list.append(...items);
+    const announcer = document.createElement('div');
+    announcer.setAttribute('data-part', 'announcer');
+    host.append(list, announcer);
+    document.body.appendChild(host);
+
+    const events: MonokReorderDetail[] = [];
+    host.addEventListener('mk-reorder', (ev) => {
+      events.push((ev as CustomEvent<MonokReorderDetail>).detail);
+    });
+
+    items[2]!.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })
+    );
+    items[2]!.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true, cancelable: true })
+    );
+    items[2]!.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true, cancelable: true })
+    );
+    expect(host.getOrderedIds()).toEqual(['z', 'x', 'y']);
+
+    items[2]!.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })
+    );
+    expect(host.getOrderedIds()).toEqual(['x', 'y', 'z']);
+    expect(items[2]!.hasAttribute('data-grabbed')).toBe(false);
+    expect(host.hasAttribute('data-grabbing')).toBe(false);
+    expect(announcer.textContent).toContain('Cancelled move');
+    expect(events).toEqual([]);
   });
 });

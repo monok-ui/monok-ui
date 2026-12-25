@@ -1022,6 +1022,63 @@
       }
     },
     {
+      "id": "@monok/password-strength",
+      "name": "PasswordStrengthMeter & Evaluator",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "behaviorContract": {
+        "id": "@monok/password-strength",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/password-strength.manifest.json",
+      "ai": {
+        "summary": "Zero-dependency password strength evaluator (@monok-ui/core ./password-strength) with common-password cap, projecting directly into WHATWG <Meter /> across React, Vue, and React Native.",
+        "useWhen": [
+          "Signup or change-password flows displaying real-time strength guidance"
+        ],
+        "avoidWhen": [
+          "Server-side password hashing or breach database checks"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios",
+            "renderer": "fabric"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/presence",
       "name": "Interruptible Presence Lifecycle Contract",
       "version": "0.2.0",
@@ -1085,6 +1142,73 @@
           "target": {
             "framework": "react",
             "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/read-more-back-top",
+      "name": "ReadMore, BackTop & PullRefresh FSM",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "behaviorContract": {
+        "id": "@monok/pull-refresh",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/read-more-back-top.manifest.json",
+      "ai": {
+        "summary": "Accessible mobile/web text & scroll utilities: ReadMore (aria-expanded line clamp across React/Vue/Angular), BackTop (44px target, safe-area-inset-bottom, reduced-motion), and zero-DOM PullRefresh FSM (@monok-ui/core ./pull-refresh).",
+        "useWhen": [
+          "Clamping long mobile descriptions with expandable toggles",
+          "Adding safe-area BackTop buttons or pull-to-refresh gesture state machines"
+        ],
+        "avoidWhen": [
+          "Full virtualized infinite feeds (pair with VirtualList)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "pull-refresh-core-rn",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios",
+            "renderer": "fabric"
           },
           "distribution": "package",
           "maturity": "preview"
@@ -5585,7 +5709,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/uni-app-sfc.manifest.json",
       "ai": {
-        "summary": "Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput models, and 46 easycom Vue 3 SFC templates.",
+        "summary": "Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime models, and 50 easycom Vue 3 SFC templates.",
         "useWhen": [
           "Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals"
         ],
@@ -5630,7 +5754,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/wc-primitives.manifest.json",
       "ai": {
-        "summary": "36 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.",
+        "summary": "38 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.",
         "useWhen": [
           "Integrating Sculpted Solid primitives into Svelte 5, SolidJS, Astro, Angular, or plain HTML without wrapper overhead"
         ],

@@ -29,9 +29,11 @@ export type CarouselEvent =
 export type CarouselMachine = Machine<CarouselSnapshot, CarouselEvent, CarouselProps>;
 
 function clampIndex(idx: number, count: number, loop: boolean): number {
-  if (count <= 0) return 0;
-  if (loop) return ((idx % count) + count) % count;
-  return Math.min(count - 1, Math.max(0, idx));
+  const safeCount = Number.isFinite(count) ? Math.max(0, Math.floor(count)) : 0;
+  if (safeCount <= 0) return 0;
+  const safeIdx = Number.isFinite(idx) ? Math.floor(idx) : 0;
+  if (loop) return ((safeIdx % safeCount) + safeCount) % safeCount;
+  return Math.min(safeCount - 1, Math.max(0, safeIdx));
 }
 
 /**

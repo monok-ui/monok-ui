@@ -1937,6 +1937,239 @@ const tagInputCss = `@layer monok.components {
 }
 `;
 
+const fieldsetCss = `@layer monok.components {
+  [data-mk-design="editorial"] [data-scope="fieldset"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mk-editorial-space-2);
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    color: var(--mk-editorial-fg-primary);
+  }
+
+  [data-mk-design="editorial"] [data-scope="fieldset"] fieldset,
+  [data-mk-design="editorial"] [data-scope="fieldset"][data-part="control"] {
+    margin: 0;
+    padding-block: var(--mk-editorial-space-4);
+    padding-inline: var(--mk-editorial-space-5);
+    border: 1px solid var(--mk-editorial-border-strong);
+    border-radius: var(--mk-editorial-radius-card);
+    background: var(--mk-editorial-surface);
+    color: var(--mk-editorial-fg-primary);
+    display: flex;
+    flex-direction: column;
+    gap: var(--mk-editorial-space-3);
+    min-inline-size: 0;
+  }
+
+  [data-mk-design="editorial"] [data-scope="fieldset"] legend,
+  [data-mk-design="editorial"] [data-scope="fieldset"] [data-part="legend"] {
+    padding-inline: 6px;
+    font-family: var(--mk-editorial-font-sans);
+    font-size: var(--mk-editorial-text-lg);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--mk-editorial-fg-primary);
+  }
+
+  [data-mk-design="editorial"] [data-scope="fieldset"] [data-part="description"] {
+    margin: 0;
+    font-size: var(--mk-editorial-text-xs);
+    line-height: 1.5;
+    color: var(--mk-editorial-fg-secondary);
+  }
+
+  [data-mk-design="editorial"] [data-scope="fieldset"] [data-part="error"] {
+    margin: 0;
+    font-size: var(--mk-editorial-text-xs);
+    color: var(--mk-editorial-danger-text);
+  }
+
+  [data-mk-design="editorial"] [data-scope="fieldset"][data-disabled="true"],
+  [data-mk-design="editorial"] [data-scope="fieldset"] fieldset:disabled {
+    opacity: 0.45;
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="editorial"] [data-scope="fieldset"] fieldset,
+    [data-mk-design="editorial"] [data-scope="fieldset"][data-part="control"] {
+      background: Canvas;
+      color: CanvasText;
+      border-color: ButtonText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="fieldset"] legend,
+    [data-mk-design="editorial"] [data-scope="fieldset"] [data-part="legend"],
+    [data-mk-design="editorial"] [data-scope="fieldset"] [data-part="description"] {
+      color: CanvasText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="fieldset"][data-disabled="true"],
+    [data-mk-design="editorial"] [data-scope="fieldset"] fieldset:disabled {
+      opacity: 1;
+      color: GrayText;
+      border-color: GrayText;
+    }
+  }
+}
+`;
+
+const reorderListCss = `@layer monok.components {
+  [data-mk-design="editorial"] [data-scope="reorder-list"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mk-editorial-space-2);
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    color: var(--mk-editorial-fg-primary);
+  }
+
+  [data-mk-design="editorial"] [data-scope="reorder-list"] [data-part="list"] {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-block-start: 1px solid var(--mk-editorial-border-strong);
+    border-block-end: 1px solid var(--mk-editorial-border-strong);
+    background: var(--mk-editorial-surface);
+  }
+
+  [data-mk-design="editorial"] [data-scope="reorder-list"] [data-part="item"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--mk-editorial-space-3);
+    padding-block: 10px;
+    padding-inline: 14px;
+    background: var(--mk-editorial-surface);
+    color: var(--mk-editorial-fg-primary);
+    border-inline-start: 2px solid transparent;
+    transition:
+      background var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet),
+      border-color var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet);
+  }
+
+  [data-mk-design="editorial"] [data-scope="reorder-list"] [data-part="item"] + [data-part="item"] {
+    border-block-start: 1px solid var(--mk-editorial-hairline);
+  }
+
+  [data-mk-design="editorial"] [data-scope="reorder-list"] [data-part="item"][data-grabbed="true"] {
+    background: var(--mk-editorial-accent-soft);
+    border-inline-start-color: var(--mk-editorial-accent);
+  }
+
+  [data-mk-design="editorial"] [data-scope="reorder-list"] [data-part="item"]:focus-visible,
+  [data-mk-design="editorial"] [data-scope="reorder-list"] [data-part="handle"]:focus-visible {
+    outline: 2px solid var(--mk-editorial-accent);
+    outline-offset: -2px;
+  }
+
+  [data-mk-design="editorial"] [data-scope="reorder-list"] [data-part="label"] {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    font-size: var(--mk-editorial-text-sm);
+    font-weight: 500;
+  }
+
+  [data-mk-design="editorial"] [data-scope="reorder-list"] [data-part="actions"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  [data-mk-design="editorial"] [data-scope="reorder-list"] [data-part="move-up"],
+  [data-mk-design="editorial"] [data-scope="reorder-list"] [data-part="move-down"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 28px;
+    padding-block: 4px;
+    padding-inline: 10px;
+    border: 1px solid var(--mk-editorial-border-strong);
+    border-radius: var(--mk-editorial-radius-control);
+    background: var(--mk-editorial-surface);
+    color: var(--mk-editorial-fg-primary);
+    font-family: inherit;
+    font-size: var(--mk-editorial-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  [data-mk-design="editorial"] [data-scope="reorder-list"] [data-part="move-up"]:hover:not(:disabled),
+  [data-mk-design="editorial"] [data-scope="reorder-list"] [data-part="move-down"]:hover:not(:disabled) {
+    background: var(--mk-editorial-hover);
+  }
+
+  [data-mk-design="editorial"] [data-scope="reorder-list"] [data-part="move-up"]:disabled,
+  [data-mk-design="editorial"] [data-scope="reorder-list"] [data-part="move-down"]:disabled,
+  [data-mk-design="editorial"] [data-scope="reorder-list"] [data-part="move-up"][aria-disabled="true"],
+  [data-mk-design="editorial"] [data-scope="reorder-list"] [data-part="move-down"][aria-disabled="true"] {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  [data-mk-design="editorial"] [data-scope="reorder-list"] [data-part="move-up"]:focus-visible,
+  [data-mk-design="editorial"] [data-scope="reorder-list"] [data-part="move-down"]:focus-visible {
+    outline: 2px solid var(--mk-editorial-accent);
+    outline-offset: 2px;
+  }
+
+  [data-mk-design="editorial"] [data-scope="reorder-list"] [data-part="announcer"] {
+    font-size: var(--mk-editorial-text-xs);
+    color: var(--mk-editorial-fg-secondary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="editorial"] [data-scope="reorder-list"] [data-part="item"] {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="editorial"] [data-scope="reorder-list"] [data-part="list"] {
+      background: Canvas;
+      border-color: ButtonText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="reorder-list"] [data-part="item"] {
+      background: Canvas;
+      color: CanvasText;
+      border-block-start-color: ButtonText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="reorder-list"] [data-part="item"][data-grabbed="true"] {
+      background: Highlight;
+      color: HighlightText;
+      border-inline-start-color: Highlight;
+    }
+
+    [data-mk-design="editorial"] [data-scope="reorder-list"] [data-part="move-up"],
+    [data-mk-design="editorial"] [data-scope="reorder-list"] [data-part="move-down"] {
+      background: ButtonFace;
+      color: ButtonText;
+      border-color: ButtonText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="reorder-list"] [data-part="move-up"]:disabled,
+    [data-mk-design="editorial"] [data-scope="reorder-list"] [data-part="move-down"]:disabled {
+      opacity: 1;
+      color: GrayText;
+      border-color: GrayText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="reorder-list"] [data-part="item"]:focus-visible,
+    [data-mk-design="editorial"] [data-scope="reorder-list"] [data-part="move-up"]:focus-visible,
+    [data-mk-design="editorial"] [data-scope="reorder-list"] [data-part="move-down"]:focus-visible {
+      outline: 2px solid Highlight;
+    }
+  }
+}
+`;
+
 const parts: Record<string, string> = {
   'button.css': buttonCss,
   'card.css': cardCss,
@@ -1956,6 +2189,8 @@ const parts: Record<string, string> = {
   'toolbar.css': toolbarCss,
   'breadcrumbs.css': breadcrumbsCss,
   'tag-input.css': tagInputCss,
+  'fieldset.css': fieldsetCss,
+  'reorder-list.css': reorderListCss,
 };
 
 fs.writeFileSync(path.join(distDir, 'tokens.web.css'), compiled.webCss, 'utf8');
@@ -1968,4 +2203,4 @@ fs.writeFileSync(
   ['@layer monok.tokens, monok.components;', compiled.webCss, ...Object.values(parts)].join('\n'),
   'utf8'
 );
-console.log('[design-editorial] Built scoped editorial tokens & 18 component stylesheets (zero-blur, RTL logical, forced-colors).');
+console.log('[design-editorial] Built scoped editorial tokens & 20 component stylesheets (zero-blur, RTL logical, forced-colors).');

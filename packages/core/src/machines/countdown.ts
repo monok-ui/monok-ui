@@ -46,15 +46,19 @@ export type CountdownEvent =
 
 export type CountdownMachine = Machine<CountdownSnapshot, CountdownEvent, CountdownProps>;
 
+function safeNonNegInt(n: number): number {
+  return Number.isFinite(n) ? Math.max(0, Math.floor(n)) : 0;
+}
+
 function pad2(n: number): string {
-  return String(Math.max(0, Math.floor(n))).padStart(2, '0');
+  return String(safeNonNegInt(n)).padStart(2, '0');
 }
 
 export function formatCountdownMs(
   remainingMs: number,
   options?: { showDays?: boolean; showMilliseconds?: boolean }
 ): CountdownParts {
-  const clamped = Math.max(0, Math.floor(remainingMs));
+  const clamped = safeNonNegInt(remainingMs);
   const days = options?.showDays ? Math.floor(clamped / 86_400_000) : 0;
   const remAfterDays = options?.showDays ? clamped % 86_400_000 : clamped;
   const hours = Math.floor(remAfterDays / 3_600_000);
@@ -77,11 +81,11 @@ export function formatCountdownMs(
  * Pure zero-DOM Behavior Contract `@monok/countdown@1` (Vant 4 / NutUI 4 inspired).
  */
 export function createCountdownMachine(initialProps: CountdownProps): CountdownMachine {
-  const startDuration = Math.max(0, Math.floor(initialProps.durationMs));
+  const startDuration = safeNonNegInt(initialProps.durationMs);
   const initialRunning = (initialProps.autoStart ?? true) && startDuration > 0;
 
   const project = (internal: CountdownInternalState, props: CountdownProps): CountdownSnapshot => {
-    const durationMs = Math.max(0, Math.floor(props.durationMs));
+    const durationMs = safeNonNegInt(props.durationMs);
     const parts = formatCountdownMs(internal.remainingMs, {
       showDays: props.showDays,
       showMilliseconds: props.showMilliseconds,
@@ -124,7 +128,7 @@ export function createCountdownMachine(initialProps: CountdownProps): CountdownM
           return { ...state, running: false };
         }
         case 'RESET': {
-          const nextDuration = Math.max(0, Math.floor(event.durationMs ?? props.durationMs));
+          const nextDuration = safeNonNegInt(event.durationMs ?? props.durationMs);
           return {
             remainingMs: nextDuration,
             running: (props.autoStart ?? false) && nextDuration > 0,
@@ -134,7 +138,7 @@ export function createCountdownMachine(initialProps: CountdownProps): CountdownM
         }
         case 'TICK': {
           if (!state.running || state.completed) return state;
-          const elapsed = Math.max(0, Math.floor(event.elapsedMs));
+          const elapsed = safeNonNegInt(event.elapsedMs);
           const nextRemaining = Math.max(0, state.remainingMs - elapsed);
           if (nextRemaining === 0) {
             effects.defer(() => props.onFinish?.());

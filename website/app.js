@@ -39,6 +39,20 @@ const LOCALE_STRINGS = {
     copyAiContextDone: 'Copied',
     copyAiContextToast: 'AI context snippet copied to clipboard',
     copyAiContextError: 'Could not copy AI context snippet',
+    packCompareTitle: 'Design Packs',
+    packCompareSub: 'Isolated CSS token layers — mix safely on one page',
+    packSolidName: 'Sculpted Solid',
+    packSolidSpec: '25 CSS · zero-blur',
+    packSolidDesc:
+      'Tactile zero-blur surfaces with inset top highlights and Crisp / Matte / Warm presets.',
+    packEditorialName: 'Editorial',
+    packEditorialSpec: '20 CSS · zero-blur',
+    packEditorialDesc:
+      'Ink & serif hairlines, zero corner radii, and calm editorial motion with zero blur.',
+    packGlassName: 'Liquid Glass',
+    packGlassSpec: '19 CSS · optical + fallbacks',
+    packGlassDesc:
+      'Optional specular lens surfaces with reduced-transparency, no-supports, and forced-colors fallbacks.',
     countAll: (n) => `${n} items`,
     countFiltered: (shown, total) => `Showing ${shown} of ${total}`,
   },
@@ -75,6 +89,17 @@ const LOCALE_STRINGS = {
     copyAiContextDone: '已复制',
     copyAiContextToast: '已复制 AI 上下文片段到剪贴板',
     copyAiContextError: '无法复制 AI 上下文片段',
+    packCompareTitle: '设计包对比',
+    packCompareSub: '严格隔离的 CSS Token 层，可在同一页面安全混用',
+    packSolidName: 'Sculpted Solid',
+    packSolidSpec: '25 CSS · 零模糊',
+    packSolidDesc: '零模糊实体立体表面，内置 Crisp / Matte / Warm 三套预设。',
+    packEditorialName: 'Editorial',
+    packEditorialSpec: '20 CSS · 零模糊',
+    packEditorialDesc: '墨水与衬线细线排版、零圆角与克制动效，全程零模糊。',
+    packGlassName: 'Liquid Glass',
+    packGlassSpec: '19 CSS · 光学 + 降级',
+    packGlassDesc: '可选高光透镜表面，内置降透明度、无 supports 与 forced-colors 完整降级。',
     countAll: (n) => `共 ${n} 项`,
     countFiltered: (shown, total) => `显示 ${shown} / ${total} 项`,
   },
@@ -111,6 +136,17 @@ const LOCALE_STRINGS = {
     copyAiContextDone: 'تم النسخ',
     copyAiContextToast: 'تم نسخ سياق AI إلى الحافظة',
     copyAiContextError: 'تعذر نسخ سياق AI',
+    packCompareTitle: 'مقارنة حزم التصميم',
+    packCompareSub: 'طبقات CSS معزولة بالكامل يمكن مزجها بأمان في صفحة واحدة',
+    packSolidName: 'Sculpted Solid',
+    packSolidSpec: '25 CSS · بدون تمويه',
+    packSolidDesc: 'أسطح ملموسة بدون تمويه مع إعدادات Crisp وMatte وWarm.',
+    packEditorialName: 'Editorial',
+    packEditorialSpec: '20 CSS · بدون تمويه',
+    packEditorialDesc: 'خطوط تحريرية دقيقة وزوايا حادة وحركة هادئة بدون تمويه.',
+    packGlassName: 'Liquid Glass',
+    packGlassSpec: '19 CSS · بصري + بدائل',
+    packGlassDesc: 'أسطح بصرية اختيارية مع بدائل كاملة لتقليل الشفافية والتباين العالي.',
     countAll: (n) => `${n} عنصر`,
     countFiltered: (shown, total) => `عرض ${shown} من ${total}`,
   },
@@ -459,6 +495,17 @@ function applyLocale(locale, options = {}) {
   setTextById('empty-title', strings.emptyTitle);
   setTextById('empty-desc', strings.emptyDesc);
   setTextById('copy-ai-context-btn', strings.copyAiContext);
+  setTextById('pack-compare-title', strings.packCompareTitle);
+  setTextById('pack-compare-sub', strings.packCompareSub);
+  setTextById('pack-solid-name', strings.packSolidName);
+  setTextById('pack-solid-spec', strings.packSolidSpec);
+  setTextById('pack-solid-desc', strings.packSolidDesc);
+  setTextById('pack-editorial-name', strings.packEditorialName);
+  setTextById('pack-editorial-spec', strings.packEditorialSpec);
+  setTextById('pack-editorial-desc', strings.packEditorialDesc);
+  setTextById('pack-glass-name', strings.packGlassName);
+  setTextById('pack-glass-spec', strings.packGlassSpec);
+  setTextById('pack-glass-desc', strings.packGlassDesc);
 
   const searchInput = document.getElementById('search-input');
   if (searchInput instanceof HTMLInputElement) {

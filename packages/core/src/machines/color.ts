@@ -29,15 +29,16 @@ export function parseHexColor(input: string): RgbColor | null {
 }
 
 export function formatHexColor(rgb: RgbColor): string {
-  const clamp = (n: number) => Math.min(255, Math.max(0, Math.round(n)));
+  const clamp = (n: number) =>
+    Number.isFinite(n) ? Math.min(255, Math.max(0, Math.round(n))) : 0;
   const hex = (n: number) => clamp(n).toString(16).padStart(2, '0').toUpperCase();
   return `#${hex(rgb.r)}${hex(rgb.g)}${hex(rgb.b)}`;
 }
 
 export function relativeLuminance(rgb: RgbColor): number {
   const lin = (channel: number) => {
-    const s = channel / 255;
-    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    const s = Math.min(1, Math.max(0, Number.isFinite(channel) ? channel / 255 : 0));
+    return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
   };
   return 0.2126 * lin(rgb.r) + 0.7152 * lin(rgb.g) + 0.0722 * lin(rgb.b);
 }

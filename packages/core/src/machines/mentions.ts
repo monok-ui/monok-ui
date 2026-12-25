@@ -14,7 +14,8 @@ export function detectActiveMention(
   cursorIndex: number,
   triggers: string[] = ['@', '#']
 ): MentionMatch | null {
-  const safeCursor = Math.min(text.length, Math.max(0, Math.floor(cursorIndex)));
+  const rawCursor = Number.isFinite(cursorIndex) ? cursorIndex : 0;
+  const safeCursor = Math.min(text.length, Math.max(0, Math.floor(rawCursor)));
   const before = text.slice(0, safeCursor);
 
   for (let i = before.length - 1; i >= 0; i--) {

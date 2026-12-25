@@ -12,3 +12,4 @@ export * from './selection.js';
 export * from './wizard.js';
 export * from './pagination.js';
 export * from './tag-input.js';
+export * from './relative-time.js';

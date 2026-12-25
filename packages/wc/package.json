@@ -373,6 +373,26 @@
       "types": "./dist/tag-input-register.d.ts",
       "import": "./dist/tag-input-register.js",
       "default": "./dist/tag-input-register.js"
+    },
+    "./fieldset": {
+      "types": "./dist/fieldset.d.ts",
+      "import": "./dist/fieldset.js",
+      "default": "./dist/fieldset.js"
+    },
+    "./fieldset/register": {
+      "types": "./dist/fieldset-register.d.ts",
+      "import": "./dist/fieldset-register.js",
+      "default": "./dist/fieldset-register.js"
+    },
+    "./reorder-list": {
+      "types": "./dist/reorder-list.d.ts",
+      "import": "./dist/reorder-list.js",
+      "default": "./dist/reorder-list.js"
+    },
+    "./reorder-list/register": {
+      "types": "./dist/reorder-list-register.d.ts",
+      "import": "./dist/reorder-list-register.js",
+      "default": "./dist/reorder-list-register.js"
     }
   },
   "files": [

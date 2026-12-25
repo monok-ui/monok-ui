@@ -68,6 +68,10 @@
       "types": "./dist/tag-input.d.ts",
       "import": "./dist/tag-input.js"
     },
+    "./relative-time": {
+      "types": "./dist/relative-time.d.ts",
+      "import": "./dist/relative-time.js"
+    },
     "./sfc/*": "./sfc/*"
   },
   "scripts": {

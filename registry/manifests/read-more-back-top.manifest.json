@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/read-more-back-top",
+  "name": "ReadMore, BackTop & PullRefresh FSM",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "behaviorContract": { "id": "@monok/pull-refresh", "version": "1.0.0" },
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Accessible mobile/web text & scroll utilities: ReadMore (aria-expanded line clamp across React/Vue/Angular), BackTop (44px target, safe-area-inset-bottom, reduced-motion), and zero-DOM PullRefresh FSM (@monok-ui/core ./pull-refresh).",
+    "useWhen": ["Clamping long mobile descriptions with expandable toggles", "Adding safe-area BackTop buttons or pull-to-refresh gesture state machines"],
+    "avoidWhen": ["Full virtualized infinite feeds (pair with VirtualList)"]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave30" },
+      "dependencies": { "@monok-ui/core": "^0.2.0" },
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["read-more", "back-top", "reduced-motion", "safe-area"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave30" },
+      "dependencies": { "@monok-ui/core": "^0.2.0" },
+      "peerDependencies": { "vue": "^3.5.0" },
+      "features": ["read-more", "aria-expanded"]
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "subpath": "." },
+      "dependencies": { "@monok-ui/core": "^0.2.0" },
+      "peerDependencies": { "@angular/core": ">=17.0.0" },
+      "features": ["read-more", "standalone-component"]
+    },
+    {
+      "id": "pull-refresh-core-rn",
+      "target": { "framework": "react-native", "platform": "ios", "renderer": "fabric" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./pull-refresh" },
+      "features": ["zero-dom", "rubber-band-damping", "refresh-fsm"]
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 > Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
 
 Generated: 2026-12-26T00:00:00.000Z
-Total Indexed Items: 111
+Total Indexed Items: 113
 
 ## AI Discovery & Installation
 
@@ -182,6 +182,14 @@ Total Indexed Items: 111
 - Targets: swift/ios:uikit (source, preview, native-rebuild); kotlin/android:android-view (source, preview, native-rebuild); react-native/ios:expo-modules (package, experimental, native-rebuild); uni-app/mp-weixin-webview:uts (uni-module, experimental)
 - Manifest: `manifests/native-services.manifest.json`
 
+### @monok/password-strength (PasswordStrengthMeter & Evaluator v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/password-strength@1.0.0`
+- Summary: Zero-dependency password strength evaluator (@monok-ui/core ./password-strength) with common-password cap, projecting directly into WHATWG <Meter /> across React, Vue, and React Native.
+- Use when: Signup or change-password flows displaying real-time strength guidance
+- Avoid when: Server-side password hashing or breach database checks
+- Targets: react/web (package, preview); vue/web (package, preview); react-native/ios:fabric (package, preview)
+- Manifest: `manifests/password-strength.manifest.json`
+
 ### @monok/presence (Interruptible Presence Lifecycle Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/presence@1.0.0`
 - Summary: Zero-DOM mount/unmount presence machine (@monok-ui/core ./presence) supporting interruptible exit animations across Web, Vue, Angular, RN, and Mini-Programs.
@@ -197,6 +205,14 @@ Total Indexed Items: 111
 - Avoid when: Multi-select checklists (use @monok/solid-checkbox or @monok/selection)
 - Targets: react/web (package, preview)
 - Manifest: `manifests/radio-group-contract.manifest.json`
+
+### @monok/read-more-back-top (ReadMore, BackTop & PullRefresh FSM v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/pull-refresh@1.0.0`
+- Summary: Accessible mobile/web text & scroll utilities: ReadMore (aria-expanded line clamp across React/Vue/Angular), BackTop (44px target, safe-area-inset-bottom, reduced-motion), and zero-DOM PullRefresh FSM (@monok-ui/core ./pull-refresh).
+- Use when: Clamping long mobile descriptions with expandable toggles; Adding safe-area BackTop buttons or pull-to-refresh gesture state machines
+- Avoid when: Full virtualized infinite feeds (pair with VirtualList)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios:fabric (package, preview)
+- Manifest: `manifests/read-more-back-top.manifest.json`
 
 ### @monok/relative-time-avatar (RelativeTime & Avatar Initials Utilities v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/relative-time@1.0.0`
@@ -880,7 +896,7 @@ Total Indexed Items: 111
 
 ### @monok/uni-app-sfc (uni-app Easycom SFCs & Zero-DOM Models v0.3.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput models, and 46 easycom Vue 3 SFC templates.
+- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime models, and 50 easycom Vue 3 SFC templates.
 - Use when: Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals
 - Avoid when: Browser-only React/Vue apps (use @monok-ui/react or @monok-ui/vue)
 - Targets: uni-app/mp-weixin-webview (package, preview); uni-app/h5 (package, preview)
@@ -888,7 +904,7 @@ Total Indexed Items: 111
 
 ### @monok/wc-primitives (Tier-2 Light DOM Web Components v0.4.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: 36 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
+- Summary: 38 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
 - Use when: Integrating Sculpted Solid primitives into Svelte 5, SolidJS, Astro, Angular, or plain HTML without wrapper overhead
 - Avoid when: React or Vue applications where Tier-1 packages (@monok-ui/react, @monok-ui/vue) provide tighter ergonomics
 - Targets: wc/web:light-dom (package, preview)

@@ -1,6 +1,6 @@
 # `@monok-ui/wc`
 
-Tier-2 **non-destructive Light DOM Web Components** (**36** elements) for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.
+Tier-2 **non-destructive Light DOM Web Components** (**38** elements) for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.
 
 ## Non-Destructive Invariant
 
@@ -12,7 +12,7 @@ Every custom element in `@monok-ui/wc`:
 - Never reads `window`, `document`, or `HTMLElement` at module evaluation time (SSR-safe via `SafeHTMLElement`).
 - Registers idempotently via `defineCustomElementOnce()`.
 
-## Elements & Subpath Exports (36 Total)
+## Elements & Subpath Exports (38 Total)
 
 | Element | Tag | Class Import | Auto-Register Import |
 | :--- | :--- | :--- | :--- |
@@ -52,6 +52,8 @@ Every custom element in `@monok-ui/wc`:
 | Toolbar | `<mk-wc-toolbar>` | `@monok-ui/wc/toolbar` | `@monok-ui/wc/toolbar/register` |
 | Breadcrumbs | `<mk-wc-breadcrumbs>` | `@monok-ui/wc/breadcrumbs` | `@monok-ui/wc/breadcrumbs/register` |
 | Tag Input | `<mk-wc-tag-input>` | `@monok-ui/wc/tag-input` | `@monok-ui/wc/tag-input/register` |
+| Fieldset | `<mk-wc-fieldset>` | `@monok-ui/wc/fieldset` | `@monok-ui/wc/fieldset/register` |
+| Reorder List | `<mk-wc-reorder-list>` | `@monok-ui/wc/reorder-list` | `@monok-ui/wc/reorder-list/register` |
 
 `package.json` keeps `"sideEffects": ["**/*register.js", "**/*.css"]` so bundlers never tree-shake `/register` entrypoints.
 
@@ -70,6 +72,8 @@ import '@monok-ui/wc/meter/register';
 import '@monok-ui/wc/toolbar/register';
 import '@monok-ui/wc/breadcrumbs/register';
 import '@monok-ui/wc/tag-input/register';
+import '@monok-ui/wc/fieldset/register';
+import '@monok-ui/wc/reorder-list/register';
 ```
 
 ### Explicit registration
@@ -86,6 +90,8 @@ import {
   registerMonokToolbar,
   registerMonokBreadcrumbs,
   registerMonokTagInput,
+  registerMonokFieldset,
+  registerMonokReorderList,
 } from '@monok-ui/wc';
 
 registerMonokErrorSummary();
@@ -98,6 +104,8 @@ registerMonokMeter();
 registerMonokToolbar();
 registerMonokBreadcrumbs();
 registerMonokTagInput();
+registerMonokFieldset();
+registerMonokReorderList();
 ```
 
 ### Example HTML
@@ -117,7 +125,7 @@ registerMonokTagInput();
 
 Controlled mode activates whenever the host sets `checked` (switch/checkbox) or `value` (tabs/accordion/editable). User interactions emit intent events (`mk-change`, `mk-press`, `commit`, `cancel`, `announce`, `stepchange`, `undo`, `redo`, etc.) without overwriting host-owned attributes until the host commits the update.
 
-See standalone browser demos in [`examples/interop/vanilla-html-example.html`](../../examples/interop/vanilla-html-example.html), [`examples/interop/wizard-and-errors-demo.html`](../../examples/interop/wizard-and-errors-demo.html), [`examples/interop/toolbar-meter-demo.html`](../../examples/interop/toolbar-meter-demo.html), and [`examples/interop/breadcrumbs-tags-demo.html`](../../examples/interop/breadcrumbs-tags-demo.html).
+See standalone browser demos in [`examples/interop/vanilla-html-example.html`](../../examples/interop/vanilla-html-example.html), [`examples/interop/wizard-and-errors-demo.html`](../../examples/interop/wizard-and-errors-demo.html), [`examples/interop/toolbar-meter-demo.html`](../../examples/interop/toolbar-meter-demo.html), [`examples/interop/breadcrumbs-tags-demo.html`](../../examples/interop/breadcrumbs-tags-demo.html), and [`examples/interop/reorder-and-fieldset-demo.html`](../../examples/interop/reorder-and-fieldset-demo.html).
 
 ## Testing
 

@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en" data-mk-design="solid" data-mk-preset="crisp" data-mk-mode="light" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Monok UI — Fieldset &amp; Reorder List Light DOM Interop Demo</title>
+    <link rel="stylesheet" href="../../design-packs/sculpted-solid/dist/index.css" />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding-block: 36px;
+        padding-inline: 20px;
+        background: var(--mk-solid-canvas);
+        color: var(--mk-solid-fg-primary);
+        font-family: var(--mk-solid-font-sans);
+        line-height: 1.5;
+      }
+
+      .shell {
+        max-inline-size: 820px;
+        margin-inline: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .card {
+        background: var(--mk-solid-surface);
+        border: 1px solid var(--mk-solid-border);
+        border-radius: var(--mk-solid-radius-card);
+        box-shadow: var(--mk-solid-shadow-card);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .card h2 {
+        margin: 0;
+        font-size: 16px;
+        letter-spacing: -0.02em;
+      }
+
+      .muted {
+        margin: 0;
+        font-size: 13px;
+        color: var(--mk-solid-fg-secondary);
+      }
+
+      /* Fieldset styles */
+      mk-wc-fieldset {
+        display: block;
+      }
+
+      mk-wc-fieldset fieldset {
+        margin: 0;
+        padding-block: 16px;
+        padding-inline: 18px;
+        border: 1px solid var(--mk-solid-border);
+        border-radius: var(--mk-solid-radius-inner);
+        background: var(--mk-solid-hover);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-inline-size: 0;
+      }
+
+      mk-wc-fieldset legend {
+        padding-inline: 8px;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--mk-solid-fg-primary);
+      }
+
+      mk-wc-fieldset [data-part="description"] {
+        margin: 0;
+        font-size: 13px;
+        color: var(--mk-solid-fg-secondary);
+      }
+
+      mk-wc-fieldset fieldset:disabled {
+        opacity: 0.52;
+      }
+
+      .choice {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .choice input {
+        inline-size: 16px;
+        block-size: 16px;
+        accent-color: var(--mk-solid-action-background);
+      }
+
+      /* Reorder list styles */
+      mk-wc-reorder-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      mk-wc-reorder-list [data-part="list"] {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      mk-wc-reorder-list [data-part="item"] {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-block: 10px;
+        padding-inline: 14px;
+        border-radius: var(--mk-solid-radius-inner);
+        border: 1px solid var(--mk-solid-border);
+        border-inline-start: 3px solid transparent;
+        background: var(--mk-solid-surface);
+        box-shadow: var(--mk-solid-shadow-card);
+      }
+
+      mk-wc-reorder-list [data-part="item"][data-grabbed="true"] {
+        background: var(--mk-solid-action-soft);
+        border-color: var(--mk-solid-accent);
+        border-inline-start-color: var(--mk-solid-accent);
+      }
+
+      mk-wc-reorder-list [data-part="item"]:focus-visible {
+        outline: 2px solid var(--mk-solid-accent);
+        outline-offset: 2px;
+      }
+
+      .item-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-inline-size: 0;
+        flex: 1 1 auto;
+      }
+
+      .item-grip {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 12px;
+        color: var(--mk-solid-fg-muted);
+        user-select: none;
+      }
+
+      mk-wc-reorder-list [data-part="label"] {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--mk-solid-fg-primary);
+      }
+
+      .item-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      mk-wc-reorder-list [data-part="move-up"],
+      mk-wc-reorder-list [data-part="move-down"] {
+        min-block-size: 30px;
+        padding-block: 4px;
+        padding-inline: 10px;
+        border-radius: var(--mk-solid-radius-pill);
+        border: 1px solid var(--mk-solid-border);
+        background: var(--mk-solid-well);
+        color: var(--mk-solid-fg-primary);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      mk-wc-reorder-list [data-part="move-up"]:hover:not(:disabled),
+      mk-wc-reorder-list [data-part="move-down"]:hover:not(:disabled) {
+        background: var(--mk-solid-hover);
+      }
+
+      mk-wc-reorder-list [data-part="move-up"]:disabled,
+      mk-wc-reorder-list [data-part="move-down"]:disabled {
+        opacity: 0.42;
+        cursor: not-allowed;
+      }
+
+      mk-wc-reorder-list [data-part="move-up"]:focus-visible,
+      mk-wc-reorder-list [data-part="move-down"]:focus-visible {
+        outline: 2px solid var(--mk-solid-accent);
+        outline-offset: 2px;
+      }
+
+      .log {
+        margin: 0;
+        padding-block: 10px;
+        padding-inline: 14px;
+        border-radius: var(--mk-solid-radius-inner);
+        border: 1px solid var(--mk-solid-hairline);
+        background: var(--mk-solid-hover);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 12px;
+        color: var(--mk-solid-fg-secondary);
+      }
+
+      @media (forced-colors: active) {
+        .card,
+        mk-wc-fieldset fieldset,
+        mk-wc-reorder-list [data-part="item"],
+        .log {
+          border: 1px solid CanvasText;
+          background: Canvas;
+          color: CanvasText;
+          box-shadow: none;
+        }
+
+        mk-wc-reorder-list [data-part="item"][data-grabbed="true"] {
+          background: Highlight;
+          color: HighlightText;
+          border-color: Highlight;
+        }
+
+        mk-wc-reorder-list [data-part="move-up"],
+        mk-wc-reorder-list [data-part="move-down"] {
+          background: ButtonFace;
+          color: ButtonText;
+          border-color: ButtonText;
+        }
+
+        mk-wc-reorder-list [data-part="move-up"]:disabled,
+        mk-wc-reorder-list [data-part="move-down"]:disabled {
+          opacity: 1;
+          color: GrayText;
+          border-color: GrayText;
+        }
+
+        mk-wc-reorder-list [data-part="item"]:focus-visible,
+        mk-wc-reorder-list [data-part="move-up"]:focus-visible,
+        mk-wc-reorder-list [data-part="move-down"]:focus-visible {
+          outline: 2px solid Highlight;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1 style="margin: 0; font-size: 22px; letter-spacing: -0.03em;">
+            Fieldset &amp; Reorder List (@monok-ui/wc)
+          </h1>
+          <p class="muted">
+            Zero-Shadow-DOM Light DOM demo · Styled with
+            <code>design-packs/sculpted-solid/dist/index.css</code> (zero <code>backdrop-filter</code>)
+          </p>
+        </div>
+        <div class="row">
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" data-preset="crisp">Crisp</button>
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" data-preset="matte">Matte</button>
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" data-preset="warm">Warm</button>
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" id="dir-toggle">LTR / RTL</button>
+          <button type="button" data-scope="button" data-part="root" data-variant="ink" data-size="sm" id="mode-toggle">Light / Dark</button>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>Non-Destructive Fieldset (<code>mk-wc-fieldset</code>)</h2>
+        <p class="muted">
+          Automatically links <code>[data-part="description"]</code> via
+          <code>aria-describedby</code> onto the inner <code>&lt;fieldset&gt;</code> without
+          replacing child nodes, and synchronizes <code>disabled</code> cleanly.
+        </p>
+
+        <div class="row">
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" id="toggle-fieldset-disabled">
+            Toggle disabled
+          </button>
+        </div>
+
+        <mk-wc-fieldset id="demo-fieldset">
+          <fieldset>
+            <legend>Release Channels</legend>
+            <p data-part="description">
+              Select which build channels receive automated compatibility checks.
+            </p>
+            <label class="choice">
+              <input type="checkbox" checked />
+              <span>Sculpted Solid (25 CSS · zero-blur)</span>
+            </label>
+            <label class="choice">
+              <input type="checkbox" checked />
+              <span>Editorial (20 CSS · zero-blur)</span>
+            </label>
+            <label class="choice">
+              <input type="checkbox" />
+              <span>Liquid Glass (19 CSS · optical + fallbacks)</span>
+            </label>
+          </fieldset>
+        </mk-wc-fieldset>
+
+        <p class="log" id="fieldset-log">Syncing aria-describedby...</p>
+      </section>
+
+      <section class="card">
+        <h2>WCAG 2.5.7 Reorder List (<code>mk-wc-reorder-list</code>)</h2>
+        <p class="muted">
+          Use single-pointer <strong>Move Up</strong> / <strong>Move Down</strong> buttons, or focus
+          a row and press <kbd>Space</kbd>/<kbd>Enter</kbd> to pick up,
+          <kbd>ArrowUp</kbd>/<kbd>ArrowDown</kbd> to move, <kbd>Space</kbd>/<kbd>Enter</kbd> to
+          drop, or <kbd>Escape</kbd> to revert to origin.
+        </p>
+
+        <div class="row">
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" id="toggle-list-disabled">
+            Toggle list disabled
+          </button>
+        </div>
+
+        <mk-wc-reorder-list id="demo-reorder-list" label="Design pack verification order">
+          <ul data-part="list">
+            <li data-part="item" data-id="contracts">
+              <div class="item-meta">
+                <span class="item-grip" aria-hidden="true">::</span>
+                <span data-part="label">Zero-DOM behavior contracts</span>
+              </div>
+              <div class="item-actions">
+                <button type="button" data-part="move-up">Move Up</button>
+                <button type="button" data-part="move-down">Move Down</button>
+              </div>
+            </li>
+            <li data-part="item" data-id="wc">
+              <div class="item-meta">
+                <span class="item-grip" aria-hidden="true">::</span>
+                <span data-part="label">Light DOM Web Components</span>
+              </div>
+              <div class="item-actions">
+                <button type="button" data-part="move-up">Move Up</button>
+                <button type="button" data-part="move-down">Move Down</button>
+              </div>
+            </li>
+            <li data-part="item" data-id="mp">
+              <div class="item-meta">
+                <span class="item-grip" aria-hidden="true">::</span>
+                <span data-part="label">uni-app &amp; Mini-Program SFCs</span>
+              </div>
+              <div class="item-actions">
+                <button type="button" data-part="move-up">Move Up</button>
+                <button type="button" data-part="move-down">Move Down</button>
+              </div>
+            </li>
+            <li data-part="item" data-id="packs">
+              <div class="item-meta">
+                <span class="item-grip" aria-hidden="true">::</span>
+                <span data-part="label">Scoped Design Pack CSS</span>
+              </div>
+              <div class="item-actions">
+                <button type="button" data-part="move-up">Move Up</button>
+                <button type="button" data-part="move-down">Move Down</button>
+              </div>
+            </li>
+          </ul>
+          <p class="log" data-part="announcer" id="reorder-announcer">
+            Ready to reorder (4 items).
+          </p>
+        </mk-wc-reorder-list>
+
+        <p class="log" id="reorder-log">orderedIds: ["contracts", "wc", "mp", "packs"]</p>
+      </section>
+    </main>
+
+    <script type="module">
+      import '../../packages/wc/dist/fieldset-register.js';
+      import '../../packages/wc/dist/reorder-list-register.js';
+
+      const root = document.documentElement;
+      for (const btn of document.querySelectorAll('[data-preset]')) {
+        btn.addEventListener('click', () => {
+          root.setAttribute('data-mk-preset', btn.getAttribute('data-preset'));
+        });
+      }
+
+      document.getElementById('mode-toggle')?.addEventListener('click', () => {
+        root.setAttribute(
+          'data-mk-mode',
+          root.getAttribute('data-mk-mode') === 'light' ? 'dark' : 'light'
+        );
+      });
+
+      document.getElementById('dir-toggle')?.addEventListener('click', () => {
+        const nextDir = root.getAttribute('dir') === 'rtl' ? 'ltr' : 'rtl';
+        root.setAttribute('dir', nextDir);
+        root.dir = nextDir;
+      });
+
+      // Fieldset state inspection
+      const fieldsetHost = document.getElementById('demo-fieldset');
+      const fieldsetLog = document.getElementById('fieldset-log');
+      const syncFieldsetLog = () => {
+        if (!fieldsetHost || !fieldsetLog) return;
+        const inner = fieldsetHost.querySelector('fieldset');
+        const describedBy = inner?.getAttribute('aria-describedby') || '(none)';
+        const disabled = fieldsetHost.getAttribute('data-disabled') || 'false';
+        fieldsetLog.textContent = `disabled=${disabled} · fieldset aria-describedby="${describedBy}"`;
+      };
+
+      document.getElementById('toggle-fieldset-disabled')?.addEventListener('click', () => {
+        if (!fieldsetHost) return;
+        if (fieldsetHost.hasAttribute('disabled')) {
+          fieldsetHost.removeAttribute('disabled');
+        } else {
+          fieldsetHost.setAttribute('disabled', '');
+        }
+        syncFieldsetLog();
+      });
+      syncFieldsetLog();
+
+      // Reorder list controls
+      const reorderList = document.getElementById('demo-reorder-list');
+      const reorderLog = document.getElementById('reorder-log');
+
+      reorderList?.addEventListener('mk-reorder', (ev) => {
+        const detail = ev.detail;
+        if (reorderLog && detail && Array.isArray(detail.orderedIds)) {
+          reorderLog.textContent = `mk-reorder → orderedIds: ${JSON.stringify(detail.orderedIds)}`;
+        }
+      });
+
+      document.getElementById('toggle-list-disabled')?.addEventListener('click', () => {
+        if (!reorderList) return;
+        if (reorderList.hasAttribute('disabled')) {
+          reorderList.removeAttribute('disabled');
+        } else {
+          reorderList.setAttribute('disabled', '');
+        }
+      });
+    </script>
+  </body>
+</html>

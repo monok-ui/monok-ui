@@ -24,7 +24,7 @@ monok doctor
 ```
 
 ### 1. Discover matching components via `@monok-ui/mcp` or CLI
-Call `search_components` (MCP) or `monok search <query> --json` (CLI) with the project's exact target:
+Call `search_components` (MCP) or `monok search <query> --json` (CLI) — both rank exact id/slug/name matches above prefix, contract/pack, and summary matches — with the project's exact target:
 - `query`: role or keyword (e.g., `"button"`, `"sheet"`, `"carousel"`, `"approval"`, `"flight"`)
 - `framework`: `react | vue | angular | uni-app | react-native | wc | swift | kotlin | css`
 - `platform`: `web | h5 | mp-weixin-webview | mp-weixin-skyline | mp-alipay | app-vue-ios | app-vue-android | ios | android`
@@ -37,7 +37,7 @@ Use `compare_design_packs` (MCP) to summarize all registered Design Packs, artif
 ### 2. Inspect full manifest & verification records
 Call `get_component_manifest({ id })` or run `monok inspect <id>`:
 - Check `maturity` and `verificationTier` (`official | curated | verified | community`).
-- Inspect independent verification records (including Tahoe Swift 6.3 / Xcode 26.6 Simulator and Kotlin `android-36 -Werror` JVM records on `@monok/native-services`).
+- Inspect independent verification records (including Tahoe Swift 6.3.3 / Xcode 26.6 Simulator `10/10` and Kotlin `android-36 -Werror` `32/32` JVM records covering `MonokShareService`, `DatePicker`, and `ThemePayload` on `@monok/native-services`).
 - Confirm `license === "MIT"` and verify platform boundaries (arbitrary-children overlays remain platform-owned; WeChat MP uses one `<page-container>` `OverlayHost` per page).
 
 ### 3. Plan installation impact
@@ -59,5 +59,6 @@ monok doctor
 ## Reference Links
 - Architecture overview: [ARCHITECTURE.md](../../docs/ARCHITECTURE.md)
 - Catalog & roadmap: [COMPONENT_CATALOG.md](../../docs/COMPONENT_CATALOG.md)
+- Stability & graduation policy: [ROADMAP_AND_STABILITY.md](../../docs/ROADMAP_AND_STABILITY.md)
 - Live static index: [registry/index.json](../../registry/index.json)
 - LLM summary catalog: [registry/llms.txt](../../registry/llms.txt)

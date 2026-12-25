@@ -55,3 +55,13 @@ Hard-won cross-platform invariants and failure modes for Monok UI. Read before m
 - **SSR-hydration-safe `matchMedia` hooks**: Always initialize React/Vue `useMediaQuery` from a deterministic `defaultMatch` on both SSR and initial client render, subscribing only inside `useEffect` / `onMounted`.
 - **SMS OTP `pin-input` paste & autofill**: Support `numericOnly` sanitization (`"Code: 123-456"` → `"123456"`), mid-code splice paste (`index`), and duplicate `onComplete` suppression; Safari `autocomplete="one-time-code"` fires `onChange`, not `onPaste`.
 - **Automated Gate 6 & Gate 7 enforcement**: [`scripts/verify-manifest-hashes.ts`](../../scripts/verify-manifest-hashes.ts) guards every manifest `files[].source` & `sha256`; [`scripts/verify-adapter-invariants.ts`](../../scripts/verify-adapter-invariants.ts) enforces `'use client'`, `isImeComposing`, `cachedKey` projection memoization, and zero inline physical directional styles.
+
+## 8. Hard-Won Wave 22–31 Gotchas
+
+- **Helper calls hide array allocations in `projectSnapshot`**: `pagination.ts` (`buildPageTokens`) and `command.ts` (`filterItems`) allocated fresh arrays indirectly inside `project`, bypassing naive inline regex checks. Gate 7 now scans called helper bodies (`build*`, `filter*`, `compute*`, `derive*`) for array allocations when no `cachedKey` / `last*Key` guard is present.
+- **Explicit `Number.isFinite` everywhere**: `Math.min(max, Math.max(min, NaN))` propagates `NaN`; `file.size > maxSizeBytes` evaluates `false` for `NaN`; unbounded `stepper` defaults (`min = -Infinity`) must fall back to `0` rather than `safeMin`. Always guard `raw`, `step`, `max`, `size`, and coordinates explicitly.
+- **Single WCAG 2.1 sRGB threshold (`0.04045`)**: Keep both `@monok-ui/tokens/contrast.ts` and `@monok-ui/core/color.ts` aligned to `0.04045` (not legacy `0.03928`).
+- **Symmetric reordering around disabled items**: Never skip-splice forward without symmetric reverse movement (strands items behind a disabled item at index `0`). Keep disabled items non-draggable while allowing enabled items to move symmetrically across adjacent indices.
+- **Custom Element method collisions**: On Light DOM Web Components, never define `remove(...)` — it shadows `HTMLElement.prototype.remove()`. Use domain-specific verbs such as `removeTag(...)`.
+- **Native Share URL allowlist**: Validate share URLs strictly to `http`/`https` with non-empty host in both JS (`presentNativeShare`) and Swift/Kotlin (`MonokShareService`), blocking `javascript:`, `file:`, and `data:` schemes.
+- **Brace-aware stripping for MP WXSS `@media` blocks**: Strip both `@media (forced-colors: active)` and `@media (prefers-contrast: more)` when generating WeChat Mini-Program WXSS.

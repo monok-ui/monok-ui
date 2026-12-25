@@ -92,9 +92,16 @@ export function createFileUploadMachine(initialProps: FileUploadProps = {}): Fil
           const rejected: RejectedFile[] = [];
           let count = state.files.length;
 
+          const existingIds = new Set(state.files.map((f) => f.id));
+
           for (const file of event.files) {
+            if (existingIds.has(file.id)) continue;
             if (!matchesAccept(file, props.accept)) {
               rejected.push({ name: file.name, reason: 'type' });
+              continue;
+            }
+            if (!Number.isFinite(file.size) || file.size < 0) {
+              rejected.push({ name: file.name, reason: 'size' });
               continue;
             }
             if (props.maxSizeBytes !== undefined && file.size > props.maxSizeBytes) {
@@ -105,6 +112,7 @@ export function createFileUploadMachine(initialProps: FileUploadProps = {}): Fil
               rejected.push({ name: file.name, reason: 'count' });
               continue;
             }
+            existingIds.add(file.id);
             accepted.push(file);
             count++;
           }

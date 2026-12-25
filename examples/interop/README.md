@@ -24,12 +24,13 @@ Every element in `@monok-ui/wc` is a **non-destructive Light DOM enhancer**:
 | `wizard-and-errors-demo.html` | Standalone HTML + ES modules (zero `backdrop-filter`, RTL-ready) | `mk-wc-error-summary`, `mk-wc-kbd-shortcut`, `mk-wc-wizard`, `mk-wc-metric-tile` |
 | `toolbar-meter-demo.html` | Standalone HTML + ES modules (zero `backdrop-filter`, RTL arrow mirroring) | `mk-wc-meter`, `mk-wc-toolbar` |
 | `breadcrumbs-tags-demo.html` | Standalone HTML + ES modules (zero `backdrop-filter`, live `max-items` collapse & IME-safe paste) | `mk-wc-breadcrumbs`, `mk-wc-tag-input` |
+| `reorder-and-fieldset-demo.html` | Standalone HTML + ES modules (zero `backdrop-filter`, `aria-describedby` linking & WCAG 2.5.7 reorder) | `mk-wc-fieldset`, `mk-wc-reorder-list` |
 
-## All Available `@monok-ui/wc` Elements (36 Total)
+## All Available `@monok-ui/wc` Elements (38 Total)
 
 Every element ships a class export (`@monok-ui/wc/<name>`) and an auto-register side-effect module (`@monok-ui/wc/<name>/register`):
 
-- **Actions & Form Controls**: `mk-wc-button`, `mk-wc-switch`, `mk-wc-checkbox`, `mk-wc-slider`, `mk-wc-rating`, `mk-wc-number-input`, `mk-wc-password-input`, `mk-wc-copy-button`, `mk-wc-editable`, `mk-wc-tag-input`, `mk-wc-history-controls`, `mk-wc-toolbar`
+- **Actions & Form Controls**: `mk-wc-button`, `mk-wc-switch`, `mk-wc-checkbox`, `mk-wc-slider`, `mk-wc-rating`, `mk-wc-number-input`, `mk-wc-password-input`, `mk-wc-copy-button`, `mk-wc-editable`, `mk-wc-fieldset`, `mk-wc-tag-input`, `mk-wc-history-controls`, `mk-wc-toolbar`, `mk-wc-reorder-list`
 - **Navigation & Multi-Step**: `mk-wc-tabs`, `mk-wc-accordion`, `mk-wc-breadcrumbs`, `mk-wc-carousel`, `mk-wc-wizard`, `mk-wc-steps-bar`, `mk-wc-scroll-area`
 - **Display & Feedback**: `mk-wc-badge`, `mk-wc-tag`, `mk-wc-avatar-group`, `mk-wc-progress`, `mk-wc-meter`, `mk-wc-countdown`, `mk-wc-timeline`, `mk-wc-code-block`, `mk-wc-notice-bar`, `mk-wc-empty-state`, `mk-wc-live-region`, `mk-wc-error-summary`, `mk-wc-kbd-shortcut`, `mk-wc-metric-tile`
 - **Overlays**: `mk-wc-dialog`, `mk-wc-alert-dialog`, `mk-wc-tooltip`
@@ -47,6 +48,7 @@ npx serve .
 # http://localhost:3000/examples/interop/wizard-and-errors-demo.html
 # http://localhost:3000/examples/interop/toolbar-meter-demo.html
 # http://localhost:3000/examples/interop/breadcrumbs-tags-demo.html
+# http://localhost:3000/examples/interop/reorder-and-fieldset-demo.html
 ```
 
 > Direct `file://` URLs block ES module imports in browsers due to CORS; always serve over HTTP.

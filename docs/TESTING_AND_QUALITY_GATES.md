@@ -20,7 +20,7 @@ pnpm run verify
 | **`verify-token-contrast`** | [`scripts/verify-token-contrast.ts`](../scripts/verify-token-contrast.ts) | Normal-text color pairs across Design Pack token files meet WCAG AA contrast ratio (`>= 4.5:1`) using relative luminance math. | `pnpm exec tsx scripts/verify-token-contrast.ts` |
 | **`verify-registry-exports`** | [`scripts/verify-registry-exports.ts`](../scripts/verify-registry-exports.ts) | Every `implementations[].package` reference in `registry/manifests/*.manifest.json` resolves to a known workspace package, declares the referenced subpath in `exports`, and has a built artifact on disk. | `pnpm exec tsx scripts/verify-registry-exports.ts` |
 | **`verify-manifest-hashes`** | [`scripts/verify-manifest-hashes.ts`](../scripts/verify-manifest-hashes.ts) | Every `files[].source` entry in `registry/manifests/*.manifest.json` resolves on disk and every declared `sha256` digest matches exact file contents. | `pnpm exec tsx scripts/verify-manifest-hashes.ts` |
-| **`verify-adapter-invariants`** | [`scripts/verify-adapter-invariants.ts`](../scripts/verify-adapter-invariants.ts) | React `.tsx` modules declare `'use client';`, `Enter`/`Escape` handlers invoke `isImeComposing`, core machine projections memoize arrays via `cachedKey`, and Web adapter inline styles avoid physical left/right properties. | `pnpm exec tsx scripts/verify-adapter-invariants.ts` |
+| **`verify-adapter-invariants`** | [`scripts/verify-adapter-invariants.ts`](../scripts/verify-adapter-invariants.ts) | React `.tsx` modules declare `'use client';`, `Enter`/`Escape` handlers invoke `isImeComposing`, core machine projections (including called `build*`/`filter*`/`compute*`/`derive*` helpers) memoize arrays via `cachedKey`/`last*Key`, and Web adapter inline styles avoid physical left/right properties. | `pnpm exec tsx scripts/verify-adapter-invariants.ts` |
 
 ## 2. Vitest Suites
 
@@ -73,7 +73,7 @@ swift test
 xcodebuild -scheme MonokNativeCore -destination 'generic/platform=iOS Simulator' build
 ```
 
-- `swift test` covers unit tests for `MonokNativeCore` (**9/9** passing, incl. DatePicker `.date`/`.time`/`.datetime` formatting).
+- `swift test` covers unit tests for `MonokNativeCore` (**10/10** passing, incl. DatePicker `.date`/`.time`/`.datetime` formatting and `MonokShareService` URL scheme guards).
 - `xcodebuild` verifies universal `arm64 + x86_64` simulator compilation.
 
 ### Android (Pure Kotlin JVM Smoke Check)
@@ -86,7 +86,7 @@ java -cp "$OUT:$KOTLIN_STDLIB:$ANDROID_SDK/platforms/android-36/android.jar" mon
 ```
 
 - Compiles with `-Werror` against `android-36/android.jar`.
-- `monok.core.MonokNativeCoreJvmSmokeKt` runs pure JVM assertions (**26/26** verified on Tahoe JDK 17, including `toAndroidArgbHex` and `TimePicker` parsing).
+- `monok.core.MonokNativeCoreJvmSmokeKt` runs pure JVM assertions (**32/32** verified on Tahoe JDK 17, including `toAndroidArgbHex`, `TimePicker` parsing, and `ShareService` URL security).
 
 ### Pending Graduation Evidence
 

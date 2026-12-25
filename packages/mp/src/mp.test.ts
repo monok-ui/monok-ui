@@ -19,6 +19,7 @@ import {
   formatCompactNumber,
   formatCountdownTime,
   formatCurrency,
+  formatMpRelativeTime,
   getCarouselIndicators,
   getMpButtonProps,
   getMpSwitchProps,
@@ -928,5 +929,63 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     expect(model.tags).toEqual(['alpha', 'beta', 'ALPHA']);
     expect(model.maxTags).toBeNull();
     expect(model.atLimit).toBe(false);
+  });
+
+  it('formats past, future, and just-now relative times in en-US, zh-CN, and ar', () => {
+    const now = Date.UTC(2026, 11, 26, 12, 0, 0);
+
+    expect(formatMpRelativeTime(now - 2000, { now, locale: 'en-US' })).toBe('just now');
+    expect(formatMpRelativeTime(now - 2000, { now, locale: 'zh-CN' })).toBe('刚刚');
+    expect(formatMpRelativeTime(now - 2000, { now, locale: 'ar' })).toBe('الآن');
+
+    expect(formatMpRelativeTime(now - 5 * 60 * 1000, { now, locale: 'en-US' })).toContain('5');
+    expect(formatMpRelativeTime(now + 2 * 3600 * 1000, { now, locale: 'en-US' })).toContain('2');
+    expect(formatMpRelativeTime(now - 86400 * 1000, { now, locale: 'zh-CN' })).toBe('昨天');
+    expect(formatMpRelativeTime(now + 86400 * 1000, { now, locale: 'zh-CN' })).toBe('明天');
+    expect(formatMpRelativeTime(now - 86400 * 1000, { now, locale: 'ar' })).toBe('أمس');
+
+    // Invalid inputs return fallbackValue
+    expect(formatMpRelativeTime(Number.NaN, { now })).toBe('—');
+    expect(formatMpRelativeTime(new Date('invalid'), { now, fallbackValue: 'N/A' })).toBe('N/A');
+  });
+
+  it('falls back safely without Intl.RelativeTimeFormat across en-US, zh-CN, and ar', () => {
+    const now = Date.UTC(2026, 11, 26, 12, 0, 0);
+    vi.stubGlobal('Intl', undefined);
+    try {
+      expect(formatMpRelativeTime(now - 1000, { now, locale: 'en-US' })).toBe('just now');
+      expect(formatMpRelativeTime(now - 1000, { now, locale: 'en-US', numeric: 'always' })).toBe('1 second ago');
+      expect(formatMpRelativeTime(now - 5 * 60 * 1000, { now, locale: 'en-US' })).toBe('5 minutes ago');
+      expect(formatMpRelativeTime(now + 3 * 3600 * 1000, { now, locale: 'en-US' })).toBe('in 3 hours');
+      expect(formatMpRelativeTime(now - 86400 * 1000, { now, locale: 'en-US' })).toBe('yesterday');
+      expect(formatMpRelativeTime(now + 86400 * 1000, { now, locale: 'en-US' })).toBe('tomorrow');
+      expect(formatMpRelativeTime(now - 2 * 60 * 1000, { now, locale: 'en-US', style: 'narrow' })).toBe('2m ago');
+
+      expect(formatMpRelativeTime(now - 5 * 60 * 1000, { now, locale: 'zh-CN' })).toBe('5分钟前');
+      expect(formatMpRelativeTime(now + 2 * 3600 * 1000, { now, locale: 'zh-CN' })).toBe('2小时后');
+      expect(formatMpRelativeTime(now - 3 * 86400 * 1000, { now, locale: 'zh-CN' })).toBe('3天前');
+      expect(formatMpRelativeTime(now - 86400 * 1000, { now, locale: 'zh-CN' })).toBe('昨天');
+
+      expect(formatMpRelativeTime(now - 60 * 1000, { now, locale: 'ar' })).toBe('منذ دقيقة');
+      expect(formatMpRelativeTime(now - 2 * 60 * 1000, { now, locale: 'ar' })).toBe('منذ دقيقتين');
+      expect(formatMpRelativeTime(now - 5 * 60 * 1000, { now, locale: 'ar' })).toBe('منذ 5 دقائق');
+      expect(formatMpRelativeTime(now + 4 * 86400 * 1000, { now, locale: 'ar' })).toBe('خلال 4 أيام');
+      expect(formatMpRelativeTime(now - 86400 * 1000, { now, locale: 'ar' })).toBe('أمس');
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('handles unit rounding promotion (seconds -> minutes -> hours -> years) and Date instances', () => {
+    const now = new Date(Date.UTC(2026, 11, 26, 12, 0, 0));
+    vi.stubGlobal('Intl', undefined);
+    try {
+      expect(formatMpRelativeTime(new Date(now.getTime() - 59_600), { now, locale: 'en-US' })).toBe('1 minute ago');
+      expect(formatMpRelativeTime(new Date(now.getTime() - 59.6 * 60_000), { now, locale: 'en-US' })).toBe('1 hour ago');
+      expect(formatMpRelativeTime(new Date(now.getTime() - 400 * 86400_000), { now, locale: 'zh-CN' })).toBe('1年前');
+      expect(formatMpRelativeTime(new Date(now.getTime() + 12 * 30 * 86400_000), { now, locale: 'en-US' })).toBe('in 1 year');
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

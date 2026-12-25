@@ -3,19 +3,19 @@
  */
 function parseHex(hex: string): [number, number, number] {
   const clean = hex.trim().replace(/^#/, '');
+  if (!/^[0-9a-fA-F]{3}$|^[0-9a-fA-F]{6}$/.test(clean)) {
+    throw new Error(`Invalid hex color: ${hex}`);
+  }
   if (clean.length === 3) {
     const r = parseInt(clean[0]! + clean[0]!, 16);
     const g = parseInt(clean[1]! + clean[1]!, 16);
     const b = parseInt(clean[2]! + clean[2]!, 16);
     return [r, g, b];
   }
-  if (clean.length === 6) {
-    const r = parseInt(clean.slice(0, 2), 16);
-    const g = parseInt(clean.slice(2, 4), 16);
-    const b = parseInt(clean.slice(4, 6), 16);
-    return [r, g, b];
-  }
-  throw new Error(`Invalid hex color: ${hex}`);
+  const r = parseInt(clean.slice(0, 2), 16);
+  const g = parseInt(clean.slice(2, 4), 16);
+  const b = parseInt(clean.slice(4, 6), 16);
+  return [r, g, b];
 }
 
 function channelLuminance(channel255: number): number {

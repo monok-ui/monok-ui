@@ -223,3 +223,14 @@ export {
   registerMonokTagInput,
   type MonokTagInputChangeDetail,
 } from './tag-input.js';
+export {
+  MONOK_FIELDSET_TAG,
+  MonokFieldsetElement,
+  registerMonokFieldset,
+} from './fieldset.js';
+export {
+  MONOK_REORDER_LIST_TAG,
+  MonokReorderListElement,
+  registerMonokReorderList,
+  type MonokReorderDetail,
+} from './reorder-list.js';

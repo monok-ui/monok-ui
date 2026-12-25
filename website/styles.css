@@ -402,6 +402,98 @@ body.mk-modal-open {
   line-height: 1.45;
 }
 
+/* Design Pack Compare Strip */
+.mk-pack-compare {
+  margin-block-end: 28px;
+  padding-block: 14px;
+  padding-inline: 16px;
+  border-radius: var(--mk-solid-radius-card);
+  border: 1px solid var(--mk-solid-border);
+  background: var(--mk-solid-surface);
+  box-shadow: var(--mk-solid-shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mk-pack-compare-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+}
+
+.mk-pack-compare-title {
+  margin: 0;
+  font-size: var(--mk-solid-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mk-solid-fg-muted);
+}
+
+.mk-pack-compare-sub {
+  font-size: var(--mk-solid-text-xs);
+  color: var(--mk-solid-fg-secondary);
+}
+
+.mk-pack-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mk-pack-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-block: 12px;
+  padding-inline: 14px;
+  border-radius: var(--mk-solid-radius-inner);
+  border: 1px solid var(--mk-solid-hairline);
+  background: var(--mk-solid-hover);
+  min-inline-size: 0;
+}
+
+.mk-pack-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mk-pack-card-name {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--mk-solid-fg-primary);
+}
+
+.mk-pack-card-spec {
+  display: inline-flex;
+  align-items: center;
+  padding-block: 2px;
+  padding-inline: 8px;
+  border-radius: var(--mk-solid-radius-pill);
+  border: 1px solid var(--mk-solid-border);
+  background: var(--mk-solid-surface);
+  color: var(--mk-solid-fg-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mk-pack-card-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--mk-solid-fg-secondary);
+}
+
 /* Toolbar & Filters */
 .mk-toolbar {
   display: flex;
@@ -1245,6 +1337,10 @@ body.mk-modal-open {
     grid-template-columns: 1fr;
   }
 
+  .mk-pack-compare-grid {
+    grid-template-columns: 1fr;
+  }
+
   [data-mk-design="solid"] .mk-ai-row[data-part="row"] {
     grid-template-columns: 1fr;
     gap: 6px;
@@ -1283,6 +1379,9 @@ body.mk-modal-open {
   .mk-header,
   .mk-footer,
   .mk-stats-strip,
+  .mk-pack-compare,
+  .mk-pack-card,
+  .mk-pack-card-spec,
   .mk-tier-legend,
   .mk-gallery-link,
   .mk-empty,

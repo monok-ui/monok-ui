@@ -25,3 +25,4 @@ export * from './wave20-hooks.js';
 export * from './wave22.js';
 export * from './wave24.js';
 export * from './wave25.js';
+export * from './wave30.js';

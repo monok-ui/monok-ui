@@ -274,6 +274,14 @@
     "./avatar": {
       "types": "./dist/machines/avatar.d.ts",
       "import": "./dist/machines/avatar.js"
+    },
+    "./password-strength": {
+      "types": "./dist/machines/password-strength.d.ts",
+      "import": "./dist/machines/password-strength.js"
+    },
+    "./pull-refresh": {
+      "types": "./dist/machines/pull-refresh.d.ts",
+      "import": "./dist/machines/pull-refresh.js"
     }
   },
   "scripts": {

@@ -164,11 +164,31 @@ if (fs.existsSync(htmlPath)) {
     '../examples/interop/wizard-and-errors-demo.html',
     '../examples/interop/toolbar-meter-demo.html',
     '../examples/interop/breadcrumbs-tags-demo.html',
+    '../examples/interop/reorder-and-fieldset-demo.html',
   ]) {
     check(
       `live gallery link ${galleryHref}`,
       html.includes(`href="${galleryHref}"`),
       `Missing gallery link to "${galleryHref}"`,
+    );
+  }
+  // Design pack compare strip (Sculpted Solid / Editorial / Liquid Glass)
+  check(
+    'pack compare strip container',
+    html.includes('id="pack-compare-strip"'),
+    'Missing #pack-compare-strip',
+  );
+  for (const [packId, label, spec] of [
+    ['sculpted-solid', 'Sculpted Solid', '25 CSS · zero-blur'],
+    ['editorial', 'Editorial', '20 CSS · zero-blur'],
+    ['liquid-glass', 'Liquid Glass', '19 CSS · optical + fallbacks'],
+  ]) {
+    check(
+      `pack compare card ${packId}`,
+      html.includes(`data-pack-id="${packId}"`) &&
+        html.includes(label) &&
+        html.includes(spec),
+      `Missing pack compare card "${packId}" (${spec})`,
     );
   }
   // Live LTR / RTL direction toggle
@@ -263,6 +283,16 @@ if (fs.existsSync(appJsPath)) {
       js.includes('showToast(strings.copyAiContextToast'),
     'Missing localized copy AI context strings or toast feedback',
   );
+  check(
+    'pack compare strip localized across EN/ZH/AR via textContent',
+    js.includes("packCompareTitle: 'Design Packs'") &&
+      js.includes("packCompareTitle: '设计包对比'") &&
+      js.includes("packCompareTitle: 'مقارنة حزم التصميم'") &&
+      js.includes("setTextById('pack-solid-spec'") &&
+      js.includes("setTextById('pack-editorial-spec'") &&
+      js.includes("setTextById('pack-glass-spec'"),
+    'Missing localized pack compare strings or safe textContent updates',
+  );
 }
 
 // 5d. Validate examples/editorial-and-glass-gallery.html stylesheets resolve on disk
@@ -285,6 +315,7 @@ for (const interopFile of [
   'wizard-and-errors-demo.html',
   'toolbar-meter-demo.html',
   'breadcrumbs-tags-demo.html',
+  'reorder-and-fieldset-demo.html',
 ]) {
   const interopPath = path.join(repoRoot, 'examples', 'interop', interopFile);
   check(`exists examples/interop/${interopFile}`, fs.existsSync(interopPath), interopPath);
@@ -306,7 +337,8 @@ for (const interopFile of [
     if (
       interopFile === 'wizard-and-errors-demo.html' ||
       interopFile === 'toolbar-meter-demo.html' ||
-      interopFile === 'breadcrumbs-tags-demo.html'
+      interopFile === 'breadcrumbs-tags-demo.html' ||
+      interopFile === 'reorder-and-fieldset-demo.html'
     ) {
       const styleBlocks = [...interopHtml.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)]
         .map((m) => m[1])
@@ -318,7 +350,10 @@ for (const interopFile of [
         !hasBackdrop,
         hasBackdrop ? 'Found backdrop-filter declaration in style block' : '',
       );
-      if (interopFile === 'breadcrumbs-tags-demo.html') {
+      if (
+        interopFile === 'breadcrumbs-tags-demo.html' ||
+        interopFile === 'reorder-and-fieldset-demo.html'
+      ) {
         const physicalMatch = styleBlocks.match(/\b(?:margin|padding|border)-(?:left|right)\s*:/i);
         check(
           `policy ${interopFile} uses logical CSS`,
@@ -331,7 +366,34 @@ for (const interopFile of [
           'Missing @media (forced-colors: active) block',
         );
       }
+      if (interopFile === 'reorder-and-fieldset-demo.html') {
+        const hasUnsafeDom = /\.(?:innerHTML|outerHTML)\s*=/.test(interopHtml);
+        check(
+          `policy ${interopFile} avoids innerHTML/outerHTML`,
+          !hasUnsafeDom,
+          hasUnsafeDom ? 'Found innerHTML/outerHTML assignment' : '',
+        );
+      }
     }
+  }
+}
+
+// 5f. Verify design pack dist component counts match compare strip
+for (const [packDir, expectedCount] of [
+  ['sculpted-solid', 25],
+  ['editorial', 20],
+  ['liquid-glass', 19],
+]) {
+  const distPath = path.join(repoRoot, 'design-packs', packDir, 'dist');
+  if (fs.existsSync(distPath)) {
+    const cssFiles = fs
+      .readdirSync(distPath)
+      .filter((name) => name.endsWith('.css') && name !== 'index.css' && name !== 'tokens.web.css');
+    check(
+      `design-pack ${packDir} dist component count == ${expectedCount}`,
+      cssFiles.length === expectedCount,
+      `Found ${cssFiles.length} component CSS files`,
+    );
   }
 }
 

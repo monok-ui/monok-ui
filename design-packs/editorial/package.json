@@ -28,7 +28,9 @@
     "./meter.css": "./dist/meter.css",
     "./toolbar.css": "./dist/toolbar.css",
     "./breadcrumbs.css": "./dist/breadcrumbs.css",
-    "./tag-input.css": "./dist/tag-input.css"
+    "./tag-input.css": "./dist/tag-input.css",
+    "./fieldset.css": "./dist/fieldset.css",
+    "./reorder-list.css": "./dist/reorder-list.css"
   },
   "files": [
     "dist",
