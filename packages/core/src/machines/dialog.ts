@@ -1,4 +1,11 @@
 import { createStoreMachine, type Machine } from '../kernel.js';
+import {
+  createInitialPresence,
+  reducePresence,
+  type PresenceMode,
+  type PresencePhase,
+  type PresenceState,
+} from '../primitives/presence.js';
 
 export type DialogDismissReason =
   | 'escape'
@@ -16,11 +23,24 @@ export interface DialogProps {
   closeOnBackdrop?: boolean;
   closeOnEscape?: boolean;
   presentation?: DialogPresentation;
+  /** `'immediate'` collapses enter/exit synchronously; `'animated'` waits for `ENTER_COMPLETE` / `EXIT_COMPLETE`. */
+  presenceMode?: PresenceMode;
   onOpenChange?: (open: boolean, reason?: DialogDismissReason) => void;
+}
+
+interface DialogInternalState {
+  presence: PresenceState;
+  presentation: DialogPresentation;
+  presentationId: number;
+  lastDismissReason?: DialogDismissReason;
 }
 
 export interface DialogSnapshot {
   open: boolean;
+  present: boolean;
+  phase: PresencePhase;
+  transitionId: number;
+  presentationId: number;
   state: 'open' | 'closed';
   presentation: DialogPresentation;
   lastDismissReason?: DialogDismissReason;
@@ -29,63 +49,125 @@ export interface DialogSnapshot {
 export type DialogEvent =
   | { type: 'OPEN' }
   | { type: 'CLOSE'; reason?: DialogDismissReason }
-  | { type: 'TOGGLE' };
+  | { type: 'REQUEST_CLOSE'; reason?: DialogDismissReason }
+  | { type: 'TOGGLE' }
+  | { type: 'ENTER_COMPLETE'; transitionId?: number }
+  | { type: 'EXIT_COMPLETE'; transitionId?: number };
 
 export type DialogMachine = Machine<DialogSnapshot, DialogEvent, DialogProps>;
 
 export function createDialogMachine(initialProps: DialogProps = {}): DialogMachine {
   const initialOpen = initialProps.open ?? initialProps.defaultOpen ?? false;
 
-  return createStoreMachine<DialogSnapshot, DialogEvent, DialogProps>({
+  const project = (internal: DialogInternalState, props: DialogProps): DialogSnapshot => {
+    const mode = props.presenceMode ?? 'immediate';
+    let presence = internal.presence;
+    if (props.open !== undefined && props.open !== presence.open) {
+      presence = reducePresence(
+        presence,
+        props.open ? { type: 'OPEN', mode } : { type: 'CLOSE', mode },
+        mode
+      );
+    }
+    const presentation = props.presentation ?? internal.presentation;
+    return {
+      open: presence.open,
+      present: presence.present,
+      phase: presence.phase,
+      transitionId: presence.transitionId,
+      presentationId: internal.presentationId,
+      state: presence.open ? 'open' : 'closed',
+      presentation,
+      lastDismissReason: internal.lastDismissReason,
+    };
+  };
+
+  return createStoreMachine<DialogInternalState, DialogEvent, DialogProps, DialogSnapshot>({
     initialProps,
     initialState: {
-      open: initialOpen,
-      state: initialOpen ? 'open' : 'closed',
+      presence: createInitialPresence(initialOpen),
       presentation: initialProps.presentation ?? 'dialog',
+      presentationId: initialOpen ? 1 : 0,
     },
+    projectSnapshot: project,
     onPropsChange(state, _prev, next) {
-      const open = next.open !== undefined ? next.open : state.open;
+      const mode = next.presenceMode ?? 'immediate';
+      let presence = state.presence;
+      let presentationId = state.presentationId;
+      if (next.open !== undefined && next.open !== presence.open) {
+        presence = reducePresence(
+          presence,
+          next.open ? { type: 'OPEN', mode } : { type: 'CLOSE', mode },
+          mode
+        );
+        if (next.open) presentationId += 1;
+      }
       const presentation = next.presentation ?? state.presentation;
-      if (open === state.open && presentation === state.presentation) return state;
-      return {
-        ...state,
-        open,
-        presentation,
-        state: open ? 'open' : 'closed',
-      };
+      if (
+        presence === state.presence &&
+        presentation === state.presentation &&
+        presentationId === state.presentationId
+      ) {
+        return state;
+      }
+      return { ...state, presence, presentation, presentationId };
     },
-    reduce(state, event, props) {
+    reduce(state, event, props, effects) {
       const closeOnBackdrop = props.closeOnBackdrop ?? true;
       const closeOnEscape = props.closeOnEscape ?? true;
+      const mode = props.presenceMode ?? 'immediate';
+      const effectiveOpen = props.open !== undefined ? props.open : state.presence.open;
 
       if (event.type === 'OPEN') {
-        if (state.open) return state;
-        props.onOpenChange?.(true);
-        if (props.open !== undefined) return state;
-        return { ...state, open: true, state: 'open' };
-      }
-
-      if (event.type === 'CLOSE') {
-        if (!state.open) return state;
-        const reason = event.reason ?? 'programmatic';
-        if (reason === 'backdrop' && !closeOnBackdrop) return state;
-        if (reason === 'escape' && !closeOnEscape) return state;
-        props.onOpenChange?.(false, reason);
-        if (props.open !== undefined) return state;
-        return { ...state, open: false, state: 'closed', lastDismissReason: reason };
-      }
-
-      if (event.type === 'TOGGLE') {
-        const nextOpen = !state.open;
-        const reason: DialogDismissReason | undefined = nextOpen ? undefined : 'programmatic';
-        props.onOpenChange?.(nextOpen, reason);
+        if (effectiveOpen) return state;
+        effects.defer(() => props.onOpenChange?.(true));
         if (props.open !== undefined) return state;
         return {
           ...state,
-          open: nextOpen,
-          state: nextOpen ? 'open' : 'closed',
+          presence: reducePresence(state.presence, { type: 'OPEN', mode }, mode),
+          presentationId: state.presentationId + 1,
+        };
+      }
+
+      if (event.type === 'CLOSE' || event.type === 'REQUEST_CLOSE') {
+        if (!effectiveOpen) return state;
+        const reason = event.reason ?? 'programmatic';
+        if (reason === 'backdrop' && !closeOnBackdrop) return state;
+        if (reason === 'escape' && !closeOnEscape) return state;
+        effects.defer(() => props.onOpenChange?.(false, reason));
+        if (props.open !== undefined) {
+          return { ...state, lastDismissReason: reason };
+        }
+        return {
+          ...state,
+          presence: reducePresence(state.presence, { type: 'CLOSE', mode }, mode),
           lastDismissReason: reason,
         };
+      }
+
+      if (event.type === 'TOGGLE') {
+        const nextOpen = !effectiveOpen;
+        const reason: DialogDismissReason | undefined = nextOpen ? undefined : 'programmatic';
+        effects.defer(() => props.onOpenChange?.(nextOpen, reason));
+        if (props.open !== undefined) {
+          return reason ? { ...state, lastDismissReason: reason } : state;
+        }
+        return {
+          ...state,
+          presence: reducePresence(
+            state.presence,
+            nextOpen ? { type: 'OPEN', mode } : { type: 'CLOSE', mode },
+            mode
+          ),
+          presentationId: nextOpen ? state.presentationId + 1 : state.presentationId,
+          lastDismissReason: reason,
+        };
+      }
+
+      if (event.type === 'ENTER_COMPLETE' || event.type === 'EXIT_COMPLETE') {
+        const nextPresence = reducePresence(state.presence, event, mode);
+        if (nextPresence === state.presence) return state;
+        return { ...state, presence: nextPresence };
       }
 
       return state;

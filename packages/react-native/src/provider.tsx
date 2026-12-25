@@ -3,6 +3,7 @@ import React, {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -10,8 +11,8 @@ import React, {
   type ReactNode,
 } from 'react';
 import type { Machine } from '@monok-ui/core';
-import type { ColorMode, ThemePresetName, ThemeTokens } from '@monok-ui/tokens';
-import { resolveRnTheme } from '@monok-ui/styles/rn';
+import type { ColorMode, DesignPackModeTokens } from '@monok-ui/tokens';
+import { resolveSolidTokens, type SolidPresetName } from '@monok-ui/styles/rn';
 import {
   defaultMotionDriver,
   getRnPrimitives,
@@ -25,9 +26,11 @@ interface PortalEntry {
 }
 
 export interface MonokNativeContextValue {
-  preset: ThemePresetName;
+  hasProvider: boolean;
+  design: string;
+  preset: SolidPresetName;
   mode: ColorMode;
-  theme: ThemeTokens;
+  tokens: DesignPackModeTokens;
   haptics?: HapticsDriver;
   motion: MotionDriver;
   hasActiveSheet: boolean;
@@ -39,7 +42,8 @@ export interface MonokNativeContextValue {
 const MonokNativeContext = createContext<MonokNativeContextValue | null>(null);
 
 export interface MonokNativeProviderProps {
-  preset?: ThemePresetName;
+  design?: string;
+  preset?: SolidPresetName;
   mode?: ColorMode;
   haptics?: HapticsDriver;
   motion?: MotionDriver;
@@ -48,11 +52,12 @@ export interface MonokNativeProviderProps {
 
 /**
  * Root provider for React Native:
- * - Supplies pre-compiled RN theme tokens (zero CSS parsing)
- * - Hosts a built-in `<PortalHost>` so Sheets/Dialogs/Toasts avoid RN `<Modal>` freeze bugs
- * - Tracks `hasActiveSheet` so the root app surface smoothly scales behind (`0.925`) when a Sheet opens
+ * - Supplies compact Sculpted Solid Design Pack tokens (zero 6x layout duplication)
+ * - Hosts a built-in `<PortalHost>` so Sheets/Dialogs avoid RN `<Modal>` freeze bugs
+ * - Tracks `hasActiveSheet` for the iOS scale-behind (`0.925`) root surface effect
  */
 export function MonokNativeProvider({
+  design = 'solid',
   preset = 'crisp',
   mode = 'light',
   haptics,
@@ -90,14 +95,16 @@ export function MonokNativeProvider({
     });
   }, []);
 
-  const theme = useMemo(() => resolveRnTheme(preset, mode), [preset, mode]);
+  const tokens = useMemo(() => resolveSolidTokens(preset, mode), [preset, mode]);
   const hasActiveSheet = activeSheets.size > 0;
 
   const value = useMemo<MonokNativeContextValue>(
     () => ({
+      hasProvider: true,
+      design,
       preset,
       mode,
-      theme,
+      tokens,
       haptics,
       motion,
       hasActiveSheet,
@@ -105,26 +112,27 @@ export function MonokNativeProvider({
       unmountPortal,
       setSheetActive,
     }),
-    [preset, mode, theme, haptics, motion, hasActiveSheet, mountPortal, unmountPortal, setSheetActive]
+    [design, preset, mode, tokens, haptics, motion, hasActiveSheet, mountPortal, unmountPortal, setSheetActive]
   );
 
   const rootSurfaceStyle = hasActiveSheet
     ? {
         flex: 1,
-        backgroundColor: theme.colors.canvas,
+        backgroundColor: tokens.colors.canvas,
         transform: [{ scale: 0.925 }, { translateY: 8 }],
         borderRadius: 20,
         overflow: 'hidden',
       }
     : {
         flex: 1,
-        backgroundColor: theme.colors.canvas,
+        backgroundColor: tokens.colors.canvas,
       };
 
   return (
     <MonokNativeContext.Provider value={value}>
       <View
         data-monok-rn-root="true"
+        data-mk-design={design}
         data-sheet-active={hasActiveSheet ? 'true' : 'false'}
         style={{ flex: 1, backgroundColor: '#000000' }}
       >
@@ -145,17 +153,32 @@ export function MonokNativeProvider({
   );
 }
 
+let warnedMissingProvider = false;
+
+export function resetMissingProviderWarningForTests(): void {
+  warnedMissingProvider = false;
+}
+
 export function useMonokNative(): MonokNativeContextValue {
   const ctx = useContext(MonokNativeContext);
   if (!ctx) {
-    const theme = resolveRnTheme('crisp', 'light');
+    const tokens = resolveSolidTokens('crisp', 'light');
     return {
+      hasProvider: false,
+      design: 'solid',
       preset: 'crisp',
       mode: 'light',
-      theme,
+      tokens,
       motion: defaultMotionDriver,
       hasActiveSheet: false,
-      mountPortal: () => {},
+      mountPortal: () => {
+        if (!warnedMissingProvider) {
+          warnedMissingProvider = true;
+          console.warn(
+            '[Monok UI RN] <Sheet> rendered without an ancestor <MonokNativeProvider>. Wrap your app root in <MonokNativeProvider> so portal overlays can mount.'
+          );
+        }
+      },
       unmountPortal: () => {},
       setSheetActive: () => {},
     };
@@ -163,6 +186,15 @@ export function useMonokNative(): MonokNativeContextValue {
   return ctx;
 }
 
+const useIsomorphicLayoutEffect =
+  typeof window !== 'undefined' || typeof globalThis !== 'undefined' ? useLayoutEffect : useEffect;
+
+/**
+ * React Native concurrent- & StrictMode-safe machine hook:
+ * - Zero 1-frame controlled lag via pure `deriveSnapshot(props)`
+ * - Uses `replaceProps` so removed props clear properly
+ * - Cleanly revives on StrictMode double-mount while preserving opSeq invalidation
+ */
 export function useRnMachine<TSnapshot, TEvent, TProps>(
   create: (props: TProps) => Machine<TSnapshot, TEvent, TProps>,
   props: TProps
@@ -170,18 +202,32 @@ export function useRnMachine<TSnapshot, TEvent, TProps>(
   const ref = useRef<Machine<TSnapshot, TEvent, TProps> | null>(null);
   if (!ref.current) ref.current = create(props);
   const machine = ref.current;
+  const latestPropsRef = useRef(props);
+  latestPropsRef.current = props;
 
-  useEffect(() => {
-    machine.syncProps(props as Partial<TProps>);
+  useIsomorphicLayoutEffect(() => {
+    if (machine.isDestroyed()) {
+      machine.revive(latestPropsRef.current);
+    } else {
+      machine.replaceProps(props);
+    }
   });
 
-  useEffect(() => () => machine.destroy(), [machine]);
+  useEffect(() => {
+    if (machine.isDestroyed()) {
+      machine.revive(latestPropsRef.current);
+    }
+    return () => machine.destroy();
+  }, [machine]);
 
-  const snapshot = useSyncExternalStore(
-    (cb) => machine.subscribe(cb),
+  const subscribe = useCallback((cb: () => void) => machine.subscribe(cb), [machine]);
+
+  useSyncExternalStore(
+    subscribe,
     () => machine.getSnapshot(),
     () => machine.getSnapshot()
   );
 
-  return [snapshot, machine.send];
+  const derivedSnapshot = machine.deriveSnapshot(props);
+  return [derivedSnapshot, machine.send];
 }

@@ -1,0 +1,52 @@
+name: Request a Design Pack
+description: Propose a new visual Design Pack (design language + material primitives) for Monok UI
+title: "[Design Pack Request]: "
+labels: ["request/design-pack", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Design Packs in **Monok UI** own their scoped tokens (`--mk-<design>-*`), motion curves, material primitives, and full component Renderers while reusing `@monok-ui/core` behavior contracts.
+        > **Scope Reminder**: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
+  - type: input
+    id: pack-name
+    attributes:
+      label: Design Pack Name & Scope
+      placeholder: "e.g., @studio/swiss-industrial"
+    validations:
+      required: true
+  - type: textarea
+    id: aesthetic-direction
+    attributes:
+      label: Visual Identity, Materials & Motion Choreography
+      description: Explain how this Design Pack differs structurally or visually from Sculpted Solid, Editorial, and Liquid Glass (surfaces, rim/depth cues, typography, motion physics, reduced-motion & contrast strategy).
+    validations:
+      required: true
+  - type: textarea
+    id: starter-components
+    attributes:
+      label: Starter Component Set
+      description: Which 3–5 components best showcase this Design Pack first (e.g., Button, Switch, Card, Sheet, Tabs)?
+    validations:
+      required: true
+  - type: checkboxes
+    id: target-platforms
+    attributes:
+      label: Initial Target Platforms
+      options:
+        - label: React Web
+        - label: Vue Web
+        - label: React Native (iOS)
+        - label: React Native (Android)
+        - label: uni-app (WeChat Mini-Program / H5 / App)
+  - type: checkboxes
+    id: standards-confirmation
+    attributes:
+      label: Design Pack Invariants
+      options:
+        - label: Tokens will be isolated under --mk-<design>-* so the pack coexists safely with other Design Packs on the same page.
+          required: true
+        - label: Interactive action label surfaces will meet >= 4.5:1 WCAG AA contrast.
+          required: true
+        - label: This Design Pack will be published under the MIT License (and does not include out-of-scope charts or rich-text editors).
+          required: true

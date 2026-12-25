@@ -1,0 +1,68 @@
+name: Request a Component
+description: Propose a new component for the Monok UI open marketplace
+title: "[Component Request]: "
+labels: ["request/component", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for suggesting a component for the **Monok UI** open-source (MIT) marketplace!
+        > **Scope Reminder**: Charts / data visualization engines and rich-text (WYSIWYG) editors are **explicitly out of scope** for Monok UI. Monok layout and overlay containers (`Card`, `Dialog`, `Sheet`) remain cleanly composable with third-party chart and editor libraries.
+  - type: input
+    id: component-name
+    attributes:
+      label: Component Name
+      description: Concise name or scoped identifier idea (e.g., LivePill, CommandPalette, BoardingPassCard)
+      placeholder: "e.g., LivePill"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Marketplace Category
+      options:
+        - Foundational Layout & Display
+        - Forms & Inputs
+        - Navigation & Overlays
+        - AI / Agent UI
+        - Consumer Mobile & Delight
+        - Productivity & Desktop SaaS
+        - Creative Interactive / Motion
+    validations:
+      required: true
+  - type: checkboxes
+    id: target-platforms
+    attributes:
+      label: Desired Target Platforms
+      description: Monok is intentionally sparse — select only the platforms you actually need first.
+      options:
+        - label: React Web
+        - label: Vue Web
+        - label: React Native (iOS)
+        - label: React Native (Android)
+        - label: uni-app (WeChat Mini-Program WebView / Skyline)
+        - label: uni-app (H5 / App-Vue)
+        - label: Light DOM Web Component (@monok-ui/wc)
+  - type: textarea
+    id: problem-and-use-cases
+    attributes:
+      label: Problem & Real-World Use Cases
+      description: Describe when to use this component, when to avoid it, and any reference interactions or screenshots.
+    validations:
+      required: true
+  - type: textarea
+    id: native-or-a11y-notes
+    attributes:
+      label: Accessibility, Fallback & Native Capability Notes
+      description: Mention keyboard/ARIA needs, controlled props, or optional OS-native capabilities (e.g., Haptics, ActionSheet).
+    validations:
+      required: false
+  - type: checkboxes
+    id: scope-confirmation
+    attributes:
+      label: Scope & License Confirmation
+      options:
+        - label: I confirm this request is NOT a charting / data-visualization engine or a rich-text (WYSIWYG) editor.
+          required: true
+        - label: I understand accepted Monok marketplace components are published under the MIT License.
+          required: true

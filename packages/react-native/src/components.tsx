@@ -1,73 +1,95 @@
-import React, { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
+import React, { useEffect, useId, useMemo, useRef, type ReactNode } from 'react';
 import {
-  createButtonMachine,
+  createAsyncActionMachine,
   createDialogMachine,
   createSwitchMachine,
-  type ButtonProps as CoreButtonProps,
+  createTabsMachine,
+  type AsyncActionProps,
   type DialogProps as CoreDialogProps,
   type SwitchProps as CoreSwitchProps,
+  type TabItemSpec,
+  type TabsProps as CoreTabsProps,
 } from '@monok-ui/core';
-import { resolveRnRecipe } from '@monok-ui/styles/rn';
+import {
+  getSolidButtonRnStyles,
+  getSolidSheetRnStyles,
+  getSolidSwitchRnStyles,
+  getSolidTabsRnStyles,
+  type SolidButtonSize,
+  type SolidButtonVariant,
+} from '@monok-ui/styles/rn';
 import { useMonokNative, useRnMachine } from './provider.js';
-import { getRnPrimitives } from './runtime.js';
+import { getRnPrimitives, type RnAnimatedValueLike } from './runtime.js';
 
-export interface NativeButtonProps extends CoreButtonProps {
+export interface NativeButtonProps extends Omit<AsyncActionProps, 'onAction'> {
+  variant?: SolidButtonVariant;
+  size?: SolidButtonSize;
+  doneDurationMs?: number;
+  loading?: boolean;
+  onPress?: () => void | Promise<void>;
   children?: ReactNode;
   loadingLabel?: string;
   doneLabel?: string;
 }
 
 /**
- * React Native Button:
- * - Consumes Style Compiler's auto-split `containerStyle` and `textStyle`
+ * React Native Button (Sculpted Solid Design Pack):
+ * - Consumes compact static + runtime token styles (no 6x duplication, WCAG AA calibrated)
  * - Platform-native press feel: iOS scale feedback vs Android `android_ripple`
- * - Fires `HapticsDriver.notificationSuccess` on async `done` morph transition
+ * - Fires `HapticsDriver.notificationSuccess` on async `completed` transition
  */
 export function Button({
+  variant = 'primary',
+  size = 'md',
+  doneDurationMs = 1400,
+  loading,
+  pending,
+  disabled,
+  onPress,
+  onComplete,
+  onError,
   children,
   loadingLabel = '处理中…',
   doneLabel = '已完成 ✓',
-  ...coreProps
 }: NativeButtonProps) {
   const { Pressable, Text, Platform } = getRnPrimitives();
-  const { preset, mode, theme, haptics } = useMonokNative();
-  const [snapshot, send] = useRnMachine(createButtonMachine, coreProps);
+  const { tokens, haptics } = useMonokNative();
+  const [snapshot, send] = useRnMachine(createAsyncActionMachine, {
+    disabled,
+    pending: pending ?? loading,
+    onAction: onPress,
+    onComplete,
+    onError,
+  });
   const prevStatus = useRef(snapshot.status);
 
   useEffect(() => {
-    if (prevStatus.current !== 'done' && snapshot.status === 'done') {
+    if (prevStatus.current !== 'completed' && snapshot.status === 'completed') {
       haptics?.notificationSuccess?.();
+      if (doneDurationMs > 0) {
+        send({ type: 'SCHEDULE_RESET', afterMs: doneDurationMs, opSeq: snapshot.activeOpSeq });
+      }
     }
     prevStatus.current = snapshot.status;
-  }, [snapshot.status, haptics]);
+  }, [snapshot.status, snapshot.activeOpSeq, doneDurationMs, haptics, send]);
 
-  const recipe = resolveRnRecipe(preset, mode, 'button');
-  const containerStyle = useMemo(
-    () => ({
-      ...recipe.parts.root?.containerStyle,
-      ...recipe.variants.variant?.[snapshot.variant]?.root?.containerStyle,
-      ...recipe.variants.size?.[snapshot.size]?.root?.containerStyle,
-      ...(snapshot.status === 'done' ? recipe.states.done?.root?.containerStyle : undefined),
-      ...(snapshot.disabled ? recipe.states.disabled?.root?.containerStyle : undefined),
-      ...(snapshot.pressed && Platform.OS === 'ios' ? { transform: [{ scale: 0.96 }] } : undefined),
-    }),
-    [recipe, snapshot, Platform.OS]
-  );
-
-  const textStyle = useMemo(
-    () => ({
-      ...recipe.parts.label?.textStyle,
-      ...recipe.variants.variant?.[snapshot.variant]?.label?.textStyle,
-      ...recipe.variants.size?.[snapshot.size]?.label?.textStyle,
-      ...(snapshot.status === 'done' ? recipe.states.done?.label?.textStyle : undefined),
-    }),
-    [recipe, snapshot]
+  const { containerStyle, textStyle } = useMemo(
+    () =>
+      getSolidButtonRnStyles(tokens, {
+        variant,
+        size,
+        completed: snapshot.status === 'completed',
+        disabled: snapshot.disabled,
+        pressed: snapshot.pressed,
+        isIos: Platform.OS === 'ios',
+      }),
+    [tokens, variant, size, snapshot.status, snapshot.disabled, snapshot.pressed, Platform.OS]
   );
 
   const content =
-    snapshot.status === 'loading'
+    snapshot.status === 'pending'
       ? loadingLabel
-      : snapshot.status === 'done'
+      : snapshot.status === 'completed'
         ? doneLabel
         : children;
 
@@ -75,18 +97,18 @@ export function Button({
     <Pressable
       role="button"
       accessibilityRole="button"
-      accessibilityState={{ disabled: snapshot.disabled, busy: snapshot.status === 'loading' }}
-      disabled={snapshot.disabled || snapshot.status === 'loading'}
+      accessibilityState={{ disabled: snapshot.disabled, busy: snapshot.pending }}
+      disabled={!snapshot.interactive}
       android_ripple={Platform.OS === 'android' ? { color: 'rgba(255,255,255,0.22)' } : undefined}
       onPressIn={() => send({ type: 'PRESS_START' })}
       onPressOut={() => send({ type: 'PRESS_END' })}
       onPress={() => {
         haptics?.impactLight?.();
-        send({ type: 'PRESS' });
+        send({ type: 'TRIGGER' });
       }}
       data-scope="button"
       data-state={snapshot.status}
-      data-variant={snapshot.variant}
+      data-variant={variant}
       style={containerStyle}
     >
       {typeof content === 'string' || typeof content === 'number' ? (
@@ -107,44 +129,42 @@ export interface NativeSwitchProps extends CoreSwitchProps {
 /**
  * React Native Switch:
  * - Shares `@monok-ui/core` SwitchMachine
- * - Stretches thumb width (`24 -> 29`) while pressed (Apple elastic thumb detent)
+ * - Stretches thumb width (`24 -> 29`) while pressed
  * - Fires `HapticsDriver.selection` + `MotionDriver.onSpringTransition` on toggle
  */
 export function Switch({ label, ...coreProps }: NativeSwitchProps) {
   const { View, Pressable, Text } = getRnPrimitives();
-  const { preset, mode, theme, haptics, motion } = useMonokNative();
+  const { tokens, haptics, motion } = useMonokNative();
   const [snapshot, send] = useRnMachine(createSwitchMachine, coreProps);
   const prevChecked = useRef(snapshot.checked);
 
   useEffect(() => {
     if (prevChecked.current !== snapshot.checked) {
       haptics?.selection?.();
-      motion.onSpringTransition?.({
-        target: 'switch.thumb',
-        toValue: snapshot.checked ? 20 : 0,
-        spring: theme.motion.bouncy.rn,
-      });
+      const bouncySpring = tokens.motion.bouncy?.rn;
+      if (bouncySpring) {
+        motion.onSpringTransition?.({
+          target: 'switch.thumb',
+          toValue: snapshot.checked ? 20 : 0,
+          spring: bouncySpring,
+        });
+      }
       prevChecked.current = snapshot.checked;
     }
-  }, [snapshot.checked, haptics, motion, theme.motion.bouncy.rn]);
+  }, [snapshot.checked, haptics, motion, tokens.motion.bouncy]);
 
-  const recipe = resolveRnRecipe(preset, mode, 'switch');
-  const trackStyle = {
-    ...recipe.parts.track?.containerStyle,
-    ...(snapshot.checked ? recipe.states.checked?.track?.containerStyle : undefined),
-    ...(snapshot.disabled ? recipe.states.disabled?.root?.containerStyle : undefined),
-  };
-
-  const thumbWidth = snapshot.pressed ? 29 : 24;
-  const thumbOffset = snapshot.checked ? (snapshot.pressed ? 15 : 20) : 0;
-  const thumbStyle = {
-    ...recipe.parts.thumb?.containerStyle,
-    width: thumbWidth,
-    transform: [{ translateX: thumbOffset }],
-  };
+  const { rootStyle, trackStyle, thumbStyle, labelStyle } = useMemo(
+    () =>
+      getSolidSwitchRnStyles(tokens, {
+        checked: snapshot.checked,
+        pressed: snapshot.pressed,
+        disabled: snapshot.disabled,
+      }),
+    [tokens, snapshot.checked, snapshot.pressed, snapshot.disabled]
+  );
 
   return (
-    <View style={recipe.parts.root?.containerStyle} data-scope="switch" data-state={snapshot.state}>
+    <View style={rootStyle} data-scope="switch" data-state={snapshot.state}>
       <Pressable
         role="switch"
         accessibilityRole="switch"
@@ -163,7 +183,7 @@ export function Switch({ label, ...coreProps }: NativeSwitchProps) {
         <Text
           data-part="label"
           allowFontScaling
-          style={recipe.parts.label?.textStyle}
+          style={labelStyle}
           onPress={() => send({ type: 'TOGGLE' })}
         >
           {label}
@@ -181,16 +201,19 @@ export interface NativeSheetProps extends CoreDialogProps {
 }
 
 /**
- * React Native Adaptive BottomSheet (backed by `@monok-ui/core` DialogMachine):
- * - Mounts inside `<PortalHost>` (avoids iOS nested `<Modal>` freeze bugs)
- * - Intercepts Android hardware Back button via `BackHandler`
- * - Drives scale-behind effect on `MonokNativeProvider`
- * - Exposes rubber-band drag-to-dismiss physics helper (`computeRubberBandOffset`)
+ * Pure rubber-band resistance curve for upward overscroll on BottomSheet drag.
  */
 export function computeRubberBandOffset(deltaY: number): number {
   return deltaY < 0 ? Math.round(deltaY * 0.2) : deltaY;
 }
 
+/**
+ * React Native Adaptive BottomSheet (backed by `@monok-ui/core` DialogMachine):
+ * - Mounts inside `<PortalHost>` (avoids iOS nested `<Modal>` freeze bugs)
+ * - Continuous drag motion lives strictly on `Animated.Value` + `PanResponder` / `MotionDriver`
+ *   (ZERO per-frame React `setState` or Portal re-renders!)
+ * - Sends ONLY discrete lifecycle events (`REQUEST_CLOSE { reason: 'gesture' }`) to Core FSM
+ */
 export function Sheet({
   title,
   description,
@@ -198,56 +221,91 @@ export function Sheet({
   children,
   ...coreProps
 }: NativeSheetProps) {
-  const { View, Pressable, Text, BackHandler } = getRnPrimitives();
-  const { preset, mode, theme, haptics, motion, mountPortal, unmountPortal, setSheetActive } =
-    useMonokNative();
+  const { View, Pressable, Text, Animated, PanResponder, BackHandler } = getRnPrimitives();
+  const { tokens, haptics, motion, mountPortal, unmountPortal, setSheetActive } = useMonokNative();
   const portalId = useId();
-  const [dragY, setDragY] = useState(0);
 
   const [snapshot, send] = useRnMachine(createDialogMachine, {
     ...coreProps,
     presentation: coreProps.presentation ?? 'sheet',
   });
 
+  const dragTranslateYRef = useRef<RnAnimatedValueLike | null>(null);
+  if (!dragTranslateYRef.current && Animated) {
+    dragTranslateYRef.current = new Animated.Value(0);
+  }
+  const dragTranslateY = dragTranslateYRef.current;
+
+  const panResponder = useMemo(() => {
+    if (!PanResponder) return null;
+    const sheetSpring = tokens.motion.sheet?.rn;
+    const handleRelease = (dy: number) => {
+      if (dragTranslateY) {
+        if (Animated?.spring && sheetSpring) {
+          Animated.spring(dragTranslateY, {
+            toValue: 0,
+            ...sheetSpring,
+            useNativeDriver: true,
+          }).start();
+        } else {
+          dragTranslateY.setValue(0);
+        }
+      }
+      if (dy >= dismissThresholdPx) {
+        haptics?.impactLight?.();
+        send({ type: 'REQUEST_CLOSE', reason: 'gesture' });
+      } else if (sheetSpring) {
+        motion.onSpringTransition?.({
+          target: 'sheet.translateY',
+          toValue: 0,
+          spring: sheetSpring,
+        });
+      }
+    };
+
+    return PanResponder.create({
+      onStartShouldSetPanResponder: () => true,
+      onMoveShouldSetPanResponder: (_ev, gesture) => Math.abs(gesture.dy) > 2,
+      onPanResponderMove: (_ev, gesture) => {
+        const offset = computeRubberBandOffset(gesture.dy);
+        dragTranslateY?.setValue(offset);
+        motion.onDragFrame?.({ target: 'sheet.translateY', value: offset });
+      },
+      onPanResponderRelease: (_ev, gesture) => handleRelease(gesture.dy),
+      onPanResponderTerminate: (_ev, gesture) => handleRelease(gesture.dy),
+    });
+  }, [PanResponder, Animated, dragTranslateY, dismissThresholdPx, haptics, motion, send, tokens.motion.sheet]);
+
   // Notify root surface for scale-behind animation
   useEffect(() => {
     setSheetActive(portalId, snapshot.open);
-    if (snapshot.open) {
+    const sheetSpring = tokens.motion.sheet?.rn;
+    if (snapshot.open && sheetSpring) {
+      dragTranslateY?.setValue(0);
       motion.onSpringTransition?.({
         target: 'sheet.translateY',
         toValue: 0,
-        spring: theme.motion.sheet.rn,
+        spring: sheetSpring,
       });
     }
     return () => setSheetActive(portalId, false);
-  }, [portalId, snapshot.open, setSheetActive, motion, theme.motion.sheet.rn]);
+  }, [portalId, snapshot.open, setSheetActive, motion, tokens.motion.sheet, dragTranslateY]);
 
   // Intercept Android hardware back button while Sheet is open
   useEffect(() => {
     if (!snapshot.open) return;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      send({ type: 'CLOSE', reason: 'back-button' });
+      send({ type: 'REQUEST_CLOSE', reason: 'back-button' });
       return true;
     });
     return () => sub.remove();
   }, [snapshot.open, BackHandler, send]);
 
-  const recipe = resolveRnRecipe(preset, mode, 'dialog');
-
-  const handleGestureDrag = (rawDeltaY: number) => {
-    setDragY(computeRubberBandOffset(rawDeltaY));
-  };
-
-  const handleGestureRelease = (rawDeltaY: number) => {
-    setDragY(0);
-    if (rawDeltaY >= dismissThresholdPx) {
-      haptics?.impactLight?.();
-      send({ type: 'CLOSE', reason: 'gesture' });
-    }
-  };
+  const sheetStyles = useMemo(() => getSolidSheetRnStyles(tokens), [tokens]);
+  const AnimatedView = Animated?.View ?? View;
 
   useEffect(() => {
-    if (!snapshot.open) {
+    if (!snapshot.present) {
       unmountPortal(portalId);
       return;
     }
@@ -257,52 +315,55 @@ export function Sheet({
         data-scope="dialog"
         data-part="backdrop"
         data-presentation="sheet"
-        data-state="open"
-        style={recipe.parts.backdrop?.containerStyle}
+        data-state={snapshot.state}
+        data-phase={snapshot.phase}
+        style={sheetStyles.backdropStyle}
       >
         <Pressable
           data-part="backdrop-dismiss"
           style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
-          onPress={() => send({ type: 'CLOSE', reason: 'backdrop' })}
+          onPress={() => send({ type: 'REQUEST_CLOSE', reason: 'backdrop' })}
         />
-        <View
+        <AnimatedView
           data-part="content"
           accessibilityViewIsModal
           style={{
-            ...recipe.parts.content?.containerStyle,
-            transform: [{ translateY: dragY }],
+            ...sheetStyles.contentStyle,
+            transform: [{ translateY: dragTranslateY ?? 0 }],
           }}
         >
-          <Pressable
+          <View
             data-part="grabber"
-            onGestureDrag={handleGestureDrag}
-            onGestureRelease={handleGestureRelease}
+            {...(panResponder?.panHandlers ?? {})}
             style={{ alignItems: 'center', paddingVertical: 8 }}
           >
-            <View style={recipe.parts.grabber?.containerStyle} />
-          </Pressable>
+            <View style={sheetStyles.grabberStyle} />
+          </View>
           {title ? (
-            <Text data-part="title" style={recipe.parts.title?.textStyle}>
+            <Text data-part="title" style={sheetStyles.titleStyle}>
               {title}
             </Text>
           ) : null}
           {description ? (
-            <Text data-part="description" style={recipe.parts.description?.textStyle}>
+            <Text data-part="description" style={sheetStyles.descriptionStyle}>
               {description}
             </Text>
           ) : null}
           {children}
-        </View>
+        </AnimatedView>
       </View>
     );
 
     mountPortal(portalId, sheetNode);
     return () => unmountPortal(portalId);
   }, [
-    snapshot.open,
+    snapshot.present,
+    snapshot.state,
+    snapshot.phase,
     portalId,
-    recipe,
-    dragY,
+    sheetStyles,
+    dragTranslateY,
+    panResponder,
     title,
     description,
     children,
@@ -310,9 +371,69 @@ export function Sheet({
     unmountPortal,
     send,
     View,
+    AnimatedView,
     Pressable,
     Text,
   ]);
 
   return null;
+}
+
+export interface NativeTabOption extends TabItemSpec {
+  label: string;
+  content?: ReactNode;
+}
+
+export interface NativeTabsProps extends Omit<CoreTabsProps, 'items'> {
+  items: NativeTabOption[];
+}
+
+export function Tabs({ items, ...coreProps }: NativeTabsProps) {
+  const { View, Pressable, Text } = getRnPrimitives();
+  const { tokens, haptics } = useMonokNative();
+  const itemSpecs = useMemo(
+    () => items.map(({ value, disabled }) => ({ value, disabled })),
+    [items]
+  );
+  const [snapshot, send] = useRnMachine(createTabsMachine, {
+    ...coreProps,
+    items: itemSpecs,
+  });
+
+  const activeItem = items.find((item) => item.value === snapshot.value);
+  const baseListStyle = getSolidTabsRnStyles(tokens, false).listStyle;
+
+  return (
+    <View data-scope="tabs" data-part="root">
+      <View role="tablist" accessibilityRole="tablist" data-part="list" style={baseListStyle}>
+        {items.map((item) => {
+          const active = snapshot.value === item.value;
+          const styles = getSolidTabsRnStyles(tokens, active);
+          return (
+            <Pressable
+              key={item.value}
+              role="tab"
+              accessibilityRole="tab"
+              accessibilityState={{ selected: active, disabled: Boolean(item.disabled) }}
+              disabled={item.disabled}
+              data-part="trigger"
+              data-state={active ? 'active' : 'inactive'}
+              style={styles.triggerStyle}
+              onPress={() => {
+                haptics?.selection?.();
+                send({ type: 'SELECT', value: item.value });
+              }}
+            >
+              <Text style={styles.triggerTextStyle}>{item.label}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+      {activeItem?.content !== undefined ? (
+        <View data-part="panel" data-value={activeItem.value}>
+          {activeItem.content}
+        </View>
+      ) : null}
+    </View>
+  );
 }

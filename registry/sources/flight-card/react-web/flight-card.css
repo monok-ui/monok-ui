@@ -1,0 +1,38 @@
+.mk-flight-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--mk-solid-surface, #ffffff);
+  color: var(--mk-solid-fg-primary, #111318);
+  border: 1px solid var(--mk-solid-hairline, rgba(17, 19, 24, 0.08));
+  box-shadow: 0 2px 10px rgba(17, 19, 24, 0.06);
+}
+
+.mk-flight-card__header,
+.mk-flight-card__route {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mk-flight-card__iata {
+  display: block;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+.mk-flight-card__time {
+  font-size: 12px;
+  color: var(--mk-solid-fg-secondary, #5d6472);
+}
+
+.mk-flight-card__badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  background: #005fcc;
+  color: #ffffff;
+}

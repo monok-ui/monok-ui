@@ -1,0 +1,85 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  compileAppEnvironmentCss,
+  compileDesignPackTokens,
+  type DesignPackTokenDefinition,
+} from '@monok-ui/tokens';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const pkgDir = path.resolve(__dirname, '..');
+const distDir = path.join(pkgDir, 'dist');
+const mpDir = path.join(distDir, 'mp');
+const stylesDir = path.join(pkgDir, 'src', 'styles');
+
+fs.mkdirSync(mpDir, { recursive: true });
+
+const rawTokens = fs.readFileSync(path.join(pkgDir, 'tokens.json'), 'utf8');
+const pack = JSON.parse(rawTokens) as DesignPackTokenDefinition;
+const compiled = compileDesignPackTokens(pack);
+
+fs.writeFileSync(path.join(distDir, 'tokens.web.css'), compiled.webCss, 'utf8');
+fs.writeFileSync(path.join(distDir, 'tokens.mp.wxss'), compiled.mpWxss, 'utf8');
+fs.writeFileSync(path.join(distDir, 'tokens.native.json'), compiled.nativeJson, 'utf8');
+fs.writeFileSync(path.join(pkgDir, 'src', 'generated-tokens.ts'), compiled.rnTs, 'utf8');
+
+const componentFiles = ['button.css', 'switch.css', 'dialog.css', 'tabs.css'];
+const componentCssChunks: string[] = [];
+
+for (const file of componentFiles) {
+  const css = fs.readFileSync(path.join(stylesDir, file), 'utf8');
+  fs.writeFileSync(path.join(distDir, file), css, 'utf8');
+  componentCssChunks.push(css);
+}
+
+const fullWebCss = [
+  '/* Monok UI Official Design Pack: Sculpted Solid (zero-blur, scoped --mk-solid-*) */',
+  '@layer monok.tokens, monok.components;',
+  '',
+  compileAppEnvironmentCss(),
+  '',
+  compiled.webCss,
+  ...componentCssChunks,
+].join('\n');
+
+fs.writeFileSync(path.join(distDir, 'index.css'), fullWebCss, 'utf8');
+
+/**
+ * Mini-Program WXSS transform (ADR-001):
+ * - Strips `@layer ... { ... }` wrappers unsupported in MP runtimes
+ * - Rewrites attribute selectors to MP-safe class selectors
+ * - Adds WeChat `<button>::after { border: none; }` reset
+ * - Never globally converts `px` to `rpx`
+ */
+function transformToMpWxss(tokensWxss: string, componentCss: string[]): string {
+  const transformedComponents = componentCss.map((chunk) =>
+    chunk
+      .replace(/@layer\s+[\w.]+\s*\{/g, '')
+      .replace(/\n\}\s*$/g, '\n')
+      .replace(/\[data-mk-design="solid"\]/g, '.mk-design-solid')
+      .replace(/\[data-scope="(\w+)"\]\[data-part="([\w-]+)"\]/g, '.mk-solid-$1__$2')
+      .replace(/\[data-part="([\w-]+)"\]/g, '.mk-solid-part__$1')
+      .replace(/\[data-variant="([\w-]+)"\]/g, '.mk-variant-$1')
+      .replace(/\[data-size="([\w-]+)"\]/g, '.mk-size-$1')
+      .replace(/\[data-state="([\w-]+)"\]/g, '.mk-state-$1')
+      .replace(/\[data-pressed="true"\]/g, '.mk-pressed')
+      .replace(/\[data-disabled="true"\]/g, '.mk-disabled')
+      .replace(/:not\(\[[^\]]+\]\)/g, '')
+      .replace(/:focus-visible/g, '.mk-focus-visible')
+  );
+
+  return [
+    '/* Monok UI Sculpted Solid — Mini-Program WXSS (px preserved, zero global rpx conversion) */',
+    '.mk-solid-button__root::after { border: none; }',
+    tokensWxss,
+    ...transformedComponents,
+  ].join('\n');
+}
+
+const fullMpWxss = transformToMpWxss(compiled.mpWxss, componentCssChunks);
+fs.writeFileSync(path.join(mpDir, 'index.wxss'), fullMpWxss, 'utf8');
+
+console.log(
+  `[design-sculpted-solid] Built tokens (web/mp/rn/native.json) + ${componentFiles.length} component CSS files + WXSS.`
+);

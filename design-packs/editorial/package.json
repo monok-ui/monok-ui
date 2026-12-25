@@ -1,0 +1,21 @@
+{
+  "name": "@monok-ui/design-editorial",
+  "version": "0.2.0",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./index.css": "./dist/index.css",
+    "./tokens.css": "./dist/tokens.web.css",
+    "./tokens.json": "./dist/tokens.native.json"
+  },
+  "scripts": {
+    "build": "tsx scripts/build.ts",
+    "typecheck": "echo \"@monok-ui/design-editorial has no TS entrypoint yet\""
+  },
+  "dependencies": {
+    "@monok-ui/tokens": "workspace:*"
+  }
+}

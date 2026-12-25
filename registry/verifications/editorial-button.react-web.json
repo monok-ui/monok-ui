@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1",
+  "artifactId": "@monok/editorial-button",
+  "version": "0.1.0",
+  "integrity": "sha256-1111111111111111111111111111111111111111111111111111111111111111",
+  "target": {
+    "framework": "react",
+    "platform": "web"
+  },
+  "environment": "node-22-happy-dom-vitest",
+  "tier": "verified",
+  "verifiedAt": "2026-12-26T00:00:00.000Z",
+  "checks": {
+    "manifest-schema": {
+      "status": "pass"
+    },
+    "behavior-contract": {
+      "status": "pass",
+      "detail": "Shares @monok/button@1.0.0 contract with custom roll-up DOM"
+    },
+    "reduced-motion": {
+      "status": "pass",
+      "detail": "Disables transform choreography under prefers-reduced-motion"
+    }
+  }
+}

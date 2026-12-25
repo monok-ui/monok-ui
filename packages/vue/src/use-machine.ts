@@ -3,6 +3,7 @@ import type { Machine } from '@monok-ui/core';
 
 /**
  * Vue 3 composable bridge to any zero-DOM `@monok-ui/core` machine.
+ * Uses `replaceProps` so omitted/removed props clear cleanly.
  */
 export function useMachine<TSnapshot, TEvent, TProps>(
   create: (props: TProps) => Machine<TSnapshot, TEvent, TProps>,
@@ -20,7 +21,7 @@ export function useMachine<TSnapshot, TEvent, TProps>(
   });
 
   watchEffect(() => {
-    machine.syncProps(getProps() as Partial<TProps>);
+    machine.replaceProps(getProps());
   });
 
   onScopeDispose(() => {

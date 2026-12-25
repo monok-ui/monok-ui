@@ -1,0 +1,55 @@
+@layer monok.components {
+  [data-mk-design="solid"] [data-scope="tabs"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-family: var(--mk-solid-font-sans);
+  }
+
+  [data-mk-design="solid"] [data-scope="tabs"][data-part="list"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: var(--mk-solid-radius-control);
+    background: var(--mk-solid-well);
+    box-shadow: var(--mk-solid-shadow-groove);
+  }
+
+  [data-mk-design="solid"] [data-scope="tabs"][data-part="trigger"] {
+    border: 0;
+    background: transparent;
+    color: var(--mk-solid-fg-secondary);
+    font-family: var(--mk-solid-font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: calc(var(--mk-solid-radius-control) - 3px);
+    cursor: pointer;
+    user-select: none;
+    transition: background var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy),
+      color var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy),
+      box-shadow var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy);
+  }
+
+  [data-mk-design="solid"] [data-scope="tabs"][data-part="trigger"][data-state="active"] {
+    background: var(--mk-solid-surface);
+    color: var(--mk-solid-fg-primary);
+    box-shadow: var(--mk-solid-shadow-card);
+  }
+
+  [data-mk-design="solid"] [data-scope="tabs"][data-part="trigger"][data-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  [data-mk-design="solid"] [data-scope="tabs"][data-part="trigger"]:focus-visible {
+    outline: 2px solid var(--mk-solid-accent);
+    outline-offset: 1px;
+  }
+
+  [data-mk-design="solid"] [data-scope="tabs"][data-part="panel"] {
+    color: var(--mk-solid-fg-primary);
+    font-size: var(--mk-solid-text-md);
+  }
+}

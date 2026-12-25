@@ -1,26 +1,26 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-monok-theme="crisp" data-monok-mode="light">
+<html lang="zh-CN" data-mk-design="solid" data-mk-preset="crisp" data-mk-mode="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Monok UI — Compiled @monok-ui/styles/monok.css Live Demo</title>
+  <title>Monok UI — Sculpted Solid Design Pack (ADR-001) Live Demo</title>
   <link rel="stylesheet" href="../packages/styles/dist/monok.css" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: var(--mk-font-sans);
-      background: var(--mk-canvas);
-      color: var(--mk-fg-primary);
+      font-family: var(--mk-solid-font-sans);
+      background: var(--mk-solid-canvas);
+      color: var(--mk-solid-fg-primary);
       padding: 40px 24px;
       transition: background 0.3s ease, color 0.3s ease;
     }
     .shell { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
     .card {
-      background: var(--mk-surface);
-      border: 1px solid var(--mk-border);
-      border-radius: var(--mk-radius-card);
-      box-shadow: var(--mk-shadow-card);
+      background: var(--mk-solid-surface);
+      border: 1px solid var(--mk-solid-border);
+      border-radius: var(--mk-solid-radius-card);
+      box-shadow: var(--mk-solid-shadow-card);
       padding: 20px;
       display: flex; flex-direction: column; gap: 14px;
     }
@@ -31,19 +31,19 @@
   <div class="shell">
     <div class="toolbar">
       <div>
-        <h1 style="font-size:20px; letter-spacing:-0.03em;">Monok UI · Compiled Style IR</h1>
-        <p style="font-size:12.5px; color:var(--mk-fg-secondary);">直接加载编译产物 <code>packages/styles/dist/monok.css</code>（React / Vue / Angular 全端共享）</p>
+        <h1 style="font-size:20px; letter-spacing:-0.03em;">Monok UI · Sculpted Solid Design Pack</h1>
+        <p style="font-size:12.5px; color:var(--mk-solid-fg-secondary);">Scoped <code>--mk-solid-*</code> tokens + hand-crafted BEM CSS (WCAG AA >= 4.5:1, zero blur)</p>
       </div>
       <div class="row">
-        <button data-scope="button" data-part="root" data-variant="surface" data-size="sm" onclick="setTheme('crisp')">Crisp</button>
-        <button data-scope="button" data-part="root" data-variant="surface" data-size="sm" onclick="setTheme('matte')">Matte</button>
-        <button data-scope="button" data-part="root" data-variant="surface" data-size="sm" onclick="setTheme('warm')">Warm</button>
+        <button data-scope="button" data-part="root" data-variant="surface" data-size="sm" onclick="setPreset('crisp')">Crisp</button>
+        <button data-scope="button" data-part="root" data-variant="surface" data-size="sm" onclick="setPreset('matte')">Matte</button>
+        <button data-scope="button" data-part="root" data-variant="surface" data-size="sm" onclick="setPreset('warm')">Warm</button>
         <button data-scope="button" data-part="root" data-variant="ink" data-size="sm" onclick="toggleMode()">Light / Dark</button>
       </div>
     </div>
 
     <section class="card">
-      <strong style="font-size:14px;">Buttons (Sculpted Solid + Morph State)</strong>
+      <strong style="font-size:14px;">Buttons (Sculpted Solid + Async Morph)</strong>
       <div class="row">
         <button data-scope="button" data-part="root" data-variant="primary" data-size="md" id="morphDemo"><span data-scope="button" data-part="label">转出 · 点击变形</span></button>
         <button data-scope="button" data-part="root" data-variant="ink" data-size="md"><span data-scope="button" data-part="label">Ink Solid</span></button>
@@ -54,7 +54,7 @@
     </section>
 
     <section class="card">
-      <strong style="font-size:14px;">Elastic Switch (长按看横向拉伸)</strong>
+      <strong style="font-size:14px;">Elastic Switch</strong>
       <div data-scope="switch" data-part="root" data-state="checked" id="swRoot">
         <button data-scope="switch" data-part="track" data-state="checked" role="switch" aria-checked="true" id="swTrack">
           <span data-scope="switch" data-part="thumb" data-state="checked"></span>
@@ -64,28 +64,21 @@
     </section>
 
     <section class="card">
-      <strong style="font-size:14px;">Dialog Primitive</strong>
-      <div class="row">
-        <button data-scope="button" data-part="root" data-variant="ink" data-size="md" onclick="setDlg(true)"><span data-scope="button" data-part="label">打开弹窗</span></button>
+      <strong style="font-size:14px;">Tabs Primitive</strong>
+      <div data-scope="tabs" data-part="root">
+        <div data-scope="tabs" data-part="list" role="tablist">
+          <button data-scope="tabs" data-part="trigger" data-state="active" role="tab" aria-selected="true" onclick="setTab(this)">Overview</button>
+          <button data-scope="tabs" data-part="trigger" data-state="inactive" role="tab" aria-selected="false" onclick="setTab(this)">Tokens</button>
+          <button data-scope="tabs" data-part="trigger" data-state="inactive" role="tab" aria-selected="false" onclick="setTab(this)">Motion</button>
+        </div>
       </div>
     </section>
   </div>
 
-  <div data-scope="dialog" data-part="backdrop" data-state="closed" id="dlgBackdrop" onclick="if(event.target===this)setDlg(false)">
-    <div data-scope="dialog" data-part="content" data-state="closed" role="dialog" aria-modal="true">
-      <h2 data-scope="dialog" data-part="title" style="margin-bottom:8px;">Monok Dialog</h2>
-      <p data-scope="dialog" data-part="description" style="margin-bottom:18px;">此样式由 <code>@monok-ui/style-compiler</code> 自动生成，零毛玻璃纯实体层次，React / Vue / Angular 共用同一份 CSS。</p>
-      <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button data-scope="button" data-part="root" data-variant="surface" data-size="sm" onclick="setDlg(false)"><span data-scope="button" data-part="label">取消</span></button>
-        <button data-scope="button" data-part="root" data-variant="primary" data-size="sm" onclick="setDlg(false)"><span data-scope="button" data-part="label">确认</span></button>
-      </div>
-    </div>
-  </div>
-
   <script>
     const root = document.documentElement;
-    function setTheme(t) { root.setAttribute('data-monok-theme', t); }
-    function toggleMode() { root.setAttribute('data-monok-mode', root.getAttribute('data-monok-mode') === 'light' ? 'dark' : 'light'); }
+    function setPreset(p) { root.setAttribute('data-mk-preset', p); }
+    function toggleMode() { root.setAttribute('data-mk-mode', root.getAttribute('data-mk-mode') === 'light' ? 'dark' : 'light'); }
     function toggleSw() {
       const swRoot = document.getElementById('swRoot');
       const swTrack = document.getElementById('swTrack');
@@ -96,15 +89,16 @@
       swTrack.firstElementChild.setAttribute('data-state', next);
     }
     document.getElementById('swTrack').addEventListener('click', toggleSw);
-    function setDlg(open) {
-      const bd = document.getElementById('dlgBackdrop');
-      bd.setAttribute('data-state', open ? 'open' : 'closed');
-      bd.firstElementChild.setAttribute('data-state', open ? 'open' : 'closed');
+    function setTab(el) {
+      el.parentElement.querySelectorAll('[role="tab"]').forEach(t => {
+        const active = t === el;
+        t.setAttribute('data-state', active ? 'active' : 'inactive');
+        t.setAttribute('aria-selected', String(active));
+      });
     }
-    window.addEventListener('keydown', e => { if (e.key === 'Escape') setDlg(false); });
     const morphBtn = document.getElementById('morphDemo');
     morphBtn.addEventListener('click', () => {
-      morphBtn.setAttribute('data-state', 'done');
+      morphBtn.setAttribute('data-state', 'completed');
       morphBtn.firstElementChild.textContent = '已转出 ✓';
       setTimeout(() => {
         morphBtn.setAttribute('data-state', 'idle');

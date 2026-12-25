@@ -7,29 +7,40 @@
 - **AI-native distribution**: Ships `@monok-ui/mcp`, `llms.txt`, and official Agent Skills (`monok-use`, `monok-author`) so AI agents can reliably discover, install, and author verified components.
 - **Explicit scope**: Broad coverage across foundational UI, consumer mobile, AI/Agent UI, productivity SaaS, and motion; charts/data-viz engines and rich-text editors stay out of scope (composable with third-party libraries).
 
-## Current Workspace (Phase 1 Prototype)
+## Workspace Layout
 
 ```text
 packages/
-├── tokens/           # Prototype tokens & presets (crisp / matte / warm × light / dark)
-├── style-compiler/   # Prototype Style IR compiler (scheduled for retirement under ADR-001)
-├── styles/           # Generated prototype CSS & RN styles
-├── core/             # Zero-DOM finite state machine kernel + Button, Switch, Dialog machines
-├── dom/              # Shared Web DOM ARIA/keyboard connector + normalizeProps
-├── react/            # React 18/19 adapter
-├── vue/              # Vue 3 adapter
-├── angular/          # Angular 17–19 adapter (transitioning to Light DOM WC tier)
-├── react-native/     # React Native adapter (PortalHost, Sheet, Haptics, MotionDriver)
-└── conformance/      # Automated Vitest conformance suite
+├── core/              # Zero-DOM behavior kernel + Button, AsyncAction, Switch, Dialog (Presence), Tabs
+├── dom/               # Shared per-document OverlayManager (FocusTrap/scroll-lock/inert) + ARIA connectors
+├── tokens/            # 3-tier open Token Compiler (Web CSS, MP WXSS, RN TS, Native JSON) + WCAG 2.1 checker
+├── styles/            # Official default Sculpted Solid CSS/WXSS & compact RN style re-exports
+├── react/             # React 18/19 adapter ('use client', StrictMode-safe, zero-lag controlled derivation)
+├── vue/               # Vue 3.5+ adapter (deterministic useId, safe action vs @press, v-model)
+├── angular/           # Angular 17–19 Signals adapter + real CVA + APF ng-package.json
+├── react-native/      # RN adapter (stable primitives, 120Hz PanResponder/Animated Sheet, PortalHost, Haptics)
+├── registry-schema/   # Strict TypeScript schemas & validators for monok.manifest.json, monok.lock, VerificationRecord
+├── cli/               # Declarative monok CLI (validate, inspect, add --dry-run/--yes, status, diff)
+├── mcp/               # Read-only stdio JSON-RPC 2.0 MCP server + llms.txt generator
+└── conformance/       # Automated cross-framework & P0/P1 regression Vitest suite
+
+design-packs/
+├── sculpted-solid/    # Official flagship zero-blur Sculpted Solid Design Pack (crisp/matte/warm, WCAG AA >= 4.5:1)
+└── editorial/         # Second sparse prototype Design Pack proving same-page --mk-<design>-* isolation
+
+registry/              # Sparse 5-component marketplace fixture index, manifests, SHA-256 sources & llms.txt
+skills/                # Official distributable Agent Skills (monok-use, monok-author)
+scripts/               # Mechanical verification gates (agent-notes, md-links, package-boundaries, token-contrast)
 ```
 
 ## Commands
 
 ```bash
 pnpm install
-pnpm run build       # Build all workspace packages
-pnpm run typecheck   # Strict TypeScript check across all workspace packages
-pnpm test            # Run cross-framework conformance tests
+pnpm run build         # Compile tokens -> design packs -> styles -> all workspace packages
+pnpm run typecheck     # Strict TypeScript check across all workspace packages
+pnpm test              # Run cross-framework conformance + registry-schema / CLI / MCP test suites
+pnpm run verify        # Run all 4 mechanical verification gates (notes, links, boundaries, WCAG contrast)
 ```
 
 ## Standing Orders, Architecture & Decision Memory

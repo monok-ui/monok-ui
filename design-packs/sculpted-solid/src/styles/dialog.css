@@ -1,0 +1,59 @@
+@layer monok.components {
+  [data-mk-design="solid"] [data-scope="dialog"][data-part="backdrop"] {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: var(--mk-solid-backdrop);
+    transition: opacity var(--mk-solid-dur-sheet) var(--mk-solid-ease-sheet);
+  }
+
+  [data-mk-design="solid"] [data-scope="dialog"][data-part="backdrop"][data-presentation="sheet"] {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  [data-mk-design="solid"] [data-scope="dialog"][data-part="content"] {
+    width: 100%;
+    max-width: 400px;
+    border-radius: var(--mk-solid-radius-card);
+    padding: 20px;
+    background: var(--mk-solid-surface);
+    color: var(--mk-solid-fg-primary);
+    font-family: var(--mk-solid-font-sans);
+    box-shadow: var(--mk-solid-shadow-floating);
+    border: 1px solid var(--mk-solid-border);
+    outline: none;
+    transition: transform var(--mk-solid-dur-sheet) var(--mk-solid-ease-sheet),
+      opacity var(--mk-solid-dur-sheet) var(--mk-solid-ease-sheet);
+  }
+
+  [data-mk-design="solid"] [data-scope="dialog"][data-part="content"][data-presentation="sheet"] {
+    max-width: 480px;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  [data-mk-design="solid"] [data-scope="dialog"][data-part="content"][data-phase="exiting"] {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+
+  [data-mk-design="solid"] [data-scope="dialog"][data-part="title"] {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--mk-solid-fg-primary);
+  }
+
+  [data-mk-design="solid"] [data-scope="dialog"][data-part="description"] {
+    margin: 6px 0 14px 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--mk-solid-fg-secondary);
+  }
+}

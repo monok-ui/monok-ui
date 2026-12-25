@@ -1,0 +1,157 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { afterEach, describe, expect, it } from 'vitest';
+import {
+  addComponent,
+  diffProject,
+  getProjectStatus,
+  inspectComponent,
+  planAdd,
+  resolveContainedPath,
+  validateManifestFile,
+} from './index.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const repoRoot = path.resolve(__dirname, '..', '..', '..');
+const registryDir = path.join(repoRoot, 'registry');
+
+const tempDirs: string[] = [];
+function makeTempDir(prefix: string): string {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), prefix));
+  tempDirs.push(dir);
+  return dir;
+}
+
+afterEach(() => {
+  while (tempDirs.length > 0) {
+    const dir = tempDirs.pop();
+    if (dir && fs.existsSync(dir)) {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
+});
+
+describe('@monok-ui/cli', () => {
+  it('validates all fixture manifests cleanly via validateManifestFile', () => {
+    const manifestsDir = path.join(registryDir, 'manifests');
+    const files = fs.readdirSync(manifestsDir).filter((f) => f.endsWith('.json'));
+    expect(files.length).toBeGreaterThanOrEqual(7);
+
+    for (const file of files) {
+      const res = validateManifestFile(path.join(manifestsDir, file));
+      expect(res.ok, `Manifest ${file} failed: ${JSON.stringify(res.errors)}`).toBe(true);
+    }
+  });
+
+  it('rejects invalid manifest with non-MIT license or installScript', () => {
+    const dir = makeTempDir('monok-cli-invalid-');
+    const badPath = path.join(dir, 'bad.manifest.json');
+    fs.writeFileSync(
+      badPath,
+      JSON.stringify({
+        schemaVersion: '1',
+        id: '@bad/comp',
+        name: 'Bad',
+        version: '0.1.0',
+        kind: 'component',
+        license: 'GPL-3.0',
+        author: 'Evil',
+        installScript: 'rm -rf /',
+        ai: { summary: 'x', useWhen: ['a'], avoidWhen: ['b'] },
+        implementations: [],
+      }),
+      'utf8'
+    );
+    const res = validateManifestFile(badPath);
+    expect(res.ok).toBe(false);
+    expect(res.errors.some((e) => e.path === 'license')).toBe(true);
+    expect(res.errors.some((e) => e.path === 'installScript')).toBe(true);
+  });
+
+  it('inspects component metadata, AI guidance, and sparse target matrix', () => {
+    const res = inspectComponent('@monok/liquid-glass-button', { registryDir });
+    expect(res.manifest.id).toBe('@monok/liquid-glass-button');
+    expect(res.formatted).toContain('Target Matrix:');
+    expect(res.formatted).toContain('react-native / ios (fabric)');
+    expect(res.formatted).toContain('YES (native rebuild)');
+  });
+
+  it('supports dry-run and real add, then detects local edits via status and diff', () => {
+    const projectDir = makeTempDir('monok-cli-proj-');
+
+    // Dry run writes nothing
+    const dry = addComponent('@monok/solid-button', {
+      framework: 'react',
+      platform: 'web',
+      dryRun: true,
+      cwd: projectDir,
+      registryDir,
+    });
+    expect(dry.dryRun).toBe(true);
+    expect(dry.writtenFiles).toEqual([]);
+    expect(fs.existsSync(path.join(projectDir, 'monok.lock'))).toBe(false);
+
+    // Real add copies files, verifies SHA-256, writes monok.lock
+    const installed = addComponent('@monok/solid-button', {
+      framework: 'react',
+      platform: 'web',
+      yes: true,
+      cwd: projectDir,
+      registryDir,
+    });
+    expect(installed.dryRun).toBe(false);
+    expect(installed.writtenFiles).toEqual([
+      'src/components/monok/SolidButton.tsx',
+      'src/components/monok/solid-button.css',
+    ]);
+    expect(fs.existsSync(path.join(projectDir, 'monok.lock'))).toBe(true);
+
+    // Initial status is clean
+    const cleanStatus = getProjectStatus({ cwd: projectDir });
+    expect(cleanStatus.hasModifications).toBe(false);
+    expect(cleanStatus.files.every((f) => f.state === 'clean')).toBe(true);
+
+    // Simulate user editing SolidButton.tsx locally
+    const btnPath = path.join(projectDir, 'src/components/monok/SolidButton.tsx');
+    fs.appendFileSync(btnPath, '\n// local user customization\n', 'utf8');
+
+    const dirtyStatus = getProjectStatus({ cwd: projectDir });
+    expect(dirtyStatus.hasModifications).toBe(true);
+    expect(dirtyStatus.files.find((f) => f.file.endsWith('SolidButton.tsx'))?.state).toBe('modified');
+    expect(dirtyStatus.files.find((f) => f.file.endsWith('solid-button.css'))?.state).toBe('clean');
+
+    const diff = diffProject({ cwd: projectDir });
+    expect(diff.changedFiles).toHaveLength(1);
+    expect(diff.formatted).toContain('[MODIFIED]');
+  });
+
+  it('installs community @community/flight-card without core changes and blocks unsupported targets', () => {
+    const projectDir = makeTempDir('monok-cli-flight-');
+    const added = addComponent('@community/flight-card', {
+      framework: 'react-native',
+      platform: 'ios',
+      yes: true,
+      cwd: projectDir,
+      registryDir,
+    });
+    expect(added.writtenFiles).toEqual(['src/components/monok/FlightCard.native.tsx']);
+    expect(added.plan.nativeCapabilities.optional).toContain('haptics');
+
+    expect(() =>
+      planAdd('@community/flight-card', {
+        framework: 'uni-app',
+        platform: 'mp-alipay',
+        cwd: projectDir,
+        registryDir,
+      })
+    ).toThrow(/Supported targets/);
+  });
+
+  it('blocks path traversal attempts', () => {
+    const projectDir = makeTempDir('monok-cli-traversal-');
+    expect(() => resolveContainedPath(projectDir, '../escape.ts', 'target')).toThrow(/Unsafe target path/);
+    expect(() => resolveContainedPath(projectDir, '/etc/passwd', 'target')).toThrow(/Unsafe target path/);
+  });
+});

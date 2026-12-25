@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-button",
+  "name": "Sculpted Solid Button",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "behaviorContract": {
+    "id": "@monok/button",
+    "version": "1.0.0"
+  },
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Zero-blur sculpted solid action button with inset top rim highlight, WCAG AA calibrated action surface, and async pending/done feedback.",
+    "useWhen": [
+      "Primary form submissions and CTA triggers",
+      "Async save, confirm, or payment actions needing pending/complete feedback",
+      "Cross-platform apps requiring consistent tactile solid surfaces across Web, RN, and WeChat MP"
+    ],
+    "avoidWhen": [
+      "Standard navigation links where an anchor or router Link should be used",
+      "Editorial marketing hero CTAs requiring two-layer roll-up text choreography (use @monok/editorial-button)"
+    ],
+    "composition": [
+      "Pair with @monok/solid-sheet footer action bars",
+      "Combine with @monok/solid-switch inside settings forms"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/solid-button/react-web/SolidButton.tsx",
+          "target": "src/components/monok/SolidButton.tsx",
+          "sha256": "4cc088583cd0521eeaa6f43745d729ec0fd3de8cf16b3bdaa43549f5de3e9164"
+        },
+        {
+          "source": "sources/solid-button/react-web/solid-button.css",
+          "target": "src/components/monok/solid-button.css",
+          "sha256": "ffe2e3399b51c8d280cded4d35724510ab45200a0c4e50d8965d8c5b9d37ba64"
+        }
+      ],
+      "dependencies": {
+        "@monok-ui/core": "^0.1.0"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": ["async-feedback", "keyboard-activation", "wcag-aa-action-contrast"]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/solid-button/vue-web/SolidButton.vue",
+          "target": "src/components/monok/SolidButton.vue",
+          "sha256": "c44dda924c33215dd4026300e170e1d790bc67c43422b1cfd182fc0563eb42bc"
+        }
+      ],
+      "dependencies": {
+        "@monok-ui/core": "^0.1.0"
+      },
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": ["keyboard-activation", "wcag-aa-action-contrast"]
+    },
+    {
+      "id": "rn-ios",
+      "target": {
+        "framework": "react-native",
+        "platform": "ios",
+        "renderer": "fabric"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/react-native",
+        "version": "^0.1.0",
+        "subpath": "./button"
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.1.0"
+      },
+      "nativeCapabilities": {
+        "optional": ["haptics"],
+        "requiresNativeRebuild": false,
+        "fallback": "Renders full RN Pressable sculpted surface; skips Taptic feedback when @monok-ui/rn-native haptics is absent."
+      },
+      "features": ["async-feedback", "optional-haptics"]
+    },
+    {
+      "id": "uni-mp-weixin-webview",
+      "target": {
+        "framework": "uni-app",
+        "platform": "mp-weixin-webview"
+      },
+      "distribution": "uni-module",
+      "maturity": "experimental",
+      "files": [
+        {
+          "source": "sources/solid-button/uni-mp-weixin/monok-solid-button.vue",
+          "target": "uni_modules/monok-solid-button/components/monok-solid-button/monok-solid-button.vue",
+          "sha256": "4d271dc2a9f74abd0fa0d964d97a80b24cde42c2cfb08f73d4736e44f99faaf8"
+        }
+      ],
+      "nativeCapabilities": {
+        "optional": ["wx.vibrateShort"],
+        "requiresNativeRebuild": false,
+        "fallback": "Uses native hover-class tactile feedback with zero JS press lag on WeChat WebView."
+      },
+      "features": ["hover-class-press", "wxss-scoped"]
+    }
+  ]
+}

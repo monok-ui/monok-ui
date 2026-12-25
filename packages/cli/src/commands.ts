@@ -1,0 +1,529 @@
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import {
+  isSafeRelativePath,
+  validateLockfile,
+  validateManifest,
+  validateRegistryIndex,
+  validateVerificationRecord,
+  type ManifestImplementation,
+  type MonokLockfile,
+  type MonokManifest,
+  type RegistryIndex,
+  type TargetFramework,
+  type TargetPlatform,
+  type ValidationIssue,
+  type VerificationRecord,
+  type VerificationTier,
+} from '@monok-ui/registry-schema';
+
+export function sha256Buffer(data: Buffer): string {
+  return crypto.createHash('sha256').update(data).digest('hex');
+}
+
+export function sha256String(text: string): string {
+  return crypto.createHash('sha256').update(text, 'utf8').digest('hex');
+}
+
+export function resolveDefaultRegistryDir(cwd: string = process.cwd()): string {
+  const candidates = [
+    path.resolve(cwd, 'registry'),
+    path.resolve(cwd, '..', '..', 'registry'),
+  ];
+  for (const dir of candidates) {
+    if (fs.existsSync(path.join(dir, 'index.json'))) {
+      return dir;
+    }
+  }
+  return candidates[0]!;
+}
+
+export function loadRegistryIndex(registryDir: string): RegistryIndex {
+  const indexPath = path.join(registryDir, 'index.json');
+  if (!fs.existsSync(indexPath)) {
+    throw new Error(`Registry index not found at "${indexPath}".`);
+  }
+  const parsed: unknown = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
+  const validated = validateRegistryIndex(parsed);
+  if (!validated.ok) {
+    const details = validated.errors.map((e) => `${e.path}: ${e.message}`).join('; ');
+    throw new Error(`Invalid registry index at "${indexPath}": ${details}`);
+  }
+  return validated.value;
+}
+
+export function loadManifestFromRegistry(
+  registryDir: string,
+  id: string
+): { manifest: MonokManifest; highestTier: VerificationTier; verifications: VerificationRecord[] } {
+  const index = loadRegistryIndex(registryDir);
+  const item = index.items.find((entry) => entry.id === id);
+  if (!item) {
+    const available = index.items.map((i) => i.id).join(', ');
+    throw new Error(`Artifact "${id}" not found in registry. Available: ${available}`);
+  }
+  const manifestPath = resolveContainedPath(registryDir, item.manifestPath, 'manifestPath');
+  if (!fs.existsSync(manifestPath)) {
+    throw new Error(`Manifest file missing at "${manifestPath}".`);
+  }
+  const parsed: unknown = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  const validated = validateManifest(parsed);
+  if (!validated.ok) {
+    const details = validated.errors.map((e) => `${e.path}: ${e.message}`).join('; ');
+    throw new Error(`Invalid manifest for "${id}": ${details}`);
+  }
+
+  const verifications: VerificationRecord[] = [];
+  for (const recRelPath of item.verification.records) {
+    const recPath = resolveContainedPath(registryDir, recRelPath, 'verification record');
+    if (!fs.existsSync(recPath)) continue;
+    const recParsed: unknown = JSON.parse(fs.readFileSync(recPath, 'utf8'));
+    const recValid = validateVerificationRecord(recParsed);
+    if (recValid.ok) {
+      verifications.push(recValid.value);
+    }
+  }
+
+  return {
+    manifest: validated.value,
+    highestTier: item.verification.highestTier,
+    verifications,
+  };
+}
+
+export function resolveContainedPath(baseDir: string, relativePath: string, label: string): string {
+  if (!isSafeRelativePath(relativePath)) {
+    throw new Error(`Unsafe ${label} path "${relativePath}": path traversal and absolute paths are blocked.`);
+  }
+  const resolvedBase = path.resolve(baseDir);
+  const resolvedTarget = path.resolve(resolvedBase, relativePath);
+  const rel = path.relative(resolvedBase, resolvedTarget);
+  if (rel.startsWith('..') || path.isAbsolute(rel)) {
+    throw new Error(`Path "${relativePath}" escapes project root "${resolvedBase}".`);
+  }
+  return resolvedTarget;
+}
+
+export interface ValidateCommandResult {
+  ok: boolean;
+  manifestPath: string;
+  manifest?: MonokManifest;
+  errors: ValidationIssue[];
+}
+
+export function validateManifestFile(manifestPath: string): ValidateCommandResult {
+  const abs = path.resolve(manifestPath);
+  if (!fs.existsSync(abs)) {
+    return {
+      ok: false,
+      manifestPath: abs,
+      errors: [{ path: '$', message: `File not found: ${abs}` }],
+    };
+  }
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(fs.readFileSync(abs, 'utf8'));
+  } catch (err) {
+    return {
+      ok: false,
+      manifestPath: abs,
+      errors: [{ path: '$', message: `Invalid JSON: ${err instanceof Error ? err.message : String(err)}` }],
+    };
+  }
+  const result = validateManifest(parsed);
+  if (!result.ok) {
+    return { ok: false, manifestPath: abs, errors: result.errors };
+  }
+  return { ok: true, manifestPath: abs, manifest: result.value, errors: [] };
+}
+
+export interface InspectCommandResult {
+  manifest: MonokManifest;
+  highestTier: VerificationTier;
+  verifications: VerificationRecord[];
+  formatted: string;
+}
+
+export function inspectComponent(
+  id: string,
+  options: { registryDir?: string } = {}
+): InspectCommandResult {
+  const registryDir = options.registryDir ?? resolveDefaultRegistryDir();
+  const { manifest, highestTier, verifications } = loadManifestFromRegistry(registryDir, id);
+
+  const lines: string[] = [
+    `${manifest.name} (${manifest.id}@${manifest.version})`,
+    `Kind: ${manifest.kind} | License: ${manifest.license} | Author: ${manifest.author}`,
+    `Verification Tier: ${highestTier}${manifest.designPack ? ` | Design Pack: ${manifest.designPack}` : ''}${manifest.behaviorContract ? ` | Contract: ${manifest.behaviorContract.id}@${manifest.behaviorContract.version}` : ''}`,
+    '',
+    `Summary: ${manifest.ai.summary}`,
+    'Use When:',
+    ...manifest.ai.useWhen.map((u) => `  + ${u}`),
+    'Avoid When:',
+    ...manifest.ai.avoidWhen.map((a) => `  - ${a}`),
+    '',
+    'Target Matrix:',
+  ];
+
+  for (const impl of manifest.implementations) {
+    const renderer = impl.target.renderer ? ` (${impl.target.renderer})` : '';
+    const rebuild = impl.nativeCapabilities?.requiresNativeRebuild ? 'YES (native rebuild)' : 'no';
+    const fallback = impl.nativeCapabilities?.fallback ? ` | fallback: ${impl.nativeCapabilities.fallback}` : '';
+    lines.push(
+      `  * ${impl.id}: ${impl.target.framework} / ${impl.target.platform}${renderer} | ${impl.distribution} | maturity=${impl.maturity} | rebuild=${rebuild}${fallback}`
+    );
+  }
+
+  return {
+    manifest,
+    highestTier,
+    verifications,
+    formatted: lines.join('\n'),
+  };
+}
+
+export interface PlanAddOptions {
+  framework: TargetFramework;
+  platform: TargetPlatform;
+  renderer?: string;
+  registryDir?: string;
+  cwd?: string;
+}
+
+export interface InstallImpactPlan {
+  id: string;
+  name: string;
+  version: string;
+  license: 'MIT';
+  verificationTier: VerificationTier;
+  contractVersion?: string;
+  implementation: ManifestImplementation;
+  files: Array<{ source: string; target: string; sha256?: string }>;
+  packageRef?: { name: string; version: string; subpath?: string };
+  dependencies: Record<string, string>;
+  peerDependencies: Record<string, string>;
+  requiresNativeRebuild: boolean;
+  nativeCapabilities: {
+    required: string[];
+    optional: string[];
+    fallback?: string;
+  };
+  formatted: string;
+}
+
+export function planAdd(id: string, options: PlanAddOptions): InstallImpactPlan {
+  const registryDir = options.registryDir ?? resolveDefaultRegistryDir(options.cwd);
+  const cwd = path.resolve(options.cwd ?? process.cwd());
+  const { manifest, highestTier } = loadManifestFromRegistry(registryDir, id);
+
+  const matches = manifest.implementations.filter(
+    (impl) =>
+      impl.target.framework === options.framework &&
+      impl.target.platform === options.platform &&
+      (options.renderer === undefined || impl.target.renderer === options.renderer)
+  );
+
+  const implementation = matches[0];
+  if (!implementation) {
+    const alternatives = manifest.implementations
+      .map(
+        (i) =>
+          `${i.target.framework}/${i.target.platform}${i.target.renderer ? `(${i.target.renderer})` : ''} [${i.maturity}]`
+      )
+      .join(', ');
+    throw new Error(
+      `No implementation of "${id}" supports target ${options.framework}/${options.platform}${options.renderer ? ` (${options.renderer})` : ''}. Supported targets: ${alternatives}`
+    );
+  }
+
+  // Validate every declared source & target path before any install action
+  const files = implementation.files ?? [];
+  for (const file of files) {
+    resolveContainedPath(registryDir, file.source, 'source');
+    resolveContainedPath(cwd, file.target, 'target');
+  }
+
+  const requiresNativeRebuild = implementation.nativeCapabilities?.requiresNativeRebuild ?? false;
+  const nativeCapabilities = {
+    required: implementation.nativeCapabilities?.required ?? [],
+    optional: implementation.nativeCapabilities?.optional ?? [],
+    fallback: implementation.nativeCapabilities?.fallback,
+  };
+
+  const dependencies = implementation.dependencies ?? {};
+  const peerDependencies = implementation.peerDependencies ?? {};
+
+  const lines: string[] = [
+    `Install Plan: ${manifest.id}@${manifest.version} (${implementation.id})`,
+    `Target: ${implementation.target.framework} / ${implementation.target.platform}${implementation.target.renderer ? ` (${implementation.target.renderer})` : ''}`,
+    `Distribution: ${implementation.distribution} | Maturity: ${implementation.maturity}`,
+    `License: ${manifest.license} | Verification Tier: ${highestTier}`,
+    `Native Rebuild Required: ${requiresNativeRebuild ? 'YES — rebuild native iOS/Android binary' : 'No'}`,
+  ];
+
+  if (nativeCapabilities.required.length > 0) {
+    lines.push(`Required Native Capabilities: ${nativeCapabilities.required.join(', ')}`);
+  }
+  if (nativeCapabilities.optional.length > 0) {
+    lines.push(`Optional Native Capabilities: ${nativeCapabilities.optional.join(', ')}`);
+  }
+  if (nativeCapabilities.fallback) {
+    lines.push(`Fallback Semantics: ${nativeCapabilities.fallback}`);
+  }
+  if (files.length > 0) {
+    lines.push('Target Files:');
+    for (const f of files) {
+      lines.push(`  + ${f.target} (from ${f.source})`);
+    }
+  }
+  if (implementation.package) {
+    const sub = implementation.package.subpath ? ` (subpath: ${implementation.package.subpath})` : '';
+    lines.push(`Package Import: ${implementation.package.name}@${implementation.package.version}${sub}`);
+  }
+  const depKeys = Object.keys(dependencies);
+  if (depKeys.length > 0) {
+    lines.push(`NPM Dependencies: ${depKeys.map((k) => `${k}@${dependencies[k]}`).join(', ')}`);
+  }
+  const peerKeys = Object.keys(peerDependencies);
+  if (peerKeys.length > 0) {
+    lines.push(`Peer Dependencies: ${peerKeys.map((k) => `${k}@${peerDependencies[k]}`).join(', ')}`);
+  }
+  lines.push('Install Scripts: NONE (Monok CLI never executes third-party install scripts)');
+
+  return {
+    id: manifest.id,
+    name: manifest.name,
+    version: manifest.version,
+    license: manifest.license,
+    verificationTier: highestTier,
+    contractVersion: manifest.behaviorContract?.version,
+    implementation,
+    files,
+    packageRef: implementation.package,
+    dependencies,
+    peerDependencies,
+    requiresNativeRebuild,
+    nativeCapabilities,
+    formatted: lines.join('\n'),
+  };
+}
+
+export interface AddComponentOptions extends PlanAddOptions {
+  dryRun?: boolean;
+  yes?: boolean;
+}
+
+export interface AddComponentResult {
+  plan: InstallImpactPlan;
+  dryRun: boolean;
+  writtenFiles: string[];
+  lockfilePath: string;
+}
+
+function readLockfileOrEmpty(cwd: string): MonokLockfile {
+  const lockPath = path.join(cwd, 'monok.lock');
+  if (!fs.existsSync(lockPath)) {
+    return { schemaVersion: '1', entries: {} };
+  }
+  const parsed: unknown = JSON.parse(fs.readFileSync(lockPath, 'utf8'));
+  const valid = validateLockfile(parsed);
+  if (!valid.ok) {
+    const details = valid.errors.map((e) => `${e.path}: ${e.message}`).join('; ');
+    throw new Error(`Corrupted monok.lock at "${lockPath}": ${details}`);
+  }
+  return valid.value;
+}
+
+export function addComponent(id: string, options: AddComponentOptions): AddComponentResult {
+  const cwd = path.resolve(options.cwd ?? process.cwd());
+  const registryDir = options.registryDir ?? resolveDefaultRegistryDir(cwd);
+  const plan = planAdd(id, { ...options, cwd, registryDir });
+  const lockfilePath = path.join(cwd, 'monok.lock');
+
+  if (options.dryRun) {
+    return {
+      plan,
+      dryRun: true,
+      writtenFiles: [],
+      lockfilePath,
+    };
+  }
+
+  const fileRecords: Record<string, { sha256: string }> = {};
+  const writtenFiles: string[] = [];
+
+  if (plan.implementation.distribution === 'source' || plan.implementation.distribution === 'uni-module') {
+    for (const file of plan.files) {
+      const srcAbs = resolveContainedPath(registryDir, file.source, 'source');
+      const dstAbs = resolveContainedPath(cwd, file.target, 'target');
+
+      if (!fs.existsSync(srcAbs)) {
+        throw new Error(`Registry source file missing: "${srcAbs}".`);
+      }
+      const contents = fs.readFileSync(srcAbs);
+      const actualHash = sha256Buffer(contents);
+      if (file.sha256 && file.sha256 !== actualHash) {
+        throw new Error(
+          `SHA-256 mismatch for "${file.source}": expected ${file.sha256}, computed ${actualHash}.`
+        );
+      }
+
+      fs.mkdirSync(path.dirname(dstAbs), { recursive: true });
+      fs.writeFileSync(dstAbs, contents);
+      fileRecords[file.target] = { sha256: actualHash };
+      writtenFiles.push(file.target);
+    }
+  }
+
+  const integritySeed =
+    Object.keys(fileRecords).length > 0
+      ? Object.entries(fileRecords)
+          .sort(([a], [b]) => a.localeCompare(b))
+          .map(([rel, rec]) => `${rel}:${rec.sha256}`)
+          .join('\n')
+      : `${plan.id}@${plan.version}:${plan.implementation.id}:${plan.packageRef?.name ?? ''}`;
+  const integrity = `sha256-${sha256String(integritySeed)}`;
+
+  const lock = readLockfileOrEmpty(cwd);
+  lock.entries[plan.id] = {
+    id: plan.id,
+    implementationId: plan.implementation.id,
+    version: plan.version,
+    installedAt: new Date().toISOString(),
+    target: plan.implementation.target,
+    ...(plan.contractVersion ? { contractVersion: plan.contractVersion } : {}),
+    distribution: plan.implementation.distribution,
+    integrity,
+    files: fileRecords,
+  };
+
+  const verifiedLock = validateLockfile(lock);
+  if (!verifiedLock.ok) {
+    throw new Error(`Internal lockfile validation error: ${JSON.stringify(verifiedLock.errors)}`);
+  }
+
+  fs.mkdirSync(cwd, { recursive: true });
+  fs.writeFileSync(lockfilePath, `${JSON.stringify(lock, null, 2)}\n`, 'utf8');
+
+  return {
+    plan,
+    dryRun: false,
+    writtenFiles,
+    lockfilePath,
+  };
+}
+
+export type FileStatusState = 'clean' | 'modified' | 'missing';
+
+export interface FileStatusItem {
+  artifactId: string;
+  version: string;
+  file: string;
+  state: FileStatusState;
+  expectedSha256: string;
+  actualSha256?: string;
+}
+
+export interface ProjectStatusResult {
+  lockfileFound: boolean;
+  entriesCount: number;
+  files: FileStatusItem[];
+  hasModifications: boolean;
+  formatted: string;
+}
+
+export function getProjectStatus(options: { cwd?: string } = {}): ProjectStatusResult {
+  const cwd = path.resolve(options.cwd ?? process.cwd());
+  const lockPath = path.join(cwd, 'monok.lock');
+
+  if (!fs.existsSync(lockPath)) {
+    return {
+      lockfileFound: false,
+      entriesCount: 0,
+      files: [],
+      hasModifications: false,
+      formatted: 'No monok.lock found in project directory.',
+    };
+  }
+
+  const lock = readLockfileOrEmpty(cwd);
+  const files: FileStatusItem[] = [];
+
+  for (const entry of Object.values(lock.entries)) {
+    for (const [relPath, rec] of Object.entries(entry.files)) {
+      const abs = resolveContainedPath(cwd, relPath, 'lockfile entry');
+      if (!fs.existsSync(abs)) {
+        files.push({
+          artifactId: entry.id,
+          version: entry.version,
+          file: relPath,
+          state: 'missing',
+          expectedSha256: rec.sha256,
+        });
+      } else {
+        const actualSha256 = sha256Buffer(fs.readFileSync(abs));
+        files.push({
+          artifactId: entry.id,
+          version: entry.version,
+          file: relPath,
+          state: actualSha256 === rec.sha256 ? 'clean' : 'modified',
+          expectedSha256: rec.sha256,
+          actualSha256,
+        });
+      }
+    }
+  }
+
+  const hasModifications = files.some((f) => f.state !== 'clean');
+  const lines: string[] = [
+    `Monok Project Status (${Object.keys(lock.entries).length} installed artifact(s), ${files.length} tracked file(s)):`,
+  ];
+  for (const f of files) {
+    lines.push(`  [${f.state.toUpperCase().padEnd(8)}] ${f.file} (${f.artifactId}@${f.version})`);
+  }
+  if (files.length === 0) {
+    lines.push('  (No copied source files tracked; only package references installed.)');
+  }
+
+  return {
+    lockfileFound: true,
+    entriesCount: Object.keys(lock.entries).length,
+    files,
+    hasModifications,
+    formatted: lines.join('\n'),
+  };
+}
+
+export interface ProjectDiffResult extends ProjectStatusResult {
+  changedFiles: FileStatusItem[];
+}
+
+export function diffProject(options: { cwd?: string } = {}): ProjectDiffResult {
+  const status = getProjectStatus(options);
+  const changedFiles = status.files.filter((f) => f.state !== 'clean');
+
+  const lines: string[] = [];
+  if (!status.lockfileFound) {
+    lines.push(status.formatted);
+  } else if (changedFiles.length === 0) {
+    lines.push('All tracked Monok files match monok.lock original SHA-256 digests (clean).');
+  } else {
+    lines.push(`Detected ${changedFiles.length} locally changed or missing Monok file(s):`);
+    for (const f of changedFiles) {
+      if (f.state === 'missing') {
+        lines.push(`  [MISSING ] ${f.file} (expected sha256=${f.expectedSha256.slice(0, 12)}...)`);
+      } else {
+        lines.push(
+          `  [MODIFIED] ${f.file} (locked=${f.expectedSha256.slice(0, 12)}... current=${(f.actualSha256 ?? '').slice(0, 12)}...)`
+        );
+      }
+    }
+  }
+
+  return {
+    ...status,
+    changedFiles,
+    formatted: lines.join('\n'),
+  };
+}

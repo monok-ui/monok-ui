@@ -4,7 +4,8 @@ import type { Machine } from '@monok-ui/core';
 export interface MachineSignalBridge<TSnapshot, TEvent, TProps> {
   readonly snapshot: Signal<TSnapshot>;
   readonly send: (event: TEvent) => void;
-  readonly syncProps: (props: Partial<TProps>) => void;
+  readonly replaceProps: (props: TProps) => void;
+  readonly patchProps: (props: Partial<TProps>) => void;
   readonly destroy: () => void;
 }
 
@@ -23,7 +24,8 @@ export function createMachineSignal<TSnapshot, TEvent, TProps>(
   return {
     snapshot: sig.asReadonly(),
     send: machine.send,
-    syncProps: machine.syncProps,
+    replaceProps: machine.replaceProps,
+    patchProps: machine.patchProps,
     destroy() {
       unsubscribe();
       machine.destroy();

@@ -1,0 +1,21 @@
+{
+  "name": "@monok-ui/registry-schema",
+  "version": "0.1.0",
+  "description": "Strict TypeScript schemas and zero-dependency runtime validators for the Monok UI open component marketplace registry",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  }
+}

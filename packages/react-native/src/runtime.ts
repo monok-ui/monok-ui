@@ -2,8 +2,7 @@ import React, { type ComponentType } from 'react';
 import type { SpringSpec } from '@monok-ui/tokens';
 
 /**
- * Pluggable Haptics driver (e.g., expo-haptics or react-native-haptic-feedback).
- * Optional — degrades cleanly to no-op if the host app does not install haptics.
+ * Pluggable Haptics driver (e.g., expo-haptics or shared `@monok-ui/rn-native` MonokNativeCore).
  */
 export interface HapticsDriver {
   impactLight?: () => void;
@@ -13,11 +12,12 @@ export interface HapticsDriver {
 
 /**
  * Pluggable Motion driver:
- * - Zero-dependency default uses pure numeric spring snapshots / RN Animated.
+ * - Zero-dependency default uses RN `Animated` values.
  * - Full-power mode plugs in `react-native-reanimated` UI-thread worklets.
  */
 export interface MotionDriver {
   name: string;
+  onDragFrame?: (params: { target: string; value: number }) => void;
   onSpringTransition?: (params: {
     target: string;
     toValue: number;
@@ -29,43 +29,171 @@ export interface RnBackHandler {
   addEventListener(eventName: 'hardwareBackPress', handler: () => boolean): { remove: () => void };
 }
 
+export interface RnAnimatedValueLike {
+  setValue(value: number): void;
+  getValue?: () => number;
+}
+
+export interface RnAnimatedLike {
+  View: ComponentType<any>;
+  Value: new (initial: number) => RnAnimatedValueLike;
+  spring?: (
+    value: RnAnimatedValueLike,
+    config: {
+      toValue: number;
+      damping?: number;
+      stiffness?: number;
+      mass?: number;
+      useNativeDriver?: boolean;
+    }
+  ) => { start: (cb?: () => void) => void };
+}
+
+export interface RnPanGestureState {
+  dx: number;
+  dy: number;
+  vy?: number;
+}
+
+export interface RnPanResponderLike {
+  create(config: {
+    onStartShouldSetPanResponder?: () => boolean;
+    onMoveShouldSetPanResponder?: (_ev: unknown, gesture: RnPanGestureState) => boolean;
+    onPanResponderMove?: (_ev: unknown, gesture: RnPanGestureState) => void;
+    onPanResponderRelease?: (_ev: unknown, gesture: RnPanGestureState) => void;
+    onPanResponderTerminate?: (_ev: unknown, gesture: RnPanGestureState) => void;
+  }): { panHandlers: Record<string, unknown> };
+}
+
 export interface RnPrimitives {
   View: ComponentType<any>;
   Text: ComponentType<any>;
   Pressable: ComponentType<any>;
+  Animated?: RnAnimatedLike;
+  PanResponder?: RnPanResponderLike;
   BackHandler: RnBackHandler;
   Platform: { OS: 'ios' | 'android' | 'web' };
 }
 
-let customPrimitives: RnPrimitives | null = null;
+export class FallbackAnimatedValue implements RnAnimatedValueLike {
+  private current: number;
+  constructor(initial: number) {
+    this.current = initial;
+  }
+  setValue(value: number): void {
+    this.current = value;
+  }
+  getValue(): number {
+    return this.current;
+  }
+}
+
+function makeStableFallbackHost(tag: string): ComponentType<any> {
+  const Component: ComponentType<any> = function MonokRnFallbackHost({ children, ...rest }: any) {
+    return React.createElement(tag, rest, children);
+  };
+  Component.displayName = `MonokFallback(${tag})`;
+  return Component;
+}
 
 /**
- * Allows tests, Expo Web, or custom RN renderers to supply native primitives explicitly.
+ * Stable module-scoped fallback hosts (NEVER allocated per render).
+ * Used ONLY when invoked in a non-RN test/SSR environment without `react-native` installed.
+ */
+const FallbackView = makeStableFallbackHost('rn-view');
+const FallbackText = makeStableFallbackHost('rn-text');
+const FallbackPressable = makeStableFallbackHost('rn-pressable');
+
+const FALLBACK_ANIMATED: RnAnimatedLike = {
+  View: FallbackView,
+  Value: FallbackAnimatedValue,
+  spring: (val, cfg) => ({
+    start: (cb) => {
+      val.setValue(cfg.toValue);
+      cb?.();
+    },
+  }),
+};
+
+const FALLBACK_PAN_RESPONDER: RnPanResponderLike = {
+  create: (config) => ({
+    panHandlers: {
+      __monokPanConfig: config,
+    },
+  }),
+};
+
+const FALLBACK_PRIMITIVES: RnPrimitives = {
+  View: FallbackView,
+  Text: FallbackText,
+  Pressable: FallbackPressable,
+  Animated: FALLBACK_ANIMATED,
+  PanResponder: FALLBACK_PAN_RESPONDER,
+  BackHandler: {
+    addEventListener: () => ({ remove: () => {} }),
+  },
+  Platform: { OS: 'ios' },
+};
+
+let customPrimitives: RnPrimitives | null = null;
+let resolvedNativePrimitives: RnPrimitives | null = null;
+let nativeLoadAttempted = false;
+
+declare const require: ((id: string) => any) | undefined;
+
+function tryLoadRealReactNative(): RnPrimitives | null {
+  if (nativeLoadAttempted) return resolvedNativePrimitives;
+  nativeLoadAttempted = true;
+  try {
+    if (typeof require === 'function') {
+      const rn = require('react-native');
+      if (rn && rn.View && rn.Text && rn.Pressable) {
+        resolvedNativePrimitives = {
+          View: rn.View,
+          Text: rn.Text,
+          Pressable: rn.Pressable,
+          Animated: rn.Animated,
+          PanResponder: rn.PanResponder,
+          BackHandler: rn.BackHandler ?? FALLBACK_PRIMITIVES.BackHandler,
+          Platform: rn.Platform ?? FALLBACK_PRIMITIVES.Platform,
+        };
+        return resolvedNativePrimitives;
+      }
+    }
+  } catch {
+    // Non-RN runtime (e.g. Node unit tests); fall through to stable fallback primitives.
+  }
+  return null;
+}
+
+/**
+ * Test/custom-renderer hook for injecting mock or Expo Web RN primitives.
  */
 export function setRnPrimitives(primitives: RnPrimitives | null): void {
   customPrimitives = primitives;
 }
 
+/**
+ * Returns stable React Native primitives:
+ * 1. Explicit `setRnPrimitives(...)` injection (tests / custom renderers)
+ * 2. Real `react-native` package in Metro / Expo Dev Client / RN apps
+ * 3. Pre-allocated stable singleton fallbacks (never creates new component identities per render)
+ */
 export function getRnPrimitives(): RnPrimitives {
-  if (customPrimitives) return customPrimitives;
-
-  // Fallback lightweight JSX intrinsics when invoked outside a bundled RN runtime
-  const makeHost = (tag: string): ComponentType<any> =>
-    function RnHostElement({ children, ...rest }: any) {
-      return React.createElement(tag, rest, children);
+  if (customPrimitives) {
+    return {
+      ...FALLBACK_PRIMITIVES,
+      ...customPrimitives,
+      Animated: customPrimitives.Animated ?? {
+        ...FALLBACK_ANIMATED,
+        View: customPrimitives.View,
+      },
+      PanResponder: customPrimitives.PanResponder ?? FALLBACK_PAN_RESPONDER,
     };
-
-  return {
-    View: makeHost('rn-view'),
-    Text: makeHost('rn-text'),
-    Pressable: makeHost('rn-pressable'),
-    BackHandler: {
-      addEventListener: () => ({ remove: () => {} }),
-    },
-    Platform: { OS: 'ios' },
-  };
+  }
+  return tryLoadRealReactNative() ?? FALLBACK_PRIMITIVES;
 }
 
 export const defaultMotionDriver: MotionDriver = {
-  name: 'animated-fallback',
+  name: 'animated-native',
 };

@@ -10,6 +10,12 @@ export interface SwitchProps {
   onCheckedChange?: (checked: boolean) => void;
 }
 
+interface SwitchInternalState {
+  checked: boolean;
+  pressed: boolean;
+  focused: boolean;
+}
+
 export interface SwitchSnapshot {
   checked: boolean;
   pressed: boolean;
@@ -22,6 +28,8 @@ export interface SwitchSnapshot {
 export type SwitchEvent =
   | { type: 'TOGGLE' }
   | { type: 'SET'; value: boolean }
+  /** Model-to-view synchronization (e.g. Angular CVA writeValue): updates internal state without emitting `onCheckedChange` and ignores `disabled`. */
+  | { type: 'SYNC_EXTERNAL'; value: boolean }
   | { type: 'PRESS_START' }
   | { type: 'PRESS_END' }
   | { type: 'FOCUS' }
@@ -32,57 +40,67 @@ export type SwitchMachine = Machine<SwitchSnapshot, SwitchEvent, SwitchProps>;
 export function createSwitchMachine(initialProps: SwitchProps = {}): SwitchMachine {
   const initialChecked = initialProps.checked ?? initialProps.defaultChecked ?? false;
 
-  return createStoreMachine<SwitchSnapshot, SwitchEvent, SwitchProps>({
+  const project = (internal: SwitchInternalState, props: SwitchProps): SwitchSnapshot => {
+    const checked = props.checked !== undefined ? props.checked : internal.checked;
+    const disabled = Boolean(props.disabled);
+    const readOnly = Boolean(props.readOnly);
+    return {
+      checked,
+      pressed: disabled || readOnly ? false : internal.pressed,
+      focused: disabled ? false : internal.focused,
+      disabled,
+      readOnly,
+      state: checked ? 'checked' : 'unchecked',
+    };
+  };
+
+  return createStoreMachine<SwitchInternalState, SwitchEvent, SwitchProps, SwitchSnapshot>({
     initialProps,
     initialState: {
       checked: initialChecked,
       pressed: false,
       focused: false,
-      disabled: Boolean(initialProps.disabled),
-      readOnly: Boolean(initialProps.readOnly),
-      state: initialChecked ? 'checked' : 'unchecked',
     },
+    projectSnapshot: project,
     onPropsChange(state, _prev, next) {
       const checked = next.checked !== undefined ? next.checked : state.checked;
-      const disabled = Boolean(next.disabled);
-      const readOnly = Boolean(next.readOnly);
-      if (checked === state.checked && disabled === state.disabled && readOnly === state.readOnly) {
+      const pressed = next.disabled || next.readOnly ? false : state.pressed;
+      const focused = next.disabled ? false : state.focused;
+      if (checked === state.checked && pressed === state.pressed && focused === state.focused) {
         return state;
       }
-      return {
-        ...state,
-        checked,
-        disabled,
-        readOnly,
-        state: checked ? 'checked' : 'unchecked',
-      };
+      return { checked, pressed, focused };
     },
-    reduce(state, event, props) {
+    reduce(state, event, props, effects) {
+      const snap = project(state, props);
       switch (event.type) {
         case 'PRESS_START':
-          if (state.disabled || state.readOnly) return state;
-          return state.pressed ? state : { ...state, pressed: true };
+          if (snap.disabled || snap.readOnly || state.pressed) return state;
+          return { ...state, pressed: true };
         case 'PRESS_END':
           return state.pressed ? { ...state, pressed: false } : state;
         case 'FOCUS':
-          return state.focused ? state : { ...state, focused: true };
+          if (snap.disabled || state.focused) return state;
+          return { ...state, focused: true };
         case 'BLUR':
           return state.focused ? { ...state, focused: false } : state;
+        case 'SYNC_EXTERNAL': {
+          if (event.value === state.checked) return state;
+          return { ...state, checked: event.value, pressed: false };
+        }
         case 'TOGGLE':
         case 'SET': {
-          if (state.disabled || state.readOnly) return state;
-          const nextChecked = event.type === 'TOGGLE' ? !state.checked : event.value;
-          if (nextChecked === state.checked) return state;
-          props.onCheckedChange?.(nextChecked);
+          if (snap.disabled || snap.readOnly) return state;
+          const nextChecked = event.type === 'TOGGLE' ? !snap.checked : event.value;
+          if (nextChecked === snap.checked) return state;
+          effects.defer(() => props.onCheckedChange?.(nextChecked));
           if (props.checked !== undefined) {
-            // Controlled mode: keep internal checked synced via syncProps
             return state.pressed ? { ...state, pressed: false } : state;
           }
           return {
             ...state,
             checked: nextChecked,
             pressed: false,
-            state: nextChecked ? 'checked' : 'unchecked',
           };
         }
         default:

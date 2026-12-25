@@ -1,0 +1,26 @@
+{
+  "name": "@monok-ui/mcp",
+  "version": "0.1.0",
+  "description": "Read-only JSON-RPC 2.0 stdio MCP server and llms.txt generator for the Monok UI open component marketplace",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "monok-mcp": "./dist/server.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@monok-ui/registry-schema": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  }
+}

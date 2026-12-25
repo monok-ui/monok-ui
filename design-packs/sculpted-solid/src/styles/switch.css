@@ -1,0 +1,70 @@
+@layer monok.components {
+  [data-mk-design="solid"] [data-scope="switch"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mk-solid-font-sans);
+  }
+
+  [data-mk-design="solid"] [data-scope="switch"][data-part="track"] {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 48px;
+    height: 28px;
+    padding: 2px;
+    border-radius: var(--mk-solid-radius-pill);
+    border: 0;
+    cursor: pointer;
+    background: var(--mk-solid-well);
+    box-shadow: var(--mk-solid-shadow-groove);
+    transition: background var(--mk-solid-dur-bouncy) var(--mk-solid-ease-bouncy);
+  }
+
+  [data-mk-design="solid"] [data-scope="switch"][data-part="track"][data-state="checked"] {
+    background: var(--mk-solid-success-accent);
+  }
+
+  [data-mk-design="solid"] [data-scope="switch"][data-part="thumb"] {
+    display: block;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--mk-solid-radius-pill);
+    background: #FFFFFF;
+    box-shadow: var(--mk-solid-shadow-thumb);
+    transform: translateX(0);
+    transition: transform var(--mk-solid-dur-bouncy) var(--mk-solid-ease-bouncy),
+      width 160ms var(--mk-solid-ease-snappy);
+  }
+
+  [data-mk-design="solid"] [data-scope="switch"][data-part="track"][data-state="checked"] [data-part="thumb"] {
+    transform: translateX(20px);
+  }
+
+  [data-mk-design="solid"] [data-scope="switch"][data-part="track"]:active [data-part="thumb"],
+  [data-mk-design="solid"] [data-scope="switch"][data-part="track"][data-pressed="true"] [data-part="thumb"] {
+    width: 29px;
+  }
+
+  [data-mk-design="solid"] [data-scope="switch"][data-part="track"][data-state="checked"]:active [data-part="thumb"],
+  [data-mk-design="solid"] [data-scope="switch"][data-part="track"][data-state="checked"][data-pressed="true"] [data-part="thumb"] {
+    transform: translateX(15px);
+  }
+
+  [data-mk-design="solid"] [data-scope="switch"][data-part="track"]:focus-visible {
+    outline: 2px solid var(--mk-solid-accent);
+    outline-offset: 2px;
+  }
+
+  [data-mk-design="solid"] [data-scope="switch"][data-part="label"] {
+    font-size: var(--mk-solid-text-md);
+    font-weight: 500;
+    color: var(--mk-solid-fg-primary);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  [data-mk-design="solid"] [data-scope="switch"][data-part="root"][data-disabled="true"] {
+    opacity: 0.45;
+  }
+}

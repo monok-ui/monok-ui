@@ -1,0 +1,71 @@
+# Monok UI Marketplace Registry
+
+> 100% MIT-licensed, open-source, cross-platform component marketplace spanning Web (React, Vue), uni-app (Mini-Programs, H5, App), and React Native.
+> Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
+
+Generated: 2026-12-26T00:00:00.000Z
+Total Indexed Items: 7
+
+## AI Discovery & Installation
+
+- MCP Server: `@monok-ui/mcp` (`search_components`, `get_component_manifest`, `plan_install`, `validate_manifest`)
+- CLI: `monok inspect <id>`, `monok add <id> --framework <fw> --platform <plat> --dry-run`, `monok status`, `monok diff`
+- Skills: `skills/monok-use/SKILL.md`, `skills/monok-author/SKILL.md`
+
+## Components & Sparse Target Matrix
+
+### @monok/solid-button (Sculpted Solid Button v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/button@1.0.0`
+- Summary: Zero-blur sculpted solid action button with inset top rim highlight, WCAG AA calibrated action surface, and async pending/done feedback.
+- Use when: Primary form submissions and CTA triggers; Async save, confirm, or payment actions needing pending/complete feedback; Cross-platform apps requiring consistent tactile solid surfaces across Web, RN, and WeChat MP
+- Avoid when: Standard navigation links where an anchor or router Link should be used; Editorial marketing hero CTAs requiring two-layer roll-up text choreography (use @monok/editorial-button)
+- Targets: react/web (source, preview); vue/web (source, preview); react-native/ios:fabric (package, experimental); uni-app/mp-weixin-webview (uni-module, experimental)
+- Manifest: `manifests/solid-button.manifest.json`
+
+### @monok/editorial-button (Editorial Roll-Up Button v0.1.0)
+- Tier: `verified` | License: `MIT` | Design Pack: `@monok/editorial` | Contract: `@monok/button@1.0.0`
+- Summary: High-craft Editorial button with two-layer clipped roll-up typography and rotating directional glyph, proving a different DOM tree and motion model over the same @monok/button behavior contract.
+- Use when: Editorial galleries, brand landing pages, and studio showcase CTAs; Demonstrating multi-design-language coexistence alongside Sculpted Solid controls
+- Avoid when: Dense productivity toolbars or React Native / WeChat Mini-Program screens (React Web only); Multi-step async progress indicators requiring compact morphing badges
+- Targets: react/web (package, preview)
+- Manifest: `manifests/editorial-button.manifest.json`
+
+### @monok/liquid-glass-button (Liquid Glass Button v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/liquid-glass` | Contract: `@monok/button@1.0.0`
+- Summary: Optical refraction and specular lens button intentionally restricted to Web and React Native iOS, demonstrating Monok's sparse target matrix and graded visual fallback.
+- Use when: Floating media overlays, camera controls, or iOS-first consumer surfaces over rich imagery; Apps opting into the optional @monok/liquid-glass Design Pack on Web or iOS
+- Avoid when: Android or WeChat Mini-Program targets where native optical refraction is unavailable; Dense form layouts over plain solid backgrounds (prefer @monok/solid-button)
+- Targets: react/web (package, experimental); react-native/ios:fabric (package, experimental, native-rebuild)
+- Manifest: `manifests/liquid-glass-button.manifest.json`
+
+### @monok/solid-switch (Sculpted Solid Switch v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/switch@1.0.0`
+- Summary: Tactile inset-groove toggle switch with elastic thumb physics, strict controlled/uncontrolled semantics, and full WCAG keyboard/ARIA support.
+- Use when: Immediate binary on/off preferences in settings lists and feature panels; Controlled form toggles requiring synchronous render-time state derivation
+- Avoid when: Multi-option selections or form agreements requiring an explicit submit step (use Checkbox or Radio)
+- Targets: react/web (package, preview); vue/web (package, preview); react-native/ios:fabric (package, experimental); uni-app/mp-weixin-webview (package, experimental)
+- Manifest: `manifests/solid-switch.manifest.json`
+
+### @monok/solid-sheet (Sculpted Solid Sheet v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/sheet@1.0.0`
+- Summary: Interruptible Presence bottom sheet for arbitrary React/Vue/RN/MP children. Arbitrary-children containers stay platform-owned (never bridged across native JSON serializers); WeChat MP coordinates overlays through a single page-level <page-container> OverlayHost.
+- Use when: Contextual forms, filters, or rich custom views presented from the bottom edge; Overlays requiring interruptible open/close transitions and shared OverlayManager Escape/focus-trap coordination
+- Avoid when: Simple fixed-option OS action menus with no custom child tree (use shared native ActionSheet service); Critical blocking confirmations better suited to a centered Dialog
+- Targets: react/web (package, preview); react-native/ios:reanimated (package, experimental); uni-app/mp-weixin-webview (package, experimental)
+- Manifest: `manifests/solid-sheet.manifest.json`
+
+### @monok/solid-tabs (Sculpted Solid Tabs v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/tabs@1.0.0`
+- Summary: Sculpted solid tab list and sliding indicator built on @monok-ui/core Collection, Selection, and keyboard RovingFocus primitives.
+- Use when: Switching between sibling content views within the same page context; Accessible tabbed interfaces needing arrow-key roving focus and Home/End navigation
+- Avoid when: Top-level multi-route app navigation (use a router-backed NavigationBar or Sidebar); Binary on/off state toggles (use @monok/solid-switch)
+- Targets: react/web (package, preview); vue/web (package, preview)
+- Manifest: `manifests/solid-tabs.manifest.json`
+
+### @community/flight-card (Flight Status Card v0.1.0)
+- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Independent community consumer-mobile boarding and flight-status card installed via source distribution with zero changes to @monok-ui/core and optional Haptics integration.
+- Use when: Travel, itinerary, and live departure status cards on Web or React Native; Reference template for authoring external community marketplace components without modifying @monok-ui/core
+- Avoid when: Generic key-value stat panels unrelated to origin-to-destination itineraries; Interactive charting or live radar map visualizations (charts are out of scope)
+- Targets: react/web (source, preview); react-native/ios:fabric (source, experimental)
+- Manifest: `manifests/flight-card.manifest.json`

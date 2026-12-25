@@ -7,23 +7,46 @@ import {
   forwardRef,
   type OnChanges,
   type OnDestroy,
+  type OnInit,
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from '@angular/forms';
 import {
-  createButtonMachine,
+  createAsyncActionMachine,
   createDialogMachine,
   createSwitchMachine,
-  type ButtonSize,
-  type ButtonVariant,
+  createTabsMachine,
+  type AsyncActionEvent,
+  type AsyncActionProps,
+  type AsyncActionSnapshot,
   type DialogDismissReason,
+  type DialogEvent,
+  type DialogProps,
+  type DialogSnapshot,
+  type PresenceMode,
+  type SwitchEvent,
+  type SwitchProps,
+  type SwitchSnapshot,
+  type TabItemSpec,
+  type TabsActivationMode,
+  type TabsEvent,
+  type TabsOrientation,
+  type TabsProps,
+  type TabsSnapshot,
 } from '@monok-ui/core';
 import {
   bindDialogDocumentEffects,
-  connectButton,
+  connectAsyncButton,
   connectDialog,
   connectSwitch,
+  connectTabs,
 } from '@monok-ui/dom';
-import { createMachineSignal } from './machine-signal.js';
+import type {
+  SolidButtonSize,
+  SolidButtonVariant,
+} from '@monok-ui/design-sculpted-solid/rn';
+import { createMachineSignal, type MachineSignalBridge } from './machine-signal.js';
+
+let angularInstanceSeq = 0;
 
 @Component({
   selector: 'mk-button',
@@ -36,8 +59,8 @@ import { createMachineSignal } from './machine-signal.js';
       [attr.aria-disabled]="parts().root.attrs['aria-disabled']"
       [attr.data-scope]="parts().root.attrs['data-scope']"
       [attr.data-part]="parts().root.attrs['data-part']"
-      [attr.data-variant]="parts().root.attrs['data-variant']"
-      [attr.data-size]="parts().root.attrs['data-size']"
+      [attr.data-variant]="variant"
+      [attr.data-size]="size"
       [attr.data-state]="parts().root.attrs['data-state']"
       [attr.data-pressed]="parts().root.attrs['data-pressed']"
       [attr.data-disabled]="parts().root.attrs['data-disabled']"
@@ -50,34 +73,59 @@ import { createMachineSignal } from './machine-signal.js';
     </button>
   `,
 })
-export class MkButtonComponent implements OnChanges, OnDestroy {
-  @Input() variant: ButtonVariant = 'primary';
-  @Input() size: ButtonSize = 'md';
+export class MkButtonComponent implements OnInit, OnChanges, OnDestroy {
+  @Input() variant: SolidButtonVariant = 'primary';
+  @Input() size: SolidButtonSize = 'md';
   @Input() disabled = false;
   @Input() loading?: boolean;
   @Input() doneDurationMs = 1400;
+  @Input() action?: () => void | Promise<void>;
   @Output() press = new EventEmitter<void>();
 
-  readonly bridge = createMachineSignal(
-    createButtonMachine({
-      variant: this.variant,
-      size: this.size,
-      disabled: this.disabled,
-      loading: this.loading,
-      doneDurationMs: this.doneDurationMs,
-      onPress: () => this.press.emit(),
-    })
-  );
+  private _bridge: MachineSignalBridge<AsyncActionSnapshot, AsyncActionEvent, AsyncActionProps> | null =
+    null;
 
-  readonly parts = computed(() => connectButton(this.bridge.snapshot(), this.bridge.send));
+  get bridge(): MachineSignalBridge<AsyncActionSnapshot, AsyncActionEvent, AsyncActionProps> {
+    if (!this._bridge) {
+      this._bridge = createMachineSignal(
+        createAsyncActionMachine({
+          disabled: this.disabled,
+          pending: this.loading,
+          onAction: () => {
+            this.press.emit();
+            return this.action?.();
+          },
+          onComplete: (opSeq) => {
+            if (this.doneDurationMs > 0) {
+              this._bridge?.send({ type: 'SCHEDULE_RESET', afterMs: this.doneDurationMs, opSeq });
+            }
+          },
+        })
+      );
+    }
+    return this._bridge;
+  }
+
+  readonly parts = computed(() => connectAsyncButton(this.bridge.snapshot(), this.bridge.send));
+
+  ngOnInit(): void {
+    void this.bridge;
+  }
 
   ngOnChanges(): void {
-    this.bridge.syncProps({
-      variant: this.variant,
-      size: this.size,
+    if (!this._bridge) return;
+    this._bridge.replaceProps({
       disabled: this.disabled,
-      loading: this.loading,
-      doneDurationMs: this.doneDurationMs,
+      pending: this.loading,
+      onAction: () => {
+        this.press.emit();
+        return this.action?.();
+      },
+      onComplete: (opSeq) => {
+        if (this.doneDurationMs > 0) {
+          this._bridge?.send({ type: 'SCHEDULE_RESET', afterMs: this.doneDurationMs, opSeq });
+        }
+      },
     });
   }
 
@@ -90,11 +138,11 @@ export class MkButtonComponent implements OnChanges, OnDestroy {
   }
 
   onClick(): void {
-    this.bridge.send({ type: 'PRESS' });
+    this.bridge.send({ type: 'TRIGGER' });
   }
 
   ngOnDestroy(): void {
-    this.bridge.destroy();
+    this._bridge?.destroy();
   }
 }
 
@@ -145,42 +193,68 @@ export class MkButtonComponent implements OnChanges, OnDestroy {
     </div>
   `,
 })
-export class MkSwitchComponent implements ControlValueAccessor, OnChanges, OnDestroy {
+export class MkSwitchComponent implements ControlValueAccessor, OnInit, OnChanges, OnDestroy {
   @Input() checked?: boolean;
   @Input() defaultChecked = false;
   @Input() disabled = false;
   @Input() readOnly = false;
+  @Input() name?: string;
+  @Input() value?: string;
   @Input() label?: string;
   @Output() checkedChange = new EventEmitter<boolean>();
 
   private onChangeFn: (value: boolean) => void = () => {};
   private onTouchedFn: () => void = () => {};
+  private _bridge: MachineSignalBridge<SwitchSnapshot, SwitchEvent, SwitchProps> | null = null;
 
-  readonly bridge = createMachineSignal(
-    createSwitchMachine({
+  private buildProps(): SwitchProps {
+    return {
       checked: this.checked,
       defaultChecked: this.defaultChecked,
       disabled: this.disabled,
       readOnly: this.readOnly,
+      name: this.name,
+      value: this.value,
       onCheckedChange: (next) => {
         this.onChangeFn(next);
         this.checkedChange.emit(next);
       },
+    };
+  }
+
+  /**
+   * Lazily initializes after Angular binds `@Input()` values (`ngOnInit`) so
+   * `defaultChecked` is respected without requiring a separate sync hack.
+   */
+  get bridge(): MachineSignalBridge<SwitchSnapshot, SwitchEvent, SwitchProps> {
+    if (!this._bridge) {
+      this._bridge = createMachineSignal(createSwitchMachine(this.buildProps()));
+    }
+    return this._bridge;
+  }
+
+  readonly parts = computed(() =>
+    connectSwitch(this.bridge.snapshot(), this.bridge.send, {
+      name: this.name,
+      value: this.value,
     })
   );
 
-  readonly parts = computed(() => connectSwitch(this.bridge.snapshot(), this.bridge.send));
-
-  ngOnChanges(): void {
-    this.bridge.syncProps({
-      checked: this.checked,
-      disabled: this.disabled,
-      readOnly: this.readOnly,
-    });
+  ngOnInit(): void {
+    void this.bridge;
   }
 
+  ngOnChanges(): void {
+    if (!this._bridge) return;
+    this._bridge.replaceProps(this.buildProps());
+  }
+
+  /**
+   * Model-to-view write: uses `SYNC_EXTERNAL` so it NEVER fires `onChange` back into
+   * Angular Forms and succeeds even while the control is disabled.
+   */
   writeValue(value: boolean): void {
-    this.bridge.send({ type: 'SET', value: Boolean(value) });
+    this.bridge.send({ type: 'SYNC_EXTERNAL', value: Boolean(value) });
   }
 
   registerOnChange(fn: (value: boolean) => void): void {
@@ -193,7 +267,9 @@ export class MkSwitchComponent implements ControlValueAccessor, OnChanges, OnDes
 
   setDisabledState(isDisabled: boolean): void {
     this.disabled = isDisabled;
-    this.bridge.syncProps({ disabled: isDisabled });
+    if (this._bridge) {
+      this._bridge.replaceProps(this.buildProps());
+    }
   }
 
   onPressStart(): void {
@@ -219,7 +295,7 @@ export class MkSwitchComponent implements ControlValueAccessor, OnChanges, OnDes
   }
 
   ngOnDestroy(): void {
-    this.bridge.destroy();
+    this._bridge?.destroy();
   }
 }
 
@@ -227,11 +303,12 @@ export class MkSwitchComponent implements ControlValueAccessor, OnChanges, OnDes
   selector: 'mk-dialog',
   standalone: true,
   template: `
-    @if (bridge.snapshot().open) {
+    @if (bridge.snapshot().present) {
       <div
         [attr.data-scope]="parts().backdrop.attrs['data-scope']"
         [attr.data-part]="parts().backdrop.attrs['data-part']"
         [attr.data-state]="parts().backdrop.attrs['data-state']"
+        [attr.data-phase]="parts().backdrop.attrs['data-phase']"
         (click)="onBackdropClick($event)"
       >
         <div
@@ -240,6 +317,7 @@ export class MkSwitchComponent implements ControlValueAccessor, OnChanges, OnDes
           [attr.data-scope]="parts().content.attrs['data-scope']"
           [attr.data-part]="parts().content.attrs['data-part']"
           [attr.data-state]="parts().content.attrs['data-state']"
+          [attr.data-phase]="parts().content.attrs['data-phase']"
         >
           @if (title) {
             <h2 data-scope="dialog" data-part="title">{{ title }}</h2>
@@ -253,46 +331,66 @@ export class MkSwitchComponent implements ControlValueAccessor, OnChanges, OnDes
     }
   `,
 })
-export class MkDialogComponent implements OnChanges, OnDestroy {
+export class MkDialogComponent implements OnInit, OnChanges, OnDestroy {
   @Input() open?: boolean;
   @Input() defaultOpen = false;
   @Input() closeOnBackdrop = true;
   @Input() closeOnEscape = true;
+  @Input() presenceMode: PresenceMode = 'immediate';
   @Input() title?: string;
   @Input() description?: string;
   @Output() openChange = new EventEmitter<{ open: boolean; reason?: DialogDismissReason }>();
 
+  private readonly layerId = `mk-ng-dlg-${++angularInstanceSeq}`;
   private cleanupEffects: () => void = () => {};
+  private lastBoundOpen = false;
+  private _bridge: MachineSignalBridge<DialogSnapshot, DialogEvent, DialogProps> | null = null;
 
-  readonly bridge = createMachineSignal(
-    createDialogMachine({
+  private buildProps(): DialogProps {
+    return {
       open: this.open,
       defaultOpen: this.defaultOpen,
       closeOnBackdrop: this.closeOnBackdrop,
       closeOnEscape: this.closeOnEscape,
-      onOpenChange: (open, reason) => {
-        this.openChange.emit({ open, reason });
-        this.syncDocumentEffects(open);
+      presenceMode: this.presenceMode,
+      onOpenChange: (requestedOpen, reason) => {
+        this.openChange.emit({ open: requestedOpen, reason });
+        // Always bind document effects to ACTUAL committed `snapshot().open`,
+        // never the requested close argument (preserves lock if controlled parent rejects close).
+        this.syncDocumentEffects(this.bridge.snapshot().open);
       },
-    })
-  );
+    };
+  }
+
+  get bridge(): MachineSignalBridge<DialogSnapshot, DialogEvent, DialogProps> {
+    if (!this._bridge) {
+      this._bridge = createMachineSignal(createDialogMachine(this.buildProps()));
+    }
+    return this._bridge;
+  }
 
   readonly parts = computed(() => connectDialog(this.bridge.snapshot(), this.bridge.send));
 
-  ngOnChanges(): void {
-    this.bridge.syncProps({
-      open: this.open,
-      closeOnBackdrop: this.closeOnBackdrop,
-      closeOnEscape: this.closeOnEscape,
-    });
+  ngOnInit(): void {
     this.syncDocumentEffects(this.bridge.snapshot().open);
   }
 
+  ngOnChanges(): void {
+    if (!this._bridge) return;
+    this._bridge.replaceProps(this.buildProps());
+    this.syncDocumentEffects(this._bridge.snapshot().open);
+  }
+
   private syncDocumentEffects(isOpen: boolean): void {
+    if (isOpen === this.lastBoundOpen) return;
     this.cleanupEffects();
-    this.cleanupEffects = bindDialogDocumentEffects(isOpen, () =>
-      this.bridge.send({ type: 'CLOSE', reason: 'escape' })
-    );
+    this.lastBoundOpen = isOpen;
+    this.cleanupEffects = bindDialogDocumentEffects({
+      id: this.layerId,
+      open: isOpen,
+      closeOnEscape: this.closeOnEscape,
+      onEscape: () => this.bridge.send({ type: 'REQUEST_CLOSE', reason: 'escape' }),
+    });
   }
 
   onBackdropClick(event: MouseEvent): void {
@@ -301,14 +399,89 @@ export class MkDialogComponent implements OnChanges, OnDestroy {
 
   openDialog(): void {
     this.bridge.send({ type: 'OPEN' });
+    this.syncDocumentEffects(this.bridge.snapshot().open);
   }
 
   closeDialog(reason: DialogDismissReason = 'programmatic'): void {
-    this.bridge.send({ type: 'CLOSE', reason });
+    this.bridge.send({ type: 'REQUEST_CLOSE', reason });
+    this.syncDocumentEffects(this.bridge.snapshot().open);
   }
 
   ngOnDestroy(): void {
     this.cleanupEffects();
-    this.bridge.destroy();
+    this.lastBoundOpen = false;
+    this._bridge?.destroy();
+  }
+}
+
+@Component({
+  selector: 'mk-tabs',
+  standalone: true,
+  template: `
+    <div [attr.data-scope]="parts().root.attrs['data-scope']" [attr.data-part]="parts().root.attrs['data-part']">
+      <div role="tablist" [attr.aria-orientation]="bridge.snapshot().orientation" data-scope="tabs" data-part="list">
+        @for (item of items; track item.value) {
+          <button
+            type="button"
+            role="tab"
+            [attr.aria-selected]="bridge.snapshot().value === item.value ? 'true' : 'false'"
+            [disabled]="item.disabled"
+            (click)="selectTab(item.value)"
+          >
+            {{ item.label }}
+          </button>
+        }
+      </div>
+    </div>
+  `,
+})
+export class MkTabsComponent implements OnInit, OnChanges, OnDestroy {
+  @Input() value?: string;
+  @Input() defaultValue?: string;
+  @Input() items: Array<TabItemSpec & { label: string }> = [];
+  @Input() orientation: TabsOrientation = 'horizontal';
+  @Input() activationMode: TabsActivationMode = 'automatic';
+  @Input() loop = true;
+  @Output() valueChange = new EventEmitter<string>();
+
+  private readonly baseId = `mk-ng-tabs-${++angularInstanceSeq}`;
+  private _bridge: MachineSignalBridge<TabsSnapshot, TabsEvent, TabsProps> | null = null;
+
+  private buildProps(): TabsProps {
+    return {
+      value: this.value,
+      defaultValue: this.defaultValue,
+      items: this.items.map(({ value, disabled }) => ({ value, disabled })),
+      orientation: this.orientation,
+      activationMode: this.activationMode,
+      loop: this.loop,
+      onValueChange: (next) => this.valueChange.emit(next),
+    };
+  }
+
+  get bridge(): MachineSignalBridge<TabsSnapshot, TabsEvent, TabsProps> {
+    if (!this._bridge) {
+      this._bridge = createMachineSignal(createTabsMachine(this.buildProps()));
+    }
+    return this._bridge;
+  }
+
+  readonly parts = computed(() => connectTabs(this.bridge.snapshot(), this.bridge.send, this.baseId));
+
+  ngOnInit(): void {
+    void this.bridge;
+  }
+
+  ngOnChanges(): void {
+    if (!this._bridge) return;
+    this._bridge.replaceProps(this.buildProps());
+  }
+
+  selectTab(value: string): void {
+    this.bridge.send({ type: 'SELECT', value });
+  }
+
+  ngOnDestroy(): void {
+    this._bridge?.destroy();
   }
 }

@@ -51,6 +51,18 @@ importers:
         specifier: ^3.5.13
         version: 3.5.48(typescript@5.9.3)
 
+  design-packs/editorial:
+    dependencies:
+      '@monok-ui/tokens':
+        specifier: workspace:*
+        version: link:../../packages/tokens
+
+  design-packs/sculpted-solid:
+    dependencies:
+      '@monok-ui/tokens':
+        specifier: workspace:*
+        version: link:../../packages/tokens
+
   packages/angular:
     dependencies:
       '@angular/core':
@@ -62,12 +74,21 @@ importers:
       '@monok-ui/core':
         specifier: workspace:*
         version: link:../core
+      '@monok-ui/design-sculpted-solid':
+        specifier: workspace:*
+        version: link:../../design-packs/sculpted-solid
       '@monok-ui/dom':
         specifier: workspace:*
         version: link:../dom
       '@monok-ui/tokens':
         specifier: workspace:*
         version: link:../tokens
+
+  packages/cli:
+    dependencies:
+      '@monok-ui/registry-schema':
+        specifier: workspace:*
+        version: link:../registry-schema
 
   packages/conformance:
     dependencies:
@@ -77,6 +98,12 @@ importers:
       '@monok-ui/core':
         specifier: workspace:*
         version: link:../core
+      '@monok-ui/design-editorial':
+        specifier: workspace:*
+        version: link:../../design-packs/editorial
+      '@monok-ui/design-sculpted-solid':
+        specifier: workspace:*
+        version: link:../../design-packs/sculpted-solid
       '@monok-ui/dom':
         specifier: workspace:*
         version: link:../dom
@@ -86,9 +113,6 @@ importers:
       '@monok-ui/react-native':
         specifier: workspace:*
         version: link:../react-native
-      '@monok-ui/style-compiler':
-        specifier: workspace:*
-        version: link:../style-compiler
       '@monok-ui/styles':
         specifier: workspace:*
         version: link:../styles
@@ -107,11 +131,20 @@ importers:
         specifier: workspace:*
         version: link:../core
 
+  packages/mcp:
+    dependencies:
+      '@monok-ui/registry-schema':
+        specifier: workspace:*
+        version: link:../registry-schema
+
   packages/react:
     dependencies:
       '@monok-ui/core':
         specifier: workspace:*
         version: link:../core
+      '@monok-ui/design-sculpted-solid':
+        specifier: workspace:*
+        version: link:../../design-packs/sculpted-solid
       '@monok-ui/dom':
         specifier: workspace:*
         version: link:../dom
@@ -140,13 +173,13 @@ importers:
         specifier: '>=0.73.0'
         version: 0.89.1(@babel/core@7.29.21)(@types/react@19.3.4)(react@19.3.1)
 
-  packages/style-compiler:
-    dependencies:
-      '@monok-ui/tokens':
-        specifier: workspace:*
-        version: link:../tokens
+  packages/registry-schema: {}
 
-  packages/styles: {}
+  packages/styles:
+    dependencies:
+      '@monok-ui/design-sculpted-solid':
+        specifier: workspace:*
+        version: link:../../design-packs/sculpted-solid
 
   packages/tokens: {}
 
@@ -155,6 +188,9 @@ importers:
       '@monok-ui/core':
         specifier: workspace:*
         version: link:../core
+      '@monok-ui/design-sculpted-solid':
+        specifier: workspace:*
+        version: link:../../design-packs/sculpted-solid
       '@monok-ui/dom':
         specifier: workspace:*
         version: link:../dom
@@ -162,7 +198,7 @@ importers:
         specifier: workspace:*
         version: link:../tokens
       vue:
-        specifier: '>=3.4.0'
+        specifier: '>=3.5.0'
         version: 3.5.48(typescript@5.9.3)
 
 packages:

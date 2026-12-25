@@ -1,0 +1,39 @@
+{
+  "name": "@monok-ui/design-sculpted-solid",
+  "version": "0.2.0",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css",
+    "**/*.wxss"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./rn": {
+      "types": "./dist/rn.d.ts",
+      "import": "./dist/rn.js"
+    },
+    "./index.css": "./dist/index.css",
+    "./tokens.css": "./dist/tokens.web.css",
+    "./tokens.wxss": "./dist/tokens.mp.wxss",
+    "./mp/index.wxss": "./dist/mp/index.wxss",
+    "./button.css": "./dist/button.css",
+    "./switch.css": "./dist/switch.css",
+    "./dialog.css": "./dist/dialog.css",
+    "./tabs.css": "./dist/tabs.css",
+    "./tokens.json": "./dist/tokens.native.json"
+  },
+  "scripts": {
+    "build:assets": "tsx scripts/build.ts",
+    "build": "pnpm run build:assets && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@monok-ui/tokens": "workspace:*"
+  }
+}

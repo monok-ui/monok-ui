@@ -32,9 +32,10 @@ Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and active proposals in [.agen
 
 ```sh
 pnpm install           # Install workspace dependencies
-pnpm run build         # Compile tokens/styles and build all packages
+pnpm run build         # Compile tokens, design packs, styles, and build all packages
 pnpm run typecheck     # Strict TypeScript check across all workspace packages
-pnpm test              # Run cross-framework Vitest conformance suite
+pnpm test              # Run cross-framework conformance + registry/CLI/MCP tests
+pnpm run verify        # Run mechanical gates (agent-notes, md-links, package-boundaries, token-contrast)
 ```
 
 ## Decision memory & documentation

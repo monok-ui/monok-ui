@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-sheet",
+  "name": "Sculpted Solid Sheet",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "behaviorContract": {
+    "id": "@monok/sheet",
+    "version": "1.0.0"
+  },
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Interruptible Presence bottom sheet for arbitrary React/Vue/RN/MP children. Arbitrary-children containers stay platform-owned (never bridged across native JSON serializers); WeChat MP coordinates overlays through a single page-level <page-container> OverlayHost.",
+    "useWhen": [
+      "Contextual forms, filters, or rich custom views presented from the bottom edge",
+      "Overlays requiring interruptible open/close transitions and shared OverlayManager Escape/focus-trap coordination"
+    ],
+    "avoidWhen": [
+      "Simple fixed-option OS action menus with no custom child tree (use shared native ActionSheet service)",
+      "Critical blocking confirmations better suited to a centered Dialog"
+    ],
+    "composition": [
+      "Hosts arbitrary children including @monok/solid-button footers and third-party charts/editors",
+      "Coordinates focus trap and scroll locking via global @monok-ui/dom OverlayManager"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/react",
+        "version": "^0.1.0",
+        "subpath": "./sheet"
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.1.0",
+        "@monok-ui/dom": "^0.1.0"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": ["interruptible-presence", "overlay-manager", "focus-trap", "arbitrary-children-platform-owned"]
+    },
+    {
+      "id": "rn-ios",
+      "target": {
+        "framework": "react-native",
+        "platform": "ios",
+        "renderer": "reanimated"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/react-native",
+        "version": "^0.1.0",
+        "subpath": "./sheet"
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.1.0"
+      },
+      "nativeCapabilities": {
+        "optional": ["haptics", "reanimated"],
+        "requiresNativeRebuild": false,
+        "fallback": "Arbitrary-children container stays in the React Native view tree; falls back to JS Animated spring if Reanimated worklets are unavailable."
+      },
+      "features": ["interruptible-presence", "arbitrary-children-platform-owned", "controlled-dismiss"]
+    },
+    {
+      "id": "uni-mp-weixin-webview",
+      "target": {
+        "framework": "uni-app",
+        "platform": "mp-weixin-webview"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/mp",
+        "version": "^0.1.0",
+        "subpath": "./sheet"
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.1.0"
+      },
+      "nativeCapabilities": {
+        "requiresNativeRebuild": false,
+        "fallback": "Mounts through a single page-level <page-container> OverlayHost to respect WeChat Mini-Program's 1-page-container-per-page constraint; arbitrary children remain owned by the MP template tree."
+      },
+      "features": ["single-page-container-overlay-host", "arbitrary-children-platform-owned", "interruptible-presence"]
+    }
+  ]
+}
