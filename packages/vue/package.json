@@ -102,6 +102,14 @@
     "./wave32": {
       "types": "./dist/wave32.d.ts",
       "import": "./dist/wave32.js"
+    },
+    "./wave33": {
+      "types": "./dist/wave33.d.ts",
+      "import": "./dist/wave33.js"
+    },
+    "./wave34": {
+      "types": "./dist/wave34.d.ts",
+      "import": "./dist/wave34.js"
     }
   },
   "scripts": {

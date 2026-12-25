@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/search-field",
+  "name": "SearchField",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "behaviorContract": { "id": "@monok/search-field", "version": "1.0.0" },
+  "ai": {
+    "summary": "React Aria-inspired accessible SearchField with native type=\"search\", Escape clear, IME-safe Enter submit, and deduplicated recent query history.",
+    "useWhen": ["Building header search inputs, marketplace filters, or documentation lookup boxes with Escape-to-clear"],
+    "avoidWhen": ["Multi-action keyboard command palettes (use @monok/solid-command-palette)"],
+    "composition": ["Pair submitted queries with @monok-ui/core/search-rank for client-side relevance ordering"]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave33" },
+      "features": ["ime-safe", "escape-clear", "recent-queries"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave33" },
+      "features": ["ime-safe", "escape-clear", "recent-queries"]
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "subpath": "./wave33" },
+      "features": ["ime-safe", "escape-clear", "standalone"]
+    }
+  ]
+}

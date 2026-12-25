@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/color-swatch-picker",
+  "name": "ColorSwatchPicker",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "behaviorContract": { "id": "@monok/color-swatch", "version": "1.0.0" },
+  "ai": {
+    "summary": "Accessible composite color swatch radiogroup grid with mandatory text labels, WCAG-readable checkmark contrast, and RTL-mirrored arrow navigation.",
+    "useWhen": ["Selecting theme presets, label colors, or palette tokens from a finite accessible swatch grid"],
+    "avoidWhen": ["Freeform 2D canvas spectrum pickers or chart palettes (use ColorField for hex editing)"]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave33" },
+      "features": ["roving-grid", "rtl-mirrored", "wcag-checkmark"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave33" },
+      "features": ["roving-grid", "rtl-mirrored", "wcag-checkmark"]
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "subpath": "./wave33" },
+      "features": ["roving-grid", "rtl-mirrored", "standalone"]
+    }
+  ]
+}

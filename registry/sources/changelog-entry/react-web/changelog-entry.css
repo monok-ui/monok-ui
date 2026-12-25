@@ -1,0 +1,161 @@
+/* Independent community Sculpted Solid ChangelogEntry (zero backdrop-filter, logical CSS, HCM). */
+.mk-community-changelog {
+  background: var(--mk-solid-surface, #ffffff);
+  color: var(--mk-solid-fg-primary, #111318);
+  border: 1px solid var(--mk-solid-border, rgba(17, 19, 24, 0.1));
+  border-radius: var(--mk-solid-radius-card, 18px);
+  padding-block: 18px;
+  padding-inline: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--mk-solid-shadow-card, 0 2px 6px rgba(17, 19, 24, 0.05));
+}
+
+.mk-community-changelog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mk-community-changelog__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mk-community-changelog__version {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 700;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mk-community-changelog__badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding-block: 2px;
+  padding-inline: 8px;
+  border-radius: 999px;
+  background: var(--mk-solid-accent-soft, #e8f1fd);
+  color: var(--mk-solid-action, #005ec4);
+}
+
+.mk-community-changelog__date {
+  font-size: 0.82rem;
+  color: var(--mk-solid-fg-secondary, #555e70);
+  font-variant-numeric: tabular-nums;
+}
+
+.mk-community-changelog__copy {
+  appearance: none;
+  border: 1px solid var(--mk-solid-border, rgba(17, 19, 24, 0.12));
+  background: var(--mk-solid-surface-subtle, #f4f6fa);
+  color: var(--mk-solid-fg-primary, #111318);
+  border-radius: 999px;
+  padding-block: 4px;
+  padding-inline: 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.mk-community-changelog__copy:focus-visible {
+  outline: 2px solid var(--mk-solid-action, #005ec4);
+  outline-offset: 2px;
+}
+
+.mk-community-changelog__title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.mk-community-changelog__summary {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--mk-solid-fg-secondary, #555e70);
+}
+
+.mk-community-changelog__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.mk-community-changelog__item {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-block: 8px;
+  border-block-start: 1px solid var(--mk-solid-border, rgba(17, 19, 24, 0.08));
+}
+
+.mk-community-changelog__tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  min-inline-size: 68px;
+  color: var(--mk-solid-fg-secondary, #555e70);
+}
+
+.mk-community-changelog__item[data-category="breaking"] .mk-community-changelog__tag {
+  color: #be123c;
+}
+
+.mk-community-changelog__item[data-category="added"] .mk-community-changelog__tag {
+  color: #0f766e;
+}
+
+.mk-community-changelog__item[data-category="fixed"] .mk-community-changelog__tag {
+  color: #005ec4;
+}
+
+.mk-community-changelog__text {
+  flex: 1 1 200px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.mk-community-changelog__issue {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  color: var(--mk-solid-fg-secondary, #555e70);
+  background: var(--mk-solid-surface-subtle, #f4f6fa);
+  padding-block: 1px;
+  padding-inline: 6px;
+  border-radius: 6px;
+}
+
+@media (forced-colors: active) {
+  .mk-community-changelog {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .mk-community-changelog__copy {
+    border: 1px solid ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+
+  .mk-community-changelog__tag,
+  .mk-community-changelog__issue,
+  .mk-community-changelog__badge {
+    border: 1px solid CanvasText;
+    color: CanvasText;
+    background: Canvas;
+  }
+}

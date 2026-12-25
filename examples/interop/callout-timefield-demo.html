@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en" data-mk-design="solid" data-mk-preset="crisp" data-mk-mode="light" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Monok UI — Callout &amp; Time Field Light DOM Interop Demo</title>
+    <link rel="stylesheet" href="../../design-packs/sculpted-solid/dist/index.css" />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding-block: 36px;
+        padding-inline: 20px;
+        background: var(--mk-solid-canvas);
+        color: var(--mk-solid-fg-primary);
+        font-family: var(--mk-solid-font-sans);
+        line-height: 1.5;
+      }
+
+      .shell {
+        max-inline-size: 820px;
+        margin-inline: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .card {
+        background: var(--mk-solid-surface);
+        border: 1px solid var(--mk-solid-border);
+        border-radius: var(--mk-solid-radius-card);
+        box-shadow: var(--mk-solid-shadow-card);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .card h2 {
+        margin: 0;
+        font-size: 16px;
+        letter-spacing: -0.02em;
+      }
+
+      .muted {
+        margin: 0;
+        font-size: 13px;
+        color: var(--mk-solid-fg-secondary);
+      }
+
+      /* Callout styles (strictly real --mk-solid-* tokens; zero backdrop-filter; logical CSS) */
+      mk-wc-callout {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding-block: 14px;
+        padding-inline: 16px;
+        border-radius: var(--mk-solid-radius-inner);
+        border: 1px solid var(--mk-solid-hairline);
+        border-inline-start: 3px solid var(--mk-solid-accent);
+        background: var(--mk-solid-well);
+        color: var(--mk-solid-fg-primary);
+      }
+
+      mk-wc-callout[hidden] {
+        display: none;
+      }
+
+      mk-wc-callout[data-tone="neutral"] {
+        border-inline-start-color: var(--mk-solid-fg-muted);
+        background: var(--mk-solid-hover);
+      }
+
+      mk-wc-callout[data-tone="info"] {
+        border-inline-start-color: var(--mk-solid-accent);
+        background: var(--mk-solid-action-soft);
+      }
+
+      mk-wc-callout[data-tone="success"] {
+        border-inline-start-color: var(--mk-solid-success-background);
+        background: var(--mk-solid-success-soft);
+      }
+
+      mk-wc-callout[data-tone="warning"] {
+        border-inline-start-color: var(--mk-solid-amber);
+        background: var(--mk-solid-amber-soft);
+      }
+
+      mk-wc-callout[data-tone="danger"] {
+        border-inline-start-color: #be123c;
+        background: var(--mk-solid-well);
+      }
+
+      mk-wc-callout [data-part="body"] {
+        flex: 1;
+        min-inline-size: 0;
+        font-size: 13.5px;
+      }
+
+      mk-wc-callout [data-part="title"] {
+        display: block;
+        margin-block-end: 2px;
+        font-weight: 700;
+        color: var(--mk-solid-fg-primary);
+      }
+
+      mk-wc-callout [data-part="close"] {
+        margin-inline-start: auto;
+        border: 1px solid var(--mk-solid-border);
+        border-radius: var(--mk-solid-radius-pill);
+        padding-block: 3px;
+        padding-inline: 10px;
+        background: var(--mk-solid-surface);
+        color: var(--mk-solid-fg-primary);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      mk-wc-callout [data-part="close"]:focus-visible {
+        outline: 2px solid var(--mk-solid-accent);
+        outline-offset: 2px;
+      }
+
+      /* TimeField styles */
+      mk-wc-time-field {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        align-self: flex-start;
+        padding-block: 8px;
+        padding-inline: 12px;
+        border-radius: var(--mk-solid-radius-inner);
+        border: 1px solid var(--mk-solid-border);
+        background: var(--mk-solid-surface);
+        box-shadow: var(--mk-solid-shadow-groove);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 16px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      mk-wc-time-field[data-disabled="true"] {
+        opacity: 0.45;
+      }
+
+      mk-wc-time-field [data-part="segment"] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-inline-size: 2.2ch;
+        padding-block: 3px;
+        padding-inline: 6px;
+        border-radius: 7px;
+        color: var(--mk-solid-fg-primary);
+        cursor: pointer;
+        user-select: none;
+        transition:
+          background var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy),
+          color var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy);
+      }
+
+      mk-wc-time-field [data-part="segment"][hidden],
+      mk-wc-time-field [data-part="separator"][hidden] {
+        display: none;
+      }
+
+      mk-wc-time-field [data-part="segment"][data-active="true"] {
+        background: var(--mk-solid-action-soft);
+        color: var(--mk-solid-action-background);
+      }
+
+      mk-wc-time-field [data-part="segment"]:focus-visible {
+        outline: 2px solid var(--mk-solid-accent);
+        outline-offset: 1px;
+        background: var(--mk-solid-action-background);
+        color: var(--mk-solid-action-foreground);
+      }
+
+      mk-wc-time-field [data-part="separator"] {
+        color: var(--mk-solid-fg-muted);
+        user-select: none;
+      }
+
+      .log {
+        margin: 0;
+        padding-block: 10px;
+        padding-inline: 14px;
+        border-radius: var(--mk-solid-radius-inner);
+        border: 1px solid var(--mk-solid-hairline);
+        background: var(--mk-solid-hover);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 12px;
+        color: var(--mk-solid-fg-secondary);
+      }
+
+      .check-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--mk-solid-fg-primary);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        mk-wc-time-field [data-part="segment"] {
+          transition: none;
+        }
+      }
+
+      @media (forced-colors: active) {
+        .card,
+        mk-wc-callout,
+        mk-wc-callout[data-tone="neutral"],
+        mk-wc-callout[data-tone="info"],
+        mk-wc-callout[data-tone="success"],
+        mk-wc-callout[data-tone="warning"],
+        mk-wc-callout[data-tone="danger"],
+        mk-wc-time-field,
+        .log {
+          border: 1px solid CanvasText;
+          background: Canvas;
+          color: CanvasText;
+          box-shadow: none;
+        }
+
+        mk-wc-callout {
+          border-inline-start-color: Highlight;
+        }
+
+        mk-wc-callout [data-part="close"] {
+          background: ButtonFace;
+          color: ButtonText;
+          border-color: ButtonText;
+        }
+
+        mk-wc-callout [data-part="close"]:focus-visible,
+        mk-wc-time-field [data-part="segment"]:focus-visible {
+          outline: 2px solid Highlight;
+        }
+
+        mk-wc-time-field [data-part="segment"][data-active="true"],
+        mk-wc-time-field [data-part="segment"]:focus-visible {
+          background: Highlight;
+          color: HighlightText;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1 style="margin: 0; font-size: 22px; letter-spacing: -0.03em;">
+            Callout &amp; Time Field (@monok-ui/wc)
+          </h1>
+          <p class="muted">
+            Zero-Shadow-DOM Light DOM demo · Styled with
+            <code>design-packs/sculpted-solid/dist/index.css</code> (zero <code>backdrop-filter</code>)
+          </p>
+        </div>
+        <div class="row">
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" data-preset="crisp">Crisp</button>
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" data-preset="matte">Matte</button>
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" data-preset="warm">Warm</button>
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" id="dir-toggle">LTR / RTL</button>
+          <button type="button" data-scope="button" data-part="root" data-variant="ink" data-size="sm" id="mode-toggle">Light / Dark</button>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>Semantic Callout (<code>mk-wc-callout</code>)</h2>
+        <p class="muted">
+          Maps <code>tone</code> to <code>role="status"|"alert"</code> and
+          <code>aria-live="polite"|"assertive"</code>. Dismiss dispatches cancelable
+          <code>mk-close</code> and toggles <code>hidden</code> without deleting host nodes.
+        </p>
+
+        <div class="row">
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" data-tone-btn="neutral">Neutral</button>
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" data-tone-btn="info">Info</button>
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" data-tone-btn="success">Success</button>
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" data-tone-btn="warning">Warning</button>
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" data-tone-btn="danger">Danger</button>
+          <button type="button" data-scope="button" data-part="root" data-variant="ink" data-size="sm" id="callout-restore">Show Callout</button>
+        </div>
+
+        <label class="check-pill">
+          <input type="checkbox" id="prevent-close-toggle" />
+          <span>Prevent dismiss via <code>event.preventDefault()</code> on <code>mk-close</code></span>
+        </label>
+
+        <mk-wc-callout id="demo-callout" tone="info">
+          <div data-part="body">
+            <span data-part="title" id="callout-title">Release readiness update</span>
+            <span id="callout-copy">
+              Tone changes dynamically update ARIA live-region semantics while keeping every child node intact.
+            </span>
+          </div>
+          <button type="button" data-part="close">Dismiss</button>
+        </mk-wc-callout>
+
+        <p class="log" id="callout-log">tone=info · role=status · aria-live=polite · hidden=false</p>
+      </section>
+
+      <section class="card">
+        <h2>Segmented Time Field (<code>mk-wc-time-field</code>)</h2>
+        <p class="muted">
+          Use ArrowLeft/ArrowRight (mirrored in RTL), ArrowUp/ArrowDown wrap-around, Home/End, or
+          two-digit entry. Malformed values are ignored without resetting to <code>09:00</code>.
+        </p>
+
+        <div class="row">
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" id="toggle-seconds">
+            Toggle Seconds
+          </button>
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" id="set-valid-time">
+            Set 14:35:20
+          </button>
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" id="set-invalid-time">
+            Try Malformed (&ldquo;25:99&rdquo;)
+          </button>
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" id="toggle-tf-disabled">
+            Toggle Disabled
+          </button>
+        </div>
+
+        <mk-wc-time-field id="demo-time-field" value="14:30:45" include-seconds label="Deployment window">
+          <span data-part="segment" data-segment="hour">14</span>
+          <span data-part="separator" aria-hidden="true">:</span>
+          <span data-part="segment" data-segment="minute">30</span>
+          <span data-part="separator" data-separator="second" aria-hidden="true">:</span>
+          <span data-part="segment" data-segment="second">45</span>
+        </mk-wc-time-field>
+
+        <p class="log" id="time-log">value=14:30:45 · active=hour · dir=ltr · include-seconds=true</p>
+      </section>
+    </main>
+
+    <script type="module">
+      import '../../packages/wc/dist/callout-register.js';
+      import '../../packages/wc/dist/time-field-register.js';
+
+      const root = document.documentElement;
+      for (const btn of document.querySelectorAll('[data-preset]')) {
+        btn.addEventListener('click', () => {
+          root.setAttribute('data-mk-preset', btn.getAttribute('data-preset'));
+        });
+      }
+
+      document.getElementById('mode-toggle')?.addEventListener('click', () => {
+        root.setAttribute(
+          'data-mk-mode',
+          root.getAttribute('data-mk-mode') === 'light' ? 'dark' : 'light'
+        );
+      });
+
+      const timeField = document.getElementById('demo-time-field');
+      const timeLog = document.getElementById('time-log');
+      const syncTimeLog = (note) => {
+        if (!timeField || !timeLog) return;
+        const val = timeField.getAttribute('data-value') || '';
+        const active = timeField.getAttribute('data-active-segment') || 'hour';
+        const dir = timeField.getAttribute('data-dir') || 'ltr';
+        const inc = timeField.getAttribute('data-include-seconds') || 'false';
+        timeLog.textContent = `value=${val} · active=${active} · dir=${dir} · include-seconds=${inc}${note ? ` · ${note}` : ''}`;
+      };
+
+      document.getElementById('dir-toggle')?.addEventListener('click', () => {
+        const nextDir = root.getAttribute('dir') === 'rtl' ? 'ltr' : 'rtl';
+        root.setAttribute('dir', nextDir);
+        root.dir = nextDir;
+        if (timeField && typeof timeField.refresh === 'function') {
+          timeField.refresh();
+        }
+        syncTimeLog(`switched dir=${nextDir}`);
+      });
+
+      // Callout wiring
+      const callout = document.getElementById('demo-callout');
+      const calloutLog = document.getElementById('callout-log');
+      const preventToggle = document.getElementById('prevent-close-toggle');
+      const syncCalloutLog = (note) => {
+        if (!callout || !calloutLog) return;
+        const tone = callout.getAttribute('data-tone') || 'info';
+        const role = callout.getAttribute('role') || '';
+        const live = callout.getAttribute('aria-live') || '';
+        calloutLog.textContent = `tone=${tone} · role=${role} · aria-live=${live} · hidden=${String(callout.hidden)}${note ? ` · ${note}` : ''}`;
+      };
+
+      for (const btn of document.querySelectorAll('[data-tone-btn]')) {
+        btn.addEventListener('click', () => {
+          const nextTone = btn.getAttribute('data-tone-btn');
+          if (callout && nextTone) {
+            callout.setAttribute('tone', nextTone);
+            syncCalloutLog(`set tone=${nextTone}`);
+          }
+        });
+      }
+
+      callout?.addEventListener('mk-close', (ev) => {
+        if (preventToggle instanceof HTMLInputElement && preventToggle.checked) {
+          ev.preventDefault();
+          syncCalloutLog('mk-close prevented');
+          return;
+        }
+        syncCalloutLog('mk-close accepted (hidden toggled)');
+      });
+
+      document.getElementById('callout-restore')?.addEventListener('click', () => {
+        if (callout && typeof callout.show === 'function') {
+          callout.show();
+          syncCalloutLog('show() restored');
+        }
+      });
+      syncCalloutLog('');
+
+      // TimeField wiring
+      timeField?.addEventListener('mk-change', (ev) => {
+        const detail = ev.detail || {};
+        syncTimeLog(`mk-change(${detail.value})`);
+      });
+
+      timeField?.addEventListener('focusin', () => syncTimeLog(''));
+      timeField?.addEventListener('keyup', () => syncTimeLog(''));
+
+      document.getElementById('toggle-seconds')?.addEventListener('click', () => {
+        if (!timeField) return;
+        if (timeField.hasAttribute('include-seconds')) {
+          timeField.removeAttribute('include-seconds');
+          syncTimeLog('seconds hidden (clamped to hour if active)');
+        } else {
+          timeField.setAttribute('include-seconds', '');
+          syncTimeLog('seconds shown');
+        }
+      });
+
+      document.getElementById('set-valid-time')?.addEventListener('click', () => {
+        if (!timeField) return;
+        timeField.setAttribute('value', '14:35:20');
+        syncTimeLog('set valid 14:35:20');
+      });
+
+      document.getElementById('set-invalid-time')?.addEventListener('click', () => {
+        if (!timeField) return;
+        timeField.setAttribute('value', '25:99');
+        syncTimeLog('ignored malformed "25:99"');
+      });
+
+      document.getElementById('toggle-tf-disabled')?.addEventListener('click', () => {
+        if (!timeField) return;
+        if (timeField.hasAttribute('disabled')) {
+          timeField.removeAttribute('disabled');
+        } else {
+          timeField.setAttribute('disabled', '');
+        }
+        syncTimeLog(`disabled=${timeField.hasAttribute('disabled')}`);
+      });
+      syncTimeLog('');
+    </script>
+  </body>
+</html>

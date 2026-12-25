@@ -2711,6 +2711,266 @@ const passwordStrengthCss = `@layer monok.components {
 }
 `;
 
+const calloutCss = `@layer monok.components {
+  [data-mk-design="glass"] [data-scope="callout"][data-part="root"] {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--mk-glass-space-3);
+    padding-block: 14px;
+    padding-inline: 16px;
+    border-radius: var(--mk-glass-radius-inner);
+    border: 1px solid var(--mk-glass-border);
+    border-inline-start: 3px solid var(--mk-glass-accent);
+    background:
+      linear-gradient(180deg, var(--mk-glass-specular-top) 0%, var(--mk-glass-specular-bottom) 35%, transparent 100%),
+      var(--mk-glass-surface-strong);
+    color: var(--mk-glass-fg-primary);
+    backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    box-shadow: var(--mk-glass-shadow-lens);
+    font-family: var(--mk-glass-font-sans);
+    font-size: var(--mk-glass-text-sm);
+    line-height: 1.55;
+    transition:
+      border-color var(--mk-glass-dur-optical) var(--mk-glass-ease-optical),
+      background var(--mk-glass-dur-optical) var(--mk-glass-ease-optical);
+  }
+
+  [data-mk-design="glass"] [data-scope="callout"][data-part="root"][hidden] {
+    display: none;
+  }
+
+  [data-mk-design="glass"] [data-scope="callout"][data-tone="neutral"] {
+    border-inline-start-color: var(--mk-glass-fg-muted);
+  }
+
+  [data-mk-design="glass"] [data-scope="callout"][data-tone="info"] {
+    border-inline-start-color: var(--mk-glass-accent);
+  }
+
+  [data-mk-design="glass"] [data-scope="callout"][data-tone="success"] {
+    border-inline-start-color: var(--mk-glass-success-background);
+  }
+
+  [data-mk-design="glass"] [data-scope="callout"][data-tone="warning"] {
+    border-inline-start-color: #b45309;
+  }
+
+  [data-mk-design="glass"][data-mk-mode="dark"] [data-scope="callout"][data-tone="warning"] {
+    border-inline-start-color: #f59e0b;
+  }
+
+  [data-mk-design="glass"] [data-scope="callout"][data-tone="danger"] {
+    border-inline-start-color: var(--mk-glass-danger-background);
+  }
+
+  [data-mk-design="glass"] [data-scope="callout"] [data-part="title"] {
+    margin: 0;
+    font-size: var(--mk-glass-text-md);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--mk-glass-fg-primary);
+  }
+
+  [data-mk-design="glass"] [data-scope="callout"] [data-part="body"] {
+    flex: 1;
+    min-inline-size: 0;
+    color: var(--mk-glass-fg-primary);
+  }
+
+  [data-mk-design="glass"] [data-scope="callout"] [data-part="close"] {
+    margin-inline-start: auto;
+    border: 1px solid var(--mk-glass-border);
+    border-radius: var(--mk-glass-radius-pill);
+    padding-block: 3px;
+    padding-inline: 9px;
+    background: var(--mk-glass-well);
+    color: var(--mk-glass-fg-primary);
+    font-family: var(--mk-glass-font-sans);
+    font-size: var(--mk-glass-text-xs);
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      background var(--mk-glass-dur-optical) var(--mk-glass-ease-optical),
+      color var(--mk-glass-dur-optical) var(--mk-glass-ease-optical);
+  }
+
+  [data-mk-design="glass"] [data-scope="callout"] [data-part="close"]:hover:not(:disabled) {
+    background: var(--mk-glass-surface-strong);
+  }
+
+  [data-mk-design="glass"] [data-scope="callout"] [data-part="close"]:focus-visible {
+    outline: 2px solid var(--mk-glass-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="glass"] [data-scope="callout"][data-part="root"],
+    [data-mk-design="glass"] [data-scope="callout"] [data-part="close"] {
+      transition: none;
+    }
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    [data-mk-design="glass"] [data-scope="callout"][data-part="root"] {
+      background: var(--mk-glass-solid-fallback-bg);
+      border-color: var(--mk-glass-solid-fallback-border);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    [data-mk-design="glass"] [data-scope="callout"][data-part="root"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: var(--mk-glass-reduced-bg);
+      border-color: var(--mk-glass-reduced-border);
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="glass"] [data-scope="callout"][data-part="root"],
+    [data-mk-design="glass"] [data-scope="callout"][data-tone="neutral"],
+    [data-mk-design="glass"] [data-scope="callout"][data-tone="info"],
+    [data-mk-design="glass"] [data-scope="callout"][data-tone="success"],
+    [data-mk-design="glass"] [data-scope="callout"][data-tone="warning"],
+    [data-mk-design="glass"] [data-scope="callout"][data-tone="danger"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: Canvas;
+      color: CanvasText;
+      border-color: ButtonText;
+      border-inline-start-color: Highlight;
+      box-shadow: none;
+    }
+
+    [data-mk-design="glass"] [data-scope="callout"] [data-part="close"] {
+      background: ButtonFace;
+      color: ButtonText;
+      border-color: ButtonText;
+    }
+
+    [data-mk-design="glass"] [data-scope="callout"] [data-part="close"]:focus-visible {
+      outline: 2px solid Highlight;
+    }
+  }
+}
+`;
+
+const timeFieldCss = `@layer monok.components {
+  [data-mk-design="glass"] [data-scope="time-field"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding-block: 7px;
+    padding-inline: 12px;
+    border-radius: var(--mk-glass-radius-control);
+    border: 1px solid var(--mk-glass-border);
+    background:
+      linear-gradient(180deg, var(--mk-glass-specular-top) 0%, var(--mk-glass-specular-bottom) 40%, transparent 100%),
+      var(--mk-glass-surface-strong);
+    color: var(--mk-glass-fg-primary);
+    backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    box-shadow: var(--mk-glass-shadow-lens);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: var(--mk-glass-text-md);
+    font-variant-numeric: tabular-nums;
+    transition: border-color var(--mk-glass-dur-optical) var(--mk-glass-ease-optical);
+  }
+
+  [data-mk-design="glass"] [data-scope="time-field"][data-part="root"][data-disabled="true"] {
+    opacity: 0.45;
+  }
+
+  [data-mk-design="glass"] [data-scope="time-field"] [data-part="segment"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 2ch;
+    padding-block: 2px;
+    padding-inline: 5px;
+    border-radius: 7px;
+    color: var(--mk-glass-fg-primary);
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    transition:
+      background var(--mk-glass-dur-optical) var(--mk-glass-ease-optical),
+      color var(--mk-glass-dur-optical) var(--mk-glass-ease-optical);
+  }
+
+  [data-mk-design="glass"] [data-scope="time-field"] [data-part="segment"][hidden],
+  [data-mk-design="glass"] [data-scope="time-field"] [data-part="separator"][hidden] {
+    display: none;
+  }
+
+  [data-mk-design="glass"] [data-scope="time-field"] [data-part="segment"][data-active="true"] {
+    background: var(--mk-glass-action-soft);
+    color: var(--mk-glass-action-soft-text);
+  }
+
+  [data-mk-design="glass"] [data-scope="time-field"] [data-part="segment"]:focus-visible {
+    outline: 2px solid var(--mk-glass-accent);
+    outline-offset: 1px;
+    background: var(--mk-glass-action-background);
+    color: var(--mk-glass-action-foreground);
+  }
+
+  [data-mk-design="glass"] [data-scope="time-field"] [data-part="separator"] {
+    color: var(--mk-glass-fg-muted);
+    user-select: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="glass"] [data-scope="time-field"][data-part="root"],
+    [data-mk-design="glass"] [data-scope="time-field"] [data-part="segment"] {
+      transition: none;
+    }
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    [data-mk-design="glass"] [data-scope="time-field"][data-part="root"] {
+      background: var(--mk-glass-solid-fallback-bg);
+      border-color: var(--mk-glass-solid-fallback-border);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    [data-mk-design="glass"] [data-scope="time-field"][data-part="root"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: var(--mk-glass-reduced-bg);
+      border-color: var(--mk-glass-reduced-border);
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="glass"] [data-scope="time-field"][data-part="root"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: Canvas;
+      color: CanvasText;
+      border-color: ButtonText;
+      box-shadow: none;
+    }
+
+    [data-mk-design="glass"] [data-scope="time-field"][data-part="root"][data-disabled="true"] {
+      opacity: 1;
+      color: GrayText;
+      border-color: GrayText;
+    }
+
+    [data-mk-design="glass"] [data-scope="time-field"] [data-part="segment"][data-active="true"],
+    [data-mk-design="glass"] [data-scope="time-field"] [data-part="segment"]:focus-visible {
+      background: Highlight;
+      color: HighlightText;
+      outline: 2px solid Highlight;
+    }
+  }
+}
+`;
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const pkgDir = path.resolve(__dirname, '..');
 const distDir = path.join(pkgDir, 'dist');
@@ -2744,6 +3004,8 @@ const componentFiles: Record<string, string> = {
   'reorder-list.css': reorderListCss,
   'read-more.css': readMoreCss,
   'password-strength.css': passwordStrengthCss,
+  'callout.css': calloutCss,
+  'time-field.css': timeFieldCss,
 };
 const indexCss = [
   '@layer monok.tokens, monok.components;',
@@ -2758,4 +3020,4 @@ for (const [fileName, css] of Object.entries(componentFiles)) {
 }
 fs.writeFileSync(path.join(distDir, 'index.css'), indexCss, 'utf8');
 
-console.log('[design-liquid-glass] Built scoped optical lens tokens, 21 component stylesheets, RTL logical rules, forced-colors, and graded fallbacks.');
+console.log('[design-liquid-glass] Built scoped optical lens tokens, 23 component stylesheets, RTL logical rules, forced-colors, and graded fallbacks.');

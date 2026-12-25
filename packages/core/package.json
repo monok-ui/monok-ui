@@ -290,6 +290,26 @@
     "./callout": {
       "types": "./dist/machines/callout.d.ts",
       "import": "./dist/machines/callout.js"
+    },
+    "./search-field": {
+      "types": "./dist/machines/search-field.d.ts",
+      "import": "./dist/machines/search-field.js"
+    },
+    "./color-swatch": {
+      "types": "./dist/machines/color-swatch.d.ts",
+      "import": "./dist/machines/color-swatch.js"
+    },
+    "./navigation-rail": {
+      "types": "./dist/machines/navigation-rail.d.ts",
+      "import": "./dist/machines/navigation-rail.js"
+    },
+    "./range-slider": {
+      "types": "./dist/machines/range-slider.d.ts",
+      "import": "./dist/machines/range-slider.js"
+    },
+    "./menubar": {
+      "types": "./dist/machines/menubar.d.ts",
+      "import": "./dist/machines/menubar.js"
     }
   },
   "scripts": {

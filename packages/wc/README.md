@@ -1,6 +1,6 @@
 # `@monok-ui/wc`
 
-Tier-2 **non-destructive Light DOM Web Components** (**40** elements) for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.
+Tier-2 **non-destructive Light DOM Web Components** (**42** elements) for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.
 
 ## Non-Destructive Invariant
 
@@ -12,7 +12,7 @@ Every custom element in `@monok-ui/wc`:
 - Never reads `window`, `document`, or `HTMLElement` at module evaluation time (SSR-safe via `SafeHTMLElement`).
 - Registers idempotently via `defineCustomElementOnce()`.
 
-## Elements & Subpath Exports (40 Total)
+## Elements & Subpath Exports (42 Total)
 
 | Element | Tag | Class Import | Auto-Register Import |
 | :--- | :--- | :--- | :--- |
@@ -56,6 +56,8 @@ Every custom element in `@monok-ui/wc`:
 | Reorder List | `<mk-wc-reorder-list>` | `@monok-ui/wc/reorder-list` | `@monok-ui/wc/reorder-list/register` |
 | Read More | `<mk-wc-read-more>` | `@monok-ui/wc/read-more` | `@monok-ui/wc/read-more/register` |
 | Password Strength | `<mk-wc-password-strength>` | `@monok-ui/wc/password-strength` | `@monok-ui/wc/password-strength/register` |
+| Callout | `<mk-wc-callout>` | `@monok-ui/wc/callout` | `@monok-ui/wc/callout/register` |
+| Time Field | `<mk-wc-time-field>` | `@monok-ui/wc/time-field` | `@monok-ui/wc/time-field/register` |
 
 `package.json` keeps `"sideEffects": ["**/*register.js", "**/*.css"]` so bundlers never tree-shake `/register` entrypoints.
 
@@ -78,6 +80,8 @@ import '@monok-ui/wc/fieldset/register';
 import '@monok-ui/wc/reorder-list/register';
 import '@monok-ui/wc/read-more/register';
 import '@monok-ui/wc/password-strength/register';
+import '@monok-ui/wc/callout/register';
+import '@monok-ui/wc/time-field/register';
 ```
 
 ### Explicit registration
@@ -98,6 +102,8 @@ import {
   registerMonokReorderList,
   registerMonokReadMore,
   registerMonokPasswordStrength,
+  registerMonokCallout,
+  registerMonokTimeField,
 } from '@monok-ui/wc';
 
 registerMonokErrorSummary();
@@ -114,6 +120,8 @@ registerMonokFieldset();
 registerMonokReorderList();
 registerMonokReadMore();
 registerMonokPasswordStrength();
+registerMonokCallout();
+registerMonokTimeField();
 ```
 
 ### Example HTML
@@ -133,7 +141,7 @@ registerMonokPasswordStrength();
 
 Controlled mode activates whenever the host sets `checked` (switch/checkbox) or `value` (tabs/accordion/editable). User interactions emit intent events (`mk-change`, `mk-press`, `commit`, `cancel`, `announce`, `stepchange`, `undo`, `redo`, etc.) without overwriting host-owned attributes until the host commits the update.
 
-See standalone browser demos in [`examples/interop/vanilla-html-example.html`](../../examples/interop/vanilla-html-example.html), [`examples/interop/wizard-and-errors-demo.html`](../../examples/interop/wizard-and-errors-demo.html), [`examples/interop/toolbar-meter-demo.html`](../../examples/interop/toolbar-meter-demo.html), [`examples/interop/breadcrumbs-tags-demo.html`](../../examples/interop/breadcrumbs-tags-demo.html), [`examples/interop/reorder-and-fieldset-demo.html`](../../examples/interop/reorder-and-fieldset-demo.html), and [`examples/interop/readmore-password-demo.html`](../../examples/interop/readmore-password-demo.html).
+See standalone browser demos in [`examples/interop/vanilla-html-example.html`](../../examples/interop/vanilla-html-example.html), [`examples/interop/wizard-and-errors-demo.html`](../../examples/interop/wizard-and-errors-demo.html), [`examples/interop/toolbar-meter-demo.html`](../../examples/interop/toolbar-meter-demo.html), [`examples/interop/breadcrumbs-tags-demo.html`](../../examples/interop/breadcrumbs-tags-demo.html), [`examples/interop/reorder-and-fieldset-demo.html`](../../examples/interop/reorder-and-fieldset-demo.html), [`examples/interop/readmore-password-demo.html`](../../examples/interop/readmore-password-demo.html), and [`examples/interop/callout-timefield-demo.html`](../../examples/interop/callout-timefield-demo.html).
 
 ## Testing
 

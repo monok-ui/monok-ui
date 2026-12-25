@@ -183,4 +183,61 @@ final class MonokNativeCoreTests: XCTestCase {
         let decoded = try JSONDecoder().decode(ShareRequest.self, from: JSONEncoder().encode(valid))
         XCTAssertEqual(decoded, valid)
     }
+
+    func testClipboardValidationGuardsSensitiveAndLimits() throws {
+        let normal = ClipboardWriteRequest(text: "Hello Monok", isSensitive: false)
+        let normalRes = MonokClipboardService.validateWrite(normal)
+        XCTAssertEqual(normalRes.outcome, .ok)
+        XCTAssertEqual(normalRes.byteLength, 11)
+        XCTAssertFalse(normalRes.localOnlyApplied)
+        XCTAssertFalse(normalRes.expirationApplied)
+
+        let secret = ClipboardWriteRequest(text: "otp-984210", isSensitive: true, expiresInSeconds: 120)
+        let secretRes = MonokClipboardService.validateWrite(secret)
+        XCTAssertEqual(secretRes.outcome, .ok)
+        XCTAssertTrue(secretRes.localOnlyApplied)
+        XCTAssertTrue(secretRes.expirationApplied)
+
+        let emptyRes = MonokClipboardService.validateWrite(ClipboardWriteRequest(text: ""))
+        XCTAssertEqual(emptyRes.outcome, .empty)
+
+        let oversized = ClipboardWriteRequest(text: "123456", maxUtf8Bytes: 4)
+        XCTAssertEqual(MonokClipboardService.validateWrite(oversized).outcome, .payloadTooLarge)
+
+        let badTtl = ClipboardWriteRequest(text: "abc", expiresInSeconds: -5)
+        XCTAssertEqual(MonokClipboardService.validateWrite(badTtl).outcome, .invalidExpiration)
+
+        let nanTtl = ClipboardWriteRequest(text: "abc", expiresInSeconds: Double.nan)
+        XCTAssertEqual(MonokClipboardService.validateWrite(nanTtl).outcome, .invalidExpiration)
+
+        let hugeTtl = ClipboardWriteRequest(text: "abc", expiresInSeconds: 999_999)
+        XCTAssertEqual(MonokClipboardService.validateWrite(hugeTtl).outcome, .invalidExpiration)
+
+        let decoded = try JSONDecoder().decode(ClipboardWriteRequest.self, from: JSONEncoder().encode(secret))
+        XCTAssertEqual(decoded, secret)
+    }
+
+    func testBiometricErrorMappingAndRequestValidation() throws {
+        XCTAssertEqual(MonokBiometricService.mapLAErrorCode(-2), .userCancel)
+        XCTAssertEqual(MonokBiometricService.mapLAErrorCode(-3), .userFallback)
+        XCTAssertEqual(MonokBiometricService.mapLAErrorCode(-5), .passcodeNotSet)
+        XCTAssertEqual(MonokBiometricService.mapLAErrorCode(-6), .noHardware)
+        XCTAssertEqual(MonokBiometricService.mapLAErrorCode(-7), .notEnrolled)
+        XCTAssertEqual(MonokBiometricService.mapLAErrorCode(-8), .lockout)
+        XCTAssertEqual(MonokBiometricService.mapLAErrorCode(-999), .unavailable)
+
+        let bad = BiometricAuthRequest(presentationId: "bio-1", reason: "   ")
+        XCTAssertFalse(bad.isValid)
+        XCTAssertEqual(MonokBiometricService.validateRequest(bad)?.outcome, .invalidRequest)
+
+        let good = BiometricAuthRequest(presentationId: "bio-2", reason: "Unlock workspace")
+        XCTAssertTrue(good.isValid)
+        XCTAssertNil(MonokBiometricService.validateRequest(good))
+
+        let res = BiometricAuthResult(presentationId: "bio-2", success: false, outcome: .lockout)
+        XCTAssertFalse(res.shouldRetry)
+
+        let decoded = try JSONDecoder().decode(BiometricAuthRequest.self, from: JSONEncoder().encode(good))
+        XCTAssertEqual(decoded, good)
+    }
 }

@@ -1,6 +1,6 @@
 # `@monok-ui/mp`
 
-Official **uni-app & Mini-Program** platform connector for Monok UI: single page-level `OverlayHost`, WXSS-safe class helpers, pure zero-DOM ES2022 headless state/utility modules (including `password-strength`, `relative-time`, `tag-input`, `pagination`, `wizard`, `selection`, `number-format`, and `date-range`), and **54** `easycom`-ready Vue 3 SFC templates.
+Official **uni-app & Mini-Program** platform connector for Monok UI: single page-level `OverlayHost`, WXSS-safe class helpers, pure zero-DOM ES2022 headless state/utility modules (including `callout`, `time-field`, `password-strength`, `relative-time`, `tag-input`, `pagination`, `wizard`, `selection`, `number-format`, and `date-range`), and **58** `easycom`-ready Vue 3 SFC templates.
 
 ## Subpath Exports (Pure Zero-DOM ES2022)
 
@@ -21,15 +21,17 @@ Official **uni-app & Mini-Program** platform connector for Monok UI: single page
 - `@monok-ui/mp/tag-input` — `createMpTagInputModel()` (`tags`, `add(raw)`, `addMany(text)`, `remove(tag)`, `removeLast()`, `clear()`, case-insensitive dedupe, `maxTags`, `subscribe()`)
 - `@monok-ui/mp/relative-time` — `formatMpRelativeTime()` runtime-safe relative timestamp formatter without requiring `Intl.RelativeTimeFormat` (`en-US`, `zh-CN`, `ar`)
 - `@monok-ui/mp/password-strength` — `evaluateMpPasswordStrength()` zero-DOM password strength evaluator (`0..4` score, common-password cap, `percent`, `label`, `checks`, `meterInput` projection)
-- `@monok-ui/mp/sfc/*` — **54** easycom Vue 3 SFC templates
+- `@monok-ui/mp/callout` — `getMpCalloutSemantics()` zero-DOM ARIA `role` (`status` / `alert`) and `ariaLive` (`polite` / `assertive`) mapper for Callout tones
+- `@monok-ui/mp/time-field` — `createMpTimeFieldModel()` zero-DOM segmented time controller (wrap-around, RTL arrow mirroring, two-digit entry, malformed-string ignore, `includeSeconds` clamping of hidden `second` to `hour`)
+- `@monok-ui/mp/sfc/*` — **58** easycom Vue 3 SFC templates
 
-## Vue 3 Easycom SFC Templates (54 Total)
+## Vue 3 Easycom SFC Templates (58 Total)
 
 | Category | Templates under `packages/mp/sfc/` |
 | :--- | :--- |
-| **Controls & Forms (19)** | `mk-button.vue`, `mk-switch.vue`, `mk-checkbox.vue`, `mk-stepper.vue`, `mk-search-bar.vue`, `mk-password-input.vue`, `mk-password-strength.vue`, `mk-form-field.vue`, `mk-fieldset.vue`, `mk-date-range.vue`, `mk-editable.vue`, `mk-read-more.vue`, `mk-tag-input.vue`, `mk-chip.vue`, `mk-breadcrumbs.vue`, `mk-wizard.vue`, `mk-kbd.vue`, `mk-toolbar.vue`, `mk-pagination.vue` |
-| **Layout & Display (15)** | `mk-card.vue`, `mk-list-cell.vue`, `mk-descriptions.vue`, `mk-divider.vue`, `mk-timeline.vue`, `mk-activity-item.vue`, `mk-relative-time.vue`, `mk-avatar.vue`, `mk-avatar-group.vue`, `mk-tag.vue`, `mk-price.vue`, `mk-code-block.vue`, `mk-collapse-item.vue`, `mk-metric-tile.vue`, `mk-reorder-row.vue` |
-| **Feedback & Status (16)** | `mk-banner.vue`, `mk-notice-bar.vue`, `mk-error-summary.vue`, `mk-progress.vue`, `mk-meter.vue`, `mk-count-down.vue`, `mk-load-spinner.vue`, `mk-status-dot.vue`, `mk-result.vue`, `mk-empty.vue`, `mk-empty-card.vue`, `mk-skeleton.vue`, `mk-live-region.vue`, `mk-pull-hint.vue`, `mk-pull-refresh.vue`, `mk-load-more.vue` |
+| **Controls & Forms (20)** | `mk-button.vue`, `mk-switch.vue`, `mk-checkbox.vue`, `mk-stepper.vue`, `mk-search-bar.vue`, `mk-password-input.vue`, `mk-password-strength.vue`, `mk-form-field.vue`, `mk-fieldset.vue`, `mk-date-range.vue`, `mk-time-field.vue`, `mk-editable.vue`, `mk-read-more.vue`, `mk-tag-input.vue`, `mk-chip.vue`, `mk-breadcrumbs.vue`, `mk-wizard.vue`, `mk-kbd.vue`, `mk-toolbar.vue`, `mk-pagination.vue` |
+| **Layout & Display (17)** | `mk-card.vue`, `mk-list-cell.vue`, `mk-descriptions.vue`, `mk-data-list.vue`, `mk-divider.vue`, `mk-timeline.vue`, `mk-activity-item.vue`, `mk-changelog-entry.vue`, `mk-relative-time.vue`, `mk-avatar.vue`, `mk-avatar-group.vue`, `mk-tag.vue`, `mk-price.vue`, `mk-code-block.vue`, `mk-collapse-item.vue`, `mk-metric-tile.vue`, `mk-reorder-row.vue` |
+| **Feedback & Status (17)** | `mk-banner.vue`, `mk-callout.vue`, `mk-notice-bar.vue`, `mk-error-summary.vue`, `mk-progress.vue`, `mk-meter.vue`, `mk-count-down.vue`, `mk-load-spinner.vue`, `mk-status-dot.vue`, `mk-result.vue`, `mk-empty.vue`, `mk-empty-card.vue`, `mk-skeleton.vue`, `mk-live-region.vue`, `mk-pull-hint.vue`, `mk-pull-refresh.vue`, `mk-load-more.vue` |
 | **Overlays & Actions (4)** | `mk-sheet.vue`, `mk-action-sheet.vue`, `mk-fab.vue`, `mk-back-top.vue` |
 
 ## `easycom` Setup (uni-app Vue 3)
@@ -111,6 +113,13 @@ formatMpRelativeTime(Date.now() - 5 * 60_000, { locale: 'ar' }); // "منذ 5 د
 import { evaluateMpPasswordStrength } from '@monok-ui/mp/password-strength';
 evaluateMpPasswordStrength('password'); // { score: 1, level: 'weak', label: 'Weak', percent: 25, ... }
 evaluateMpPasswordStrength('Monok!UI#2026'); // { score: 4, level: 'very-strong', label: 'Very strong', percent: 100, ... }
+
+import { getMpCalloutSemantics } from '@monok-ui/mp/callout';
+getMpCalloutSemantics('danger'); // { tone: 'danger', role: 'alert', ariaLive: 'assertive' }
+
+import { createMpTimeFieldModel } from '@monok-ui/mp/time-field';
+const tf = createMpTimeFieldModel({ defaultValue: '14:30:45', includeSeconds: true, direction: 'rtl' });
+tf.handleKey('ArrowLeft'); // advances activeSegment to 'minute' in RTL
 ```
 
 ## Testing

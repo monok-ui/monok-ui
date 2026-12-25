@@ -31,7 +31,9 @@
     "./fieldset.css": "./dist/fieldset.css",
     "./reorder-list.css": "./dist/reorder-list.css",
     "./read-more.css": "./dist/read-more.css",
-    "./password-strength.css": "./dist/password-strength.css"
+    "./password-strength.css": "./dist/password-strength.css",
+    "./callout.css": "./dist/callout.css",
+    "./time-field.css": "./dist/time-field.css"
   },
   "files": [
     "dist",

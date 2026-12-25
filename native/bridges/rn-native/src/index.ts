@@ -111,6 +111,34 @@ export interface ShareRequest {
 
 export type ShareOutcome = 'shared' | 'dismissed' | 'invalid' | 'unavailable';
 
+export type ClipboardOutcome =
+  | 'ok'
+  | 'empty'
+  | 'payload_too_large'
+  | 'invalid_expiration'
+  | 'unavailable';
+
+export interface ClipboardWriteRequest {
+  presentationId?: string;
+  text: string;
+  /** Masks Android 13+ floating preview (`EXTRA_IS_SENSITIVE`) and defaults iOS `localOnly: true`. */
+  isSensitive?: boolean;
+  /** Skips iCloud Universal Clipboard sync when `true`. */
+  localOnly?: boolean;
+  /** Positive expiration TTL in seconds (max 7 days / 604800s). */
+  expiresInSeconds?: number;
+  maxUtf8Bytes?: number;
+  label?: string;
+}
+
+export interface ClipboardWriteResult {
+  outcome: ClipboardOutcome;
+  byteLength: number;
+  sensitiveApplied?: boolean;
+  localOnlyApplied?: boolean;
+  expirationApplied?: boolean;
+}
+
 export interface MonokRnNativeModuleInterface {
   isAvailable(): boolean;
   triggerHaptic(style: HapticStyle): boolean;
@@ -119,6 +147,10 @@ export interface MonokRnNativeModuleInterface {
   presentAlert?(request: AlertRequest): Promise<AlertOutcome>;
   presentDatePicker?(request: DatePickerRequest): Promise<DatePickerResult>;
   presentShare?(request: ShareRequest): Promise<ShareOutcome>;
+  clipboardHasString?(): boolean;
+  clipboardSetString?(request: ClipboardWriteRequest): ClipboardWriteResult;
+  clipboardGetString?(): string | null;
+  clipboardClear?(): boolean;
   addListener?(
     eventName: 'onActionSheetEvent',
     listener: (event: ActionSheetEvent) => void
@@ -468,4 +500,86 @@ export async function presentNativeShare(
   } catch {
     return { outcome: 'unavailable', usedNative: false };
   }
+}
+
+const MAX_CLIPBOARD_BYTES = 1_048_576;
+const MAX_CLIPBOARD_TTL_SECONDS = 604_800;
+
+function utf8ByteLength(text: string): number {
+  if (typeof TextEncoder !== 'undefined') {
+    return new TextEncoder().encode(text).byteLength;
+  }
+  return unescape(encodeURIComponent(text)).length;
+}
+
+/**
+ * Privacy-aware native clipboard helper wrapping `MonokClipboardService`.
+ * Validates TTL & 1 MiB UTF-8 limit before calling native code and provides silent `hasString()`.
+ */
+export function createNativeClipboardService(
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+) {
+  const available = isNativeServiceAvailable(bridge);
+
+  return {
+    available,
+    hasString(): boolean {
+      if (!available || !bridge?.clipboardHasString) return false;
+      try {
+        return Boolean(bridge.clipboardHasString());
+      } catch {
+        return false;
+      }
+    },
+    setString(request: ClipboardWriteRequest): ClipboardWriteResult & { usedNative: boolean } {
+      const ttl = request.expiresInSeconds;
+      if (ttl !== undefined && (!Number.isFinite(ttl) || ttl <= 0 || ttl > MAX_CLIPBOARD_TTL_SECONDS)) {
+        return { outcome: 'invalid_expiration', byteLength: 0, usedNative: false };
+      }
+      const byteLength = utf8ByteLength(request.text);
+      if (byteLength === 0) {
+        return { outcome: 'empty', byteLength: 0, usedNative: false };
+      }
+      const safeLimit =
+        request.maxUtf8Bytes !== undefined && Number.isFinite(request.maxUtf8Bytes) && request.maxUtf8Bytes > 0
+          ? Math.floor(request.maxUtf8Bytes)
+          : MAX_CLIPBOARD_BYTES;
+      if (byteLength > safeLimit) {
+        return { outcome: 'payload_too_large', byteLength, usedNative: false };
+      }
+      if (!available || !bridge?.clipboardSetString) {
+        return { outcome: 'unavailable', byteLength, usedNative: false };
+      }
+      try {
+        const res = bridge.clipboardSetString({
+          presentationId: request.presentationId ?? 'clipboard',
+          text: request.text,
+          isSensitive: Boolean(request.isSensitive),
+          localOnly: request.localOnly ?? Boolean(request.isSensitive),
+          expiresInSeconds: ttl,
+          maxUtf8Bytes: safeLimit,
+          label: request.label,
+        });
+        return { ...res, usedNative: true };
+      } catch {
+        return { outcome: 'unavailable', byteLength, usedNative: false };
+      }
+    },
+    getString(): string | null {
+      if (!available || !bridge?.clipboardGetString) return null;
+      try {
+        return bridge.clipboardGetString();
+      } catch {
+        return null;
+      }
+    },
+    clear(): boolean {
+      if (!available || !bridge?.clipboardClear) return false;
+      try {
+        return Boolean(bridge.clipboardClear());
+      } catch {
+        return false;
+      }
+    },
+  };
 }

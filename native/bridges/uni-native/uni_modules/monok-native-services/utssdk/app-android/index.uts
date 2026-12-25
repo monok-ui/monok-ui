@@ -8,7 +8,14 @@ import {
   DismissActionSheet,
   ShareOutcome,
   ShareRequest,
-  PresentShare
+  PresentShare,
+  ClipboardOutcome,
+  ClipboardWriteRequest,
+  ClipboardWriteResult,
+  ClipboardHasString,
+  ClipboardSetString,
+  ClipboardGetString,
+  ClipboardClear
 } from '../interface.uts';
 import MonokHapticsService from 'monok.core.MonokHapticsService';
 import MonokHapticStyleKt from 'monok.core.MonokHapticStyle';
@@ -21,6 +28,9 @@ import ActionSheetDismissReasonKt from 'monok.core.ActionSheetDismissReason';
 import MonokShareService from 'monok.core.MonokShareService';
 import ShareOutcomeKt from 'monok.core.ShareOutcome';
 import ShareRequestKt from 'monok.core.ShareRequest';
+import MonokClipboardService from 'monok.core.MonokClipboardService';
+import ClipboardOutcomeKt from 'monok.core.ClipboardOutcome';
+import ClipboardWriteRequestKt from 'monok.core.ClipboardWriteRequest';
 import MonokThemePayloadKt from 'monok.core.MonokThemePayload';
 
 function mapDismissReason(reason: ActionSheetDismissReasonKt): ActionSheetDismissReason {
@@ -122,4 +132,49 @@ export const presentShare: PresentShare = function (
   MonokShareService.present(activity, ktReq, (id: string, outcome: ShareOutcomeKt) => {
     completion(id, mapShareOutcome(outcome));
   });
+};
+
+function mapClipboardOutcome(outcome: ClipboardOutcomeKt): ClipboardOutcome {
+  if (outcome.wireName == 'ok') return 'ok';
+  if (outcome.wireName == 'empty') return 'empty';
+  if (outcome.wireName == 'payload_too_large') return 'payload_too_large';
+  if (outcome.wireName == 'invalid_expiration') return 'invalid_expiration';
+  return 'unavailable';
+}
+
+export const clipboardHasString: ClipboardHasString = function (): boolean {
+  const activity = UTSAndroid.getUniActivity();
+  return MonokClipboardService.hasString(activity);
+};
+
+export const clipboardSetString: ClipboardSetString = function (
+  request: ClipboardWriteRequest
+): ClipboardWriteResult {
+  const activity = UTSAndroid.getUniActivity();
+  const ktReq = new ClipboardWriteRequestKt(
+    request.presentationId ?? 'clipboard',
+    request.text,
+    request.isSensitive ?? false,
+    request.localOnly ?? null,
+    request.expiresInSeconds ?? null,
+    request.maxUtf8Bytes ?? 1048576,
+    request.label ?? null
+  );
+  const res = MonokClipboardService.setString(activity, ktReq);
+  return {
+    outcome: mapClipboardOutcome(res.outcome),
+    byteLength: res.byteLength,
+    localOnlyApplied: res.localOnlyApplied,
+    sensitiveApplied: res.sensitiveApplied
+  };
+};
+
+export const clipboardGetString: ClipboardGetString = function (): string | null {
+  const activity = UTSAndroid.getUniActivity();
+  return MonokClipboardService.getString(activity);
+};
+
+export const clipboardClear: ClipboardClear = function (): boolean {
+  const activity = UTSAndroid.getUniActivity();
+  return MonokClipboardService.clear(activity);
 };

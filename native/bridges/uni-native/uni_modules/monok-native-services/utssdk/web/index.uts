@@ -7,7 +7,13 @@ import {
   DismissActionSheet,
   ShareOutcome,
   ShareRequest,
-  PresentShare
+  PresentShare,
+  ClipboardWriteRequest,
+  ClipboardWriteResult,
+  ClipboardHasString,
+  ClipboardSetString,
+  ClipboardGetString,
+  ClipboardClear
 } from '../interface.uts';
 
 export const triggerHaptic: TriggerHaptic = function (_style: MonokHapticStyle): boolean {
@@ -41,4 +47,27 @@ export const presentShare: PresentShare = function (
     return;
   }
   completion(request.presentationId, 'unavailable');
+};
+
+export const clipboardHasString: ClipboardHasString = function (): boolean {
+  return false;
+};
+
+export const clipboardSetString: ClipboardSetString = function (
+  request: ClipboardWriteRequest
+): ClipboardWriteResult {
+  return {
+    outcome: request.text.length == 0 ? 'empty' : 'unavailable',
+    byteLength: request.text.length,
+    localOnlyApplied: false,
+    sensitiveApplied: false
+  };
+};
+
+export const clipboardGetString: ClipboardGetString = function (): string | null {
+  return null;
+};
+
+export const clipboardClear: ClipboardClear = function (): boolean {
+  return false;
 };

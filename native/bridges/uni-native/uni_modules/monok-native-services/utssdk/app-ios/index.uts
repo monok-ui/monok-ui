@@ -8,7 +8,14 @@ import {
   DismissActionSheet,
   ShareOutcome,
   ShareRequest,
-  PresentShare
+  PresentShare,
+  ClipboardOutcome,
+  ClipboardWriteRequest,
+  ClipboardWriteResult,
+  ClipboardHasString,
+  ClipboardSetString,
+  ClipboardGetString,
+  ClipboardClear
 } from '../interface.uts';
 import {
   MonokHapticsService,
@@ -22,6 +29,9 @@ import {
   MonokShareService,
   ShareOutcome as SwiftShareOutcome,
   ShareRequest as SwiftShareRequest,
+  MonokClipboardService,
+  ClipboardOutcome as SwiftClipboardOutcome,
+  ClipboardWriteRequest as SwiftClipboardWriteRequest,
   MonokThemePayload as SwiftThemePayload
 } from 'MonokNativeCore';
 
@@ -150,4 +160,45 @@ export const presentShare: PresentShare = function (
   MonokShareService.shared.present(request: swiftReq, completion: (id, outcome) => {
     completion(id, mapShareOutcome(outcome));
   });
+};
+
+function mapClipboardOutcome(outcome: SwiftClipboardOutcome): ClipboardOutcome {
+  if (outcome.rawValue == 'ok') return 'ok';
+  if (outcome.rawValue == 'empty') return 'empty';
+  if (outcome.rawValue == 'payload_too_large') return 'payload_too_large';
+  if (outcome.rawValue == 'invalid_expiration') return 'invalid_expiration';
+  return 'unavailable';
+}
+
+export const clipboardHasString: ClipboardHasString = function (): boolean {
+  return MonokClipboardService.shared.hasString();
+};
+
+export const clipboardSetString: ClipboardSetString = function (
+  request: ClipboardWriteRequest
+): ClipboardWriteResult {
+  const swiftReq = new SwiftClipboardWriteRequest(
+    presentationId: request.presentationId ?? 'clipboard',
+    text: request.text,
+    isSensitive: request.isSensitive ?? false,
+    localOnly: request.localOnly ?? null,
+    expiresInSeconds: request.expiresInSeconds ?? null,
+    maxUtf8Bytes: request.maxUtf8Bytes ?? 1048576,
+    label: request.label ?? null
+  );
+  const res = MonokClipboardService.shared.setString(swiftReq);
+  return {
+    outcome: mapClipboardOutcome(res.outcome),
+    byteLength: res.byteLength,
+    localOnlyApplied: res.localOnlyApplied,
+    sensitiveApplied: request.isSensitive ?? false
+  };
+};
+
+export const clipboardGetString: ClipboardGetString = function (): string | null {
+  return MonokClipboardService.shared.getString();
+};
+
+export const clipboardClear: ClipboardClear = function (): boolean {
+  return MonokClipboardService.shared.clear();
 };

@@ -7,7 +7,13 @@ import {
   DismissActionSheet,
   ShareOutcome,
   ShareRequest,
-  PresentShare
+  PresentShare,
+  ClipboardWriteRequest,
+  ClipboardWriteResult,
+  ClipboardHasString,
+  ClipboardSetString,
+  ClipboardGetString,
+  ClipboardClear
 } from '../interface.uts';
 
 export const triggerHaptic: TriggerHaptic = function (style: MonokHapticStyle): boolean {
@@ -83,4 +89,49 @@ export const presentShare: PresentShare = function (
   }
   // WeChat Mini-Programs restrict programmatic share sheets to button open-type="share".
   completion(request.presentationId, 'unavailable');
+};
+
+export const clipboardHasString: ClipboardHasString = function (): boolean {
+  return false;
+};
+
+export const clipboardSetString: ClipboardSetString = function (
+  request: ClipboardWriteRequest
+): ClipboardWriteResult {
+  if (request.text.length == 0) {
+    return { outcome: 'empty', byteLength: 0, localOnlyApplied: false, sensitiveApplied: false };
+  }
+  const limit = request.maxUtf8Bytes ?? 1048576;
+  if (request.text.length > limit) {
+    return {
+      outcome: 'payload_too_large',
+      byteLength: request.text.length,
+      localOnlyApplied: false,
+      sensitiveApplied: false
+    };
+  }
+  try {
+    uni.setClipboardData({ data: request.text });
+    return {
+      outcome: 'ok',
+      byteLength: request.text.length,
+      localOnlyApplied: false,
+      sensitiveApplied: false
+    };
+  } catch (_err) {
+    return {
+      outcome: 'unavailable',
+      byteLength: request.text.length,
+      localOnlyApplied: false,
+      sensitiveApplied: false
+    };
+  }
+};
+
+export const clipboardGetString: ClipboardGetString = function (): string | null {
+  return null;
+};
+
+export const clipboardClear: ClipboardClear = function (): boolean {
+  return false;
 };

@@ -86,5 +86,51 @@ fun main() {
         buildShareBody(ShareRequest("s2", text = "Check Monok", url = "https://monok.ui"))
     )
 
-    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=32")
+    // 9. ClipboardService validation & sensitive flag parity with iOS
+    val cbNormal = validateClipboardWrite(ClipboardWriteRequest(text = "Hello Monok"))
+    assertEq("cb-normal-ok", ClipboardOutcome.OK, cbNormal.outcome)
+    assertEq("cb-normal-bytes", 11, cbNormal.byteLength)
+    assertEq("cb-normal-local", false, cbNormal.localOnlyApplied)
+
+    val cbSecret = validateClipboardWrite(
+        ClipboardWriteRequest(text = "otp-984210", isSensitive = true, expiresInSeconds = 120.0)
+    )
+    assertEq("cb-secret-ok", ClipboardOutcome.OK, cbSecret.outcome)
+    assertEq("cb-secret-sensitive", true, cbSecret.sensitiveApplied)
+    assertEq("cb-secret-local", true, cbSecret.localOnlyApplied)
+
+    assertEq("cb-empty", ClipboardOutcome.EMPTY, validateClipboardWrite(ClipboardWriteRequest(text = "")).outcome)
+    assertEq(
+        "cb-too-large",
+        ClipboardOutcome.PAYLOAD_TOO_LARGE,
+        validateClipboardWrite(ClipboardWriteRequest(text = "123456", maxUtf8Bytes = 4)).outcome
+    )
+    assertEq(
+        "cb-ttl-neg",
+        ClipboardOutcome.INVALID_EXPIRATION,
+        validateClipboardWrite(ClipboardWriteRequest(text = "abc", expiresInSeconds = -1.0)).outcome
+    )
+    assertEq(
+        "cb-ttl-nan",
+        ClipboardOutcome.INVALID_EXPIRATION,
+        validateClipboardWrite(ClipboardWriteRequest(text = "abc", expiresInSeconds = Double.NaN)).outcome
+    )
+    assertEq(
+        "cb-ttl-huge",
+        ClipboardOutcome.INVALID_EXPIRATION,
+        validateClipboardWrite(ClipboardWriteRequest(text = "abc", expiresInSeconds = 999_999.0)).outcome
+    )
+
+    // 10. BiometricService error mapping & validation parity with iOS
+    assertEq("bio-lockout", BiometricOutcome.LOCKOUT, mapAndroidBiometricErrorCode(7))
+    assertEq("bio-lockout-perm", BiometricOutcome.LOCKOUT_PERMANENT, mapAndroidBiometricErrorCode(9))
+    assertEq("bio-cancel", BiometricOutcome.USER_CANCEL, mapAndroidBiometricErrorCode(10))
+    assertEq("bio-none-enrolled", BiometricOutcome.NOT_ENROLLED, mapAndroidBiometricErrorCode(11))
+    assertEq("bio-no-hw", BiometricOutcome.NO_HARDWARE, mapAndroidBiometricErrorCode(12))
+    assertEq("bio-fallback", BiometricOutcome.USER_FALLBACK, mapAndroidBiometricErrorCode(13))
+    assertEq("bio-no-cred", BiometricOutcome.PASSCODE_NOT_SET, mapAndroidBiometricErrorCode(14))
+    assertEq("bio-invalid-req", BiometricOutcome.INVALID_REQUEST, validateBiometricRequest(BiometricAuthRequest("b1", "   "))?.outcome)
+    assertEq("bio-valid-req", null, validateBiometricRequest(BiometricAuthRequest("b2", "Unlock vault")))
+
+    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=50")
 }

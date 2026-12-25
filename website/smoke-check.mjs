@@ -118,6 +118,14 @@ if (fs.existsSync(htmlPath)) {
     html.includes('id="community-filter-btn"') && html.includes('@community/*'),
     'Missing #community-filter-btn toggle for @community/*',
   );
+  // Has Native quick filter toggle
+  check(
+    'has native quick toggle',
+    html.includes('id="native-filter-btn"') &&
+      html.includes('id="native-filter-label"') &&
+      html.includes('Has Native'),
+    'Missing #native-filter-btn toggle for native targets/services',
+  );
   // Keyboard shortcuts modal
   check(
     'keyboard shortcuts modal',
@@ -166,6 +174,7 @@ if (fs.existsSync(htmlPath)) {
     '../examples/interop/breadcrumbs-tags-demo.html',
     '../examples/interop/reorder-and-fieldset-demo.html',
     '../examples/interop/readmore-password-demo.html',
+    '../examples/interop/callout-timefield-demo.html',
   ]) {
     check(
       `live gallery link ${galleryHref}`,
@@ -180,9 +189,9 @@ if (fs.existsSync(htmlPath)) {
     'Missing #pack-compare-strip',
   );
   for (const [packId, label, spec] of [
-    ['sculpted-solid', 'Sculpted Solid', '26 CSS · zero-blur'],
-    ['editorial', 'Editorial', '22 CSS · zero-blur'],
-    ['liquid-glass', 'Liquid Glass', '21 CSS · optical + fallbacks'],
+    ['sculpted-solid', 'Sculpted Solid', '28 CSS · zero-blur'],
+    ['editorial', 'Editorial', '24 CSS · zero-blur'],
+    ['liquid-glass', 'Liquid Glass', '23 CSS · optical + fallbacks'],
   ]) {
     check(
       `pack compare card ${packId}`,
@@ -260,6 +269,25 @@ if (fs.existsSync(appJsPath)) {
     'community filter filters @community/* items',
     js.includes('state.communityOnly') && js.includes("startsWith('@community/')"),
     'Missing @community/* quick filter logic',
+  );
+  check(
+    'native filter matches swift/kotlin, requiresNativeRebuild, and native-service',
+    js.includes('function hasNativeTarget') &&
+      js.includes('state.nativeOnly') &&
+      js.includes("impl.target?.framework === 'swift'") &&
+      js.includes("impl.target?.framework === 'kotlin'") &&
+      js.includes('impl.requiresNativeRebuild === true') &&
+      js.includes("item.kind === 'native-service'") &&
+      js.includes("nativeBtn.setAttribute('aria-pressed', 'false')"),
+    'Missing native filter helper, state wiring, or resetAllFilters integration',
+  );
+  check(
+    'native filter localized across EN/ZH/AR via textContent',
+    js.includes("nativeToggle: 'Has Native'") &&
+      js.includes("nativeToggle: '含原生实现'") &&
+      js.includes("nativeToggle: 'يدعم الأصلي'") &&
+      js.includes("setTextById('native-filter-label', strings.nativeToggle)"),
+    'Missing localized nativeToggle strings or safe textContent update',
   );
   check(
     'Escape clears/blurs search input',
@@ -350,6 +378,7 @@ for (const interopFile of [
   'breadcrumbs-tags-demo.html',
   'reorder-and-fieldset-demo.html',
   'readmore-password-demo.html',
+  'callout-timefield-demo.html',
 ]) {
   const interopPath = path.join(repoRoot, 'examples', 'interop', interopFile);
   check(`exists examples/interop/${interopFile}`, fs.existsSync(interopPath), interopPath);
@@ -373,7 +402,8 @@ for (const interopFile of [
       interopFile === 'toolbar-meter-demo.html' ||
       interopFile === 'breadcrumbs-tags-demo.html' ||
       interopFile === 'reorder-and-fieldset-demo.html' ||
-      interopFile === 'readmore-password-demo.html'
+      interopFile === 'readmore-password-demo.html' ||
+      interopFile === 'callout-timefield-demo.html'
     ) {
       const styleBlocks = [...interopHtml.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)]
         .map((m) => m[1])
@@ -388,7 +418,8 @@ for (const interopFile of [
       if (
         interopFile === 'breadcrumbs-tags-demo.html' ||
         interopFile === 'reorder-and-fieldset-demo.html' ||
-        interopFile === 'readmore-password-demo.html'
+        interopFile === 'readmore-password-demo.html' ||
+        interopFile === 'callout-timefield-demo.html'
       ) {
         const physicalMatch = styleBlocks.match(/\b(?:margin|padding|border)-(?:left|right)\s*:/i);
         check(
@@ -404,7 +435,8 @@ for (const interopFile of [
       }
       if (
         interopFile === 'reorder-and-fieldset-demo.html' ||
-        interopFile === 'readmore-password-demo.html'
+        interopFile === 'readmore-password-demo.html' ||
+        interopFile === 'callout-timefield-demo.html'
       ) {
         const hasUnsafeDom = /\.(?:innerHTML|outerHTML)\s*=/.test(interopHtml);
         check(
@@ -419,9 +451,9 @@ for (const interopFile of [
 
 // 5f. Verify design pack dist component counts match compare strip
 for (const [packDir, expectedCount] of [
-  ['sculpted-solid', 26],
-  ['editorial', 22],
-  ['liquid-glass', 21],
+  ['sculpted-solid', 28],
+  ['editorial', 24],
+  ['liquid-glass', 23],
 ]) {
   const distPath = path.join(repoRoot, 'design-packs', packDir, 'dist');
   if (fs.existsSync(distPath)) {
@@ -434,6 +466,27 @@ for (const [packDir, expectedCount] of [
       `Found ${cssFiles.length} component CSS files`,
     );
   }
+}
+
+// 5g. Verify Wave 33 WC, MP, SFC, and design-pack deliverables on disk
+for (const relPath of [
+  'packages/wc/dist/callout.js',
+  'packages/wc/dist/callout-register.js',
+  'packages/wc/dist/time-field.js',
+  'packages/wc/dist/time-field-register.js',
+  'packages/mp/dist/callout.js',
+  'packages/mp/dist/time-field.js',
+  'packages/mp/sfc/mk-callout.vue',
+  'packages/mp/sfc/mk-data-list.vue',
+  'packages/mp/sfc/mk-time-field.vue',
+  'packages/mp/sfc/mk-changelog-entry.vue',
+  'design-packs/editorial/dist/callout.css',
+  'design-packs/editorial/dist/time-field.css',
+  'design-packs/liquid-glass/dist/callout.css',
+  'design-packs/liquid-glass/dist/time-field.css',
+]) {
+  const full = path.join(repoRoot, relPath);
+  check(`artifact ${relPath}`, fs.existsSync(full), full);
 }
 
 // 6. Validate ../registry/index.json and manifest references

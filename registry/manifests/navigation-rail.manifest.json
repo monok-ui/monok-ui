@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/navigation-rail",
+  "name": "NavigationRail",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "behaviorContract": { "id": "@monok/navigation-rail", "version": "1.0.0" },
+  "ai": {
+    "summary": "Adaptive Material 3 / SwiftUI NavigationSplitView layout switcher morphing across compact bottom bar, medium icon rail, and expanded labeled sidebar with keyboard roving focus.",
+    "useWhen": ["Building responsive SaaS shells, tablet split-views, or cross-breakpoint primary navigation"],
+    "avoidWhen": ["Single-level tab strips inside a card (use @monok/solid-tabs)"]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave33" },
+      "features": ["adaptive-breakpoints", "user-expand-override", "roving-focus"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave33" },
+      "features": ["adaptive-breakpoints", "user-expand-override", "roving-focus"]
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "subpath": "./wave33" },
+      "features": ["adaptive-breakpoints", "user-expand-override", "standalone"]
+    }
+  ]
+}

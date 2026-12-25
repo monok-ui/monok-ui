@@ -413,6 +413,26 @@
       "types": "./dist/password-strength-register.d.ts",
       "import": "./dist/password-strength-register.js",
       "default": "./dist/password-strength-register.js"
+    },
+    "./callout": {
+      "types": "./dist/callout.d.ts",
+      "import": "./dist/callout.js",
+      "default": "./dist/callout.js"
+    },
+    "./callout/register": {
+      "types": "./dist/callout-register.d.ts",
+      "import": "./dist/callout-register.js",
+      "default": "./dist/callout-register.js"
+    },
+    "./time-field": {
+      "types": "./dist/time-field.d.ts",
+      "import": "./dist/time-field.js",
+      "default": "./dist/time-field.js"
+    },
+    "./time-field/register": {
+      "types": "./dist/time-field-register.d.ts",
+      "import": "./dist/time-field-register.js",
+      "default": "./dist/time-field-register.js"
     }
   },
   "files": [

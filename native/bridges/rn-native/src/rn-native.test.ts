@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   createHapticsService,
+  createNativeClipboardService,
   isNativeServiceAvailable,
   presentNativeActionSheet,
   presentNativeAlert,
@@ -249,5 +250,60 @@ describe('@monok-ui/rn-native', () => {
         { bridge }
       )
     ).toEqual({ outcome: 'shared', usedNative: true });
+  });
+
+  it('validates clipboard TTL/limits, defaults sensitive localOnly, and degrades safely', () => {
+    const fallback = createNativeClipboardService(null);
+    expect(fallback.available).toBe(false);
+    expect(fallback.hasString()).toBe(false);
+    expect(fallback.getString()).toBeNull();
+    expect(fallback.clear()).toBe(false);
+    expect(fallback.setString({ text: 'hello' })).toEqual({
+      outcome: 'unavailable',
+      byteLength: 5,
+      usedNative: false,
+    });
+    expect(fallback.setString({ text: '' }).outcome).toBe('empty');
+    expect(fallback.setString({ text: '123456', maxUtf8Bytes: 4 }).outcome).toBe('payload_too_large');
+    expect(fallback.setString({ text: 'ok', expiresInSeconds: -10 }).outcome).toBe('invalid_expiration');
+    expect(fallback.setString({ text: 'ok', expiresInSeconds: Number.NaN }).outcome).toBe('invalid_expiration');
+
+    let capturedLocalOnly: boolean | undefined;
+    let stored: string | null = null;
+    const bridge: MonokRnNativeModuleInterface = {
+      isAvailable: () => true,
+      triggerHaptic: () => true,
+      presentActionSheet: async () => true,
+      dismissActionSheet: () => {},
+      clipboardHasString: () => stored !== null && stored.length > 0,
+      clipboardSetString(req) {
+        capturedLocalOnly = req.localOnly;
+        stored = req.text;
+        return {
+          outcome: 'ok',
+          byteLength: req.text.length,
+          sensitiveApplied: req.isSensitive,
+          localOnlyApplied: req.localOnly,
+          expirationApplied: req.expiresInSeconds !== undefined,
+        };
+      },
+      clipboardGetString: () => stored,
+      clipboardClear() {
+        stored = null;
+        return true;
+      },
+    };
+
+    const clipboard = createNativeClipboardService(bridge);
+    expect(clipboard.hasString()).toBe(false);
+    const res = clipboard.setString({ text: 'otp-984210', isSensitive: true, expiresInSeconds: 60 });
+    expect(res.outcome).toBe('ok');
+    expect(res.usedNative).toBe(true);
+    expect(res.localOnlyApplied).toBe(true);
+    expect(capturedLocalOnly).toBe(true);
+    expect(clipboard.hasString()).toBe(true);
+    expect(clipboard.getString()).toBe('otp-984210');
+    expect(clipboard.clear()).toBe(true);
+    expect(clipboard.hasString()).toBe(false);
   });
 });

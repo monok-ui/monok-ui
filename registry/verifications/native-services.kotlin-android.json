@@ -2,7 +2,7 @@
   "schemaVersion": "1",
   "artifactId": "@monok/native-services",
   "version": "0.2.0",
-  "integrity": "sha256-cbbcf908ba60b2adc56163d5ab070638c931a1657747de5b14401bb2a4b25c7a",
+  "integrity": "sha256-8ff44655ae26cbf7ba4c03f4ed7b6885a0675c05bc3dd14427f0e0aac357e89f",
   "target": {
     "framework": "kotlin",
     "platform": "android",
@@ -10,15 +10,15 @@
   },
   "environment": "macos-tahoe-26.7.2-temurin-17-kotlinc-android-sdk-36",
   "tier": "verified",
-  "verifiedAt": "2026-12-25T23:11:43.544Z",
+  "verifiedAt": "2026-12-25T23:35:02.049Z",
   "checks": {
     "kotlin-compile-werror": {
       "status": "pass",
-      "detail": "kotlinc -jvm-target 17 -Werror against android-36/android.jar (9 shared modules, 0 warnings)"
+      "detail": "kotlinc -jvm-target 17 -Werror against android-36/android.jar (11 shared modules, 0 warnings)"
     },
     "kotlin-jvm-runtime": {
       "status": "pass",
-      "detail": "32/32 standalone JVM assertions passed on macOS Tahoe JDK 17 (incl. ShareService URL security & payload builder parity)"
+      "detail": "50/50 standalone JVM assertions passed on macOS Tahoe JDK 17 (incl. ClipboardService & BiometricService parity)"
     },
     "android-runtime": {
       "status": "skip",

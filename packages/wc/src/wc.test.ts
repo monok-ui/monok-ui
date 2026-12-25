@@ -6,6 +6,7 @@ import {
   MONOK_BADGE_TAG,
   MONOK_BREADCRUMBS_TAG,
   MONOK_BUTTON_TAG,
+  MONOK_CALLOUT_TAG,
   MONOK_CAROUSEL_TAG,
   MONOK_CHECKBOX_TAG,
   MONOK_CODE_BLOCK_TAG,
@@ -36,6 +37,7 @@ import {
   MONOK_TABS_TAG,
   MONOK_TAG_INPUT_TAG,
   MONOK_TAG_TAG,
+  MONOK_TIME_FIELD_TAG,
   MONOK_TIMELINE_TAG,
   MONOK_TOOLBAR_TAG,
   MONOK_TOOLTIP_TAG,
@@ -46,6 +48,7 @@ import {
   registerMonokBadge,
   registerMonokBreadcrumbs,
   registerMonokButton,
+  registerMonokCallout,
   registerMonokCarousel,
   registerMonokCheckbox,
   registerMonokCodeBlock,
@@ -76,6 +79,7 @@ import {
   registerMonokTabs,
   registerMonokTag,
   registerMonokTagInput,
+  registerMonokTimeField,
   registerMonokTimeline,
   registerMonokToolbar,
   registerMonokTooltip,
@@ -84,6 +88,8 @@ import {
   type MonokAlertDialogElement,
   type MonokAvatarGroupElement,
   type MonokBreadcrumbsElement,
+  type MonokCalloutCloseDetail,
+  type MonokCalloutElement,
   type MonokCarouselChangeDetail,
   type MonokCarouselElement,
   type MonokCheckboxElement,
@@ -125,6 +131,8 @@ import {
   type MonokTagElement,
   type MonokTagInputChangeDetail,
   type MonokTagInputElement,
+  type MonokTimeFieldChangeDetail,
+  type MonokTimeFieldElement,
   type MonokTimelineElement,
   type MonokToolbarChangeDetail,
   type MonokToolbarElement,
@@ -175,6 +183,8 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     registerMonokReorderList();
     registerMonokReadMore();
     registerMonokPasswordStrength();
+    registerMonokCallout();
+    registerMonokTimeField();
     document.body.innerHTML = '';
   });
 
@@ -2769,5 +2779,238 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(host.getAttribute('data-level')).toBe('strong');
     expect(indicator.style.inlineSize).toBe('75%');
     expect(level.textContent).toBe('Strong');
+  });
+
+  it('guards disconnected attributeChangedCallback on Wave 33 WC elements', () => {
+    const callout = document.createElement(MONOK_CALLOUT_TAG) as MonokCalloutElement;
+    callout.setAttribute('tone', 'danger');
+    callout.setAttribute('dismissed', '');
+    expect(callout.hasAttribute('role')).toBe(false);
+    expect(callout.hasAttribute('aria-live')).toBe(false);
+    expect(callout.hasAttribute('data-tone')).toBe(false);
+
+    const timeField = document.createElement(MONOK_TIME_FIELD_TAG) as MonokTimeFieldElement;
+    timeField.setAttribute('value', '14:30');
+    timeField.setAttribute('include-seconds', '');
+    expect(timeField.hasAttribute('role')).toBe(false);
+    expect(timeField.hasAttribute('data-value')).toBe(false);
+
+    expect(registerMonokCallout()).toBe(false);
+    expect(registerMonokTimeField()).toBe(false);
+  });
+
+  it('maps callout tones to role/aria-live and preserves hand-authored role on mk-wc-callout', () => {
+    const callout = document.createElement(MONOK_CALLOUT_TAG) as MonokCalloutElement;
+    callout.setAttribute('tone', 'neutral');
+    const body = document.createElement('p');
+    body.textContent = 'Saved draft.';
+    callout.appendChild(body);
+    document.body.appendChild(callout);
+
+    expect(callout.firstChild).toBe(body);
+    expect(callout.getAttribute('data-scope')).toBe('callout');
+    expect(callout.getAttribute('data-tone')).toBe('neutral');
+    expect(callout.getAttribute('role')).toBe('status');
+    expect(callout.getAttribute('aria-live')).toBe('polite');
+
+    callout.setAttribute('tone', 'info');
+    expect(callout.getAttribute('role')).toBe('status');
+    expect(callout.getAttribute('aria-live')).toBe('polite');
+
+    callout.setAttribute('tone', 'success');
+    expect(callout.getAttribute('role')).toBe('status');
+    expect(callout.getAttribute('aria-live')).toBe('polite');
+
+    callout.setAttribute('tone', 'warning');
+    expect(callout.getAttribute('role')).toBe('alert');
+    expect(callout.getAttribute('aria-live')).toBe('polite');
+
+    callout.setAttribute('tone', 'danger');
+    expect(callout.getAttribute('role')).toBe('alert');
+    expect(callout.getAttribute('aria-live')).toBe('assertive');
+
+    // Hand-authored role is preserved
+    const custom = document.createElement(MONOK_CALLOUT_TAG) as MonokCalloutElement;
+    custom.setAttribute('role', 'note');
+    custom.setAttribute('tone', 'danger');
+    document.body.appendChild(custom);
+    expect(custom.getAttribute('role')).toBe('note');
+    expect(custom.getAttribute('aria-live')).toBe('assertive');
+  });
+
+  it('emits cancelable mk-close, hides without deleting host nodes, and restores via show() on mk-wc-callout', () => {
+    const callout = document.createElement(MONOK_CALLOUT_TAG) as MonokCalloutElement;
+    callout.setAttribute('tone', 'warning');
+    const msg = document.createElement('span');
+    msg.textContent = 'Maintenance window tonight';
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.setAttribute('data-part', 'close');
+    closeBtn.textContent = '×';
+    callout.append(msg, closeBtn);
+    document.body.appendChild(callout);
+
+    expect(closeBtn.getAttribute('aria-label')).toBe('Dismiss callout');
+
+    // Cancelable mk-close prevents hiding
+    const events: MonokCalloutCloseDetail[] = [];
+    const preventOnce = (ev: Event) => {
+      events.push((ev as CustomEvent<MonokCalloutCloseDetail>).detail);
+      ev.preventDefault();
+    };
+    callout.addEventListener('mk-close', preventOnce);
+    closeBtn.click();
+    expect(events).toEqual([{ tone: 'warning' }]);
+    expect(callout.hidden).toBe(false);
+    expect(callout.dismissed).toBe(false);
+    expect(callout.children[0]).toBe(msg);
+
+    // Allowing mk-close toggles hidden without deleting host or children
+    callout.removeEventListener('mk-close', preventOnce);
+    closeBtn.click();
+    expect(callout.hidden).toBe(true);
+    expect(callout.dismissed).toBe(true);
+    expect(callout.getAttribute('data-state')).toBe('dismissed');
+    expect(document.body.contains(callout)).toBe(true);
+    expect(callout.children[0]).toBe(msg);
+    expect(callout.children[1]).toBe(closeBtn);
+
+    // show() restores callout cleanly
+    callout.show();
+    expect(callout.hidden).toBe(false);
+    expect(callout.dismissed).toBe(false);
+    expect(callout.getAttribute('data-state')).toBe('open');
+  });
+
+  it('supports RTL-mirrored arrows, Home/End, wrap-around, and two-digit entry on mk-wc-time-field', () => {
+    const dirWrap = document.createElement('div');
+    dirWrap.setAttribute('dir', 'ltr');
+
+    const field = document.createElement(MONOK_TIME_FIELD_TAG) as MonokTimeFieldElement;
+    field.setAttribute('value', '23:59:58');
+    field.setAttribute('include-seconds', '');
+
+    const makeSeg = (name: 'hour' | 'minute' | 'second') => {
+      const span = document.createElement('span');
+      span.setAttribute('data-part', 'segment');
+      span.setAttribute('data-segment', name);
+      return span;
+    };
+    const hour = makeSeg('hour');
+    const sep1 = document.createElement('span');
+    sep1.setAttribute('data-part', 'separator');
+    sep1.textContent = ':';
+    const minute = makeSeg('minute');
+    const sep2 = document.createElement('span');
+    sep2.setAttribute('data-part', 'separator');
+    sep2.setAttribute('data-separator', 'second');
+    sep2.textContent = ':';
+    const second = makeSeg('second');
+
+    field.append(hour, sep1, minute, sep2, second);
+    dirWrap.appendChild(field);
+    document.body.appendChild(dirWrap);
+
+    // Child node identity preserved
+    expect(field.children[0]).toBe(hour);
+    expect(field.children[2]).toBe(minute);
+    expect(field.children[4]).toBe(second);
+    expect(hour.textContent).toBe('23');
+    expect(minute.textContent).toBe('59');
+    expect(second.textContent).toBe('58');
+
+    const changes: MonokTimeFieldChangeDetail[] = [];
+    field.addEventListener('mk-change', (ev) => {
+      changes.push((ev as CustomEvent<MonokTimeFieldChangeDetail>).detail);
+    });
+
+    // Hour ArrowUp wraps 23 -> 00, ArrowDown wraps 00 -> 23
+    hour.focus();
+    hour.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true, cancelable: true }));
+    expect(field.value).toBe('00:59:58');
+    hour.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }));
+    expect(field.value).toBe('23:59:58');
+
+    // LTR ArrowRight -> minute, End -> second, Home -> hour
+    hour.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+    expect(document.activeElement).toBe(minute);
+    minute.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true, cancelable: true }));
+    expect(document.activeElement).toBe(second);
+    second.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true, cancelable: true }));
+    expect(document.activeElement).toBe(hour);
+
+    // RTL mirroring: ArrowLeft advances forward (hour -> minute), ArrowRight goes backward (minute -> hour)
+    dirWrap.setAttribute('dir', 'rtl');
+    field.refresh();
+    expect(field.getAttribute('data-dir')).toBe('rtl');
+    hour.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true }));
+    expect(document.activeElement).toBe(minute);
+    minute.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+    expect(document.activeElement).toBe(hour);
+
+    // Two-digit entry: '1' then '4' -> 14 on hour
+    hour.dispatchEvent(new KeyboardEvent('keydown', { key: '1', bubbles: true, cancelable: true }));
+    expect(hour.textContent).toBe('01');
+    hour.dispatchEvent(new KeyboardEvent('keydown', { key: '4', bubbles: true, cancelable: true }));
+    expect(hour.textContent).toBe('14');
+    expect(field.value).toBe('14:59:58');
+    expect(changes.at(-1)?.value).toBe('14:59:58');
+  });
+
+  it('ignores malformed value without resetting to 09:00 and clamps hidden second segment to hour on mk-wc-time-field', () => {
+    const field = document.createElement(MONOK_TIME_FIELD_TAG) as MonokTimeFieldElement;
+    field.setAttribute('value', '15:42:19');
+    field.setAttribute('include-seconds', '');
+
+    const hour = document.createElement('span');
+    hour.setAttribute('data-part', 'segment');
+    hour.setAttribute('data-segment', 'hour');
+    const minute = document.createElement('span');
+    minute.setAttribute('data-part', 'segment');
+    minute.setAttribute('data-segment', 'minute');
+    const sep2 = document.createElement('span');
+    sep2.setAttribute('data-part', 'separator');
+    sep2.setAttribute('data-separator', 'second');
+    sep2.textContent = ':';
+    const second = document.createElement('span');
+    second.setAttribute('data-part', 'segment');
+    second.setAttribute('data-segment', 'second');
+
+    field.append(hour, minute, sep2, second);
+    document.body.appendChild(field);
+
+    const changes: string[] = [];
+    field.addEventListener('mk-change', (ev) => {
+      changes.push((ev as CustomEvent<MonokTimeFieldChangeDetail>).detail.value);
+    });
+
+    // Malformed / out-of-range values must NOT reset to 09:00
+    field.setAttribute('value', 'not-a-time');
+    expect(field.value).toBe('15:42:19');
+    field.setAttribute('value', '25:99');
+    expect(field.value).toBe('15:42:19');
+    field.setAttribute('value', '12:60');
+    expect(field.value).toBe('15:42:19');
+    field.value = '99:00';
+    expect(field.value).toBe('15:42:19');
+    expect(changes).toEqual([]);
+
+    // Focus second segment, then toggle include-seconds off -> hides second & clamps active segment to hour
+    second.focus();
+    expect(field.currentSegment).toBe('second');
+    field.removeAttribute('include-seconds');
+    expect(field.currentSegment).toBe('hour');
+    expect(field.getAttribute('data-active-segment')).toBe('hour');
+    expect(second.hidden).toBe(true);
+    expect(second.getAttribute('aria-hidden')).toBe('true');
+    expect(sep2.hidden).toBe(true);
+    expect(document.activeElement).toBe(hour);
+    expect(field.value).toBe('15:42');
+
+    // Toggling include-seconds back on restores preserved seconds
+    field.setAttribute('include-seconds', '');
+    expect(second.hidden).toBe(false);
+    expect(sep2.hidden).toBe(false);
+    expect(field.value).toBe('15:42:19');
   });
 });

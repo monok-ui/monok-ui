@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1",
+  "id": "@community/changelog-entry",
+  "name": "Changelog Entry",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok Community Example",
+  "repository": "https://github.com/monok-ui-community/changelog-entry",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Independent community zero-blur release-notes card with semver badge, Breaking/Added/Changed/Fixed tags, issue ID pills, copyable permalink button, RTL logical CSS, and forced-colors mode.",
+    "useWhen": [
+      "Publishing release notes, changelogs, or marketplace version logs without rich-text editors",
+      "Demonstrating independent multi-author source distribution verified by SHA-256 hashes"
+    ],
+    "avoidWhen": [
+      "Full rich-text WYSIWYG release authoring or commit analytics graphs (out of scope)"
+    ],
+    "composition": [
+      "Pair date strings with @monok-ui/core ./relative-time or copy feedback with ./toast"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/changelog-entry/react-web/ChangelogEntry.tsx",
+          "target": "src/components/monok/ChangelogEntry.tsx",
+          "sha256": "3c295b04e81e5a07202448aac3408a2a6d38afd2410f9b86e7e48896d4578740"
+        },
+        {
+          "source": "sources/changelog-entry/react-web/changelog-entry.css",
+          "target": "src/components/monok/changelog-entry.css",
+          "sha256": "8f95e53da35621ba368006d12350783f979be9e3d4d697afe2be8f6d83420b87"
+        }
+      ],
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["zero-core-coupling", "rtl-logical-css", "forced-colors-hcm", "permalink-copy"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/changelog-entry/vue-web/ChangelogEntry.vue",
+          "target": "src/components/monok/ChangelogEntry.vue",
+          "sha256": "a4b6c2dd341decd93936666326550dc04ce50fcda5e12e241b694088a0cbb595"
+        },
+        {
+          "source": "sources/changelog-entry/react-web/changelog-entry.css",
+          "target": "src/components/monok/changelog-entry.css",
+          "sha256": "8f95e53da35621ba368006d12350783f979be9e3d4d697afe2be8f6d83420b87"
+        }
+      ],
+      "peerDependencies": { "vue": "^3.5.0" },
+      "features": ["zero-core-coupling", "rtl-logical-css", "forced-colors-hcm", "permalink-copy"]
+    }
+  ]
+}

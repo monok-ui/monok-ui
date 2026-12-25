@@ -68,3 +68,8 @@ export * from './machines/password-strength.js';
 export * from './machines/pull-refresh.js';
 export * from './machines/time-field.js';
 export * from './machines/callout.js';
+export * from './machines/search-field.js';
+export * from './machines/color-swatch.js';
+export * from './machines/navigation-rail.js';
+export * from './machines/range-slider.js';
+export * from './machines/menubar.js';

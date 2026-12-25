@@ -19,8 +19,13 @@ export function resolveDateRangePreset(
   preset: DateRangePresetKey,
   anchorIso: string
 ): IsoDateRange {
-  const base = new Date(`${anchorIso}T00:00:00.000Z`);
-  if (Number.isNaN(base.getTime())) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(anchorIso.trim());
+  if (!match) {
+    return { start: anchorIso, end: anchorIso };
+  }
+  const normalized = `${match[1]}-${match[2]}-${match[3]}`;
+  const base = new Date(`${normalized}T00:00:00.000Z`);
+  if (Number.isNaN(base.getTime()) || toIsoDateUtc(base) !== normalized) {
     return { start: anchorIso, end: anchorIso };
   }
   const end = toIsoDateUtc(base);

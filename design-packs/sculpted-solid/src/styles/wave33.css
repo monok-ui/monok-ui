@@ -1,0 +1,181 @@
+/* Wave 33 — Sculpted Solid zero-blur SearchField, ColorSwatchPicker, NavigationRail (logical CSS, HCM, prefers-contrast). */
+
+[data-scope="search-field"][data-part="root"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-inline-size: 200px;
+  padding-block: 6px;
+  padding-inline: 12px;
+  border-radius: var(--mk-solid-radius-pill, 999px);
+  background: var(--mk-solid-well, rgba(15, 23, 42, 0.05));
+  border: 1px solid var(--mk-solid-hairline, rgba(15, 23, 42, 0.1));
+  color: var(--mk-solid-fg, #111318);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+[data-scope="search-field"][data-part="root"]:focus-within {
+  border-color: var(--mk-solid-accent, #0062d6);
+  box-shadow: 0 0 0 3px var(--mk-solid-accent-soft, rgba(0, 98, 214, 0.16));
+}
+
+[data-scope="search-field"] [data-part="input"] {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  outline: none;
+}
+
+[data-scope="search-field"] [data-part="clear"] {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--mk-solid-fg-muted, #5d6472);
+  border-radius: 999px;
+  inline-size: 24px;
+  block-size: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+[data-scope="search-field"] [data-part="clear"]:focus-visible {
+  outline: 2px solid var(--mk-solid-accent, #0062d6);
+  outline-offset: 1px;
+}
+
+[data-scope="color-swatch-picker"][data-part="root"] {
+  display: grid;
+  gap: 8px;
+}
+
+[data-scope="color-swatch-picker"] [data-part="swatch"] {
+  appearance: none;
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 1px var(--mk-solid-hairline, rgba(15, 23, 42, 0.16));
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+
+[data-scope="color-swatch-picker"] [data-part="swatch"][data-selected="true"] {
+  box-shadow: 0 0 0 2px var(--mk-solid-accent, #0062d6);
+}
+
+[data-scope="color-swatch-picker"] [data-part="swatch"]:focus-visible {
+  outline: 2px solid var(--mk-solid-accent, #0062d6);
+  outline-offset: 2px;
+}
+
+[data-scope="color-swatch-picker"] [data-part="swatch"]:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+[data-scope="navigation-rail"][data-part="root"] {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-block: 10px;
+  padding-inline: 8px;
+  background: var(--mk-solid-surface, #ffffff);
+  border-inline-end: 1px solid var(--mk-solid-hairline, rgba(15, 23, 42, 0.08));
+}
+
+[data-scope="navigation-rail"][data-part="root"][data-mode="compact"] {
+  flex-direction: row;
+  justify-content: space-around;
+  border-inline-end: none;
+  border-block-start: 1px solid var(--mk-solid-hairline, rgba(15, 23, 42, 0.08));
+  padding-block-end: max(10px, env(safe-area-inset-bottom));
+}
+
+[data-scope="navigation-rail"][data-part="root"][data-mode="medium"] {
+  inline-size: 64px;
+  align-items: center;
+}
+
+[data-scope="navigation-rail"][data-part="root"][data-mode="expanded"] {
+  inline-size: 220px;
+}
+
+[data-scope="navigation-rail"] [data-part="item"],
+[data-scope="navigation-rail"] [data-part="toggle"] {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--mk-solid-fg-muted, #5d6472);
+  border-radius: var(--mk-solid-radius-inner, 12px);
+  padding-block: 8px;
+  padding-inline: 12px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+[data-scope="navigation-rail"] [data-part="item"][data-active="true"] {
+  background: var(--mk-solid-accent-soft, rgba(0, 98, 214, 0.1));
+  color: var(--mk-solid-accent, #0062d6);
+}
+
+[data-scope="navigation-rail"] [data-part="item"]:focus-visible,
+[data-scope="navigation-rail"] [data-part="toggle"]:focus-visible {
+  outline: 2px solid var(--mk-solid-accent, #0062d6);
+  outline-offset: 2px;
+}
+
+[data-scope="navigation-rail"] [data-part="badge"] {
+  margin-inline-start: auto;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  padding-block: 1px;
+  padding-inline: 6px;
+  border-radius: 999px;
+  background: var(--mk-solid-accent, #0062d6);
+  color: #ffffff;
+}
+
+@media (prefers-contrast: more) {
+  [data-scope="search-field"][data-part="root"],
+  [data-scope="navigation-rail"][data-part="root"] {
+    border-color: currentColor;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-scope="search-field"][data-part="root"],
+  [data-scope="navigation-rail"][data-part="root"] {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+  }
+
+  [data-scope="color-swatch-picker"] [data-part="swatch"] {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+  }
+
+  [data-scope="navigation-rail"] [data-part="item"][data-active="true"] {
+    background: Highlight;
+    color: HighlightText;
+    outline: 1px solid Highlight;
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/range-slider",
+  "name": "RangeSlider",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "behaviorContract": { "id": "@monok/range-slider", "version": "1.0.0" },
+  "ai": {
+    "summary": "Dual-thumb WAI-ARIA APG RangeSlider with independent thumb tab stops, minDistance gap enforcement, non-crossing bounds, RTL arrow mirroring, PageUp/PageDown, and Home/End.",
+    "useWhen": ["Filtering price bands, duration ranges, or numeric min/max intervals"],
+    "avoidWhen": ["Single-value scalar sliders (use @monok/solid-slider)"]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave34" },
+      "features": ["dual-thumb", "min-distance", "rtl-mirrored"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave34" },
+      "features": ["dual-thumb", "min-distance", "rtl-mirrored"]
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "subpath": "./wave34" },
+      "features": ["dual-thumb", "min-distance", "standalone"]
+    }
+  ]
+}

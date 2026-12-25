@@ -76,6 +76,14 @@
       "types": "./dist/password-strength.d.ts",
       "import": "./dist/password-strength.js"
     },
+    "./callout": {
+      "types": "./dist/callout.d.ts",
+      "import": "./dist/callout.js"
+    },
+    "./time-field": {
+      "types": "./dist/time-field.d.ts",
+      "import": "./dist/time-field.js"
+    },
     "./sfc/*": "./sfc/*"
   },
   "scripts": {

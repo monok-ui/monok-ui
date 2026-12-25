@@ -304,6 +304,22 @@ body.mk-modal-open {
   border-color: transparent;
 }
 
+.mk-native-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding-inline: 14px;
+  border: 1px solid var(--mk-solid-border);
+  background: var(--mk-solid-surface);
+  color: var(--mk-solid-fg-primary);
+  box-shadow: var(--mk-solid-shadow-card);
+}
+
+.mk-native-toggle[aria-pressed="true"] {
+  border-color: transparent;
+}
+
 .mk-stat-cell {
   display: flex;
   flex-direction: column;

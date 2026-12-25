@@ -70,3 +70,32 @@ export type PresentShare = (
   request: ShareRequest,
   completion: (presentationId: string, outcome: ShareOutcome) => void
 ) => void;
+
+export type ClipboardOutcome =
+  | 'ok'
+  | 'empty'
+  | 'payload_too_large'
+  | 'invalid_expiration'
+  | 'unavailable';
+
+export type ClipboardWriteRequest = {
+  presentationId?: string;
+  text: string;
+  isSensitive?: boolean;
+  localOnly?: boolean;
+  expiresInSeconds?: number;
+  maxUtf8Bytes?: number;
+  label?: string;
+};
+
+export type ClipboardWriteResult = {
+  outcome: ClipboardOutcome;
+  byteLength: number;
+  localOnlyApplied: boolean;
+  sensitiveApplied: boolean;
+};
+
+export type ClipboardHasString = () => boolean;
+export type ClipboardSetString = (request: ClipboardWriteRequest) => ClipboardWriteResult;
+export type ClipboardGetString = () => string | null;
+export type ClipboardClear = () => boolean;

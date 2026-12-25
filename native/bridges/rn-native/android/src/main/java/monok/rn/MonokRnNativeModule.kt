@@ -17,6 +17,8 @@ import monok.core.MonokDatePickerService
 import monok.core.MonokHapticStyle
 import monok.core.MonokHapticsService
 import monok.core.MonokMediaPreviewService
+import monok.core.ClipboardWriteRequest
+import monok.core.MonokClipboardService
 import monok.core.MonokShareService
 import monok.core.MonokThemePayload
 import monok.core.MonokToastService
@@ -209,6 +211,38 @@ class MonokRnNativeModule : Module() {
             MonokShareService.present(appContext.currentActivity, request) { _, outcome ->
                 promise.resolve(outcome.wireName)
             }
+        }
+
+        Function("clipboardHasString") {
+            MonokClipboardService.hasString(appContext.currentActivity)
+        }
+
+        Function("clipboardSetString") { rawRequest: Map<String, Any?> ->
+            val request = ClipboardWriteRequest(
+                presentationId = rawRequest["presentationId"] as? String ?: "clipboard",
+                text = rawRequest["text"] as? String ?: "",
+                isSensitive = rawRequest["isSensitive"] as? Boolean ?: false,
+                localOnly = rawRequest["localOnly"] as? Boolean,
+                expiresInSeconds = (rawRequest["expiresInSeconds"] as? Number)?.toDouble(),
+                maxUtf8Bytes = (rawRequest["maxUtf8Bytes"] as? Number)?.toInt()
+                    ?: ClipboardWriteRequest.DEFAULT_MAX_UTF8_BYTES,
+                label = rawRequest["label"] as? String
+            )
+            val result = MonokClipboardService.setString(appContext.currentActivity, request)
+            mapOf(
+                "outcome" to result.outcome.wireName,
+                "byteLength" to result.byteLength,
+                "sensitiveApplied" to result.sensitiveApplied,
+                "localOnlyApplied" to result.localOnlyApplied
+            )
+        }
+
+        Function("clipboardGetString") {
+            MonokClipboardService.getString(appContext.currentActivity)
+        }
+
+        Function("clipboardClear") {
+            MonokClipboardService.clear(appContext.currentActivity)
         }
     }
 }

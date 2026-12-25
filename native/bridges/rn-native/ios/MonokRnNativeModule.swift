@@ -192,5 +192,42 @@ public final class MonokRnNativeModule: Module {
                 promise.resolve(outcome.rawValue)
             }
         }
+
+        Function("clipboardHasString") { () -> Bool in
+            return MonokClipboardService.shared.hasString()
+        }
+
+        Function("clipboardSetString") { (rawRequest: [String: Any]) -> [String: Any] in
+            let text = rawRequest["text"] as? String ?? ""
+            let isSensitive = rawRequest["isSensitive"] as? Bool ?? false
+            let localOnly = rawRequest["localOnly"] as? Bool
+            let expiresInSeconds = (rawRequest["expiresInSeconds"] as? NSNumber)?.doubleValue
+            let maxUtf8Bytes = (rawRequest["maxUtf8Bytes"] as? NSNumber)?.intValue
+                ?? ClipboardWriteRequest.defaultMaxUtf8Bytes
+            let request = ClipboardWriteRequest(
+                presentationId: rawRequest["presentationId"] as? String ?? "clipboard",
+                text: text,
+                isSensitive: isSensitive,
+                localOnly: localOnly,
+                expiresInSeconds: expiresInSeconds,
+                maxUtf8Bytes: maxUtf8Bytes,
+                label: rawRequest["label"] as? String
+            )
+            let result = MonokClipboardService.shared.setString(request)
+            return [
+                "outcome": result.outcome.rawValue,
+                "byteLength": result.byteLength,
+                "localOnlyApplied": result.localOnlyApplied,
+                "expirationApplied": result.expirationApplied
+            ]
+        }
+
+        Function("clipboardGetString") { () -> String? in
+            return MonokClipboardService.shared.getString()
+        }
+
+        Function("clipboardClear") { () -> Bool in
+            return MonokClipboardService.shared.clear()
+        }
     }
 }

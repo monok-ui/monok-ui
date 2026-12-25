@@ -10,6 +10,7 @@ import {
   createMpPaginationModel,
   createMpSelectionModel,
   createMpTagInputModel,
+  createMpTimeFieldModel,
   createMpWizardModel,
   createPickerModel,
   createSwipeCellModel,
@@ -23,6 +24,7 @@ import {
   formatMpRelativeTime,
   getCarouselIndicators,
   getMpButtonProps,
+  getMpCalloutSemantics,
   getMpSwitchProps,
   getMpTargetCapabilities,
   isValidIsoDate,
@@ -1054,5 +1056,105 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     const nonFinite = evaluateMpPasswordStrength('Ab1!xy', Number.NaN);
     expect(nonFinite.checks.minLength).toBe(false);
     expect(nonFinite.score).toBe(3);
+  });
+
+  it('maps callout tones to ARIA role and aria-live in getMpCalloutSemantics', () => {
+    expect(getMpCalloutSemantics()).toEqual({ tone: 'info', role: 'status', ariaLive: 'polite' });
+    expect(getMpCalloutSemantics('neutral')).toEqual({ tone: 'neutral', role: 'status', ariaLive: 'polite' });
+    expect(getMpCalloutSemantics('success')).toEqual({ tone: 'success', role: 'status', ariaLive: 'polite' });
+    expect(getMpCalloutSemantics('warning')).toEqual({ tone: 'warning', role: 'alert', ariaLive: 'polite' });
+    expect(getMpCalloutSemantics('danger')).toEqual({ tone: 'danger', role: 'alert', ariaLive: 'assertive' });
+    expect(getMpCalloutSemantics('unknown')).toEqual({ tone: 'info', role: 'status', ariaLive: 'polite' });
+  });
+
+  it('wraps ArrowUp/ArrowDown and mirrors ArrowLeft/ArrowRight in RTL in createMpTimeFieldModel', () => {
+    const model = createMpTimeFieldModel({
+      defaultValue: '23:59:59',
+      includeSeconds: true,
+      direction: 'ltr',
+    });
+
+    expect(model.getSnapshot()).toMatchObject({
+      hour: 23,
+      minute: 59,
+      second: 59,
+      value: '23:59:59',
+      activeSegment: 'hour',
+      segments: ['hour', 'minute', 'second'],
+    });
+
+    model.handleKey('ArrowUp');
+    expect(model.getSnapshot().value).toBe('00:59:59');
+    model.handleKey('ArrowDown');
+    expect(model.getSnapshot().value).toBe('23:59:59');
+
+    // LTR traversal + Home/End
+    model.handleKey('ArrowRight');
+    expect(model.getSnapshot().activeSegment).toBe('minute');
+    model.handleKey('End');
+    expect(model.getSnapshot().activeSegment).toBe('second');
+    model.handleKey('Home');
+    expect(model.getSnapshot().activeSegment).toBe('hour');
+
+    // RTL mirroring
+    model.setDirection('rtl');
+    model.handleKey('ArrowLeft');
+    expect(model.getSnapshot().activeSegment).toBe('minute');
+    model.handleKey('ArrowLeft');
+    expect(model.getSnapshot().activeSegment).toBe('second');
+    model.handleKey('ArrowRight');
+    expect(model.getSnapshot().activeSegment).toBe('minute');
+  });
+
+  it('handles two-digit entry and ignores malformed time strings without resetting to 09:00', () => {
+    const onChange = vi.fn();
+    const model = createMpTimeFieldModel({ defaultValue: '14:35', onChange });
+
+    expect(model.setValue('not-a-time')).toBe(false);
+    expect(model.setValue('25:00')).toBe(false);
+    expect(model.setValue('12:60')).toBe(false);
+    expect(model.setValue('12:30:99')).toBe(false);
+    expect(model.setValue('')).toBe(false);
+    expect(model.getSnapshot().value).toBe('14:35');
+    expect(onChange).not.toHaveBeenCalled();
+
+    // Two-digit entry on hour ('1' -> 01, '7' -> 17)
+    model.handleKey('1');
+    expect(model.getSnapshot().value).toBe('01:35');
+    model.handleKey('7');
+    expect(model.getSnapshot().value).toBe('17:35');
+  });
+
+  it('clamps hidden second segment to hour when includeSeconds toggles off in createMpTimeFieldModel', () => {
+    const seen: string[] = [];
+    const model = createMpTimeFieldModel({
+      defaultValue: '08:15:42',
+      includeSeconds: true,
+    });
+    const unsub = model.subscribe((snap) => seen.push(snap.value));
+
+    expect(model.focusSegment('second')).toBe(true);
+    expect(model.getSnapshot().activeSegment).toBe('second');
+
+    expect(model.setIncludeSeconds(false)).toBe(true);
+    expect(model.getSnapshot().activeSegment).toBe('hour');
+    expect(model.getSnapshot().segments).toEqual(['hour', 'minute']);
+    expect(model.getSnapshot().value).toBe('08:15');
+    expect(model.focusSegment('second')).toBe(false);
+
+    // Toggling back on restores preserved second value
+    expect(model.setIncludeSeconds(true)).toBe(true);
+    expect(model.getSnapshot().value).toBe('08:15:42');
+    unsub();
+    expect(seen).toContain('08:15');
+  });
+
+  it('freezes mutations while disabled in createMpTimeFieldModel', () => {
+    const model = createMpTimeFieldModel({ defaultValue: '10:20', disabled: true });
+    expect(model.step(1)).toBe(false);
+    expect(model.setDigit(5)).toBe(false);
+    expect(model.handleKey('ArrowUp')).toBe(false);
+    expect(model.focusSegment('minute')).toBe(false);
+    expect(model.getSnapshot().value).toBe('10:20');
   });
 });
