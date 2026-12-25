@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, type ReactNode } from 'react';
+import { isImeComposing } from '@monok-ui/dom';
 import { Badge } from './primitives.js';
 
 export interface AiMessageBubbleProps {
@@ -164,6 +165,7 @@ export function PromptComposer({
         disabled={disabled}
         onChange={(e) => onValueChange(e.target.value)}
         onKeyDown={(e) => {
+          if (isImeComposing(e)) return;
           if (e.key === 'Enter' && !e.shiftKey) {
             e.preventDefault();
             if (canSend) onSubmit();

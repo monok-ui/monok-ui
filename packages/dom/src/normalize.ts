@@ -1,5 +1,25 @@
 export type CanonicalAttrs = Record<string, string | number | boolean | undefined>;
-export type CanonicalEvents = Record<string, ((event: any) => void) | undefined>;
+export interface CanonicalEvents {
+  [key: string]: ((event: any) => void) | undefined;
+}
+
+/**
+ * Returns true while an IME (Chinese/Japanese/Korean) composition session is active.
+ * Checks both DOM `isComposing` / React `nativeEvent.isComposing` and legacy `keyCode === 229`
+ * (Base UI / WAI-ARIA recommended guard against premature Enter/Escape/Arrow triggers).
+ */
+export function isImeComposing(event: {
+  isComposing?: boolean;
+  keyCode?: number;
+  nativeEvent?: { isComposing?: boolean; keyCode?: number };
+}): boolean {
+  return Boolean(
+    event.isComposing ||
+      event.nativeEvent?.isComposing ||
+      event.keyCode === 229 ||
+      event.nativeEvent?.keyCode === 229
+  );
+}
 
 export interface DomPartProps {
   attrs: CanonicalAttrs;

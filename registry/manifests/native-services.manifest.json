@@ -8,7 +8,7 @@
   "author": "Monok UI Core Team",
   "repository": "https://github.com/monok-ui/monok-ui",
   "ai": {
-    "summary": "Shared Swift/Kotlin MonokNativeCore services (Haptics, data-driven ActionSheet, and theme payload) bridged to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Marked experimental pending live Tahoe Xcode and Android SDK compilation checks.",
+    "summary": "Shared Swift/Kotlin MonokNativeCore services (Haptics, data-driven ActionSheet, Alert, simple-text Toast, and theme payload) bridged to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). iOS Swift MonokNativeCore is verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, iPhoneSimulator26.5.sdk, 6/6 swift test passing); Android/UTS targets remain experimental pending SDK builds.",
     "useWhen": [
       "Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program",
       "Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees"
@@ -30,7 +30,7 @@
         "renderer": "uikit"
       },
       "distribution": "source",
-      "maturity": "experimental",
+      "maturity": "preview",
       "files": [
         {
           "source": "native/ios/Package.swift",
@@ -45,16 +45,24 @@
           "target": "native/ios/Sources/MonokNativeCore/MonokActionSheetService.swift"
         },
         {
+          "source": "native/ios/Sources/MonokNativeCore/MonokAlertService.swift",
+          "target": "native/ios/Sources/MonokNativeCore/MonokAlertService.swift"
+        },
+        {
+          "source": "native/ios/Sources/MonokNativeCore/MonokToastService.swift",
+          "target": "native/ios/Sources/MonokNativeCore/MonokToastService.swift"
+        },
+        {
           "source": "native/ios/Sources/MonokNativeCore/MonokThemePayload.swift",
           "target": "native/ios/Sources/MonokNativeCore/MonokThemePayload.swift"
         }
       ],
       "nativeCapabilities": {
-        "optional": ["haptics", "uikit-action-sheet"],
+        "optional": ["haptics", "uikit-action-sheet", "uikit-alert", "native-toast-queue"],
         "requiresNativeRebuild": true,
-        "fallback": "Experimental — pending live Tahoe Xcode build verification."
+        "fallback": "Verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, arm64+x86_64 iPhoneSimulator26.5.sdk, 6/6 swift test passing); physical device check still required for stable."
       },
-      "features": ["haptics-service", "data-driven-action-sheet", "theme-payload", "pending-tahoe-xcode-build"]
+      "features": ["haptics-service", "data-driven-action-sheet", "alert-service", "toast-queue", "theme-payload", "tahoe-simulator-verified"]
     },
     {
       "id": "kotlin-android-core",

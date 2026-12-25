@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-search-bar",
+  "name": "Sculpted Solid Search Bar",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Clearable search field with shortcut hint badge, Escape-to-clear behavior, and IME-composition-safe Enter submission.",
+    "useWhen": [
+      "Header or catalog filtering bars needing quick clear and optional keyboard shortcut hints"
+    ],
+    "avoidWhen": [
+      "Full command-execution overlays triggered globally via Cmd/Ctrl+K (use @monok/solid-command-palette)"
+    ],
+    "composition": [
+      "Pair with @monok/solid-tag chips or @monok/solid-toggle-group for multi-facet filtering"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/react",
+        "version": "^0.2.0",
+        "subpath": "./forms-and-data"
+      },
+      "dependencies": {
+        "@monok-ui/dom": "^0.2.0"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": ["ime-composition-safe", "escape-to-clear", "shortcut-hint", "controlled-uncontrolled"]
+    }
+  ]
+}

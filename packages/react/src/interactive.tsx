@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useId, type ReactNode } from 'react';
+import { isImeComposing } from '@monok-ui/dom';
 import {
   createHoldToConfirmMachine,
   createNumberInputMachine,
@@ -32,6 +33,7 @@ export function Select({ placeholder = '请选择…', className, ...coreProps }
         data-part="trigger"
         onClick={() => send({ type: 'TOGGLE' })}
         onKeyDown={(e) => {
+          if (isImeComposing(e)) return;
           if (e.key === 'ArrowDown') {
             e.preventDefault();
             if (!snapshot.open) send({ type: 'OPEN' });

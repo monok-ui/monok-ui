@@ -1,0 +1,74 @@
+@layer monok.components {
+  /* Consumer Mobile: FloatingDock / CapsuleTabBar, TicketCard & ActionSheet */
+  [data-mk-design="solid"] [data-scope="floating-dock"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px;
+    border-radius: var(--mk-solid-radius-pill);
+    border: 1px solid var(--mk-solid-border);
+    background: var(--mk-solid-surface);
+    box-shadow: var(--mk-solid-shadow-floating);
+    font-family: var(--mk-solid-font-sans);
+  }
+
+  [data-mk-design="solid"] [data-scope="floating-dock"][data-part="item"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: var(--mk-solid-radius-pill);
+    background: transparent;
+    color: var(--mk-solid-fg-secondary);
+    font-family: var(--mk-solid-font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy),
+      color var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy);
+  }
+
+  [data-mk-design="solid"] [data-scope="floating-dock"][data-part="item"][aria-current="page"] {
+    background: linear-gradient(180deg, var(--mk-solid-ink-top) 0%, var(--mk-solid-ink-bottom) 100%);
+    color: var(--mk-solid-ink-foreground);
+    box-shadow: var(--mk-solid-shadow-ink-button);
+  }
+
+  [data-mk-design="solid"] [data-scope="ticket-card"][data-part="root"] {
+    border-radius: var(--mk-solid-radius-card);
+    border: 1px solid var(--mk-solid-border);
+    background: var(--mk-solid-surface);
+    box-shadow: var(--mk-solid-shadow-card);
+    overflow: hidden;
+    font-family: var(--mk-solid-font-sans);
+  }
+
+  [data-mk-design="solid"] [data-scope="ticket-card"][data-part="perforation"] {
+    border-top: 1.5px dashed var(--mk-solid-border);
+    margin: 0 16px;
+  }
+
+  [data-mk-design="solid"] [data-scope="action-sheet"][data-part="item"] {
+    width: 100%;
+    padding: 13px 16px;
+    border: 0;
+    background: transparent;
+    color: var(--mk-solid-fg-primary);
+    font-family: var(--mk-solid-font-sans);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  [data-mk-design="solid"] [data-scope="action-sheet"][data-part="item"] + [data-part="item"] {
+    border-top: 1px solid var(--mk-solid-hairline);
+  }
+
+  [data-mk-design="solid"] [data-scope="action-sheet"][data-part="item"][data-destructive="true"] {
+    color: #C4341E;
+    font-weight: 600;
+  }
+}

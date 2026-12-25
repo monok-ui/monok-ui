@@ -42,6 +42,8 @@ const componentFiles = [
   'interactive.css',
   'overlays.css',
   'batch6.css',
+  'menus-and-calendar.css',
+  'consumer-mobile.css',
 ];
 const componentCssChunks: string[] = [];
 

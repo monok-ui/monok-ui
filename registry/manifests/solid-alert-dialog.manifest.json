@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-alert-dialog",
+  "name": "Sculpted Solid Alert Dialog",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "behaviorContract": {
+    "id": "@monok/dialog",
+    "version": "1.0.0"
+  },
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Non-accidental destructive confirmation dialog (role='alertdialog') that locks backdrop click and Escape dismissal by default.",
+    "useWhen": [
+      "Confirming irreversible or destructive actions such as deleting data, revoking keys, or discarding unsaved work",
+      "Interrupting workflows where accidental backdrop dismissal must be prevented"
+    ],
+    "avoidWhen": [
+      "Informational modals or multi-field forms that users expect to close via Escape/backdrop (use @monok/solid-sheet or Dialog)"
+    ],
+    "composition": [
+      "Pair clear action labels (e.g. 'Delete project') instead of ambiguous 'OK' buttons",
+      "For quick touch-based destructive confirmation without modal interruption, consider @monok/solid-hold-to-confirm"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/react",
+        "version": "^0.2.0",
+        "subpath": "./menus"
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.2.0",
+        "@monok-ui/dom": "^0.2.0"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": ["role-alertdialog", "backdrop-lock", "escape-lock-default", "confirm-cancel-actions"]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/vue",
+        "version": "^0.2.0",
+        "subpath": "./menus"
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.2.0",
+        "@monok-ui/dom": "^0.2.0"
+      },
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": ["role-alertdialog", "backdrop-lock", "escape-lock-default", "v-model-open"]
+    }
+  ]
+}

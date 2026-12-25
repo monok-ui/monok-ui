@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-toggle-group",
+  "name": "Sculpted Solid Toggle Group",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Single or multi-select pill button group using aria-pressed for toolbar filters and formatting switches.",
+    "useWhen": [
+      "Compact toolbar switches or multi-facet filter toggles where zero or more options may be active"
+    ],
+    "avoidWhen": [
+      "Mutually exclusive tab panels with hidden/visible content panes (use @monok/solid-tabs)",
+      "Large descriptive option cards (use @monok/solid-radio-card)"
+    ],
+    "composition": [
+      "Keep labels short (1–2 words) so items remain visually balanced on narrow mobile widths"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/react",
+        "version": "^0.2.0",
+        "subpath": "./forms-and-data"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": ["single-and-multiple", "aria-pressed", "controlled-uncontrolled"]
+    }
+  ]
+}

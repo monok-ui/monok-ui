@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useId, type ReactNode } from 'react';
+import React, { useEffect, useId, useRef, type ReactNode } from 'react';
 import {
   createCommandPaletteMachine,
   createRadioGroupMachine,
@@ -9,7 +9,7 @@ import {
   type RadioGroupProps as CoreRadioGroupProps,
   type RadioItemSpec,
 } from '@monok-ui/core';
-import { bindDialogDocumentEffects } from '@monok-ui/dom';
+import { bindDialogDocumentEffects, isImeComposing } from '@monok-ui/dom';
 import { useMachine } from './use-machine.js';
 
 export function Kbd({ children, className }: { children?: ReactNode; className?: string }) {
@@ -107,10 +107,18 @@ export function SegmentedControl({
   className,
   ...coreProps
 }: SegmentedControlProps) {
+  const itemRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const keyboardNavRef = useRef(false);
   const [snapshot, send] = useMachine(createRadioGroupMachine, {
     ...coreProps,
     items: items.map(({ value, disabled }) => ({ value, disabled })),
   });
+
+  useEffect(() => {
+    if (!keyboardNavRef.current || !snapshot.focusedValue) return;
+    keyboardNavRef.current = false;
+    itemRefs.current.get(snapshot.focusedValue)?.focus();
+  }, [snapshot.focusedValue]);
 
   return (
     <div
@@ -125,6 +133,10 @@ export function SegmentedControl({
         return (
           <button
             key={item.value}
+            ref={(el) => {
+              if (el) itemRefs.current.set(item.value, el);
+              else itemRefs.current.delete(item.value);
+            }}
             type="button"
             role="radio"
             aria-checked={checked}
@@ -133,14 +145,29 @@ export function SegmentedControl({
             data-scope="segmented"
             data-part="item"
             data-state={checked ? 'checked' : 'unchecked'}
-            onClick={() => send({ type: 'SELECT', value: item.value })}
+            onClick={() => {
+              keyboardNavRef.current = false;
+              send({ type: 'SELECT', value: item.value });
+            }}
+            onFocus={() => send({ type: 'FOCUS', value: item.value })}
+            onBlur={() => send({ type: 'BLUR' })}
             onKeyDown={(e) => {
               if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
                 e.preventDefault();
+                keyboardNavRef.current = true;
                 send({ type: 'NAVIGATE', direction: 'next' });
               } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
                 e.preventDefault();
+                keyboardNavRef.current = true;
                 send({ type: 'NAVIGATE', direction: 'prev' });
+              } else if (e.key === 'Home') {
+                e.preventDefault();
+                keyboardNavRef.current = true;
+                send({ type: 'NAVIGATE', direction: 'first' });
+              } else if (e.key === 'End') {
+                e.preventDefault();
+                keyboardNavRef.current = true;
+                send({ type: 'NAVIGATE', direction: 'last' });
               }
             }}
           >
@@ -217,6 +244,7 @@ export function CommandPalette({
           data-part="input"
           onChange={(e) => send({ type: 'SET_QUERY', query: e.target.value })}
           onKeyDown={(e) => {
+            if (isImeComposing(e)) return;
             if (e.key === 'ArrowDown') {
               e.preventDefault();
               send({ type: 'NAVIGATE', direction: 'next' });

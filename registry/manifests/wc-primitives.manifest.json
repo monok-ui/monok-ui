@@ -9,9 +9,9 @@
   "repository": "https://github.com/monok-ui/monok-ui",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "Tier-2 non-destructive Light DOM Web Components (mk-wc-button, mk-wc-switch, mk-wc-badge) providing zero-Shadow-DOM interoperability for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.",
+    "summary": "Tier-2 non-destructive Light DOM Web Components (mk-wc-button, mk-wc-switch, mk-wc-badge, mk-wc-checkbox, mk-wc-tabs, mk-wc-accordion) providing zero-Shadow-DOM interoperability for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.",
     "useWhen": [
-      "Integrating Sculpted Solid button, switch, or badge primitives into Svelte, SolidJS, Astro, Angular, or plain HTML without framework wrapper overhead",
+      "Integrating Sculpted Solid button, switch, badge, checkbox, tabs, or accordion primitives into Svelte, SolidJS, Astro, Angular, or plain HTML without framework wrapper overhead",
       "Ensuring global Monok Design Pack CSS tokens apply seamlessly without Shadow DOM encapsulation barriers"
     ],
     "avoidWhen": [
@@ -20,7 +20,7 @@
     ],
     "composition": [
       "Load @monok-ui/design-sculpted-solid/index.css on the host document so Light DOM elements inherit --mk-solid-* tokens automatically",
-      "Import subpath ./button/register, ./switch/register, or ./badge/register for explicit side-effect registration"
+      "Import subpath ./<component>/register (e.g. ./tabs/register, ./accordion/register) for explicit side-effect registration"
     ]
   },
   "implementations": [
@@ -42,7 +42,7 @@
         "requiresNativeRebuild": false,
         "fallback": "Non-destructive Light DOM upgrade preserves server-rendered markup and works in SSR/hydration environments."
       },
-      "features": ["mk-wc-button", "mk-wc-switch", "mk-wc-badge", "light-dom", "ssr-hydration-safe", "multi-framework-interop"]
+      "features": ["mk-wc-button", "mk-wc-switch", "mk-wc-badge", "mk-wc-checkbox", "mk-wc-tabs", "mk-wc-accordion", "light-dom", "ssr-hydration-safe", "multi-framework-interop"]
     }
   ]
 }

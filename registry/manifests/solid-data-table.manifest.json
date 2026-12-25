@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-data-table",
+  "name": "Sculpted Solid Data Table",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Lightweight inset-hairline sortable table with aria-sort column headers and custom cell renderers.",
+    "useWhen": [
+      "Structured SaaS lists, registry matrices, or audit tables needing deterministic client-side numeric/locale sorting"
+    ],
+    "avoidWhen": [
+      "Charts or data visualization engines (explicitly out of scope)",
+      "Large 100k-row virtualized spreadsheets requiring specialized grid engines"
+    ],
+    "composition": [
+      "Combine with @monok/solid-search-bar above and @monok/solid-pagination below for complete list views"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/react",
+        "version": "^0.2.0",
+        "subpath": "./forms-and-data"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": ["aria-sort", "numeric-locale-sort", "custom-cell-render", "inset-hairlines"]
+    }
+  ]
+}

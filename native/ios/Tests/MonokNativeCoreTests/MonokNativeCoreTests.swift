@@ -1,0 +1,94 @@
+import XCTest
+@testable import MonokNativeCore
+
+final class MonokNativeCoreTests: XCTestCase {
+    func testThemePayloadHexParsing() {
+        let rgba = MonokThemePayload.parseHexRGBA("#0062D6")
+        XCTAssertNotNil(rgba)
+        XCTAssertEqual(rgba?.r ?? 0, 0.0, accuracy: 0.01)
+        XCTAssertEqual(rgba?.g ?? 0, 98.0 / 255.0, accuracy: 0.01)
+        XCTAssertEqual(rgba?.b ?? 0, 214.0 / 255.0, accuracy: 0.01)
+        XCTAssertEqual(rgba?.a ?? 0, 1.0, accuracy: 0.001)
+
+        let shortRgb = MonokThemePayload.parseHexRGBA("#FFF")
+        XCTAssertNotNil(shortRgb)
+        XCTAssertEqual(shortRgb?.r ?? 0, 1.0, accuracy: 0.001)
+
+        let withAlpha = MonokThemePayload.parseHexRGBA("#11131880")
+        XCTAssertNotNil(withAlpha)
+        XCTAssertEqual(withAlpha?.a ?? 0, 128.0 / 255.0, accuracy: 0.01)
+
+        XCTAssertNil(MonokThemePayload.parseHexRGBA("invalid"))
+        XCTAssertNil(MonokThemePayload.parseHexRGBA("#12"))
+    }
+
+    func testThemePayloadCodableAndDictionaryRoundTrip() throws {
+        let payload = MonokThemePayload(
+            mode: "light",
+            isDark: false,
+            canvas: "#F2F3F7",
+            surface: "#FFFFFF",
+            fgPrimary: "#111318",
+            fgSecondary: "#5D6472",
+            actionBackground: "#0062D6",
+            actionForeground: "#FFFFFF",
+            destructive: "#C4341E",
+            radiusCard: 22
+        )
+        let encoded = try JSONEncoder().encode(payload)
+        let decoded = try JSONDecoder().decode(MonokThemePayload.self, from: encoded)
+        XCTAssertEqual(decoded, payload)
+
+        let fromDict = MonokThemePayload.decode(from: payload.toDictionary())
+        XCTAssertEqual(fromDict, payload)
+    }
+
+    func testActionSheetRequestPreservesPresentationIdAndDismissFlag() {
+        let item = ActionSheetItem(id: "archive", label: "Archive", style: .default, disabled: false)
+        let request = ActionSheetRequest(
+            presentationId: "sheet-42",
+            title: "Actions",
+            message: "Choose one",
+            items: [item],
+            allowInteractiveDismiss: false
+        )
+        XCTAssertEqual(request.presentationId, "sheet-42")
+        XCTAssertFalse(request.allowInteractiveDismiss)
+        XCTAssertEqual(request.items.count, 1)
+    }
+
+    func testDismissIgnoresStalePresentationId() {
+        let service = MonokActionSheetService()
+        XCTAssertNil(service.currentPresentationId())
+        service.dismiss(presentationId: "non-existent", reason: .programmatic)
+        XCTAssertNil(service.currentPresentationId())
+    }
+
+    func testAlertRequestCodableAndDurationClamp() throws {
+        let req = AlertRequest(
+            presentationId: "alert-7",
+            title: "Delete component?",
+            message: "This removes local manifest references.",
+            confirmLabel: "Delete",
+            cancelLabel: "Cancel",
+            destructive: true
+        )
+        let decoded = try JSONDecoder().decode(AlertRequest.self, from: JSONEncoder().encode(req))
+        XCTAssertEqual(decoded, req)
+        XCTAssertTrue(decoded.destructive)
+
+        let msg = NativeToastMessage(id: "t1", text: "Saved", tone: .success, durationMs: 10)
+        XCTAssertEqual(msg.durationMs, 500)
+    }
+
+    func testToastQueueBoundsAndDismiss() {
+        let queue = MonokToastQueue(maxVisible: 2)
+        _ = queue.enqueue(NativeToastMessage(id: "1", text: "First"))
+        _ = queue.enqueue(NativeToastMessage(id: "2", text: "Second"))
+        let snap = queue.enqueue(NativeToastMessage(id: "3", text: "Third"))
+        XCTAssertEqual(snap.map { $0.id }, ["3", "2"])
+
+        let afterDismiss = queue.dismiss(id: "3")
+        XCTAssertEqual(afterDismiss.map { $0.id }, ["2"])
+    }
+}

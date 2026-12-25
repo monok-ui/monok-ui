@@ -49,4 +49,8 @@ native/
 ## 4. macOS Tahoe Local Verification Workflow
 
 - **First two native milestones (P2)**: Validate **`Haptics`** and **data-driven `NativeActionSheet`** end-to-end across Swift/Kotlin shared source → Expo Dev Client (`apps/rn-playground`) + uni-app UTS (`apps/uni-playground`) before expanding to `DatePicker`.
-- Use local **macOS Tahoe (`E:\VM\Tahoe`) + Xcode + iOS Simulator + Android SDK** for native compilation and interactive checks, while keeping physical-device verification required before upgrading any native implementation from `preview` to `stable`.
+- **Live Tahoe Verification Status (2026-12-26)**:
+  - Host: macOS Tahoe `26.7.2` (`x86_64`), `Swift 6.3.3`, `Xcode 26.6`, `iPhoneSimulator26.5.sdk` (persistent checkout at `~/Projects/monok-ui-native`).
+  - `MonokNativeCore` expanded with `MonokAlertService` (`.alert` destructive/cancel presenter) and `MonokToastService` (`NativeToastMessage` + bounded thread-safe `MonokToastQueue`), plus pre-present `UIAdaptivePresentationControllerDelegate` ordering fix in `MonokActionSheetService.swift`.
+  - **Verified**: `swift test` passed **6/6** unit tests (0.003s); `xcodebuild -scheme MonokNativeCore -destination 'generic/platform=iOS Simulator' build` succeeded for universal **`arm64 + x86_64`**. `swift-ios-core` upgraded honestly to `preview` in [`registry/manifests/native-services.manifest.json`](../registry/manifests/native-services.manifest.json).
+  - **Pending**: Physical iPhone verification (required before `stable`), Android SDK / Gradle compilation (Tahoe lacks nested virtualization `kern.hv_support = 0`), and HBuilderX UTS compilation.

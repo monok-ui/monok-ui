@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-radio-card",
+  "name": "Sculpted Solid Radio Card Group",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Selectable card-based radiogroup (role='radiogroup' / role='radio') for choosing between descriptive plans, design packs, or delivery options.",
+    "useWhen": [
+      "Single-choice decisions where each option benefits from a title, description, and optional badge"
+    ],
+    "avoidWhen": [
+      "Compact 2–4 word mode toggles (use SegmentedControl or @monok/solid-toggle-group)"
+    ],
+    "composition": [
+      "Render inside a Form or @monok/solid-sheet with concise pricing or compatibility badges"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/react",
+        "version": "^0.2.0",
+        "subpath": "./forms-and-data"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": ["role-radiogroup", "descriptive-cards", "badge-slot", "controlled-uncontrolled"]
+    }
+  ]
+}

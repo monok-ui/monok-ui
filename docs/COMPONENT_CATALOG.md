@@ -42,3 +42,15 @@ User requests submitted via the lightweight Marketplace Website sync directly to
 4. **AI / Agent UI** *(Marketplace Vertical)*: `AiMessageBubble`, `StreamingText`, `ThinkingAccordion`, `ToolCallCard`, `PromptComposer`, `ModelPicker`, `CitationPill`, `ApprovalBanner`.
 5. **Consumer Mobile & Delight** *(Marketplace Vertical)*: `LivePill` (Dynamic Island status capsule), `FloatingDock / CapsuleTabBar`, `NavigationBar`, `SwipeableRow`, `PullToRefresh`, `SwipeCardDeck`, `BoardingPass / TicketCard`, `BalanceCard`, `HoldToConfirm`.
 6. **Productivity & Desktop SaaS** *(Marketplace Vertical)*: `CommandPalette (⌘K)`, `AppShell / Sidebar`, `SettingsGroup`, `NotificationCenter`, `DataTable` (headless `@tanstack/table-core` composition), `VirtualList`.
+
+---
+
+## 4. Current Implemented Snapshot (47 Registry Manifests)
+
+Beyond the 5-component sparse validation set and 12 core primitives, the workspace currently ships **47 MIT schema-v1 manifests** (indexed in [`registry/index.json`](../registry/index.json) and [`registry/llms.txt`](../registry/llms.txt)), including:
+- **Core Machines & Contracts (26)**: `button`, `switch`, `dialog`, `tabs`, `checkbox`, `input`, `accordion`, `toast`, `slider`, `pin-input`, `command`, `radio-group`, `select`, `stepper`, `hold-to-confirm`, `tooltip`, `progress`, `popover`, `swipe-row`, `rating`, `pagination`, `collapsible`, `sheet-snap`, `menu`, `combobox`, `calendar` (+ interruptible `presence`).
+- **Menus, Forms & Data**: `AlertDialog`, `DropdownMenu`, `Combobox`, `Calendar`, `Textarea`, `Tag`, `SearchBar`, `ToggleGroup`, `RadioCardGroup`, `DataTable` (sortable).
+- **AI / Agent UI**: `AiMessageBubble`, `ThinkingAccordion`, `ToolCallCard`, `CitationPill`, `PromptComposer`, `StreamingText`, `ApprovalBanner`, `ModelPicker`, `ChainOfThought`.
+- **Consumer Mobile & Cross-Platform**: `LivePill`, `Kbd`, `FloatingDock`, `TicketCard`, `ActionSheet` (Web fallback matching `MonokNativeCore`), `mk-wc-{button,switch,badge,checkbox,tabs,accordion}` (`@monok-ui/wc`), and `createOverlayHost` + `createIndexBarModel` + easycom SFCs (`@monok-ui/mp`).
+
+See the OSS research benchmark in [`docs/research/2026-12-26-oss-component-libraries-benchmark.md`](./research/2026-12-26-oss-component-libraries-benchmark.md) and git-tracked issue log in [`.agents/issues/README.md`](../.agents/issues/README.md).

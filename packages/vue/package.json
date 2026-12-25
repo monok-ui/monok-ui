@@ -38,6 +38,14 @@
     "./interactive": {
       "types": "./dist/interactive.d.ts",
       "import": "./dist/interactive.js"
+    },
+    "./menus": {
+      "types": "./dist/menus.d.ts",
+      "import": "./dist/menus.js"
+    },
+    "./forms-and-ai-v2": {
+      "types": "./dist/forms-and-ai-v2.d.ts",
+      "import": "./dist/forms-and-ai-v2.js"
     }
   },
   "scripts": {

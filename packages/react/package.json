@@ -46,6 +46,22 @@
     "./batch6": {
       "types": "./dist/batch6.d.ts",
       "import": "./dist/batch6.js"
+    },
+    "./menus": {
+      "types": "./dist/menus.d.ts",
+      "import": "./dist/menus.js"
+    },
+    "./forms-and-data": {
+      "types": "./dist/forms-and-data.d.ts",
+      "import": "./dist/forms-and-data.js"
+    },
+    "./ai-v2": {
+      "types": "./dist/ai-v2.d.ts",
+      "import": "./dist/ai-v2.js"
+    },
+    "./consumer-mobile": {
+      "types": "./dist/consumer-mobile.d.ts",
+      "import": "./dist/consumer-mobile.js"
     }
   },
   "scripts": {

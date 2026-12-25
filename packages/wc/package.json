@@ -43,6 +43,36 @@
       "types": "./dist/badge-register.d.ts",
       "import": "./dist/badge-register.js",
       "default": "./dist/badge-register.js"
+    },
+    "./checkbox": {
+      "types": "./dist/checkbox.d.ts",
+      "import": "./dist/checkbox.js",
+      "default": "./dist/checkbox.js"
+    },
+    "./checkbox/register": {
+      "types": "./dist/checkbox-register.d.ts",
+      "import": "./dist/checkbox-register.js",
+      "default": "./dist/checkbox-register.js"
+    },
+    "./tabs": {
+      "types": "./dist/tabs.d.ts",
+      "import": "./dist/tabs.js",
+      "default": "./dist/tabs.js"
+    },
+    "./tabs/register": {
+      "types": "./dist/tabs-register.d.ts",
+      "import": "./dist/tabs-register.js",
+      "default": "./dist/tabs-register.js"
+    },
+    "./accordion": {
+      "types": "./dist/accordion.d.ts",
+      "import": "./dist/accordion.js",
+      "default": "./dist/accordion.js"
+    },
+    "./accordion/register": {
+      "types": "./dist/accordion-register.d.ts",
+      "import": "./dist/accordion-register.js",
+      "default": "./dist/accordion-register.js"
     }
   },
   "files": [

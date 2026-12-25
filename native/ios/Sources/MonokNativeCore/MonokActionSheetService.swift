@@ -212,9 +212,8 @@ public final class MonokActionSheetService: NSObject, @unchecked Sendable {
             self.activeController = alert
             self.lock.unlock()
 
-            presenter.present(alert, animated: true) {
-                alert.presentationController?.delegate = self
-            }
+            alert.presentationController?.delegate = self
+            presenter.present(alert, animated: true)
         }
 
         if Thread.isMainThread {

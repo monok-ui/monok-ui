@@ -11,34 +11,34 @@
 
 ```text
 packages/
-├── core/              # Zero-DOM behavior kernel + 22 machines/contracts (Button, Switch, Checkbox, Input, Slider, PinInput, Select, NumberInput, Tabs, Accordion, Collapsible, Dialog/Sheet, Popover, Tooltip, ToastQueue, CommandPalette, RadioGroup, Progress, Rating, Pagination, HoldToConfirm, SwipeRow) + interruptible Presence
-├── dom/               # Shared per-document OverlayManager (FocusTrap/scroll-lock/inert) + ARIA connectors
+├── core/              # Zero-DOM behavior kernel + 26 machines/contracts (Button, Switch, Checkbox, Input, Slider, PinInput, Select, NumberInput, Tabs, Accordion, Collapsible, Dialog/Sheet, SheetSnap, Menu, Combobox, Calendar, Popover, Tooltip, ToastQueue, CommandPalette, RadioGroup, Progress, Rating, Pagination, HoldToConfirm, SwipeRow) + interruptible Presence
+├── dom/               # Shared per-document OverlayManager (FocusTrap/scroll-lock/inert) + IME guards + ARIA connectors
 ├── tokens/            # Open 3-tier Token Compiler (Web CSS, MP WXSS, RN TS, Native JSON) + WCAG 2.1 checker
 ├── styles/            # Official default Sculpted Solid CSS/WXSS & compact RN style re-exports
-├── react/             # React 18/19 adapter ('use client', StrictMode-safe, zero-lag controlled derivation)
-├── vue/               # Vue 3.5+ adapter (useId, safe action vs @press, full v-model interactive/AI/SaaS suite)
+├── react/             # React 18/19 adapter ('use client', StrictMode-safe, roving DOM focus, menus, forms/data, AI v2, mobile)
+├── vue/               # Vue 3.5+ adapter (useId, safe action vs @press, v-model interactive/menus/forms/AI v2 suite)
 ├── angular/           # Angular 17–19 Signals adapter + real CVA (Button, Switch, Checkbox, Input, Dialog, Tabs)
 ├── react-native/      # RN adapter (stable primitives, 120Hz PanResponder/Animated Sheet, PortalHost, mobile widgets)
-├── mp/                # uni-app & Mini-Program connector (single <page-container> OverlayHost, hover-class helpers)
-├── wc/                # Tier-2 non-destructive Light DOM Web Components (Button, Switch, Badge + /register subpaths)
+├── mp/                # uni-app & Mini-Program connector (single <page-container> OverlayHost, IndexBar model, easycom Vue 3 SFCs)
+├── wc/                # Tier-2 non-destructive Light DOM Web Components (Button, Switch, Badge, Checkbox, Tabs, Accordion + /register)
 ├── registry-schema/   # Strict TypeScript schemas & validators (monok.manifest.json, monok.lock, VerificationRecord)
 ├── cli/               # Declarative monok CLI (validate, inspect, add --dry-run/--yes, status, diff)
 ├── mcp/               # Read-only stdio JSON-RPC 2.0 MCP server + llms.txt generator
-└── conformance/       # Automated cross-framework & P0/P1 regression Vitest suite (44 tests)
+└── conformance/       # Automated cross-framework, IME, roving-focus & P0/P1 regression Vitest suite (56 tests; 91 repo-wide)
 
 design-packs/
-├── sculpted-solid/    # Official zero-blur flagship Design Pack (crisp/matte/warm, 17 component CSS modules + WXSS + compact RN)
+├── sculpted-solid/    # Official zero-blur flagship Design Pack (crisp/matte/warm, 19 component CSS modules + WXSS + compact RN)
 ├── editorial/         # Second Design Pack proving independent DOM/motion + --mk-editorial-* scoping
 └── liquid-glass/      # Optional 3rd Design Pack (optical lens + @supports / reduced-transparency fallbacks)
 
 native/
-├── ios/               # Pure Swift MonokNativeCore (ThemePayload, Haptics, data-driven ActionSheet)
-├── android/           # Pure Kotlin monok.core (ThemePayload, Haptics, data-driven ActionSheet)
+├── ios/               # Pure Swift MonokNativeCore (ThemePayload, Haptics, ActionSheet, Alert, Toast; Tahoe Swift 6.3 / Xcode 26.6 verified)
+├── android/           # Pure Kotlin monok.core (ThemePayload, Haptics, thread-safe ActionSheet)
 └── bridges/
     ├── rn-native/     # @monok-ui/rn-native Expo Modules bridge + graceful JS fallback
     └── uni-native/    # uni_modules/monok-native-services UTS plugin (iOS/Android/MP-Weixin/Web)
 
-registry/              # 31 MIT manifests, SHA-256 source templates, verifications, index.json & llms.txt
+registry/              # 47 MIT manifests, SHA-256 source templates, verifications, index.json & llms.txt
 website/               # Independent lightweight static marketplace website prototype (zero backend DB)
 skills/                # Official distributable Agent Skills (monok-use, monok-author)
 scripts/               # Mechanical verification gates (agent-notes, md-links, package-boundaries, token-contrast)

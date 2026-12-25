@@ -1,4 +1,5 @@
 import { defineComponent, h, ref, type PropType } from 'vue';
+import { isImeComposing } from '@monok-ui/dom';
 import { MkBadge } from './primitives.js';
 
 export const MkAiMessageBubble = defineComponent({
@@ -153,6 +154,13 @@ export const MkPromptComposer = defineComponent({
             onInput: (e: Event) => {
               const target = e.target as HTMLTextAreaElement | null;
               if (target) emit('update:modelValue', target.value);
+            },
+            onKeydown: (e: KeyboardEvent) => {
+              if (isImeComposing(e)) return;
+              if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                if (canSend) emit('submit');
+              }
             },
           }),
           h('div', { 'data-scope': 'prompt-composer', 'data-part': 'footer' }, [

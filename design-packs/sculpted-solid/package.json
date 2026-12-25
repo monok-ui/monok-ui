@@ -39,6 +39,8 @@
     "./interactive.css": "./dist/interactive.css",
     "./overlays.css": "./dist/overlays.css",
     "./batch6.css": "./dist/batch6.css",
+    "./menus-and-calendar.css": "./dist/menus-and-calendar.css",
+    "./consumer-mobile.css": "./dist/consumer-mobile.css",
     "./tokens.json": "./dist/tokens.native.json"
   },
   "scripts": {

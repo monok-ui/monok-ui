@@ -284,137 +284,68 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
     }
 
-    /* Pure scoped styles for SaaS / consumer scopes not yet bundled into sculpted-solid/dist/index.css */
+    /* Minimal delta rules on top of compiled design-packs/sculpted-solid/dist/index.css */
     [data-mk-design="solid"] [data-scope="live-pill"][data-part="root"] {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      height: 26px;
-      padding: 0 11px;
-      border-radius: var(--mk-solid-radius-pill);
-      background: var(--mk-solid-surface);
-      border: 1px solid var(--mk-solid-border);
-      box-shadow: var(--mk-solid-shadow-card);
-      color: var(--mk-solid-fg-primary);
-      font-family: var(--mk-solid-font-sans);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
+      border: 0;
       cursor: pointer;
       user-select: none;
     }
 
-    [data-mk-design="solid"] [data-scope="live-pill"][data-part="dot"] {
-      width: 7px;
-      height: 7px;
-      border-radius: 9999px;
+    [data-mk-design="solid"] [data-scope="live-pill"][data-part="root"][data-active="false"] [data-part="dot"] {
       background: var(--mk-solid-fg-muted);
-      transition: background 200ms ease, box-shadow 200ms ease;
-    }
-
-    [data-mk-design="solid"] [data-scope="live-pill"][data-part="root"][data-active="true"] [data-part="dot"] {
-      background: var(--mk-solid-success-accent);
-      box-shadow: 0 0 0 3px var(--mk-solid-success-soft);
-    }
-
-    [data-mk-design="solid"] [data-scope="kbd"][data-part="root"] {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 22px;
-      height: 22px;
-      padding: 0 6px;
-      border-radius: 6px;
-      background: var(--mk-solid-surface);
-      border: 1px solid var(--mk-solid-border);
-      box-shadow: 0 1px 0 var(--mk-solid-border);
-      color: var(--mk-solid-fg-secondary);
-      font-family: var(--mk-solid-font-sans);
-      font-size: 11px;
-      font-weight: 600;
-      line-height: 1;
-    }
-
-    [data-mk-design="solid"] [data-scope="segmented"][data-part="root"] {
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      padding: 3px;
-      border-radius: var(--mk-solid-radius-pill);
-      background: var(--mk-solid-well);
-      box-shadow: var(--mk-solid-shadow-groove);
-      font-family: var(--mk-solid-font-sans);
-    }
-
-    [data-mk-design="solid"] [data-scope="segmented"][data-part="item"] {
-      border: 0;
-      background: transparent;
-      color: var(--mk-solid-fg-secondary);
-      font-family: var(--mk-solid-font-sans);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 6px 13px;
-      border-radius: var(--mk-solid-radius-pill);
-      cursor: pointer;
-      user-select: none;
-      transition: background var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy),
-        color var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy),
-        box-shadow var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy);
-    }
-
-    [data-mk-design="solid"] [data-scope="segmented"][data-part="item"][data-state="checked"] {
-      background: var(--mk-solid-surface);
-      color: var(--mk-solid-fg-primary);
-      box-shadow: var(--mk-solid-shadow-card);
-    }
-
-    [data-mk-design="solid"] [data-scope="command-palette"][data-part="panel"] {
-      width: min(520px, calc(100vw - 32px));
-      border-radius: var(--mk-solid-radius-card);
-      background: var(--mk-solid-surface);
-      border: 1px solid var(--mk-solid-border);
-      box-shadow: var(--mk-solid-shadow-floating);
-      overflow: hidden;
-      font-family: var(--mk-solid-font-sans);
-    }
-
-    [data-mk-design="solid"] [data-scope="command-palette"][data-part="input"] {
-      width: 100%;
-      border: 0;
-      border-bottom: 1px solid var(--mk-solid-hairline);
-      outline: none;
-      padding: 15px 18px;
-      background: transparent;
-      color: var(--mk-solid-fg-primary);
-      font-family: var(--mk-solid-font-sans);
-      font-size: 15px;
+      box-shadow: none;
     }
 
     [data-mk-design="solid"] [data-scope="command-palette"][data-part="input"]::placeholder {
       color: var(--mk-solid-fg-muted);
     }
 
-    [data-mk-design="solid"] [data-scope="command-palette"][data-part="item"] {
-      width: 100%;
-      border: 0;
-      background: transparent;
-      color: var(--mk-solid-fg-primary);
-      font-family: var(--mk-solid-font-sans);
-      font-size: 13.5px;
-      font-weight: 500;
-      padding: 10px 14px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      cursor: pointer;
-      text-align: left;
-    }
-
-    [data-mk-design="solid"] [data-scope="command-palette"][data-part="item"][data-active="true"],
     [data-mk-design="solid"] [data-scope="command-palette"][data-part="item"]:hover {
       background: var(--mk-solid-well);
+    }
+
+    [data-mk-design="solid"] [data-scope="hold-confirm"][data-part="root"]::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: var(--mk-hold-progress, 0%);
+      background: rgba(255, 255, 255, 0.2);
+      transition: width 40ms linear;
+      pointer-events: none;
+    }
+
+    [data-mk-design="solid"] [data-scope="hold-confirm"][data-part="root"] > span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .demo-anchor {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .step-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--mk-solid-fg-secondary);
+    }
+
+    .step-label[data-state="active"] {
+      color: var(--mk-solid-fg-primary);
+    }
+
+    .step-sep {
+      width: 24px;
+      height: 1px;
+      background: var(--mk-solid-border);
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 64;
+      background: var(--mk-solid-backdrop);
     }
 
     /* Slider thumb pointer interaction polish */
@@ -711,7 +642,123 @@
       </div>
     </section>
 
-    <!-- 4. AI Suite -->
+    <!-- 4. Interactive Inputs, Feedback & Overlays -->
+    <section class="section" aria-label="Interactive Inputs Feedback and Overlays">
+      <div class="section-head">
+        <h2 class="section-title">Interactive controls &amp; overlays</h2>
+        <p class="section-note">Select, NumberInput, HoldToConfirm, Progress, Rating, Pagination, Steps, Tooltip, Popover, and Drawer.</p>
+      </div>
+
+      <div class="grid-2">
+        <section data-scope="card" data-part="root" class="stack-md">
+          <div class="label-row">
+            <span>Select &amp; NumberInput</span>
+            <span class="tabular" id="interactiveSummary">Runtime: Web · Qty: 4</span>
+          </div>
+          <div class="row" style="align-items: flex-start; gap: 14px;">
+            <div data-scope="select" data-part="root" id="demoSelect">
+              <button type="button" data-scope="select" data-part="trigger" aria-haspopup="listbox" aria-expanded="false" id="demoSelectTrigger">
+                <span id="demoSelectValue">Web (React)</span>
+                <span aria-hidden="true">⌄</span>
+              </button>
+              <div role="listbox" data-scope="select" data-part="listbox" class="hidden" id="demoSelectList">
+                <button type="button" role="option" aria-selected="true" data-scope="select" data-part="option" data-highlighted="true" data-value="Web (React)">Web (React)</button>
+                <button type="button" role="option" aria-selected="false" data-scope="select" data-part="option" data-value="Vue 3 / uni-app">Vue 3 / uni-app</button>
+                <button type="button" role="option" aria-selected="false" data-scope="select" data-part="option" data-value="React Native">React Native</button>
+                <button type="button" role="option" aria-selected="false" data-scope="select" data-part="option" data-value="Light DOM WC">Light DOM WC</button>
+              </div>
+            </div>
+
+            <div data-scope="stepper" data-part="root" id="demoStepper" aria-label="Quantity stepper">
+              <button type="button" data-scope="stepper" data-part="btn" id="stepDecBtn" aria-label="Decrease">−</button>
+              <span data-scope="stepper" data-part="value" id="stepperVal" aria-live="polite">4</span>
+              <button type="button" data-scope="stepper" data-part="btn" id="stepIncBtn" aria-label="Increase">+</button>
+            </div>
+          </div>
+
+          <div class="stack-sm">
+            <div class="label-row">
+              <span>Progress</span>
+              <span class="tabular" id="progressLabel">40%</span>
+            </div>
+            <div data-scope="progress" data-part="root" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" id="demoProgress">
+              <div data-scope="progress" data-part="indicator" id="demoProgressBar" style="width: 40%;"></div>
+            </div>
+          </div>
+
+          <div class="row" style="justify-content: space-between;">
+            <button type="button" data-scope="hold-confirm" data-part="root" data-state="idle" id="holdConfirmBtn">
+              <span id="holdConfirmLabel">Hold to confirm</span>
+            </button>
+            <div class="demo-anchor">
+              <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" id="tooltipTrigger" aria-describedby="demoTooltip">Hover Info</button>
+              <div role="tooltip" data-scope="tooltip" data-part="content" id="demoTooltip" class="hidden">Zero-blur elevated surface</div>
+            </div>
+          </div>
+        </section>
+
+        <section data-scope="card" data-part="root" class="stack-md">
+          <div class="row" style="justify-content: space-between;">
+            <div class="stack-sm" style="gap: 4px;">
+              <span class="row-title">Rating</span>
+              <div data-scope="rating" data-part="root" role="radiogroup" aria-label="Component rating" id="demoRating">
+                <button type="button" role="radio" aria-checked="false" data-scope="rating" data-part="star" data-filled="true" data-star="1" aria-label="1 star">★</button>
+                <button type="button" role="radio" aria-checked="false" data-scope="rating" data-part="star" data-filled="true" data-star="2" aria-label="2 stars">★</button>
+                <button type="button" role="radio" aria-checked="false" data-scope="rating" data-part="star" data-filled="true" data-star="3" aria-label="3 stars">★</button>
+                <button type="button" role="radio" aria-checked="true" data-scope="rating" data-part="star" data-filled="true" data-star="4" aria-label="4 stars">★</button>
+                <button type="button" role="radio" aria-checked="false" data-scope="rating" data-part="star" data-filled="false" data-star="5" aria-label="5 stars">★</button>
+              </div>
+            </div>
+            <span class="tabular" id="ratingLabel">4 / 5</span>
+          </div>
+
+          <div class="row" style="justify-content: space-between;">
+            <nav aria-label="Pagination" data-scope="pagination" data-part="root" id="demoPagination">
+              <button type="button" data-scope="pagination" data-part="btn" id="pagePrevBtn" aria-label="Previous page">‹</button>
+              <button type="button" data-scope="pagination" data-part="btn" data-page="1">1</button>
+              <button type="button" data-scope="pagination" data-part="btn" data-page="2" aria-current="page">2</button>
+              <button type="button" data-scope="pagination" data-part="btn" data-page="3">3</button>
+              <button type="button" data-scope="pagination" data-part="btn" data-page="4">4</button>
+              <button type="button" data-scope="pagination" data-part="btn" id="pageNextBtn" aria-label="Next page">›</button>
+            </nav>
+            <span class="tabular" id="pageLabel">Page 2</span>
+          </div>
+
+          <div class="stack-sm">
+            <div class="row" style="justify-content: space-between;">
+              <div data-scope="steps" data-part="root" id="demoSteps" aria-label="Install steps">
+                <span data-scope="steps" data-part="dot" data-state="done" data-step="0">✓</span>
+                <span class="step-label" data-step-label="0">Select</span>
+                <span class="step-sep" aria-hidden="true"></span>
+                <span data-scope="steps" data-part="dot" data-state="active" data-step="1">2</span>
+                <span class="step-label" data-state="active" data-step-label="1">Configure</span>
+                <span class="step-sep" aria-hidden="true"></span>
+                <span data-scope="steps" data-part="dot" data-step="2">3</span>
+                <span class="step-label" data-step-label="2">Ship</span>
+              </div>
+            </div>
+            <div class="row" style="gap: 8px;">
+              <button type="button" data-scope="button" data-part="root" data-variant="ghost" data-size="sm" id="stepBackBtn">Back</button>
+              <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" id="stepNextBtn">Next Step</button>
+            </div>
+          </div>
+
+          <div class="row" style="gap: 8px;">
+            <div class="demo-anchor">
+              <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" aria-expanded="false" id="popoverTrigger">Popover</button>
+              <div role="dialog" data-scope="popover" data-part="content" id="demoPopover" class="hidden">
+                <div class="row-title" style="margin-bottom: 4px;">Scoped tokens</div>
+                <div class="row-desc">Multiple design packs render safely inside one document.</div>
+              </div>
+            </div>
+            <button type="button" data-scope="button" data-part="root" data-variant="ink" data-size="sm" id="drawerRightBtn">Open Drawer</button>
+            <button type="button" data-scope="button" data-part="root" data-variant="ghost" data-size="sm" id="drawerLeftBtn">Left Drawer</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 5. AI Suite -->
     <section class="section" aria-label="AI Component Suite">
       <div class="section-head">
         <h2 class="section-title">AI conversation suite</h2>
@@ -775,6 +822,21 @@
       </form>
     </section>
   </main>
+
+  <!-- Drawer Overlay -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop"></div>
+  <aside role="dialog" aria-modal="true" aria-label="Inspector drawer" data-scope="drawer" data-part="panel" data-side="right" id="demoDrawer" class="hidden">
+    <div class="row" style="justify-content: space-between; margin-bottom: 14px;">
+      <h3 style="margin: 0; font-size: 16px; letter-spacing: -0.02em;" id="drawerTitle">Component Inspector</h3>
+      <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" id="drawerCloseBtn">Close</button>
+    </div>
+    <p style="font-size: 13px; color: var(--mk-solid-fg-secondary); line-height: 1.55; margin: 0 0 16px;">
+      Side drawers use the compiled <code style="font-size: 12px;">data-scope="drawer"</code> contract from <code style="font-size: 12px;">batch6.css</code> and support both left and right docking with Escape dismiss.
+    </p>
+    <div data-scope="alert" data-part="root" data-tone="info">
+      <div><strong>No inline duplication</strong><br />Styled directly by <code style="font-size: 11.5px;">sculpted-solid/dist/index.css</code>.</div>
+    </div>
+  </aside>
 
   <!-- Command Palette Modal -->
   <div data-scope="dialog" data-part="backdrop" class="hidden" id="cmdBackdrop">
@@ -1097,6 +1159,221 @@
       });
     });
 
+    // Interactive Controls: Select, NumberInput, HoldToConfirm, Progress, Rating, Pagination, Steps, Tooltip, Popover, Drawer
+    const demoSelect = document.getElementById('demoSelect');
+    const selectTrigger = document.getElementById('demoSelectTrigger');
+    const selectList = document.getElementById('demoSelectList');
+    const selectValueEl = document.getElementById('demoSelectValue');
+    const selectOptions = Array.from(selectList.querySelectorAll('[data-part="option"]'));
+    const interactiveSummary = document.getElementById('interactiveSummary');
+    let selectedRuntime = 'Web (React)';
+    let stepperValue = 4;
+    let selectHighlightIdx = 0;
+
+    function updateInteractiveSummary() {
+      interactiveSummary.textContent = `Runtime: ${selectedRuntime.split(' ')[0]} · Qty: ${stepperValue}`;
+    }
+
+    function setSelectOpen(open) {
+      selectList.classList.toggle('hidden', !open);
+      selectTrigger.setAttribute('aria-expanded', String(open));
+      if (open) highlightSelectOption(selectHighlightIdx);
+    }
+
+    function highlightSelectOption(idx) {
+      selectHighlightIdx = (idx + selectOptions.length) % selectOptions.length;
+      selectOptions.forEach((opt, i) => {
+        opt.setAttribute('data-highlighted', String(i === selectHighlightIdx));
+      });
+    }
+
+    function chooseSelectOption(opt) {
+      selectedRuntime = opt.getAttribute('data-value') || opt.textContent.trim();
+      selectValueEl.textContent = selectedRuntime;
+      selectOptions.forEach((o) => o.setAttribute('aria-selected', String(o === opt)));
+      setSelectOpen(false);
+      updateInteractiveSummary();
+    }
+
+    selectTrigger.addEventListener('click', () => setSelectOpen(selectList.classList.contains('hidden')));
+    selectTrigger.addEventListener('keydown', (e) => {
+      const open = !selectList.classList.contains('hidden');
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (!open) setSelectOpen(true);
+        else highlightSelectOption(selectHighlightIdx + 1);
+      } else if (e.key === 'ArrowUp' && open) {
+        e.preventDefault();
+        highlightSelectOption(selectHighlightIdx - 1);
+      } else if (e.key === 'Enter' && open) {
+        e.preventDefault();
+        chooseSelectOption(selectOptions[selectHighlightIdx]);
+      } else if (e.key === 'Escape' && open) {
+        setSelectOpen(false);
+      }
+    });
+    selectOptions.forEach((opt, idx) => {
+      opt.addEventListener('pointerenter', () => highlightSelectOption(idx));
+      opt.addEventListener('click', () => chooseSelectOption(opt));
+    });
+
+    // NumberInput Stepper linked to Progress
+    const stepperValEl = document.getElementById('stepperVal');
+    const progressRoot = document.getElementById('demoProgress');
+    const progressBar = document.getElementById('demoProgressBar');
+    const progressLabel = document.getElementById('progressLabel');
+    function setStepper(next) {
+      stepperValue = Math.max(0, Math.min(10, next));
+      const pct = stepperValue * 10;
+      stepperValEl.textContent = String(stepperValue);
+      progressRoot.setAttribute('aria-valuenow', String(pct));
+      progressBar.style.width = `${pct}%`;
+      progressLabel.textContent = `${pct}%`;
+      updateInteractiveSummary();
+    }
+    document.getElementById('stepDecBtn').addEventListener('click', () => setStepper(stepperValue - 1));
+    document.getElementById('stepIncBtn').addEventListener('click', () => setStepper(stepperValue + 1));
+
+    // HoldToConfirm (700ms hold)
+    const holdBtn = document.getElementById('holdConfirmBtn');
+    const holdLabel = document.getElementById('holdConfirmLabel');
+    let holdTimer = null;
+    let holdProgress = 0;
+    let holdConfirmed = false;
+    function stopHold(resetConfirmed = false) {
+      if (holdTimer) { clearInterval(holdTimer); holdTimer = null; }
+      if (!holdConfirmed || resetConfirmed) {
+        holdConfirmed = false;
+        holdProgress = 0;
+        holdBtn.style.setProperty('--mk-hold-progress', '0%');
+        holdBtn.setAttribute('data-state', 'idle');
+        holdLabel.textContent = 'Hold to confirm';
+      }
+    }
+    function startHold() {
+      if (holdConfirmed || holdTimer) return;
+      holdProgress = 0;
+      holdLabel.textContent = 'Keep holding…';
+      holdTimer = setInterval(() => {
+        holdProgress = Math.min(100, holdProgress + 6);
+        holdBtn.style.setProperty('--mk-hold-progress', `${holdProgress}%`);
+        if (holdProgress >= 100) {
+          clearInterval(holdTimer);
+          holdTimer = null;
+          holdConfirmed = true;
+          holdBtn.setAttribute('data-state', 'confirmed');
+          holdLabel.textContent = 'Confirmed ✓';
+          showToast('Action confirmed', 'Hold-to-confirm completed.', 'success');
+          setTimeout(() => stopHold(true), 1600);
+        }
+      }, 40);
+    }
+    holdBtn.addEventListener('pointerdown', startHold);
+    holdBtn.addEventListener('pointerup', () => stopHold(false));
+    holdBtn.addEventListener('pointerleave', () => stopHold(false));
+    holdBtn.addEventListener('keydown', (e) => {
+      if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) startHold();
+    });
+    holdBtn.addEventListener('keyup', (e) => {
+      if (e.key === ' ' || e.key === 'Enter') stopHold(false);
+    });
+
+    // Rating
+    const stars = Array.from(document.querySelectorAll('#demoRating [data-part="star"]'));
+    const ratingLabel = document.getElementById('ratingLabel');
+    let ratingVal = 4;
+    function renderRating(previewVal) {
+      const shown = previewVal ?? ratingVal;
+      stars.forEach((star, i) => {
+        const score = i + 1;
+        star.setAttribute('data-filled', String(score <= shown));
+        star.setAttribute('aria-checked', String(score === ratingVal));
+      });
+      ratingLabel.textContent = `${ratingVal} / 5`;
+    }
+    stars.forEach((star, i) => {
+      star.addEventListener('pointerenter', () => renderRating(i + 1));
+      star.addEventListener('pointerleave', () => renderRating());
+      star.addEventListener('click', () => { ratingVal = i + 1; renderRating(); });
+    });
+
+    // Pagination
+    const pageButtons = Array.from(document.querySelectorAll('#demoPagination [data-page]'));
+    const pageLabel = document.getElementById('pageLabel');
+    let currentPage = 2;
+    function setPage(p) {
+      currentPage = Math.max(1, Math.min(pageButtons.length, p));
+      pageButtons.forEach((btn) => {
+        if (Number(btn.getAttribute('data-page')) === currentPage) btn.setAttribute('aria-current', 'page');
+        else btn.removeAttribute('aria-current');
+      });
+      pageLabel.textContent = `Page ${currentPage}`;
+    }
+    pageButtons.forEach((btn) => btn.addEventListener('click', () => setPage(Number(btn.getAttribute('data-page')))));
+    document.getElementById('pagePrevBtn').addEventListener('click', () => setPage(currentPage - 1));
+    document.getElementById('pageNextBtn').addEventListener('click', () => setPage(currentPage + 1));
+
+    // Steps
+    const stepDots = Array.from(document.querySelectorAll('#demoSteps [data-step]'));
+    const stepLabels = Array.from(document.querySelectorAll('#demoSteps [data-step-label]'));
+    let activeStep = 1;
+    function renderSteps(next) {
+      activeStep = Math.max(0, Math.min(stepDots.length - 1, next));
+      stepDots.forEach((dot, i) => {
+        if (i < activeStep) { dot.setAttribute('data-state', 'done'); dot.textContent = '✓'; }
+        else if (i === activeStep) { dot.setAttribute('data-state', 'active'); dot.textContent = String(i + 1); }
+        else { dot.removeAttribute('data-state'); dot.textContent = String(i + 1); }
+      });
+      stepLabels.forEach((lbl, i) => {
+        if (i === activeStep) lbl.setAttribute('data-state', 'active');
+        else lbl.removeAttribute('data-state');
+      });
+    }
+    document.getElementById('stepBackBtn').addEventListener('click', () => renderSteps(activeStep - 1));
+    document.getElementById('stepNextBtn').addEventListener('click', () => renderSteps(activeStep + 1));
+
+    // Tooltip
+    const tooltipTrigger = document.getElementById('tooltipTrigger');
+    const demoTooltip = document.getElementById('demoTooltip');
+    ['pointerenter', 'focus'].forEach((ev) => tooltipTrigger.addEventListener(ev, () => demoTooltip.classList.remove('hidden')));
+    ['pointerleave', 'blur'].forEach((ev) => tooltipTrigger.addEventListener(ev, () => demoTooltip.classList.add('hidden')));
+
+    // Popover
+    const popoverTrigger = document.getElementById('popoverTrigger');
+    const demoPopover = document.getElementById('demoPopover');
+    function setPopoverOpen(open) {
+      demoPopover.classList.toggle('hidden', !open);
+      popoverTrigger.setAttribute('aria-expanded', String(open));
+    }
+    popoverTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setPopoverOpen(demoPopover.classList.contains('hidden'));
+    });
+
+    // Drawer (left / right)
+    const demoDrawer = document.getElementById('demoDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const drawerTitle = document.getElementById('drawerTitle');
+    function openDrawer(side) {
+      demoDrawer.setAttribute('data-side', side);
+      drawerTitle.textContent = side === 'left' ? 'Navigation Drawer' : 'Component Inspector';
+      drawerBackdrop.classList.remove('hidden');
+      demoDrawer.classList.remove('hidden');
+    }
+    function closeDrawer() {
+      drawerBackdrop.classList.add('hidden');
+      demoDrawer.classList.add('hidden');
+    }
+    document.getElementById('drawerRightBtn').addEventListener('click', () => openDrawer('right'));
+    document.getElementById('drawerLeftBtn').addEventListener('click', () => openDrawer('left'));
+    document.getElementById('drawerCloseBtn').addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', closeDrawer);
+
+    document.addEventListener('click', (e) => {
+      if (!demoSelect.contains(e.target)) setSelectOpen(false);
+      if (!demoPopover.contains(e.target) && e.target !== popoverTrigger) setPopoverOpen(false);
+    });
+
     // AI ThinkingAccordion & CitationPill & PromptComposer
     const thinkingToggle = document.getElementById('thinkingToggle');
     const thinkingBody = document.getElementById('thinkingBody');
@@ -1154,6 +1431,7 @@
     }
     promptForm.addEventListener('submit', (e) => { e.preventDefault(); sendPrompt(); });
     promptInput.addEventListener('keydown', (e) => {
+      if (e.isComposing || e.keyCode === 229) return;
       if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
         sendPrompt();
@@ -1256,8 +1534,11 @@
         e.preventDefault();
         if (cmdBackdrop.classList.contains('hidden')) openCmd();
         else closeCmd();
-      } else if (e.key === 'Escape' && !cmdBackdrop.classList.contains('hidden')) {
-        closeCmd();
+      } else if (e.key === 'Escape') {
+        if (!cmdBackdrop.classList.contains('hidden')) closeCmd();
+        else if (!demoDrawer.classList.contains('hidden')) closeDrawer();
+        else if (!demoPopover.classList.contains('hidden')) setPopoverOpen(false);
+        else if (!selectList.classList.contains('hidden')) setSelectOpen(false);
       }
     });
   </script>

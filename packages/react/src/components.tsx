@@ -307,6 +307,8 @@ export interface TabsProps extends Omit<CoreTabsProps, 'items'> {
 
 export function Tabs({ items, className, ...coreProps }: TabsProps) {
   const baseId = useId();
+  const triggerRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const keyboardNavRef = useRef(false);
   const itemSpecs = useMemo(
     () => items.map(({ value, disabled }) => ({ value, disabled })),
     [items]
@@ -317,17 +319,56 @@ export function Tabs({ items, className, ...coreProps }: TabsProps) {
   });
   const parts = connectTabs(snapshot, send, baseId);
 
+  useEffect(() => {
+    if (!keyboardNavRef.current || !snapshot.focusedValue) return;
+    keyboardNavRef.current = false;
+    triggerRefs.current.get(snapshot.focusedValue)?.focus();
+  }, [snapshot.focusedValue]);
+
   return (
     <div {...toReactProps(parts.root)} className={className}>
       <div {...toReactProps(parts.list)}>
-        {items.map((item) => (
-          <button
-            key={item.value}
-            {...toReactProps(parts.getTriggerProps({ value: item.value, disabled: item.disabled }))}
-          >
-            {item.label}
-          </button>
-        ))}
+        {items.map((item) => {
+          const triggerProps = toReactProps(
+            parts.getTriggerProps({ value: item.value, disabled: item.disabled })
+          );
+          const origKeyDown = triggerProps.onKeyDown as
+            | ((event: React.KeyboardEvent<HTMLButtonElement>) => void)
+            | undefined;
+          const origClick = triggerProps.onClick as
+            | ((event: React.MouseEvent<HTMLButtonElement>) => void)
+            | undefined;
+
+          return (
+            <button
+              key={item.value}
+              {...triggerProps}
+              ref={(el) => {
+                if (el) triggerRefs.current.set(item.value, el);
+                else triggerRefs.current.delete(item.value);
+              }}
+              onClick={(event) => {
+                keyboardNavRef.current = false;
+                origClick?.(event);
+              }}
+              onKeyDown={(event) => {
+                if (
+                  event.key === 'ArrowLeft' ||
+                  event.key === 'ArrowRight' ||
+                  event.key === 'ArrowUp' ||
+                  event.key === 'ArrowDown' ||
+                  event.key === 'Home' ||
+                  event.key === 'End'
+                ) {
+                  keyboardNavRef.current = true;
+                }
+                origKeyDown?.(event);
+              }}
+            >
+              {item.label}
+            </button>
+          );
+        })}
       </div>
       {items.map((item) => (
         <div key={item.value} {...toReactProps(parts.getPanelProps(item.value))}>

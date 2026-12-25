@@ -1,5 +1,6 @@
 import {
   MonokHapticStyle,
+  ActionSheetDismissReason,
   ActionSheetRequest,
   ActionSheetCallbacks,
   TriggerHaptic,
@@ -10,12 +11,20 @@ import {
   MonokHapticsService,
   MonokHapticStyle as SwiftHapticStyle,
   MonokActionSheetService,
+  ActionSheetDismissReason as SwiftActionSheetDismissReason,
   ActionSheetItem as SwiftActionSheetItem,
   ActionSheetItemStyle as SwiftItemStyle,
   ActionSheetRequest as SwiftActionSheetRequest,
   ActionSheetCallbacks as SwiftActionSheetCallbacks,
   MonokThemePayload as SwiftThemePayload
 } from 'MonokNativeCore';
+
+function mapDismissReason(reason: SwiftActionSheetDismissReason): ActionSheetDismissReason {
+  if (reason.rawValue == 'item_select') return 'item_select';
+  if (reason.rawValue == 'cancel') return 'cancel';
+  if (reason.rawValue == 'backdrop') return 'backdrop';
+  return 'programmatic';
+}
 
 function mapHapticStyle(style: MonokHapticStyle): SwiftHapticStyle | null {
   switch (style) {
@@ -81,8 +90,8 @@ export const presentActionSheet: PresentActionSheet = function (
 
   const swiftRequest = new SwiftActionSheetRequest(
     presentationId: request.presentationId,
-    title: request.title,
-    message: request.message,
+    title: request.title ?? null,
+    message: request.message ?? null,
     items: items,
     allowInteractiveDismiss: request.allowInteractiveDismiss ?? true,
     theme: theme,
@@ -91,13 +100,13 @@ export const presentActionSheet: PresentActionSheet = function (
 
   const swiftCallbacks = new SwiftActionSheetCallbacks(
     onRequestClose: (id, reason) => {
-      callbacks.onRequestClose?.(id, reason.rawValue);
+      callbacks.onRequestClose?.(id, mapDismissReason(reason));
     },
     onWillDismiss: (id, reason) => {
-      callbacks.onWillDismiss?.(id, reason.rawValue);
+      callbacks.onWillDismiss?.(id, mapDismissReason(reason));
     },
     onDidDismiss: (id, reason) => {
-      callbacks.onDidDismiss?.(id, reason.rawValue);
+      callbacks.onDidDismiss?.(id, mapDismissReason(reason));
     },
     onSelect: (id, itemId) => {
       callbacks.onSelect?.(id, itemId);
@@ -108,5 +117,8 @@ export const presentActionSheet: PresentActionSheet = function (
 };
 
 export const dismissActionSheet: DismissActionSheet = function (presentationId: string): void {
-  MonokActionSheetService.shared.dismiss(presentationId: presentationId, reason: .programmatic);
+  MonokActionSheetService.shared.dismiss(
+    presentationId: presentationId,
+    reason: SwiftActionSheetDismissReason.programmatic
+  );
 };

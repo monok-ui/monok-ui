@@ -27,19 +27,32 @@ data class MonokThemePayload(
     fun destructiveColorOrNull(): Int? = parseColorOrNull(destructive)
 
     companion object {
+        /**
+         * Parses `#RGB`, `#RRGGBB`, or CSS `#RRGGBBAA` safely without crashing.
+         * Converts CSS RGBA ordering (`#RRGGBBAA`) to Android ARGB (`#AARRGGBB`)
+         * so alpha tokens match iOS `MonokThemePayload.parseHexRGBA`.
+         */
         fun parseColorOrNull(hex: String?): Int? {
             if (hex.isNullOrBlank()) return null
             val trimmed = hex.trim()
-            val normalized = if (trimmed.startsWith("#") && trimmed.length == 4) {
-                val r = trimmed[1]
-                val g = trimmed[2]
-                val b = trimmed[3]
-                "#$r$r$g$g$b$b"
-            } else {
-                trimmed
+            val raw = if (trimmed.startsWith("#")) trimmed.substring(1) else trimmed
+            val argbHex = when (raw.length) {
+                3 -> {
+                    val r = raw[0]
+                    val g = raw[1]
+                    val b = raw[2]
+                    "#FF$r$r$g$g$b$b"
+                }
+                6 -> "#FF$raw"
+                8 -> {
+                    val rgb = raw.substring(0, 6)
+                    val alpha = raw.substring(6, 8)
+                    "#$alpha$rgb"
+                }
+                else -> return null
             }
             return try {
-                Color.parseColor(normalized)
+                Color.parseColor(argbHex)
             } catch (_: IllegalArgumentException) {
                 null
             }
@@ -56,7 +69,12 @@ data class MonokThemePayload(
             val actionBackground = map["actionBackground"] as? String ?: return null
             val actionForeground = map["actionForeground"] as? String ?: return null
             val destructive = map["destructive"] as? String ?: return null
-            val radiusCard = (map["radiusCard"] as? Number)?.toDouble() ?: 16.0
+            val rawRadius = (map["radiusCard"] as? Number)?.toDouble()
+            val radiusCard = if (rawRadius != null && rawRadius.isFinite() && rawRadius >= 0.0) {
+                rawRadius
+            } else {
+                16.0
+            }
             return MonokThemePayload(
                 mode = mode,
                 isDark = isDark,

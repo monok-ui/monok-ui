@@ -1,5 +1,6 @@
 import {
   MonokHapticStyle,
+  ActionSheetDismissReason,
   ActionSheetRequest,
   ActionSheetCallbacks,
   TriggerHaptic,
@@ -15,6 +16,13 @@ import ActionSheetRequestKt from 'monok.core.ActionSheetRequest';
 import ActionSheetCallbacksKt from 'monok.core.ActionSheetCallbacks';
 import ActionSheetDismissReasonKt from 'monok.core.ActionSheetDismissReason';
 import MonokThemePayloadKt from 'monok.core.MonokThemePayload';
+
+function mapDismissReason(reason: ActionSheetDismissReasonKt): ActionSheetDismissReason {
+  if (reason.wireName == 'item_select') return 'item_select';
+  if (reason.wireName == 'cancel') return 'cancel';
+  if (reason.wireName == 'backdrop') return 'backdrop';
+  return 'programmatic';
+}
 
 export const triggerHaptic: TriggerHaptic = function (style: MonokHapticStyle): boolean {
   const activity = UTSAndroid.getUniActivity();
@@ -58,8 +66,8 @@ export const presentActionSheet: PresentActionSheet = function (
 
   const kotlinRequest = new ActionSheetRequestKt(
     request.presentationId,
-    request.title,
-    request.message,
+    request.title ?? null,
+    request.message ?? null,
     items,
     request.allowInteractiveDismiss ?? true,
     theme
@@ -67,13 +75,13 @@ export const presentActionSheet: PresentActionSheet = function (
 
   const kotlinCallbacks: ActionSheetCallbacksKt = {
     onRequestClose(presentationId: string, reason: ActionSheetDismissReasonKt) {
-      callbacks.onRequestClose?.(presentationId, reason.wireName);
+      callbacks.onRequestClose?.(presentationId, mapDismissReason(reason));
     },
     onWillDismiss(presentationId: string, reason: ActionSheetDismissReasonKt) {
-      callbacks.onWillDismiss?.(presentationId, reason.wireName);
+      callbacks.onWillDismiss?.(presentationId, mapDismissReason(reason));
     },
     onDidDismiss(presentationId: string, reason: ActionSheetDismissReasonKt) {
-      callbacks.onDidDismiss?.(presentationId, reason.wireName);
+      callbacks.onDidDismiss?.(presentationId, mapDismissReason(reason));
     },
     onSelect(presentationId: string, itemId: string) {
       callbacks.onSelect?.(presentationId, itemId);

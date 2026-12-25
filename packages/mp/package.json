@@ -19,7 +19,12 @@
     "./helpers": {
       "types": "./dist/mp-helpers.d.ts",
       "import": "./dist/mp-helpers.js"
-    }
+    },
+    "./index-bar": {
+      "types": "./dist/index-bar.d.ts",
+      "import": "./dist/index-bar.js"
+    },
+    "./sfc/*": "./sfc/*"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",

@@ -6,7 +6,7 @@ import type {
   ToastQueueEvent,
   ToastQueueSnapshot,
 } from '@monok-ui/core';
-import type { DomPartProps } from './normalize.js';
+import { isImeComposing, type DomPartProps } from './normalize.js';
 
 export function connectSlider(
   snapshot: SliderSnapshot,
@@ -124,6 +124,7 @@ export function connectPinInput(
         events: {
           focus: () => send({ type: 'FOCUS', index }),
           keydown: (event: KeyboardEvent) => {
+            if (isImeComposing(event)) return;
             if (event.key === 'Backspace') {
               event.preventDefault();
               send({ type: 'BACKSPACE', index });

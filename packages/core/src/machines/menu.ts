@@ -1,0 +1,163 @@
+import { createStoreMachine, type Machine } from '../kernel.js';
+import {
+  createInitialPresence,
+  reducePresence,
+  type PresenceMode,
+  type PresencePhase,
+  type PresenceState,
+} from '../primitives/presence.js';
+
+export interface MenuItemSpec {
+  id: string;
+  label: string;
+  disabled?: boolean;
+  destructive?: boolean;
+}
+
+/**
+ * Pure Behavior Contract `@monok/menu@1` (DropdownMenu / ContextMenu).
+ */
+export interface MenuProps {
+  open?: boolean;
+  defaultOpen?: boolean;
+  items: MenuItemSpec[];
+  presenceMode?: PresenceMode;
+  onOpenChange?: (open: boolean) => void;
+  onSelect?: (item: MenuItemSpec) => void;
+}
+
+interface MenuInternalState {
+  presence: PresenceState;
+  highlightedId: string | null;
+}
+
+export interface MenuSnapshot {
+  open: boolean;
+  present: boolean;
+  phase: PresencePhase;
+  highlightedId: string | null;
+}
+
+export type MenuEvent =
+  | { type: 'OPEN'; focusFirst?: boolean }
+  | { type: 'CLOSE' }
+  | { type: 'TOGGLE' }
+  | { type: 'HIGHLIGHT'; id: string }
+  | { type: 'NAVIGATE'; direction: 'next' | 'prev' | 'first' | 'last' }
+  | { type: 'TYPEAHEAD'; char: string }
+  | { type: 'SELECT'; id?: string }
+  | { type: 'EXIT_COMPLETE'; transitionId?: number };
+
+export type MenuMachine = Machine<MenuSnapshot, MenuEvent, MenuProps>;
+
+export function createMenuMachine(initialProps: MenuProps): MenuMachine {
+  const initialOpen = initialProps.open ?? initialProps.defaultOpen ?? false;
+  const project = (internal: MenuInternalState, props: MenuProps): MenuSnapshot => {
+    const mode = props.presenceMode ?? 'immediate';
+    let p = internal.presence;
+    if (props.open !== undefined && props.open !== p.open) {
+      p = reducePresence(p, props.open ? { type: 'OPEN', mode } : { type: 'CLOSE', mode }, mode);
+    }
+    return {
+      open: p.open,
+      present: p.present,
+      phase: p.phase,
+      highlightedId: internal.highlightedId,
+    };
+  };
+
+  return createStoreMachine<MenuInternalState, MenuEvent, MenuProps, MenuSnapshot>({
+    initialProps,
+    initialState: {
+      presence: createInitialPresence(initialOpen),
+      highlightedId: null,
+    },
+    projectSnapshot: project,
+    onPropsChange(state, _prev, next) {
+      if (next.open === undefined || next.open === state.presence.open) return state;
+      const mode = next.presenceMode ?? 'immediate';
+      return {
+        ...state,
+        presence: reducePresence(
+          state.presence,
+          next.open ? { type: 'OPEN', mode } : { type: 'CLOSE', mode },
+          mode
+        ),
+      };
+    },
+    reduce(state, event, props, effects) {
+      const snap = project(state, props);
+      const mode = props.presenceMode ?? 'immediate';
+      const enabled = props.items.filter((i) => !i.disabled);
+
+      switch (event.type) {
+        case 'OPEN': {
+          if (snap.open) return state;
+          const first = event.focusFirst === false ? null : enabled[0]?.id ?? null;
+          effects.defer(() => props.onOpenChange?.(true));
+          return props.open !== undefined
+            ? { ...state, highlightedId: first }
+            : { presence: reducePresence(state.presence, { type: 'OPEN', mode }, mode), highlightedId: first };
+        }
+        case 'CLOSE': {
+          if (!snap.open) return state;
+          effects.defer(() => props.onOpenChange?.(false));
+          return props.open !== undefined
+            ? { ...state, highlightedId: null }
+            : { presence: reducePresence(state.presence, { type: 'CLOSE', mode }, mode), highlightedId: null };
+        }
+        case 'TOGGLE': {
+          const nextOpen = !snap.open;
+          effects.defer(() => props.onOpenChange?.(nextOpen));
+          return props.open !== undefined
+            ? state
+            : {
+                presence: reducePresence(
+                  state.presence,
+                  nextOpen ? { type: 'OPEN', mode } : { type: 'CLOSE', mode },
+                  mode
+                ),
+                highlightedId: nextOpen ? enabled[0]?.id ?? null : null,
+              };
+        }
+        case 'HIGHLIGHT':
+          return enabled.some((i) => i.id === event.id)
+            ? { ...state, highlightedId: event.id }
+            : state;
+        case 'NAVIGATE': {
+          if (enabled.length === 0) return state;
+          const idx = enabled.findIndex((i) => i.id === state.highlightedId);
+          let nextIdx = 0;
+          if (event.direction === 'first') nextIdx = 0;
+          else if (event.direction === 'last') nextIdx = enabled.length - 1;
+          else if (event.direction === 'next') nextIdx = idx >= 0 ? (idx + 1) % enabled.length : 0;
+          else nextIdx = idx >= 0 ? (idx - 1 + enabled.length) % enabled.length : enabled.length - 1;
+          return { ...state, highlightedId: enabled[nextIdx]!.id };
+        }
+        case 'TYPEAHEAD': {
+          const ch = event.char.toLowerCase();
+          const hit = enabled.find((i) => i.label.toLowerCase().startsWith(ch));
+          return hit ? { ...state, highlightedId: hit.id } : state;
+        }
+        case 'SELECT': {
+          const targetId = event.id ?? state.highlightedId;
+          const hit = enabled.find((i) => i.id === targetId);
+          if (!hit) return state;
+          effects.defer(() => {
+            props.onSelect?.(hit);
+            props.onOpenChange?.(false);
+          });
+          return props.open !== undefined
+            ? { ...state, highlightedId: null }
+            : { presence: reducePresence(state.presence, { type: 'CLOSE', mode }, mode), highlightedId: null };
+        }
+        case 'EXIT_COMPLETE': {
+          const nextPresence = reducePresence(state.presence, event, mode);
+          return nextPresence === state.presence ? state : { ...state, presence: nextPresence };
+        }
+        default:
+          return state;
+      }
+    },
+  });
+}

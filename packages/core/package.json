@@ -106,6 +106,22 @@
     "./collapsible": {
       "types": "./dist/machines/collapsible.d.ts",
       "import": "./dist/machines/collapsible.js"
+    },
+    "./sheet-snap": {
+      "types": "./dist/machines/sheet-snap.d.ts",
+      "import": "./dist/machines/sheet-snap.js"
+    },
+    "./menu": {
+      "types": "./dist/machines/menu.d.ts",
+      "import": "./dist/machines/menu.js"
+    },
+    "./combobox": {
+      "types": "./dist/machines/combobox.d.ts",
+      "import": "./dist/machines/combobox.js"
+    },
+    "./calendar": {
+      "types": "./dist/machines/calendar.d.ts",
+      "import": "./dist/machines/calendar.js"
     }
   },
   "scripts": {

@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   buildMpDesignClasses,
+  createIndexBarModel,
   createMpOverlayHost,
   getMpButtonProps,
   getMpSwitchProps,
@@ -72,5 +73,66 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
 
     expect(getMpTargetCapabilities('mp-weixin-webview').supportsSinglePageContainer).toBe(true);
     expect(getMpTargetCapabilities('app-vue-ios').supportsUtsNativeBridge).toBe(true);
+  });
+
+  it('indexes sections, clamps jumps, resolves ratios, and syncs scrollTop in IndexBar', () => {
+    const onActiveChange = vi.fn();
+    const model = createIndexBarModel(
+      [
+        { key: 'A', items: ['Apple', 'Apricot'] },
+        { key: 'B', items: ['Banana'] },
+        { key: 'C', items: ['Cherry', 'Clementine', 'Date'] },
+        { key: 'M & N', label: 'M–N', items: ['Mango'] },
+      ],
+      { idPrefix: 'city list', onActiveChange }
+    );
+
+    const initial = model.getSnapshot();
+    expect(initial.activeKey).toBe('A');
+    expect(initial.activeIndex).toBe(0);
+    expect(initial.anchors[0]?.scrollId).toBe('citylist-A-0');
+    expect(initial.anchors[3]?.scrollId).toBe('citylist-MN-3');
+    expect(initial.anchors[3]?.label).toBe('M–N');
+
+    const snapshots: string[] = [];
+    const unsub = model.subscribe((s) => {
+      if (s.activeKey) snapshots.push(s.activeKey);
+    });
+
+    // Direct jump & duplicate no-op
+    expect(model.jumpTo('C')).toBe(true);
+    expect(model.jumpTo('C')).toBe(false);
+    expect(model.jumpTo('Z')).toBe(false);
+    expect(onActiveChange).toHaveBeenCalledWith('C', 2);
+
+    // Ratio lookup clamps to [0, 1]
+    expect(model.jumpByRatio(0.99)).toBe(true);
+    expect(model.getSnapshot().activeKey).toBe('M & N');
+    expect(model.jumpByRatio(-1)).toBe(true);
+    expect(model.getSnapshot().activeKey).toBe('A');
+
+    // Step clamps within bounds
+    expect(model.step(1)).toBe(true);
+    expect(model.getSnapshot().activeKey).toBe('B');
+    expect(model.step(-5)).toBe(true);
+    expect(model.getSnapshot().activeKey).toBe('A');
+
+    // scrollTop sync picks last section whose offset <= scrollTop
+    expect(model.syncFromScrollTop(245, [0, 120, 240, 480])).toBe(true);
+    expect(model.getSnapshot().activeKey).toBe('C');
+    expect(model.getSnapshot().activeScrollId).toBe('citylist-C-2');
+
+    // Dragging state toggle notifies cleanly
+    model.setDragging(true);
+    expect(model.getSnapshot().isDragging).toBe(true);
+    model.setDragging(false);
+    expect(model.getSnapshot().isDragging).toBe(false);
+
+    unsub();
+    expect(snapshots).toContain('C');
+
+    // Removing active section falls back to first anchor
+    model.setSections([{ key: 'X', items: ['Xylophone'] }]);
+    expect(model.getSnapshot().activeKey).toBe('X');
   });
 });

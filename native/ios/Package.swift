@@ -17,6 +17,11 @@ let package = Package(
         .target(
             name: "MonokNativeCore",
             path: "Sources/MonokNativeCore"
+        ),
+        .testTarget(
+            name: "MonokNativeCoreTests",
+            dependencies: ["MonokNativeCore"],
+            path: "Tests/MonokNativeCoreTests"
         )
     ]
 )

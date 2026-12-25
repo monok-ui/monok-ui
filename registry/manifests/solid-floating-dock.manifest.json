@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-floating-dock",
+  "name": "Sculpted Solid Floating Dock",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Zero-blur sculpted floating capsule bottom navigation dock with aria-current='page' active indication.",
+    "useWhen": [
+      "Primary 3–5 destination navigation bars in consumer mobile web apps and floating desktop docks"
+    ],
+    "avoidWhen": [
+      "In-page view switching without route changes (use @monok/solid-tabs or SegmentedControl)"
+    ],
+    "composition": [
+      "Limit to 5 concise items so touch targets stay spacious on narrow viewports"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/react",
+        "version": "^0.2.0",
+        "subpath": "./consumer-mobile"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": ["floating-capsule", "aria-current-page", "icon-label-slots"]
+    }
+  ]
+}

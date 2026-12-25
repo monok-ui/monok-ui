@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-dropdown-menu",
+  "name": "Sculpted Solid Dropdown Menu",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "behaviorContract": {
+    "id": "@monok/menu",
+    "version": "1.0.0"
+  },
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Sculpted action menu (role='menu') with Arrow navigation, disabled-item skipping, single-character typeahead, and destructive item styling.",
+    "useWhen": [
+      "Contextual row or toolbar action lists triggered from a single button",
+      "Grouping secondary commands without cluttering primary layout surfaces"
+    ],
+    "avoidWhen": [
+      "Selecting a persistent form value (use @monok/solid-select or @monok/solid-combobox)",
+      "Mobile bottom action lists where native OS presentation is preferred (use @monok/solid-action-sheet or @monok/native-services)"
+    ],
+    "composition": [
+      "Trigger destructive items into @monok/solid-alert-dialog for irreversible operations"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/react",
+        "version": "^0.2.0",
+        "subpath": "./menus"
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.2.0",
+        "@monok-ui/dom": "^0.2.0"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": ["role-menu", "typeahead", "keyboard-navigation", "destructive-item", "outside-dismiss"]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/vue",
+        "version": "^0.2.0",
+        "subpath": "./menus"
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.2.0",
+        "@monok-ui/dom": "^0.2.0"
+      },
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": ["role-menu", "keyboard-navigation", "destructive-item"]
+    }
+  ]
+}

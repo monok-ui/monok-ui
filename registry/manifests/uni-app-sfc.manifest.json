@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/uni-app-sfc",
+  "name": "uni-app Easycom SFCs & IndexBar",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single page-level <page-container> OverlayHost, deterministic IndexBar model, and easycom Vue 3 SFC templates (mk-button, mk-switch, mk-checkbox, mk-sheet, mk-action-sheet).",
+    "useWhen": [
+      "Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals"
+    ],
+    "avoidWhen": [
+      "Browser-only React/Vue apps (use @monok-ui/react or @monok-ui/vue)",
+      "Calling native OS haptics/ActionSheet without @monok/native-services"
+    ],
+    "composition": [
+      "Mount one <mk-sheet> / OverlayHost per page to respect WeChat's single active <page-container> limit",
+      "Pair with uni_modules/monok-native-services on App-iOS/App-Android builds for native Haptics and ActionSheet"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "uni-mp-weixin",
+      "target": {
+        "framework": "uni-app",
+        "platform": "mp-weixin-webview"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/mp",
+        "version": "^0.1.0",
+        "subpath": "."
+      },
+      "nativeCapabilities": {
+        "requiresNativeRebuild": false,
+        "fallback": "Uses single page-level <page-container> OverlayHost and hover-class touch feedback without DOM globals."
+      },
+      "features": ["overlay-host", "index-bar-model", "easycom-sfc", "mk-button", "mk-switch", "mk-checkbox", "mk-sheet", "mk-action-sheet"]
+    },
+    {
+      "id": "uni-h5",
+      "target": {
+        "framework": "uni-app",
+        "platform": "h5"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/mp",
+        "version": "^0.1.0",
+        "subpath": "."
+      },
+      "features": ["overlay-host", "index-bar-model", "easycom-sfc"]
+    }
+  ]
+}

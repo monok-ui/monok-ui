@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-textarea",
+  "name": "Sculpted Solid Textarea",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Multi-line Sculpted Solid text area with optional auto-resize height adjustment, character limit enforcement, and tabular counter.",
+    "useWhen": [
+      "Feedback forms, issue descriptions, and multi-line notes without rich-text formatting",
+      "Forms requiring explicit character budgets with live count feedback"
+    ],
+    "avoidWhen": [
+      "Rich-text WYSIWYG document authoring (explicitly out of scope)",
+      "Single-line text fields (use @monok/solid-input)",
+      "AI chat prompt bars needing submit/stop controls (use PromptComposer in @monok/solid-ai-suite)"
+    ],
+    "composition": [
+      "Use maxLength to display the tabular numeral character counter automatically"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/react",
+        "version": "^0.2.0",
+        "subpath": "./forms-and-data"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": ["auto-resize", "max-length-counter", "controlled-uncontrolled"]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/vue",
+        "version": "^0.2.0",
+        "subpath": "./forms-and-ai-v2"
+      },
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": ["v-model-sync", "max-length"]
+    }
+  ]
+}

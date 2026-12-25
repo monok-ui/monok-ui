@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-action-sheet",
+  "name": "Sculpted Solid Action Sheet",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Unified data-driven ActionSheet Web fallback aligned with MonokNativeCore's ActionSheetRequest schema (title, message, items, destructive flag, cancel label).",
+    "useWhen": [
+      "Presenting mobile-style bottom action menus on Web while targeting native OS UIAlertController/AlertDialog on RN and uni-app App via @monok/native-services"
+    ],
+    "avoidWhen": [
+      "Desktop anchored contextual menus next to a trigger button (use @monok/solid-dropdown-menu)",
+      "Arbitrary custom forms or children (use @monok/solid-sheet)"
+    ],
+    "composition": [
+      "Pair with @monok/native-services on RN/uni-app App so native platforms present system sheets while Web falls back to this component"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/react",
+        "version": "^0.2.0",
+        "subpath": "./consumer-mobile"
+      },
+      "dependencies": {
+        "@monok-ui/dom": "^0.2.0"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "nativeCapabilities": {
+        "optional": ["action-sheet"],
+        "requiresNativeRebuild": false,
+        "fallback": "Renders a sculpted bottom sheet dialog on Web matching MonokNativeCore's data-driven ActionSheet contract."
+      },
+      "features": ["data-driven-items", "destructive-styling", "escape-dismiss", "native-parity-contract"]
+    }
+  ]
+}

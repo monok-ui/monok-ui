@@ -16,7 +16,7 @@ import type {
   TabsEvent,
   TabsSnapshot,
 } from '@monok-ui/core';
-import type { DomPartProps } from './normalize.js';
+import { isImeComposing, type DomPartProps } from './normalize.js';
 import { getOverlayManager } from './overlay-manager.js';
 
 export function connectButtonBehavior(
@@ -499,6 +499,7 @@ export function connectInput(
           if (target) send({ type: 'CHANGE', value: target.value });
         },
         keydown: (event: KeyboardEvent) => {
+          if (isImeComposing(event)) return;
           if (event.key === 'Escape' && snapshot.showClear) {
             event.preventDefault();
             send({ type: 'CLEAR' });
