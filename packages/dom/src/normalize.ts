@@ -1,0 +1,66 @@
+export type CanonicalAttrs = Record<string, string | number | boolean | undefined>;
+export type CanonicalEvents = Record<string, ((event: any) => void) | undefined>;
+
+export interface DomPartProps {
+  attrs: CanonicalAttrs;
+  events?: CanonicalEvents;
+}
+
+const REACT_EVENT_MAP: Record<string, string> = {
+  click: 'onClick',
+  keydown: 'onKeyDown',
+  pointerdown: 'onPointerDown',
+  pointerup: 'onPointerUp',
+  pointerleave: 'onPointerLeave',
+  focus: 'onFocus',
+  blur: 'onBlur',
+};
+
+const VUE_EVENT_MAP: Record<string, string> = {
+  click: 'onClick',
+  keydown: 'onKeydown',
+  pointerdown: 'onPointerdown',
+  pointerup: 'onPointerup',
+  pointerleave: 'onPointerleave',
+  focus: 'onFocus',
+  blur: 'onBlur',
+};
+
+/**
+ * Normalizes framework-agnostic DOM part props to React JSX props.
+ */
+export function toReactProps(part: DomPartProps): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(part.attrs)) {
+    if (v === undefined) continue;
+    if (k === 'class') out.className = v;
+    else if (k === 'for') out.htmlFor = v;
+    else if (k === 'tabindex') out.tabIndex = v;
+    else out[k] = v;
+  }
+  if (part.events) {
+    for (const [ev, fn] of Object.entries(part.events)) {
+      if (!fn) continue;
+      out[REACT_EVENT_MAP[ev] ?? `on${ev[0]!.toUpperCase()}${ev.slice(1)}`] = fn;
+    }
+  }
+  return out;
+}
+
+/**
+ * Normalizes framework-agnostic DOM part props to Vue 3 `h()` / `v-bind` props.
+ */
+export function toVueProps(part: DomPartProps): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(part.attrs)) {
+    if (v === undefined) continue;
+    out[k] = v;
+  }
+  if (part.events) {
+    for (const [ev, fn] of Object.entries(part.events)) {
+      if (!fn) continue;
+      out[VUE_EVENT_MAP[ev] ?? `on${ev[0]!.toUpperCase()}${ev.slice(1)}`] = fn;
+    }
+  }
+  return out;
+}

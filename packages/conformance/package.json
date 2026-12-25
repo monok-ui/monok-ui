@@ -1,0 +1,21 @@
+{
+  "name": "@monok-ui/conformance",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@monok-ui/angular": "workspace:*",
+    "@monok-ui/core": "workspace:*",
+    "@monok-ui/dom": "workspace:*",
+    "@monok-ui/react": "workspace:*",
+    "@monok-ui/react-native": "workspace:*",
+    "@monok-ui/style-compiler": "workspace:*",
+    "@monok-ui/styles": "workspace:*",
+    "@monok-ui/tokens": "workspace:*",
+    "@monok-ui/vue": "workspace:*"
+  }
+}

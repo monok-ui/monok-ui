@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monok UI — V3 Porcelain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      padding-bottom: 44px;
+      position: relative;
+      overflow-x: hidden;
+      transition: background 0.42s cubic-bezier(0.22, 1, 0.36, 1), color 0.32s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Grain & ambient lighting */
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      opacity: var(--grain-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    body::after {
+      content: ""; position: fixed; top: -180px; left: 50%; transform: translateX(-50%);
+      width: 900px; height: 340px; border-radius: 50%;
+      background: var(--ambient-glow); filter: blur(80px);
+      pointer-events: none; z-index: 0; transition: background 0.45s ease;
+    }
+
+    /* ---------------- THEME TOKENS ---------------- */
+    body[data-dir="v1"][data-mode="light"] {
+      --canvas: #F5F4F0; --surface: #FFFFFF; --surface-2: #ECEAE3;
+      --ink: #161614; --ink-2: #575650; --ink-3: #8C8A82;
+      --solid-bg: #161614; --solid-fg: #F5F4F0;
+      --accent: #9DF0B8; --accent-ink: #0C311C; --accent-text: #0C6B43;
+      --border: rgba(22, 22, 20, 0.09); --border-strong: rgba(22, 22, 20, 0.18);
+      --divider: 1px dashed rgba(22, 22, 20, 0.18);
+      --card-shadow: 0 1px 2px rgba(22, 22, 20, 0.04), 0 12px 32px -12px rgba(22, 22, 20, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      --rim-light: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+      --spotlight: rgba(22, 22, 20, 0.035);
+      --ambient-glow: radial-gradient(circle, rgba(157, 240, 184, 0.24), transparent 70%);
+      --grain-opacity: 0.025;
+      --r-sm: 5px; --r-md: 8px; --r-lg: 14px; --r-sw: 999px; --r-thumb: 999px;
+      --sw-on-bg: #161614; --sw-on-thumb: #9DF0B8;
+      --dock-bg: rgba(22, 22, 20, 0.92); --dock-fg: #F5F4F0; --dock-chip: rgba(255, 255, 255, 0.12);
+      --font-body: 'Inter', -apple-system, sans-serif; --font-head: 'Inter', -apple-system, sans-serif;
+      --spring-ease: cubic-bezier(0.22, 1.25, 0.36, 1);
+    }
+    body[data-dir="v1"][data-mode="dark"] {
+      --canvas: #10100F; --surface: #181816; --surface-2: #232320;
+      --ink: #F4F3EE; --ink-2: #A6A49B; --ink-3: #706E66;
+      --solid-bg: #F4F3EE; --solid-fg: #10100F;
+      --accent: #9DF0B8; --accent-ink: #0A2817; --accent-text: #9DF0B8;
+      --border: rgba(244, 243, 238, 0.09); --border-strong: rgba(244, 243, 238, 0.18);
+      --divider: 1px dashed rgba(244, 243, 238, 0.15);
+      --card-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --rim-light: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+      --spotlight: rgba(157, 240, 184, 0.06);
+      --ambient-glow: radial-gradient(circle, rgba(157, 240, 184, 0.12), transparent 70%);
+      --grain-opacity: 0.04;
+      --r-sm: 5px; --r-md: 8px; --r-lg: 14px; --r-sw: 999px; --r-thumb: 999px;
+      --sw-on-bg: #9DF0B8; --sw-on-thumb: #0A2817;
+      --dock-bg: rgba(28, 28, 25, 0.92); --dock-fg: #F4F3EE; --dock-chip: rgba(255, 255, 255, 0.1);
+      --font-body: 'Inter', -apple-system, sans-serif; --font-head: 'Inter', -apple-system, sans-serif;
+      --spring-ease: cubic-bezier(0.22, 1.25, 0.36, 1);
+    }
+    body[data-dir="v2"][data-mode="dark"] {
+      --canvas: #070709; --surface: #111115; --surface-2: #1A1A21;
+      --ink: #F5F5F8; --ink-2: #9D9DA9; --ink-3: #646472;
+      --solid-bg: #F5F5F8; --solid-fg: #070709;
+      --accent: #D9F99D; --accent-ink: #070709; --accent-text: #D9F99D;
+      --border: rgba(255, 255, 255, 0.08); --border-strong: rgba(255, 255, 255, 0.17);
+      --divider: 1px solid rgba(255, 255, 255, 0.07);
+      --card-shadow: 0 18px 42px -14px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --rim-light: linear-gradient(90deg, transparent, rgba(217, 249, 157, 0.4), rgba(255, 255, 255, 0.28), transparent);
+      --spotlight: rgba(217, 249, 157, 0.09);
+      --ambient-glow: radial-gradient(circle, rgba(217, 249, 157, 0.14), transparent 70%);
+      --grain-opacity: 0.045;
+      --r-sm: 4px; --r-md: 6px; --r-lg: 10px; --r-sw: 5px; --r-thumb: 3px;
+      --sw-on-bg: #D9F99D; --sw-on-thumb: #070709;
+      --dock-bg: rgba(15, 15, 19, 0.92); --dock-fg: #F5F5F8; --dock-chip: rgba(255, 255, 255, 0.1);
+      --font-body: 'Inter', -apple-system, sans-serif; --font-head: 'Space Grotesk', 'Inter', sans-serif;
+      --spring-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    body[data-dir="v2"][data-mode="light"] {
+      --canvas: #EEF0F4; --surface: #FFFFFF; --surface-2: #E2E5EC;
+      --ink: #0C0C10; --ink-2: #4D4D59; --ink-3: #7E7E8C;
+      --solid-bg: #0C0C10; --solid-fg: #F5F5F8;
+      --accent: #0C0C10; --accent-ink: #D9F99D; --accent-text: #4D7C0F;
+      --border: rgba(12, 12, 16, 0.09); --border-strong: rgba(12, 12, 16, 0.2);
+      --divider: 1px solid rgba(12, 12, 16, 0.08);
+      --card-shadow: 0 2px 6px rgba(12, 12, 16, 0.05), 0 12px 28px -12px rgba(12, 12, 16, 0.1), inset 0 1px 0 rgba(255, 255, 255, 1);
+      --rim-light: linear-gradient(90deg, transparent, rgba(255, 255, 255, 1), transparent);
+      --spotlight: rgba(12, 12, 16, 0.04);
+      --ambient-glow: radial-gradient(circle, rgba(217, 249, 157, 0.3), transparent 70%);
+      --grain-opacity: 0.022;
+      --r-sm: 4px; --r-md: 6px; --r-lg: 10px; --r-sw: 5px; --r-thumb: 3px;
+      --sw-on-bg: #0C0C10; --sw-on-thumb: #D9F99D;
+      --dock-bg: rgba(12, 12, 16, 0.94); --dock-fg: #F5F5F8; --dock-chip: rgba(255, 255, 255, 0.12);
+      --font-body: 'Inter', -apple-system, sans-serif; --font-head: 'Space Grotesk', 'Inter', sans-serif;
+      --spring-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    body[data-dir="v3"][data-mode="light"] {
+      --canvas: #EFECE6; --surface: #FCFBF8; --surface-2: #E4DFD5;
+      --ink: #181614; --ink-2: #5C574F; --ink-3: #8B847A;
+      --solid-bg: #1B1917; --solid-fg: #FCFBF8;
+      --accent: #E84A2F; --accent-ink: #FFFFFF; --accent-text: #D1391F;
+      --border: rgba(24, 22, 20, 0.09); --border-strong: rgba(24, 22, 20, 0.18);
+      --divider: 1px solid rgba(24, 22, 20, 0.08);
+      --card-shadow: 0 1px 1px rgba(24, 22, 20, 0.05), 0 8px 22px -6px rgba(24, 22, 20, 0.08), inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+      --rim-light: linear-gradient(90deg, transparent, rgba(255, 255, 255, 1), transparent);
+      --spotlight: rgba(232, 74, 47, 0.045);
+      --ambient-glow: radial-gradient(circle, rgba(232, 74, 47, 0.13), transparent 70%);
+      --grain-opacity: 0.028;
+      --r-sm: 8px; --r-md: 11px; --r-lg: 18px; --r-sw: 999px; --r-thumb: 999px;
+      --sw-on-bg: #E84A2F; --sw-on-thumb: #FFFFFF;
+      --dock-bg: rgba(252, 251, 248, 0.92); --dock-fg: #181614; --dock-chip: #E8E3D9;
+      --font-body: 'Inter', -apple-system, sans-serif; --font-head: 'Inter', -apple-system, sans-serif;
+      --spring-ease: cubic-bezier(0.34, 1.48, 0.64, 1);
+    }
+    body[data-dir="v3"][data-mode="dark"] {
+      --canvas: #141311; --surface: #1F1D1A; --surface-2: #2B2823;
+      --ink: #F5F2EB; --ink-2: #AEA79B; --ink-3: #7A7368;
+      --solid-bg: #F5F2EB; --solid-fg: #141311;
+      --accent: #F15A3E; --accent-ink: #FFFFFF; --accent-text: #F77961;
+      --border: rgba(245, 242, 235, 0.09); --border-strong: rgba(245, 242, 235, 0.18);
+      --divider: 1px solid rgba(245, 242, 235, 0.08);
+      --card-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --rim-light: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+      --spotlight: rgba(241, 90, 62, 0.075);
+      --ambient-glow: radial-gradient(circle, rgba(241, 90, 62, 0.15), transparent 70%);
+      --grain-opacity: 0.04;
+      --r-sm: 8px; --r-md: 11px; --r-lg: 18px; --r-sw: 999px; --r-thumb: 999px;
+      --sw-on-bg: #F15A3E; --sw-on-thumb: #FFFFFF;
+      --dock-bg: rgba(31, 29, 26, 0.94); --dock-fg: #F5F2EB; --dock-chip: rgba(255, 255, 255, 0.1);
+      --font-body: 'Inter', -apple-system, sans-serif; --font-head: 'Inter', -apple-system, sans-serif;
+      --spring-ease: cubic-bezier(0.34, 1.48, 0.64, 1);
+    }
+
+    body[data-dir="v2"] .grid-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+      background-size: 28px 28px; opacity: 0.5;
+      mask-image: radial-gradient(ellipse 80% 65% at 50% 25%, #000 35%, transparent 100%);
+    }
+    body:not([data-dir="v2"]) .grid-bg { display: none; }
+
+    .wrap { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+    /* Top bar */
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; padding: 20px 0; border-bottom: var(--divider);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: var(--r-sm);
+      background: var(--solid-bg); color: var(--solid-fg);
+      display: grid; place-items: center; font-family: var(--font-head); font-weight: 700; font-size: 13px;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pill-group {
+      position: relative; display: inline-flex; align-items: center;
+      padding: 3px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .pill-slider {
+      position: absolute; top: 3px; left: 3px; height: calc(100% - 6px); border-radius: 7px;
+      background: var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,0.14), 0 0 0 1px var(--border);
+      transition: transform 0.42s var(--spring-ease), width 0.36s var(--spring-ease);
+      pointer-events: none;
+    }
+    .pill-btn {
+      position: relative; z-index: 1; appearance: none; border: none; cursor: pointer;
+      padding: 6px 14px; border-radius: 7px; background: transparent; color: var(--ink-3);
+      font-size: 12px; font-weight: 500; transition: color 0.2s ease;
+    }
+    .pill-btn[aria-selected="true"] { color: var(--ink); font-weight: 600; }
+
+    /* Hero */
+    .hero {
+      padding: 46px 0 36px; border-bottom: var(--divider);
+      display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 32px; align-items: end;
+    }
+    .kicker { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .led {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 0 0 var(--accent); animation: pulse 2.4s ease-out infinite;
+    }
+    @keyframes pulse { 0%{box-shadow:0 0 0 0 var(--accent)} 70%{box-shadow:0 0 0 7px transparent} 100%{box-shadow:0 0 0 0 transparent} }
+    .hero h1 {
+      font-family: var(--font-head); font-size: clamp(40px, 4.8vw, 64px);
+      line-height: 0.99; letter-spacing: -0.045em; font-weight: 600;
+    }
+    body[data-dir="v1"] .hero h1 em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.15em; }
+    body[data-dir="v2"] .hero h1 em { font-style: normal; color: var(--ink-3); }
+    body[data-dir="v3"] .hero h1 em { font-style: normal; color: var(--accent-text); }
+
+    .hero-right { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+    .hero-right p { font-size: 14px; color: var(--ink-2); line-height: 1.65; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Kinetic Roll-Up Button & Morphing Button */
+    .btn-roll {
+      position: relative; overflow: hidden; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 38px; padding: 0 18px; border-radius: var(--r-md);
+      background: var(--surface); color: var(--ink);
+      border: 1px solid var(--border-strong); box-shadow: var(--card-shadow);
+      font-size: 13px; font-weight: 500;
+      transition: background 0.32s cubic-bezier(0.19, 1, 0.22, 1), color 0.32s ease, border-color 0.32s ease, transform 0.15s ease;
+    }
+    .btn-roll:hover { background: var(--solid-bg); color: var(--solid-fg); border-color: var(--solid-bg); }
+    .btn-roll:active { transform: scale(0.96); }
+    .roll-mask { display: inline-flex; flex-direction: column; height: 18px; line-height: 18px; overflow: hidden; }
+    .roll-mask span { display: block; transition: transform 0.42s cubic-bezier(0.19, 1, 0.22, 1); }
+    .btn-roll:hover .roll-mask span { transform: translateY(-100%); }
+
+    .btn-morph {
+      position: relative; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 38px; min-width: 140px; padding: 0 18px; border-radius: var(--r-md);
+      background: var(--solid-bg); color: var(--solid-fg); border: 1px solid transparent;
+      font-size: 13px; font-weight: 600;
+      box-shadow: 0 6px 18px -6px rgba(0,0,0,0.32), inset 0 1px 0 rgba(255,255,255,0.16);
+      transition: background 0.35s ease, color 0.35s ease, transform 0.15s ease;
+    }
+    .btn-morph:active { transform: scale(0.96); }
+    .btn-morph[data-state="done"] { background: var(--accent); color: var(--accent-ink); }
+    .spinner { width: 14px; height: 14px; border-radius: 50%; border: 1.8px solid currentColor; border-top-color: transparent; animation: spin 0.65s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .check-path { stroke-dasharray: 24; stroke-dashoffset: 24; animation: draw 0.38s ease forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+
+    /* Main Grid */
+    .grid { display: grid; grid-template-columns: 1.32fr 0.82fr; gap: 22px; padding-top: 28px; align-items: stretch; }
+    .col { display: flex; flex-direction: column; gap: 18px; }
+
+    .panel {
+      position: relative; overflow: hidden; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--r-lg);
+      padding: 20px; box-shadow: var(--card-shadow); transition: border-color 0.25s ease;
+    }
+    .panel::before { content: ""; position: absolute; top: 0; left: 10%; right: 10%; height: 1px; background: var(--rim-light); pointer-events: none; }
+    .panel::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 0%), var(--spotlight), transparent 70%);
+      opacity: 0; transition: opacity 0.3s ease;
+    }
+    .panel:hover { border-color: var(--border-strong); }
+    .panel:hover::after { opacity: 1; }
+    .panel > * { position: relative; z-index: 1; }
+
+    .panel-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 13px; margin-bottom: 16px; border-bottom: var(--divider); }
+    .panel-title { display: inline-flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 600; }
+    .idx { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 4px; background: var(--surface-2); color: var(--ink-2); }
+
+    /* Stretchy Switch */
+    .sw-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 13px 15px; border-radius: var(--r-md); background: var(--canvas); border: 1px solid var(--border); margin-bottom: 18px;
+    }
+    .mk-switch {
+      width: 48px; height: 28px; padding: 3px; border-radius: var(--r-sw);
+      border: 1px solid var(--border-strong); background: var(--surface-2); cursor: pointer; flex-shrink: 0;
+      transition: background 0.28s var(--spring-ease), border-color 0.25s ease;
+    }
+    .mk-switch[data-state="checked"] { background: var(--sw-on-bg); border-color: var(--sw-on-bg); }
+    .mk-switch-thumb {
+      display: block; width: 20px; height: 20px; border-radius: var(--r-thumb);
+      background: var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,0.28);
+      transition: transform 0.38s var(--spring-ease), width 0.18s ease, background 0.25s ease;
+    }
+    .mk-switch:active .mk-switch-thumb { width: 26px; }
+    .mk-switch[data-state="checked"] .mk-switch-thumb { transform: translateX(20px); background: var(--sw-on-thumb); }
+    .mk-switch[data-state="checked"]:active .mk-switch-thumb { transform: translateX(14px); width: 26px; }
+
+    /* Slider */
+    .slider-track { position: relative; height: 30px; display: flex; align-items: center; cursor: ew-resize; user-select: none; touch-action: none; }
+    .slider-rail { position: relative; width: 100%; height: 6px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; }
+    .slider-fill { height: 100%; background: var(--solid-bg); border-radius: 999px; }
+    body[data-dir="v2"] .slider-fill, body[data-dir="v3"] .slider-fill { background: var(--accent); }
+    .slider-ticks { position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: center; padding: 0 10px; pointer-events: none; }
+    .slider-ticks i { width: 1px; height: 6px; background: var(--border-strong); opacity: 0.55; }
+    .slider-knob {
+      position: absolute; top: 50%; width: 20px; height: 20px; transform: translate(-50%, -50%);
+      border-radius: var(--r-thumb); background: var(--surface); border: 2px solid var(--solid-bg);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.22); transition: transform 0.16s var(--spring-ease);
+    }
+    .slider-track.dragging .slider-knob { transform: translate(-50%, -50%) scale(1.18); }
+    .slider-tip {
+      position: absolute; bottom: calc(100% + 5px); left: 50%;
+      transform: translateX(-50%) rotate(var(--tilt, 0deg)) scale(0.85); opacity: 0; pointer-events: none;
+      padding: 3px 8px; border-radius: 5px; background: var(--solid-bg); color: var(--solid-fg);
+      font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 600;
+      transition: opacity 0.18s ease, transform 0.18s var(--spring-ease);
+    }
+    .slider-track:hover .slider-tip, .slider-track.dragging .slider-tip { opacity: 1; transform: translateX(-50%) rotate(var(--tilt, 0deg)) scale(1); }
+
+    /* Code box + Toast deck */
+    .code-box {
+      padding: 13px 15px; border-radius: var(--r-md); background: var(--canvas); border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-2);
+      overflow-x: auto; transition: opacity 0.18s ease, transform 0.24s var(--spring-ease);
+    }
+    .code-box.swap { opacity: 0; transform: translateY(4px); }
+    .code-box b { color: var(--accent-text); font-weight: 600; }
+
+    .toast-stage { position: relative; height: 96px; cursor: pointer; }
+    .toast-card {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 15px; border-radius: var(--r-md);
+      background: var(--canvas); border: 1px solid var(--border-strong);
+      box-shadow: 0 10px 24px -10px rgba(0,0,0,0.22);
+      transition: transform 0.42s var(--spring-ease), opacity 0.32s ease; transform-origin: bottom center;
+    }
+    .toast-card[data-idx="0"] { z-index: 3; transform: translateY(0) scale(1); opacity: 1; }
+    .toast-card[data-idx="1"] { z-index: 2; transform: translateY(-11px) scale(0.95); opacity: 0.78; }
+    .toast-card[data-idx="2"] { z-index: 1; transform: translateY(-21px) scale(0.9); opacity: 0.48; }
+    .toast-stage:hover .toast-card[data-idx="1"] { transform: translateY(-22px) scale(0.97); opacity: 0.94; }
+    .toast-stage:hover .toast-card[data-idx="2"] { transform: translateY(-42px) scale(0.94); opacity: 0.82; }
+
+    /* RN Phone */
+    .rn-device {
+      flex: 1; border-radius: 36px; padding: 10px; background: var(--solid-bg);
+      box-shadow: 0 26px 56px -18px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.2);
+      display: flex; flex-direction: column; min-height: 540px;
+    }
+    body[data-mode="dark"] .rn-device { background: #1E1E24; border: 1px solid rgba(255,255,255,0.16); }
+    .rn-viewport { position: relative; flex: 1; border-radius: 27px; overflow: hidden; background: #000; display: flex; flex-direction: column; }
+    .rn-screen {
+      flex: 1; display: flex; flex-direction: column; background: var(--canvas); color: var(--ink);
+      padding: 14px 16px 16px; transform-origin: top center;
+      transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1), border-radius 0.45s cubic-bezier(0.32, 0.72, 0, 1), filter 0.35s ease;
+    }
+    .rn-viewport.sheet-open .rn-screen { transform: scale(0.925) translateY(10px); border-radius: 18px; filter: brightness(0.84); }
+    .rn-card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 14px; margin-bottom: 12px; box-shadow: var(--card-shadow); }
+    .haptic-ring { position: absolute; right: 24px; top: 50%; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--accent-text); transform: translate(50%,-50%) scale(0.5); opacity: 0; pointer-events: none; }
+    .haptic-ring.ping { animation: ping 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes ping { 0%{transform:translate(50%,-50%) scale(0.6); opacity:0.9} 100%{transform:translate(50%,-50%) scale(2.5); opacity:0} }
+    .rn-backdrop { position: absolute; inset: 0; z-index: 20; background: rgba(0,0,0,0.4); opacity: 0; pointer-events: none; transition: opacity 0.32s ease; display: flex; align-items: flex-end; }
+    .rn-viewport.sheet-open .rn-backdrop { opacity: 1; pointer-events: auto; }
+    .rn-sheet {
+      width: 100%; background: var(--surface); color: var(--ink); border-top: 1px solid var(--border-strong);
+      border-radius: 22px 22px 0 0; padding: 10px 16px 22px; transform: translateY(105%);
+      transition: transform 0.44s cubic-bezier(0.32, 0.72, 0, 1); touch-action: none; user-select: none;
+    }
+    .rn-viewport.sheet-open .rn-sheet { transform: translateY(0); }
+    .rn-sheet.dragging { transition: none; }
+    .rn-opt { display: flex; justify-content: space-between; align-items: center; padding: 11px 10px; border-radius: var(--r-md); cursor: pointer; font-size: 13px; }
+    .rn-opt:hover { background: var(--canvas); }
+    .rn-opt[data-picked="true"] { font-weight: 600; color: var(--accent-text); }
+
+    .rn-tabbar { position: relative; margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); padding: 4px; border-radius: 999px; background: var(--dock-bg); color: var(--dock-fg); border: 1px solid rgba(255,255,255,0.12); }
+    .rn-tab-pill { position: absolute; top: 4px; left: 4px; bottom: 4px; width: calc(33.333% - 3px); border-radius: 999px; background: var(--accent); transition: transform 0.38s var(--spring-ease); pointer-events: none; }
+    .rn-tab-btn { position: relative; z-index: 1; border: none; background: transparent; cursor: pointer; height: 28px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; color: var(--dock-fg); opacity: 0.72; }
+    .rn-tab-btn[data-active="true"] { color: var(--accent-ink); opacity: 1; }
+
+    /* Floating Expandable Awwwards Dock */
+    .dock-fixed { position: sticky; bottom: 22px; margin: 28px auto 0; z-index: 50; width: 430px; max-width: calc(100% - 28px); }
+    .dock-tray {
+      background: var(--dock-bg); color: var(--dock-fg); backdrop-filter: blur(22px);
+      border: 1px solid var(--border-strong); border-radius: 16px;
+      box-shadow: 0 22px 54px -10px rgba(0,0,0,0.4); overflow: hidden;
+    }
+    .dock-drawer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+    .dock-tray.expanded .dock-drawer { grid-template-rows: 1fr; }
+    .dock-drawer-inner { overflow: hidden; }
+    .dock-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 14px 14px 10px; border-bottom: 1px solid rgba(255,255,255,0.09); }
+    .dock-card { padding: 10px 12px; border-radius: 10px; background: var(--dock-chip); opacity: 0; transform: translateY(8px); transition: opacity 0.28s ease, transform 0.32s var(--spring-ease); }
+    .dock-tray.expanded .dock-card { opacity: 1; transform: translateY(0); }
+    .dock-tray.expanded .dock-card:nth-child(2) { transition-delay: 0.04s; }
+    .dock-tray.expanded .dock-card:nth-child(3) { transition-delay: 0.08s; }
+    .dock-tray.expanded .dock-card:nth-child(4) { transition-delay: 0.12s; }
+    .dock-bar { display: flex; align-items: center; justify-content: space-between; padding: 6px; }
+    .dock-links { position: relative; display: inline-flex; align-items: center; gap: 2px; }
+    .dock-ind { position: absolute; top: 0; left: 0; height: 100%; border-radius: 10px; background: var(--dock-chip); transition: transform 0.38s var(--spring-ease), width 0.35s var(--spring-ease); pointer-events: none; }
+    .dock-link { position: relative; z-index: 1; border: none; background: transparent; cursor: pointer; height: 32px; padding: 0 13px; border-radius: 10px; color: var(--dock-fg); opacity: 0.72; font-size: 12px; font-weight: 500; }
+    .dock-link[data-active="true"], .dock-link:hover { opacity: 1; }
+    .dock-btn { border: none; cursor: pointer; height: 32px; padding: 0 14px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+    .dock-btn svg { transition: transform 0.36s var(--spring-ease); }
+    .dock-tray.expanded .dock-btn svg { transform: rotate(45deg); }
+
+    /* Blur Spring Dialog */
+    .dialog-mask { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,0.45); backdrop-filter: blur(8px); opacity: 0; pointer-events: none; display: grid; place-items: center; transition: opacity 0.28s ease; }
+    .dialog-mask.open { opacity: 1; pointer-events: auto; }
+    .dialog-box { width: min(460px, 92%); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-lg); padding: 24px; box-shadow: 0 28px 64px rgba(0,0,0,0.35); transform: scale(0.94) translateY(10px); transition: transform 0.38s var(--spring-ease); }
+    .dialog-mask.open .dialog-box { transform: scale(1) translateY(0); }
+
+    @media (max-width: 900px) { .hero, .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body data-dir="v3" data-mode="light">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">M.</div>
+        <strong style="font-size:15px; letter-spacing:-0.02em;">Monok UI</strong>
+        <span class="mono">/ KINETIC CRAFT STUDIO</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <div class="pill-group" id="dirGroup">
+          <div class="pill-slider" id="dirSlider"></div>
+          <button class="pill-btn" aria-selected="true" data-dir="v1" type="button">01 · Atelier</button>
+          <button class="pill-btn" aria-selected="false" data-dir="v2" type="button">02 · Obsidian</button>
+          <button class="pill-btn" aria-selected="false" data-dir="v3" type="button">03 · Porcelain</button>
+        </div>
+        <button class="btn-roll" style="height:34px; padding:0 14px; font-family:'JetBrains Mono',monospace; font-size:11px;" id="modeBtn" type="button">
+          <span class="roll-mask"><span id="modeA">LIGHT</span><span id="modeB">DARK</span></span>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="kicker"><span class="led"></span><span class="mono" id="kickerText">01 / MONOK ATELIER · EDITORIAL MOTION</span></div>
+        <h1 id="heroTitle">Tactile <em>monochrome</em>, in motion.</h1>
+      </div>
+      <div class="hero-right">
+        <p>面向 React、Vue、Angular 与 React Native 的跨端极简组件系统。点击按钮、长按开关、拖拽滑块与 RN 底部抽屉，感受真实物理阻尼与光学材质。</p>
+        <div class="actions">
+          <button class="btn-roll" type="button" id="openDialogBtn">
+            <span class="roll-mask"><span>Open Spring Dialog</span><span>Open Spring Dialog</span></span>
+          </button>
+          <button class="btn-morph" type="button" id="morphBtn" data-state="idle">
+            <span id="morphIcon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+            <span id="morphText">Compile IR</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <main class="grid">
+      <div class="col">
+        <section class="panel spot">
+          <div class="panel-head">
+            <span class="panel-title"><span class="idx">01</span> Tactile Physics Primitives</span>
+            <span class="mono" id="physTag">SPRING · 120HZ</span>
+          </div>
+          <div class="sw-row">
+            <div>
+              <div style="font-size:13.5px; font-weight:600;">Liquid Thumb Detent</div>
+              <div class="mono" style="margin-top:2px;">PRESS &amp; HOLD TO FEEL ELASTIC STRETCH</div>
+            </div>
+            <button class="mk-switch" id="webSwitch" type="button" data-state="checked"><span class="mk-switch-thumb"></span></button>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px;">
+            <span class="mono">SPRING STIFFNESS (DRAG FOR VELOCITY TILT)</span>
+            <span class="mono" style="font-size:13px; color:var(--accent-text); font-weight:700;" id="sliderReadout">280 N/m</span>
+          </div>
+          <div class="slider-track" id="sliderTrack">
+            <div class="slider-rail">
+              <div class="slider-fill" id="sliderFill" style="width:62%"></div>
+              <div class="slider-ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="slider-knob" id="sliderKnob" style="left:62%"><div class="slider-tip" id="sliderTip">280</div></div>
+          </div>
+        </section>
+
+        <section class="panel spot">
+          <div class="panel-head">
+            <span class="panel-title"><span class="idx">02</span> Zero-DOM Core Adapters</span>
+            <div class="pill-group" id="fwGroup">
+              <div class="pill-slider" id="fwSlider"></div>
+              <button class="pill-btn" aria-selected="true" data-fw="react" type="button">React</button>
+              <button class="pill-btn" aria-selected="false" data-fw="vue" type="button">Vue</button>
+              <button class="pill-btn" aria-selected="false" data-fw="angular" type="button">Angular</button>
+              <button class="pill-btn" aria-selected="false" data-fw="rn" type="button">RN</button>
+            </div>
+          </div>
+          <div class="code-box" id="codeBox">&lt;<b>Monok.Switch</b> checked={on} spring="snappy" /&gt;</div>
+        </section>
+
+        <section class="panel spot">
+          <div class="panel-head">
+            <span class="panel-title"><span class="idx">03</span> Depth-Stacked Notifications</span>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="mono">HOVER TO FAN</span>
+              <button class="btn-roll" style="height:28px; padding:0 12px; font-size:11px; border-radius:999px;" id="pushToastBtn" type="button">
+                <span class="roll-mask" style="height:15px; line-height:15px;"><span>+ Push Toast</span><span>+ Push Toast</span></span>
+              </button>
+            </div>
+          </div>
+          <div class="toast-stage" id="toastStage">
+            <div class="toast-card" data-idx="2"><span style="font-size:12px; color:var(--ink-2);">Angular Signals CVA synced</span><span class="mono">0.4MS</span></div>
+            <div class="toast-card" data-idx="1"><span style="font-size:12px; color:var(--ink-2);">RN StyleSheet split: container / text</span><span class="mono">FABRIC</span></div>
+            <div class="toast-card" data-idx="0"><span style="font-size:12.5px; font-weight:600;">Tokens compiled to CSS + RN</span><span class="mono" style="color:var(--accent-text);">JUST NOW</span></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="col">
+        <div class="rn-device">
+          <div class="rn-viewport" id="rnViewport">
+            <div class="rn-screen">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; padding:0 4px;">
+                <span class="mono">9:41</span>
+                <div style="width:78px; height:20px; border-radius:99px; background:#0A0A0C;"></div>
+                <span class="mono">120Hz</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:flex-end; padding-bottom:12px; margin-bottom:14px; border-bottom:var(--divider);">
+                <div>
+                  <div class="mono">REACT NATIVE</div>
+                  <div style="font-family:var(--font-head); font-size:19px; font-weight:700; letter-spacing:-0.03em;">Native Craft</div>
+                </div>
+                <span class="mono" style="color:var(--accent-text);">REANIMATED</span>
+              </div>
+
+              <div class="rn-card">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <div>
+                    <div style="font-size:13px; font-weight:600;">Taptic Detent</div>
+                    <div class="mono" style="margin-top:2px;">TAP TO PULSE HAPTIC</div>
+                  </div>
+                  <button class="mk-switch" id="rnSwitch" type="button" data-state="checked"><span class="mk-switch-thumb"></span></button>
+                </div>
+                <span class="haptic-ring" id="hapticRing"></span>
+              </div>
+
+              <div class="rn-card">
+                <div class="mono" style="margin-bottom:5px;">ADAPTIVE SHEET · DRAGGABLE</div>
+                <div style="font-size:13.5px; font-weight:600; margin-bottom:12px;" id="rnChoiceLabel">Spring BottomSheet</div>
+                <button class="btn-morph" style="width:100%; height:36px;" id="openRnSheet" type="button">Open Scale-Behind Sheet</button>
+              </div>
+
+              <div class="rn-card">
+                <div style="display:flex; justify-content:space-between;"><span class="mono">OVERLAY ENGINE</span><span class="mono" style="color:var(--accent-text);">PORTALHOST</span></div>
+                <p style="font-size:12px; color:var(--ink-2); margin-top:6px;">Drag the handle down to dismiss with native rubber-band resistance.</p>
+              </div>
+
+              <div class="rn-tabbar">
+                <div class="rn-tab-pill" id="rnTabPill"></div>
+                <button class="rn-tab-btn" data-active="true" data-i="0" type="button">UI</button>
+                <button class="rn-tab-btn" data-i="1" type="button">MOTION</button>
+                <button class="rn-tab-btn" data-i="2" type="button">TOKENS</button>
+              </div>
+            </div>
+
+            <div class="rn-backdrop" id="rnBackdrop">
+              <div class="rn-sheet" id="rnSheet">
+                <div id="rnGrabber" style="padding:4px 0 14px; cursor:grab; display:grid; place-items:center;"><div style="width:40px; height:4px; border-radius:99px; background:var(--border-strong);"></div></div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                  <strong style="font-size:14px;">Presentation Mode</strong>
+                  <span class="mono">DRAG ↓</span>
+                </div>
+                <div class="rn-opt" data-picked="true" data-val="Spring BottomSheet"><span>Spring BottomSheet</span><span class="mono">GESTURE</span></div>
+                <div class="rn-opt" data-val="PortalHost Overlay"><span>PortalHost Overlay</span><span class="mono">SAFE</span></div>
+                <div class="rn-opt" data-val="Anchored Popover"><span>Anchored Popover</span><span class="mono">TABLET</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Awwwards Morphing Floating Dock -->
+  <div class="dock-fixed">
+    <div class="dock-tray" id="dockTray">
+      <div class="dock-drawer">
+        <div class="dock-drawer-inner">
+          <div class="dock-grid">
+            <div class="dock-card"><strong style="font-size:12px;">@monok-ui/core</strong><div class="mono" style="color:var(--dock-fg); opacity:0.55; margin-top:2px;">ZERO-DOM FSM</div></div>
+            <div class="dock-card"><strong style="font-size:12px;">@monok-ui/compiler</strong><div class="mono" style="color:var(--dock-fg); opacity:0.55; margin-top:2px;">CSS + RN IR</div></div>
+            <div class="dock-card"><strong style="font-size:12px;">@monok-ui/react-native</strong><div class="mono" style="color:var(--dock-fg); opacity:0.55; margin-top:2px;">SHEET · HAPTIC</div></div>
+            <div class="dock-card"><strong style="font-size:12px;">Motion Curves</strong><div class="mono" style="color:var(--dock-fg); opacity:0.55; margin-top:2px;">SPRING 120HZ</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="dock-bar">
+        <div class="dock-links" id="dockNav">
+          <div class="dock-ind" id="dockInd"></div>
+          <button class="dock-link" data-active="true" type="button">Components</button>
+          <button class="dock-link" type="button">Motion</button>
+          <button class="dock-link" type="button">Tokens</button>
+        </div>
+        <button class="dock-btn" id="dockToggle" type="button">
+          <span>INDEX</span>
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spring Blur Dialog -->
+  <div class="dialog-mask" id="dialogMask">
+    <div class="dialog-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; margin-bottom:14px; border-bottom:var(--divider);">
+        <strong style="font-size:15px;">Monok Spring Dialog</strong>
+        <span class="mono">ESC · FOCUS TRAP</span>
+      </div>
+      <p style="font-size:13.5px; color:var(--ink-2); margin-bottom:20px; line-height:1.6;">
+        同一份 <code>DialogMachine</code> 状态机：Web 端由 <code>@monok-ui/dom</code> 提供毛玻璃遮罩、弹簧入场与焦点陷阱；React Native 端自动切换至 PortalHost 或原生手势 BottomSheet。
+      </p>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button class="btn-roll" style="height:34px; padding:0 14px;" id="closeDialogBtn" type="button"><span class="roll-mask"><span>Close</span><span>Close</span></span></button>
+        <button class="btn-morph" style="height:34px; min-width:100px;" id="confirmDialogBtn" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const body = document.body;
+    const meta = {
+      v1: { mode: 'light', kicker: '01 / MONOK ATELIER · EDITORIAL MOTION', title: 'Tactile <em>monochrome</em>, in motion.', phys: 'SPRING · 120HZ' },
+      v2: { mode: 'dark', kicker: '02 / MONOK OBSIDIAN · OPTICAL PRECISION', title: 'Machined <em>contrast</em>, in light.', phys: 'CRISP · DETENT' },
+      v3: { mode: 'light', kicker: '03 / MONOK PORCELAIN · SWISS TACTILE', title: 'Sculptural form, <em>elastic</em> feel.', phys: 'BOUNCY · TAPTIC' }
+    };
+    function movePill(slider, target) {
+      if (!slider || !target) return;
+      slider.style.width = target.offsetWidth + 'px';
+      slider.style.transform = `translateX(${target.offsetLeft - 3}px)`;
+    }
+    const dirGroup = document.getElementById('dirGroup');
+    const dirSlider = document.getElementById('dirSlider');
+    const dirBtns = dirGroup.querySelectorAll('.pill-btn');
+
+    function syncUI() {
+      const d = body.dataset.dir, m = body.dataset.mode;
+      document.getElementById('kickerText').textContent = meta[d].kicker;
+      document.getElementById('heroTitle').innerHTML = meta[d].title;
+      document.getElementById('physTag').textContent = meta[d].phys;
+      document.getElementById('modeA').textContent = m.toUpperCase();
+      document.getElementById('modeB').textContent = (m === 'light' ? 'DARK' : 'LIGHT');
+      dirBtns.forEach(b => b.setAttribute('aria-selected', String(b.dataset.dir === d)));
+      movePill(dirSlider, dirGroup.querySelector('[aria-selected="true"]'));
+    }
+    dirBtns.forEach(btn => btn.addEventListener('click', () => {
+      body.dataset.dir = btn.dataset.dir;
+      body.dataset.mode = meta[btn.dataset.dir].mode;
+      syncUI();
+    }));
+    document.getElementById('modeBtn').addEventListener('click', () => {
+      body.dataset.mode = body.dataset.mode === 'light' ? 'dark' : 'light';
+      syncUI();
+    });
+
+    document.querySelectorAll('.spot').forEach(c => c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }));
+
+    const morphBtn = document.getElementById('morphBtn'), morphIcon = document.getElementById('morphIcon'), morphText = document.getElementById('morphText');
+    let busy = false;
+    morphBtn.addEventListener('click', () => {
+      if (busy) return; busy = true;
+      morphBtn.dataset.state = 'loading';
+      morphIcon.innerHTML = '<span class="spinner"></span>';
+      morphText.textContent = 'Building…';
+      setTimeout(() => {
+        morphBtn.dataset.state = 'done';
+        morphIcon.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><polyline class="check-path" points="20 6 9 17 4 12"/></svg>';
+        morphText.textContent = 'Synced ✓';
+        pushToast('Style IR compiled in 1.2ms', '4 TARGETS');
+      }, 650);
+      setTimeout(() => {
+        morphBtn.dataset.state = 'idle';
+        morphIcon.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>';
+        morphText.textContent = 'Compile IR'; busy = false;
+      }, 2100);
+    });
+
+    const webSw = document.getElementById('webSwitch');
+    webSw.addEventListener('click', () => { webSw.dataset.state = webSw.dataset.state === 'checked' ? 'unchecked' : 'checked'; });
+    const rnSw = document.getElementById('rnSwitch'), ring = document.getElementById('hapticRing');
+    rnSw.addEventListener('click', () => {
+      rnSw.dataset.state = rnSw.dataset.state === 'checked' ? 'unchecked' : 'checked';
+      ring.classList.remove('ping'); void ring.offsetWidth; ring.classList.add('ping');
+    });
+
+    const track = document.getElementById('sliderTrack'), fill = document.getElementById('sliderFill'), knob = document.getElementById('sliderKnob'), tip = document.getElementById('sliderTip'), readout = document.getElementById('sliderReadout');
+    let dragging = false, lx = 0, tr;
+    function moveSlider(cx) {
+      const r = track.getBoundingClientRect(), pct = Math.max(0, Math.min(1, (cx - r.left) / r.width)), val = Math.round(120 + pct * 260);
+      const tilt = Math.max(-14, Math.min(14, (cx - lx) * 0.9)); lx = cx;
+      fill.style.width = (pct * 100) + '%'; knob.style.left = (pct * 100) + '%';
+      tip.textContent = val; tip.style.setProperty('--tilt', tilt.toFixed(1) + 'deg'); readout.textContent = val + ' N/m';
+      clearTimeout(tr); tr = setTimeout(() => tip.style.setProperty('--tilt', '0deg'), 90);
+    }
+    track.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; track.classList.add('dragging'); track.setPointerCapture(e.pointerId); moveSlider(e.clientX); });
+    track.addEventListener('pointermove', e => { if (dragging) moveSlider(e.clientX); });
+    track.addEventListener('pointerup', () => { dragging = false; track.classList.remove('dragging'); });
+
+    const fwGroup = document.getElementById('fwGroup'), fwSlider = document.getElementById('fwSlider'), fwBtns = fwGroup.querySelectorAll('.pill-btn'), codeBox = document.getElementById('codeBox');
+    const codes = {
+      react: '&lt;<b>Monok.Switch</b> checked={on} spring="snappy" /&gt;',
+      vue: '&lt;<b>MkSwitch</b> v-model="on" :spring="280" /&gt;',
+      angular: '&lt;<b>mk-switch</b> [(checked)]="on" [formControl]="ctrl" /&gt;',
+      rn: '&lt;<b>Switch</b> checked={on} haptic="impactLight" /&gt;'
+    };
+    fwBtns.forEach(b => b.addEventListener('click', () => {
+      fwBtns.forEach(x => x.setAttribute('aria-selected', 'false')); b.setAttribute('aria-selected', 'true');
+      movePill(fwSlider, b); codeBox.classList.add('swap');
+      setTimeout(() => { codeBox.innerHTML = codes[b.dataset.fw]; codeBox.classList.remove('swap'); }, 140);
+    }));
+
+    const toastStage = document.getElementById('toastStage');
+    const samples = [['RN BottomSheet spring synced','REANIMATED'],['Vue 3 v-model parity passed','100% GREEN'],['Zero-DOM FSM snapshot emitted','2.4KB GZIP'],['OKLCH → HEX fallback compiled','NATIVE']];
+    let tc = 0;
+    function pushToast(m, b) {
+      toastStage.querySelectorAll('.toast-card').forEach(c => { const i = Number(c.dataset.idx) + 1; if (i > 2) c.remove(); else c.dataset.idx = String(i); });
+      const el = document.createElement('div'); el.className = 'toast-card'; el.dataset.idx = '0';
+      el.style.transform = 'translateY(18px) scale(0.95)'; el.style.opacity = '0';
+      el.innerHTML = `<span style="font-size:12.5px; font-weight:600;">${m}</span><span class="mono" style="color:var(--accent-text);">${b}</span>`;
+      toastStage.appendChild(el); requestAnimationFrame(() => { el.style.transform = ''; el.style.opacity = ''; });
+    }
+    document.getElementById('pushToastBtn').addEventListener('click', () => { const [m, b] = samples[tc++ % samples.length]; pushToast(m, b); });
+
+    const rnVp = document.getElementById('rnViewport'), rnBk = document.getElementById('rnBackdrop'), rnSh = document.getElementById('rnSheet'), rnGr = document.getElementById('rnGrabber');
+    document.getElementById('openRnSheet').addEventListener('click', () => { rnSh.style.transform = ''; rnVp.classList.add('sheet-open'); });
+    rnBk.addEventListener('click', e => { if (e.target === rnBk) rnVp.classList.remove('sheet-open'); });
+    document.querySelectorAll('.rn-opt').forEach(o => o.addEventListener('click', () => {
+      document.querySelectorAll('.rn-opt').forEach(x => x.removeAttribute('data-picked')); o.setAttribute('data-picked', 'true');
+      document.getElementById('rnChoiceLabel').textContent = o.dataset.val; rnVp.classList.remove('sheet-open');
+    }));
+    let sd = false, sy = 0, cdy = 0;
+    rnGr.addEventListener('pointerdown', e => { sd = true; sy = e.clientY; cdy = 0; rnSh.classList.add('dragging'); rnGr.setPointerCapture(e.pointerId); });
+    rnGr.addEventListener('pointermove', e => { if (!sd) return; const dy = e.clientY - sy; cdy = dy < 0 ? dy * 0.22 : dy; rnSh.style.transform = `translateY(${cdy}px)`; });
+    rnGr.addEventListener('pointerup', () => { if (!sd) return; sd = false; rnSh.classList.remove('dragging'); rnSh.style.transform = ''; if (cdy > 54) rnVp.classList.remove('sheet-open'); });
+
+    const rnTabPill = document.getElementById('rnTabPill'), rnTabBtns = document.querySelectorAll('.rn-tab-btn');
+    rnTabBtns.forEach(b => b.addEventListener('click', () => { rnTabBtns.forEach(x => x.removeAttribute('data-active')); b.setAttribute('data-active', 'true'); rnTabPill.style.transform = `translateX(${Number(b.dataset.i) * 100}%)`; }));
+
+    const dockTray = document.getElementById('dockTray'), dockNav = document.getElementById('dockNav'), dockInd = document.getElementById('dockInd'), dockLinks = dockNav.querySelectorAll('.dock-link');
+    function moveDock(t) { dockInd.style.width = t.offsetWidth + 'px'; dockInd.style.transform = `translateX(${t.offsetLeft}px)`; }
+    dockLinks.forEach(l => l.addEventListener('click', () => { dockLinks.forEach(x => x.removeAttribute('data-active')); l.setAttribute('data-active', 'true'); moveDock(l); }));
+    document.getElementById('dockToggle').addEventListener('click', () => dockTray.classList.toggle('expanded'));
+
+    const dMask = document.getElementById('dialogMask');
+    document.getElementById('openDialogBtn').addEventListener('click', () => dMask.classList.add('open'));
+    document.getElementById('closeDialogBtn').addEventListener('click', () => dMask.classList.remove('open'));
+    document.getElementById('confirmDialogBtn').addEventListener('click', () => { dMask.classList.remove('open'); pushToast('Dialog confirmed via Core FSM', 'ESCAPABLE'); });
+    dMask.addEventListener('click', e => { if (e.target === dMask) dMask.classList.remove('open'); });
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') dMask.classList.remove('open'); });
+
+    function init() {
+      syncUI();
+      movePill(fwSlider, fwGroup.querySelector('[aria-selected="true"]'));
+      moveDock(dockNav.querySelector('[data-active="true"]'));
+    }
+    window.addEventListener('load', init);
+    window.addEventListener('resize', init);
+    requestAnimationFrame(init);
+  </script>
+</body>
+</html>

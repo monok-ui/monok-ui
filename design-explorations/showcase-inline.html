@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monok UI — Interactive Craft & Motion Explorations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: transparent;
+      color: var(--foreground, #18181b);
+      font-family: var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* =====================================================================
+       OUTER CONTROL BAR (Blends seamlessly into T3 thread surface)
+       ===================================================================== */
+    .outer-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 12px;
+    }
+    .dir-pill-group {
+      position: relative; display: inline-flex; align-items: center;
+      padding: 3px; border-radius: 10px;
+      background: var(--secondary, rgba(128, 128, 134, 0.14));
+      border: 1px solid var(--border, rgba(128, 128, 134, 0.22));
+    }
+    .dir-slider {
+      position: absolute; top: 3px; left: 3px; height: calc(100% - 6px);
+      border-radius: 7px;
+      background: var(--card, #ffffff);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14), 0 0 0 1px var(--border, rgba(128, 128, 134, 0.2));
+      transition: transform 0.42s cubic-bezier(0.22, 1.28, 0.36, 1), width 0.38s cubic-bezier(0.22, 1.28, 0.36, 1);
+      pointer-events: none; z-index: 0;
+    }
+    .dir-btn {
+      position: relative; z-index: 1; appearance: none; border: none; cursor: pointer;
+      padding: 6px 13px; border-radius: 7px; background: transparent;
+      color: var(--muted-foreground, #71717a);
+      font-family: inherit; font-size: 12px; font-weight: 500;
+      transition: color 0.2s ease; white-space: nowrap;
+    }
+    .dir-btn[aria-selected="true"] { color: var(--foreground, #18181b); font-weight: 600; }
+
+    .mode-switch-btn {
+      appearance: none; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px;
+      height: 32px; padding: 0 12px; border-radius: 9px;
+      border: 1px solid var(--border, rgba(128, 128, 134, 0.24));
+      background: var(--card, transparent); color: var(--foreground, inherit);
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+    .mode-switch-btn:active { transform: scale(0.96); }
+    .mode-switch-btn svg { transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+    /* =====================================================================
+       MAIN THEMED STAGE — 3 DISTINCT CRAFT SYSTEMS (LIGHT + DARK EACH)
+       ===================================================================== */
+    .stage {
+      position: relative;
+      border-radius: 16px;
+      padding: 24px 22px 22px;
+      overflow: hidden;
+      background: var(--canvas);
+      color: var(--ink);
+      border: 1px solid var(--stage-border);
+      box-shadow: var(--stage-shadow);
+      font-family: var(--font-body);
+      transition: background 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.35s ease, border-color 0.35s ease;
+    }
+
+    /* Subtle archival paper / anodized metal grain overlay */
+    .stage::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      opacity: var(--grain-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    /* Ambient studio top light wash */
+    .stage::after {
+      content: ""; position: absolute; top: -120px; left: 50%; transform: translateX(-50%);
+      width: 560px; height: 240px; border-radius: 50%;
+      background: var(--ambient-glow); filter: blur(60px);
+      pointer-events: none; z-index: 0;
+      transition: background 0.45s ease;
+    }
+    .stage > * { position: relative; z-index: 1; }
+
+    /* ---------------- V1: MONOK ATELIER (Awwwards Gallery Editorial) ---------------- */
+    .stage[data-dir="v1"][data-mode="light"] {
+      --canvas: #F5F4F0;
+      --surface: #FFFFFF;
+      --surface-2: #ECEAE3;
+      --ink: #161614;
+      --ink-2: #575650;
+      --ink-3: #8C8A82;
+      --solid-bg: #161614;
+      --solid-fg: #F5F4F0;
+      --accent: #9DF0B8;
+      --accent-ink: #0C311C;
+      --accent-text: #0C6B43;
+      --border: rgba(22, 22, 20, 0.09);
+      --border-strong: rgba(22, 22, 20, 0.18);
+      --stage-border: rgba(22, 22, 20, 0.14);
+      --divider: 1px dashed rgba(22, 22, 20, 0.18);
+      --card-shadow: 0 1px 2px rgba(22, 22, 20, 0.04), 0 10px 28px -12px rgba(22, 22, 20, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --stage-shadow: 0 14px 40px -16px rgba(0, 0, 0, 0.12);
+      --rim-light: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+      --spotlight: rgba(22, 22, 20, 0.035);
+      --ambient-glow: radial-gradient(circle, rgba(157, 240, 184, 0.22), transparent 70%);
+      --grain-opacity: 0.025;
+      --r-sm: 5px; --r-md: 8px; --r-lg: 14px; --r-sw: 999px; --r-thumb: 999px;
+      --sw-on-bg: #161614; --sw-on-thumb: #9DF0B8;
+      --dock-bg: rgba(22, 22, 20, 0.92); --dock-fg: #F5F4F0; --dock-chip: rgba(255, 255, 255, 0.12);
+      --font-body: 'Inter', -apple-system, sans-serif;
+      --font-head: 'Inter', -apple-system, sans-serif;
+      --spring-ease: cubic-bezier(0.22, 1.25, 0.36, 1);
+    }
+    .stage[data-dir="v1"][data-mode="dark"] {
+      --canvas: #10100F;
+      --surface: #181816;
+      --surface-2: #232320;
+      --ink: #F4F3EE;
+      --ink-2: #A6A49B;
+      --ink-3: #706E66;
+      --solid-bg: #F4F3EE;
+      --solid-fg: #10100F;
+      --accent: #9DF0B8;
+      --accent-ink: #0A2817;
+      --accent-text: #9DF0B8;
+      --border: rgba(244, 243, 238, 0.09);
+      --border-strong: rgba(244, 243, 238, 0.18);
+      --stage-border: rgba(244, 243, 238, 0.12);
+      --divider: 1px dashed rgba(244, 243, 238, 0.15);
+      --card-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --stage-shadow: 0 20px 50px -18px rgba(0, 0, 0, 0.65);
+      --rim-light: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+      --spotlight: rgba(157, 240, 184, 0.06);
+      --ambient-glow: radial-gradient(circle, rgba(157, 240, 184, 0.11), transparent 70%);
+      --grain-opacity: 0.04;
+      --r-sm: 5px; --r-md: 8px; --r-lg: 14px; --r-sw: 999px; --r-thumb: 999px;
+      --sw-on-bg: #9DF0B8; --sw-on-thumb: #0A2817;
+      --dock-bg: rgba(28, 28, 25, 0.92); --dock-fg: #F4F3EE; --dock-chip: rgba(255, 255, 255, 0.1);
+      --font-body: 'Inter', -apple-system, sans-serif;
+      --font-head: 'Inter', -apple-system, sans-serif;
+      --spring-ease: cubic-bezier(0.22, 1.25, 0.36, 1);
+    }
+
+    /* ---------------- V2: MONOK OBSIDIAN (Optical Precision Studio) ---------------- */
+    .stage[data-dir="v2"][data-mode="dark"] {
+      --canvas: #070709;
+      --surface: #111115;
+      --surface-2: #1A1A21;
+      --ink: #F5F5F8;
+      --ink-2: #9D9DA9;
+      --ink-3: #646472;
+      --solid-bg: #F5F5F8;
+      --solid-fg: #070709;
+      --accent: #D9F99D;
+      --accent-ink: #070709;
+      --accent-text: #D9F99D;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.17);
+      --stage-border: rgba(255, 255, 255, 0.12);
+      --divider: 1px solid rgba(255, 255, 255, 0.07);
+      --card-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --stage-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.8);
+      --rim-light: linear-gradient(90deg, transparent, rgba(217, 249, 157, 0.38), rgba(255, 255, 255, 0.28), transparent);
+      --spotlight: rgba(217, 249, 157, 0.09);
+      --ambient-glow: radial-gradient(circle, rgba(217, 249, 157, 0.13), transparent 70%);
+      --grain-opacity: 0.045;
+      --r-sm: 4px; --r-md: 6px; --r-lg: 10px; --r-sw: 5px; --r-thumb: 3px;
+      --sw-on-bg: #D9F99D; --sw-on-thumb: #070709;
+      --dock-bg: rgba(15, 15, 19, 0.92); --dock-fg: #F5F5F8; --dock-chip: rgba(255, 255, 255, 0.1);
+      --font-body: 'Inter', -apple-system, sans-serif;
+      --font-head: 'Space Grotesk', 'Inter', sans-serif;
+      --spring-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .stage[data-dir="v2"][data-mode="light"] {
+      --canvas: #EEF0F4;
+      --surface: #FFFFFF;
+      --surface-2: #E2E5EC;
+      --ink: #0C0C10;
+      --ink-2: #4D4D59;
+      --ink-3: #7E7E8C;
+      --solid-bg: #0C0C10;
+      --solid-fg: #F5F5F8;
+      --accent: #0C0C10;
+      --accent-ink: #D9F99D;
+      --accent-text: #4D7C0F;
+      --border: rgba(12, 12, 16, 0.09);
+      --border-strong: rgba(12, 12, 16, 0.2);
+      --stage-border: rgba(12, 12, 16, 0.14);
+      --divider: 1px solid rgba(12, 12, 16, 0.08);
+      --card-shadow: 0 2px 6px rgba(12, 12, 16, 0.05), 0 12px 28px -12px rgba(12, 12, 16, 0.1), inset 0 1px 0 rgba(255, 255, 255, 1);
+      --stage-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.14);
+      --rim-light: linear-gradient(90deg, transparent, rgba(255, 255, 255, 1), transparent);
+      --spotlight: rgba(12, 12, 16, 0.04);
+      --ambient-glow: radial-gradient(circle, rgba(217, 249, 157, 0.28), transparent 70%);
+      --grain-opacity: 0.022;
+      --r-sm: 4px; --r-md: 6px; --r-lg: 10px; --r-sw: 5px; --r-thumb: 3px;
+      --sw-on-bg: #0C0C10; --sw-on-thumb: #D9F99D;
+      --dock-bg: rgba(12, 12, 16, 0.94); --dock-fg: #F5F5F8; --dock-chip: rgba(255, 255, 255, 0.12);
+      --font-body: 'Inter', -apple-system, sans-serif;
+      --font-head: 'Space Grotesk', 'Inter', sans-serif;
+      --spring-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ---------------- V3: MONOK PORCELAIN (Sculptural Swiss Tactile) ---------------- */
+    .stage[data-dir="v3"][data-mode="light"] {
+      --canvas: #EFECE6;
+      --surface: #FCFBF8;
+      --surface-2: #E4DFD5;
+      --ink: #181614;
+      --ink-2: #5C574F;
+      --ink-3: #8B847A;
+      --solid-bg: #1B1917;
+      --solid-fg: #FCFBF8;
+      --accent: #E84A2F;
+      --accent-ink: #FFFFFF;
+      --accent-text: #D1391F;
+      --border: rgba(24, 22, 20, 0.09);
+      --border-strong: rgba(24, 22, 20, 0.18);
+      --stage-border: rgba(24, 22, 20, 0.14);
+      --divider: 1px solid rgba(24, 22, 20, 0.08);
+      --card-shadow: 0 1px 1px rgba(24, 22, 20, 0.05), 0 6px 18px -6px rgba(24, 22, 20, 0.08), inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+      --stage-shadow: 0 18px 44px -16px rgba(24, 22, 20, 0.16);
+      --rim-light: linear-gradient(90deg, transparent, rgba(255, 255, 255, 1), transparent);
+      --spotlight: rgba(232, 74, 47, 0.045);
+      --ambient-glow: radial-gradient(circle, rgba(232, 74, 47, 0.12), transparent 70%);
+      --grain-opacity: 0.028;
+      --r-sm: 8px; --r-md: 11px; --r-lg: 18px; --r-sw: 999px; --r-thumb: 999px;
+      --sw-on-bg: #E84A2F; --sw-on-thumb: #FFFFFF;
+      --dock-bg: rgba(252, 251, 248, 0.92); --dock-fg: #181614; --dock-chip: #E8E3D9;
+      --font-body: 'Inter', -apple-system, sans-serif;
+      --font-head: 'Inter', -apple-system, sans-serif;
+      --spring-ease: cubic-bezier(0.34, 1.48, 0.64, 1);
+    }
+    .stage[data-dir="v3"][data-mode="dark"] {
+      --canvas: #141311;
+      --surface: #1F1D1A;
+      --surface-2: #2B2823;
+      --ink: #F5F2EB;
+      --ink-2: #AEA79B;
+      --ink-3: #7A7368;
+      --solid-bg: #F5F2EB;
+      --solid-fg: #141311;
+      --accent: #F15A3E;
+      --accent-ink: #FFFFFF;
+      --accent-text: #F77961;
+      --border: rgba(245, 242, 235, 0.09);
+      --border-strong: rgba(245, 242, 235, 0.18);
+      --stage-border: rgba(245, 242, 235, 0.12);
+      --divider: 1px solid rgba(245, 242, 235, 0.08);
+      --card-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --stage-shadow: 0 22px 52px -16px rgba(0, 0, 0, 0.72);
+      --rim-light: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+      --spotlight: rgba(241, 90, 62, 0.075);
+      --ambient-glow: radial-gradient(circle, rgba(241, 90, 62, 0.14), transparent 70%);
+      --grain-opacity: 0.04;
+      --r-sm: 8px; --r-md: 11px; --r-lg: 18px; --r-sw: 999px; --r-thumb: 999px;
+      --sw-on-bg: #F15A3E; --sw-on-thumb: #FFFFFF;
+      --dock-bg: rgba(31, 29, 26, 0.94); --dock-fg: #F5F2EB; --dock-chip: rgba(255, 255, 255, 0.1);
+      --font-body: 'Inter', -apple-system, sans-serif;
+      --font-head: 'Inter', -apple-system, sans-serif;
+      --spring-ease: cubic-bezier(0.34, 1.48, 0.64, 1);
+    }
+
+    /* Subtle architectural dot grid for Obsidian */
+    .stage[data-dir="v2"] .grid-overlay {
+      position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+      background-size: 24px 24px; opacity: 0.55;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 30%, transparent 100%);
+    }
+    .stage:not([data-dir="v2"]) .grid-overlay { display: none; }
+
+    /* =====================================================================
+       EDITORIAL HERO HEADER
+       ===================================================================== */
+    .hero-row {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+      padding-bottom: 18px; margin-bottom: 18px;
+      border-bottom: var(--divider);
+    }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+      letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-3);
+      margin-bottom: 8px;
+    }
+    .pulse-led {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 0 0 var(--accent);
+      animation: ledPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes ledPulse {
+      0% { box-shadow: 0 0 0 0 var(--accent); }
+      70% { box-shadow: 0 0 0 6px transparent; }
+      100% { box-shadow: 0 0 0 0 transparent; }
+    }
+
+    .hero-title {
+      font-family: var(--font-head); font-size: 27px; font-weight: 600;
+      line-height: 1.08; letter-spacing: -0.04em;
+    }
+    .stage[data-dir="v1"] .hero-title em {
+      font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400;
+      font-size: 1.18em; letter-spacing: -0.01em;
+    }
+    .stage[data-dir="v2"] .hero-title em { font-style: normal; color: var(--ink-3); }
+    .stage[data-dir="v3"] .hero-title em { font-style: normal; color: var(--accent-text); }
+
+    /* Signature Awwwards Kinetic Roll-Up Button & Family Morphing Button */
+    .hero-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .btn-roll {
+      position: relative; overflow: hidden; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 36px; padding: 0 16px; border-radius: var(--r-md);
+      background: var(--surface); color: var(--ink);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--card-shadow);
+      font-family: var(--font-body); font-size: 12px; font-weight: 500;
+      transition: background 0.32s cubic-bezier(0.19, 1, 0.22, 1),
+                  color 0.32s cubic-bezier(0.19, 1, 0.22, 1),
+                  border-color 0.32s ease, transform 0.16s ease;
+    }
+    .btn-roll:hover {
+      background: var(--solid-bg); color: var(--solid-fg); border-color: var(--solid-bg);
+    }
+    .btn-roll:active { transform: scale(0.96); }
+    .roll-mask {
+      position: relative; display: inline-flex; flex-direction: column;
+      height: 16px; line-height: 16px; overflow: hidden;
+    }
+    .roll-mask span {
+      display: block; transition: transform 0.42s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    .btn-roll:hover .roll-mask span { transform: translateY(-100%); }
+
+    /* Morphing State Button (Idle -> Spinning -> Success Checkmark) */
+    .btn-morph {
+      position: relative; overflow: hidden; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      height: 36px; min-width: 118px; padding: 0 15px; border-radius: var(--r-md);
+      background: var(--solid-bg); color: var(--solid-fg);
+      border: 1px solid transparent;
+      font-family: var(--font-body); font-size: 12px; font-weight: 600;
+      box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition: background 0.35s ease, color 0.35s ease, transform 0.16s ease, box-shadow 0.3s ease;
+    }
+    .btn-morph:active { transform: scale(0.96); }
+    .btn-morph[data-state="done"] {
+      background: var(--accent); color: var(--accent-ink);
+    }
+    .morph-icon { width: 14px; height: 14px; display: grid; place-items: center; }
+    .spinner {
+      width: 13px; height: 13px; border-radius: 50%;
+      border: 1.7px solid currentColor; border-top-color: transparent;
+      animation: spin 0.65s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .check-path {
+      stroke-dasharray: 24; stroke-dashoffset: 24;
+      animation: drawCheck 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes drawCheck { to { stroke-dashoffset: 0; } }
+
+    /* =====================================================================
+       MAIN 2-COLUMN CRAFT SHOWCASE
+       ===================================================================== */
+    .main-grid {
+      display: grid; grid-template-columns: 1.32fr 0.88fr; gap: 16px;
+      align-items: stretch;
+    }
+    .left-stack { display: flex; flex-direction: column; gap: 14px; }
+    .right-stack { display: flex; flex-direction: column; }
+
+    /* Craft Panel with cursor spotlight & top rim highlight */
+    .panel {
+      position: relative; overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 16px;
+      box-shadow: var(--card-shadow);
+      transition: border-color 0.25s ease, transform 0.3s var(--spring-ease);
+    }
+    .panel::before {
+      content: ""; position: absolute; top: 0; left: 10%; right: 10%; height: 1px;
+      background: var(--rim-light); pointer-events: none;
+    }
+    .panel::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), var(--spotlight), transparent 70%);
+      opacity: 0; transition: opacity 0.3s ease;
+    }
+    .panel:hover { border-color: var(--border-strong); }
+    .panel:hover::after { opacity: 1; }
+    .panel > * { position: relative; z-index: 1; }
+
+    .panel-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 11px; margin-bottom: 13px; border-bottom: var(--divider);
+    }
+    .panel-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 600; letter-spacing: -0.015em;
+    }
+    .idx-chip {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+      padding: 2px 6px; border-radius: 4px;
+      background: var(--surface-2); color: var(--ink-2);
+    }
+    .mono-meta {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500;
+      letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 1. Stretchy Liquid Switch */
+    .switch-card-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 11px 13px; border-radius: var(--r-md);
+      background: var(--canvas); border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .mk-switch {
+      position: relative; width: 46px; height: 26px; padding: 3px;
+      border-radius: var(--r-sw); border: 1px solid var(--border-strong);
+      background: var(--surface-2); cursor: pointer; flex-shrink: 0;
+      transition: background 0.28s var(--spring-ease), border-color 0.25s ease;
+    }
+    .mk-switch[data-state="checked"] {
+      background: var(--sw-on-bg); border-color: var(--sw-on-bg);
+    }
+    .mk-switch-thumb {
+      display: block; width: 18px; height: 18px; border-radius: var(--r-thumb);
+      background: var(--surface);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.26);
+      transition: transform 0.36s var(--spring-ease), width 0.18s ease, background 0.25s ease;
+    }
+    /* Liquid thumb elongation on pointer press */
+    .mk-switch:active .mk-switch-thumb { width: 23px; }
+    .mk-switch[data-state="checked"] .mk-switch-thumb {
+      transform: translateX(20px); background: var(--sw-on-thumb);
+    }
+    .mk-switch[data-state="checked"]:active .mk-switch-thumb {
+      transform: translateX(15px); width: 23px;
+    }
+
+    /* 2. Velocity-Tilted Precision Scrub Slider */
+    .slider-block { padding: 4px 2px 2px; }
+    .slider-top {
+      display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px;
+    }
+    .slider-readout {
+      font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600;
+      color: var(--accent-text); font-variant-numeric: tabular-nums;
+    }
+    .slider-track {
+      position: relative; height: 28px; display: flex; align-items: center;
+      cursor: ew-resize; user-select: none; touch-action: none;
+    }
+    .slider-rail {
+      position: relative; width: 100%; height: 6px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border); overflow: hidden;
+    }
+    .slider-fill {
+      height: 100%; background: var(--solid-bg); border-radius: 999px;
+      transition: width 0.05s linear;
+    }
+    .stage[data-dir="v2"] .slider-fill { background: var(--accent); }
+    .stage[data-dir="v3"] .slider-fill { background: var(--accent); }
+    .slider-ticks {
+      position: absolute; inset: 0; display: flex; justify-content: space-between;
+      align-items: center; padding: 0 8px; pointer-events: none;
+    }
+    .slider-ticks i {
+      width: 1px; height: 6px; background: var(--border-strong); opacity: 0.55;
+    }
+    .slider-knob {
+      position: absolute; top: 50%; width: 18px; height: 18px;
+      transform: translate(-50%, -50%);
+      border-radius: var(--r-thumb);
+      background: var(--surface); border: 2px solid var(--solid-bg);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+      transition: transform 0.16s var(--spring-ease);
+    }
+    .slider-track.dragging .slider-knob { transform: translate(-50%, -50%) scale(1.18); }
+    .slider-tip {
+      position: absolute; bottom: calc(100% + 4px); left: 50%;
+      transform: translateX(-50%) rotate(var(--tilt, 0deg)) scale(0.85);
+      opacity: 0; pointer-events: none;
+      padding: 2px 7px; border-radius: 5px;
+      background: var(--solid-bg); color: var(--solid-fg);
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+      transition: opacity 0.18s ease, transform 0.18s var(--spring-ease);
+    }
+    .slider-track:hover .slider-tip,
+    .slider-track.dragging .slider-tip {
+      opacity: 1; transform: translateX(-50%) rotate(var(--tilt, 0deg)) scale(1);
+    }
+
+    /* 3. Sliding Spring Segmented Control (FLIP Pill) + Live Code */
+    .seg-shell {
+      position: relative; display: inline-flex; align-items: center;
+      padding: 3px; border-radius: var(--r-md);
+      background: var(--canvas); border: 1px solid var(--border);
+    }
+    .seg-indicator {
+      position: absolute; top: 3px; left: 3px; height: calc(100% - 6px);
+      border-radius: calc(var(--r-md) - 3px);
+      background: var(--surface);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 0 0 1px var(--border);
+      transition: transform 0.38s var(--spring-ease), width 0.36s var(--spring-ease);
+      pointer-events: none;
+    }
+    .seg-btn {
+      position: relative; z-index: 1; border: none; background: transparent;
+      padding: 5px 10px; cursor: pointer;
+      font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 500;
+      color: var(--ink-3); transition: color 0.2s ease;
+    }
+    .seg-btn[data-active="true"] { color: var(--ink); font-weight: 600; }
+
+    .code-box {
+      margin-top: 12px; padding: 11px 13px; border-radius: var(--r-md);
+      background: var(--canvas); border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-2);
+      overflow-x: auto; white-space: nowrap;
+      transition: opacity 0.18s ease, transform 0.24s var(--spring-ease);
+    }
+    .code-box.swap { opacity: 0; transform: translateY(3px); }
+    .code-box b { color: var(--accent-text); font-weight: 600; }
+
+    /* 4. Sonner-Style 3D Stacked Toast Deck */
+    .toast-header {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
+    }
+    .toast-stage {
+      position: relative; height: 90px; cursor: pointer;
+    }
+    .toast-card {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 13px; border-radius: var(--r-md);
+      background: var(--canvas); border: 1px solid var(--border-strong);
+      box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.2);
+      transition: transform 0.42s var(--spring-ease), opacity 0.32s ease;
+      transform-origin: bottom center;
+    }
+    .toast-card[data-idx="0"] { z-index: 3; transform: translateY(0) scale(1); opacity: 1; }
+    .toast-card[data-idx="1"] { z-index: 2; transform: translateY(-10px) scale(0.95); opacity: 0.78; }
+    .toast-card[data-idx="2"] { z-index: 1; transform: translateY(-19px) scale(0.9); opacity: 0.5; }
+    /* Fan open cleanly on hover */
+    .toast-stage:hover .toast-card[data-idx="1"] { transform: translateY(-20px) scale(0.97); opacity: 0.94; }
+    .toast-stage:hover .toast-card[data-idx="2"] { transform: translateY(-38px) scale(0.94); opacity: 0.8; }
+
+    .toast-pill-btn {
+      appearance: none; cursor: pointer; border: 1px solid var(--border-strong);
+      background: var(--surface); color: var(--ink);
+      height: 26px; padding: 0 10px; border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+      transition: all 0.16s ease;
+    }
+    .toast-pill-btn:hover { background: var(--solid-bg); color: var(--solid-fg); border-color: var(--solid-bg); }
+    .toast-pill-btn:active { transform: scale(0.94); }
+
+    /* =====================================================================
+       RIGHT COLUMN: REACT NATIVE SPECIAL ADAPTATION STUDIO
+       (Scale-Behind Vaul/Reanimated Draggable BottomSheet + Haptic Ripple)
+       ===================================================================== */
+    .rn-device {
+      position: relative; flex: 1;
+      border-radius: 30px; padding: 8px;
+      background: var(--solid-bg);
+      box-shadow: 0 22px 46px -16px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      display: flex; flex-direction: column;
+    }
+    .stage[data-mode="dark"] .rn-device {
+      background: #1E1E24; border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .rn-viewport {
+      position: relative; flex: 1; border-radius: 23px; overflow: hidden;
+      background: #000; display: flex; flex-direction: column;
+    }
+    /* Underlying RN Screen — scales down smoothly when BottomSheet opens! */
+    .rn-screen {
+      flex: 1; display: flex; flex-direction: column;
+      background: var(--canvas); color: var(--ink);
+      padding: 12px 13px 13px;
+      transform-origin: top center;
+      transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1),
+                  border-radius 0.45s cubic-bezier(0.32, 0.72, 0, 1),
+                  filter 0.35s ease;
+    }
+    .rn-viewport.sheet-open .rn-screen {
+      transform: scale(0.925) translateY(8px);
+      border-radius: 16px;
+      filter: brightness(0.84);
+    }
+    .rn-status {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 12px; padding: 0 4px;
+      font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--ink-2);
+    }
+    .rn-island {
+      width: 66px; height: 17px; border-radius: 999px; background: #0B0B0D;
+    }
+
+    .rn-card {
+      position: relative;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; margin-bottom: 10px;
+      box-shadow: var(--card-shadow);
+    }
+    .haptic-ring {
+      position: absolute; right: 20px; top: 50%; width: 22px; height: 22px;
+      border-radius: 50%; border: 1.5px solid var(--accent-text);
+      transform: translate(50%, -50%) scale(0.5); opacity: 0; pointer-events: none;
+    }
+    .haptic-ring.ping { animation: hapticPing 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes hapticPing {
+      0% { transform: translate(50%, -50%) scale(0.6); opacity: 0.9; }
+      100% { transform: translate(50%, -50%) scale(2.4); opacity: 0; }
+    }
+
+    .rn-trigger-btn {
+      width: 100%; height: 34px; border-radius: var(--r-md); border: none; cursor: pointer;
+      background: var(--solid-bg); color: var(--solid-fg);
+      font-family: var(--font-body); font-size: 12px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.16s ease, opacity 0.2s ease;
+    }
+    .rn-trigger-btn:active { transform: scale(0.96); }
+
+    /* RN Mini Sliding Tab Capsule */
+    .rn-tabbar {
+      position: relative; margin-top: auto;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      padding: 4px; border-radius: 999px;
+      background: var(--dock-bg); color: var(--dock-fg);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .rn-tab-pill {
+      position: absolute; top: 4px; left: 4px; bottom: 4px; width: calc(33.333% - 3px);
+      border-radius: 999px; background: var(--accent);
+      transition: transform 0.38s var(--spring-ease);
+      pointer-events: none;
+    }
+    .rn-tab-btn {
+      position: relative; z-index: 1; border: none; background: transparent; cursor: pointer;
+      height: 26px; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 600;
+      color: var(--dock-fg); opacity: 0.72; transition: color 0.25s ease, opacity 0.25s ease;
+    }
+    .rn-tab-btn[data-active="true"] { color: var(--accent-ink); opacity: 1; }
+
+    /* Interactive Draggable RN BottomSheet */
+    .rn-backdrop {
+      position: absolute; inset: 0; z-index: 20;
+      background: rgba(0, 0, 0, 0.38);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.32s ease;
+      display: flex; align-items: flex-end;
+    }
+    .rn-viewport.sheet-open .rn-backdrop { opacity: 1; pointer-events: auto; }
+    .rn-sheet {
+      width: 100%; background: var(--surface); color: var(--ink);
+      border-top: 1px solid var(--border-strong);
+      border-radius: 20px 20px 0 0; padding: 10px 14px 18px;
+      transform: translateY(105%);
+      transition: transform 0.44s cubic-bezier(0.32, 0.72, 0, 1);
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.28);
+      touch-action: none; user-select: none;
+    }
+    .rn-viewport.sheet-open .rn-sheet { transform: translateY(0); }
+    .rn-sheet.dragging { transition: none; }
+    .rn-grabber-zone { padding: 4px 0 12px; cursor: grab; display: grid; place-items: center; }
+    .rn-grabber-zone:active { cursor: grabbing; }
+    .rn-grabber { width: 36px; height: 4px; border-radius: 99px; background: var(--border-strong); }
+    .rn-sheet-opt {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 10px; border-radius: var(--r-md); cursor: pointer;
+      font-size: 12px; transition: background 0.16s ease;
+    }
+    .rn-sheet-opt:hover { background: var(--canvas); }
+    .rn-sheet-opt[data-picked="true"] { font-weight: 600; color: var(--accent-text); }
+
+    /* =====================================================================
+       AWWWARDS SIGNATURE EXPANDABLE MORPHING FLOATING DOCK
+       ===================================================================== */
+    .dock-zone {
+      display: flex; flex-direction: column; align-items: center;
+      margin-top: 18px; position: relative;
+    }
+    .dock-tray {
+      width: 390px; max-width: 100%;
+      background: var(--dock-bg); color: var(--dock-fg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: 0 18px 44px -10px rgba(0, 0, 0, 0.32);
+      overflow: hidden;
+      transition: all 0.42s cubic-bezier(0.22, 1.15, 0.36, 1);
+    }
+    .dock-drawer {
+      display: grid; grid-template-rows: 0fr;
+      transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dock-tray.expanded .dock-drawer { grid-template-rows: 1fr; }
+    .dock-drawer-inner { overflow: hidden; }
+    .dock-drawer-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;
+      padding: 12px 12px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .dock-drawer-item {
+      padding: 8px 10px; border-radius: 9px;
+      background: var(--dock-chip);
+      display: flex; flex-direction: column; gap: 2px;
+      opacity: 0; transform: translateY(6px);
+      transition: opacity 0.28s ease, transform 0.32s var(--spring-ease);
+    }
+    .dock-tray.expanded .dock-drawer-item { opacity: 1; transform: translateY(0); }
+    .dock-tray.expanded .dock-drawer-item:nth-child(2) { transition-delay: 0.04s; }
+    .dock-tray.expanded .dock-drawer-item:nth-child(3) { transition-delay: 0.08s; }
+    .dock-tray.expanded .dock-drawer-item:nth-child(4) { transition-delay: 0.12s; }
+
+    .dock-bar {
+      position: relative; display: flex; align-items: center; justify-content: space-between;
+      gap: 4px; padding: 5px;
+    }
+    .dock-nav-group { position: relative; display: inline-flex; align-items: center; gap: 2px; }
+    .dock-indicator {
+      position: absolute; top: 0; left: 0; height: 100%; border-radius: 10px;
+      background: var(--dock-chip);
+      transition: transform 0.38s var(--spring-ease), width 0.35s var(--spring-ease);
+      pointer-events: none;
+    }
+    .dock-link {
+      position: relative; z-index: 1; appearance: none; border: none; cursor: pointer;
+      height: 30px; padding: 0 11px; border-radius: 10px; background: transparent;
+      color: var(--dock-fg); opacity: 0.72; font-size: 11.5px; font-weight: 500;
+      transition: opacity 0.18s ease;
+    }
+    .dock-link[data-active="true"], .dock-link:hover { opacity: 1; }
+    .dock-menu-btn {
+      appearance: none; border: none; cursor: pointer;
+      height: 30px; padding: 0 12px; border-radius: 10px;
+      background: var(--accent); color: var(--accent-ink);
+      font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 5px;
+      transition: transform 0.16s ease;
+    }
+    .dock-menu-btn:active { transform: scale(0.95); }
+    .dock-menu-btn svg { transition: transform 0.36s var(--spring-ease); }
+    .dock-tray.expanded .dock-menu-btn svg { transform: rotate(45deg); }
+
+    @media (max-width: 620px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .hero-row { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="outer-bar">
+    <div class="dir-pill-group" id="dirGroup" role="tablist">
+      <div class="dir-slider" id="dirSlider"></div>
+      <button class="dir-btn" role="tab" aria-selected="true" data-dir="v1" type="button">01 · Atelier</button>
+      <button class="dir-btn" role="tab" aria-selected="false" data-dir="v2" type="button">02 · Obsidian</button>
+      <button class="dir-btn" role="tab" aria-selected="false" data-dir="v3" type="button">03 · Porcelain</button>
+    </div>
+    <button class="mode-switch-btn" id="modeBtn" type="button">
+      <svg id="modeIcon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+      </svg>
+      <span id="modeLabel">LIGHT</span>
+    </button>
+  </div>
+
+  <div class="stage" id="stage" data-dir="v1" data-mode="light">
+    <div class="grid-overlay"></div>
+
+    <!-- Hero -->
+    <div class="hero-row">
+      <div>
+        <div class="kicker"><span class="pulse-led"></span><span id="kickerText">01 / MONOK ATELIER · EDITORIAL MOTION</span></div>
+        <h1 class="hero-title" id="heroTitle">Tactile <em>monochrome</em>, in motion.</h1>
+      </div>
+      <div class="hero-actions">
+        <button class="btn-roll" type="button" id="rollBtn">
+          <span class="roll-mask"><span>Inspect IR</span><span>Inspect IR</span></span>
+        </button>
+        <button class="btn-morph" type="button" id="morphBtn" data-state="idle">
+          <span class="morph-icon" id="morphIcon">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </span>
+          <span id="morphText">Compile</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main 2-Col Interactive Studio -->
+    <div class="main-grid">
+      <div class="left-stack">
+        <!-- Module 01: Stretchy Switch + Velocity Slider -->
+        <section class="panel spotlight-card">
+          <div class="panel-head">
+            <span class="panel-label"><span class="idx-chip">01</span> Tactile Physics Primitives</span>
+            <span class="mono-meta" id="physicsTag">SPRING · 120HZ</span>
+          </div>
+
+          <div class="switch-card-row">
+            <div>
+              <div style="font-size:12.5px; font-weight:600; letter-spacing:-0.01em;">Liquid Thumb Detent</div>
+              <div class="mono-meta" style="margin-top:2px;">PRESS &amp; HOLD TO FEEL ELASTIC STRETCH</div>
+            </div>
+            <button class="mk-switch" id="webSwitch" type="button" role="switch" aria-checked="true" data-state="checked">
+              <span class="mk-switch-thumb"></span>
+            </button>
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-top">
+              <span class="mono-meta">SPRING STIFFNESS (DRAG ME)</span>
+              <span class="slider-readout" id="sliderReadout">280 N/m</span>
+            </div>
+            <div class="slider-track" id="sliderTrack">
+              <div class="slider-rail">
+                <div class="slider-fill" id="sliderFill" style="width:62%"></div>
+                <div class="slider-ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+              <div class="slider-knob" id="sliderKnob" style="left:62%">
+                <div class="slider-tip" id="sliderTip">280</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Module 02: FLIP Spring Segmented + Adapter Parity -->
+        <section class="panel spotlight-card">
+          <div class="panel-head">
+            <span class="panel-label"><span class="idx-chip">02</span> Shared State Core</span>
+            <div class="seg-shell" id="segShell">
+              <div class="seg-indicator" id="segInd"></div>
+              <button class="seg-btn" data-active="true" data-fw="react" type="button">React</button>
+              <button class="seg-btn" data-fw="vue" type="button">Vue</button>
+              <button class="seg-btn" data-fw="angular" type="button">Angular</button>
+              <button class="seg-btn" data-fw="rn" type="button">RN</button>
+            </div>
+          </div>
+          <div class="code-box" id="codeBox">&lt;<b>Monok.Switch</b> checked={on} spring="snappy" /&gt;</div>
+        </section>
+
+        <!-- Module 03: Sonner-Style 3D Stacked Toast Deck -->
+        <section class="panel spotlight-card">
+          <div class="toast-header">
+            <span class="panel-label"><span class="idx-chip">03</span> Depth-Stacked Notifications</span>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="mono-meta">HOVER TO FAN</span>
+              <button class="toast-pill-btn" id="pushToastBtn" type="button">+ Push</button>
+            </div>
+          </div>
+          <div class="toast-stage" id="toastStage" title="Hover to fan open stack">
+            <div class="toast-card" data-idx="2">
+              <span style="font-size:11.5px; color:var(--ink-2);">Angular Signals CVA synced</span>
+              <span class="mono-meta">0.4ms</span>
+            </div>
+            <div class="toast-card" data-idx="1">
+              <span style="font-size:11.5px; color:var(--ink-2);">RN StyleSheet split: container / text</span>
+              <span class="mono-meta">FABRIC</span>
+            </div>
+            <div class="toast-card" data-idx="0">
+              <span style="display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:600;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--accent-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Tokens compiled to CSS + RN
+              </span>
+              <span class="mono-meta" style="color:var(--accent-text);">JUST NOW</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right: React Native Special Adaptation Studio -->
+      <div class="right-stack">
+        <div class="rn-device">
+          <div class="rn-viewport" id="rnViewport">
+            <div class="rn-screen">
+              <div class="rn-status">
+                <span>9:41</span>
+                <div class="rn-island"></div>
+                <span>120Hz</span>
+              </div>
+
+              <div style="display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:12px; padding-bottom:10px; border-bottom:var(--divider);">
+                <div>
+                  <div class="mono-meta">REACT NATIVE</div>
+                  <div style="font-family:var(--font-head); font-size:17px; font-weight:700; letter-spacing:-0.03em;">Native Craft</div>
+                </div>
+                <span class="mono-meta" style="color:var(--accent-text);">REANIMATED</span>
+              </div>
+
+              <div class="rn-card">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                  <div>
+                    <div style="font-size:12px; font-weight:600;">Taptic Detent</div>
+                    <div class="mono-meta" style="margin-top:2px;">TAP TO PULSE HAPTIC</div>
+                  </div>
+                  <button class="mk-switch" id="rnSwitch" type="button" data-state="checked">
+                    <span class="mk-switch-thumb"></span>
+                  </button>
+                </div>
+                <span class="haptic-ring" id="hapticRing"></span>
+              </div>
+
+              <div class="rn-card">
+                <div class="mono-meta" style="margin-bottom:4px;">ADAPTIVE SHEET · DRAGGABLE</div>
+                <div style="font-size:12.5px; font-weight:600; margin-bottom:10px;" id="rnChoiceLabel">Spring BottomSheet</div>
+                <button class="rn-trigger-btn" id="openRnSheet" type="button">
+                  <span>Open Scale-Behind Sheet</span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+                </button>
+              </div>
+
+              <div class="rn-card" style="padding:10px 12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="mono-meta">OVERLAY ENGINE</span>
+                  <span class="mono-meta" style="color:var(--accent-text);">PORTALHOST</span>
+                </div>
+                <div style="font-size:11px; color:var(--ink-2); margin-top:4px; line-height:1.45;">
+                  Drag sheet handle down to dismiss with native rubber-band inertia.
+                </div>
+              </div>
+
+              <div class="rn-tabbar" id="rnTabbar">
+                <div class="rn-tab-pill" id="rnTabPill"></div>
+                <button class="rn-tab-btn" data-active="true" data-i="0" type="button">UI</button>
+                <button class="rn-tab-btn" data-i="1" type="button">MOTION</button>
+                <button class="rn-tab-btn" data-i="2" type="button">TOKENS</button>
+              </div>
+            </div>
+
+            <!-- Real Draggable Scale-Behind BottomSheet -->
+            <div class="rn-backdrop" id="rnBackdrop">
+              <div class="rn-sheet" id="rnSheet">
+                <div class="rn-grabber-zone" id="rnGrabber" title="Drag down to dismiss">
+                  <div class="rn-grabber"></div>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <strong style="font-size:13px; letter-spacing:-0.02em;">Presentation Mode</strong>
+                  <span class="mono-meta">DRAG ↓ TO CLOSE</span>
+                </div>
+                <div class="rn-sheet-opt" data-picked="true" data-val="Spring BottomSheet">
+                  <span>Spring BottomSheet</span><span class="mono-meta">GESTURE</span>
+                </div>
+                <div class="rn-sheet-opt" data-val="PortalHost Overlay">
+                  <span>PortalHost Overlay</span><span class="mono-meta">SAFE</span>
+                </div>
+                <div class="rn-sheet-opt" data-val="Anchored Popover">
+                  <span>Anchored Popover</span><span class="mono-meta">TABLET</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Signature Awwwards Expandable Morphing Floating Dock -->
+    <div class="dock-zone">
+      <div class="dock-tray" id="dockTray">
+        <div class="dock-drawer">
+          <div class="dock-drawer-inner">
+            <div class="dock-drawer-grid">
+              <div class="dock-drawer-item">
+                <strong style="font-size:11.5px;">@monok-ui/core</strong>
+                <span class="mono-meta" style="color:var(--dock-fg); opacity:0.58;">ZERO-DOM FSM KERNEL</span>
+              </div>
+              <div class="dock-drawer-item">
+                <strong style="font-size:11.5px;">@monok-ui/compiler</strong>
+                <span class="mono-meta" style="color:var(--dock-fg); opacity:0.58;">CSS + RN STYLE IR</span>
+              </div>
+              <div class="dock-drawer-item">
+                <strong style="font-size:11.5px;">@monok-ui/react-native</strong>
+                <span class="mono-meta" style="color:var(--dock-fg); opacity:0.58;">SHEET · HAPTIC · PORTAL</span>
+              </div>
+              <div class="dock-drawer-item">
+                <strong style="font-size:11.5px;">Motion Presets</strong>
+                <span class="mono-meta" style="color:var(--dock-fg); opacity:0.58;">SPRING 120HZ CURVES</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dock-bar">
+          <div class="dock-nav-group" id="dockNav">
+            <div class="dock-indicator" id="dockInd"></div>
+            <button class="dock-link" data-active="true" type="button">Components</button>
+            <button class="dock-link" type="button">Motion</button>
+            <button class="dock-link" type="button">Tokens</button>
+          </div>
+          <button class="dock-menu-btn" id="dockToggle" type="button">
+            <span>INDEX</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const stage = document.getElementById('stage');
+    const dirMeta = {
+      v1: {
+        mode: 'light',
+        kicker: '01 / MONOK ATELIER · EDITORIAL MOTION',
+        title: 'Tactile <em>monochrome</em>, in motion.',
+        physics: 'SPRING · 120HZ'
+      },
+      v2: {
+        mode: 'dark',
+        kicker: '02 / MONOK OBSIDIAN · OPTICAL PRECISION',
+        title: 'Machined <em>contrast</em>, in light.',
+        physics: 'CRISP · DETENT'
+      },
+      v3: {
+        mode: 'light',
+        kicker: '03 / MONOK PORCELAIN · SWISS TACTILE',
+        title: 'Sculptural form, <em>elastic</em> feel.',
+        physics: 'BOUNCY · TAPTIC'
+      }
+    };
+
+    function movePill(slider, target) {
+      if (!slider || !target) return;
+      slider.style.width = target.offsetWidth + 'px';
+      slider.style.transform = `translateX(${target.offsetLeft - 3}px)`;
+    }
+
+    // 1. Direction Switcher with Spring Pill
+    const dirGroup = document.getElementById('dirGroup');
+    const dirSlider = document.getElementById('dirSlider');
+    const dirBtns = dirGroup.querySelectorAll('.dir-btn');
+    const modeLabel = document.getElementById('modeLabel');
+    const modeIcon = document.getElementById('modeIcon');
+
+    function syncDirUI() {
+      const d = stage.dataset.dir;
+      const m = stage.dataset.mode;
+      document.getElementById('kickerText').textContent = dirMeta[d].kicker;
+      document.getElementById('heroTitle').innerHTML = dirMeta[d].title;
+      document.getElementById('physicsTag').textContent = dirMeta[d].physics;
+      modeLabel.textContent = m.toUpperCase();
+      modeIcon.style.transform = m === 'dark' ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    dirBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        dirBtns.forEach(b => b.setAttribute('aria-selected', 'false'));
+        btn.setAttribute('aria-selected', 'true');
+        movePill(dirSlider, btn);
+        const target = btn.dataset.dir;
+        stage.dataset.dir = target;
+        stage.dataset.mode = dirMeta[target].mode;
+        syncDirUI();
+      });
+    });
+
+    document.getElementById('modeBtn').addEventListener('click', () => {
+      stage.dataset.mode = stage.dataset.mode === 'light' ? 'dark' : 'light';
+      syncDirUI();
+    });
+
+    // 2. Cursor-tracking optical spotlight on panels
+    document.querySelectorAll('.spotlight-card').forEach(card => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+
+    // 3. Family-style Morphing Compile Button (Idle -> Spinner -> SVG Checkmark)
+    const morphBtn = document.getElementById('morphBtn');
+    const morphIcon = document.getElementById('morphIcon');
+    const morphText = document.getElementById('morphText');
+    let morphBusy = false;
+    morphBtn.addEventListener('click', () => {
+      if (morphBusy) return;
+      morphBusy = true;
+      morphBtn.dataset.state = 'loading';
+      morphIcon.innerHTML = '<span class="spinner"></span>';
+      morphText.textContent = 'Building…';
+      setTimeout(() => {
+        morphBtn.dataset.state = 'done';
+        morphIcon.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline class="check-path" points="20 6 9 17 4 12"/></svg>';
+        morphText.textContent = 'Synced ✓';
+        pushToast('Style IR compiled in 1.2ms', '4 TARGETS');
+      }, 650);
+      setTimeout(() => {
+        morphBtn.dataset.state = 'idle';
+        morphIcon.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>';
+        morphText.textContent = 'Compile';
+        morphBusy = false;
+      }, 2100);
+    });
+
+    document.getElementById('rollBtn').addEventListener('click', () => {
+      pushToast('Inspected 32 semantic tokens', 'OKLCH → RN');
+    });
+
+    // 4. Stretchy Switches + RN Haptic Ring
+    const webSw = document.getElementById('webSwitch');
+    webSw.addEventListener('click', () => {
+      const next = webSw.dataset.state === 'checked' ? 'unchecked' : 'checked';
+      webSw.dataset.state = next;
+      webSw.setAttribute('aria-checked', String(next === 'checked'));
+    });
+
+    const rnSw = document.getElementById('rnSwitch');
+    const hapticRing = document.getElementById('hapticRing');
+    rnSw.addEventListener('click', () => {
+      rnSw.dataset.state = rnSw.dataset.state === 'checked' ? 'unchecked' : 'checked';
+      hapticRing.classList.remove('ping');
+      void hapticRing.offsetWidth;
+      hapticRing.classList.add('ping');
+    });
+
+    // 5. Velocity-Tilted Draggable Precision Slider
+    const track = document.getElementById('sliderTrack');
+    const fill = document.getElementById('sliderFill');
+    const knob = document.getElementById('sliderKnob');
+    const tip = document.getElementById('sliderTip');
+    const readout = document.getElementById('sliderReadout');
+    let draggingSlider = false, lastX = 0, tiltReset;
+
+    function updateSlider(clientX) {
+      const rect = track.getBoundingClientRect();
+      const pct = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      const val = Math.round(120 + pct * 260);
+      const dx = clientX - lastX;
+      lastX = clientX;
+      const tilt = Math.max(-14, Math.min(14, dx * 0.9));
+      fill.style.width = (pct * 100) + '%';
+      knob.style.left = (pct * 100) + '%';
+      tip.textContent = val;
+      tip.style.setProperty('--tilt', tilt.toFixed(1) + 'deg');
+      readout.textContent = val + ' N/m';
+      clearTimeout(tiltReset);
+      tiltReset = setTimeout(() => tip.style.setProperty('--tilt', '0deg'), 90);
+    }
+    track.addEventListener('pointerdown', (e) => {
+      draggingSlider = true; lastX = e.clientX;
+      track.classList.add('dragging');
+      track.setPointerCapture(e.pointerId);
+      updateSlider(e.clientX);
+    });
+    track.addEventListener('pointermove', (e) => { if (draggingSlider) updateSlider(e.clientX); });
+    track.addEventListener('pointerup', () => { draggingSlider = false; track.classList.remove('dragging'); });
+
+    // 6. Segmented Control FLIP Spring Indicator + Crossfade Code
+    const segShell = document.getElementById('segShell');
+    const segInd = document.getElementById('segInd');
+    const segBtns = segShell.querySelectorAll('.seg-btn');
+    const codeBox = document.getElementById('codeBox');
+    const codeMap = {
+      react: '&lt;<b>Monok.Switch</b> checked={on} spring="snappy" /&gt;',
+      vue: '&lt;<b>MkSwitch</b> v-model="on" :spring="280" /&gt;',
+      angular: '&lt;<b>mk-switch</b> [(checked)]="on" [formControl]="ctrl" /&gt;',
+      rn: '&lt;<b>Switch</b> checked={on} haptic="impactLight" /&gt;'
+    };
+    segBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        segBtns.forEach(b => b.removeAttribute('data-active'));
+        btn.setAttribute('data-active', 'true');
+        movePill(segInd, btn);
+        codeBox.classList.add('swap');
+        setTimeout(() => {
+          codeBox.innerHTML = codeMap[btn.dataset.fw];
+          codeBox.classList.remove('swap');
+        }, 140);
+      });
+    });
+
+    // 7. Sonner-Style 3D Stacked Toast Engine
+    const toastStage = document.getElementById('toastStage');
+    const toastSamples = [
+      ['RN BottomSheet spring synced', 'REANIMATED'],
+      ['Vue 3 v-model parity passed', '100% GREEN'],
+      ['Zero-DOM FSM snapshot emitted', '2.4KB GZIP'],
+      ['OKLCH → HEX fallback compiled', 'NATIVE']
+    ];
+    let toastCounter = 0;
+    function pushToast(msg, badge) {
+      const cards = Array.from(toastStage.querySelectorAll('.toast-card'));
+      cards.forEach(c => {
+        const idx = Number(c.dataset.idx) + 1;
+        if (idx > 2) c.remove();
+        else c.dataset.idx = String(idx);
+      });
+      const el = document.createElement('div');
+      el.className = 'toast-card';
+      el.dataset.idx = '0';
+      el.style.transform = 'translateY(18px) scale(0.95)';
+      el.style.opacity = '0';
+      el.innerHTML = `
+        <span style="display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:600;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--accent-text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          ${msg}
+        </span>
+        <span class="mono-meta" style="color:var(--accent-text);">${badge}</span>`;
+      toastStage.appendChild(el);
+      requestAnimationFrame(() => {
+        el.style.transform = '';
+        el.style.opacity = '';
+      });
+    }
+    document.getElementById('pushToastBtn').addEventListener('click', () => {
+      const [m, b] = toastSamples[toastCounter++ % toastSamples.length];
+      pushToast(m, b);
+    });
+
+    // 8. RN Scale-Behind Draggable BottomSheet + Rubber-Band Physics
+    const rnViewport = document.getElementById('rnViewport');
+    const rnBackdrop = document.getElementById('rnBackdrop');
+    const rnSheet = document.getElementById('rnSheet');
+    const rnGrabber = document.getElementById('rnGrabber');
+
+    document.getElementById('openRnSheet').addEventListener('click', () => {
+      rnSheet.style.transform = '';
+      rnViewport.classList.add('sheet-open');
+    });
+    rnBackdrop.addEventListener('click', (e) => {
+      if (e.target === rnBackdrop) rnViewport.classList.remove('sheet-open');
+    });
+    document.querySelectorAll('.rn-sheet-opt').forEach(opt => {
+      opt.addEventListener('click', () => {
+        document.querySelectorAll('.rn-sheet-opt').forEach(o => o.removeAttribute('data-picked'));
+        opt.setAttribute('data-picked', 'true');
+        document.getElementById('rnChoiceLabel').textContent = opt.dataset.val;
+        rnViewport.classList.remove('sheet-open');
+      });
+    });
+
+    let sheetDrag = false, startY = 0, currentDy = 0;
+    rnGrabber.addEventListener('pointerdown', (e) => {
+      sheetDrag = true; startY = e.clientY; currentDy = 0;
+      rnSheet.classList.add('dragging');
+      rnGrabber.setPointerCapture(e.pointerId);
+    });
+    rnGrabber.addEventListener('pointermove', (e) => {
+      if (!sheetDrag) return;
+      const dy = e.clientY - startY;
+      // Rubber-band resistance when pulling upward, direct follow downward
+      currentDy = dy < 0 ? dy * 0.22 : dy;
+      rnSheet.style.transform = `translateY(${currentDy}px)`;
+    });
+    rnGrabber.addEventListener('pointerup', () => {
+      if (!sheetDrag) return;
+      sheetDrag = false;
+      rnSheet.classList.remove('dragging');
+      rnSheet.style.transform = '';
+      if (currentDy > 52) rnViewport.classList.remove('sheet-open');
+    });
+
+    // 9. RN Tab Capsule Sliding Pill
+    const rnTabPill = document.getElementById('rnTabPill');
+    const rnTabBtns = document.querySelectorAll('.rn-tab-btn');
+    rnTabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        rnTabBtns.forEach(b => b.removeAttribute('data-active'));
+        btn.setAttribute('data-active', 'true');
+        rnTabPill.style.transform = `translateX(${Number(btn.dataset.i) * 100}%)`;
+      });
+    });
+
+    // 10. Expandable Morphing Floating Dock + Sliding Indicator
+    const dockTray = document.getElementById('dockTray');
+    const dockNav = document.getElementById('dockNav');
+    const dockInd = document.getElementById('dockInd');
+    const dockLinks = dockNav.querySelectorAll('.dock-link');
+
+    function moveDockInd(target) {
+      dockInd.style.width = target.offsetWidth + 'px';
+      dockInd.style.transform = `translateX(${target.offsetLeft}px)`;
+    }
+    dockLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        dockLinks.forEach(l => l.removeAttribute('data-active'));
+        link.setAttribute('data-active', 'true');
+        moveDockInd(link);
+      });
+    });
+    document.getElementById('dockToggle').addEventListener('click', () => {
+      dockTray.classList.toggle('expanded');
+    });
+
+    // Initialize sliding indicators after fonts/layout settle
+    function initIndicators() {
+      movePill(dirSlider, dirGroup.querySelector('[aria-selected="true"]'));
+      movePill(segInd, segShell.querySelector('[data-active="true"]'));
+      moveDockInd(dockNav.querySelector('[data-active="true"]'));
+    }
+    window.addEventListener('load', initIndicators);
+    window.addEventListener('resize', initIndicators);
+    requestAnimationFrame(initIndicators);
+    syncDirUI();
+  </script>
+</body>
+</html>
