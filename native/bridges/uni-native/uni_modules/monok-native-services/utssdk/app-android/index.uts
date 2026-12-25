@@ -15,7 +15,16 @@ import {
   ClipboardHasString,
   ClipboardSetString,
   ClipboardGetString,
-  ClipboardClear
+  ClipboardClear,
+  BiometricOutcome,
+  BiometricAvailability,
+  BiometricAuthRequest,
+  BiometricAuthResult,
+  LinkingOutcome,
+  OpenUrlRequest,
+  BiometricCheckAvailability,
+  BiometricAuthenticate,
+  OpenExternalUrl
 } from '../interface.uts';
 import MonokHapticsService from 'monok.core.MonokHapticsService';
 import MonokHapticStyleKt from 'monok.core.MonokHapticStyle';
@@ -31,6 +40,12 @@ import ShareRequestKt from 'monok.core.ShareRequest';
 import MonokClipboardService from 'monok.core.MonokClipboardService';
 import ClipboardOutcomeKt from 'monok.core.ClipboardOutcome';
 import ClipboardWriteRequestKt from 'monok.core.ClipboardWriteRequest';
+import MonokBiometricService from 'monok.core.MonokBiometricService';
+import BiometricOutcomeKt from 'monok.core.BiometricOutcome';
+import BiometricAuthRequestKt from 'monok.core.BiometricAuthRequest';
+import MonokLinkingService from 'monok.core.MonokLinkingService';
+import LinkingOutcomeKt from 'monok.core.LinkingOutcome';
+import OpenUrlRequestKt from 'monok.core.OpenUrlRequest';
 import MonokThemePayloadKt from 'monok.core.MonokThemePayload';
 
 function mapDismissReason(reason: ActionSheetDismissReasonKt): ActionSheetDismissReason {
@@ -177,4 +192,72 @@ export const clipboardGetString: ClipboardGetString = function (): string | null
 export const clipboardClear: ClipboardClear = function (): boolean {
   const activity = UTSAndroid.getUniActivity();
   return MonokClipboardService.clear(activity);
+};
+
+function mapBiometricOutcome(outcome: BiometricOutcomeKt): BiometricOutcome {
+  if (outcome.wireName == 'authenticated') return 'authenticated';
+  if (outcome.wireName == 'user_cancel') return 'user_cancel';
+  if (outcome.wireName == 'user_fallback') return 'user_fallback';
+  if (outcome.wireName == 'lockout') return 'lockout';
+  if (outcome.wireName == 'lockout_permanent') return 'lockout_permanent';
+  if (outcome.wireName == 'not_enrolled') return 'not_enrolled';
+  if (outcome.wireName == 'no_hardware') return 'no_hardware';
+  if (outcome.wireName == 'passcode_not_set') return 'passcode_not_set';
+  if (outcome.wireName == 'invalid_request') return 'invalid_request';
+  return 'unavailable';
+}
+
+function mapLinkingOutcome(outcome: LinkingOutcomeKt): LinkingOutcome {
+  if (outcome.wireName == 'opened') return 'opened';
+  if (outcome.wireName == 'blocked_scheme') return 'blocked_scheme';
+  if (outcome.wireName == 'blocked_host') return 'blocked_host';
+  if (outcome.wireName == 'invalid_url') return 'invalid_url';
+  return 'unavailable';
+}
+
+export const biometricCheckAvailability: BiometricCheckAvailability = function (
+  allowDeviceFallback: boolean = true
+): BiometricAvailability {
+  const activity = UTSAndroid.getUniActivity();
+  const avail = MonokBiometricService.checkAvailability(activity, allowDeviceFallback);
+  return {
+    hasHardware: avail.hasHardware,
+    isEnrolled: avail.isEnrolled,
+    reasonIfUnavailable: avail.reasonIfUnavailable != null ? mapBiometricOutcome(avail.reasonIfUnavailable!) : null
+  };
+};
+
+export const biometricAuthenticate: BiometricAuthenticate = function (
+  request: BiometricAuthRequest,
+  completion: (result: BiometricAuthResult) => void
+): void {
+  const activity = UTSAndroid.getUniActivity();
+  const ktReq = new BiometricAuthRequestKt(
+    request.presentationId ?? 'biometric',
+    request.reason,
+    request.cancelLabel ?? null,
+    request.allowDeviceFallback ?? true
+  );
+  MonokBiometricService.authenticate(activity, ktReq, (res) => {
+    completion({
+      presentationId: res.presentationId,
+      success: res.success,
+      outcome: mapBiometricOutcome(res.outcome),
+      shouldRetry: false
+    });
+  });
+};
+
+export const openExternalUrl: OpenExternalUrl = function (
+  request: OpenUrlRequest,
+  completion: (outcome: LinkingOutcome) => void
+): void {
+  const activity = UTSAndroid.getUniActivity();
+  const ktReq = new OpenUrlRequestKt(
+    request.url,
+    request.allowedDomains ?? [],
+    request.allowHttp ?? false,
+    request.allowMailtoTel ?? false
+  );
+  completion(mapLinkingOutcome(MonokLinkingService.openExternalUrl(activity, ktReq)));
 };

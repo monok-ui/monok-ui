@@ -2571,6 +2571,210 @@ const timeFieldCss = `@layer monok.components {
 }
 `;
 
+const searchFieldCss = `@layer monok.components {
+  [data-mk-design="editorial"] [data-scope="search-field"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--mk-editorial-space-2);
+    min-inline-size: 220px;
+    block-size: 40px;
+    padding-block: 0;
+    padding-inline: 12px;
+    border-radius: var(--mk-editorial-radius-control);
+    border: 0;
+    border-block-end: 1px solid var(--mk-editorial-border-strong);
+    background: var(--mk-editorial-surface);
+    color: var(--mk-editorial-fg-primary);
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: var(--mk-editorial-text-sm);
+    transition:
+      border-color var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet),
+      background var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet);
+  }
+
+  [data-mk-design="editorial"] [data-scope="search-field"][data-part="root"]:focus-within {
+    border-block-end-width: 2px;
+    border-block-end-color: var(--mk-editorial-accent);
+    background: var(--mk-editorial-hover);
+  }
+
+  [data-mk-design="editorial"] [data-scope="search-field"][data-part="root"][data-disabled="true"] {
+    opacity: 0.45;
+  }
+
+  [data-mk-design="editorial"] [data-scope="search-field"] [data-part="input"] {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--mk-editorial-fg-primary);
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: var(--mk-editorial-text-sm);
+    text-align: start;
+  }
+
+  [data-mk-design="editorial"] [data-scope="search-field"] [data-part="input"]::placeholder {
+    color: var(--mk-editorial-fg-muted);
+  }
+
+  [data-mk-design="editorial"] [data-scope="search-field"] [data-part="clear"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--mk-editorial-border);
+    border-radius: var(--mk-editorial-radius-badge);
+    padding-block: 2px;
+    padding-inline: 8px;
+    background: transparent;
+    color: var(--mk-editorial-fg-secondary);
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: var(--mk-editorial-text-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      background var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet),
+      color var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet);
+  }
+
+  [data-mk-design="editorial"] [data-scope="search-field"] [data-part="clear"][hidden] {
+    display: none;
+  }
+
+  [data-mk-design="editorial"] [data-scope="search-field"] [data-part="clear"]:hover:not(:disabled) {
+    background: var(--mk-editorial-accent-soft);
+    color: var(--mk-editorial-fg-primary);
+  }
+
+  [data-mk-design="editorial"] [data-scope="search-field"] [data-part="clear"]:focus-visible {
+    outline: 2px solid var(--mk-editorial-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="editorial"] [data-scope="search-field"][data-part="root"],
+    [data-mk-design="editorial"] [data-scope="search-field"] [data-part="clear"] {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="editorial"] [data-scope="search-field"][data-part="root"] {
+      background: Canvas;
+      color: CanvasText;
+      border-block-end-color: ButtonText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="search-field"][data-part="root"]:focus-within {
+      border-block-end-color: Highlight;
+    }
+
+    [data-mk-design="editorial"] [data-scope="search-field"][data-part="root"][data-disabled="true"] {
+      opacity: 1;
+      color: GrayText;
+      border-block-end-color: GrayText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="search-field"] [data-part="input"] {
+      color: CanvasText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="search-field"] [data-part="input"]::placeholder {
+      color: GrayText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="search-field"] [data-part="clear"] {
+      background: ButtonFace;
+      color: ButtonText;
+      border-color: ButtonText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="search-field"] [data-part="clear"]:focus-visible {
+      outline: 2px solid Highlight;
+    }
+  }
+}
+`;
+
+const colorSwatchPickerCss = `@layer monok.components {
+  [data-mk-design="editorial"] [data-scope="color-swatch-picker"][data-part="root"] {
+    display: grid;
+    grid-template-columns: repeat(var(--mk-swatch-columns, 4), max-content);
+    gap: var(--mk-editorial-space-2);
+    align-items: center;
+  }
+
+  [data-mk-design="editorial"] [data-scope="color-swatch-picker"] [data-part="swatch"] {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 32px;
+    block-size: 32px;
+    padding: 0;
+    border-radius: var(--mk-editorial-radius-badge);
+    border: 1px solid var(--mk-editorial-border-strong);
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: var(--mk-editorial-text-sm);
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      outline-color var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet),
+      border-color var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet);
+  }
+
+  [data-mk-design="editorial"] [data-scope="color-swatch-picker"] [data-part="swatch"][data-selected="true"] {
+    border-color: var(--mk-editorial-accent);
+    box-shadow: 0 0 0 2px var(--mk-editorial-canvas), 0 0 0 4px var(--mk-editorial-accent);
+  }
+
+  [data-mk-design="editorial"] [data-scope="color-swatch-picker"] [data-part="swatch"]:focus-visible {
+    outline: 2px solid var(--mk-editorial-accent);
+    outline-offset: 2px;
+  }
+
+  [data-mk-design="editorial"] [data-scope="color-swatch-picker"] [data-part="swatch"]:disabled,
+  [data-mk-design="editorial"] [data-scope="color-swatch-picker"] [data-part="swatch"][aria-disabled="true"] {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="editorial"] [data-scope="color-swatch-picker"] [data-part="swatch"] {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="editorial"] [data-scope="color-swatch-picker"] [data-part="swatch"] {
+      forced-color-adjust: none;
+      border: 2px solid CanvasText;
+      box-shadow: none;
+    }
+
+    [data-mk-design="editorial"] [data-scope="color-swatch-picker"] [data-part="swatch"][data-selected="true"] {
+      border-color: Highlight;
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+
+    [data-mk-design="editorial"] [data-scope="color-swatch-picker"] [data-part="swatch"]:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 3px;
+    }
+
+    [data-mk-design="editorial"] [data-scope="color-swatch-picker"] [data-part="swatch"]:disabled,
+    [data-mk-design="editorial"] [data-scope="color-swatch-picker"] [data-part="swatch"][aria-disabled="true"] {
+      opacity: 1;
+      border-color: GrayText;
+    }
+  }
+}
+`;
+
 const parts: Record<string, string> = {
   'button.css': buttonCss,
   'card.css': cardCss,
@@ -2596,6 +2800,8 @@ const parts: Record<string, string> = {
   'password-strength.css': passwordStrengthCss,
   'callout.css': calloutCss,
   'time-field.css': timeFieldCss,
+  'search-field.css': searchFieldCss,
+  'color-swatch-picker.css': colorSwatchPickerCss,
 };
 
 fs.writeFileSync(path.join(distDir, 'tokens.web.css'), compiled.webCss, 'utf8');
@@ -2608,4 +2814,4 @@ fs.writeFileSync(
   ['@layer monok.tokens, monok.components;', compiled.webCss, ...Object.values(parts)].join('\n'),
   'utf8'
 );
-console.log('[design-editorial] Built scoped editorial tokens & 24 component stylesheets (zero-blur, RTL logical, forced-colors).');
+console.log('[design-editorial] Built scoped editorial tokens & 26 component stylesheets (zero-blur, RTL logical, forced-colors).');

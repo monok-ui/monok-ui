@@ -34,7 +34,9 @@
     "./read-more.css": "./dist/read-more.css",
     "./password-strength.css": "./dist/password-strength.css",
     "./callout.css": "./dist/callout.css",
-    "./time-field.css": "./dist/time-field.css"
+    "./time-field.css": "./dist/time-field.css",
+    "./search-field.css": "./dist/search-field.css",
+    "./color-swatch-picker.css": "./dist/color-swatch-picker.css"
   },
   "files": [
     "dist",

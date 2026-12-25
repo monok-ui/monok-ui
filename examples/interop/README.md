@@ -27,12 +27,13 @@ Every element in `@monok-ui/wc` is a **non-destructive Light DOM enhancer**:
 | `reorder-and-fieldset-demo.html` | Standalone HTML + ES modules (zero `backdrop-filter`, `aria-describedby` linking & WCAG 2.5.7 reorder) | `mk-wc-fieldset`, `mk-wc-reorder-list` |
 | `readmore-password-demo.html` | Standalone HTML + ES modules (zero `backdrop-filter`, line-clamp toggle & live `0..4` password strength meter) | `mk-wc-read-more`, `mk-wc-password-strength` |
 | `callout-timefield-demo.html` | Standalone HTML + ES modules (zero `backdrop-filter`, cancelable `mk-close`, RTL arrows & malformed-value ignore) | `mk-wc-callout`, `mk-wc-time-field` |
+| `search-swatch-demo.html` | Standalone HTML + ES modules (zero `backdrop-filter`, IME-safe Enter/Escape clear, RTL swatch grid & disabled skip) | `mk-wc-search-field`, `mk-wc-color-swatch-picker` |
 
-## All Available `@monok-ui/wc` Elements (42 Total)
+## All Available `@monok-ui/wc` Elements (44 Total)
 
 Every element ships a class export (`@monok-ui/wc/<name>`) and an auto-register side-effect module (`@monok-ui/wc/<name>/register`):
 
-- **Actions & Form Controls**: `mk-wc-button`, `mk-wc-switch`, `mk-wc-checkbox`, `mk-wc-slider`, `mk-wc-rating`, `mk-wc-number-input`, `mk-wc-password-input`, `mk-wc-password-strength`, `mk-wc-copy-button`, `mk-wc-editable`, `mk-wc-fieldset`, `mk-wc-tag-input`, `mk-wc-time-field`, `mk-wc-history-controls`, `mk-wc-toolbar`, `mk-wc-reorder-list`, `mk-wc-read-more`
+- **Actions & Form Controls**: `mk-wc-button`, `mk-wc-switch`, `mk-wc-checkbox`, `mk-wc-slider`, `mk-wc-rating`, `mk-wc-number-input`, `mk-wc-password-input`, `mk-wc-password-strength`, `mk-wc-search-field`, `mk-wc-color-swatch-picker`, `mk-wc-copy-button`, `mk-wc-editable`, `mk-wc-fieldset`, `mk-wc-tag-input`, `mk-wc-time-field`, `mk-wc-history-controls`, `mk-wc-toolbar`, `mk-wc-reorder-list`, `mk-wc-read-more`
 - **Navigation & Multi-Step**: `mk-wc-tabs`, `mk-wc-accordion`, `mk-wc-breadcrumbs`, `mk-wc-carousel`, `mk-wc-wizard`, `mk-wc-steps-bar`, `mk-wc-scroll-area`
 - **Display & Feedback**: `mk-wc-badge`, `mk-wc-tag`, `mk-wc-avatar-group`, `mk-wc-progress`, `mk-wc-meter`, `mk-wc-countdown`, `mk-wc-timeline`, `mk-wc-code-block`, `mk-wc-notice-bar`, `mk-wc-callout`, `mk-wc-empty-state`, `mk-wc-live-region`, `mk-wc-error-summary`, `mk-wc-kbd-shortcut`, `mk-wc-metric-tile`
 - **Overlays**: `mk-wc-dialog`, `mk-wc-alert-dialog`, `mk-wc-tooltip`
@@ -53,6 +54,7 @@ npx serve .
 # http://localhost:3000/examples/interop/reorder-and-fieldset-demo.html
 # http://localhost:3000/examples/interop/readmore-password-demo.html
 # http://localhost:3000/examples/interop/callout-timefield-demo.html
+# http://localhost:3000/examples/interop/search-swatch-demo.html
 ```
 
 > Direct `file://` URLs block ES module imports in browsers due to CORS; always serve over HTTP.

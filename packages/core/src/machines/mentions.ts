@@ -42,7 +42,13 @@ export function applyMentionReplacement(
   match: MentionMatch,
   replacementValue: string
 ): { nextText: string; nextCursor: number } {
+  const safeStart = Number.isFinite(match.startIndex)
+    ? Math.min(text.length, Math.max(0, Math.floor(match.startIndex)))
+    : 0;
+  const safeEnd = Number.isFinite(match.endIndex)
+    ? Math.min(text.length, Math.max(safeStart, Math.floor(match.endIndex)))
+    : safeStart;
   const inserted = `${match.trigger}${replacementValue} `;
-  const nextText = `${text.slice(0, match.startIndex)}${inserted}${text.slice(match.endIndex)}`;
-  return { nextText, nextCursor: match.startIndex + inserted.length };
+  const nextText = `${text.slice(0, safeStart)}${inserted}${text.slice(safeEnd)}`;
+  return { nextText, nextCursor: safeStart + inserted.length };
 }

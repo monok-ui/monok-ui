@@ -16,6 +16,7 @@
 | **Native Share Sheet** (`http`/`https` validated) | ✅ Shared (`MonokShareService`) | Expo Module bridge (`presentShare`) | App: UTS bridge · MP: `open-type="share"` |
 | **Privacy-Aware Clipboard** (`isSensitive`, `localOnly`, silent `hasString`) | ✅ Shared (`MonokClipboardService`) | Expo Module bridge (`createNativeClipboardService`) | App: UTS bridge · MP: `uni.setClipboardData` |
 | **Biometric Authentication** (`LAContext` / `BiometricPrompt`, lockout-safe) | ✅ Shared (`MonokBiometricService`) | Planned Expo bridge helper | Planned UTS bridge |
+| **Safe External Linking** (`https:` + `*.domain` allowlist, anti-spoof) | ✅ Shared (`MonokLinkingService`) | Planned Expo bridge helper | Planned UTS bridge |
 | **Simple Text Native Toast** | ✅ Shared | Expo Module bridge | App: UTS bridge · MP: `uni.showToast` |
 | **Arbitrary-Children `<Sheet>` / `<Dialog>`** | ❌ (not over JSON bridge) | RN tree + Gesture Handler + Reanimated UI thread | App-Vue: WebView container · MP: single page `OverlayHost` (`<page-container>` + `<root-portal>`) |
 | **Inline Native Views** (`ContextMenu` anchor, `SquircleView`) | ❌ (layout engines incompatible) | Deferred RN-only Fabric views | Vue + CSS / MP native tags |
@@ -52,10 +53,10 @@ native/
 ## 4. macOS Tahoe Local Verification Workflow
 
 - **First two native milestones (P2)**: Validate **`Haptics`** and **data-driven `NativeActionSheet`** end-to-end across Swift/Kotlin shared source → Expo Dev Client (`apps/rn-playground`) + uni-app UTS (`apps/uni-playground`) before expanding to `DatePicker`.
-- **Live Tahoe Verification Status (2026-12-26, Wave 34)**:
+- **Live Tahoe Verification Status (2026-12-26, Wave 35)**:
   - Host: macOS Tahoe `26.7.2` (`x86_64`), `Swift 6.3.3`, `Xcode 26.6`, `iPhoneSimulator26.5.sdk`, Temurin JDK `17.0.21.1`, `kotlinc` + `android-36/android.jar` (persistent checkouts at `~/Projects/monok-ui-native` and `~/Projects/monok-ui-native-android`).
-  - **11 shared `MonokNativeCore` modules** (zero RN/UTS/AndroidX imports): `ThemePayload`, `Haptics`, `ActionSheet`, `Alert`, `Toast`, `DatePicker` (`.date`/`.time`/`.datetime`), `WheelPicker`, `MediaPreview`, `Share` (`http`/`https` URL allowlist + iPad popover anchor), `Clipboard` (Android 13 `EXTRA_IS_SENSITIVE`, iOS `localOnly` / `expirationDate` / silent `hasStrings`, 1 MiB UTF-8 cap), and **`Biometric`** (`LAContext` / platform `BiometricPrompt` + `BiometricManager` error/lockout normalization).
-  - **Verified iOS**: `swift test` passed **12/12** unit tests (0.006s); `xcodebuild -scheme MonokNativeCore -destination 'generic/platform=iOS Simulator' build` succeeded (`** BUILD SUCCEEDED **`).
-  - **Verified Android**: `kotlinc -jvm-target 17 -Werror -cp android-36/android.jar` passed with zero warnings; standalone JDK 17 JVM suite passed **50/50** assertions (`KOTLIN_JVM_RUNTIME_TESTS_PASSED=50`, incl. `ClipboardService` and `BiometricService` parity).
+  - **12 shared `MonokNativeCore` modules** (zero RN/UTS/AndroidX imports): `ThemePayload`, `Haptics`, `ActionSheet`, `Alert`, `Toast`, `DatePicker` (`.date`/`.time`/`.datetime`), `WheelPicker`, `MediaPreview`, `Share`, `Clipboard`, `Biometric`, and **`Linking`** (`https:` default + `*.domain` anti-spoof allowlist + blocks `javascript:`/`file:`/`data:`/`intent:`/credentials).
+  - **Verified iOS**: `swift test` passed **13/13** unit tests (0.006s); `xcodebuild -scheme MonokNativeCore -destination 'generic/platform=iOS Simulator' build` succeeded (`** BUILD SUCCEEDED **`).
+  - **Verified Android**: `kotlinc -jvm-target 17 -Werror -cp android-36/android.jar` passed with zero warnings; standalone JDK 17 JVM suite passed **57/57** assertions (`KOTLIN_JVM_RUNTIME_TESTS_PASSED=57`, incl. `LinkingService` allowlist/anti-spoof parity).
   - **Verified Bridges**: `@monok-ui/rn-native` exposes `presentActionSheet`, `presentAlert`, `presentDatePicker`, `presentShare`, and `createNativeClipboardService` (**7/7** Vitest tests); `monok-native-services` UTS plugin mirrors `triggerHaptic`, `presentActionSheet`, `dismissActionSheet`, `presentShare`, and `clipboard*` across `app-ios`, `app-android`, `mp-weixin`, and `web`.
   - **Pending before `stable`**: Physical iPhone/iPad & Android API 26–36 runtime validation (Tahoe lacks nested virtualization `kern.hv_support = 0`), full Expo/Gradle linking, and HBuilderX UTS build.

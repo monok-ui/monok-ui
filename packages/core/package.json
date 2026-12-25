@@ -310,6 +310,22 @@
     "./menubar": {
       "types": "./dist/machines/menubar.d.ts",
       "import": "./dist/machines/menubar.js"
+    },
+    "./drop-zone": {
+      "types": "./dist/machines/drop-zone.d.ts",
+      "import": "./dist/machines/drop-zone.js"
+    },
+    "./progress-circle": {
+      "types": "./dist/machines/progress-circle.d.ts",
+      "import": "./dist/machines/progress-circle.js"
+    },
+    "./notification-inbox": {
+      "types": "./dist/machines/notification-inbox.d.ts",
+      "import": "./dist/machines/notification-inbox.js"
+    },
+    "./streaming-buffer": {
+      "types": "./dist/machines/streaming-buffer.d.ts",
+      "import": "./dist/machines/streaming-buffer.js"
     }
   },
   "scripts": {

@@ -1,6 +1,6 @@
 # `@monok-ui/mp`
 
-Official **uni-app & Mini-Program** platform connector for Monok UI: single page-level `OverlayHost`, WXSS-safe class helpers, pure zero-DOM ES2022 headless state/utility modules (including `callout`, `time-field`, `password-strength`, `relative-time`, `tag-input`, `pagination`, `wizard`, `selection`, `number-format`, and `date-range`), and **58** `easycom`-ready Vue 3 SFC templates.
+Official **uni-app & Mini-Program** platform connector for Monok UI: single page-level `OverlayHost`, WXSS-safe class helpers, pure zero-DOM ES2022 headless state/utility modules (including `search-field`, `color-swatch`, `callout`, `time-field`, `password-strength`, `relative-time`, `tag-input`, `pagination`, `wizard`, `selection`, `number-format`, and `date-range`), and **62** `easycom`-ready Vue 3 SFC templates.
 
 ## Subpath Exports (Pure Zero-DOM ES2022)
 
@@ -23,16 +23,18 @@ Official **uni-app & Mini-Program** platform connector for Monok UI: single page
 - `@monok-ui/mp/password-strength` — `evaluateMpPasswordStrength()` zero-DOM password strength evaluator (`0..4` score, common-password cap, `percent`, `label`, `checks`, `meterInput` projection)
 - `@monok-ui/mp/callout` — `getMpCalloutSemantics()` zero-DOM ARIA `role` (`status` / `alert`) and `ariaLive` (`polite` / `assertive`) mapper for Callout tones
 - `@monok-ui/mp/time-field` — `createMpTimeFieldModel()` zero-DOM segmented time controller (wrap-around, RTL arrow mirroring, two-digit entry, malformed-string ignore, `includeSeconds` clamping of hidden `second` to `hour`)
-- `@monok-ui/mp/sfc/*` — **58** easycom Vue 3 SFC templates
+- `@monok-ui/mp/search-field` — `createMpSearchFieldModel()` zero-DOM search controller (`Escape` clear, IME-safe `Enter` submit, deduplicated case-insensitive recent queries)
+- `@monok-ui/mp/color-swatch` — `createMpColorSwatchModel()`, `normalizeMpHexColor()`, `getMpRelativeLuminance()`, `getMpContrastRatioHex()`, `pickMpReadableCheckColor()` zero-DOM swatch grid controller (WCAG 2.1 `0.04045` checkmark contrast, RTL arrows, disabled skipping)
+- `@monok-ui/mp/sfc/*` — **62** easycom Vue 3 SFC templates
 
-## Vue 3 Easycom SFC Templates (58 Total)
+## Vue 3 Easycom SFC Templates (62 Total)
 
 | Category | Templates under `packages/mp/sfc/` |
 | :--- | :--- |
-| **Controls & Forms (20)** | `mk-button.vue`, `mk-switch.vue`, `mk-checkbox.vue`, `mk-stepper.vue`, `mk-search-bar.vue`, `mk-password-input.vue`, `mk-password-strength.vue`, `mk-form-field.vue`, `mk-fieldset.vue`, `mk-date-range.vue`, `mk-time-field.vue`, `mk-editable.vue`, `mk-read-more.vue`, `mk-tag-input.vue`, `mk-chip.vue`, `mk-breadcrumbs.vue`, `mk-wizard.vue`, `mk-kbd.vue`, `mk-toolbar.vue`, `mk-pagination.vue` |
-| **Layout & Display (17)** | `mk-card.vue`, `mk-list-cell.vue`, `mk-descriptions.vue`, `mk-data-list.vue`, `mk-divider.vue`, `mk-timeline.vue`, `mk-activity-item.vue`, `mk-changelog-entry.vue`, `mk-relative-time.vue`, `mk-avatar.vue`, `mk-avatar-group.vue`, `mk-tag.vue`, `mk-price.vue`, `mk-code-block.vue`, `mk-collapse-item.vue`, `mk-metric-tile.vue`, `mk-reorder-row.vue` |
+| **Controls & Forms (22)** | `mk-button.vue`, `mk-switch.vue`, `mk-checkbox.vue`, `mk-stepper.vue`, `mk-search-bar.vue`, `mk-search-field.vue`, `mk-color-swatch-picker.vue`, `mk-password-input.vue`, `mk-password-strength.vue`, `mk-form-field.vue`, `mk-fieldset.vue`, `mk-date-range.vue`, `mk-time-field.vue`, `mk-editable.vue`, `mk-read-more.vue`, `mk-tag-input.vue`, `mk-chip.vue`, `mk-breadcrumbs.vue`, `mk-wizard.vue`, `mk-kbd.vue`, `mk-toolbar.vue`, `mk-pagination.vue` |
+| **Layout & Display (18)** | `mk-card.vue`, `mk-list-cell.vue`, `mk-descriptions.vue`, `mk-data-list.vue`, `mk-divider.vue`, `mk-timeline.vue`, `mk-activity-item.vue`, `mk-changelog-entry.vue`, `mk-relative-time.vue`, `mk-avatar.vue`, `mk-avatar-group.vue`, `mk-tag.vue`, `mk-price.vue`, `mk-code-block.vue`, `mk-collapse-item.vue`, `mk-metric-tile.vue`, `mk-reorder-row.vue`, `mk-shortcuts-card.vue` |
 | **Feedback & Status (17)** | `mk-banner.vue`, `mk-callout.vue`, `mk-notice-bar.vue`, `mk-error-summary.vue`, `mk-progress.vue`, `mk-meter.vue`, `mk-count-down.vue`, `mk-load-spinner.vue`, `mk-status-dot.vue`, `mk-result.vue`, `mk-empty.vue`, `mk-empty-card.vue`, `mk-skeleton.vue`, `mk-live-region.vue`, `mk-pull-hint.vue`, `mk-pull-refresh.vue`, `mk-load-more.vue` |
-| **Overlays & Actions (4)** | `mk-sheet.vue`, `mk-action-sheet.vue`, `mk-fab.vue`, `mk-back-top.vue` |
+| **Overlays & Navigation (5)** | `mk-sheet.vue`, `mk-action-sheet.vue`, `mk-fab.vue`, `mk-back-top.vue`, `mk-navigation-rail.vue` |
 
 ## `easycom` Setup (uni-app Vue 3)
 
@@ -120,6 +122,20 @@ getMpCalloutSemantics('danger'); // { tone: 'danger', role: 'alert', ariaLive: '
 import { createMpTimeFieldModel } from '@monok-ui/mp/time-field';
 const tf = createMpTimeFieldModel({ defaultValue: '14:30:45', includeSeconds: true, direction: 'rtl' });
 tf.handleKey('ArrowLeft'); // advances activeSegment to 'minute' in RTL
+
+import { createMpSearchFieldModel } from '@monok-ui/mp/search-field';
+const sf = createMpSearchFieldModel({ maxRecent: 5 });
+sf.setValue('Dialog');
+sf.handleKey('Enter', false); // submits 'Dialog' and records deduplicated recent query
+
+import { createMpColorSwatchModel, pickMpReadableCheckColor } from '@monok-ui/mp/color-swatch';
+pickMpReadableCheckColor('#FACC15'); // '#111318' (WCAG 2.1 0.04045 luminance)
+const picker = createMpColorSwatchModel({
+  swatches: [{ value: '#0062d6', label: 'Cobalt' }, { value: '#facc15', label: 'Sun' }],
+  columns: 2,
+  direction: 'rtl',
+});
+picker.handleKey('ArrowLeft'); // moves focus forward in RTL
 ```
 
 ## Testing

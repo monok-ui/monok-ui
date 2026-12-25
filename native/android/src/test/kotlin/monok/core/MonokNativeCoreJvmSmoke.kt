@@ -132,5 +132,26 @@ fun main() {
     assertEq("bio-invalid-req", BiometricOutcome.INVALID_REQUEST, validateBiometricRequest(BiometricAuthRequest("b1", "   "))?.outcome)
     assertEq("bio-valid-req", null, validateBiometricRequest(BiometricAuthRequest("b2", "Unlock vault")))
 
-    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=50")
+    // 11. LinkingService HTTPS allowlist & spoof protection parity with iOS
+    assertEq(
+        "link-wildcard-ok",
+        LinkingOutcome.OPENED,
+        validateExternalUrl(OpenUrlRequest("https://docs.monok.ui/guide", allowedDomains = listOf("*.monok.ui")))
+    )
+    assertEq(
+        "link-suffix-spoof",
+        LinkingOutcome.BLOCKED_HOST,
+        validateExternalUrl(OpenUrlRequest("https://evil-monok.ui/phish", allowedDomains = listOf("*.monok.ui")))
+    )
+    assertEq("link-block-http", LinkingOutcome.BLOCKED_SCHEME, validateExternalUrl(OpenUrlRequest("http://monok.ui")))
+    assertEq("link-block-js", LinkingOutcome.BLOCKED_SCHEME, validateExternalUrl(OpenUrlRequest("javascript:alert(1)")))
+    assertEq("link-block-intent", LinkingOutcome.BLOCKED_SCHEME, validateExternalUrl(OpenUrlRequest("intent://evil")))
+    assertEq("link-block-creds", LinkingOutcome.INVALID_URL, validateExternalUrl(OpenUrlRequest("https://u:p@monok.ui")))
+    assertEq(
+        "link-mailto-optin",
+        LinkingOutcome.OPENED,
+        validateExternalUrl(OpenUrlRequest("mailto:hi@monok.ui", allowMailtoTel = true))
+    )
+
+    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=57")
 }

@@ -73,3 +73,7 @@ export * from './machines/color-swatch.js';
 export * from './machines/navigation-rail.js';
 export * from './machines/range-slider.js';
 export * from './machines/menubar.js';
+export * from './machines/drop-zone.js';
+export * from './machines/progress-circle.js';
+export * from './machines/notification-inbox.js';
+export * from './machines/streaming-buffer.js';

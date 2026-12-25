@@ -6,8 +6,10 @@ import {
   createDateRangeModel,
   createDateRangePresets,
   createIndexBarModel,
+  createMpColorSwatchModel,
   createMpOverlayHost,
   createMpPaginationModel,
+  createMpSearchFieldModel,
   createMpSelectionModel,
   createMpTagInputModel,
   createMpTimeFieldModel,
@@ -25,9 +27,13 @@ import {
   getCarouselIndicators,
   getMpButtonProps,
   getMpCalloutSemantics,
+  getMpContrastRatioHex,
+  getMpRelativeLuminance,
   getMpSwitchProps,
   getMpTargetCapabilities,
   isValidIsoDate,
+  normalizeMpHexColor,
+  pickMpReadableCheckColor,
   validateField,
   validateForm,
 } from './index.js';
@@ -1156,5 +1162,175 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     expect(model.handleKey('ArrowUp')).toBe(false);
     expect(model.focusSegment('minute')).toBe(false);
     expect(model.getSnapshot().value).toBe('10:20');
+  });
+
+  it('handles IME-safe Enter submit, Escape clear, and deduplicated recent queries in createMpSearchFieldModel', () => {
+    const submitted: string[] = [];
+    const cleared = vi.fn();
+    const model = createMpSearchFieldModel({
+      maxRecent: 3,
+      defaultRecent: ['Tabs', 'tabs', 'Dialog'],
+      onSubmit: (q) => submitted.push(q),
+      onClear: cleared,
+    });
+
+    expect(model.getSnapshot().recentQueries).toEqual(['Tabs', 'Dialog']);
+    expect(model.setValue('  Swatch  ')).toBe(true);
+    expect(model.getSnapshot().showClear).toBe(true);
+
+    // IME composing Enter & Escape must be ignored
+    expect(model.handleKey('Enter', true)).toBe(false);
+    expect(model.handleKey('Escape', true)).toBe(false);
+    expect(submitted).toEqual([]);
+    expect(cleared).not.toHaveBeenCalled();
+
+    // Real Enter trims & deduplicates case-insensitively at front
+    expect(model.handleKey('Enter', false)).toBe(true);
+    expect(submitted).toEqual(['Swatch']);
+    expect(model.getSnapshot().recentQueries).toEqual(['Swatch', 'Tabs', 'Dialog']);
+
+    // Re-submitting existing query promotes it to index 0 without duplicating
+    model.setValue('tabs');
+    model.submit();
+    expect(model.getSnapshot().recentQueries).toEqual(['tabs', 'Swatch', 'Dialog']);
+
+    // Exceeding maxRecent=3 drops oldest entry
+    model.pickRecent('Meter');
+    expect(model.getSnapshot().recentQueries).toEqual(['Meter', 'tabs', 'Swatch']);
+    expect(model.getSnapshot().value).toBe('Meter');
+
+    // Escape clears value & submittedQuery
+    expect(model.handleKey('Escape')).toBe(true);
+    expect(model.getSnapshot().value).toBe('');
+    expect(model.getSnapshot().hasValue).toBe(false);
+    expect(model.getSnapshot().showClear).toBe(false);
+    expect(cleared).toHaveBeenCalledTimes(1);
+
+    expect(model.clearRecent()).toBe(true);
+    expect(model.getSnapshot().recentQueries).toEqual([]);
+  });
+
+  it('respects disabled and readOnly guards in createMpSearchFieldModel', () => {
+    const onSubmit = vi.fn();
+    const model = createMpSearchFieldModel({ defaultValue: 'query', readOnly: true, onSubmit });
+
+    expect(model.getSnapshot().showClear).toBe(false);
+    expect(model.setValue('next')).toBe(false);
+    expect(model.clear()).toBe(false);
+    expect(model.handleKey('Escape')).toBe(false);
+    expect(model.pickRecent('other')).toBe(false);
+    // Enter submit remains allowed in readOnly when not disabled
+    expect(model.handleKey('Enter')).toBe(true);
+    expect(onSubmit).toHaveBeenCalledWith('query');
+
+    model.setDisabled(true);
+    expect(model.handleKey('Enter')).toBe(false);
+    expect(model.clearRecent()).toBe(false);
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+  });
+
+  it('normalizes hex colors and computes WCAG 2.1 0.04045 readable checkmark contrast in color-swatch', () => {
+    expect(normalizeMpHexColor('#0f8')).toBe('#00FF88');
+    expect(normalizeMpHexColor('1a2b3c')).toBe('#1A2B3C');
+
+    // Verify exact 0.04045 branch boundary luminance behavior
+    const belowThreshold = getMpRelativeLuminance({ r: 10, g: 10, b: 10 }); // 10/255 ≈ 0.03921 <= 0.04045
+    const aboveThreshold = getMpRelativeLuminance({ r: 11, g: 11, b: 11 }); // 11/255 ≈ 0.04314 > 0.04045
+    expect(belowThreshold).toBeCloseTo(10 / 255 / 12.92, 6);
+    expect(aboveThreshold).toBeCloseTo(Math.pow((11 / 255 + 0.055) / 1.055, 2.4), 6);
+
+    expect(getMpContrastRatioHex('#FFFFFF', '#000000')).toBe(21);
+    expect(getMpContrastRatioHex('invalid', '#FFFFFF')).toBeNull();
+    expect(pickMpReadableCheckColor('#000000')).toBe('#FFFFFF');
+    expect(pickMpReadableCheckColor('#111318')).toBe('#FFFFFF');
+    expect(pickMpReadableCheckColor('#FFFFFF')).toBe('#111318');
+    expect(pickMpReadableCheckColor('#FACC15')).toBe('#111318');
+  });
+
+  it('mirrors RTL arrows, skips disabled swatches, handles columns/Home/End/Enter/Space in createMpColorSwatchModel', () => {
+    const picked: string[] = [];
+    const model = createMpColorSwatchModel({
+      swatches: [
+        { value: '#0062d6', label: 'Cobalt' },
+        { value: '#14803c', label: 'Emerald', disabled: true },
+        { value: '#facc15', label: 'Sun' },
+        { value: '#111318', label: 'Ink' },
+      ],
+      columns: 2,
+      direction: 'ltr',
+      onValueChange: (hex) => picked.push(hex),
+    });
+
+    expect(model.getSnapshot().items[2]?.textColor).toBe('#111318');
+    expect(model.getSnapshot().items[3]?.textColor).toBe('#FFFFFF');
+
+    // LTR ArrowRight skips disabled index 1 -> 2
+    model.handleKey('ArrowRight');
+    expect(model.getSnapshot().focusedIndex).toBe(2);
+
+    // End -> 3, ArrowUp (cols=2) hits disabled 1 -> skips to 0
+    model.handleKey('End');
+    expect(model.getSnapshot().focusedIndex).toBe(3);
+    model.handleKey('ArrowUp');
+    expect(model.getSnapshot().focusedIndex).toBe(0);
+
+    // ArrowDown (cols=2) -> 2, Enter selects Sun
+    model.handleKey('ArrowDown');
+    expect(model.getSnapshot().focusedIndex).toBe(2);
+    expect(model.handleKey('Enter')).toBe(true);
+    expect(model.getSnapshot().selectedValue).toBe('#FACC15');
+
+    // RTL ArrowLeft advances forward (2 -> 3), Space selects Ink
+    model.setDirection('rtl');
+    model.handleKey('ArrowLeft');
+    expect(model.getSnapshot().focusedIndex).toBe(3);
+    expect(model.handleKey(' ')).toBe(true);
+    expect(model.getSnapshot().selectedValue).toBe('#111318');
+
+    // Home -> 0; direct selection of disabled swatch fails
+    model.handleKey('Home');
+    expect(model.getSnapshot().focusedIndex).toBe(0);
+    expect(model.select('#14803c')).toBe(false);
+    expect(picked).toEqual(['#FACC15', '#111318']);
+  });
+
+  it('freezes mutations while disabled and ignores unknown hex in createMpColorSwatchModel', () => {
+    const model = createMpColorSwatchModel({
+      swatches: [{ value: '#fff', label: 'White' }],
+      disabled: true,
+    });
+    expect(model.select('#fff')).toBe(false);
+    expect(model.selectIndex(0)).toBe(false);
+    expect(model.handleKey('Enter')).toBe(false);
+    expect(model.focusIndex(0)).toBe(false);
+
+    model.setDisabled(false);
+    expect(model.select('#123456')).toBe(false);
+    expect(model.select('#fff')).toBe(true);
+    expect(model.getSnapshot().selectedValue).toBe('#FFFFFF');
+  });
+
+  it('notifies subscribers cleanly across updates in createMpSearchFieldModel and createMpColorSwatchModel', () => {
+    const searchSeen: string[] = [];
+    const search = createMpSearchFieldModel();
+    const unsubSearch = search.subscribe((s) => searchSeen.push(s.value));
+    search.setValue('alpha');
+    search.clear();
+    unsubSearch();
+    search.setValue('beta');
+    expect(searchSeen).toEqual(['alpha', '']);
+
+    const swatchSeen: Array<string | null> = [];
+    const swatch = createMpColorSwatchModel({
+      swatches: [
+        { value: '#000', label: 'Black' },
+        { value: '#fff', label: 'White' },
+      ],
+    });
+    const unsubSwatch = swatch.subscribe((s) => swatchSeen.push(s.selectedValue));
+    swatch.select('#fff');
+    unsubSwatch();
+    swatch.select('#000');
+    expect(swatchSeen).toEqual(['#FFFFFF']);
   });
 });

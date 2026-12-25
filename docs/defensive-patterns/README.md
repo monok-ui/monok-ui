@@ -65,3 +65,13 @@ Hard-won cross-platform invariants and failure modes for Monok UI. Read before m
 - **Custom Element method collisions**: On Light DOM Web Components, never define `remove(...)` — it shadows `HTMLElement.prototype.remove()`. Use domain-specific verbs such as `removeTag(...)`.
 - **Native Share URL allowlist**: Validate share URLs strictly to `http`/`https` with non-empty host in both JS (`presentNativeShare`) and Swift/Kotlin (`MonokShareService`), blocking `javascript:`, `file:`, and `data:` schemes.
 - **Brace-aware stripping for MP WXSS `@media` blocks**: Strip both `@media (forced-colors: active)` and `@media (prefers-contrast: more)` when generating WeChat Mini-Program WXSS.
+
+## 9. Hard-Won Wave 32–35 Gotchas
+
+- **Hidden active segment after prop toggle**: In `time-field.ts`, toggling `includeSeconds` from `true` → `false` while `activeSegment === 'second'` hid the segment in `projectSnapshot`, yet `KEY`/`STEP`/`SET_DIGIT` kept mutating hidden `state.second`. Always clamp `effectiveActive` inside `reduce` as well as `project`.
+- **Malformed date/time inputs must never silently invent values**: `new Date('2026-02-31T00:00:00Z')` rolls over to `2026-03-03` in JS (`date-range.ts`), and `parseTimeString('bad')` returned `09:00` (`time-field.ts`). Verify exact `YYYY-MM-DD` round-trips and treat unparseable `SET_VALUE` payloads as no-ops without emitting `onValueChange`.
+- **Empty delimiter regex splitting**: Filtering `delimiters.filter((d) => d.length > 0)` in `tag-input.ts` prevents `(?:,||\r?\n)+` from splitting words character by character.
+- **No-op `commit` suppression & inverted slice guards**: Compare content equality before firing `onTargetChange` (`transfer.ts`), and clamp `startIndex`/`endIndex` so `startIndex > endIndex` never duplicates characters (`mentions.ts`).
+- **Remaining `Math.max`/`Math.min` `NaN` propagation**: Guard `maxChars` (`avatar.ts`), `thresholdPx`/`maxPullPx`/`damping` (`pull-refresh.ts`), `openDelayMs`/`closeDelayMs` (`hover-card.ts`), `itemsBeforeCollapse`/`itemsAfterCollapse` (`breadcrumbs.ts`), and `minRatio`/`maxRatio`/`delta` (`splitter.ts`).
+- **Native mobile privacy & anti-spoof defaults**: Default `localOnly: true` for sensitive clipboard writes (Android 13 `EXTRA_IS_SENSITIVE`, iOS silent `hasStrings`), never auto-retry biometric lockout errors (`MonokBiometricService`), and match `*.domain` with a literal leading dot in `MonokLinkingService` to block `evil-domain.com` suffix spoofs.
+- **Manifest `behaviorContract` shape**: Schema v1 requires `{ "id": "@monok/...", "version": "1.0.0" }`, never a bare string.

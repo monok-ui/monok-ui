@@ -262,3 +262,16 @@ export {
   type MonokTimeSegment,
   type MonokTimeFieldChangeDetail,
 } from './time-field.js';
+export {
+  MONOK_SEARCH_FIELD_TAG,
+  MonokSearchFieldElement,
+  registerMonokSearchField,
+  type MonokSearchSubmitDetail,
+  type MonokSearchClearDetail,
+} from './search-field.js';
+export {
+  MONOK_COLOR_SWATCH_PICKER_TAG,
+  MonokColorSwatchPickerElement,
+  registerMonokColorSwatchPicker,
+  type MonokColorSwatchChangeDetail,
+} from './color-swatch-picker.js';

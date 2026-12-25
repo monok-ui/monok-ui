@@ -17,9 +17,13 @@ import monok.core.MonokDatePickerService
 import monok.core.MonokHapticStyle
 import monok.core.MonokHapticsService
 import monok.core.MonokMediaPreviewService
+import monok.core.BiometricAuthRequest
 import monok.core.ClipboardWriteRequest
+import monok.core.MonokBiometricService
 import monok.core.MonokClipboardService
+import monok.core.MonokLinkingService
 import monok.core.MonokShareService
+import monok.core.OpenUrlRequest
 import monok.core.MonokThemePayload
 import monok.core.MonokToastService
 import monok.core.NativeToastMessage
@@ -243,6 +247,46 @@ class MonokRnNativeModule : Module() {
 
         Function("clipboardClear") {
             MonokClipboardService.clear(appContext.currentActivity)
+        }
+
+        Function("biometricCheckAvailability") { allowDeviceFallback: Boolean ->
+            val avail = MonokBiometricService.checkAvailability(appContext.currentActivity, allowDeviceFallback)
+            mapOf(
+                "hasHardware" to avail.hasHardware,
+                "isEnrolled" to avail.isEnrolled,
+                "reasonIfUnavailable" to avail.reasonIfUnavailable?.wireName
+            )
+        }
+
+        AsyncFunction("biometricAuthenticate") { rawRequest: Map<String, Any?>, promise: expo.modules.kotlin.Promise ->
+            val req = BiometricAuthRequest(
+                presentationId = rawRequest["presentationId"] as? String ?: "biometric",
+                reason = rawRequest["reason"] as? String ?: "",
+                cancelLabel = rawRequest["cancelLabel"] as? String,
+                allowDeviceFallback = rawRequest["allowDeviceFallback"] as? Boolean ?: true
+            )
+            MonokBiometricService.authenticate(appContext.currentActivity, req) { res ->
+                promise.resolve(
+                    mapOf(
+                        "presentationId" to res.presentationId,
+                        "success" to res.success,
+                        "outcome" to res.outcome.wireName,
+                        "shouldRetry" to false
+                    )
+                )
+            }
+        }
+
+        AsyncFunction("openExternalUrl") { rawRequest: Map<String, Any?>, promise: expo.modules.kotlin.Promise ->
+            @Suppress("UNCHECKED_CAST")
+            val domains = rawRequest["allowedDomains"] as? List<String> ?: emptyList()
+            val req = OpenUrlRequest(
+                url = rawRequest["url"] as? String ?: "",
+                allowedDomains = domains,
+                allowHttp = rawRequest["allowHttp"] as? Boolean ?: false,
+                allowMailtoTel = rawRequest["allowMailtoTel"] as? Boolean ?: false
+            )
+            promise.resolve(MonokLinkingService.openExternalUrl(appContext.currentActivity, req).wireName)
         }
     }
 }

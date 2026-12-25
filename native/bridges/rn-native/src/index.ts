@@ -139,6 +139,54 @@ export interface ClipboardWriteResult {
   expirationApplied?: boolean;
 }
 
+export type BiometricOutcome =
+  | 'authenticated'
+  | 'user_cancel'
+  | 'user_fallback'
+  | 'lockout'
+  | 'lockout_permanent'
+  | 'not_enrolled'
+  | 'no_hardware'
+  | 'passcode_not_set'
+  | 'invalid_request'
+  | 'unavailable';
+
+export interface BiometricAvailability {
+  hasHardware: boolean;
+  isEnrolled: boolean;
+  biometricType?: 'none' | 'touch_id' | 'face_id' | 'optic_id' | 'unknown';
+  reasonIfUnavailable?: BiometricOutcome | null;
+}
+
+export interface BiometricAuthRequest {
+  presentationId?: string;
+  reason: string;
+  fallbackLabel?: string;
+  cancelLabel?: string;
+  allowDeviceFallback?: boolean;
+}
+
+export interface BiometricAuthResult {
+  presentationId: string;
+  success: boolean;
+  outcome: BiometricOutcome;
+  shouldRetry: false;
+}
+
+export type LinkingOutcome =
+  | 'opened'
+  | 'blocked_scheme'
+  | 'blocked_host'
+  | 'invalid_url'
+  | 'unavailable';
+
+export interface OpenExternalUrlRequest {
+  url: string;
+  allowedDomains?: string[];
+  allowHttp?: boolean;
+  allowMailtoTel?: boolean;
+}
+
 export interface MonokRnNativeModuleInterface {
   isAvailable(): boolean;
   triggerHaptic(style: HapticStyle): boolean;
@@ -151,6 +199,9 @@ export interface MonokRnNativeModuleInterface {
   clipboardSetString?(request: ClipboardWriteRequest): ClipboardWriteResult;
   clipboardGetString?(): string | null;
   clipboardClear?(): boolean;
+  biometricCheckAvailability?(allowDeviceFallback?: boolean): BiometricAvailability;
+  biometricAuthenticate?(request: BiometricAuthRequest): Promise<BiometricAuthResult>;
+  openExternalUrl?(request: OpenExternalUrlRequest): Promise<LinkingOutcome>;
   addListener?(
     eventName: 'onActionSheetEvent',
     listener: (event: ActionSheetEvent) => void
@@ -582,4 +633,113 @@ export function createNativeClipboardService(
       }
     },
   };
+}
+
+/**
+ * Safe biometric auth helper wrapping `MonokBiometricService`.
+ * Never auto-retries on lockout or cancellation and degrades gracefully when absent.
+ */
+export function createNativeBiometricService(
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+) {
+  const available = isNativeServiceAvailable(bridge);
+
+  return {
+    available,
+    checkAvailability(allowDeviceFallback = true): BiometricAvailability {
+      if (!available || !bridge?.biometricCheckAvailability) {
+        return {
+          hasHardware: false,
+          isEnrolled: false,
+          biometricType: 'none',
+          reasonIfUnavailable: 'unavailable',
+        };
+      }
+      try {
+        return bridge.biometricCheckAvailability(allowDeviceFallback);
+      } catch {
+        return {
+          hasHardware: false,
+          isEnrolled: false,
+          biometricType: 'none',
+          reasonIfUnavailable: 'unavailable',
+        };
+      }
+    },
+    async authenticate(request: BiometricAuthRequest): Promise<BiometricAuthResult & { usedNative: boolean }> {
+      const presentationId = request.presentationId ?? 'biometric';
+      if (!request.reason.trim()) {
+        return { presentationId, success: false, outcome: 'invalid_request', shouldRetry: false, usedNative: false };
+      }
+      if (!available || !bridge?.biometricAuthenticate) {
+        return { presentationId, success: false, outcome: 'unavailable', shouldRetry: false, usedNative: false };
+      }
+      try {
+        const res = await bridge.biometricAuthenticate({ ...request, presentationId });
+        return { ...res, shouldRetry: false, usedNative: true };
+      } catch {
+        return { presentationId, success: false, outcome: 'unavailable', shouldRetry: false, usedNative: false };
+      }
+    },
+  };
+}
+
+function hostMatchesAllowlist(host: string, allowlist: readonly string[]): boolean {
+  if (allowlist.length === 0) return true;
+  const norm = host.toLowerCase();
+  for (const raw of allowlist) {
+    const p = raw.trim().toLowerCase();
+    if (!p) continue;
+    if (p.startsWith('*.')) {
+      const base = p.slice(2);
+      if (base && (norm === base || norm.endsWith(`.${base}`))) return true;
+    } else if (norm === p) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * Safe external URL opener wrapping `MonokLinkingService`.
+ * Enforces `https:` by default, `*.domain` anti-spoof allowlist, and blocks credentials/unsafe schemes.
+ */
+export async function openSafeExternalUrl(
+  request: OpenExternalUrlRequest,
+  options: { bridge?: MonokRnNativeModuleInterface | null } = {}
+): Promise<{ outcome: LinkingOutcome; usedNative: boolean }> {
+  const trimmed = request.url.trim();
+  if (!trimmed || trimmed.length > 2048 || /[\u0000-\u001f\u007f]/.test(trimmed)) {
+    return { outcome: 'invalid_url', usedNative: false };
+  }
+  let parsed: URL;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    return { outcome: 'invalid_url', usedNative: false };
+  }
+  const scheme = parsed.protocol.replace(/:$/, '').toLowerCase();
+  if (scheme === 'mailto' || scheme === 'tel') {
+    if (!request.allowMailtoTel) return { outcome: 'blocked_scheme', usedNative: false };
+  } else if (scheme === 'https' || (request.allowHttp && scheme === 'http')) {
+    if (parsed.username || parsed.password || !parsed.hostname) {
+      return { outcome: 'invalid_url', usedNative: false };
+    }
+    if (!hostMatchesAllowlist(parsed.hostname, request.allowedDomains ?? [])) {
+      return { outcome: 'blocked_host', usedNative: false };
+    }
+  } else {
+    return { outcome: 'blocked_scheme', usedNative: false };
+  }
+
+  const bridge = options.bridge !== undefined ? options.bridge : registeredBridge;
+  if (!isNativeServiceAvailable(bridge) || !bridge?.openExternalUrl) {
+    return { outcome: 'unavailable', usedNative: false };
+  }
+  try {
+    const outcome = await bridge.openExternalUrl(request);
+    return { outcome, usedNative: true };
+  } catch {
+    return { outcome: 'unavailable', usedNative: false };
+  }
 }

@@ -608,6 +608,48 @@ body.mk-modal-open {
   line-height: 1;
 }
 
+.mk-sort-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mk-sort-label {
+  font-size: var(--mk-solid-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--mk-solid-fg-muted);
+  white-space: nowrap;
+}
+
+.mk-sort-select {
+  height: 36px;
+  padding-block: 0;
+  padding-inline: 12px 28px;
+  border-radius: var(--mk-solid-radius-pill);
+  border: 1px solid var(--mk-solid-border);
+  background: var(--mk-solid-surface);
+  color: var(--mk-solid-fg-primary);
+  box-shadow: var(--mk-solid-shadow-card);
+  font-family: var(--mk-solid-font-sans);
+  font-size: var(--mk-solid-text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy),
+    border-color var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy);
+}
+
+.mk-sort-select:hover {
+  background: var(--mk-solid-hover);
+}
+
+.mk-sort-select:focus-visible {
+  outline: 2px solid var(--mk-solid-accent);
+  outline-offset: 2px;
+}
+
 .mk-result-meta {
   display: inline-flex;
   align-items: center;
@@ -1462,7 +1504,8 @@ body.mk-modal-open {
   .mk-close-btn,
   .mk-reset-btn,
   .mk-header-link,
-  .mk-shortcuts-trigger {
+  .mk-shortcuts-trigger,
+  .mk-sort-select {
     border: 1px solid ButtonText;
     background: ButtonFace;
     color: ButtonText;
@@ -1482,6 +1525,7 @@ body.mk-modal-open {
   .mk-close-btn:focus-visible,
   .mk-reset-btn:focus-visible,
   .mk-header-link:focus-visible,
+  .mk-sort-select:focus-visible,
   [data-mk-design="solid"] .mk-card[data-scope="card"][data-part="root"]:focus-visible,
   [data-mk-design="solid"] .mk-toggle-group[data-scope="segmented"][data-part="root"] [data-part="item"]:focus-visible {
     outline: 2px solid Highlight;

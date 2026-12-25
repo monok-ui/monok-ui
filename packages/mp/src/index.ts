@@ -16,3 +16,5 @@ export * from './relative-time.js';
 export * from './password-strength.js';
 export * from './callout.js';
 export * from './time-field.js';
+export * from './search-field.js';
+export * from './color-swatch.js';

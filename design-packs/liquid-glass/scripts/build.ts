@@ -2971,6 +2971,264 @@ const timeFieldCss = `@layer monok.components {
 }
 `;
 
+const searchFieldCss = `@layer monok.components {
+  [data-mk-design="glass"] [data-scope="search-field"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--mk-glass-space-2);
+    min-inline-size: 220px;
+    block-size: 40px;
+    padding-block: 0;
+    padding-inline: 14px;
+    border-radius: var(--mk-glass-radius-pill);
+    border: 1px solid var(--mk-glass-border);
+    background:
+      linear-gradient(180deg, var(--mk-glass-specular-top) 0%, var(--mk-glass-specular-bottom) 38%, transparent 100%),
+      var(--mk-glass-surface-strong);
+    color: var(--mk-glass-fg-primary);
+    backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    box-shadow: var(--mk-glass-shadow-lens);
+    font-family: var(--mk-glass-font-sans);
+    font-size: var(--mk-glass-text-sm);
+    transition:
+      border-color var(--mk-glass-dur-optical) var(--mk-glass-ease-optical),
+      box-shadow var(--mk-glass-dur-optical) var(--mk-glass-ease-optical);
+  }
+
+  [data-mk-design="glass"] [data-scope="search-field"][data-part="root"]:focus-within {
+    border-color: var(--mk-glass-accent);
+  }
+
+  [data-mk-design="glass"] [data-scope="search-field"][data-part="root"][data-disabled="true"] {
+    opacity: 0.45;
+  }
+
+  [data-mk-design="glass"] [data-scope="search-field"] [data-part="input"] {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--mk-glass-fg-primary);
+    font-family: var(--mk-glass-font-sans);
+    font-size: var(--mk-glass-text-sm);
+    text-align: start;
+  }
+
+  [data-mk-design="glass"] [data-scope="search-field"] [data-part="input"]::placeholder {
+    color: var(--mk-glass-fg-muted);
+  }
+
+  [data-mk-design="glass"] [data-scope="search-field"] [data-part="clear"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 24px;
+    block-size: 24px;
+    padding: 0;
+    border: 1px solid var(--mk-glass-border);
+    border-radius: var(--mk-glass-radius-pill);
+    background: var(--mk-glass-well);
+    color: var(--mk-glass-fg-primary);
+    font-family: var(--mk-glass-font-sans);
+    font-size: var(--mk-glass-text-xs);
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      background var(--mk-glass-dur-optical) var(--mk-glass-ease-optical),
+      color var(--mk-glass-dur-optical) var(--mk-glass-ease-optical);
+  }
+
+  [data-mk-design="glass"] [data-scope="search-field"] [data-part="clear"][hidden] {
+    display: none;
+  }
+
+  [data-mk-design="glass"] [data-scope="search-field"] [data-part="clear"]:hover:not(:disabled) {
+    background: var(--mk-glass-action-soft);
+    color: var(--mk-glass-action-soft-text);
+  }
+
+  [data-mk-design="glass"] [data-scope="search-field"] [data-part="clear"]:focus-visible {
+    outline: 2px solid var(--mk-glass-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="glass"] [data-scope="search-field"][data-part="root"],
+    [data-mk-design="glass"] [data-scope="search-field"] [data-part="clear"] {
+      transition: none;
+    }
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    [data-mk-design="glass"] [data-scope="search-field"][data-part="root"] {
+      background: var(--mk-glass-solid-fallback-bg);
+      border-color: var(--mk-glass-solid-fallback-border);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    [data-mk-design="glass"] [data-scope="search-field"][data-part="root"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: var(--mk-glass-reduced-bg);
+      border-color: var(--mk-glass-reduced-border);
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="glass"] [data-scope="search-field"][data-part="root"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: Canvas;
+      color: CanvasText;
+      border-color: ButtonText;
+      box-shadow: none;
+    }
+
+    [data-mk-design="glass"] [data-scope="search-field"][data-part="root"]:focus-within {
+      border-color: Highlight;
+    }
+
+    [data-mk-design="glass"] [data-scope="search-field"][data-part="root"][data-disabled="true"] {
+      opacity: 1;
+      color: GrayText;
+      border-color: GrayText;
+    }
+
+    [data-mk-design="glass"] [data-scope="search-field"] [data-part="input"] {
+      color: CanvasText;
+    }
+
+    [data-mk-design="glass"] [data-scope="search-field"] [data-part="input"]::placeholder {
+      color: GrayText;
+    }
+
+    [data-mk-design="glass"] [data-scope="search-field"] [data-part="clear"] {
+      background: ButtonFace;
+      color: ButtonText;
+      border-color: ButtonText;
+    }
+
+    [data-mk-design="glass"] [data-scope="search-field"] [data-part="clear"]:focus-visible {
+      outline: 2px solid Highlight;
+    }
+  }
+}
+`;
+
+const colorSwatchPickerCss = `@layer monok.components {
+  [data-mk-design="glass"] [data-scope="color-swatch-picker"][data-part="root"] {
+    display: inline-grid;
+    grid-template-columns: repeat(var(--mk-swatch-columns, 4), max-content);
+    gap: var(--mk-glass-space-2);
+    padding-block: 10px;
+    padding-inline: 12px;
+    border-radius: var(--mk-glass-radius-inner);
+    border: 1px solid var(--mk-glass-border);
+    background:
+      linear-gradient(180deg, var(--mk-glass-specular-top) 0%, var(--mk-glass-specular-bottom) 42%, transparent 100%),
+      var(--mk-glass-surface);
+    backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    box-shadow: var(--mk-glass-shadow-lens);
+  }
+
+  [data-mk-design="glass"] [data-scope="color-swatch-picker"] [data-part="swatch"] {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 32px;
+    block-size: 32px;
+    padding: 0;
+    border-radius: var(--mk-glass-radius-pill);
+    border: 2px solid var(--mk-glass-specular-top);
+    box-shadow: var(--mk-glass-shadow-thumb);
+    font-family: var(--mk-glass-font-sans);
+    font-size: var(--mk-glass-text-sm);
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      transform var(--mk-glass-dur-optical) var(--mk-glass-ease-optical),
+      box-shadow var(--mk-glass-dur-optical) var(--mk-glass-ease-optical);
+  }
+
+  [data-mk-design="glass"] [data-scope="color-swatch-picker"] [data-part="swatch"][data-selected="true"] {
+    box-shadow: 0 0 0 2px var(--mk-glass-surface-strong), 0 0 0 4px var(--mk-glass-accent);
+  }
+
+  [data-mk-design="glass"] [data-scope="color-swatch-picker"] [data-part="swatch"]:focus-visible {
+    outline: 2px solid var(--mk-glass-accent);
+    outline-offset: 2px;
+  }
+
+  [data-mk-design="glass"] [data-scope="color-swatch-picker"] [data-part="swatch"]:disabled,
+  [data-mk-design="glass"] [data-scope="color-swatch-picker"] [data-part="swatch"][aria-disabled="true"] {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="glass"] [data-scope="color-swatch-picker"] [data-part="swatch"] {
+      transition: none;
+    }
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    [data-mk-design="glass"] [data-scope="color-swatch-picker"][data-part="root"] {
+      background: var(--mk-glass-solid-fallback-bg);
+      border-color: var(--mk-glass-solid-fallback-border);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    [data-mk-design="glass"] [data-scope="color-swatch-picker"][data-part="root"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: var(--mk-glass-reduced-bg);
+      border-color: var(--mk-glass-reduced-border);
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="glass"] [data-scope="color-swatch-picker"][data-part="root"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: Canvas;
+      border-color: ButtonText;
+      box-shadow: none;
+    }
+
+    [data-mk-design="glass"] [data-scope="color-swatch-picker"] [data-part="swatch"] {
+      forced-color-adjust: none;
+      border: 2px solid CanvasText;
+      box-shadow: none;
+    }
+
+    [data-mk-design="glass"] [data-scope="color-swatch-picker"] [data-part="swatch"][data-selected="true"] {
+      border-color: Highlight;
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+
+    [data-mk-design="glass"] [data-scope="color-swatch-picker"] [data-part="swatch"]:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 3px;
+    }
+
+    [data-mk-design="glass"] [data-scope="color-swatch-picker"] [data-part="swatch"]:disabled,
+    [data-mk-design="glass"] [data-scope="color-swatch-picker"] [data-part="swatch"][aria-disabled="true"] {
+      opacity: 1;
+      border-color: GrayText;
+    }
+  }
+}
+`;
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const pkgDir = path.resolve(__dirname, '..');
 const distDir = path.join(pkgDir, 'dist');
@@ -3006,6 +3264,8 @@ const componentFiles: Record<string, string> = {
   'password-strength.css': passwordStrengthCss,
   'callout.css': calloutCss,
   'time-field.css': timeFieldCss,
+  'search-field.css': searchFieldCss,
+  'color-swatch-picker.css': colorSwatchPickerCss,
 };
 const indexCss = [
   '@layer monok.tokens, monok.components;',
@@ -3020,4 +3280,4 @@ for (const [fileName, css] of Object.entries(componentFiles)) {
 }
 fs.writeFileSync(path.join(distDir, 'index.css'), indexCss, 'utf8');
 
-console.log('[design-liquid-glass] Built scoped optical lens tokens, 23 component stylesheets, RTL logical rules, forced-colors, and graded fallbacks.');
+console.log('[design-liquid-glass] Built scoped optical lens tokens, 25 component stylesheets, RTL logical rules, forced-colors, and graded fallbacks.');

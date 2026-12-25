@@ -73,7 +73,7 @@ swift test
 xcodebuild -scheme MonokNativeCore -destination 'generic/platform=iOS Simulator' build
 ```
 
-- `swift test` covers unit tests for `MonokNativeCore` (**10/10** passing, incl. DatePicker `.date`/`.time`/`.datetime` formatting and `MonokShareService` URL scheme guards).
+- `swift test` covers unit tests for `MonokNativeCore` (**13/13** passing across all 12 modules, incl. `Share`, `Clipboard`, `Biometric`, and `Linking`).
 - `xcodebuild` verifies universal `arm64 + x86_64` simulator compilation.
 
 ### Android (Pure Kotlin JVM Smoke Check)
@@ -86,7 +86,7 @@ java -cp "$OUT:$KOTLIN_STDLIB:$ANDROID_SDK/platforms/android-36/android.jar" mon
 ```
 
 - Compiles with `-Werror` against `android-36/android.jar`.
-- `monok.core.MonokNativeCoreJvmSmokeKt` runs pure JVM assertions (**32/32** verified on Tahoe JDK 17, including `toAndroidArgbHex`, `TimePicker` parsing, and `ShareService` URL security).
+- `monok.core.MonokNativeCoreJvmSmokeKt` runs pure JVM assertions (**57/57** verified on Tahoe JDK 17 across all 12 modules, incl. `Share`, `Clipboard`, `Biometric`, and `Linking` parity).
 
 ### Pending Graduation Evidence
 

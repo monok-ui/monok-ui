@@ -229,5 +229,48 @@ public final class MonokRnNativeModule: Module {
         Function("clipboardClear") { () -> Bool in
             return MonokClipboardService.shared.clear()
         }
+
+        Function("biometricCheckAvailability") { (allowDeviceFallback: Bool) -> [String: Any] in
+            let avail = MonokBiometricService.shared.checkAvailability(allowDeviceFallback: allowDeviceFallback)
+            var out: [String: Any] = [
+                "hasHardware": avail.hasHardware,
+                "isEnrolled": avail.isEnrolled,
+                "biometricType": avail.biometricType.rawValue
+            ]
+            if let reason = avail.reasonIfUnavailable {
+                out["reasonIfUnavailable"] = reason.rawValue
+            }
+            return out
+        }
+
+        AsyncFunction("biometricAuthenticate") { (rawRequest: [String: Any], promise: Promise) in
+            let req = BiometricAuthRequest(
+                presentationId: rawRequest["presentationId"] as? String ?? "biometric",
+                reason: rawRequest["reason"] as? String ?? "",
+                fallbackLabel: rawRequest["fallbackLabel"] as? String,
+                cancelLabel: rawRequest["cancelLabel"] as? String,
+                allowDeviceFallback: rawRequest["allowDeviceFallback"] as? Bool ?? true
+            )
+            MonokBiometricService.shared.authenticate(request: req) { res in
+                promise.resolve([
+                    "presentationId": res.presentationId,
+                    "success": res.success,
+                    "outcome": res.outcome.rawValue,
+                    "shouldRetry": false
+                ])
+            }
+        }
+
+        AsyncFunction("openExternalUrl") { (rawRequest: [String: Any], promise: Promise) in
+            let req = OpenUrlRequest(
+                url: rawRequest["url"] as? String ?? "",
+                allowedDomains: rawRequest["allowedDomains"] as? [String] ?? [],
+                allowHttp: rawRequest["allowHttp"] as? Bool ?? false,
+                allowMailtoTel: rawRequest["allowMailtoTel"] as? Bool ?? false
+            )
+            MonokLinkingService.shared.openExternalUrl(req) { outcome in
+                promise.resolve(outcome.rawValue)
+            }
+        }
     }
 }

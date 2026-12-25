@@ -69,6 +69,12 @@ export function createTransferMachine(initialProps: TransferProps): TransferMach
       const current = new Set(snap.targetIds);
 
       const commit = (next: string[]) => {
+        if (
+          next.length === snap.targetIds.length &&
+          next.every((id, idx) => id === snap.targetIds[idx])
+        ) {
+          return state;
+        }
         effects.defer(() => props.onTargetChange?.(next));
         return props.targetIds !== undefined ? state : { targetIds: next };
       };

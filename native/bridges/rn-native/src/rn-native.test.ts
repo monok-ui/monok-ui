@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
   createHapticsService,
+  createNativeBiometricService,
   createNativeClipboardService,
   isNativeServiceAvailable,
+  openSafeExternalUrl,
   presentNativeActionSheet,
   presentNativeAlert,
   presentNativeDatePicker,
@@ -305,5 +307,53 @@ describe('@monok-ui/rn-native', () => {
     expect(clipboard.getString()).toBe('otp-984210');
     expect(clipboard.clear()).toBe(true);
     expect(clipboard.hasString()).toBe(false);
+  });
+
+  it('validates biometric reason and safe external HTTPS allowlist with anti-spoof guards', async () => {
+    const bioFallback = createNativeBiometricService(null);
+    expect(bioFallback.checkAvailability().reasonIfUnavailable).toBe('unavailable');
+    expect(await bioFallback.authenticate({ reason: '   ' })).toMatchObject({
+      success: false,
+      outcome: 'invalid_request',
+      shouldRetry: false,
+      usedNative: false,
+    });
+    expect(await bioFallback.authenticate({ reason: 'Unlock settings' })).toMatchObject({
+      success: false,
+      outcome: 'unavailable',
+      shouldRetry: false,
+      usedNative: false,
+    });
+
+    expect(
+      await openSafeExternalUrl({ url: 'https://evil-monok.ui', allowedDomains: ['*.monok.ui'] }, { bridge: null })
+    ).toEqual({ outcome: 'blocked_host', usedNative: false });
+    expect(
+      await openSafeExternalUrl({ url: 'javascript:alert(1)' }, { bridge: null })
+    ).toEqual({ outcome: 'blocked_scheme', usedNative: false });
+    expect(
+      await openSafeExternalUrl({ url: 'https://user:pass@monok.ui' }, { bridge: null })
+    ).toEqual({ outcome: 'invalid_url', usedNative: false });
+
+    const bridge: MonokRnNativeModuleInterface = {
+      isAvailable: () => true,
+      triggerHaptic: () => true,
+      presentActionSheet: async () => true,
+      dismissActionSheet: () => {},
+      biometricCheckAvailability: () => ({ hasHardware: true, isEnrolled: true, biometricType: 'face_id' }),
+      biometricAuthenticate: async (req) => ({
+        presentationId: req.presentationId ?? 'biometric',
+        success: true,
+        outcome: 'authenticated',
+        shouldRetry: false,
+      }),
+      openExternalUrl: async () => 'opened',
+    };
+    const bio = createNativeBiometricService(bridge);
+    expect(bio.checkAvailability().biometricType).toBe('face_id');
+    expect((await bio.authenticate({ reason: 'Confirm transfer' })).success).toBe(true);
+    expect(
+      await openSafeExternalUrl({ url: 'https://docs.monok.ui', allowedDomains: ['*.monok.ui'] }, { bridge })
+    ).toEqual({ outcome: 'opened', usedNative: true });
   });
 });

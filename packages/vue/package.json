@@ -110,6 +110,10 @@
     "./wave34": {
       "types": "./dist/wave34.d.ts",
       "import": "./dist/wave34.js"
+    },
+    "./wave35": {
+      "types": "./dist/wave35.d.ts",
+      "import": "./dist/wave35.js"
     }
   },
   "scripts": {

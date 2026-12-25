@@ -240,4 +240,31 @@ final class MonokNativeCoreTests: XCTestCase {
         let decoded = try JSONDecoder().decode(BiometricAuthRequest.self, from: JSONEncoder().encode(good))
         XCTAssertEqual(decoded, good)
     }
+
+    func testLinkingServiceEnforcesHttpsAllowlistAndBlocksSpoofs() {
+        XCTAssertEqual(
+            MonokLinkingService.validateUrl(OpenUrlRequest(url: "https://docs.monok.ui/guide", allowedDomains: ["*.monok.ui"])).outcome,
+            .opened
+        )
+        XCTAssertEqual(
+            MonokLinkingService.validateUrl(OpenUrlRequest(url: "https://evil-monok.ui/phish", allowedDomains: ["*.monok.ui"])).outcome,
+            .blockedHost
+        )
+        XCTAssertEqual(
+            MonokLinkingService.validateUrl(OpenUrlRequest(url: "http://monok.ui")).outcome,
+            .blockedScheme
+        )
+        XCTAssertEqual(
+            MonokLinkingService.validateUrl(OpenUrlRequest(url: "javascript:alert(1)")).outcome,
+            .blockedScheme
+        )
+        XCTAssertEqual(
+            MonokLinkingService.validateUrl(OpenUrlRequest(url: "https://user:pass@monok.ui")).outcome,
+            .invalidUrl
+        )
+        XCTAssertEqual(
+            MonokLinkingService.validateUrl(OpenUrlRequest(url: "mailto:hi@monok.ui", allowMailtoTel: true)).outcome,
+            .opened
+        )
+    }
 }

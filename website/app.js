@@ -21,6 +21,11 @@ const LOCALE_STRINGS = {
     searchLabel: 'Search components',
     searchPlaceholder: 'Search components, IDs, use cases, frameworks...',
     searchClear: 'Clear',
+    sortLabel: 'Sort',
+    sortRelevance: 'Relevance',
+    sortName: 'Name A–Z',
+    sortTargets: 'Most Targets',
+    sortMaturity: 'Maturity',
     catLabel: 'Category',
     fwLabel: 'Framework',
     packLabel: 'Design Pack',
@@ -43,15 +48,15 @@ const LOCALE_STRINGS = {
     packCompareTitle: 'Design Packs',
     packCompareSub: 'Isolated CSS token layers — mix safely on one page',
     packSolidName: 'Sculpted Solid',
-    packSolidSpec: '28 CSS · zero-blur',
+    packSolidSpec: '29 CSS · zero-blur',
     packSolidDesc:
       'Tactile zero-blur surfaces with inset top highlights and Crisp / Matte / Warm presets.',
     packEditorialName: 'Editorial',
-    packEditorialSpec: '24 CSS · zero-blur',
+    packEditorialSpec: '26 CSS · zero-blur',
     packEditorialDesc:
       'Ink & serif hairlines, zero corner radii, and calm editorial motion with zero blur.',
     packGlassName: 'Liquid Glass',
-    packGlassSpec: '23 CSS · optical + fallbacks',
+    packGlassSpec: '25 CSS · optical + fallbacks',
     packGlassDesc:
       'Optional specular lens surfaces with reduced-transparency, no-supports, and forced-colors fallbacks.',
     trustMitLabel: 'MIT',
@@ -81,6 +86,11 @@ const LOCALE_STRINGS = {
     searchLabel: '搜索组件',
     searchPlaceholder: '搜索组件名、ID、使用场景、框架...',
     searchClear: '清除',
+    sortLabel: '排序',
+    sortRelevance: '相关度',
+    sortName: '名称 A–Z',
+    sortTargets: '目标最多',
+    sortMaturity: '成熟度',
     catLabel: '分类',
     fwLabel: '框架',
     packLabel: '设计包',
@@ -102,13 +112,13 @@ const LOCALE_STRINGS = {
     packCompareTitle: '设计包对比',
     packCompareSub: '严格隔离的 CSS Token 层，可在同一页面安全混用',
     packSolidName: 'Sculpted Solid',
-    packSolidSpec: '28 CSS · 零模糊',
+    packSolidSpec: '29 CSS · 零模糊',
     packSolidDesc: '零模糊实体立体表面，内置 Crisp / Matte / Warm 三套预设。',
     packEditorialName: 'Editorial',
-    packEditorialSpec: '24 CSS · 零模糊',
+    packEditorialSpec: '26 CSS · 零模糊',
     packEditorialDesc: '墨水与衬线细线排版、零圆角与克制动效，全程零模糊。',
     packGlassName: 'Liquid Glass',
-    packGlassSpec: '23 CSS · 光学 + 降级',
+    packGlassSpec: '25 CSS · 光学 + 降级',
     packGlassDesc: '可选高光透镜表面，内置降透明度、无 supports 与 forced-colors 完整降级。',
     trustMitLabel: 'MIT',
     trustMitDetail: '100% 开源许可',
@@ -137,6 +147,11 @@ const LOCALE_STRINGS = {
     searchLabel: 'البحث عن المكوّنات',
     searchPlaceholder: 'ابحث عن المكوّنات أو المعرّفات أو الأُطُر...',
     searchClear: 'مسح',
+    sortLabel: 'الترتيب',
+    sortRelevance: 'الأكثر صلة',
+    sortName: 'الاسم أ–ي',
+    sortTargets: 'الأكثر منصات',
+    sortMaturity: 'النضج',
     catLabel: 'الفئة',
     fwLabel: 'إطار العمل',
     packLabel: 'حزمة التصميم',
@@ -158,13 +173,13 @@ const LOCALE_STRINGS = {
     packCompareTitle: 'مقارنة حزم التصميم',
     packCompareSub: 'طبقات CSS معزولة بالكامل يمكن مزجها بأمان في صفحة واحدة',
     packSolidName: 'Sculpted Solid',
-    packSolidSpec: '28 CSS · بدون تمويه',
+    packSolidSpec: '29 CSS · بدون تمويه',
     packSolidDesc: 'أسطح ملموسة بدون تمويه مع إعدادات Crisp وMatte وWarm.',
     packEditorialName: 'Editorial',
-    packEditorialSpec: '24 CSS · بدون تمويه',
+    packEditorialSpec: '26 CSS · بدون تمويه',
     packEditorialDesc: 'خطوط تحريرية دقيقة وزوايا حادة وحركة هادئة بدون تمويه.',
     packGlassName: 'Liquid Glass',
-    packGlassSpec: '23 CSS · بصري + بدائل',
+    packGlassSpec: '25 CSS · بصري + بدائل',
     packGlassDesc: 'أسطح بصرية اختيارية مع بدائل كاملة لتقليل الشفافية والتباين العالي.',
     trustMitLabel: 'MIT',
     trustMitDetail: 'مفتوح المصدر 100%',
@@ -331,6 +346,7 @@ const state = {
   maturity: 'all',
   communityOnly: false,
   nativeOnly: false,
+  sort: 'relevance',
   locale: 'en',
   activeItem: null,
   activeTargetIndex: 0,
@@ -507,6 +523,11 @@ function applyLocale(locale, options = {}) {
   setTextById('live-galleries-label', strings.liveGalleries);
   setTextById('search-label', strings.searchLabel);
   setTextById('search-clear', strings.searchClear);
+  setTextById('sort-label', strings.sortLabel);
+  setTextById('sort-opt-relevance', strings.sortRelevance);
+  setTextById('sort-opt-name', strings.sortName);
+  setTextById('sort-opt-targets', strings.sortTargets);
+  setTextById('sort-opt-maturity', strings.sortMaturity);
   setTextById('filter-cat-label', strings.catLabel);
   setTextById('filter-fw-label', strings.fwLabel);
   setTextById('filter-pack-label', strings.packLabel);
@@ -748,6 +769,28 @@ function renderSummary() {
   if (communityEl) communityEl.textContent = String(communityCount);
 }
 
+function getMaturityRank(item) {
+  let highest = 0;
+  for (const impl of item.implementations || []) {
+    const level = String(impl.maturity || '').toLowerCase();
+    if (level === 'stable') highest = Math.max(highest, 4);
+    else if (level === 'preview') highest = Math.max(highest, 3);
+    else if (level === 'beta') highest = Math.max(highest, 2);
+    else if (level === 'experimental') highest = Math.max(highest, 1);
+  }
+  return highest;
+}
+
+function getTargetCount(item) {
+  const seen = new Set();
+  for (const impl of item.implementations || []) {
+    const fw = impl.target?.framework || '';
+    const plat = impl.target?.platform || '';
+    seen.add(`${fw}/${plat}`);
+  }
+  return seen.size;
+}
+
 function renderCatalog() {
   const grid = document.getElementById('catalog-grid');
   const empty = document.getElementById('empty-state');
@@ -756,7 +799,29 @@ function renderCatalog() {
   if (!grid || !empty || !countEl || !resetBtn) return;
 
   const filtered = state.items.filter(matchesFilters);
-  if (state.query) {
+  if (state.sort === 'name') {
+    filtered.sort((a, b) => {
+      const nameDiff = String(a.name || '').localeCompare(String(b.name || ''));
+      if (nameDiff !== 0) return nameDiff;
+      return String(a.id || '').localeCompare(String(b.id || ''));
+    });
+  } else if (state.sort === 'targets') {
+    filtered.sort((a, b) => {
+      const targetDiff = getTargetCount(b) - getTargetCount(a);
+      if (targetDiff !== 0) return targetDiff;
+      const nameDiff = String(a.name || '').localeCompare(String(b.name || ''));
+      if (nameDiff !== 0) return nameDiff;
+      return String(a.id || '').localeCompare(String(b.id || ''));
+    });
+  } else if (state.sort === 'maturity') {
+    filtered.sort((a, b) => {
+      const rankDiff = getMaturityRank(b) - getMaturityRank(a);
+      if (rankDiff !== 0) return rankDiff;
+      const nameDiff = String(a.name || '').localeCompare(String(b.name || ''));
+      if (nameDiff !== 0) return nameDiff;
+      return String(a.id || '').localeCompare(String(b.id || ''));
+    });
+  } else if (state.query) {
     const q = state.query.toLowerCase();
     filtered.sort((a, b) => {
       const rankDiff = scoreSearchMatch(a, q) - scoreSearchMatch(b, q);
@@ -774,7 +839,8 @@ function renderCatalog() {
     state.tier !== 'all' ||
     state.maturity !== 'all' ||
     state.communityOnly ||
-    state.nativeOnly;
+    state.nativeOnly ||
+    state.sort !== 'relevance';
 
   const strings = getLocaleStrings();
   countEl.textContent =
@@ -1162,6 +1228,10 @@ function resetAllFilters() {
   state.maturity = 'all';
   state.communityOnly = false;
   state.nativeOnly = false;
+  state.sort = 'relevance';
+
+  const sortSelect = document.getElementById('sort-select');
+  if (sortSelect instanceof HTMLSelectElement) sortSelect.value = 'relevance';
 
   const communityBtn = document.getElementById('community-filter-btn');
   if (communityBtn) communityBtn.setAttribute('aria-pressed', 'false');
@@ -1236,6 +1306,17 @@ function bindEvents() {
       }
       state.query = '';
       syncSearchHint();
+      renderCatalog();
+    });
+  }
+
+  // Sort selector
+  const sortSelect = document.getElementById('sort-select');
+  if (sortSelect instanceof HTMLSelectElement) {
+    sortSelect.addEventListener('change', () => {
+      const next = sortSelect.value;
+      state.sort =
+        next === 'name' || next === 'targets' || next === 'maturity' ? next : 'relevance';
       renderCatalog();
     });
   }

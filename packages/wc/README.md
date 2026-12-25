@@ -1,6 +1,6 @@
 # `@monok-ui/wc`
 
-Tier-2 **non-destructive Light DOM Web Components** (**42** elements) for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.
+Tier-2 **non-destructive Light DOM Web Components** (**44** elements) for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.
 
 ## Non-Destructive Invariant
 
@@ -12,7 +12,7 @@ Every custom element in `@monok-ui/wc`:
 - Never reads `window`, `document`, or `HTMLElement` at module evaluation time (SSR-safe via `SafeHTMLElement`).
 - Registers idempotently via `defineCustomElementOnce()`.
 
-## Elements & Subpath Exports (42 Total)
+## Elements & Subpath Exports (44 Total)
 
 | Element | Tag | Class Import | Auto-Register Import |
 | :--- | :--- | :--- | :--- |
@@ -58,6 +58,8 @@ Every custom element in `@monok-ui/wc`:
 | Password Strength | `<mk-wc-password-strength>` | `@monok-ui/wc/password-strength` | `@monok-ui/wc/password-strength/register` |
 | Callout | `<mk-wc-callout>` | `@monok-ui/wc/callout` | `@monok-ui/wc/callout/register` |
 | Time Field | `<mk-wc-time-field>` | `@monok-ui/wc/time-field` | `@monok-ui/wc/time-field/register` |
+| Search Field | `<mk-wc-search-field>` | `@monok-ui/wc/search-field` | `@monok-ui/wc/search-field/register` |
+| Color Swatch Picker | `<mk-wc-color-swatch-picker>` | `@monok-ui/wc/color-swatch-picker` | `@monok-ui/wc/color-swatch-picker/register` |
 
 `package.json` keeps `"sideEffects": ["**/*register.js", "**/*.css"]` so bundlers never tree-shake `/register` entrypoints.
 
@@ -82,6 +84,8 @@ import '@monok-ui/wc/read-more/register';
 import '@monok-ui/wc/password-strength/register';
 import '@monok-ui/wc/callout/register';
 import '@monok-ui/wc/time-field/register';
+import '@monok-ui/wc/search-field/register';
+import '@monok-ui/wc/color-swatch-picker/register';
 ```
 
 ### Explicit registration
@@ -104,6 +108,8 @@ import {
   registerMonokPasswordStrength,
   registerMonokCallout,
   registerMonokTimeField,
+  registerMonokSearchField,
+  registerMonokColorSwatchPicker,
 } from '@monok-ui/wc';
 
 registerMonokErrorSummary();
@@ -122,6 +128,8 @@ registerMonokReadMore();
 registerMonokPasswordStrength();
 registerMonokCallout();
 registerMonokTimeField();
+registerMonokSearchField();
+registerMonokColorSwatchPicker();
 ```
 
 ### Example HTML
@@ -141,7 +149,7 @@ registerMonokTimeField();
 
 Controlled mode activates whenever the host sets `checked` (switch/checkbox) or `value` (tabs/accordion/editable). User interactions emit intent events (`mk-change`, `mk-press`, `commit`, `cancel`, `announce`, `stepchange`, `undo`, `redo`, etc.) without overwriting host-owned attributes until the host commits the update.
 
-See standalone browser demos in [`examples/interop/vanilla-html-example.html`](../../examples/interop/vanilla-html-example.html), [`examples/interop/wizard-and-errors-demo.html`](../../examples/interop/wizard-and-errors-demo.html), [`examples/interop/toolbar-meter-demo.html`](../../examples/interop/toolbar-meter-demo.html), [`examples/interop/breadcrumbs-tags-demo.html`](../../examples/interop/breadcrumbs-tags-demo.html), [`examples/interop/reorder-and-fieldset-demo.html`](../../examples/interop/reorder-and-fieldset-demo.html), [`examples/interop/readmore-password-demo.html`](../../examples/interop/readmore-password-demo.html), and [`examples/interop/callout-timefield-demo.html`](../../examples/interop/callout-timefield-demo.html).
+See standalone browser demos in [`examples/interop/vanilla-html-example.html`](../../examples/interop/vanilla-html-example.html), [`examples/interop/wizard-and-errors-demo.html`](../../examples/interop/wizard-and-errors-demo.html), [`examples/interop/toolbar-meter-demo.html`](../../examples/interop/toolbar-meter-demo.html), [`examples/interop/breadcrumbs-tags-demo.html`](../../examples/interop/breadcrumbs-tags-demo.html), [`examples/interop/reorder-and-fieldset-demo.html`](../../examples/interop/reorder-and-fieldset-demo.html), [`examples/interop/readmore-password-demo.html`](../../examples/interop/readmore-password-demo.html), [`examples/interop/callout-timefield-demo.html`](../../examples/interop/callout-timefield-demo.html), and [`examples/interop/search-swatch-demo.html`](../../examples/interop/search-swatch-demo.html).
 
 ## Testing
 

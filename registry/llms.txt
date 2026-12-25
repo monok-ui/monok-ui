@@ -4,7 +4,7 @@
 > Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
 
 Generated: 2026-12-26T00:00:00.000Z
-Total Indexed Items: 122
+Total Indexed Items: 126
 
 ## AI Discovery & Installation
 
@@ -85,6 +85,14 @@ Total Indexed Items: 122
 - Avoid when: Complex localized fiscal calendar calculations
 - Targets: react/web (package, preview)
 - Manifest: `manifests/date-range.manifest.json`
+
+### @monok/drop-zone (DropZone v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/drop-zone@1.0.0`
+- Summary: Nested-safe React Aria / Ark UI DropZone with dragDepth counter preventing child dragleave flicker, MIME/extension accept filtering, finite size checks, and multiple-file limits.
+- Use when: Accepting dragged file uploads with clear drag-over state and rejection reasons
+- Avoid when: Full resumable multipart upload queues (compose on top of onDropAccepted)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/drop-zone.manifest.json`
 
 ### @monok/editorial-button (Editorial Roll-Up Button v0.1.0)
 - Tier: `verified` | License: `MIT` | Design Pack: `@monok/editorial` | Contract: `@monok/button@1.0.0`
@@ -208,7 +216,7 @@ Total Indexed Items: 122
 
 ### @monok/native-services (Monok Native Core Services v0.2.0)
 - Tier: `verified` | License: `MIT`
-- Summary: Shared Swift/Kotlin MonokNativeCore services (11 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, and Biometric Auth) bridged to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 12/12 tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 50/50 JVM assertions) cores are verified live on macOS Tahoe.
+- Summary: Shared Swift/Kotlin MonokNativeCore services (12 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, and Safe External Linking) bridged to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 13/13 tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 57/57 JVM assertions) cores are verified live on macOS Tahoe.
 - Use when: Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program; Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees
 - Avoid when: Rendering arbitrary custom child trees inside sheets or dialogs (use platform-owned @monok/solid-sheet or @monok/glass-sheet); Assuming production readiness before completing live Tahoe Xcode / Android SDK native build verification
 - Targets: swift/ios:uikit (source, preview, native-rebuild); kotlin/android:android-view (source, preview, native-rebuild); react-native/ios:expo-modules (package, experimental, native-rebuild); uni-app/mp-weixin-webview:uts (uni-module, experimental)
@@ -237,6 +245,22 @@ Total Indexed Items: 122
 - Avoid when: Static non-animated layout containers
 - Targets: react/web (package, preview)
 - Manifest: `manifests/presence-contract.manifest.json`
+
+### @community/pricing-tier (Pricing Tier v0.1.0)
+- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Independent community zero-blur pricing plan card with tabular price numerals, feature checklist, highlighted recommended badge, RTL logical CSS, and forced-colors mode.
+- Use when: Rendering SaaS subscription tier comparisons, open-source sponsor cards, or plan pickers; Verifying independent multi-author source distribution with SHA-256 hashes
+- Avoid when: Revenue analytics charts or billing ledger spreadsheets (out of scope)
+- Targets: react/web (source, preview); vue/web (source, preview)
+- Manifest: `manifests/pricing-tier.manifest.json`
+
+### @monok/progress-circle (ProgressCircle v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/progress-circle@1.0.0`
+- Summary: Single scalar non-chart circular progressbar indicator (Ark UI / HeroUI pattern) with determinate/indeterminate SVG stroke-dashoffset math and forced-colors support.
+- Use when: Showing compact upload progress, task completion rings, or loading rings
+- Avoid when: Multi-series pie/donut charts or analytics visualizations (out of scope)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/progress-circle.manifest.json`
 
 ### @monok/radio-group-contract (RadioGroup Behavior Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/radio-group@1.0.0`
@@ -269,6 +293,14 @@ Total Indexed Items: 122
 - Avoid when: Full calendar arithmetic or timezone conversion pipelines
 - Targets: react-native/ios:fabric (package, preview); react-native/ios:fabric (package, preview)
 - Manifest: `manifests/relative-time-avatar.manifest.json`
+
+### @community/release-banner (Release Banner v0.1.0)
+- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Independent community zero-blur announcement banner with semantic tone border, safe href check, dismissible polite status region, RTL logical CSS, and forced-colors mode.
+- Use when: Announcing new component releases, maintenance windows, or marketplace updates at the top of a page; Verifying independent multi-author source distribution with SHA-256 hashes
+- Avoid when: Critical blocking confirmations requiring modal focus trap (use @monok/solid-alert-dialog)
+- Targets: react/web (source, preview); vue/web (source, preview)
+- Manifest: `manifests/release-banner.manifest.json`
 
 ### @monok/reorderable-list (WCAG 2.5.7 Accessible Reorderable List v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/reorder@1.0.0`
@@ -968,7 +1000,7 @@ Total Indexed Items: 122
 
 ### @monok/uni-app-sfc (uni-app Easycom SFCs & Zero-DOM Models v0.3.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength, Callout, TimeField models, and 58 easycom Vue 3 SFC templates.
+- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength, Callout, TimeField, SearchField, ColorSwatch models, and 62 easycom Vue 3 SFC templates.
 - Use when: Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals
 - Avoid when: Browser-only React/Vue apps (use @monok-ui/react or @monok-ui/vue)
 - Targets: uni-app/mp-weixin-webview (package, preview); uni-app/h5 (package, preview)
@@ -976,7 +1008,7 @@ Total Indexed Items: 122
 
 ### @monok/wc-primitives (Tier-2 Light DOM Web Components v0.4.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: 42 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength, callout, time-field) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
+- Summary: 44 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength, callout, time-field, search-field, color-swatch-picker) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
 - Use when: Integrating Sculpted Solid primitives into Svelte 5, SolidJS, Astro, Angular, or plain HTML without wrapper overhead
 - Avoid when: React or Vue applications where Tier-1 packages (@monok-ui/react, @monok-ui/vue) provide tighter ergonomics
 - Targets: wc/web:light-dom (package, preview)

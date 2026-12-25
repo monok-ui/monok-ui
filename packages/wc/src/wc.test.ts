@@ -10,6 +10,7 @@ import {
   MONOK_CAROUSEL_TAG,
   MONOK_CHECKBOX_TAG,
   MONOK_CODE_BLOCK_TAG,
+  MONOK_COLOR_SWATCH_PICKER_TAG,
   MONOK_COPY_BUTTON_TAG,
   MONOK_COUNTDOWN_TAG,
   MONOK_DIALOG_TAG,
@@ -31,6 +32,7 @@ import {
   MONOK_READ_MORE_TAG,
   MONOK_REORDER_LIST_TAG,
   MONOK_SCROLL_AREA_TAG,
+  MONOK_SEARCH_FIELD_TAG,
   MONOK_SLIDER_TAG,
   MONOK_STEPS_BAR_TAG,
   MONOK_SWITCH_TAG,
@@ -52,6 +54,7 @@ import {
   registerMonokCarousel,
   registerMonokCheckbox,
   registerMonokCodeBlock,
+  registerMonokColorSwatchPicker,
   registerMonokCopyButton,
   registerMonokCountdown,
   registerMonokDialog,
@@ -73,6 +76,7 @@ import {
   registerMonokReadMore,
   registerMonokReorderList,
   registerMonokScrollArea,
+  registerMonokSearchField,
   registerMonokSlider,
   registerMonokStepsBar,
   registerMonokSwitch,
@@ -96,6 +100,8 @@ import {
   type MonokCheckboxState,
   type MonokCodeBlockCopyDetail,
   type MonokCodeBlockElement,
+  type MonokColorSwatchChangeDetail,
+  type MonokColorSwatchPickerElement,
   type MonokCopyButtonElement,
   type MonokCountdownElement,
   type MonokDialogElement,
@@ -124,6 +130,9 @@ import {
   type MonokReorderDetail,
   type MonokReorderListElement,
   type MonokScrollAreaElement,
+  type MonokSearchClearDetail,
+  type MonokSearchFieldElement,
+  type MonokSearchSubmitDetail,
   type MonokSliderElement,
   type MonokStepsBarElement,
   type MonokSwitchElement,
@@ -185,6 +194,8 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     registerMonokPasswordStrength();
     registerMonokCallout();
     registerMonokTimeField();
+    registerMonokSearchField();
+    registerMonokColorSwatchPicker();
     document.body.innerHTML = '';
   });
 
@@ -3012,5 +3023,269 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(second.hidden).toBe(false);
     expect(sep2.hidden).toBe(false);
     expect(field.value).toBe('15:42:19');
+  });
+
+  it('guards disconnected attributeChangedCallback on Wave 35 WC elements', () => {
+    const search = document.createElement(MONOK_SEARCH_FIELD_TAG) as MonokSearchFieldElement;
+    search.setAttribute('value', 'tokens');
+    search.setAttribute('disabled', '');
+    expect(search.hasAttribute('data-scope')).toBe(false);
+    expect(search.hasAttribute('data-has-value')).toBe(false);
+
+    const picker = document.createElement(
+      MONOK_COLOR_SWATCH_PICKER_TAG
+    ) as MonokColorSwatchPickerElement;
+    picker.setAttribute('value', '#0062d6');
+    picker.setAttribute('columns', '3');
+    expect(picker.hasAttribute('role')).toBe(false);
+    expect(picker.hasAttribute('data-columns')).toBe(false);
+  });
+
+  it('handles IME-safe Enter submit, data-has-value sync, and Escape clear with focus return on mk-wc-search-field', () => {
+    const search = document.createElement(MONOK_SEARCH_FIELD_TAG) as MonokSearchFieldElement;
+    search.setAttribute('label', 'Filter docs');
+
+    const input = document.createElement('input');
+    input.type = 'search';
+    input.setAttribute('data-part', 'input');
+    const clearBtn = document.createElement('button');
+    clearBtn.type = 'button';
+    clearBtn.setAttribute('data-part', 'clear');
+    clearBtn.textContent = '×';
+    search.append(input, clearBtn);
+    document.body.appendChild(search);
+
+    // Non-destructive child identity preserved
+    expect(search.children[0]).toBe(input);
+    expect(search.children[1]).toBe(clearBtn);
+    expect(search.getAttribute('role')).toBe('search');
+    expect(search.getAttribute('data-has-value')).toBe('false');
+    expect(clearBtn.hidden).toBe(true);
+
+    const submits: MonokSearchSubmitDetail[] = [];
+    const clears: MonokSearchClearDetail[] = [];
+    search.addEventListener('mk-submit', (ev) => {
+      submits.push((ev as CustomEvent<MonokSearchSubmitDetail>).detail);
+    });
+    search.addEventListener('mk-clear', (ev) => {
+      clears.push((ev as CustomEvent<MonokSearchClearDetail>).detail);
+    });
+
+    input.value = '  dialog  ';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(search.getAttribute('data-has-value')).toBe('true');
+    expect(clearBtn.hidden).toBe(false);
+
+    // IME composition Enter/Escape must be ignored
+    input.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', isComposing: true, bubbles: true, cancelable: true })
+    );
+    input.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', keyCode: 229, bubbles: true, cancelable: true })
+    );
+    expect(submits).toEqual([]);
+    expect(clears).toEqual([]);
+    expect(input.value).toBe('  dialog  ');
+
+    // Real Enter emits trimmed mk-submit
+    input.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })
+    );
+    expect(submits).toEqual([{ value: 'dialog' }]);
+
+    // Escape clears, hides button, emits mk-clear, and restores focus to input
+    clearBtn.focus();
+    input.focus();
+    input.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })
+    );
+    expect(input.value).toBe('');
+    expect(search.getAttribute('data-has-value')).toBe('false');
+    expect(clearBtn.hidden).toBe(true);
+    expect(clears).toEqual([{ previousValue: '  dialog  ' }]);
+    expect(document.activeElement).toBe(input);
+  });
+
+  it('handles clear button click and disabled/readonly guards on mk-wc-search-field', () => {
+    const search = document.createElement(MONOK_SEARCH_FIELD_TAG) as MonokSearchFieldElement;
+    search.setAttribute('value', 'swatch');
+
+    const input = document.createElement('input');
+    input.type = 'search';
+    const clearBtn = document.createElement('button');
+    clearBtn.type = 'button';
+    clearBtn.setAttribute('data-part', 'clear');
+    search.append(input, clearBtn);
+    document.body.appendChild(search);
+
+    const clears: string[] = [];
+    const submits: string[] = [];
+    search.addEventListener('mk-clear', (ev) => {
+      clears.push((ev as CustomEvent<MonokSearchClearDetail>).detail.previousValue);
+    });
+    search.addEventListener('mk-submit', (ev) => {
+      submits.push((ev as CustomEvent<MonokSearchSubmitDetail>).detail.value);
+    });
+
+    // Readonly blocks clear & Escape while keeping input readOnly and hiding clear button
+    search.setAttribute('readonly', '');
+    expect(input.readOnly).toBe(true);
+    expect(clearBtn.hidden).toBe(true);
+    expect(search.clear()).toBe(false);
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(input.value).toBe('swatch');
+    expect(clears).toEqual([]);
+
+    // Removing readonly enables clear button click
+    search.removeAttribute('readonly');
+    expect(input.readOnly).toBe(false);
+    expect(clearBtn.hidden).toBe(false);
+    clearBtn.click();
+    expect(input.value).toBe('');
+    expect(clears).toEqual(['swatch']);
+    expect(document.activeElement).toBe(input);
+
+    // Disabled blocks submit and clear
+    search.setAttribute('value', 'locked');
+    search.setAttribute('disabled', '');
+    expect(input.disabled).toBe(true);
+    expect(clearBtn.disabled).toBe(true);
+    expect(search.submit()).toBe(false);
+    expect(search.clear()).toBe(false);
+    expect(submits).toEqual([]);
+  });
+
+  it('registers Wave 35 elements idempotently', () => {
+    expect(customElements.get(MONOK_SEARCH_FIELD_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_COLOR_SWATCH_PICKER_TAG)).toBeDefined();
+    expect(registerMonokSearchField()).toBe(false);
+    expect(registerMonokColorSwatchPicker()).toBe(false);
+  });
+
+  it('supports RTL arrows, columns ArrowUp/ArrowDown, Home/End, disabled skip, and Enter/Space on mk-wc-color-swatch-picker', () => {
+    const dirWrap = document.createElement('div');
+    dirWrap.setAttribute('dir', 'ltr');
+
+    const picker = document.createElement(
+      MONOK_COLOR_SWATCH_PICKER_TAG
+    ) as MonokColorSwatchPickerElement;
+    picker.setAttribute('columns', '2');
+    picker.setAttribute('value', '#0062d6');
+
+    const defs = [
+      { value: '#0062d6', label: 'Cobalt', disabled: false },
+      { value: '#14803c', label: 'Emerald', disabled: true },
+      { value: '#f59e0b', label: 'Amber', disabled: false },
+      { value: '#111318', label: 'Ink', disabled: false },
+    ];
+    const buttons = defs.map((def) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('data-part', 'swatch');
+      btn.setAttribute('data-value', def.value);
+      btn.setAttribute('data-label', def.label);
+      if (def.disabled) btn.disabled = true;
+      return btn;
+    });
+
+    picker.append(...buttons);
+    dirWrap.appendChild(picker);
+    document.body.appendChild(dirWrap);
+
+    // Non-destructive identity and normalized hex state
+    expect(picker.children[0]).toBe(buttons[0]);
+    expect(picker.getAttribute('role')).toBe('radiogroup');
+    expect(picker.getAttribute('data-columns')).toBe('2');
+    expect(buttons[0]!.getAttribute('aria-checked')).toBe('true');
+    expect(buttons[0]!.getAttribute('data-selected')).toBe('true');
+    expect(buttons[1]!.getAttribute('aria-disabled')).toBe('true');
+    expect(buttons[0]!.getAttribute('tabindex')).toBe('0');
+    expect(buttons[2]!.getAttribute('tabindex')).toBe('-1');
+
+    const changes: MonokColorSwatchChangeDetail[] = [];
+    picker.addEventListener('mk-change', (ev) => {
+      changes.push((ev as CustomEvent<MonokColorSwatchChangeDetail>).detail);
+    });
+
+    // LTR ArrowRight skips disabled swatch 1 -> lands on swatch 2 (Amber)
+    buttons[0]!.focus();
+    buttons[0]!.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true })
+    );
+    expect(document.activeElement).toBe(buttons[2]);
+
+    // End -> swatch 3 (Ink), ArrowUp (columns=2) hits disabled swatch 1 -> skips to swatch 0
+    buttons[2]!.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'End', bubbles: true, cancelable: true })
+    );
+    expect(document.activeElement).toBe(buttons[3]);
+    buttons[3]!.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true, cancelable: true })
+    );
+    expect(document.activeElement).toBe(buttons[0]);
+
+    // ArrowDown (columns=2) -> swatch 2 (Amber); Enter selects Amber
+    buttons[0]!.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true })
+    );
+    expect(document.activeElement).toBe(buttons[2]);
+    buttons[2]!.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })
+    );
+    expect(picker.value).toBe('#F59E0B');
+    expect(buttons[2]!.getAttribute('aria-checked')).toBe('true');
+    expect(buttons[2]!.getAttribute('data-selected')).toBe('true');
+    expect(buttons[0]!.getAttribute('aria-checked')).toBe('false');
+
+    // RTL mirroring: ArrowLeft advances forward (2 -> 3), Space selects Ink
+    dirWrap.setAttribute('dir', 'rtl');
+    picker.refresh();
+    expect(picker.getAttribute('data-dir')).toBe('rtl');
+    buttons[2]!.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true })
+    );
+    expect(document.activeElement).toBe(buttons[3]);
+    buttons[3]!.dispatchEvent(
+      new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true })
+    );
+    expect(picker.value).toBe('#111318');
+
+    // Home jumps back to first enabled swatch (0), ArrowRight in RTL moves backward (stays at 0)
+    buttons[3]!.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Home', bubbles: true, cancelable: true })
+    );
+    expect(document.activeElement).toBe(buttons[0]);
+
+    expect(changes).toEqual([
+      { value: '#F59E0B', label: 'Amber', index: 2 },
+      { value: '#111318', label: 'Ink', index: 3 },
+    ]);
+  });
+
+  it('normalizes 3-digit hex and blocks selection when disabled on mk-wc-color-swatch-picker', () => {
+    const picker = document.createElement(
+      MONOK_COLOR_SWATCH_PICKER_TAG
+    ) as MonokColorSwatchPickerElement;
+    picker.setAttribute('value', '#fff');
+    const b1 = document.createElement('button');
+    b1.type = 'button';
+    b1.setAttribute('data-part', 'swatch');
+    b1.setAttribute('data-value', '#ffffff');
+    const b2 = document.createElement('button');
+    b2.type = 'button';
+    b2.setAttribute('data-part', 'swatch');
+    b2.setAttribute('data-value', '#000');
+    picker.append(b1, b2);
+    document.body.appendChild(picker);
+
+    expect(b1.getAttribute('aria-checked')).toBe('true');
+    expect(b1.getAttribute('aria-label')).toBe('#FFFFFF');
+    expect(picker.select('#000')).toBe(true);
+    expect(b2.getAttribute('data-selected')).toBe('true');
+
+    picker.setAttribute('disabled', '');
+    expect(picker.select('#fff')).toBe(false);
+    b1.click();
+    expect(picker.value).toBe('#000000');
   });
 });

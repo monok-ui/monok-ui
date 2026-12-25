@@ -284,8 +284,8 @@
 
         <div class="agent-log">
           <div id="approval-box" data-scope="approval-banner" data-part="root">
-            <div style="font-weight: 700; font-size: 13px;">Verified: 3 independent community templates in open marketplace</div>
-            <p class="muted">SHA-256 verified across 39 hashed source files. Zero install scripts. Zero closed design unions.</p>
+            <div style="font-weight: 700; font-size: 13px;">Verified: 7 independent community templates in open marketplace</div>
+            <p class="muted">SHA-256 verified across 63+ hashed source files. Zero install scripts. Zero closed design unions.</p>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
               <button type="button" id="approve-btn" data-scope="button" data-part="root" data-size="sm">Approve &amp; Queue</button>
               <button type="button" id="reset-approval-btn" data-scope="button" data-part="root" data-variant="ghost" data-size="sm">Defer</button>
@@ -293,8 +293,8 @@
           </div>
 
           <div class="tool-row">
-            <code>kotlinc -jvm-target 17 -Werror MonokThemePayload.kt</code>
-            <strong style="color: var(--mk-solid-success-background);">PASS · 26/26</strong>
+            <code>kotlinc -jvm-target 17 -Werror monok.core/*.kt (12 modules)</code>
+            <strong style="color: var(--mk-solid-success-background);">PASS · 57/57</strong>
           </div>
           <div class="tool-row">
             <code>verify-token-contrast.ts</code>
@@ -302,7 +302,7 @@
           </div>
 
           <p class="muted" id="stream-line" style="line-height: 1.55;">
-            Ready to validate RTL logical properties across 25 Sculpted Solid stylesheet modules<span data-scope="streaming-cursor" aria-hidden="true"></span>
+            Ready to validate RTL logical properties across 29 Sculpted Solid stylesheet modules<span data-scope="streaming-cursor" aria-hidden="true"></span>
           </p>
         </div>
 
@@ -494,6 +494,56 @@
                   <div id="demo-pw-fill" data-part="indicator" style="inline-size: 0%; background: #dc2626;"></div>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Wave 33-35 Interactive Showcase -->
+      <section class="span-12" data-scope="card" data-part="root">
+        <p class="section-eyebrow">Wave 33–35 · SearchField · ColorSwatchPicker · NavigationRail · ProgressCircle</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; align-items: start;">
+          <div>
+            <div style="font-size: 12.5px; font-weight: 700; margin-block-end: 6px;">SearchField (Escape Clear · IME-Safe)</div>
+            <div data-scope="search-field" data-part="root" style="inline-size: 100%;">
+              <input id="demo-search-input" type="search" data-part="input" aria-label="Search components" placeholder="Search 120+ items…" />
+              <button id="demo-search-clear" type="button" data-part="clear" aria-label="Clear search" hidden>×</button>
+            </div>
+            <div id="demo-search-status" class="muted" style="font-size: 12px; margin-block-start: 6px;">Press Enter to submit, Escape to clear.</div>
+          </div>
+
+          <div>
+            <div style="font-size: 12.5px; font-weight: 700; margin-block-end: 6px;">ColorSwatchPicker (<span id="demo-swatch-name">Cobalt · #0062D6</span>)</div>
+            <div id="demo-swatch-grid" role="radiogroup" aria-label="Accent swatch" data-scope="color-swatch-picker" data-part="root" style="grid-template-columns: repeat(4, 32px);">
+              <button type="button" role="radio" data-part="swatch" data-hex="#0062D6" data-label="Cobalt" data-selected="true" aria-checked="true" aria-label="Cobalt (#0062D6)" style="background: #0062D6; color: #FFFFFF;">✓</button>
+              <button type="button" role="radio" data-part="swatch" data-hex="#0F766E" data-label="Teal" aria-checked="false" aria-label="Teal (#0F766E)" style="background: #0F766E; color: #FFFFFF;"></button>
+              <button type="button" role="radio" data-part="swatch" data-hex="#B45309" data-label="Amber" aria-checked="false" aria-label="Amber (#B45309)" style="background: #B45309; color: #FFFFFF;"></button>
+              <button type="button" role="radio" data-part="swatch" data-hex="#BE123C" data-label="Rose" aria-checked="false" aria-label="Rose (#BE123C)" style="background: #BE123C; color: #FFFFFF;"></button>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size: 12.5px; font-weight: 700; margin-block-end: 6px;">NavigationRail Mode Switcher</div>
+            <div style="display: flex; gap: 6px; margin-block-end: 8px; flex-wrap: wrap;">
+              <button type="button" data-rail-mode="compact" data-scope="button" data-part="root" data-variant="ghost" data-size="sm">Compact</button>
+              <button type="button" data-rail-mode="medium" data-scope="button" data-part="root" data-variant="ghost" data-size="sm">Medium</button>
+              <button type="button" data-rail-mode="expanded" data-scope="button" data-part="root" data-variant="ghost" data-size="sm">Expanded</button>
+            </div>
+            <nav id="demo-nav-rail" aria-label="Sample rail" data-scope="navigation-rail" data-part="root" data-mode="expanded" style="border-radius: 12px; border: 1px solid var(--mk-solid-hairline, rgba(15,23,42,0.1));">
+              <button type="button" data-part="item" data-active="true" aria-current="page">Home</button>
+              <button type="button" data-part="item">Market</button>
+              <button type="button" data-part="item">Tokens</button>
+            </nav>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <svg id="demo-progress-circle" role="progressbar" aria-label="Verification completeness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" data-scope="progress-circle" data-part="root" width="52" height="52" viewBox="0 0 52 52">
+              <circle data-part="track" cx="26" cy="26" r="22" fill="none" stroke-width="5"></circle>
+              <circle id="demo-progress-ring" data-part="range" cx="26" cy="26" r="22" fill="none" stroke-width="5" stroke-dasharray="138.23" stroke-dashoffset="38.7" stroke-linecap="round" transform="rotate(-90 26 26)"></circle>
+            </svg>
+            <div>
+              <div style="font-size: 12.5px; font-weight: 700;">ProgressCircle (<span id="demo-ring-label">72%</span>)</div>
+              <input id="demo-ring-slider" type="range" min="0" max="100" value="72" aria-label="Ring progress percent" style="inline-size: 120px;" />
             </div>
           </div>
         </div>
@@ -863,6 +913,68 @@
       pwMeter.setAttribute('aria-valuenow', String(pct));
       pwFill.style.inlineSize = pct + '%';
       pwFill.style.background = score >= 3 ? '#15803d' : score === 2 ? '#d97706' : '#dc2626';
+    });
+
+    // Wave 33-35 SearchField
+    const searchInput = document.getElementById('demo-search-input');
+    const searchClear = document.getElementById('demo-search-clear');
+    const searchStatus = document.getElementById('demo-search-status');
+    searchInput.addEventListener('input', () => {
+      searchClear.hidden = searchInput.value.length === 0;
+    });
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      searchClear.hidden = true;
+      searchStatus.textContent = 'Cleared.';
+      searchInput.focus();
+    });
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.isComposing || e.keyCode === 229) return;
+      if (e.key === 'Escape' && searchInput.value.length > 0) {
+        e.preventDefault();
+        searchClear.click();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        searchStatus.textContent = 'Submitted: ' + (searchInput.value.trim() || '(empty)');
+      }
+    });
+
+    // Wave 33-35 ColorSwatchPicker
+    const swatchName = document.getElementById('demo-swatch-name');
+    document.querySelectorAll('#demo-swatch-grid [data-part="swatch"]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#demo-swatch-grid [data-part="swatch"]').forEach((b) => {
+          b.removeAttribute('data-selected');
+          b.setAttribute('aria-checked', 'false');
+          b.textContent = '';
+        });
+        btn.setAttribute('data-selected', 'true');
+        btn.setAttribute('aria-checked', 'true');
+        btn.textContent = '✓';
+        swatchName.textContent = btn.getAttribute('data-label') + ' · ' + btn.getAttribute('data-hex');
+      });
+    });
+
+    // Wave 33-35 NavigationRail switcher
+    const navRail = document.getElementById('demo-nav-rail');
+    document.querySelectorAll('[data-rail-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        navRail.setAttribute('data-mode', btn.getAttribute('data-rail-mode'));
+      });
+    });
+
+    // Wave 33-35 ProgressCircle slider
+    const ringSvg = document.getElementById('demo-progress-circle');
+    const ringArc = document.getElementById('demo-progress-ring');
+    const ringLabel = document.getElementById('demo-ring-label');
+    const ringSlider = document.getElementById('demo-ring-slider');
+    const ringCircumference = 2 * Math.PI * 22;
+    ringSlider.addEventListener('input', () => {
+      const val = Number(ringSlider.value);
+      const offset = ringCircumference * (1 - val / 100);
+      ringArc.setAttribute('stroke-dashoffset', offset.toFixed(2));
+      ringSvg.setAttribute('aria-valuenow', String(val));
+      ringLabel.textContent = val + '%';
     });
   </script>
 </body>

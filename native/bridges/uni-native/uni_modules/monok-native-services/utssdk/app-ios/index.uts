@@ -15,7 +15,16 @@ import {
   ClipboardHasString,
   ClipboardSetString,
   ClipboardGetString,
-  ClipboardClear
+  ClipboardClear,
+  BiometricOutcome,
+  BiometricAvailability,
+  BiometricAuthRequest,
+  BiometricAuthResult,
+  LinkingOutcome,
+  OpenUrlRequest,
+  BiometricCheckAvailability,
+  BiometricAuthenticate,
+  OpenExternalUrl
 } from '../interface.uts';
 import {
   MonokHapticsService,
@@ -32,6 +41,12 @@ import {
   MonokClipboardService,
   ClipboardOutcome as SwiftClipboardOutcome,
   ClipboardWriteRequest as SwiftClipboardWriteRequest,
+  MonokBiometricService,
+  BiometricOutcome as SwiftBiometricOutcome,
+  BiometricAuthRequest as SwiftBiometricAuthRequest,
+  MonokLinkingService,
+  LinkingOutcome as SwiftLinkingOutcome,
+  OpenUrlRequest as SwiftOpenUrlRequest,
   MonokThemePayload as SwiftThemePayload
 } from 'MonokNativeCore';
 
@@ -201,4 +216,72 @@ export const clipboardGetString: ClipboardGetString = function (): string | null
 
 export const clipboardClear: ClipboardClear = function (): boolean {
   return MonokClipboardService.shared.clear();
+};
+
+function mapBiometricOutcome(outcome: SwiftBiometricOutcome): BiometricOutcome {
+  if (outcome.rawValue == 'authenticated') return 'authenticated';
+  if (outcome.rawValue == 'user_cancel') return 'user_cancel';
+  if (outcome.rawValue == 'user_fallback') return 'user_fallback';
+  if (outcome.rawValue == 'lockout') return 'lockout';
+  if (outcome.rawValue == 'lockout_permanent') return 'lockout_permanent';
+  if (outcome.rawValue == 'not_enrolled') return 'not_enrolled';
+  if (outcome.rawValue == 'no_hardware') return 'no_hardware';
+  if (outcome.rawValue == 'passcode_not_set') return 'passcode_not_set';
+  if (outcome.rawValue == 'invalid_request') return 'invalid_request';
+  return 'unavailable';
+}
+
+function mapLinkingOutcome(outcome: SwiftLinkingOutcome): LinkingOutcome {
+  if (outcome.rawValue == 'opened') return 'opened';
+  if (outcome.rawValue == 'blocked_scheme') return 'blocked_scheme';
+  if (outcome.rawValue == 'blocked_host') return 'blocked_host';
+  if (outcome.rawValue == 'invalid_url') return 'invalid_url';
+  return 'unavailable';
+}
+
+export const biometricCheckAvailability: BiometricCheckAvailability = function (
+  allowDeviceFallback: boolean = true
+): BiometricAvailability {
+  const avail = MonokBiometricService.shared.checkAvailability(allowDeviceFallback: allowDeviceFallback);
+  return {
+    hasHardware: avail.hasHardware,
+    isEnrolled: avail.isEnrolled,
+    reasonIfUnavailable: avail.reasonIfUnavailable != null ? mapBiometricOutcome(avail.reasonIfUnavailable!) : null
+  };
+};
+
+export const biometricAuthenticate: BiometricAuthenticate = function (
+  request: BiometricAuthRequest,
+  completion: (result: BiometricAuthResult) => void
+): void {
+  const swiftReq = new SwiftBiometricAuthRequest(
+    presentationId: request.presentationId ?? 'biometric',
+    reason: request.reason,
+    fallbackLabel: request.fallbackLabel ?? null,
+    cancelLabel: request.cancelLabel ?? null,
+    allowDeviceFallback: request.allowDeviceFallback ?? true
+  );
+  MonokBiometricService.shared.authenticate(request: swiftReq, completion: (res) => {
+    completion({
+      presentationId: res.presentationId,
+      success: res.success,
+      outcome: mapBiometricOutcome(res.outcome),
+      shouldRetry: false
+    });
+  });
+};
+
+export const openExternalUrl: OpenExternalUrl = function (
+  request: OpenUrlRequest,
+  completion: (outcome: LinkingOutcome) => void
+): void {
+  const swiftReq = new SwiftOpenUrlRequest(
+    url: request.url,
+    allowedDomains: request.allowedDomains ?? [],
+    allowHttp: request.allowHttp ?? false,
+    allowMailtoTel: request.allowMailtoTel ?? false
+  );
+  MonokLinkingService.shared.openExternalUrl(swiftReq, completion: (outcome) => {
+    completion(mapLinkingOutcome(outcome));
+  });
 };

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1",
+  "id": "@community/pricing-tier",
+  "name": "Pricing Tier",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok Community Example",
+  "repository": "https://github.com/monok-ui-community/pricing-tier",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Independent community zero-blur pricing plan card with tabular price numerals, feature checklist, highlighted recommended badge, RTL logical CSS, and forced-colors mode.",
+    "useWhen": [
+      "Rendering SaaS subscription tier comparisons, open-source sponsor cards, or plan pickers",
+      "Verifying independent multi-author source distribution with SHA-256 hashes"
+    ],
+    "avoidWhen": [
+      "Revenue analytics charts or billing ledger spreadsheets (out of scope)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/pricing-tier/react-web/PricingTier.tsx",
+          "target": "src/components/monok/PricingTier.tsx",
+          "sha256": "a8c7cbc0c21e62191471aeb22a9344d5e09bc30da270dc38910a9a871be33621"
+        },
+        {
+          "source": "sources/pricing-tier/react-web/pricing-tier.css",
+          "target": "src/components/monok/pricing-tier.css",
+          "sha256": "5293ec4ad1c34c788abda5376fadafd180906178405287805c71ece58216e9a4"
+        }
+      ],
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["zero-core-coupling", "rtl-logical-css", "forced-colors-hcm", "tabular-nums"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/pricing-tier/vue-web/PricingTier.vue",
+          "target": "src/components/monok/PricingTier.vue",
+          "sha256": "9b7b210e802d6bb4f1d9177185c67c3f63c9e6500380d9644d0bedd0fc0a95fc"
+        },
+        {
+          "source": "sources/pricing-tier/react-web/pricing-tier.css",
+          "target": "src/components/monok/pricing-tier.css",
+          "sha256": "5293ec4ad1c34c788abda5376fadafd180906178405287805c71ece58216e9a4"
+        }
+      ],
+      "peerDependencies": { "vue": "^3.5.0" },
+      "features": ["zero-core-coupling", "rtl-logical-css", "forced-colors-hcm", "tabular-nums"]
+    }
+  ]
+}

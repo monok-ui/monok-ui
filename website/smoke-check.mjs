@@ -175,6 +175,7 @@ if (fs.existsSync(htmlPath)) {
     '../examples/interop/reorder-and-fieldset-demo.html',
     '../examples/interop/readmore-password-demo.html',
     '../examples/interop/callout-timefield-demo.html',
+    '../examples/interop/search-swatch-demo.html',
   ]) {
     check(
       `live gallery link ${galleryHref}`,
@@ -189,9 +190,9 @@ if (fs.existsSync(htmlPath)) {
     'Missing #pack-compare-strip',
   );
   for (const [packId, label, spec] of [
-    ['sculpted-solid', 'Sculpted Solid', '28 CSS · zero-blur'],
-    ['editorial', 'Editorial', '24 CSS · zero-blur'],
-    ['liquid-glass', 'Liquid Glass', '23 CSS · optical + fallbacks'],
+    ['sculpted-solid', 'Sculpted Solid', '29 CSS · zero-blur'],
+    ['editorial', 'Editorial', '26 CSS · zero-blur'],
+    ['liquid-glass', 'Liquid Glass', '25 CSS · optical + fallbacks'],
   ]) {
     check(
       `pack compare card ${packId}`,
@@ -236,6 +237,26 @@ if (fs.existsSync(htmlPath)) {
       html.includes('data-locale="ar"'),
     'Missing #locale-switcher EN / 中文 / العربية controls',
   );
+  // Sort selector next to search bar
+  check(
+    'sort selector markup and label',
+    html.includes('id="sort-select"') &&
+      html.includes('id="sort-label"') &&
+      html.includes('for="sort-select"'),
+    'Missing accessible #sort-select or #sort-label',
+  );
+  for (const [optId, optVal] of [
+    ['sort-opt-relevance', 'relevance'],
+    ['sort-opt-name', 'name'],
+    ['sort-opt-targets', 'targets'],
+    ['sort-opt-maturity', 'maturity'],
+  ]) {
+    check(
+      `sort option ${optVal}`,
+      html.includes(`id="${optId}" value="${optVal}"`),
+      `Missing sort option #${optId} (${optVal})`,
+    );
+  }
   // Detail modal Copy AI Context button
   check(
     'detail modal copy AI context button',
@@ -341,6 +362,47 @@ if (fs.existsSync(appJsPath)) {
     'Missing localized pack compare strings or safe textContent updates',
   );
   check(
+    'sort selector wired in state.sort, renderCatalog, and resetAllFilters',
+    js.includes("sort: 'relevance'") &&
+      js.includes("state.sort === 'name'") &&
+      js.includes("state.sort === 'targets'") &&
+      js.includes("state.sort === 'maturity'") &&
+      js.includes('function getTargetCount') &&
+      js.includes('function getMaturityRank') &&
+      js.includes("sortSelect.value = 'relevance'") &&
+      js.includes("state.sort !== 'relevance'"),
+    'Missing sort selector state wiring or resetAllFilters integration',
+  );
+  check(
+    'sort selector localized across EN/ZH/AR via textContent',
+    js.includes("sortLabel: 'Sort'") &&
+      js.includes("sortLabel: '排序'") &&
+      js.includes("sortLabel: 'الترتيب'") &&
+      js.includes("sortRelevance: 'Relevance'") &&
+      js.includes("sortName: 'Name A–Z'") &&
+      js.includes("sortTargets: 'Most Targets'") &&
+      js.includes("sortMaturity: 'Maturity'") &&
+      js.includes("setTextById('sort-label', strings.sortLabel)") &&
+      js.includes("setTextById('sort-opt-relevance', strings.sortRelevance)") &&
+      js.includes("setTextById('sort-opt-name', strings.sortName)") &&
+      js.includes("setTextById('sort-opt-targets', strings.sortTargets)") &&
+      js.includes("setTextById('sort-opt-maturity', strings.sortMaturity)"),
+    'Missing localized sort strings or safe textContent updates',
+  );
+  check(
+    'pack compare live specs synced to 29 / 26 / 25 in app.js',
+    js.includes("packSolidSpec: '29 CSS · zero-blur'") &&
+      js.includes("packSolidSpec: '29 CSS · 零模糊'") &&
+      js.includes("packSolidSpec: '29 CSS · بدون تمويه'") &&
+      js.includes("packEditorialSpec: '26 CSS · zero-blur'") &&
+      js.includes("packEditorialSpec: '26 CSS · 零模糊'") &&
+      js.includes("packEditorialSpec: '26 CSS · بدون تمويه'") &&
+      js.includes("packGlassSpec: '25 CSS · optical + fallbacks'") &&
+      js.includes("packGlassSpec: '25 CSS · 光学 + 降级'") &&
+      js.includes("packGlassSpec: '25 CSS · بصري + بدائل'"),
+    'Missing synced 29/26/25 design-pack spec strings in app.js',
+  );
+  check(
     'trust ribbon localized across EN/ZH/AR via textContent',
     js.includes("trustScriptsLabel: '0 install scripts'") &&
       js.includes("trustScriptsLabel: '0 安装脚本'") &&
@@ -379,6 +441,7 @@ for (const interopFile of [
   'reorder-and-fieldset-demo.html',
   'readmore-password-demo.html',
   'callout-timefield-demo.html',
+  'search-swatch-demo.html',
 ]) {
   const interopPath = path.join(repoRoot, 'examples', 'interop', interopFile);
   check(`exists examples/interop/${interopFile}`, fs.existsSync(interopPath), interopPath);
@@ -403,7 +466,8 @@ for (const interopFile of [
       interopFile === 'breadcrumbs-tags-demo.html' ||
       interopFile === 'reorder-and-fieldset-demo.html' ||
       interopFile === 'readmore-password-demo.html' ||
-      interopFile === 'callout-timefield-demo.html'
+      interopFile === 'callout-timefield-demo.html' ||
+      interopFile === 'search-swatch-demo.html'
     ) {
       const styleBlocks = [...interopHtml.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)]
         .map((m) => m[1])
@@ -419,7 +483,8 @@ for (const interopFile of [
         interopFile === 'breadcrumbs-tags-demo.html' ||
         interopFile === 'reorder-and-fieldset-demo.html' ||
         interopFile === 'readmore-password-demo.html' ||
-        interopFile === 'callout-timefield-demo.html'
+        interopFile === 'callout-timefield-demo.html' ||
+        interopFile === 'search-swatch-demo.html'
       ) {
         const physicalMatch = styleBlocks.match(/\b(?:margin|padding|border)-(?:left|right)\s*:/i);
         check(
@@ -436,7 +501,8 @@ for (const interopFile of [
       if (
         interopFile === 'reorder-and-fieldset-demo.html' ||
         interopFile === 'readmore-password-demo.html' ||
-        interopFile === 'callout-timefield-demo.html'
+        interopFile === 'callout-timefield-demo.html' ||
+        interopFile === 'search-swatch-demo.html'
       ) {
         const hasUnsafeDom = /\.(?:innerHTML|outerHTML)\s*=/.test(interopHtml);
         check(
@@ -451,9 +517,9 @@ for (const interopFile of [
 
 // 5f. Verify design pack dist component counts match compare strip
 for (const [packDir, expectedCount] of [
-  ['sculpted-solid', 28],
-  ['editorial', 24],
-  ['liquid-glass', 23],
+  ['sculpted-solid', 29],
+  ['editorial', 26],
+  ['liquid-glass', 25],
 ]) {
   const distPath = path.join(repoRoot, 'design-packs', packDir, 'dist');
   if (fs.existsSync(distPath)) {
@@ -484,9 +550,61 @@ for (const relPath of [
   'design-packs/editorial/dist/time-field.css',
   'design-packs/liquid-glass/dist/callout.css',
   'design-packs/liquid-glass/dist/time-field.css',
+  'packages/wc/dist/search-field.js',
+  'packages/wc/dist/search-field-register.js',
+  'packages/wc/dist/color-swatch-picker.js',
+  'packages/wc/dist/color-swatch-picker-register.js',
+  'packages/mp/dist/search-field.js',
+  'packages/mp/dist/color-swatch.js',
+  'packages/mp/sfc/mk-search-field.vue',
+  'packages/mp/sfc/mk-color-swatch-picker.vue',
+  'packages/mp/sfc/mk-navigation-rail.vue',
+  'packages/mp/sfc/mk-shortcuts-card.vue',
+  'design-packs/editorial/dist/search-field.css',
+  'design-packs/editorial/dist/color-swatch-picker.css',
+  'design-packs/liquid-glass/dist/search-field.css',
+  'design-packs/liquid-glass/dist/color-swatch-picker.css',
 ]) {
   const full = path.join(repoRoot, relPath);
   check(`artifact ${relPath}`, fs.existsSync(full), full);
+}
+
+// 5h. Verify Wave 35 counts & zero-DOM invariants
+const mpSrcDir = path.join(repoRoot, 'packages', 'mp', 'src');
+if (fs.existsSync(mpSrcDir)) {
+  const mpSrcFiles = fs
+    .readdirSync(mpSrcDir)
+    .filter((f) => f.endsWith('.ts') && !f.endsWith('.test.ts'));
+  for (const file of ['search-field.ts', 'color-swatch.ts']) {
+    const full = path.join(mpSrcDir, file);
+    if (fs.existsSync(full)) {
+      const stripped = fs
+        .readFileSync(full, 'utf8')
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .replace(/\/\/[^\n]*/g, '');
+      const domHit = stripped.match(/(?<!\.)\b(?:window|document|HTMLElement)\b/);
+      check(
+        `zero-DOM packages/mp/src/${file}`,
+        !domHit,
+        domHit ? `Found forbidden global "${domHit[0]}"` : '',
+      );
+    }
+  }
+  check('mp src module count >= 20', mpSrcFiles.length >= 20, `Found ${mpSrcFiles.length}`);
+}
+
+const mpSfcDir = path.join(repoRoot, 'packages', 'mp', 'sfc');
+if (fs.existsSync(mpSfcDir)) {
+  const sfcCount = fs.readdirSync(mpSfcDir).filter((f) => f.endsWith('.vue')).length;
+  check('mp easycom SFC count == 62', sfcCount === 62, `Found ${sfcCount}`);
+}
+
+const wcSrcDir = path.join(repoRoot, 'packages', 'wc', 'src');
+if (fs.existsSync(wcSrcDir)) {
+  const wcRegisterCount = fs
+    .readdirSync(wcSrcDir)
+    .filter((f) => f.endsWith('-register.ts')).length;
+  check('wc Light DOM element count == 44', wcRegisterCount === 44, `Found ${wcRegisterCount}`);
 }
 
 // 6. Validate ../registry/index.json and manifest references

@@ -200,12 +200,12 @@ export function createColorSwatchPickerMachine(
         }
         if (event.key === 'ArrowDown') {
           const target = Math.min(count - 1, currentIdx + cols);
-          const nextIdx = props.swatches[target]?.disabled ? findNextEnabled(currentIdx, 1) : target;
+          const nextIdx = props.swatches[target]?.disabled ? findNextEnabled(target, 1) : target;
           return { ...state, focusedIndex: nextIdx, cachedKey: '' };
         }
         if (event.key === 'ArrowUp') {
           const target = Math.max(0, currentIdx - cols);
-          const nextIdx = props.swatches[target]?.disabled ? findNextEnabled(currentIdx, -1) : target;
+          const nextIdx = props.swatches[target]?.disabled ? findNextEnabled(target, -1) : target;
           return { ...state, focusedIndex: nextIdx, cachedKey: '' };
         }
         if (event.key === 'Home') {

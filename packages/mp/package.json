@@ -84,6 +84,14 @@
       "types": "./dist/time-field.d.ts",
       "import": "./dist/time-field.js"
     },
+    "./search-field": {
+      "types": "./dist/search-field.d.ts",
+      "import": "./dist/search-field.js"
+    },
+    "./color-swatch": {
+      "types": "./dist/color-swatch.d.ts",
+      "import": "./dist/color-swatch.js"
+    },
     "./sfc/*": "./sfc/*"
   },
   "scripts": {

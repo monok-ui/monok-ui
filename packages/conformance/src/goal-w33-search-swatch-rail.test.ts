@@ -77,6 +77,20 @@ describe('Wave 33: SearchField, ColorSwatchPicker, NavigationRail', () => {
     m.send({ type: 'KEY', key: 'End' });
     expect(m.getSnapshot().focusedIndex).toBe(3);
 
+    // ArrowUp over disabled index 1 (columns=2) continues outward from target=1 to land on 0 (not 2)
+    const grid = createColorSwatchPickerMachine({
+      swatches: [
+        { value: '#fff', label: 'White' },
+        { value: '#111', label: 'Ink', disabled: true },
+        { value: '#0062d6', label: 'Cobalt' },
+        { value: '#0f766e', label: 'Teal' },
+      ],
+      columns: 2,
+    });
+    grid.send({ type: 'FOCUS_INDEX', index: 3 });
+    grid.send({ type: 'KEY', key: 'ArrowUp' });
+    expect(grid.getSnapshot().focusedIndex).toBe(0);
+
     const html = renderToStaticMarkup(
       React.createElement(ColorSwatchPicker, {
         swatches: [{ value: '#0062d6', label: 'Cobalt' }],

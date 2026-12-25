@@ -2,7 +2,7 @@
   "schemaVersion": "1",
   "artifactId": "@monok/native-services",
   "version": "0.2.0",
-  "integrity": "sha256-5c277c36da3e060a2953b1744774ffaf994bda6c32f903572102aec89a5ed445",
+  "integrity": "sha256-6d91b257840a1b59c402381d42afc464549e0c3ac9a48506411514004ae245ef",
   "target": {
     "framework": "swift",
     "platform": "ios",
@@ -10,11 +10,11 @@
   },
   "environment": "macos-tahoe-26.7.2-swift-6.3.3-xcode-26.6-iphonesimulator-26.5",
   "tier": "verified",
-  "verifiedAt": "2026-12-25T23:35:02.049Z",
+  "verifiedAt": "2026-12-25T23:40:09.233Z",
   "checks": {
     "swift-test": {
       "status": "pass",
-      "detail": "12/12 XCTest unit tests passed in 0.006s on macOS Tahoe (incl. ClipboardService & BiometricService LAError mapping)"
+      "detail": "13/13 XCTest unit tests passed in 0.006s on macOS Tahoe (incl. LinkingService HTTPS allowlist & spoof protection)"
     },
     "ios-simulator-build": {
       "status": "pass",

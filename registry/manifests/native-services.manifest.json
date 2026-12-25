@@ -8,7 +8,7 @@
   "author": "Monok UI Core Team",
   "repository": "https://github.com/monok-ui/monok-ui",
   "ai": {
-    "summary": "Shared Swift/Kotlin MonokNativeCore services (11 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, and Biometric Auth) bridged to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 12/12 tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 50/50 JVM assertions) cores are verified live on macOS Tahoe.",
+    "summary": "Shared Swift/Kotlin MonokNativeCore services (12 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, and Safe External Linking) bridged to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 13/13 tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 57/57 JVM assertions) cores are verified live on macOS Tahoe.",
     "useWhen": [
       "Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program",
       "Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees"
@@ -77,16 +77,20 @@
           "target": "native/ios/Sources/MonokNativeCore/MonokBiometricService.swift"
         },
         {
+          "source": "native/ios/Sources/MonokNativeCore/MonokLinkingService.swift",
+          "target": "native/ios/Sources/MonokNativeCore/MonokLinkingService.swift"
+        },
+        {
           "source": "native/ios/Sources/MonokNativeCore/MonokThemePayload.swift",
           "target": "native/ios/Sources/MonokNativeCore/MonokThemePayload.swift"
         }
       ],
       "nativeCapabilities": {
-        "optional": ["haptics", "uikit-action-sheet", "uikit-alert", "native-toast-queue", "iso-date-picker", "media-preview", "wheel-picker", "share-sheet", "clipboard", "biometric"],
+        "optional": ["haptics", "uikit-action-sheet", "uikit-alert", "native-toast-queue", "iso-date-picker", "media-preview", "wheel-picker", "share-sheet", "clipboard", "biometric", "safe-linking"],
         "requiresNativeRebuild": true,
-        "fallback": "Verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, arm64+x86_64 iPhoneSimulator26.5.sdk, 12/12 swift test passing incl. BiometricService LAError mapping); physical device check still required for stable."
+        "fallback": "Verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, arm64+x86_64 iPhoneSimulator26.5.sdk, 13/13 swift test passing incl. LinkingService allowlist/anti-spoof); physical device check still required for stable."
       },
-      "features": ["haptics-service", "data-driven-action-sheet", "alert-service", "toast-queue", "date-picker-contract", "share-service", "clipboard-service", "biometric-service", "theme-payload", "tahoe-simulator-verified"]
+      "features": ["haptics-service", "data-driven-action-sheet", "alert-service", "toast-queue", "date-picker-contract", "share-service", "clipboard-service", "biometric-service", "linking-service", "theme-payload", "tahoe-simulator-verified"]
     },
     {
       "id": "kotlin-android-core",
@@ -143,16 +147,20 @@
           "target": "native/android/src/main/kotlin/monok/core/MonokBiometricService.kt"
         },
         {
+          "source": "native/android/src/main/kotlin/monok/core/MonokLinkingService.kt",
+          "target": "native/android/src/main/kotlin/monok/core/MonokLinkingService.kt"
+        },
+        {
           "source": "native/android/src/main/kotlin/monok/core/MonokThemePayload.kt",
           "target": "native/android/src/main/kotlin/monok/core/MonokThemePayload.kt"
         }
       ],
       "nativeCapabilities": {
-        "optional": ["haptics", "android-action-sheet", "android-alert", "native-toast-queue", "android-date-picker", "media-preview", "wheel-picker", "share-sheet", "clipboard", "biometric"],
+        "optional": ["haptics", "android-action-sheet", "android-alert", "native-toast-queue", "android-date-picker", "media-preview", "wheel-picker", "share-sheet", "clipboard", "biometric", "safe-linking"],
         "requiresNativeRebuild": true,
-        "fallback": "Compiled cleanly on macOS Tahoe with kotlinc + JDK 17 + Android SDK 36 (android.jar, -Werror 0 warnings, 50/50 JVM assertions incl. BiometricService error mapping); runtime check still required for stable."
+        "fallback": "Compiled cleanly on macOS Tahoe with kotlinc + JDK 17 + Android SDK 36 (android.jar, -Werror 0 warnings, 57/57 JVM assertions incl. LinkingService allowlist/anti-spoof); runtime check still required for stable."
       },
-      "features": ["haptics-service", "data-driven-action-sheet", "alert-service", "toast-queue", "date-picker-service", "share-service", "clipboard-service", "biometric-service", "theme-payload", "android-sdk36-bytecode-verified"]
+      "features": ["haptics-service", "data-driven-action-sheet", "alert-service", "toast-queue", "date-picker-service", "share-service", "clipboard-service", "biometric-service", "linking-service", "theme-payload", "android-sdk36-bytecode-verified"]
     },
     {
       "id": "rn-expo-ios",

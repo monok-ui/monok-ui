@@ -13,7 +13,15 @@ import {
   ClipboardHasString,
   ClipboardSetString,
   ClipboardGetString,
-  ClipboardClear
+  ClipboardClear,
+  BiometricAuthRequest,
+  BiometricAuthResult,
+  BiometricAvailability,
+  BiometricCheckAvailability,
+  BiometricAuthenticate,
+  LinkingOutcome,
+  OpenUrlRequest,
+  OpenExternalUrl
 } from '../interface.uts';
 
 export const triggerHaptic: TriggerHaptic = function (style: MonokHapticStyle): boolean {
@@ -134,4 +142,27 @@ export const clipboardGetString: ClipboardGetString = function (): string | null
 
 export const clipboardClear: ClipboardClear = function (): boolean {
   return false;
+};
+
+export const biometricCheckAvailability: BiometricCheckAvailability = function (): BiometricAvailability {
+  return { hasHardware: false, isEnrolled: false, reasonIfUnavailable: 'unavailable' };
+};
+
+export const biometricAuthenticate: BiometricAuthenticate = function (
+  request: BiometricAuthRequest,
+  completion: (result: BiometricAuthResult) => void
+): void {
+  completion({
+    presentationId: request.presentationId ?? 'biometric',
+    success: false,
+    outcome: request.reason.trim().length == 0 ? 'invalid_request' : 'unavailable',
+    shouldRetry: false
+  });
+};
+
+export const openExternalUrl: OpenExternalUrl = function (
+  _request: OpenUrlRequest,
+  completion: (outcome: LinkingOutcome) => void
+): void {
+  completion('unavailable');
 };

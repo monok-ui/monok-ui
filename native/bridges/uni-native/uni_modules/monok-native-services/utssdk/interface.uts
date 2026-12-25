@@ -99,3 +99,60 @@ export type ClipboardHasString = () => boolean;
 export type ClipboardSetString = (request: ClipboardWriteRequest) => ClipboardWriteResult;
 export type ClipboardGetString = () => string | null;
 export type ClipboardClear = () => boolean;
+
+export type BiometricOutcome =
+  | 'authenticated'
+  | 'user_cancel'
+  | 'user_fallback'
+  | 'lockout'
+  | 'lockout_permanent'
+  | 'not_enrolled'
+  | 'no_hardware'
+  | 'passcode_not_set'
+  | 'invalid_request'
+  | 'unavailable';
+
+export type BiometricAvailability = {
+  hasHardware: boolean;
+  isEnrolled: boolean;
+  reasonIfUnavailable: BiometricOutcome | null;
+};
+
+export type BiometricAuthRequest = {
+  presentationId?: string;
+  reason: string;
+  fallbackLabel?: string;
+  cancelLabel?: string;
+  allowDeviceFallback?: boolean;
+};
+
+export type BiometricAuthResult = {
+  presentationId: string;
+  success: boolean;
+  outcome: BiometricOutcome;
+  shouldRetry: boolean;
+};
+
+export type LinkingOutcome =
+  | 'opened'
+  | 'blocked_scheme'
+  | 'blocked_host'
+  | 'invalid_url'
+  | 'unavailable';
+
+export type OpenUrlRequest = {
+  url: string;
+  allowedDomains?: string[];
+  allowHttp?: boolean;
+  allowMailtoTel?: boolean;
+};
+
+export type BiometricCheckAvailability = (allowDeviceFallback?: boolean) => BiometricAvailability;
+export type BiometricAuthenticate = (
+  request: BiometricAuthRequest,
+  completion: (result: BiometricAuthResult) => void
+) => void;
+export type OpenExternalUrl = (
+  request: OpenUrlRequest,
+  completion: (outcome: LinkingOutcome) => void
+) => void;

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/progress-circle",
+  "name": "ProgressCircle",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "behaviorContract": { "id": "@monok/progress-circle", "version": "1.0.0" },
+  "ai": {
+    "summary": "Single scalar non-chart circular progressbar indicator (Ark UI / HeroUI pattern) with determinate/indeterminate SVG stroke-dashoffset math and forced-colors support.",
+    "useWhen": ["Showing compact upload progress, task completion rings, or loading rings"],
+    "avoidWhen": ["Multi-series pie/donut charts or analytics visualizations (out of scope)"]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave35" },
+      "features": ["progressbar-aria", "indeterminate", "forced-colors-hcm"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave35" },
+      "features": ["progressbar-aria", "indeterminate", "forced-colors-hcm"]
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "subpath": "./wave35" },
+      "features": ["progressbar-aria", "indeterminate", "standalone"]
+    }
+  ]
+}
