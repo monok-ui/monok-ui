@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 2377d90
 
 ## Goal
 Add zero-DOM `packages/core/src/machines/table-sort.ts` and `packages/core/src/machines/positioner.ts`, exporting both from `packages/core/src/index.ts` and `packages/core/package.json` (**55 core subpaths**).

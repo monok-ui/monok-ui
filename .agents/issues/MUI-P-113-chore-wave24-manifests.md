@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 2377d90
 
 ## Goal
 Add 3 schema-v1 MIT registry manifests with full `ai` metadata and sparse target matrices, bringing the marketplace from 102 -> **105 manifests** once rebuilt.

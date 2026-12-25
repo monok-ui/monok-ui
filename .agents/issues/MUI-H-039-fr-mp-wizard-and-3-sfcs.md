@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 2377d90
 
 ## Summary
 - Added pure zero-DOM ES2022 `packages/mp/src/wizard.ts` exporting `createMpWizardModel` with step validation gating (`validateStep`), disabled step skipping (`next`, `prev`, and initial step resolution), linear jump guarding (`linear`), `progressPercent`, `setError` / `clearError`, subscriptions, completion callback, and `reset()`.

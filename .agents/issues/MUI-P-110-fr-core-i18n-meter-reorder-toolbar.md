@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 2377d90
 
 ## Goal
 Add 4 zero-DOM ES2022 contracts to `@monok-ui/core` (56 -> **60 core subpaths**):

@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 2377d90
 
 ## Goal
 Add standalone `MkSortableDataTableComponent` in `packages/angular/src/wave22.ts` backed by `@monok-ui/core/table-sort`, export via `packages/angular/src/index.ts`, and add `angular-web` target to `registry/manifests/table-and-positioner.manifest.json`.

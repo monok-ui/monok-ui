@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 2377d90
 
 ## Summary
 - Added `#stat-community` readout inside the hero stats strip and an interactive **Community Templates (`@community/*`)** quick filter toggle (`#community-filter-btn`, synced with `resetAllFilters()` and `hasActiveFilter`) in `website/index.html`, `website/app.js`, and `website/styles.css`.

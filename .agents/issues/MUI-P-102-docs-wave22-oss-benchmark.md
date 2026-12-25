@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 2377d90
 
 ## Summary
 Researched Floating UI flip/shift/RTL positioning math and TanStack Table v8 / Ant Design v5 deterministic sorting (`nulls last`, stable tie-break). Recorded in `docs/benchmarks/2026-12-26-oss-wave22-table-sort-and-positioning.md`.

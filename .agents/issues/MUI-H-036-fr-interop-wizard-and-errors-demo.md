@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 2377d90
 
 ## Summary
 - Created `examples/interop/wizard-and-errors-demo.html` showcasing all 4 Wave 20 Light DOM elements (`mk-wc-error-summary`, `mk-wc-kbd-shortcut`, `mk-wc-wizard`, `mk-wc-metric-tile`) styled with `../../design-packs/sculpted-solid/dist/index.css` and zero `backdrop-filter` CSS declarations.

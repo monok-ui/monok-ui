@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 2377d90
 
 ## Goal
 Add zero-DOM token/prefix/subsequence scorer `scoreSearchMatch` and `rankByQuery` in `packages/core/src/machines/search-rank.ts` (**56 core subpaths**) for `CommandPalette`, `Combobox`, and catalog search, with unit tests in `packages/conformance/src/goal-w23-angular-and-search-rank.test.ts`.

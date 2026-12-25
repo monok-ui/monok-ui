@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 2377d90
 
 ## Summary
 - Created `docs/ROADMAP_AND_STABILITY.md` covering Monok UI's transparent maturity lifecycle (`experimental` -> `preview` -> `stable` -> `deprecated`), verified Wave 22 registry snapshot totals (**101** manifests: `96` official, `2` verified, `3` community; `207` preview, `24` experimental, `0` stable today), platform matrix status across Web/RN/uni-app/iOS/Android/WC, scope boundaries, and next milestones (physical devices, Gradle/UTS CI, Web interop & a11y graduation, community ecosystem).

@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 2377d90
 
 ## Goal
 Add `packages/conformance/src/goal-w22-table-and-positioner.test.ts` and `registry/manifests/table-and-positioner.manifest.json`.

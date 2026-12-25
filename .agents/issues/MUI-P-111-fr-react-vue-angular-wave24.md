@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 2377d90
 
 ## Goal
 Ship cross-framework adapters adhering to all Gate 7 invariants (`'use client';`, `isImeComposing`, logical CSS only):
