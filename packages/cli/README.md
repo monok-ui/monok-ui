@@ -18,6 +18,7 @@ node packages/cli/dist/bin.js help
 | Command | Usage | Behavior |
 | :--- | :--- | :--- |
 | `init` | `monok init --framework <fw> --platform <plat> [--design <pack>] [--cwd <dir>]` | Writes `monok.json` (`schemaVersion: "1"`, `framework`, `platform`, `defaultDesignPack` defaulting to `@monok/sculpted-solid`, and `paths`; adds `uniModules: "uni_modules"` when `framework` is `uni-app`). |
+| `doctor` | `monok doctor [--cwd <dir>] [--registry <dir>] [--json]` | Audits Node.js runtime (`>= 20`), `monok.json` schema validity, `registry/index.json` reachability, and `monok.lock` SHA-256 hygiene. |
 | `list` | `monok list [--framework <fw>] [--design <pack>] [--kind <k>] [--json] [--registry <dir>]` | Lists indexed artifacts from `registry/index.json`, optionally filtered by framework, design pack substring, or kind. Pass `--json` for `{ total, items }`. |
 | `search` | `monok search <query> [--framework <fw>] [--design <pack>] [--kind <k>] [--json] [--registry <dir>]` | Searches `id`, `name`, `kind`, `designPack`, `ai.summary`, and `ai.useWhen` with the same filters and `--json` output mode as `list`. |
 | `validate` | `monok validate <manifestPath>` | Validates a JSON manifest file against `@monok-ui/registry-schema`. Exits `0` on `[VALID]`, `1` on `[INVALID]` with field-level error paths. |
@@ -40,6 +41,7 @@ node packages/cli/dist/bin.js help
 `@monok-ui/cli` (`src/index.ts`) re-exports `runCli` from `./bin.js` and the command helpers from `./commands.js`:
 
 - `initProject(options)`
+- `doctorProject(options?)`
 - `searchRegistry(options?)`
 - `validateManifestFile(manifestPath)`
 - `inspectComponent(id, options?)`

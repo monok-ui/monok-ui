@@ -21,6 +21,7 @@ export interface SearchComponentsArgs {
   framework?: TargetFramework;
   platform?: TargetPlatform;
   design?: string;
+  maturity?: 'experimental' | 'preview' | 'stable' | 'deprecated';
   verifiedOnly?: boolean;
 }
 
@@ -157,10 +158,11 @@ export class RegistryStore {
       const matchingImpls = item.implementations.filter((impl) => {
         if (args.framework && impl.target.framework !== args.framework) return false;
         if (args.platform && impl.target.platform !== args.platform) return false;
+        if (args.maturity && impl.maturity !== args.maturity) return false;
         return true;
       });
 
-      if ((args.framework || args.platform) && matchingImpls.length === 0) {
+      if ((args.framework || args.platform || args.maturity) && matchingImpls.length === 0) {
         continue;
       }
 
@@ -299,6 +301,37 @@ export class RegistryStore {
       errors: res.ok ? [] : res.errors,
     };
   }
+
+  compareDesignPacks() {
+    const index = this.loadIndex();
+    const packMap = new Map<string, { id: string; artifactCount: number; frameworks: Set<string>; designPackRecords: string[] }>();
+
+    for (const item of index.items) {
+      const packId = item.designPack;
+      if (!packId) continue;
+      let entry = packMap.get(packId);
+      if (!entry) {
+        entry = { id: packId, artifactCount: 0, frameworks: new Set(), designPackRecords: [] };
+        packMap.set(packId, entry);
+      }
+      entry.artifactCount++;
+      for (const impl of item.implementations) {
+        entry.frameworks.add(impl.target.framework);
+      }
+      if (item.kind === 'design-pack') {
+        entry.designPackRecords.push(item.id);
+      }
+    }
+
+    const packs = Array.from(packMap.values()).map((p) => ({
+      designPack: p.id,
+      artifactCount: p.artifactCount,
+      frameworks: Array.from(p.frameworks).sort(),
+      packManifestIds: p.designPackRecords,
+    }));
+
+    return { total: packs.length, packs };
+  }
 }
 
 function matchesQuery(item: RegistryIndexItem, queryLower: string): boolean {
@@ -328,7 +361,7 @@ export const MCP_TOOL_DEFINITIONS = [
         query: { type: 'string', description: 'Free-text search over id, name, summary, and useWhen.' },
         framework: {
           type: 'string',
-          enum: ['react', 'vue', 'uni-app', 'react-native', 'wc', 'swift', 'kotlin', 'css'],
+          enum: ['react', 'vue', 'angular', 'uni-app', 'react-native', 'wc', 'swift', 'kotlin', 'css'],
         },
         platform: {
           type: 'string',
@@ -345,6 +378,7 @@ export const MCP_TOOL_DEFINITIONS = [
           ],
         },
         design: { type: 'string', description: 'Design pack id or slug (e.g. sculpted-solid, editorial, liquid-glass).' },
+        maturity: { type: 'string', enum: ['experimental', 'preview', 'stable', 'deprecated'] },
         verifiedOnly: { type: 'boolean', description: 'Exclude unverified community-only entries.' },
       },
       additionalProperties: false,
@@ -374,7 +408,7 @@ export const MCP_TOOL_DEFINITIONS = [
         id: { type: 'string' },
         framework: {
           type: 'string',
-          enum: ['react', 'vue', 'uni-app', 'react-native', 'wc', 'swift', 'kotlin', 'css'],
+          enum: ['react', 'vue', 'angular', 'uni-app', 'react-native', 'wc', 'swift', 'kotlin', 'css'],
         },
         platform: {
           type: 'string',
@@ -407,6 +441,16 @@ export const MCP_TOOL_DEFINITIONS = [
         manifest: { type: 'object', description: 'Parsed monok.manifest.json object to validate.' },
       },
       required: ['manifest'],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'compare_design_packs',
+    description:
+      'Summarize and compare all registered Monok UI Design Packs with artifact counts and covered frameworks.',
+    inputSchema: {
+      type: 'object',
+      properties: {},
       additionalProperties: false,
     },
   },

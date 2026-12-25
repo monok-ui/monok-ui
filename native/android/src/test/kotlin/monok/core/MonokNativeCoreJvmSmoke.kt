@@ -1,0 +1,62 @@
+package monok.core
+
+/**
+ * Pure JVM runtime test suite for `monok.core` non-UI contracts.
+ * Executes directly on JDK 17 + android-36/android.jar via `kotlinc` + `java` (no emulator needed).
+ */
+fun assertEq(name: String, expected: Any?, actual: Any?) {
+    if (expected != actual) {
+        throw AssertionError("[$name] expected=<$expected> actual=<$actual>")
+    }
+}
+
+fun main() {
+    // 1. DatePicker ISO leap-year validation & clamping
+    assertEq("leap-2024", MonokDatePickerService.DateParts(2024, 2, 29), MonokDatePickerService.parseIsoDate("2024-02-29"))
+    assertEq("nonleap-2026", null, MonokDatePickerService.parseIsoDate("2026-02-29"))
+    assertEq("bad-month", null, MonokDatePickerService.parseIsoDate("2026-13-01"))
+    assertEq("clamp-min", "2026-12-01", MonokDatePickerService.clampIsoDate("2026-11-10", "2026-12-01", "2026-12-31"))
+    assertEq("clamp-max", "2026-12-31", MonokDatePickerService.clampIsoDate("2027-01-10", "2026-12-01", "2026-12-31"))
+
+    // 2. MediaPreview URL guard & index clamp
+    assertEq("url-https", true, MonokMediaPreviewService.isAllowedMediaUrl("https://monok.ui/img.png"))
+    assertEq("url-block-js", false, MonokMediaPreviewService.isAllowedMediaUrl("javascript:alert(1)"))
+    assertEq("clamp-hi", 2, MonokMediaPreviewService.clampIndex(99, 3))
+    assertEq("clamp-lo", 0, MonokMediaPreviewService.clampIndex(-4, 3))
+
+    // 3. WheelPicker normalization
+    val cols = listOf(
+        listOf(WheelPickerOption("a", "A"), WheelPickerOption("b", "B")),
+        listOf(WheelPickerOption("1", "1")),
+        emptyList()
+    )
+    assertEq("wheel-norm", listOf(1, 0, 0), MonokWheelPickerService.normalizeIndices(listOf(99, -5), cols))
+
+    // 4. ToastQueue bounds & dismiss
+    val q = MonokToastQueue(maxVisible = 2)
+    q.enqueue(NativeToastMessage("1", "One", NativeToastTone.INFO, 10))
+    q.enqueue(NativeToastMessage("2", "Two", NativeToastTone.SUCCESS, 1200))
+    val snap = q.enqueue(NativeToastMessage("3", "Three", NativeToastTone.WARNING, 1500))
+    assertEq("toast-ids", listOf("3", "2"), snap.map { it.id })
+    assertEq("toast-clamp", 500, NativeToastMessage("c", "x", rawDurationMs = 10).durationMs)
+    assertEq("toast-dismiss", listOf("2"), q.dismiss("3").map { it.id })
+
+    // 5. ThemePayload fromMap NaN/negative radius guard
+    val tp = MonokThemePayload.fromMap(
+        mapOf(
+            "mode" to "light",
+            "isDark" to false,
+            "canvas" to "#F2F3F7",
+            "surface" to "#FFFFFF",
+            "fgPrimary" to "#111318",
+            "fgSecondary" to "#5D6472",
+            "actionBackground" to "#0062D6",
+            "actionForeground" to "#FFFFFF",
+            "destructive" to "#C4341E",
+            "radiusCard" to Double.NaN
+        )
+    )
+    assertEq("theme-radius-fallback", 16.0, tp?.radiusCard)
+
+    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=14")
+}

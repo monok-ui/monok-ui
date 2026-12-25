@@ -37,14 +37,15 @@ All tools are defined in `MCP_TOOL_DEFINITIONS` (`src/tools.ts`) with `additiona
 
 | Tool | Required Args | Optional Args | Purpose |
 | :--- | :--- | :--- | :--- |
-| `search_components` | — | `query`, `framework`, `platform`, `design`, `verifiedOnly` | Searches `registry/index.json` by free text (`id`, `name`, `designPack`, `behaviorContract.id`, `summary`, `useWhen`, `avoidWhen`, `composition`), framework, platform, design pack slug, or non-community verification tier. |
+| `search_components` | — | `query`, `framework`, `platform`, `design`, `maturity`, `verifiedOnly` | Searches `registry/index.json` by free text (`id`, `name`, `designPack`, `behaviorContract.id`, `summary`, `useWhen`, `avoidWhen`, `composition`), framework, platform, design pack slug, maturity (`experimental`/`preview`/`stable`/`deprecated`), or non-community verification tier. |
 | `get_component_manifest` | `id` | `version` | Returns the validated `monok.manifest.json`, `verificationTier`, and associated `VerificationRecord[]` from disk. |
 | `plan_install` | `id`, `framework`, `platform` | `renderer`, `capabilities` | Previews exact `files`, `packageRef`, `dependencies`, `peerDependencies`, `requiresNativeRebuild`, missing required/optional native capabilities, graded `fallback`, and the ready-to-run `monok add` command (or `supportedAlternatives` when unsupported). |
 | `validate_manifest` | `manifest` | — | Validates a candidate `monok.manifest.json` object against `@monok-ui/registry-schema`, returning `{ valid, errors }`. |
+| `compare_design_packs` | — | — | Summarizes and compares all registered Monok UI Design Packs with artifact counts and covered frameworks. |
 
 ### Enum Constraints
 
-- **`framework`**: `react`, `vue`, `uni-app`, `react-native`, `wc`, `swift`, `kotlin`, `css`
+- **`framework`**: `react`, `vue`, `angular`, `uni-app`, `react-native`, `wc`, `swift`, `kotlin`, `css`
 - **`platform`**: `web`, `h5`, `mp-weixin-webview`, `mp-weixin-skyline`, `mp-alipay`, `app-vue-ios`, `app-vue-android`, `ios`, `android`
 
 ## Programmatic API & `llms.txt`

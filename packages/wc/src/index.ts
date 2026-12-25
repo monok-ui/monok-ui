@@ -88,3 +88,27 @@ export {
   type MonokAlertDialogActionDetail,
   type MonokAlertDialogOpenChangeDetail,
 } from './alert-dialog.js';
+export {
+  MONOK_COPY_BUTTON_TAG,
+  MonokCopyButtonElement,
+  registerMonokCopyButton,
+  type MonokCopyDetail,
+} from './copy-button.js';
+export {
+  MONOK_TAG_TAG,
+  MonokTagElement,
+  registerMonokTag,
+  type MonokTagRemoveDetail,
+} from './tag.js';
+export {
+  MONOK_NOTICE_BAR_TAG,
+  MonokNoticeBarElement,
+  registerMonokNoticeBar,
+  type MonokNoticeBarTone,
+  type MonokNoticeBarCloseDetail,
+} from './notice-bar.js';
+export {
+  MONOK_AVATAR_GROUP_TAG,
+  MonokAvatarGroupElement,
+  registerMonokAvatarGroup,
+} from './avatar-group.js';

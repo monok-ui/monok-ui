@@ -12,6 +12,8 @@ import {
   getMpButtonProps,
   getMpSwitchProps,
   getMpTargetCapabilities,
+  validateField,
+  validateForm,
 } from './index.js';
 
 describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
@@ -350,5 +352,86 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
 
     cascade.reset();
     expect(cascade.getSnapshot().values).toEqual(['ca', 'sf', 'soma']);
+  });
+
+  it('validates fields and forms with zero-DOM rules in form-validation', () => {
+    // Required checks reject empty/whitespace/false/empty-array, but accept numeric 0
+    expect(validateField('   ', { required: 'Name is required' })).toEqual({
+      valid: false,
+      error: 'Name is required',
+      errors: ['Name is required'],
+    });
+    expect(validateField(false, { required: true }).valid).toBe(false);
+    expect(validateField([], { required: true }).valid).toBe(false);
+    expect(validateField(0, { required: true }).valid).toBe(true);
+
+    // Optional empty fields skip minLength/maxLength/pattern
+    expect(
+      validateField('', { minLength: 4, maxLength: 10, pattern: /^[a-z]+$/ }).valid
+    ).toBe(true);
+
+    // minLength / maxLength / pattern (including stateful /g regex safety)
+    expect(
+      validateField('ab', { minLength: { value: 3, message: 'Too short' } }).error
+    ).toBe('Too short');
+    expect(validateField('abcdef', { maxLength: 4 }).valid).toBe(false);
+
+    const globalCodeRegex = /^[A-Z]{2}\d{2}$/g;
+    expect(validateField('AB12', { pattern: globalCodeRegex }).valid).toBe(true);
+    expect(validateField('AB12', { pattern: globalCodeRegex }).valid).toBe(true);
+    expect(
+      validateField('bad', { pattern: { value: globalCodeRegex, message: 'Use AA00' } }).error
+    ).toBe('Use AA00');
+
+    // Rule arrays collect every failure in order
+    const multi = validateField('a', [
+      { minLength: { value: 4, message: 'Min 4 chars' } },
+      { pattern: { value: /\d/, message: 'Needs a digit' } },
+    ]);
+    expect(multi).toEqual({
+      valid: false,
+      error: 'Min 4 chars',
+      errors: ['Min 4 chars', 'Needs a digit'],
+    });
+
+    // validateForm with custom cross-field validator
+    const invalidForm = validateForm(
+      { username: 'mk', password: 'secret', confirmPassword: 'other' },
+      {
+        username: { required: true, minLength: 3 },
+        password: { required: true, minLength: 6 },
+        confirmPassword: {
+          required: true,
+          validator: (val, all) =>
+            val === all.password ? true : 'Passwords must match',
+        },
+      }
+    );
+    expect(invalidForm.valid).toBe(false);
+    expect(invalidForm.errors).toEqual({
+      username: 'Must be at least 3 characters',
+      confirmPassword: 'Passwords must match',
+    });
+    expect(invalidForm.firstError).toEqual({
+      field: 'username',
+      message: 'Must be at least 3 characters',
+    });
+
+    const validForm = validateForm(
+      { username: 'monok', password: 'secret', confirmPassword: 'secret' },
+      {
+        username: { required: true, minLength: 3 },
+        password: { required: true, minLength: 6 },
+        confirmPassword: {
+          required: true,
+          validator: (val, all) => val === all.password || 'Passwords must match',
+        },
+      }
+    );
+    expect(validForm).toEqual({
+      valid: true,
+      errors: {},
+      firstError: null,
+    });
   });
 });

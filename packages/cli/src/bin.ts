@@ -3,6 +3,7 @@ import type { TargetFramework, TargetPlatform } from '@monok-ui/registry-schema'
 import {
   addComponent,
   diffProject,
+  doctorProject,
   getProjectStatus,
   initProject,
   inspectComponent,
@@ -46,6 +47,7 @@ function printHelp(): void {
 
 Commands:
   monok init --framework <fw> --platform <plat> [--design <pack>] [--cwd <dir>]
+  monok doctor [--cwd <dir>] [--registry <dir>] [--json]
   monok list [--framework <fw>] [--design <pack>] [--kind <k>] [--json] [--registry <dir>]
   monok search <query> [--framework <fw>] [--design <pack>] [--kind <k>] [--json] [--registry <dir>]
   monok validate <manifestPath>
@@ -66,6 +68,19 @@ export function runCli(argv: string[] = process.argv.slice(2)): number {
   }
 
   try {
+    if (cmd === 'doctor') {
+      const res = doctorProject({
+        cwd: getStringFlag(flags, 'cwd'),
+        registryDir: getStringFlag(flags, 'registry'),
+      });
+      if (flags['json'] === true) {
+        console.log(JSON.stringify({ ok: res.ok, checks: res.checks }, null, 2));
+      } else {
+        console.log(res.formatted);
+      }
+      return res.ok ? 0 : 1;
+    }
+
     if (cmd === 'init') {
       const framework = getStringFlag(flags, 'framework') as TargetFramework | undefined;
       const platform = getStringFlag(flags, 'platform') as TargetPlatform | undefined;

@@ -1,45 +1,57 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   MONOK_ACCORDION_TAG,
   MONOK_ALERT_DIALOG_TAG,
+  MONOK_AVATAR_GROUP_TAG,
   MONOK_BADGE_TAG,
   MONOK_BUTTON_TAG,
   MONOK_CHECKBOX_TAG,
+  MONOK_COPY_BUTTON_TAG,
   MONOK_COUNTDOWN_TAG,
   MONOK_DIALOG_TAG,
+  MONOK_NOTICE_BAR_TAG,
   MONOK_NUMBER_INPUT_TAG,
   MONOK_PROGRESS_TAG,
   MONOK_RATING_TAG,
   MONOK_SLIDER_TAG,
   MONOK_SWITCH_TAG,
   MONOK_TABS_TAG,
+  MONOK_TAG_TAG,
   MONOK_TOOLTIP_TAG,
   registerMonokAccordion,
   registerMonokAlertDialog,
+  registerMonokAvatarGroup,
   registerMonokBadge,
   registerMonokButton,
   registerMonokCheckbox,
+  registerMonokCopyButton,
   registerMonokCountdown,
   registerMonokDialog,
+  registerMonokNoticeBar,
   registerMonokNumberInput,
   registerMonokProgress,
   registerMonokRating,
   registerMonokSlider,
   registerMonokSwitch,
   registerMonokTabs,
+  registerMonokTag,
   registerMonokTooltip,
   type MonokAccordionElement,
   type MonokAlertDialogElement,
+  type MonokAvatarGroupElement,
   type MonokCheckboxElement,
   type MonokCheckboxState,
+  type MonokCopyButtonElement,
   type MonokCountdownElement,
   type MonokDialogElement,
+  type MonokNoticeBarElement,
   type MonokNumberInputElement,
   type MonokProgressElement,
   type MonokRatingElement,
   type MonokSliderElement,
   type MonokSwitchElement,
   type MonokTabsElement,
+  type MonokTagElement,
   type MonokTooltipElement,
 } from './index.js';
 
@@ -59,6 +71,10 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     registerMonokCountdown();
     registerMonokNumberInput();
     registerMonokAlertDialog();
+    registerMonokCopyButton();
+    registerMonokTag();
+    registerMonokNoticeBar();
+    registerMonokAvatarGroup();
     document.body.innerHTML = '';
   });
 
@@ -77,6 +93,10 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(customElements.get(MONOK_COUNTDOWN_TAG)).toBeDefined();
     expect(customElements.get(MONOK_NUMBER_INPUT_TAG)).toBeDefined();
     expect(customElements.get(MONOK_ALERT_DIALOG_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_COPY_BUTTON_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_TAG_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_NOTICE_BAR_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_AVATAR_GROUP_TAG)).toBeDefined();
     expect(registerMonokButton()).toBe(false);
     expect(registerMonokSwitch()).toBe(false);
     expect(registerMonokBadge()).toBe(false);
@@ -91,6 +111,10 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(registerMonokCountdown()).toBe(false);
     expect(registerMonokNumberInput()).toBe(false);
     expect(registerMonokAlertDialog()).toBe(false);
+    expect(registerMonokCopyButton()).toBe(false);
+    expect(registerMonokTag()).toBe(false);
+    expect(registerMonokNoticeBar()).toBe(false);
+    expect(registerMonokAvatarGroup()).toBe(false);
   });
 
   it('preserves child DOM node identity inside mk-wc-button and dispatches mk-press', () => {
@@ -878,5 +902,165 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     expect(alertDialog.open).toBe(false);
     expect(actions).toEqual(['confirm', 'cancel', 'cancel']);
+  });
+
+  it('guards clipboard, manages timed copied state, and emits copy on mk-wc-copy-button', async () => {
+    vi.useFakeTimers();
+    const originalClipboard = navigator.clipboard;
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText },
+    });
+
+    try {
+      const copyHost = document.createElement(MONOK_COPY_BUTTON_TAG) as MonokCopyButtonElement;
+      copyHost.setAttribute('value', 'pnpm add @monok-ui/wc');
+      copyHost.setAttribute('timeout-ms', '500');
+      copyHost.setAttribute('copied-label', 'Copied!');
+      // Disconnected attribute mutation must not throw or stamp DOM state early
+      expect(copyHost.hasAttribute('data-state')).toBe(false);
+
+      const btn = document.createElement('button');
+      const label = document.createElement('span');
+      label.setAttribute('data-part', 'label');
+      label.textContent = 'Copy';
+      btn.appendChild(label);
+      copyHost.appendChild(btn);
+      document.body.appendChild(copyHost);
+
+      expect(copyHost.firstChild).toBe(btn);
+      expect(btn.firstChild).toBe(label);
+
+      const details: Array<{ value: string; copied: boolean }> = [];
+      copyHost.addEventListener('copy', (ev) => {
+        details.push((ev as unknown as CustomEvent<{ value: string; copied: boolean }>).detail);
+      });
+
+      const ok = await copyHost.copy();
+      expect(ok).toBe(true);
+      expect(writeText).toHaveBeenCalledWith('pnpm add @monok-ui/wc');
+      expect(copyHost.copied).toBe(true);
+      expect(copyHost.getAttribute('data-state')).toBe('copied');
+      expect(label.textContent).toBe('Copied!');
+      expect(details).toEqual([{ value: 'pnpm add @monok-ui/wc', copied: true }]);
+
+      vi.advanceTimersByTime(500);
+      expect(copyHost.copied).toBe(false);
+      expect(copyHost.getAttribute('data-state')).toBe('idle');
+      expect(label.textContent).toBe('Copy');
+    } finally {
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: originalClipboard,
+      });
+      vi.useRealTimers();
+    }
+  });
+
+  it('emits remove without destroying host-owned nodes on mk-wc-tag', () => {
+    const tag = document.createElement(MONOK_TAG_TAG) as MonokTagElement;
+    tag.setAttribute('value', 'beta');
+    tag.setAttribute('tone', 'accent');
+    expect(tag.hasAttribute('data-tone')).toBe(false);
+
+    const text = document.createElement('span');
+    text.textContent = 'Beta';
+    const removeBtn = document.createElement('button');
+    removeBtn.setAttribute('data-part', 'remove');
+    removeBtn.textContent = '×';
+    tag.append(text, removeBtn);
+    document.body.appendChild(tag);
+
+    expect(tag.firstChild).toBe(text);
+    expect(tag.getAttribute('data-tone')).toBe('accent');
+    expect(removeBtn.hidden).toBe(true);
+
+    const removed: string[] = [];
+    tag.addEventListener('remove', (ev) => {
+      removed.push((ev as CustomEvent<{ value: string }>).detail.value);
+    });
+
+    tag.setAttribute('removable', '');
+    expect(removeBtn.hidden).toBe(false);
+    removeBtn.click();
+    expect(removed).toEqual(['beta']);
+    expect(tag.isConnected).toBe(true);
+
+    tag.setAttribute('disabled', '');
+    removeBtn.click();
+    expect(removed).toEqual(['beta']);
+  });
+
+  it('syncs tone/closable state and hides non-destructively on mk-wc-notice-bar', () => {
+    const bar = document.createElement(MONOK_NOTICE_BAR_TAG) as MonokNoticeBarElement;
+    bar.setAttribute('tone', 'warning');
+    bar.setAttribute('closable', '');
+    expect(bar.hasAttribute('data-tone')).toBe(false);
+
+    const msg = document.createElement('span');
+    msg.textContent = 'Maintenance tonight';
+    const closeBtn = document.createElement('button');
+    closeBtn.setAttribute('data-part', 'close-trigger');
+    closeBtn.textContent = '×';
+    bar.append(msg, closeBtn);
+    document.body.appendChild(bar);
+
+    expect(bar.firstChild).toBe(msg);
+    expect(bar.getAttribute('data-tone')).toBe('warning');
+    expect(bar.getAttribute('role')).toBe('alert');
+    expect(closeBtn.hidden).toBe(false);
+
+    const tones: string[] = [];
+    bar.addEventListener('close', (ev) => {
+      tones.push((ev as CustomEvent<{ tone: string }>).detail.tone);
+    });
+
+    closeBtn.click();
+    expect(bar.dismissed).toBe(true);
+    expect(bar.hidden).toBe(true);
+    expect(bar.isConnected).toBe(true);
+    expect(tones).toEqual(['warning']);
+
+    bar.show();
+    expect(bar.dismissed).toBe(false);
+    expect(bar.hidden).toBe(false);
+  });
+
+  it('truncates non-destructively and updates overflow badge count on mk-wc-avatar-group', () => {
+    const group = document.createElement(MONOK_AVATAR_GROUP_TAG) as MonokAvatarGroupElement;
+    group.setAttribute('max', '2');
+    expect(group.hasAttribute('data-overflow-count')).toBe(false);
+
+    const items = ['AL', 'BM', 'CH', 'DV'].map((initials) => {
+      const span = document.createElement('span');
+      span.setAttribute('data-part', 'item');
+      span.textContent = initials;
+      return span;
+    });
+    group.append(...items);
+    document.body.appendChild(group);
+
+    // Exact child DOM identity preserved; excess nodes hidden rather than removed
+    expect(group.children[0]).toBe(items[0]);
+    expect(group.children[1]).toBe(items[1]);
+    expect(group.children[2]).toBe(items[2]);
+    expect(group.children[3]).toBe(items[3]);
+    expect(items[0]!.hidden).toBe(false);
+    expect(items[1]!.hidden).toBe(false);
+    expect(items[2]!.hidden).toBe(true);
+    expect(items[3]!.hidden).toBe(true);
+    expect(group.overflowCount).toBe(2);
+    expect(group.getAttribute('data-overflow-count')).toBe('2');
+
+    const overflowBadge = group.querySelector('[data-mk-generated-overflow="true"]');
+    expect(overflowBadge?.textContent).toBe('+2');
+
+    // Increasing max reveals hidden nodes and removes generated overflow badge
+    group.setAttribute('max', '5');
+    expect(items[2]!.hidden).toBe(false);
+    expect(items[3]!.hidden).toBe(false);
+    expect(group.overflowCount).toBe(0);
+    expect(group.querySelector('[data-mk-generated-overflow="true"]')).toBeNull();
   });
 });

@@ -100,6 +100,9 @@ export function createMcpMessageHandler(options: McpServerOptions) {
           case 'validate_manifest':
             output = store.validateManifestInput(rawArgs as unknown as ValidateManifestArgs);
             break;
+          case 'compare_design_packs':
+            output = store.compareDesignPacks();
+            break;
           default:
             return {
               jsonrpc: '2.0',

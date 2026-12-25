@@ -55,7 +55,11 @@
       "peerDependencies": {
         "react": "^18.0.0 || ^19.0.0"
       },
-      "features": ["async-feedback", "keyboard-activation", "wcag-aa-action-contrast"]
+      "features": [
+        "async-feedback",
+        "keyboard-activation",
+        "wcag-aa-action-contrast"
+      ]
     },
     {
       "id": "vue-web",
@@ -78,7 +82,10 @@
       "peerDependencies": {
         "vue": "^3.5.0"
       },
-      "features": ["keyboard-activation", "wcag-aa-action-contrast"]
+      "features": [
+        "keyboard-activation",
+        "wcag-aa-action-contrast"
+      ]
     },
     {
       "id": "rn-ios",
@@ -98,11 +105,16 @@
         "@monok-ui/core": "^0.1.0"
       },
       "nativeCapabilities": {
-        "optional": ["haptics"],
+        "optional": [
+          "haptics"
+        ],
         "requiresNativeRebuild": false,
         "fallback": "Renders full RN Pressable sculpted surface; skips Taptic feedback when @monok-ui/rn-native haptics is absent."
       },
-      "features": ["async-feedback", "optional-haptics"]
+      "features": [
+        "async-feedback",
+        "optional-haptics"
+      ]
     },
     {
       "id": "uni-mp-weixin-webview",
@@ -120,11 +132,41 @@
         }
       ],
       "nativeCapabilities": {
-        "optional": ["wx.vibrateShort"],
+        "optional": [
+          "wx.vibrateShort"
+        ],
         "requiresNativeRebuild": false,
         "fallback": "Uses native hover-class tactile feedback with zero JS press lag on WeChat WebView."
       },
-      "features": ["hover-class-press", "wxss-scoped"]
+      "features": [
+        "hover-class-press",
+        "wxss-scoped"
+      ]
+    },
+    {
+      "id": "angular-web",
+      "target": {
+        "framework": "angular",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/angular",
+        "version": "^0.2.0",
+        "subpath": "."
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.2.0"
+      },
+      "peerDependencies": {
+        "@angular/core": ">=17.0.0",
+        "@angular/forms": ">=17.0.0"
+      },
+      "features": [
+        "angular-signals",
+        "standalone-component"
+      ]
     }
   ]
 }

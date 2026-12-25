@@ -1,0 +1,70 @@
+name: Monok UI CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web-and-marketplace:
+    name: Build, Typecheck, Test & 5-Gate Verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build all workspace packages & design packs
+        run: pnpm run build
+
+      - name: Verify generated registry index & llms.txt are fresh
+        run: |
+          pnpm run build:registry
+          git diff --exit-code registry/index.json registry/llms.txt
+
+      - name: Strict TypeScript typecheck
+        run: pnpm run typecheck
+
+      - name: Run all Vitest suites
+        run: pnpm test
+
+      - name: Validate every manifest under registry/manifests/
+        run: |
+          for f in registry/manifests/*.manifest.json; do
+            pnpm exec tsx packages/cli/src/bin.ts validate "$f"
+          done
+
+      - name: Static marketplace website smoke check
+        run: node website/smoke-check.mjs
+
+      - name: Run 5 mechanical verification gates
+        run: pnpm run verify
+
+  ios-native-core:
+    name: Swift MonokNativeCore Tests (macOS)
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: native/ios
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run swift test
+        run: swift test
+
+      - name: Build universal iOS Simulator target
+        run: xcodebuild -scheme MonokNativeCore -destination 'generic/platform=iOS Simulator' build

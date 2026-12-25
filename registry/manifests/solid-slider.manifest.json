@@ -47,7 +47,12 @@
       "peerDependencies": {
         "react": "^18.0.0 || ^19.0.0"
       },
-      "features": ["step-snapping", "role-slider-aria", "keyboard-range-control", "value-commit"]
+      "features": [
+        "step-snapping",
+        "role-slider-aria",
+        "keyboard-range-control",
+        "value-commit"
+      ]
     },
     {
       "id": "vue-web",
@@ -69,7 +74,37 @@
       "peerDependencies": {
         "vue": "^3.5.0"
       },
-      "features": ["step-snapping", "v-model-sync", "role-slider-aria", "value-commit"]
+      "features": [
+        "step-snapping",
+        "v-model-sync",
+        "role-slider-aria",
+        "value-commit"
+      ]
+    },
+    {
+      "id": "angular-web",
+      "target": {
+        "framework": "angular",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/angular",
+        "version": "^0.2.0",
+        "subpath": "."
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.2.0"
+      },
+      "peerDependencies": {
+        "@angular/core": ">=17.0.0",
+        "@angular/forms": ">=17.0.0"
+      },
+      "features": [
+        "angular-signals",
+        "standalone-component"
+      ]
     }
   ]
 }

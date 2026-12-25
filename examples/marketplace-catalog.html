@@ -388,6 +388,212 @@
       padding-top: 2px;
     }
 
+    /* Wave 4-8 Showcase delta styles (strictly --mk-solid-* tokens) */
+    .mk-w48-kpi {
+      font-size: 28px;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--mk-solid-fg-primary);
+    }
+
+    .mk-w48-price-lg {
+      font-size: 26px;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .mk-w48-timeline-body {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .mk-w48-timeline-meta {
+      font-size: 12px;
+      color: var(--mk-solid-fg-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    [data-mk-design="solid"] [data-scope="descriptions"][data-part="root"] {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      margin: 0;
+      border-radius: var(--mk-solid-radius-inner);
+      overflow: hidden;
+      background: var(--mk-solid-hairline);
+      box-shadow: inset 0 0 0 1px var(--mk-solid-hairline);
+    }
+
+    @media (max-width: 560px) {
+      [data-mk-design="solid"] [data-scope="descriptions"][data-part="root"] {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mk-w48-desc-cell {
+      background: var(--mk-solid-surface);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .mk-w48-desc-term {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--mk-solid-fg-muted);
+    }
+
+    .mk-w48-desc-val {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--mk-solid-fg-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    [data-mk-design="solid"] [data-scope="code-block"][data-part="root"] {
+      border-radius: var(--mk-solid-radius-inner);
+      background: var(--mk-solid-well);
+      box-shadow: inset 0 0 0 1px var(--mk-solid-hairline);
+      overflow: hidden;
+    }
+
+    .mk-w48-code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--mk-solid-hairline);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--mk-solid-fg-secondary);
+    }
+
+    .mk-w48-code-pre {
+      margin: 0;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--mk-solid-fg-primary);
+    }
+
+    [data-mk-design="solid"] [data-scope="carousel"][data-part="root"] {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mk-w48-carousel-viewport {
+      border-radius: var(--mk-solid-radius-inner);
+      overflow: hidden;
+      background: var(--mk-solid-well);
+      box-shadow: inset 0 0 0 1px var(--mk-solid-hairline);
+    }
+
+    .mk-w48-carousel-slide {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 112px;
+      justify-content: center;
+    }
+
+    .mk-w48-carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mk-w48-carousel-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mk-w48-dot {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: 0;
+      border-radius: 9999px;
+      background: var(--mk-solid-border);
+      cursor: pointer;
+      transition: width 160ms ease, background 160ms ease;
+    }
+
+    .mk-w48-dot[aria-selected="true"] {
+      width: 22px;
+      background: var(--mk-solid-action-background);
+    }
+
+    .mk-w48-dot:focus-visible {
+      outline: 2px solid var(--mk-solid-accent);
+      outline-offset: 2px;
+    }
+
+    .mk-w48-pw-toggle {
+      border: 0;
+      background: transparent;
+      color: var(--mk-solid-fg-secondary);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .mk-w48-pw-toggle:hover {
+      background: var(--mk-solid-well);
+      color: var(--mk-solid-fg-primary);
+    }
+
+    .mk-w48-pw-toggle:focus-visible {
+      outline: 2px solid var(--mk-solid-accent);
+      outline-offset: 1px;
+    }
+
+    .mk-w48-notice-close {
+      margin-left: auto;
+      border: 0;
+      background: transparent;
+      color: var(--mk-solid-fg-secondary);
+      font: inherit;
+      font-size: 16px;
+      line-height: 1;
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mk-w48-notice-close:hover {
+      background: var(--mk-solid-well);
+      color: var(--mk-solid-fg-primary);
+    }
+
+    .mk-w48-notice-close:focus-visible {
+      outline: 2px solid var(--mk-solid-accent);
+      outline-offset: 1px;
+    }
+
+    .mk-w48-avatar-overflow {
+      background: var(--mk-solid-action-soft) !important;
+      color: var(--mk-solid-action-background) !important;
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -820,6 +1026,234 @@
           </button>
         </div>
       </form>
+    </section>
+
+    <!-- 6. Wave 4-8 Showcase -->
+    <section class="section" id="wave4-8-showcase" aria-label="Wave 4 to 8 Component Showcase">
+      <div class="section-head">
+        <h2 class="section-title">Wave 4–8 Showcase</h2>
+        <p class="section-note">Live Sculpted Solid demos for CountDown, Price, NoticeBar, Result, AvatarGroup, CopyButton, PasswordInput, Timeline, Descriptions, CodeBlock, NumberFlow, and Carousel.</p>
+      </div>
+
+      <!-- NoticeBar (dismissible) -->
+      <div class="stack-sm">
+        <div data-scope="notice-bar" data-part="root" data-tone="warning" role="status" id="w48NoticeBar">
+          <span aria-hidden="true" style="font-weight: 700;">!</span>
+          <span><strong>Wave 8 Ready:</strong> Zero-DOM behavior contracts power Web, Angular Signals, React Native, uni-app, and Light DOM WC targets.</span>
+          <button type="button" class="mk-w48-notice-close" id="w48NoticeClose" aria-label="Dismiss notice">×</button>
+        </div>
+        <div class="row hidden" id="w48NoticeRestoreRow">
+          <span class="section-note">Notice dismissed.</span>
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" id="w48NoticeRestore">Restore NoticeBar</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <!-- CountDown -->
+        <section data-scope="card" data-part="root" class="stack-md">
+          <div class="label-row">
+            <span>CountDown</span>
+            <span data-scope="badge" data-part="root" id="w48CountdownBadge">Paused</span>
+          </div>
+          <div data-scope="countdown" data-part="root" role="timer" aria-label="Release countdown" class="mk-w48-kpi" id="w48CountdownDisplay">01:30</div>
+          <div class="row" style="gap: 6px;">
+            <button type="button" data-scope="button" data-part="root" data-variant="primary" data-size="sm" id="w48CdStart">Start</button>
+            <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" id="w48CdPause">Pause</button>
+            <button type="button" data-scope="button" data-part="root" data-variant="ghost" data-size="sm" id="w48CdReset">Reset</button>
+          </div>
+        </section>
+
+        <!-- Price -->
+        <section data-scope="card" data-part="root" class="stack-md">
+          <div class="label-row">
+            <span>Price</span>
+            <span data-scope="badge" data-part="root" data-tone="accent">MIT $0</span>
+          </div>
+          <div data-scope="price" data-part="root" class="mk-w48-price-lg" id="w48Price">
+            <span data-scope="price" data-part="symbol" id="w48PriceSymbol">$</span>
+            <span id="w48PriceInt">149</span>
+            <span data-scope="price" data-part="decimal" id="w48PriceDec">.90</span>
+          </div>
+          <div class="row" style="gap: 6px;">
+            <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" data-price-plan="usd">USD</button>
+            <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" data-price-plan="eur">EUR</button>
+            <button type="button" data-scope="button" data-part="root" data-variant="ghost" data-size="sm" data-price-plan="cny">CNY</button>
+          </div>
+        </section>
+
+        <!-- NumberFlow -->
+        <section data-scope="card" data-part="root" class="stack-md">
+          <div class="label-row">
+            <span>NumberFlow</span>
+            <span class="tabular" id="w48FlowDelta">tabular-nums</span>
+          </div>
+          <div data-scope="number-flow" data-part="root" class="mk-w48-kpi" id="w48NumberFlow" aria-live="polite">1,240</div>
+          <div class="row" style="gap: 6px;">
+            <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" id="w48FlowDec">−120</button>
+            <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" id="w48FlowInc">+240</button>
+            <button type="button" data-scope="button" data-part="root" data-variant="ghost" data-size="sm" id="w48FlowRand">Roll</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="grid-2">
+        <!-- Result -->
+        <section data-scope="result" data-part="root" data-status="success" id="w48Result">
+          <div data-scope="result" data-part="icon" aria-hidden="true" id="w48ResultIcon">✓</div>
+          <div style="font-size: 16px; font-weight: 700; letter-spacing: -0.02em;" id="w48ResultTitle">Package verified</div>
+          <p style="margin: 0; font-size: 13px; color: var(--mk-solid-fg-secondary); max-width: 320px;" id="w48ResultDesc">
+            Zero-script SHA-256 integrity passed across all target manifests.
+          </p>
+          <div class="row" style="margin-top: 4px; gap: 8px;">
+            <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" id="w48ResultToggle">Switch Status</button>
+          </div>
+        </section>
+
+        <!-- AvatarGroup, CopyButton & PasswordInput -->
+        <section data-scope="card" data-part="root" class="stack-md">
+          <div class="row" style="justify-content: space-between;">
+            <div class="stack-sm" style="gap: 6px;">
+              <span class="row-title">AvatarGroup</span>
+              <div data-scope="avatar-group" data-part="root" role="group" aria-label="Core maintainers">
+                <span data-scope="avatar-group" data-part="item" title="Alice">AL</span>
+                <span data-scope="avatar-group" data-part="item" title="Ben">BM</span>
+                <span data-scope="avatar-group" data-part="item" title="Chen">CH</span>
+                <span data-scope="avatar-group" data-part="item" title="Devon">DV</span>
+                <span data-scope="avatar-group" data-part="item" class="mk-w48-avatar-overflow" aria-label="3 more contributors">+3</span>
+              </div>
+            </div>
+
+            <div class="stack-sm" style="gap: 6px; align-items: flex-end;">
+              <span class="row-title">CopyButton</span>
+              <button type="button" data-scope="button" data-part="root" data-variant="ink" data-size="sm" id="w48CopyBtn" data-copy-value="pnpm add @monok-ui/core @monok-ui/wc">
+                <span data-scope="button" data-part="label" id="w48CopyLabel">Copy install</span>
+              </button>
+            </div>
+          </div>
+
+          <div data-scope="input" data-part="root">
+            <label data-scope="input" data-part="label" for="w48PasswordInput">PasswordInput</label>
+            <div data-scope="input" data-part="field" id="w48PasswordField">
+              <input data-scope="input" data-part="control" id="w48PasswordInput" type="password" value="monok-mit-2026" autocomplete="off" />
+              <button type="button" class="mk-w48-pw-toggle" id="w48PasswordToggle" aria-pressed="false" aria-label="Show password">Show</button>
+            </div>
+            <span data-scope="input" data-part="description">Toggles visibility cleanly with keyboard focus preserved.</span>
+          </div>
+        </section>
+      </div>
+
+      <div class="grid-2">
+        <!-- Timeline -->
+        <section data-scope="card" data-part="root" class="stack-md">
+          <div class="label-row">
+            <span>Timeline</span>
+            <span class="tabular">Release log</span>
+          </div>
+          <ol data-scope="timeline" data-part="root">
+            <li data-scope="timeline" data-part="item">
+              <span data-scope="timeline" data-part="dot" aria-hidden="true"></span>
+              <div class="mk-w48-timeline-body">
+                <span class="row-title">Zero-DOM Core &amp; Token Compiler</span>
+                <span class="mk-w48-timeline-meta">Wave 1 · Web, RN, WXSS, Native JSON</span>
+              </div>
+            </li>
+            <li data-scope="timeline" data-part="item">
+              <span data-scope="timeline" data-part="dot" aria-hidden="true" style="background: var(--mk-solid-success-background);"></span>
+              <div class="mk-w48-timeline-body">
+                <span class="row-title">Angular Signals &amp; React Native Parity</span>
+                <span class="mk-w48-timeline-meta">Wave 4 · Runtime test suites passing</span>
+              </div>
+            </li>
+            <li data-scope="timeline" data-part="item">
+              <span data-scope="timeline" data-part="dot" aria-hidden="true" style="background: var(--mk-solid-fg-muted);"></span>
+              <div class="mk-w48-timeline-body">
+                <span class="row-title">Light DOM WC &amp; easycom SFC Expansion</span>
+                <span class="mk-w48-timeline-meta">Wave 8 · Non-destructive hydration</span>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Descriptions -->
+        <section data-scope="card" data-part="root" class="stack-md">
+          <div class="label-row">
+            <span>Descriptions</span>
+            <span class="tabular">Manifest summary</span>
+          </div>
+          <dl data-scope="descriptions" data-part="root">
+            <div class="mk-w48-desc-cell">
+              <dt class="mk-w48-desc-term">License</dt>
+              <dd class="mk-w48-desc-val">100% MIT</dd>
+            </div>
+            <div class="mk-w48-desc-cell">
+              <dt class="mk-w48-desc-term">Design Pack</dt>
+              <dd class="mk-w48-desc-val">Sculpted Solid</dd>
+            </div>
+            <div class="mk-w48-desc-cell">
+              <dt class="mk-w48-desc-term">Backdrop Filter</dt>
+              <dd class="mk-w48-desc-val">None (0 blur)</dd>
+            </div>
+            <div class="mk-w48-desc-cell">
+              <dt class="mk-w48-desc-term">Side Effects</dt>
+              <dd class="mk-w48-desc-val">Register-only</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+
+      <div class="grid-2">
+        <!-- CodeBlock -->
+        <section data-scope="card" data-part="root" class="stack-md">
+          <div class="label-row">
+            <span>CodeBlock</span>
+            <span class="tabular">ESM</span>
+          </div>
+          <div data-scope="code-block" data-part="root">
+            <div class="mk-w48-code-head">
+              <span>register.ts</span>
+              <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" id="w48CodeCopyBtn">Copy</button>
+            </div>
+            <pre class="mk-w48-code-pre"><code id="w48CodeContent">import '@monok-ui/wc/copy-button/register';
+import '@monok-ui/wc/notice-bar/register';
+import '@monok-ui/wc/avatar-group/register';</code></pre>
+          </div>
+        </section>
+
+        <!-- Carousel -->
+        <section data-scope="card" data-part="root" class="stack-md">
+          <div class="label-row">
+            <span>Carousel</span>
+            <span class="tabular" id="w48CarouselCounter">1 / 3</span>
+          </div>
+          <div data-scope="carousel" data-part="root" id="w48Carousel" aria-roledescription="carousel" aria-label="Architecture highlights">
+            <div class="mk-w48-carousel-viewport">
+              <div class="mk-w48-carousel-slide" data-carousel-slide="0" role="tabpanel" aria-label="Slide 1 of 3">
+                <div class="row-title">One contract, every host</div>
+                <div class="row-desc">Zero-DOM state machines drive React, Vue, Angular Signals, React Native, uni-app, and Light DOM Web Components.</div>
+              </div>
+              <div class="mk-w48-carousel-slide hidden" data-carousel-slide="1" role="tabpanel" aria-label="Slide 2 of 3">
+                <div class="row-title">Scoped design isolation</div>
+                <div class="row-desc">Sculpted Solid, Editorial, and Liquid Glass coexist inside one HTML document without CSS leakage.</div>
+              </div>
+              <div class="mk-w48-carousel-slide hidden" data-carousel-slide="2" role="tabpanel" aria-label="Slide 3 of 3">
+                <div class="row-title">Static registry security</div>
+                <div class="row-desc">Zero backend DB and zero install scripts — every source install verifies SHA-256 digests in monok.lock.</div>
+              </div>
+            </div>
+            <div class="mk-w48-carousel-controls">
+              <div class="row" style="gap: 6px;">
+                <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" id="w48CarouselPrev" aria-label="Previous slide">Prev</button>
+                <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" id="w48CarouselNext" aria-label="Next slide">Next</button>
+              </div>
+              <div class="mk-w48-carousel-dots" role="tablist" aria-label="Choose slide" id="w48CarouselDots">
+                <button type="button" class="mk-w48-dot" role="tab" aria-selected="true" aria-label="Slide 1" data-carousel-dot="0"></button>
+                <button type="button" class="mk-w48-dot" role="tab" aria-selected="false" aria-label="Slide 2" data-carousel-dot="1"></button>
+                <button type="button" class="mk-w48-dot" role="tab" aria-selected="false" aria-label="Slide 3" data-carousel-dot="2"></button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
     </section>
   </main>
 
@@ -1540,6 +1974,218 @@
         else if (!demoPopover.classList.contains('hidden')) setPopoverOpen(false);
         else if (!selectList.classList.contains('hidden')) setSelectOpen(false);
       }
+    });
+
+    // Wave 4-8 Showcase interactions
+    // 1. NoticeBar dismiss / restore
+    const w48Notice = document.getElementById('w48NoticeBar');
+    const w48NoticeRestoreRow = document.getElementById('w48NoticeRestoreRow');
+    document.getElementById('w48NoticeClose').addEventListener('click', () => {
+      w48Notice.classList.add('hidden');
+      w48NoticeRestoreRow.classList.remove('hidden');
+    });
+    document.getElementById('w48NoticeRestore').addEventListener('click', () => {
+      w48Notice.classList.remove('hidden');
+      w48NoticeRestoreRow.classList.add('hidden');
+    });
+
+    // 2. CountDown (start / pause / reset)
+    const w48CdDisplay = document.getElementById('w48CountdownDisplay');
+    const w48CdBadge = document.getElementById('w48CountdownBadge');
+    const CD_INITIAL_SEC = 90;
+    let cdRemaining = CD_INITIAL_SEC;
+    let cdTimer = null;
+    function renderCountdown() {
+      const m = Math.floor(cdRemaining / 60);
+      const s = cdRemaining % 60;
+      w48CdDisplay.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      w48CdBadge.textContent = cdRemaining === 0 ? 'Done' : cdTimer ? 'Running' : 'Paused';
+    }
+    document.getElementById('w48CdStart').addEventListener('click', () => {
+      if (cdTimer || cdRemaining <= 0) return;
+      cdTimer = setInterval(() => {
+        cdRemaining = Math.max(0, cdRemaining - 1);
+        if (cdRemaining === 0) {
+          clearInterval(cdTimer);
+          cdTimer = null;
+          showToast('Countdown complete', 'Release window is now open.', 'success');
+        }
+        renderCountdown();
+      }, 1000);
+      renderCountdown();
+    });
+    document.getElementById('w48CdPause').addEventListener('click', () => {
+      if (cdTimer) { clearInterval(cdTimer); cdTimer = null; }
+      renderCountdown();
+    });
+    document.getElementById('w48CdReset').addEventListener('click', () => {
+      if (cdTimer) { clearInterval(cdTimer); cdTimer = null; }
+      cdRemaining = CD_INITIAL_SEC;
+      renderCountdown();
+    });
+
+    // 3. Price currency switcher
+    const pricePlans = {
+      usd: { symbol: '$', int: '149', dec: '.90' },
+      eur: { symbol: '€', int: '138', dec: '.00' },
+      cny: { symbol: '¥', int: '1,080', dec: '.00' },
+    };
+    document.querySelectorAll('[data-price-plan]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const plan = pricePlans[btn.getAttribute('data-price-plan')];
+        if (!plan) return;
+        document.getElementById('w48PriceSymbol').textContent = plan.symbol;
+        document.getElementById('w48PriceInt').textContent = plan.int;
+        document.getElementById('w48PriceDec').textContent = plan.dec;
+      });
+    });
+
+    // 4. NumberFlow smooth interpolation (reduced-motion aware)
+    const w48FlowEl = document.getElementById('w48NumberFlow');
+    const w48FlowDelta = document.getElementById('w48FlowDelta');
+    let flowValue = 1240;
+    let flowRaf = null;
+    function animateNumberFlow(nextValue) {
+      const start = flowValue;
+      const target = Math.max(0, nextValue);
+      const diff = target - start;
+      flowValue = target;
+      w48FlowDelta.textContent = diff === 0 ? 'unchanged' : diff > 0 ? `+${diff}` : String(diff);
+      if (flowRaf) cancelAnimationFrame(flowRaf);
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion || diff === 0) {
+        w48FlowEl.textContent = target.toLocaleString('en-US');
+        return;
+      }
+      const startTime = performance.now();
+      const duration = 340;
+      const tick = (now) => {
+        const t = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const current = Math.round(start + diff * eased);
+        w48FlowEl.textContent = current.toLocaleString('en-US');
+        if (t < 1) flowRaf = requestAnimationFrame(tick);
+      };
+      flowRaf = requestAnimationFrame(tick);
+    }
+    document.getElementById('w48FlowDec').addEventListener('click', () => animateNumberFlow(flowValue - 120));
+    document.getElementById('w48FlowInc').addEventListener('click', () => animateNumberFlow(flowValue + 240));
+    document.getElementById('w48FlowRand').addEventListener('click', () => {
+      animateNumberFlow(400 + Math.floor(Math.random() * 2600));
+    });
+
+    // 5. Result status switcher
+    const w48Result = document.getElementById('w48Result');
+    const w48ResultIcon = document.getElementById('w48ResultIcon');
+    const w48ResultTitle = document.getElementById('w48ResultTitle');
+    const w48ResultDesc = document.getElementById('w48ResultDesc');
+    let resultIsSuccess = true;
+    document.getElementById('w48ResultToggle').addEventListener('click', () => {
+      resultIsSuccess = !resultIsSuccess;
+      w48Result.setAttribute('data-status', resultIsSuccess ? 'success' : 'info');
+      w48ResultIcon.textContent = resultIsSuccess ? '✓' : 'i';
+      w48ResultTitle.textContent = resultIsSuccess ? 'Package verified' : 'Review pending';
+      w48ResultDesc.textContent = resultIsSuccess
+        ? 'Zero-script SHA-256 integrity passed across all target manifests.'
+        : 'Waiting for automated ARIA and WCAG AA checks before promotion.';
+    });
+
+    // 6. Safe clipboard helper for CopyButton & CodeBlock
+    async function copyTextSafe(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {
+          // Fall through to execCommand fallback
+        }
+      }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = typeof document.execCommand === 'function' ? document.execCommand('copy') : false;
+        ta.remove();
+        return ok;
+      } catch {
+        return false;
+      }
+    }
+
+    const w48CopyBtn = document.getElementById('w48CopyBtn');
+    const w48CopyLabel = document.getElementById('w48CopyLabel');
+    let w48CopyTimer = null;
+    w48CopyBtn.addEventListener('click', async () => {
+      const value = w48CopyBtn.getAttribute('data-copy-value') || '';
+      const ok = await copyTextSafe(value);
+      w48CopyBtn.setAttribute('data-state', 'completed');
+      w48CopyLabel.textContent = ok ? 'Copied ✓' : 'Copied!';
+      if (w48CopyTimer) clearTimeout(w48CopyTimer);
+      w48CopyTimer = setTimeout(() => {
+        w48CopyBtn.removeAttribute('data-state');
+        w48CopyLabel.textContent = 'Copy install';
+      }, 1800);
+    });
+
+    const w48CodeCopyBtn = document.getElementById('w48CodeCopyBtn');
+    let w48CodeTimer = null;
+    w48CodeCopyBtn.addEventListener('click', async () => {
+      const codeText = document.getElementById('w48CodeContent').textContent || '';
+      await copyTextSafe(codeText);
+      w48CodeCopyBtn.textContent = 'Copied ✓';
+      if (w48CodeTimer) clearTimeout(w48CodeTimer);
+      w48CodeTimer = setTimeout(() => {
+        w48CodeCopyBtn.textContent = 'Copy';
+      }, 1800);
+    });
+
+    // 7. PasswordInput show / hide
+    const w48PwInput = document.getElementById('w48PasswordInput');
+    const w48PwField = document.getElementById('w48PasswordField');
+    const w48PwToggle = document.getElementById('w48PasswordToggle');
+    w48PwInput.addEventListener('focus', () => w48PwField.setAttribute('data-focus', 'true'));
+    w48PwInput.addEventListener('blur', () => w48PwField.removeAttribute('data-focus'));
+    w48PwToggle.addEventListener('click', () => {
+      const nextShow = w48PwInput.type === 'password';
+      w48PwInput.type = nextShow ? 'text' : 'password';
+      w48PwToggle.textContent = nextShow ? 'Hide' : 'Show';
+      w48PwToggle.setAttribute('aria-pressed', String(nextShow));
+      w48PwToggle.setAttribute('aria-label', nextShow ? 'Hide password' : 'Show password');
+      w48PwInput.focus();
+    });
+
+    // 8. Carousel (prev / next / dot tabs + ArrowLeft/ArrowRight)
+    const carouselSlides = Array.from(document.querySelectorAll('#w48Carousel [data-carousel-slide]'));
+    const carouselDots = Array.from(document.querySelectorAll('#w48CarouselDots [data-carousel-dot]'));
+    const carouselCounter = document.getElementById('w48CarouselCounter');
+    let carouselIdx = 0;
+    function setCarouselSlide(next) {
+      carouselIdx = (next + carouselSlides.length) % carouselSlides.length;
+      carouselSlides.forEach((slide, i) => slide.classList.toggle('hidden', i !== carouselIdx));
+      carouselDots.forEach((dot, i) => dot.setAttribute('aria-selected', String(i === carouselIdx)));
+      carouselCounter.textContent = `${carouselIdx + 1} / ${carouselSlides.length}`;
+    }
+    document.getElementById('w48CarouselPrev').addEventListener('click', () => setCarouselSlide(carouselIdx - 1));
+    document.getElementById('w48CarouselNext').addEventListener('click', () => setCarouselSlide(carouselIdx + 1));
+    carouselDots.forEach((dot, i) => {
+      dot.addEventListener('click', () => setCarouselSlide(i));
+      dot.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          const next = (i + 1) % carouselDots.length;
+          carouselDots[next].focus();
+          setCarouselSlide(next);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const prev = (i - 1 + carouselDots.length) % carouselDots.length;
+          carouselDots[prev].focus();
+          setCarouselSlide(prev);
+        }
+      });
     });
   </script>
 </body>

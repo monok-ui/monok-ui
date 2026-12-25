@@ -11,3 +11,4 @@ export * from './wave4.js';
 export * from './wave5.js';
 export * from './wave7.js';
 export * from './wave8.js';
+export * from './wave9-parity.js';

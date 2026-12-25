@@ -498,7 +498,17 @@ export function Fab({
   const [open, setOpen] = useState(false);
 
   return (
-    <div data-scope="fab" data-part="root" className={className}>
+    <div
+      data-scope="fab"
+      data-part="root"
+      className={className}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape' && open) {
+          e.preventDefault();
+          setOpen(false);
+        }
+      }}
+    >
       <button
         type="button"
         aria-label={ariaLabel}

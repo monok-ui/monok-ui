@@ -1,3 +1,5 @@
+import { isImeComposing } from './normalize.js';
+
 export type OverlayDismissReason = 'escape' | 'outside-pointer';
 
 export interface OverlayLayerConfig {
@@ -145,6 +147,7 @@ function createDocumentOverlayManager(doc: Document): OverlayManager {
     if (!top) return;
 
     if (event.key === 'Escape') {
+      if (isImeComposing(event)) return;
       event.stopPropagation();
       if (top.closeOnEscape !== false) {
         top.onRequestClose('escape');
@@ -194,13 +197,16 @@ function createDocumentOverlayManager(doc: Document): OverlayManager {
   return {
     register(config) {
       const existingIdx = stack.findIndex((item) => item.id === config.id);
+      let preservedReturnFocus: HTMLElement | null = null;
       if (existingIdx >= 0) {
         const [existing] = stack.splice(existingIdx, 1);
+        preservedReturnFocus = existing?.returnFocusTo ?? null;
         if (existing?.lockedScroll) releaseScrollLock();
       }
 
       const returnFocusTo =
-        doc.activeElement instanceof HTMLElement ? doc.activeElement : null;
+        preservedReturnFocus ??
+        (doc.activeElement instanceof HTMLElement ? doc.activeElement : null);
       const shouldLock = config.lockScroll !== false;
       const entry: ActiveLayer = {
         ...config,

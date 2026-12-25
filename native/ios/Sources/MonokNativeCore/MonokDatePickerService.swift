@@ -1,5 +1,9 @@
 import Foundation
 
+#if canImport(UIKit)
+import UIKit
+#endif
+
 public enum DatePickerMode: String, Codable, Sendable {
     case date
     case time
@@ -105,5 +109,90 @@ public final class MonokDatePickerService: @unchecked Sendable {
             if result > maxStr { result = maxStr }
         }
         return result
+    }
+
+    public func present(
+        request: DatePickerRequest,
+        completion: @escaping @Sendable (_ presentationId: String, _ outcome: DatePickerOutcome, _ valueIso: String?) -> Void
+    ) {
+        #if canImport(UIKit) && !os(watchOS)
+        let showBlock = {
+            let scenes = UIApplication.shared.connectedScenes
+                .compactMap { $0 as? UIWindowScene }
+                .filter { $0.activationState == .foregroundActive || $0.activationState == .foregroundInactive }
+            var presenter = scenes.flatMap { $0.windows }.first(where: { $0.isKeyWindow })?.rootViewController
+            while let next = presenter?.presentedViewController {
+                presenter = next
+            }
+            guard let host = presenter else {
+                completion(request.presentationId, .unavailable, nil)
+                return
+            }
+
+            let alert = UIAlertController(
+                title: request.title,
+                message: "\n\n\n\n\n\n\n\n",
+                preferredStyle: .actionSheet
+            )
+            if let theme = request.theme {
+                alert.overrideUserInterfaceStyle = theme.userInterfaceStyle
+                if let tint = theme.actionUIColor {
+                    alert.view.tintColor = tint
+                }
+            }
+
+            let picker = UIDatePicker()
+            picker.datePickerMode = request.mode == .time ? .time : (request.mode == .datetime ? .dateAndTime : .date)
+            if #available(iOS 13.4, *) {
+                picker.preferredDatePickerStyle = .wheels
+            }
+            picker.translatesAutoresizingMaskIntoConstraints = false
+
+            let formatter = DateFormatter()
+            formatter.calendar = Calendar(identifier: .gregorian)
+            formatter.locale = Locale(identifier: "en_US_POSIX")
+            formatter.dateFormat = "yyyy-MM-dd"
+            if let initial = request.valueIso, let d = formatter.date(from: initial) {
+                picker.date = d
+            }
+            if let minIso = request.minIso, let d = formatter.date(from: minIso) {
+                picker.minimumDate = d
+            }
+            if let maxIso = request.maxIso, let d = formatter.date(from: maxIso) {
+                picker.maximumDate = d
+            }
+
+            alert.view.addSubview(picker)
+            NSLayoutConstraint.activate([
+                picker.centerXAnchor.constraint(equalTo: alert.view.centerXAnchor),
+                picker.topAnchor.constraint(equalTo: alert.view.topAnchor, constant: request.title == nil ? 12 : 40),
+                picker.heightAnchor.constraint(equalToConstant: 160)
+            ])
+
+            if let popover = alert.popoverPresentationController {
+                popover.sourceView = host.view
+                popover.sourceRect = CGRect(x: host.view.bounds.midX, y: host.view.bounds.midY, width: 1, height: 1)
+                popover.permittedArrowDirections = []
+            }
+
+            alert.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in
+                completion(request.presentationId, .cancelled, nil)
+            })
+            alert.addAction(UIAlertAction(title: "Confirm", style: .default) { _ in
+                let raw = formatter.string(from: picker.date)
+                let clamped = Self.clampIsoDate(valueIso: raw, minIso: request.minIso, maxIso: request.maxIso)
+                completion(request.presentationId, .selected, clamped)
+            })
+            host.present(alert, animated: true)
+        }
+
+        if Thread.isMainThread {
+            showBlock()
+        } else {
+            DispatchQueue.main.async(execute: showBlock)
+        }
+        #else
+        completion(request.presentationId, .unavailable, nil)
+        #endif
     }
 }

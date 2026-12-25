@@ -46,7 +46,11 @@
       "peerDependencies": {
         "react": "^18.0.0 || ^19.0.0"
       },
-      "features": ["controlled-uncontrolled", "role-switch-aria", "elastic-thumb"]
+      "features": [
+        "controlled-uncontrolled",
+        "role-switch-aria",
+        "elastic-thumb"
+      ]
     },
     {
       "id": "vue-web",
@@ -67,7 +71,10 @@
       "peerDependencies": {
         "vue": "^3.5.0"
       },
-      "features": ["v-model-sync", "role-switch-aria"]
+      "features": [
+        "v-model-sync",
+        "role-switch-aria"
+      ]
     },
     {
       "id": "rn-ios",
@@ -87,11 +94,16 @@
         "@monok-ui/core": "^0.1.0"
       },
       "nativeCapabilities": {
-        "optional": ["haptics"],
+        "optional": [
+          "haptics"
+        ],
         "requiresNativeRebuild": false,
         "fallback": "Renders spring-animated RN thumb and groove; degrades haptics silently when native service is not linked."
       },
-      "features": ["controlled-uncontrolled", "optional-haptics"]
+      "features": [
+        "controlled-uncontrolled",
+        "optional-haptics"
+      ]
     },
     {
       "id": "uni-mp-weixin-webview",
@@ -109,7 +121,35 @@
       "dependencies": {
         "@monok-ui/core": "^0.1.0"
       },
-      "features": ["wxss-scoped", "controlled-uncontrolled"]
+      "features": [
+        "wxss-scoped",
+        "controlled-uncontrolled"
+      ]
+    },
+    {
+      "id": "angular-web",
+      "target": {
+        "framework": "angular",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/angular",
+        "version": "^0.2.0",
+        "subpath": "."
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.2.0"
+      },
+      "peerDependencies": {
+        "@angular/core": ">=17.0.0",
+        "@angular/forms": ">=17.0.0"
+      },
+      "features": [
+        "angular-signals",
+        "standalone-component"
+      ]
     }
   ]
 }

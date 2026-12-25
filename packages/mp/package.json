@@ -40,6 +40,10 @@
       "types": "./dist/picker.d.ts",
       "import": "./dist/picker.js"
     },
+    "./form-validation": {
+      "types": "./dist/form-validation.d.ts",
+      "import": "./dist/form-validation.js"
+    },
     "./sfc/*": "./sfc/*"
   },
   "scripts": {

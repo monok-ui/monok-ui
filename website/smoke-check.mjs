@@ -118,6 +118,27 @@ if (fs.existsSync(htmlPath)) {
   );
   // Search shortcut hint
   check('search keyboard hint', html.includes('id="search-kbd"'), 'Missing #search-kbd');
+  // Maturity filter pills
+  for (const maturity of ['all', 'preview', 'experimental']) {
+    check(
+      `maturity pill ${maturity}`,
+      html.includes(`data-filter="maturity" data-value="${maturity}"`),
+      `Missing maturity filter pill for "${maturity}"`,
+    );
+  }
+  // Live Galleries link bar
+  check('live galleries bar', html.includes('id="live-galleries"'), 'Missing #live-galleries');
+  for (const galleryHref of [
+    '../examples/marketplace-catalog.html',
+    '../examples/editorial-and-glass-gallery.html',
+    '../examples/interop/vanilla-html-example.html',
+  ]) {
+    check(
+      `live gallery link ${galleryHref}`,
+      html.includes(`href="${galleryHref}"`),
+      `Missing gallery link to "${galleryHref}"`,
+    );
+  }
 }
 
 // 5c. Ensure app.js uses safe DOM creation (no innerHTML / outerHTML) and supports '/' shortcut

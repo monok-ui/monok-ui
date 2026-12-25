@@ -16,6 +16,10 @@
       "status": "pass",
       "detail": "kotlinc -jvm-target 17 -Werror against android-36/android.jar (35 .class files, 0 warnings)"
     },
+    "kotlin-jvm-runtime": {
+      "status": "pass",
+      "detail": "14/14 standalone JVM assertions passed on macOS Tahoe JDK 17 (DatePicker, MediaPreview, WheelPicker, ToastQueue, ThemePayload)"
+    },
     "android-runtime": {
       "status": "skip",
       "detail": "No nested virtualization (kern.hv_support=0) on Tahoe VM; physical/host emulator required for stable"

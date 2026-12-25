@@ -141,6 +141,14 @@
               <span class="mk-stat-label">Design Packs</span>
             </div>
           </div>
+          <nav class="mk-galleries-bar" id="live-galleries" aria-label="Live Galleries">
+            <span class="mk-galleries-label">Live Galleries</span>
+            <div class="mk-galleries-links">
+              <a class="mk-gallery-link" href="../examples/marketplace-catalog.html">Marketplace Catalog →</a>
+              <a class="mk-gallery-link" href="../examples/editorial-and-glass-gallery.html">Editorial &amp; Glass →</a>
+              <a class="mk-gallery-link" href="../examples/interop/vanilla-html-example.html">Vanilla WC Interop →</a>
+            </div>
+          </nav>
           <p id="fallback-notice" class="mk-notice" role="status" hidden></p>
         </section>
 
@@ -253,6 +261,20 @@
                   <button type="button" class="mk-pill" data-filter="tier" data-value="official" aria-pressed="false">Official</button>
                   <button type="button" class="mk-pill" data-filter="tier" data-value="verified" aria-pressed="false">Verified</button>
                   <button type="button" class="mk-pill" data-filter="tier" data-value="community" aria-pressed="false">Community</button>
+                </div>
+              </div>
+
+              <div class="mk-filter-group">
+                <span class="mk-filter-label" id="filter-maturity-label">Maturity</span>
+                <div
+                  class="mk-pill-row"
+                  id="maturity-filters"
+                  role="group"
+                  aria-labelledby="filter-maturity-label"
+                >
+                  <button type="button" class="mk-pill" data-filter="maturity" data-value="all" aria-pressed="true">All</button>
+                  <button type="button" class="mk-pill" data-filter="maturity" data-value="preview" aria-pressed="false">Preview</button>
+                  <button type="button" class="mk-pill" data-filter="maturity" data-value="experimental" aria-pressed="false">Experimental</button>
                 </div>
               </div>
             </div>

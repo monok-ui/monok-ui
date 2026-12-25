@@ -62,6 +62,10 @@
     "./wave8": {
       "types": "./dist/wave8.d.ts",
       "import": "./dist/wave8.js"
+    },
+    "./wave9-parity": {
+      "types": "./dist/wave9-parity.d.ts",
+      "import": "./dist/wave9-parity.js"
     }
   },
   "scripts": {

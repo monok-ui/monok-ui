@@ -48,7 +48,12 @@
       "peerDependencies": {
         "react": "^18.0.0 || ^19.0.0"
       },
-      "features": ["interruptible-presence", "overlay-manager", "focus-trap", "arbitrary-children-platform-owned"]
+      "features": [
+        "interruptible-presence",
+        "overlay-manager",
+        "focus-trap",
+        "arbitrary-children-platform-owned"
+      ]
     },
     {
       "id": "rn-ios",
@@ -68,11 +73,18 @@
         "@monok-ui/core": "^0.1.0"
       },
       "nativeCapabilities": {
-        "optional": ["haptics", "reanimated"],
+        "optional": [
+          "haptics",
+          "reanimated"
+        ],
         "requiresNativeRebuild": false,
         "fallback": "Arbitrary-children container stays in the React Native view tree; falls back to JS Animated spring if Reanimated worklets are unavailable."
       },
-      "features": ["interruptible-presence", "arbitrary-children-platform-owned", "controlled-dismiss"]
+      "features": [
+        "interruptible-presence",
+        "arbitrary-children-platform-owned",
+        "controlled-dismiss"
+      ]
     },
     {
       "id": "uni-mp-weixin-webview",
@@ -94,7 +106,36 @@
         "requiresNativeRebuild": false,
         "fallback": "Mounts through a single page-level <page-container> OverlayHost to respect WeChat Mini-Program's 1-page-container-per-page constraint; arbitrary children remain owned by the MP template tree."
       },
-      "features": ["single-page-container-overlay-host", "arbitrary-children-platform-owned", "interruptible-presence"]
+      "features": [
+        "single-page-container-overlay-host",
+        "arbitrary-children-platform-owned",
+        "interruptible-presence"
+      ]
+    },
+    {
+      "id": "angular-web",
+      "target": {
+        "framework": "angular",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/angular",
+        "version": "^0.2.0",
+        "subpath": "."
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.2.0"
+      },
+      "peerDependencies": {
+        "@angular/core": ">=17.0.0",
+        "@angular/forms": ">=17.0.0"
+      },
+      "features": [
+        "angular-signals",
+        "standalone-component"
+      ]
     }
   ]
 }

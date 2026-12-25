@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState, type ReactNode } from 'react';
+import React, { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   createCarouselMachine,
   createCascaderMachine,
@@ -61,6 +61,14 @@ export function NumberFlow({
 
 export function TreeView({ className, ...coreProps }: CoreTreeViewProps & { className?: string }) {
   const [snapshot, send] = useMachine(createTreeViewMachine, coreProps);
+  const itemRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const keyboardNavRef = useRef(false);
+
+  useEffect(() => {
+    if (!keyboardNavRef.current || !snapshot.focusedId) return;
+    keyboardNavRef.current = false;
+    itemRefs.current.get(snapshot.focusedId)?.focus();
+  }, [snapshot.focusedId]);
 
   return (
     <ul role="tree" data-scope="tree-view" data-part="root" className={className} style={{ listStyle: 'none', margin: 0, padding: 0 }}>
@@ -79,20 +87,25 @@ export function TreeView({ className, ...coreProps }: CoreTreeViewProps & { clas
             style={{ paddingLeft: node.depth * 16 + 4 }}
           >
             <button
+              ref={(el) => {
+                if (el) itemRefs.current.set(node.id, el);
+                else itemRefs.current.delete(node.id);
+              }}
               type="button"
               disabled={node.disabled}
               data-selected={selected ? 'true' : undefined}
               onClick={() => {
+                keyboardNavRef.current = false;
                 if (node.hasChildren) send({ type: 'TOGGLE', id: node.id });
                 send({ type: 'SELECT', id: node.id });
               }}
               onKeyDown={(e) => {
-                if (e.key === 'ArrowDown') { e.preventDefault(); send({ type: 'NAVIGATE', direction: 'next' }); }
-                else if (e.key === 'ArrowUp') { e.preventDefault(); send({ type: 'NAVIGATE', direction: 'prev' }); }
-                else if (e.key === 'ArrowRight') { e.preventDefault(); send({ type: 'NAVIGATE', direction: 'in' }); }
-                else if (e.key === 'ArrowLeft') { e.preventDefault(); send({ type: 'NAVIGATE', direction: 'out' }); }
-                else if (e.key === 'Home') { e.preventDefault(); send({ type: 'NAVIGATE', direction: 'first' }); }
-                else if (e.key === 'End') { e.preventDefault(); send({ type: 'NAVIGATE', direction: 'last' }); }
+                if (e.key === 'ArrowDown') { e.preventDefault(); keyboardNavRef.current = true; send({ type: 'NAVIGATE', direction: 'next' }); }
+                else if (e.key === 'ArrowUp') { e.preventDefault(); keyboardNavRef.current = true; send({ type: 'NAVIGATE', direction: 'prev' }); }
+                else if (e.key === 'ArrowRight') { e.preventDefault(); keyboardNavRef.current = true; send({ type: 'NAVIGATE', direction: 'in' }); }
+                else if (e.key === 'ArrowLeft') { e.preventDefault(); keyboardNavRef.current = true; send({ type: 'NAVIGATE', direction: 'out' }); }
+                else if (e.key === 'Home') { e.preventDefault(); keyboardNavRef.current = true; send({ type: 'NAVIGATE', direction: 'first' }); }
+                else if (e.key === 'End') { e.preventDefault(); keyboardNavRef.current = true; send({ type: 'NAVIGATE', direction: 'last' }); }
               }}
               style={{ border: 0, background: selected ? 'var(--mk-solid-well, #F1F3F6)' : 'transparent', padding: '5px 8px', borderRadius: 8, width: '100%', textAlign: 'left', cursor: 'pointer', display: 'flex', gap: 6, alignItems: 'center' }}
             >

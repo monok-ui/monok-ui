@@ -7,23 +7,69 @@
   "license": "MIT",
   "author": "Monok UI Core Team",
   "repository": "https://github.com/monok-ui/monok-ui",
-  "behaviorContract": { "id": "@monok/virtual-list", "version": "1.0.0" },
+  "behaviorContract": {
+    "id": "@monok/virtual-list",
+    "version": "1.0.0"
+  },
   "designPack": "@monok/sculpted-solid",
   "ai": {
     "summary": "Zero-DOM fixed-height viewport window calculator (@monok-ui/core ./virtual-list) with React VirtualList renderer for large lists.",
-    "useWhen": ["Long scrollable lists with uniform row heights (logs, catalogs, feeds)"],
-    "avoidWhen": ["Short lists under 50 items where plain rendering is simpler"]
+    "useWhen": [
+      "Long scrollable lists with uniform row heights (logs, catalogs, feeds)"
+    ],
+    "avoidWhen": [
+      "Short lists under 50 items where plain rendering is simpler"
+    ]
   },
   "implementations": [
     {
       "id": "react-web",
-      "target": { "framework": "react", "platform": "web" },
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
       "distribution": "package",
       "maturity": "preview",
-      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave6" },
-      "dependencies": { "@monok-ui/core": "^0.2.0" },
-      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
-      "features": ["fixed-height-windowing", "overscan", "zero-dom-math"]
+      "package": {
+        "name": "@monok-ui/react",
+        "version": "^0.2.0",
+        "subpath": "./wave6"
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.2.0"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "fixed-height-windowing",
+        "overscan",
+        "zero-dom-math"
+      ]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/vue",
+        "version": "^0.2.0",
+        "subpath": "./wave9-parity"
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.2.0"
+      },
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": [
+        "vue-3-parity",
+        "shared-core-contract"
+      ]
     }
   ]
 }

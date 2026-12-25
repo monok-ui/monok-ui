@@ -16,15 +16,15 @@ packages/
 ├── tokens/            # Open 3-tier Token Compiler (Web CSS, MP WXSS, RN TS, Native JSON) + WCAG 2.1 checker
 ├── styles/            # Official default Sculpted Solid CSS/WXSS & compact RN style re-exports
 ├── react/             # React 18/19 adapter ('use client', StrictMode-safe, roving DOM focus, Waves 1–8 suite)
-├── vue/               # Vue 3.5+ adapter (useId, safe action vs @press, v-model Waves 1–8 parity suite)
-├── angular/           # Angular 17–19 Signals adapter + real CVA (22 standalone components)
-├── react-native/      # RN adapter (25+ components incl. 120Hz Sheet, ActionSheet JS/Native bridge, Carousel, Timeline, AvatarGroup)
-├── mp/                # uni-app & Mini-Program connector (OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, 15 easycom SFCs)
-├── wc/                # Tier-2 non-destructive Light DOM Web Components (14 elements + /register; Svelte 5/Solid/Astro/Vanilla interop)
+├── vue/               # Vue 3.5+ adapter (useId, safe action vs @press, v-model Waves 1–9 parity suite, 57 registry targets)
+├── angular/           # Angular 17–19 Signals adapter + real CVA (22 standalone components, 21 registry targets)
+├── react-native/      # RN adapter (27 registry targets incl. 120Hz Sheet, ActionSheet JS/Native bridge, Carousel, Timeline, AvatarGroup)
+├── mp/                # uni-app & Mini-Program connector (OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, form validation, 20 easycom SFCs)
+├── wc/                # Tier-2 non-destructive Light DOM Web Components (18 elements + /register; Svelte 5/Solid/Astro/Vanilla interop)
 ├── registry-schema/   # Strict TypeScript schemas & validators (monok.manifest.json, monok.lock, VerificationRecord)
-├── cli/               # Declarative monok CLI (init, list, search --json, validate, inspect, add, status, diff)
-├── mcp/               # Read-only stdio JSON-RPC 2.0 MCP server + llms.txt generator
-└── conformance/       # Automated cross-framework, IME, roving-focus & Wave 1–9 Vitest suite (80 tests; 129 repo-wide)
+├── cli/               # Declarative monok CLI (init, list, search --json, doctor, validate, inspect, add, status, diff)
+├── mcp/               # Read-only stdio JSON-RPC 2.0 MCP server (5 tools incl. compare_design_packs) + llms.txt generator
+└── conformance/       # Automated cross-framework, IME, roving-focus & Wave 1–13 Vitest suite (85 tests; 140 repo-wide)
 
 design-packs/
 ├── sculpted-solid/    # Official zero-blur flagship Design Pack (crisp/matte/warm, 21 component CSS modules + WXSS + compact RN)
@@ -32,16 +32,16 @@ design-packs/
 └── liquid-glass/      # Optional 3rd Design Pack (9 optical stylesheets + @supports / reduced-transparency fallbacks)
 
 native/
-├── ios/               # Pure Swift MonokNativeCore (8 modules; Tahoe Swift 6.3.3 8/8 + Simulator verified)
-├── android/           # Pure Kotlin monok.core (8 modules; Tahoe kotlinc android-36 -Werror 35 classes verified)
+├── ios/               # Pure Swift MonokNativeCore (8 modules; Tahoe Swift 6.3.3 8/8 + Simulator + UIKit wheel DatePicker verified)
+├── android/           # Pure Kotlin monok.core (8 modules; Tahoe kotlinc android-36 -Werror + JDK 17 JVM 14/14 verified)
 └── bridges/
     ├── rn-native/     # @monok-ui/rn-native Expo Modules bridge (NSNumber anchor fix + Alert/Toast/DatePicker/Media guards)
     └── uni-native/    # uni_modules/monok-native-services UTS plugin (iOS/Android/MP-Weixin/Web)
 
-registry/              # 86 MIT manifests (148 verified package exports), SHA-256 verifications, index.json & llms.txt
-website/               # Independent lightweight static marketplace website prototype (zero backend DB)
+registry/              # 86 MIT manifests (196 target impls, 188 verified package exports), SHA-256 verifications, index.json & llms.txt
+website/               # Independent lightweight static marketplace website prototype (zero backend DB, 139 smoke checks)
 skills/                # Official distributable Agent Skills (monok-use, monok-author)
-scripts/               # Mechanical verification gates (agent-notes, md-links, package-boundaries, token-contrast)
+scripts/               # 5 mechanical verification gates (agent-notes, md-links, package-boundaries, token-contrast, registry-exports)
 ```
 
 ## Commands
@@ -51,7 +51,7 @@ pnpm install
 pnpm run build         # Build tokens -> 3 design packs -> styles -> all workspace packages + rn-native
 pnpm run typecheck     # Strict TypeScript check across all workspace packages
 pnpm test              # Run all Vitest suites (conformance + registry-schema + cli + mcp + wc + mp + rn-native)
-pnpm run verify        # Run all 4 mechanical verification gates (notes, links, boundaries, WCAG AA contrast)
+pnpm run verify        # Run all 5 mechanical verification gates (notes, links, boundaries, WCAG AA contrast, registry exports)
 ```
 
 ## Standing Orders, Architecture & Decision Memory

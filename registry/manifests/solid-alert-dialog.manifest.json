@@ -47,7 +47,12 @@
       "peerDependencies": {
         "react": "^18.0.0 || ^19.0.0"
       },
-      "features": ["role-alertdialog", "backdrop-lock", "escape-lock-default", "confirm-cancel-actions"]
+      "features": [
+        "role-alertdialog",
+        "backdrop-lock",
+        "escape-lock-default",
+        "confirm-cancel-actions"
+      ]
     },
     {
       "id": "vue-web",
@@ -69,7 +74,37 @@
       "peerDependencies": {
         "vue": "^3.5.0"
       },
-      "features": ["role-alertdialog", "backdrop-lock", "escape-lock-default", "v-model-open"]
+      "features": [
+        "role-alertdialog",
+        "backdrop-lock",
+        "escape-lock-default",
+        "v-model-open"
+      ]
+    },
+    {
+      "id": "angular-web",
+      "target": {
+        "framework": "angular",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/angular",
+        "version": "^0.2.0",
+        "subpath": "."
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.2.0"
+      },
+      "peerDependencies": {
+        "@angular/core": ">=17.0.0",
+        "@angular/forms": ">=17.0.0"
+      },
+      "features": [
+        "angular-signals",
+        "standalone-component"
+      ]
     }
   ]
 }

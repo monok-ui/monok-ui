@@ -630,6 +630,15 @@
           "maturity": "experimental",
           "requiresNativeRebuild": false,
           "fallback": "Skips selection haptics silently when @monok-ui/rn-native is unavailable."
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -670,6 +679,24 @@
           "maturity": "preview",
           "requiresNativeRebuild": false,
           "fallback": "Renders a sculpted bottom sheet dialog on Web matching MonokNativeCore's data-driven ActionSheet contract."
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -808,6 +835,15 @@
           },
           "distribution": "package",
           "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -897,6 +933,15 @@
           },
           "distribution": "package",
           "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -937,6 +982,24 @@
           "target": {
             "framework": "vue",
             "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
           },
           "distribution": "package",
           "maturity": "preview"
@@ -1017,6 +1080,15 @@
           "maturity": "experimental",
           "requiresNativeRebuild": false,
           "fallback": "Uses native hover-class tactile feedback with zero JS press lag on WeChat WebView."
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -1179,6 +1251,24 @@
           },
           "distribution": "package",
           "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -1213,6 +1303,15 @@
           "id": "react-web",
           "target": {
             "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
             "platform": "web"
           },
           "distribution": "package",
@@ -1704,6 +1803,15 @@
           },
           "distribution": "package",
           "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -1738,6 +1846,15 @@
           "id": "react-web",
           "target": {
             "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
             "platform": "web"
           },
           "distribution": "package",
@@ -1996,6 +2113,15 @@
           },
           "distribution": "package",
           "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -2141,6 +2267,15 @@
           "id": "react-web",
           "target": {
             "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
             "platform": "web"
           },
           "distribution": "package",
@@ -2297,6 +2432,15 @@
           },
           "distribution": "package",
           "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -2350,6 +2494,15 @@
           "target": {
             "framework": "react-native",
             "platform": "ios"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
           },
           "distribution": "package",
           "maturity": "preview"
@@ -2446,6 +2599,24 @@
           "target": {
             "framework": "vue",
             "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
           },
           "distribution": "package",
           "maturity": "preview"
@@ -2693,6 +2864,15 @@
           },
           "distribution": "package",
           "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -2742,6 +2922,24 @@
           "target": {
             "framework": "vue",
             "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
           },
           "distribution": "package",
           "maturity": "preview"
@@ -2834,6 +3032,24 @@
           },
           "distribution": "package",
           "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -2886,6 +3102,15 @@
           "target": {
             "framework": "react-native",
             "platform": "ios"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
           },
           "distribution": "package",
           "maturity": "preview"
@@ -2969,6 +3194,15 @@
           },
           "distribution": "package",
           "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -3018,6 +3252,15 @@
           "id": "vue-web",
           "target": {
             "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
             "platform": "web"
           },
           "distribution": "package",
@@ -3089,6 +3332,15 @@
           "maturity": "experimental",
           "requiresNativeRebuild": false,
           "fallback": "Mounts through a single page-level <page-container> OverlayHost to respect WeChat Mini-Program's 1-page-container-per-page constraint; arbitrary children remain owned by the MP template tree."
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -3175,6 +3427,15 @@
           "id": "vue-web",
           "target": {
             "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
             "platform": "web"
           },
           "distribution": "package",
@@ -3380,6 +3641,15 @@
           },
           "distribution": "package",
           "maturity": "experimental"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -3432,6 +3702,15 @@
           },
           "distribution": "package",
           "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -3475,6 +3754,24 @@
           "target": {
             "framework": "vue",
             "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
           },
           "distribution": "package",
           "maturity": "preview"
@@ -3564,6 +3861,15 @@
           },
           "distribution": "package",
           "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -3605,6 +3911,15 @@
           "target": {
             "framework": "vue",
             "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
           },
           "distribution": "package",
           "maturity": "preview"
@@ -3698,6 +4013,15 @@
           },
           "distribution": "package",
           "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -3775,6 +4099,15 @@
           "id": "react-web",
           "target": {
             "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
             "platform": "web"
           },
           "distribution": "package",
@@ -3864,6 +4197,24 @@
           },
           "distribution": "package",
           "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -3898,6 +4249,15 @@
           "id": "react-web",
           "target": {
             "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
             "platform": "web"
           },
           "distribution": "package",
@@ -3999,7 +4359,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/uni-app-sfc.manifest.json",
       "ai": {
-        "summary": "Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker models, and 15 easycom Vue 3 SFC templates.",
+        "summary": "Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, FormValidation models, and 20 easycom Vue 3 SFC templates.",
         "useWhen": [
           "Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals"
         ],
@@ -4044,7 +4404,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/wc-primitives.manifest.json",
       "ai": {
-        "summary": "14 Tier-2 non-destructive Light DOM Web Components (button, switch, badge, checkbox, tabs, accordion, dialog, slider, tooltip, rating, progress, countdown, number-input, alert-dialog) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.",
+        "summary": "18 Tier-2 non-destructive Light DOM Web Components (button, switch, badge, checkbox, tabs, accordion, dialog, slider, tooltip, rating, progress, countdown, number-input, alert-dialog, copy-button, tag, notice-bar, avatar-group) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.",
         "useWhen": [
           "Integrating Sculpted Solid primitives into Svelte 5, SolidJS, Astro, Angular, or plain HTML without wrapper overhead"
         ],

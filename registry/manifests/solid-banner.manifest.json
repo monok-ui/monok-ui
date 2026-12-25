@@ -10,27 +10,101 @@
   "designPack": "@monok/sculpted-solid",
   "ai": {
     "summary": "Full-width high-contrast ink announcement banner with optional action CTA and dismiss control.",
-    "useWhen": ["Top-of-site release announcements, beta notices, or system-wide updates"],
-    "avoidWhen": ["Inline card notices (use @monok/solid-notice-bar)"]
+    "useWhen": [
+      "Top-of-site release announcements, beta notices, or system-wide updates"
+    ],
+    "avoidWhen": [
+      "Inline card notices (use @monok/solid-notice-bar)"
+    ]
   },
   "implementations": [
     {
       "id": "react-web",
-      "target": { "framework": "react", "platform": "web" },
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
       "distribution": "package",
       "maturity": "preview",
-      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave7" },
-      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
-      "features": ["high-contrast-ink", "action-slot", "dismissible"]
+      "package": {
+        "name": "@monok-ui/react",
+        "version": "^0.2.0",
+        "subpath": "./wave7"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "high-contrast-ink",
+        "action-slot",
+        "dismissible"
+      ]
     },
     {
       "id": "vue-web",
-      "target": { "framework": "vue", "platform": "web" },
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
       "distribution": "package",
       "maturity": "preview",
-      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave7" },
-      "peerDependencies": { "vue": "^3.5.0" },
-      "features": ["high-contrast-ink"]
+      "package": {
+        "name": "@monok-ui/vue",
+        "version": "^0.2.0",
+        "subpath": "./wave7"
+      },
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": [
+        "high-contrast-ink"
+      ]
+    },
+    {
+      "id": "angular-web",
+      "target": {
+        "framework": "angular",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/angular",
+        "version": "^0.2.0",
+        "subpath": "."
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.2.0"
+      },
+      "peerDependencies": {
+        "@angular/core": ">=17.0.0",
+        "@angular/forms": ">=17.0.0"
+      },
+      "features": [
+        "angular-signals",
+        "standalone-component"
+      ]
+    },
+    {
+      "id": "rn-ios",
+      "target": {
+        "framework": "react-native",
+        "platform": "ios"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/react-native",
+        "version": "^0.2.0",
+        "subpath": "."
+      },
+      "dependencies": {
+        "@monok-ui/core": "^0.2.0"
+      },
+      "features": [
+        "rn-token-styles",
+        "shared-core-contract"
+      ]
     }
   ]
 }

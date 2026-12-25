@@ -151,6 +151,7 @@ const state = {
   framework: 'all',
   pack: 'all',
   tier: 'all',
+  maturity: 'all',
   activeItem: null,
   activeTargetIndex: 0,
   lastFocused: null,
@@ -355,6 +356,13 @@ function matchesFilters(item) {
     return false;
   }
 
+  if (state.maturity !== 'all') {
+    const hasMaturity = (item.implementations || []).some(
+      (impl) => String(impl.maturity || '').toLowerCase() === state.maturity,
+    );
+    if (!hasMaturity) return false;
+  }
+
   if (state.pack !== 'all' && item.designPack !== state.pack) {
     return false;
   }
@@ -425,7 +433,8 @@ function renderCatalog() {
     state.category !== 'all' ||
     state.framework !== 'all' ||
     state.pack !== 'all' ||
-    state.tier !== 'all';
+    state.tier !== 'all' ||
+    state.maturity !== 'all';
 
   countEl.textContent =
     filtered.length === state.items.length
@@ -742,6 +751,7 @@ function resetAllFilters() {
   state.framework = 'all';
   state.pack = 'all';
   state.tier = 'all';
+  state.maturity = 'all';
 
   const input = document.getElementById('search-input');
   const clearBtn = document.getElementById('search-clear');

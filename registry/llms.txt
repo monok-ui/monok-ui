@@ -115,7 +115,7 @@ Total Indexed Items: 86
 - Summary: Inset-hairline collapsible disclosure stack built on @monok-ui/core AccordionMachine with single/multiple expansion modes, keyboard navigation, and rotating chevron indicator.
 - Use when: FAQs, progressive-disclosure settings sections, and compact inspector panels; Keeping dense mobile or desktop screens calm until a user requests deeper details
 - Avoid when: Switching between peer views that share the same visual stage (use @monok/solid-tabs); AI reasoning traces with duration badges (prefer ThinkingAccordion from @monok/solid-ai-suite)
-- Targets: react/web (package, preview); vue/web (package, preview); react-native/ios:fabric (package, experimental)
+- Targets: react/web (package, preview); vue/web (package, preview); react-native/ios:fabric (package, experimental); angular/web (package, preview)
 - Manifest: `manifests/solid-accordion.manifest.json`
 
 ### @monok/solid-action-sheet (Sculpted Solid Action Sheet v0.2.0)
@@ -123,7 +123,7 @@ Total Indexed Items: 86
 - Summary: Unified data-driven ActionSheet Web fallback aligned with MonokNativeCore's ActionSheetRequest schema (title, message, items, destructive flag, cancel label).
 - Use when: Presenting mobile-style bottom action menus on Web while targeting native OS UIAlertController/AlertDialog on RN and uni-app App via @monok/native-services
 - Avoid when: Desktop anchored contextual menus next to a trigger button (use @monok/solid-dropdown-menu); Arbitrary custom forms or children (use @monok/solid-sheet)
-- Targets: react/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); react-native/ios (package, preview)
 - Manifest: `manifests/solid-action-sheet.manifest.json`
 
 ### @monok/solid-ai-suite (Sculpted Solid AI Suite v0.2.0)
@@ -147,7 +147,7 @@ Total Indexed Items: 86
 - Summary: Non-accidental destructive confirmation dialog (role='alertdialog') that locks backdrop click and Escape dismissal by default.
 - Use when: Confirming irreversible or destructive actions such as deleting data, revoking keys, or discarding unsaved work; Interrupting workflows where accidental backdrop dismissal must be prevented
 - Avoid when: Informational modals or multi-field forms that users expect to close via Escape/backdrop (use @monok/solid-sheet or Dialog)
-- Targets: react/web (package, preview); vue/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-alert-dialog.manifest.json`
 
 ### @monok/solid-aspect-ratio (Sculpted Solid Aspect Ratio v0.2.0)
@@ -163,7 +163,7 @@ Total Indexed Items: 86
 - Summary: HeroUI inspired overlapping avatar stack with sculpted surface cutout rings and automatic +N overflow counter.
 - Use when: Showing collaborators, reviewers, attendees, or contributors in tight card headers
 - Avoid when: Single standalone user profile display
-- Targets: react/web (package, preview); vue/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); react-native/ios (package, preview)
 - Manifest: `manifests/solid-avatar-group.manifest.json`
 
 ### @monok/solid-banner (Sculpted Solid Banner v0.2.0)
@@ -171,7 +171,7 @@ Total Indexed Items: 86
 - Summary: Full-width high-contrast ink announcement banner with optional action CTA and dismiss control.
 - Use when: Top-of-site release announcements, beta notices, or system-wide updates
 - Avoid when: Inline card notices (use @monok/solid-notice-bar)
-- Targets: react/web (package, preview); vue/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview)
 - Manifest: `manifests/solid-banner.manifest.json`
 
 ### @monok/solid-button (Sculpted Solid Button v0.1.0)
@@ -179,7 +179,7 @@ Total Indexed Items: 86
 - Summary: Zero-blur sculpted solid action button with inset top rim highlight, WCAG AA calibrated action surface, and async pending/done feedback.
 - Use when: Primary form submissions and CTA triggers; Async save, confirm, or payment actions needing pending/complete feedback; Cross-platform apps requiring consistent tactile solid surfaces across Web, RN, and WeChat MP
 - Avoid when: Standard navigation links where an anchor or router Link should be used; Editorial marketing hero CTAs requiring two-layer roll-up text choreography (use @monok/editorial-button)
-- Targets: react/web (source, preview); vue/web (source, preview); react-native/ios:fabric (package, experimental); uni-app/mp-weixin-webview (uni-module, experimental)
+- Targets: react/web (source, preview); vue/web (source, preview); react-native/ios:fabric (package, experimental); uni-app/mp-weixin-webview (uni-module, experimental); angular/web (package, preview)
 - Manifest: `manifests/solid-button.manifest.json`
 
 ### @monok/solid-calendar (Sculpted Solid Calendar v0.2.0)
@@ -203,7 +203,7 @@ Total Indexed Items: 86
 - Summary: Looping accessible slide Carousel with aria-roledescription='carousel', dot tab indicators, arrow key navigation, and swipe release resolver.
 - Use when: Media galleries, onboarding slides, and featured product banners
 - Avoid when: Dense tabular comparison lists (use @monok/solid-data-table)
-- Targets: react/web (package, preview); vue/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview)
 - Manifest: `manifests/solid-carousel.manifest.json`
 
 ### @monok/solid-cascader (Sculpted Solid Cascader v0.2.0)
@@ -211,7 +211,7 @@ Total Indexed Items: 86
 - Summary: Multi-column dependent hierarchical selector (AntD / TDesign / Vant pattern) projecting columns dynamically and signaling leaf completion.
 - Use when: Region/address pickers, nested category selectors, and multi-level taxonomies
 - Avoid when: Flat single-column option lists (use @monok/solid-select or @monok/solid-combobox)
-- Targets: react/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview)
 - Manifest: `manifests/solid-cascader.manifest.json`
 
 ### @monok/solid-checkbox (Sculpted Solid Checkbox v0.2.0)
@@ -291,7 +291,7 @@ Total Indexed Items: 86
 - Summary: Vant 4 / NutUI 4 inspired precision countdown timer with tabular numerals, days/centiseconds formatting, pause/resume/reset, and onFinish callback.
 - Use when: Flash-sale timers, OTP resend cooldowns, and session expiration counters
 - Avoid when: Static timestamps or historical event feeds (use @monok/solid-timeline)
-- Targets: react/web (package, preview); vue/web (package, preview); react-native/ios (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); react-native/ios (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-countdown.manifest.json`
 
 ### @monok/solid-data-table (Sculpted Solid Data Table v0.2.0)
@@ -299,7 +299,7 @@ Total Indexed Items: 86
 - Summary: Lightweight inset-hairline sortable table with aria-sort column headers and custom cell renderers.
 - Use when: Structured SaaS lists, registry matrices, or audit tables needing deterministic client-side numeric/locale sorting
 - Avoid when: Charts or data visualization engines (explicitly out of scope); Large 100k-row virtualized spreadsheets requiring specialized grid engines
-- Targets: react/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview)
 - Manifest: `manifests/solid-data-table.manifest.json`
 
 ### @monok/solid-date-range-presets (Sculpted Solid Date Range Presets v0.2.0)
@@ -347,7 +347,7 @@ Total Indexed Items: 86
 - Summary: Zero-blur sculpted floating capsule bottom navigation dock with aria-current='page' active indication.
 - Use when: Primary 3–5 destination navigation bars in consumer mobile web apps and floating desktop docks
 - Avoid when: In-page view switching without route changes (use @monok/solid-tabs or SegmentedControl)
-- Targets: react/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview)
 - Manifest: `manifests/solid-floating-dock.manifest.json`
 
 ### @monok/solid-form-field (Sculpted Solid Form Field v0.2.0)
@@ -371,7 +371,7 @@ Total Indexed Items: 86
 - Summary: React Aria PreviewTrigger / Radix HoverCard inspired floating preview panel with cancellable open/close delay timers and Escape dismissal.
 - Use when: Rich link, profile, or citation previews triggered on pointer hover or keyboard focus
 - Avoid when: Critical form inputs or mobile-first primary actions (use @monok/solid-popover or @monok/solid-sheet)
-- Targets: react/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview)
 - Manifest: `manifests/solid-hover-card.manifest.json`
 
 ### @monok/solid-input (Sculpted Solid Input v0.2.0)
@@ -395,7 +395,7 @@ Total Indexed Items: 86
 - Summary: AI-friendly text input detecting cursor @mention/#tag triggers (email-safe) with filtered dropdown insertion.
 - Use when: AI prompt references (@file, @tool), comment mentions, and tagging bars
 - Avoid when: Full rich-text editors (explicitly out of scope)
-- Targets: react/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview)
 - Manifest: `manifests/solid-mention-input.manifest.json`
 
 ### @monok/solid-notice-bar (Sculpted Solid Notice Bar v0.2.0)
@@ -403,7 +403,7 @@ Total Indexed Items: 86
 - Summary: TDesign Mobile inspired dismissible inline announcement strip supporting info and warning semantic tones.
 - Use when: Persistent maintenance announcements, non-blocking warnings, or inline feature tips
 - Avoid when: Transient action confirmations (use @monok/solid-toast); Blocking destructive confirmation (use @monok/solid-alert-dialog)
-- Targets: react/web (package, preview); vue/web (package, preview); react-native/ios (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); react-native/ios (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-notice-bar.manifest.json`
 
 ### @monok/solid-number-flow (Sculpted Solid Number Flow v0.2.0)
@@ -419,7 +419,7 @@ Total Indexed Items: 86
 - Summary: Bounded numeric stepper control backed by @monok-ui/core createNumberInputMachine (exported from ./stepper) with min/max clamping, step and precision formatting, large Shift-step adjustments, and spinbutton ARIA semantics.
 - Use when: Adjusting discrete counts, quantities, timeouts, or decimal parameters within defined min/max bounds; Inline settings controls where +/- increment buttons and arrow/Home/End keys feel faster than typing
 - Avoid when: Visual proportion scrubbing over a wide continuous range (use @monok/solid-slider); Arbitrary codes, phone numbers, or OTP sequences (use @monok/solid-input or @monok/solid-pin-input)
-- Targets: react/web (package, preview); vue/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview)
 - Manifest: `manifests/solid-number-input.manifest.json`
 
 ### @monok/solid-pagination (Sculpted Solid Pagination v0.2.0)
@@ -459,7 +459,7 @@ Total Indexed Items: 86
 - Summary: NutUI 4 inspired e-commerce price formatter splitting currency symbol, comma-grouped integer part, and smaller decimal part with tabular numerals.
 - Use when: Product cards, checkout summaries, pricing tiers, and billing tables
 - Avoid when: Editable currency input fields (use @monok/solid-number-input or @monok/solid-input)
-- Targets: react/web (package, preview); vue/web (package, preview); react-native/ios (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); react-native/ios (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-price.manifest.json`
 
 ### @monok/solid-progress (Sculpted Solid Progress v0.2.0)
@@ -467,7 +467,7 @@ Total Indexed Items: 86
 - Summary: Linear progress bar backed by @monok-ui/core createProgressMachine supporting determinate min/max percentage clamping and indeterminate loading states with role=progressbar ARIA attributes.
 - Use when: Showing completion ratio for uploads, builds, onboarding steps, or quota usage; Communicating ongoing background work with indeterminate mode when total duration is unknown
 - Avoid when: User-adjustable numeric range selection (use @monok/solid-slider); Transient completion messages after a task ends (use @monok/solid-toast)
-- Targets: react/web (package, preview); vue/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview)
 - Manifest: `manifests/solid-progress.manifest.json`
 
 ### @monok/solid-radio-card (Sculpted Solid Radio Card Group v0.2.0)
@@ -483,7 +483,7 @@ Total Indexed Items: 86
 - Summary: Interactive star rating control backed by @monok-ui/core createRatingMachine with hover preview, optional half-star normalization, read-only/disabled states, and radiogroup keyboard stepping (Arrow/Home/End).
 - Use when: Collecting user satisfaction scores, product reviews, or quality feedback on a compact 1–5 (or custom max) scale; Displaying read-only star ratings with consistent ARIA semantics
 - Avoid when: Continuous numeric adjustments or percentages (use @monok/solid-slider or @monok/solid-number-input); Binary like/favorite toggles (use @monok/solid-switch or @monok/solid-button)
-- Targets: react/web (package, preview); vue/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview)
 - Manifest: `manifests/solid-rating.manifest.json`
 
 ### @monok/solid-result (Sculpted Solid Result v0.2.0)
@@ -491,7 +491,7 @@ Total Indexed Items: 86
 - Summary: Structured status feedback card (success, error, info, empty) with icon disc, title, description, and action slot.
 - Use when: Order confirmation screens, permission-denied states, submission outcomes, or empty views
 - Avoid when: Inline field validation messages (use @monok/solid-form-field)
-- Targets: react/web (package, preview); vue/web (package, preview); react-native/ios (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); react-native/ios (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-result.manifest.json`
 
 ### @monok/solid-scroll-area (Sculpted Solid Scroll Area v0.2.0)
@@ -507,7 +507,7 @@ Total Indexed Items: 86
 - Summary: Clearable search field with shortcut hint badge, Escape-to-clear behavior, and IME-composition-safe Enter submission.
 - Use when: Header or catalog filtering bars needing quick clear and optional keyboard shortcut hints
 - Avoid when: Full command-execution overlays triggered globally via Cmd/Ctrl+K (use @monok/solid-command-palette)
-- Targets: react/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview)
 - Manifest: `manifests/solid-search-bar.manifest.json`
 
 ### @monok/solid-select (Sculpted Solid Select v0.2.0)
@@ -515,7 +515,7 @@ Total Indexed Items: 86
 - Summary: Accessible combobox-style dropdown select backed by @monok-ui/core createSelectMachine with controlled/uncontrolled value and open states, arrow/Escape/Enter navigation, typeahead highlighting, and Presence transitions.
 - Use when: Choosing one option from a medium or long list of predefined items without cluttering the layout; Form fields needing keyboard navigation, typeahead matching, and disabled option handling
 - Avoid when: Quick toggling between 2–4 mutually exclusive options (use SegmentedControl or @monok/solid-tabs); Free-form text entry or fuzzy command search (use @monok/solid-input or @monok/solid-command-palette)
-- Targets: react/web (package, preview); vue/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-select.manifest.json`
 
 ### @monok/solid-sheet (Sculpted Solid Sheet v0.1.0)
@@ -523,7 +523,7 @@ Total Indexed Items: 86
 - Summary: Interruptible Presence bottom sheet for arbitrary React/Vue/RN/MP children. Arbitrary-children containers stay platform-owned (never bridged across native JSON serializers); WeChat MP coordinates overlays through a single page-level <page-container> OverlayHost.
 - Use when: Contextual forms, filters, or rich custom views presented from the bottom edge; Overlays requiring interruptible open/close transitions and shared OverlayManager Escape/focus-trap coordination
 - Avoid when: Simple fixed-option OS action menus with no custom child tree (use shared native ActionSheet service); Critical blocking confirmations better suited to a centered Dialog
-- Targets: react/web (package, preview); react-native/ios:reanimated (package, experimental); uni-app/mp-weixin-webview (package, experimental)
+- Targets: react/web (package, preview); react-native/ios:reanimated (package, experimental); uni-app/mp-weixin-webview (package, experimental); angular/web (package, preview)
 - Manifest: `manifests/solid-sheet.manifest.json`
 
 ### @monok/solid-signature-pad (Sculpted Solid Signature Pad v0.2.0)
@@ -539,7 +539,7 @@ Total Indexed Items: 86
 - Summary: Inset-groove range slider with sculpted thumb, gradient fill track, step snapping, and accessible arrow/Home/End/Page keyboard adjustments.
 - Use when: Adjusting continuous or stepped numeric values such as volume, brightness, zoom, or radius; Controls requiring immediate visual proportion feedback with commit events on release
 - Avoid when: Exact arbitrary numbers or currency amounts where typing is faster (use @monok/solid-input); Discrete 2–4 option mode switches (use SegmentedControl or @monok/solid-tabs)
-- Targets: react/web (package, preview); vue/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-slider.manifest.json`
 
 ### @monok/solid-split-pane (Sculpted Solid Split Pane v0.2.0)
@@ -571,7 +571,7 @@ Total Indexed Items: 86
 - Summary: Tactile inset-groove toggle switch with elastic thumb physics, strict controlled/uncontrolled semantics, and full WCAG keyboard/ARIA support.
 - Use when: Immediate binary on/off preferences in settings lists and feature panels; Controlled form toggles requiring synchronous render-time state derivation
 - Avoid when: Multi-option selections or form agreements requiring an explicit submit step (use Checkbox or Radio)
-- Targets: react/web (package, preview); vue/web (package, preview); react-native/ios:fabric (package, experimental); uni-app/mp-weixin-webview (package, experimental)
+- Targets: react/web (package, preview); vue/web (package, preview); react-native/ios:fabric (package, experimental); uni-app/mp-weixin-webview (package, experimental); angular/web (package, preview)
 - Manifest: `manifests/solid-switch.manifest.json`
 
 ### @monok/solid-tabs (Sculpted Solid Tabs v0.1.0)
@@ -579,7 +579,7 @@ Total Indexed Items: 86
 - Summary: Sculpted solid tab list and sliding indicator built on @monok-ui/core Collection, Selection, and keyboard RovingFocus primitives.
 - Use when: Switching between sibling content views within the same page context; Accessible tabbed interfaces needing arrow-key roving focus and Home/End navigation
 - Avoid when: Top-level multi-route app navigation (use a router-backed NavigationBar or Sidebar); Binary on/off state toggles (use @monok/solid-switch)
-- Targets: react/web (package, preview); vue/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-tabs.manifest.json`
 
 ### @monok/solid-tag (Sculpted Solid Tag v0.2.0)
@@ -587,7 +587,7 @@ Total Indexed Items: 86
 - Summary: Compact pill tag / removable chip for active filters, selected keywords, and metadata labels.
 - Use when: Displaying removable filter tokens or concise categorical labels next to inputs and cards
 - Avoid when: Primary status indicators with semantic tones (use Badge) or pulsing active sessions (use @monok/solid-live-pill)
-- Targets: react/web (package, preview); vue/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview)
 - Manifest: `manifests/solid-tag.manifest.json`
 
 ### @monok/solid-textarea (Sculpted Solid Textarea v0.2.0)
@@ -603,7 +603,7 @@ Total Indexed Items: 86
 - Summary: Consumer-mobile boarding-pass / receipt card featuring a sculpted header, body, and perforated dashed divider above the stub footer.
 - Use when: Boarding passes, event tickets, delivery receipts, and booking summaries
 - Avoid when: Generic multi-row settings lists (use @monok/solid-card with ListGroup inset-hairline rows)
-- Targets: react/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview)
 - Manifest: `manifests/solid-ticket-card.manifest.json`
 
 ### @monok/solid-timeline (Sculpted Solid Timeline v0.2.0)
@@ -611,7 +611,7 @@ Total Indexed Items: 86
 - Summary: Vertical chronological timeline list with tabular timestamps, titles, and concise descriptions.
 - Use when: Audit logs, release changelogs, order tracking milestones, and activity feeds
 - Avoid when: Interactive multi-step wizard navigation (use Steps); Agent reasoning traces (use ChainOfThought in @monok/solid-ai-v2)
-- Targets: react/web (package, preview); vue/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); react-native/ios (package, preview)
 - Manifest: `manifests/solid-timeline.manifest.json`
 
 ### @monok/solid-toast (Sculpted Solid Toast v0.2.0)
@@ -627,7 +627,7 @@ Total Indexed Items: 86
 - Summary: Single or multi-select pill button group using aria-pressed for toolbar filters and formatting switches.
 - Use when: Compact toolbar switches or multi-facet filter toggles where zero or more options may be active
 - Avoid when: Mutually exclusive tab panels with hidden/visible content panes (use @monok/solid-tabs); Large descriptive option cards (use @monok/solid-radio-card)
-- Targets: react/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview)
 - Manifest: `manifests/solid-toggle-group.manifest.json`
 
 ### @monok/solid-tooltip (Sculpted Solid Tooltip v0.2.0)
@@ -643,7 +643,7 @@ Total Indexed Items: 86
 - Summary: Guided onboarding walkthrough dialog tracking step index, total progress, Prev/Next/Skip/Finish transitions.
 - Use when: First-run feature introductions and interactive product walkthroughs
 - Avoid when: Static documentation lists (use @monok/solid-timeline or Steps)
-- Targets: react/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview)
 - Manifest: `manifests/solid-tour.manifest.json`
 
 ### @monok/solid-transfer (Sculpted Solid Transfer v0.2.0)
@@ -659,7 +659,7 @@ Total Indexed Items: 86
 - Summary: Accessible hierarchical TreeView (role='tree'/'treeitem') with flattened visible projection and ArrowUp/Down/Left/Right/Home/End navigation.
 - Use when: File explorers, nested docs navigation, and organizational hierarchies
 - Avoid when: Flat single-level lists or tabs (use ListGroup or @monok/solid-tabs)
-- Targets: react/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-tree-view.manifest.json`
 
 ### @monok/solid-virtual-list (Sculpted Solid Virtual List v0.2.0)
@@ -667,7 +667,7 @@ Total Indexed Items: 86
 - Summary: Zero-DOM fixed-height viewport window calculator (@monok-ui/core ./virtual-list) with React VirtualList renderer for large lists.
 - Use when: Long scrollable lists with uniform row heights (logs, catalogs, feeds)
 - Avoid when: Short lists under 50 items where plain rendering is simpler
-- Targets: react/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview)
 - Manifest: `manifests/solid-virtual-list.manifest.json`
 
 ### @monok/solid-watermark (Sculpted Solid Watermark v0.2.0)
@@ -688,7 +688,7 @@ Total Indexed Items: 86
 
 ### @monok/uni-app-sfc (uni-app Easycom SFCs & Zero-DOM Models v0.3.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker models, and 15 easycom Vue 3 SFC templates.
+- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, FormValidation models, and 20 easycom Vue 3 SFC templates.
 - Use when: Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals
 - Avoid when: Browser-only React/Vue apps (use @monok-ui/react or @monok-ui/vue)
 - Targets: uni-app/mp-weixin-webview (package, preview); uni-app/h5 (package, preview)
@@ -696,7 +696,7 @@ Total Indexed Items: 86
 
 ### @monok/wc-primitives (Tier-2 Light DOM Web Components v0.4.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: 14 Tier-2 non-destructive Light DOM Web Components (button, switch, badge, checkbox, tabs, accordion, dialog, slider, tooltip, rating, progress, countdown, number-input, alert-dialog) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
+- Summary: 18 Tier-2 non-destructive Light DOM Web Components (button, switch, badge, checkbox, tabs, accordion, dialog, slider, tooltip, rating, progress, countdown, number-input, alert-dialog, copy-button, tag, notice-bar, avatar-group) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
 - Use when: Integrating Sculpted Solid primitives into Svelte 5, SolidJS, Astro, Angular, or plain HTML without wrapper overhead
 - Avoid when: React or Vue applications where Tier-1 packages (@monok-ui/react, @monok-ui/vue) provide tighter ergonomics
 - Targets: wc/web:light-dom (package, preview)

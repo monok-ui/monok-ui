@@ -225,6 +225,114 @@ export function initProject(options: InitProjectOptions) {
   };
 }
 
+export interface DoctorCheck {
+  name: string;
+  status: 'pass' | 'warn' | 'fail';
+  detail: string;
+}
+
+export function doctorProject(options: { cwd?: string; registryDir?: string } = {}) {
+  const cwd = path.resolve(options.cwd ?? process.cwd());
+  const registryDir = options.registryDir ?? resolveDefaultRegistryDir(cwd);
+  const checks: DoctorCheck[] = [];
+
+  // 1. Node runtime check
+  const nodeMajor = Number(process.versions.node.split('.')[0] ?? 0);
+  checks.push({
+    name: 'node-version',
+    status: nodeMajor >= 20 ? 'pass' : 'fail',
+    detail: `Node.js v${process.versions.node} (requires >= 20)`,
+  });
+
+  // 2. monok.json config check
+  const configPath = path.join(cwd, 'monok.json');
+  if (!fs.existsSync(configPath)) {
+    checks.push({
+      name: 'monok-config',
+      status: 'warn',
+      detail: 'monok.json not found (run `monok init --framework <fw> --platform <plat>` to create)',
+    });
+  } else {
+    try {
+      const cfg = JSON.parse(fs.readFileSync(configPath, 'utf8')) as {
+        schemaVersion?: string;
+        framework?: string;
+        platform?: string;
+      };
+      if (cfg.schemaVersion === '1' && cfg.framework && cfg.platform) {
+        checks.push({
+          name: 'monok-config',
+          status: 'pass',
+          detail: `Valid monok.json (${cfg.framework}/${cfg.platform})`,
+        });
+      } else {
+        checks.push({
+          name: 'monok-config',
+          status: 'fail',
+          detail: 'monok.json is missing schemaVersion="1", framework, or platform',
+        });
+      }
+    } catch (err) {
+      checks.push({
+        name: 'monok-config',
+        status: 'fail',
+        detail: `Invalid JSON in monok.json: ${err instanceof Error ? err.message : String(err)}`,
+      });
+    }
+  }
+
+  // 3. Registry availability check
+  try {
+    const index = loadRegistryIndex(registryDir);
+    checks.push({
+      name: 'registry-index',
+      status: 'pass',
+      detail: `Loaded ${index.items.length} artifact(s) from ${registryDir}`,
+    });
+  } catch (err) {
+    checks.push({
+      name: 'registry-index',
+      status: 'fail',
+      detail: err instanceof Error ? err.message : String(err),
+    });
+  }
+
+  // 4. Lockfile hygiene check
+  const lockPath = path.join(cwd, 'monok.lock');
+  if (!fs.existsSync(lockPath)) {
+    checks.push({
+      name: 'lockfile-status',
+      status: 'pass',
+      detail: 'No monok.lock yet (clean workspace)',
+    });
+  } else {
+    try {
+      const status = getProjectStatus({ cwd });
+      checks.push({
+        name: 'lockfile-status',
+        status: status.hasModifications ? 'warn' : 'pass',
+        detail: status.hasModifications
+          ? `${status.files.filter((f) => f.state !== 'clean').length} modified/missing file(s) — run \`monok diff\` before upgrading`
+          : `All ${status.files.length} locked file(s) match SHA-256`,
+      });
+    } catch (err) {
+      checks.push({
+        name: 'lockfile-status',
+        status: 'fail',
+        detail: err instanceof Error ? err.message : String(err),
+      });
+    }
+  }
+
+  const ok = checks.every((c) => c.status !== 'fail');
+  const lines = checks.map((c) => `  [${c.status.toUpperCase()}] ${c.name.padEnd(16)} ${c.detail}`);
+  return {
+    ok,
+    checks,
+    formatted: `Monok UI Doctor\n${lines.join('\n')}\nOverall: ${ok ? 'OK' : 'FAIL'}`,
+  };
+}
+
 export interface InspectCommandResult {
   manifest: MonokManifest;
   highestTier: VerificationTier;

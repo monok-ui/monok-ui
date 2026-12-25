@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
   addComponent,
   diffProject,
+  doctorProject,
   getProjectStatus,
   initProject,
   inspectComponent,
@@ -174,5 +175,10 @@ describe('@monok-ui/cli', () => {
     expect(fs.existsSync(res.configPath)).toBe(true);
     expect(res.config.paths.uniModules).toBe('uni_modules');
     expect(res.config.defaultDesignPack).toBe('@monok/sculpted-solid');
+
+    const doc = doctorProject({ cwd: dir, registryDir });
+    expect(doc.ok).toBe(true);
+    expect(doc.checks.find((c) => c.name === 'monok-config')?.status).toBe('pass');
+    expect(doc.checks.find((c) => c.name === 'registry-index')?.status).toBe('pass');
   });
 });

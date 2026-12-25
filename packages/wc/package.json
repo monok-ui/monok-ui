@@ -153,6 +153,46 @@
       "types": "./dist/alert-dialog-register.d.ts",
       "import": "./dist/alert-dialog-register.js",
       "default": "./dist/alert-dialog-register.js"
+    },
+    "./copy-button": {
+      "types": "./dist/copy-button.d.ts",
+      "import": "./dist/copy-button.js",
+      "default": "./dist/copy-button.js"
+    },
+    "./copy-button/register": {
+      "types": "./dist/copy-button-register.d.ts",
+      "import": "./dist/copy-button-register.js",
+      "default": "./dist/copy-button-register.js"
+    },
+    "./tag": {
+      "types": "./dist/tag.d.ts",
+      "import": "./dist/tag.js",
+      "default": "./dist/tag.js"
+    },
+    "./tag/register": {
+      "types": "./dist/tag-register.d.ts",
+      "import": "./dist/tag-register.js",
+      "default": "./dist/tag-register.js"
+    },
+    "./notice-bar": {
+      "types": "./dist/notice-bar.d.ts",
+      "import": "./dist/notice-bar.js",
+      "default": "./dist/notice-bar.js"
+    },
+    "./notice-bar/register": {
+      "types": "./dist/notice-bar-register.d.ts",
+      "import": "./dist/notice-bar-register.js",
+      "default": "./dist/notice-bar-register.js"
+    },
+    "./avatar-group": {
+      "types": "./dist/avatar-group.d.ts",
+      "import": "./dist/avatar-group.js",
+      "default": "./dist/avatar-group.js"
+    },
+    "./avatar-group/register": {
+      "types": "./dist/avatar-group-register.d.ts",
+      "import": "./dist/avatar-group-register.js",
+      "default": "./dist/avatar-group-register.js"
     }
   },
   "files": [

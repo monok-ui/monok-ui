@@ -44,9 +44,17 @@ import { MkColorSwatch, MkScrollArea, MkStatistic } from '@monok-ui/vue';
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 
 function createMockRnPrimitives(): RnPrimitives {
-  const View = ({ children, ...rest }: any) => React.createElement('div', rest, children);
+  const stripRnProps = ({
+    accessibilityRole: _r,
+    accessibilityState: _s,
+    accessibilityValue: _v,
+    accessibilityLabel: _l,
+    ...domProps
+  }: any) => domProps;
+
+  const View = ({ children, ...rest }: any) => React.createElement('div', stripRnProps(rest), children);
   const Text = ({ children, onPress, ...rest }: any) =>
-    React.createElement('span', { ...rest, onClick: onPress }, children);
+    React.createElement('span', { ...stripRnProps(rest), onClick: onPress }, children);
   const Pressable = ({ children, onPress, onPressIn, onPressOut, disabled, ...rest }: any) =>
     React.createElement(
       'button',
@@ -56,13 +64,13 @@ function createMockRnPrimitives(): RnPrimitives {
         onMouseDown: onPressIn,
         onMouseUp: onPressOut,
         onClick: onPress,
-        ...rest,
+        ...stripRnProps(rest),
       },
       children
     );
   const TextInput = ({ onChangeText, ...rest }: any) =>
     React.createElement('input', {
-      ...rest,
+      ...stripRnProps(rest),
       onChange: (e: any) => onChangeText?.(e.target.value),
     });
 

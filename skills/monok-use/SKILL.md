@@ -1,57 +1,62 @@
 ---
 name: monok-use
-description: Discover, evaluate, plan, and safely install Monok UI marketplace components across React Web, Vue Web, React Native, and uni-app using @monok-ui/mcp and the monok CLI. Use whenever adding UI components to a project that uses Monok UI.
+description: Discover, evaluate, plan, doctor, and safely install Monok UI marketplace components across React Web, Vue Web, Angular, React Native, uni-app, and Light DOM Web Components using @monok-ui/mcp and the monok CLI.
 ---
 
 # Monok UI — Component Discovery & Safe Adoption (`monok-use`)
 
-Use this workflow whenever a user wants to find, compare, or add UI components from the **Monok UI** open component marketplace.
+Use this workflow whenever a user wants to find, compare, bootstrap, audit, or add UI components from the **Monok UI** open component marketplace.
 
 ## Non-Negotiable Rules
 
-1. **Query before guessing**: Never guess whether a component supports a specific `(design pack × framework × platform)` combination. Monok UI is intentionally **sparse** — always check `@monok-ui/mcp` or `registry/index.json`.
-2. **Respect out-of-scope boundaries**: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope. Compose third-party chart or editor libraries inside Monok layout/overlay containers (`Card`, `Dialog`, `Sheet`) instead of searching for Monok chart/editor primitives.
+1. **Query before guessing**: Never guess whether a component supports a specific `(design pack × framework × platform)` combination. Monok UI is intentionally **sparse** — always check `@monok-ui/mcp`, `monok search`, or `registry/index.json`.
+2. **Respect out-of-scope boundaries**: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope. Compose third-party chart or editor libraries inside Monok layout/overlay containers (`Card`, `Dialog`, `Sheet`, `CodeBlock`).
 3. **Preview before writing**: Always run `plan_install` (MCP) or `monok add ... --dry-run` (CLI) before writing files to inspect files, npm dependencies, native rebuild requirements, and graded fallback semantics.
-4. **Never lose user edits**: Always check `monok status` or `monok diff` before upgrading or reinstalling source-distributed components.
+4. **Never lose user edits**: Always check `monok status`, `monok diff`, or `monok doctor` before upgrading or reinstalling source-distributed components.
 5. **Graded visual fallback only**: Visual and motion capabilities may degrade gracefully (e.g. Liquid Glass falling back to translucent solid under Reduce Transparency); never accept silent functional degradation.
 
 ## Step-by-Step Workflow
 
-### 1. Discover matching components via `@monok-ui/mcp`
-Call `search_components` with the project's exact target:
-- `query`: component role or keyword (e.g., `"button"`, `"sheet"`, `"flight"`)
-- `framework`: `react | vue | uni-app | react-native | wc`
+### 0. Bootstrap or audit a project
+```sh
+monok init --framework react --platform web --design @monok/sculpted-solid
+monok doctor
+```
+
+### 1. Discover matching components via `@monok-ui/mcp` or CLI
+Call `search_components` (MCP) or `monok search <query> --json` (CLI) with the project's exact target:
+- `query`: role or keyword (e.g., `"button"`, `"sheet"`, `"carousel"`, `"approval"`, `"flight"`)
+- `framework`: `react | vue | angular | uni-app | react-native | wc | swift | kotlin | css`
 - `platform`: `web | h5 | mp-weixin-webview | mp-weixin-skyline | mp-alipay | app-vue-ios | app-vue-android | ios | android`
-- `design` *(optional)*: e.g., `sculpted-solid`, `editorial`, `liquid-glass`
-- `verifiedOnly`: default `true` for production apps; set `false` when explicitly exploring `community` components like `@community/flight-card`.
+- `design` *(optional)*: `sculpted-solid`, `editorial`, `liquid-glass`
+- `maturity` *(optional)*: `stable | preview | experimental | deprecated`
+- `verifiedOnly`: default `true` for production apps; set `false` when exploring community packages.
 
-Read each candidate's `ai.useWhen`, `ai.avoidWhen`, `verificationTier` (`official | curated | verified | community`), and `matchingTargets`.
+Use `compare_design_packs` (MCP) to summarize all registered Design Packs, artifact counts, and framework coverage.
 
-### 2. Inspect full manifest & target matrix
-Call `get_component_manifest({ id })` (or run `monok inspect <id>`):
-- Verify the target implementation's `maturity` (`stable | preview | experimental | deprecated`).
-- Confirm `license === "MIT"` and check whether a `behaviorContract` (e.g., `@monok/button@1.0.0`) is satisfied.
-- Note platform boundaries (for example, arbitrary-children overlays such as `@monok/solid-sheet` remain platform-owned and use a single `<page-container>` `OverlayHost` on WeChat Mini-Program).
+### 2. Inspect full manifest & verification records
+Call `get_component_manifest({ id })` or run `monok inspect <id>`:
+- Check `maturity` and `verificationTier` (`official | curated | verified | community`).
+- Inspect independent verification records (including Tahoe Swift 6.3 / Xcode 26.6 Simulator and Kotlin `android-36 -Werror` JVM records on `@monok/native-services`).
+- Confirm `license === "MIT"` and verify platform boundaries (arbitrary-children overlays remain platform-owned; WeChat MP uses one `<page-container>` `OverlayHost` per page).
 
 ### 3. Plan installation impact
-Call `plan_install({ id, framework, platform, renderer, capabilities })` (or run `monok add <id> --framework <fw> --platform <plat> --dry-run`):
-- Review `requiresNativeRebuild`: if `true`, explicitly warn the user that an iOS/Android native rebuild (Expo Dev Client / CocoaPods / Gradle / UTS) is required.
-- Review `missingRequiredCapabilities` and `missingOptionalCapabilities` plus `fallback` behavior.
-- Review target file paths, npm `dependencies`, and `peerDependencies`.
-- Confirm zero third-party install scripts are executed.
+Call `plan_install({ id, framework, platform, renderer, capabilities })` or run:
+```sh
+monok add <id> --framework <fw> --platform <plat> --dry-run
+```
+Review `requiresNativeRebuild`, missing capabilities, `fallback`, dependencies, and zero install-script guarantees.
 
 ### 4. Install & verify lockfile hygiene
-Run the exact command produced by `plan_install`:
 ```sh
 monok add <id> --framework <fw> --platform <plat> --yes
-```
-Then verify local integrity and detect any future modifications:
-```sh
 monok status
 monok diff
+monok doctor
 ```
 
 ## Reference Links
 - Architecture overview: [ARCHITECTURE.md](../../docs/ARCHITECTURE.md)
-- Sparse validation catalog: [COMPONENT_CATALOG.md](../../docs/COMPONENT_CATALOG.md)
-- Static fixture registry index: [registry/index.json](../../registry/index.json)
+- Catalog & roadmap: [COMPONENT_CATALOG.md](../../docs/COMPONENT_CATALOG.md)
+- Live static index: [registry/index.json](../../registry/index.json)
+- LLM summary catalog: [registry/llms.txt](../../registry/llms.txt)

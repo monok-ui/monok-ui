@@ -33,6 +33,7 @@ describe('@monok-ui/mcp', () => {
       'get_component_manifest',
       'plan_install',
       'validate_manifest',
+      'compare_design_packs',
     ]);
   });
 
@@ -133,5 +134,17 @@ describe('@monok-ui/mcp', () => {
     expect(txt).toContain('@monok/solid-button');
     expect(txt).toContain('@community/flight-card');
     expect(txt).toContain('out of scope');
+  });
+
+  it('compares registered design packs and filters by maturity', () => {
+    const compared = store.compareDesignPacks();
+    expect(compared.total).toBeGreaterThanOrEqual(3);
+    const ids = compared.packs.map((p) => p.designPack);
+    expect(ids).toContain('@monok/sculpted-solid');
+    expect(ids).toContain('@monok/editorial');
+    expect(ids).toContain('@monok/liquid-glass');
+
+    const previewOnly = store.searchComponents({ maturity: 'preview' });
+    expect(previewOnly.total).toBeGreaterThan(20);
   });
 });
