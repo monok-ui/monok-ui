@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 4cf6538
 
 ## Summary
 Replaced hardcoded inline `paddingLeft` and `textAlign: 'left'` in `packages/react/src/wave7.tsx` (`TreeView`) and `packages/vue/src/wave9-parity.ts` (`MkTreeView`) with CSS logical properties (`paddingInlineStart`, `textAlign: 'start'`) so nested tree hierarchies mirror properly under `dir="rtl"`.

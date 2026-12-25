@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 4cf6538
 
 ## Summary
 - `PinInput` (`packages/react/src/controls.tsx`): routed multi-character `onChange` values (iOS Safari `autocomplete="one-time-code"` autofill) through `PASTE` with `index`, wired `onPaste` with slot `index`, and set `inputMode="numeric"` when `numericOnly` is true.

@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 4cf6538
 
 ## Issues Found in Audit
 1. `createComboboxMachine` allocated a new `filteredItems` array on every `getSnapshot()` call when filtering options, breaking referential stability under React 19 `useSyncExternalStore`.

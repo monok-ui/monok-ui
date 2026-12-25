@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 4cf6538
 
 ## Summary
 Replaced `marginLeft` with `marginStart` in `packages/react-native/src/wave8.tsx` (`AvatarGroup`) so avatar overlap mirrors cleanly when `I18nManager.isRTL` is active.

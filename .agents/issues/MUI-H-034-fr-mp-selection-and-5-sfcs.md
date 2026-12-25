@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 4cf6538
 
 ## Summary
 - Added pure zero-DOM ES2022 `packages/mp/src/selection.ts` exporting `createMpSelectionModel` supporting `single` / `multiple` modes, `toggle`, `toggleAll`, `selectAll`, `clear`, `isSelected`, `setKeys`, `setMode`, `subscribe`, `allSelected`, `someSelected`, `indeterminate`, and disabled key exclusion.

@@ -6,7 +6,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 4cf6538
 
 ## Summary
 Benchmarked VueUse, usehooks-ts, and Angular CDK `BreakpointObserver` / `MediaMatcher` / `Clipboard` patterns for SSR-hydration-safe `matchMedia` hooks (`prefers-reduced-motion`, `prefers-color-scheme`, `forced-colors`), clipboard fallback, and pure viewport/infinite-scroll helpers.

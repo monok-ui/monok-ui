@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 4cf6538
 
 ## Issues Found in Audit
 1. `project()` in `packages/core/src/machines/pin-input.ts` allocated a fresh `cells` array on every `getSnapshot()` call instead of memoizing by `(length, value)`.

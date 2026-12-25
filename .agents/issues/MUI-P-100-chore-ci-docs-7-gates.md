@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 4cf6538
 
 ## Summary
 Updated `.github/workflows/ci.yml` and `docs/TESTING_AND_QUALITY_GATES.md` to reflect all **7 permanent mechanical verification gates** (adding Gate 7 `scripts/verify-adapter-invariants.ts`).

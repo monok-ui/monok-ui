@@ -5,7 +5,7 @@
 - **Owner**: helium
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 4cf6538
 
 ## Summary
 - Created `docs/COMMUNITY_SUBMISSION_GUIDE.md` covering end-to-end MIT community contribution: `schemaVersion: "1"` manifest fields, `isSafeRelativePath` rules, zero `installScript` and forbidden supply-chain keys, SHA-256 digest generation and Gate 6 `scripts/verify-manifest-hashes.ts`, `monok validate`, `monok stats`, the three reference templates (`@community/flight-card`, `@community/ai-status-card`, `@community/metric-tile`), and a PR checklist.

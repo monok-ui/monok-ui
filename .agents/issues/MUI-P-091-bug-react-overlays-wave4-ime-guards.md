@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 4cf6538
 
 ## Summary
 Mechanical IME guard audit flagged `packages/react/src/overlays.tsx` and `packages/react/src/wave4.tsx`. Added `isImeComposing(event)` checks on every `Enter`/`Escape` keydown handler across `Tooltip`, `Popover`, `HoverCard`, `ContextMenu`, `FileUpload`, and `Fab`.
