@@ -4,7 +4,15 @@ All notable changes to **Monok UI** are recorded here chronologically.
 
 ## Unreleased (2026-12-26)
 
-### Waves 10–12 (`MUI-P-036..044`, `MUI-H-016..020`)
+### Waves 14–16 (`MUI-P-049..066`, `MUI-H-021..025`)
+- **RTL Logical CSS, Forced-Colors HCM & Mobile WebView**: Upgraded all 3 Design Packs (`Sculpted Solid` 23 CSS, `Editorial` 11 zero-blur CSS, `Liquid Glass` 11 optical CSS) to CSS logical properties, `@media (forced-colors: active)` system colors, `touch-action: manipulation`, `-webkit-tap-highlight-color: transparent`, `env(safe-area-inset-bottom)`, and `100dvh`; added balanced `stripForcedColorsMedia` for MP WXSS.
+- **Wave 15 Accessibility & Productivity Primitives**: Added zero-DOM `@monok-ui/core` modules (`editable`, `live-announcer`, `scroll-area`), SSR-safe `@monok-ui/dom` `announce()` ZWSP repeat toggle, and React / Vue / Angular / RN (`Editable`, `LiveRegion`) adapters + `EmptyState` configurable heading order.
+- **Multi-Author Community Proof**: Added 2nd independent source template `@community/ai-status-card` (React/Vue + SHA-256 verification + CLI tamper rejection test); registry reached **90 MIT manifests**, **210 target impls**, **200 verified package exports**.
+- **Native Cross-Platform Parity Bug Fixes (Tahoe Verified)**: Fixed Swift `MonokDatePickerService.swift` hardcoded `yyyy-MM-dd` in `.time`/`.datetime` modes (**9/9** `swift test` + universal Simulator `BUILD SUCCEEDED`); extracted pure Kotlin `toAndroidArgbHex` + added `TimePickerDialog` `.time` parity in `MonokDatePickerService.kt` (**26/26** JDK 17 `-Werror`).
+- **Showcase, Starters, Tokens & Docs**: Added `examples/flagship-app.html` (live LTR/RTL), `examples/apps/{expo-rn-starter,uni-app-starter}`, `@monok-ui/tokens` `diffDesignPackTokens`, `docs/PHYSICAL_DEVICE_CHECKLIST.md`, `docs/MIGRATION_AND_INTEGRATION.md`, and `packages/{styles,dom}/README.md`.
+- **Helium Platforms**: `@monok-ui/wc` expanded to **22 elements (26/26 tests)**; `@monok-ui/mp` added `date-range.ts` and expanded to **25 SFCs (9/9 tests)**; `website/smoke-check.mjs` passed **143/143 checks**. Repo-wide Vitest reached **161 tests across 30 files** with all 5 mechanical gates passing.
+
+### Waves 10–13 (`2157f48` / `3c8a7a1`)
 - Added **GitHub Actions CI** ([`.github/workflows/ci.yml`](./.github/workflows/ci.yml)) covering Ubuntu full suite + 5 mechanical gates and macOS Swift tests.
 - Added **`monok doctor`** CLI health check (`node-version`, `monok.json`, `registry/index.json`, `monok.lock`).
 - Upgraded **`@monok-ui/mcp`** with `angular` enum, `maturity` filter, and 5th tool `compare_design_packs` (`mcp.test.ts` 8/8).

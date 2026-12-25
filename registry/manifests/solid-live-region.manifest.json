@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-live-region",
+  "name": "Sculpted Solid LiveRegion",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "behaviorContract": {
+    "id": "@monok/live-announcer",
+    "version": "1.0.0"
+  },
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Polite/assertive ARIA live region primitive paired with @monok-ui/dom's SSR-safe singleton announcer (ZWSP toggle for consecutive duplicate messages).",
+    "useWhen": [
+      "Announcing search result counts, clipboard copy feedback, inline save confirmations, or async errors to screen readers"
+    ],
+    "avoidWhen": [
+      "Visual transient notifications needing dismiss controls (pair with @monok/solid-toast)"
+    ],
+    "composition": [
+      "Pair with @monok/solid-editable or @monok/solid-copy-button for non-visual AT feedback"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave15" },
+      "dependencies": { "@monok-ui/core": "^0.2.0" },
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["aria-live", "polite-assertive", "visually-hidden"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave15" },
+      "dependencies": { "@monok-ui/core": "^0.2.0" },
+      "peerDependencies": { "vue": "^3.5.0" },
+      "features": ["aria-live", "polite-assertive", "visually-hidden"]
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "subpath": "." },
+      "dependencies": { "@monok-ui/core": "^0.2.0" },
+      "peerDependencies": { "@angular/core": ">=17.0.0" },
+      "features": ["aria-live", "standalone-component"]
+    },
+    {
+      "id": "rn-ios",
+      "target": { "framework": "react-native", "platform": "ios", "renderer": "fabric" },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": { "name": "@monok-ui/react-native", "version": "^0.2.0", "subpath": "." },
+      "dependencies": { "@monok-ui/core": "^0.2.0" },
+      "features": ["accessibility-live-region"]
+    }
+  ]
+}

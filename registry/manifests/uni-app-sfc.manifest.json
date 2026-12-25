@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui/monok-ui",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, FormValidation models, and 20 easycom Vue 3 SFC templates.",
+    "summary": "Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, FormValidation models, and 25 easycom Vue 3 SFC templates.",
     "useWhen": ["Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals"],
     "avoidWhen": ["Browser-only React/Vue apps (use @monok-ui/react or @monok-ui/vue)"]
   },
@@ -25,11 +25,12 @@
         "fallback": "Uses single page-level <page-container> OverlayHost and hover-class touch feedback without DOM globals."
       },
       "features": [
-        "overlay-host", "index-bar", "countdown", "swipe-cell", "carousel", "picker", "form-validation",
-        "20-easycom-sfcs", "mk-button", "mk-switch", "mk-checkbox", "mk-sheet",
+        "overlay-host", "index-bar", "countdown", "swipe-cell", "carousel", "picker", "date-range", "form-validation",
+        "25-easycom-sfcs", "mk-button", "mk-switch", "mk-checkbox", "mk-sheet",
         "mk-action-sheet", "mk-notice-bar", "mk-price", "mk-result", "mk-count-down",
         "mk-avatar-group", "mk-timeline", "mk-tag", "mk-stepper", "mk-fab", "mk-empty",
-        "mk-form-field", "mk-password-input", "mk-descriptions", "mk-code-block", "mk-banner"
+        "mk-form-field", "mk-password-input", "mk-descriptions", "mk-code-block", "mk-banner",
+        "mk-date-range", "mk-card", "mk-list-cell", "mk-search-bar", "mk-progress"
       ]
     },
     {
@@ -38,7 +39,7 @@
       "distribution": "package",
       "maturity": "preview",
       "package": { "name": "@monok-ui/mp", "version": "^0.3.0", "subpath": "." },
-      "features": ["overlay-host", "index-bar", "countdown", "swipe-cell", "carousel", "picker", "form-validation", "20-easycom-sfcs"]
+      "features": ["overlay-host", "index-bar", "countdown", "swipe-cell", "carousel", "picker", "date-range", "form-validation", "25-easycom-sfcs"]
     }
   ]
 }

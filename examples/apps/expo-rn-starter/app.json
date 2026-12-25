@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Monok Expo Starter",
+    "slug": "monok-expo-starter",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "ui.monok.starter"
+    },
+    "android": {
+      "package": "ui.monok.starter"
+    }
+  }
+}

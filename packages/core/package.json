@@ -186,6 +186,18 @@
     "./date-range": {
       "types": "./dist/machines/date-range.d.ts",
       "import": "./dist/machines/date-range.js"
+    },
+    "./editable": {
+      "types": "./dist/machines/editable.d.ts",
+      "import": "./dist/machines/editable.js"
+    },
+    "./live-announcer": {
+      "types": "./dist/machines/live-announcer.d.ts",
+      "import": "./dist/machines/live-announcer.js"
+    },
+    "./scroll-area": {
+      "types": "./dist/machines/scroll-area.d.ts",
+      "import": "./dist/machines/scroll-area.js"
     }
   },
   "scripts": {

@@ -1,0 +1,17 @@
+{
+  "name": "monok-uni-app-starter",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev:mp-weixin": "uni -p mp-weixin",
+    "dev:h5": "uni",
+    "monok:doctor": "monok doctor"
+  },
+  "dependencies": {
+    "@monok-ui/core": "^0.2.0",
+    "@monok-ui/design-sculpted-solid": "^0.2.0",
+    "@monok-ui/mp": "^0.3.0",
+    "vue": "^3.5.0"
+  }
+}

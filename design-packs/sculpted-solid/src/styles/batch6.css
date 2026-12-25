@@ -68,22 +68,24 @@
     position: fixed;
     top: 0;
     bottom: 0;
-    right: 0;
+    inset-inline-end: 0;
     z-index: 65;
     width: min(400px, 92vw);
+    height: 100dvh;
     padding: 22px;
+    padding-bottom: max(22px, env(safe-area-inset-bottom));
     background: var(--mk-solid-surface);
     color: var(--mk-solid-fg-primary);
-    border-left: 1px solid var(--mk-solid-border);
+    border-inline-start: 1px solid var(--mk-solid-border);
     box-shadow: var(--mk-solid-shadow-floating);
     font-family: var(--mk-solid-font-sans);
     overflow-y: auto;
   }
 
   [data-mk-design="solid"] [data-scope="drawer"][data-part="panel"][data-side="left"] {
-    right: auto;
-    left: 0;
-    border-left: 0;
-    border-right: 1px solid var(--mk-solid-border);
+    inset-inline-end: auto;
+    inset-inline-start: 0;
+    border-inline-start: 0;
+    border-inline-end: 1px solid var(--mk-solid-border);
   }
 }

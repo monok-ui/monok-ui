@@ -42,3 +42,6 @@ export * from './machines/tour.js';
 export * from './machines/transfer.js';
 export * from './machines/mentions.js';
 export * from './machines/date-range.js';
+export * from './machines/editable.js';
+export * from './machines/live-announcer.js';
+export * from './machines/scroll-area.js';

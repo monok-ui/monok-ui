@@ -28,29 +28,42 @@ data class MonokThemePayload(
 
     companion object {
         /**
+         * Normalizes `#RGB`, `#RRGGBB`, or CSS `#RRGGBBAA` into Android `#AARRGGBB`.
+         * Pure Kotlin helper (zero `android.graphics.Color` dependency) so JVM tests
+         * can verify hex validation and CSS RGBA -> Android ARGB rotation directly.
+         */
+        fun toAndroidArgbHex(hex: String?): String? {
+            if (hex.isNullOrBlank()) return null
+            val trimmed = hex.trim()
+            val raw = if (trimmed.startsWith("#")) trimmed.substring(1) else trimmed
+            if (raw.isEmpty() || !raw.all { it in '0'..'9' || it in 'a'..'f' || it in 'A'..'F' }) {
+                return null
+            }
+            val upper = raw.uppercase()
+            return when (upper.length) {
+                3 -> {
+                    val r = upper[0]
+                    val g = upper[1]
+                    val b = upper[2]
+                    "#FF$r$r$g$g$b$b"
+                }
+                6 -> "#FF$upper"
+                8 -> {
+                    val rgb = upper.substring(0, 6)
+                    val alpha = upper.substring(6, 8)
+                    "#$alpha$rgb"
+                }
+                else -> null
+            }
+        }
+
+        /**
          * Parses `#RGB`, `#RRGGBB`, or CSS `#RRGGBBAA` safely without crashing.
          * Converts CSS RGBA ordering (`#RRGGBBAA`) to Android ARGB (`#AARRGGBB`)
          * so alpha tokens match iOS `MonokThemePayload.parseHexRGBA`.
          */
         fun parseColorOrNull(hex: String?): Int? {
-            if (hex.isNullOrBlank()) return null
-            val trimmed = hex.trim()
-            val raw = if (trimmed.startsWith("#")) trimmed.substring(1) else trimmed
-            val argbHex = when (raw.length) {
-                3 -> {
-                    val r = raw[0]
-                    val g = raw[1]
-                    val b = raw[2]
-                    "#FF$r$r$g$g$b$b"
-                }
-                6 -> "#FF$raw"
-                8 -> {
-                    val rgb = raw.substring(0, 6)
-                    val alpha = raw.substring(6, 8)
-                    "#$alpha$rgb"
-                }
-                else -> return null
-            }
+            val argbHex = toAndroidArgbHex(hex) ?: return null
             return try {
                 Color.parseColor(argbHex)
             } catch (_: IllegalArgumentException) {

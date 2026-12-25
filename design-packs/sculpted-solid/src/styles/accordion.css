@@ -16,8 +16,8 @@
     content: "";
     position: absolute;
     top: 0;
-    left: 16px;
-    right: 0;
+    inset-inline-start: 16px;
+    inset-inline-end: 0;
     height: 1px;
     background: var(--mk-solid-hairline);
   }
@@ -37,7 +37,7 @@
     font-weight: 600;
     letter-spacing: -0.015em;
     cursor: pointer;
-    text-align: left;
+    text-align: start;
   }
 
   [data-mk-design="solid"] [data-scope="accordion"][data-part="trigger"]:focus-visible {

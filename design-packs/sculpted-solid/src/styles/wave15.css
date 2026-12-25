@@ -1,0 +1,138 @@
+@layer monok.components {
+  /* Wave 15: Editable, LiveRegion, EmptyState, ScrollArea (zero-blur, RTL logical CSS) */
+  [data-mk-design="solid"] [data-scope="editable"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    font-family: var(--mk-solid-font-sans);
+  }
+
+  [data-mk-design="solid"] [data-scope="editable"] [data-part="preview"] {
+    border: 1px solid transparent;
+    border-radius: var(--mk-solid-radius-control);
+    background: transparent;
+    color: var(--mk-solid-fg-primary);
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    text-align: start;
+    padding-block: 4px;
+    padding-inline: 8px;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  [data-mk-design="solid"] [data-scope="editable"] [data-part="preview"]:hover:not([disabled]) {
+    background: var(--mk-solid-well);
+    border-color: var(--mk-solid-hairline);
+  }
+
+  [data-mk-design="solid"] [data-scope="editable"] [data-part="preview"][data-empty="true"] {
+    color: var(--mk-solid-fg-muted);
+  }
+
+  [data-mk-design="solid"] [data-scope="editable"] [data-part="input"] {
+    border: 1px solid var(--mk-solid-accent);
+    border-radius: var(--mk-solid-radius-control);
+    background: var(--mk-solid-surface);
+    color: var(--mk-solid-fg-primary);
+    font-family: inherit;
+    font-size: inherit;
+    padding-block: 4px;
+    padding-inline: 8px;
+    outline: none;
+    box-shadow: 0 0 0 3px var(--mk-solid-action-soft);
+  }
+
+  [data-mk-design="solid"] [data-scope="live-region"][data-hidden="true"] {
+    position: fixed;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+    pointer-events: none;
+  }
+
+  [data-mk-design="solid"] [data-scope="empty-state"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    padding-block: 36px;
+    padding-inline: 24px;
+    border-radius: var(--mk-solid-radius-card);
+    border: 1px solid var(--mk-solid-border);
+    background: var(--mk-solid-surface);
+    color: var(--mk-solid-fg-primary);
+    font-family: var(--mk-solid-font-sans);
+  }
+
+  [data-mk-design="solid"] [data-scope="empty-state"] [data-part="title"] {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  [data-mk-design="solid"] [data-scope="empty-state"] [data-part="description"] {
+    margin: 0;
+    max-width: 40ch;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--mk-solid-fg-secondary);
+  }
+
+  [data-mk-design="solid"] [data-scope="empty-state"] [data-part="actions"] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  [data-mk-design="solid"] [data-scope="scroll-area"][data-part="root"] {
+    position: relative;
+    overflow: hidden;
+  }
+
+  [data-mk-design="solid"] [data-scope="scroll-area"] [data-part="viewport"] {
+    overflow: auto;
+    scrollbar-width: thin;
+    padding-inline-end: 8px;
+  }
+
+  [data-mk-design="solid"] [data-scope="scroll-area"] [data-part="scrollbar"] {
+    position: absolute;
+    inset-block: 4px;
+    inset-inline-end: 2px;
+    width: 6px;
+    pointer-events: none;
+  }
+
+  [data-mk-design="solid"] [data-scope="scroll-area"] [data-part="thumb"] {
+    width: 100%;
+    border-radius: 9999px;
+    background: var(--mk-solid-hairline);
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="solid"] [data-scope="editable"] [data-part="preview"],
+    [data-mk-design="solid"] [data-scope="editable"] [data-part="input"],
+    [data-mk-design="solid"] [data-scope="empty-state"][data-part="root"] {
+      border: 1px solid ButtonText;
+      background: Canvas;
+      color: CanvasText;
+      box-shadow: none;
+    }
+
+    [data-mk-design="solid"] [data-scope="scroll-area"] [data-part="thumb"] {
+      background: Highlight;
+    }
+  }
+}

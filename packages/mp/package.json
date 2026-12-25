@@ -44,6 +44,10 @@
       "types": "./dist/form-validation.d.ts",
       "import": "./dist/form-validation.js"
     },
+    "./date-range": {
+      "types": "./dist/date-range.d.ts",
+      "import": "./dist/date-range.js"
+    },
     "./sfc/*": "./sfc/*"
   },
   "scripts": {

@@ -2,6 +2,7 @@ package monok.core
 
 import android.app.Activity
 import android.app.DatePickerDialog
+import android.app.TimePickerDialog
 import android.os.Looper
 import java.util.Locale
 
@@ -33,8 +34,22 @@ sealed class DatePickerResult {
  */
 object MonokDatePickerService {
     private val ISO_DATE_REGEX = Regex("^(\\d{4})-(\\d{2})-(\\d{2})$")
+    private val ISO_TIME_REGEX = Regex("^(\\d{2}):(\\d{2})$")
 
     data class DateParts(val year: Int, val month: Int, val day: Int)
+    data class TimeParts(val hour: Int, val minute: Int)
+
+    fun parseIsoTime(time: String?): TimeParts? {
+        if (time == null) return null
+        val match = ISO_TIME_REGEX.matchEntire(time.trim()) ?: return null
+        val h = match.groupValues[1].toIntOrNull() ?: return null
+        val m = match.groupValues[2].toIntOrNull() ?: return null
+        if (h !in 0..23 || m !in 0..59) return null
+        return TimeParts(h, m)
+    }
+
+    fun formatIsoTime(hour: Int, minute: Int): String =
+        String.format(Locale.US, "%02d:%02d", hour.coerceIn(0, 23), minute.coerceIn(0, 59))
 
     fun parseIsoDate(iso: String?): DateParts? {
         if (iso == null) return null
@@ -83,6 +98,36 @@ object MonokDatePickerService {
         val showBlock = Runnable {
             if (activity.isFinishing || activity.isDestroyed) {
                 completion(DatePickerResult.Unavailable(request.presentationId))
+                return@Runnable
+            }
+            if (request.mode == DatePickerMode.TIME) {
+                val initialTime = parseIsoTime(request.valueIso) ?: TimeParts(9, 0)
+                var settled = false
+                val timeDialog = TimePickerDialog(
+                    activity,
+                    { _, hourOfDay, minute ->
+                        if (settled) return@TimePickerDialog
+                        settled = true
+                        completion(
+                            DatePickerResult.Selected(
+                                request.presentationId,
+                                formatIsoTime(hourOfDay, minute)
+                            )
+                        )
+                    },
+                    initialTime.hour,
+                    initialTime.minute,
+                    true
+                )
+                if (!request.title.isNullOrBlank()) {
+                    timeDialog.setTitle(request.title)
+                }
+                timeDialog.setOnCancelListener {
+                    if (settled) return@setOnCancelListener
+                    settled = true
+                    completion(DatePickerResult.Cancelled(request.presentationId))
+                }
+                timeDialog.show()
                 return@Runnable
             }
             var settled = false

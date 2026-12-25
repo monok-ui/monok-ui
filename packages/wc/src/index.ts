@@ -112,3 +112,27 @@ export {
   MonokAvatarGroupElement,
   registerMonokAvatarGroup,
 } from './avatar-group.js';
+export {
+  MONOK_CAROUSEL_TAG,
+  MonokCarouselElement,
+  registerMonokCarousel,
+  type MonokCarouselChangeDetail,
+} from './carousel.js';
+export {
+  MONOK_TIMELINE_TAG,
+  MonokTimelineElement,
+  registerMonokTimeline,
+  type MonokTimelineOrientation,
+} from './timeline.js';
+export {
+  MONOK_CODE_BLOCK_TAG,
+  MonokCodeBlockElement,
+  registerMonokCodeBlock,
+  type MonokCodeBlockCopyDetail,
+} from './code-block.js';
+export {
+  MONOK_PASSWORD_INPUT_TAG,
+  MonokPasswordInputElement,
+  registerMonokPasswordInput,
+  type MonokPasswordVisibilityDetail,
+} from './password-input.js';

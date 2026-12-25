@@ -18,3 +18,4 @@ export * from './wave5.js';
 export * from './wave6.js';
 export * from './wave7.js';
 export * from './wave8.js';
+export * from './wave15.js';

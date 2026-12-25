@@ -1,17 +1,28 @@
 {
   "schemaVersion": "1",
   "id": "@monok/solid-scroll-area",
-  "name": "Sculpted Solid Scroll Area",
+  "name": "Sculpted Solid ScrollArea",
   "version": "0.2.0",
   "kind": "component",
   "license": "MIT",
   "author": "Monok UI Core Team",
   "repository": "https://github.com/monok-ui/monok-ui",
+  "behaviorContract": {
+    "id": "@monok/scroll-area",
+    "version": "1.0.0"
+  },
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "Thin-scrollbar bounded scroll container with touch momentum scrolling.",
-    "useWhen": ["Sidebars, long option panels, code blocks, and constrained modal bodies"],
-    "avoidWhen": ["Massive virtualized tables requiring windowing"]
+    "summary": "Keyboard-focusable native-overflow scroll container backed by zero-DOM computeScrollThumb geometry for crisp custom thumb indicators without sacrificing platform scroll physics.",
+    "useWhen": [
+      "Bounded panels, code viewers, chat logs, and sidebars needing keyboard-scrollable regions and subtle scrollbars"
+    ],
+    "avoidWhen": [
+      "Thousands of uniform rows needing DOM windowing (use @monok/solid-virtual-list)"
+    ],
+    "composition": [
+      "Wrap lists, command results, or code blocks inside a bounded card"
+    ]
   },
   "implementations": [
     {
@@ -19,9 +30,10 @@
       "target": { "framework": "react", "platform": "web" },
       "distribution": "package",
       "maturity": "preview",
-      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave5" },
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave15" },
+      "dependencies": { "@monok-ui/core": "^0.2.0" },
       "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
-      "features": ["thin-scrollbar", "touch-momentum"]
+      "features": ["native-overflow", "keyboard-scrollable", "compute-scroll-thumb", "rtl-logical-css"]
     },
     {
       "id": "vue-web",
@@ -30,7 +42,7 @@
       "maturity": "preview",
       "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave5" },
       "peerDependencies": { "vue": "^3.5.0" },
-      "features": ["thin-scrollbar"]
+      "features": ["native-overflow", "keyboard-scrollable"]
     }
   ]
 }

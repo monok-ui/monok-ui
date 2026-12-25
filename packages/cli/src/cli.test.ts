@@ -181,4 +181,61 @@ describe('@monok-ui/cli', () => {
     expect(doc.checks.find((c) => c.name === 'monok-config')?.status).toBe('pass');
     expect(doc.checks.find((c) => c.name === 'registry-index')?.status).toBe('pass');
   });
+
+  it('installs 2nd community template @community/ai-status-card (React & Vue) and rejects tampered SHA-256', () => {
+    const reactDir = makeTempDir('monok-cli-ai-react-');
+    const reactRes = addComponent('@community/ai-status-card', {
+      framework: 'react',
+      platform: 'web',
+      yes: true,
+      cwd: reactDir,
+      registryDir,
+    });
+    expect(reactRes.writtenFiles).toEqual([
+      'src/components/monok/AiStatusCard.tsx',
+      'src/components/monok/ai-status-card.css',
+    ]);
+
+    const vueDir = makeTempDir('monok-cli-ai-vue-');
+    const vueRes = addComponent('@community/ai-status-card', {
+      framework: 'vue',
+      platform: 'web',
+      yes: true,
+      cwd: vueDir,
+      registryDir,
+    });
+    expect(vueRes.writtenFiles).toEqual([
+      'src/components/monok/AiStatusCard.vue',
+      'src/components/monok/ai-status-card.css',
+    ]);
+
+    // Copy registry subset into temp dir and tamper with CSS source to assert SHA-256 guard
+    const tamperedReg = makeTempDir('monok-cli-tampered-reg-');
+    fs.cpSync(path.join(registryDir, 'index.json'), path.join(tamperedReg, 'index.json'));
+    fs.cpSync(
+      path.join(registryDir, 'manifests', 'ai-status-card.manifest.json'),
+      path.join(tamperedReg, 'manifests', 'ai-status-card.manifest.json')
+    );
+    fs.cpSync(
+      path.join(registryDir, 'sources', 'ai-status-card'),
+      path.join(tamperedReg, 'sources', 'ai-status-card'),
+      { recursive: true }
+    );
+    fs.appendFileSync(
+      path.join(tamperedReg, 'sources', 'ai-status-card', 'react-web', 'ai-status-card.css'),
+      '\n/* tampered */\n',
+      'utf8'
+    );
+
+    const targetDir = makeTempDir('monok-cli-tampered-target-');
+    expect(() =>
+      addComponent('@community/ai-status-card', {
+        framework: 'react',
+        platform: 'web',
+        yes: true,
+        cwd: targetDir,
+        registryDir: tamperedReg,
+      })
+    ).toThrow(/SHA-256|integrity|digest|mismatch/i);
+  });
 });

@@ -6,3 +6,4 @@ export * from './swipe-cell.js';
 export * from './carousel.js';
 export * from './picker.js';
 export * from './form-validation.js';
+export * from './date-range.js';

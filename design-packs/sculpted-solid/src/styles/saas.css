@@ -108,7 +108,7 @@
     font-family: var(--mk-solid-font-sans);
     font-size: 13.5px;
     cursor: pointer;
-    text-align: left;
+    text-align: start;
   }
 
   [data-mk-design="solid"] [data-scope="command-palette"][data-part="item"][data-active="true"] {

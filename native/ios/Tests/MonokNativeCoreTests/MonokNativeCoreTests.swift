@@ -140,4 +140,26 @@ final class MonokNativeCoreTests: XCTestCase {
         ]
         XCTAssertEqual(MonokWheelPickerService.normalizeIndices([99, -5], columns: cols), [1, 0])
     }
+
+    func testDatePickerModeFormatting() throws {
+        XCTAssertEqual(MonokDatePickerService.dateFormat(for: .date), "yyyy-MM-dd")
+        XCTAssertEqual(MonokDatePickerService.dateFormat(for: .time), "HH:mm")
+        XCTAssertEqual(MonokDatePickerService.dateFormat(for: .datetime), "yyyy-MM-dd'T'HH:mm")
+
+        let utc = TimeZone(secondsFromGMT: 0)!
+        let dtFormatter = MonokDatePickerService.makeFormatter(for: .datetime, timeZone: utc)
+        let sample = try XCTUnwrap(dtFormatter.date(from: "2026-12-26T14:30"))
+        XCTAssertEqual(
+            MonokDatePickerService.formatOutput(date: sample, mode: .time, minIso: nil, maxIso: nil, timeZone: utc),
+            "14:30"
+        )
+        XCTAssertEqual(
+            MonokDatePickerService.formatOutput(date: sample, mode: .datetime, minIso: nil, maxIso: nil, timeZone: utc),
+            "2026-12-26T14:30"
+        )
+        XCTAssertEqual(
+            MonokDatePickerService.formatOutput(date: sample, mode: .date, minIso: "2026-12-28", maxIso: nil, timeZone: utc),
+            "2026-12-28"
+        )
+    }
 }

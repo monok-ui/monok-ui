@@ -19,7 +19,9 @@
     "./card.css": "./dist/card.css",
     "./tabs.css": "./dist/tabs.css",
     "./alert-dialog.css": "./dist/alert-dialog.css",
-    "./toast.css": "./dist/toast.css"
+    "./toast.css": "./dist/toast.css",
+    "./carousel.css": "./dist/carousel.css",
+    "./avatar-group.css": "./dist/avatar-group.css"
   },
   "files": [
     "dist",

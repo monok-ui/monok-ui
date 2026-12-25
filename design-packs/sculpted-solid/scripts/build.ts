@@ -46,6 +46,8 @@ const componentFiles = [
   'consumer-mobile.css',
   'wave4.css',
   'wave7.css',
+  'wave15.css',
+  'a11y-webview.css',
 ];
 const componentCssChunks: string[] = [];
 
@@ -74,9 +76,32 @@ fs.writeFileSync(path.join(distDir, 'index.css'), fullWebCss, 'utf8');
  * - Adds WeChat `<button>::after { border: none; }` reset
  * - Never globally converts `px` to `rpx`
  */
+function stripForcedColorsMedia(css: string): string {
+  const marker = '@media (forced-colors: active)';
+  let out = css;
+  while (true) {
+    const start = out.indexOf(marker);
+    if (start === -1) break;
+    const openBrace = out.indexOf('{', start);
+    if (openBrace === -1) break;
+    let depth = 0;
+    let end = openBrace;
+    while (end < out.length) {
+      if (out[end] === '{') depth += 1;
+      else if (out[end] === '}') {
+        depth -= 1;
+        if (depth === 0) break;
+      }
+      end += 1;
+    }
+    out = out.slice(0, start) + out.slice(end + 1);
+  }
+  return out;
+}
+
 function transformToMpWxss(tokensWxss: string, componentCss: string[]): string {
   const transformedComponents = componentCss.map((chunk) =>
-    chunk
+    stripForcedColorsMedia(chunk)
       .replace(/@layer\s+[\w.]+\s*\{/g, '')
       .replace(/\n\}\s*$/g, '\n')
       .replace(/\[data-mk-design="solid"\]/g, '.mk-design-solid')
@@ -99,7 +124,10 @@ function transformToMpWxss(tokensWxss: string, componentCss: string[]): string {
   ].join('\n');
 }
 
-const fullMpWxss = transformToMpWxss(compiled.mpWxss, componentCssChunks);
+const fullMpWxss = transformToMpWxss(
+  compiled.mpWxss,
+  componentCssChunks.filter((_, i) => componentFiles[i] !== 'a11y-webview.css')
+);
 fs.writeFileSync(path.join(mpDir, 'index.wxss'), fullMpWxss, 'utf8');
 
 console.log(

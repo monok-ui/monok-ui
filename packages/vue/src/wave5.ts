@@ -51,6 +51,7 @@ export const MkScrollArea = defineComponent({
   name: 'MkScrollArea',
   props: {
     maxHeight: { type: [String, Number], default: 280 },
+    ariaLabel: { type: String, default: undefined },
   },
   setup(props, { slots }) {
     return () =>
@@ -59,13 +60,24 @@ export const MkScrollArea = defineComponent({
         {
           'data-scope': 'scroll-area',
           'data-part': 'root',
-          style: {
-            maxHeight: typeof props.maxHeight === 'number' ? `${props.maxHeight}px` : props.maxHeight,
-            overflow: 'auto',
-            scrollbarWidth: 'thin',
-          },
         },
-        slots.default?.()
+        [
+          h(
+            'div',
+            {
+              'data-part': 'viewport',
+              role: props.ariaLabel ? 'region' : undefined,
+              'aria-label': props.ariaLabel,
+              tabindex: 0,
+              style: {
+                maxHeight: typeof props.maxHeight === 'number' ? `${props.maxHeight}px` : props.maxHeight,
+                overflow: 'auto',
+                scrollbarWidth: 'thin',
+              },
+            },
+            slots.default?.()
+          ),
+        ]
       );
   },
 });

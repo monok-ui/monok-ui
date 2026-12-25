@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-mk-design="solid" data-mk-preset="crisp" data-mk-mode="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Monok UI — Flagship App Showcase (Sculpted Solid · RTL · Zero-Blur)</title>
+  <link rel="stylesheet" href="../design-packs/sculpted-solid/dist/index.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--mk-solid-canvas);
+      color: var(--mk-solid-fg-primary);
+      font-family: var(--mk-solid-font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 20px max(48px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--mk-solid-radius-card);
+      border: 1px solid var(--mk-solid-border);
+      background: var(--mk-solid-surface);
+      box-shadow: var(--mk-solid-shadow-card);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      background: linear-gradient(180deg, var(--mk-solid-ink-top), var(--mk-solid-ink-bottom));
+      color: var(--mk-solid-ink-foreground);
+      box-shadow: var(--mk-solid-shadow-ink-button);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-12 { grid-column: span 12; }
+    @media (max-width: 900px) {
+      .span-7, .span-5, .span-6 { grid-column: span 12; }
+    }
+    .section-eyebrow {
+      margin: 0 0 8px 0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--mk-solid-fg-muted);
+    }
+    .route-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .iata {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .route-track {
+      flex: 1;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--mk-solid-hairline);
+      position: relative;
+    }
+    .route-track::after {
+      content: "";
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: 62%;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--mk-solid-action-background);
+      transform: translateY(-50%);
+    }
+    .flight-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--mk-solid-hairline);
+    }
+    .metric-label { font-size: 11px; color: var(--mk-solid-fg-muted); }
+    .metric-val { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .agent-log {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tool-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: var(--mk-solid-radius-inner);
+      background: var(--mk-solid-well);
+      font-size: 12.5px;
+    }
+    .tool-row code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+    .composer {
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+      margin-top: 10px;
+    }
+    .palette-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 12vh;
+      background: rgba(15, 23, 42, 0.36);
+    }
+    .palette-backdrop[data-open="true"] { display: flex; }
+    .switch-btn {
+      width: 44px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid var(--mk-solid-border);
+      background: var(--mk-solid-well);
+      position: relative;
+      cursor: pointer;
+      padding: 0;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .switch-btn[aria-checked="true"] {
+      background: var(--mk-solid-action-background);
+      border-color: transparent;
+    }
+    .switch-thumb {
+      position: absolute;
+      inset-block-start: 2px;
+      inset-inline-start: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: var(--mk-solid-shadow-thumb);
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .switch-btn[aria-checked="true"] .switch-thumb {
+      transform: translateX(18px);
+    }
+    [dir="rtl"] .switch-btn[aria-checked="true"] .switch-thumb {
+      transform: translateX(-18px);
+    }
+    .muted { color: var(--mk-solid-fg-secondary); font-size: 13px; margin: 0; }
+    @media (forced-colors: active) {
+      .topbar, .switch-btn, .tool-row { border: 1px solid ButtonText; background: Canvas; color: CanvasText; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <div>
+          <div style="font-weight: 800; font-size: 14.5px; letter-spacing: -0.02em;">Monok UI Flagship Console</div>
+          <div class="muted" style="font-size: 11.5px;">Sculpted Solid · Zero backdrop-filter · RTL + Forced-Colors ready</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div data-scope="segmented" data-part="root" role="group" aria-label="Preset">
+          <button type="button" data-scope="segmented" data-part="item" data-preset-btn="crisp" data-state="checked">Crisp</button>
+          <button type="button" data-scope="segmented" data-part="item" data-preset-btn="matte">Matte</button>
+          <button type="button" data-scope="segmented" data-part="item" data-preset-btn="warm">Warm</button>
+        </div>
+
+        <div data-scope="segmented" data-part="root" role="group" aria-label="Color Mode">
+          <button type="button" data-scope="segmented" data-part="item" data-mode-btn="light" data-state="checked">Light</button>
+          <button type="button" data-scope="segmented" data-part="item" data-mode-btn="dark">Dark</button>
+        </div>
+
+        <div data-scope="segmented" data-part="root" role="group" aria-label="Direction">
+          <button type="button" data-scope="segmented" data-part="item" data-dir-btn="ltr" data-state="checked">LTR</button>
+          <button type="button" data-scope="segmented" data-part="item" data-dir-btn="rtl">RTL</button>
+        </div>
+
+        <button type="button" id="open-palette-btn" data-scope="button" data-part="root" data-variant="surface" data-size="sm">
+          Commands <span data-scope="kbd" data-part="root">⌘K</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="bento">
+      <!-- Consumer Mobile TicketCard -->
+      <section class="span-5" data-scope="card" data-part="root">
+        <p class="section-eyebrow">Consumer Mobile · Live Itinerary</p>
+        <div data-scope="card" data-part="header" style="margin-bottom: 4px;">
+          <div>
+            <h2 data-scope="card" data-part="title">NH 848 · Tokyo Haneda</h2>
+            <p data-scope="card" data-part="description">Aircraft verified · Gate changed 12m ago</p>
+          </div>
+          <span data-scope="live-pill" data-part="root">
+            <span data-scope="live-pill" data-part="dot" aria-hidden="true"></span>
+            On Time
+          </span>
+        </div>
+
+        <div class="route-row">
+          <div>
+            <div class="iata">PVG</div>
+            <div class="muted" style="font-size: 11.5px;">14:15 CST</div>
+          </div>
+          <div class="route-track" aria-hidden="true"></div>
+          <div style="text-align: end;">
+            <div class="iata">HND</div>
+            <div class="muted" style="font-size: 11.5px;">18:05 JST</div>
+          </div>
+        </div>
+
+        <div class="flight-metrics">
+          <div>
+            <div class="metric-label">Terminal</div>
+            <div class="metric-val">T2 · Gate 71</div>
+          </div>
+          <div>
+            <div class="metric-label">Seat</div>
+            <div class="metric-val">12A · Window</div>
+          </div>
+          <div>
+            <div class="metric-label">Boarding</div>
+            <div class="metric-val" id="boarding-countdown">00:34:18</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI Agent Console -->
+      <section class="span-7" data-scope="card" data-part="root">
+        <p class="section-eyebrow">AI Agent Console · Human-in-the-Loop</p>
+        <div data-scope="card" data-part="header">
+          <div>
+            <h2 data-scope="card" data-part="title">Wave 14 Release Auditor</h2>
+            <p data-scope="card" data-part="description">Streaming output respects reduced motion and CJK IME composition.</p>
+          </div>
+          <span data-scope="tag" data-part="root">verified · MIT</span>
+        </div>
+
+        <div class="agent-log">
+          <div id="approval-box" data-scope="approval-banner" data-part="root">
+            <div style="font-weight: 700; font-size: 13px;">Approval required: publish 2nd community template <code>@community/ai-status-card</code></div>
+            <p class="muted">SHA-256 verified across 3 source files. Zero install scripts. Zero changes to @monok-ui/core.</p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" id="approve-btn" data-scope="button" data-part="root" data-size="sm">Approve &amp; Queue</button>
+              <button type="button" id="reset-approval-btn" data-scope="button" data-part="root" data-variant="ghost" data-size="sm">Defer</button>
+            </div>
+          </div>
+
+          <div class="tool-row">
+            <code>kotlinc -jvm-target 17 -Werror MonokThemePayload.kt</code>
+            <strong style="color: var(--mk-solid-success-background);">PASS · 22/22</strong>
+          </div>
+          <div class="tool-row">
+            <code>verify-token-contrast.ts</code>
+            <strong style="color: var(--mk-solid-success-background);">72/72 AA</strong>
+          </div>
+
+          <p class="muted" id="stream-line" style="line-height: 1.55;">
+            Ready to validate RTL logical properties across 22 stylesheet modules<span data-scope="streaming-cursor" aria-hidden="true"></span>
+          </p>
+        </div>
+
+        <form class="composer" id="prompt-form">
+          <textarea
+            id="prompt-input"
+            rows="2"
+            data-scope="textarea"
+            data-part="control"
+            placeholder="Ask the agent (IME-safe Enter to send, Shift+Enter newline)…"
+          ></textarea>
+          <button type="submit" data-scope="button" data-part="root" data-variant="ink">Send</button>
+        </form>
+      </section>
+
+      <!-- SaaS Settings ListGroup -->
+      <section class="span-6">
+        <p class="section-eyebrow">Productivity SaaS · Inset-Hairline Settings</p>
+        <div data-scope="list-group" data-part="root">
+          <div data-scope="list-group" data-part="row">
+            <div>
+              <div style="font-weight: 600; font-size: 13.5px;">Mirror layout for RTL</div>
+              <div class="muted" style="font-size: 12px;">Switches document <code>dir="rtl"</code> using CSS logical properties</div>
+            </div>
+            <button type="button" id="rtl-switch" class="switch-btn" role="switch" aria-checked="false" aria-label="Mirror layout for RTL">
+              <span class="switch-thumb"></span>
+            </button>
+          </div>
+          <div data-scope="list-group" data-part="row">
+            <div>
+              <div style="font-weight: 600; font-size: 13.5px;">Dark sculpted surface</div>
+              <div class="muted" style="font-size: 12px;">Tonal elevation without backdrop-filter blur</div>
+            </div>
+            <button type="button" id="dark-switch" class="switch-btn" role="switch" aria-checked="false" aria-label="Dark sculpted surface">
+              <span class="switch-thumb"></span>
+            </button>
+          </div>
+          <div data-scope="list-group" data-part="row">
+            <div>
+              <div style="font-weight: 600; font-size: 13.5px;">Haptics on native platforms</div>
+              <div class="muted" style="font-size: 12px;">Optional bridge; zero crash when absent</div>
+            </div>
+            <button type="button" id="haptic-switch" class="switch-btn" role="switch" aria-checked="true" aria-label="Haptics on native platforms">
+              <span class="switch-thumb"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Marketplace Summary -->
+      <section class="span-6" data-scope="card" data-part="root">
+        <p class="section-eyebrow">Open Marketplace Snapshot</p>
+        <h2 data-scope="card" data-part="title">Multi-Author · Multi-Framework · MIT</h2>
+        <p data-scope="card" data-part="description" style="margin-bottom: 14px;">
+          Install verified copy-owned templates alongside workspace adapters without lock-in.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;">
+          <span data-scope="tag" data-part="root">React 18/19</span>
+          <span data-scope="tag" data-part="root">Vue 3.5+</span>
+          <span data-scope="tag" data-part="root">Angular 17–19</span>
+          <span data-scope="tag" data-part="root">React Native</span>
+          <span data-scope="tag" data-part="root">uni-app MP</span>
+          <span data-scope="tag" data-part="root">Light DOM WC</span>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" id="toast-success-btn" data-scope="button" data-part="root" data-size="sm">Trigger Success Toast</button>
+          <button type="button" id="toast-info-btn" data-scope="button" data-part="root" data-variant="surface" data-size="sm">Trigger Info Toast</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Viewport -->
+  <div id="toast-viewport" data-scope="toast" data-part="viewport" data-expanded="true" aria-live="polite"></div>
+
+  <!-- Command Palette Dialog -->
+  <div id="palette-backdrop" class="palette-backdrop" data-open="false" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div data-scope="command-palette" data-part="panel">
+      <input id="palette-input" data-scope="command-palette" data-part="input" placeholder="Type a command…" />
+      <div style="padding: 6px; display: flex; flex-direction: column; gap: 2px;">
+        <button type="button" data-scope="command-palette" data-part="item" data-cmd="preset:crisp">
+          <span>Switch preset to Crisp</span><span data-scope="kbd" data-part="root">1</span>
+        </button>
+        <button type="button" data-scope="command-palette" data-part="item" data-cmd="preset:matte">
+          <span>Switch preset to Matte</span><span data-scope="kbd" data-part="root">2</span>
+        </button>
+        <button type="button" data-scope="command-palette" data-part="item" data-cmd="preset:warm">
+          <span>Switch preset to Warm</span><span data-scope="kbd" data-part="root">3</span>
+        </button>
+        <button type="button" data-scope="command-palette" data-part="item" data-cmd="toggle:dir">
+          <span>Toggle LTR / RTL direction</span><span data-scope="kbd" data-part="root">D</span>
+        </button>
+        <button type="button" data-scope="command-palette" data-part="item" data-cmd="toggle:mode">
+          <span>Toggle Light / Dark mode</span><span data-scope="kbd" data-part="root">M</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const html = document.documentElement;
+    const toastViewport = document.getElementById('toast-viewport');
+    const paletteBackdrop = document.getElementById('palette-backdrop');
+    const paletteInput = document.getElementById('palette-input');
+    const rtlSwitch = document.getElementById('rtl-switch');
+    const darkSwitch = document.getElementById('dark-switch');
+    const hapticSwitch = document.getElementById('haptic-switch');
+
+    function syncChecked(selector, attr, val) {
+      document.querySelectorAll(selector).forEach((el) => {
+        el.setAttribute('data-state', el.getAttribute(attr) === val ? 'checked' : 'unchecked');
+      });
+    }
+
+    function setPreset(p) {
+      html.setAttribute('data-mk-preset', p);
+      syncChecked('[data-preset-btn]', 'data-preset-btn', p);
+    }
+
+    function setMode(m) {
+      html.setAttribute('data-mk-mode', m);
+      syncChecked('[data-mode-btn]', 'data-mode-btn', m);
+      darkSwitch.setAttribute('aria-checked', String(m === 'dark'));
+    }
+
+    function setDir(d) {
+      html.setAttribute('dir', d);
+      syncChecked('[data-dir-btn]', 'data-dir-btn', d);
+      rtlSwitch.setAttribute('aria-checked', String(d === 'rtl'));
+    }
+
+    function pushToast(title, tone) {
+      const item = document.createElement('div');
+      item.setAttribute('data-scope', 'toast');
+      item.setAttribute('data-part', 'item');
+      item.setAttribute('data-tone', tone);
+      const label = document.createElement('span');
+      label.textContent = title;
+      label.style.fontSize = '13px';
+      label.style.fontWeight = '600';
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.setAttribute('data-scope', 'toast');
+      close.setAttribute('data-part', 'close-trigger');
+      close.textContent = '✕';
+      close.addEventListener('click', () => item.remove());
+      item.append(label, close);
+      toastViewport.prepend(item);
+      setTimeout(() => item.remove(), 3400);
+    }
+
+    document.querySelectorAll('[data-preset-btn]').forEach((b) =>
+      b.addEventListener('click', () => setPreset(b.getAttribute('data-preset-btn')))
+    );
+    document.querySelectorAll('[data-mode-btn]').forEach((b) =>
+      b.addEventListener('click', () => setMode(b.getAttribute('data-mode-btn')))
+    );
+    document.querySelectorAll('[data-dir-btn]').forEach((b) =>
+      b.addEventListener('click', () => setDir(b.getAttribute('data-dir-btn')))
+    );
+
+    rtlSwitch.addEventListener('click', () => setDir(html.getAttribute('dir') === 'rtl' ? 'ltr' : 'rtl'));
+    darkSwitch.addEventListener('click', () => setMode(html.getAttribute('data-mk-mode') === 'dark' ? 'light' : 'dark'));
+    hapticSwitch.addEventListener('click', () => {
+      const next = hapticSwitch.getAttribute('aria-checked') !== 'true';
+      hapticSwitch.setAttribute('aria-checked', String(next));
+      pushToast(next ? 'Native haptics enabled' : 'Native haptics muted', 'info');
+    });
+
+    document.getElementById('toast-success-btn').addEventListener('click', () =>
+      pushToast('Registry verified · zero install scripts', 'success')
+    );
+    document.getElementById('toast-info-btn').addEventListener('click', () =>
+      pushToast('Logical CSS mirrors cleanly in RTL', 'info')
+    );
+
+    document.getElementById('approve-btn').addEventListener('click', () => {
+      pushToast('Approved @community/ai-status-card', 'success');
+      document.getElementById('approval-box').style.opacity = '0.68';
+    });
+    document.getElementById('reset-approval-btn').addEventListener('click', () => {
+      pushToast('Deferred approval to queue', 'info');
+      document.getElementById('approval-box').style.opacity = '1';
+    });
+
+    // IME-safe PromptComposer submit
+    const promptInput = document.getElementById('prompt-input');
+    const promptForm = document.getElementById('prompt-form');
+    promptInput.addEventListener('keydown', (e) => {
+      if (e.isComposing || e.keyCode === 229) return;
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        promptForm.requestSubmit();
+      }
+    });
+    promptForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = promptInput.value.trim();
+      if (!text) return;
+      document.getElementById('stream-line').textContent = 'Queued prompt: ' + text;
+      promptInput.value = '';
+      pushToast('Dispatched prompt to agent', 'info');
+    });
+
+    // Command palette (Cmd/Ctrl+K) with IME guard
+    function openPalette() {
+      paletteBackdrop.setAttribute('data-open', 'true');
+      paletteInput.value = '';
+      paletteInput.focus();
+    }
+    function closePalette() {
+      paletteBackdrop.setAttribute('data-open', 'false');
+    }
+    document.getElementById('open-palette-btn').addEventListener('click', openPalette);
+    paletteBackdrop.addEventListener('click', (e) => { if (e.target === paletteBackdrop) closePalette(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.isComposing || e.keyCode === 229) return;
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        paletteBackdrop.getAttribute('data-open') === 'true' ? closePalette() : openPalette();
+      } else if (e.key === 'Escape' && paletteBackdrop.getAttribute('data-open') === 'true') {
+        closePalette();
+      }
+    });
+    document.querySelectorAll('[data-cmd]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const cmd = btn.getAttribute('data-cmd');
+        if (cmd.startsWith('preset:')) setPreset(cmd.split(':')[1]);
+        if (cmd === 'toggle:dir') setDir(html.getAttribute('dir') === 'rtl' ? 'ltr' : 'rtl');
+        if (cmd === 'toggle:mode') setMode(html.getAttribute('data-mk-mode') === 'dark' ? 'light' : 'dark');
+        closePalette();
+      })
+    );
+  </script>
+</body>
+</html>

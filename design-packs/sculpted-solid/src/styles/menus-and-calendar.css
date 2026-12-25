@@ -3,7 +3,7 @@
   [data-mk-design="solid"] [data-scope="menu"][data-part="content"] {
     position: absolute;
     top: calc(100% + 6px);
-    left: 0;
+    inset-inline-start: 0;
     z-index: 60;
     min-width: 196px;
     padding: 5px;
@@ -27,7 +27,7 @@
     font-size: 13px;
     font-weight: 500;
     cursor: pointer;
-    text-align: left;
+    text-align: start;
   }
 
   [data-mk-design="solid"] [data-scope="menu"][data-part="item"][data-highlighted="true"] {
@@ -49,8 +49,7 @@
   [data-mk-design="solid"] [data-scope="combobox"][data-part="listbox"] {
     position: absolute;
     top: calc(100% + 6px);
-    left: 0;
-    right: 0;
+    inset-inline: 0;
     z-index: 55;
     max-height: 240px;
     overflow-y: auto;
@@ -149,7 +148,7 @@
     border: 1.5px solid var(--mk-solid-border);
     background: var(--mk-solid-surface);
     color: var(--mk-solid-fg-primary);
-    text-align: left;
+    text-align: start;
     cursor: pointer;
     box-shadow: var(--mk-solid-shadow-card);
     transition: border-color var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy),
@@ -172,7 +171,7 @@
   }
 
   [data-mk-design="solid"] [data-scope="data-table"][data-part="th"] {
-    text-align: left;
+    text-align: start;
     padding: 10px 14px;
     color: var(--mk-solid-fg-secondary);
     font-weight: 600;
@@ -201,7 +200,7 @@
     display: inline-block;
     width: 6px;
     height: 1em;
-    margin-left: 2px;
+    margin-inline-start: 2px;
     vertical-align: -2px;
     border-radius: 2px;
     background: var(--mk-solid-accent);

@@ -98,6 +98,40 @@ public final class MonokDatePickerService: @unchecked Sendable {
         return String(format: "%04d-%02d-%02d", year, safeMonth, safeDay)
     }
 
+    public static func dateFormat(for mode: DatePickerMode) -> String {
+        switch mode {
+        case .date:
+            return "yyyy-MM-dd"
+        case .time:
+            return "HH:mm"
+        case .datetime:
+            return "yyyy-MM-dd'T'HH:mm"
+        }
+    }
+
+    public static func makeFormatter(for mode: DatePickerMode, timeZone: TimeZone = .current) -> DateFormatter {
+        let formatter = DateFormatter()
+        formatter.calendar = Calendar(identifier: .gregorian)
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.timeZone = timeZone
+        formatter.dateFormat = dateFormat(for: mode)
+        return formatter
+    }
+
+    public static func formatOutput(
+        date: Date,
+        mode: DatePickerMode,
+        minIso: String?,
+        maxIso: String?,
+        timeZone: TimeZone = .current
+    ) -> String {
+        let raw = makeFormatter(for: mode, timeZone: timeZone).string(from: date)
+        if mode == .date {
+            return clampIsoDate(valueIso: raw, minIso: minIso, maxIso: maxIso)
+        }
+        return raw
+    }
+
     public static func clampIsoDate(valueIso: String, minIso: String?, maxIso: String?) -> String {
         var result = valueIso
         if let minParts = parseIsoDate(minIso) {
@@ -148,10 +182,7 @@ public final class MonokDatePickerService: @unchecked Sendable {
             }
             picker.translatesAutoresizingMaskIntoConstraints = false
 
-            let formatter = DateFormatter()
-            formatter.calendar = Calendar(identifier: .gregorian)
-            formatter.locale = Locale(identifier: "en_US_POSIX")
-            formatter.dateFormat = "yyyy-MM-dd"
+            let formatter = Self.makeFormatter(for: request.mode)
             if let initial = request.valueIso, let d = formatter.date(from: initial) {
                 picker.date = d
             }
@@ -179,9 +210,13 @@ public final class MonokDatePickerService: @unchecked Sendable {
                 completion(request.presentationId, .cancelled, nil)
             })
             alert.addAction(UIAlertAction(title: "Confirm", style: .default) { _ in
-                let raw = formatter.string(from: picker.date)
-                let clamped = Self.clampIsoDate(valueIso: raw, minIso: request.minIso, maxIso: request.maxIso)
-                completion(request.presentationId, .selected, clamped)
+                let output = Self.formatOutput(
+                    date: picker.date,
+                    mode: request.mode,
+                    minIso: request.minIso,
+                    maxIso: request.maxIso
+                )
+                completion(request.presentationId, .selected, output)
             })
             host.present(alert, animated: true)
         }

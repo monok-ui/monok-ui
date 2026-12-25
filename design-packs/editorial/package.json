@@ -18,7 +18,10 @@
     "./input.css": "./dist/input.css",
     "./badge.css": "./dist/badge.css",
     "./dialog.css": "./dist/dialog.css",
-    "./toast.css": "./dist/toast.css"
+    "./toast.css": "./dist/toast.css",
+    "./carousel.css": "./dist/carousel.css",
+    "./timeline.css": "./dist/timeline.css",
+    "./code-block.css": "./dist/code-block.css"
   },
   "files": [
     "dist",

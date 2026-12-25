@@ -27,6 +27,10 @@
     box-shadow: inset 3px 0 0 var(--mk-solid-action-background), inset 0 0 0 1px var(--mk-solid-hairline);
   }
 
+  [dir="rtl"] [data-mk-design="solid"] [data-scope="notice-bar"][data-part="root"][data-tone="warning"] {
+    box-shadow: inset -3px 0 0 var(--mk-solid-action-background), inset 0 0 0 1px var(--mk-solid-hairline);
+  }
+
   /* Result (TDesign / AntD empty/success/error feedback page) */
   [data-mk-design="solid"] [data-scope="result"][data-part="root"] {
     display: flex;
@@ -93,11 +97,11 @@
     background: var(--mk-solid-well);
     color: var(--mk-solid-fg-primary);
     box-shadow: 0 0 0 2px var(--mk-solid-surface);
-    margin-left: -9px;
+    margin-inline-start: -9px;
   }
 
   [data-mk-design="solid"] [data-scope="avatar-group"][data-part="item"]:first-child {
-    margin-left: 0;
+    margin-inline-start: 0;
   }
 
   /* HoverCard (React Aria PreviewTrigger) */

@@ -1,0 +1,10 @@
+# Monok UI — Expo / React Native Starter Blueprint
+
+Minimal copy-ready starter showing how `@monok-ui/react-native` integrates with Expo (New Architecture / Fabric enabled) with optional `@monok-ui/rn-native` native services (`MonokNativeCore` Swift/Kotlin).
+
+## Quick Start
+
+1. Copy these files into a fresh Expo workspace (or install packages inside this directory).
+2. Run `pnpm exec monok doctor` to verify `monok.json` and registry integrity.
+3. For JS-only testing (Expo Go), omit `@monok-ui/rn-native` — haptics and ActionSheet gracefully fall back without crashing.
+4. For native `UIAlertController` / `UIDatePicker` / `Haptics` (`requiresNativeRebuild: true`), run `npx expo prebuild` and build via Xcode or Gradle.

@@ -5,53 +5,68 @@ import {
   MONOK_AVATAR_GROUP_TAG,
   MONOK_BADGE_TAG,
   MONOK_BUTTON_TAG,
+  MONOK_CAROUSEL_TAG,
   MONOK_CHECKBOX_TAG,
+  MONOK_CODE_BLOCK_TAG,
   MONOK_COPY_BUTTON_TAG,
   MONOK_COUNTDOWN_TAG,
   MONOK_DIALOG_TAG,
   MONOK_NOTICE_BAR_TAG,
   MONOK_NUMBER_INPUT_TAG,
+  MONOK_PASSWORD_INPUT_TAG,
   MONOK_PROGRESS_TAG,
   MONOK_RATING_TAG,
   MONOK_SLIDER_TAG,
   MONOK_SWITCH_TAG,
   MONOK_TABS_TAG,
   MONOK_TAG_TAG,
+  MONOK_TIMELINE_TAG,
   MONOK_TOOLTIP_TAG,
   registerMonokAccordion,
   registerMonokAlertDialog,
   registerMonokAvatarGroup,
   registerMonokBadge,
   registerMonokButton,
+  registerMonokCarousel,
   registerMonokCheckbox,
+  registerMonokCodeBlock,
   registerMonokCopyButton,
   registerMonokCountdown,
   registerMonokDialog,
   registerMonokNoticeBar,
   registerMonokNumberInput,
+  registerMonokPasswordInput,
   registerMonokProgress,
   registerMonokRating,
   registerMonokSlider,
   registerMonokSwitch,
   registerMonokTabs,
   registerMonokTag,
+  registerMonokTimeline,
   registerMonokTooltip,
   type MonokAccordionElement,
   type MonokAlertDialogElement,
   type MonokAvatarGroupElement,
+  type MonokCarouselChangeDetail,
+  type MonokCarouselElement,
   type MonokCheckboxElement,
   type MonokCheckboxState,
+  type MonokCodeBlockCopyDetail,
+  type MonokCodeBlockElement,
   type MonokCopyButtonElement,
   type MonokCountdownElement,
   type MonokDialogElement,
   type MonokNoticeBarElement,
   type MonokNumberInputElement,
+  type MonokPasswordInputElement,
+  type MonokPasswordVisibilityDetail,
   type MonokProgressElement,
   type MonokRatingElement,
   type MonokSliderElement,
   type MonokSwitchElement,
   type MonokTabsElement,
   type MonokTagElement,
+  type MonokTimelineElement,
   type MonokTooltipElement,
 } from './index.js';
 
@@ -75,6 +90,10 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     registerMonokTag();
     registerMonokNoticeBar();
     registerMonokAvatarGroup();
+    registerMonokCarousel();
+    registerMonokTimeline();
+    registerMonokCodeBlock();
+    registerMonokPasswordInput();
     document.body.innerHTML = '';
   });
 
@@ -97,6 +116,10 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(customElements.get(MONOK_TAG_TAG)).toBeDefined();
     expect(customElements.get(MONOK_NOTICE_BAR_TAG)).toBeDefined();
     expect(customElements.get(MONOK_AVATAR_GROUP_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_CAROUSEL_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_TIMELINE_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_CODE_BLOCK_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_PASSWORD_INPUT_TAG)).toBeDefined();
     expect(registerMonokButton()).toBe(false);
     expect(registerMonokSwitch()).toBe(false);
     expect(registerMonokBadge()).toBe(false);
@@ -115,6 +138,10 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(registerMonokTag()).toBe(false);
     expect(registerMonokNoticeBar()).toBe(false);
     expect(registerMonokAvatarGroup()).toBe(false);
+    expect(registerMonokCarousel()).toBe(false);
+    expect(registerMonokTimeline()).toBe(false);
+    expect(registerMonokCodeBlock()).toBe(false);
+    expect(registerMonokPasswordInput()).toBe(false);
   });
 
   it('preserves child DOM node identity inside mk-wc-button and dispatches mk-press', () => {
@@ -1062,5 +1089,247 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(items[3]!.hidden).toBe(false);
     expect(group.overflowCount).toBe(0);
     expect(group.querySelector('[data-mk-generated-overflow="true"]')).toBeNull();
+  });
+
+  it('guards disconnected attributeChangedCallback on all Wave 14 WC elements', () => {
+    const carousel = document.createElement(MONOK_CAROUSEL_TAG) as MonokCarouselElement;
+    carousel.setAttribute('index', '1');
+    carousel.setAttribute('loop', '');
+    expect(carousel.hasAttribute('data-index')).toBe(false);
+
+    const timeline = document.createElement(MONOK_TIMELINE_TAG) as MonokTimelineElement;
+    timeline.setAttribute('orientation', 'horizontal');
+    timeline.setAttribute('reverse', '');
+    expect(timeline.hasAttribute('role')).toBe(false);
+
+    const codeBlock = document.createElement(MONOK_CODE_BLOCK_TAG) as MonokCodeBlockElement;
+    codeBlock.setAttribute('wrap', '');
+    expect(codeBlock.hasAttribute('data-wrap')).toBe(false);
+
+    const pw = document.createElement(MONOK_PASSWORD_INPUT_TAG) as MonokPasswordInputElement;
+    pw.setAttribute('visible', '');
+    expect(pw.hasAttribute('data-visible')).toBe(false);
+  });
+
+  it('supports prev/next, dots, loop, and RTL-aware keyboard nav on mk-wc-carousel', () => {
+    const wrapper = document.createElement('div');
+    wrapper.setAttribute('dir', 'ltr');
+
+    const carousel = document.createElement(MONOK_CAROUSEL_TAG) as MonokCarouselElement;
+    carousel.setAttribute('index', '0');
+
+    const slides = ['One', 'Two', 'Three'].map((label) => {
+      const el = document.createElement('div');
+      el.setAttribute('data-part', 'slide');
+      el.textContent = label;
+      return el;
+    });
+    const prevBtn = document.createElement('button');
+    prevBtn.setAttribute('data-part', 'prev');
+    const nextBtn = document.createElement('button');
+    nextBtn.setAttribute('data-part', 'next');
+    const dots = [0, 1, 2].map(() => {
+      const d = document.createElement('button');
+      d.setAttribute('data-part', 'dot');
+      return d;
+    });
+    carousel.append(...slides, prevBtn, nextBtn, ...dots);
+    wrapper.appendChild(carousel);
+    document.body.appendChild(wrapper);
+
+    expect(slides[0]!.hidden).toBe(false);
+    expect(slides[1]!.hidden).toBe(true);
+    expect(prevBtn.disabled).toBe(true);
+    expect(nextBtn.disabled).toBe(false);
+    expect(dots[0]!.getAttribute('aria-current')).toBe('true');
+
+    const events: number[] = [];
+    carousel.addEventListener('change', (ev) => {
+      events.push((ev as CustomEvent<MonokCarouselChangeDetail>).detail.index);
+    });
+
+    // Click next & dot
+    nextBtn.click();
+    expect(carousel.index).toBe(1);
+    expect(slides[1]!.hidden).toBe(false);
+    expect(prevBtn.disabled).toBe(false);
+    dots[2]!.click();
+    expect(carousel.index).toBe(2);
+    expect(nextBtn.disabled).toBe(true);
+
+    // Enable loop and wrap forward via LTR ArrowRight
+    carousel.setAttribute('loop', '');
+    expect(nextBtn.disabled).toBe(false);
+    carousel.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    expect(carousel.index).toBe(0);
+
+    // Switch ancestor dir="rtl": ArrowLeft advances, ArrowRight goes back
+    wrapper.setAttribute('dir', 'rtl');
+    carousel.refresh();
+    expect(carousel.getAttribute('data-dir')).toBe('rtl');
+    carousel.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+    expect(carousel.index).toBe(1);
+    carousel.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    expect(carousel.index).toBe(0);
+
+    expect(events).toEqual([1, 2, 0, 1, 0]);
+    // Exact slide DOM identity preserved
+    expect(carousel.querySelectorAll('[data-part="slide"]')[0]).toBe(slides[0]);
+    expect(carousel.querySelectorAll('[data-part="slide"]')[2]).toBe(slides[2]);
+  });
+
+  it('wires list/listitem ARIA, data-status, and CSS order reverse without reordering DOM on mk-wc-timeline', () => {
+    const timeline = document.createElement(MONOK_TIMELINE_TAG) as MonokTimelineElement;
+    timeline.setAttribute('orientation', 'horizontal');
+
+    const a = document.createElement('div');
+    a.setAttribute('data-part', 'item');
+    a.setAttribute('status', 'complete');
+    const b = document.createElement('div');
+    b.setAttribute('data-part', 'item');
+    b.setAttribute('data-status', 'active');
+    const c = document.createElement('div');
+    c.setAttribute('data-part', 'item');
+
+    timeline.append(a, b, c);
+    document.body.appendChild(timeline);
+
+    expect(timeline.getAttribute('role')).toBe('list');
+    expect(timeline.getAttribute('data-orientation')).toBe('horizontal');
+    expect(a.getAttribute('role')).toBe('listitem');
+    expect(a.getAttribute('data-status')).toBe('complete');
+    expect(b.getAttribute('data-status')).toBe('active');
+    expect(b.getAttribute('aria-current')).toBe('step');
+    expect(c.getAttribute('data-status')).toBe('pending');
+    expect(a.style.order).toBe('');
+
+    timeline.setAttribute('reverse', '');
+    expect(a.style.order).toBe('2');
+    expect(b.style.order).toBe('1');
+    expect(c.style.order).toBe('0');
+    // DOM order strictly untouched
+    expect(timeline.children[0]).toBe(a);
+    expect(timeline.children[1]).toBe(b);
+    expect(timeline.children[2]).toBe(c);
+  });
+
+  it('reads value/code textContent, copies via clipboard or execCommand fallback, and toggles wrap on mk-wc-code-block', async () => {
+    vi.useFakeTimers();
+    const origClipboard = navigator.clipboard;
+    const origExecCommand = document.execCommand;
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText },
+    });
+
+    try {
+      const block = document.createElement(MONOK_CODE_BLOCK_TAG) as MonokCodeBlockElement;
+      block.setAttribute('timeout-ms', '500');
+      block.setAttribute('copied-label', 'Copied!');
+      const code = document.createElement('code');
+      code.setAttribute('data-part', 'code');
+      code.textContent = 'pnpm test';
+      const copyBtn = document.createElement('button');
+      copyBtn.setAttribute('data-part', 'copy');
+      copyBtn.textContent = 'Copy';
+      const wrapBtn = document.createElement('button');
+      wrapBtn.setAttribute('data-part', 'wrap-toggle');
+      wrapBtn.textContent = 'Wrap';
+      block.append(copyBtn, wrapBtn, code);
+      document.body.appendChild(block);
+
+      const events: MonokCodeBlockCopyDetail[] = [];
+      block.addEventListener('copy', (ev) => {
+        events.push((ev as unknown as CustomEvent<MonokCodeBlockCopyDetail>).detail);
+      });
+
+      const ok = await block.copy();
+      expect(ok).toBe(true);
+      expect(writeText).toHaveBeenCalledWith('pnpm test');
+      expect(block.copied).toBe(true);
+      expect(copyBtn.textContent).toBe('Copied!');
+      expect(events).toEqual([{ value: 'pnpm test', copied: true }]);
+
+      vi.advanceTimersByTime(500);
+      expect(block.copied).toBe(false);
+      expect(copyBtn.textContent).toBe('Copy');
+
+      // Explicit value attribute overrides code textContent & falls back to execCommand
+      writeText.mockRejectedValueOnce(new Error('denied'));
+      const execMock = vi.fn().mockReturnValue(true);
+      Object.defineProperty(document, 'execCommand', {
+        configurable: true,
+        value: execMock,
+      });
+      block.setAttribute('value', 'pnpm build');
+      const fallbackOk = await block.copy();
+      expect(fallbackOk).toBe(true);
+      expect(execMock).toHaveBeenCalledWith('copy');
+      expect(events[1]).toEqual({ value: 'pnpm build', copied: true });
+
+      // Wrap toggle syncs data-wrap and aria-pressed
+      expect(block.getAttribute('data-wrap')).toBe('false');
+      wrapBtn.click();
+      expect(block.getAttribute('data-wrap')).toBe('true');
+      expect(code.getAttribute('data-wrap')).toBe('true');
+      expect(wrapBtn.getAttribute('aria-pressed')).toBe('true');
+      expect(block.querySelector('[data-part="code"]')).toBe(code);
+    } finally {
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: origClipboard,
+      });
+      Object.defineProperty(document, 'execCommand', {
+        configurable: true,
+        value: origExecCommand,
+      });
+      vi.useRealTimers();
+    }
+  });
+
+  it('links input & toggle, flips password/text, syncs aria-pressed, and guards disabled on mk-wc-password-input', () => {
+    const pw = document.createElement(MONOK_PASSWORD_INPUT_TAG) as MonokPasswordInputElement;
+    const input = document.createElement('input');
+    input.id = 'secret-pw';
+    input.type = 'password';
+    input.value = 'hunter2';
+    input.setAttribute('data-part', 'input');
+    const toggle = document.createElement('button');
+    toggle.setAttribute('data-part', 'toggle');
+    toggle.textContent = 'Show';
+    pw.append(input, toggle);
+    document.body.appendChild(pw);
+
+    expect(pw.children[0]).toBe(input);
+    expect(pw.children[1]).toBe(toggle);
+    expect(toggle.getAttribute('aria-controls')).toBe('secret-pw');
+    expect(toggle.getAttribute('aria-pressed')).toBe('false');
+    expect(pw.getAttribute('data-visible')).toBe('false');
+    expect(input.type).toBe('password');
+
+    const seen: boolean[] = [];
+    pw.addEventListener('visibilitychange', (ev) => {
+      seen.push((ev as CustomEvent<MonokPasswordVisibilityDetail>).detail.visible);
+    });
+
+    toggle.click();
+    expect(input.type).toBe('text');
+    expect(pw.getAttribute('data-visible')).toBe('true');
+    expect(toggle.getAttribute('aria-pressed')).toBe('true');
+    expect(input.value).toBe('hunter2');
+
+    toggle.click();
+    expect(input.type).toBe('password');
+    expect(pw.getAttribute('data-visible')).toBe('false');
+    expect(toggle.getAttribute('aria-pressed')).toBe('false');
+    expect(seen).toEqual([true, false]);
+
+    pw.setAttribute('disabled', '');
+    toggle.click();
+    expect(pw.visible).toBe(false);
+    expect(toggle.disabled).toBe(true);
+    expect(input.disabled).toBe(true);
+    expect(seen).toEqual([true, false]);
   });
 });

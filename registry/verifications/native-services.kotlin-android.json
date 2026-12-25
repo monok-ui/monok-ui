@@ -18,7 +18,7 @@
     },
     "kotlin-jvm-runtime": {
       "status": "pass",
-      "detail": "14/14 standalone JVM assertions passed on macOS Tahoe JDK 17 (DatePicker, MediaPreview, WheelPicker, ToastQueue, ThemePayload)"
+      "detail": "26/26 standalone JVM assertions passed on macOS Tahoe JDK 17 (DatePicker date/time parity, MediaPreview, WheelPicker, ToastQueue, ThemePayload radius & pure toAndroidArgbHex rotation)"
     },
     "android-runtime": {
       "status": "skip",

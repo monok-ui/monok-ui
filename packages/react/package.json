@@ -82,6 +82,10 @@
     "./wave8": {
       "types": "./dist/wave8.d.ts",
       "import": "./dist/wave8.js"
+    },
+    "./wave15": {
+      "types": "./dist/wave15.d.ts",
+      "import": "./dist/wave15.js"
     }
   },
   "scripts": {

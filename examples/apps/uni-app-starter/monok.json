@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1",
+  "defaultDesignPack": "@monok/sculpted-solid",
+  "registry": "https://raw.githubusercontent.com/monok-ui/monok-ui/main/registry",
+  "targets": [
+    {
+      "framework": "uni-app",
+      "platform": "mp-weixin-webview"
+    }
+  ],
+  "paths": {
+    "components": "src/components/monok",
+    "tokens": "src/styles/monok",
+    "uniModules": "uni_modules"
+  }
+}

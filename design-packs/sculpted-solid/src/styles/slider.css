@@ -19,7 +19,7 @@
 
   [data-mk-design="solid"] [data-scope="slider"][data-part="range"] {
     position: absolute;
-    left: 0;
+    inset-inline-start: 0;
     top: 0;
     bottom: 0;
     border-radius: var(--mk-solid-radius-pill);

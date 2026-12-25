@@ -3,15 +3,20 @@ import {
   buildMpDesignClasses,
   createCarouselModel,
   createCountdownModel,
+  createDateRangeModel,
+  createDateRangePresets,
   createIndexBarModel,
   createMpOverlayHost,
   createPickerModel,
   createSwipeCellModel,
+  calculateDayCount,
+  clampIsoDate,
   formatCountdownTime,
   getCarouselIndicators,
   getMpButtonProps,
   getMpSwitchProps,
   getMpTargetCapabilities,
+  isValidIsoDate,
   validateField,
   validateForm,
 } from './index.js';
@@ -433,5 +438,95 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
       errors: {},
       firstError: null,
     });
+  });
+
+  it('validates ISO dates, swaps reversed picks, clamps bounds, builds presets, and clears in DateRangeModel', () => {
+    // Leap-year and calendar-rollover validation
+    expect(isValidIsoDate('2024-02-29')).toBe(true);
+    expect(isValidIsoDate('2023-02-29')).toBe(false);
+    expect(isValidIsoDate('2026-04-31')).toBe(false);
+    expect(isValidIsoDate('2026-12-26')).toBe(true);
+    expect(isValidIsoDate('2026/12/26')).toBe(false);
+
+    // Inclusive dayCount & clamping
+    expect(calculateDayCount('2026-12-01', '2026-12-01')).toBe(1);
+    expect(calculateDayCount('2026-12-10', '2026-12-05')).toBe(6);
+    expect(clampIsoDate('2026-11-20', '2026-12-01', '2026-12-31')).toBe('2026-12-01');
+    expect(clampIsoDate('2027-01-05', '2026-12-01', '2026-12-31')).toBe('2026-12-31');
+
+    // Preset ranges clamped cleanly to bounds
+    const presets = createDateRangePresets('2026-12-26', {
+      min: '2026-12-10',
+      max: '2026-12-26',
+    });
+    expect(presets.map((p) => p.id)).toEqual([
+      'today',
+      'last-7-days',
+      'last-30-days',
+      'this-month',
+    ]);
+    expect(presets[0]).toEqual({
+      id: 'today',
+      label: 'Today',
+      start: '2026-12-26',
+      end: '2026-12-26',
+    });
+    expect(presets[1]).toEqual({
+      id: 'last-7-days',
+      label: 'Last 7 days',
+      start: '2026-12-20',
+      end: '2026-12-26',
+    });
+    expect(presets[2]?.start).toBe('2026-12-10');
+    expect(presets[3]?.start).toBe('2026-12-10');
+
+    // Model interactions: invalid ignored, earlier end date swaps, clear resets
+    const onChange = vi.fn();
+    const model = createDateRangeModel({
+      min: '2026-12-01',
+      max: '2026-12-31',
+      onChange,
+    });
+    expect(model.selectDate('2026-02-30')).toBe(false);
+    expect(model.selectDate('2026-12-20')).toBe(true);
+    expect(model.getSnapshot()).toEqual({
+      start: '2026-12-20',
+      end: null,
+      dayCount: null,
+      complete: false,
+      min: '2026-12-01',
+      max: '2026-12-31',
+    });
+
+    // Picking an earlier end date swaps start/end automatically
+    expect(model.selectDate('2026-12-15')).toBe(true);
+    expect(model.getSnapshot()).toEqual({
+      start: '2026-12-15',
+      end: '2026-12-20',
+      dayCount: 6,
+      complete: true,
+      min: '2026-12-01',
+      max: '2026-12-31',
+    });
+
+    // Picking again starts a fresh range; out-of-range dates clamp
+    expect(model.selectDate('2027-01-15')).toBe(true);
+    expect(model.getSnapshot().start).toBe('2026-12-31');
+    expect(model.getSnapshot().end).toBeNull();
+
+    // applyPreset + setBounds clamping + clear
+    expect(model.applyPreset(presets[1]!)).toBe(true);
+    expect(model.getSnapshot().dayCount).toBe(7);
+    model.setBounds('2026-12-22', '2026-12-25');
+    expect(model.getSnapshot().start).toBe('2026-12-22');
+    expect(model.getSnapshot().end).toBe('2026-12-25');
+    expect(model.getSnapshot().dayCount).toBe(4);
+
+    expect(model.clear()).toBe(true);
+    expect(model.clear()).toBe(false);
+    expect(model.getSnapshot().start).toBeNull();
+    expect(model.getSnapshot().end).toBeNull();
+    expect(model.getSnapshot().dayCount).toBeNull();
+    expect(onChange).toHaveBeenCalledTimes(6);
   });
 });

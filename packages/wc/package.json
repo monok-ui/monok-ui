@@ -193,6 +193,46 @@
       "types": "./dist/avatar-group-register.d.ts",
       "import": "./dist/avatar-group-register.js",
       "default": "./dist/avatar-group-register.js"
+    },
+    "./carousel": {
+      "types": "./dist/carousel.d.ts",
+      "import": "./dist/carousel.js",
+      "default": "./dist/carousel.js"
+    },
+    "./carousel/register": {
+      "types": "./dist/carousel-register.d.ts",
+      "import": "./dist/carousel-register.js",
+      "default": "./dist/carousel-register.js"
+    },
+    "./timeline": {
+      "types": "./dist/timeline.d.ts",
+      "import": "./dist/timeline.js",
+      "default": "./dist/timeline.js"
+    },
+    "./timeline/register": {
+      "types": "./dist/timeline-register.d.ts",
+      "import": "./dist/timeline-register.js",
+      "default": "./dist/timeline-register.js"
+    },
+    "./code-block": {
+      "types": "./dist/code-block.d.ts",
+      "import": "./dist/code-block.js",
+      "default": "./dist/code-block.js"
+    },
+    "./code-block/register": {
+      "types": "./dist/code-block-register.d.ts",
+      "import": "./dist/code-block-register.js",
+      "default": "./dist/code-block-register.js"
+    },
+    "./password-input": {
+      "types": "./dist/password-input.d.ts",
+      "import": "./dist/password-input.js",
+      "default": "./dist/password-input.js"
+    },
+    "./password-input/register": {
+      "types": "./dist/password-input-register.d.ts",
+      "import": "./dist/password-input-register.js",
+      "default": "./dist/password-input-register.js"
     }
   },
   "files": [

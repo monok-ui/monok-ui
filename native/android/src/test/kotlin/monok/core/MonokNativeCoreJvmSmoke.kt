@@ -58,5 +58,21 @@ fun main() {
     )
     assertEq("theme-radius-fallback", 16.0, tp?.radiusCard)
 
-    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=14")
+    // 6. ThemePayload pure Kotlin hex -> Android ARGB normalization (avoids android.jar Color stub)
+    assertEq("hex-rgb", "#FFFF8800", MonokThemePayload.toAndroidArgbHex("#f80"))
+    assertEq("hex-rrggbb", "#FF0062D6", MonokThemePayload.toAndroidArgbHex("  #0062d6  "))
+    assertEq("hex-rrggbbaa-rotate", "#80112233", MonokThemePayload.toAndroidArgbHex("#11223380"))
+    assertEq("hex-no-hash", "#CCFFFFFF", MonokThemePayload.toAndroidArgbHex("ffffffcc"))
+    assertEq("hex-invalid-len", null, MonokThemePayload.toAndroidArgbHex("#12345"))
+    assertEq("hex-invalid-char", null, MonokThemePayload.toAndroidArgbHex("#12GG56"))
+    assertEq("hex-blank", null, MonokThemePayload.toAndroidArgbHex("   "))
+    assertEq("hex-null", null, MonokThemePayload.toAndroidArgbHex(null))
+
+    // 7. DatePicker time parsing & formatting parity with iOS
+    assertEq("time-valid", MonokDatePickerService.TimeParts(14, 30), MonokDatePickerService.parseIsoTime("14:30"))
+    assertEq("time-bad-hour", null, MonokDatePickerService.parseIsoTime("24:00"))
+    assertEq("time-bad-min", null, MonokDatePickerService.parseIsoTime("12:60"))
+    assertEq("time-format-clamp", "23:59", MonokDatePickerService.formatIsoTime(99, 75))
+
+    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=26")
 }

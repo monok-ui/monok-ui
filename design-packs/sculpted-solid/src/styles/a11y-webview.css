@@ -1,0 +1,102 @@
+@layer monok.components {
+  /* Mobile WebView & Hybrid App Ergonomics (zero 300ms tap lag, clean tap highlights, safe areas) */
+  [data-mk-design="solid"] [data-scope="button"][data-part="root"],
+  [data-mk-design="solid"] [data-scope="switch"][data-part="root"],
+  [data-mk-design="solid"] [data-scope="checkbox"][data-part="root"],
+  [data-mk-design="solid"] [data-scope="tabs"][data-part="trigger"],
+  [data-mk-design="solid"] [data-scope="accordion"][data-part="trigger"],
+  [data-mk-design="solid"] [data-scope="segmented"][data-part="item"],
+  [data-mk-design="solid"] [data-scope="select"][data-part="trigger"],
+  [data-mk-design="solid"] [data-scope="select"][data-part="option"],
+  [data-mk-design="solid"] [data-scope="menu"][data-part="item"],
+  [data-mk-design="solid"] [data-scope="stepper"][data-part="btn"],
+  [data-mk-design="solid"] [data-scope="rating"][data-part="star"],
+  [data-mk-design="solid"] [data-scope="pagination"][data-part="btn"],
+  [data-mk-design="solid"] [data-scope="hold-confirm"][data-part="root"],
+  [data-mk-design="solid"] [data-scope="fab"][data-part="trigger"],
+  [data-mk-design="solid"] [data-scope="slider"][data-part="root"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Bottom-docked overlay safe-area & dynamic viewport guard */
+  [data-mk-design="solid"] [data-scope="sheet"][data-part="panel"] {
+    max-height: 92dvh;
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+
+  /* Windows High Contrast / Forced Colors Mode (WCAG 2.2) */
+  @media (forced-colors: active) {
+    [data-mk-design="solid"] [data-scope="button"][data-part="root"],
+    [data-mk-design="solid"] [data-scope="card"][data-part="root"],
+    [data-mk-design="solid"] [data-scope="list-group"][data-part="root"],
+    [data-mk-design="solid"] [data-scope="accordion"][data-part="root"],
+    [data-mk-design="solid"] [data-scope="dialog"][data-part="panel"],
+    [data-mk-design="solid"] [data-scope="sheet"][data-part="panel"],
+    [data-mk-design="solid"] [data-scope="drawer"][data-part="panel"],
+    [data-mk-design="solid"] [data-scope="popover"][data-part="content"],
+    [data-mk-design="solid"] [data-scope="menu"][data-part="content"],
+    [data-mk-design="solid"] [data-scope="select"][data-part="trigger"],
+    [data-mk-design="solid"] [data-scope="select"][data-part="listbox"],
+    [data-mk-design="solid"] [data-scope="combobox"][data-part="listbox"],
+    [data-mk-design="solid"] [data-scope="command-palette"][data-part="panel"],
+    [data-mk-design="solid"] [data-scope="toast"][data-part="item"],
+    [data-mk-design="solid"] [data-scope="tooltip"][data-part="content"],
+    [data-mk-design="solid"] [data-scope="badge"][data-part="root"],
+    [data-mk-design="solid"] [data-scope="tag"][data-part="root"],
+    [data-mk-design="solid"] [data-scope="notice-bar"][data-part="root"],
+    [data-mk-design="solid"] [data-scope="alert"][data-part="root"],
+    [data-mk-design="solid"] [data-scope="approval-banner"][data-part="root"],
+    [data-mk-design="solid"] [data-scope="stepper"][data-part="root"],
+    [data-mk-design="solid"] [data-scope="segmented"][data-part="root"],
+    [data-mk-design="solid"] [data-scope="input"][data-part="control"],
+    [data-mk-design="solid"] [data-scope="textarea"][data-part="control"] {
+      forced-color-adjust: auto;
+      background-color: Canvas;
+      color: CanvasText;
+      border: 1px solid ButtonText;
+      box-shadow: none;
+    }
+
+    [data-mk-design="solid"] [data-scope="button"][data-part="root"]:hover:not([disabled]),
+    [data-mk-design="solid"] [data-scope="segmented"][data-part="item"][data-state="checked"],
+    [data-mk-design="solid"] [data-scope="tabs"][data-part="trigger"][data-state="active"],
+    [data-mk-design="solid"] [data-scope="menu"][data-part="item"][data-highlighted="true"],
+    [data-mk-design="solid"] [data-scope="select"][data-part="option"][data-highlighted="true"],
+    [data-mk-design="solid"] [data-scope="command-palette"][data-part="item"][data-active="true"],
+    [data-mk-design="solid"] [data-scope="pagination"][data-part="btn"][aria-current="page"],
+    [data-mk-design="solid"] [data-scope="calendar"][data-part="day"][data-selected="true"] {
+      background-color: Highlight;
+      color: HighlightText;
+      border-color: Highlight;
+    }
+
+    [data-mk-design="solid"] [data-scope="switch"][data-part="track"],
+    [data-mk-design="solid"] [data-scope="checkbox"][data-part="control"],
+    [data-mk-design="solid"] [data-scope="progress"][data-part="root"],
+    [data-mk-design="solid"] [data-scope="slider"][data-part="track"] {
+      border: 1px solid ButtonText;
+      background-color: Canvas;
+    }
+
+    [data-mk-design="solid"] [data-scope="switch"][data-part="thumb"],
+    [data-mk-design="solid"] [data-scope="slider"][data-part="thumb"],
+    [data-mk-design="solid"] [data-scope="slider"][data-part="range"],
+    [data-mk-design="solid"] [data-scope="progress"][data-part="indicator"] {
+      background-color: Highlight;
+      border: 1px solid HighlightText;
+    }
+
+    [data-mk-design="solid"] [data-scope="button"][data-part="root"][data-disabled="true"],
+    [data-mk-design="solid"] [data-scope="slider"][data-part="root"][data-disabled="true"] {
+      opacity: 1;
+      color: GrayText;
+      border-color: GrayText;
+    }
+
+    [data-mk-design="solid"] :focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+  }
+}

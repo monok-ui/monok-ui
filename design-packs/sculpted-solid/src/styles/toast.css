@@ -1,8 +1,8 @@
 @layer monok.components {
   [data-mk-design="solid"] [data-scope="toast"][data-part="viewport"] {
     position: fixed;
-    right: 20px;
-    bottom: 20px;
+    inset-inline-end: 20px;
+    bottom: max(20px, env(safe-area-inset-bottom));
     z-index: 80;
     display: flex;
     flex-direction: column-reverse;
@@ -43,15 +43,15 @@
   }
 
   [data-mk-design="solid"] [data-scope="toast"][data-part="item"][data-tone="success"] {
-    border-left: 3px solid var(--mk-solid-success-background);
+    border-inline-start: 3px solid var(--mk-solid-success-background);
   }
 
   [data-mk-design="solid"] [data-scope="toast"][data-part="item"][data-tone="error"] {
-    border-left: 3px solid #C4341E;
+    border-inline-start: 3px solid #C4341E;
   }
 
   [data-mk-design="solid"] [data-scope="toast"][data-part="item"][data-tone="info"] {
-    border-left: 3px solid var(--mk-solid-action-background);
+    border-inline-start: 3px solid var(--mk-solid-action-background);
   }
 
   [data-mk-design="solid"] [data-scope="toast"][data-part="close-trigger"] {
