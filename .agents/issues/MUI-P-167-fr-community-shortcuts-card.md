@@ -5,7 +5,7 @@
 - Owner: parent
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: 6188753
 
 ## Summary
 Add `@community/shortcuts-card` (React/Vue + zero-blur logical CSS + `forced-colors: active` + live filter + SHA-256 verification) under `registry/sources/shortcuts-card/` and `registry/manifests/shortcuts-card.manifest.json`.

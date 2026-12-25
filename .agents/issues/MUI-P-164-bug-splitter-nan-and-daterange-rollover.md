@@ -5,7 +5,7 @@
 - Owner: parent
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: 6188753
 
 ## Bugs Fixed
 1. `packages/core/src/machines/splitter.ts`: `minRatio: NaN` or `maxRatio: NaN` returned `NaN`; `stepSplitRatio(current, NaN)` silently reset the split pane to the midpoint instead of keeping clamped `current`.
