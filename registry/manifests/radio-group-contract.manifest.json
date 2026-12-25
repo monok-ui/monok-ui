@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/radio-group-contract",
+  "name": "RadioGroup Behavior Contract",
+  "version": "0.2.0",
+  "kind": "behavior-contract",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "behaviorContract": { "id": "@monok/radio-group", "version": "1.0.0" },
+  "ai": {
+    "summary": "Zero-DOM roving-focus single-selection RadioGroup state machine (@monok-ui/core ./radio-group) backing RadioCard and custom option groups.",
+    "useWhen": ["Mutually exclusive option cards or custom radio lists requiring keyboard arrow navigation"],
+    "avoidWhen": ["Multi-select checklists (use @monok/solid-checkbox or @monok/selection)"]
+  },
+  "implementations": [
+    {
+      "id": "radio-group-core-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./radio-group" },
+      "features": ["roving-focus", "disabled-skip", "controlled-uncontrolled"]
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import {
   diffProject,
   doctorProject,
   getProjectStatus,
+  getRegistryStats,
   initProject,
   inspectComponent,
   searchRegistry,
@@ -55,6 +56,7 @@ Commands:
   monok add <id> --framework <fw> --platform <plat> [--renderer <r>] [--dry-run] [--yes] [--cwd <dir>] [--registry <dir>]
   monok status [--cwd <dir>]
   monok diff [--cwd <dir>]
+  monok stats [--registry <dir>] [--json]
 `);
 }
 
@@ -179,6 +181,33 @@ export function runCli(argv: string[] = process.argv.slice(2)): number {
     if (cmd === 'diff') {
       const res = diffProject({ cwd: getStringFlag(flags, 'cwd') });
       console.log(res.formatted);
+      return 0;
+    }
+
+    if (cmd === 'stats') {
+      const res = getRegistryStats({
+        registryDir: getStringFlag(flags, 'registry'),
+        cwd: getStringFlag(flags, 'cwd'),
+      });
+      if (flags['json'] === true) {
+        console.log(
+          JSON.stringify(
+            {
+              totalArtifacts: res.totalArtifacts,
+              totalImplementations: res.totalImplementations,
+              communityTemplates: res.communityTemplates,
+              byKind: res.byKind,
+              byDesignPack: res.byDesignPack,
+              byTarget: res.byTarget,
+              byMaturity: res.byMaturity,
+            },
+            null,
+            2
+          )
+        );
+      } else {
+        console.log(res.formatted);
+      }
       return 0;
     }
 

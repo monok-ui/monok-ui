@@ -4,7 +4,14 @@ All notable changes to **Monok UI** are recorded here chronologically.
 
 ## Unreleased (2026-12-26)
 
-### Waves 14–16 (`MUI-P-049..066`, `MUI-H-021..025`)
+### Waves 17–19 (`MUI-P-067..083`, `MUI-H-026..030`)
+- **Cross-Platform Hotkeys Engine**: Added zero-DOM `@monok-ui/core/hotkeys` (`Mod` → `Cmd`/`Ctrl`, IME guard, macOS `Meta` keyup-drop reset tracker), DOM `bindHotkeys`, and React/Vue/Angular `useHotkeys` / `KbdShortcut` parity (`goal-w17-hotkeys.test.ts` **6/6**).
+- **Enterprise Forms, History & Selection**: Added zero-DOM `wizard`, `history`, `error-summary`, and `selection` contracts (**52** core subpaths), DOM GOV.UK focus recovery helpers, three-framework `MkErrorSummary`, and Sculpted Solid `wave18.css` (**24** CSS modules).
+- **RN Native Bridge Parity**: Exposed `presentDatePicker` on Swift & Kotlin `MonokRnNativeModule` and added typed `presentNativeAlert` / `presentNativeDatePicker` safe-fallback JS helpers (`rn-native.test.ts` **5/5**).
+- **100-Artifact Marketplace Milestone & 6th Mechanical Gate**: Added 3rd independent community template `@community/metric-tile`, CLI `monok stats [--json]` (`cli.test.ts` **10/10**), Gate 6 [`scripts/verify-manifest-hashes.ts`](./scripts/verify-manifest-hashes.ts) (**39/39**), and 5 missing first-party manifests (`@monok/sculpted-solid-pack`, `@monok/color-contract`, `@monok/radio-group-contract`, `@monok/tokens`, `@monok/presence`) → **100 MIT manifests**, **227 target impls**, **215 verified exports**.
+- **Helium Platforms & Docs**: `@monok-ui/wc` reached **26 elements (31/31)**, `@monok-ui/mp` reached **30 easycom SFCs (10/10)** with `number-format.ts`, `website/` added live RTL toggle + `flagship-app.html` link (**159/159** smoke checks), and added `docs/TESTING_AND_QUALITY_GATES.md`. Repo-wide Vitest reached **180 tests across 33 files** with all 6 mechanical gates passing.
+
+### Waves 14–16 (`f233fd1` / `04a6b83`)
 - **RTL Logical CSS, Forced-Colors HCM & Mobile WebView**: Upgraded all 3 Design Packs (`Sculpted Solid` 23 CSS, `Editorial` 11 zero-blur CSS, `Liquid Glass` 11 optical CSS) to CSS logical properties, `@media (forced-colors: active)` system colors, `touch-action: manipulation`, `-webkit-tap-highlight-color: transparent`, `env(safe-area-inset-bottom)`, and `100dvh`; added balanced `stripForcedColorsMedia` for MP WXSS.
 - **Wave 15 Accessibility & Productivity Primitives**: Added zero-DOM `@monok-ui/core` modules (`editable`, `live-announcer`, `scroll-area`), SSR-safe `@monok-ui/dom` `announce()` ZWSP repeat toggle, and React / Vue / Angular / RN (`Editable`, `LiveRegion`) adapters + `EmptyState` configurable heading order.
 - **Multi-Author Community Proof**: Added 2nd independent source template `@community/ai-status-card` (React/Vue + SHA-256 verification + CLI tamper rejection test); registry reached **90 MIT manifests**, **210 target impls**, **200 verified package exports**.

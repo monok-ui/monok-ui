@@ -11,7 +11,10 @@ import {
   createSwipeCellModel,
   calculateDayCount,
   clampIsoDate,
+  clampStepValue,
+  formatCompactNumber,
   formatCountdownTime,
+  formatCurrency,
   getCarouselIndicators,
   getMpButtonProps,
   getMpSwitchProps,
@@ -528,5 +531,47 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     expect(model.getSnapshot().end).toBeNull();
     expect(model.getSnapshot().dayCount).toBeNull();
     expect(onChange).toHaveBeenCalledTimes(6);
+  });
+
+  it('formats currency, compact numbers, and snapped steps with no-Intl fallback in number-format', () => {
+    // Intl-backed formatting
+    expect(formatCurrency(1234.5, { currency: 'USD', locale: 'en-US' })).toBe('$1,234.50');
+    expect(formatCurrency(1500, { currency: 'JPY', locale: 'en-US' })).toBe('¥1,500');
+    expect(formatCurrency(Number.NaN)).toBe('—');
+    expect(formatCurrency(Number.POSITIVE_INFINITY, { fallbackValue: 'N/A' })).toBe('N/A');
+    expect(formatCurrency(42, { symbol: 'CHF ' })).toBe('CHF 42.00');
+
+    expect(formatCompactNumber(1500, { locale: 'en-US' })).toBe('1.5K');
+    expect(formatCompactNumber(2_400_000, { locale: 'en-US' })).toBe('2.4M');
+    expect(formatCompactNumber(Number.NaN)).toBe('—');
+
+    // Pure-JS fallback when Intl is unavailable
+    vi.stubGlobal('Intl', undefined);
+    try {
+      expect(formatCurrency(1234.5, { currency: 'USD' })).toBe('$1,234.50');
+      expect(formatCurrency(-99.9, { currency: 'EUR' })).toBe('-€99.90');
+      expect(formatCurrency(-0.001, { currency: 'USD' })).toBe('$0.00');
+      expect(formatCurrency(1200, { currency: 'CNY', useGrouping: false })).toBe('¥1200.00');
+      expect(formatCurrency(50, { currency: 'SEK' })).toBe('SEK 50.00');
+
+      expect(formatCompactNumber(950)).toBe('950');
+      expect(formatCompactNumber(1000)).toBe('1K');
+      expect(formatCompactNumber(1500)).toBe('1.5K');
+      expect(formatCompactNumber(-2400)).toBe('-2.4K');
+      expect(formatCompactNumber(999_950)).toBe('1M');
+      expect(formatCompactNumber(1_250_000, { maximumFractionDigits: 2 })).toBe('1.25M');
+      expect(formatCompactNumber(3_000_000_000)).toBe('3B');
+    } finally {
+      vi.unstubAllGlobals();
+    }
+
+    // clampStepValue: clamping, step snapping, float precision, swapped bounds, non-finite
+    expect(clampStepValue(5.3, 0, 10, 0.5)).toBe(5.5);
+    expect(clampStepValue(-5, 0, 10, 1)).toBe(0);
+    expect(clampStepValue(15, 0, 10, 1)).toBe(10);
+    expect(clampStepValue(0.30000000000000004, 0, 1, 0.1)).toBe(0.3);
+    expect(clampStepValue(7, 10, 0, 2)).toBe(8);
+    expect(clampStepValue(Number.NaN, 2, 10, 1)).toBe(2);
+    expect(clampStepValue(3.33, 0, 10, 0)).toBe(3.33);
   });
 });

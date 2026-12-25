@@ -45,3 +45,8 @@ export * from './machines/date-range.js';
 export * from './machines/editable.js';
 export * from './machines/live-announcer.js';
 export * from './machines/scroll-area.js';
+export * from './machines/hotkeys.js';
+export * from './machines/wizard.js';
+export * from './machines/history.js';
+export * from './machines/error-summary.js';
+export * from './machines/selection.js';

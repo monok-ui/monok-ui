@@ -1,6 +1,6 @@
 # `@monok-ui/wc`
 
-Tier-2 **non-destructive Light DOM Web Components** for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.
+Tier-2 **non-destructive Light DOM Web Components** (26 elements) for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.
 
 ## Non-Destructive Invariant
 
@@ -8,10 +8,11 @@ Every custom element in `@monok-ui/wc`:
 
 - Never uses Shadow DOM (inherits host Design Pack CSS variables and `data-scope` / `data-part` styles directly).
 - Never clears `innerHTML`, moves, wraps, or removes framework-owned child DOM nodes.
+- Guards `attributeChangedCallback` with `if (!this.isConnected) return;` so disconnected pre-hydration mutations never stamp attributes early.
 - Never reads `window`, `document`, or `HTMLElement` at module evaluation time (SSR-safe via `SafeHTMLElement`).
 - Registers idempotently via `defineCustomElementOnce()`.
 
-## Elements & Subpath Exports
+## Elements & Subpath Exports (26 Total)
 
 | Element | Tag | Class Import | Auto-Register Import |
 | :--- | :--- | :--- | :--- |
@@ -29,6 +30,18 @@ Every custom element in `@monok-ui/wc`:
 | Countdown | `<mk-wc-countdown>` | `@monok-ui/wc/countdown` | `@monok-ui/wc/countdown/register` |
 | Number Input | `<mk-wc-number-input>` | `@monok-ui/wc/number-input` | `@monok-ui/wc/number-input/register` |
 | Alert Dialog | `<mk-wc-alert-dialog>` | `@monok-ui/wc/alert-dialog` | `@monok-ui/wc/alert-dialog/register` |
+| Copy Button | `<mk-wc-copy-button>` | `@monok-ui/wc/copy-button` | `@monok-ui/wc/copy-button/register` |
+| Tag | `<mk-wc-tag>` | `@monok-ui/wc/tag` | `@monok-ui/wc/tag/register` |
+| Notice Bar | `<mk-wc-notice-bar>` | `@monok-ui/wc/notice-bar` | `@monok-ui/wc/notice-bar/register` |
+| Avatar Group | `<mk-wc-avatar-group>` | `@monok-ui/wc/avatar-group` | `@monok-ui/wc/avatar-group/register` |
+| Carousel | `<mk-wc-carousel>` | `@monok-ui/wc/carousel` | `@monok-ui/wc/carousel/register` |
+| Timeline | `<mk-wc-timeline>` | `@monok-ui/wc/timeline` | `@monok-ui/wc/timeline/register` |
+| Code Block | `<mk-wc-code-block>` | `@monok-ui/wc/code-block` | `@monok-ui/wc/code-block/register` |
+| Password Input | `<mk-wc-password-input>` | `@monok-ui/wc/password-input` | `@monok-ui/wc/password-input/register` |
+| Editable | `<mk-wc-editable>` | `@monok-ui/wc/editable` | `@monok-ui/wc/editable/register` |
+| Empty State | `<mk-wc-empty-state>` | `@monok-ui/wc/empty-state` | `@monok-ui/wc/empty-state/register` |
+| Live Region | `<mk-wc-live-region>` | `@monok-ui/wc/live-region` | `@monok-ui/wc/live-region/register` |
+| Scroll Area | `<mk-wc-scroll-area>` | `@monok-ui/wc/scroll-area` | `@monok-ui/wc/scroll-area/register` |
 
 `package.json` keeps `"sideEffects": ["**/*register.js", "**/*.css"]` so bundlers never tree-shake `/register` entrypoints.
 
@@ -38,34 +51,50 @@ Every custom element in `@monok-ui/wc`:
 
 ```ts
 import '@monok-ui/wc/button/register';
-import '@monok-ui/wc/checkbox/register';
-import '@monok-ui/wc/tabs/register';
-import '@monok-ui/wc/accordion/register';
+import '@monok-ui/wc/editable/register';
+import '@monok-ui/wc/live-region/register';
+import '@monok-ui/wc/scroll-area/register';
 ```
 
 ### Explicit registration
 
 ```ts
-import { registerMonokTabs, registerMonokAccordion } from '@monok-ui/wc';
+import {
+  registerMonokEditable,
+  registerMonokEmptyState,
+  registerMonokLiveRegion,
+  registerMonokScrollArea,
+} from '@monok-ui/wc';
 
-registerMonokTabs();
-registerMonokAccordion();
+registerMonokEditable();
+registerMonokEmptyState();
+registerMonokLiveRegion();
+registerMonokScrollArea();
 ```
 
 ### Example HTML
 
 ```html
-<mk-wc-tabs default-value="overview" orientation="horizontal" activation-mode="automatic">
-  <div data-part="list" role="tablist">
-    <button data-part="trigger" data-value="overview">Overview</button>
-    <button data-part="trigger" data-value="tokens">Tokens</button>
+<mk-wc-editable default-value="Monok Wave 17" trim-on-commit>
+  <button type="button" data-part="preview">Monok Wave 17</button>
+  <input type="text" data-part="input" />
+</mk-wc-editable>
+
+<mk-wc-scroll-area label="Release items">
+  <div data-part="viewport">
+    <p>Scrollable content</p>
   </div>
-  <div data-part="panel" data-value="overview">Overview content</div>
-  <div data-part="panel" data-value="tokens">Token details</div>
-</mk-wc-tabs>
+</mk-wc-scroll-area>
 ```
 
-Controlled mode activates whenever the host sets `checked` (switch/checkbox) or `value` (tabs/accordion). User interactions emit `mk-change` (`mk-press` on button) without mutating host-owned state until the host updates the attribute or property.
+Controlled mode activates whenever the host sets `checked` (switch/checkbox) or `value` (tabs/accordion/editable). User interactions emit intent events (`mk-change`, `mk-press`, `commit`, `cancel`, `announce`, etc.) without overwriting host-owned attributes until the host commits the update.
+
+## Testing
+
+```powershell
+pnpm --filter @monok-ui/wc run build
+pnpm --filter @monok-ui/wc run test
+```
 
 ## License
 

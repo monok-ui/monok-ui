@@ -4,7 +4,7 @@
 > Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
 
 Generated: 2026-12-26T00:00:00.000Z
-Total Indexed Items: 90
+Total Indexed Items: 100
 
 ## AI Discovery & Installation
 
@@ -21,6 +21,14 @@ Total Indexed Items: 90
 - Avoid when: Full chat message threads or markdown rendering (use @monok/solid-ai-suite); Rich-text editors or analytics token-burn charts (out of scope)
 - Targets: react/web (source, preview); vue/web (source, preview)
 - Manifest: `manifests/ai-status-card.manifest.json`
+
+### @monok/color-contract (Color Parsing & Contrast Contract v0.2.0)
+- Tier: `official` | License: `MIT` | Contract: `@monok/color@1.0.0`
+- Summary: Zero-DOM hex color parsing, formatting, WCAG contrast ratio calculation, and readable foreground color selection (@monok-ui/core ./color).
+- Use when: Color swatches, theme editors, and runtime foreground legibility checks
+- Avoid when: Full spectral canvas color pickers requiring heavy rendering engines
+- Targets: react/web (package, preview)
+- Manifest: `manifests/color-contract.manifest.json`
 
 ### @monok/date-range (UTC DateRange Presets Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/date-range@1.0.0`
@@ -78,6 +86,14 @@ Total Indexed Items: 90
 - Targets: react/web (package, experimental)
 - Manifest: `manifests/glass-switch.manifest.json`
 
+### @monok/hotkeys (Cross-Platform Hotkeys Engine v0.2.0)
+- Tier: `official` | License: `MIT` | Contract: `@monok/hotkeys@1.0.0`
+- Summary: Zero-DOM cross-platform shortcut chord parser/matcher (@monok-ui/core ./hotkeys) with Mod -> Cmd/Ctrl normalization, CJK IME guard, macOS Meta stuck-key reset, DOM binder, and React useHotkeys / KbdShortcut.
+- Use when: Binding desktop shortcuts like Mod+K, Mod+S, or Escape safely alongside CJK inputs; Rendering OS-accurate keycap hints (⌘⇧K vs Ctrl+Shift+K)
+- Avoid when: Touch-only mobile Mini-Programs without hardware keyboards
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/hotkeys.manifest.json`
+
 ### @monok/liquid-glass-button (Liquid Glass Button v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/liquid-glass` | Contract: `@monok/button@1.0.0`
 - Summary: Optical refraction and specular lens button intentionally restricted to Web and React Native iOS, demonstrating Monok's sparse target matrix and graded visual fallback.
@@ -102,13 +118,53 @@ Total Indexed Items: 90
 - Targets: react/web (package, preview)
 - Manifest: `manifests/mentions.manifest.json`
 
+### @community/metric-tile (KPI Metric Tile v0.1.0)
+- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Independent community KPI summary card (tabular numerals, trend pill, footnote) with zero charting engine and zero coupling to @monok-ui/core.
+- Use when: Displaying headline SaaS metrics, conversion totals, latency medians, or billing summaries; Third community template validating multi-vertical open marketplace distribution
+- Avoid when: Interactive sparklines, area charts, or multi-series data visualization (charts are out of scope)
+- Targets: react/web (source, preview); vue/web (source, preview)
+- Manifest: `manifests/metric-tile.manifest.json`
+
 ### @monok/native-services (Monok Native Core Services v0.2.0)
 - Tier: `verified` | License: `MIT`
-- Summary: Shared Swift/Kotlin MonokNativeCore services (Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker, MediaPreview, WheelPicker, and theme payload) bridged to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 8/8 tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, 35 classes, -Werror 0 warnings) cores are verified live on macOS Tahoe.
+- Summary: Shared Swift/Kotlin MonokNativeCore services (Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, and theme payload) bridged to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 9/9 tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 26/26 JVM assertions) cores are verified live on macOS Tahoe.
 - Use when: Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program; Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees
 - Avoid when: Rendering arbitrary custom child trees inside sheets or dialogs (use platform-owned @monok/solid-sheet or @monok/glass-sheet); Assuming production readiness before completing live Tahoe Xcode / Android SDK native build verification
 - Targets: swift/ios:uikit (source, preview, native-rebuild); kotlin/android:android-view (source, preview, native-rebuild); react-native/ios:expo-modules (package, experimental, native-rebuild); uni-app/mp-weixin-webview:uts (uni-module, experimental)
 - Manifest: `manifests/native-services.manifest.json`
+
+### @monok/presence (Interruptible Presence Lifecycle Contract v0.2.0)
+- Tier: `official` | License: `MIT` | Contract: `@monok/presence@1.0.0`
+- Summary: Zero-DOM mount/unmount presence machine (@monok-ui/core ./presence) supporting interruptible exit animations across Web, Vue, Angular, RN, and Mini-Programs.
+- Use when: Dialogs, drawers, sheets, popovers, and toasts requiring safe exit choreography before unmount
+- Avoid when: Static non-animated layout containers
+- Targets: react/web (package, preview)
+- Manifest: `manifests/presence-contract.manifest.json`
+
+### @monok/radio-group-contract (RadioGroup Behavior Contract v0.2.0)
+- Tier: `official` | License: `MIT` | Contract: `@monok/radio-group@1.0.0`
+- Summary: Zero-DOM roving-focus single-selection RadioGroup state machine (@monok-ui/core ./radio-group) backing RadioCard and custom option groups.
+- Use when: Mutually exclusive option cards or custom radio lists requiring keyboard arrow navigation
+- Avoid when: Multi-select checklists (use @monok/solid-checkbox or @monok/selection)
+- Targets: react/web (package, preview)
+- Manifest: `manifests/radio-group-contract.manifest.json`
+
+### @monok/sculpted-solid-pack (Sculpted Solid Design Pack v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Official zero-blur flagship Design Pack scoped under [data-mk-design='solid'] (--mk-solid-*) with crisp/matte/warm presets, 24 component CSS modules + WeChat WXSS, RTL logical CSS, forced-colors HCM, mobile WebView ergonomics, and WCAG 2.1 AA contrast.
+- Use when: Default tactile, zero-blur UI theme across Web, uni-app Mini-Programs, and React Native
+- Avoid when: Surfaces explicitly requesting optical frosted glass (use @monok/liquid-glass-pack)
+- Targets: css/web (package, preview); uni-app/mp-weixin-webview (package, preview)
+- Manifest: `manifests/sculpted-solid-pack.manifest.json`
+
+### @monok/selection (Range & Multi-Selection Contract v0.2.0)
+- Tier: `official` | License: `MIT` | Contract: `@monok/selection@1.0.0`
+- Summary: Zero-DOM single/multiple/Shift-range selection state contract (@monok-ui/core ./selection) with disabled key skipping, toggle-all indeterminate state, and memoized selectedKeys.
+- Use when: DataTable rows, TreeView nodes, Transfer lists, and multi-select galleries
+- Avoid when: Simple binary toggle switches (use @monok/solid-switch)
+- Targets: react/web (package, preview)
+- Manifest: `manifests/selection.manifest.json`
 
 ### @monok/sheet-snap (Sheet Snap & Velocity Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/sheet-snap@1.0.0`
@@ -349,6 +405,14 @@ Total Indexed Items: 90
 - Avoid when: Full-page blocking success/error result summaries with status badges (use @monok/solid-result)
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios:fabric (package, experimental)
 - Manifest: `manifests/solid-empty-state.manifest.json`
+
+### @monok/solid-error-summary (Sculpted Solid ErrorSummary v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/error-summary@1.0.0`
+- Summary: GOV.UK-pattern accessible form ErrorSummary (role='alert', auto-focus on submit) with jump-to-field anchor recovery across React, Vue, and Angular.
+- Use when: Top-of-form validation summaries on failed submission with multiple invalid fields
+- Avoid when: Single transient action toast notifications (use @monok/solid-toast)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-error-summary.manifest.json`
 
 ### @monok/solid-fab (Sculpted Solid Floating Action Button v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -710,6 +774,14 @@ Total Indexed Items: 90
 - Targets: react/web (package, preview); vue/web (package, preview)
 - Manifest: `manifests/solid-watermark.manifest.json`
 
+### @monok/tokens (Open 3-Tier Token Compiler & Diff v0.2.0)
+- Tier: `official` | License: `MIT` | Contract: `@monok/tokens@1.0.0`
+- Summary: Open zero-closed-union Design Pack token compiler emitting Web CSS, MP WXSS, RN TS, and Native JSON plus WCAG 2.1 contrast helpers and diffDesignPackTokens parity auditor.
+- Use when: Authoring a new Design Pack or auditing token parity/contrast across packs
+- Avoid when: Runtime CSS-in-JS theming inside individual leaf components
+- Targets: css/web (package, preview)
+- Manifest: `manifests/tokens-compiler.manifest.json`
+
 ### @monok/transfer (Transfer Shuttle Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/transfer@1.0.0`
 - Summary: Pure zero-DOM dual-list shuttle transfer contract (@monok-ui/core ./transfer) with disabled guards and memoized source/target projections.
@@ -720,7 +792,7 @@ Total Indexed Items: 90
 
 ### @monok/uni-app-sfc (uni-app Easycom SFCs & Zero-DOM Models v0.3.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, FormValidation models, and 25 easycom Vue 3 SFC templates.
+- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, FormValidation models, and 30 easycom Vue 3 SFC templates.
 - Use when: Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals
 - Avoid when: Browser-only React/Vue apps (use @monok-ui/react or @monok-ui/vue)
 - Targets: uni-app/mp-weixin-webview (package, preview); uni-app/h5 (package, preview)
@@ -728,8 +800,16 @@ Total Indexed Items: 90
 
 ### @monok/wc-primitives (Tier-2 Light DOM Web Components v0.4.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: 22 Tier-2 non-destructive Light DOM Web Components (button, switch, badge, checkbox, tabs, accordion, dialog, slider, tooltip, rating, progress, countdown, number-input, alert-dialog, copy-button, tag, notice-bar, avatar-group, carousel, timeline, code-block, password-input) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
+- Summary: 26 Tier-2 non-destructive Light DOM Web Components (button, switch, badge, checkbox, tabs, accordion, dialog, slider, tooltip, rating, progress, countdown, number-input, alert-dialog, copy-button, tag, notice-bar, avatar-group, carousel, timeline, code-block, password-input, editable, empty-state, live-region, scroll-area) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
 - Use when: Integrating Sculpted Solid primitives into Svelte 5, SolidJS, Astro, Angular, or plain HTML without wrapper overhead
 - Avoid when: React or Vue applications where Tier-1 packages (@monok-ui/react, @monok-ui/vue) provide tighter ergonomics
 - Targets: wc/web:light-dom (package, preview)
 - Manifest: `manifests/wc-primitives.manifest.json`
+
+### @monok/wizard-history (Wizard & History State Contracts v0.2.0)
+- Tier: `official` | License: `MIT` | Contract: `@monok/wizard@1.0.0`
+- Summary: Zero-DOM ES2022 state contracts for step-gated multi-step Wizards (@monok-ui/core ./wizard) and bounded Undo/Redo History stacks (@monok-ui/core ./history).
+- Use when: Onboarding flows, checkout wizards, settings forms, and signature/canvas undo stacks
+- Avoid when: Full client-side router navigation
+- Targets: react/web (package, preview); vue/web (package, preview)
+- Manifest: `manifests/wizard-history.manifest.json`

@@ -52,6 +52,7 @@ Review `requiresNativeRebuild`, missing capabilities, `fallback`, dependencies, 
 monok add <id> --framework <fw> --platform <plat> --yes
 monok status
 monok diff
+monok stats --json
 monok doctor
 ```
 

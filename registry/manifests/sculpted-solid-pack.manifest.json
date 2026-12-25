@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/sculpted-solid-pack",
+  "name": "Sculpted Solid Design Pack",
+  "version": "0.2.0",
+  "kind": "design-pack",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Official zero-blur flagship Design Pack scoped under [data-mk-design='solid'] (--mk-solid-*) with crisp/matte/warm presets, 24 component CSS modules + WeChat WXSS, RTL logical CSS, forced-colors HCM, mobile WebView ergonomics, and WCAG 2.1 AA contrast.",
+    "useWhen": ["Default tactile, zero-blur UI theme across Web, uni-app Mini-Programs, and React Native"],
+    "avoidWhen": ["Surfaces explicitly requesting optical frosted glass (use @monok/liquid-glass-pack)"]
+  },
+  "implementations": [
+    {
+      "id": "solid-css",
+      "target": { "framework": "css", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/design-sculpted-solid", "version": "^0.2.0", "subpath": "./index.css" },
+      "features": ["official-flagship", "zero-blur", "crisp-matte-warm", "rtl-logical-css", "forced-colors-hcm", "mobile-webview", "wcag-aa"]
+    },
+    {
+      "id": "solid-wxss",
+      "target": { "framework": "uni-app", "platform": "mp-weixin-webview" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/design-sculpted-solid", "version": "^0.2.0", "subpath": "./mp/index.wxss" },
+      "features": ["zero-blur", "px-preserved", "wxss-safe"]
+    }
+  ]
+}

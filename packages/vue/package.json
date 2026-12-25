@@ -70,6 +70,14 @@
     "./wave15": {
       "types": "./dist/wave15.d.ts",
       "import": "./dist/wave15.js"
+    },
+    "./wave17-hotkeys": {
+      "types": "./dist/wave17-hotkeys.d.ts",
+      "import": "./dist/wave17-hotkeys.js"
+    },
+    "./wave18": {
+      "types": "./dist/wave18.d.ts",
+      "import": "./dist/wave18.js"
     }
   },
   "scripts": {

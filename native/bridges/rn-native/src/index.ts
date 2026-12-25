@@ -72,11 +72,42 @@ export interface NativeEventSubscription {
   remove(): void;
 }
 
+export interface AlertRequest {
+  presentationId: string;
+  title: string;
+  message?: string;
+  confirmLabel?: string;
+  cancelLabel?: string;
+  destructive?: boolean;
+  theme?: MonokNativeThemePayload;
+}
+
+export type AlertOutcome = 'confirmed' | 'cancelled' | 'unavailable';
+
+export type DatePickerMode = 'date' | 'time' | 'datetime';
+
+export interface DatePickerRequest {
+  presentationId: string;
+  mode?: DatePickerMode;
+  valueIso?: string;
+  minIso?: string;
+  maxIso?: string;
+  title?: string;
+  theme?: MonokNativeThemePayload;
+}
+
+export interface DatePickerResult {
+  outcome: 'selected' | 'cancelled' | 'unavailable';
+  valueIso?: string;
+}
+
 export interface MonokRnNativeModuleInterface {
   isAvailable(): boolean;
   triggerHaptic(style: HapticStyle): boolean;
   presentActionSheet(request: ActionSheetRequest): Promise<boolean>;
   dismissActionSheet(presentationId: string): void;
+  presentAlert?(request: AlertRequest): Promise<AlertOutcome>;
+  presentDatePicker?(request: DatePickerRequest): Promise<DatePickerResult>;
   addListener?(
     eventName: 'onActionSheetEvent',
     listener: (event: ActionSheetEvent) => void
@@ -341,4 +372,53 @@ export async function presentNativeActionSheet(
 
   options.onFallback?.(normalizedRequest, fallbackHandle);
   return fallbackHandle;
+}
+
+/**
+ * Presents a native Alert backed by shared Swift/Kotlin `MonokAlertService`,
+ * returning `{ outcome: 'unavailable', usedNative: false }` without throwing when absent.
+ */
+export async function presentNativeAlert(
+  request: AlertRequest,
+  options: { bridge?: MonokRnNativeModuleInterface | null } = {}
+): Promise<{ outcome: AlertOutcome; usedNative: boolean }> {
+  const bridge = options.bridge !== undefined ? options.bridge : registeredBridge;
+  if (!isNativeServiceAvailable(bridge) || !bridge?.presentAlert) {
+    return { outcome: 'unavailable', usedNative: false };
+  }
+  try {
+    const normalized: AlertRequest = {
+      ...request,
+      theme: request.theme ? serializeThemePayload(request.theme) : undefined,
+    };
+    const outcome = await bridge.presentAlert(normalized);
+    return { outcome, usedNative: true };
+  } catch {
+    return { outcome: 'unavailable', usedNative: false };
+  }
+}
+
+/**
+ * Presents a native Date/Time picker backed by shared Swift/Kotlin `MonokDatePickerService`
+ * (`.date`, `.time`, `.datetime`), returning `'unavailable'` without throwing when absent.
+ */
+export async function presentNativeDatePicker(
+  request: DatePickerRequest,
+  options: { bridge?: MonokRnNativeModuleInterface | null } = {}
+): Promise<DatePickerResult & { usedNative: boolean }> {
+  const bridge = options.bridge !== undefined ? options.bridge : registeredBridge;
+  if (!isNativeServiceAvailable(bridge) || !bridge?.presentDatePicker) {
+    return { outcome: 'unavailable', usedNative: false };
+  }
+  try {
+    const normalized: DatePickerRequest = {
+      ...request,
+      mode: request.mode ?? 'date',
+      theme: request.theme ? serializeThemePayload(request.theme) : undefined,
+    };
+    const result = await bridge.presentDatePicker(normalized);
+    return { ...result, usedNative: true };
+  } catch {
+    return { outcome: 'unavailable', usedNative: false };
+  }
 }

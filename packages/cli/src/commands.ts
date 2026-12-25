@@ -722,3 +722,81 @@ export function diffProject(options: { cwd?: string } = {}): ProjectDiffResult {
     formatted: lines.join('\n'),
   };
 }
+
+export interface RegistryStatsResult {
+  totalArtifacts: number;
+  totalImplementations: number;
+  communityTemplates: number;
+  byKind: Record<string, number>;
+  byDesignPack: Record<string, number>;
+  byTarget: Record<string, number>;
+  byMaturity: Record<string, number>;
+  formatted: string;
+}
+
+export function getRegistryStats(options: { registryDir?: string; cwd?: string } = {}): RegistryStatsResult {
+  const registryDir = options.registryDir ?? resolveDefaultRegistryDir(options.cwd);
+  const manifestsDir = path.join(registryDir, 'manifests');
+  const byKind: Record<string, number> = {};
+  const byDesignPack: Record<string, number> = {};
+  const byTarget: Record<string, number> = {};
+  const byMaturity: Record<string, number> = {};
+  let totalArtifacts = 0;
+  let totalImplementations = 0;
+  let communityTemplates = 0;
+
+  for (const file of fs.readdirSync(manifestsDir).sort()) {
+    if (!file.endsWith('.json')) continue;
+    const raw = JSON.parse(fs.readFileSync(path.join(manifestsDir, file), 'utf8')) as {
+      id?: string;
+      kind?: string;
+      designPack?: string;
+      implementations?: Array<{
+        maturity?: string;
+        target?: { framework?: string; platform?: string };
+      }>;
+    };
+    totalArtifacts += 1;
+    if (raw.id?.startsWith('@community/')) communityTemplates += 1;
+    const kind = raw.kind ?? 'unknown';
+    byKind[kind] = (byKind[kind] ?? 0) + 1;
+    const pack = raw.designPack ?? 'none';
+    byDesignPack[pack] = (byDesignPack[pack] ?? 0) + 1;
+
+    for (const impl of raw.implementations ?? []) {
+      totalImplementations += 1;
+      const targetKey = `${impl.target?.framework ?? 'unknown'}/${impl.target?.platform ?? 'unknown'}`;
+      byTarget[targetKey] = (byTarget[targetKey] ?? 0) + 1;
+      const maturity = impl.maturity ?? 'unknown';
+      byMaturity[maturity] = (byMaturity[maturity] ?? 0) + 1;
+    }
+  }
+
+  const formatMap = (m: Record<string, number>) =>
+    Object.entries(m)
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([k, v]) => `  - ${k}: ${v}`);
+
+  const formatted = [
+    `Monok UI Marketplace Stats (${totalArtifacts} artifacts, ${totalImplementations} target impls, ${communityTemplates} community templates)`,
+    'By Kind:',
+    ...formatMap(byKind),
+    'By Design Pack:',
+    ...formatMap(byDesignPack),
+    'By Target:',
+    ...formatMap(byTarget),
+    'By Maturity:',
+    ...formatMap(byMaturity),
+  ].join('\n');
+
+  return {
+    totalArtifacts,
+    totalImplementations,
+    communityTemplates,
+    byKind,
+    byDesignPack,
+    byTarget,
+    byMaturity,
+    formatted,
+  };
+}

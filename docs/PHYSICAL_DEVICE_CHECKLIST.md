@@ -4,7 +4,7 @@ This checklist defines the exact evidence required to graduate a Monok UI target
 
 ## 1. iOS (Simulator & Physical iPhone/iPad)
 
-- [ ] `swift test` passes in `native/ios` (currently verified: **8/8** on macOS Tahoe Swift 6.3.3).
+- [ ] `swift test` passes in `native/ios` (currently verified: **9/9** on macOS Tahoe Swift 6.3.3, incl. DatePicker `.date`/`.time`/`.datetime` formatting).
 - [ ] `xcodebuild` succeeds for `iphonesimulator` (`arm64` + `x86_64`).
 - [ ] Physical iPhone Taptic Engine verification (`impactLight`, `impactMedium`, `selection`, `notificationSuccess/Warning/Error`).
 - [ ] iPad `UIAlertController` popover anchoring verified with non-zero `anchorX`/`anchorY`/`anchorWidth`/`anchorHeight` (Expo `NSNumber` conversion).
@@ -15,7 +15,7 @@ This checklist defines the exact evidence required to graduate a Monok UI target
 ## 2. Android (Host Emulator or Physical Device)
 
 - [ ] `kotlinc -jvm-target 17 -Werror` compiles zero warnings against `android-36/android.jar`.
-- [ ] `MonokNativeCoreJvmSmokeKt` passes pure JVM assertions (**22/22** verified on Tahoe JDK 17, incl. `toAndroidArgbHex`).
+- [ ] `MonokNativeCoreJvmSmokeKt` passes pure JVM assertions (**26/26** verified on Tahoe JDK 17, incl. `toAndroidArgbHex` & TimePicker parsing).
 - [ ] Gradle build succeeds with `@monok-ui/rn-native` Expo module linked.
 - [ ] Physical device verification for `HapticFeedbackConstants` across API 26–36.
 - [ ] Bottom-anchored `AlertDialog` and `KEYCODE_BACK` guard verified when `allowInteractiveDismiss = false`.

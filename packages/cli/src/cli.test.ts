@@ -8,6 +8,7 @@ import {
   diffProject,
   doctorProject,
   getProjectStatus,
+  getRegistryStats,
   initProject,
   inspectComponent,
   planAdd,
@@ -237,5 +238,26 @@ describe('@monok-ui/cli', () => {
         registryDir: tamperedReg,
       })
     ).toThrow(/SHA-256|integrity|digest|mismatch/i);
+  });
+
+  it('installs 3rd community template @community/metric-tile and computes registry stats', () => {
+    const reactDir = makeTempDir('monok-cli-metric-');
+    const res = addComponent('@community/metric-tile', {
+      framework: 'react',
+      platform: 'web',
+      yes: true,
+      cwd: reactDir,
+      registryDir,
+    });
+    expect(res.writtenFiles).toEqual([
+      'src/components/monok/MetricTile.tsx',
+      'src/components/monok/metric-tile.css',
+    ]);
+
+    const stats = getRegistryStats({ registryDir });
+    expect(stats.totalArtifacts).toBeGreaterThanOrEqual(90);
+    expect(stats.communityTemplates).toBeGreaterThanOrEqual(3);
+    expect(stats.byTarget['react/web']).toBeGreaterThan(50);
+    expect(stats.formatted).toContain('Monok UI Marketplace Stats');
   });
 });

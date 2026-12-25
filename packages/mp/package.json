@@ -48,6 +48,10 @@
       "types": "./dist/date-range.d.ts",
       "import": "./dist/date-range.js"
     },
+    "./number-format": {
+      "types": "./dist/number-format.d.ts",
+      "import": "./dist/number-format.js"
+    },
     "./sfc/*": "./sfc/*"
   },
   "scripts": {

@@ -11,23 +11,23 @@
 
 ```text
 packages/
-├── core/              # Zero-DOM behavior kernel + 48 subpaths (incl. Editable, LiveAnnouncer, ScrollArea, TreeView, Carousel, Cascader, Tour, Transfer, Mentions, DateRange) + interruptible Presence
-├── dom/               # Shared per-document OverlayManager (FocusTrap/scroll-lock/inert) + LiveAnnouncer ZWSP singleton + IME guards + ARIA connectors
+├── core/              # Zero-DOM behavior kernel + 52 subpaths (incl. Hotkeys, Wizard, History, Selection, Editable, LiveAnnouncer, ScrollArea, TreeView, Carousel, Cascader, Tour, Transfer, Mentions, DateRange) + interruptible Presence
+├── dom/               # Shared per-document OverlayManager + LiveAnnouncer ZWSP singleton + Hotkeys binder + ErrorSummary focus helpers + IME guards
 ├── tokens/            # Open 3-tier Token Compiler (Web CSS, MP WXSS, RN TS, Native JSON) + Design Pack diff + WCAG 2.1 checker
 ├── styles/            # Official default Sculpted Solid CSS/WXSS & compact RN style re-exports
-├── react/             # React 18/19 adapter ('use client', StrictMode-safe, roving DOM focus, Waves 1–15 suite, 84 registry targets)
-├── vue/               # Vue 3.5+ adapter (useId, safe action vs @press, v-model Waves 1–15 parity suite, 61 registry targets)
-├── angular/           # Angular 17–19 Signals adapter + real CVA (25 standalone components, 24 registry targets)
+├── react/             # React 18/19 adapter ('use client', StrictMode-safe, roving DOM focus, Waves 1–18 incl. useHotkeys & ErrorSummary, 92 registry targets)
+├── vue/               # Vue 3.5+ adapter (useId, safe action vs @press, v-model Waves 1–18 parity incl. useHotkeys & ErrorSummary, 65 registry targets)
+├── angular/           # Angular 17–19 Signals adapter + real CVA (27 standalone components, 26 registry targets)
 ├── react-native/      # RN adapter (30 registry targets incl. 120Hz Sheet, ActionSheet JS/Native bridge, Editable, LiveRegion, Carousel, Timeline, AvatarGroup)
-├── mp/                # uni-app & Mini-Program connector (OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, form validation, 25 easycom SFCs)
-├── wc/                # Tier-2 non-destructive Light DOM Web Components (22 elements + /register; Svelte 5/Solid/Astro/Vanilla interop)
+├── mp/                # uni-app & Mini-Program connector (OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, form validation, 30 easycom SFCs)
+├── wc/                # Tier-2 non-destructive Light DOM Web Components (26 elements + /register; Svelte 5/Solid/Astro/Vanilla interop)
 ├── registry-schema/   # Strict TypeScript schemas & validators (monok.manifest.json, monok.lock, VerificationRecord)
-├── cli/               # Declarative monok CLI (init, list, search --json, doctor, validate, inspect, add, status, diff)
+├── cli/               # Declarative monok CLI (init, list, search --json, stats --json, doctor, validate, inspect, add, status, diff)
 ├── mcp/               # Read-only stdio JSON-RPC 2.0 MCP server (5 tools incl. compare_design_packs) + llms.txt generator
-└── conformance/       # Automated cross-framework, IME, RTL/HCM, roving-focus & Wave 1–16 Vitest suite (99 tests; 161 repo-wide)
+└── conformance/       # Automated cross-framework, IME, Hotkeys, Wizard, History, Selection, RTL/HCM & Wave 1–19 Vitest suite (110 tests; 180 repo-wide)
 
 design-packs/
-├── sculpted-solid/    # Official zero-blur flagship Design Pack (crisp/matte/warm, 23 component CSS modules + WXSS, RTL logical CSS, forced-colors HCM, mobile WebView)
+├── sculpted-solid/    # Official zero-blur flagship Design Pack (crisp/matte/warm, 24 component CSS modules + WXSS, RTL logical CSS, forced-colors HCM, mobile WebView)
 ├── editorial/         # Second Design Pack (zero-blur, 11 component stylesheets under --mk-editorial-*, RTL logical CSS, forced-colors HCM)
 └── liquid-glass/      # Optional 3rd Design Pack (11 optical stylesheets + @supports / reduced-transparency / forced-colors fallbacks)
 
@@ -35,13 +35,13 @@ native/
 ├── ios/               # Pure Swift MonokNativeCore (8 modules; Tahoe Swift 6.3.3 9/9 + Simulator + UIKit DatePicker date/time/datetime verified)
 ├── android/           # Pure Kotlin monok.core (8 modules; Tahoe kotlinc android-36 -Werror + JDK 17 JVM 26/26 incl. toAndroidArgbHex & TimePicker verified)
 └── bridges/
-    ├── rn-native/     # @monok-ui/rn-native Expo Modules bridge (NSNumber anchor fix + Alert/Toast/DatePicker/Media guards)
+    ├── rn-native/     # @monok-ui/rn-native Expo Modules bridge (NSNumber anchor fix + ActionSheet/Alert/DatePicker/Toast/Media guards)
     └── uni-native/    # uni_modules/monok-native-services UTS plugin (iOS/Android/MP-Weixin/Web)
 
-registry/              # 90 MIT manifests (210 target impls, 200 verified package exports, 2 independent community templates), SHA-256 verifications, index.json & llms.txt
-website/               # Independent lightweight static marketplace website prototype (zero backend DB, 143 smoke checks)
+registry/              # 100 MIT manifests (227 target impls, 215 verified exports, 39 hashed/verified source files, 3 community templates), index.json & llms.txt
+website/               # Independent lightweight static marketplace website prototype (zero backend DB, live RTL toggle, 159 smoke checks)
 skills/                # Official distributable Agent Skills (monok-use, monok-author)
-scripts/               # 5 mechanical verification gates (agent-notes, md-links, package-boundaries, token-contrast, registry-exports)
+scripts/               # 6 mechanical verification gates (agent-notes, md-links, package-boundaries, token-contrast, registry-exports, manifest-hashes)
 ```
 
 ## Commands
@@ -51,7 +51,7 @@ pnpm install
 pnpm run build         # Build tokens -> 3 design packs -> styles -> all workspace packages + rn-native
 pnpm run typecheck     # Strict TypeScript check across all workspace packages
 pnpm test              # Run all Vitest suites (conformance + registry-schema + cli + mcp + wc + mp + rn-native)
-pnpm run verify        # Run all 5 mechanical verification gates (notes, links, boundaries, WCAG AA contrast, registry exports)
+pnpm run verify        # Run all 6 mechanical verification gates (notes, links, boundaries, contrast, exports, manifest hashes)
 ```
 
 ## Standing Orders, Architecture & Decision Memory
@@ -70,6 +70,6 @@ pnpm run verify        # Run all 5 mechanical verification gates (notes, links, 
 - [`examples/flagship-app.html`](./examples/flagship-app.html) — Flagship zero-blur Sculpted Solid console with live `Crisp/Matte/Warm`, `Light/Dark`, and `LTR/RTL` switching
 - [`examples/marketplace-catalog.html`](./examples/marketplace-catalog.html) — Interactive 3-Design-Pack coexistence showcase (`Sculpted Solid` + `Editorial` + `Liquid Glass`)
 - [`examples/apps/expo-rn-starter/README.md`](./examples/apps/expo-rn-starter/README.md) & [`examples/apps/uni-app-starter/README.md`](./examples/apps/uni-app-starter/README.md) — Runnable starter blueprints
-- [`docs/MIGRATION_AND_INTEGRATION.md`](./docs/MIGRATION_AND_INTEGRATION.md) & [`docs/PHYSICAL_DEVICE_CHECKLIST.md`](./docs/PHYSICAL_DEVICE_CHECKLIST.md) — Cross-framework integration and graduation guides
+- [`docs/MIGRATION_AND_INTEGRATION.md`](./docs/MIGRATION_AND_INTEGRATION.md), [`docs/TESTING_AND_QUALITY_GATES.md`](./docs/TESTING_AND_QUALITY_GATES.md) & [`docs/PHYSICAL_DEVICE_CHECKLIST.md`](./docs/PHYSICAL_DEVICE_CHECKLIST.md) — Integration, quality gates, and graduation guides
 - [`examples/compiled-css-demo.html`](./examples/compiled-css-demo.html) — Minimal live preview powered directly by compiled `packages/styles/dist/monok.css`
 - [`design-explorations/index.html`](./design-explorations/index.html) — Official `Sculpted Solid` visual explorations (`Crisp · Family`, `Matte · Flighty`, `Warm · Airbnb`)

@@ -37,7 +37,7 @@ body.mk-modal-open {
 
 .mk-skip-link {
   position: absolute;
-  left: -9999px;
+  inset-inline-start: -9999px;
   top: var(--mk-solid-space-2);
   z-index: 100;
   padding: var(--mk-solid-space-2) var(--mk-solid-space-4);
@@ -50,7 +50,7 @@ body.mk-modal-open {
 }
 
 .mk-skip-link:focus {
-  left: var(--mk-solid-space-4);
+  inset-inline-start: var(--mk-solid-space-4);
 }
 
 .mk-sr-only {
@@ -232,7 +232,7 @@ body.mk-modal-open {
 }
 
 .mk-stat-cell + .mk-stat-cell {
-  border-left: 1px solid var(--mk-solid-hairline);
+  border-inline-start: 1px solid var(--mk-solid-hairline);
 }
 
 .mk-stat-value {
@@ -382,7 +382,7 @@ body.mk-modal-open {
   display: inline-flex;
   align-items: center;
   gap: var(--mk-solid-space-3);
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .mk-result-count {
@@ -544,7 +544,7 @@ body.mk-modal-open {
   width: 100%;
   display: flex;
   flex-direction: column;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   padding: var(--mk-solid-space-5);
   gap: 12px;
@@ -936,7 +936,8 @@ body.mk-modal-open {
   align-items: center;
   justify-content: space-between;
   gap: var(--mk-solid-space-3);
-  padding: 10px 10px 10px 14px;
+  padding-block: 10px;
+  padding-inline: 14px 10px;
   border-radius: var(--mk-solid-radius-inner);
   background: var(--mk-solid-well);
   box-shadow: var(--mk-solid-shadow-groove);
@@ -976,7 +977,7 @@ body.mk-modal-open {
 
 .mk-ai-bullets {
   margin: 0;
-  padding-left: 16px;
+  padding-inline-start: 16px;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -1002,7 +1003,7 @@ body.mk-modal-open {
 }
 
 .mk-matrix-table thead th {
-  text-align: left;
+  text-align: start;
   padding: 10px 12px;
   font-size: var(--mk-solid-text-xs);
   font-weight: 700;
@@ -1138,8 +1139,8 @@ body.mk-modal-open {
     max-width: none;
     max-height: 90vh;
     padding: 20px;
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
   }
 
   .mk-cli-box {
@@ -1154,5 +1155,76 @@ body.mk-modal-open {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .mk-header,
+  .mk-footer,
+  .mk-stats-strip,
+  .mk-tier-legend,
+  .mk-gallery-link,
+  .mk-empty,
+  .mk-table-wrap,
+  .mk-cli-box,
+  [data-mk-design="solid"] .mk-search-field[data-part="field"],
+  [data-mk-design="solid"] .mk-card[data-scope="card"][data-part="root"],
+  [data-mk-design="solid"] .mk-detail-dialog[data-part="content"],
+  [data-mk-design="solid"] .mk-request-dialog[data-part="content"] {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+
+  .mk-pill,
+  .mk-close-btn,
+  .mk-reset-btn,
+  .mk-header-link {
+    border: 1px solid ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+    box-shadow: none;
+  }
+
+  .mk-pill[aria-pressed="true"],
+  [data-mk-design="solid"] .mk-toggle-group[data-scope="segmented"][data-part="root"] [data-part="item"][data-state="checked"] {
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+    box-shadow: none;
+  }
+
+  .mk-gallery-link:focus-visible,
+  .mk-pill:focus-visible,
+  .mk-close-btn:focus-visible,
+  .mk-reset-btn:focus-visible,
+  .mk-header-link:focus-visible,
+  [data-mk-design="solid"] .mk-card[data-scope="card"][data-part="root"]:focus-visible,
+  [data-mk-design="solid"] .mk-toggle-group[data-scope="segmented"][data-part="root"] [data-part="item"]:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .mk-matrix-table tbody tr[data-selected="true"] {
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .mk-badge-official,
+  .mk-badge-curated,
+  .mk-badge-verified,
+  .mk-badge-community,
+  .mk-badge-preview,
+  .mk-badge-experimental,
+  .mk-badge-neutral {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .mk-footer-links a,
+  .mk-inline-link {
+    color: LinkText;
   }
 }

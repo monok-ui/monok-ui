@@ -74,7 +74,7 @@ if (fs.existsSync(appJsPath)) {
   }
 }
 
-// 5. Ensure styles.css has zero backdrop-filter declarations
+// 5. Ensure styles.css has zero backdrop-filter, zero physical left/right box props, and forced-colors fallback
 const cssPath = path.join(websiteDir, 'styles.css');
 if (fs.existsSync(cssPath)) {
   const css = fs.readFileSync(cssPath, 'utf8');
@@ -85,6 +85,17 @@ if (fs.existsSync(cssPath)) {
     'policy website/styles.css has zero backdrop-filter',
     !hasBackdropFilter,
     hasBackdropFilter ? 'Found backdrop-filter declaration' : '',
+  );
+  const physicalMatch = uncommented.match(/\b(?:margin|padding|border)-(?:left|right)\s*:/i);
+  check(
+    'policy website/styles.css uses logical margin/padding/border properties',
+    !physicalMatch,
+    physicalMatch ? `Found physical property "${physicalMatch[0]}"` : '',
+  );
+  check(
+    'a11y website/styles.css includes forced-colors fallback',
+    /@media\s*\(\s*forced-colors\s*:\s*active\s*\)/i.test(uncommented),
+    'Missing @media (forced-colors: active) fallback block',
   );
 }
 
@@ -129,6 +140,7 @@ if (fs.existsSync(htmlPath)) {
   // Live Galleries link bar
   check('live galleries bar', html.includes('id="live-galleries"'), 'Missing #live-galleries');
   for (const galleryHref of [
+    '../examples/flagship-app.html',
     '../examples/marketplace-catalog.html',
     '../examples/editorial-and-glass-gallery.html',
     '../examples/interop/vanilla-html-example.html',
@@ -139,6 +151,14 @@ if (fs.existsSync(htmlPath)) {
       `Missing gallery link to "${galleryHref}"`,
     );
   }
+  // Live LTR / RTL direction toggle
+  check(
+    'RTL toggle radiogroup',
+    html.includes('aria-label="Text direction"') &&
+      html.includes('data-dir="ltr"') &&
+      html.includes('data-dir="rtl"'),
+    'Missing LTR / RTL toggle controls',
+  );
 }
 
 // 5c. Ensure app.js uses safe DOM creation (no innerHTML / outerHTML) and supports '/' shortcut
@@ -159,6 +179,11 @@ if (fs.existsSync(appJsPath)) {
     'Escape clears/blurs search input',
     js.includes("document.activeElement === searchInput") && js.includes('searchInput.blur()'),
     'Missing Escape clear/blur handler for search input',
+  );
+  check(
+    'RTL toggle persists direction safely',
+    js.includes('STORAGE_DIR_KEY') && js.includes('document.documentElement.dir'),
+    'Missing RTL toggle persistence handler',
   );
 }
 

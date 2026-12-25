@@ -11,11 +11,15 @@ import {
   MONOK_COPY_BUTTON_TAG,
   MONOK_COUNTDOWN_TAG,
   MONOK_DIALOG_TAG,
+  MONOK_EDITABLE_TAG,
+  MONOK_EMPTY_STATE_TAG,
+  MONOK_LIVE_REGION_TAG,
   MONOK_NOTICE_BAR_TAG,
   MONOK_NUMBER_INPUT_TAG,
   MONOK_PASSWORD_INPUT_TAG,
   MONOK_PROGRESS_TAG,
   MONOK_RATING_TAG,
+  MONOK_SCROLL_AREA_TAG,
   MONOK_SLIDER_TAG,
   MONOK_SWITCH_TAG,
   MONOK_TABS_TAG,
@@ -33,11 +37,15 @@ import {
   registerMonokCopyButton,
   registerMonokCountdown,
   registerMonokDialog,
+  registerMonokEditable,
+  registerMonokEmptyState,
+  registerMonokLiveRegion,
   registerMonokNoticeBar,
   registerMonokNumberInput,
   registerMonokPasswordInput,
   registerMonokProgress,
   registerMonokRating,
+  registerMonokScrollArea,
   registerMonokSlider,
   registerMonokSwitch,
   registerMonokTabs,
@@ -56,12 +64,19 @@ import {
   type MonokCopyButtonElement,
   type MonokCountdownElement,
   type MonokDialogElement,
+  type MonokEditableCancelDetail,
+  type MonokEditableCommitDetail,
+  type MonokEditableElement,
+  type MonokEmptyStateElement,
+  type MonokLiveRegionAnnounceDetail,
+  type MonokLiveRegionElement,
   type MonokNoticeBarElement,
   type MonokNumberInputElement,
   type MonokPasswordInputElement,
   type MonokPasswordVisibilityDetail,
   type MonokProgressElement,
   type MonokRatingElement,
+  type MonokScrollAreaElement,
   type MonokSliderElement,
   type MonokSwitchElement,
   type MonokTabsElement,
@@ -94,6 +109,10 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     registerMonokTimeline();
     registerMonokCodeBlock();
     registerMonokPasswordInput();
+    registerMonokEditable();
+    registerMonokEmptyState();
+    registerMonokLiveRegion();
+    registerMonokScrollArea();
     document.body.innerHTML = '';
   });
 
@@ -120,6 +139,10 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(customElements.get(MONOK_TIMELINE_TAG)).toBeDefined();
     expect(customElements.get(MONOK_CODE_BLOCK_TAG)).toBeDefined();
     expect(customElements.get(MONOK_PASSWORD_INPUT_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_EDITABLE_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_EMPTY_STATE_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_LIVE_REGION_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_SCROLL_AREA_TAG)).toBeDefined();
     expect(registerMonokButton()).toBe(false);
     expect(registerMonokSwitch()).toBe(false);
     expect(registerMonokBadge()).toBe(false);
@@ -142,6 +165,10 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(registerMonokTimeline()).toBe(false);
     expect(registerMonokCodeBlock()).toBe(false);
     expect(registerMonokPasswordInput()).toBe(false);
+    expect(registerMonokEditable()).toBe(false);
+    expect(registerMonokEmptyState()).toBe(false);
+    expect(registerMonokLiveRegion()).toBe(false);
+    expect(registerMonokScrollArea()).toBe(false);
   });
 
   it('preserves child DOM node identity inside mk-wc-button and dispatches mk-press', () => {
@@ -1331,5 +1358,185 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(toggle.disabled).toBe(true);
     expect(input.disabled).toBe(true);
     expect(seen).toEqual([true, false]);
+  });
+
+  it('guards disconnected attributeChangedCallback on all Wave 15 WC elements', () => {
+    const editable = document.createElement(MONOK_EDITABLE_TAG) as MonokEditableElement;
+    editable.setAttribute('default-value', 'Draft');
+    editable.setAttribute('disabled', '');
+    expect(editable.hasAttribute('data-state')).toBe(false);
+
+    const empty = document.createElement(MONOK_EMPTY_STATE_TAG) as MonokEmptyStateElement;
+    empty.setAttribute('layout', 'compact');
+    expect(empty.hasAttribute('role')).toBe(false);
+
+    const live = document.createElement(MONOK_LIVE_REGION_TAG) as MonokLiveRegionElement;
+    live.setAttribute('politeness', 'assertive');
+    expect(live.hasAttribute('aria-live')).toBe(false);
+
+    const scrollArea = document.createElement(MONOK_SCROLL_AREA_TAG) as MonokScrollAreaElement;
+    scrollArea.setAttribute('orientation', 'horizontal');
+    expect(scrollArea.hasAttribute('data-orientation')).toBe(false);
+  });
+
+  it('supports preview-to-input, IME-safe Enter commit, Escape revert, and focus restore on mk-wc-editable', () => {
+    const editable = document.createElement(MONOK_EDITABLE_TAG) as MonokEditableElement;
+    editable.setAttribute('default-value', 'Initial');
+    editable.setAttribute('trim-on-commit', '');
+
+    const preview = document.createElement('button');
+    preview.setAttribute('data-part', 'preview');
+    const input = document.createElement('input');
+    input.setAttribute('data-part', 'input');
+    editable.append(preview, input);
+    document.body.appendChild(editable);
+
+    expect(editable.children[0]).toBe(preview);
+    expect(editable.children[1]).toBe(input);
+    expect(preview.hidden).toBe(false);
+    expect(input.hidden).toBe(true);
+    expect(preview.textContent).toBe('Initial');
+
+    const committed: string[] = [];
+    const cancelled: string[] = [];
+    editable.addEventListener('commit', (ev) => {
+      committed.push((ev as CustomEvent<MonokEditableCommitDetail>).detail.value);
+    });
+    editable.addEventListener('cancel', (ev) => {
+      cancelled.push((ev as CustomEvent<MonokEditableCancelDetail>).detail.previousValue);
+    });
+
+    // Click enters edit mode and focuses input
+    preview.click();
+    expect(editable.editing).toBe(true);
+    expect(preview.hidden).toBe(true);
+    expect(input.hidden).toBe(false);
+    expect(document.activeElement).toBe(input);
+
+    // IME composing Enter/Escape must be ignored
+    input.value = '  Renamed  ';
+    input.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', isComposing: true, bubbles: true })
+    );
+    expect(editable.editing).toBe(true);
+    input.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', keyCode: 229, bubbles: true })
+    );
+    expect(editable.editing).toBe(true);
+
+    // Enter commits trimmed value and restores focus to preview
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    expect(editable.editing).toBe(false);
+    expect(editable.value).toBe('Renamed');
+    expect(preview.textContent).toBe('Renamed');
+    expect(document.activeElement).toBe(preview);
+    expect(committed).toEqual(['Renamed']);
+
+    // Escape reverts draft and restores focus to preview
+    preview.click();
+    input.value = 'Discarded';
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(editable.editing).toBe(false);
+    expect(editable.value).toBe('Renamed');
+    expect(input.value).toBe('Renamed');
+    expect(document.activeElement).toBe(preview);
+    expect(cancelled).toEqual(['Renamed']);
+
+    // Controlled mode emits commit intent without mutating host value attr
+    editable.setAttribute('value', 'Host');
+    preview.click();
+    input.value = 'Proposed';
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    expect(editable.value).toBe('Host');
+    expect(committed).toEqual(['Renamed', 'Proposed']);
+  });
+
+  it('sets non-destructive status ARIA and syncs data-layout on mk-wc-empty-state', () => {
+    const empty = document.createElement(MONOK_EMPTY_STATE_TAG) as MonokEmptyStateElement;
+    empty.setAttribute('layout', 'horizontal');
+    const title = document.createElement('h3');
+    title.textContent = 'No records';
+    empty.appendChild(title);
+    document.body.appendChild(empty);
+
+    expect(empty.firstChild).toBe(title);
+    expect(empty.getAttribute('role')).toBe('status');
+    expect(empty.getAttribute('aria-live')).toBe('polite');
+    expect(empty.getAttribute('data-layout')).toBe('horizontal');
+
+    empty.setAttribute('layout', 'compact');
+    expect(empty.getAttribute('data-layout')).toBe('compact');
+  });
+
+  it('toggles trailing ZWSP on repeated messages and emits announce on mk-wc-live-region', () => {
+    const live = document.createElement(MONOK_LIVE_REGION_TAG) as MonokLiveRegionElement;
+    live.setAttribute('politeness', 'polite');
+    document.body.appendChild(live);
+
+    expect(live.getAttribute('role')).toBe('status');
+    expect(live.getAttribute('aria-live')).toBe('polite');
+
+    const details: MonokLiveRegionAnnounceDetail[] = [];
+    live.addEventListener('announce', (ev) => {
+      details.push((ev as CustomEvent<MonokLiveRegionAnnounceDetail>).detail);
+    });
+
+    const first = live.announce('Saved');
+    const second = live.announce('Saved');
+    const third = live.announce('Saved');
+    const different = live.announce('Deleted', 'assertive');
+
+    expect(first).toBe('Saved');
+    expect(second).toBe('Saved\u200B');
+    expect(third).toBe('Saved');
+    expect(different).toBe('Deleted');
+    expect(live.textContent).toBe('Deleted');
+    expect(live.getAttribute('aria-live')).toBe('assertive');
+    expect(details.map((d) => d.toggled)).toEqual([false, true, false, false]);
+
+    live.setAttribute('politeness', 'assertive');
+    expect(live.getAttribute('role')).toBe('alert');
+    live.clear();
+    expect(live.textContent).toBe('');
+  });
+
+  it('ensures viewport tabindex and updates --mk-scroll-progress on mk-wc-scroll-area', () => {
+    const area = document.createElement(MONOK_SCROLL_AREA_TAG) as MonokScrollAreaElement;
+    area.setAttribute('label', 'Release notes');
+    const viewport = document.createElement('div');
+    viewport.setAttribute('data-part', 'viewport');
+    const item = document.createElement('p');
+    item.textContent = 'Item';
+    viewport.appendChild(item);
+    area.appendChild(viewport);
+
+    Object.defineProperty(viewport, 'scrollHeight', { configurable: true, value: 500 });
+    Object.defineProperty(viewport, 'clientHeight', { configurable: true, value: 100 });
+    let scrollTop = 0;
+    Object.defineProperty(viewport, 'scrollTop', {
+      configurable: true,
+      get: () => scrollTop,
+      set: (v: number) => {
+        scrollTop = v;
+      },
+    });
+
+    document.body.appendChild(area);
+
+    expect(area.firstChild).toBe(viewport);
+    expect(viewport.firstChild).toBe(item);
+    expect(viewport.getAttribute('tabindex')).toBe('0');
+    expect(viewport.getAttribute('role')).toBe('region');
+    expect(viewport.getAttribute('aria-label')).toBe('Release notes');
+    expect(area.getAttribute('data-scrollable')).toBe('true');
+    expect(area.style.getPropertyValue('--mk-scroll-progress')).toBe('0');
+
+    scrollTop = 200;
+    viewport.dispatchEvent(new Event('scroll'));
+    expect(area.style.getPropertyValue('--mk-scroll-progress')).toBe('0.5');
+
+    scrollTop = 400;
+    viewport.dispatchEvent(new Event('scroll'));
+    expect(area.style.getPropertyValue('--mk-scroll-progress')).toBe('1');
   });
 });

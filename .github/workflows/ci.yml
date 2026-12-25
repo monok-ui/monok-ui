@@ -11,7 +11,7 @@ concurrency:
 
 jobs:
   web-and-marketplace:
-    name: Build, Typecheck, Test & 5-Gate Verify
+    name: Build, Typecheck, Test & 6-Gate Verify
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -51,7 +51,7 @@ jobs:
       - name: Static marketplace website smoke check
         run: node website/smoke-check.mjs
 
-      - name: Run 5 mechanical verification gates
+      - name: Run 6 mechanical verification gates
         run: pnpm run verify
 
   ios-native-core:

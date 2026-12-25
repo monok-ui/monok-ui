@@ -3,6 +3,8 @@ import {
   createHapticsService,
   isNativeServiceAvailable,
   presentNativeActionSheet,
+  presentNativeAlert,
+  presentNativeDatePicker,
   serializeThemePayload,
   type ActionSheetEvent,
   type ActionSheetRequest,
@@ -190,5 +192,38 @@ describe('@monok-ui/rn-native', () => {
     expect(haptics.available).toBe(true);
     expect(haptics.selection()).toBe(true);
     expect(mock.triggeredHaptics).toEqual(['selection']);
+  });
+
+  it('supports presentNativeAlert and presentNativeDatePicker with safe fallbacks', async () => {
+    expect(
+      await presentNativeAlert({ presentationId: 'a1', title: 'Confirm' }, { bridge: null })
+    ).toEqual({ outcome: 'unavailable', usedNative: false });
+    expect(
+      await presentNativeDatePicker({ presentationId: 'd1', mode: 'time' }, { bridge: null })
+    ).toEqual({ outcome: 'unavailable', usedNative: false });
+
+    let capturedMode: string | undefined;
+    const bridge: MonokRnNativeModuleInterface = {
+      isAvailable: () => true,
+      triggerHaptic: () => true,
+      presentActionSheet: async () => true,
+      dismissActionSheet: () => {},
+      presentAlert: async () => 'confirmed',
+      presentDatePicker: async (req) => {
+        capturedMode = req.mode;
+        return { outcome: 'selected', valueIso: '14:30' };
+      },
+    };
+
+    expect(
+      await presentNativeAlert({ presentationId: 'a2', title: 'Delete?' }, { bridge })
+    ).toEqual({ outcome: 'confirmed', usedNative: true });
+    expect(
+      await presentNativeDatePicker(
+        { presentationId: 'd2', mode: 'time', valueIso: '09:00' },
+        { bridge }
+      )
+    ).toEqual({ outcome: 'selected', valueIso: '14:30', usedNative: true });
+    expect(capturedMode).toBe('time');
   });
 });

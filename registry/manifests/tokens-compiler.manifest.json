@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/tokens",
+  "name": "Open 3-Tier Token Compiler & Diff",
+  "version": "0.2.0",
+  "kind": "behavior-contract",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "behaviorContract": { "id": "@monok/tokens", "version": "1.0.0" },
+  "ai": {
+    "summary": "Open zero-closed-union Design Pack token compiler emitting Web CSS, MP WXSS, RN TS, and Native JSON plus WCAG 2.1 contrast helpers and diffDesignPackTokens parity auditor.",
+    "useWhen": ["Authoring a new Design Pack or auditing token parity/contrast across packs"],
+    "avoidWhen": ["Runtime CSS-in-JS theming inside individual leaf components"]
+  },
+  "implementations": [
+    {
+      "id": "tokens-compiler-web",
+      "target": { "framework": "css", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/tokens", "version": "^0.2.0", "subpath": "." },
+      "features": ["web-css", "mp-wxss", "rn-ts", "native-json", "wcag-contrast", "token-diff"]
+    }
+  ]
+}

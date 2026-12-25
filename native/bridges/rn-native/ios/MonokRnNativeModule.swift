@@ -129,6 +129,37 @@ public final class MonokRnNativeModule: Module {
             return MonokDatePickerService.clampIsoDate(valueIso: valueIso, minIso: minIso, maxIso: maxIso)
         }
 
+        AsyncFunction("presentDatePicker") { (rawRequest: [String: Any], promise: Promise) in
+            guard let presentationId = rawRequest["presentationId"] as? String else {
+                promise.resolve(["outcome": "unavailable"])
+                return
+            }
+            let modeRaw = rawRequest["mode"] as? String ?? "date"
+            let mode = DatePickerMode(rawValue: modeRaw) ?? .date
+            let valueIso = rawRequest["valueIso"] as? String
+            let minIso = rawRequest["minIso"] as? String
+            let maxIso = rawRequest["maxIso"] as? String
+            let title = rawRequest["title"] as? String
+            let theme = (rawRequest["theme"] as? [String: Any]).flatMap { MonokThemePayload.decode(from: $0) }
+
+            let request = DatePickerRequest(
+                presentationId: presentationId,
+                mode: mode,
+                valueIso: valueIso,
+                minIso: minIso,
+                maxIso: maxIso,
+                title: title,
+                theme: theme
+            )
+            MonokDatePickerService.shared.present(request: request) { _, outcome, picked in
+                var payload: [String: Any] = ["outcome": outcome.rawValue]
+                if let picked {
+                    payload["valueIso"] = picked
+                }
+                promise.resolve(payload)
+            }
+        }
+
         Function("isAllowedMediaUrl") { (url: String) -> Bool in
             return MonokMediaPreviewService.isAllowedMediaUrl(url)
         }

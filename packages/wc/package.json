@@ -233,6 +233,46 @@
       "types": "./dist/password-input-register.d.ts",
       "import": "./dist/password-input-register.js",
       "default": "./dist/password-input-register.js"
+    },
+    "./editable": {
+      "types": "./dist/editable.d.ts",
+      "import": "./dist/editable.js",
+      "default": "./dist/editable.js"
+    },
+    "./editable/register": {
+      "types": "./dist/editable-register.d.ts",
+      "import": "./dist/editable-register.js",
+      "default": "./dist/editable-register.js"
+    },
+    "./empty-state": {
+      "types": "./dist/empty-state.d.ts",
+      "import": "./dist/empty-state.js",
+      "default": "./dist/empty-state.js"
+    },
+    "./empty-state/register": {
+      "types": "./dist/empty-state-register.d.ts",
+      "import": "./dist/empty-state-register.js",
+      "default": "./dist/empty-state-register.js"
+    },
+    "./live-region": {
+      "types": "./dist/live-region.d.ts",
+      "import": "./dist/live-region.js",
+      "default": "./dist/live-region.js"
+    },
+    "./live-region/register": {
+      "types": "./dist/live-region-register.d.ts",
+      "import": "./dist/live-region-register.js",
+      "default": "./dist/live-region-register.js"
+    },
+    "./scroll-area": {
+      "types": "./dist/scroll-area.d.ts",
+      "import": "./dist/scroll-area.js",
+      "default": "./dist/scroll-area.js"
+    },
+    "./scroll-area/register": {
+      "types": "./dist/scroll-area-register.d.ts",
+      "import": "./dist/scroll-area-register.js",
+      "default": "./dist/scroll-area-register.js"
     }
   },
   "files": [

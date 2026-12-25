@@ -594,6 +594,94 @@
       color: var(--mk-solid-action-background) !important;
     }
 
+    /* Wave 14-16 Showcase delta styles (strictly --mk-solid-* tokens, zero backdrop-filter, logical CSS) */
+    .mk-w1416-editable-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--mk-solid-radius-inner);
+      background: var(--mk-solid-well);
+      box-shadow: inset 0 0 0 1px var(--mk-solid-hairline);
+    }
+
+    .mk-w1416-editable-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      min-width: 160px;
+    }
+
+    .mk-w1416-sr-only {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+      pointer-events: none;
+    }
+
+    .mk-w1416-live-log {
+      padding: 10px 12px;
+      border-radius: var(--mk-solid-radius-inner);
+      background: var(--mk-solid-well);
+      box-shadow: inset 0 0 0 1px var(--mk-solid-hairline);
+      font-size: 12.5px;
+      color: var(--mk-solid-fg-secondary);
+      line-height: 1.45;
+      min-height: 44px;
+      text-align: start;
+    }
+
+    .mk-w1416-scroll-viewport {
+      max-height: 210px;
+      border-radius: var(--mk-solid-radius-inner);
+      background: var(--mk-solid-well);
+      box-shadow: inset 0 0 0 1px var(--mk-solid-hairline);
+      padding-block: 6px;
+      padding-inline: 6px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mk-w1416-scroll-viewport:focus-visible {
+      outline: 2px solid var(--mk-solid-accent);
+      outline-offset: 2px;
+    }
+
+    .mk-w1416-scroll-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--mk-solid-surface);
+      box-shadow: inset 0 0 0 1px var(--mk-solid-hairline);
+      font-size: 13px;
+      color: var(--mk-solid-fg-primary);
+      text-align: start;
+    }
+
+    .mk-w1416-scroll-thumb {
+      height: 36px;
+      transform: translateY(0px);
+    }
+
+    .mk-w1416-inline-note {
+      font-size: 12px;
+      color: var(--mk-solid-fg-muted);
+      line-height: 1.45;
+      text-align: start;
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -620,6 +708,10 @@
           <button type="button" role="radio" aria-checked="true" data-scope="segmented" data-part="item" data-state="checked" data-preset="crisp">Crisp</button>
           <button type="button" role="radio" aria-checked="false" data-scope="segmented" data-part="item" data-state="unchecked" data-preset="matte">Matte</button>
           <button type="button" role="radio" aria-checked="false" data-scope="segmented" data-part="item" data-state="unchecked" data-preset="warm">Warm</button>
+        </div>
+        <div role="radiogroup" aria-label="Text direction" data-scope="segmented" data-part="root" id="dirSwitcher">
+          <button type="button" role="radio" aria-checked="true" data-scope="segmented" data-part="item" data-state="checked" data-dir="ltr">LTR</button>
+          <button type="button" role="radio" aria-checked="false" data-scope="segmented" data-part="item" data-state="unchecked" data-dir="rtl">RTL</button>
         </div>
         <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" id="modeToggle">
           <span data-scope="button" data-part="label" id="modeLabel">Dark Mode</span>
@@ -1255,6 +1347,108 @@ import '@monok-ui/wc/avatar-group/register';</code></pre>
         </section>
       </div>
     </section>
+
+    <!-- 7. Wave 14-16 Showcase -->
+    <section class="section" id="wave14-16-showcase" aria-label="Wave 14 to 16 Component Showcase">
+      <div class="section-head">
+        <h2 class="section-title">Wave 14–16 Showcase</h2>
+        <p class="section-note">Zero-blur Sculpted Solid demos for Editable, EmptyState, LiveRegion, and ScrollArea with logical RTL layout.</p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Editable (IME-safe Enter/Escape + focus restore) -->
+        <section data-scope="card" data-part="root" class="stack-md">
+          <div class="label-row">
+            <span>Editable</span>
+            <span data-scope="badge" data-part="root" id="w1416EditableBadge">Preview</span>
+          </div>
+          <div class="mk-w1416-editable-row">
+            <div data-scope="editable" data-part="root" data-state="preview" id="w1416Editable">
+              <button
+                type="button"
+                data-part="preview"
+                data-empty="false"
+                class="mk-w1416-editable-title"
+                id="w1416EditablePreview"
+                aria-label="Edit release name"
+              >Monok Wave 17</button>
+              <input
+                type="text"
+                data-part="input"
+                class="mk-w1416-editable-title hidden"
+                id="w1416EditableInput"
+                value="Monok Wave 17"
+                placeholder="Name this release…"
+                aria-label="Release name"
+              />
+            </div>
+            <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" id="w1416EditableTrigger">Edit</button>
+          </div>
+          <p class="mk-w1416-inline-note" id="w1416EditableStatus">Click the title to edit. Enter commits (IME-safe), Escape reverts, and focus returns to the preview button.</p>
+        </section>
+
+        <!-- LiveRegion announcer -->
+        <section data-scope="card" data-part="root" class="stack-md">
+          <div class="label-row">
+            <span>LiveRegion</span>
+            <span class="tabular" id="w1416LiveSeq">0 announcements</span>
+          </div>
+          <div class="row" style="gap: 8px;">
+            <button type="button" data-scope="button" data-part="root" data-variant="primary" data-size="sm" id="w1416AnnouncePolite">Announce Save</button>
+            <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" id="w1416AnnounceRepeat">Repeat Last</button>
+            <button type="button" data-scope="button" data-part="root" data-variant="ghost" data-size="sm" id="w1416AnnounceAlert">Assertive Alert</button>
+          </div>
+          <div class="mk-w1416-live-log" id="w1416LiveLog">No announcements dispatched yet. Repeating an identical message toggles a trailing zero-width space so assistive tech re-reads it.</div>
+          <div data-scope="live-region" data-hidden="true" role="status" aria-live="polite" aria-atomic="true" id="w1416LivePolite"></div>
+          <div data-scope="live-region" data-hidden="true" role="alert" aria-live="assertive" aria-atomic="true" id="w1416LiveAssertive"></div>
+        </section>
+      </div>
+
+      <div class="grid-2">
+        <!-- EmptyState -->
+        <section data-scope="empty-state" data-part="root" role="status" aria-live="polite" id="w1416EmptyState">
+          <span data-scope="badge" data-part="root" data-tone="accent" id="w1416EmptyBadge">EmptyState</span>
+          <h3 data-part="title" id="w1416EmptyTitle">No pinned releases</h3>
+          <p data-part="description" id="w1416EmptyDesc">Pin a Wave 14–16 primitive to keep it ready for quick inspection across LTR and RTL views.</p>
+          <div data-part="actions">
+            <button type="button" data-scope="button" data-part="root" data-variant="primary" data-size="sm" id="w1416EmptyPinBtn">Pin Sample Item</button>
+            <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" id="w1416EmptyClearBtn" disabled>Reset Empty</button>
+          </div>
+        </section>
+
+        <!-- ScrollArea -->
+        <section data-scope="card" data-part="root" class="stack-md">
+          <div class="label-row">
+            <span>ScrollArea</span>
+            <span class="tabular" id="w1416ScrollProgress">0% scrolled</span>
+          </div>
+          <div data-scope="scroll-area" data-part="root" id="w1416ScrollArea" style="--mk-scroll-progress: 0;">
+            <div
+              data-part="viewport"
+              class="mk-w1416-scroll-viewport"
+              tabindex="0"
+              role="region"
+              aria-label="Wave 14 to 16 primitives list"
+              id="w1416ScrollViewport"
+            >
+              <div class="mk-w1416-scroll-item"><span>Editable</span><span class="tabular">IME-safe</span></div>
+              <div class="mk-w1416-scroll-item"><span>EmptyState</span><span class="tabular">role=status</span></div>
+              <div class="mk-w1416-scroll-item"><span>LiveRegion</span><span class="tabular">ZWSP toggle</span></div>
+              <div class="mk-w1416-scroll-item"><span>ScrollArea</span><span class="tabular">tabindex=0</span></div>
+              <div class="mk-w1416-scroll-item"><span>Carousel</span><span class="tabular">RTL keys</span></div>
+              <div class="mk-w1416-scroll-item"><span>Timeline</span><span class="tabular">CSS order</span></div>
+              <div class="mk-w1416-scroll-item"><span>CodeBlock</span><span class="tabular">Copy + wrap</span></div>
+              <div class="mk-w1416-scroll-item"><span>PasswordInput</span><span class="tabular">aria-pressed</span></div>
+              <div class="mk-w1416-scroll-item"><span>DateRange</span><span class="tabular">UTC safe</span></div>
+              <div class="mk-w1416-scroll-item"><span>NumberFormat</span><span class="tabular">Zero-DOM</span></div>
+            </div>
+            <div data-part="scrollbar" aria-hidden="true">
+              <div data-part="thumb" class="mk-w1416-scroll-thumb" id="w1416ScrollThumb"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
   </main>
 
   <!-- Drawer Overlay -->
@@ -1375,6 +1569,30 @@ import '@monok-ui/wc/avatar-group/register';</code></pre>
     }
     modeToggle.addEventListener('click', () => {
       setMode(root.getAttribute('data-mk-mode') === 'light' ? 'dark' : 'light');
+    });
+
+    // Live LTR / RTL Switcher
+    const dirButtons = Array.from(document.querySelectorAll('#dirSwitcher [data-part="item"]'));
+    function setDirection(dir) {
+      const next = dir === 'rtl' ? 'rtl' : 'ltr';
+      root.dir = next;
+      root.setAttribute('dir', next);
+      dirButtons.forEach((btn) => {
+        const active = btn.getAttribute('data-dir') === next;
+        btn.setAttribute('data-state', active ? 'checked' : 'unchecked');
+        btn.setAttribute('aria-checked', String(active));
+      });
+    }
+    dirButtons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => setDirection(btn.getAttribute('data-dir')));
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          const next = dirButtons[(idx + 1) % dirButtons.length];
+          next.focus();
+          setDirection(next.getAttribute('data-dir'));
+        }
+      });
     });
 
     // LivePill toggle
@@ -2187,6 +2405,176 @@ import '@monok-ui/wc/avatar-group/register';</code></pre>
         }
       });
     });
+
+    // Wave 14-16 Showcase interactions
+    // 1. LiveRegion helper with \u200B toggle on repeated identical messages
+    const w1416LivePolite = document.getElementById('w1416LivePolite');
+    const w1416LiveAssertive = document.getElementById('w1416LiveAssertive');
+    const w1416LiveLog = document.getElementById('w1416LiveLog');
+    const w1416LiveSeq = document.getElementById('w1416LiveSeq');
+    let liveSeq = 0;
+    let lastLiveMsg = { polite: '', assertive: '' };
+    let lastLiveToggle = { polite: false, assertive: false };
+    let lastDispatched = { message: 'Release settings saved.', politeness: 'polite' };
+
+    function announceW1416(rawMsg, politeness = 'polite') {
+      const msg = String(rawMsg || '').trim();
+      if (!msg) return;
+      const lane = politeness === 'assertive' ? 'assertive' : 'polite';
+      const target = lane === 'assertive' ? w1416LiveAssertive : w1416LivePolite;
+      if (lastLiveMsg[lane] === msg) {
+        lastLiveToggle[lane] = !lastLiveToggle[lane];
+      } else {
+        lastLiveMsg[lane] = msg;
+        lastLiveToggle[lane] = false;
+      }
+      liveSeq += 1;
+      lastDispatched = { message: msg, politeness: lane };
+      target.textContent = lastLiveToggle[lane] ? `${msg}\u200B` : msg;
+      w1416LiveSeq.textContent = `${liveSeq} ${liveSeq === 1 ? 'announcement' : 'announcements'}`;
+      const suffixNote = lastLiveToggle[lane] ? ' [ZWSP toggled]' : '';
+      w1416LiveLog.textContent = `#${liveSeq} (${lane}): ${msg}${suffixNote}`;
+    }
+
+    document.getElementById('w1416AnnouncePolite').addEventListener('click', () => {
+      announceW1416('Release settings saved.', 'polite');
+    });
+    document.getElementById('w1416AnnounceRepeat').addEventListener('click', () => {
+      announceW1416(lastDispatched.message, lastDispatched.politeness);
+    });
+    document.getElementById('w1416AnnounceAlert').addEventListener('click', () => {
+      announceW1416('Check contrast before shipping.', 'assertive');
+    });
+
+    // 2. Editable (IME-safe Enter commit, Escape revert, focus restore)
+    const w1416Editable = document.getElementById('w1416Editable');
+    const w1416EditablePreview = document.getElementById('w1416EditablePreview');
+    const w1416EditableInput = document.getElementById('w1416EditableInput');
+    const w1416EditableBadge = document.getElementById('w1416EditableBadge');
+    const w1416EditableStatus = document.getElementById('w1416EditableStatus');
+    let editableValue = 'Monok Wave 17';
+    let editableEditing = false;
+    let editableClosing = false;
+
+    function syncEditablePreview() {
+      const empty = editableValue.length === 0;
+      w1416EditablePreview.textContent = empty ? 'Name this release…' : editableValue;
+      w1416EditablePreview.setAttribute('data-empty', String(empty));
+    }
+
+    function enterEditable() {
+      if (editableEditing) return;
+      editableEditing = true;
+      w1416Editable.setAttribute('data-state', 'editing');
+      w1416EditableBadge.textContent = 'Editing';
+      w1416EditableInput.value = editableValue;
+      w1416EditablePreview.classList.add('hidden');
+      w1416EditableInput.classList.remove('hidden');
+      w1416EditableInput.focus();
+      w1416EditableInput.select();
+    }
+
+    function exitEditable(commit, restoreFocus = true) {
+      if (!editableEditing || editableClosing) return;
+      editableClosing = true;
+      const previous = editableValue;
+      if (commit) {
+        editableValue = w1416EditableInput.value.trim();
+        w1416EditableStatus.textContent =
+          editableValue === previous
+            ? 'Unchanged — focus restored to preview.'
+            : `Committed "${editableValue || 'empty'}" — focus restored.`;
+        announceW1416(`Release name updated to ${editableValue || 'empty'}.`, 'polite');
+      } else {
+        w1416EditableInput.value = previous;
+        w1416EditableStatus.textContent = `Reverted to "${previous}" — focus restored.`;
+      }
+      editableEditing = false;
+      w1416Editable.setAttribute('data-state', 'preview');
+      w1416EditableBadge.textContent = 'Preview';
+      syncEditablePreview();
+      w1416EditableInput.classList.add('hidden');
+      w1416EditablePreview.classList.remove('hidden');
+      if (restoreFocus) w1416EditablePreview.focus();
+      editableClosing = false;
+    }
+
+    w1416EditablePreview.addEventListener('click', enterEditable);
+    document.getElementById('w1416EditableTrigger').addEventListener('click', enterEditable);
+    w1416EditableInput.addEventListener('keydown', (e) => {
+      if (e.isComposing || e.keyCode === 229) return;
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        exitEditable(true, true);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        exitEditable(false, true);
+      }
+    });
+    w1416EditableInput.addEventListener('blur', () => {
+      if (editableEditing && !editableClosing) exitEditable(true, false);
+    });
+
+    // 3. EmptyState sample toggle
+    const w1416EmptyBadge = document.getElementById('w1416EmptyBadge');
+    const w1416EmptyTitle = document.getElementById('w1416EmptyTitle');
+    const w1416EmptyDesc = document.getElementById('w1416EmptyDesc');
+    const w1416EmptyPinBtn = document.getElementById('w1416EmptyPinBtn');
+    const w1416EmptyClearBtn = document.getElementById('w1416EmptyClearBtn');
+    let pinnedCount = 0;
+
+    function syncEmptyDemo() {
+      if (pinnedCount === 0) {
+        w1416EmptyBadge.textContent = 'EmptyState';
+        w1416EmptyTitle.textContent = 'No pinned releases';
+        w1416EmptyDesc.textContent = 'Pin a Wave 14–16 primitive to keep it ready for quick inspection across LTR and RTL views.';
+        w1416EmptyClearBtn.disabled = true;
+      } else {
+        w1416EmptyBadge.textContent = `${pinnedCount} pinned`;
+        w1416EmptyTitle.textContent = pinnedCount === 1 ? '1 release pinned' : `${pinnedCount} releases pinned`;
+        w1416EmptyDesc.textContent = 'Reset to inspect the empty status layout again.';
+        w1416EmptyClearBtn.disabled = false;
+      }
+    }
+    w1416EmptyPinBtn.addEventListener('click', () => {
+      pinnedCount += 1;
+      syncEmptyDemo();
+      announceW1416(`Pinned item count is now ${pinnedCount}.`, 'polite');
+    });
+    w1416EmptyClearBtn.addEventListener('click', () => {
+      pinnedCount = 0;
+      syncEmptyDemo();
+      announceW1416('Pinned releases cleared.', 'polite');
+    });
+
+    // 4. ScrollArea progress & thumb sync
+    const w1416ScrollArea = document.getElementById('w1416ScrollArea');
+    const w1416ScrollViewport = document.getElementById('w1416ScrollViewport');
+    const w1416ScrollThumb = document.getElementById('w1416ScrollThumb');
+    const w1416ScrollProgress = document.getElementById('w1416ScrollProgress');
+
+    function syncScrollArea() {
+      const vpH = w1416ScrollViewport.clientHeight;
+      const contentH = w1416ScrollViewport.scrollHeight;
+      const maxScroll = Math.max(0, contentH - vpH);
+      const progress = maxScroll > 0 ? Math.min(1, Math.max(0, w1416ScrollViewport.scrollTop / maxScroll)) : 0;
+      w1416ScrollArea.style.setProperty('--mk-scroll-progress', progress.toFixed(4));
+      w1416ScrollProgress.textContent = `${Math.round(progress * 100)}% scrolled`;
+
+      if (maxScroll <= 0) {
+        w1416ScrollThumb.style.height = '0px';
+        return;
+      }
+      const trackH = Math.max(0, vpH - 8);
+      const ratio = vpH / contentH;
+      const thumbH = Math.min(trackH, Math.max(24, trackH * ratio));
+      const thumbOffset = progress * Math.max(0, trackH - thumbH);
+      w1416ScrollThumb.style.height = `${thumbH.toFixed(1)}px`;
+      w1416ScrollThumb.style.transform = `translateY(${thumbOffset.toFixed(1)}px)`;
+    }
+    w1416ScrollViewport.addEventListener('scroll', syncScrollArea, { passive: true });
+    window.addEventListener('resize', syncScrollArea);
+    syncScrollArea();
   </script>
 </body>
 </html>

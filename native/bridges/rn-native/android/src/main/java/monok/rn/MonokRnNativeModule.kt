@@ -8,6 +8,9 @@ import monok.core.ActionSheetItem
 import monok.core.ActionSheetItemStyle
 import monok.core.ActionSheetRequest
 import monok.core.AlertRequest
+import monok.core.DatePickerMode
+import monok.core.DatePickerRequest
+import monok.core.DatePickerResult
 import monok.core.MonokActionSheetService
 import monok.core.MonokAlertService
 import monok.core.MonokDatePickerService
@@ -149,6 +152,40 @@ class MonokRnNativeModule : Module() {
 
         Function("clampDateIso") { valueIso: String, minIso: String?, maxIso: String? ->
             MonokDatePickerService.clampIsoDate(valueIso, minIso, maxIso)
+        }
+
+        AsyncFunction("presentDatePicker") { rawRequest: Map<String, Any?>, promise: expo.modules.kotlin.Promise ->
+            val presentationId = rawRequest["presentationId"] as? String
+            if (presentationId == null) {
+                promise.resolve(mapOf("outcome" to "unavailable"))
+                return@AsyncFunction
+            }
+            val modeRaw = (rawRequest["mode"] as? String)?.lowercase() ?: "date"
+            val mode = when (modeRaw) {
+                "time" -> DatePickerMode.TIME
+                "datetime" -> DatePickerMode.DATETIME
+                else -> DatePickerMode.DATE
+            }
+            @Suppress("UNCHECKED_CAST")
+            val theme = MonokThemePayload.fromMap(rawRequest["theme"] as? Map<String, Any?>)
+            val request = DatePickerRequest(
+                presentationId = presentationId,
+                mode = mode,
+                valueIso = rawRequest["valueIso"] as? String,
+                minIso = rawRequest["minIso"] as? String,
+                maxIso = rawRequest["maxIso"] as? String,
+                title = rawRequest["title"] as? String,
+                theme = theme
+            )
+            MonokDatePickerService.present(appContext.currentActivity, request) { result ->
+                when (result) {
+                    is DatePickerResult.Selected -> promise.resolve(
+                        mapOf("outcome" to "selected", "valueIso" to result.valueIso)
+                    )
+                    is DatePickerResult.Cancelled -> promise.resolve(mapOf("outcome" to "cancelled"))
+                    is DatePickerResult.Unavailable -> promise.resolve(mapOf("outcome" to "unavailable"))
+                }
+            }
         }
 
         Function("isAllowedMediaUrl") { url: String ->

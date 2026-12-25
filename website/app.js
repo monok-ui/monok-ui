@@ -1,6 +1,7 @@
 const REGISTRY_INDEX_URL = '../registry/index.json';
 const STORAGE_PRESET_KEY = 'monok-marketplace-preset';
 const STORAGE_MODE_KEY = 'monok-marketplace-mode';
+const STORAGE_DIR_KEY = 'monok-marketplace-dir';
 
 const FRAMEWORK_LABELS = {
   react: 'React',
@@ -273,6 +274,18 @@ function applyTheme(preset, mode) {
       btn.setAttribute('aria-checked', String(checked));
       btn.setAttribute('data-state', checked ? 'checked' : 'unchecked');
     }
+  }
+}
+
+function applyDirection(dir) {
+  const nextDir = dir === 'rtl' ? 'rtl' : 'ltr';
+  document.documentElement.dir = nextDir;
+  document.documentElement.setAttribute('dir', nextDir);
+  writeStorage(STORAGE_DIR_KEY, nextDir);
+  for (const btn of document.querySelectorAll('[data-dir]')) {
+    const checked = btn.getAttribute('data-dir') === nextDir;
+    btn.setAttribute('aria-checked', String(checked));
+    btn.setAttribute('data-state', checked ? 'checked' : 'unchecked');
   }
 }
 
@@ -775,6 +788,9 @@ function bindEvents() {
   for (const btn of document.querySelectorAll('[data-mode]')) {
     btn.addEventListener('click', () => applyTheme(null, btn.getAttribute('data-mode')));
   }
+  for (const btn of document.querySelectorAll('[data-dir]')) {
+    btn.addEventListener('click', () => applyDirection(btn.getAttribute('data-dir')));
+  }
 
   // Search input
   const searchInput = document.getElementById('search-input');
@@ -931,12 +947,14 @@ async function loadRegistry() {
 function init() {
   const savedPreset = readStorage(STORAGE_PRESET_KEY);
   const savedMode = readStorage(STORAGE_MODE_KEY);
+  const savedDir = readStorage(STORAGE_DIR_KEY);
   applyTheme(
     savedPreset === 'crisp' || savedPreset === 'matte' || savedPreset === 'warm'
       ? savedPreset
       : 'crisp',
     savedMode === 'light' || savedMode === 'dark' ? savedMode : 'light',
   );
+  applyDirection(savedDir === 'rtl' ? 'rtl' : 'ltr');
   bindEvents();
   loadRegistry();
 }

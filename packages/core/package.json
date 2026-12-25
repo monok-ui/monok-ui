@@ -198,6 +198,26 @@
     "./scroll-area": {
       "types": "./dist/machines/scroll-area.d.ts",
       "import": "./dist/machines/scroll-area.js"
+    },
+    "./hotkeys": {
+      "types": "./dist/machines/hotkeys.d.ts",
+      "import": "./dist/machines/hotkeys.js"
+    },
+    "./wizard": {
+      "types": "./dist/machines/wizard.d.ts",
+      "import": "./dist/machines/wizard.js"
+    },
+    "./history": {
+      "types": "./dist/machines/history.d.ts",
+      "import": "./dist/machines/history.js"
+    },
+    "./error-summary": {
+      "types": "./dist/machines/error-summary.d.ts",
+      "import": "./dist/machines/error-summary.js"
+    },
+    "./selection": {
+      "types": "./dist/machines/selection.d.ts",
+      "import": "./dist/machines/selection.js"
     }
   },
   "scripts": {

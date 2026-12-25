@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1",
+  "artifactId": "@community/metric-tile",
+  "version": "0.1.0",
+  "integrity": "sha256-ef46013e09c6e8b191e78bb5e96a7733502b1440687ae49029254e9d6b1e5b0b",
+  "target": {
+    "framework": "react",
+    "platform": "web"
+  },
+  "environment": "node-vitest-windows-w19",
+  "tier": "community",
+  "verifiedAt": "2026-12-25T22:45:08.848Z",
+  "checks": {
+    "manifest-schema": {
+      "status": "pass",
+      "detail": "Validated via monok validate (MIT, zero installScript)"
+    },
+    "sha256-integrity": {
+      "status": "pass",
+      "detail": "Verified by Gate 6 verify-manifest-hashes.ts and cli.test.ts"
+    },
+    "zero-chart-engine": {
+      "status": "pass",
+      "detail": "Pure CSS + tabular numerals; zero charting dependency"
+    }
+  }
+}

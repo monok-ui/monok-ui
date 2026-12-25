@@ -26,6 +26,7 @@ node packages/cli/dist/bin.js help
 | `add` | `monok add <id> --framework <fw> --platform <plat> [--renderer <r>] [--dry-run] [--yes] [--cwd <dir>] [--registry <dir>]` | Prints the install impact plan (files, package import, npm/peer deps, native rebuild flag, required/optional native capabilities, fallback semantics, MIT license, and zero install scripts). Unless `--dry-run` is passed, copies `source` / `uni-module` files after SHA-256 verification and records the install in `monok.lock`. |
 | `status` | `monok status [--cwd <dir>]` | Compares every file tracked in `monok.lock` against its recorded SHA-256 digest and reports `CLEAN`, `MODIFIED`, or `MISSING`. |
 | `diff` | `monok diff [--cwd <dir>]` | Reports only locally modified or missing files relative to `monok.lock` (including expected vs. current SHA-256 prefixes). |
+| `stats` | `monok stats [--registry <dir>] [--json]` | Prints marketplace artifact counts broken down by kind, design pack, framework/platform target, and maturity. |
 | `help` | `monok help` / `monok --help` | Prints CLI usage summary and exits `0`. |
 
 > Note: `--registry` defaults to `./registry` or `../../registry` when `index.json` exists there (`resolveDefaultRegistryDir`). `--yes` is accepted by the flag parser and `AddComponentOptions`; `add` currently runs non-interactively either way.
@@ -49,6 +50,7 @@ node packages/cli/dist/bin.js help
 - `addComponent(id, options)`
 - `getProjectStatus(options?)`
 - `diffProject(options?)`
+- `getRegistryStats(options?)`
 - `loadRegistryIndex(registryDir)` / `loadManifestFromRegistry(registryDir, id)`
 - `resolveDefaultRegistryDir(cwd?)` / `resolveContainedPath(baseDir, relativePath, label)`
 - `sha256Buffer(data)` / `sha256String(text)`

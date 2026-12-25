@@ -19,3 +19,5 @@ export * from './wave6.js';
 export * from './wave7.js';
 export * from './wave8.js';
 export * from './wave15.js';
+export * from './wave17-hotkeys.js';
+export * from './wave18.js';
