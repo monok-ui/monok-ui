@@ -5,7 +5,7 @@
 - Owner: parent
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: 8bdb0f2
 
 ## Summary
 Exposed `createNativeBiometricService` and `openSafeExternalUrl` on `@monok-ui/rn-native` (TS, Swift `MonokRnNativeModule.swift`, Kotlin `MonokRnNativeModule.kt`) with full parity and Vitest coverage (**8/8** tests), so all **12** `MonokNativeCore` modules have typed bridge surfaces.

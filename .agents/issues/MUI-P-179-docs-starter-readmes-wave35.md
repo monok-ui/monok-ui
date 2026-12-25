@@ -5,7 +5,7 @@
 - Owner: parent
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: 8bdb0f2
 
 ## Summary
 Updated `examples/apps/expo-rn-starter/README.md` (all 12 native modules + `rn-native` helpers) and `examples/apps/uni-app-starter/README.md` (`clipboard*` UTS exports + `password-strength`, `callout`, `time-field` MP models).

@@ -5,7 +5,7 @@
 - Owner: parent
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: 8bdb0f2
 
 ## Bugs Fixed
 1. `packages/core/src/machines/transfer.ts`: `commit()` fired `onTargetChange` and reallocated state even when `MOVE_TO_TARGET`/`MOVE_TO_SOURCE`/`MOVE_ALL_*` produced no change.

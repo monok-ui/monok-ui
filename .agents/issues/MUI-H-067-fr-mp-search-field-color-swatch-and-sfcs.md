@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: 8bdb0f2
 
 ## Summary
 Added pure zero-DOM ES2022 state/utility modules `packages/mp/src/search-field.ts` (`createMpSearchFieldModel`) and `packages/mp/src/color-swatch.ts` (`createMpColorSwatchModel`, `normalizeMpHexColor`, `getMpRelativeLuminance`, `getMpContrastRatioHex`, `pickMpReadableCheckColor`) with zero `window`/`document`/`HTMLElement` references. Exported both via `packages/mp/src/index.ts` and `packages/mp/package.json` (`./search-field`, `./color-swatch`), added unit tests in `packages/mp/src/mp.test.ts` (28 -> 34 tests), and added 4 Vue 3 easycom SFC templates (`58 -> 62` total): `mk-search-field.vue`, `mk-color-swatch-picker.vue`, `mk-navigation-rail.vue`, and `mk-shortcuts-card.vue`.

@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: 8bdb0f2
 
 ## Summary
 Added non-destructive Light DOM Web Components `<mk-wc-search-field>` (`packages/wc/src/search-field.ts`, `search-field-register.ts`) and `<mk-wc-color-swatch-picker>` (`packages/wc/src/color-swatch-picker.ts`, `color-swatch-picker-register.ts`), exported both in `packages/wc/src/index.ts` and `packages/wc/package.json` while preserving `"sideEffects": ["**/*register.js", "**/*.css"]`, and added unit tests in `packages/wc/src/wc.test.ts` (62 -> 68 tests).

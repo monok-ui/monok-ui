@@ -5,7 +5,7 @@
 - Owner: parent
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: 8bdb0f2
 
 ## Summary
 Added `wave35` adapters (`DropZone`, `ProgressCircle`) across React/Vue/Angular (Angular → **42 standalone components**), Sculpted Solid `wave35.css` (**29** CSS modules: logical CSS, `prefers-reduced-motion`, `prefers-contrast: more`, `forced-colors: active`), and manifests (`drop-zone`, `progress-circle`).

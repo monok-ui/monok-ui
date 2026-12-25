@@ -5,7 +5,7 @@
 - Owner: parent
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: 8bdb0f2
 
 ## Summary
 Add `@community/release-banner` (React/Vue + zero-blur logical CSS + `forced-colors: active` + safe href validation + SHA-256 verification).

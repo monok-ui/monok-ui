@@ -5,7 +5,7 @@
 - Owner: parent
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: 8bdb0f2
 
 ## Summary
 Added `biometricCheckAvailability`, `biometricAuthenticate`, and `openExternalUrl` across all 5 `monok-native-services` UTS files (`interface.uts`, `app-ios`, `app-android`, `mp-weixin`, `web`) so both `@monok-ui/rn-native` and uni-app UTS mirror all **12** `MonokNativeCore` modules.
