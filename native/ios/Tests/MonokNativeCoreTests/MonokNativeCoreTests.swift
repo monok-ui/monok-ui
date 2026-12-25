@@ -267,4 +267,104 @@ final class MonokNativeCoreTests: XCTestCase {
             .opened
         )
     }
+
+    func testNetworkClassificationDistinguishesOfflineUnvalidatedAndMetered() {
+        let offline = MonokNetworkService.classify(
+            isSatisfied: false,
+            isValidated: false,
+            transport: .wifi,
+            isExpensive: true,
+            isConstrained: true
+        )
+        XCTAssertEqual(offline.reachability, .offline)
+        XCTAssertEqual(offline.transport, .none)
+        XCTAssertFalse(offline.isExpensive)
+        XCTAssertTrue(offline.shouldDegradeMedia)
+
+        let captive = MonokNetworkService.classify(
+            isSatisfied: true,
+            isValidated: false,
+            transport: .wifi,
+            isExpensive: false,
+            isConstrained: false
+        )
+        XCTAssertEqual(captive.reachability, .unvalidated)
+        XCTAssertTrue(captive.shouldDegradeMedia)
+
+        let cell = MonokNetworkService.classify(
+            isSatisfied: true,
+            isValidated: true,
+            transport: .cellular,
+            isExpensive: true,
+            isConstrained: true
+        )
+        XCTAssertEqual(cell.reachability, .online)
+        XCTAssertTrue(cell.shouldDegradeMedia)
+
+        let wifi = MonokNetworkService.classify(
+            isSatisfied: true,
+            isValidated: true,
+            transport: .wifi,
+            isExpensive: false,
+            isConstrained: false
+        )
+        XCTAssertFalse(wifi.shouldDegradeMedia)
+    }
+
+    func testKeepAwakeRefCountedTagLeasesPreventPrematureRelease() {
+        final class TransitionRecorder: @unchecked Sendable {
+            private let lock = NSLock()
+            private var storage: [Bool] = []
+            func append(_ value: Bool) {
+                lock.lock()
+                defer { lock.unlock() }
+                storage.append(value)
+            }
+            var values: [Bool] {
+                lock.lock()
+                defer { lock.unlock() }
+                return storage
+            }
+        }
+        let recorder = TransitionRecorder()
+        let service = MonokKeepAwakeService { active in
+            recorder.append(active)
+        }
+        XCTAssertFalse(service.isActive())
+        let first = service.activate(tag: "  video  ")
+        XCTAssertTrue(first.isActive)
+        XCTAssertEqual(first.activeTags, ["video"])
+        XCTAssertEqual(recorder.values, [true])
+
+        // Duplicate activate is idempotent and emits no redundant transition.
+        let dup = service.activate(tag: "video")
+        XCTAssertEqual(dup.activeTags, ["video"])
+        XCTAssertEqual(recorder.values, [true])
+
+        // Second screen lease keeps device awake even after first releases.
+        let second = service.activate(tag: "   ")
+        XCTAssertEqual(second.activeTags, ["default", "video"])
+        XCTAssertEqual(recorder.values, [true])
+
+        let afterUnknown = service.deactivate(tag: "missing")
+        XCTAssertTrue(afterUnknown.isActive)
+        XCTAssertEqual(recorder.values, [true])
+
+        let afterVideo = service.deactivate(tag: "video")
+        XCTAssertTrue(afterVideo.isActive)
+        XCTAssertEqual(afterVideo.activeTags, ["default"])
+        XCTAssertEqual(recorder.values, [true])
+
+        let afterDefault = service.deactivate(tag: nil)
+        XCTAssertFalse(afterDefault.isActive)
+        XCTAssertEqual(afterDefault.activeTags, [])
+        XCTAssertEqual(recorder.values, [true, false])
+
+        service.activate(tag: "qr")
+        service.activate(tag: "nav")
+        let cleared = service.releaseAll()
+        XCTAssertFalse(cleared.isActive)
+        XCTAssertEqual(cleared.activeTags, [])
+        XCTAssertEqual(recorder.values, [true, false, true, false])
+    }
 }

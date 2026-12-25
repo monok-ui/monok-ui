@@ -21,7 +21,9 @@ import monok.core.BiometricAuthRequest
 import monok.core.ClipboardWriteRequest
 import monok.core.MonokBiometricService
 import monok.core.MonokClipboardService
+import monok.core.MonokKeepAwakeService
 import monok.core.MonokLinkingService
+import monok.core.MonokNetworkService
 import monok.core.MonokShareService
 import monok.core.OpenUrlRequest
 import monok.core.MonokThemePayload
@@ -287,6 +289,37 @@ class MonokRnNativeModule : Module() {
                 allowMailtoTel = rawRequest["allowMailtoTel"] as? Boolean ?: false
             )
             promise.resolve(MonokLinkingService.openExternalUrl(appContext.currentActivity, req).wireName)
+        }
+
+        Function("getNetworkSnapshot") {
+            val snap = MonokNetworkService.currentSnapshot(appContext.currentActivity)
+            mapOf(
+                "reachability" to snap.reachability.wireName,
+                "transport" to snap.transport.wireName,
+                "isExpensive" to snap.isExpensive,
+                "isConstrained" to snap.isConstrained,
+                "shouldDegradeMedia" to snap.shouldDegradeMedia
+            )
+        }
+
+        Function("activateKeepAwake") { tag: String? ->
+            val snap = MonokKeepAwakeService.activate(appContext.currentActivity, tag)
+            mapOf("isActive" to snap.isActive, "activeTags" to snap.activeTags)
+        }
+
+        Function("deactivateKeepAwake") { tag: String? ->
+            val snap = MonokKeepAwakeService.deactivate(appContext.currentActivity, tag)
+            mapOf("isActive" to snap.isActive, "activeTags" to snap.activeTags)
+        }
+
+        Function("releaseAllKeepAwake") {
+            val snap = MonokKeepAwakeService.releaseAll(appContext.currentActivity)
+            mapOf("isActive" to snap.isActive, "activeTags" to snap.activeTags)
+        }
+
+        Function("getKeepAwakeSnapshot") {
+            val snap = MonokKeepAwakeService.snapshot()
+            mapOf("isActive" to snap.isActive, "activeTags" to snap.activeTags)
         }
     }
 }

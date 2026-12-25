@@ -156,3 +156,26 @@ export type OpenExternalUrl = (
   request: OpenUrlRequest,
   completion: (outcome: LinkingOutcome) => void
 ) => void;
+
+export type NetworkTransport = 'wifi' | 'cellular' | 'ethernet' | 'other' | 'none';
+export type NetworkReachability = 'online' | 'unvalidated' | 'offline';
+
+export type NetworkSnapshot = {
+  reachability: NetworkReachability;
+  transport: NetworkTransport;
+  isExpensive: boolean;
+  isConstrained: boolean;
+  shouldDegradeMedia: boolean;
+};
+
+export type GetNetworkSnapshot = () => NetworkSnapshot;
+
+export type KeepAwakeSnapshot = {
+  isActive: boolean;
+  activeTags: string[];
+};
+
+export type ActivateKeepAwake = (tag?: string) => KeepAwakeSnapshot;
+export type DeactivateKeepAwake = (tag?: string) => KeepAwakeSnapshot;
+export type ReleaseAllKeepAwake = () => KeepAwakeSnapshot;
+export type GetKeepAwakeSnapshot = () => KeepAwakeSnapshot;

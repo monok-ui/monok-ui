@@ -45,18 +45,22 @@ const LOCALE_STRINGS = {
     copyAiContextDone: 'Copied',
     copyAiContextToast: 'AI context snippet copied to clipboard',
     copyAiContextError: 'Could not copy AI context snippet',
+    copyLink: 'Copy link',
+    copyLinkDone: 'Copied',
+    copyLinkToast: 'Filter link copied to clipboard',
+    copyLinkError: 'Could not copy filter link',
     packCompareTitle: 'Design Packs',
     packCompareSub: 'Isolated CSS token layers — mix safely on one page',
     packSolidName: 'Sculpted Solid',
-    packSolidSpec: '29 CSS · zero-blur',
+    packSolidSpec: '30 CSS · zero-blur',
     packSolidDesc:
       'Tactile zero-blur surfaces with inset top highlights and Crisp / Matte / Warm presets.',
     packEditorialName: 'Editorial',
-    packEditorialSpec: '26 CSS · zero-blur',
+    packEditorialSpec: '28 CSS · zero-blur',
     packEditorialDesc:
       'Ink & serif hairlines, zero corner radii, and calm editorial motion with zero blur.',
     packGlassName: 'Liquid Glass',
-    packGlassSpec: '25 CSS · optical + fallbacks',
+    packGlassSpec: '27 CSS · optical + fallbacks',
     packGlassDesc:
       'Optional specular lens surfaces with reduced-transparency, no-supports, and forced-colors fallbacks.',
     trustMitLabel: 'MIT',
@@ -109,16 +113,20 @@ const LOCALE_STRINGS = {
     copyAiContextDone: '已复制',
     copyAiContextToast: '已复制 AI 上下文片段到剪贴板',
     copyAiContextError: '无法复制 AI 上下文片段',
+    copyLink: '复制链接',
+    copyLinkDone: '已复制',
+    copyLinkToast: '已复制当前筛选链接',
+    copyLinkError: '无法复制筛选链接',
     packCompareTitle: '设计包对比',
     packCompareSub: '严格隔离的 CSS Token 层，可在同一页面安全混用',
     packSolidName: 'Sculpted Solid',
-    packSolidSpec: '29 CSS · 零模糊',
+    packSolidSpec: '30 CSS · 零模糊',
     packSolidDesc: '零模糊实体立体表面，内置 Crisp / Matte / Warm 三套预设。',
     packEditorialName: 'Editorial',
-    packEditorialSpec: '26 CSS · 零模糊',
+    packEditorialSpec: '28 CSS · 零模糊',
     packEditorialDesc: '墨水与衬线细线排版、零圆角与克制动效，全程零模糊。',
     packGlassName: 'Liquid Glass',
-    packGlassSpec: '25 CSS · 光学 + 降级',
+    packGlassSpec: '27 CSS · 光学 + 降级',
     packGlassDesc: '可选高光透镜表面，内置降透明度、无 supports 与 forced-colors 完整降级。',
     trustMitLabel: 'MIT',
     trustMitDetail: '100% 开源许可',
@@ -170,16 +178,20 @@ const LOCALE_STRINGS = {
     copyAiContextDone: 'تم النسخ',
     copyAiContextToast: 'تم نسخ سياق AI إلى الحافظة',
     copyAiContextError: 'تعذر نسخ سياق AI',
+    copyLink: 'نسخ الرابط',
+    copyLinkDone: 'تم النسخ',
+    copyLinkToast: 'تم نسخ رابط التصفية إلى الحافظة',
+    copyLinkError: 'تعذر نسخ رابط التصفية',
     packCompareTitle: 'مقارنة حزم التصميم',
     packCompareSub: 'طبقات CSS معزولة بالكامل يمكن مزجها بأمان في صفحة واحدة',
     packSolidName: 'Sculpted Solid',
-    packSolidSpec: '29 CSS · بدون تمويه',
+    packSolidSpec: '30 CSS · بدون تمويه',
     packSolidDesc: 'أسطح ملموسة بدون تمويه مع إعدادات Crisp وMatte وWarm.',
     packEditorialName: 'Editorial',
-    packEditorialSpec: '26 CSS · بدون تمويه',
+    packEditorialSpec: '28 CSS · بدون تمويه',
     packEditorialDesc: 'خطوط تحريرية دقيقة وزوايا حادة وحركة هادئة بدون تمويه.',
     packGlassName: 'Liquid Glass',
-    packGlassSpec: '25 CSS · بصري + بدائل',
+    packGlassSpec: '27 CSS · بصري + بدائل',
     packGlassDesc: 'أسطح بصرية اختيارية مع بدائل كاملة لتقليل الشفافية والتباين العالي.',
     trustMitLabel: 'MIT',
     trustMitDetail: 'مفتوح المصدر 100%',
@@ -353,7 +365,97 @@ const state = {
   lastFocused: null,
   copyTimer: null,
   aiCopyTimer: null,
+  linkCopyTimer: null,
 };
+
+const VALID_FRAMEWORKS = new Set(['react', 'vue', 'angular', 'react-native', 'uni-app', 'wc']);
+const VALID_PACKS = new Set(['@monok/sculpted-solid', '@monok/editorial', '@monok/liquid-glass']);
+const VALID_TIERS = new Set(['official', 'verified', 'community']);
+const VALID_SORTS = new Set(['name', 'targets', 'maturity']);
+
+function hydrateFiltersFromUrl() {
+  let params;
+  try {
+    params = new URLSearchParams(window.location.search);
+  } catch {
+    return;
+  }
+
+  const q = params.get('q');
+  if (q !== null) {
+    state.query = q.trim();
+  }
+  const fw = params.get('fw');
+  if (fw && VALID_FRAMEWORKS.has(fw)) {
+    state.framework = fw;
+  }
+  const pack = params.get('pack');
+  if (pack && VALID_PACKS.has(pack)) {
+    state.pack = pack;
+  }
+  const tier = params.get('tier');
+  if (tier && VALID_TIERS.has(tier)) {
+    state.tier = tier;
+  }
+  const sort = params.get('sort');
+  if (sort && VALID_SORTS.has(sort)) {
+    state.sort = sort;
+  }
+  const community = params.get('community');
+  if (community === '1' || community === 'true') {
+    state.communityOnly = true;
+  }
+  const native = params.get('native');
+  if (native === '1' || native === 'true') {
+    state.nativeOnly = true;
+  }
+
+  const searchInput = document.getElementById('search-input');
+  const searchClear = document.getElementById('search-clear');
+  const searchKbd = document.getElementById('search-kbd');
+  if (searchInput instanceof HTMLInputElement) {
+    searchInput.value = state.query;
+  }
+  if (searchClear) searchClear.hidden = state.query.length === 0;
+  if (searchKbd) searchKbd.hidden = state.query.length > 0;
+
+  const sortSelect = document.getElementById('sort-select');
+  if (sortSelect instanceof HTMLSelectElement) {
+    sortSelect.value = state.sort;
+  }
+
+  const communityBtn = document.getElementById('community-filter-btn');
+  if (communityBtn) communityBtn.setAttribute('aria-pressed', String(state.communityOnly));
+
+  const nativeBtn = document.getElementById('native-filter-btn');
+  if (nativeBtn) nativeBtn.setAttribute('aria-pressed', String(state.nativeOnly));
+
+  for (const pill of document.querySelectorAll('.mk-pill[data-filter]')) {
+    const group = pill.getAttribute('data-filter');
+    const value = pill.getAttribute('data-value');
+    if (!group || !value) continue;
+    pill.setAttribute('aria-pressed', String(state[group] === value));
+  }
+}
+
+function syncFiltersToUrl() {
+  try {
+    const params = new URLSearchParams();
+    if (state.query) params.set('q', state.query);
+    if (state.framework !== 'all') params.set('fw', state.framework);
+    if (state.pack !== 'all') params.set('pack', state.pack);
+    if (state.tier !== 'all') params.set('tier', state.tier);
+    if (state.sort !== 'relevance') params.set('sort', state.sort);
+    if (state.communityOnly) params.set('community', '1');
+    if (state.nativeOnly) params.set('native', '1');
+
+    const queryString = params.toString();
+    const base = `${window.location.pathname}${queryString ? `?${queryString}` : ''}${window.location.hash}`;
+    window.history.replaceState(null, '', base);
+  } catch {
+    // Ignore history API restrictions on file:// or sandboxed frames.
+  }
+}
 
 const CATEGORY_LABELS = {
   forms: 'Forms',
@@ -545,6 +647,7 @@ function applyLocale(locale, options = {}) {
   setTextById('empty-title', strings.emptyTitle);
   setTextById('empty-desc', strings.emptyDesc);
   setTextById('copy-ai-context-btn', strings.copyAiContext);
+  setTextById('copy-filter-link-btn', strings.copyLink);
   setTextById('pack-compare-title', strings.packCompareTitle);
   setTextById('pack-compare-sub', strings.packCompareSub);
   setTextById('pack-solid-name', strings.packSolidName);
@@ -1219,6 +1322,32 @@ async function copyAiContext() {
   }
 }
 
+async function copyFilterLink() {
+  const btn = document.getElementById('copy-filter-link-btn');
+  if (!btn) return;
+  syncFiltersToUrl();
+  const strings = getLocaleStrings();
+  let url = '';
+  try {
+    url = window.location.href;
+  } catch {
+    url = '';
+  }
+  const copied = url ? await copyTextToClipboard(url) : false;
+  if (copied) {
+    btn.textContent = strings.copyLinkDone;
+    btn.setAttribute('data-state', 'completed');
+    showToast(strings.copyLinkToast, 'success');
+    if (state.linkCopyTimer) window.clearTimeout(state.linkCopyTimer);
+    state.linkCopyTimer = window.setTimeout(() => {
+      btn.textContent = getLocaleStrings().copyLink;
+      btn.removeAttribute('data-state');
+    }, 1800);
+  } else {
+    showToast(strings.copyLinkError, 'error');
+  }
+}
+
 function resetAllFilters() {
   state.query = '';
   state.category = 'all';
@@ -1250,6 +1379,7 @@ function resetAllFilters() {
     pill.setAttribute('aria-pressed', String(pill.getAttribute('data-value') === 'all'));
   }
 
+  syncFiltersToUrl();
   renderCatalog();
 }
 
@@ -1294,6 +1424,7 @@ function bindEvents() {
     searchInput.addEventListener('input', () => {
       state.query = searchInput.value.trim();
       syncSearchHint();
+      syncFiltersToUrl();
       renderCatalog();
     });
   }
@@ -1306,6 +1437,7 @@ function bindEvents() {
       }
       state.query = '';
       syncSearchHint();
+      syncFiltersToUrl();
       renderCatalog();
     });
   }
@@ -1317,6 +1449,7 @@ function bindEvents() {
       const next = sortSelect.value;
       state.sort =
         next === 'name' || next === 'targets' || next === 'maturity' ? next : 'relevance';
+      syncFiltersToUrl();
       renderCatalog();
     });
   }
@@ -1332,9 +1465,13 @@ function bindEvents() {
       for (const peer of document.querySelectorAll(`.mk-pill[data-filter="${group}"]`)) {
         peer.setAttribute('aria-pressed', String(peer === pill));
       }
+      syncFiltersToUrl();
       renderCatalog();
     });
   }
+
+  // Copy shareable filter link
+  document.getElementById('copy-filter-link-btn')?.addEventListener('click', copyFilterLink);
 
   // Reset buttons
   document.getElementById('reset-filters-btn')?.addEventListener('click', resetAllFilters);
@@ -1345,6 +1482,7 @@ function bindEvents() {
   communityBtn?.addEventListener('click', () => {
     state.communityOnly = !state.communityOnly;
     communityBtn.setAttribute('aria-pressed', String(state.communityOnly));
+    syncFiltersToUrl();
     renderCatalog();
   });
 
@@ -1353,6 +1491,7 @@ function bindEvents() {
   nativeBtn?.addEventListener('click', () => {
     state.nativeOnly = !state.nativeOnly;
     nativeBtn.setAttribute('aria-pressed', String(state.nativeOnly));
+    syncFiltersToUrl();
     renderCatalog();
   });
 
@@ -1425,6 +1564,7 @@ function bindEvents() {
       if (searchInput.value.length > 0 || state.query.length > 0) {
         searchInput.value = '';
         state.query = '';
+        syncFiltersToUrl();
         renderCatalog();
       }
       searchInput.blur();
@@ -1479,6 +1619,7 @@ function init() {
   } else {
     applyDirection(initialLocale === 'ar' ? 'rtl' : 'ltr', false);
   }
+  hydrateFiltersFromUrl();
   bindEvents();
   loadRegistry();
 }

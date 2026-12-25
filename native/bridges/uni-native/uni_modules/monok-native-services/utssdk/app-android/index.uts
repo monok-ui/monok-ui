@@ -24,7 +24,16 @@ import {
   OpenUrlRequest,
   BiometricCheckAvailability,
   BiometricAuthenticate,
-  OpenExternalUrl
+  OpenExternalUrl,
+  NetworkReachability,
+  NetworkTransport,
+  NetworkSnapshot,
+  GetNetworkSnapshot,
+  KeepAwakeSnapshot,
+  ActivateKeepAwake,
+  DeactivateKeepAwake,
+  ReleaseAllKeepAwake,
+  GetKeepAwakeSnapshot
 } from '../interface.uts';
 import MonokHapticsService from 'monok.core.MonokHapticsService';
 import MonokHapticStyleKt from 'monok.core.MonokHapticStyle';
@@ -46,6 +55,8 @@ import BiometricAuthRequestKt from 'monok.core.BiometricAuthRequest';
 import MonokLinkingService from 'monok.core.MonokLinkingService';
 import LinkingOutcomeKt from 'monok.core.LinkingOutcome';
 import OpenUrlRequestKt from 'monok.core.OpenUrlRequest';
+import MonokNetworkService from 'monok.core.MonokNetworkService';
+import MonokKeepAwakeService from 'monok.core.MonokKeepAwakeService';
 import MonokThemePayloadKt from 'monok.core.MonokThemePayload';
 
 function mapDismissReason(reason: ActionSheetDismissReasonKt): ActionSheetDismissReason {
@@ -260,4 +271,55 @@ export const openExternalUrl: OpenExternalUrl = function (
     request.allowMailtoTel ?? false
   );
   completion(mapLinkingOutcome(MonokLinkingService.openExternalUrl(activity, ktReq)));
+};
+
+export const getNetworkSnapshot: GetNetworkSnapshot = function (): NetworkSnapshot {
+  const activity = UTSAndroid.getUniActivity();
+  const snap = MonokNetworkService.currentSnapshot(activity);
+  const reach: NetworkReachability =
+    snap.reachability.wireName == 'offline'
+      ? 'offline'
+      : snap.reachability.wireName == 'unvalidated'
+        ? 'unvalidated'
+        : 'online';
+  const transport: NetworkTransport =
+    snap.transport.wireName == 'wifi'
+      ? 'wifi'
+      : snap.transport.wireName == 'cellular'
+        ? 'cellular'
+        : snap.transport.wireName == 'ethernet'
+          ? 'ethernet'
+          : snap.transport.wireName == 'none'
+            ? 'none'
+            : 'other';
+  return {
+    reachability: reach,
+    transport,
+    isExpensive: snap.isExpensive,
+    isConstrained: snap.isConstrained,
+    shouldDegradeMedia: snap.shouldDegradeMedia
+  };
+};
+
+export const activateKeepAwake: ActivateKeepAwake = function (tag?: string): KeepAwakeSnapshot {
+  const activity = UTSAndroid.getUniActivity();
+  const snap = MonokKeepAwakeService.activate(activity, tag ?? null);
+  return { isActive: snap.isActive, activeTags: snap.activeTags };
+};
+
+export const deactivateKeepAwake: DeactivateKeepAwake = function (tag?: string): KeepAwakeSnapshot {
+  const activity = UTSAndroid.getUniActivity();
+  const snap = MonokKeepAwakeService.deactivate(activity, tag ?? null);
+  return { isActive: snap.isActive, activeTags: snap.activeTags };
+};
+
+export const releaseAllKeepAwake: ReleaseAllKeepAwake = function (): KeepAwakeSnapshot {
+  const activity = UTSAndroid.getUniActivity();
+  const snap = MonokKeepAwakeService.releaseAll(activity);
+  return { isActive: snap.isActive, activeTags: snap.activeTags };
+};
+
+export const getKeepAwakeSnapshot: GetKeepAwakeSnapshot = function (): KeepAwakeSnapshot {
+  const snap = MonokKeepAwakeService.snapshot();
+  return { isActive: snap.isActive, activeTags: snap.activeTags };
 };

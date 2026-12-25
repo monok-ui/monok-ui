@@ -453,6 +453,26 @@
       "types": "./dist/color-swatch-picker-register.d.ts",
       "import": "./dist/color-swatch-picker-register.js",
       "default": "./dist/color-swatch-picker-register.js"
+    },
+    "./navigation-rail": {
+      "types": "./dist/navigation-rail.d.ts",
+      "import": "./dist/navigation-rail.js",
+      "default": "./dist/navigation-rail.js"
+    },
+    "./navigation-rail/register": {
+      "types": "./dist/navigation-rail-register.d.ts",
+      "import": "./dist/navigation-rail-register.js",
+      "default": "./dist/navigation-rail-register.js"
+    },
+    "./range-slider": {
+      "types": "./dist/range-slider.d.ts",
+      "import": "./dist/range-slider.js",
+      "default": "./dist/range-slider.js"
+    },
+    "./range-slider/register": {
+      "types": "./dist/range-slider-register.d.ts",
+      "import": "./dist/range-slider-register.js",
+      "default": "./dist/range-slider-register.js"
     }
   },
   "files": [

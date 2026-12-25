@@ -3,6 +3,8 @@ import {
   createHapticsService,
   createNativeBiometricService,
   createNativeClipboardService,
+  createNativeKeepAwakeService,
+  getNativeNetworkSnapshot,
   isNativeServiceAvailable,
   openSafeExternalUrl,
   presentNativeActionSheet,
@@ -355,5 +357,75 @@ describe('@monok-ui/rn-native', () => {
     expect(
       await openSafeExternalUrl({ url: 'https://docs.monok.ui', allowedDomains: ['*.monok.ui'] }, { bridge })
     ).toEqual({ outcome: 'opened', usedNative: true });
+  });
+
+  it('reads native network snapshot and degrades gracefully when absent', () => {
+    expect(getNativeNetworkSnapshot(null)).toEqual({
+      reachability: 'online',
+      transport: 'other',
+      isExpensive: false,
+      isConstrained: false,
+      shouldDegradeMedia: false,
+      usedNative: false,
+    });
+
+    const bridge: MonokRnNativeModuleInterface = {
+      isAvailable: () => true,
+      triggerHaptic: () => true,
+      presentActionSheet: async () => true,
+      dismissActionSheet: () => {},
+      getNetworkSnapshot: () => ({
+        reachability: 'online',
+        transport: 'cellular',
+        isExpensive: true,
+        isConstrained: true,
+        shouldDegradeMedia: false, // helper enforces recompute!
+      }),
+    };
+    expect(getNativeNetworkSnapshot(bridge)).toEqual({
+      reachability: 'online',
+      transport: 'cellular',
+      isExpensive: true,
+      isConstrained: true,
+      shouldDegradeMedia: true,
+      usedNative: true,
+    });
+  });
+
+  it('manages ref-counted keep-awake tag leases and degrades safely when absent', () => {
+    const fallback = createNativeKeepAwakeService(null);
+    expect(fallback.available).toBe(false);
+    expect(fallback.activate('video')).toEqual({ isActive: false, activeTags: [], usedNative: false });
+    expect(fallback.deactivate('video')).toEqual({ isActive: false, activeTags: [], usedNative: false });
+    expect(fallback.releaseAll()).toEqual({ isActive: false, activeTags: [], usedNative: false });
+    expect(fallback.snapshot()).toEqual({ isActive: false, activeTags: [], usedNative: false });
+
+    const tags = new Set<string>();
+    const snap = () => ({ isActive: tags.size > 0, activeTags: [...tags].sort() });
+    const bridge: MonokRnNativeModuleInterface = {
+      isAvailable: () => true,
+      triggerHaptic: () => true,
+      presentActionSheet: async () => true,
+      dismissActionSheet: () => {},
+      activateKeepAwake: (tag = 'default') => {
+        tags.add(tag.trim() || 'default');
+        return snap();
+      },
+      deactivateKeepAwake: (tag = 'default') => {
+        tags.delete(tag.trim() || 'default');
+        return snap();
+      },
+      releaseAllKeepAwake: () => {
+        tags.clear();
+        return snap();
+      },
+      getKeepAwakeSnapshot: () => snap(),
+    };
+
+    const awake = createNativeKeepAwakeService(bridge);
+    expect(awake.activate('video')).toEqual({ isActive: true, activeTags: ['video'], usedNative: true });
+    expect(awake.activate('qr')).toEqual({ isActive: true, activeTags: ['qr', 'video'], usedNative: true });
+    expect(awake.deactivate('video')).toEqual({ isActive: true, activeTags: ['qr'], usedNative: true });
+    expect(awake.releaseAll()).toEqual({ isActive: false, activeTags: [], usedNative: true });
   });
 });

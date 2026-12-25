@@ -54,6 +54,10 @@
     "./wave30": {
       "types": "./dist/wave30.d.ts",
       "import": "./dist/wave30.js"
+    },
+    "./wave37": {
+      "types": "./dist/wave37.d.ts",
+      "import": "./dist/wave37.js"
     }
   },
   "scripts": {

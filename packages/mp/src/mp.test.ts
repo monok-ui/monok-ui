@@ -7,8 +7,10 @@ import {
   createDateRangePresets,
   createIndexBarModel,
   createMpColorSwatchModel,
+  createMpNavigationRailModel,
   createMpOverlayHost,
   createMpPaginationModel,
+  createMpRangeSliderModel,
   createMpSearchFieldModel,
   createMpSelectionModel,
   createMpTagInputModel,
@@ -34,6 +36,7 @@ import {
   isValidIsoDate,
   normalizeMpHexColor,
   pickMpReadableCheckColor,
+  resolveMpNavigationRailMode,
   validateField,
   validateForm,
 } from './index.js';
@@ -1332,5 +1335,204 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     unsubSwatch();
     swatch.select('#000');
     expect(swatchSeen).toEqual(['#FFFFFF']);
+  });
+
+  it('resolves compact/medium/expanded breakpoints and guards non-finite widths in resolveMpNavigationRailMode', () => {
+    expect(resolveMpNavigationRailMode(390)).toBe('compact');
+    expect(resolveMpNavigationRailMode(599)).toBe('compact');
+    expect(resolveMpNavigationRailMode(600)).toBe('medium');
+    expect(resolveMpNavigationRailMode(1023)).toBe('medium');
+    expect(resolveMpNavigationRailMode(1024)).toBe('expanded');
+    expect(resolveMpNavigationRailMode(Number.NaN)).toBe('expanded');
+    expect(resolveMpNavigationRailMode(-50)).toBe('compact');
+    expect(resolveMpNavigationRailMode(700, 500, 900)).toBe('medium');
+    expect(resolveMpNavigationRailMode(950, 500, 900)).toBe('expanded');
+  });
+
+  it('preserves user expand/collapse override across viewport resizes in createMpNavigationRailModel', () => {
+    const modeEvents: string[] = [];
+    const rail = createMpNavigationRailModel({
+      items: [
+        { id: 'home', label: 'Home' },
+        { id: 'inbox', label: 'Inbox', badgeCount: 3 },
+        { id: 'disabled', label: 'Locked', disabled: true },
+        { id: 'settings', label: 'Settings' },
+      ],
+      viewportWidthPx: 800,
+      onModeChange: (m) => modeEvents.push(m),
+    });
+
+    expect(rail.getSnapshot()).toMatchObject({
+      mode: 'medium',
+      showLabels: false,
+      isBottomBar: false,
+      activeId: 'home',
+      userExpanded: null,
+    });
+
+    // User expands medium rail -> expanded
+    expect(rail.toggleExpanded()).toBe(true);
+    expect(rail.getSnapshot()).toMatchObject({
+      mode: 'expanded',
+      showLabels: true,
+      userExpanded: true,
+    });
+
+    // Resizing to compact forces compact bottom bar while keeping userExpanded=true
+    expect(rail.setViewportWidth(420)).toBe(true);
+    expect(rail.getSnapshot()).toMatchObject({
+      mode: 'compact',
+      isBottomBar: true,
+      showLabels: true,
+      userExpanded: true,
+    });
+    expect(rail.toggleExpanded()).toBe(false);
+
+    // Resizing back to medium restores user override (expanded)
+    expect(rail.setViewportWidth(768)).toBe(true);
+    expect(rail.getSnapshot().mode).toBe('expanded');
+
+    // Explicit collapse overrides desktop expanded viewport
+    expect(rail.setViewportWidth(1440)).toBe(true);
+    expect(rail.setExpanded(false)).toBe(true);
+    expect(rail.getSnapshot().mode).toBe('medium');
+    expect(rail.setViewportWidth(Number.NaN)).toBe(false);
+    expect(modeEvents).toEqual(['expanded', 'compact', 'expanded', 'medium']);
+  });
+
+  it('supports roving Arrow/Home/End/Enter/Space navigation, disabled skipping, and RTL compact arrows in createMpNavigationRailModel', () => {
+    const activeEvents: string[] = [];
+    const rail = createMpNavigationRailModel({
+      items: [
+        { id: 'home', label: 'Home' },
+        { id: 'locked', label: 'Locked', disabled: true },
+        { id: 'inbox', label: 'Inbox' },
+        { id: 'settings', label: 'Settings' },
+      ],
+      viewportWidthPx: 400,
+      direction: 'ltr',
+      onActiveChange: (id) => activeEvents.push(id),
+    });
+
+    expect(rail.select('locked')).toBe(false);
+    expect(rail.handleKey('ArrowDown')).toBe(true);
+    expect(rail.getSnapshot().focusedId).toBe('inbox');
+
+    rail.handleKey('End');
+    expect(rail.getSnapshot().focusedId).toBe('settings');
+
+    rail.handleKey('Home');
+    expect(rail.getSnapshot().focusedId).toBe('home');
+
+    // RTL compact mode: ArrowLeft moves forward (skips locked -> inbox), ArrowRight moves backward (home)
+    rail.setDirection('rtl');
+    rail.handleKey('ArrowLeft');
+    expect(rail.getSnapshot().focusedId).toBe('inbox');
+    rail.handleKey('Enter');
+    expect(rail.getSnapshot().activeId).toBe('inbox');
+
+    rail.handleKey('ArrowRight');
+    expect(rail.getSnapshot().focusedId).toBe('home');
+    rail.handleKey(' ');
+    expect(rail.getSnapshot().activeId).toBe('home');
+    expect(activeEvents).toEqual(['inbox', 'home']);
+  });
+
+  it('enforces minDistance, non-crossing clamp, and finite guards in createMpRangeSliderModel', () => {
+    const changes: Array<[number, number]> = [];
+    const model = createMpRangeSliderModel({
+      min: 0,
+      max: 100,
+      step: 5,
+      minDistance: 15,
+      defaultValue: [80, 20],
+      onValueChange: (pair) => changes.push(pair),
+    });
+
+    // Initial crossing pair clamps start <= end - minDistance
+    expect(model.getSnapshot().start).toBe(5);
+    expect(model.getSnapshot().end).toBe(20);
+    expect(model.getSnapshot().startRatio).toBeCloseTo(0.05, 6);
+    expect(model.getSnapshot().endRatio).toBeCloseTo(0.2, 6);
+
+    // Non-finite inputs are ignored cleanly
+    expect(model.setThumb('start', Number.NaN)).toBe(false);
+    expect(model.setThumb('end', Number.POSITIVE_INFINITY)).toBe(false);
+    expect(model.step(Number.NaN, 'start')).toBe(false);
+
+    // Move end to 80, attempt to push start past end - minDistance (65)
+    expect(model.setThumb('end', 80)).toBe(true);
+    expect(model.setThumb('start', 95)).toBe(true);
+    expect(model.getSnapshot().start).toBe(65);
+    expect(model.getSnapshot().end).toBe(80);
+
+    // Attempt to pull end below start + minDistance (80) is clamped (no-op)
+    expect(model.setThumb('end', 10)).toBe(false);
+    expect(model.getSnapshot().end).toBe(80);
+    expect(changes).toEqual([
+      [5, 80],
+      [65, 80],
+    ]);
+  });
+
+  it('mirrors RTL ArrowLeft/ArrowRight and handles PageUp/PageDown/Home/End in createMpRangeSliderModel', () => {
+    const model = createMpRangeSliderModel({
+      min: 0,
+      max: 100,
+      step: 1,
+      minDistance: 10,
+      defaultValue: [30, 70],
+      direction: 'ltr',
+    });
+
+    // LTR: ArrowRight +1, PageUp +10, End clamps start to end - minDistance (60)
+    model.handleKey('ArrowRight', 'start');
+    expect(model.getSnapshot().start).toBe(31);
+    model.handleKey('PageUp', 'start');
+    expect(model.getSnapshot().start).toBe(41);
+    model.handleKey('End', 'start');
+    expect(model.getSnapshot().start).toBe(60);
+
+    // RTL: ArrowLeft increments, ArrowRight decrements
+    model.setDirection('rtl');
+    model.handleKey('ArrowLeft', 'end');
+    expect(model.getSnapshot().end).toBe(71);
+    model.handleKey('ArrowRight', 'end');
+    expect(model.getSnapshot().end).toBe(70);
+    model.handleKey('PageDown', 'start');
+    expect(model.getSnapshot().start).toBe(50);
+    model.handleKey('Home', 'end');
+    expect(model.getSnapshot().end).toBe(60);
+
+    // Disabled freezes all mutations
+    model.setDisabled(true);
+    expect(model.handleKey('ArrowLeft', 'end')).toBe(false);
+    expect(model.setThumb('start', 0)).toBe(false);
+    expect(model.focusThumb('end')).toBe(false);
+    expect(model.getSnapshot().start).toBe(50);
+    expect(model.getSnapshot().end).toBe(60);
+  });
+
+  it('notifies and unsubscribes listeners cleanly in navigation-rail and range-slider models', () => {
+    const railSeen: string[] = [];
+    const rail = createMpNavigationRailModel({
+      items: [
+        { id: 'a', label: 'A' },
+        { id: 'b', label: 'B' },
+      ],
+    });
+    const unsubRail = rail.subscribe((s) => railSeen.push(s.activeId ?? ''));
+    rail.select('b');
+    unsubRail();
+    rail.select('a');
+    expect(railSeen).toEqual(['b']);
+
+    const rangeSeen: number[] = [];
+    const range = createMpRangeSliderModel({ defaultValue: [10, 90] });
+    const unsubRange = range.subscribe((s) => rangeSeen.push(s.start));
+    range.setThumb('start', 20);
+    unsubRange();
+    range.setThumb('start', 30);
+    expect(rangeSeen).toEqual([20]);
   });
 });

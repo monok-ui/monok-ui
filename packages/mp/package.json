@@ -92,6 +92,14 @@
       "types": "./dist/color-swatch.d.ts",
       "import": "./dist/color-swatch.js"
     },
+    "./navigation-rail": {
+      "types": "./dist/navigation-rail.d.ts",
+      "import": "./dist/navigation-rail.js"
+    },
+    "./range-slider": {
+      "types": "./dist/range-slider.d.ts",
+      "import": "./dist/range-slider.js"
+    },
     "./sfc/*": "./sfc/*"
   },
   "scripts": {

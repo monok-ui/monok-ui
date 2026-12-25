@@ -187,6 +187,22 @@ export interface OpenExternalUrlRequest {
   allowMailtoTel?: boolean;
 }
 
+export type NetworkTransport = 'wifi' | 'cellular' | 'ethernet' | 'other' | 'none';
+export type NetworkReachability = 'online' | 'unvalidated' | 'offline';
+
+export interface NetworkSnapshot {
+  reachability: NetworkReachability;
+  transport: NetworkTransport;
+  isExpensive: boolean;
+  isConstrained: boolean;
+  shouldDegradeMedia: boolean;
+}
+
+export interface KeepAwakeSnapshot {
+  isActive: boolean;
+  activeTags: string[];
+}
+
 export interface MonokRnNativeModuleInterface {
   isAvailable(): boolean;
   triggerHaptic(style: HapticStyle): boolean;
@@ -202,6 +218,11 @@ export interface MonokRnNativeModuleInterface {
   biometricCheckAvailability?(allowDeviceFallback?: boolean): BiometricAvailability;
   biometricAuthenticate?(request: BiometricAuthRequest): Promise<BiometricAuthResult>;
   openExternalUrl?(request: OpenExternalUrlRequest): Promise<LinkingOutcome>;
+  getNetworkSnapshot?(): NetworkSnapshot;
+  activateKeepAwake?(tag?: string): KeepAwakeSnapshot;
+  deactivateKeepAwake?(tag?: string): KeepAwakeSnapshot;
+  releaseAllKeepAwake?(): KeepAwakeSnapshot;
+  getKeepAwakeSnapshot?(): KeepAwakeSnapshot;
   addListener?(
     eventName: 'onActionSheetEvent',
     listener: (event: ActionSheetEvent) => void
@@ -742,4 +763,88 @@ export async function openSafeExternalUrl(
   } catch {
     return { outcome: 'unavailable', usedNative: false };
   }
+}
+
+/**
+ * Reads the current `MonokNetworkService` reachability snapshot (offline / unvalidated / online
+ * plus `isExpensive` / `isConstrained` media-degradation flags) without throwing when absent.
+ */
+export function getNativeNetworkSnapshot(
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): NetworkSnapshot & { usedNative: boolean } {
+  if (!isNativeServiceAvailable(bridge) || !bridge?.getNetworkSnapshot) {
+    return {
+      reachability: 'online',
+      transport: 'other',
+      isExpensive: false,
+      isConstrained: false,
+      shouldDegradeMedia: false,
+      usedNative: false,
+    };
+  }
+  try {
+    const snap = bridge.getNetworkSnapshot();
+    return {
+      ...snap,
+      shouldDegradeMedia:
+        snap.reachability !== 'online' || snap.isExpensive || snap.isConstrained,
+      usedNative: true,
+    };
+  } catch {
+    return {
+      reachability: 'online',
+      transport: 'other',
+      isExpensive: false,
+      isConstrained: false,
+      shouldDegradeMedia: false,
+      usedNative: false,
+    };
+  }
+}
+
+/**
+ * Tag-based ref-counted screen wake-lock helper wrapping `MonokKeepAwakeService`.
+ * Safe no-op fallback in JS-only runtimes.
+ */
+export function createNativeKeepAwakeService(
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+) {
+  const available = isNativeServiceAvailable(bridge);
+  const emptySnap = { isActive: false, activeTags: [] as string[], usedNative: false };
+
+  return {
+    available,
+    activate(tag = 'default'): KeepAwakeSnapshot & { usedNative: boolean } {
+      if (!available || !bridge?.activateKeepAwake) return emptySnap;
+      try {
+        return { ...bridge.activateKeepAwake(tag), usedNative: true };
+      } catch {
+        return emptySnap;
+      }
+    },
+    deactivate(tag = 'default'): KeepAwakeSnapshot & { usedNative: boolean } {
+      if (!available || !bridge?.deactivateKeepAwake) return emptySnap;
+      try {
+        return { ...bridge.deactivateKeepAwake(tag), usedNative: true };
+      } catch {
+        return emptySnap;
+      }
+    },
+    releaseAll(): KeepAwakeSnapshot & { usedNative: boolean } {
+      if (!available || !bridge?.releaseAllKeepAwake) return emptySnap;
+      try {
+        return { ...bridge.releaseAllKeepAwake(), usedNative: true };
+      } catch {
+        return emptySnap;
+      }
+    },
+    snapshot(): KeepAwakeSnapshot & { usedNative: boolean } {
+      if (!available || !bridge?.getKeepAwakeSnapshot) return emptySnap;
+      try {
+        return { ...bridge.getKeepAwakeSnapshot(), usedNative: true };
+      } catch {
+        return emptySnap;
+      }
+    },
+  };
 }

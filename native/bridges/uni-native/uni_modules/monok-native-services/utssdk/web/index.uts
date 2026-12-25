@@ -21,7 +21,14 @@ import {
   BiometricAuthenticate,
   LinkingOutcome,
   OpenUrlRequest,
-  OpenExternalUrl
+  OpenExternalUrl,
+  NetworkSnapshot,
+  GetNetworkSnapshot,
+  KeepAwakeSnapshot,
+  ActivateKeepAwake,
+  DeactivateKeepAwake,
+  ReleaseAllKeepAwake,
+  GetKeepAwakeSnapshot
 } from '../interface.uts';
 
 export const triggerHaptic: TriggerHaptic = function (_style: MonokHapticStyle): boolean {
@@ -101,4 +108,43 @@ export const openExternalUrl: OpenExternalUrl = function (
   completion: (outcome: LinkingOutcome) => void
 ): void {
   completion('unavailable');
+};
+
+export const getNetworkSnapshot: GetNetworkSnapshot = function (): NetworkSnapshot {
+  return {
+    reachability: 'online',
+    transport: 'other',
+    isExpensive: false,
+    isConstrained: false,
+    shouldDegradeMedia: false
+  };
+};
+
+const webKeepAwakeTags = new Set<string>();
+
+function normalizeWebTag(tag?: string): string {
+  const trimmed = (tag ?? '').trim();
+  return trimmed.length > 0 ? trimmed : 'default';
+}
+
+export const activateKeepAwake: ActivateKeepAwake = function (tag?: string): KeepAwakeSnapshot {
+  webKeepAwakeTags.add(normalizeWebTag(tag));
+  const tags = Array.from(webKeepAwakeTags).sort();
+  return { isActive: tags.length > 0, activeTags: tags };
+};
+
+export const deactivateKeepAwake: DeactivateKeepAwake = function (tag?: string): KeepAwakeSnapshot {
+  webKeepAwakeTags.delete(normalizeWebTag(tag));
+  const tags = Array.from(webKeepAwakeTags).sort();
+  return { isActive: tags.length > 0, activeTags: tags };
+};
+
+export const releaseAllKeepAwake: ReleaseAllKeepAwake = function (): KeepAwakeSnapshot {
+  webKeepAwakeTags.clear();
+  return { isActive: false, activeTags: [] };
+};
+
+export const getKeepAwakeSnapshot: GetKeepAwakeSnapshot = function (): KeepAwakeSnapshot {
+  const tags = Array.from(webKeepAwakeTags).sort();
+  return { isActive: tags.length > 0, activeTags: tags };
 };

@@ -2,7 +2,7 @@
   "schemaVersion": "1",
   "artifactId": "@monok/native-services",
   "version": "0.2.0",
-  "integrity": "sha256-6d91b257840a1b59c402381d42afc464549e0c3ac9a48506411514004ae245ef",
+  "integrity": "sha256-1d06ad165aa3372a249b4e8b5468a9a05deb6ce22f1663ebe0fb2472766bad98",
   "target": {
     "framework": "swift",
     "platform": "ios",
@@ -10,11 +10,11 @@
   },
   "environment": "macos-tahoe-26.7.2-swift-6.3.3-xcode-26.6-iphonesimulator-26.5",
   "tier": "verified",
-  "verifiedAt": "2026-12-25T23:40:09.233Z",
+  "verifiedAt": "2026-12-26T00:00:00.000Z",
   "checks": {
     "swift-test": {
       "status": "pass",
-      "detail": "13/13 XCTest unit tests passed in 0.006s on macOS Tahoe (incl. LinkingService HTTPS allowlist & spoof protection)"
+      "detail": "15/15 XCTest unit tests passed in 0.007s on macOS Tahoe (incl. KeepAwakeService ref-counted tag leases)"
     },
     "ios-simulator-build": {
       "status": "pass",

@@ -21,7 +21,14 @@ import {
   BiometricAuthenticate,
   LinkingOutcome,
   OpenUrlRequest,
-  OpenExternalUrl
+  OpenExternalUrl,
+  NetworkSnapshot,
+  GetNetworkSnapshot,
+  KeepAwakeSnapshot,
+  ActivateKeepAwake,
+  DeactivateKeepAwake,
+  ReleaseAllKeepAwake,
+  GetKeepAwakeSnapshot
 } from '../interface.uts';
 
 export const triggerHaptic: TriggerHaptic = function (style: MonokHapticStyle): boolean {
@@ -165,4 +172,52 @@ export const openExternalUrl: OpenExternalUrl = function (
   completion: (outcome: LinkingOutcome) => void
 ): void {
   completion('unavailable');
+};
+
+export const getNetworkSnapshot: GetNetworkSnapshot = function (): NetworkSnapshot {
+  return {
+    reachability: 'online',
+    transport: 'other',
+    isExpensive: false,
+    isConstrained: false,
+    shouldDegradeMedia: false
+  };
+};
+
+const activeKeepAwakeTags = new Set<string>();
+
+function normalizeKeepAwakeTag(tag?: string): string {
+  const trimmed = (tag ?? '').trim();
+  return trimmed.length > 0 ? trimmed : 'default';
+}
+
+function syncWechatKeepScreenOn(): KeepAwakeSnapshot {
+  const tags = Array.from(activeKeepAwakeTags).sort();
+  const isActive = tags.length > 0;
+  try {
+    uni.setKeepScreenOn({ keepScreenOn: isActive });
+  } catch (_err) {
+    // Non-fatal in unsupported mini-program environments.
+  }
+  return { isActive, activeTags: tags };
+}
+
+export const activateKeepAwake: ActivateKeepAwake = function (tag?: string): KeepAwakeSnapshot {
+  activeKeepAwakeTags.add(normalizeKeepAwakeTag(tag));
+  return syncWechatKeepScreenOn();
+};
+
+export const deactivateKeepAwake: DeactivateKeepAwake = function (tag?: string): KeepAwakeSnapshot {
+  activeKeepAwakeTags.delete(normalizeKeepAwakeTag(tag));
+  return syncWechatKeepScreenOn();
+};
+
+export const releaseAllKeepAwake: ReleaseAllKeepAwake = function (): KeepAwakeSnapshot {
+  activeKeepAwakeTags.clear();
+  return syncWechatKeepScreenOn();
+};
+
+export const getKeepAwakeSnapshot: GetKeepAwakeSnapshot = function (): KeepAwakeSnapshot {
+  const tags = Array.from(activeKeepAwakeTags).sort();
+  return { isActive: tags.length > 0, activeTags: tags };
 };

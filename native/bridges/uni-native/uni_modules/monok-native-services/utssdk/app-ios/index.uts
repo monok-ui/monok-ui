@@ -24,7 +24,14 @@ import {
   OpenUrlRequest,
   BiometricCheckAvailability,
   BiometricAuthenticate,
-  OpenExternalUrl
+  OpenExternalUrl,
+  NetworkSnapshot,
+  GetNetworkSnapshot,
+  KeepAwakeSnapshot,
+  ActivateKeepAwake,
+  DeactivateKeepAwake,
+  ReleaseAllKeepAwake,
+  GetKeepAwakeSnapshot
 } from '../interface.uts';
 import {
   MonokHapticsService,
@@ -47,6 +54,7 @@ import {
   MonokLinkingService,
   LinkingOutcome as SwiftLinkingOutcome,
   OpenUrlRequest as SwiftOpenUrlRequest,
+  MonokKeepAwakeService,
   MonokThemePayload as SwiftThemePayload
 } from 'MonokNativeCore';
 
@@ -284,4 +292,34 @@ export const openExternalUrl: OpenExternalUrl = function (
   MonokLinkingService.shared.openExternalUrl(swiftReq, completion: (outcome) => {
     completion(mapLinkingOutcome(outcome));
   });
+};
+
+export const getNetworkSnapshot: GetNetworkSnapshot = function (): NetworkSnapshot {
+  return {
+    reachability: 'online',
+    transport: 'other',
+    isExpensive: false,
+    isConstrained: false,
+    shouldDegradeMedia: false
+  };
+};
+
+export const activateKeepAwake: ActivateKeepAwake = function (tag?: string): KeepAwakeSnapshot {
+  const snap = MonokKeepAwakeService.shared.activate(tag: tag ?? null);
+  return { isActive: snap.isActive, activeTags: snap.activeTags };
+};
+
+export const deactivateKeepAwake: DeactivateKeepAwake = function (tag?: string): KeepAwakeSnapshot {
+  const snap = MonokKeepAwakeService.shared.deactivate(tag: tag ?? null);
+  return { isActive: snap.isActive, activeTags: snap.activeTags };
+};
+
+export const releaseAllKeepAwake: ReleaseAllKeepAwake = function (): KeepAwakeSnapshot {
+  const snap = MonokKeepAwakeService.shared.releaseAll();
+  return { isActive: snap.isActive, activeTags: snap.activeTags };
+};
+
+export const getKeepAwakeSnapshot: GetKeepAwakeSnapshot = function (): KeepAwakeSnapshot {
+  const snap = MonokKeepAwakeService.shared.snapshot();
+  return { isActive: snap.isActive, activeTags: snap.activeTags };
 };

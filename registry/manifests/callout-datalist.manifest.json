@@ -44,6 +44,16 @@
       "dependencies": { "@monok-ui/core": "^0.2.0" },
       "peerDependencies": { "@angular/core": ">=17.0.0" },
       "features": ["callout", "data-list", "standalone-component"]
+    },
+    {
+      "id": "rn-ios",
+      "target": { "framework": "react-native", "platform": "ios", "renderer": "fabric" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react-native", "version": "^0.2.0", "subpath": "./wave37" },
+      "dependencies": { "@monok-ui/core": "^0.2.0" },
+      "peerDependencies": { "react": ">=18.0.0", "react-native": ">=0.73.0" },
+      "features": ["callout", "data-list", "rtl-logical", "offline-banner"]
     }
   ]
 }

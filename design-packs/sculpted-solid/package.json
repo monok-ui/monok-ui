@@ -50,6 +50,7 @@
     "./wave33.css": "./dist/wave33.css",
     "./wave34.css": "./dist/wave34.css",
     "./wave35.css": "./dist/wave35.css",
+    "./wave36.css": "./dist/wave36.css",
     "./a11y-webview.css": "./dist/a11y-webview.css",
     "./tokens.json": "./dist/tokens.native.json"
   },

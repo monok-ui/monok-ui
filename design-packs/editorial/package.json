@@ -36,7 +36,9 @@
     "./callout.css": "./dist/callout.css",
     "./time-field.css": "./dist/time-field.css",
     "./search-field.css": "./dist/search-field.css",
-    "./color-swatch-picker.css": "./dist/color-swatch-picker.css"
+    "./color-swatch-picker.css": "./dist/color-swatch-picker.css",
+    "./navigation-rail.css": "./dist/navigation-rail.css",
+    "./range-slider.css": "./dist/range-slider.css"
   },
   "files": [
     "dist",

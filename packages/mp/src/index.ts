@@ -18,3 +18,5 @@ export * from './callout.js';
 export * from './time-field.js';
 export * from './search-field.js';
 export * from './color-swatch.js';
+export * from './navigation-rail.js';
+export * from './range-slider.js';

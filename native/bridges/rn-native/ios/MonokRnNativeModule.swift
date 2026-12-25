@@ -272,5 +272,36 @@ public final class MonokRnNativeModule: Module {
                 promise.resolve(outcome.rawValue)
             }
         }
+
+        Function("getNetworkSnapshot") { () -> [String: Any] in
+            let fallback = NetworkSnapshot(reachability: .online, transport: .other)
+            return [
+                "reachability": fallback.reachability.rawValue,
+                "transport": fallback.transport.rawValue,
+                "isExpensive": fallback.isExpensive,
+                "isConstrained": fallback.isConstrained,
+                "shouldDegradeMedia": fallback.shouldDegradeMedia
+            ]
+        }
+
+        Function("activateKeepAwake") { (tag: String?) -> [String: Any] in
+            let snap = MonokKeepAwakeService.shared.activate(tag: tag)
+            return ["isActive": snap.isActive, "activeTags": snap.activeTags]
+        }
+
+        Function("deactivateKeepAwake") { (tag: String?) -> [String: Any] in
+            let snap = MonokKeepAwakeService.shared.deactivate(tag: tag)
+            return ["isActive": snap.isActive, "activeTags": snap.activeTags]
+        }
+
+        Function("releaseAllKeepAwake") { () -> [String: Any] in
+            let snap = MonokKeepAwakeService.shared.releaseAll()
+            return ["isActive": snap.isActive, "activeTags": snap.activeTags]
+        }
+
+        Function("getKeepAwakeSnapshot") { () -> [String: Any] in
+            let snap = MonokKeepAwakeService.shared.snapshot()
+            return ["isActive": snap.isActive, "activeTags": snap.activeTags]
+        }
     }
 }

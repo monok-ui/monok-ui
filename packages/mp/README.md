@@ -1,6 +1,6 @@
 # `@monok-ui/mp`
 
-Official **uni-app & Mini-Program** platform connector for Monok UI: single page-level `OverlayHost`, WXSS-safe class helpers, pure zero-DOM ES2022 headless state/utility modules (including `search-field`, `color-swatch`, `callout`, `time-field`, `password-strength`, `relative-time`, `tag-input`, `pagination`, `wizard`, `selection`, `number-format`, and `date-range`), and **62** `easycom`-ready Vue 3 SFC templates.
+Official **uni-app & Mini-Program** platform connector for Monok UI: single page-level `OverlayHost`, WXSS-safe class helpers, pure zero-DOM ES2022 headless state/utility modules (including `navigation-rail`, `range-slider`, `search-field`, `color-swatch`, `callout`, `time-field`, `password-strength`, `relative-time`, `tag-input`, `pagination`, `wizard`, `selection`, `number-format`, and `date-range`), and **66** `easycom`-ready Vue 3 SFC templates.
 
 ## Subpath Exports (Pure Zero-DOM ES2022)
 
@@ -25,15 +25,17 @@ Official **uni-app & Mini-Program** platform connector for Monok UI: single page
 - `@monok-ui/mp/time-field` — `createMpTimeFieldModel()` zero-DOM segmented time controller (wrap-around, RTL arrow mirroring, two-digit entry, malformed-string ignore, `includeSeconds` clamping of hidden `second` to `hour`)
 - `@monok-ui/mp/search-field` — `createMpSearchFieldModel()` zero-DOM search controller (`Escape` clear, IME-safe `Enter` submit, deduplicated case-insensitive recent queries)
 - `@monok-ui/mp/color-swatch` — `createMpColorSwatchModel()`, `normalizeMpHexColor()`, `getMpRelativeLuminance()`, `getMpContrastRatioHex()`, `pickMpReadableCheckColor()` zero-DOM swatch grid controller (WCAG 2.1 `0.04045` checkmark contrast, RTL arrows, disabled skipping)
-- `@monok-ui/mp/sfc/*` — **62** easycom Vue 3 SFC templates
+- `@monok-ui/mp/navigation-rail` — `createMpNavigationRailModel()`, `resolveMpNavigationRailMode()` zero-DOM adaptive `compact`/`medium`/`expanded` navigation rail controller with user expand override and roving keyboard focus
+- `@monok-ui/mp/range-slider` — `createMpRangeSliderModel()` zero-DOM dual-thumb range slider controller (`minDistance`, non-crossing clamp, RTL arrows, `PageUp`/`PageDown`, `Home`/`End`, finite guards)
+- `@monok-ui/mp/sfc/*` — **66** easycom Vue 3 SFC templates
 
-## Vue 3 Easycom SFC Templates (62 Total)
+## Vue 3 Easycom SFC Templates (66 Total)
 
 | Category | Templates under `packages/mp/sfc/` |
 | :--- | :--- |
-| **Controls & Forms (22)** | `mk-button.vue`, `mk-switch.vue`, `mk-checkbox.vue`, `mk-stepper.vue`, `mk-search-bar.vue`, `mk-search-field.vue`, `mk-color-swatch-picker.vue`, `mk-password-input.vue`, `mk-password-strength.vue`, `mk-form-field.vue`, `mk-fieldset.vue`, `mk-date-range.vue`, `mk-time-field.vue`, `mk-editable.vue`, `mk-read-more.vue`, `mk-tag-input.vue`, `mk-chip.vue`, `mk-breadcrumbs.vue`, `mk-wizard.vue`, `mk-kbd.vue`, `mk-toolbar.vue`, `mk-pagination.vue` |
-| **Layout & Display (18)** | `mk-card.vue`, `mk-list-cell.vue`, `mk-descriptions.vue`, `mk-data-list.vue`, `mk-divider.vue`, `mk-timeline.vue`, `mk-activity-item.vue`, `mk-changelog-entry.vue`, `mk-relative-time.vue`, `mk-avatar.vue`, `mk-avatar-group.vue`, `mk-tag.vue`, `mk-price.vue`, `mk-code-block.vue`, `mk-collapse-item.vue`, `mk-metric-tile.vue`, `mk-reorder-row.vue`, `mk-shortcuts-card.vue` |
-| **Feedback & Status (17)** | `mk-banner.vue`, `mk-callout.vue`, `mk-notice-bar.vue`, `mk-error-summary.vue`, `mk-progress.vue`, `mk-meter.vue`, `mk-count-down.vue`, `mk-load-spinner.vue`, `mk-status-dot.vue`, `mk-result.vue`, `mk-empty.vue`, `mk-empty-card.vue`, `mk-skeleton.vue`, `mk-live-region.vue`, `mk-pull-hint.vue`, `mk-pull-refresh.vue`, `mk-load-more.vue` |
+| **Controls & Forms (23)** | `mk-button.vue`, `mk-switch.vue`, `mk-checkbox.vue`, `mk-stepper.vue`, `mk-range-slider.vue`, `mk-search-bar.vue`, `mk-search-field.vue`, `mk-color-swatch-picker.vue`, `mk-password-input.vue`, `mk-password-strength.vue`, `mk-form-field.vue`, `mk-fieldset.vue`, `mk-date-range.vue`, `mk-time-field.vue`, `mk-editable.vue`, `mk-read-more.vue`, `mk-tag-input.vue`, `mk-chip.vue`, `mk-breadcrumbs.vue`, `mk-wizard.vue`, `mk-kbd.vue`, `mk-toolbar.vue`, `mk-pagination.vue` |
+| **Layout & Display (19)** | `mk-card.vue`, `mk-list-cell.vue`, `mk-descriptions.vue`, `mk-data-list.vue`, `mk-divider.vue`, `mk-timeline.vue`, `mk-activity-item.vue`, `mk-changelog-entry.vue`, `mk-relative-time.vue`, `mk-avatar.vue`, `mk-avatar-group.vue`, `mk-tag.vue`, `mk-price.vue`, `mk-pricing-tier.vue`, `mk-code-block.vue`, `mk-collapse-item.vue`, `mk-metric-tile.vue`, `mk-reorder-row.vue`, `mk-shortcuts-card.vue` |
+| **Feedback & Status (19)** | `mk-banner.vue`, `mk-release-banner.vue`, `mk-callout.vue`, `mk-notice-bar.vue`, `mk-error-summary.vue`, `mk-progress.vue`, `mk-progress-circle.vue`, `mk-meter.vue`, `mk-count-down.vue`, `mk-load-spinner.vue`, `mk-status-dot.vue`, `mk-result.vue`, `mk-empty.vue`, `mk-empty-card.vue`, `mk-skeleton.vue`, `mk-live-region.vue`, `mk-pull-hint.vue`, `mk-pull-refresh.vue`, `mk-load-more.vue` |
 | **Overlays & Navigation (5)** | `mk-sheet.vue`, `mk-action-sheet.vue`, `mk-fab.vue`, `mk-back-top.vue`, `mk-navigation-rail.vue` |
 
 ## `easycom` Setup (uni-app Vue 3)
@@ -136,6 +138,23 @@ const picker = createMpColorSwatchModel({
   direction: 'rtl',
 });
 picker.handleKey('ArrowLeft'); // moves focus forward in RTL
+
+import { createMpNavigationRailModel } from '@monok-ui/mp/navigation-rail';
+const rail = createMpNavigationRailModel({
+  items: [{ id: 'home', label: 'Home' }, { id: 'inbox', label: 'Inbox' }],
+  viewportWidthPx: 800,
+});
+rail.toggleExpanded(); // user override -> 'expanded'
+
+import { createMpRangeSliderModel } from '@monok-ui/mp/range-slider';
+const rangeSlider = createMpRangeSliderModel({
+  min: 0,
+  max: 100,
+  step: 5,
+  minDistance: 15,
+  defaultValue: [20, 80],
+});
+rangeSlider.setThumb('start', 95); // clamped non-crossing -> 65
 ```
 
 ## Testing

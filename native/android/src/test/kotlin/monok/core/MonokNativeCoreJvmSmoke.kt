@@ -153,5 +153,40 @@ fun main() {
         validateExternalUrl(OpenUrlRequest("mailto:hi@monok.ui", allowMailtoTel = true))
     )
 
-    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=57")
+    // 12. NetworkService classification parity with iOS
+    val netOffline = classifyNetworkState(hasInternet = false, isValidated = false, transport = NetworkTransport.WIFI, isMetered = true)
+    assertEq("net-offline", NetworkReachability.OFFLINE, netOffline.reachability)
+    assertEq("net-offline-degrade", true, netOffline.shouldDegradeMedia)
+    val netCaptive = classifyNetworkState(hasInternet = true, isValidated = false, transport = NetworkTransport.WIFI, isMetered = false)
+    assertEq("net-captive", NetworkReachability.UNVALIDATED, netCaptive.reachability)
+    assertEq("net-captive-degrade", true, netCaptive.shouldDegradeMedia)
+    val netWifi = classifyNetworkState(hasInternet = true, isValidated = true, transport = NetworkTransport.WIFI, isMetered = false)
+    assertEq("net-wifi-ok", false, netWifi.shouldDegradeMedia)
+    val netCell = classifyNetworkState(hasInternet = true, isValidated = true, transport = NetworkTransport.CELLULAR, isMetered = true, isConstrained = true)
+    assertEq("net-cell-degrade", true, netCell.shouldDegradeMedia)
+
+    // 13. KeepAwakeService tag-based ref-counted lease parity with iOS
+    val awakeTransitions = mutableListOf<Boolean>()
+    val keepAwake = KeepAwakeLeaseManager { active -> awakeTransitions.add(active) }
+    assertEq("awake-initial", false, keepAwake.isActive())
+    val awake1 = keepAwake.activate("  video  ")
+    assertEq("awake-1-active", true, awake1.isActive)
+    assertEq("awake-1-tags", listOf("video"), awake1.activeTags)
+    keepAwake.activate("video") // duplicate idempotent
+    val awake2 = keepAwake.activate("   ") // blank -> default
+    assertEq("awake-2-tags", listOf("default", "video"), awake2.activeTags)
+    keepAwake.deactivate("missing")
+    val afterVideo = keepAwake.deactivate("video")
+    assertEq("awake-still-active", true, afterVideo.isActive)
+    assertEq("awake-remaining", listOf("default"), afterVideo.activeTags)
+    val afterDefault = keepAwake.deactivate(null)
+    assertEq("awake-released", false, afterDefault.isActive)
+    assertEq("awake-transitions-1", listOf(true, false), awakeTransitions)
+    keepAwake.activate("qr")
+    keepAwake.activate("nav")
+    val cleared = keepAwake.releaseAll()
+    assertEq("awake-clear-all", false, cleared.isActive)
+    assertEq("awake-transitions-2", listOf(true, false, true, false), awakeTransitions)
+
+    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=73")
 }

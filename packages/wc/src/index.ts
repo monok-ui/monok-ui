@@ -275,3 +275,17 @@ export {
   registerMonokColorSwatchPicker,
   type MonokColorSwatchChangeDetail,
 } from './color-swatch-picker.js';
+export {
+  MONOK_NAVIGATION_RAIL_TAG,
+  MonokNavigationRailElement,
+  registerMonokNavigationRail,
+  type MonokNavigationRailMode,
+  type MonokNavigationRailChangeDetail,
+} from './navigation-rail.js';
+export {
+  MONOK_RANGE_SLIDER_TAG,
+  MonokRangeSliderElement,
+  registerMonokRangeSlider,
+  type MonokRangeThumb,
+  type MonokRangeSliderChangeDetail,
+} from './range-slider.js';

@@ -664,6 +664,41 @@ body.mk-modal-open {
   font-variant-numeric: tabular-nums;
 }
 
+.mk-copy-link-btn {
+  height: 30px;
+  padding-block: 0;
+  padding-inline: 12px;
+  border-radius: var(--mk-solid-radius-pill);
+  border: 1px solid var(--mk-solid-border);
+  background: var(--mk-solid-surface);
+  color: var(--mk-solid-fg-primary);
+  font-family: var(--mk-solid-font-sans);
+  font-size: var(--mk-solid-text-xs);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy),
+    border-color var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy),
+    color var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy);
+}
+
+.mk-copy-link-btn:hover {
+  background: var(--mk-solid-hover);
+  border-color: var(--mk-solid-accent);
+}
+
+.mk-copy-link-btn[data-state="completed"] {
+  background: var(--mk-solid-success-soft);
+  border-color: var(--mk-solid-success-background);
+  color: var(--mk-solid-success-background);
+}
+
+.mk-copy-link-btn:focus-visible {
+  outline: 2px solid var(--mk-solid-accent);
+  outline-offset: 2px;
+}
+
 .mk-reset-btn {
   border: 0;
   background: transparent;
@@ -1501,6 +1536,7 @@ body.mk-modal-open {
   }
 
   .mk-pill,
+  .mk-copy-link-btn,
   .mk-close-btn,
   .mk-reset-btn,
   .mk-header-link,
@@ -1522,6 +1558,7 @@ body.mk-modal-open {
 
   .mk-gallery-link:focus-visible,
   .mk-pill:focus-visible,
+  .mk-copy-link-btn:focus-visible,
   .mk-close-btn:focus-visible,
   .mk-reset-btn:focus-visible,
   .mk-header-link:focus-visible,

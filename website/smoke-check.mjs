@@ -176,6 +176,7 @@ if (fs.existsSync(htmlPath)) {
     '../examples/interop/readmore-password-demo.html',
     '../examples/interop/callout-timefield-demo.html',
     '../examples/interop/search-swatch-demo.html',
+    '../examples/interop/rail-rangeslider-demo.html',
   ]) {
     check(
       `live gallery link ${galleryHref}`,
@@ -190,9 +191,9 @@ if (fs.existsSync(htmlPath)) {
     'Missing #pack-compare-strip',
   );
   for (const [packId, label, spec] of [
-    ['sculpted-solid', 'Sculpted Solid', '29 CSS · zero-blur'],
-    ['editorial', 'Editorial', '26 CSS · zero-blur'],
-    ['liquid-glass', 'Liquid Glass', '25 CSS · optical + fallbacks'],
+    ['sculpted-solid', 'Sculpted Solid', '30 CSS · zero-blur'],
+    ['editorial', 'Editorial', '28 CSS · zero-blur'],
+    ['liquid-glass', 'Liquid Glass', '27 CSS · optical + fallbacks'],
   ]) {
     check(
       `pack compare card ${packId}`,
@@ -262,6 +263,12 @@ if (fs.existsSync(htmlPath)) {
     'detail modal copy AI context button',
     html.includes('id="copy-ai-context-btn"') && html.includes('Copy AI Context'),
     'Missing #copy-ai-context-btn inside detail modal',
+  );
+  // Shareable URL filter copy link button
+  check(
+    'copy filter link button in result meta',
+    html.includes('id="copy-filter-link-btn"') && html.includes('Copy link'),
+    'Missing #copy-filter-link-btn ("Copy link")',
   );
 }
 
@@ -390,17 +397,41 @@ if (fs.existsSync(appJsPath)) {
     'Missing localized sort strings or safe textContent updates',
   );
   check(
-    'pack compare live specs synced to 29 / 26 / 25 in app.js',
-    js.includes("packSolidSpec: '29 CSS · zero-blur'") &&
-      js.includes("packSolidSpec: '29 CSS · 零模糊'") &&
-      js.includes("packSolidSpec: '29 CSS · بدون تمويه'") &&
-      js.includes("packEditorialSpec: '26 CSS · zero-blur'") &&
-      js.includes("packEditorialSpec: '26 CSS · 零模糊'") &&
-      js.includes("packEditorialSpec: '26 CSS · بدون تمويه'") &&
-      js.includes("packGlassSpec: '25 CSS · optical + fallbacks'") &&
-      js.includes("packGlassSpec: '25 CSS · 光学 + 降级'") &&
-      js.includes("packGlassSpec: '25 CSS · بصري + بدائل'"),
-    'Missing synced 29/26/25 design-pack spec strings in app.js',
+    'pack compare live specs synced to 30 / 28 / 27 in app.js',
+    js.includes("packSolidSpec: '30 CSS · zero-blur'") &&
+      js.includes("packSolidSpec: '30 CSS · 零模糊'") &&
+      js.includes("packSolidSpec: '30 CSS · بدون تمويه'") &&
+      js.includes("packEditorialSpec: '28 CSS · zero-blur'") &&
+      js.includes("packEditorialSpec: '28 CSS · 零模糊'") &&
+      js.includes("packEditorialSpec: '28 CSS · بدون تمويه'") &&
+      js.includes("packGlassSpec: '27 CSS · optical + fallbacks'") &&
+      js.includes("packGlassSpec: '27 CSS · 光学 + 降级'") &&
+      js.includes("packGlassSpec: '27 CSS · بصري + بدائل'"),
+    'Missing synced 30/28/27 design-pack spec strings in app.js',
+  );
+  check(
+    'URL filter hydration and replaceState sync wrapped in try/catch',
+    js.includes('function hydrateFiltersFromUrl()') &&
+      js.includes('function syncFiltersToUrl()') &&
+      js.includes('new URLSearchParams(') &&
+      js.includes('window.history.replaceState(') &&
+      js.includes("params.set('q'") &&
+      js.includes("params.set('fw'") &&
+      js.includes("params.set('pack'") &&
+      js.includes("params.set('tier'") &&
+      js.includes("params.set('sort'") &&
+      js.includes("params.set('community'") &&
+      js.includes("params.set('native'"),
+    'Missing URLSearchParams filter hydration or replaceState sync',
+  );
+  check(
+    'copy filter link button localized across EN/ZH/AR via textContent',
+    js.includes("copyLink: 'Copy link'") &&
+      js.includes("copyLink: '复制链接'") &&
+      js.includes("copyLink: 'نسخ الرابط'") &&
+      js.includes("setTextById('copy-filter-link-btn', strings.copyLink)") &&
+      js.includes('async function copyFilterLink()'),
+    'Missing localized copyLink strings or safe textContent update',
   );
   check(
     'trust ribbon localized across EN/ZH/AR via textContent',
@@ -442,6 +473,7 @@ for (const interopFile of [
   'readmore-password-demo.html',
   'callout-timefield-demo.html',
   'search-swatch-demo.html',
+  'rail-rangeslider-demo.html',
 ]) {
   const interopPath = path.join(repoRoot, 'examples', 'interop', interopFile);
   check(`exists examples/interop/${interopFile}`, fs.existsSync(interopPath), interopPath);
@@ -467,7 +499,8 @@ for (const interopFile of [
       interopFile === 'reorder-and-fieldset-demo.html' ||
       interopFile === 'readmore-password-demo.html' ||
       interopFile === 'callout-timefield-demo.html' ||
-      interopFile === 'search-swatch-demo.html'
+      interopFile === 'search-swatch-demo.html' ||
+      interopFile === 'rail-rangeslider-demo.html'
     ) {
       const styleBlocks = [...interopHtml.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)]
         .map((m) => m[1])
@@ -484,7 +517,8 @@ for (const interopFile of [
         interopFile === 'reorder-and-fieldset-demo.html' ||
         interopFile === 'readmore-password-demo.html' ||
         interopFile === 'callout-timefield-demo.html' ||
-        interopFile === 'search-swatch-demo.html'
+        interopFile === 'search-swatch-demo.html' ||
+        interopFile === 'rail-rangeslider-demo.html'
       ) {
         const physicalMatch = styleBlocks.match(/\b(?:margin|padding|border)-(?:left|right)\s*:/i);
         check(
@@ -502,7 +536,8 @@ for (const interopFile of [
         interopFile === 'reorder-and-fieldset-demo.html' ||
         interopFile === 'readmore-password-demo.html' ||
         interopFile === 'callout-timefield-demo.html' ||
-        interopFile === 'search-swatch-demo.html'
+        interopFile === 'search-swatch-demo.html' ||
+        interopFile === 'rail-rangeslider-demo.html'
       ) {
         const hasUnsafeDom = /\.(?:innerHTML|outerHTML)\s*=/.test(interopHtml);
         check(
@@ -517,9 +552,9 @@ for (const interopFile of [
 
 // 5f. Verify design pack dist component counts match compare strip
 for (const [packDir, expectedCount] of [
-  ['sculpted-solid', 29],
-  ['editorial', 26],
-  ['liquid-glass', 25],
+  ['sculpted-solid', 30],
+  ['editorial', 28],
+  ['liquid-glass', 27],
 ]) {
   const distPath = path.join(repoRoot, 'design-packs', packDir, 'dist');
   if (fs.existsSync(distPath)) {
@@ -564,18 +599,32 @@ for (const relPath of [
   'design-packs/editorial/dist/color-swatch-picker.css',
   'design-packs/liquid-glass/dist/search-field.css',
   'design-packs/liquid-glass/dist/color-swatch-picker.css',
+  'packages/wc/dist/navigation-rail.js',
+  'packages/wc/dist/navigation-rail-register.js',
+  'packages/wc/dist/range-slider.js',
+  'packages/wc/dist/range-slider-register.js',
+  'packages/mp/dist/navigation-rail.js',
+  'packages/mp/dist/range-slider.js',
+  'packages/mp/sfc/mk-release-banner.vue',
+  'packages/mp/sfc/mk-pricing-tier.vue',
+  'packages/mp/sfc/mk-range-slider.vue',
+  'packages/mp/sfc/mk-progress-circle.vue',
+  'design-packs/editorial/dist/navigation-rail.css',
+  'design-packs/editorial/dist/range-slider.css',
+  'design-packs/liquid-glass/dist/navigation-rail.css',
+  'design-packs/liquid-glass/dist/range-slider.css',
 ]) {
   const full = path.join(repoRoot, relPath);
   check(`artifact ${relPath}`, fs.existsSync(full), full);
 }
 
-// 5h. Verify Wave 35 counts & zero-DOM invariants
+// 5h. Verify Wave 36 counts & zero-DOM invariants
 const mpSrcDir = path.join(repoRoot, 'packages', 'mp', 'src');
 if (fs.existsSync(mpSrcDir)) {
   const mpSrcFiles = fs
     .readdirSync(mpSrcDir)
     .filter((f) => f.endsWith('.ts') && !f.endsWith('.test.ts'));
-  for (const file of ['search-field.ts', 'color-swatch.ts']) {
+  for (const file of ['search-field.ts', 'color-swatch.ts', 'navigation-rail.ts', 'range-slider.ts']) {
     const full = path.join(mpSrcDir, file);
     if (fs.existsSync(full)) {
       const stripped = fs
@@ -590,13 +639,13 @@ if (fs.existsSync(mpSrcDir)) {
       );
     }
   }
-  check('mp src module count >= 20', mpSrcFiles.length >= 20, `Found ${mpSrcFiles.length}`);
+  check('mp src module count >= 22', mpSrcFiles.length >= 22, `Found ${mpSrcFiles.length}`);
 }
 
 const mpSfcDir = path.join(repoRoot, 'packages', 'mp', 'sfc');
 if (fs.existsSync(mpSfcDir)) {
   const sfcCount = fs.readdirSync(mpSfcDir).filter((f) => f.endsWith('.vue')).length;
-  check('mp easycom SFC count == 62', sfcCount === 62, `Found ${sfcCount}`);
+  check('mp easycom SFC count == 66', sfcCount === 66, `Found ${sfcCount}`);
 }
 
 const wcSrcDir = path.join(repoRoot, 'packages', 'wc', 'src');
@@ -604,7 +653,7 @@ if (fs.existsSync(wcSrcDir)) {
   const wcRegisterCount = fs
     .readdirSync(wcSrcDir)
     .filter((f) => f.endsWith('-register.ts')).length;
-  check('wc Light DOM element count == 44', wcRegisterCount === 44, `Found ${wcRegisterCount}`);
+  check('wc Light DOM element count == 46', wcRegisterCount === 46, `Found ${wcRegisterCount}`);
 }
 
 // 6. Validate ../registry/index.json and manifest references

@@ -23,11 +23,13 @@ import {
   MONOK_LIVE_REGION_TAG,
   MONOK_METER_TAG,
   MONOK_METRIC_TILE_TAG,
+  MONOK_NAVIGATION_RAIL_TAG,
   MONOK_NOTICE_BAR_TAG,
   MONOK_NUMBER_INPUT_TAG,
   MONOK_PASSWORD_INPUT_TAG,
   MONOK_PASSWORD_STRENGTH_TAG,
   MONOK_PROGRESS_TAG,
+  MONOK_RANGE_SLIDER_TAG,
   MONOK_RATING_TAG,
   MONOK_READ_MORE_TAG,
   MONOK_REORDER_LIST_TAG,
@@ -67,11 +69,13 @@ import {
   registerMonokLiveRegion,
   registerMonokMeter,
   registerMonokMetricTile,
+  registerMonokNavigationRail,
   registerMonokNoticeBar,
   registerMonokNumberInput,
   registerMonokPasswordInput,
   registerMonokPasswordStrength,
   registerMonokProgress,
+  registerMonokRangeSlider,
   registerMonokRating,
   registerMonokReadMore,
   registerMonokReorderList,
@@ -118,12 +122,16 @@ import {
   type MonokLiveRegionElement,
   type MonokMeterElement,
   type MonokMetricTileElement,
+  type MonokNavigationRailChangeDetail,
+  type MonokNavigationRailElement,
   type MonokNoticeBarElement,
   type MonokNumberInputElement,
   type MonokPasswordInputElement,
   type MonokPasswordStrengthElement,
   type MonokPasswordVisibilityDetail,
   type MonokProgressElement,
+  type MonokRangeSliderChangeDetail,
+  type MonokRangeSliderElement,
   type MonokRatingElement,
   type MonokReadMoreElement,
   type MonokReadMoreToggleDetail,
@@ -196,6 +204,8 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     registerMonokTimeField();
     registerMonokSearchField();
     registerMonokColorSwatchPicker();
+    registerMonokNavigationRail();
+    registerMonokRangeSlider();
     document.body.innerHTML = '';
   });
 
@@ -3287,5 +3297,312 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(picker.select('#fff')).toBe(false);
     b1.click();
     expect(picker.value).toBe('#000000');
+  });
+
+  it('guards disconnected attributeChangedCallback on Wave 36 WC elements', () => {
+    const rail = document.createElement(MONOK_NAVIGATION_RAIL_TAG) as MonokNavigationRailElement;
+    rail.setAttribute('mode', 'expanded');
+    rail.setAttribute('active', 'inbox');
+    expect(rail.hasAttribute('role')).toBe(false);
+    expect(rail.hasAttribute('data-mode')).toBe(false);
+
+    const range = document.createElement(MONOK_RANGE_SLIDER_TAG) as MonokRangeSliderElement;
+    range.setAttribute('start', '20');
+    range.setAttribute('end', '80');
+    range.setAttribute('min-distance', '10');
+    expect(range.hasAttribute('role')).toBe(false);
+    expect(range.hasAttribute('data-start')).toBe(false);
+  });
+
+  it('registers Wave 36 elements idempotently', () => {
+    expect(customElements.get(MONOK_NAVIGATION_RAIL_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_RANGE_SLIDER_TAG)).toBeDefined();
+    expect(registerMonokNavigationRail()).toBe(false);
+    expect(registerMonokRangeSlider()).toBe(false);
+  });
+
+  it('syncs mode, toggle aria-expanded, and aria-current="page" non-destructively on mk-wc-navigation-rail', () => {
+    const rail = document.createElement(MONOK_NAVIGATION_RAIL_TAG) as MonokNavigationRailElement;
+    rail.setAttribute('mode', 'medium');
+    rail.setAttribute('active', 'home');
+    rail.setAttribute('label', 'App navigation');
+
+    const toggle = document.createElement('button');
+    toggle.setAttribute('data-part', 'toggle');
+    toggle.textContent = 'Expand';
+
+    const home = document.createElement('button');
+    home.setAttribute('data-part', 'item');
+    home.setAttribute('data-value', 'home');
+    home.textContent = 'Home';
+
+    const search = document.createElement('button');
+    search.setAttribute('data-part', 'item');
+    search.setAttribute('data-value', 'search');
+    search.disabled = true;
+    search.textContent = 'Search';
+
+    const settings = document.createElement('button');
+    settings.setAttribute('data-part', 'item');
+    settings.setAttribute('data-value', 'settings');
+    settings.textContent = 'Settings';
+
+    rail.append(toggle, home, search, settings);
+    document.body.appendChild(rail);
+
+    // Non-destructive child identity
+    expect(rail.children[0]).toBe(toggle);
+    expect(rail.children[1]).toBe(home);
+    expect(rail.getAttribute('role')).toBe('navigation');
+    expect(rail.getAttribute('aria-label')).toBe('App navigation');
+    expect(rail.getAttribute('data-mode')).toBe('medium');
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(toggle.hidden).toBe(false);
+    expect(home.getAttribute('aria-current')).toBe('page');
+    expect(settings.hasAttribute('aria-current')).toBe(false);
+    expect(home.getAttribute('tabindex')).toBe('0');
+    expect(search.getAttribute('tabindex')).toBe('-1');
+    expect(settings.getAttribute('tabindex')).toBe('-1');
+
+    const events: MonokNavigationRailChangeDetail[] = [];
+    rail.addEventListener('mk-change', (ev) => {
+      events.push((ev as CustomEvent<MonokNavigationRailChangeDetail>).detail);
+    });
+
+    // Toggle expands to expanded and updates aria-expanded
+    toggle.click();
+    expect(rail.mode).toBe('expanded');
+    expect(rail.getAttribute('data-mode')).toBe('expanded');
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+
+    // Compact mode hides/disables toggle and blocks toggleExpanded()
+    rail.setAttribute('mode', 'compact');
+    expect(toggle.hidden).toBe(true);
+    expect(toggle.disabled).toBe(true);
+    expect(rail.toggleExpanded()).toBe(false);
+
+    // Selecting settings updates aria-current and emits mk-change
+    settings.click();
+    expect(rail.active).toBe('settings');
+    expect(home.hasAttribute('aria-current')).toBe(false);
+    expect(settings.getAttribute('aria-current')).toBe('page');
+    expect(rail.select('search')).toBe(false);
+
+    expect(events).toEqual([
+      { activeId: 'home', mode: 'expanded', source: 'toggle' },
+      { activeId: 'settings', mode: 'compact', source: 'item' },
+    ]);
+  });
+
+  it('supports roving Arrow/Home/End focus, disabled skip, RTL compact arrows, and disabled guard on mk-wc-navigation-rail', () => {
+    const dirWrap = document.createElement('div');
+    dirWrap.setAttribute('dir', 'ltr');
+
+    const rail = document.createElement(MONOK_NAVIGATION_RAIL_TAG) as MonokNavigationRailElement;
+    rail.setAttribute('mode', 'compact');
+
+    const i1 = document.createElement('button');
+    i1.setAttribute('data-part', 'item');
+    i1.setAttribute('data-value', 'overview');
+    const i2 = document.createElement('button');
+    i2.setAttribute('data-part', 'item');
+    i2.setAttribute('data-value', 'locked');
+    i2.disabled = true;
+    const i3 = document.createElement('button');
+    i3.setAttribute('data-part', 'item');
+    i3.setAttribute('data-value', 'inbox');
+
+    rail.append(i1, i2, i3);
+    dirWrap.appendChild(rail);
+    document.body.appendChild(dirWrap);
+
+    i1.focus();
+    i1.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }));
+    expect(document.activeElement).toBe(i3);
+
+    i3.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true, cancelable: true }));
+    expect(document.activeElement).toBe(i1);
+
+    i1.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true, cancelable: true }));
+    expect(document.activeElement).toBe(i3);
+
+    // RTL compact mode flips ArrowLeft -> next (wraps to overview), ArrowRight -> prev (inbox)
+    dirWrap.setAttribute('dir', 'rtl');
+    rail.refresh();
+    expect(rail.getAttribute('data-dir')).toBe('rtl');
+    i3.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true }));
+    expect(document.activeElement).toBe(i1);
+    i1.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+    expect(document.activeElement).toBe(i3);
+
+    // Enter activates focused item
+    i3.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+    expect(rail.active).toBe('inbox');
+    expect(i3.getAttribute('aria-current')).toBe('page');
+
+    // Disabled freezes selection
+    rail.setAttribute('disabled', '');
+    expect(rail.select('overview')).toBe(false);
+    expect(i1.getAttribute('tabindex')).toBe('-1');
+    expect(i3.getAttribute('tabindex')).toBe('-1');
+  });
+
+  it('wires dual independent role="slider" thumbs with logical insetInlineStart on mk-wc-range-slider', () => {
+    const slider = document.createElement(MONOK_RANGE_SLIDER_TAG) as MonokRangeSliderElement;
+    slider.setAttribute('min', '0');
+    slider.setAttribute('max', '100');
+    slider.setAttribute('step', '5');
+    slider.setAttribute('min-distance', '10');
+    slider.setAttribute('start', '20');
+    slider.setAttribute('end', '80');
+    slider.setAttribute('label', 'Price range');
+
+    const track = document.createElement('div');
+    track.setAttribute('data-part', 'track');
+    const range = document.createElement('div');
+    range.setAttribute('data-part', 'range');
+    const startThumb = document.createElement('div');
+    startThumb.setAttribute('data-thumb', 'start');
+    const endThumb = document.createElement('div');
+    endThumb.setAttribute('data-thumb', 'end');
+    track.append(range, startThumb, endThumb);
+    slider.appendChild(track);
+    document.body.appendChild(slider);
+
+    expect(slider.firstChild).toBe(track);
+    expect(slider.getAttribute('role')).toBe('group');
+    expect(slider.getAttribute('aria-label')).toBe('Price range');
+    expect(startThumb.getAttribute('role')).toBe('slider');
+    expect(startThumb.getAttribute('aria-valuemin')).toBe('0');
+    expect(startThumb.getAttribute('aria-valuemax')).toBe('70');
+    expect(startThumb.getAttribute('aria-valuenow')).toBe('20');
+    expect(startThumb.style.insetInlineStart).toBe('20%');
+    expect(endThumb.getAttribute('role')).toBe('slider');
+    expect(endThumb.getAttribute('aria-valuemin')).toBe('30');
+    expect(endThumb.getAttribute('aria-valuemax')).toBe('100');
+    expect(endThumb.getAttribute('aria-valuenow')).toBe('80');
+    expect(endThumb.style.insetInlineStart).toBe('80%');
+    expect(range.style.insetInlineStart).toBe('20%');
+    expect(range.style.inlineSize).toBe('60%');
+  });
+
+  it('enforces non-crossing min-distance clamp, PageUp/PageDown, and Home/End on mk-wc-range-slider', () => {
+    const slider = document.createElement(MONOK_RANGE_SLIDER_TAG) as MonokRangeSliderElement;
+    slider.setAttribute('min', '0');
+    slider.setAttribute('max', '100');
+    slider.setAttribute('step', '1');
+    slider.setAttribute('min-distance', '15');
+    slider.setAttribute('start', '30');
+    slider.setAttribute('end', '60');
+
+    const startThumb = document.createElement('div');
+    startThumb.setAttribute('data-thumb', 'start');
+    const endThumb = document.createElement('div');
+    endThumb.setAttribute('data-thumb', 'end');
+    slider.append(startThumb, endThumb);
+    document.body.appendChild(slider);
+
+    const events: MonokRangeSliderChangeDetail[] = [];
+    slider.addEventListener('mk-change', (ev) => {
+      events.push((ev as CustomEvent<MonokRangeSliderChangeDetail>).detail);
+    });
+
+    // End on start thumb clamps to end - minDistance (45)
+    startThumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true, cancelable: true }));
+    expect(slider.start).toBe(45);
+    expect(slider.end).toBe(60);
+
+    // Home on end thumb clamps to start + minDistance (60) -> unchanged, no extra event
+    endThumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true, cancelable: true }));
+    expect(slider.end).toBe(60);
+
+    // PageUp on end thumb adds step*10 (10 -> 70)
+    endThumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'PageUp', bubbles: true, cancelable: true }));
+    expect(slider.end).toBe(70);
+
+    // PageDown on start thumb subtracts 10 (45 -> 35)
+    startThumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'PageDown', bubbles: true, cancelable: true }));
+    expect(slider.start).toBe(35);
+
+    // Programmatic crossing attempt clamps cleanly
+    slider.setThumb('start', 99);
+    expect(slider.start).toBe(55);
+    expect(slider.setThumb('end', 10)).toBe(false);
+    expect(slider.end).toBe(70);
+    // Moving end down from 90 to 10 clamps to start + minDistance (70)
+    slider.setThumb('end', 90);
+    expect(slider.end).toBe(90);
+    slider.setThumb('end', 10);
+    expect(slider.end).toBe(70);
+
+    expect(events).toEqual([
+      { start: 45, end: 60, activeThumb: 'start' },
+      { start: 45, end: 70, activeThumb: 'end' },
+      { start: 35, end: 70, activeThumb: 'start' },
+      { start: 55, end: 70, activeThumb: 'start' },
+      { start: 55, end: 90, activeThumb: 'end' },
+      { start: 55, end: 70, activeThumb: 'end' },
+    ]);
+  });
+
+  it('mirrors ArrowLeft/ArrowRight in RTL and respects disabled on mk-wc-range-slider', () => {
+    const dirWrap = document.createElement('div');
+    dirWrap.setAttribute('dir', 'rtl');
+
+    const slider = document.createElement(MONOK_RANGE_SLIDER_TAG) as MonokRangeSliderElement;
+    slider.setAttribute('min', '0');
+    slider.setAttribute('max', '100');
+    slider.setAttribute('step', '5');
+    slider.setAttribute('start', '20');
+    slider.setAttribute('end', '80');
+
+    const startThumb = document.createElement('div');
+    startThumb.setAttribute('data-thumb', 'start');
+    const endThumb = document.createElement('div');
+    endThumb.setAttribute('data-thumb', 'end');
+    slider.append(startThumb, endThumb);
+    dirWrap.appendChild(slider);
+    document.body.appendChild(dirWrap);
+
+    expect(slider.getAttribute('data-dir')).toBe('rtl');
+    // RTL ArrowLeft increments (+5), ArrowRight decrements (-5)
+    startThumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true }));
+    expect(slider.start).toBe(25);
+    expect(startThumb.style.insetInlineStart).toBe('25%');
+    startThumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+    expect(slider.start).toBe(20);
+
+    endThumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true }));
+    expect(slider.end).toBe(85);
+    endThumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+    expect(slider.end).toBe(80);
+
+    // Disabled freezes keyboard and programmatic changes
+    slider.setAttribute('disabled', '');
+    expect(startThumb.getAttribute('tabindex')).toBe('-1');
+    expect(endThumb.getAttribute('aria-disabled')).toBe('true');
+    startThumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true }));
+    expect(slider.setThumb('end', 95)).toBe(false);
+    expect(slider.start).toBe(20);
+    expect(slider.end).toBe(80);
+  });
+
+  it('ignores non-finite attribute updates on mk-wc-range-slider', () => {
+    const slider = document.createElement(MONOK_RANGE_SLIDER_TAG) as MonokRangeSliderElement;
+    slider.setAttribute('start', '25');
+    slider.setAttribute('end', '75');
+    const startThumb = document.createElement('div');
+    startThumb.setAttribute('data-thumb', 'start');
+    const endThumb = document.createElement('div');
+    endThumb.setAttribute('data-thumb', 'end');
+    slider.append(startThumb, endThumb);
+    document.body.appendChild(slider);
+
+    slider.setAttribute('start', 'not-a-number');
+    slider.setAttribute('end', 'Infinity');
+    expect(slider.start).toBe(25);
+    expect(slider.end).toBe(75);
+    expect(slider.setThumb('start', Number.NaN)).toBe(false);
+    expect(slider.start).toBe(25);
   });
 });

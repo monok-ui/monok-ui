@@ -4,7 +4,7 @@
 > Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
 
 Generated: 2026-12-26T00:00:00.000Z
-Total Indexed Items: 126
+Total Indexed Items: 129
 
 ## AI Discovery & Installation
 
@@ -30,6 +30,14 @@ Total Indexed Items: 126
 - Targets: react/web (source, preview); vue/web (source, preview)
 - Manifest: `manifests/ai-status-card.manifest.json`
 
+### @community/api-key-row (API Key Row v0.1.0)
+- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Independent community zero-blur masked API key row with reveal toggle, copy action, optional rotate/revoke buttons, RTL logical CSS, and forced-colors mode.
+- Use when: Displaying developer API tokens, webhook secrets, or service credentials in account settings; Letting users reveal, copy, rotate, or revoke keys with zero core runtime coupling
+- Avoid when: Entering new secrets or passwords with strength meters (use PasswordInput + PasswordStrength)
+- Targets: react/web (source, preview); vue/web (source, preview)
+- Manifest: `manifests/api-key-row.manifest.json`
+
 ### @monok/async-validator (Race-Free Async Field Validator v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/async-validator@1.0.0`
 - Summary: Zero-DOM async field validation controller (@monok-ui/core ./async-validator) combining debounce coalescing, AbortController transport cancellation, AbortError suppression, and monotonic sequence stale-response protection.
@@ -51,7 +59,7 @@ Total Indexed Items: 126
 - Summary: Radix Themes-inspired semantic Callout banner (tone -> ARIA role/aria-live via @monok-ui/core ./callout) and native <dl>/<dt>/<dd> DataList across React, Vue, and Angular.
 - Use when: Surfacing inline notices, warnings, or alerts with exact screen-reader politeness; Presenting structured key-value metadata cleanly with semantic definition lists
 - Avoid when: Transient stacked notifications (use Toast)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios:fabric (package, preview)
 - Manifest: `manifests/callout-datalist.manifest.json`
 
 ### @community/changelog-entry (Changelog Entry v0.1.0)
@@ -216,7 +224,7 @@ Total Indexed Items: 126
 
 ### @monok/native-services (Monok Native Core Services v0.2.0)
 - Tier: `verified` | License: `MIT`
-- Summary: Shared Swift/Kotlin MonokNativeCore services (12 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, and Safe External Linking) bridged to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 13/13 tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 57/57 JVM assertions) cores are verified live on macOS Tahoe.
+- Summary: Shared Swift/Kotlin MonokNativeCore services (14 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, and ref-counted KeepAwake) bridged 14/14 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 15/15 tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 73/73 JVM assertions) cores are verified live on macOS Tahoe.
 - Use when: Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program; Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees
 - Avoid when: Rendering arbitrary custom child trees inside sheets or dialogs (use platform-owned @monok/solid-sheet or @monok/glass-sheet); Assuming production readiness before completing live Tahoe Xcode / Android SDK native build verification
 - Targets: swift/ios:uikit (source, preview, native-rebuild); kotlin/android:android-view (source, preview, native-rebuild); react-native/ios:expo-modules (package, experimental, native-rebuild); uni-app/mp-weixin-webview:uts (uni-module, experimental)
@@ -229,6 +237,14 @@ Total Indexed Items: 126
 - Avoid when: Single-level tab strips inside a card (use @monok/solid-tabs)
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/navigation-rail.manifest.json`
+
+### @monok/notification-inbox (NotificationInbox v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/notification-inbox@1.0.0`
+- Summary: Linear / Novu-inspired NotificationInbox with all/unread/archived filter tabs, markAllRead, single-step undo archive, and live unread badge count.
+- Use when: Building SaaS notification centers, activity inboxes, or review queues
+- Avoid when: Transient corner notifications (use @monok/solid-toast)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/notification-inbox.manifest.json`
 
 ### @monok/password-strength (PasswordStrengthMeter & Evaluator v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/password-strength@1.0.0`
@@ -259,7 +275,7 @@ Total Indexed Items: 126
 - Summary: Single scalar non-chart circular progressbar indicator (Ark UI / HeroUI pattern) with determinate/indeterminate SVG stroke-dashoffset math and forced-colors support.
 - Use when: Showing compact upload progress, task completion rings, or loading rings
 - Avoid when: Multi-series pie/donut charts or analytics visualizations (out of scope)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios:fabric (package, preview)
 - Manifest: `manifests/progress-circle.manifest.json`
 
 ### @monok/radio-group-contract (RadioGroup Behavior Contract v0.2.0)
@@ -950,6 +966,14 @@ Total Indexed Items: 126
 - Targets: react/web (package, preview); vue/web (package, preview)
 - Manifest: `manifests/solid-watermark.manifest.json`
 
+### @monok/buffered-streaming-text (BufferedStreamingText v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/streaming-buffer@1.0.0`
+- Summary: Reduced-motion-safe AI BufferedStreamingText display backed by a zero-DOM token-coalescing buffer controller (complementing static @monok/solid-ai-v2 StreamingText).
+- Use when: Rendering incremental LLM responses or agent log lines with prefers-reduced-motion support
+- Avoid when: Full rich-text WYSIWYG markdown editors (out of scope)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/streaming-text.manifest.json`
+
 ### @monok/table-and-positioner (Sortable DataTable & Floating Positioner v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/table-sort@1.0.0`
 - Summary: Deterministic nulls-last stable table sorting/pagination pipeline (@monok-ui/core ./table-sort) and RTL-aware collision-flipping floating positioner (./positioner), paired with React SortableDataTable and Vue MkSortableDataTable.
@@ -1000,7 +1024,7 @@ Total Indexed Items: 126
 
 ### @monok/uni-app-sfc (uni-app Easycom SFCs & Zero-DOM Models v0.3.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength, Callout, TimeField, SearchField, ColorSwatch models, and 62 easycom Vue 3 SFC templates.
+- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength, Callout, TimeField, SearchField, ColorSwatch, NavigationRail, RangeSlider models, and 66 easycom Vue 3 SFC templates.
 - Use when: Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals
 - Avoid when: Browser-only React/Vue apps (use @monok-ui/react or @monok-ui/vue)
 - Targets: uni-app/mp-weixin-webview (package, preview); uni-app/h5 (package, preview)
@@ -1008,7 +1032,7 @@ Total Indexed Items: 126
 
 ### @monok/wc-primitives (Tier-2 Light DOM Web Components v0.4.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: 44 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength, callout, time-field, search-field, color-swatch-picker) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
+- Summary: 46 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength, callout, time-field, search-field, color-swatch-picker, navigation-rail, range-slider) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
 - Use when: Integrating Sculpted Solid primitives into Svelte 5, SolidJS, Astro, Angular, or plain HTML without wrapper overhead
 - Avoid when: React or Vue applications where Tier-1 packages (@monok-ui/react, @monok-ui/vue) provide tighter ergonomics
 - Targets: wc/web:light-dom (package, preview)

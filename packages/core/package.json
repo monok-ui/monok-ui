@@ -326,6 +326,18 @@
     "./streaming-buffer": {
       "types": "./dist/machines/streaming-buffer.d.ts",
       "import": "./dist/machines/streaming-buffer.js"
+    },
+    "./network-status": {
+      "types": "./dist/machines/network-status.d.ts",
+      "import": "./dist/machines/network-status.js"
+    },
+    "./angle-slider": {
+      "types": "./dist/machines/angle-slider.d.ts",
+      "import": "./dist/machines/angle-slider.js"
+    },
+    "./grid-list": {
+      "types": "./dist/machines/grid-list.d.ts",
+      "import": "./dist/machines/grid-list.js"
     }
   },
   "scripts": {

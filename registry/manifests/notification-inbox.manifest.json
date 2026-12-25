@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/notification-inbox",
+  "name": "NotificationInbox",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "behaviorContract": { "id": "@monok/notification-inbox", "version": "1.0.0" },
+  "ai": {
+    "summary": "Linear / Novu-inspired NotificationInbox with all/unread/archived filter tabs, markAllRead, single-step undo archive, and live unread badge count.",
+    "useWhen": ["Building SaaS notification centers, activity inboxes, or review queues"],
+    "avoidWhen": ["Transient corner notifications (use @monok/solid-toast)"]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave36" },
+      "features": ["filter-tabs", "undo-archive", "unread-count"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave36" },
+      "features": ["filter-tabs", "undo-archive", "unread-count"]
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "subpath": "./wave36" },
+      "features": ["filter-tabs", "undo-archive", "standalone"]
+    }
+  ]
+}
