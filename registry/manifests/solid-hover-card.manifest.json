@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-hover-card",
+  "name": "Sculpted Solid Hover Card",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "behaviorContract": { "id": "@monok/hover-card", "version": "1.0.0" },
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "React Aria PreviewTrigger / Radix HoverCard inspired floating preview panel with cancellable open/close delay timers and Escape dismissal.",
+    "useWhen": ["Rich link, profile, or citation previews triggered on pointer hover or keyboard focus"],
+    "avoidWhen": ["Critical form inputs or mobile-first primary actions (use @monok/solid-popover or @monok/solid-sheet)"],
+    "composition": ["Wrap links or @monok/solid-avatar-group summaries"]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave4" },
+      "dependencies": { "@monok-ui/core": "^0.2.0" },
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["open-close-delay-timers", "stale-timer-cancel", "escape-dismiss"]
+    }
+  ]
+}

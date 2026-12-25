@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-fab",
+  "name": "Sculpted Solid Floating Action Button",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Expandable floating action button revealing a vertical stack of quick menu actions.",
+    "useWhen": ["Primary mobile/workspace creation actions such as New Issue, Upload, or Quick Note"],
+    "avoidWhen": ["Navigation across top-level tabs (use @monok/solid-floating-dock)"]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave4" },
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["expandable-menu", "aria-expanded", "sculpted-elevation"]
+    }
+  ]
+}

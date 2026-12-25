@@ -1,8 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   buildMpDesignClasses,
+  createCountdownModel,
   createIndexBarModel,
   createMpOverlayHost,
+  createSwipeCellModel,
+  formatCountdownTime,
   getMpButtonProps,
   getMpSwitchProps,
   getMpTargetCapabilities,
@@ -134,5 +137,91 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     // Removing active section falls back to first anchor
     model.setSections([{ key: 'X', items: ['Xylophone'] }]);
     expect(model.getSnapshot().activeKey).toBe('X');
+  });
+
+  it('formats durations and enforces start/pause/reset/step in CountdownModel', () => {
+    const formatted = formatCountdownTime(2 * 86_400_000 + 3 * 3_600_000 + 4 * 60_000 + 5_000 + 67, 'DDd HH:mm:ss.SSS');
+    expect(formatted).toEqual({
+      days: 2,
+      hours: 3,
+      minutes: 4,
+      seconds: 5,
+      milliseconds: 67,
+      formatted: '02d 03:04:05.067',
+      completed: false,
+    });
+
+    // Without DD token, days fold cleanly into total hours
+    expect(formatCountdownTime(25 * 3_600_000 + 61_000, 'HH:mm:ss').formatted).toBe('25:01:01');
+
+    const onFinish = vi.fn();
+    const model = createCountdownModel({ durationMs: 5_000, format: 'mm:ss', onFinish });
+    expect(model.getSnapshot().formatted).toBe('00:05');
+    expect(model.getSnapshot().completed).toBe(false);
+
+    // Paused / unstarted countdown ignores step()
+    expect(model.step(1_000)).toBe(false);
+    expect(model.getSnapshot().remainingMs).toBe(5_000);
+
+    // Start -> step -> pause -> step ignored -> resume -> finish
+    expect(model.start()).toBe(true);
+    expect(model.step(2_000)).toBe(true);
+    expect(model.getSnapshot().formatted).toBe('00:03');
+
+    expect(model.pause()).toBe(true);
+    expect(model.step(1_000)).toBe(false);
+    expect(model.getSnapshot().remainingMs).toBe(3_000);
+
+    expect(model.start()).toBe(true);
+    expect(model.step(4_000)).toBe(true);
+    expect(model.getSnapshot().remainingMs).toBe(0);
+    expect(model.getSnapshot().completed).toBe(true);
+    expect(model.getSnapshot().running).toBe(false);
+    expect(onFinish).toHaveBeenCalledTimes(1);
+
+    // Cannot start completed countdown until reset
+    expect(model.start()).toBe(false);
+    model.reset(12_000);
+    expect(model.getSnapshot().formatted).toBe('00:12');
+    expect(model.getSnapshot().completed).toBe(false);
+  });
+
+  it('resolves closed/left/right swipe states cleanly in SwipeCellModel', () => {
+    const onStateChange = vi.fn();
+    const cell = createSwipeCellModel({ leftWidth: 80, rightWidth: 120, onStateChange });
+
+    expect(cell.getSnapshot()).toEqual({
+      state: 'closed',
+      leftWidth: 80,
+      rightWidth: 120,
+      offsetX: 0,
+      dragging: false,
+      disabled: false,
+    });
+
+    // Small drag stays closed; exceeding threshold opens right
+    expect(cell.resolveDragRelease(-20)).toBe('closed');
+    expect(cell.resolveDragRelease(-60)).toBe('right');
+    expect(cell.getSnapshot().offsetX).toBe(-120);
+
+    // Fast positive flick closes right back to closed
+    expect(cell.resolveDragRelease(10, 0.5)).toBe('closed');
+    expect(cell.resolveDragRelease(10, 0.5)).toBe('left');
+    expect(cell.getSnapshot().offsetX).toBe(80);
+
+    // Zeroing open drawer width collapses back to closed
+    cell.setWidths(0, 120);
+    expect(cell.getSnapshot().state).toBe('closed');
+    expect(cell.open('left')).toBe(false);
+
+    // Disabled freezes open/close transitions
+    cell.setDisabled(true);
+    expect(cell.open('right')).toBe(false);
+    expect(cell.resolveDragRelease(-100)).toBe('closed');
+
+    cell.setDisabled(false);
+    expect(cell.open('right')).toBe(true);
+    expect(cell.close()).toBe(true);
+    expect(onStateChange).toHaveBeenCalledWith('right');
   });
 });

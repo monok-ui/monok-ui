@@ -62,6 +62,18 @@
     "./consumer-mobile": {
       "types": "./dist/consumer-mobile.d.ts",
       "import": "./dist/consumer-mobile.js"
+    },
+    "./wave4": {
+      "types": "./dist/wave4.d.ts",
+      "import": "./dist/wave4.js"
+    },
+    "./wave5": {
+      "types": "./dist/wave5.d.ts",
+      "import": "./dist/wave5.js"
+    },
+    "./wave6": {
+      "types": "./dist/wave6.d.ts",
+      "import": "./dist/wave6.js"
     }
   },
   "scripts": {

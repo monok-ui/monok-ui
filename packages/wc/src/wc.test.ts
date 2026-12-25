@@ -4,19 +4,31 @@ import {
   MONOK_BADGE_TAG,
   MONOK_BUTTON_TAG,
   MONOK_CHECKBOX_TAG,
+  MONOK_DIALOG_TAG,
+  MONOK_RATING_TAG,
+  MONOK_SLIDER_TAG,
   MONOK_SWITCH_TAG,
   MONOK_TABS_TAG,
+  MONOK_TOOLTIP_TAG,
   registerMonokAccordion,
   registerMonokBadge,
   registerMonokButton,
   registerMonokCheckbox,
+  registerMonokDialog,
+  registerMonokRating,
+  registerMonokSlider,
   registerMonokSwitch,
   registerMonokTabs,
+  registerMonokTooltip,
   type MonokAccordionElement,
   type MonokCheckboxElement,
   type MonokCheckboxState,
+  type MonokDialogElement,
+  type MonokRatingElement,
+  type MonokSliderElement,
   type MonokSwitchElement,
   type MonokTabsElement,
+  type MonokTooltipElement,
 } from './index.js';
 
 describe('@monok-ui/wc (non-destructive Light DOM)', () => {
@@ -27,6 +39,10 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     registerMonokCheckbox();
     registerMonokTabs();
     registerMonokAccordion();
+    registerMonokDialog();
+    registerMonokSlider();
+    registerMonokTooltip();
+    registerMonokRating();
     document.body.innerHTML = '';
   });
 
@@ -37,12 +53,20 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(customElements.get(MONOK_CHECKBOX_TAG)).toBeDefined();
     expect(customElements.get(MONOK_TABS_TAG)).toBeDefined();
     expect(customElements.get(MONOK_ACCORDION_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_DIALOG_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_SLIDER_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_TOOLTIP_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_RATING_TAG)).toBeDefined();
     expect(registerMonokButton()).toBe(false);
     expect(registerMonokSwitch()).toBe(false);
     expect(registerMonokBadge()).toBe(false);
     expect(registerMonokCheckbox()).toBe(false);
     expect(registerMonokTabs()).toBe(false);
     expect(registerMonokAccordion()).toBe(false);
+    expect(registerMonokDialog()).toBe(false);
+    expect(registerMonokSlider()).toBe(false);
+    expect(registerMonokTooltip()).toBe(false);
+    expect(registerMonokRating()).toBe(false);
   });
 
   it('preserves child DOM node identity inside mk-wc-button and dispatches mk-press', () => {
@@ -387,5 +411,222 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     three.trigger.click();
     expect(acc.value).toEqual(['one']);
     expect(changes[changes.length - 1]).toEqual(['one', 'three']);
+  });
+
+  it('handles open attr, backdrop click, Escape close, and focus restore on mk-wc-dialog', () => {
+    const opener = document.createElement('button');
+    opener.textContent = 'Open';
+    document.body.appendChild(opener);
+    opener.focus();
+
+    const dialog = document.createElement(MONOK_DIALOG_TAG) as MonokDialogElement;
+    const backdrop = document.createElement('div');
+    backdrop.setAttribute('data-part', 'backdrop');
+    const content = document.createElement('div');
+    content.setAttribute('data-part', 'content');
+    const closeBtn = document.createElement('button');
+    closeBtn.setAttribute('data-part', 'close-trigger');
+    closeBtn.textContent = 'Close';
+    content.appendChild(closeBtn);
+    backdrop.appendChild(content);
+    dialog.appendChild(backdrop);
+    document.body.appendChild(dialog);
+
+    // Non-destructive child ownership and closed initial state
+    expect(dialog.firstChild).toBe(backdrop);
+    expect(backdrop.firstChild).toBe(content);
+    expect(backdrop.hidden).toBe(true);
+    expect(content.getAttribute('role')).toBe('dialog');
+    expect(content.getAttribute('aria-modal')).toBe('true');
+
+    const events: Array<{ open: boolean; reason?: string }> = [];
+    dialog.addEventListener('mk-open-change', (ev) => {
+      events.push((ev as CustomEvent<{ open: boolean; reason?: string }>).detail);
+    });
+
+    // Open moves focus into content
+    dialog.showModal();
+    expect(dialog.open).toBe(true);
+    expect(backdrop.hidden).toBe(false);
+    expect(document.activeElement).toBe(content);
+
+    // Escape closes and restores focus to opener
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(dialog.open).toBe(false);
+    expect(backdrop.hidden).toBe(true);
+    expect(document.activeElement).toBe(opener);
+
+    // Backdrop click closes when close-on-backdrop is enabled, blocked when false
+    dialog.setAttribute('close-on-backdrop', 'false');
+    dialog.setAttribute('open', '');
+    backdrop.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    expect(dialog.open).toBe(true);
+
+    dialog.setAttribute('close-on-backdrop', 'true');
+    backdrop.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    expect(dialog.open).toBe(false);
+    expect(document.activeElement).toBe(opener);
+
+    // Close trigger closes cleanly
+    dialog.setAttribute('open', '');
+    closeBtn.click();
+    expect(dialog.open).toBe(false);
+    expect(events.map((e) => e.reason)).toEqual([
+      'programmatic',
+      'escape',
+      undefined,
+      'backdrop',
+      undefined,
+      'trigger',
+    ]);
+  });
+
+  it('supports keyboard navigation, snapping, and ARIA sync on mk-wc-slider', () => {
+    const slider = document.createElement(MONOK_SLIDER_TAG) as MonokSliderElement;
+    slider.setAttribute('min', '0');
+    slider.setAttribute('max', '100');
+    slider.setAttribute('step', '5');
+    slider.setAttribute('default-value', '50');
+    slider.setAttribute('label', 'Volume');
+
+    const track = document.createElement('div');
+    track.setAttribute('data-part', 'track');
+    const range = document.createElement('div');
+    range.setAttribute('data-part', 'range');
+    const thumb = document.createElement('span');
+    thumb.setAttribute('data-part', 'thumb');
+    track.append(range, thumb);
+    slider.appendChild(track);
+    document.body.appendChild(slider);
+
+    expect(slider.firstChild).toBe(track);
+    expect(thumb.getAttribute('role')).toBe('slider');
+    expect(thumb.getAttribute('aria-valuemin')).toBe('0');
+    expect(thumb.getAttribute('aria-valuemax')).toBe('100');
+    expect(thumb.getAttribute('aria-valuenow')).toBe('50');
+    expect(thumb.getAttribute('aria-label')).toBe('Volume');
+    expect(range.style.width).toBe('50%');
+    expect(thumb.style.left).toBe('50%');
+
+    const values: number[] = [];
+    slider.addEventListener('mk-change', (ev) => {
+      values.push((ev as CustomEvent<{ value: number }>).detail.value);
+    });
+
+    thumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    thumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true }));
+    thumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+    thumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+    thumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'PageUp', bubbles: true }));
+    thumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'PageDown', bubbles: true }));
+    thumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true }));
+    thumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
+
+    expect(values).toEqual([55, 60, 55, 50, 100, 50, 100, 0]);
+    expect(thumb.getAttribute('aria-valuenow')).toBe('0');
+
+    // Controlled mode emits intent without mutating attribute
+    slider.setAttribute('value', '20');
+    thumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    expect(slider.value).toBe(20);
+    expect(values[values.length - 1]).toBe(25);
+  });
+
+  it('links aria-describedby and toggles on hover, focus, blur, and Escape for mk-wc-tooltip', () => {
+    const tooltip = document.createElement(MONOK_TOOLTIP_TAG) as MonokTooltipElement;
+    const trigger = document.createElement('button');
+    trigger.setAttribute('data-part', 'trigger');
+    trigger.setAttribute('aria-describedby', 'existing-hint');
+    trigger.textContent = '?';
+    const content = document.createElement('div');
+    content.setAttribute('data-part', 'content');
+    content.textContent = 'Helpful detail';
+    tooltip.append(trigger, content);
+    document.body.appendChild(tooltip);
+
+    expect(tooltip.firstChild).toBe(trigger);
+    expect(content.getAttribute('role')).toBe('tooltip');
+    expect(content.id).toBeTruthy();
+    expect(content.hidden).toBe(true);
+    expect(trigger.getAttribute('aria-describedby')).toBe('existing-hint');
+
+    // Hover opens and appends tooltip id while preserving existing aria-describedby
+    tooltip.dispatchEvent(new Event('mouseenter'));
+    expect(tooltip.open).toBe(true);
+    expect(content.hidden).toBe(false);
+    expect(trigger.getAttribute('aria-describedby')).toBe(`existing-hint ${content.id}`);
+
+    // Escape closes and strips only tooltip id
+    tooltip.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(tooltip.open).toBe(false);
+    expect(content.hidden).toBe(true);
+    expect(trigger.getAttribute('aria-describedby')).toBe('existing-hint');
+
+    // Focus opens, blur outside closes
+    trigger.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    expect(tooltip.open).toBe(true);
+    trigger.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: document.body }));
+    expect(tooltip.open).toBe(false);
+
+    // Disabled blocks opening
+    tooltip.setAttribute('disabled', '');
+    tooltip.dispatchEvent(new Event('mouseenter'));
+    expect(tooltip.open).toBe(false);
+  });
+
+  it('supports star click, arrow keys, max, and readOnly guard on mk-wc-rating', () => {
+    const rating = document.createElement(MONOK_RATING_TAG) as MonokRatingElement;
+    rating.setAttribute('max', '4');
+    rating.setAttribute('default-value', '2');
+
+    const stars: HTMLButtonElement[] = [];
+    for (let i = 1; i <= 4; i++) {
+      const btn = document.createElement('button');
+      btn.setAttribute('data-part', 'star');
+      btn.setAttribute('data-value', String(i));
+      btn.textContent = '★';
+      rating.appendChild(btn);
+      stars.push(btn);
+    }
+    document.body.appendChild(rating);
+
+    expect(rating.getAttribute('role')).toBe('radiogroup');
+    expect(rating.firstChild).toBe(stars[0]);
+    expect(stars[1]!.getAttribute('aria-checked')).toBe('true');
+    expect(stars[1]!.getAttribute('data-filled')).toBe('true');
+    expect(stars[2]!.getAttribute('data-filled')).toBe('false');
+    expect(stars[0]!.getAttribute('aria-setsize')).toBe('4');
+
+    const changes: number[] = [];
+    rating.addEventListener('mk-change', (ev) => {
+      changes.push((ev as CustomEvent<{ value: number }>).detail.value);
+    });
+
+    // Click selects star 3
+    stars[2]!.click();
+    expect(rating.value).toBe(3);
+    expect(stars[2]!.getAttribute('aria-checked')).toBe('true');
+
+    // ArrowRight moves to 4, clamped at max=4
+    stars[2]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    expect(rating.value).toBe(4);
+    expect(document.activeElement).toBe(stars[3]);
+    stars[3]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    expect(rating.value).toBe(4);
+
+    // Home jumps to 1, End jumps to 4
+    stars[3]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
+    expect(rating.value).toBe(1);
+    stars[0]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true }));
+    expect(rating.value).toBe(4);
+    expect(changes).toEqual([3, 4, 1, 4]);
+
+    // readOnly blocks clicks and key changes
+    rating.setAttribute('readonly', '');
+    expect(rating.getAttribute('aria-readonly')).toBe('true');
+    stars[0]!.click();
+    stars[0]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+    expect(rating.value).toBe(4);
+    expect(changes).toEqual([3, 4, 1, 4]);
   });
 });

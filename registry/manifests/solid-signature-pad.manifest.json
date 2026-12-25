@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-signature-pad",
+  "name": "Sculpted Solid Signature Pad",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "behaviorContract": { "id": "@monok/signature", "version": "1.0.0" },
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Vant 4 inspired zero-canvas SVG handwritten signature pad emitting crisp quadratic-midpoint SVG paths.",
+    "useWhen": ["Delivery confirmations, contract sign-offs, and quick sketch inputs without canvas dependencies"],
+    "avoidWhen": ["Full raster illustration or rich-text drawing suites"]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave6" },
+      "dependencies": { "@monok-ui/core": "^0.2.0" },
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["zero-canvas-svg", "quadratic-smoothing", "touch-action-none", "clear-button"]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-form-field",
+  "name": "Sculpted Solid Form Field",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Unified accessible form field wrapper linking label htmlFor, required indicator, description, and role='alert' error messages via aria-describedby and aria-invalid.",
+    "useWhen": ["Wrapping Input, Textarea, Select, or Combobox controls with consistent accessible validation wiring"],
+    "avoidWhen": ["Read-only display rows with no editable form control"]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave4" },
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["aria-invalid", "aria-describedby", "role-alert-error", "render-prop-control"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave4" },
+      "peerDependencies": { "vue": "^3.5.0" },
+      "features": ["aria-invalid", "aria-describedby", "scoped-slot"]
+    }
+  ]
+}

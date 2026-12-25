@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-file-upload",
+  "name": "Sculpted Solid File Upload",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "behaviorContract": { "id": "@monok/file-upload", "version": "1.0.0" },
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "React Aria DropZone + FileTrigger inspired upload zone with MIME/extension accept matching, maxSizeBytes, maxFiles, rejection reporting, and removable file list.",
+    "useWhen": ["Document, image, or manifest attachments requiring explicit client-side validation"],
+    "avoidWhen": ["Simple text input fields"],
+    "composition": ["Wire onReject into @monok/solid-toast for immediate validation feedback"]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave4" },
+      "dependencies": { "@monok-ui/core": "^0.2.0" },
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["drag-drop", "accept-filter", "size-and-count-guards", "keyboard-trigger"]
+    }
+  ]
+}

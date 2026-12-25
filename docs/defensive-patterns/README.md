@@ -29,9 +29,19 @@ Hard-won cross-platform invariants and failure modes for Monok UI. Read before m
 - **Native dismissal vs controlled `open={true}`**: Distinguish `requestClose`, `willDismiss`, and `didDismiss` with a `presentationId`. When business logic may block dismissal, prevent OS interactive dismissal natively until JS approves.
 - **No arbitrary children over JSON bridges**: Only data-driven native services (`Haptics`, `Alert/ActionSheet`, fixed `DatePicker`, `MediaPreview`) cross the shared Swift/Kotlin bridge. Arbitrary-children containers (`<Sheet><Form /></Sheet>`) stay in the platform's own rendering tree.
 - **Single shared native binary per app**: Marketplace visual components must never embed private copies of Swift/Kotlin native modules (causes CocoaPods/Kotlin symbol collisions).
+- **UIKit `presentationController.delegate` before `present()`**: On iOS, assigning `alert.presentationController?.delegate = self` inside the `present` completion closure drops immediate swipe-to-dismiss events; always attach it *before* calling `presenter.present(alert, animated: true)`.
+- **CSS `#RRGGBBAA` vs Android `#AARRGGBB`**: `android.graphics.Color.parseColor` expects alpha-first `#AARRGGBB` whereas Web/iOS use `#RRGGBBAA`; explicitly rotate the alpha byte in Kotlin payload parsers.
+- **Avoid deprecated `HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING`**: Call `view.performHapticFeedback(constant)` directly so Android SDK 33+ compiles cleanly under `-Werror` and respects user accessibility settings.
 
 ## 5. uni-app & Mini-Program Constraints
 
 - **WeChat `<page-container>` limit**: WeChat Mini-Program allows at most **one** `<page-container>` per page. Route multiple sheets through a single page-level `OverlayHost`.
 - **WXSS & bundle budget**: Never ship `@layer` or unsupported attribute combinators to WXSS; never blindly convert `px → rpx`; never unconditionally set `virtualHost: true` on measured/multi-root components; keep static layouts decoupled from 6× theme permutations to stay safely inside the 2 MB package cap.
 - **Bundle sideEffects**: Always keep `["**/*.css", "**/*.wxss", "**/register.js", "**/register.mjs"]` in `sideEffects` so tree-shaking never strips stylesheets or WC registrations.
+
+## 6. Hard-Won Wave 1–6 Gotchas
+
+- **CJK IME composition guard**: Always short-circuit `Enter` / `Escape` / typeahead handlers with `isImeComposing(event)` (`event.isComposing || event.nativeEvent?.isComposing || event.keyCode === 229`).
+- **Memoize array-of-objects inside `projectSnapshot`**: `kernel.ts` `shallowValueEqual` compares 1-level array elements by `Object.is`. Returning a freshly allocated `days` / `cells` array every call causes infinite `useLayoutEffect -> replaceProps -> notify` loops in React.
+- **Audit Angular inline string templates manually**: Plain `tsc -p tsconfig.json` does not typecheck `@Component({ template: '...' })` bindings (e.g., `ratio` vs `percent`); pair every Angular component with a matching Core snapshot audit and runtime unit test.
+- **Never override connector `onKeyDown` blindly**: When wrapping `toReactProps(parts.getTriggerProps(...))` for DOM roving `.focus()` sync, always capture and invoke the original `onKeyDown` / `onClick` handlers instead of overwriting them via JSX spread order.

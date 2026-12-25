@@ -46,6 +46,14 @@
     "./forms-and-ai-v2": {
       "types": "./dist/forms-and-ai-v2.d.ts",
       "import": "./dist/forms-and-ai-v2.js"
+    },
+    "./wave4": {
+      "types": "./dist/wave4.d.ts",
+      "import": "./dist/wave4.js"
+    },
+    "./wave5": {
+      "types": "./dist/wave5.d.ts",
+      "import": "./dist/wave5.js"
     }
   },
   "scripts": {

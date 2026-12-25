@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-split-pane",
+  "name": "Sculpted Solid Split Pane",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "behaviorContract": { "id": "@monok/splitter", "version": "1.0.0" },
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Keyboard-accessible resizable SplitPane with horizontal/vertical orientation, role='separator', and clamped ratio math.",
+    "useWhen": ["IDE panels, inspector sidebars, and desktop SaaS split layouts"],
+    "avoidWhen": ["Fixed mobile stacks where side-by-side panes are too narrow"]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave6" },
+      "dependencies": { "@monok-ui/core": "^0.2.0" },
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["horizontal-vertical", "pointer-drag", "arrow-key-resize", "role-separator"]
+    }
+  ]
+}

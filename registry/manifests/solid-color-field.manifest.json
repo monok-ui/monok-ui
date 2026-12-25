@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-color-field",
+  "name": "Sculpted Solid Color Field",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Monospace hex color input paired with live ColorSwatch preview and aria-invalid validation.",
+    "useWhen": ["Theme editors and design-pack customization panels requiring exact hex entry"],
+    "avoidWhen": ["General free-form text input (use @monok/solid-input)"]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave5" },
+      "dependencies": { "@monok-ui/core": "^0.2.0" },
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["live-swatch", "aria-invalid", "hex-normalization"]
+    }
+  ]
+}

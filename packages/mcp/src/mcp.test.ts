@@ -120,8 +120,10 @@ describe('@monok-ui/mcp', () => {
     const callResult = responses[0]?.result as { content: Array<{ text: string }>; isError: boolean };
     expect(callResult.isError).toBe(false);
     const parsed = JSON.parse(callResult.content[0]!.text) as { total: number; items: Array<{ id: string }> };
-    expect(parsed.total).toBe(1);
-    expect(parsed.items[0]?.id).toBe('@monok/editorial-button');
+    expect(parsed.total).toBeGreaterThanOrEqual(2);
+    const ids = parsed.items.map((item) => item.id);
+    expect(ids).toContain('@monok/editorial-button');
+    expect(ids).toContain('@monok/editorial-pack');
   });
 
   it('generates concise llms.txt catalog from registry index', () => {

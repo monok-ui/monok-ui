@@ -211,6 +211,46 @@ body.mk-modal-open {
   letter-spacing: -0.01em;
 }
 
+.mk-stats-strip {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0;
+  margin-top: var(--mk-solid-space-5);
+  border-radius: var(--mk-solid-radius-inner);
+  border: 1px solid var(--mk-solid-border);
+  background: var(--mk-solid-surface);
+  box-shadow: var(--mk-solid-shadow-card);
+  overflow: hidden;
+}
+
+.mk-stat-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 10px 18px;
+  min-width: 104px;
+}
+
+.mk-stat-cell + .mk-stat-cell {
+  border-left: 1px solid var(--mk-solid-hairline);
+}
+
+.mk-stat-value {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  color: var(--mk-solid-fg-primary);
+}
+
+.mk-stat-label {
+  font-size: var(--mk-solid-text-xs);
+  font-weight: 600;
+  color: var(--mk-solid-fg-muted);
+  white-space: nowrap;
+}
+
 .mk-notice {
   margin: var(--mk-solid-space-4) 0 0 0;
   padding: 10px 14px;

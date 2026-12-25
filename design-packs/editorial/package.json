@@ -1,19 +1,32 @@
 {
   "name": "@monok-ui/design-editorial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "MIT",
   "type": "module",
+  "description": "Zero-blur Editorial ink & serif design pack for Monok UI with strictly scoped --mk-editorial-* tokens.",
   "sideEffects": [
     "**/*.css"
   ],
   "exports": {
     "./index.css": "./dist/index.css",
     "./tokens.css": "./dist/tokens.web.css",
-    "./tokens.json": "./dist/tokens.native.json"
+    "./tokens.json": "./dist/tokens.native.json",
+    "./button.css": "./dist/button.css",
+    "./card.css": "./dist/card.css",
+    "./tabs.css": "./dist/tabs.css",
+    "./accordion.css": "./dist/accordion.css",
+    "./input.css": "./dist/input.css",
+    "./badge.css": "./dist/badge.css",
+    "./dialog.css": "./dist/dialog.css",
+    "./toast.css": "./dist/toast.css"
   },
+  "files": [
+    "dist",
+    "tokens.json"
+  ],
   "scripts": {
     "build": "tsx scripts/build.ts",
-    "typecheck": "echo \"@monok-ui/design-editorial has no TS entrypoint yet\""
+    "typecheck": "echo \"@monok-ui/design-editorial uses CSS + standalone build script\""
   },
   "dependencies": {
     "@monok-ui/tokens": "workspace:*"

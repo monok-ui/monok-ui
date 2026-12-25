@@ -11,34 +11,34 @@
 
 ```text
 packages/
-├── core/              # Zero-DOM behavior kernel + 26 machines/contracts (Button, Switch, Checkbox, Input, Slider, PinInput, Select, NumberInput, Tabs, Accordion, Collapsible, Dialog/Sheet, SheetSnap, Menu, Combobox, Calendar, Popover, Tooltip, ToastQueue, CommandPalette, RadioGroup, Progress, Rating, Pagination, HoldToConfirm, SwipeRow) + interruptible Presence
+├── core/              # Zero-DOM behavior kernel + 34 machines/contracts (incl. SheetSnap, Menu, Combobox, Calendar, CountDown, HoverCard, ContextMenu, FileUpload, FloatingBubble, Color, VirtualList, Splitter, Signature) + interruptible Presence
 ├── dom/               # Shared per-document OverlayManager (FocusTrap/scroll-lock/inert) + IME guards + ARIA connectors
 ├── tokens/            # Open 3-tier Token Compiler (Web CSS, MP WXSS, RN TS, Native JSON) + WCAG 2.1 checker
 ├── styles/            # Official default Sculpted Solid CSS/WXSS & compact RN style re-exports
-├── react/             # React 18/19 adapter ('use client', StrictMode-safe, roving DOM focus, menus, forms/data, AI v2, mobile)
-├── vue/               # Vue 3.5+ adapter (useId, safe action vs @press, v-model interactive/menus/forms/AI v2 suite)
-├── angular/           # Angular 17–19 Signals adapter + real CVA (Button, Switch, Checkbox, Input, Dialog, Tabs)
-├── react-native/      # RN adapter (stable primitives, 120Hz PanResponder/Animated Sheet, PortalHost, mobile widgets)
-├── mp/                # uni-app & Mini-Program connector (single <page-container> OverlayHost, IndexBar model, easycom Vue 3 SFCs)
-├── wc/                # Tier-2 non-destructive Light DOM Web Components (Button, Switch, Badge, Checkbox, Tabs, Accordion + /register)
+├── react/             # React 18/19 adapter ('use client', StrictMode-safe, roving DOM focus, Waves 1–6 suite)
+├── vue/               # Vue 3.5+ adapter (useId, safe action vs @press, v-model Waves 1–5 parity suite)
+├── angular/           # Angular 17–19 Signals adapter + real CVA (14 components incl. Slider, Select, Accordion, AlertDialog, Rating)
+├── react-native/      # RN adapter (18+ components incl. 120Hz Sheet, ActionSheet JS/Native bridge, Progress, Rating, Price, CountDown)
+├── mp/                # uni-app & Mini-Program connector (single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, 10 easycom SFCs)
+├── wc/                # Tier-2 non-destructive Light DOM Web Components (10 elements incl. Dialog, Slider, Tooltip, Rating + /register)
 ├── registry-schema/   # Strict TypeScript schemas & validators (monok.manifest.json, monok.lock, VerificationRecord)
 ├── cli/               # Declarative monok CLI (validate, inspect, add --dry-run/--yes, status, diff)
 ├── mcp/               # Read-only stdio JSON-RPC 2.0 MCP server + llms.txt generator
-└── conformance/       # Automated cross-framework, IME, roving-focus & P0/P1 regression Vitest suite (56 tests; 91 repo-wide)
+└── conformance/       # Automated cross-framework, IME, roving-focus & Wave 1–6 Vitest suite (70 tests; 111 repo-wide)
 
 design-packs/
-├── sculpted-solid/    # Official zero-blur flagship Design Pack (crisp/matte/warm, 19 component CSS modules + WXSS + compact RN)
-├── editorial/         # Second Design Pack proving independent DOM/motion + --mk-editorial-* scoping
-└── liquid-glass/      # Optional 3rd Design Pack (optical lens + @supports / reduced-transparency fallbacks)
+├── sculpted-solid/    # Official zero-blur flagship Design Pack (crisp/matte/warm, 20 component CSS modules + WXSS + compact RN)
+├── editorial/         # Second Design Pack (zero-blur, 8 component stylesheets under --mk-editorial-*)
+└── liquid-glass/      # Optional 3rd Design Pack (9 optical stylesheets + @supports / reduced-transparency fallbacks)
 
 native/
-├── ios/               # Pure Swift MonokNativeCore (ThemePayload, Haptics, ActionSheet, Alert, Toast; Tahoe Swift 6.3 / Xcode 26.6 verified)
-├── android/           # Pure Kotlin monok.core (ThemePayload, Haptics, thread-safe ActionSheet)
+├── ios/               # Pure Swift MonokNativeCore (ThemePayload, Haptics, ActionSheet, Alert, Toast, DatePicker; Tahoe 7/7 + Simulator verified)
+├── android/           # Pure Kotlin monok.core (ThemePayload, Haptics, ActionSheet, Alert, Toast, DatePicker; Tahoe kotlinc android-36 -Werror verified)
 └── bridges/
     ├── rn-native/     # @monok-ui/rn-native Expo Modules bridge + graceful JS fallback
     └── uni-native/    # uni_modules/monok-native-services UTS plugin (iOS/Android/MP-Weixin/Web)
 
-registry/              # 47 MIT manifests, SHA-256 source templates, verifications, index.json & llms.txt
+registry/              # 70 MIT manifests, SHA-256 source templates, verifications, index.json & llms.txt
 website/               # Independent lightweight static marketplace website prototype (zero backend DB)
 skills/                # Official distributable Agent Skills (monok-use, monok-author)
 scripts/               # Mechanical verification gates (agent-notes, md-links, package-boundaries, token-contrast)

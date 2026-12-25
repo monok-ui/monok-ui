@@ -50,6 +50,40 @@
       }
     },
     {
+      "id": "@monok/editorial-pack",
+      "name": "Editorial Design Pack",
+      "version": "0.3.0",
+      "kind": "design-pack",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/editorial",
+      "manifestPath": "manifests/editorial-pack.manifest.json",
+      "ai": {
+        "summary": "Zero-blur high-craft editorial Design Pack scoped under [data-mk-design='editorial'] (--mk-editorial-*) covering button, card, tabs, accordion, input, badge, dialog, and toast with WCAG 2.1 AA verified contrast.",
+        "useWhen": [
+          "Editorial landing pages, portfolios, magazine layouts, and expressive contrast-first products coexisting alongside Sculpted Solid"
+        ],
+        "avoidWhen": [
+          "Apps expecting optical frosted backdrop-filter surfaces (use @monok/liquid-glass-pack)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "editorial-css",
+          "target": {
+            "framework": "css",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@community/flight-card",
       "name": "Flight Status Card",
       "version": "0.1.0",
@@ -100,6 +134,44 @@
         "records": [
           "verifications/flight-card.react-web.json"
         ]
+      }
+    },
+    {
+      "id": "@monok/floating-bubble",
+      "name": "Sculpted Solid Floating Bubble",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "behaviorContract": {
+        "id": "@monok/floating-bubble",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/floating-bubble.manifest.json",
+      "ai": {
+        "summary": "Vant 4 inspired draggable floating action bubble with viewport clamping and magnetic left/right or top/bottom edge snapping.",
+        "useWhen": [
+          "Persistent draggable shortcut bubbles such as support chat, quick feedback, or back-to-top actions"
+        ],
+        "avoidWhen": [
+          "Fixed expandable action menus (use @monok/solid-fab)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
       }
     },
     {
@@ -263,6 +335,40 @@
       }
     },
     {
+      "id": "@monok/liquid-glass-pack",
+      "name": "Liquid Glass Design Pack",
+      "version": "0.3.0",
+      "kind": "design-pack",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/liquid-glass",
+      "manifestPath": "manifests/liquid-glass-pack.manifest.json",
+      "ai": {
+        "summary": "Optional optical glass Design Pack scoped under [data-mk-design='glass'] (--mk-glass-*) covering button, switch, sheet, dock, pill, card, tabs, alert-dialog, and toast with @supports and prefers-reduced-transparency solid fallbacks.",
+        "useWhen": [
+          "Opt-in consumer media, dock, or showcase surfaces layered over vibrant imagery"
+        ],
+        "avoidWhen": [
+          "Default high-density productivity screens (prefer official zero-blur Sculpted Solid)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "glass-css",
+          "target": {
+            "framework": "css",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/native-services",
       "name": "Monok Native Core Services",
       "version": "0.2.0",
@@ -271,7 +377,7 @@
       "author": "Monok UI Core Team",
       "manifestPath": "manifests/native-services.manifest.json",
       "ai": {
-        "summary": "Shared Swift/Kotlin MonokNativeCore services (Haptics, data-driven ActionSheet, Alert, simple-text Toast, and theme payload) bridged to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). iOS Swift MonokNativeCore is verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, iPhoneSimulator26.5.sdk, 6/6 swift test passing); Android/UTS targets remain experimental pending SDK builds.",
+        "summary": "Shared Swift/Kotlin MonokNativeCore services (Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker ISO validation/clamping, and theme payload) bridged to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 7/7 tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, 0 warnings) cores are verified live on macOS Tahoe.",
         "useWhen": [
           "Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program",
           "Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees"
@@ -295,7 +401,7 @@
           "distribution": "source",
           "maturity": "preview",
           "requiresNativeRebuild": true,
-          "fallback": "Verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, arm64+x86_64 iPhoneSimulator26.5.sdk, 6/6 swift test passing); physical device check still required for stable."
+          "fallback": "Verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, arm64+x86_64 iPhoneSimulator26.5.sdk, 7/7 swift test passing); physical device check still required for stable."
         },
         {
           "id": "kotlin-android-core",
@@ -305,9 +411,9 @@
             "renderer": "android-view"
           },
           "distribution": "source",
-          "maturity": "experimental",
+          "maturity": "preview",
           "requiresNativeRebuild": true,
-          "fallback": "Experimental — pending live Android SDK / Gradle build verification."
+          "fallback": "Compiled cleanly on macOS Tahoe with kotlinc + JDK 17 + Android SDK 36 (android.jar); physical device / emulator runtime check still required for stable."
         },
         {
           "id": "rn-expo-ios",
@@ -605,6 +711,52 @@
         "composition": [
           "Pair clear action labels (e.g. 'Delete project') instead of ambiguous 'OK' buttons",
           "For quick touch-based destructive confirmation without modal interruption, consider @monok/solid-hold-to-confirm"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/solid-avatar-group",
+      "name": "Sculpted Solid Avatar Group",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/solid-avatar-group.manifest.json",
+      "ai": {
+        "summary": "HeroUI inspired overlapping avatar stack with sculpted surface cutout rings and automatic +N overflow counter.",
+        "useWhen": [
+          "Showing collaborators, reviewers, attendees, or contributors in tight card headers"
+        ],
+        "avoidWhen": [
+          "Single standalone user profile display"
+        ],
+        "composition": [
+          "Pair inside @monok/solid-card header or @monok/solid-data-table cells"
         ]
       },
       "implementations": [
@@ -952,6 +1104,83 @@
       }
     },
     {
+      "id": "@monok/solid-color-field",
+      "name": "Sculpted Solid Color Field",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/solid-color-field.manifest.json",
+      "ai": {
+        "summary": "Monospace hex color input paired with live ColorSwatch preview and aria-invalid validation.",
+        "useWhen": [
+          "Theme editors and design-pack customization panels requiring exact hex entry"
+        ],
+        "avoidWhen": [
+          "General free-form text input (use @monok/solid-input)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/solid-color-swatch",
+      "name": "Sculpted Solid Color Swatch",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/solid-color-swatch.manifest.json",
+      "ai": {
+        "summary": "Accessible color preview chip backed by zero-DOM hex validation and WCAG 2.1 readable foreground picking.",
+        "useWhen": [
+          "Design token previews, palette editors, and theme pickers"
+        ],
+        "avoidWhen": [
+          "Multi-tone status tags (use Badge)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/solid-combobox",
       "name": "Sculpted Solid Combobox",
       "version": "0.2.0",
@@ -1037,6 +1266,150 @@
           "target": {
             "framework": "react",
             "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/solid-context-menu",
+      "name": "Sculpted Solid Context Menu",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "behaviorContract": {
+        "id": "@monok/context-menu",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/solid-context-menu.manifest.json",
+      "ai": {
+        "summary": "Base UI 1.0 inspired right-click pointer-anchored menu with disabled-item skipping, Arrow/Enter keyboard selection, shortcut labels, and outside click dismissal.",
+        "useWhen": [
+          "Desktop canvas, file-tree, or table-row secondary actions triggered via contextmenu"
+        ],
+        "avoidWhen": [
+          "Primary visible buttons (use @monok/solid-dropdown-menu)",
+          "Touch-only action lists (use @monok/solid-action-sheet)"
+        ],
+        "composition": [
+          "Show keyboard shortcuts cleanly alongside each menu item label"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/solid-copy-button",
+      "name": "Sculpted Solid Copy Button",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/solid-copy-button.manifest.json",
+      "ai": {
+        "summary": "Morphing clipboard button transitioning idle -> completed ('Copied') with automatic timed reset and safe clipboard API guard.",
+        "useWhen": [
+          "CLI install commands, API tokens, share links, and code snippet headers"
+        ],
+        "avoidWhen": [
+          "Multi-step async network mutations (use @monok/solid-button)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/solid-countdown",
+      "name": "Sculpted Solid CountDown",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "behaviorContract": {
+        "id": "@monok/countdown",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/solid-countdown.manifest.json",
+      "ai": {
+        "summary": "Vant 4 / NutUI 4 inspired precision countdown timer with tabular numerals, days/centiseconds formatting, pause/resume/reset, and onFinish callback.",
+        "useWhen": [
+          "Flash-sale timers, OTP resend cooldowns, and session expiration counters"
+        ],
+        "avoidWhen": [
+          "Static timestamps or historical event feeds (use @monok/solid-timeline)"
+        ],
+        "composition": [
+          "Pair with @monok/solid-price in commerce cards or @monok/solid-live-pill for live sessions"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
           },
           "distribution": "package",
           "maturity": "preview"
@@ -1138,6 +1511,81 @@
       }
     },
     {
+      "id": "@monok/solid-fab",
+      "name": "Sculpted Solid Floating Action Button",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/solid-fab.manifest.json",
+      "ai": {
+        "summary": "Expandable floating action button revealing a vertical stack of quick menu actions.",
+        "useWhen": [
+          "Primary mobile/workspace creation actions such as New Issue, Upload, or Quick Note"
+        ],
+        "avoidWhen": [
+          "Navigation across top-level tabs (use @monok/solid-floating-dock)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/solid-file-upload",
+      "name": "Sculpted Solid File Upload",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "behaviorContract": {
+        "id": "@monok/file-upload",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/solid-file-upload.manifest.json",
+      "ai": {
+        "summary": "React Aria DropZone + FileTrigger inspired upload zone with MIME/extension accept matching, maxSizeBytes, maxFiles, rejection reporting, and removable file list.",
+        "useWhen": [
+          "Document, image, or manifest attachments requiring explicit client-side validation"
+        ],
+        "avoidWhen": [
+          "Simple text input fields"
+        ],
+        "composition": [
+          "Wire onReject into @monok/solid-toast for immediate validation feedback"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/solid-floating-dock",
       "name": "Sculpted Solid Floating Dock",
       "version": "0.2.0",
@@ -1163,6 +1611,49 @@
           "id": "react-web",
           "target": {
             "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/solid-form-field",
+      "name": "Sculpted Solid Form Field",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/solid-form-field.manifest.json",
+      "ai": {
+        "summary": "Unified accessible form field wrapper linking label htmlFor, required indicator, description, and role='alert' error messages via aria-describedby and aria-invalid.",
+        "useWhen": [
+          "Wrapping Input, Textarea, Select, or Combobox controls with consistent accessible validation wiring"
+        ],
+        "avoidWhen": [
+          "Read-only display rows with no editable form control"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
             "platform": "web"
           },
           "distribution": "package",
@@ -1232,6 +1723,47 @@
           "maturity": "experimental",
           "requiresNativeRebuild": false,
           "fallback": "Uses React Native Pressable onPressIn/onPressOut with Core hold timer; degrades haptics silently when native service is not linked."
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/solid-hover-card",
+      "name": "Sculpted Solid Hover Card",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "behaviorContract": {
+        "id": "@monok/hover-card",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/solid-hover-card.manifest.json",
+      "ai": {
+        "summary": "React Aria PreviewTrigger / Radix HoverCard inspired floating preview panel with cancellable open/close delay timers and Escape dismissal.",
+        "useWhen": [
+          "Rich link, profile, or citation previews triggered on pointer hover or keyboard focus"
+        ],
+        "avoidWhen": [
+          "Critical form inputs or mobile-first primary actions (use @monok/solid-popover or @monok/solid-sheet)"
+        ],
+        "composition": [
+          "Wrap links or @monok/solid-avatar-group summaries"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -1343,6 +1875,62 @@
           "target": {
             "framework": "react",
             "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/solid-notice-bar",
+      "name": "Sculpted Solid Notice Bar",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/solid-notice-bar.manifest.json",
+      "ai": {
+        "summary": "TDesign Mobile inspired dismissible inline announcement strip supporting info and warning semantic tones.",
+        "useWhen": [
+          "Persistent maintenance announcements, non-blocking warnings, or inline feature tips"
+        ],
+        "avoidWhen": [
+          "Transient action confirmations (use @monok/solid-toast)",
+          "Blocking destructive confirmation (use @monok/solid-alert-dialog)"
+        ],
+        "composition": [
+          "Place at the top of a page header or inside a settings Card"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
           },
           "distribution": "package",
           "maturity": "preview"
@@ -1553,6 +2141,61 @@
       }
     },
     {
+      "id": "@monok/solid-price",
+      "name": "Sculpted Solid Price",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/solid-price.manifest.json",
+      "ai": {
+        "summary": "NutUI 4 inspired e-commerce price formatter splitting currency symbol, comma-grouped integer part, and smaller decimal part with tabular numerals.",
+        "useWhen": [
+          "Product cards, checkout summaries, pricing tiers, and billing tables"
+        ],
+        "avoidWhen": [
+          "Editable currency input fields (use @monok/solid-number-input or @monok/solid-input)"
+        ],
+        "composition": [
+          "Combine with @monok/solid-ticket-card or @monok/solid-countdown"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/solid-progress",
       "name": "Sculpted Solid Progress",
       "version": "0.2.0",
@@ -1666,6 +2309,104 @@
         ],
         "composition": [
           "Pair inside review @monok/solid-card blocks with @monok/solid-input comments and a @monok/solid-button submit trigger"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/solid-result",
+      "name": "Sculpted Solid Result",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/solid-result.manifest.json",
+      "ai": {
+        "summary": "Structured status feedback card (success, error, info, empty) with icon disc, title, description, and action slot.",
+        "useWhen": [
+          "Order confirmation screens, permission-denied states, submission outcomes, or empty views"
+        ],
+        "avoidWhen": [
+          "Inline field validation messages (use @monok/solid-form-field)"
+        ],
+        "composition": [
+          "Place primary next-step Button inside the extra slot"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/solid-scroll-area",
+      "name": "Sculpted Solid Scroll Area",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/solid-scroll-area.manifest.json",
+      "ai": {
+        "summary": "Thin-scrollbar bounded scroll container with touch momentum scrolling.",
+        "useWhen": [
+          "Sidebars, long option panels, code blocks, and constrained modal bodies"
+        ],
+        "avoidWhen": [
+          "Massive virtualized tables requiring windowing"
         ]
       },
       "implementations": [
@@ -1851,6 +2592,44 @@
       }
     },
     {
+      "id": "@monok/solid-signature-pad",
+      "name": "Sculpted Solid Signature Pad",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "behaviorContract": {
+        "id": "@monok/signature",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/solid-signature-pad.manifest.json",
+      "ai": {
+        "summary": "Vant 4 inspired zero-canvas SVG handwritten signature pad emitting crisp quadratic-midpoint SVG paths.",
+        "useWhen": [
+          "Delivery confirmations, contract sign-offs, and quick sketch inputs without canvas dependencies"
+        ],
+        "avoidWhen": [
+          "Full raster illustration or rich-text drawing suites"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/solid-slider",
       "name": "Sculpted Solid Slider",
       "version": "0.2.0",
@@ -1875,6 +2654,87 @@
         ],
         "composition": [
           "Display the live numeric value using tabular numerals alongside the label"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/solid-split-pane",
+      "name": "Sculpted Solid Split Pane",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "behaviorContract": {
+        "id": "@monok/splitter",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/solid-split-pane.manifest.json",
+      "ai": {
+        "summary": "Keyboard-accessible resizable SplitPane with horizontal/vertical orientation, role='separator', and clamped ratio math.",
+        "useWhen": [
+          "IDE panels, inspector sidebars, and desktop SaaS split layouts"
+        ],
+        "avoidWhen": [
+          "Fixed mobile stacks where side-by-side panes are too narrow"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/solid-statistic",
+      "name": "Sculpted Solid Statistic",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/solid-statistic.manifest.json",
+      "ai": {
+        "summary": "Single tabular-numeral KPI metric display with label and optional up/down/flat delta indicator (zero charting).",
+        "useWhen": [
+          "Compact metric headers, counts, and status summaries without needing charts"
+        ],
+        "avoidWhen": [
+          "Charts, sparklines, or data visualization engines (explicitly out of scope)"
         ]
       },
       "implementations": [
@@ -2207,6 +3067,50 @@
       }
     },
     {
+      "id": "@monok/solid-timeline",
+      "name": "Sculpted Solid Timeline",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/solid-timeline.manifest.json",
+      "ai": {
+        "summary": "Vertical chronological timeline list with tabular timestamps, titles, and concise descriptions.",
+        "useWhen": [
+          "Audit logs, release changelogs, order tracking milestones, and activity feeds"
+        ],
+        "avoidWhen": [
+          "Interactive multi-step wizard navigation (use Steps)",
+          "Agent reasoning traces (use ChainOfThought in @monok/solid-ai-v2)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/solid-toast",
       "name": "Sculpted Solid Toast",
       "version": "0.2.0",
@@ -2340,22 +3244,102 @@
       }
     },
     {
+      "id": "@monok/solid-virtual-list",
+      "name": "Sculpted Solid Virtual List",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "behaviorContract": {
+        "id": "@monok/virtual-list",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/solid-virtual-list.manifest.json",
+      "ai": {
+        "summary": "Zero-DOM fixed-height viewport window calculator (@monok-ui/core ./virtual-list) with React VirtualList renderer for large lists.",
+        "useWhen": [
+          "Long scrollable lists with uniform row heights (logs, catalogs, feeds)"
+        ],
+        "avoidWhen": [
+          "Short lists under 50 items where plain rendering is simpler"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/solid-watermark",
+      "name": "Sculpted Solid Watermark",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/solid-watermark.manifest.json",
+      "ai": {
+        "summary": "TDesign Mobile inspired zero-canvas tiled SVG data-URI watermark container with pointer-events:none overlay and HTML-escaped text.",
+        "useWhen": [
+          "Internal preview builds, confidential documents, or user-attributed screenshots"
+        ],
+        "avoidWhen": [
+          "Canvas drawing or cryptographic DRM"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/uni-app-sfc",
-      "name": "uni-app Easycom SFCs & IndexBar",
-      "version": "0.1.0",
+      "name": "uni-app Easycom SFCs, IndexBar, CountDown & SwipeCell",
+      "version": "0.2.0",
       "kind": "component",
       "license": "MIT",
       "author": "Monok UI Core Team",
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/uni-app-sfc.manifest.json",
       "ai": {
-        "summary": "Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single page-level <page-container> OverlayHost, deterministic IndexBar model, and easycom Vue 3 SFC templates (mk-button, mk-switch, mk-checkbox, mk-sheet, mk-action-sheet).",
+        "summary": "Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single page-level <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, and 10 easycom Vue 3 SFC templates (mk-button, mk-switch, mk-checkbox, mk-sheet, mk-action-sheet, mk-notice-bar, mk-price, mk-result, mk-count-down, mk-avatar-group).",
         "useWhen": [
           "Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals"
         ],
         "avoidWhen": [
-          "Browser-only React/Vue apps (use @monok-ui/react or @monok-ui/vue)",
-          "Calling native OS haptics/ActionSheet without @monok/native-services"
+          "Browser-only React/Vue apps (use @monok-ui/react or @monok-ui/vue)"
         ],
         "composition": [
           "Mount one <mk-sheet> / OverlayHost per page to respect WeChat's single active <page-container> limit",
@@ -2392,25 +3376,24 @@
     {
       "id": "@monok/wc-primitives",
       "name": "Tier-2 Light DOM Web Components",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "kind": "component",
       "license": "MIT",
       "author": "Monok UI Core Team",
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/wc-primitives.manifest.json",
       "ai": {
-        "summary": "Tier-2 non-destructive Light DOM Web Components (mk-wc-button, mk-wc-switch, mk-wc-badge, mk-wc-checkbox, mk-wc-tabs, mk-wc-accordion) providing zero-Shadow-DOM interoperability for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.",
+        "summary": "Tier-2 non-destructive Light DOM Web Components (mk-wc-button, mk-wc-switch, mk-wc-badge, mk-wc-checkbox, mk-wc-tabs, mk-wc-accordion, mk-wc-dialog, mk-wc-slider, mk-wc-tooltip, mk-wc-rating) providing zero-Shadow-DOM interoperability for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.",
         "useWhen": [
-          "Integrating Sculpted Solid button, switch, badge, checkbox, tabs, or accordion primitives into Svelte, SolidJS, Astro, Angular, or plain HTML without framework wrapper overhead",
+          "Integrating Sculpted Solid interactive primitives into Svelte, SolidJS, Astro, Angular, or plain HTML without framework wrapper overhead",
           "Ensuring global Monok Design Pack CSS tokens apply seamlessly without Shadow DOM encapsulation barriers"
         ],
         "avoidWhen": [
-          "React or Vue applications where native Tier-1 packages (@monok-ui/react, @monok-ui/vue) provide tighter ergonomics",
-          "Complex overlay or AI suites that are currently React Web / Tier-1 only"
+          "React or Vue applications where native Tier-1 packages (@monok-ui/react, @monok-ui/vue) provide tighter ergonomics"
         ],
         "composition": [
           "Load @monok-ui/design-sculpted-solid/index.css on the host document so Light DOM elements inherit --mk-solid-* tokens automatically",
-          "Import subpath ./<component>/register (e.g. ./tabs/register, ./accordion/register) for explicit side-effect registration"
+          "Import subpath ./<component>/register (e.g. ./dialog/register, ./slider/register, ./tooltip/register, ./rating/register) for explicit side-effect registration"
         ]
       },
       "implementations": [

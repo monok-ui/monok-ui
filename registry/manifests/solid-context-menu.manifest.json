@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-context-menu",
+  "name": "Sculpted Solid Context Menu",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "behaviorContract": { "id": "@monok/context-menu", "version": "1.0.0" },
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Base UI 1.0 inspired right-click pointer-anchored menu with disabled-item skipping, Arrow/Enter keyboard selection, shortcut labels, and outside click dismissal.",
+    "useWhen": ["Desktop canvas, file-tree, or table-row secondary actions triggered via contextmenu"],
+    "avoidWhen": ["Primary visible buttons (use @monok/solid-dropdown-menu)", "Touch-only action lists (use @monok/solid-action-sheet)"],
+    "composition": ["Show keyboard shortcuts cleanly alongside each menu item label"]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave4" },
+      "dependencies": { "@monok-ui/core": "^0.2.0" },
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["pointer-anchor-xy", "role-menu", "keyboard-navigation", "destructive-item"]
+    }
+  ]
+}

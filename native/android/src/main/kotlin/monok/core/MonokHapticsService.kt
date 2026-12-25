@@ -27,10 +27,7 @@ object MonokHapticsService {
     fun trigger(view: View?, style: MonokHapticStyle): Boolean {
         if (view == null) return false
         val constant = resolveConstant(style)
-        return view.performHapticFeedback(
-            constant,
-            HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING
-        )
+        return view.performHapticFeedback(constant)
     }
 
     fun impactLight(view: View?): Boolean = trigger(view, MonokHapticStyle.IMPACT_LIGHT)

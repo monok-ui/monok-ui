@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-color-swatch",
+  "name": "Sculpted Solid Color Swatch",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Accessible color preview chip backed by zero-DOM hex validation and WCAG 2.1 readable foreground picking.",
+    "useWhen": ["Design token previews, palette editors, and theme pickers"],
+    "avoidWhen": ["Multi-tone status tags (use Badge)"]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave5" },
+      "dependencies": { "@monok-ui/core": "^0.2.0" },
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["hex-validation", "wcag-contrast-helper"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave5" },
+      "dependencies": { "@monok-ui/core": "^0.2.0" },
+      "peerDependencies": { "vue": "^3.5.0" },
+      "features": ["hex-validation", "wcag-contrast-helper"]
+    }
+  ]
+}

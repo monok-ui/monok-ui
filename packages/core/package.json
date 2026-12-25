@@ -122,6 +122,42 @@
     "./calendar": {
       "types": "./dist/machines/calendar.d.ts",
       "import": "./dist/machines/calendar.js"
+    },
+    "./countdown": {
+      "types": "./dist/machines/countdown.d.ts",
+      "import": "./dist/machines/countdown.js"
+    },
+    "./hover-card": {
+      "types": "./dist/machines/hover-card.d.ts",
+      "import": "./dist/machines/hover-card.js"
+    },
+    "./context-menu": {
+      "types": "./dist/machines/context-menu.d.ts",
+      "import": "./dist/machines/context-menu.js"
+    },
+    "./file-upload": {
+      "types": "./dist/machines/file-upload.d.ts",
+      "import": "./dist/machines/file-upload.js"
+    },
+    "./floating-bubble": {
+      "types": "./dist/machines/floating-bubble.d.ts",
+      "import": "./dist/machines/floating-bubble.js"
+    },
+    "./color": {
+      "types": "./dist/machines/color.d.ts",
+      "import": "./dist/machines/color.js"
+    },
+    "./virtual-list": {
+      "types": "./dist/machines/virtual-list.d.ts",
+      "import": "./dist/machines/virtual-list.js"
+    },
+    "./splitter": {
+      "types": "./dist/machines/splitter.d.ts",
+      "import": "./dist/machines/splitter.js"
+    },
+    "./signature": {
+      "types": "./dist/machines/signature.d.ts",
+      "import": "./dist/machines/signature.js"
     }
   },
   "scripts": {

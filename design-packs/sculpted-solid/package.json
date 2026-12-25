@@ -41,6 +41,7 @@
     "./batch6.css": "./dist/batch6.css",
     "./menus-and-calendar.css": "./dist/menus-and-calendar.css",
     "./consumer-mobile.css": "./dist/consumer-mobile.css",
+    "./wave4.css": "./dist/wave4.css",
     "./tokens.json": "./dist/tokens.native.json"
   },
   "scripts": {

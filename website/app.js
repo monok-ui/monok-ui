@@ -146,6 +146,7 @@ const FILE_FALLBACK_REGISTRY = {
 const state = {
   items: [],
   query: '',
+  category: 'all',
   framework: 'all',
   pack: 'all',
   tier: 'all',
@@ -154,6 +155,65 @@ const state = {
   lastFocused: null,
   copyTimer: null,
 };
+
+const CATEGORY_LABELS = {
+  forms: 'Forms',
+  overlays: 'Overlays',
+  'ai-agent': 'AI / Agent',
+  mobile: 'Mobile',
+  'core-contracts': 'Core Contracts',
+};
+
+function inferCategories(item) {
+  const id = String(item.id || '').toLowerCase();
+  const kind = String(item.kind || '').toLowerCase();
+  const summary = String(item.ai?.summary || '').toLowerCase();
+  const text = `${id} ${summary}`;
+  const categories = new Set();
+
+  if (
+    kind === 'behavior-contract' ||
+    kind === 'native-service' ||
+    id.includes('wc-primitives') ||
+    /\b(behavior contract|zero-dom|state machine|monoknativecore)\b/.test(text)
+  ) {
+    categories.add('core-contracts');
+  }
+
+  if (
+    /\b(ai|agent|agentic|streaming|prompt|citation|thinking|chain-of-thought|approvalbanner|modelpicker|copilot)\b/.test(
+      text
+    )
+  ) {
+    categories.add('ai-agent');
+  }
+
+  if (
+    /\b(dialog|alert-dialog|sheet|action-sheet|popover|tooltip|dropdown-menu|menu|command-palette|toast|drawer|modal|overlay)\b/.test(
+      text
+    )
+  ) {
+    categories.add('overlays');
+  }
+
+  if (
+    /\b(uni-app|mini-program|swipe|dock|floating-dock|live-pill|ticket-card|flight-card|action-sheet|pin-input|hold-to-confirm|mobile|boarding|wechat)\b/.test(
+      text
+    )
+  ) {
+    categories.add('mobile');
+  }
+
+  if (
+    /\b(button|input|textarea|checkbox|switch|slider|select|combobox|radio|rating|calendar|number-input|pin-input|search-bar|toggle-group|hold-to-confirm|stepper|form)\b/.test(
+      text
+    )
+  ) {
+    categories.add('forms');
+  }
+
+  return Array.from(categories);
+}
 
 function el(tag, attrs = {}, children = []) {
   const node = document.createElement(tag);
@@ -283,6 +343,13 @@ function makeBadge(text, className) {
 }
 
 function matchesFilters(item) {
+  if (state.category !== 'all') {
+    const categories = inferCategories(item);
+    if (!categories.includes(state.category)) {
+      return false;
+    }
+  }
+
   if (state.tier !== 'all' && getItemTier(item) !== state.tier) {
     return false;
   }
@@ -323,7 +390,10 @@ function matchesFilters(item) {
 
 function renderSummary() {
   const summaryEl = document.getElementById('registry-summary');
-  if (!summaryEl) return;
+  const artifactsEl = document.getElementById('stat-artifacts');
+  const frameworksEl = document.getElementById('stat-frameworks');
+  const packsEl = document.getElementById('stat-packs');
+
   const frameworks = new Set();
   const packs = new Set();
   for (const item of state.items) {
@@ -332,7 +402,13 @@ function renderSummary() {
       if (impl.target?.framework) frameworks.add(impl.target.framework);
     }
   }
-  summaryEl.textContent = `${state.items.length} items · ${frameworks.size} frameworks/runtimes · ${packs.size} design packs`;
+
+  if (summaryEl) {
+    summaryEl.textContent = `${state.items.length} artifacts · ${frameworks.size} frameworks/runtimes · ${packs.size} design packs`;
+  }
+  if (artifactsEl) artifactsEl.textContent = String(state.items.length);
+  if (frameworksEl) frameworksEl.textContent = String(frameworks.size);
+  if (packsEl) packsEl.textContent = String(packs.size);
 }
 
 function renderCatalog() {
@@ -344,7 +420,11 @@ function renderCatalog() {
 
   const filtered = state.items.filter(matchesFilters);
   const hasActiveFilter =
-    Boolean(state.query) || state.framework !== 'all' || state.pack !== 'all' || state.tier !== 'all';
+    Boolean(state.query) ||
+    state.category !== 'all' ||
+    state.framework !== 'all' ||
+    state.pack !== 'all' ||
+    state.tier !== 'all';
 
   countEl.textContent =
     filtered.length === state.items.length
@@ -507,6 +587,10 @@ function openDetailModal(item) {
   if (item.kind === 'native-service') {
     badgesEl.appendChild(makeBadge('Native Service', 'mk-badge-neutral'));
   }
+  for (const cat of inferCategories(item)) {
+    const label = CATEGORY_LABELS[cat];
+    if (label) badgesEl.appendChild(makeBadge(label, 'mk-badge-neutral'));
+  }
   badgesEl.appendChild(makeBadge(item.license || 'MIT', 'mk-badge-neutral'));
 
   titleEl.textContent = item.name;
@@ -648,6 +732,7 @@ async function copyCliCommand() {
 
 function resetAllFilters() {
   state.query = '';
+  state.category = 'all';
   state.framework = 'all';
   state.pack = 'all';
   state.tier = 'all';

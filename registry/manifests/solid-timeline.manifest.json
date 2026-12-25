@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-timeline",
+  "name": "Sculpted Solid Timeline",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Vertical chronological timeline list with tabular timestamps, titles, and concise descriptions.",
+    "useWhen": ["Audit logs, release changelogs, order tracking milestones, and activity feeds"],
+    "avoidWhen": ["Interactive multi-step wizard navigation (use Steps)", "Agent reasoning traces (use ChainOfThought in @monok/solid-ai-v2)"]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave4" },
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["tabular-timestamps", "semantic-ol-list"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave4" },
+      "peerDependencies": { "vue": "^3.5.0" },
+      "features": ["tabular-timestamps", "semantic-ol-list"]
+    }
+  ]
+}

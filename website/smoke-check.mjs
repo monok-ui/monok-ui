@@ -88,6 +88,46 @@ if (fs.existsSync(cssPath)) {
   );
 }
 
+// 5b. Ensure category filter pills and live stats counters exist in index.html
+if (fs.existsSync(htmlPath)) {
+  const html = fs.readFileSync(htmlPath, 'utf8');
+  for (const cat of ['all', 'forms', 'overlays', 'ai-agent', 'mobile', 'core-contracts']) {
+    check(
+      `category pill ${cat}`,
+      html.includes(`data-filter="category" data-value="${cat}"`),
+      `Missing category filter pill for "${cat}"`,
+    );
+  }
+  for (const statId of ['stat-artifacts', 'stat-frameworks', 'stat-packs']) {
+    check(`summary stat #${statId}`, html.includes(`id="${statId}"`), `Missing #${statId}`);
+  }
+}
+
+// 5c. Ensure app.js uses safe DOM creation (no innerHTML / outerHTML)
+if (fs.existsSync(appJsPath)) {
+  const js = fs.readFileSync(appJsPath, 'utf8');
+  const hasUnsafeDom = /\.(?:innerHTML|outerHTML)\s*=/.test(js);
+  check(
+    'policy website/app.js avoids innerHTML/outerHTML',
+    !hasUnsafeDom,
+    hasUnsafeDom ? 'Found innerHTML/outerHTML assignment' : '',
+  );
+}
+
+// 5d. Validate examples/editorial-and-glass-gallery.html stylesheets resolve on disk
+const galleryPath = path.join(repoRoot, 'examples', 'editorial-and-glass-gallery.html');
+if (fs.existsSync(galleryPath)) {
+  const galleryHtml = fs.readFileSync(galleryPath, 'utf8');
+  const linkRegex = /<link\s+[^>]*href="([^"]+)"/g;
+  const galleryDir = path.dirname(galleryPath);
+  for (const match of galleryHtml.matchAll(linkRegex)) {
+    const href = match[1];
+    if (!href || href.startsWith('http://') || href.startsWith('https://')) continue;
+    const resolved = path.resolve(galleryDir, href);
+    check(`asset gallery -> ${href}`, fs.existsSync(resolved), resolved);
+  }
+}
+
 // 6. Validate ../registry/index.json and manifest references
 const registryPath = path.join(repoRoot, 'registry', 'index.json');
 if (fs.existsSync(registryPath)) {

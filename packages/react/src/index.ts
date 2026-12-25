@@ -13,3 +13,6 @@ export * from './menus.js';
 export * from './forms-and-data.js';
 export * from './ai-v2.js';
 export * from './consumer-mobile.js';
+export * from './wave4.js';
+export * from './wave5.js';
+export * from './wave6.js';

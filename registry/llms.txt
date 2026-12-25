@@ -4,7 +4,7 @@
 > Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
 
 Generated: 2026-12-26T00:00:00.000Z
-Total Indexed Items: 47
+Total Indexed Items: 70
 
 ## AI Discovery & Installation
 
@@ -22,6 +22,14 @@ Total Indexed Items: 47
 - Targets: react/web (package, preview)
 - Manifest: `manifests/editorial-button.manifest.json`
 
+### @monok/editorial-pack (Editorial Design Pack v0.3.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/editorial`
+- Summary: Zero-blur high-craft editorial Design Pack scoped under [data-mk-design='editorial'] (--mk-editorial-*) covering button, card, tabs, accordion, input, badge, dialog, and toast with WCAG 2.1 AA verified contrast.
+- Use when: Editorial landing pages, portfolios, magazine layouts, and expressive contrast-first products coexisting alongside Sculpted Solid
+- Avoid when: Apps expecting optical frosted backdrop-filter surfaces (use @monok/liquid-glass-pack)
+- Targets: css/web (package, preview)
+- Manifest: `manifests/editorial-pack.manifest.json`
+
 ### @community/flight-card (Flight Status Card v0.1.0)
 - Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Independent community consumer-mobile boarding and flight-status card installed via source distribution with zero changes to @monok-ui/core and optional Haptics integration.
@@ -29,6 +37,14 @@ Total Indexed Items: 47
 - Avoid when: Generic key-value stat panels unrelated to origin-to-destination itineraries; Interactive charting or live radar map visualizations (charts are out of scope)
 - Targets: react/web (source, preview); react-native/ios:fabric (source, experimental)
 - Manifest: `manifests/flight-card.manifest.json`
+
+### @monok/floating-bubble (Sculpted Solid Floating Bubble v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/floating-bubble@1.0.0`
+- Summary: Vant 4 inspired draggable floating action bubble with viewport clamping and magnetic left/right or top/bottom edge snapping.
+- Use when: Persistent draggable shortcut bubbles such as support chat, quick feedback, or back-to-top actions
+- Avoid when: Fixed expandable action menus (use @monok/solid-fab)
+- Targets: react/web (package, preview)
+- Manifest: `manifests/floating-bubble.manifest.json`
 
 ### @monok/glass-sheet (Liquid Glass Sheet v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/liquid-glass` | Contract: `@monok/sheet@1.0.0`
@@ -54,12 +70,20 @@ Total Indexed Items: 47
 - Targets: react/web (package, experimental); react-native/ios:fabric (package, experimental, native-rebuild)
 - Manifest: `manifests/liquid-glass-button.manifest.json`
 
+### @monok/liquid-glass-pack (Liquid Glass Design Pack v0.3.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/liquid-glass`
+- Summary: Optional optical glass Design Pack scoped under [data-mk-design='glass'] (--mk-glass-*) covering button, switch, sheet, dock, pill, card, tabs, alert-dialog, and toast with @supports and prefers-reduced-transparency solid fallbacks.
+- Use when: Opt-in consumer media, dock, or showcase surfaces layered over vibrant imagery
+- Avoid when: Default high-density productivity screens (prefer official zero-blur Sculpted Solid)
+- Targets: css/web (package, preview)
+- Manifest: `manifests/liquid-glass-pack.manifest.json`
+
 ### @monok/native-services (Monok Native Core Services v0.2.0)
 - Tier: `official` | License: `MIT`
-- Summary: Shared Swift/Kotlin MonokNativeCore services (Haptics, data-driven ActionSheet, Alert, simple-text Toast, and theme payload) bridged to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). iOS Swift MonokNativeCore is verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, iPhoneSimulator26.5.sdk, 6/6 swift test passing); Android/UTS targets remain experimental pending SDK builds.
+- Summary: Shared Swift/Kotlin MonokNativeCore services (Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker ISO validation/clamping, and theme payload) bridged to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 7/7 tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, 0 warnings) cores are verified live on macOS Tahoe.
 - Use when: Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program; Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees
 - Avoid when: Rendering arbitrary custom child trees inside sheets or dialogs (use platform-owned @monok/solid-sheet or @monok/glass-sheet); Assuming production readiness before completing live Tahoe Xcode / Android SDK native build verification
-- Targets: swift/ios:uikit (source, preview, native-rebuild); kotlin/android:android-view (source, experimental, native-rebuild); react-native/ios:expo-modules (package, experimental, native-rebuild); uni-app/mp-weixin-webview:uts (uni-module, experimental)
+- Targets: swift/ios:uikit (source, preview, native-rebuild); kotlin/android:android-view (source, preview, native-rebuild); react-native/ios:expo-modules (package, experimental, native-rebuild); uni-app/mp-weixin-webview:uts (uni-module, experimental)
 - Manifest: `manifests/native-services.manifest.json`
 
 ### @monok/sheet-snap (Sheet Snap & Velocity Contract v0.2.0)
@@ -110,6 +134,14 @@ Total Indexed Items: 47
 - Targets: react/web (package, preview); vue/web (package, preview)
 - Manifest: `manifests/solid-alert-dialog.manifest.json`
 
+### @monok/solid-avatar-group (Sculpted Solid Avatar Group v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: HeroUI inspired overlapping avatar stack with sculpted surface cutout rings and automatic +N overflow counter.
+- Use when: Showing collaborators, reviewers, attendees, or contributors in tight card headers
+- Avoid when: Single standalone user profile display
+- Targets: react/web (package, preview); vue/web (package, preview)
+- Manifest: `manifests/solid-avatar-group.manifest.json`
+
 ### @monok/solid-button (Sculpted Solid Button v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/button@1.0.0`
 - Summary: Zero-blur sculpted solid action button with inset top rim highlight, WCAG AA calibrated action surface, and async pending/done feedback.
@@ -150,6 +182,22 @@ Total Indexed Items: 47
 - Targets: react/web (package, preview); vue/web (package, preview)
 - Manifest: `manifests/solid-collapsible.manifest.json`
 
+### @monok/solid-color-field (Sculpted Solid Color Field v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Monospace hex color input paired with live ColorSwatch preview and aria-invalid validation.
+- Use when: Theme editors and design-pack customization panels requiring exact hex entry
+- Avoid when: General free-form text input (use @monok/solid-input)
+- Targets: react/web (package, preview)
+- Manifest: `manifests/solid-color-field.manifest.json`
+
+### @monok/solid-color-swatch (Sculpted Solid Color Swatch v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Accessible color preview chip backed by zero-DOM hex validation and WCAG 2.1 readable foreground picking.
+- Use when: Design token previews, palette editors, and theme pickers
+- Avoid when: Multi-tone status tags (use Badge)
+- Targets: react/web (package, preview); vue/web (package, preview)
+- Manifest: `manifests/solid-color-swatch.manifest.json`
+
 ### @monok/solid-combobox (Sculpted Solid Combobox v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/combobox@1.0.0`
 - Summary: Filterable single-select combobox with live substring filtering, keyboard highlight traversal, and IME-composition-safe Enter selection.
@@ -165,6 +213,30 @@ Total Indexed Items: 47
 - Avoid when: Simple inline text filtering of a visible table or list (use @monok/solid-input); Mobile-only screens without hardware keyboard expectations (prefer @monok/solid-sheet)
 - Targets: react/web (package, preview)
 - Manifest: `manifests/solid-command-palette.manifest.json`
+
+### @monok/solid-context-menu (Sculpted Solid Context Menu v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/context-menu@1.0.0`
+- Summary: Base UI 1.0 inspired right-click pointer-anchored menu with disabled-item skipping, Arrow/Enter keyboard selection, shortcut labels, and outside click dismissal.
+- Use when: Desktop canvas, file-tree, or table-row secondary actions triggered via contextmenu
+- Avoid when: Primary visible buttons (use @monok/solid-dropdown-menu); Touch-only action lists (use @monok/solid-action-sheet)
+- Targets: react/web (package, preview)
+- Manifest: `manifests/solid-context-menu.manifest.json`
+
+### @monok/solid-copy-button (Sculpted Solid Copy Button v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Morphing clipboard button transitioning idle -> completed ('Copied') with automatic timed reset and safe clipboard API guard.
+- Use when: CLI install commands, API tokens, share links, and code snippet headers
+- Avoid when: Multi-step async network mutations (use @monok/solid-button)
+- Targets: react/web (package, preview); vue/web (package, preview)
+- Manifest: `manifests/solid-copy-button.manifest.json`
+
+### @monok/solid-countdown (Sculpted Solid CountDown v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/countdown@1.0.0`
+- Summary: Vant 4 / NutUI 4 inspired precision countdown timer with tabular numerals, days/centiseconds formatting, pause/resume/reset, and onFinish callback.
+- Use when: Flash-sale timers, OTP resend cooldowns, and session expiration counters
+- Avoid when: Static timestamps or historical event feeds (use @monok/solid-timeline)
+- Targets: react/web (package, preview); vue/web (package, preview); react-native/ios (package, preview)
+- Manifest: `manifests/solid-countdown.manifest.json`
 
 ### @monok/solid-data-table (Sculpted Solid Data Table v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -182,6 +254,22 @@ Total Indexed Items: 47
 - Targets: react/web (package, preview); vue/web (package, preview)
 - Manifest: `manifests/solid-dropdown-menu.manifest.json`
 
+### @monok/solid-fab (Sculpted Solid Floating Action Button v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Expandable floating action button revealing a vertical stack of quick menu actions.
+- Use when: Primary mobile/workspace creation actions such as New Issue, Upload, or Quick Note
+- Avoid when: Navigation across top-level tabs (use @monok/solid-floating-dock)
+- Targets: react/web (package, preview)
+- Manifest: `manifests/solid-fab.manifest.json`
+
+### @monok/solid-file-upload (Sculpted Solid File Upload v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/file-upload@1.0.0`
+- Summary: React Aria DropZone + FileTrigger inspired upload zone with MIME/extension accept matching, maxSizeBytes, maxFiles, rejection reporting, and removable file list.
+- Use when: Document, image, or manifest attachments requiring explicit client-side validation
+- Avoid when: Simple text input fields
+- Targets: react/web (package, preview)
+- Manifest: `manifests/solid-file-upload.manifest.json`
+
 ### @monok/solid-floating-dock (Sculpted Solid Floating Dock v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Zero-blur sculpted floating capsule bottom navigation dock with aria-current='page' active indication.
@@ -190,6 +278,14 @@ Total Indexed Items: 47
 - Targets: react/web (package, preview)
 - Manifest: `manifests/solid-floating-dock.manifest.json`
 
+### @monok/solid-form-field (Sculpted Solid Form Field v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Unified accessible form field wrapper linking label htmlFor, required indicator, description, and role='alert' error messages via aria-describedby and aria-invalid.
+- Use when: Wrapping Input, Textarea, Select, or Combobox controls with consistent accessible validation wiring
+- Avoid when: Read-only display rows with no editable form control
+- Targets: react/web (package, preview); vue/web (package, preview)
+- Manifest: `manifests/solid-form-field.manifest.json`
+
 ### @monok/solid-hold-to-confirm (Sculpted Solid Hold To Confirm v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/hold-to-confirm@1.0.0`
 - Summary: Press-and-hold confirmation button backed by @monok-ui/core createHoldToConfirmMachine requiring a sustained hold duration (pointer or Space/Enter key) before confirming, cancelling cleanly on early release and auto-resetting afterward.
@@ -197,6 +293,14 @@ Total Indexed Items: 47
 - Avoid when: Routine navigation, submit, or save actions (use @monok/solid-button); Multi-field or complex confirmation reviews requiring explanatory content (use @monok/solid-sheet)
 - Targets: react/web (package, preview); vue/web (package, preview); react-native/ios:fabric (package, experimental)
 - Manifest: `manifests/solid-hold-to-confirm.manifest.json`
+
+### @monok/solid-hover-card (Sculpted Solid Hover Card v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/hover-card@1.0.0`
+- Summary: React Aria PreviewTrigger / Radix HoverCard inspired floating preview panel with cancellable open/close delay timers and Escape dismissal.
+- Use when: Rich link, profile, or citation previews triggered on pointer hover or keyboard focus
+- Avoid when: Critical form inputs or mobile-first primary actions (use @monok/solid-popover or @monok/solid-sheet)
+- Targets: react/web (package, preview)
+- Manifest: `manifests/solid-hover-card.manifest.json`
 
 ### @monok/solid-input (Sculpted Solid Input v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/input@1.0.0`
@@ -213,6 +317,14 @@ Total Indexed Items: 47
 - Avoid when: Interactive toggle switches requiring user click input (use @monok/solid-switch); Long explanatory status text or multi-line warnings (use @monok/solid-toast or inline copy)
 - Targets: react/web (package, preview)
 - Manifest: `manifests/solid-live-pill.manifest.json`
+
+### @monok/solid-notice-bar (Sculpted Solid Notice Bar v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: TDesign Mobile inspired dismissible inline announcement strip supporting info and warning semantic tones.
+- Use when: Persistent maintenance announcements, non-blocking warnings, or inline feature tips
+- Avoid when: Transient action confirmations (use @monok/solid-toast); Blocking destructive confirmation (use @monok/solid-alert-dialog)
+- Targets: react/web (package, preview); vue/web (package, preview); react-native/ios (package, preview)
+- Manifest: `manifests/solid-notice-bar.manifest.json`
 
 ### @monok/solid-number-input (Sculpted Solid Number Input v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/number-input@1.0.0`
@@ -246,6 +358,14 @@ Total Indexed Items: 47
 - Targets: react/web (package, preview)
 - Manifest: `manifests/solid-popover.manifest.json`
 
+### @monok/solid-price (Sculpted Solid Price v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: NutUI 4 inspired e-commerce price formatter splitting currency symbol, comma-grouped integer part, and smaller decimal part with tabular numerals.
+- Use when: Product cards, checkout summaries, pricing tiers, and billing tables
+- Avoid when: Editable currency input fields (use @monok/solid-number-input or @monok/solid-input)
+- Targets: react/web (package, preview); vue/web (package, preview); react-native/ios (package, preview)
+- Manifest: `manifests/solid-price.manifest.json`
+
 ### @monok/solid-progress (Sculpted Solid Progress v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/progress@1.0.0`
 - Summary: Linear progress bar backed by @monok-ui/core createProgressMachine supporting determinate min/max percentage clamping and indeterminate loading states with role=progressbar ARIA attributes.
@@ -269,6 +389,22 @@ Total Indexed Items: 47
 - Avoid when: Continuous numeric adjustments or percentages (use @monok/solid-slider or @monok/solid-number-input); Binary like/favorite toggles (use @monok/solid-switch or @monok/solid-button)
 - Targets: react/web (package, preview); vue/web (package, preview)
 - Manifest: `manifests/solid-rating.manifest.json`
+
+### @monok/solid-result (Sculpted Solid Result v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Structured status feedback card (success, error, info, empty) with icon disc, title, description, and action slot.
+- Use when: Order confirmation screens, permission-denied states, submission outcomes, or empty views
+- Avoid when: Inline field validation messages (use @monok/solid-form-field)
+- Targets: react/web (package, preview); vue/web (package, preview); react-native/ios (package, preview)
+- Manifest: `manifests/solid-result.manifest.json`
+
+### @monok/solid-scroll-area (Sculpted Solid Scroll Area v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Thin-scrollbar bounded scroll container with touch momentum scrolling.
+- Use when: Sidebars, long option panels, code blocks, and constrained modal bodies
+- Avoid when: Massive virtualized tables requiring windowing
+- Targets: react/web (package, preview); vue/web (package, preview)
+- Manifest: `manifests/solid-scroll-area.manifest.json`
 
 ### @monok/solid-search-bar (Sculpted Solid Search Bar v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -294,6 +430,14 @@ Total Indexed Items: 47
 - Targets: react/web (package, preview); react-native/ios:reanimated (package, experimental); uni-app/mp-weixin-webview (package, experimental)
 - Manifest: `manifests/solid-sheet.manifest.json`
 
+### @monok/solid-signature-pad (Sculpted Solid Signature Pad v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/signature@1.0.0`
+- Summary: Vant 4 inspired zero-canvas SVG handwritten signature pad emitting crisp quadratic-midpoint SVG paths.
+- Use when: Delivery confirmations, contract sign-offs, and quick sketch inputs without canvas dependencies
+- Avoid when: Full raster illustration or rich-text drawing suites
+- Targets: react/web (package, preview)
+- Manifest: `manifests/solid-signature-pad.manifest.json`
+
 ### @monok/solid-slider (Sculpted Solid Slider v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/slider@1.0.0`
 - Summary: Inset-groove range slider with sculpted thumb, gradient fill track, step snapping, and accessible arrow/Home/End/Page keyboard adjustments.
@@ -301,6 +445,22 @@ Total Indexed Items: 47
 - Avoid when: Exact arbitrary numbers or currency amounts where typing is faster (use @monok/solid-input); Discrete 2–4 option mode switches (use SegmentedControl or @monok/solid-tabs)
 - Targets: react/web (package, preview); vue/web (package, preview)
 - Manifest: `manifests/solid-slider.manifest.json`
+
+### @monok/solid-split-pane (Sculpted Solid Split Pane v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/splitter@1.0.0`
+- Summary: Keyboard-accessible resizable SplitPane with horizontal/vertical orientation, role='separator', and clamped ratio math.
+- Use when: IDE panels, inspector sidebars, and desktop SaaS split layouts
+- Avoid when: Fixed mobile stacks where side-by-side panes are too narrow
+- Targets: react/web (package, preview)
+- Manifest: `manifests/solid-split-pane.manifest.json`
+
+### @monok/solid-statistic (Sculpted Solid Statistic v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Single tabular-numeral KPI metric display with label and optional up/down/flat delta indicator (zero charting).
+- Use when: Compact metric headers, counts, and status summaries without needing charts
+- Avoid when: Charts, sparklines, or data visualization engines (explicitly out of scope)
+- Targets: react/web (package, preview); vue/web (package, preview)
+- Manifest: `manifests/solid-statistic.manifest.json`
 
 ### @monok/solid-swipe-row (Sculpted Solid Swipe Row Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/swipe-row@1.0.0`
@@ -350,6 +510,14 @@ Total Indexed Items: 47
 - Targets: react/web (package, preview)
 - Manifest: `manifests/solid-ticket-card.manifest.json`
 
+### @monok/solid-timeline (Sculpted Solid Timeline v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Vertical chronological timeline list with tabular timestamps, titles, and concise descriptions.
+- Use when: Audit logs, release changelogs, order tracking milestones, and activity feeds
+- Avoid when: Interactive multi-step wizard navigation (use Steps); Agent reasoning traces (use ChainOfThought in @monok/solid-ai-v2)
+- Targets: react/web (package, preview); vue/web (package, preview)
+- Manifest: `manifests/solid-timeline.manifest.json`
+
 ### @monok/solid-toast (Sculpted Solid Toast v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/toast-queue@1.0.0`
 - Summary: Non-blocking floating toast queue and viewport backed by @monok-ui/core ToastQueueMachine with info, success, and error tones, auto-dismiss timers, and manual close controls.
@@ -374,18 +542,34 @@ Total Indexed Items: 47
 - Targets: react/web (package, preview)
 - Manifest: `manifests/solid-tooltip.manifest.json`
 
-### @monok/uni-app-sfc (uni-app Easycom SFCs & IndexBar v0.1.0)
+### @monok/solid-virtual-list (Sculpted Solid Virtual List v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/virtual-list@1.0.0`
+- Summary: Zero-DOM fixed-height viewport window calculator (@monok-ui/core ./virtual-list) with React VirtualList renderer for large lists.
+- Use when: Long scrollable lists with uniform row heights (logs, catalogs, feeds)
+- Avoid when: Short lists under 50 items where plain rendering is simpler
+- Targets: react/web (package, preview)
+- Manifest: `manifests/solid-virtual-list.manifest.json`
+
+### @monok/solid-watermark (Sculpted Solid Watermark v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single page-level <page-container> OverlayHost, deterministic IndexBar model, and easycom Vue 3 SFC templates (mk-button, mk-switch, mk-checkbox, mk-sheet, mk-action-sheet).
+- Summary: TDesign Mobile inspired zero-canvas tiled SVG data-URI watermark container with pointer-events:none overlay and HTML-escaped text.
+- Use when: Internal preview builds, confidential documents, or user-attributed screenshots
+- Avoid when: Canvas drawing or cryptographic DRM
+- Targets: react/web (package, preview); vue/web (package, preview)
+- Manifest: `manifests/solid-watermark.manifest.json`
+
+### @monok/uni-app-sfc (uni-app Easycom SFCs, IndexBar, CountDown & SwipeCell v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single page-level <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, and 10 easycom Vue 3 SFC templates (mk-button, mk-switch, mk-checkbox, mk-sheet, mk-action-sheet, mk-notice-bar, mk-price, mk-result, mk-count-down, mk-avatar-group).
 - Use when: Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals
-- Avoid when: Browser-only React/Vue apps (use @monok-ui/react or @monok-ui/vue); Calling native OS haptics/ActionSheet without @monok/native-services
+- Avoid when: Browser-only React/Vue apps (use @monok-ui/react or @monok-ui/vue)
 - Targets: uni-app/mp-weixin-webview (package, preview); uni-app/h5 (package, preview)
 - Manifest: `manifests/uni-app-sfc.manifest.json`
 
-### @monok/wc-primitives (Tier-2 Light DOM Web Components v0.2.0)
+### @monok/wc-primitives (Tier-2 Light DOM Web Components v0.3.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Tier-2 non-destructive Light DOM Web Components (mk-wc-button, mk-wc-switch, mk-wc-badge, mk-wc-checkbox, mk-wc-tabs, mk-wc-accordion) providing zero-Shadow-DOM interoperability for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.
-- Use when: Integrating Sculpted Solid button, switch, badge, checkbox, tabs, or accordion primitives into Svelte, SolidJS, Astro, Angular, or plain HTML without framework wrapper overhead; Ensuring global Monok Design Pack CSS tokens apply seamlessly without Shadow DOM encapsulation barriers
-- Avoid when: React or Vue applications where native Tier-1 packages (@monok-ui/react, @monok-ui/vue) provide tighter ergonomics; Complex overlay or AI suites that are currently React Web / Tier-1 only
+- Summary: Tier-2 non-destructive Light DOM Web Components (mk-wc-button, mk-wc-switch, mk-wc-badge, mk-wc-checkbox, mk-wc-tabs, mk-wc-accordion, mk-wc-dialog, mk-wc-slider, mk-wc-tooltip, mk-wc-rating) providing zero-Shadow-DOM interoperability for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.
+- Use when: Integrating Sculpted Solid interactive primitives into Svelte, SolidJS, Astro, Angular, or plain HTML without framework wrapper overhead; Ensuring global Monok Design Pack CSS tokens apply seamlessly without Shadow DOM encapsulation barriers
+- Avoid when: React or Vue applications where native Tier-1 packages (@monok-ui/react, @monok-ui/vue) provide tighter ergonomics
 - Targets: wc/web:light-dom (package, preview)
 - Manifest: `manifests/wc-primitives.manifest.json`

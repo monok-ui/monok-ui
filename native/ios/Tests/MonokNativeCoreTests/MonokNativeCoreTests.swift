@@ -91,4 +91,40 @@ final class MonokNativeCoreTests: XCTestCase {
         let afterDismiss = queue.dismiss(id: "3")
         XCTAssertEqual(afterDismiss.map { $0.id }, ["2"])
     }
+
+    func testDatePickerIsoValidationAndClamping() throws {
+        XCTAssertEqual(
+            MonokDatePickerService.parseIsoDate("2024-02-29"),
+            DatePickerParts(year: 2024, month: 2, day: 29)
+        )
+        XCTAssertNil(MonokDatePickerService.parseIsoDate("2026-02-29")) // not leap year
+        XCTAssertNil(MonokDatePickerService.parseIsoDate("2026-13-01"))
+        XCTAssertEqual(
+            MonokDatePickerService.clampIsoDate(
+                valueIso: "2026-11-01",
+                minIso: "2026-12-01",
+                maxIso: "2026-12-31"
+            ),
+            "2026-12-01"
+        )
+        XCTAssertEqual(
+            MonokDatePickerService.clampIsoDate(
+                valueIso: "2027-01-10",
+                minIso: "2026-12-01",
+                maxIso: "2026-12-31"
+            ),
+            "2026-12-31"
+        )
+
+        let req = DatePickerRequest(
+            presentationId: "dp-1",
+            mode: .date,
+            valueIso: "2026-12-26",
+            minIso: "2026-12-01",
+            maxIso: "2026-12-31",
+            title: "Select date"
+        )
+        let decoded = try JSONDecoder().decode(DatePickerRequest.self, from: JSONEncoder().encode(req))
+        XCTAssertEqual(decoded, req)
+    }
 }

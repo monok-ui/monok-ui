@@ -44,6 +44,7 @@ const componentFiles = [
   'batch6.css',
   'menus-and-calendar.css',
   'consumer-mobile.css',
+  'wave4.css',
 ];
 const componentCssChunks: string[] = [];
 

@@ -1,6 +1,6 @@
 {
   "name": "@monok-ui/wc",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "MIT",
   "type": "module",
   "description": "Tier-2 non-destructive Light DOM Web Components for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.",
@@ -73,6 +73,46 @@
       "types": "./dist/accordion-register.d.ts",
       "import": "./dist/accordion-register.js",
       "default": "./dist/accordion-register.js"
+    },
+    "./dialog": {
+      "types": "./dist/dialog.d.ts",
+      "import": "./dist/dialog.js",
+      "default": "./dist/dialog.js"
+    },
+    "./dialog/register": {
+      "types": "./dist/dialog-register.d.ts",
+      "import": "./dist/dialog-register.js",
+      "default": "./dist/dialog-register.js"
+    },
+    "./slider": {
+      "types": "./dist/slider.d.ts",
+      "import": "./dist/slider.js",
+      "default": "./dist/slider.js"
+    },
+    "./slider/register": {
+      "types": "./dist/slider-register.d.ts",
+      "import": "./dist/slider-register.js",
+      "default": "./dist/slider-register.js"
+    },
+    "./tooltip": {
+      "types": "./dist/tooltip.d.ts",
+      "import": "./dist/tooltip.js",
+      "default": "./dist/tooltip.js"
+    },
+    "./tooltip/register": {
+      "types": "./dist/tooltip-register.d.ts",
+      "import": "./dist/tooltip-register.js",
+      "default": "./dist/tooltip-register.js"
+    },
+    "./rating": {
+      "types": "./dist/rating.d.ts",
+      "import": "./dist/rating.js",
+      "default": "./dist/rating.js"
+    },
+    "./rating/register": {
+      "types": "./dist/rating-register.d.ts",
+      "import": "./dist/rating-register.js",
+      "default": "./dist/rating-register.js"
     }
   },
   "files": [

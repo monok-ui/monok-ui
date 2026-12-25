@@ -1,7 +1,7 @@
 {
   "name": "@monok-ui/mp",
-  "version": "0.1.0",
-  "description": "Official uni-app & Mini-Program platform connector (single page-level OverlayHost, hover-class helpers, MP class mapping)",
+  "version": "0.2.0",
+  "description": "Official uni-app & Mini-Program platform connector (single page-level OverlayHost, hover-class helpers, countdown, swipe-cell, Vue 3 easycom SFCs)",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -23,6 +23,14 @@
     "./index-bar": {
       "types": "./dist/index-bar.d.ts",
       "import": "./dist/index-bar.js"
+    },
+    "./countdown": {
+      "types": "./dist/countdown.d.ts",
+      "import": "./dist/countdown.js"
+    },
+    "./swipe-cell": {
+      "types": "./dist/swipe-cell.d.ts",
+      "import": "./dist/swipe-cell.js"
     },
     "./sfc/*": "./sfc/*"
   },

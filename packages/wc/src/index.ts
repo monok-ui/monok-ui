@@ -36,3 +36,29 @@ export {
   registerMonokAccordion,
   type MonokAccordionChangeDetail,
 } from './accordion.js';
+export {
+  MONOK_DIALOG_TAG,
+  MonokDialogElement,
+  registerMonokDialog,
+  type MonokDialogCloseReason,
+  type MonokDialogOpenChangeDetail,
+} from './dialog.js';
+export {
+  MONOK_SLIDER_TAG,
+  MonokSliderElement,
+  registerMonokSlider,
+  type MonokSliderOrientation,
+  type MonokSliderChangeDetail,
+} from './slider.js';
+export {
+  MONOK_TOOLTIP_TAG,
+  MonokTooltipElement,
+  registerMonokTooltip,
+  type MonokTooltipOpenChangeDetail,
+} from './tooltip.js';
+export {
+  MONOK_RATING_TAG,
+  MonokRatingElement,
+  registerMonokRating,
+  type MonokRatingChangeDetail,
+} from './rating.js';
