@@ -256,5 +256,16 @@
   },
   "files": [
     "dist"
-  ]
+  ],
+  "description": "Angular standalone components and signal bridges for Monok UI.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monok-ui/monok-ui.git",
+    "directory": "packages/angular"
+  },
+  "homepage": "https://monok-ui.github.io",
+  "bugs": "https://github.com/monok-ui/monok-ui/issues",
+  "publishConfig": {
+    "access": "public"
+  }
 }

@@ -286,5 +286,16 @@
   },
   "files": [
     "dist"
-  ]
+  ],
+  "description": "Vue 3 components and machine composables for Monok UI.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monok-ui/monok-ui.git",
+    "directory": "packages/vue"
+  },
+  "homepage": "https://monok-ui.github.io",
+  "bugs": "https://github.com/monok-ui/monok-ui/issues",
+  "publishConfig": {
+    "access": "public"
+  }
 }

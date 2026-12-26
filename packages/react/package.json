@@ -324,5 +324,15 @@
     "react": ">=18.0.0",
     "react-dom": ">=18.0.0"
   },
-  "description": "Accessible React components for Monok UI"
+  "description": "Accessible React components for Monok UI",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monok-ui/monok-ui.git",
+    "directory": "packages/react"
+  },
+  "homepage": "https://monok-ui.github.io",
+  "bugs": "https://github.com/monok-ui/monok-ui/issues",
+  "publishConfig": {
+    "access": "public"
+  }
 }

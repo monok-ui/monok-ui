@@ -37,5 +37,16 @@
   },
   "dependencies": {
     "@monok-ui/core": "workspace:*"
+  },
+  "description": "Framework-agnostic DOM helpers and overlay manager for Monok UI.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monok-ui/monok-ui.git",
+    "directory": "packages/dom"
+  },
+  "homepage": "https://monok-ui.github.io",
+  "bugs": "https://github.com/monok-ui/monok-ui/issues",
+  "publishConfig": {
+    "access": "public"
   }
 }

@@ -97,5 +97,20 @@
     "react-native": {
       "optional": false
     }
-  }
+  },
+  "description": "React Native components and runtime helpers for Monok UI.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monok-ui/monok-ui.git",
+    "directory": "packages/react-native"
+  },
+  "homepage": "https://monok-ui.github.io",
+  "bugs": "https://github.com/monok-ui/monok-ui/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.test.*"
+  ]
 }

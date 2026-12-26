@@ -23,5 +23,19 @@
   },
   "dependencies": {
     "@monok-ui/design-sculpted-solid": "workspace:*"
-  }
+  },
+  "description": "Compiled CSS, WXSS, and React Native style exports for the default Monok UI design pack.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monok-ui/monok-ui.git",
+    "directory": "packages/styles"
+  },
+  "homepage": "https://monok-ui.github.io",
+  "bugs": "https://github.com/monok-ui/monok-ui/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist"
+  ]
 }

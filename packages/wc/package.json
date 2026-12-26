@@ -917,7 +917,8 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "!dist/**/*.test.*"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json && node ../../scripts/copy-component-css.mjs",
@@ -927,5 +928,15 @@
   "dependencies": {
     "@monok-ui/core": "workspace:*",
     "@monok-ui/dom": "workspace:*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monok-ui/monok-ui.git",
+    "directory": "packages/wc"
+  },
+  "homepage": "https://monok-ui.github.io",
+  "bugs": "https://github.com/monok-ui/monok-ui/issues",
+  "publishConfig": {
+    "access": "public"
   }
 }

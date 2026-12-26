@@ -125,5 +125,16 @@
   },
   "devDependencies": {
     "postcss": "^8.5.0"
+  },
+  "description": "Default zero-blur Sculpted Solid design pack for Monok UI with scoped --mk-solid-* tokens.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monok-ui/monok-ui.git",
+    "directory": "design-packs/sculpted-solid"
+  },
+  "homepage": "https://monok-ui.github.io",
+  "bugs": "https://github.com/monok-ui/monok-ui/issues",
+  "publishConfig": {
+    "access": "public"
   }
 }
