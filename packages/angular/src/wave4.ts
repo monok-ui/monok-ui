@@ -8,7 +8,10 @@ import {
   type OnDestroy,
   type OnInit,
 } from '@angular/core';
-import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from '@angular/forms';
+import {
+  NG_VALUE_ACCESSOR,
+  type ControlValueAccessor,
+} from '@angular/forms';
 import {
   createAccordionMachine,
   createDialogMachine,
@@ -16,7 +19,6 @@ import {
   createProgressMachine,
   createRadioGroupMachine,
   createRatingMachine,
-  createSelectMachine,
   createSliderMachine,
   type AccordionEvent,
   type AccordionItemSpec,
@@ -38,15 +40,17 @@ import {
   type RatingEvent,
   type RatingProps,
   type RatingSnapshot,
-  type SelectEvent,
-  type SelectOptionSpec,
-  type SelectProps,
-  type SelectSnapshot,
   type SliderEvent,
   type SliderProps,
   type SliderSnapshot,
 } from '@monok-ui/core';
-import { createMachineSignal, type MachineSignalBridge } from './machine-signal.js';
+import {
+  createMachineSignal,
+  type MachineSignalBridge,
+} from './machine-signal.js';
+
+export * from './select.js';
+export { MkDropdownMenuComponent, MkPopoverComponent, MkTooltipDirective, type MkMenuEntry, type MkMenuItem } from './popups.js';
 
 @Component({
   selector: 'mk-accordion',
@@ -224,82 +228,6 @@ export class MkSliderComponent implements ControlValueAccessor, OnInit, OnChange
       this.bridge.send({ type: 'SET_BOUND', bound: 'max' });
     }
     this.onTouchedFn();
-  }
-
-  ngOnDestroy(): void {
-    this._bridge?.destroy();
-  }
-}
-
-@Component({
-  selector: 'mk-select',
-  standalone: true,
-  template: `
-    <div data-scope="select" data-part="root">
-      <button
-        type="button"
-        role="combobox"
-        data-scope="select"
-        data-part="trigger"
-        [attr.aria-expanded]="bridge.snapshot().open ? 'true' : 'false'"
-        [disabled]="bridge.snapshot().disabled"
-        (click)="bridge.send({ type: 'TOGGLE' })"
-      >
-        {{ bridge.snapshot().selectedOption?.label ?? placeholder }}
-      </button>
-      @if (bridge.snapshot().present) {
-        <div role="listbox" data-scope="select" data-part="listbox">
-          @for (item of items; track item.value) {
-            <button
-              type="button"
-              role="option"
-              data-scope="select"
-              data-part="option"
-              [disabled]="item.disabled"
-              [attr.aria-selected]="bridge.snapshot().value === item.value ? 'true' : 'false'"
-              (click)="bridge.send({ type: 'SELECT', value: item.value })"
-            >
-              {{ item.label }}
-            </button>
-          }
-        </div>
-      }
-    </div>
-  `,
-})
-export class MkSelectComponent implements OnInit, OnChanges, OnDestroy {
-  @Input() value?: string;
-  @Input() defaultValue?: string;
-  @Input() items: SelectOptionSpec[] = [];
-  @Input() placeholder = '请选择…';
-  @Input() disabled = false;
-  @Output() valueChange = new EventEmitter<string>();
-
-  private _bridge: MachineSignalBridge<SelectSnapshot, SelectEvent, SelectProps> | null = null;
-
-  private buildProps(): SelectProps {
-    return {
-      value: this.value,
-      defaultValue: this.defaultValue,
-      items: this.items,
-      disabled: this.disabled,
-      onValueChange: (next) => this.valueChange.emit(next),
-    };
-  }
-
-  get bridge(): MachineSignalBridge<SelectSnapshot, SelectEvent, SelectProps> {
-    if (!this._bridge) {
-      this._bridge = createMachineSignal(createSelectMachine(this.buildProps()));
-    }
-    return this._bridge;
-  }
-
-  ngOnInit(): void {
-    void this.bridge;
-  }
-
-  ngOnChanges(): void {
-    this._bridge?.replaceProps(this.buildProps());
   }
 
   ngOnDestroy(): void {

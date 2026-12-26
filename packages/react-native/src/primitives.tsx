@@ -110,9 +110,17 @@ export function Badge({ tone = 'neutral', children }: { tone?: SolidBadgeTone; c
 
 export interface NativeCheckboxProps extends CoreCheckboxProps {
   label?: string;
+  /** Help text below the label. */
+  description?: string;
+  'aria-label'?: string;
 }
 
-export function Checkbox({ label, ...coreProps }: NativeCheckboxProps) {
+export function Checkbox({
+  label,
+  description,
+  'aria-label': ariaLabel,
+  ...coreProps
+}: NativeCheckboxProps) {
   const { View, Pressable, Text } = getRnPrimitives();
   const { tokens, haptics } = useMonokNative();
   const [snapshot, send] = useRnMachine(createCheckboxMachine, coreProps);
@@ -138,6 +146,10 @@ export function Checkbox({ label, ...coreProps }: NativeCheckboxProps) {
           checked: snapshot.indeterminate ? 'mixed' : snapshot.checked === true,
           disabled: snapshot.disabled,
         }}
+        aria-checked={snapshot.indeterminate ? 'mixed' : snapshot.checked === true}
+        aria-label={label ?? ariaLabel}
+        accessibilityHint={description}
+        hitSlop={12}
         disabled={snapshot.disabled}
         onPressIn={() => send({ type: 'PRESS_START' })}
         onPressOut={() => send({ type: 'PRESS_END' })}
@@ -150,10 +162,17 @@ export function Checkbox({ label, ...coreProps }: NativeCheckboxProps) {
       >
         <Text style={styles.indicatorStyle}>{glyph}</Text>
       </Pressable>
-      {label ? (
-        <Text style={styles.labelStyle} onPress={() => send({ type: 'TOGGLE' })}>
-          {label}
-        </Text>
+      {label || description ? (
+        <View style={{ flexShrink: 1, gap: 2 }}>
+          {label ? (
+            <Text style={styles.labelStyle} onPress={() => send({ type: 'TOGGLE' })}>
+              {label}
+            </Text>
+          ) : null}
+          {description ? (
+            <Text style={{ fontSize: 13, color: tokens.colors.fgSecondary }}>{description}</Text>
+          ) : null}
+        </View>
       ) : null}
     </View>
   );
@@ -166,9 +185,16 @@ export interface NativeInputProps {
   description?: string;
   placeholder?: string;
   disabled?: boolean;
+  /** Error text below the field. Also marks the field invalid. */
+  error?: string;
   invalid?: boolean;
   clearable?: boolean;
   onValueChange?: (value: string) => void;
+  onBlur?: () => void;
+  onSubmit?: () => void;
+  'aria-label'?: string;
+  /** Props for the `TextInput` inside, such as `keyboardType` or `secureTextEntry`. */
+  inputProps?: Record<string, unknown>;
 }
 
 export function Input({
@@ -176,16 +202,21 @@ export function Input({
   description,
   placeholder,
   disabled,
+  error,
   invalid,
   clearable,
+  onBlur,
+  onSubmit,
+  'aria-label': ariaLabel,
+  inputProps,
   ...coreProps
 }: NativeInputProps) {
   const { View, Text, TextInput, Pressable } = getRnPrimitives();
-  const { tokens } = useMonokNative();
+  const { tokens, messages } = useMonokNative();
   const [snapshot, send] = useRnMachine(createInputMachine, {
     ...coreProps,
     disabled,
-    invalid,
+    invalid: invalid || Boolean(error),
     clearable,
   });
   const styles = useMemo(
@@ -205,23 +236,44 @@ export function Input({
       {label ? <Text style={styles.labelStyle}>{label}</Text> : null}
       <View data-part="field" style={styles.fieldStyle}>
         <ControlInput
+          {...inputProps}
           data-part="control"
-          accessibilityLabel={label ?? placeholder}
+          // React Native's text field ignores `aria-label`.
+          accessibilityLabel={label ?? ariaLabel ?? placeholder}
+          aria-label={label ?? ariaLabel ?? placeholder}
+          selectionColor={tokens.colors.accent}
+          accessibilityHint={error ?? description}
           value={snapshot.value}
           placeholder={placeholder}
           placeholderTextColor={tokens.colors.fgMuted}
           editable={!snapshot.disabled && !snapshot.readOnly}
           onFocus={() => send({ type: 'FOCUS' })}
-          onBlur={() => send({ type: 'BLUR' })}
+          onBlur={() => {
+            send({ type: 'BLUR' });
+            onBlur?.();
+          }}
+          onSubmitEditing={onSubmit}
           onChangeText={(text: string) => send({ type: 'CHANGE', value: text })}
           style={styles.inputStyle}
         />
         {snapshot.showClear ? (
-          <Pressable data-part="clear-trigger" onPress={() => send({ type: 'CLEAR' })}>
-            <Text style={{ fontSize: 11, color: tokens.colors.fgSecondary }}>清除</Text>
+          <Pressable
+            data-part="clear-trigger"
+            role="button"
+            aria-label={messages.clear}
+            hitSlop={8}
+            style={{ width: 28, height: 28, alignItems: 'center', justifyContent: 'center' }}
+            onPress={() => send({ type: 'CLEAR' })}
+          >
+            <Text style={{ fontSize: 18, color: tokens.colors.fgSecondary }}>×</Text>
           </Pressable>
         ) : null}
       </View>
+      {error ? (
+        <Text role="alert" style={{ fontSize: 13, color: tokens.colors.danger }}>
+          {error}
+        </Text>
+      ) : null}
       {description ? <Text style={styles.descriptionStyle}>{description}</Text> : null}
     </View>
   );

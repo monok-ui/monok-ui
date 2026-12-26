@@ -1,0 +1,471 @@
+import { booleanAttribute, Component, computed, ContentChild, ContentChildren, Directive, ElementRef, EventEmitter, inject, Input, numberAttribute, Output, ViewChild, ViewContainerRef, type AfterViewChecked, type ComponentRef, type OnChanges, type QueryList } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import {
+  createDialogMachine,
+  createMenuMachine,
+  createPopoverMachine,
+  createTooltipMachine,
+  type DialogDismissReason,
+  type DialogEvent,
+  type DialogPresentation,
+  type DialogProps,
+  type DialogSnapshot,
+  type FloatingAlign,
+  type FloatingSide,
+  type MenuEvent,
+  type MenuItemSpec,
+  type MenuProps,
+  type MenuSnapshot,
+  type PopoverEvent,
+  type PopoverProps,
+  type PopoverSnapshot,
+  type PresenceMode,
+  type TooltipEvent,
+  type TooltipMachine,
+  type TooltipProps,
+  type TooltipSnapshot,
+} from '@monok-ui/core';
+import {
+  connectPopover,
+  connectTooltip,
+  createDialogControl,
+  createMenuControl,
+  createPartBinding,
+  resolveTriggerElement,
+  type DomPartProps,
+  type PartBinding,
+  type PopupOptions,
+} from '@monok-ui/dom';
+import { injectMessages } from './i18n.js';
+import { MkAfterRenderDirective, MkIconComponent, MkPartDirective, MkPopupDirective, MkPortalDirective, MkSlotDirective, MkTriggerDirective, type MkSlotContext } from './internal/directives.js';
+import { MachineComponent } from './internal/host.js';
+
+/** What menus, popovers and dialogs have in common: a trigger, slots and an open state. */
+@Directive()
+abstract class TriggeredComponent<TSnapshot, TEvent, TProps> extends MachineComponent<
+  TSnapshot,
+  TEvent,
+  TProps
+> {
+  /** Open state. Use with `[(open)]`. */
+  @Input() open?: boolean;
+  @Input({ transform: booleanAttribute }) defaultOpen = false;
+  @Output() readonly openChange = new EventEmitter<boolean>();
+
+  @ContentChild(MkTriggerDirective) protected trigger?: MkTriggerDirective;
+  @ContentChildren(MkSlotDirective) private slots?: QueryList<MkSlotDirective>;
+
+  protected abstract readonly scope: string;
+  protected abstract triggerPart(): DomPartProps;
+  protected abstract close(): void;
+
+  protected slot(name: string): MkSlotDirective | undefined {
+    return this.slots?.find((slot) => slot.mkSlot === name);
+  }
+
+  protected readonly slotContext: MkSlotContext = { item: undefined, close: () => this.close() };
+
+  protected itemContext(item: unknown): MkSlotContext {
+    return { ...this.slotContext, item };
+  }
+
+  protected override onRendered(): void {
+    this.trigger?.apply(this.triggerPart(), this.scope);
+  }
+}
+
+export interface MkMenuItem extends MenuItemSpec {
+  type?: 'item';
+  /** Keyboard hint after the label. Display only. */
+  shortcut?: string;
+  /** Runs when this item is chosen. */
+  onSelect?: () => void;
+}
+
+export type MkMenuEntry = MkMenuItem | { type: 'separator' } | { type: 'label'; label: string };
+
+const isAction = (entry: MkMenuEntry): entry is MkMenuItem =>
+  entry.type !== 'separator' && entry.type !== 'label';
+
+@Component({
+  selector: 'mk-dropdown-menu',
+  standalone: true,
+  imports: [MkAfterRenderDirective, MkPartDirective, MkPopupDirective, MkPortalDirective, NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <ng-container [mkAfterRender]="afterRender" />
+    <ng-content select="[mkTrigger]" />
+    @if (snapshot().present) {
+      <div #menu mkPortal [mkPart]="parts().content" [mkPopup]="popup">
+        @for (entry of items; track $index) {
+          @if (entry.type === 'separator') {
+            <div [mkPart]="parts().separator"></div>
+          } @else if (entry.type === 'label') {
+            <div [mkPart]="parts().label">{{ entry.label }}</div>
+          } @else {
+            <div [mkPart]="itemParts().get(entry)!">
+              @if (slot('icon'); as slot) {
+                <ng-container [ngTemplateOutlet]="slot.template" [ngTemplateOutletContext]="itemContext(entry)" />
+              }
+              <span data-scope="field" data-part="text">{{ entry.label }}</span>
+              @if (entry.shortcut) {
+                <span data-scope="menu" data-part="shortcut">{{ entry.shortcut }}</span>
+              }
+            </div>
+          }
+        }
+      </div>
+    }
+  `,
+})
+export class MkDropdownMenuComponent extends TriggeredComponent<MenuSnapshot, MenuEvent, MenuProps> {
+  /** Actions, separators and section labels. */
+  @Input() items: MkMenuEntry[] = [];
+  /** Preferred side. Flips when there is no room. */
+  @Input() side: FloatingSide = 'bottom';
+  /** Alignment along the trigger. */
+  @Input() align: FloatingAlign = 'start';
+  /** Gap between trigger and menu, in pixels. */
+  @Input({ transform: numberAttribute }) sideOffset = 6;
+  @Output() readonly select = new EventEmitter<MkMenuItem>();
+
+  @ViewChild('menu') private menu?: ElementRef<HTMLElement>;
+  private focused: unknown[] = [];
+  private readonly control = createMenuControl({
+    id: this.uid,
+    send: this.send,
+    getTrigger: () => this.trigger?.element ?? null,
+    getSnapshot: () => this.bridge.snapshot(),
+  });
+
+  protected readonly scope = 'menu';
+  protected readonly parts = computed(() => this.control.connect(this.snapshot()));
+  protected readonly itemParts = computed(
+    () => new Map(this.items.filter(isAction).map((item) => [item, this.parts().getItem(item)]))
+  );
+  protected readonly popup = (): PopupOptions => ({
+    id: this.uid,
+    kind: 'menu',
+    open: this.bridge.snapshot().open,
+    anchor: this.trigger?.element,
+    placement: { side: this.side, align: this.align, sideOffset: this.sideOffset },
+    onRequestClose: () => this.close(),
+  });
+
+  protected override createMachine = createMenuMachine;
+
+  protected override readProps(): MenuProps {
+    return {
+      items: this.items.filter(isAction),
+      open: this.open,
+      defaultOpen: this.defaultOpen,
+      onOpenChange: (open) => this.openChange.emit(open),
+      onSelect: (item) => {
+        (item as MkMenuItem).onSelect?.();
+        this.select.emit(item as MkMenuItem);
+      },
+    };
+  }
+
+  protected override triggerPart(): DomPartProps {
+    return this.parts().trigger;
+  }
+
+  protected override close(): void {
+    this.send({ type: 'CLOSE' });
+  }
+
+  protected override onRendered(): void {
+    super.onRendered();
+    const { open, highlightedId } = this.bridge.snapshot();
+    if (open === this.focused[0] && highlightedId === this.focused[1]) return;
+    this.focused = [open, highlightedId];
+    this.control.focusHighlighted(this.bridge.snapshot(), this.menu?.nativeElement ?? null);
+  }
+}
+
+@Component({
+  selector: 'mk-popover',
+  standalone: true,
+  imports: [MkAfterRenderDirective, MkPartDirective, MkPopupDirective, MkPortalDirective, NgTemplateOutlet],
+  host: { style: 'display: contents', '[attr.aria-label]': 'null' },
+  template: `
+    <ng-container [mkAfterRender]="afterRender" />
+    <ng-content select="[mkTrigger]" />
+    @if (snapshot().present) {
+      <div mkPortal [mkPart]="parts().content" [mkPopup]="popup">
+        @if (slot('content'); as slot) {
+          <ng-container [ngTemplateOutlet]="slot.template" [ngTemplateOutletContext]="slotContext" />
+        }
+        <ng-content />
+      </div>
+    }
+  `,
+})
+export class MkPopoverComponent extends TriggeredComponent<
+  PopoverSnapshot,
+  PopoverEvent,
+  PopoverProps
+> {
+  /** Preferred side. Flips when there is no room. */
+  @Input() side: FloatingSide = 'bottom';
+  /** Alignment along the trigger. */
+  @Input() align: FloatingAlign = 'start';
+  /** Gap between trigger and popover, in pixels. */
+  @Input({ transform: numberAttribute }) sideOffset = 8;
+  /** Returns the element to focus on open. Defaults to the first focusable element. */
+  @Input() initialFocus?: () => HTMLElement | null | undefined;
+  @Input('aria-label') ariaLabel?: string;
+
+  protected readonly scope = 'popover';
+  protected readonly parts = computed(() =>
+    connectPopover(this.snapshot(), this.send, {
+      id: this.uid,
+      triggerId: this.trigger?.element.id,
+      ariaLabel: this.ariaLabel,
+    })
+  );
+  protected readonly popup = (): PopupOptions => ({
+    id: this.uid,
+    kind: 'popover',
+    open: this.bridge.snapshot().open,
+    anchor: this.trigger?.element,
+    placement: { side: this.side, align: this.align, sideOffset: this.sideOffset },
+    initialFocus: this.initialFocus,
+    onRequestClose: () => this.close(),
+  });
+
+  protected override createMachine = createPopoverMachine;
+
+  protected override readProps(): PopoverProps {
+    return {
+      open: this.open,
+      defaultOpen: this.defaultOpen,
+      onOpenChange: (open) => this.openChange.emit(open),
+    };
+  }
+
+  protected override triggerPart(): DomPartProps {
+    return this.parts().trigger;
+  }
+
+  protected override close(): void {
+    this.send({ type: 'CLOSE' });
+  }
+}
+
+@Component({
+  selector: 'mk-dialog',
+  standalone: true,
+  imports: [MkAfterRenderDirective, MkIconComponent, MkPartDirective, MkPopupDirective, MkPortalDirective, NgTemplateOutlet],
+  host: { style: 'display: contents', '[attr.aria-label]': 'null', '[attr.title]': 'null' },
+  template: `
+    <ng-container [mkAfterRender]="afterRender" />
+    <ng-content select="[mkTrigger]" />
+    @if (snapshot().present) {
+      <div mkPortal [mkPart]="parts().backdrop">
+        <div [mkPart]="parts().content" [mkPopup]="popup" [attr.data-size]="size" [attr.aria-label]="ariaLabel">
+          @if (title) {
+            <h2 [mkPart]="parts().title">{{ title }}</h2>
+          }
+          @if (description) {
+            <p [mkPart]="parts().description">{{ description }}</p>
+          }
+          @if (slot('content'); as slot) {
+            <ng-container [ngTemplateOutlet]="slot.template" [ngTemplateOutletContext]="slotContext" />
+          }
+          <ng-content />
+          @if (slot('footer'); as slot) {
+            <div [mkPart]="parts().footer">
+              <ng-container [ngTemplateOutlet]="slot.template" [ngTemplateOutletContext]="slotContext" />
+            </div>
+          }
+          @if (closeButton) {
+            <button [mkPart]="parts().closeTrigger"><mk-icon name="close" /></button>
+          }
+        </div>
+      </div>
+    }
+  `,
+})
+export class MkDialogComponent extends TriggeredComponent<DialogSnapshot, DialogEvent, DialogProps> {
+  /** Heading, also used as the accessible name. Without it, pass `aria-label`. */
+  @Input() title?: string;
+  /** One or two sentences under the title. */
+  @Input() description?: string;
+  /** Maximum width: 400, 520 or 720 pixels. */
+  @Input() size: 'sm' | 'md' | 'lg' = 'sm';
+  /** `sheet` attaches the panel to the bottom edge. */
+  @Input() presentation: DialogPresentation = 'dialog';
+  /** Shows the close button in the corner. */
+  @Input() closeButton = true;
+  /** Closes when the backdrop is clicked. */
+  @Input() closeOnBackdrop = true;
+  /** Closes on Escape. */
+  @Input() closeOnEscape = true;
+  /** `animated` keeps the panel mounted until its exit transition ends. */
+  @Input() presenceMode: PresenceMode = 'immediate';
+  /** Returns the element to focus on open. Defaults to the first focusable element. */
+  @Input() initialFocus?: () => HTMLElement | null | undefined;
+  @Input('aria-label') ariaLabel?: string;
+  /** Fires when something asks the dialog to close, with the reason. */
+  @Output() readonly closed = new EventEmitter<DialogDismissReason>();
+
+  private readonly messages = injectMessages();
+  private readonly control = createDialogControl({ id: this.uid, send: this.send });
+
+  protected readonly scope = 'dialog';
+  protected readonly parts = computed(() =>
+    this.control.connect(this.snapshot(), {
+      hasTitle: Boolean(this.title),
+      hasDescription: Boolean(this.description),
+      closeLabel: this.messages().close,
+    })
+  );
+  protected readonly popup = (): PopupOptions => ({
+    id: this.uid,
+    kind: 'dialog',
+    open: this.bridge.snapshot().open,
+    anchor: this.trigger?.element,
+    closeOnEscape: this.closeOnEscape,
+    initialFocus: this.initialFocus,
+    onRequestClose: () => this.closeDialog('escape'),
+  });
+
+  protected override createMachine = createDialogMachine;
+
+  protected override readProps(): DialogProps {
+    return {
+      open: this.open,
+      defaultOpen: this.defaultOpen,
+      presentation: this.presentation,
+      closeOnBackdrop: this.closeOnBackdrop,
+      closeOnEscape: this.closeOnEscape,
+      presenceMode: this.presenceMode,
+      onOpenChange: (open, reason) => {
+        this.openChange.emit(open);
+        if (!open) this.closed.emit(reason ?? 'programmatic');
+      },
+    };
+  }
+
+  protected override triggerPart(): DomPartProps {
+    return this.parts().trigger;
+  }
+
+  protected override close(): void {
+    this.closeDialog('close-trigger');
+  }
+
+  openDialog(): void {
+    this.send({ type: 'OPEN' });
+  }
+
+  closeDialog(reason: DialogDismissReason = 'programmatic'): void {
+    this.send({ type: 'REQUEST_CLOSE', reason });
+  }
+}
+
+/** Rendered by `mkTooltip`. Not meant to be used on its own. */
+@Component({
+  selector: 'mk-tooltip-panel',
+  standalone: true,
+  imports: [MkPartDirective, MkPopupDirective, MkPortalDirective],
+  host: { style: 'display: contents' },
+  template: `
+    @if (part) {
+      <div mkPortal [mkPart]="part" [mkPopup]="popup">{{ text }}</div>
+    }
+  `,
+})
+export class MkTooltipPanelComponent {
+  @Input() part?: DomPartProps;
+  @Input() popup!: () => PopupOptions;
+  @Input() text = '';
+}
+
+/** Names a control on hover or keyboard focus: `<mk-button mkTooltip="Copies the link">`. */
+@Directive({ selector: '[mkTooltip]', standalone: true })
+export class MkTooltipDirective
+  extends MachineComponent<TooltipSnapshot, TooltipEvent, TooltipProps>
+  implements OnChanges, AfterViewChecked
+{
+  /** Short text. Never put the only copy of important information here. */
+  @Input({ required: true }) mkTooltip = '';
+  /** Turns the tooltip off. */
+  @Input({ transform: booleanAttribute }) tooltipDisabled = false;
+  /** Hover time before showing, in milliseconds. Keyboard focus shows it at once. */
+  @Input({ transform: numberAttribute }) tooltipOpenDelayMs?: number;
+  /** Time before hiding, in milliseconds. */
+  @Input({ transform: numberAttribute }) tooltipCloseDelayMs?: number;
+  /** Preferred side. Flips when there is no room. */
+  @Input() tooltipSide: FloatingSide = 'top';
+  /** Alignment along the element. */
+  @Input() tooltipAlign: FloatingAlign = 'center';
+
+  private readonly container = inject(ViewContainerRef);
+  private panel: ComponentRef<MkTooltipPanelComponent> | null = null;
+  private binding: PartBinding | null = null;
+  private target: HTMLElement | null = null;
+  private stop = () => {};
+
+  private machine?: TooltipMachine;
+
+  protected override createMachine(props: TooltipProps): TooltipMachine {
+    return (this.machine = createTooltipMachine(props));
+  }
+
+  override ngOnInit(): void {
+    super.ngOnInit();
+    // Subscribed after the bridge, so its signal is up to date when this renders.
+    this.stop = this.machine!.subscribe(() => this.render());
+  }
+
+  protected override readProps(): TooltipProps {
+    return {
+      disabled: this.tooltipDisabled,
+      openDelayMs: this.tooltipOpenDelayMs,
+      closeDelayMs: this.tooltipCloseDelayMs,
+    };
+  }
+
+  private readonly popup = (): PopupOptions => ({
+    id: this.uid,
+    kind: 'tooltip',
+    open: this.bridge.snapshot().open,
+    anchor: this.target,
+    placement: { side: this.tooltipSide, align: this.tooltipAlign, sideOffset: 8 },
+    onRequestClose: () => this.send({ type: 'ESCAPE' }),
+  });
+
+  private render(): void {
+    if (!this.binding) return;
+    const snapshot = this.bridge.snapshot();
+    const parts = connectTooltip(snapshot, this.send, { id: this.uid });
+    this.binding.update(parts.trigger);
+    if (!snapshot.open) {
+      this.panel?.destroy();
+      this.panel = null;
+      return;
+    }
+    this.panel ??= this.container.createComponent(MkTooltipPanelComponent);
+    this.panel.setInput('part', parts.content);
+    this.panel.setInput('popup', this.popup);
+    this.panel.setInput('text', this.mkTooltip);
+    this.panel.changeDetectorRef.detectChanges();
+  }
+
+  ngAfterViewChecked(): void {
+    if (this.binding) return;
+    this.target = resolveTriggerElement(this.host);
+    this.binding = createPartBinding(this.target);
+    this.render();
+  }
+
+  override ngOnDestroy(): void {
+    this.stop();
+    this.panel?.destroy();
+    this.binding?.destroy();
+    super.ngOnDestroy();
+  }
+}

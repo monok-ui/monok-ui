@@ -80,11 +80,10 @@ describe('Batch 5A React feedback & overlay primitives', () => {
           React.createElement(Progress, { value: 64 }),
           React.createElement(Avatar, { fallback: 'MK' }),
           React.createElement(AlertBanner, { tone: 'success', title: 'Synced', description: '21 manifests ready' }),
-          React.createElement(
-            Tooltip,
-            { content: 'Copy SHA-256' },
-            React.createElement('button', { id: 'tip-trigger' }, 'Copy')
-          ),
+          React.createElement(Tooltip, {
+            content: 'Copy SHA-256',
+            children: React.createElement('button', { id: 'tip-trigger' }, 'Copy'),
+          }),
           React.createElement(
             Popover,
             { trigger: React.createElement('span', { id: 'pop-trigger' }, 'Menu') },
@@ -109,12 +108,13 @@ describe('Batch 5A React feedback & overlay primitives', () => {
     await act(async () => {
       popTrigger.click();
     });
-    expect(container.querySelector('[data-scope="popover"][data-part="content"]')).not.toBeNull();
+    expect(document.querySelector('[data-scope="popover"][data-part="content"]')).not.toBeNull();
 
-    const tipWrapper = container.querySelector('[data-scope="tooltip"][data-part="root"]') as HTMLElement;
+    const tipTrigger = container.querySelector('#tip-trigger') as HTMLElement;
     await act(async () => {
-      tipWrapper.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+      tipTrigger.focus();
     });
+    expect(document.querySelector('[role="tooltip"]')?.textContent).toBe('Copy SHA-256');
     await act(async () => {
       root.unmount();
     });

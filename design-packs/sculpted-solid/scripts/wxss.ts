@@ -1,0 +1,57 @@
+import postcss, { type AtRule, type Container } from 'postcss';
+
+/** Browser-only conditions. Mini-programs have no pointer hover, forced colors or contrast setting. */
+const DROPPED_MEDIA = /forced-colors|prefers-contrast|hover\s*:|prefers-reduced-transparency/;
+/** Parts of a selector that mini-program components cannot match. */
+const UNSUPPORTED = /[[\]*]|:has\(|:hover|:focus|:is\(|:where\(|::-webkit-|::placeholder/;
+
+const word = (value: string) => value.replace(/[^\w-]/g, '-');
+
+/** Turns one selector into classes, or returns `null` when a mini-program has no equivalent. */
+function toClasses(selector: string): string | null {
+  const converted = selector
+    .replace(/\[data-mk-design="solid"\]\s+/g, '')
+    .replace(/\[data-scope="([\w-]+)"\]\[data-part="([\w-]+)"\]/g, '.mk-solid-$1__$2')
+    .replace(/\[data-part="([\w-]+)"\]/g, '.mk-solid-part__$1')
+    .replace(/:not\(\[(?:aria-)?disabled(?:="true")?\]\)/g, ':not(.mk-disabled)')
+    .replace(/\[(?:aria-)?disabled(?:="true")?\]/g, '.mk-disabled')
+    .replace(/\[hidden\]/g, '.mk-hidden')
+    .replace(/\[data-([\w-]+)="true"\]/g, '.mk-$1')
+    .replace(/\[data-([\w-]+)="([^"]+)"\]/g, (_, name: string, value: string) => `.mk-${name}-${word(value)}`)
+    .replace(/\[data-([\w-]+)\]/g, '.mk-$1')
+    .replace(/:disabled/g, '.mk-disabled')
+    .trim();
+  return UNSUPPORTED.test(converted) ? null : converted;
+}
+
+/**
+ * Mini-program stylesheet. Rules are flattened out of cascade layers and matched by class,
+ * because components there are isolated and cannot be reached through ancestors or attributes.
+ */
+export function toWxss(css: string): string {
+  const sheet = postcss.parse(css);
+  sheet.walkAtRules('media', (rule) => {
+    if (DROPPED_MEDIA.test(rule.params)) rule.remove();
+  });
+  sheet.walkAtRules('layer', (rule: AtRule) => {
+    if (rule.nodes) rule.replaceWith(rule.nodes);
+    else rule.remove();
+  });
+  sheet.walkRules((rule) => {
+    if (rule.parent?.type === 'atrule' && (rule.parent as AtRule).name.endsWith('keyframes')) return;
+    const selectors = [...new Set(rule.selectors.map(toClasses).filter((s): s is string => s !== null))];
+    if (selectors.length === 0) rule.remove();
+    else rule.selectors = selectors;
+  });
+  sheet.walkComments((comment) => comment.remove());
+  const prune = (container: Container) => {
+    container.each((node) => {
+      if ('nodes' in node && node.nodes) {
+        prune(node as Container);
+        if (node.nodes.length === 0) node.remove();
+      }
+    });
+  };
+  prune(sheet);
+  return sheet.toString().trim();
+}

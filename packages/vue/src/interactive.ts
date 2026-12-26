@@ -1,4 +1,4 @@
-import { defineComponent, h, useId, type PropType } from 'vue';
+import { defineComponent, h, type PropType } from 'vue';
 import {
   createCollapsibleMachine,
   createHoldToConfirmMachine,
@@ -6,77 +6,10 @@ import {
   createPaginationMachine,
   createProgressMachine,
   createRatingMachine,
-  createSelectMachine,
-  type SelectOptionSpec,
 } from '@monok-ui/core';
 import { useMachine } from './use-machine.js';
 
-export const MkSelect = defineComponent({
-  name: 'MkSelect',
-  props: {
-    modelValue: { type: String, default: undefined },
-    defaultValue: { type: String, default: undefined },
-    items: { type: Array as PropType<SelectOptionSpec[]>, required: true },
-    placeholder: { type: String, default: '请选择…' },
-    disabled: { type: Boolean, default: false },
-  },
-  emits: ['update:modelValue', 'change'],
-  setup(props, { emit }) {
-    const listId = useId();
-    const { snapshot, send } = useMachine(createSelectMachine, () => ({
-      value: props.modelValue,
-      defaultValue: props.defaultValue,
-      items: props.items,
-      disabled: props.disabled,
-      onValueChange: (val: string) => {
-        emit('update:modelValue', val);
-        emit('change', val);
-      },
-    }));
-
-    return () => {
-      const snap = snapshot.value;
-      return h('div', { 'data-scope': 'select', 'data-part': 'root' }, [
-        h(
-          'button',
-          {
-            type: 'button',
-            role: 'combobox',
-            'aria-expanded': snap.open ? 'true' : 'false',
-            'aria-controls': listId,
-            disabled: snap.disabled,
-            'data-scope': 'select',
-            'data-part': 'trigger',
-            onClick: () => send({ type: 'TOGGLE' }),
-          },
-          [h('span', snap.selectedOption?.label ?? props.placeholder), h('span', { 'aria-hidden': 'true' }, '⌄')]
-        ),
-        snap.present
-          ? h(
-              'div',
-              { id: listId, role: 'listbox', 'data-scope': 'select', 'data-part': 'listbox' },
-              props.items.map((item) =>
-                h(
-                  'button',
-                  {
-                    key: item.value,
-                    type: 'button',
-                    role: 'option',
-                    'aria-selected': snap.value === item.value ? 'true' : 'false',
-                    disabled: item.disabled,
-                    'data-scope': 'select',
-                    'data-part': 'option',
-                    onClick: () => send({ type: 'SELECT', value: item.value }),
-                  },
-                  item.label
-                )
-              )
-            )
-          : null,
-      ]);
-    };
-  },
-});
+export { MkSelect, type VueSelectItem } from './select.js';
 
 export const MkNumberInput = defineComponent({
   name: 'MkNumberInput',

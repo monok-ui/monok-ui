@@ -1,0 +1,184 @@
+import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { computeFloatingPosition, type FloatingAlign, type FloatingSide } from '@monok-ui/core';
+import { getSolidPopupRnStyles } from '@monok-ui/styles/rn';
+import { useMonokNative } from '../provider.js';
+import { getRnPrimitives, type RnMeasurable } from '../runtime.js';
+
+const FILL = { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 } as const;
+const PADDING = 8;
+
+export function usePopupStyles() {
+  const { tokens } = useMonokNative();
+  return useMemo(() => getSolidPopupRnStyles(tokens), [tokens]);
+}
+
+/** Shows its children in the provider's layer above the app. */
+export function Portal({ children }: { children: ReactNode }) {
+  const id = useId();
+  const { mountPortal, unmountPortal } = useMonokNative();
+  useLayoutEffect(() => {
+    mountPortal(id, children);
+  });
+  useLayoutEffect(() => () => unmountPortal(id), [id, unmountPortal]);
+  return null;
+}
+
+/** Registers an open dialog or sheet. Returns true while another one covers it. */
+export function useModal(id: string, open: boolean): boolean {
+  const { modals } = useMonokNative();
+  useLayoutEffect(() => {
+    modals.setModal(id, open);
+    return () => modals.setModal(id, false);
+  }, [modals, id, open]);
+  const top = useSyncExternalStore(modals.subscribe, modals.getTopModal, modals.getTopModal);
+  return open && top !== undefined && top !== id;
+}
+
+/** Lets the Android back button close the popup that opened last. */
+export function useBackButton(open: boolean, onBack: () => void): void {
+  const latest = useRef(onBack);
+  latest.current = onBack;
+  useEffect(() => {
+    if (!open) return;
+    const { BackHandler } = getRnPrimitives();
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      latest.current();
+      return true;
+    });
+    return () => subscription.remove();
+  }, [open]);
+}
+
+function useKeyboardHeight(): number {
+  const [height, setHeight] = useState(0);
+  useEffect(() => {
+    const { Keyboard, Platform } = getRnPrimitives();
+    // Android resizes the window for the keyboard. iOS lets it cover the app.
+    if (!Keyboard || Platform.OS !== 'ios') return;
+    const shown = Keyboard.addListener('keyboardWillShow', (event) =>
+      setHeight(event.endCoordinates?.height ?? 0)
+    );
+    const hidden = Keyboard.addListener('keyboardWillHide', () => setHeight(0));
+    return () => {
+      shown.remove();
+      hidden.remove();
+    };
+  }, []);
+  return height;
+}
+
+interface Rect {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+function measure(node: RnMeasurable | null, done: (rect: Rect) => void): void {
+  node?.measureInWindow?.((x, y, width, height) => done({ x, y, width, height }));
+}
+
+export interface AnchoredPopupProps {
+  anchorRef: React.RefObject<RnMeasurable | null>;
+  side: FloatingSide;
+  align: FloatingAlign;
+  sideOffset: number;
+  matchWidth?: boolean;
+  /** Called on a touch outside. Leave out for popups that let touches through. */
+  onDismiss?: () => void;
+  dismissLabel?: string;
+  /** Accessibility props and extra style for the panel. */
+  panelProps?: Record<string, unknown>;
+  children: (available: { maxHeight: number }) => ReactNode;
+}
+
+/** Places a panel next to its anchor with the same geometry the web components use. */
+export function AnchoredPopup({
+  anchorRef,
+  side,
+  align,
+  sideOffset,
+  matchWidth,
+  onDismiss,
+  dismissLabel,
+  panelProps,
+  children,
+}: AnchoredPopupProps) {
+  const { View, Pressable } = getRnPrimitives();
+  const { layerRef } = useMonokNative();
+  const styles = usePopupStyles();
+  const keyboard = useKeyboardHeight();
+  const [frame, setFrame] = useState<{ anchor: Rect; layer: Rect } | null>(null);
+  const [size, setSize] = useState<{ width: number; height: number } | null>(null);
+
+  const update = useCallback(() => {
+    // Measuring both removes status bar and notch offsets, which differ between devices.
+    measure(layerRef.current, (layer) => measure(anchorRef.current, (anchor) => setFrame({ anchor, layer })));
+  }, [anchorRef, layerRef]);
+  useEffect(update, [update, keyboard]);
+
+  let placement: Record<string, unknown> = { top: 0, left: 0, opacity: 0 };
+  let maxHeight = 320;
+  if (frame) {
+    const anchor = {
+      ...frame.anchor,
+      x: frame.anchor.x - frame.layer.x,
+      y: frame.anchor.y - frame.layer.y,
+    };
+    const viewport = { width: frame.layer.width, height: frame.layer.height - keyboard };
+    const above = anchor.y;
+    const below = viewport.height - anchor.y - anchor.height;
+    maxHeight = Math.max(96, Math.min(360, Math.max(above, below) - sideOffset - PADDING));
+    const widths = {
+      minWidth: matchWidth ? anchor.width : undefined,
+      maxWidth: viewport.width - PADDING * 2,
+    };
+    placement = { ...placement, ...widths };
+    if (size) {
+      const { x, y } = computeFloatingPosition({
+        anchor,
+        floating: size,
+        viewport,
+        side,
+        align,
+        sideOffset,
+        collisionPadding: PADDING,
+      });
+      placement = { ...widths, left: x, top: y };
+    }
+  }
+
+  return (
+    <Portal>
+      <View style={FILL} pointerEvents="box-none" onLayout={update}>
+        {onDismiss ? (
+          <Pressable
+            style={FILL}
+            focusable={false}
+            tabIndex={-1}
+            role="button"
+            aria-label={dismissLabel}
+            onPress={onDismiss}
+          />
+        ) : null}
+        <View
+          {...panelProps}
+          collapsable={false}
+          onLayout={(event: { nativeEvent: { layout: { width: number; height: number } } }) => {
+            const { width, height } = event.nativeEvent.layout;
+            setSize((previous) =>
+              previous && Math.abs(previous.width - width) < 1 && Math.abs(previous.height - height) < 1
+                ? previous
+                : { width, height }
+            );
+          }}
+          style={{ ...styles.panel, ...(panelProps?.style as object), position: 'absolute', ...placement }}
+        >
+          {children({ maxHeight })}
+        </View>
+      </View>
+    </Portal>
+  );
+}
+
+export { FILL };

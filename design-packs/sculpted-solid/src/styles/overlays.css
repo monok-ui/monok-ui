@@ -53,39 +53,6 @@
     border-color: transparent;
   }
 
-  [data-mk-design="solid"] [data-scope="popover"][data-part="content"] {
-    position: absolute;
-    top: calc(100% + 8px);
-    inset-inline-start: 0;
-    z-index: 55;
-    min-width: 220px;
-    padding: 14px;
-    border-radius: var(--mk-solid-radius-inner);
-    border: 1px solid var(--mk-solid-border);
-    background: var(--mk-solid-surface);
-    color: var(--mk-solid-fg-primary);
-    box-shadow: var(--mk-solid-shadow-floating);
-    font-family: var(--mk-solid-font-sans);
-  }
-
-  [data-mk-design="solid"] [data-scope="tooltip"][data-part="content"] {
-    position: absolute;
-    bottom: calc(100% + 8px);
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 70;
-    white-space: nowrap;
-    padding: 6px 10px;
-    border-radius: 8px;
-    background: linear-gradient(180deg, var(--mk-solid-ink-top) 0%, var(--mk-solid-ink-bottom) 100%);
-    color: var(--mk-solid-ink-foreground);
-    box-shadow: var(--mk-solid-shadow-ink-button);
-    font-family: var(--mk-solid-font-sans);
-    font-size: 12px;
-    font-weight: 500;
-    pointer-events: none;
-  }
-
   [data-mk-design="solid"] [data-scope="steps"][data-part="root"] {
     display: flex;
     align-items: center;

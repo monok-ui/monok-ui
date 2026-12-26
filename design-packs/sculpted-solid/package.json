@@ -3,6 +3,9 @@
   "version": "0.2.0",
   "license": "MIT",
   "type": "module",
+  "files": [
+    "dist"
+  ],
   "sideEffects": [
     "**/*.css",
     "**/*.wxss"
@@ -19,9 +22,15 @@
       "import": "./dist/rn.js"
     },
     "./index.css": "./dist/index.css",
+    "./core.css": "./dist/core.css",
+    "./field.css": "./dist/field.css",
+    "./popup.css": "./dist/popup.css",
+    "./select.css": "./dist/select.css",
+    "./menu.css": "./dist/menu.css",
     "./tokens.css": "./dist/tokens.web.css",
     "./tokens.wxss": "./dist/tokens.mp.wxss",
     "./mp/index.wxss": "./dist/mp/index.wxss",
+    "./mp/core.wxss": "./dist/mp/core.wxss",
     "./layout.css": "./dist/layout.css",
     "./display.css": "./dist/display.css",
     "./button.css": "./dist/button.css",
@@ -113,5 +122,8 @@
   },
   "dependencies": {
     "@monok-ui/tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "postcss": "^8.5.0"
   }
 }

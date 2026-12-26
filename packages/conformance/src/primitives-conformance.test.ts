@@ -39,6 +39,7 @@ import {
   MonokNativeProvider,
   setRnPrimitives,
 } from '@monok-ui/react-native';
+import { createAngular } from './angular-host.js';
 
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -257,7 +258,7 @@ describe('Batch 1A cross-framework primitives: React, Vue, Angular, RN', () => {
   });
 
   it('Angular Checkbox & Input honor CVA writeValue without emitting onChange', () => {
-    const cb = new MkCheckboxComponent();
+    const cb = createAngular(MkCheckboxComponent);
     cb.defaultChecked = 'indeterminate';
     cb.ngOnInit();
     const cbChange = vi.fn();
@@ -273,7 +274,7 @@ describe('Batch 1A cross-framework primitives: React, Vue, Angular, RN', () => {
     expect(cbChange).toHaveBeenCalledWith(false);
     cb.ngOnDestroy();
 
-    const inp = new MkInputComponent();
+    const inp = createAngular(MkInputComponent);
     inp.clearable = true;
     inp.ngOnInit();
     const inpChange = vi.fn();

@@ -8,7 +8,13 @@
     justify-content: center;
     padding: 20px;
     background: var(--mk-solid-backdrop);
+    animation: mk-solid-fade-in 180ms ease-out;
     transition: opacity var(--mk-solid-dur-sheet) var(--mk-solid-ease-sheet);
+  }
+
+  /* Web Components keep the closed dialog in the page, so `hidden` has to win over `display`. */
+  [data-mk-design="solid"] [data-scope="dialog"][data-part="backdrop"][hidden] {
+    display: none;
   }
 
   [data-mk-design="solid"] [data-scope="dialog"][data-part="backdrop"][data-presentation="sheet"] {
@@ -17,24 +23,42 @@
   }
 
   [data-mk-design="solid"] [data-scope="dialog"][data-part="content"] {
+    position: relative;
+    box-sizing: border-box;
     width: 100%;
     max-width: 400px;
+    max-height: calc(100dvh - 40px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 22px;
+    border: 1px solid var(--mk-solid-border);
     border-radius: var(--mk-solid-radius-card);
-    padding: 20px;
     background: var(--mk-solid-surface);
+    box-shadow: var(--mk-solid-shadow-floating);
     color: var(--mk-solid-fg-primary);
     font-family: var(--mk-solid-font-sans);
-    box-shadow: var(--mk-solid-shadow-floating);
-    border: 1px solid var(--mk-solid-border);
+    font-size: 14px;
+    line-height: 1.5;
     outline: none;
+    animation: mk-solid-dialog-in 260ms var(--mk-solid-ease-sheet);
     transition: transform var(--mk-solid-dur-sheet) var(--mk-solid-ease-sheet),
       opacity var(--mk-solid-dur-sheet) var(--mk-solid-ease-sheet);
   }
 
+  [data-mk-design="solid"] [data-scope="dialog"][data-part="content"][data-size="md"] {
+    max-width: 520px;
+  }
+
+  [data-mk-design="solid"] [data-scope="dialog"][data-part="content"][data-size="lg"] {
+    max-width: 720px;
+  }
+
   [data-mk-design="solid"] [data-scope="dialog"][data-part="content"][data-presentation="sheet"] {
-    max-width: 480px;
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
+    max-width: 560px;
+    max-height: 92dvh;
+    padding-block-end: max(22px, env(safe-area-inset-bottom));
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
   }
 
   [data-mk-design="solid"] [data-scope="dialog"][data-part="content"][data-phase="exiting"] {
@@ -44,16 +68,75 @@
 
   [data-mk-design="solid"] [data-scope="dialog"][data-part="title"] {
     margin: 0;
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    padding-inline-end: 32px;
+    border: 0;
     color: var(--mk-solid-fg-primary);
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 650;
+    line-height: 1.35;
   }
 
   [data-mk-design="solid"] [data-scope="dialog"][data-part="description"] {
-    margin: 6px 0 14px 0;
-    font-size: 13px;
-    line-height: 1.5;
+    margin: 6px 0 16px;
     color: var(--mk-solid-fg-secondary);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  [data-mk-design="solid"] [data-scope="dialog"][data-part="footer"] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-block-start: 20px;
+  }
+
+  [data-mk-design="solid"] [data-scope="dialog"][data-part="close-trigger"] {
+    position: absolute;
+    inset-block-start: 16px;
+    inset-inline-end: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background: transparent;
+    color: var(--mk-solid-fg-secondary);
+    cursor: pointer;
+  }
+
+  [data-mk-design="solid"] [data-scope="dialog"][data-part="close-trigger"]:hover {
+    background: var(--mk-solid-well);
+    color: var(--mk-solid-fg-primary);
+  }
+
+  [data-mk-design="solid"] [data-scope="dialog"][data-part="close-trigger"]:focus-visible {
+    outline: 2px solid var(--mk-solid-accent);
+    outline-offset: 1px;
+  }
+
+  @keyframes mk-solid-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes mk-solid-dialog-in {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="solid"] [data-scope="dialog"][data-part="backdrop"],
+    [data-mk-design="solid"] [data-scope="dialog"][data-part="content"] {
+      animation: none;
+      transition: none;
+    }
   }
 }

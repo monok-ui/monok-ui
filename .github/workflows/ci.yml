@@ -52,6 +52,40 @@ jobs:
       - name: Run 7 mechanical verification gates
         run: pnpm run verify
 
+  acceptance:
+    name: Components on every platform (${{ matrix.engine }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    env:
+      ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build the packages
+        run: pnpm run build
+
+      - name: Build the uni-app project for H5 and WeChat
+        if: matrix.engine == 'chromium'
+        run: pnpm --filter @monok-ui/conformance run build:uni-app
+
+      - name: Install the browser
+        run: pnpm --filter @monok-ui/conformance exec playwright install --with-deps ${{ matrix.engine }}
+
+      - name: Test the components
+        run: pnpm run test:browser
+
   ios-native-core:
     name: Swift MonokNativeCore Tests (macOS)
     runs-on: macos-15

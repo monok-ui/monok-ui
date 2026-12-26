@@ -1,9 +1,13 @@
 import { createStoreMachine, type Machine } from '../kernel.js';
 
 export interface ComboboxOption {
+  /** Unique value passed to `onValueChange`. */
   value: string;
+  /** Visible text that search matches first. */
   label: string;
+  /** Extra words that match without being shown. */
   keywords?: string[];
+  /** Skipped by the keyboard and not selectable. */
   disabled?: boolean;
 }
 
@@ -49,7 +53,9 @@ export type ComboboxEvent =
   | { type: 'HIGHLIGHT'; value: string }
   | { type: 'NAVIGATE'; direction: 'next' | 'prev' | 'first' | 'last' }
   | { type: 'SELECT'; value?: string }
-  | { type: 'CLEAR' };
+  | { type: 'CLEAR' }
+  /** Model-to-view sync (form reset): updates value and text without emitting callbacks. */
+  | { type: 'SYNC_EXTERNAL'; value: string | null };
 
 export type ComboboxMachine = Machine<ComboboxSnapshot, ComboboxEvent, ComboboxProps>;
 
@@ -64,6 +70,10 @@ function filterOptions(items: ComboboxOption[], query: string): ComboboxOption[]
   );
 }
 
+function labelFor(items: ComboboxOption[], value: string | null): string {
+  return items.find((i) => i.value === value)?.label ?? '';
+}
+
 export function createComboboxMachine(initialProps: ComboboxProps): ComboboxMachine {
   const initialValue = initialProps.value ?? initialProps.defaultValue ?? null;
   const initialLabel =
@@ -75,13 +85,15 @@ export function createComboboxMachine(initialProps: ComboboxProps): ComboboxMach
     const value = props.value !== undefined ? props.value : internal.value;
     const inputValue = props.inputValue !== undefined ? props.inputValue : internal.inputValue;
     const open = props.open !== undefined ? props.open : internal.open;
-    const cacheKey = `${inputValue}::${JSON.stringify(props.items)}`;
+    const selectedOption = props.items.find((i) => i.value === value) ?? null;
+    // Text that still equals the selected label is not a search: reopening lists every option.
+    const query = selectedOption && inputValue === selectedOption.label ? '' : inputValue;
+    const cacheKey = `${query}::${JSON.stringify(props.items)}`;
     if (internal.cachedKey !== cacheKey) {
       internal.cachedKey = cacheKey;
-      internal.cachedFiltered = filterOptions(props.items, inputValue);
+      internal.cachedFiltered = filterOptions(props.items, query);
     }
     const filteredItems = internal.cachedFiltered;
-    const selectedOption = props.items.find((i) => i.value === value) ?? null;
     const highlightValid =
       internal.highlightedValue !== null &&
       filteredItems.some((i) => i.value === internal.highlightedValue && !i.disabled);
@@ -117,7 +129,10 @@ export function createComboboxMachine(initialProps: ComboboxProps): ComboboxMach
     projectSnapshot: project,
     onPropsChange(state, _prev, next) {
       const value = next.value !== undefined ? next.value : state.value;
-      const inputValue = next.inputValue !== undefined ? next.inputValue : state.inputValue;
+      let inputValue = next.inputValue !== undefined ? next.inputValue : state.inputValue;
+      if (next.inputValue === undefined && value !== state.value) {
+        inputValue = labelFor(next.items, value);
+      }
       const open = next.open !== undefined ? next.open : state.open;
       if (value === state.value && inputValue === state.inputValue && open === state.open) {
         return state;
@@ -133,19 +148,36 @@ export function createComboboxMachine(initialProps: ComboboxProps): ComboboxMach
         case 'OPEN':
           if (snap.open) return state;
           effects.defer(() => props.onOpenChange?.(true));
-          return props.open !== undefined ? state : { ...state, open: true };
-        case 'CLOSE':
+          return {
+            ...state,
+            highlightedValue: snap.value ?? state.highlightedValue,
+            open: props.open !== undefined ? state.open : true,
+          };
+        case 'CLOSE': {
           if (!snap.open) return state;
-          effects.defer(() => props.onOpenChange?.(false));
-          return props.open !== undefined ? state : { ...state, open: false };
+          // Text that was never committed falls back to the selected option's label.
+          const committedLabel = labelFor(props.items, snap.value);
+          effects.defer(() => {
+            if (snap.inputValue !== committedLabel) props.onInputValueChange?.(committedLabel);
+            props.onOpenChange?.(false);
+          });
+          return {
+            ...state,
+            inputValue: props.inputValue !== undefined ? state.inputValue : committedLabel,
+            open: props.open !== undefined ? state.open : false,
+          };
+        }
         case 'INPUT': {
+          const cleared = event.value === '' && snap.value !== null && snap.value !== '';
           effects.defer(() => {
             props.onInputValueChange?.(event.value);
+            if (cleared) props.onValueChange?.('');
             if (!snap.open) props.onOpenChange?.(true);
           });
           const nextFiltered = filterOptions(props.items, event.value);
           return {
             ...state,
+            value: cleared && props.value === undefined ? null : state.value,
             inputValue: props.inputValue !== undefined ? state.inputValue : event.value,
             open: props.open !== undefined ? state.open : true,
             highlightedValue: nextFiltered.find((i) => !i.disabled)?.value ?? null,
@@ -198,6 +230,13 @@ export function createComboboxMachine(initialProps: ComboboxProps): ComboboxMach
             value: props.value !== undefined ? state.value : null,
             inputValue: props.inputValue !== undefined ? state.inputValue : '',
             highlightedValue: null,
+          };
+        case 'SYNC_EXTERNAL':
+          return {
+            ...state,
+            value: event.value,
+            inputValue: labelFor(props.items, event.value),
+            highlightedValue: event.value,
           };
         default:
           return state;

@@ -1,0 +1,92 @@
+import { Comment, Fragment, h, Text, type Slot, type VNode, type VNodeChild } from 'vue';
+import { toVueProps, type DomPartProps, type FieldParts } from '@monok-ui/dom';
+
+export type SlotContent = VNodeChild | undefined;
+
+export function isShown(content: SlotContent): boolean {
+  if (content === undefined || content === null || content === '' || content === false) return false;
+  return !Array.isArray(content) || content.some((node) => isShown(node as SlotContent));
+}
+
+/** Slot content when the slot has any, otherwise the prop of the same name. */
+export function slotOr(slot: Slot | undefined, fallback?: SlotContent): SlotContent {
+  const content = slot?.();
+  return content && isShown(content) ? content : fallback;
+}
+
+const icon = (path: string) =>
+  h(
+    'svg',
+    {
+      width: 16,
+      height: 16,
+      viewBox: '0 0 16 16',
+      fill: 'none',
+      stroke: 'currentColor',
+      'stroke-width': 1.75,
+      'stroke-linecap': 'round',
+      'stroke-linejoin': 'round',
+      'aria-hidden': 'true',
+      focusable: 'false',
+    },
+    [h('path', { d: path })]
+  );
+
+export const chevronIcon = () => icon('m4.5 6.5 3.5 3.5 3.5-3.5');
+export const checkIcon = () => icon('m3.5 8.5 3 3 6-7');
+export const minusIcon = () => icon('M4 8h8');
+export const closeIcon = () => icon('m4.5 4.5 7 7m0-7-7 7');
+
+export function fieldLabel(parts: FieldParts, label: SlotContent): VNode | null {
+  return isShown(label) ? h('label', toVueProps(parts.label), [label]) : null;
+}
+
+export function fieldMessages(
+  parts: FieldParts,
+  error: SlotContent,
+  description: SlotContent
+): Array<VNode | null> {
+  return [
+    isShown(error) ? h('span', toVueProps(parts.error), [error]) : null,
+    isShown(description) ? h('span', toVueProps(parts.description), [description]) : null,
+  ];
+}
+
+export interface OptionContent {
+  value: string;
+  label: string;
+  description?: string;
+}
+
+export function optionRow<T extends OptionContent>(
+  part: DomPartProps,
+  item: T,
+  selected: boolean,
+  iconSlot: ((scope: { item: T }) => VNodeChild) | undefined
+): VNode {
+  return h('div', { key: item.value, ...toVueProps(part) }, [
+    iconSlot?.({ item }),
+    h('span', { 'data-scope': 'field', 'data-part': 'text' }, [
+      h('span', item.label),
+      item.description
+        ? h('span', { 'data-scope': 'field', 'data-part': 'description' }, item.description)
+        : null,
+    ]),
+    h('span', { 'data-scope': 'select', 'data-part': 'check' }, [selected ? checkIcon() : null]),
+  ]);
+}
+
+/** The slot's only element, ignoring comments and blank text. */
+export function singleElement(nodes: VNode[] | undefined): VNode | null {
+  const elements: VNode[] = [];
+  const collect = (list: VNode[]) => {
+    for (const node of list) {
+      if (node.type === Comment) continue;
+      if (node.type === Text && String(node.children).trim() === '') continue;
+      if (node.type === Fragment && Array.isArray(node.children)) collect(node.children as VNode[]);
+      else elements.push(node);
+    }
+  };
+  collect(nodes ?? []);
+  return elements.length === 1 ? elements[0]! : null;
+}

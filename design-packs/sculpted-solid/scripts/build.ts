@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { toWxss } from './wxss.js';
 import {
   compileAppEnvironmentCss,
   compileDesignPackTokens,
@@ -24,19 +25,28 @@ fs.writeFileSync(path.join(distDir, 'tokens.mp.wxss'), compiled.mpWxss, 'utf8');
 fs.writeFileSync(path.join(distDir, 'tokens.native.json'), compiled.nativeJson, 'utf8');
 fs.writeFileSync(path.join(pkgDir, 'src', 'generated-tokens.ts'), compiled.rnTs, 'utf8');
 
-const componentFiles = [
-  'layout.css',
-  'display.css',
+/** Styles behind the twelve listed components. Shipped alone as `core.css`. */
+const coreFiles = [
+  'field.css',
   'button.css',
-  'switch.css',
-  'checkbox.css',
   'input.css',
-  'slider.css',
-  'pin-input.css',
+  'checkbox.css',
+  'switch.css',
+  'popup.css',
+  'select.css',
+  'menu.css',
   'dialog.css',
   'tabs.css',
-  'accordion.css',
   'toast.css',
+];
+
+const componentFiles = [
+  ...coreFiles,
+  'layout.css',
+  'display.css',
+  'slider.css',
+  'pin-input.css',
+  'accordion.css',
   'ai.css',
   'saas.css',
   'interactive.css',
@@ -128,72 +138,28 @@ const fullWebCss = [
 
 fs.writeFileSync(path.join(distDir, 'index.css'), fullWebCss, 'utf8');
 
-/**
- * Mini-Program WXSS transform (ADR-001):
- * - Strips `@layer ... { ... }` wrappers unsupported in MP runtimes
- * - Rewrites attribute selectors to MP-safe class selectors
- * - Adds WeChat `<button>::after { border: none; }` reset
- * - Never globally converts `px` to `rpx`
- */
-function stripMediaBlock(css: string, marker: string): string {
-  let out = css;
-  while (true) {
-    const start = out.indexOf(marker);
-    if (start === -1) break;
-    const openBrace = out.indexOf('{', start);
-    if (openBrace === -1) break;
-    let depth = 0;
-    let end = openBrace;
-    while (end < out.length) {
-      if (out[end] === '{') depth += 1;
-      else if (out[end] === '}') {
-        depth -= 1;
-        if (depth === 0) break;
-      }
-      end += 1;
-    }
-    out = out.slice(0, start) + out.slice(end + 1);
-  }
-  return out;
-}
+const coreCss = [
+  '/* Monok UI: Sculpted Solid tokens and the twelve listed components */',
+  '@layer monok.tokens, monok.components;',
+  compiled.webCss,
+  ...coreFiles.map((file) => fs.readFileSync(path.join(stylesDir, file), 'utf8')),
+].join('\n');
+fs.writeFileSync(path.join(distDir, 'core.css'), coreCss, 'utf8');
 
-function stripUnsupportedMpMedia(css: string): string {
-  return stripMediaBlock(
-    stripMediaBlock(css, '@media (forced-colors: active)'),
-    '@media (prefers-contrast: more)'
+const wxssHeader = [
+  '/* Monok UI Sculpted Solid for mini-programs. Sizes stay in px. */',
+  '.mk-solid-button__root::after { border: none; }',
+];
+const writeWxss = (name: string, files: string[]) => {
+  const rules = files.map((file) => toWxss(fs.readFileSync(path.join(stylesDir, file), 'utf8')));
+  fs.writeFileSync(
+    path.join(mpDir, name),
+    [...wxssHeader, compiled.mpWxss, ...rules.filter(Boolean)].join('\n'),
+    'utf8'
   );
-}
-
-function transformToMpWxss(tokensWxss: string, componentCss: string[]): string {
-  const transformedComponents = componentCss.map((chunk) =>
-    stripUnsupportedMpMedia(chunk)
-      .replace(/@layer\s+[\w.]+\s*\{/g, '')
-      .replace(/\n\}\s*$/g, '\n')
-      .replace(/\[data-mk-design="solid"\]/g, '.mk-design-solid')
-      .replace(/\[data-scope="(\w+)"\]\[data-part="([\w-]+)"\]/g, '.mk-solid-$1__$2')
-      .replace(/\[data-part="([\w-]+)"\]/g, '.mk-solid-part__$1')
-      .replace(/\[data-variant="([\w-]+)"\]/g, '.mk-variant-$1')
-      .replace(/\[data-size="([\w-]+)"\]/g, '.mk-size-$1')
-      .replace(/\[data-state="([\w-]+)"\]/g, '.mk-state-$1')
-      .replace(/\[data-pressed="true"\]/g, '.mk-pressed')
-      .replace(/\[data-disabled="true"\]/g, '.mk-disabled')
-      .replace(/:not\(\[[^\]]+\]\)/g, '')
-      .replace(/:focus-visible/g, '.mk-focus-visible')
-  );
-
-  return [
-    '/* Monok UI Sculpted Solid — Mini-Program WXSS (px preserved, zero global rpx conversion) */',
-    '.mk-solid-button__root::after { border: none; }',
-    tokensWxss,
-    ...transformedComponents,
-  ].join('\n');
-}
-
-const fullMpWxss = transformToMpWxss(
-  compiled.mpWxss,
-  componentCssChunks.filter((_, i) => componentFiles[i] !== 'a11y-webview.css')
-);
-fs.writeFileSync(path.join(mpDir, 'index.wxss'), fullMpWxss, 'utf8');
+};
+writeWxss('index.wxss', componentFiles.filter((file) => file !== 'a11y-webview.css'));
+writeWxss('core.wxss', [...coreFiles, 'mini-program.css']);
 
 console.log(
   `[design-sculpted-solid] Built tokens (web/mp/rn/native.json) + ${componentFiles.length} component CSS files + WXSS.`

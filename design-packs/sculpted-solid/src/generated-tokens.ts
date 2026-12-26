@@ -15,7 +15,7 @@ export const designPackTokens: DesignPackTokenDefinition = {
           "well": "#ECEEF2",
           "fgPrimary": "#111318",
           "fgSecondary": "#5D6472",
-          "fgMuted": "#767D8C",
+          "fgMuted": "#6B7280",
           "accent": "#007AFF",
           "actionBackground": "#0062D6",
           "actionTop": "#0B6BE0",
@@ -37,7 +37,10 @@ export const designPackTokens: DesignPackTokenDefinition = {
           "violetSoft": "#EEF0FF",
           "hairline": "rgba(17, 19, 24, 0.065)",
           "border": "rgba(17, 19, 24, 0.08)",
-          "backdrop": "rgba(17, 19, 24, 0.42)"
+          "backdrop": "rgba(17, 19, 24, 0.42)",
+          "danger": "#C4341E",
+          "controlBorder": "#868D9B",
+          "actionText": "#0062D6"
         },
         "radii": {
           "card": 22,
@@ -55,7 +58,7 @@ export const designPackTokens: DesignPackTokenDefinition = {
           "6": 24
         },
         "typography": {
-          "fontSans": "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"SF Pro Display\", \"Plus Jakarta Sans\", \"Inter\", \"PingFang SC\", sans-serif",
+          "fontSans": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
           "sizes": {
             "xs": 11,
             "sm": 12.5,
@@ -170,7 +173,7 @@ export const designPackTokens: DesignPackTokenDefinition = {
           "well": "#272B35",
           "fgPrimary": "#F5F6FA",
           "fgSecondary": "#9EA5B5",
-          "fgMuted": "#7D8496",
+          "fgMuted": "#8A91A3",
           "accent": "#0A84FF",
           "actionBackground": "#0563D6",
           "actionTop": "#0B6EE3",
@@ -192,7 +195,10 @@ export const designPackTokens: DesignPackTokenDefinition = {
           "violetSoft": "#1F2242",
           "hairline": "rgba(255, 255, 255, 0.065)",
           "border": "rgba(255, 255, 255, 0.08)",
-          "backdrop": "rgba(0, 0, 0, 0.62)"
+          "backdrop": "rgba(0, 0, 0, 0.62)",
+          "danger": "#FF8370",
+          "controlBorder": "#6B7284",
+          "actionText": "#6BB1FF"
         },
         "radii": {
           "card": 22,
@@ -210,7 +216,7 @@ export const designPackTokens: DesignPackTokenDefinition = {
           "6": 24
         },
         "typography": {
-          "fontSans": "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"SF Pro Display\", \"Plus Jakarta Sans\", \"Inter\", \"PingFang SC\", sans-serif",
+          "fontSans": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
           "sizes": {
             "xs": 11,
             "sm": 12.5,
@@ -327,7 +333,7 @@ export const designPackTokens: DesignPackTokenDefinition = {
           "well": "#E5E7EC",
           "fgPrimary": "#0F1116",
           "fgSecondary": "#525866",
-          "fgMuted": "#727988",
+          "fgMuted": "#6B7280",
           "accent": "#2563EB",
           "actionBackground": "#1D54D4",
           "actionTop": "#235EE0",
@@ -349,7 +355,10 @@ export const designPackTokens: DesignPackTokenDefinition = {
           "violetSoft": "#EEF0FF",
           "hairline": "rgba(15, 17, 22, 0.07)",
           "border": "rgba(15, 17, 22, 0.085)",
-          "backdrop": "rgba(15, 17, 22, 0.45)"
+          "backdrop": "rgba(15, 17, 22, 0.45)",
+          "danger": "#C4341E",
+          "controlBorder": "#868D9B",
+          "actionText": "#1D54D4"
         },
         "radii": {
           "card": 18,
@@ -367,7 +376,7 @@ export const designPackTokens: DesignPackTokenDefinition = {
           "6": 24
         },
         "typography": {
-          "fontSans": "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"SF Pro Display\", \"Plus Jakarta Sans\", \"Inter\", \"PingFang SC\", sans-serif",
+          "fontSans": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
           "sizes": {
             "xs": 11,
             "sm": 12.5,
@@ -482,7 +491,7 @@ export const designPackTokens: DesignPackTokenDefinition = {
           "well": "#232731",
           "fgPrimary": "#F7F8FB",
           "fgSecondary": "#989FAD",
-          "fgMuted": "#777F90",
+          "fgMuted": "#8A91A3",
           "accent": "#3B82F6",
           "actionBackground": "#1D54D4",
           "actionTop": "#235EE0",
@@ -504,7 +513,10 @@ export const designPackTokens: DesignPackTokenDefinition = {
           "violetSoft": "#1F2242",
           "hairline": "rgba(255, 255, 255, 0.065)",
           "border": "rgba(255, 255, 255, 0.085)",
-          "backdrop": "rgba(0, 0, 0, 0.68)"
+          "backdrop": "rgba(0, 0, 0, 0.68)",
+          "danger": "#FF8370",
+          "controlBorder": "#6B7284",
+          "actionText": "#8FB4FF"
         },
         "radii": {
           "card": 18,
@@ -522,7 +534,7 @@ export const designPackTokens: DesignPackTokenDefinition = {
           "6": 24
         },
         "typography": {
-          "fontSans": "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"SF Pro Display\", \"Plus Jakarta Sans\", \"Inter\", \"PingFang SC\", sans-serif",
+          "fontSans": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
           "sizes": {
             "xs": 11,
             "sm": 12.5,
@@ -661,7 +673,10 @@ export const designPackTokens: DesignPackTokenDefinition = {
           "violetSoft": "#EEF0FF",
           "hairline": "rgba(28, 25, 23, 0.068)",
           "border": "rgba(28, 25, 23, 0.08)",
-          "backdrop": "rgba(28, 25, 23, 0.42)"
+          "backdrop": "rgba(28, 25, 23, 0.42)",
+          "danger": "#C4341E",
+          "controlBorder": "#868D9B",
+          "actionText": "#C4341E"
         },
         "radii": {
           "card": 24,
@@ -679,7 +694,7 @@ export const designPackTokens: DesignPackTokenDefinition = {
           "6": 24
         },
         "typography": {
-          "fontSans": "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"SF Pro Display\", \"Plus Jakarta Sans\", \"Inter\", \"PingFang SC\", sans-serif",
+          "fontSans": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
           "sizes": {
             "xs": 11,
             "sm": 12.5,
@@ -794,7 +809,7 @@ export const designPackTokens: DesignPackTokenDefinition = {
           "well": "#2E2924",
           "fgPrimary": "#F7F4EE",
           "fgSecondary": "#ADA59A",
-          "fgMuted": "#8B8378",
+          "fgMuted": "#8A91A3",
           "accent": "#F25C43",
           "actionBackground": "#C4341E",
           "actionTop": "#CE3C25",
@@ -816,7 +831,10 @@ export const designPackTokens: DesignPackTokenDefinition = {
           "violetSoft": "#1F2242",
           "hairline": "rgba(247, 244, 238, 0.068)",
           "border": "rgba(247, 244, 238, 0.085)",
-          "backdrop": "rgba(0, 0, 0, 0.65)"
+          "backdrop": "rgba(0, 0, 0, 0.65)",
+          "danger": "#FF8370",
+          "controlBorder": "#6B7284",
+          "actionText": "#FF9A85"
         },
         "radii": {
           "card": 24,
@@ -834,7 +852,7 @@ export const designPackTokens: DesignPackTokenDefinition = {
           "6": 24
         },
         "typography": {
-          "fontSans": "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"SF Pro Display\", \"Plus Jakarta Sans\", \"Inter\", \"PingFang SC\", sans-serif",
+          "fontSans": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
           "sizes": {
             "xs": 11,
             "sm": 12.5,

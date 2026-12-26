@@ -1,0 +1,414 @@
+import { booleanAttribute, Component, computed, ContentChildren, Directive, EventEmitter, forwardRef, Input, Output, ViewChild, type AfterViewInit, type ElementRef, type QueryList } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from '@angular/forms';
+import {
+  createComboboxMachine,
+  createSelectMachine,
+  type ComboboxEvent,
+  type ComboboxOption,
+  type ComboboxProps,
+  type ComboboxSnapshot,
+  type FloatingAlign,
+  type FloatingSide,
+  type SelectEvent,
+  type SelectOptionSpec,
+  type SelectProps,
+  type SelectSnapshot,
+} from '@monok-ui/core';
+import {
+  createComboboxControl,
+  createSelectControl,
+  type FieldView,
+  type PopupOptions,
+} from '@monok-ui/dom';
+import { injectMessages } from './i18n.js';
+import { MkAfterRenderDirective, MkIconComponent, MkPartDirective, MkPopupDirective, MkPortalDirective, MkSlotDirective, type MkSlotContext } from './internal/directives.js';
+import { FieldComponent } from './internal/host.js';
+
+export interface MkSelectItem extends SelectOptionSpec {
+  /** Second line under the label. */
+  description?: string;
+}
+
+export interface MkComboboxItem extends ComboboxOption {
+  /** Second line under the label. */
+  description?: string;
+}
+
+const NO_CLOSE = () => {};
+
+/** What Select and Combobox have in common. */
+@Directive()
+abstract class ListFieldComponent<TSnapshot extends { open: boolean }, TEvent, TProps>
+  extends FieldComponent<TSnapshot, TEvent, TProps, string>
+  implements ControlValueAccessor, AfterViewInit
+{
+  /** Chosen value. Use with `[(value)]`, or bind the component with Angular forms. */
+  @Input() value?: string;
+  /** Initial value when nothing is bound. */
+  @Input() defaultValue?: string;
+  /** Open state. Use with `[(open)]`. */
+  @Input() open?: boolean;
+  @Input({ transform: booleanAttribute }) defaultOpen = false;
+  /** Error text below the field. Also marks the field invalid. */
+  @Input() error?: string;
+  /** Marks the field invalid without an error message. */
+  @Input({ transform: booleanAttribute }) invalid = false;
+  /** Announces the field as required. */
+  @Input({ transform: booleanAttribute }) required = false;
+  @Input() placeholder?: string;
+  @Input({ transform: booleanAttribute }) disabled = false;
+  /** Preferred side. Flips when there is no room. */
+  @Input() side: FloatingSide = 'bottom';
+  /** Alignment along the field. */
+  @Input() align: FloatingAlign = 'start';
+  @Output() readonly valueChange = new EventEmitter<string>();
+  @Output() readonly openChange = new EventEmitter<boolean>();
+
+  @ContentChildren(MkSlotDirective) protected slots?: QueryList<MkSlotDirective>;
+  protected readonly messages = injectMessages();
+  private revealed: unknown[] = [];
+
+  protected abstract closeEvent: TEvent;
+  protected abstract syncEvent(value: string | null): TEvent;
+  protected abstract anchor(): HTMLElement | null;
+  protected abstract revealKey(): unknown[];
+  protected abstract reveal(): void;
+
+  protected get iconSlot(): MkSlotDirective | undefined {
+    return this.slots?.find((slot) => slot.mkSlot === 'icon');
+  }
+
+  protected iconContext(item: unknown): MkSlotContext {
+    return { item, close: NO_CLOSE };
+  }
+
+  protected listView(): FieldView {
+    return {
+      ...this.fieldView(),
+      hasError: Boolean(this.error),
+      invalid: this.invalid,
+      required: this.required,
+    };
+  }
+
+  protected readonly popup = (): PopupOptions => ({
+    id: `${this.controlId}-list`,
+    kind: 'listbox',
+    open: this.bridge.snapshot().open,
+    anchor: this.anchor(),
+    placement: { side: this.side, align: this.align, sideOffset: 6, matchWidth: true },
+    onRequestClose: () => this.send(this.closeEvent),
+  });
+
+  protected readonly changeValue = (next: string): void => {
+    this.onModelChange(next);
+    this.valueChange.emit(next);
+  };
+
+  protected readonly changeOpen = (open: boolean): void => {
+    if (!open) this.onTouched();
+    this.openChange.emit(open);
+  };
+
+  ngAfterViewInit(): void {
+    this.watchReset(() => {
+      if (this.value === undefined) this.send(this.syncEvent(this.defaultValue ?? null));
+    });
+  }
+
+  protected override onRendered(): void {
+    const key = this.revealKey();
+    if (key.every((value, index) => value === this.revealed[index])) return;
+    this.revealed = key;
+    this.reveal();
+  }
+
+  writeValue(value: string | null): void {
+    this.send(this.syncEvent(value || null));
+  }
+
+  setDisabledState(disabled: boolean): void {
+    this.disabled = disabled;
+    this.refresh();
+  }
+}
+
+@Component({
+  selector: 'mk-select',
+  standalone: true,
+  imports: [MkAfterRenderDirective, MkIconComponent, MkPartDirective, MkPopupDirective, MkPortalDirective, NgTemplateOutlet],
+  providers: [
+    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => MkSelectComponent), multi: true },
+  ],
+  host: {
+    'data-scope': 'select',
+    'data-part': 'root',
+    '[attr.placeholder]': 'null',
+    '[attr.required]': 'null',
+    '[attr.disabled]': 'null',
+  },
+  template: `
+    <ng-container [mkAfterRender]="afterRender" />
+    @if (label) {
+      <label [mkPart]="parts().label">{{ label }}</label>
+    }
+    <button #trigger [mkPart]="parts().trigger">
+      <span data-scope="select" data-part="value">
+        @if (selected ? iconSlot : undefined; as slot) {
+          <ng-container [ngTemplateOutlet]="slot.template" [ngTemplateOutletContext]="iconContext(selected)" />
+        }
+        <span>{{ selected?.label ?? placeholder ?? messages().selectPlaceholder }}</span>
+      </span>
+      <span data-scope="select" data-part="chevron"><mk-icon name="chevron" /></span>
+    </button>
+    @if (name) {
+      <input type="hidden" [name]="name" [value]="snapshot().value ?? ''" [disabled]="disabled" />
+    }
+    @if (error) {
+      <span [mkPart]="parts().error">{{ error }}</span>
+    }
+    @if (description) {
+      <span [mkPart]="parts().description">{{ description }}</span>
+    }
+    @if (snapshot().present) {
+      <div #list mkPortal [mkPart]="parts().listbox" [mkPopup]="popup">
+        @for (item of items; track item.value; let index = $index) {
+          <div [mkPart]="options()[index]!">
+            @if (iconSlot; as slot) {
+              <ng-container [ngTemplateOutlet]="slot.template" [ngTemplateOutletContext]="iconContext(item)" />
+            }
+            <span data-scope="field" data-part="text">
+              <span>{{ item.label }}</span>
+              @if (item.description) {
+                <span data-scope="field" data-part="description">{{ item.description }}</span>
+              }
+            </span>
+            <span data-scope="select" data-part="check">
+              @if (item.value === snapshot().value) {
+                <mk-icon name="check" />
+              }
+            </span>
+          </div>
+        }
+      </div>
+    }
+  `,
+})
+export class MkSelectComponent extends ListFieldComponent<SelectSnapshot, SelectEvent, SelectProps> {
+  /** Options to choose from. */
+  @Input() items: MkSelectItem[] = [];
+
+  @ViewChild('trigger', { static: true }) private trigger?: ElementRef<HTMLButtonElement>;
+  @ViewChild('list') private list?: ElementRef<HTMLElement>;
+  private readonly control = computed(() => {
+    this.inputs();
+    return this.controlId;
+  });
+  private readonly behavior = computed(() =>
+    createSelectControl({
+      id: this.control(),
+      send: this.send,
+      getSnapshot: () => this.bridge.snapshot(),
+    })
+  );
+
+  protected readonly parts = computed(() =>
+    this.behavior().connect(this.snapshot(), { ...this.listView(), items: this.items })
+  );
+  protected readonly options = computed(() =>
+    this.items.map((_, index) => this.parts().getOption(index))
+  );
+
+  protected get selected(): MkSelectItem | undefined {
+    const { value } = this.snapshot();
+    return this.items.find((item) => item.value === value);
+  }
+
+  /** The real button element. */
+  get element(): HTMLButtonElement {
+    return this.trigger!.nativeElement;
+  }
+
+  protected override createMachine = createSelectMachine;
+  protected override closeEvent: SelectEvent = { type: 'CLOSE' };
+
+  protected override readProps(): SelectProps {
+    return {
+      items: this.items,
+      value: this.value,
+      defaultValue: this.defaultValue,
+      open: this.open,
+      defaultOpen: this.defaultOpen,
+      disabled: this.disabled,
+      onValueChange: this.changeValue,
+      onOpenChange: this.changeOpen,
+    };
+  }
+
+  protected override syncEvent(value: string | null): SelectEvent {
+    return { type: 'SYNC_EXTERNAL', value };
+  }
+
+  protected override anchor(): HTMLElement | null {
+    return this.trigger?.nativeElement ?? null;
+  }
+
+  protected override revealKey(): unknown[] {
+    const { open, highlightedValue } = this.bridge.snapshot();
+    return [open, highlightedValue];
+  }
+
+  protected override reveal(): void {
+    this.behavior().reveal(this.bridge.snapshot(), this.items, this.list?.nativeElement ?? null);
+  }
+}
+
+@Component({
+  selector: 'mk-combobox',
+  standalone: true,
+  imports: [MkAfterRenderDirective, MkIconComponent, MkPartDirective, MkPopupDirective, MkPortalDirective, NgTemplateOutlet],
+  providers: [
+    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => MkComboboxComponent), multi: true },
+  ],
+  host: {
+    'data-scope': 'combobox',
+    'data-part': 'root',
+    '[attr.placeholder]': 'null',
+    '[attr.required]': 'null',
+    '[attr.disabled]': 'null',
+  },
+  template: `
+    <ng-container [mkAfterRender]="afterRender" />
+    @if (label) {
+      <label [mkPart]="parts().label">{{ label }}</label>
+    }
+    <div #field [mkPart]="parts().field">
+      <input #input [mkPart]="parts().input" />
+      @if (snapshot().inputValue && !disabled) {
+        <button [mkPart]="parts().clearTrigger"><mk-icon name="close" /></button>
+      }
+      <button [mkPart]="parts().toggleTrigger"><mk-icon name="chevron" /></button>
+    </div>
+    @if (name) {
+      <input type="hidden" [name]="name" [value]="snapshot().value ?? ''" [disabled]="disabled" />
+    }
+    @if (error) {
+      <span [mkPart]="parts().error">{{ error }}</span>
+    }
+    @if (description) {
+      <span [mkPart]="parts().description">{{ description }}</span>
+    }
+    @if (snapshot().open) {
+      <div #panel mkPortal [mkPart]="parts().panel" [mkPopup]="popup">
+        <div [mkPart]="parts().listbox">
+          @for (item of visible(); track item.value; let index = $index) {
+            <div [mkPart]="options()[index]!">
+              @if (iconSlot; as slot) {
+                <ng-container [ngTemplateOutlet]="slot.template" [ngTemplateOutletContext]="iconContext(item)" />
+              }
+              <span data-scope="field" data-part="text">
+                <span>{{ item.label }}</span>
+                @if (item.description) {
+                  <span data-scope="field" data-part="description">{{ item.description }}</span>
+                }
+              </span>
+              <span data-scope="select" data-part="check">
+                @if (item.value === snapshot().value) {
+                  <mk-icon name="check" />
+                }
+              </span>
+            </div>
+          }
+        </div>
+        <div [mkPart]="parts().empty">{{ visible().length === 0 ? (emptyLabel ?? messages().noResults) : '' }}</div>
+      </div>
+    }
+  `,
+})
+export class MkComboboxComponent extends ListFieldComponent<
+  ComboboxSnapshot,
+  ComboboxEvent,
+  ComboboxProps
+> {
+  /** Options to search. `keywords` match without being shown. */
+  @Input() items: MkComboboxItem[] = [];
+  /** Search text. Use with `[(inputValue)]`. */
+  @Input() inputValue?: string;
+  /** Shown when nothing matches. */
+  @Input() emptyLabel?: string;
+  @Output() readonly inputValueChange = new EventEmitter<string>();
+
+  @ViewChild('field', { static: true }) private field?: ElementRef<HTMLElement>;
+  @ViewChild('input', { static: true }) private input?: ElementRef<HTMLInputElement>;
+  @ViewChild('panel') private panel?: ElementRef<HTMLElement>;
+  private readonly control = computed(() => {
+    this.inputs();
+    return this.controlId;
+  });
+  private readonly behavior = computed(() =>
+    createComboboxControl({
+      id: this.control(),
+      send: this.send,
+      getInput: () => this.input?.nativeElement ?? null,
+      getSnapshot: () => this.bridge.snapshot(),
+    })
+  );
+
+  protected readonly parts = computed(() =>
+    this.behavior().connect(this.snapshot(), {
+      ...this.listView(),
+      placeholder: this.placeholder ?? this.messages().comboboxPlaceholder,
+      clearLabel: this.messages().clear,
+      toggleLabel: this.messages().showOptions,
+    })
+  );
+  protected readonly visible = computed<MkComboboxItem[]>(() =>
+    this.snapshot().filteredItems.map(
+      (option) => this.items.find((item) => item.value === option.value) ?? option
+    )
+  );
+  protected readonly options = computed(() =>
+    this.visible().map((_, index) => this.parts().getOption(index))
+  );
+
+  /** The real input element. */
+  get element(): HTMLInputElement {
+    return this.input!.nativeElement;
+  }
+
+  protected override createMachine = createComboboxMachine;
+  protected override closeEvent: ComboboxEvent = { type: 'CLOSE' };
+
+  protected override readProps(): ComboboxProps {
+    return {
+      items: this.items,
+      value: this.value,
+      defaultValue: this.defaultValue,
+      inputValue: this.inputValue,
+      open: this.open,
+      defaultOpen: this.defaultOpen,
+      disabled: this.disabled,
+      onValueChange: this.changeValue,
+      onInputValueChange: (text) => this.inputValueChange.emit(text),
+      onOpenChange: this.changeOpen,
+    };
+  }
+
+  protected override syncEvent(value: string | null): ComboboxEvent {
+    return { type: 'SYNC_EXTERNAL', value };
+  }
+
+  protected override anchor(): HTMLElement | null {
+    return this.field?.nativeElement ?? null;
+  }
+
+  protected override revealKey(): unknown[] {
+    const { open, highlightedValue } = this.bridge.snapshot();
+    return [open, highlightedValue];
+  }
+
+  protected override reveal(): void {
+    this.behavior().reveal(this.bridge.snapshot(), this.panel?.nativeElement ?? null);
+  }
+}

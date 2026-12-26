@@ -15,3 +15,6 @@ export * from './wave48.js';
 export * from './wave50.js';
 export * from './wave55.js';
 export * from './wave65.js';
+export * from './popups.js';
+export * from './choices.js';
+export * from './toast.js';

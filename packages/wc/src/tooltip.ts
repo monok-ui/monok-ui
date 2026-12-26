@@ -1,4 +1,8 @@
+import type { FloatingSide } from '@monok-ui/core';
+import { createPopupBinding } from '@monok-ui/dom';
 import { SafeHTMLElement, defineCustomElementOnce } from './base.js';
+
+const SIDES = new Set(['top', 'bottom', 'left', 'right']);
 
 export const MONOK_TOOLTIP_TAG = 'mk-wc-tooltip';
 
@@ -41,6 +45,7 @@ export class MonokTooltipElement extends SafeHTMLElement {
   private controlled = false;
   private attached = false;
   private generatedId: string | null = null;
+  private popup: { element: HTMLElement; binding: ReturnType<typeof createPopupBinding> } | null = null;
 
   private readonly handleShow = () => {
     if (this.disabled) return;
@@ -128,6 +133,7 @@ export class MonokTooltipElement extends SafeHTMLElement {
       this.removeEventListener('keydown', this.handleKeyDown);
       this.attached = false;
     }
+    this.releasePopup();
   }
 
   attributeChangedCallback(name: string, _oldValue: string | null, newValue: string | null): void {
@@ -162,6 +168,35 @@ export class MonokTooltipElement extends SafeHTMLElement {
         detail: { open: next },
       })
     );
+  }
+
+  private releasePopup(): void {
+    this.popup?.binding.destroy();
+    this.popup = null;
+  }
+
+  /** Positions the open tooltip on screen, so no scrolling panel can cut it off. */
+  private syncPopup(content: HTMLElement, trigger: HTMLElement | null, isOpen: boolean): void {
+    if (this.popup && this.popup.element !== content) this.releasePopup();
+    if (!isOpen || !trigger) {
+      this.releasePopup();
+      return;
+    }
+    content.setAttribute('data-floating', '');
+    this.popup ??= { element: content, binding: createPopupBinding(content) };
+    const side = (this.getAttribute('placement') ?? 'top').split('-')[0]!;
+    this.popup.binding.update({
+      id: content.id,
+      kind: 'tooltip',
+      open: true,
+      anchor: trigger,
+      placement: {
+        side: (SIDES.has(side) ? side : 'top') as FloatingSide,
+        align: 'center',
+        sideOffset: 8,
+      },
+      onRequestClose: () => this.setOpenState(false),
+    });
   }
 
   private getContent(): HTMLElement | null {
@@ -218,6 +253,7 @@ export class MonokTooltipElement extends SafeHTMLElement {
         content.setAttribute('data-placement', placement);
       }
       content.hidden = !isOpen;
+      this.syncPopup(content, trigger, isOpen);
 
       if (trigger) {
         trigger.setAttribute('data-scope', 'tooltip');

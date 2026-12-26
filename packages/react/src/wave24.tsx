@@ -5,10 +5,7 @@ import {
   computeMeterState,
   createReorderMachine,
   createToolbarMachine,
-  createTranslator,
   type MeterInput,
-  type MonokMessages,
-  type MonokTranslator,
   type ReorderItemSpec,
   type ReorderMoveDetails,
   type ToolbarItemSpec,
@@ -16,37 +13,10 @@ import {
   type ToolbarToggleMode,
 } from '@monok-ui/core';
 import { isImeComposing } from '@monok-ui/dom';
+import { useMonokI18n } from './i18n.js';
 import { useMachine } from './use-machine.js';
 
-const DEFAULT_TRANSLATOR = createTranslator('en-US');
-
-const MonokI18nContext = React.createContext<MonokTranslator>(DEFAULT_TRANSLATOR);
-
-export interface MonokI18nProviderProps {
-  locale?: string;
-  messages?: Partial<MonokMessages>;
-  children: React.ReactNode;
-}
-
-/**
- * Lightweight zero-dependency i18n & RTL direction provider modeled after
- * React Aria `I18nProvider` and Base UI `DirectionProvider`.
- */
-export function MonokI18nProvider({
-  locale = 'en-US',
-  messages,
-  children,
-}: MonokI18nProviderProps): React.ReactElement {
-  const translator = React.useMemo(
-    () => createTranslator(locale, messages),
-    [locale, messages]
-  );
-  return React.createElement(MonokI18nContext.Provider, { value: translator }, children);
-}
-
-export function useMonokI18n(): MonokTranslator {
-  return React.useContext(MonokI18nContext);
-}
+export * from './i18n.js';
 
 export interface MeterProps extends MeterInput {
   label?: string;

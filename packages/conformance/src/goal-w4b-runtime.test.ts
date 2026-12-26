@@ -40,6 +40,7 @@ import {
   Statistic,
 } from '@monok-ui/react';
 import { MkColorSwatch, MkScrollArea, MkStatistic } from '@monok-ui/vue';
+import { createAngular } from './angular-host.js';
 
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -118,7 +119,7 @@ describe('MUI-P-020: Angular Wave 4 Signals runtime behavior', () => {
     expect(acc.bridge.snapshot().value).toEqual(['a']);
     acc.ngOnDestroy();
 
-    const sel = new MkSelectComponent();
+    const sel = createAngular(MkSelectComponent);
     sel.items = [{ value: 's', label: 'Solid' }, { value: 'g', label: 'Glass' }];
     sel.ngOnInit();
     sel.bridge.send({ type: 'SELECT', value: 'g' });

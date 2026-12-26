@@ -65,11 +65,25 @@ export interface RnPanResponderLike {
   }): { panHandlers: Record<string, unknown> };
 }
 
+export interface RnMeasurable {
+  measureInWindow?: (callback: (x: number, y: number, width: number, height: number) => void) => void;
+}
+
+export interface RnKeyboard {
+  addListener(
+    event: string,
+    handler: (event: { endCoordinates?: { height: number } }) => void
+  ): { remove: () => void };
+  dismiss?: () => void;
+}
+
 export interface RnPrimitives {
   View: ComponentType<any>;
   Text: ComponentType<any>;
   TextInput?: ComponentType<any>;
   Pressable: ComponentType<any>;
+  ScrollView?: ComponentType<any>;
+  Keyboard?: RnKeyboard;
   Animated?: RnAnimatedLike;
   PanResponder?: RnPanResponderLike;
   BackHandler: RnBackHandler;
@@ -159,6 +173,8 @@ function tryLoadRealReactNative(): RnPrimitives | null {
           Text: rn.Text,
           TextInput: rn.TextInput,
           Pressable: rn.Pressable,
+          ScrollView: rn.ScrollView,
+          Keyboard: rn.Keyboard,
           Animated: rn.Animated,
           PanResponder: rn.PanResponder,
           BackHandler: rn.BackHandler ?? FALLBACK_PRIMITIVES.BackHandler,

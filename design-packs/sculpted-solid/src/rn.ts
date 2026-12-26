@@ -124,7 +124,7 @@ export function getSolidButtonRnStyles(
     baseText.color = tokens.colors.fgPrimary;
   } else {
     baseContainer.backgroundColor = 'transparent';
-    baseText.color = tokens.colors.fgSecondary;
+    baseText.color = tokens.colors.fgPrimary;
   }
 
   if (options.disabled) {
@@ -156,7 +156,7 @@ export function getSolidSwitchRnStyles(
     },
     trackStyle: {
       ...solidStaticRnStyles.switchTrack,
-      backgroundColor: options.checked ? tokens.colors.successAccent : tokens.colors.well,
+      backgroundColor: options.checked ? tokens.colors.actionBackground : tokens.colors.controlBorder,
     },
     thumbStyle: {
       ...solidStaticRnStyles.switchThumb,
@@ -219,6 +219,8 @@ export function getSolidTabsRnStyles(
   return {
     listStyle: {
       ...solidStaticRnStyles.tabsList,
+      alignSelf: 'flex-start',
+      maxWidth: '100%',
       borderRadius: radius,
       backgroundColor: tokens.colors.well,
     },
@@ -317,7 +319,7 @@ export function getSolidCheckboxRnStyles(
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: active ? 0 : 1.5,
-      borderColor: tokens.colors.border,
+      borderColor: tokens.colors.controlBorder,
       backgroundColor: active ? tokens.colors.actionBackground : tokens.colors.surface,
       ...(options.pressed ? { transform: [{ scale: 0.9 }] } : undefined),
     },
@@ -351,33 +353,117 @@ export function getSolidInputRnStyles(
       ...(options.disabled ? { opacity: 0.5 } : undefined),
     },
     labelStyle: {
-      fontSize: 12.5,
+      fontSize: 13,
       fontWeight: '600',
       color: tokens.colors.fgPrimary,
     },
     fieldStyle: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: 8,
-      height: 40,
+      gap: 10,
+      height: 44,
       paddingHorizontal: 12,
       borderRadius: tokens.radii.control ?? 12,
       borderWidth: 1,
       borderColor: options.invalid
-        ? '#C4341E'
+        ? tokens.colors.danger
         : options.focused
           ? tokens.colors.accent
-          : tokens.colors.border,
-      backgroundColor: options.focused ? tokens.colors.surface : tokens.colors.well,
+          : tokens.colors.controlBorder,
+      backgroundColor: options.disabled ? tokens.colors.well : tokens.colors.surface,
     },
     inputStyle: {
       flex: 1,
-      fontSize: tokens.typography.sizes.md ?? 14,
+      height: '100%',
+      // Android adds its own padding to text fields.
+      padding: 0,
+      fontSize: 15,
       color: tokens.colors.fgPrimary,
     },
     descriptionStyle: {
-      fontSize: 12,
-      color: options.invalid ? '#C4341E' : tokens.colors.fgSecondary,
+      fontSize: 13,
+      lineHeight: 18,
+      color: tokens.colors.fgSecondary,
     },
   };
+}
+
+/** Panels, rows and messages shared by the popup components. */
+export function getSolidPopupRnStyles(tokens: DesignPackModeTokens) {
+  const { colors, radii, elevations } = tokens;
+  return {
+    panel: {
+      backgroundColor: colors.surface,
+      borderRadius: radii.inner ?? 13,
+      borderWidth: 1,
+      borderColor: colors.border,
+      ...pickShadow(elevations.floating),
+    },
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+      // 44 is the smallest comfortable touch target.
+      minHeight: 44,
+      paddingHorizontal: 12,
+      paddingVertical: 8,
+      borderRadius: 8,
+    },
+    rowActive: { backgroundColor: colors.well },
+    rowText: { fontSize: 15, color: colors.fgPrimary },
+    danger: { color: colors.danger },
+    secondary: { fontSize: 13, lineHeight: 18, color: colors.fgSecondary },
+    label: { fontSize: 13, fontWeight: '600', color: colors.fgPrimary },
+    error: { fontSize: 13, fontWeight: '500', color: colors.danger },
+    check: { fontSize: 15, fontWeight: '700', color: colors.actionText },
+    separator: { height: 1, marginVertical: 5, backgroundColor: colors.border },
+    trigger: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: 10,
+      height: 44,
+      paddingHorizontal: 12,
+      borderRadius: radii.control ?? 12,
+      borderWidth: 1,
+      borderColor: colors.controlBorder,
+      backgroundColor: colors.surface,
+    },
+    triggerOpen: { borderColor: colors.accent },
+    chevron: {
+      width: 7,
+      height: 7,
+      marginTop: -4,
+      marginRight: 4,
+      borderRightWidth: 1.5,
+      borderBottomWidth: 1.5,
+      borderColor: colors.fgSecondary,
+      transform: [{ rotate: '45deg' }],
+    },
+    triggerInvalid: { borderColor: colors.danger },
+    tooltip: {
+      maxWidth: 280,
+      paddingHorizontal: 10,
+      paddingVertical: 7,
+      borderRadius: 8,
+      backgroundColor: colors.inkBottom,
+    },
+    tooltipText: { fontSize: 13, color: colors.inkForeground },
+    dialog: {
+      width: '100%',
+      backgroundColor: colors.surface,
+      borderRadius: radii.card ?? 22,
+      padding: 22,
+      ...pickShadow(elevations.floating),
+    },
+    dialogTitle: { fontSize: 18, fontWeight: '700', color: colors.fgPrimary },
+    toast: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+      paddingVertical: 8,
+      paddingLeft: 14,
+      paddingRight: 6,
+    },
+  } satisfies Record<string, RnStyleRecord>;
 }
