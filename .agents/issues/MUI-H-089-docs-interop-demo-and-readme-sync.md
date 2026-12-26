@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: edee9ca
 
 ## Summary
 Added `examples/interop/splitbutton-cooldown-demo.html` consuming `../../design-packs/sculpted-solid/dist/index.css` with verified `--mk-solid-*` tokens, zero `backdrop-filter`, logical CSS only, preset/mode/RTL toggles, and `textContent`-only DOM updates.

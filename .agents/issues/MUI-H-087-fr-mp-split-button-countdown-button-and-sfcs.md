@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: edee9ca
 
 ## Summary
 Added pure zero-DOM ES2022 modules `packages/mp/src/split-button.ts` (`createMpSplitButtonModel`) and `packages/mp/src/countdown-button.ts` (`createMpCountdownButtonModel`), exported both via `packages/mp/src/index.ts` and `packages/mp/package.json` (`./split-button`, `./countdown-button`), added unit tests in `packages/mp/src/mp.test.ts`, and added 4 Vue 3 easycom SFCs with zero reserved prop collisions.

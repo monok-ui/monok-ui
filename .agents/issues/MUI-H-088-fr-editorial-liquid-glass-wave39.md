@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: edee9ca
 
 ## Summary
 Added `split-button.css` and `countdown-button.css` to both `@monok-ui/design-editorial` and `@monok-ui/design-liquid-glass`, updated `scripts/build.ts`, `package.json`, and `README.md` in each pack, and rebuilt both packs cleanly.
