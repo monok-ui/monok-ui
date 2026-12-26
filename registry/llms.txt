@@ -4,7 +4,7 @@
 > Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
 
 Generated: 2026-12-26T00:00:00.000Z
-Total Indexed Items: 233
+Total Indexed Items: 234
 
 ## AI Discovery & Installation
 
@@ -1392,10 +1392,10 @@ Total Indexed Items: 233
 
 ### @monok/solid-number-input (Sculpted Solid Number Input v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/number-input@1.0.0`
-- Summary: Bounded numeric stepper control backed by @monok-ui/core createNumberInputMachine (exported from ./stepper) with min/max clamping, step and precision formatting, large Shift-step adjustments, and spinbutton ARIA semantics.
-- Use when: Adjusting discrete counts, quantities, timeouts, or decimal parameters within defined min/max bounds; Inline settings controls where +/- increment buttons and arrow/Home/End keys feel faster than typing
-- Avoid when: Visual proportion scrubbing over a wide continuous range (use @monok/solid-slider); Arbitrary codes, phone numbers, or OTP sequences (use @monok/solid-input or @monok/solid-pin-input)
-- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental)
+- Summary: Number field with step buttons. It keeps the number within its limits, avoids rounding errors, and submits a plain number.
+- Use when: Exact amounts, such as quantities and prices
+- Avoid when: Approximate values (use @monok/solid-slider); Digits that are not a number, such as phone numbers or codes (use @monok/solid-input)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, experimental)
 - Manifest: `manifests/solid-number-input.manifest.json`
 
 ### @monok/solid-pagination (Sculpted Solid Pagination v0.2.0)
@@ -1453,6 +1453,14 @@ Total Indexed Items: 233
 - Avoid when: Compact 2–4 word mode toggles (use SegmentedControl or @monok/solid-toggle-group)
 - Targets: react/web (package, experimental)
 - Manifest: `manifests/solid-radio-card.manifest.json`
+
+### @monok/solid-radio-group (Sculpted Solid Radio Group v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/radio-group@1.0.0`
+- Summary: One choice from a few options that all stay visible. Built on real radio buttons, so keyboard and form submission come from the browser.
+- Use when: Two to six options that people should compare
+- Avoid when: Long lists (use @monok/solid-select); A single on or off choice (use @monok/solid-checkbox or @monok/solid-switch)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-radio-group.manifest.json`
 
 ### @monok/solid-rating (Sculpted Solid Rating v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/rating@1.0.0`
@@ -1512,10 +1520,10 @@ Total Indexed Items: 233
 
 ### @monok/solid-slider (Sculpted Solid Slider v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/slider@1.0.0`
-- Summary: Inset-groove range slider with sculpted thumb, gradient fill track, step snapping, and accessible arrow/Home/End/Page keyboard adjustments.
-- Use when: Adjusting continuous or stepped numeric values such as volume, brightness, zoom, or radius; Controls requiring immediate visual proportion feedback with commit events on release
-- Avoid when: Exact arbitrary numbers or currency amounts where typing is faster (use @monok/solid-input); Discrete 2–4 option mode switches (use SegmentedControl or @monok/solid-tabs)
-- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
+- Summary: Picks a number from a range by dragging. Built on the browser range input, so touch and keyboard work everywhere.
+- Use when: Approximate values where the effect is visible right away, such as volume or size
+- Avoid when: Exact numbers (use @monok/solid-number-input)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-slider.manifest.json`
 
 ### @monok/solid-split-pane (Sculpted Solid Split Pane v0.2.0)
@@ -1568,10 +1576,10 @@ Total Indexed Items: 233
 
 ### @monok/solid-textarea (Sculpted Solid Textarea v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Multi-line Sculpted Solid text area with optional auto-resize height adjustment, character limit enforcement, and tabular counter.
-- Use when: Feedback forms, issue descriptions, and multi-line notes without rich-text formatting; Forms requiring explicit character budgets with live count feedback
-- Avoid when: Rich-text WYSIWYG document authoring (explicitly out of scope); Single-line text fields (use @monok/solid-input); AI chat prompt bars needing submit/stop controls (use PromptComposer in @monok/solid-ai-suite)
-- Targets: react/web (package, experimental); vue/web (package, experimental)
+- Summary: Text field for several lines. It grows with its text, counts characters when there is a limit, and works in plain forms.
+- Use when: Comments, notes and other text that can take several lines
+- Avoid when: A single line of text (use @monok/solid-input); Formatted text, which is out of scope
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-textarea.manifest.json`
 
 ### @monok/solid-ticket-card (Sculpted Solid Ticket Card v0.2.0)

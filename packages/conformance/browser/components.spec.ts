@@ -81,13 +81,26 @@ test.describe('Textarea', () => {
     await openScene(page, 'fields');
     const note = page.getByRole('textbox', { name: 'Note' });
     await expect(note).toHaveAccessibleDescription('For the kitchen 2 / 60');
-    const before = (await note.boundingBox())!.height;
+    const height = async () => (await note.boundingBox())!.height;
+    // Three lines of 21px and the padding, even with a single word in it.
+    await expect.poll(height).toBeGreaterThan(75);
+    const before = await height();
     await note.fill('one\ntwo\nthree\nfour\nfive\nsix');
     await expect(page.getByText('27 / 60')).toBeVisible();
-    expect((await note.boundingBox())!.height).toBeGreaterThan(before + 30);
+    expect(await height()).toBeGreaterThan(before + 30);
     const reply = page.getByRole('textbox', { name: 'Reply' });
     await expect(reply).toHaveAttribute('aria-invalid', 'true');
     await expect(reply).toHaveAccessibleDescription('Write something');
+  });
+
+  test('fits its text again when it gets narrower', async ({ page }) => {
+    await openScene(page, 'fields');
+    const note = page.getByRole('textbox', { name: 'Note' });
+    const height = async () => (await note.boundingBox())!.height;
+    await note.fill('word word word word word word word word word word word word');
+    const wide = await height();
+    await page.setViewportSize({ width: 130, height: 700 });
+    await expect.poll(height).toBeGreaterThan(wide + 20);
   });
 });
 

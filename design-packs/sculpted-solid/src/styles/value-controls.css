@@ -37,7 +37,6 @@
   [data-mk-design="solid"] [data-scope="textarea"][data-part="control"][data-auto-resize="true"] {
     max-height: 320px;
     resize: none;
-    field-sizing: content;
   }
 
   [data-mk-design="solid"] [data-scope="textarea"][data-part="control"]::placeholder {

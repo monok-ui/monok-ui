@@ -5,6 +5,7 @@ import {
   createHoldToConfirmMachine,
   type HoldToConfirmProps as CoreHoldProps,
 } from '@monok-ui/core';
+import { isImeComposing } from '@monok-ui/dom';
 import { useMachine } from './use-machine.js';
 
 export * from './select.js';
@@ -45,6 +46,7 @@ export function HoldToConfirm({
       onPointerUp={() => send({ type: 'HOLD_END' })}
       onPointerLeave={() => send({ type: 'HOLD_END' })}
       onKeyDown={(e) => {
+        if (isImeComposing(e)) return;
         if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) {
           e.preventDefault();
           send({ type: 'HOLD_START' });

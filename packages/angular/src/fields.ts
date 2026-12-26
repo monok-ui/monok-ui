@@ -24,6 +24,7 @@ import {
   connectSliderField,
   connectTextarea,
   fitTextarea,
+  onWidthChange,
 } from '@monok-ui/dom';
 import { injectMessages } from './i18n.js';
 import { MkAfterRenderDirective, MkIconComponent, MkPartDirective } from './internal/directives.js';
@@ -147,7 +148,22 @@ export class MkTextareaComponent extends ValueFieldComponent<InputSnapshot, Inpu
 
   protected override onRendered(): void {
     this.applyRoot(this.parts().root);
+    this.fit();
+  }
+
+  private readonly fit = (): void => {
     if (this.autoResize) fitTextarea(this.element);
+  };
+  private stopWatching = () => {};
+
+  override ngAfterViewInit(): void {
+    super.ngAfterViewInit();
+    this.stopWatching = onWidthChange(this.element, this.fit);
+  }
+
+  override ngOnDestroy(): void {
+    this.stopWatching();
+    super.ngOnDestroy();
   }
 
   protected override reset(): void {

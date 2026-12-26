@@ -7,6 +7,7 @@ import {
   connectTextarea,
   fitTextarea,
   onFormReset,
+  onWidthChange,
   toVueProps,
   type FieldView,
 } from '@monok-ui/dom';
@@ -114,6 +115,7 @@ export const MkTextarea = defineComponent({
         area.value.value = snapshot.value.value;
       }
     };
+    let stopWatching = () => {};
     const fit = () => {
       if (props.autoResize) fitTextarea(area.value);
     };
@@ -124,7 +126,9 @@ export const MkTextarea = defineComponent({
     onMounted(() => {
       if (area.value) area.value.value = snapshot.value.value;
       fit();
+      stopWatching = onWidthChange(area.value, fit);
     });
+    onBeforeUnmount(() => stopWatching());
     useReset(area, () => {
       if (!controlled()) send({ type: 'SYNC_EXTERNAL', value: area.value?.value ?? '' });
     });

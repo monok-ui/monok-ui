@@ -2,25 +2,20 @@
   "schemaVersion": "1",
   "id": "@monok/solid-textarea",
   "name": "Sculpted Solid Textarea",
-  "version": "0.2.0",
   "kind": "component",
   "license": "MIT",
   "author": "Monok UI Core Team",
   "repository": "https://github.com/monok-ui/monok-ui",
   "designPack": "@monok/sculpted-solid",
+  "version": "0.2.0",
   "ai": {
-    "summary": "Multi-line Sculpted Solid text area with optional auto-resize height adjustment, character limit enforcement, and tabular counter.",
+    "summary": "Text field for several lines. It grows with its text, counts characters when there is a limit, and works in plain forms.",
     "useWhen": [
-      "Feedback forms, issue descriptions, and multi-line notes without rich-text formatting",
-      "Forms requiring explicit character budgets with live count feedback"
+      "Comments, notes and other text that can take several lines"
     ],
     "avoidWhen": [
-      "Rich-text WYSIWYG document authoring (explicitly out of scope)",
-      "Single-line text fields (use @monok/solid-input)",
-      "AI chat prompt bars needing submit/stop controls (use PromptComposer in @monok/solid-ai-suite)"
-    ],
-    "composition": [
-      "Use maxLength to display the tabular numeral character counter automatically"
+      "A single line of text (use @monok/solid-input)",
+      "Formatted text, which is out of scope"
     ]
   },
   "implementations": [
@@ -31,16 +26,21 @@
         "platform": "web"
       },
       "distribution": "package",
-      "maturity": "experimental",
+      "maturity": "preview",
       "package": {
         "name": "@monok-ui/react",
         "version": "^0.2.0",
-        "subpath": "./forms-and-data"
+        "subpath": "."
       },
       "peerDependencies": {
-        "react": "^18.0.0 || ^19.0.0"
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
       },
-      "features": ["auto-resize", "max-length-counter", "controlled-uncontrolled"]
+      "usage": [
+        "import { Textarea } from '@monok-ui/react';",
+        "import '@monok-ui/react/styles.css'; // once, in your entry file",
+        "// Wrap your app in <MonokProvider> once."
+      ]
     },
     {
       "id": "vue-web",
@@ -49,16 +49,44 @@
         "platform": "web"
       },
       "distribution": "package",
-      "maturity": "experimental",
+      "maturity": "preview",
       "package": {
         "name": "@monok-ui/vue",
         "version": "^0.2.0",
-        "subpath": "./forms-and-ai-v2"
+        "subpath": "."
       },
       "peerDependencies": {
-        "vue": "^3.5.0"
+        "vue": ">=3.5.0"
       },
-      "features": ["v-model-sync", "max-length"]
+      "usage": [
+        "import { MkTextarea } from '@monok-ui/vue';",
+        "import '@monok-ui/vue/styles.css'; // once, in your entry file",
+        "// Wrap your app in <MonokProvider> once."
+      ]
+    },
+    {
+      "id": "angular-web",
+      "target": {
+        "framework": "angular",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/angular",
+        "version": "^0.2.0",
+        "subpath": "."
+      },
+      "peerDependencies": {
+        "@angular/common": ">=17.1.0",
+        "@angular/core": ">=17.1.0",
+        "@angular/forms": ">=17.1.0"
+      },
+      "usage": [
+        "import { MkTextareaComponent } from '@monok-ui/angular';",
+        "// angular.json: add \"node_modules/@monok-ui/angular/dist/styles.css\" to \"styles\".",
+        "// Put monokProvider, from MonokProviderDirective, on an element around your app."
+      ]
     }
   ]
 }

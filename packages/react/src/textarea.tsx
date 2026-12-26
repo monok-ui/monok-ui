@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { createInputMachine } from '@monok-ui/core';
-import { connectTextarea, fitTextarea, toReactProps } from '@monok-ui/dom';
+import { connectTextarea, fitTextarea, onWidthChange, toReactProps } from '@monok-ui/dom';
 import { FieldLabel, FieldMessages } from './internal/parts.js';
 import { isShown, mergePartProps, useFormReset, useMergedRef } from './internal/props.js';
 import { useMachine } from './use-machine.js';
@@ -90,6 +90,10 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(fun
   React.useEffect(() => {
     if (autoResize) fitTextarea(areaRef.current);
   }, [autoResize, snapshot.value]);
+  React.useEffect(
+    () => (autoResize ? onWidthChange(areaRef.current, () => fitTextarea(areaRef.current)) : undefined),
+    [autoResize]
+  );
 
   useFormReset(areaRef, () => {
     if (value === undefined) send({ type: 'SYNC_EXTERNAL', value: areaRef.current?.value ?? '' });

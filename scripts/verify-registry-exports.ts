@@ -26,7 +26,8 @@ interface ManifestFile {
   }>;
 }
 
-const ACCEPTED_EVERYWHERE = ['react/web', 'vue/web', 'angular/web', 'react-native/ios', 'react-native/android', 'uni-app/h5'];
+const ACCEPTED_ON_WEB = ['react/web', 'vue/web', 'angular/web'];
+const ACCEPTED_EVERYWHERE = [...ACCEPTED_ON_WEB, 'react-native/ios', 'react-native/android', 'uni-app/h5'];
 const ACCEPTED_WITH_HTML = [...ACCEPTED_EVERYWHERE, 'wc/web'];
 /** What the acceptance suite in packages/conformance covers. Only these may call themselves `preview`. */
 const ACCEPTED: Record<string, string[]> = {
@@ -42,6 +43,10 @@ const ACCEPTED: Record<string, string[]> = {
   '@monok/solid-dialog': ACCEPTED_WITH_HTML,
   '@monok/solid-tabs': ACCEPTED_WITH_HTML,
   '@monok/solid-toast': ACCEPTED_EVERYWHERE,
+  '@monok/solid-textarea': ACCEPTED_ON_WEB,
+  '@monok/solid-radio-group': ACCEPTED_ON_WEB,
+  '@monok/solid-slider': ACCEPTED_ON_WEB,
+  '@monok/solid-number-input': ACCEPTED_ON_WEB,
 };
 
 /** A range such as ^0.2.0 only covers 0.2.x, so it has to name the version this repository builds. */

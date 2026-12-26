@@ -80,12 +80,34 @@ export function connectTextarea(
   };
 }
 
-/** Grows a text area with its content. Browsers with `field-sizing` do it in CSS and skip this. */
+/** Grows a text area with its content. CSS `field-sizing` would ignore `rows`, the least it should show. */
 export function fitTextarea(element: HTMLTextAreaElement | null): void {
-  if (!element || (typeof CSS !== 'undefined' && CSS.supports?.('field-sizing', 'content'))) return;
+  if (!element) return;
   element.style.height = 'auto';
   const borders = element.offsetHeight - element.clientHeight;
   element.style.height = `${element.scrollHeight + borders}px`;
+}
+
+/**
+ * Calls back when the element gets another width, which is also when late styles arrive.
+ * Text wraps differently then, so a fitted height has to be measured again.
+ */
+export function onWidthChange(element: HTMLElement | null, callback: () => void): () => void {
+  if (!element || typeof ResizeObserver === 'undefined') return () => {};
+  let width = -1;
+  let frame = 0;
+  const observer = new ResizeObserver(() => {
+    if (element.offsetWidth === width) return;
+    width = element.offsetWidth;
+    // Resizing the element inside the callback would make the browser report a loop.
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(callback);
+  });
+  observer.observe(element);
+  return () => {
+    cancelAnimationFrame(frame);
+    observer.disconnect();
+  };
 }
 
 /* RadioGroup */
