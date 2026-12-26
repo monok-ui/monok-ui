@@ -294,6 +294,7 @@
               <a class="mk-gallery-link" href="../examples/interop/input-group-spinner-demo.html">InputGroup &amp; Spinner →</a>
               <a class="mk-gallery-link" href="../examples/interop/button-group-http-cache-demo.html">ButtonGroup &amp; HttpCacheBadge →</a>
               <a class="mk-gallery-link" href="../examples/interop/etag-mime-demo.html">ETagStatusPill &amp; MimeTypeBadge →</a>
+              <a class="mk-gallery-link" href="../examples/interop/accept-lang-origin-demo.html">AcceptLanguage &amp; OriginTrust →</a>
             </div>
           </nav>
           <p id="fallback-notice" class="mk-notice" role="status" hidden></p>
@@ -312,7 +313,7 @@
             <article class="mk-pack-card" data-pack-id="sculpted-solid">
               <div class="mk-pack-card-top">
                 <h3 class="mk-pack-card-name" id="pack-solid-name">Sculpted Solid</h3>
-                <span class="mk-pack-card-spec" id="pack-solid-spec">72 CSS · zero-blur</span>
+                <span class="mk-pack-card-spec" id="pack-solid-spec">76 CSS · zero-blur</span>
               </div>
               <p class="mk-pack-card-desc" id="pack-solid-desc">
                 Tactile zero-blur surfaces with inset top highlights and Crisp / Matte / Warm color themes.
@@ -327,7 +328,7 @@
             <article class="mk-pack-card" data-pack-id="editorial">
               <div class="mk-pack-card-top">
                 <h3 class="mk-pack-card-name" id="pack-editorial-name">Editorial</h3>
-                <span class="mk-pack-card-spec" id="pack-editorial-spec">66 CSS · zero-blur</span>
+                <span class="mk-pack-card-spec" id="pack-editorial-spec">68 CSS · zero-blur</span>
               </div>
               <p class="mk-pack-card-desc" id="pack-editorial-desc">
                 Ink &amp; serif hairlines, zero corner radii, and calm editorial motion with zero blur.
@@ -342,7 +343,7 @@
             <article class="mk-pack-card" data-pack-id="liquid-glass">
               <div class="mk-pack-card-top">
                 <h3 class="mk-pack-card-name" id="pack-glass-name">Liquid Glass</h3>
-                <span class="mk-pack-card-spec" id="pack-glass-spec">65 CSS · optical + fallbacks</span>
+                <span class="mk-pack-card-spec" id="pack-glass-spec">67 CSS · optical + fallbacks</span>
               </div>
               <p class="mk-pack-card-desc" id="pack-glass-desc">
                 Optional specular lens surfaces with reduced-transparency, no-supports, and forced-colors fallbacks.
@@ -380,7 +381,7 @@
           <div class="mk-search-row">
             <div class="mk-search-wrap" data-scope="input" data-part="root">
               <label class="mk-sr-only" id="search-label" for="search-input">Search components</label>
-              <div class="mk-search-field" data-part="field" data-focus="false" id="search-field">
+              <div class="mk-search-field" data-scope="input" data-part="field" data-focus="false" id="search-field">
                 <svg
                   class="mk-search-icon"
                   width="15"
@@ -394,6 +395,7 @@
                 </svg>
                 <input
                   id="search-input"
+                  data-scope="input"
                   data-part="control"
                   type="search"
                   placeholder="Search components, IDs, use cases, frameworks..."
@@ -404,6 +406,7 @@
                 <button
                   type="button"
                   id="search-clear"
+                  data-scope="input"
                   data-part="clear-trigger"
                   aria-label="Clear search"
                   hidden
@@ -622,6 +625,7 @@
     >
       <div
         class="mk-detail-dialog"
+        data-scope="dialog"
         data-part="content"
         data-phase="closed"
         role="dialog"
@@ -633,7 +637,7 @@
         <div class="mk-modal-header">
           <div class="mk-modal-heading">
             <div class="mk-modal-badges" id="detail-badges"></div>
-            <h2 id="detail-title" data-part="title" class="mk-detail-title"></h2>
+            <h2 id="detail-title" data-scope="dialog" data-part="title" class="mk-detail-title"></h2>
             <p class="mk-detail-id" id="detail-meta"></p>
           </div>
           <div class="mk-modal-nav" role="group" aria-label="Browse filtered components">
@@ -666,7 +670,7 @@
           </button>
         </div>
 
-        <p id="detail-summary" data-part="description" class="mk-detail-summary"></p>
+        <p id="detail-summary" data-scope="dialog" data-part="description" class="mk-detail-summary"></p>
 
         <section class="mk-install-section" aria-label="CLI install command">
           <div class="mk-section-head">
@@ -742,6 +746,7 @@
     >
       <div
         class="mk-request-dialog"
+        data-scope="dialog"
         data-part="content"
         data-phase="closed"
         role="dialog"
@@ -752,8 +757,8 @@
       >
         <div class="mk-modal-header">
           <div class="mk-modal-heading">
-            <h2 id="request-title" data-part="title" class="mk-detail-title">Request on GitHub</h2>
-            <p id="request-desc" data-part="description" class="mk-detail-summary mk-request-desc">
+            <h2 id="request-title" data-scope="dialog" data-part="title" class="mk-detail-title">Request on GitHub</h2>
+            <p id="request-desc" data-scope="dialog" data-part="description" class="mk-detail-summary mk-request-desc">
               Monok UI runs with zero backend database. Requests go directly to structured GitHub
               Issue Forms and accepted contributions are 100% MIT licensed.
             </p>
@@ -773,6 +778,7 @@
         <div class="mk-request-list" data-scope="list-group" data-part="root">
           <a
             class="mk-request-row"
+            data-scope="list-group"
             data-part="row"
             href="https://github.com/monok-ui/monok-ui/issues/new?template=request-component.yml"
             target="_blank"
@@ -789,6 +795,7 @@
 
           <a
             class="mk-request-row"
+            data-scope="list-group"
             data-part="row"
             href="https://github.com/monok-ui/monok-ui/issues/new?template=request-design-pack.yml"
             target="_blank"
@@ -805,6 +812,7 @@
 
           <a
             class="mk-request-row"
+            data-scope="list-group"
             data-part="row"
             href="https://github.com/monok-ui/monok-ui/issues/new?template=request-platform.yml"
             target="_blank"
@@ -837,6 +845,7 @@
     >
       <div
         class="mk-shortcuts-dialog"
+        data-scope="dialog"
         data-part="content"
         data-phase="closed"
         role="dialog"
@@ -847,8 +856,8 @@
       >
         <div class="mk-modal-header">
           <div class="mk-modal-heading">
-            <h2 id="shortcuts-title" data-part="title" class="mk-detail-title">Keyboard Shortcuts</h2>
-            <p id="shortcuts-desc" data-part="description" class="mk-detail-summary mk-request-desc">
+            <h2 id="shortcuts-title" data-scope="dialog" data-part="title" class="mk-detail-title">Keyboard Shortcuts</h2>
+            <p id="shortcuts-desc" data-scope="dialog" data-part="description" class="mk-detail-summary mk-request-desc">
               Quick keys for navigating the Monok UI marketplace catalog.
             </p>
           </div>
@@ -865,19 +874,19 @@
         </div>
 
         <div class="mk-shortcuts-list" data-scope="list-group" data-part="root">
-          <div class="mk-shortcut-row" data-part="row">
+          <div class="mk-shortcut-row" data-scope="list-group" data-part="row">
             <span class="mk-shortcut-desc">Focus component search</span>
             <kbd class="mk-shortcut-kbd">/</kbd>
           </div>
-          <div class="mk-shortcut-row" data-part="row">
+          <div class="mk-shortcut-row" data-scope="list-group" data-part="row">
             <span class="mk-shortcut-desc">Open keyboard shortcuts</span>
             <kbd class="mk-shortcut-kbd">?</kbd>
           </div>
-          <div class="mk-shortcut-row" data-part="row">
+          <div class="mk-shortcut-row" data-scope="list-group" data-part="row">
             <span class="mk-shortcut-desc">Cycle previous / next item in detail modal</span>
             <kbd class="mk-shortcut-kbd">← / →</kbd>
           </div>
-          <div class="mk-shortcut-row" data-part="row">
+          <div class="mk-shortcut-row" data-scope="list-group" data-part="row">
             <span class="mk-shortcut-desc">Close active modal, or clear &amp; blur search</span>
             <kbd class="mk-shortcut-kbd">Escape</kbd>
           </div>

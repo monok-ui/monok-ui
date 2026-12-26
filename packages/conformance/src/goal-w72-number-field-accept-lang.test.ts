@@ -50,6 +50,10 @@ describe('Wave 72: NumberField (textbox + precision rounding) & RFC 9110 Accept-
     expect(negotiateLanguage('en;q=0, *;q=0', ['en'])).toBeNull();
     expect(negotiateLanguage('bad;q=1.5, de;q=0.4', ['en', 'de'])).toBe('de');
     expect(negotiateLanguage('ja-JP', ['en', 'fr'], 'en')).toBe('en');
+    // MUI-P-401 regression guards (reported by Helium Wave 56 MUI-H-180)
+    expect(negotiateLanguage('*, zh-Hant;q=0', ['zh-Hant-TW', 'en'])).toBe('en');
+    expect(parseAcceptLanguage('fr;q=0.9;q=0.1')).toEqual([]);
+    expect(negotiateLanguage('de, fr', ['fr', 'de'])).toBe('de');
   });
 
   it('renders SSR-safe React and Vue markup for NumberField and AcceptLanguageBadge', async () => {

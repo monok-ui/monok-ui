@@ -88,7 +88,9 @@ import {
   IsAllowedOrigin,
   IsStrictSafeCsp,
   ByteRangeResult,
-  ParseByteRange
+  ParseByteRange,
+  GetNextLinkUrl,
+  NegotiateEncoding
 } from '../interface.uts';
 
 export const triggerHaptic: TriggerHaptic = function (style: MonokHapticStyle): boolean {
@@ -896,4 +898,68 @@ export const parseByteRange: ParseByteRange = function (header: string, totalLen
     }
   }
   return { start, end, length: end - start + 1, contentRange: `bytes ${start}-${end}/${totalLength}` };
+};
+
+export const getNextLinkUrl: GetNextLinkUrl = function (header: string): string | null {
+  if (/[\r\n\0\x7f]/.test(header)) return null;
+  const splitQA = (input: string, delim: string): string[] => {
+    const out: string[] = []; let buf = ''; let q = false; let esc = false;
+    for (let i = 0; i < input.length; i++) {
+      const ch = input[i];
+      if (esc) { buf += ch; esc = false; continue; }
+      if (ch === '\\' && q) { buf += ch; esc = true; continue; }
+      if (ch === '"') q = !q;
+      if (ch === delim && !q) { out.push(buf); buf = ''; } else buf += ch;
+    }
+    out.push(buf); return out;
+  };
+  for (const entry of splitQA(header, ',')) {
+    const secs = splitQA(entry.trim(), ';');
+    const urlPart = secs[0].trim();
+    if (!urlPart.startsWith('<') || !urlPart.endsWith('>')) continue;
+    const url = urlPart.slice(1, -1).trim();
+    if (!url || /^(?:javascript|data|vbscript):/i.test(url)) continue;
+    for (let i = 1; i < secs.length; i++) {
+      const seg = secs[i].trim(); const eq = seg.indexOf('=');
+      if (eq <= 0) continue;
+      if (seg.slice(0, eq).trim().toLowerCase() === 'rel') {
+        const rv = seg.slice(eq + 1).trim();
+        const v = rv.length >= 2 && rv.startsWith('"') && rv.endsWith('"') ? rv.slice(1, -1) : rv;
+        if (v.toLowerCase().split(/\s+/).indexOf('next') >= 0) return url;
+      }
+    }
+  }
+  return null;
+};
+
+export const negotiateEncoding: NegotiateEncoding = function (header: string, supported: string[]): string | null {
+  if (supported.length === 0) return null;
+  if (!header.trim()) return 'identity';
+  if (/[\r\n\0\x7f]/.test(header)) return null;
+  const qRe = /^(?:0(?:\.\d{0,3})?|1(?:\.0{0,3})?)$/;
+  const weights: Record<string, number> = {};
+  for (const rawItem of header.split(',')) {
+    const item = rawItem.trim(); if (!item) continue;
+    const parts = item.split(';');
+    const coding = parts[0].trim().toLowerCase();
+    if (!/^(?:\*|[a-z0-9-]+)$/.test(coding)) continue;
+    let q = 1; let ok = true;
+    for (let i = 1; i < parts.length; i++) {
+      const p = parts[i].trim(); if (!p) continue;
+      const eq = p.indexOf('='); if (eq <= 0) { ok = false; break; }
+      const k = p.slice(0, eq).trim().toLowerCase(); const v = p.slice(eq + 1).trim();
+      if (k === 'q') { if (!qRe.test(v)) { ok = false; break; } q = Number(v); }
+    }
+    if (ok) weights[coding] = q;
+  }
+  let best: string | null = null; let bestQ = -1;
+  const hasWild = Object.prototype.hasOwnProperty.call(weights, '*');
+  for (const cand of supported) {
+    const lower = cand.trim().toLowerCase(); if (!lower) continue;
+    const hasExp = Object.prototype.hasOwnProperty.call(weights, lower);
+    const eff = hasExp ? weights[lower] : (hasWild ? weights['*'] : (lower === 'identity' ? 0.0001 : 0));
+    if (eff <= 0) continue;
+    if (eff > bestQ) { bestQ = eff; best = cand; }
+  }
+  return best;
 };

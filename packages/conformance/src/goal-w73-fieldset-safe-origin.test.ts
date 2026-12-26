@@ -51,6 +51,13 @@ describe('Wave 73: Fieldset grouping & W3C Safe Origin matcher', () => {
     expect(parseSafeOrigin('https://example.com/path')).toBeNull();
     expect(isAllowedOrigin('https://app.example.com:443', ['https://app.example.com'])).toBe(true);
     expect(isAllowedOrigin('https://app.example.com.evil.test', ['https://app.example.com'])).toBe(false);
+    // MUI-P-401 regression guards (reported by Helium Wave 56 MUI-H-180)
+    expect(parseSafeOrigin('https://[::::]')).toBeNull();
+    expect(parseSafeOrigin('https://[1::2::3]')).toBeNull();
+    expect(parseSafeOrigin('https://[1:2:3:4:5:6:7:8:9]')).toBeNull();
+    expect(parseSafeOrigin('https://example.com:0443')).toBeNull();
+    expect(parseSafeOrigin('https://-bad.example.com')).toBeNull();
+    expect(parseSafeOrigin('https://999.999.999.999')).toBeNull();
   });
 
   it('renders SSR-safe React and Vue markup for Fieldset and OriginTrustBadge', async () => {

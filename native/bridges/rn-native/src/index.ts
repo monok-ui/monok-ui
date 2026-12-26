@@ -417,6 +417,8 @@ export interface MonokRnNativeModuleInterface {
   isAllowedOrigin?(candidate: string, allowlist: string[]): boolean;
   isStrictSafeCsp?(header: string): boolean;
   parseByteRange?(header: string, totalLength: number): { start: number; end: number; length: number; contentRange: string } | null;
+  getNextLinkUrl?(header: string): string | null;
+  negotiateEncoding?(header: string, supported: string[]): string | null;
   addListener?(
     eventName: 'onActionSheetEvent',
     listener: (event: ActionSheetEvent) => void
@@ -2210,4 +2212,107 @@ export function parseNativeByteRange(
     }
   }
   return { start, end, length: end - start + 1, contentRange: `bytes ${start}-${end}/${totalLength}` };
+}
+
+/**
+ * Pure RFC 8288 `Link:` `rel="next"` extractor matching `MonokLinkHeaderService` (#46).
+ */
+export function getNativeNextLinkUrl(
+  header: string,
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): string | null {
+  if (isNativeServiceAvailable(bridge) && bridge?.getNextLinkUrl) {
+    try {
+      return bridge.getNextLinkUrl(header);
+    } catch {
+      // Fall through to pure JS parser.
+    }
+  }
+  if (/[\r\n\0\x7f]/.test(header)) return null;
+  const splitQA = (input: string, delim: string): string[] => {
+    const out: string[] = [];
+    let buf = '';
+    let q = false;
+    let esc = false;
+    for (let i = 0; i < input.length; i += 1) {
+      const ch = input[i]!;
+      if (esc) { buf += ch; esc = false; continue; }
+      if (ch === '\\' && q) { buf += ch; esc = true; continue; }
+      if (ch === '"') q = !q;
+      if (ch === delim && !q) { out.push(buf); buf = ''; } else buf += ch;
+    }
+    out.push(buf);
+    return out;
+  };
+  for (const entry of splitQA(header, ',')) {
+    const secs = splitQA(entry.trim(), ';');
+    const urlPart = (secs[0] ?? '').trim();
+    if (!urlPart.startsWith('<') || !urlPart.endsWith('>')) continue;
+    const url = urlPart.slice(1, -1).trim();
+    if (!url || /^(?:javascript|data|vbscript):/i.test(url)) continue;
+    for (let i = 1; i < secs.length; i += 1) {
+      const seg = (secs[i] ?? '').trim();
+      const eq = seg.indexOf('=');
+      if (eq <= 0) continue;
+      if (seg.slice(0, eq).trim().toLowerCase() === 'rel') {
+        const rawVal = seg.slice(eq + 1).trim();
+        const val = rawVal.length >= 2 && rawVal.startsWith('"') && rawVal.endsWith('"') ? rawVal.slice(1, -1) : rawVal;
+        if (val.toLowerCase().split(/\s+/).includes('next')) return url;
+      }
+    }
+  }
+  return null;
+}
+
+/**
+ * Pure RFC 9110 §12.5.3 `Accept-Encoding` negotiator matching `MonokEncodingService` (#47).
+ */
+export function negotiateNativeEncoding(
+  header: string,
+  supported: readonly string[] = ['br', 'gzip', 'identity'],
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): string | null {
+  if (isNativeServiceAvailable(bridge) && bridge?.negotiateEncoding) {
+    try {
+      return bridge.negotiateEncoding(header, [...supported]);
+    } catch {
+      // Fall through to pure JS negotiator.
+    }
+  }
+  if (supported.length === 0) return null;
+  if (!header.trim()) return 'identity';
+  if (/[\r\n\0\x7f]/.test(header)) return null;
+  const qRe = /^(?:0(?:\.\d{0,3})?|1(?:\.0{0,3})?)$/;
+  const weights = new Map<string, number>();
+  for (const rawItem of header.split(',')) {
+    const item = rawItem.trim();
+    if (!item) continue;
+    const parts = item.split(';');
+    const coding = (parts[0] ?? '').trim().toLowerCase();
+    if (!/^(?:\*|[a-z0-9-]+)$/.test(coding)) continue;
+    let q = 1;
+    let ok = true;
+    for (let i = 1; i < parts.length; i += 1) {
+      const p = (parts[i] ?? '').trim();
+      if (!p) continue;
+      const eq = p.indexOf('=');
+      if (eq <= 0) { ok = false; break; }
+      const k = p.slice(0, eq).trim().toLowerCase();
+      const v = p.slice(eq + 1).trim();
+      if (k === 'q') { if (!qRe.test(v)) { ok = false; break; } q = Number(v); }
+    }
+    if (ok) weights.set(coding, q);
+  }
+  let best: string | null = null;
+  let bestQ = -1;
+  const wildQ = weights.get('*');
+  for (const cand of supported) {
+    const lower = cand.trim().toLowerCase();
+    if (!lower) continue;
+    const explicit = weights.get(lower);
+    const eff = explicit !== undefined ? explicit : (wildQ !== undefined ? wildQ : (lower === 'identity' ? 0.0001 : 0));
+    if (eff <= 0) continue;
+    if (eff > bestQ) { bestQ = eff; best = cand; }
+  }
+  return best;
 }

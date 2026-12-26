@@ -96,7 +96,9 @@ import {
   IsAllowedOrigin,
   IsStrictSafeCsp,
   ByteRangeResult,
-  ParseByteRange
+  ParseByteRange,
+  GetNextLinkUrl,
+  NegotiateEncoding
 } from '../interface.uts';
 import MonokHapticsService from 'monok.core.MonokHapticsService';
 import MonokHapticStyleKt from 'monok.core.MonokHapticStyle';
@@ -153,6 +155,8 @@ import MonokAcceptLanguageService from 'monok.core.MonokAcceptLanguageService';
 import MonokOriginService from 'monok.core.MonokOriginService';
 import MonokCspPolicyService from 'monok.core.MonokCspPolicyService';
 import MonokRangeHeaderService from 'monok.core.MonokRangeHeaderService';
+import MonokLinkHeaderService from 'monok.core.MonokLinkHeaderService';
+import MonokEncodingService from 'monok.core.MonokEncodingService';
 import MonokThemePayloadKt from 'monok.core.MonokThemePayload';
 
 function mapDismissReason(reason: ActionSheetDismissReasonKt): ActionSheetDismissReason {
@@ -786,4 +790,12 @@ export const parseByteRange: ParseByteRange = function (header: string, totalLen
     length: r.length.toDouble(),
     contentRange: r.contentRange
   };
+};
+
+export const getNextLinkUrl: GetNextLinkUrl = function (header: string): string | null {
+  return MonokLinkHeaderService.nextPageUrl(header);
+};
+
+export const negotiateEncoding: NegotiateEncoding = function (header: string, supported: string[]): string | null {
+  return MonokEncodingService.negotiate(header, supported);
 };

@@ -76,7 +76,9 @@
     "./button-group.css": "./dist/button-group.css",
     "./http-cache-badge.css": "./dist/http-cache-badge.css",
     "./etag-status-pill.css": "./dist/etag-status-pill.css",
-    "./mime-type-badge.css": "./dist/mime-type-badge.css"
+    "./mime-type-badge.css": "./dist/mime-type-badge.css",
+    "./accept-language-badge.css": "./dist/accept-language-badge.css",
+    "./origin-trust-badge.css": "./dist/origin-trust-badge.css"
   },
   "files": [
     "dist",

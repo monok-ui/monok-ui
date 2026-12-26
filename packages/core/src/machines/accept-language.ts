@@ -26,6 +26,7 @@ export function parseAcceptLanguage(header: string | null | undefined): AcceptLa
     if (!LANG_TAG_RE.test(tag)) continue;
 
     let quality = 1;
+    let seenQ = false;
     let valid = true;
     for (let j = 1; j < parts.length; j += 1) {
       const param = (parts[j] ?? '').trim();
@@ -38,10 +39,11 @@ export function parseAcceptLanguage(header: string | null | undefined): AcceptLa
       const key = param.slice(0, eq).trim().toLowerCase();
       const val = param.slice(eq + 1).trim();
       if (key === 'q') {
-        if (!Q_VALUE_RE.test(val)) {
+        if (seenQ || !Q_VALUE_RE.test(val)) {
           valid = false;
           break;
         }
+        seenQ = true;
         quality = Number(val);
       }
     }
@@ -62,6 +64,17 @@ function matchScore(candidateLower: string, rangeTag: string): number {
   return 0;
 }
 
+function isExcludedByPrefix(candLower: string, excluded: ReadonlySet<string>, accepted: readonly AcceptLanguageRange[]): boolean {
+  if (excluded.has(candLower)) return true;
+  if (accepted.some((r) => r.tag === candLower)) return false;
+  const parts = candLower.split('-');
+  for (let len = parts.length - 1; len >= 1; len -= 1) {
+    const prefix = parts.slice(0, len).join('-');
+    if (excluded.has(prefix)) return true;
+  }
+  return false;
+}
+
 export function negotiateLanguage(
   header: string | null | undefined,
   supported: readonly string[],
@@ -77,23 +90,27 @@ export function negotiateLanguage(
   let bestLang: string | null = null;
   let bestQ = -1;
   let bestSpecificity = -1;
+  let bestOrder = Number.MAX_SAFE_INTEGER;
 
   for (const cand of supported) {
     const candLower = cand.trim().toLowerCase();
     if (!candLower) continue;
 
-    // Exact q=0 exclusion blocks the candidate regardless of wildcard.
-    if (excluded.has(candLower)) continue;
-    const baseTag = candLower.split('-')[0] ?? candLower;
-    if (excluded.has(baseTag) && !accepted.some((r) => r.tag === candLower)) continue;
+    if (isExcludedByPrefix(candLower, excluded, accepted)) continue;
 
-    for (const r of accepted) {
+    for (let order = 0; order < accepted.length; order += 1) {
+      const r = accepted[order]!;
       if (r.tag === '*' && excluded.has('*')) continue;
       const spec = matchScore(candLower, r.tag);
       if (spec === 0) continue;
-      if (r.quality > bestQ || (r.quality === bestQ && spec > bestSpecificity)) {
+      if (
+        r.quality > bestQ ||
+        (r.quality === bestQ && spec > bestSpecificity) ||
+        (r.quality === bestQ && spec === bestSpecificity && order < bestOrder)
+      ) {
         bestQ = r.quality;
         bestSpecificity = spec;
+        bestOrder = order;
         bestLang = cand;
       }
     }

@@ -614,6 +614,22 @@
     "./range-header": {
       "types": "./dist/machines/range-header.d.ts",
       "import": "./dist/machines/range-header.js"
+    },
+    "./kbd-chord": {
+      "types": "./dist/machines/kbd-chord.d.ts",
+      "import": "./dist/machines/kbd-chord.js"
+    },
+    "./link-header": {
+      "types": "./dist/machines/link-header.d.ts",
+      "import": "./dist/machines/link-header.js"
+    },
+    "./skeleton-a11y": {
+      "types": "./dist/machines/skeleton-a11y.d.ts",
+      "import": "./dist/machines/skeleton-a11y.js"
+    },
+    "./content-encoding": {
+      "types": "./dist/machines/content-encoding.d.ts",
+      "import": "./dist/machines/content-encoding.js"
     }
   },
   "scripts": {

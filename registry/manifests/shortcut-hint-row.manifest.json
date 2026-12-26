@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1",
+  "id": "@community/shortcut-hint-row",
+  "name": "Shortcut Hint Row",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok Community Example",
+  "repository": "https://github.com/monok-ui-community/shortcut-hint-row",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "47th independent community template: zero-blur action label + semantic <kbd> keycap row with RTL logical CSS and forced-colors mode.",
+    "useWhen": [
+      "Listing keyboard shortcuts inside command palettes, help modals, or settings drawers"
+    ],
+    "avoidWhen": [
+      "Recording new user shortcut combinations (use @monok/shortcut-recorder)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/shortcut-hint-row/react-web/ShortcutHintRow.tsx",
+          "target": "src/components/monok/ShortcutHintRow.tsx",
+          "sha256": "82ec8644b4206430c2e06899027089b5afc530e1434c2df8f26c73ab8558eb97"
+        },
+        {
+          "source": "sources/shortcut-hint-row/react-web/shortcut-hint-row.css",
+          "target": "src/components/monok/shortcut-hint-row.css",
+          "sha256": "913f7ab7e54d5fdec559e941622eaaf115724216996e431beaad6c9fb32f6f88"
+        }
+      ],
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["zero-core-coupling", "zero-backdrop-filter", "rtl-logical-css", "forced-colors-hcm"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/shortcut-hint-row/vue-web/ShortcutHintRow.vue",
+          "target": "src/components/monok/ShortcutHintRow.vue",
+          "sha256": "6b3baedc9a3afd09b7dc33a1cbd96b1fcc21ab8c3f8465fb0c9272ebb65009f3"
+        },
+        {
+          "source": "sources/shortcut-hint-row/react-web/shortcut-hint-row.css",
+          "target": "src/components/monok/shortcut-hint-row.css",
+          "sha256": "913f7ab7e54d5fdec559e941622eaaf115724216996e431beaad6c9fb32f6f88"
+        }
+      ],
+      "peerDependencies": { "vue": "^3.5.0" },
+      "features": ["zero-core-coupling", "zero-backdrop-filter", "rtl-logical-css", "forced-colors-hcm"]
+    }
+  ]
+}

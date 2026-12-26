@@ -60,15 +60,15 @@ const LOCALE_STRINGS = {
     packCompareTitle: 'Design Packs',
     packCompareSub: 'Isolated CSS token layers — mix safely on one page',
     packSolidName: 'Sculpted Solid',
-    packSolidSpec: '72 CSS · zero-blur',
+    packSolidSpec: '76 CSS · zero-blur',
     packSolidDesc:
       'Tactile zero-blur surfaces with inset top highlights and Crisp / Matte / Warm color themes.',
     packEditorialName: 'Editorial',
-    packEditorialSpec: '66 CSS · zero-blur',
+    packEditorialSpec: '68 CSS · zero-blur',
     packEditorialDesc:
       'Ink & serif hairlines, zero corner radii, and calm editorial motion with zero blur.',
     packGlassName: 'Liquid Glass',
-    packGlassSpec: '65 CSS · optical + fallbacks',
+    packGlassSpec: '67 CSS · optical + fallbacks',
     packGlassDesc:
       'Optional specular lens surfaces with reduced-transparency, no-supports, and forced-colors fallbacks.',
     trustMitLabel: 'MIT',
@@ -136,13 +136,13 @@ const LOCALE_STRINGS = {
     packCompareTitle: '设计包对比',
     packCompareSub: '严格隔离的 CSS Token 层，可在同一页面安全混用',
     packSolidName: 'Sculpted Solid',
-    packSolidSpec: '72 CSS · 零模糊',
+    packSolidSpec: '76 CSS · 零模糊',
     packSolidDesc: '零模糊实体立体表面，内置 Crisp / Matte / Warm 三套色彩主题。',
     packEditorialName: 'Editorial',
-    packEditorialSpec: '66 CSS · 零模糊',
+    packEditorialSpec: '68 CSS · 零模糊',
     packEditorialDesc: '墨水与衬线细线排版、零圆角与克制动效，全程零模糊。',
     packGlassName: 'Liquid Glass',
-    packGlassSpec: '65 CSS · 光学 + 降级',
+    packGlassSpec: '67 CSS · 光学 + 降级',
     packGlassDesc: '可选高光透镜表面，内置降透明度、无 supports 与 forced-colors 完整降级。',
     trustMitLabel: 'MIT',
     trustMitDetail: '100% 开源许可',
@@ -209,13 +209,13 @@ const LOCALE_STRINGS = {
     packCompareTitle: 'مقارنة حزم التصميم',
     packCompareSub: 'طبقات CSS معزولة بالكامل يمكن مزجها بأمان في صفحة واحدة',
     packSolidName: 'Sculpted Solid',
-    packSolidSpec: '72 CSS · بدون تمويه',
+    packSolidSpec: '76 CSS · بدون تمويه',
     packSolidDesc: 'أسطح ملموسة بدون تمويه مع سمات ألوان Crisp وMatte وWarm.',
     packEditorialName: 'Editorial',
-    packEditorialSpec: '66 CSS · بدون تمويه',
+    packEditorialSpec: '68 CSS · بدون تمويه',
     packEditorialDesc: 'خطوط تحريرية دقيقة وزوايا حادة وحركة هادئة بدون تمويه.',
     packGlassName: 'Liquid Glass',
-    packGlassSpec: '65 CSS · بصري + بدائل',
+    packGlassSpec: '67 CSS · بصري + بدائل',
     packGlassDesc: 'أسطح بصرية اختيارية مع بدائل كاملة لتقليل الشفافية والتباين العالي.',
     trustMitLabel: 'MIT',
     trustMitDetail: 'مفتوح المصدر 100%',
@@ -741,6 +741,7 @@ function showToast(message, tone = 'info') {
   if (!viewport) return;
 
   const toast = el('div', {
+    'data-scope': 'toast',
     'data-part': 'item',
     'data-tone': tone,
     role: 'status',
@@ -749,6 +750,7 @@ function showToast(message, tone = 'info') {
   const text = el('span', { textContent: message });
   const closeBtn = el('button', {
     type: 'button',
+    'data-scope': 'toast',
     'data-part': 'close-trigger',
     'aria-label': 'Dismiss notification',
     textContent: '×',
@@ -776,17 +778,78 @@ function getItemTier(item) {
   return item.verification?.highestTier || 'community';
 }
 
+function isCoreContractImpl(impl) {
+  return (
+    impl?.package?.name === '@monok-ui/core' ||
+    String(impl?.id || '').startsWith('core-')
+  );
+}
+
+function getTargetKey(impl) {
+  const fw = impl?.target?.framework || '';
+  const plat = impl?.target?.platform || '';
+  return `${fw}/${plat}`;
+}
+
+function getTargetDuplicateCounts(impls = []) {
+  const counts = new Map();
+  for (const impl of impls) {
+    const key = getTargetKey(impl);
+    counts.set(key, (counts.get(key) || 0) + 1);
+  }
+  return counts;
+}
+
+function formatImplPickerLabel(impl, dupCounts) {
+  const fw = impl?.target?.framework || '—';
+  const plat = impl?.target?.platform || '—';
+  if (isCoreContractImpl(impl)) {
+    const subpath = impl?.package?.subpath ? impl.package.subpath.replace(/^\.\//, '') : '';
+    if ((dupCounts.get(getTargetKey(impl)) || 0) > 1) {
+      return `Core / ${subpath || impl?.id || plat}`;
+    }
+    if (impl?.id === 'core-es2022') {
+      return 'Core / ES2022';
+    }
+    return `Core / ${plat === 'ios' ? 'RN iOS' : plat === 'android' ? 'RN Android' : plat}`;
+  }
+  const base = `${FRAMEWORK_SHORT[fw] || fw} / ${plat}`;
+  if ((dupCounts.get(getTargetKey(impl)) || 0) > 1 && impl?.id) {
+    return `${base} (${impl.id})`;
+  }
+  return base;
+}
+
+function formatImplPlatformLabel(impl) {
+  const plat = impl?.target?.platform || '—';
+  if (isCoreContractImpl(impl) && impl?.id === 'core-es2022' && plat === 'web') {
+    return 'universal';
+  }
+  return plat;
+}
+
+function formatImplCliCommand(item, impl) {
+  if (isCoreContractImpl(impl) && impl?.package?.name === '@monok-ui/core') {
+    return 'pnpm add @monok-ui/core';
+  }
+  if (impl?.target?.framework && impl?.target?.platform) {
+    return `monok add ${item.id} --framework ${impl.target.framework} --platform ${impl.target.platform}`;
+  }
+  return `monok inspect ${item.id}`;
+}
+
 function summarizeTargets(implementations = []) {
   const seen = new Set();
   const labels = [];
   for (const impl of implementations) {
     const fw = impl.target?.framework || '';
     const plat = impl.target?.platform || '';
-    const shortFw = FRAMEWORK_SHORT[fw] || fw;
-    let label = shortFw;
-    if (fw === 'react-native' && plat === 'ios') label = 'RN iOS';
-    else if (fw === 'react-native' && plat === 'android') label = 'RN Android';
-    else if (fw === 'uni-app' && plat.startsWith('mp-weixin')) label = 'uni-app MP';
+    let label = isCoreContractImpl(impl) ? 'Core' : (FRAMEWORK_SHORT[fw] || fw);
+    if (!isCoreContractImpl(impl)) {
+      if (fw === 'react-native' && plat === 'ios') label = 'RN iOS';
+      else if (fw === 'react-native' && plat === 'android') label = 'RN Android';
+      else if (fw === 'uni-app' && plat.startsWith('mp-weixin')) label = 'uni-app MP';
+    }
     if (!seen.has(label)) {
       seen.add(label);
       labels.push(label);
@@ -1069,11 +1132,7 @@ function updateCliSelection(item, targetIndex) {
   const copyBtn = document.getElementById('copy-cli-btn');
 
   if (cmdEl) {
-    if (impl?.target?.framework && impl?.target?.platform) {
-      cmdEl.textContent = `monok add ${item.id} --framework ${impl.target.framework} --platform ${impl.target.platform}`;
-    } else {
-      cmdEl.textContent = `monok inspect ${item.id}`;
-    }
+    cmdEl.textContent = formatImplCliCommand(item, impl);
   }
 
   if (copyBtn) {
@@ -1094,7 +1153,7 @@ function renderAiRow(label, entries) {
   const listItems = (entries && entries.length > 0 ? entries : ['None documented']).map((text) =>
     el('li', { textContent: text }),
   );
-  return el('div', { 'data-part': 'row', className: 'mk-ai-row' }, [
+  return el('div', { 'data-scope': 'list-group', 'data-part': 'row', className: 'mk-ai-row' }, [
     el('div', { className: 'mk-ai-label', textContent: label }),
     el('ul', { className: 'mk-ai-bullets' }, listItems),
   ]);
@@ -1249,25 +1308,39 @@ function openDetailModal(item, options = {}) {
   matrixBody.textContent = '';
 
   const impls = item.implementations || [];
+  const dupCounts = getTargetDuplicateCounts(impls);
   let initialIndex = 0;
   if (state.framework !== 'all') {
-    const matchedIndex = impls.findIndex((impl) => impl.target?.framework === state.framework);
+    const matchedIndex = impls.findIndex(
+      (impl) => !isCoreContractImpl(impl) && impl.target?.framework === state.framework,
+    );
+    const fallbackIndex = impls.findIndex((impl) => impl.target?.framework === state.framework);
     if (matchedIndex !== -1) initialIndex = matchedIndex;
+    else if (fallbackIndex !== -1) initialIndex = fallbackIndex;
   }
 
   impls.forEach((impl, idx) => {
     const fw = impl.target?.framework || '—';
-    const plat = impl.target?.platform || '—';
+    const plat = formatImplPlatformLabel(impl);
     const renderer = impl.target?.renderer;
+    const isCore = isCoreContractImpl(impl);
+    const isDup = (dupCounts.get(getTargetKey(impl)) || 0) > 1;
     const maturity = impl.maturity || 'experimental';
     const nativeRebuild = Boolean(impl.requiresNativeRebuild);
+    const pkgSubpath = impl.package?.subpath
+      ? `/${impl.package.subpath.replace(/^\.\//, '')}`
+      : '';
+    const fwCellLabel = isCore ? 'Core (ES2022)' : formatFrameworkLabel(fw);
+    const fwCellSub = isCore
+      ? (impl.package?.name ? `${impl.package.name}${pkgSubpath}` : (impl.id || ''))
+      : [renderer, isDup ? impl.id : ''].filter(Boolean).join(' · ');
 
     const pill = el('button', {
       type: 'button',
       className: 'mk-pill',
       'data-index': idx,
       'aria-pressed': String(idx === initialIndex),
-      textContent: `${FRAMEWORK_SHORT[fw] || fw} / ${plat}`,
+      textContent: formatImplPickerLabel(impl, dupCounts),
       onClick: () => updateCliSelection(item, idx),
     });
     pickerEl.appendChild(pill);
@@ -1281,8 +1354,8 @@ function openDetailModal(item, options = {}) {
       },
       [
         el('td', {}, [
-          document.createTextNode(formatFrameworkLabel(fw)),
-          renderer ? el('span', { className: 'mk-cell-sub', textContent: renderer }) : null,
+          document.createTextNode(fwCellLabel),
+          fwCellSub ? el('span', { className: 'mk-cell-sub', textContent: fwCellSub }) : null,
         ]),
         el('td', { className: 'mk-cell-mono', textContent: plat }),
         el('td', { className: 'mk-cell-mono', textContent: impl.distribution || '—' }),
@@ -1371,15 +1444,16 @@ function buildAiContextSnippet(item, targetIndex) {
   const activeImpl = impls[safeIndex];
   const targets = impls
     .map((impl) => {
+      if (isCoreContractImpl(impl)) {
+        const subpath = impl.package?.subpath ? impl.package.subpath.replace(/^\.\//, '') : '';
+        return subpath ? `core/${subpath}` : 'core/universal';
+      }
       const fw = impl.target?.framework || 'unknown';
       const plat = impl.target?.platform || 'unknown';
       return `${fw}/${plat}`;
     })
     .filter((entry, idx, arr) => arr.indexOf(entry) === idx);
-  const cliCommand =
-    activeImpl?.target?.framework && activeImpl?.target?.platform
-      ? `monok add ${item.id} --framework ${activeImpl.target.framework} --platform ${activeImpl.target.platform}`
-      : `monok inspect ${item.id}`;
+  const cliCommand = formatImplCliCommand(item, activeImpl);
   const useWhen = Array.isArray(item.ai?.useWhen) && item.ai.useWhen.length > 0
     ? item.ai.useWhen.join('; ')
     : 'Not specified';

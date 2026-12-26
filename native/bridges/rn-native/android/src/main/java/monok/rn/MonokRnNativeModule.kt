@@ -57,6 +57,8 @@ import monok.core.MonokAcceptLanguageService
 import monok.core.MonokOriginService
 import monok.core.MonokCspPolicyService
 import monok.core.MonokRangeHeaderService
+import monok.core.MonokLinkHeaderService
+import monok.core.MonokEncodingService
 import monok.core.OrientationLock
 import monok.core.MonokShareService
 import monok.core.OpenUrlRequest
@@ -637,6 +639,14 @@ class MonokRnNativeModule : Module() {
         Function("parseByteRange") { header: String, totalLength: Double ->
             val r = MonokRangeHeaderService.parse(header, totalLength.toLong()) ?: return@Function null
             mapOf("start" to r.start, "end" to r.end, "length" to r.length, "contentRange" to r.contentRange)
+        }
+
+        Function("getNextLinkUrl") { header: String ->
+            MonokLinkHeaderService.nextPageUrl(header)
+        }
+
+        Function("negotiateEncoding") { header: String, supported: List<String> ->
+            MonokEncodingService.negotiate(header, supported)
         }
     }
 }

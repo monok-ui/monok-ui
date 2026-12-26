@@ -853,6 +853,26 @@
       "types": "./dist/mime-type-badge-register.d.ts",
       "import": "./dist/mime-type-badge-register.js",
       "default": "./dist/mime-type-badge-register.js"
+    },
+    "./accept-language-badge": {
+      "types": "./dist/accept-language-badge.d.ts",
+      "import": "./dist/accept-language-badge.js",
+      "default": "./dist/accept-language-badge.js"
+    },
+    "./accept-language-badge/register": {
+      "types": "./dist/accept-language-badge-register.d.ts",
+      "import": "./dist/accept-language-badge-register.js",
+      "default": "./dist/accept-language-badge-register.js"
+    },
+    "./origin-trust-badge": {
+      "types": "./dist/origin-trust-badge.d.ts",
+      "import": "./dist/origin-trust-badge.js",
+      "default": "./dist/origin-trust-badge.js"
+    },
+    "./origin-trust-badge/register": {
+      "types": "./dist/origin-trust-badge-register.d.ts",
+      "import": "./dist/origin-trust-badge-register.js",
+      "default": "./dist/origin-trust-badge-register.js"
     }
   },
   "files": [

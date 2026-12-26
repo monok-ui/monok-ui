@@ -515,5 +515,21 @@ fun main() {
     assertEq("rng-oob", null, MonokRangeHeaderService.parse("bytes=1000-1200", 1000L))
     assertEq("rng-unit", null, MonokRangeHeaderService.parse("items=0-5", 1000L))
 
-    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=282")
+    // RFC 8288 Web Linking (Link:) header parser (#46)
+    val linkHdr = "<https://api.example.com/items?page=2>; rel=\"next\"; title=\"Page 2, Next\", <https://api.example.com/items?page=5>; rel=\"last\""
+    val links = MonokLinkHeaderService.parse(linkHdr)
+    assertEq("lnk-count", 2, links.size)
+    assertEq("lnk-title", "Page 2, Next", links[0].title)
+    assertEq("lnk-next", "https://api.example.com/items?page=2", MonokLinkHeaderService.nextPageUrl(linkHdr))
+    assertEq("lnk-js", true, MonokLinkHeaderService.parse("<javascript:alert(1)>; rel=\"next\"").isEmpty())
+    assertEq("lnk-crlf", true, MonokLinkHeaderService.parse("<https://a.test>; rel=\"next\"\r\nX-Evil: 1").isEmpty())
+
+    // RFC 9110 Accept-Encoding negotiator (#47)
+    assertEq("enc-br", "br", MonokEncodingService.negotiate("gzip;q=0.8, br;q=1.0", listOf("gzip", "br", "identity")))
+    assertEq("enc-excl", "gzip", MonokEncodingService.negotiate("br;q=0, gzip;q=0.5", listOf("br", "gzip", "identity")))
+    assertEq("enc-none", null, MonokEncodingService.negotiate("*;q=0", listOf("br", "gzip", "identity")))
+    assertEq("enc-empty", "identity", MonokEncodingService.negotiate("", listOf("br", "gzip", "identity")))
+    assertEq("enc-crlf", null, MonokEncodingService.negotiate("br\r\nX-Evil: 1", listOf("br", "identity")))
+
+    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=292")
 }

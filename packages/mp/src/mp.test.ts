@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
+  auditMpCspPolicy,
   buildMpDesignClasses,
   computeMpPageSlice,
   computeMpQuotaPercent,
@@ -82,8 +83,10 @@ import {
   normalizeMpHexColor,
   normalizeMpShortcutBinding,
   parseMpAcceptLanguage,
+  parseMpByteRangeHeader,
   parseMpCacheControlMaxAge,
   parseMpContentDispositionFilename,
+  parseMpCspPolicy,
   parseMpETag,
   parseMpMimeType,
   parseMpSafeOrigin,
@@ -4144,5 +4147,95 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     expect(isMpAllowedOrigin('https://example.com.evil.test', allowlist)).toBe(false);
     expect(isMpAllowedOrigin('http://localhost:3000', allowlist)).toBe(true);
     expect(isMpAllowedOrigin('http://localhost:3001', allowlist)).toBe(false);
+  });
+
+  it('hardens duplicate q=, ancestor q=0 exclusions, and header-order ties in accept-language (MUI-H-180)', () => {
+    expect(parseMpAcceptLanguage('fr;q=0.9;q=0.1, en;q=0.5')).toEqual([
+      { tag: 'en', quality: 0.5 },
+    ]);
+    expect(negotiateMpLanguage('*, zh-Hant;q=0', ['zh-Hant-TW', 'fr'])).toBe('fr');
+    expect(negotiateMpLanguage('*, zh-Hant;q=0, zh-Hant-TW;q=0.8', ['zh-Hant-TW'])).toBe(
+      'zh-Hant-TW'
+    );
+    expect(negotiateMpLanguage('en-US;q=0.7, fr-FR;q=0.7', ['fr-FR', 'en-US'])).toBe('en-US');
+  });
+
+  it('parses and audits W3C CSP Level 3 policies with first-wins duplicates in csp-policy', () => {
+    const strict = "default-src 'self'; script-src 'self' 'nonce-abc'; object-src 'none'";
+    expect(parseMpCspPolicy(strict)).toEqual([
+      { name: 'default-src', values: ["'self'"] },
+      { name: 'script-src', values: ["'self'", "'nonce-abc'"] },
+      { name: 'object-src', values: ["'none'"] },
+    ]);
+    expect(auditMpCspPolicy(strict).isStrictSafe).toBe(true);
+    expect(auditMpCspPolicy(strict).findings).toEqual([]);
+
+    // First-wins duplicate directive handling
+    const dup = "default-src 'self'; script-src 'none'; script-src 'unsafe-inline'";
+    expect(parseMpCspPolicy(dup)).toEqual([
+      { name: 'default-src', values: ["'self'"] },
+      { name: 'script-src', values: ["'none'"] },
+    ]);
+    const dupAudit = auditMpCspPolicy(dup);
+    expect(dupAudit.isStrictSafe).toBe(false);
+    expect(dupAudit.findings).toEqual([{ code: 'duplicate-directive', directive: 'script-src' }]);
+
+    // Flags unsafe-inline, unsafe-eval, wildcard *, data:, and missing default-src
+    const unsafe = "script-src 'unsafe-inline' 'unsafe-eval' * data:";
+    const unsafeCodes = auditMpCspPolicy(unsafe).findings.map((f) => f.code);
+    expect(unsafeCodes).toContain('missing-default-src');
+    expect(unsafeCodes).toContain('unsafe-inline-script');
+    expect(unsafeCodes).toContain('unsafe-eval-script');
+    expect(unsafeCodes).toContain('wildcard-script');
+    expect(unsafeCodes).toContain('data-script');
+
+    // Rejects CRLF/NUL/DEL header injection
+    expect(parseMpCspPolicy("default-src 'self'\r\nX-Inject: 1")).toEqual([]);
+    expect(auditMpCspPolicy("default-src 'self'\x00").isStrictSafe).toBe(false);
+  });
+
+  it('parses RFC 9110 byte ranges and rejects inverted/overflow/non-bytes inputs in range-header', () => {
+    expect(parseMpByteRangeHeader('bytes=0-99', 1000)).toEqual({
+      start: 0,
+      end: 99,
+      length: 100,
+      contentRange: 'bytes 0-99/1000',
+    });
+    expect(parseMpByteRangeHeader('bytes=500-', 1000)).toEqual({
+      start: 500,
+      end: 999,
+      length: 500,
+      contentRange: 'bytes 500-999/1000',
+    });
+    expect(parseMpByteRangeHeader('bytes=-200', 1000)).toEqual({
+      start: 800,
+      end: 999,
+      length: 200,
+      contentRange: 'bytes 800-999/1000',
+    });
+    // End clamps to totalLength - 1; suffix larger than totalLength clamps start to 0
+    expect(parseMpByteRangeHeader('bytes=900-5000', 1000)).toEqual({
+      start: 900,
+      end: 999,
+      length: 100,
+      contentRange: 'bytes 900-999/1000',
+    });
+    expect(parseMpByteRangeHeader('bytes=-5000', 1000)).toEqual({
+      start: 0,
+      end: 999,
+      length: 1000,
+      contentRange: 'bytes 0-999/1000',
+    });
+
+    // Rejections
+    expect(parseMpByteRangeHeader('items=0-10', 1000)).toBeNull();
+    expect(parseMpByteRangeHeader('bytes=200-100', 1000)).toBeNull();
+    expect(parseMpByteRangeHeader('bytes=1000-1200', 1000)).toBeNull();
+    expect(parseMpByteRangeHeader('bytes=-', 1000)).toBeNull();
+    expect(parseMpByteRangeHeader('bytes=-0', 1000)).toBeNull();
+    expect(parseMpByteRangeHeader('bytes=0-99', 0)).toBeNull();
+    expect(parseMpByteRangeHeader('bytes=0-99999999999999999999', 1000)).toBeNull();
+    expect(parseMpByteRangeHeader('bytes=0-1, 2-3', 1000)).toBeNull();
+    expect(parseMpByteRangeHeader(null, 1000)).toBeNull();
   });
 });

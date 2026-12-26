@@ -94,7 +94,9 @@ import {
   IsAllowedOrigin,
   IsStrictSafeCsp,
   ByteRangeResult,
-  ParseByteRange
+  ParseByteRange,
+  GetNextLinkUrl,
+  NegotiateEncoding
 } from '../interface.uts';
 import {
   MonokHapticsService,
@@ -150,6 +152,8 @@ import {
   MonokOriginService,
   MonokCspPolicyService,
   MonokRangeHeaderService,
+  MonokLinkHeaderService,
+  MonokEncodingService,
   MonokThemePayload as SwiftThemePayload
 } from 'MonokNativeCore';
 
@@ -769,4 +773,12 @@ export const parseByteRange: ParseByteRange = function (header: string, totalLen
     length: r.length.toNumber(),
     contentRange: r.contentRange
   };
+};
+
+export const getNextLinkUrl: GetNextLinkUrl = function (header: string): string | null {
+  return MonokLinkHeaderService.nextPageUrl(header);
+};
+
+export const negotiateEncoding: NegotiateEncoding = function (header: string, supported: string[]): string | null {
+  return MonokEncodingService.negotiate(header: header, supported: supported);
 };

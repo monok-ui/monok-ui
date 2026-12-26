@@ -96,6 +96,10 @@ const componentFiles = [
   'csp-policy.css',
   'progress-label.css',
   'range-header.css',
+  'kbd-chord.css',
+  'link-header.css',
+  'skeleton-a11y.css',
+  'content-encoding.css',
   'a11y-webview.css',
 ];
 const componentCssChunks: string[] = [];

@@ -589,5 +589,13 @@ public final class MonokRnNativeModule: Module {
             guard let total = Int64(exactly: totalLength), let r = MonokRangeHeaderService.parse(header, totalLength: total) else { return nil }
             return ["start": r.start, "end": r.end, "length": r.length, "contentRange": r.contentRange]
         }
+
+        Function("getNextLinkUrl") { (header: String) -> String? in
+            return MonokLinkHeaderService.nextPageUrl(header)
+        }
+
+        Function("negotiateEncoding") { (header: String, supported: [String]) -> String? in
+            return MonokEncodingService.negotiate(header: header, supported: supported)
+        }
     }
 }

@@ -410,3 +410,7 @@ export type ByteRangeResult = {
 };
 
 export type ParseByteRange = (header: string, totalLength: number) => ByteRangeResult | null;
+
+export type GetNextLinkUrl = (header: string) => string | null;
+
+export type NegotiateEncoding = (header: string, supported: string[]) => string | null;

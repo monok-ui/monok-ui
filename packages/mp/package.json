@@ -252,6 +252,14 @@
       "types": "./dist/safe-origin.d.ts",
       "import": "./dist/safe-origin.js"
     },
+    "./csp-policy": {
+      "types": "./dist/csp-policy.d.ts",
+      "import": "./dist/csp-policy.js"
+    },
+    "./range-header": {
+      "types": "./dist/range-header.d.ts",
+      "import": "./dist/range-header.js"
+    },
     "./sfc/*": "./sfc/*"
   },
   "scripts": {

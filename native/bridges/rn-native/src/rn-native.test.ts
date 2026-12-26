@@ -35,6 +35,8 @@ import {
   isNativeAllowedOrigin,
   isNativeStrictSafeCsp,
   parseNativeByteRange,
+  getNativeNextLinkUrl,
+  negotiateNativeEncoding,
   parseSafeDeepLink,
   parseStrictIsoDate,
   presentNativeActionSheet,
@@ -982,5 +984,20 @@ describe('@monok-ui/rn-native', () => {
     expect(parseNativeByteRange('bytes=500-100', 1000, null)).toBeNull();
     expect(parseNativeByteRange('bytes=1000-1200', 1000, null)).toBeNull();
     expect(parseNativeByteRange('items=0-5', 1000, null)).toBeNull();
+  });
+
+  it('extracts RFC 8288 Link rel=next identically to MonokLinkHeaderService (#46)', () => {
+    const hdr = '<https://api.example.com/items?page=2>; rel="next"; title="Page 2, Next", <https://api.example.com/items?page=5>; rel="last"';
+    expect(getNativeNextLinkUrl(hdr, null)).toBe('https://api.example.com/items?page=2');
+    expect(getNativeNextLinkUrl('<javascript:alert(1)>; rel="next"', null)).toBeNull();
+    expect(getNativeNextLinkUrl('<https://a.test>; rel="next"\r\nX-Evil: 1', null)).toBeNull();
+  });
+
+  it('negotiates RFC 9110 Accept-Encoding identically to MonokEncodingService (#47)', () => {
+    expect(negotiateNativeEncoding('gzip;q=0.8, br;q=1.0', ['gzip', 'br', 'identity'], null)).toBe('br');
+    expect(negotiateNativeEncoding('br;q=0, gzip;q=0.5', ['br', 'gzip', 'identity'], null)).toBe('gzip');
+    expect(negotiateNativeEncoding('*;q=0', ['br', 'gzip', 'identity'], null)).toBeNull();
+    expect(negotiateNativeEncoding('', ['br', 'gzip', 'identity'], null)).toBe('identity');
+    expect(negotiateNativeEncoding('br\r\nX-Evil: 1', ['br', 'identity'], null)).toBeNull();
   });
 });

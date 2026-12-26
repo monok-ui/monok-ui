@@ -93,6 +93,10 @@
     "./csp-policy.css": "./dist/csp-policy.css",
     "./progress-label.css": "./dist/progress-label.css",
     "./range-header.css": "./dist/range-header.css",
+    "./kbd-chord.css": "./dist/kbd-chord.css",
+    "./link-header.css": "./dist/link-header.css",
+    "./skeleton-a11y.css": "./dist/skeleton-a11y.css",
+    "./content-encoding.css": "./dist/content-encoding.css",
     "./a11y-webview.css": "./dist/a11y-webview.css",
     "./tokens.json": "./dist/tokens.native.json"
   },

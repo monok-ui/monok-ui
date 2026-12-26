@@ -4,7 +4,7 @@
 > Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
 
 Generated: 2026-12-26T00:00:00.000Z
-Total Indexed Items: 241
+Total Indexed Items: 247
 
 ## AI Discovery & Installation
 
@@ -221,6 +221,14 @@ Total Indexed Items: 241
 - Avoid when: Lightweight single-row two-step delete confirmations (use @monok/inline-confirm)
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/confirm-queue.manifest.json`
+
+### @monok/content-encoding (RFC 9110 Accept-Encoding Negotiator v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Zero-DOM ES2022 RFC 9110 Section 12.5.3 Accept-Encoding negotiator supporting br/zstd/gzip/identity, q=0 exclusions, and CRLF guards, mirrored by MonokEncodingService (#47).
+- Use when: Negotiating HTTP payload compression formats consistently across Web, Node, RN, and mini-programs
+- Avoid when: Negotiating user UI languages via Accept-Language (use @monok/accept-language)
+- Targets: react/web (package, preview); react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/content-encoding.manifest.json`
 
 ### @monok/copy-feedback (Copy Feedback v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -622,6 +630,22 @@ Total Indexed Items: 241
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/json-tree.manifest.json`
 
+### @monok/kbd-chord (KbdHint (Platform-Aware Keycaps) v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Zero-DOM ES2022 platform-aware keyboard shortcut formatter mapping Mod/Alt/Shift to macOS symbols (⌘⌥⇧) or Windows/Linux labels (Ctrl+Alt+Shift) with semantic <kbd> and accessible aria-label.
+- Use when: Displaying platform-accurate keyboard shortcut hints in command palettes, menus, or docs
+- Avoid when: Capturing live user keystrokes to bind custom shortcuts (use @monok/shortcut-recorder)
+- Targets: react/web (package, preview); react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/kbd-chord.manifest.json`
+
+### @monok/link-header (RFC 8288 Web Linking (Link:) Parser v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Zero-DOM ES2022 RFC 8288 HTTP Link: header parser with quote-aware comma splitting, unsafe-scheme filtering, and pagination rel helpers (next/prev/first/last), mirrored by MonokLinkHeaderService (#46).
+- Use when: Parsing REST API pagination Link headers across Web, Node, RN, and mini-programs
+- Avoid when: Validating standalone single-byte Range headers (use @monok/range-header)
+- Targets: react/web (package, preview); react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/link-header.manifest.json`
+
 ### @monok/liquid-glass-button (Liquid Glass Button v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/liquid-glass` | Contract: `@monok/button@1.0.0`
 - Summary: Optical refraction and specular lens button intentionally restricted to Web and React Native iOS, demonstrating Monok's sparse target matrix and graded visual fallback.
@@ -720,7 +744,7 @@ Total Indexed Items: 241
 
 ### @monok/native-services (Monok Native Core Services v0.2.0)
 - Tier: `verified` | License: `MIT`
-- Summary: Shared Swift/Kotlin MonokNativeCore services (45 modules milestone: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, AppMeta version/build/channel/semver, Battery level/state/low-battery threshold, Crypto SHA-256/UUID/CSPRNG, DeviceInfo brand/model/OS/emulator/formFactor, Accessibility screenReader/reduceMotion/boldText/fontScale, Keyboard IME inset/animation tracker, read-only PermissionStatus normalizer, safe DeepLinkParser URI validator, StorageEnvelope key/size/TTL validator, WCAG 2.1 ContrastService exact 0.04045, strict Gregorian ISO DateFormatService, PrivacyMaskService PII/secret redactor, SlugService URL slug/safe filename sanitizer, CsvEscapeService OWASP formula-safe RFC 4180 CSV serializer, DurationService humanized ms formatter, SemverService full SemVer 2.0.0 comparator, RetryAfterService RFC 9110 parser, JsonPointerService RFC 6901 prototype-pollution-safe parser, Base64UrlService RFC 4648 UTF-8 codec, HttpHeaderService RFC 9110 CRLF-safe header/Cache-Control parser, ETagService RFC 9110 weak/If-None-Match matcher, MimeService RFC 9110 active-content inline guard, AcceptLanguageService RFC 9110 q-value negotiator, OriginService W3C exact Origin triple matcher, CspPolicyService W3C CSP Level 3 directive auditor, and RangeHeaderService RFC 9110 single byte-range parser) bridged 45/45 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 46/46 warning-free tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 282/282 JVM assertions) cores are verified live on macOS Tahoe.
+- Summary: Shared Swift/Kotlin MonokNativeCore services (47 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, AppMeta version/build/channel/semver, Battery level/state/low-battery threshold, Crypto SHA-256/UUID/CSPRNG, DeviceInfo brand/model/OS/emulator/formFactor, Accessibility screenReader/reduceMotion/boldText/fontScale, Keyboard IME inset/animation tracker, read-only PermissionStatus normalizer, safe DeepLinkParser URI validator, StorageEnvelope key/size/TTL validator, WCAG 2.1 ContrastService exact 0.04045, strict Gregorian ISO DateFormatService, PrivacyMaskService PII/secret redactor, SlugService URL slug/safe filename sanitizer, CsvEscapeService OWASP formula-safe RFC 4180 CSV serializer, DurationService humanized ms formatter, SemverService full SemVer 2.0.0 comparator, RetryAfterService RFC 9110 parser, JsonPointerService RFC 6901 prototype-pollution-safe parser, Base64UrlService RFC 4648 UTF-8 codec, HttpHeaderService RFC 9110 CRLF-safe header/Cache-Control parser, ETagService RFC 9110 weak/If-None-Match matcher, MimeService RFC 9110 active-content inline guard, AcceptLanguageService RFC 9110 q-value negotiator, OriginService W3C exact Origin triple matcher, CspPolicyService W3C CSP Level 3 directive auditor, RangeHeaderService RFC 9110 single byte-range parser, LinkHeaderService RFC 8288 quote-aware Link parser, and EncodingService RFC 9110 Accept-Encoding negotiator) bridged 47/47 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 48/48 warning-free tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 292/292 JVM assertions) cores are verified live on macOS Tahoe.
 - Use when: Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program; Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees
 - Avoid when: Rendering arbitrary custom child trees inside sheets or dialogs (use platform-owned @monok/solid-sheet or @monok/glass-sheet); Assuming production readiness before completing live Tahoe Xcode / Android SDK native build verification
 - Targets: swift/ios:uikit (source, preview, native-rebuild); kotlin/android:android-view (source, preview, native-rebuild); react-native/ios:expo-modules (package, experimental, native-rebuild); uni-app/mp-weixin-webview:uts (uni-module, experimental)
@@ -757,6 +781,14 @@ Total Indexed Items: 241
 - Avoid when: Server-side password hashing or breach database checks
 - Targets: react/web (package, preview); vue/web (package, preview); react-native/ios:fabric (package, preview)
 - Manifest: `manifests/password-strength.manifest.json`
+
+### @community/payload-encoding-pill (Payload Encoding Pill v0.1.0)
+- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: 48th independent community template: zero-blur HTTP content-encoding pill (br/gzip/zstd) with optional savings percentage, RTL logical CSS, and forced-colors mode.
+- Use when: Showing negotiated compression encoding and bandwidth savings inside network inspectors or asset cards
+- Avoid when: Displaying Cache-Control TTL values (use @monok/http-header)
+- Targets: react/web (source, preview); vue/web (source, preview)
+- Manifest: `manifests/payload-encoding-pill.manifest.json`
 
 ### @monok/presence (Interruptible Presence Lifecycle Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/presence@1.0.0`
@@ -1070,6 +1102,14 @@ Total Indexed Items: 241
 - Targets: react/web (package, preview)
 - Manifest: `manifests/shell-quote.manifest.json`
 
+### @community/shortcut-hint-row (Shortcut Hint Row v0.1.0)
+- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: 47th independent community template: zero-blur action label + semantic <kbd> keycap row with RTL logical CSS and forced-colors mode.
+- Use when: Listing keyboard shortcuts inside command palettes, help modals, or settings drawers
+- Avoid when: Recording new user shortcut combinations (use @monok/shortcut-recorder)
+- Targets: react/web (source, preview); vue/web (source, preview)
+- Manifest: `manifests/shortcut-hint-row.manifest.json`
+
 ### @monok/shortcut-match (Shortcut Chord Matcher v0.1.0)
 - Tier: `official` | License: `MIT`
 - Summary: Zero-DOM keyboard chord parser, cross-platform Mod expander, matcher, and macOS/Windows display formatter.
@@ -1093,6 +1133,14 @@ Total Indexed Items: 241
 - Avoid when: Global keybinding runtime registration (use @monok-ui/core/hotkeys and @monok-ui/dom)
 - Targets: react/web (source, preview); vue/web (source, preview)
 - Manifest: `manifests/shortcuts-card.manifest.json`
+
+### @monok/skeleton-a11y (SkeletonBlock (Decorative / Semantic Loading) v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Zero-DOM ES2022 WAI-ARIA Skeleton helper emitting aria-hidden for decorative placeholders and role='status' + aria-busy for semantic loading regions, with prefers-reduced-motion pulse shutdown.
+- Use when: Rendering shimmer/placeholder loading blocks cleanly for both screen readers and reduced-motion users
+- Avoid when: Showing determinate percentage progress bars (use @monok/progress-label)
+- Targets: react/web (package, preview); react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/skeleton-a11y.manifest.json`
 
 ### @community/sla-uptime-strip (SLA Uptime Strip v0.1.0)
 - Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`

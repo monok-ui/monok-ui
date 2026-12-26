@@ -205,9 +205,9 @@ if (fs.existsSync(htmlPath)) {
     'Missing #pack-compare-strip',
   );
   for (const [packId, label, spec] of [
-    ['sculpted-solid', 'Sculpted Solid', '72 CSS · zero-blur'],
-    ['editorial', 'Editorial', '66 CSS · zero-blur'],
-    ['liquid-glass', 'Liquid Glass', '65 CSS · optical + fallbacks'],
+    ['sculpted-solid', 'Sculpted Solid', '76 CSS · zero-blur'],
+    ['editorial', 'Editorial', '68 CSS · zero-blur'],
+    ['liquid-glass', 'Liquid Glass', '67 CSS · optical + fallbacks'],
   ]) {
     check(
       `pack compare card ${packId}`,
@@ -296,6 +296,70 @@ if (fs.existsSync(htmlPath)) {
     'export filtered json button in result meta',
     html.includes('id="export-filtered-json-btn"') && html.includes('Export JSON'),
     'Missing #export-filtered-json-btn ("Export JSON")',
+  );
+  // Regression guard (MUI-P-402): all modal panels, titles, descriptions, search input parts, and list-group rows carry matching data-scope attributes
+  for (const modalClass of ['mk-detail-dialog', 'mk-request-dialog', 'mk-shortcuts-dialog']) {
+    const pattern = new RegExp(`class="${modalClass}"[\\s\\S]{0,120}data-scope="dialog"[\\s\\S]{0,60}data-part="content"`);
+    check(
+      `modal ${modalClass} has data-scope="dialog"`,
+      pattern.test(html),
+      `Missing data-scope="dialog" on .${modalClass}[data-part="content"]`,
+    );
+  }
+  for (const [label, pattern] of [
+    ['search field data-scope="input"', /class="mk-search-field"[^>]*data-scope="input"[^>]*id="search-field"/],
+    ['search input data-scope="input"', /id="search-input"[\s\S]{0,60}data-scope="input"/],
+    ['search clear data-scope="input"', /id="search-clear"[\s\S]{0,60}data-scope="input"/],
+    ['detail title data-scope="dialog"', /id="detail-title"[^>]*data-scope="dialog"/],
+    ['detail summary data-scope="dialog"', /id="detail-summary"[^>]*data-scope="dialog"/],
+    ['request title data-scope="dialog"', /id="request-title"[^>]*data-scope="dialog"/],
+    ['request desc data-scope="dialog"', /id="request-desc"[^>]*data-scope="dialog"/],
+    ['shortcuts title data-scope="dialog"', /id="shortcuts-title"[^>]*data-scope="dialog"/],
+    ['shortcuts desc data-scope="dialog"', /id="shortcuts-desc"[^>]*data-scope="dialog"/],
+  ]) {
+    check(`scope attr ${label}`, pattern.test(html), `Missing matching data-scope for ${label}`);
+  }
+  const missingRowScope = (html.match(/class="mk-(?:request|shortcut)-row"\s+data-part="row"/g) || []).length;
+  check(
+    'list-group rows carry data-scope="list-group"',
+    missingRowScope === 0,
+    `Found ${missingRowScope} row(s) missing data-scope="list-group"`,
+  );
+}
+
+// 5b2. Regression guard (MUI-P-402): modal content rules declare opaque surface, border, and shadow directly + app.js disambiguates core-es2022 targets
+if (fs.existsSync(cssPath)) {
+  const css = fs.readFileSync(cssPath, 'utf8');
+  for (const selector of ['.mk-detail-dialog[data-part="content"]', '.mk-request-dialog[data-part="content"]']) {
+    const idx = css.indexOf(selector);
+    const block = idx >= 0 ? css.slice(idx, css.indexOf('}', idx) + 1) : '';
+    check(
+      `modal surface CSS ${selector}`,
+      block.includes('background: var(--mk-solid-surface)') &&
+        block.includes('border: 1px solid var(--mk-solid-border)') &&
+        block.includes('box-shadow: var(--mk-solid-shadow-floating)'),
+      `Missing opaque surface/border/shadow declarations in ${selector}`,
+    );
+  }
+  check(
+    'section head aligns items center',
+    /\.mk-section-head\s*\{[\s\S]*?align-items:\s*center/.test(css),
+    '.mk-section-head should use align-items: center so action buttons do not overhang lists',
+  );
+}
+if (fs.existsSync(appJsPath)) {
+  const js = fs.readFileSync(appJsPath, 'utf8');
+  check(
+    'app.js disambiguates core contract implementations',
+    js.includes('function isCoreContractImpl(') &&
+      js.includes('function formatImplPickerLabel(') &&
+      js.includes("'Core (ES2022)'"),
+    'Missing core implementation disambiguation helpers in website/app.js',
+  );
+  check(
+    'app.js scopes toast items and AI list rows',
+    js.includes("'data-scope': 'toast'") && js.includes("'data-scope': 'list-group'"),
+    'Missing data-scope on toast or AI metadata list-group rows in website/app.js',
   );
 }
 
@@ -424,17 +488,17 @@ if (fs.existsSync(appJsPath)) {
     'Missing localized sort strings or safe textContent updates',
   );
   check(
-    'pack compare live specs synced to 72 / 66 / 65 in app.js',
-    js.includes("packSolidSpec: '72 CSS · zero-blur'") &&
-      js.includes("packSolidSpec: '72 CSS · 零模糊'") &&
-      js.includes("packSolidSpec: '72 CSS · بدون تمويه'") &&
-      js.includes("packEditorialSpec: '66 CSS · zero-blur'") &&
-      js.includes("packEditorialSpec: '66 CSS · 零模糊'") &&
-      js.includes("packEditorialSpec: '66 CSS · بدون تمويه'") &&
-      js.includes("packGlassSpec: '65 CSS · optical + fallbacks'") &&
-      js.includes("packGlassSpec: '65 CSS · 光学 + 降级'") &&
-      js.includes("packGlassSpec: '65 CSS · بصري + بدائل'"),
-    'Missing synced 72/66/65 design-pack spec strings in app.js',
+    'pack compare live specs synced to 76 / 68 / 67 in app.js',
+    js.includes("packSolidSpec: '76 CSS · zero-blur'") &&
+      js.includes("packSolidSpec: '76 CSS · 零模糊'") &&
+      js.includes("packSolidSpec: '76 CSS · بدون تمويه'") &&
+      js.includes("packEditorialSpec: '68 CSS · zero-blur'") &&
+      js.includes("packEditorialSpec: '68 CSS · 零模糊'") &&
+      js.includes("packEditorialSpec: '68 CSS · بدون تمويه'") &&
+      js.includes("packGlassSpec: '67 CSS · optical + fallbacks'") &&
+      js.includes("packGlassSpec: '67 CSS · 光学 + 降级'") &&
+      js.includes("packGlassSpec: '67 CSS · بصري + بدائل'"),
+    'Missing synced 76/68/67 design-pack spec strings in app.js',
   );
   check(
     'detail modal accessible Tab/Shift+Tab focus trap and focus restore in app.js',
@@ -683,9 +747,9 @@ for (const interopFile of [
 
 // 5f. Verify design pack dist component counts match compare strip
 for (const [packDir, expectedCount, allowHigher] of [
-  ['sculpted-solid', 72, true],
-  ['editorial', 66, false],
-  ['liquid-glass', 65, false],
+  ['sculpted-solid', 76, true],
+  ['editorial', 68, false],
+  ['liquid-glass', 67, false],
 ]) {
   const distPath = path.join(repoRoot, 'design-packs', packDir, 'dist');
   if (fs.existsSync(distPath)) {
@@ -966,13 +1030,13 @@ if (fs.existsSync(mpSrcDir)) {
       );
     }
   }
-  check('mp src module count == 61', mpSrcFiles.length === 61, `Found ${mpSrcFiles.length}`);
+  check('mp src module count == 63', mpSrcFiles.length === 63, `Found ${mpSrcFiles.length}`);
 }
 
 const mpSfcDir = path.join(repoRoot, 'packages', 'mp', 'sfc');
 if (fs.existsSync(mpSfcDir)) {
   const sfcCount = fs.readdirSync(mpSfcDir).filter((f) => f.endsWith('.vue')).length;
-  check('mp easycom SFC count == 142', sfcCount === 142, `Found ${sfcCount}`);
+  check('mp easycom SFC count == 146', sfcCount === 146, `Found ${sfcCount}`);
 }
 
 const wcSrcDir = path.join(repoRoot, 'packages', 'wc', 'src');
@@ -980,7 +1044,7 @@ if (fs.existsSync(wcSrcDir)) {
   const wcRegisterCount = fs
     .readdirSync(wcSrcDir)
     .filter((f) => f.endsWith('-register.ts')).length;
-  check('wc Light DOM element count == 84', wcRegisterCount === 84, `Found ${wcRegisterCount}`);
+  check('wc Light DOM element count == 86', wcRegisterCount === 86, `Found ${wcRegisterCount}`);
 }
 
 // 6. Validate ../registry/index.json and manifest references

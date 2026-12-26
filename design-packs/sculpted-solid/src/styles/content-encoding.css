@@ -1,0 +1,27 @@
+@layer monok.components {
+  [data-mk-design="solid"] [data-scope="content-encoding"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    padding-block: 4px;
+    padding-inline: 10px;
+    border-radius: 9999px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    font-weight: 600;
+    background: var(--mk-solid-surface, #ffffff);
+    color: var(--mk-solid-fg-primary, #111318);
+    border: 1px solid var(--mk-solid-border-subtle, #d7dce4);
+  }
+
+  [data-mk-design="solid"] [data-scope="content-encoding"][data-part="root"][data-encoding="none"] {
+    color: #a62b17;
+    border-color: #ebb0a7;
+    background: #fdf1ef;
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="solid"] [data-scope="content-encoding"][data-part="root"] {
+      border-color: CanvasText;
+    }
+  }
+}

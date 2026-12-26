@@ -34,21 +34,48 @@ function hasUnsafeControlChars(value: string): boolean {
   return false;
 }
 
+function splitMimeSegments(raw: string): string[] {
+  const parts: string[] = [];
+  let inQuotes = false;
+  let escaped = false;
+  let start = 0;
+  for (let i = 0; i < raw.length; i += 1) {
+    const ch = raw[i];
+    if (escaped) {
+      escaped = false;
+      continue;
+    }
+    if (inQuotes && ch === '\\') {
+      escaped = true;
+      continue;
+    }
+    if (ch === '"') {
+      inQuotes = !inQuotes;
+    } else if (ch === ';' && !inQuotes) {
+      parts.push(raw.slice(start, i));
+      start = i + 1;
+    }
+  }
+  parts.push(raw.slice(start));
+  return parts;
+}
+
 /**
  * RFC 9110 Section 8.3.1 Media Type (MIME) parser & active-content inline guard.
  * Marks `text/html`, `image/svg+xml`, `application/xhtml+xml`, JS/ECMAScript, and XML
- * as `isSafeInline: false`. Rejects control chars in `charset`.
+ * as `isSafeInline: false`. Rejects control chars in `charset`, whitespace around `/`,
+ * and uses quote-aware `;` splitting with first-wins `charset`.
  */
 export function parseMonokMimeType(raw: string | null | undefined): MonokParsedMimeType | null {
   if (typeof raw !== 'string') return null;
   const trimmed = raw.trim();
   if (!trimmed) return null;
-  const segments = trimmed.split(';');
+  const segments = splitMimeSegments(trimmed);
   const essenceRaw = (segments[0] ?? '').trim().toLowerCase();
   const slashIdx = essenceRaw.indexOf('/');
   if (slashIdx <= 0 || slashIdx !== essenceRaw.lastIndexOf('/')) return null;
-  const type = essenceRaw.slice(0, slashIdx).trim();
-  const subtype = essenceRaw.slice(slashIdx + 1).trim();
+  const type = essenceRaw.slice(0, slashIdx);
+  const subtype = essenceRaw.slice(slashIdx + 1);
   if (!MIME_TOKEN_RE.test(type) || !MIME_TOKEN_RE.test(subtype)) return null;
 
   let charset: string | null = null;
@@ -59,7 +86,7 @@ export function parseMonokMimeType(raw: string | null | undefined): MonokParsedM
     if (eq <= 0) continue;
     const key = part.slice(0, eq).trim().toLowerCase();
     const val = part.slice(eq + 1).trim().replace(/^"(.*)"$/, '$1').trim();
-    if (key === 'charset' && val && !hasUnsafeControlChars(val)) {
+    if (key === 'charset' && charset === null && val && !hasUnsafeControlChars(val)) {
       charset = val.toLowerCase();
     }
   }

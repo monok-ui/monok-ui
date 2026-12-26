@@ -831,4 +831,22 @@ final class MonokNativeCoreTests: XCTestCase {
         XCTAssertNil(MonokRangeHeaderService.parse("bytes=1000-1200", totalLength: 1000))
         XCTAssertNil(MonokRangeHeaderService.parse("items=0-5", totalLength: 1000))
     }
+
+    func testLinkHeaderServiceSplitsQuotedCommasAndBlocksUnsafeSchemes() {
+        let header = "<https://api.example.com/items?page=2>; rel=\"next\"; title=\"Page 2, Next\", <https://api.example.com/items?page=5>; rel=\"last\""
+        let links = MonokLinkHeaderService.parse(header)
+        XCTAssertEqual(links.count, 2)
+        XCTAssertEqual(links[0].title, "Page 2, Next")
+        XCTAssertEqual(MonokLinkHeaderService.nextPageUrl(header), "https://api.example.com/items?page=2")
+        XCTAssertTrue(MonokLinkHeaderService.parse("<javascript:alert(1)>; rel=\"next\"").isEmpty)
+        XCTAssertTrue(MonokLinkHeaderService.parse("<https://a.test>; rel=\"next\"\r\nX-Evil: 1").isEmpty)
+    }
+
+    func testEncodingServiceNegotiatesAcceptEncodingAndExclusions() {
+        XCTAssertEqual(MonokEncodingService.negotiate(header: "gzip;q=0.8, br;q=1.0", supported: ["gzip", "br", "identity"]), "br")
+        XCTAssertEqual(MonokEncodingService.negotiate(header: "br;q=0, gzip;q=0.5", supported: ["br", "gzip", "identity"]), "gzip")
+        XCTAssertNil(MonokEncodingService.negotiate(header: "*;q=0", supported: ["br", "gzip", "identity"]))
+        XCTAssertEqual(MonokEncodingService.negotiate(header: "", supported: ["br", "gzip", "identity"]), "identity")
+        XCTAssertNil(MonokEncodingService.negotiate(header: "br\r\nX-Evil: 1", supported: ["br", "identity"]))
+    }
 }

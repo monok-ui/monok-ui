@@ -27,6 +27,7 @@ export function parseMpAcceptLanguage(header: string | null | undefined): MpAcce
     if (!LANG_TAG_RE.test(tag)) continue;
 
     let quality = 1;
+    let seenQ = false;
     let valid = true;
     for (let j = 1; j < parts.length; j += 1) {
       const param = (parts[j] ?? '').trim();
@@ -39,10 +40,11 @@ export function parseMpAcceptLanguage(header: string | null | undefined): MpAcce
       const key = param.slice(0, eq).trim().toLowerCase();
       const val = param.slice(eq + 1).trim();
       if (key === 'q') {
-        if (!Q_VALUE_RE.test(val)) {
+        if (seenQ || !Q_VALUE_RE.test(val)) {
           valid = false;
           break;
         }
+        seenQ = true;
         quality = Number(val);
       }
     }
@@ -63,6 +65,15 @@ function matchScore(candidateLower: string, rangeTag: string): number {
   return 0;
 }
 
+function getExcludedAncestorLength(candidateLower: string, excluded: ReadonlySet<string>): number {
+  const segments = candidateLower.split('-');
+  for (let len = segments.length - 1; len >= 1; len -= 1) {
+    const prefix = segments.slice(0, len).join('-');
+    if (excluded.has(prefix)) return prefix.length;
+  }
+  return 0;
+}
+
 export function negotiateMpLanguage(
   header: string | null | undefined,
   supported: readonly string[],
@@ -78,6 +89,7 @@ export function negotiateMpLanguage(
   let bestLang: string | null = null;
   let bestQ = -1;
   let bestSpecificity = -1;
+  let bestOrder = Number.POSITIVE_INFINITY;
 
   for (const cand of supported) {
     const candLower = cand.trim().toLowerCase();
@@ -85,16 +97,28 @@ export function negotiateMpLanguage(
 
     // Exact q=0 exclusion blocks the candidate before wildcard `*` matching.
     if (excluded.has(candLower)) continue;
-    const baseTag = candLower.split('-')[0] ?? candLower;
-    if (excluded.has(baseTag) && !accepted.some((r) => r.tag === candLower)) continue;
+    const excludedPrefixLen = getExcludedAncestorLength(candLower, excluded);
+    if (excludedPrefixLen > 0) {
+      // Allow only when an accepted range is strictly more specific than the excluded prefix.
+      const hasMoreSpecificAccepted = accepted.some(
+        (r) => r.tag !== '*' && r.tag.length > excludedPrefixLen && matchScore(candLower, r.tag) >= 2
+      );
+      if (!hasMoreSpecificAccepted) continue;
+    }
 
-    for (const r of accepted) {
+    for (let idx = 0; idx < accepted.length; idx += 1) {
+      const r = accepted[idx]!;
       if (r.tag === '*' && excluded.has('*')) continue;
       const spec = matchScore(candLower, r.tag);
       if (spec === 0) continue;
-      if (r.quality > bestQ || (r.quality === bestQ && spec > bestSpecificity)) {
+      if (
+        r.quality > bestQ ||
+        (r.quality === bestQ && spec > bestSpecificity) ||
+        (r.quality === bestQ && spec === bestSpecificity && idx < bestOrder)
+      ) {
         bestQ = r.quality;
         bestSpecificity = spec;
+        bestOrder = idx;
         bestLang = cand;
       }
     }

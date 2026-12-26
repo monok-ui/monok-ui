@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  MONOK_ACCEPT_LANGUAGE_BADGE_TAG,
   MONOK_ACCORDION_TAG,
   MONOK_ACTION_BAR_TAG,
   MONOK_ALERT_DIALOG_TAG,
@@ -49,6 +50,7 @@ import {
   MONOK_NAVIGATION_RAIL_TAG,
   MONOK_NOTICE_BAR_TAG,
   MONOK_NUMBER_INPUT_TAG,
+  MONOK_ORIGIN_TRUST_BADGE_TAG,
   MONOK_PAGE_SLICE_TAG,
   MONOK_PASSWORD_INPUT_TAG,
   MONOK_PASSWORD_STRENGTH_TAG,
@@ -84,6 +86,7 @@ import {
   MONOK_TOOLTIP_TAG,
   MONOK_VERSION_BADGE_TAG,
   MONOK_WIZARD_TAG,
+  registerMonokAcceptLanguageBadge,
   registerMonokAccordion,
   registerMonokActionBar,
   registerMonokAlertDialog,
@@ -297,6 +300,13 @@ import {
   type MonokRangeSliderElement,
   type MonokRatingElement,
   type MonokReadMoreElement,
+  registerMonokOriginTrustBadge,
+  parseMonokAcceptLanguage,
+  negotiateMonokLanguage,
+  parseMonokSafeOrigin,
+  isMonokAllowedOrigin,
+  type MonokAcceptLanguageBadgeElement,
+  type MonokOriginTrustBadgeElement,
   type MonokReadMoreToggleDetail,
   type MonokReorderDetail,
   type MonokReorderListElement,
@@ -8197,6 +8207,162 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(registerMonokMimeTypeBadge()).toBe(false);
     badge.remove();
     badge.setAttribute('mime-type', 'image/png');
+    expect(badge.getAttribute('data-state')).toBe('invalid');
+  });
+
+  it('hardens MIME parsing with quote-aware params, no slash whitespace, and first-wins charset (MUI-H-180)', () => {
+    expect(parseMonokMimeType('text/plain; title="a;charset=evil"; charset=utf-8')?.charset).toBe(
+      'utf-8'
+    );
+    expect(parseMonokMimeType('text/plain; title="a;charset=evil"')?.charset).toBeNull();
+    expect(parseMonokMimeType('text / html')).toBeNull();
+    expect(parseMonokMimeType('text/plain; charset=utf-8; charset=latin1')?.charset).toBe('utf-8');
+  });
+
+  it('negotiates RFC 9110 Accept-Language headers with q=0 exclusions before * in mk-wc-accept-language-badge', () => {
+    registerMonokAcceptLanguageBadge();
+
+    expect(parseMonokAcceptLanguage('en-US, fr;q=0.8, de;q=0')).toEqual([
+      { tag: 'en-us', quality: 1 },
+      { tag: 'fr', quality: 0.8 },
+      { tag: 'de', quality: 0 },
+    ]);
+    // Duplicate q= parameter is rejected
+    expect(parseMonokAcceptLanguage('fr;q=0.9;q=0.1, en;q=0.5')).toEqual([
+      { tag: 'en', quality: 0.5 },
+    ]);
+    // Exact and ancestor q=0 exclusions block candidates before wildcard `*`
+    expect(negotiateMonokLanguage('*, de;q=0', ['de', 'ja'])).toBe('ja');
+    expect(negotiateMonokLanguage('*, zh-Hant;q=0', ['zh-Hant-TW', 'fr'])).toBe('fr');
+    expect(negotiateMonokLanguage('*, zh-Hant;q=0, zh-Hant-TW;q=0.8', ['zh-Hant-TW'])).toBe(
+      'zh-Hant-TW'
+    );
+    // Equal q + specificity breaks ties by header order
+    expect(negotiateMonokLanguage('en-US;q=0.7, fr-FR;q=0.7', ['fr-FR', 'en-US'])).toBe('en-US');
+
+    const badge = document.createElement(
+      MONOK_ACCEPT_LANGUAGE_BADGE_TAG
+    ) as MonokAcceptLanguageBadgeElement;
+    badge.setAttribute('header', 'fr-CA;q=0.9, en-US;q=0.8');
+    badge.setAttribute('supported', 'en-US, fr, de');
+    const langPart = document.createElement('span');
+    langPart.setAttribute('data-part', 'lang');
+    const qualityPart = document.createElement('span');
+    qualityPart.setAttribute('data-part', 'quality');
+    const statusPart = document.createElement('span');
+    statusPart.setAttribute('data-part', 'status');
+    badge.append(langPart, qualityPart, statusPart);
+    document.body.appendChild(badge);
+
+    expect(Array.from(badge.children)).toEqual([langPart, qualityPart, statusPart]);
+    expect(badge.getAttribute('data-scope')).toBe('accept-language-badge');
+    expect(badge.getAttribute('data-resolved')).toBe('true');
+    expect(badge.getAttribute('data-state')).toBe('matched');
+    expect(badge.getAttribute('data-lang')).toBe('fr');
+    expect(badge.getAttribute('data-quality')).toBe('0.9');
+    expect(badge.getAttribute('data-range-count')).toBe('2');
+    expect(langPart.textContent).toBe('fr');
+    expect(qualityPart.textContent).toBe('q=0.9');
+    expect(qualityPart.hidden).toBe(false);
+    expect(statusPart.textContent).toBe('Matched');
+    expect(statusPart.hidden).toBe(false);
+
+    // Ancestor q=0 falls back cleanly when fallback attr is set
+    badge.setAttribute('header', '*, zh-Hant;q=0');
+    badge.setAttribute('supported', 'zh-Hant-TW');
+    badge.setAttribute('fallback', 'en-US');
+    expect(badge.getAttribute('data-state')).toBe('fallback');
+    expect(badge.getAttribute('data-lang')).toBe('en-US');
+    expect(statusPart.textContent).toBe('Fallback');
+
+    // No match and no fallback
+    badge.removeAttribute('fallback');
+    badge.setAttribute('header', 'en;q=0, *;q=0');
+    badge.setAttribute('supported', 'en');
+    expect(badge.getAttribute('data-resolved')).toBe('false');
+    expect(badge.getAttribute('data-state')).toBe('none');
+    expect(badge.hasAttribute('data-lang')).toBe(false);
+    expect(langPart.textContent).toBe('No match');
+    expect(qualityPart.hidden).toBe(true);
+    expect(statusPart.hidden).toBe(true);
+
+    // Idempotent registration & disconnected guard
+    expect(registerMonokAcceptLanguageBadge()).toBe(false);
+    badge.remove();
+    badge.setAttribute('header', 'en-US');
+    expect(badge.getAttribute('data-state')).toBe('none');
+  });
+
+  it('enforces strict W3C Origin matching, IPv6 syntax, and anti-spoof guards in mk-wc-origin-trust-badge', () => {
+    registerMonokOriginTrustBadge();
+
+    expect(parseMonokSafeOrigin('HTTPS://Example.COM:443')).toEqual({
+      scheme: 'https',
+      host: 'example.com',
+      port: null,
+      canonical: 'https://example.com',
+    });
+    expect(parseMonokSafeOrigin('http://localhost:80')?.canonical).toBe('http://localhost');
+    expect(parseMonokSafeOrigin('https://[::1]:8443')?.canonical).toBe('https://[::1]:8443');
+    expect(parseMonokSafeOrigin('https://[2001:db8::1]')?.canonical).toBe('https://[2001:db8::1]');
+    // Strict rejections
+    expect(parseMonokSafeOrigin('null')).toBeNull();
+    expect(parseMonokSafeOrigin('https://[::::]')).toBeNull();
+    expect(parseMonokSafeOrigin('https://[1::2::3]')).toBeNull();
+    expect(parseMonokSafeOrigin('https://[1:2:3:4:5:6:7:8:9]')).toBeNull();
+    expect(parseMonokSafeOrigin('https://example.com.')).toBeNull();
+    expect(parseMonokSafeOrigin('https://example.com:0443')).toBeNull();
+    expect(parseMonokSafeOrigin('http://example.com:00080')).toBeNull();
+    expect(parseMonokSafeOrigin('https://-bad.example.com')).toBeNull();
+    expect(parseMonokSafeOrigin('https://999.999.999.999')).toBeNull();
+    expect(parseMonokSafeOrigin('https://user:pass@example.com')).toBeNull();
+    expect(parseMonokSafeOrigin('https://example.com/path')).toBeNull();
+    expect(isMonokAllowedOrigin('https://example.com.evil.test', ['https://example.com'])).toBe(
+      false
+    );
+    expect(isMonokAllowedOrigin('null', ['null', 'https://example.com'])).toBe(false);
+
+    const badge = document.createElement(
+      MONOK_ORIGIN_TRUST_BADGE_TAG
+    ) as MonokOriginTrustBadgeElement;
+    badge.setAttribute('origin', 'HTTPS://Example.COM:443');
+    badge.setAttribute('allowlist', 'https://example.com, http://localhost:3000');
+    const originPart = document.createElement('span');
+    originPart.setAttribute('data-part', 'origin');
+    const statusPart = document.createElement('span');
+    statusPart.setAttribute('data-part', 'status');
+    badge.append(originPart, statusPart);
+    document.body.appendChild(badge);
+
+    expect(Array.from(badge.children)).toEqual([originPart, statusPart]);
+    expect(badge.getAttribute('data-scope')).toBe('origin-trust-badge');
+    expect(badge.getAttribute('data-valid')).toBe('true');
+    expect(badge.getAttribute('data-allowed')).toBe('true');
+    expect(badge.getAttribute('data-scheme')).toBe('https');
+    expect(badge.getAttribute('data-state')).toBe('trusted');
+    expect(originPart.textContent).toBe('https://example.com');
+    expect(statusPart.textContent).toBe('Trusted');
+
+    // Prefix spoof blocked
+    badge.setAttribute('origin', 'https://example.com.evil.test');
+    expect(badge.getAttribute('data-valid')).toBe('true');
+    expect(badge.getAttribute('data-allowed')).toBe('false');
+    expect(badge.getAttribute('data-state')).toBe('untrusted');
+    expect(statusPart.textContent).toBe('Untrusted');
+
+    // Opaque null / malformed IPv6 blocked as invalid
+    badge.setAttribute('origin', 'https://[::::]');
+    expect(badge.getAttribute('data-valid')).toBe('false');
+    expect(badge.getAttribute('data-allowed')).toBe('false');
+    expect(badge.getAttribute('data-state')).toBe('invalid');
+    expect(badge.hasAttribute('data-scheme')).toBe(false);
+    expect(originPart.textContent).toBe('Invalid origin');
+    expect(statusPart.textContent).toBe('Blocked');
+
+    // Idempotent registration & disconnected guard
+    expect(registerMonokOriginTrustBadge()).toBe(false);
+    badge.remove();
+    badge.setAttribute('origin', 'https://example.com');
     expect(badge.getAttribute('data-state')).toBe('invalid');
   });
 });
