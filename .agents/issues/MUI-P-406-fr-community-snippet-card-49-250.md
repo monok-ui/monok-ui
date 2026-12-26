@@ -3,7 +3,7 @@
 - **Type:** fr
 - **Status:** closed
 - **Owner:** Parent
-- **Commit:** pending-commit
+- **Commit:** a08ec1d
 
 ## Plan
 - Add independent zero-blur `@community/search-snippet-card` React + Vue source templates.

@@ -3,7 +3,7 @@
 - **Type:** fr
 - **Status:** closed
 - **Owner:** Parent
-- **Commit:** pending-commit
+- **Commit:** a08ec1d
 
 ## User Request
 "对啊, 都没组件预览, 而且没必要搞成 弹窗形式啊, 最好在列表就能有个组件的预览"

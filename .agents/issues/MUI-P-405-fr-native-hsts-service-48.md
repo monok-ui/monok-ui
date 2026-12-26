@@ -3,7 +3,7 @@
 - **Type:** fr
 - **Status:** closed
 - **Owner:** Parent
-- **Commit:** pending-commit
+- **Commit:** a08ec1d
 
 ## Plan
 - Add pure Swift `MonokHstsService.swift` + pure Kotlin `MonokHstsService.kt` matching RFC 6797 parsing & preload eligibility.

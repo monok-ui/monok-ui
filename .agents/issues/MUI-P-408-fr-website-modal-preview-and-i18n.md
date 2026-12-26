@@ -3,7 +3,7 @@
 - **Type:** fr
 - **Status:** closed
 - **Owner:** Parent
-- **Commit:** pending-commit
+- **Commit:** a08ec1d
 
 ## Problem (User Follow-up Screenshot)
 After `MUI-P-402` fixed the transparent modal, opening `@community/ai-status-card` in `中文` mode revealed:

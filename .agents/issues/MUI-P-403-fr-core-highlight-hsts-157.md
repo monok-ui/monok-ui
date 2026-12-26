@@ -3,7 +3,7 @@
 - **Type:** fr
 - **Status:** closed
 - **Owner:** Parent
-- **Commit:** pending-commit
+- **Commit:** a08ec1d
 
 ## Inspiration / Standards
 - Ark UI v5 / Zag.js / Mantine `Highlight` primitive (zero-HTML range merging, XSS-free text segment array)

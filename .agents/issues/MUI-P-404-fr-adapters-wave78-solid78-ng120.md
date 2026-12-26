@@ -3,7 +3,7 @@
 - **Type:** fr
 - **Status:** closed
 - **Owner:** Parent
-- **Commit:** pending-commit
+- **Commit:** a08ec1d
 
 ## Plan
 - Add `HighlightText` / `MkHighlightText` / `MkHighlightTextComponent` and `HstsStatusBadge` / `MkHstsStatusBadge` / `MkHstsStatusBadgeComponent` across React, Vue, and Angular (`wave78`), reaching **120** standalone Angular components.
