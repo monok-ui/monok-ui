@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui-community/pricing-comparison-row",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "25th independent community template milestone: zero-blur tabular plan feature comparison row supporting boolean check/cross (with accessible labels) and string values across pricing tiers, RTL logical CSS, and forced-colors mode.",
+    "summary": "25th independent community template: zero-blur tabular plan feature comparison row supporting boolean check/cross (with accessible labels) and string values across pricing tiers, RTL logical CSS, and forced-colors mode.",
     "useWhen": [
       "Comparing included features, quotas, or SLA values across Starter/Pro/Enterprise pricing tiers"
     ],
@@ -20,7 +20,10 @@
   "implementations": [
     {
       "id": "react-web",
-      "target": { "framework": "react", "platform": "web" },
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -35,12 +38,22 @@
           "sha256": "767be633ca363055ab017c803912796927140d788a0bcedb50a5b070ba1e1499"
         }
       ],
-      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
-      "features": ["zero-core-coupling", "accessible-plan-cells", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "accessible-plan-cells",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     },
     {
       "id": "vue-web",
-      "target": { "framework": "vue", "platform": "web" },
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -55,8 +68,15 @@
           "sha256": "767be633ca363055ab017c803912796927140d788a0bcedb50a5b070ba1e1499"
         }
       ],
-      "peerDependencies": { "vue": "^3.5.0" },
-      "features": ["zero-core-coupling", "accessible-plan-cells", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "accessible-plan-cells",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     }
   ]
 }

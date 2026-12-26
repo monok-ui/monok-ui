@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui-community/shortcut-hint-row",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "47th independent community template: zero-blur action label + semantic <kbd> keycap row with RTL logical CSS and forced-colors mode.",
+    "summary": "Zero-blur action label + semantic <kbd> keycap row with RTL logical CSS and forced-colors mode.",
     "useWhen": [
       "Listing keyboard shortcuts inside command palettes, help modals, or settings drawers"
     ],
@@ -20,7 +20,10 @@
   "implementations": [
     {
       "id": "react-web",
-      "target": { "framework": "react", "platform": "web" },
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -35,12 +38,22 @@
           "sha256": "913f7ab7e54d5fdec559e941622eaaf115724216996e431beaad6c9fb32f6f88"
         }
       ],
-      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
-      "features": ["zero-core-coupling", "zero-backdrop-filter", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "zero-backdrop-filter",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     },
     {
       "id": "vue-web",
-      "target": { "framework": "vue", "platform": "web" },
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -55,8 +68,15 @@
           "sha256": "913f7ab7e54d5fdec559e941622eaaf115724216996e431beaad6c9fb32f6f88"
         }
       ],
-      "peerDependencies": { "vue": "^3.5.0" },
-      "features": ["zero-core-coupling", "zero-backdrop-filter", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "zero-backdrop-filter",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     }
   ]
 }

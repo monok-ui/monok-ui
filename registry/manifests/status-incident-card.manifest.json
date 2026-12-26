@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui-community/status-incident-card",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "13th independent community template: zero-blur service-status incident card with severity pill, affected services list, update timeline, subscribe CTA, and forced-colors mode.",
+    "summary": "Zero-blur service-status incident card with severity pill, affected services list, update timeline, subscribe CTA, and forced-colors mode.",
     "useWhen": [
       "Displaying live outages, maintenance notices, or incident updates on status pages"
     ],

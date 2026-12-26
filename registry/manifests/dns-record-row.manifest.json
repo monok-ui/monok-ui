@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui-community/dns-record-row",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "19th independent community template: zero-blur DNS zone record row with A/AAAA/CNAME/MX/TXT type badge, host, truncated value with copy action, TTL readout, propagation status, and forced-colors mode.",
+    "summary": "Zero-blur DNS zone record row with A/AAAA/CNAME/MX/TXT type badge, host, truncated value with copy action, TTL readout, propagation status, and forced-colors mode.",
     "useWhen": [
       "Displaying custom domain DNS configuration rows inside SaaS hosting/developer dashboards"
     ],
@@ -20,7 +20,10 @@
   "implementations": [
     {
       "id": "react-web",
-      "target": { "framework": "react", "platform": "web" },
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -35,12 +38,22 @@
           "sha256": "c8ecf1c1af617f2f1e16e85c3a5ee3538f27592963a4fd2cbe0aaa5bd14d3ce7"
         }
       ],
-      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
-      "features": ["zero-core-coupling", "dns-status", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "dns-status",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     },
     {
       "id": "vue-web",
-      "target": { "framework": "vue", "platform": "web" },
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -55,8 +68,15 @@
           "sha256": "c8ecf1c1af617f2f1e16e85c3a5ee3538f27592963a4fd2cbe0aaa5bd14d3ce7"
         }
       ],
-      "peerDependencies": { "vue": "^3.5.0" },
-      "features": ["zero-core-coupling", "dns-status", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "dns-status",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     }
   ]
 }

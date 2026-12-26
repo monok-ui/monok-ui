@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui-community/member-invite-row",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "17th independent community template: zero-blur workspace member invitation row with email, role, inviter/expiry metadata, status badge (pending/accepted/expired), Resend/Revoke actions, and forced-colors mode.",
+    "summary": "Zero-blur workspace member invitation row with email, role, inviter/expiry metadata, status badge (pending/accepted/expired), Resend/Revoke actions, and forced-colors mode.",
     "useWhen": [
       "Managing pending or expired team/workspace email invitations inside admin settings"
     ],

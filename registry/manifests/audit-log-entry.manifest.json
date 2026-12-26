@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui-community/audit-log-entry",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "16th independent community template: zero-blur security/compliance audit log row with actor, action verb, resource target, IP metadata, severity badge, and forced-colors mode.",
+    "summary": "Zero-blur security/compliance audit log row with actor, action verb, resource target, IP metadata, severity badge, and forced-colors mode.",
     "useWhen": [
       "Displaying immutable admin, billing, or security audit trails"
     ],

@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui-community/payload-encoding-pill",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "48th independent community template: zero-blur HTTP content-encoding pill (br/gzip/zstd) with optional savings percentage, RTL logical CSS, and forced-colors mode.",
+    "summary": "Zero-blur HTTP content-encoding pill (br/gzip/zstd) with optional savings percentage, RTL logical CSS, and forced-colors mode.",
     "useWhen": [
       "Showing negotiated compression encoding and bandwidth savings inside network inspectors or asset cards"
     ],
@@ -20,7 +20,10 @@
   "implementations": [
     {
       "id": "react-web",
-      "target": { "framework": "react", "platform": "web" },
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -35,12 +38,22 @@
           "sha256": "b1a348e5ef113c3ec83c7ae78a4e7732007891f76120b424ae49fe25381f0b74"
         }
       ],
-      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
-      "features": ["zero-core-coupling", "zero-backdrop-filter", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "zero-backdrop-filter",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     },
     {
       "id": "vue-web",
-      "target": { "framework": "vue", "platform": "web" },
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -55,8 +68,15 @@
           "sha256": "b1a348e5ef113c3ec83c7ae78a4e7732007891f76120b424ae49fe25381f0b74"
         }
       ],
-      "peerDependencies": { "vue": "^3.5.0" },
-      "features": ["zero-core-coupling", "zero-backdrop-filter", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "zero-backdrop-filter",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     }
   ]
 }

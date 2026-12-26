@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui-community/sla-uptime-strip",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "27th independent community template: discrete CSS operational/degraded/outage uptime pill strip (NOT a charting/data-viz engine) with accessible aria-labels, tabular uptime percentage, RTL logical CSS, and forced-colors mode.",
+    "summary": "Discrete CSS operational/degraded/outage uptime pill strip (NOT a charting/data-viz engine) with accessible aria-labels, tabular uptime percentage, RTL logical CSS, and forced-colors mode.",
     "useWhen": [
       "Displaying simple discrete daily/service health pills on a status page"
     ],
@@ -20,7 +20,10 @@
   "implementations": [
     {
       "id": "react-web",
-      "target": { "framework": "react", "platform": "web" },
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -35,12 +38,22 @@
           "sha256": "9485c268c6d528208150c8bdaf6f8112885b2354f01b5836c12f8107fbb1eda3"
         }
       ],
-      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
-      "features": ["zero-core-coupling", "discrete-status-pills", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "discrete-status-pills",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     },
     {
       "id": "vue-web",
-      "target": { "framework": "vue", "platform": "web" },
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -55,8 +68,15 @@
           "sha256": "9485c268c6d528208150c8bdaf6f8112885b2354f01b5836c12f8107fbb1eda3"
         }
       ],
-      "peerDependencies": { "vue": "^3.5.0" },
-      "features": ["zero-core-coupling", "discrete-status-pills", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "discrete-status-pills",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     }
   ]
 }

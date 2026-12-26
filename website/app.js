@@ -60,17 +60,44 @@ const LOCALE_STRINGS = {
     packCompareTitle: 'Design Packs',
     packCompareSub: 'Isolated CSS token layers — mix safely on one page',
     packSolidName: 'Sculpted Solid',
-    packSolidSpec: '76 CSS · zero-blur',
+    packSolidSpec: '78 CSS · zero-blur',
     packSolidDesc:
       'Tactile zero-blur surfaces with inset top highlights and Crisp / Matte / Warm color themes.',
     packEditorialName: 'Editorial',
-    packEditorialSpec: '68 CSS · zero-blur',
+    packEditorialSpec: '70 CSS · zero-blur',
     packEditorialDesc:
       'Ink & serif hairlines, zero corner radii, and calm editorial motion with zero blur.',
     packGlassName: 'Liquid Glass',
-    packGlassSpec: '67 CSS · optical + fallbacks',
+    packGlassSpec: '69 CSS · optical + fallbacks',
     packGlassDesc:
       'Optional specular lens surfaces with reduced-transparency, no-supports, and forced-colors fallbacks.',
+    detailPreviewTitle: 'Live Preview',
+    detailPreviewHint: 'Interactive sandbox',
+    detailBack: 'Back to catalog',
+    detailInstallTitle: 'Install via CLI',
+    detailManifestLink: 'View manifest JSON',
+    detailCopy: 'Copy',
+    detailCopied: 'Copied',
+    detailCliNoteCore: 'Published core package entry — import the subpath shown in the table below.',
+    detailCliNoteCli: 'Runs via the local monok CLI (packages/cli) in this workspace; source files live in registry/sources/.',
+    detailAiTitle: 'AI Metadata',
+    detailUseWhen: 'Use when',
+    detailAvoidWhen: 'Avoid when',
+    detailComposition: 'Composition',
+    detailNoneDoc: 'None documented',
+    detailPlatformsTitle: 'Supported Platforms',
+    detailMatrixHint: 'Select a row to update the install command',
+    detailThFramework: 'Framework',
+    detailThPlatform: 'Platform',
+    detailThDistribution: 'Distribution',
+    detailThMaturity: 'Maturity',
+    detailThNative: 'Native Rebuild',
+    detailThFallback: 'Fallback',
+    detailMaturityPreview: 'Preview',
+    detailMaturityExperimental: 'Experimental',
+    detailMaturityStable: 'Stable',
+    detailYes: 'Required',
+    detailNo: 'No',
     trustMitLabel: 'MIT',
     trustMitDetail: '100% open source',
     trustScriptsLabel: '0 install scripts',
@@ -136,14 +163,41 @@ const LOCALE_STRINGS = {
     packCompareTitle: '设计包对比',
     packCompareSub: '严格隔离的 CSS Token 层，可在同一页面安全混用',
     packSolidName: 'Sculpted Solid',
-    packSolidSpec: '76 CSS · 零模糊',
+    packSolidSpec: '78 CSS · 零模糊',
     packSolidDesc: '零模糊实体立体表面，内置 Crisp / Matte / Warm 三套色彩主题。',
     packEditorialName: 'Editorial',
-    packEditorialSpec: '68 CSS · 零模糊',
+    packEditorialSpec: '70 CSS · 零模糊',
     packEditorialDesc: '墨水与衬线细线排版、零圆角与克制动效，全程零模糊。',
     packGlassName: 'Liquid Glass',
-    packGlassSpec: '67 CSS · 光学 + 降级',
+    packGlassSpec: '69 CSS · 光学 + 降级',
     packGlassDesc: '可选高光透镜表面，内置降透明度、无 supports 与 forced-colors 完整降级。',
+    detailPreviewTitle: '交互预览',
+    detailPreviewHint: '可实时操作体验',
+    detailBack: '返回列表',
+    detailInstallTitle: '通过 CLI 安装',
+    detailManifestLink: '查看清单 JSON',
+    detailCopy: '复制',
+    detailCopied: '已复制',
+    detailCliNoteCore: '核心包入口：安装 @monok-ui/core 后按下方表格中的子路径导入。',
+    detailCliNoteCli: '当前需使用仓库内 packages/cli（monok）；源码模板也可直接在 registry/sources/ 获取。',
+    detailAiTitle: 'AI 使用指引',
+    detailUseWhen: '适用场景',
+    detailAvoidWhen: '不适用场景',
+    detailComposition: '组合建议',
+    detailNoneDoc: '暂无说明',
+    detailPlatformsTitle: '支持平台',
+    detailMatrixHint: '点击任意行切换安装命令',
+    detailThFramework: '框架',
+    detailThPlatform: '平台',
+    detailThDistribution: '分发方式',
+    detailThMaturity: '成熟度',
+    detailThNative: '原生重编译',
+    detailThFallback: '降级说明',
+    detailMaturityPreview: '预览',
+    detailMaturityExperimental: '实验性',
+    detailMaturityStable: '稳定',
+    detailYes: '需要',
+    detailNo: '否',
     trustMitLabel: 'MIT',
     trustMitDetail: '100% 开源许可',
     trustScriptsLabel: '0 安装脚本',
@@ -209,14 +263,41 @@ const LOCALE_STRINGS = {
     packCompareTitle: 'مقارنة حزم التصميم',
     packCompareSub: 'طبقات CSS معزولة بالكامل يمكن مزجها بأمان في صفحة واحدة',
     packSolidName: 'Sculpted Solid',
-    packSolidSpec: '76 CSS · بدون تمويه',
+    packSolidSpec: '78 CSS · بدون تمويه',
     packSolidDesc: 'أسطح ملموسة بدون تمويه مع سمات ألوان Crisp وMatte وWarm.',
     packEditorialName: 'Editorial',
-    packEditorialSpec: '68 CSS · بدون تمويه',
+    packEditorialSpec: '70 CSS · بدون تمويه',
     packEditorialDesc: 'خطوط تحريرية دقيقة وزوايا حادة وحركة هادئة بدون تمويه.',
     packGlassName: 'Liquid Glass',
-    packGlassSpec: '67 CSS · بصري + بدائل',
+    packGlassSpec: '69 CSS · بصري + بدائل',
     packGlassDesc: 'أسطح بصرية اختيارية مع بدائل كاملة لتقليل الشفافية والتباين العالي.',
+    detailPreviewTitle: 'معاينة تفاعلية',
+    detailPreviewHint: 'تجربة مباشرة',
+    detailBack: 'العودة إلى الدليل',
+    detailInstallTitle: 'التثبيت عبر CLI',
+    detailManifestLink: 'عرض ملف JSON',
+    detailCopy: 'نسخ',
+    detailCopied: 'تم النسخ',
+    detailCliNoteCore: 'حزمة النواة: ثبّت @monok-ui/core ثم استورد المسار الفرعي الموضح بالأسفل.',
+    detailCliNoteCli: 'يعمل عبر أداة monok المحلية (packages/cli)، وتتوفر ملفات المصدر داخل registry/sources/.',
+    detailAiTitle: 'بيانات AI الوصفية',
+    detailUseWhen: 'متى يُستخدم',
+    detailAvoidWhen: 'تجنّب عند',
+    detailComposition: 'التركيب',
+    detailNoneDoc: 'غير موثّق',
+    detailPlatformsTitle: 'المنصات المدعومة',
+    detailMatrixHint: 'اختر صفاً لتحديث أمر التثبيت',
+    detailThFramework: 'الإطار',
+    detailThPlatform: 'المنصة',
+    detailThDistribution: 'التوزيع',
+    detailThMaturity: 'النضج',
+    detailThNative: 'إعادة بناء أصلية',
+    detailThFallback: 'البديل',
+    detailMaturityPreview: 'معاينة',
+    detailMaturityExperimental: 'تجريبي',
+    detailMaturityStable: 'مستقر',
+    detailYes: 'مطلوب',
+    detailNo: 'لا',
     trustMitLabel: 'MIT',
     trustMitDetail: 'مفتوح المصدر 100%',
     trustScriptsLabel: '0 سكربتات تثبيت',
@@ -386,6 +467,7 @@ const state = {
   locale: 'en',
   activeItem: null,
   activeTargetIndex: 0,
+  catalogScrollY: 0,
   lastFocused: null,
   copyTimer: null,
   aiCopyTimer: null,
@@ -588,6 +670,9 @@ function applyTheme(preset, mode) {
       btn.setAttribute('aria-checked', String(checked));
       btn.setAttribute('data-state', checked ? 'checked' : 'unchecked');
     }
+    for (const preview of document.querySelectorAll('[data-mk-design="solid"][data-mk-preset]')) {
+      preview.setAttribute('data-mk-preset', preset);
+    }
   }
   if (mode) {
     root.setAttribute('data-mk-mode', mode);
@@ -596,6 +681,9 @@ function applyTheme(preset, mode) {
       const checked = btn.getAttribute('data-mode') === mode;
       btn.setAttribute('aria-checked', String(checked));
       btn.setAttribute('data-state', checked ? 'checked' : 'unchecked');
+    }
+    for (const preview of document.querySelectorAll('[data-mk-mode]')) {
+      if (preview !== root) preview.setAttribute('data-mk-mode', mode);
     }
   }
 }
@@ -693,6 +781,26 @@ function applyLocale(locale, options = {}) {
   setTextById('empty-title', strings.emptyTitle);
   setTextById('empty-desc', strings.emptyDesc);
   setTextById('copy-ai-context-btn', strings.copyAiContext);
+  setTextById('detail-preview-heading', strings.detailPreviewTitle);
+  setTextById('detail-preview-hint', strings.detailPreviewHint);
+  setTextById('detail-back-label', strings.detailBack);
+  const backBtn = document.getElementById('detail-close-btn');
+  if (backBtn) backBtn.setAttribute('aria-label', strings.detailBack);
+  setTextById('detail-install-heading', strings.detailInstallTitle);
+  setTextById('detail-manifest-link', strings.detailManifestLink);
+  setTextById('ai-meta-heading', strings.detailAiTitle);
+  setTextById('matrix-heading', strings.detailPlatformsTitle);
+  setTextById('detail-matrix-hint', strings.detailMatrixHint);
+  setTextById('th-framework', strings.detailThFramework);
+  setTextById('th-platform', strings.detailThPlatform);
+  setTextById('th-distribution', strings.detailThDistribution);
+  setTextById('th-maturity', strings.detailThMaturity);
+  setTextById('th-native', strings.detailThNative);
+  setTextById('th-fallback', strings.detailThFallback);
+  const copyCliBtn = document.getElementById('copy-cli-btn');
+  if (copyCliBtn && copyCliBtn.getAttribute('data-state') !== 'completed') {
+    copyCliBtn.textContent = strings.detailCopy;
+  }
   syncDetailNavButtons();
   setTextById('copy-filter-link-btn', strings.copyLink);
   setTextById('export-filtered-json-btn', strings.exportJson);
@@ -733,6 +841,10 @@ function applyLocale(locale, options = {}) {
 
   if (state.items.length > 0) {
     renderCatalog();
+  }
+  const detailView = document.getElementById('detail-view');
+  if (detailView && !detailView.hidden && state.activeItem) {
+    openDetailModal(state.activeItem, { focusModal: false });
   }
 }
 
@@ -1042,6 +1154,166 @@ function getFilteredItems() {
   return filtered;
 }
 
+function buildCardPreview(item) {
+  const id = String(item.id || '').toLowerCase();
+  const name = String(item.name || '').toLowerCase();
+  const key = `${id} ${name}`;
+  const packAttr =
+    item.designPack === '@monok/editorial'
+      ? 'editorial'
+      : item.designPack === '@monok/liquid-glass'
+        ? 'glass'
+        : 'solid';
+
+  const stage = el('div', { className: 'mk-mini-stage', 'data-pack': packAttr });
+
+  if (id === '@community/ai-status-card' || (key.includes('ai') && key.includes('status'))) {
+    stage.appendChild(
+      el('div', { className: 'mk-mini-stack' }, [
+        el('div', { className: 'mk-mini-row' }, [
+          el('strong', { textContent: 'Release Agent' }),
+          makeBadge('Awaiting', 'mk-badge-community'),
+        ]),
+        el('div', { className: 'mk-mini-row' }, [
+          el('span', { className: 'mk-mini-mono', textContent: '1.8s · 790 tok' }),
+          el('span', { className: 'mk-mini-btn', textContent: 'Approve' }),
+        ]),
+      ]),
+    );
+  } else if (id === '@monok/highlight-match' || id === '@community/search-snippet-card' || key.includes('highlight')) {
+    stage.appendChild(
+      el('div', { className: 'mk-mini-stack' }, [
+        el('span', { className: 'mk-mini-mono', textContent: 'Search: "React"' }),
+        el('span', {}, [
+          document.createTextNode('Shared across '),
+          el('mark', { className: 'mk-preview-mark', textContent: 'React' }),
+          document.createTextNode(', Vue & RN'),
+        ]),
+      ]),
+    );
+  } else if (key.includes('hsts')) {
+    stage.append(
+      el('span', { className: 'mk-mini-mono', textContent: 'max-age=31536000' }),
+      makeBadge('Preload', 'mk-badge-preview'),
+    );
+  } else if (key.includes('accept-language')) {
+    stage.append(
+      el('span', { className: 'mk-mini-mono', textContent: 'zh-TW, en;q=0.8' }),
+      makeBadge('zh-TW', 'mk-badge-preview'),
+    );
+  } else if (key.includes('encoding')) {
+    stage.append(
+      el('span', { className: 'mk-mini-mono', textContent: 'br · gzip · identity' }),
+      makeBadge('br', 'mk-badge-preview'),
+    );
+  } else if (key.includes('skeleton')) {
+    stage.appendChild(
+      el('div', { className: 'mk-mini-stack' }, [
+        el('div', { className: 'mk-mini-skel', style: 'width: 68%;' }),
+        el('div', { className: 'mk-mini-skel', style: 'width: 92%;' }),
+        el('div', { className: 'mk-mini-skel', style: 'width: 48%;' }),
+      ]),
+    );
+  } else if (key.includes('kbd') || key.includes('shortcut') || key.includes('hotkey')) {
+    stage.append(
+      el('span', { textContent: 'Command Palette' }),
+      el('div', { className: 'mk-preview-kbd-row' }, [
+        el('kbd', { className: 'mk-mini-kbd', textContent: 'Ctrl' }),
+        el('kbd', { className: 'mk-mini-kbd', textContent: 'K' }),
+      ]),
+    );
+  } else if (key.includes('switch') || key.includes('toggle') || key.includes('feature-flag')) {
+    stage.append(
+      el('span', { textContent: 'Notifications' }),
+      el('span', { className: 'mk-mini-switch' }, [el('span', { className: 'mk-mini-switch-knob' })]),
+    );
+  } else if (key.includes('slider') || key.includes('meter') || key.includes('progress') || key.includes('quota') || key.includes('rate-limit')) {
+    stage.appendChild(
+      el('div', { className: 'mk-mini-stack' }, [
+        el('div', { className: 'mk-mini-row' }, [
+          el('span', { textContent: 'Usage' }),
+          el('span', { className: 'mk-mini-mono', textContent: '68%' }),
+        ]),
+        el('div', { className: 'mk-mini-track' }, [
+          el('div', { className: 'mk-mini-fill', style: 'width: 68%;' }),
+        ]),
+      ]),
+    );
+  } else if (key.includes('avatar') || key.includes('initials')) {
+    stage.append(
+      el('div', { className: 'mk-mini-avatars' }, [
+        el('span', { className: 'mk-mini-avatar', textContent: 'MK' }),
+        el('span', { className: 'mk-mini-avatar', textContent: 'UI' }),
+        el('span', { className: 'mk-mini-avatar', textContent: '+3' }),
+      ]),
+      makeBadge('Team', 'mk-badge-neutral'),
+    );
+  } else if (key.includes('tabs') || key.includes('segment') || key.includes('pagination') || key.includes('stepper')) {
+    stage.appendChild(
+      el('div', { className: 'mk-mini-seg' }, [
+        el('span', { className: 'mk-mini-seg-item', 'data-active': 'true', textContent: 'Overview' }),
+        el('span', { className: 'mk-mini-seg-item', textContent: 'Code' }),
+        el('span', { className: 'mk-mini-seg-item', textContent: 'API' }),
+      ]),
+    );
+  } else if (key.includes('input') || key.includes('field') || key.includes('search') || key.includes('password') || key.includes('pin') || key.includes('api-key')) {
+    stage.append(
+      el('span', { className: 'mk-mini-input', textContent: key.includes('api-key') ? 'mk_live_••••9f2a' : 'Search components...' }),
+      el('span', { className: 'mk-mini-btn mk-mini-btn-ghost', textContent: 'Go' }),
+    );
+  } else if (key.includes('banner') || key.includes('callout') || key.includes('toast') || key.includes('notice') || key.includes('alert') || key.includes('error-summary')) {
+    stage.appendChild(
+      el('div', { className: 'mk-mini-notice', textContent: 'Changes saved · Ready to deploy' }),
+    );
+  } else if (key.includes('button') || key.includes('cta') || key.includes('action')) {
+    stage.append(
+      el('span', { className: 'mk-mini-btn', textContent: 'Primary' }),
+      el('span', { className: 'mk-mini-btn mk-mini-btn-ghost', textContent: 'Secondary' }),
+    );
+  } else if (item.kind === 'native-service') {
+    stage.append(
+      makeBadge('Swift · iOS', 'mk-badge-official'),
+      makeBadge('Kotlin · Android', 'mk-badge-preview'),
+    );
+  } else if (
+    key.includes('csp') ||
+    key.includes('etag') ||
+    key.includes('mime') ||
+    key.includes('origin') ||
+    key.includes('header') ||
+    key.includes('semver') ||
+    key.includes('badge') ||
+    key.includes('pill')
+  ) {
+    stage.append(
+      el('span', { className: 'mk-mini-mono', textContent: item.id.split('/').pop() || item.name }),
+      makeBadge('Verified', 'mk-badge-preview'),
+    );
+  } else {
+    stage.appendChild(
+      el('div', { className: 'mk-mini-stack' }, [
+        el('div', { className: 'mk-mini-row' }, [
+          el('strong', { style: 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;', textContent: item.name }),
+          el('span', { className: 'mk-mini-btn', textContent: 'View' }),
+        ]),
+        el('div', { className: 'mk-mini-skel', style: 'width: 72%;' }),
+      ]),
+    );
+  }
+
+  return el(
+    'div',
+    {
+      className: `mk-card-preview${packAttr === 'glass' ? ' mk-card-preview-glass' : ''}`,
+      'aria-hidden': 'true',
+      'data-mk-design': packAttr,
+      'data-mk-preset': 'crisp',
+      'data-mk-mode': document.documentElement.getAttribute('data-mk-mode') || 'light',
+    },
+    [stage],
+  );
+}
+
 function renderCatalog() {
   const grid = document.getElementById('catalog-grid');
   const empty = document.getElementById('empty-state');
@@ -1094,6 +1366,7 @@ function renderCatalog() {
         onClick: () => openDetailModal(item),
       },
       [
+        buildCardPreview(item),
         el('div', { className: 'mk-card-top' }, [
           el('div', { className: 'mk-card-titles' }, [
             el('h2', { className: 'mk-card-name', textContent: item.name }),
@@ -1131,12 +1404,19 @@ function updateCliSelection(item, targetIndex) {
   const cmdEl = document.getElementById('detail-cli-command');
   const copyBtn = document.getElementById('copy-cli-btn');
 
+  const strings = getLocaleStrings();
   if (cmdEl) {
     cmdEl.textContent = formatImplCliCommand(item, impl);
   }
+  const noteEl = document.getElementById('detail-cli-note');
+  if (noteEl) {
+    noteEl.textContent = isCoreContractImpl(impl)
+      ? strings.detailCliNoteCore
+      : strings.detailCliNoteCli;
+  }
 
   if (copyBtn) {
-    copyBtn.textContent = 'Copy';
+    copyBtn.textContent = strings.detailCopy;
     copyBtn.removeAttribute('data-state');
   }
 
@@ -1150,13 +1430,368 @@ function updateCliSelection(item, targetIndex) {
 }
 
 function renderAiRow(label, entries) {
-  const listItems = (entries && entries.length > 0 ? entries : ['None documented']).map((text) =>
+  const strings = getLocaleStrings();
+  const listItems = (entries && entries.length > 0 ? entries : [strings.detailNoneDoc]).map((text) =>
     el('li', { textContent: text }),
   );
   return el('div', { 'data-scope': 'list-group', 'data-part': 'row', className: 'mk-ai-row' }, [
     el('div', { className: 'mk-ai-label', textContent: label }),
     el('ul', { className: 'mk-ai-bullets' }, listItems),
   ]);
+}
+
+function previewSplitHighlight(text, query) {
+  const q = String(query || '').trim().toLowerCase();
+  if (!q) return [{ text, hit: false }];
+  const lower = text.toLowerCase();
+  const out = [];
+  let cursor = 0;
+  while (cursor < text.length) {
+    const idx = lower.indexOf(q, cursor);
+    if (idx === -1) {
+      out.push({ text: text.slice(cursor), hit: false });
+      break;
+    }
+    if (idx > cursor) out.push({ text: text.slice(cursor, idx), hit: false });
+    out.push({ text: text.slice(idx, idx + q.length), hit: true });
+    cursor = idx + q.length;
+  }
+  return out;
+}
+
+function renderDetailPreview(item) {
+  const host = document.getElementById('detail-preview');
+  if (!host) return;
+  host.textContent = '';
+  const id = String(item.id || '');
+
+  if (id === '@community/ai-status-card') {
+    const states = [
+      { key: 'idle', label: 'Idle', latency: '0ms', tokens: '0 tok', tone: 'mk-badge-neutral' },
+      { key: 'thinking', label: 'Thinking', latency: '340ms', tokens: '128 tok', tone: 'mk-badge-curated' },
+      { key: 'running', label: 'Running', latency: '1.2s', tokens: '542 tok', tone: 'mk-badge-official' },
+      { key: 'awaiting-approval', label: 'Awaiting Approval', latency: '1.8s', tokens: '790 tok', tone: 'mk-badge-community' },
+      { key: 'completed', label: 'Completed', latency: '2.4s', tokens: '1,024 tok', tone: 'mk-badge-preview' },
+      { key: 'failed', label: 'Failed', latency: '0.9s', tokens: '210 tok', tone: 'mk-badge-experimental' },
+    ];
+    let current = states[3];
+    const controls = el('div', { className: 'mk-preview-controls', role: 'group', 'aria-label': 'Agent state' });
+    const badge = makeBadge(current.label, current.tone);
+    const meta = el('span', { className: 'mk-preview-card-meta', textContent: `${current.latency} · ${current.tokens}` });
+    const actions = el('div', { className: 'mk-preview-actions' });
+    const note = el('p', { className: 'mk-preview-output', textContent: 'Tool request: apply_patch("src/modal.css")' });
+
+    const sync = () => {
+      badge.textContent = current.label;
+      badge.className = current.tone;
+      meta.textContent = `${current.latency} · ${current.tokens}`;
+      actions.hidden = current.key !== 'awaiting-approval';
+      note.textContent =
+        current.key === 'awaiting-approval'
+          ? 'Tool request: apply_patch("src/modal.css") — waiting for human approval.'
+          : current.key === 'completed'
+            ? 'Run finished cleanly with zero errors.'
+            : current.key === 'failed'
+              ? 'Run aborted by user or timeout.'
+              : `Agent status: ${current.label}.`;
+      for (const b of controls.querySelectorAll('button')) {
+        b.setAttribute('aria-pressed', String(b.dataset.stateKey === current.key));
+      }
+    };
+
+    for (const s of states) {
+      controls.appendChild(
+        el('button', {
+          type: 'button',
+          className: 'mk-pill',
+          'data-state-key': s.key,
+          'aria-pressed': String(s.key === current.key),
+          textContent: s.label,
+          onClick: () => {
+            current = s;
+            sync();
+          },
+        }),
+      );
+    }
+
+    actions.append(
+      el('button', {
+        type: 'button',
+        'data-scope': 'button',
+        'data-part': 'root',
+        'data-variant': 'primary',
+        'data-size': 'sm',
+        textContent: 'Approve',
+        onClick: () => {
+          current = states[4];
+          sync();
+        },
+      }),
+      el('button', {
+        type: 'button',
+        'data-scope': 'button',
+        'data-part': 'root',
+        'data-variant': 'surface',
+        'data-size': 'sm',
+        textContent: 'Cancel',
+        onClick: () => {
+          current = states[5];
+          sync();
+        },
+      }),
+    );
+
+    const card = el('div', { className: 'mk-preview-card' }, [
+      el('div', { className: 'mk-preview-card-head' }, [
+        el('span', { className: 'mk-preview-card-title', textContent: 'Release Guard Agent' }),
+        badge,
+      ]),
+      note,
+      el('div', { className: 'mk-preview-card-head' }, [meta, actions]),
+    ]);
+    host.append(controls, card);
+    sync();
+    return;
+  }
+
+  if (id === '@monok/highlight-match' || id === '@community/search-snippet-card') {
+    const sampleText = 'Zero-DOM ES2022 state machines shared across React, Vue, Angular, RN, and mini-programs.';
+    const input = el('input', {
+      type: 'search',
+      className: 'mk-preview-input',
+      value: 'React',
+      'aria-label': 'Highlight query',
+      placeholder: 'Type query to highlight...',
+    });
+    const out = el('p', { className: 'mk-preview-output' });
+    const update = () => {
+      out.textContent = '';
+      for (const seg of previewSplitHighlight(sampleText, input.value)) {
+        out.appendChild(
+          seg.hit
+            ? el('mark', { className: 'mk-preview-mark', textContent: seg.text })
+            : document.createTextNode(seg.text),
+        );
+      }
+    };
+    input.addEventListener('input', update);
+    update();
+    host.append(
+      el('div', { className: 'mk-preview-input-row' }, [input]),
+      el('div', { className: 'mk-preview-card' }, [
+        el('div', { className: 'mk-preview-card-meta', textContent: 'https://monok-ui.github.io/learn/headless-core' }),
+        out,
+      ]),
+    );
+    return;
+  }
+
+  if (id === '@monok/hsts-header') {
+    const input = el('input', {
+      type: 'text',
+      className: 'mk-preview-input',
+      value: 'max-age=31536000; includeSubDomains; preload',
+      'aria-label': 'HSTS header',
+    });
+    const badge = makeBadge('Preload Eligible', 'mk-badge-preview');
+    const note = el('span', { className: 'mk-preview-card-meta' });
+    const evaluate = () => {
+      const raw = input.value;
+      if (/[\x00-\x1f\x7f]/.test(raw) || !raw.trim()) {
+        badge.textContent = 'Invalid HSTS';
+        badge.className = 'mk-badge-experimental';
+        note.textContent = 'Empty or contains control characters';
+        return;
+      }
+      let age = null;
+      let inc = false;
+      let pre = false;
+      let bad = false;
+      const seen = new Set();
+      for (const part of raw.split(';')) {
+        const p = part.trim();
+        if (!p) continue;
+        const eq = p.indexOf('=');
+        const k = (eq === -1 ? p : p.slice(0, eq)).trim().toLowerCase();
+        if (!k || seen.has(k)) { bad = true; break; }
+        seen.add(k);
+        if (k === 'max-age') {
+          let v = eq === -1 ? '' : p.slice(eq + 1).trim();
+          if (v.length >= 2 && v.startsWith('"') && v.endsWith('"')) v = v.slice(1, -1);
+          if (!/^\d+$/.test(v)) { bad = true; break; }
+          age = Number(v);
+        } else if (k === 'includesubdomains') {
+          if (eq !== -1) { bad = true; break; }
+          inc = true;
+        } else if (k === 'preload') {
+          if (eq !== -1) { bad = true; break; }
+          pre = true;
+        }
+      }
+      if (bad || age === null) {
+        badge.textContent = 'Invalid HSTS';
+        badge.className = 'mk-badge-experimental';
+        note.textContent = 'Requires valid unique max-age directive';
+      } else if (age >= 31536000 && inc && pre) {
+        badge.textContent = `Preload (${age}s)`;
+        badge.className = 'mk-badge-preview';
+        note.textContent = 'Meets RFC 6797 + preload requirements';
+      } else {
+        badge.textContent = `Active (${age}s)`;
+        badge.className = 'mk-badge-official';
+        note.textContent = 'Missing >= 31536000s, includeSubDomains, or preload';
+      }
+    };
+    input.addEventListener('input', evaluate);
+    evaluate();
+    host.append(
+      el('div', { className: 'mk-preview-input-row' }, [input]),
+      el('div', { className: 'mk-preview-card' }, [
+        el('div', { className: 'mk-preview-card-head' }, [badge, note]),
+      ]),
+    );
+    return;
+  }
+
+  if (id === '@monok/accept-language') {
+    const supported = ['en', 'zh-CN', 'zh-TW', 'ar'];
+    const input = el('input', {
+      type: 'text',
+      className: 'mk-preview-input',
+      value: 'zh-TW, zh;q=0.8, en;q=0.6',
+      'aria-label': 'Accept-Language header',
+    });
+    const badge = makeBadge('zh-TW', 'mk-badge-preview');
+    const note = el('span', { className: 'mk-preview-card-meta', textContent: `Supported: ${supported.join(', ')}` });
+    const evaluate = () => {
+      const weights = [];
+      const excl = new Set();
+      input.value.split(',').forEach((raw, order) => {
+        const parts = raw.trim().split(';');
+        const tag = (parts[0] || '').trim().toLowerCase();
+        if (!tag) return;
+        let q = 1;
+        for (let i = 1; i < parts.length; i += 1) {
+          const kv = parts[i].trim().split('=');
+          if (kv[0] && kv[0].trim().toLowerCase() === 'q' && kv[1] !== undefined) {
+            const n = Number(kv[1].trim());
+            if (!Number.isNaN(n) && n >= 0 && n <= 1) q = n;
+          }
+        }
+        if (q === 0) excl.add(tag);
+        else weights.push({ tag, q, order });
+      });
+      let best = null;
+      let bestScore = [-1, -1, Infinity];
+      for (const cand of supported) {
+        const lower = cand.toLowerCase();
+        const prefixes = lower.split('-').map((_, i, arr) => arr.slice(0, i + 1).join('-'));
+        if (prefixes.some((p) => excl.has(p))) continue;
+        for (const w of weights) {
+          const matchLen = w.tag === '*' ? 0 : (lower === w.tag || lower.startsWith(`${w.tag}-`) ? w.tag.length : -1);
+          if (matchLen < 0) continue;
+          if (
+            w.q > bestScore[0] ||
+            (w.q === bestScore[0] && matchLen > bestScore[1]) ||
+            (w.q === bestScore[0] && matchLen === bestScore[1] && w.order < bestScore[2])
+          ) {
+            bestScore = [w.q, matchLen, w.order];
+            best = cand;
+          }
+        }
+      }
+      badge.textContent = best || 'No match';
+      badge.className = best ? 'mk-badge-preview' : 'mk-badge-experimental';
+    };
+    input.addEventListener('input', evaluate);
+    evaluate();
+    host.append(
+      el('div', { className: 'mk-preview-input-row' }, [input]),
+      el('div', { className: 'mk-preview-card' }, [
+        el('div', { className: 'mk-preview-card-head' }, [badge, note]),
+      ]),
+    );
+    return;
+  }
+
+  if (id === '@monok/skeleton-a11y') {
+    let decorative = true;
+    const toggleBtn = el('button', {
+      type: 'button',
+      className: 'mk-pill',
+      'aria-pressed': 'true',
+      textContent: 'Decorative (aria-hidden)',
+    });
+    const out = el('code', { className: 'mk-cli-code', textContent: 'aria-hidden="true"' });
+    toggleBtn.addEventListener('click', () => {
+      decorative = !decorative;
+      toggleBtn.setAttribute('aria-pressed', String(decorative));
+      toggleBtn.textContent = decorative ? 'Decorative (aria-hidden)' : 'Semantic status (role="status")';
+      out.textContent = decorative ? 'aria-hidden="true"' : 'role="status" aria-busy="true" aria-label="Loading"';
+    });
+    host.append(
+      el('div', { className: 'mk-preview-controls' }, [toggleBtn]),
+      el('div', { className: 'mk-preview-card' }, [out]),
+    );
+    return;
+  }
+
+  if (id === '@monok/kbd-chord' || id === '@community/shortcut-hint-row') {
+    host.appendChild(
+      el('div', { className: 'mk-preview-card' }, [
+        el('div', { className: 'mk-preview-card-head' }, [
+          el('span', { className: 'mk-preview-card-title', textContent: 'Open Command Palette' }),
+          el('div', { className: 'mk-preview-kbd-row' }, [
+            el('kbd', { className: 'mk-shortcut-kbd', textContent: 'Ctrl' }),
+            el('span', { textContent: '+' }),
+            el('kbd', { className: 'mk-shortcut-kbd', textContent: 'K' }),
+          ]),
+        ]),
+      ]),
+    );
+    return;
+  }
+
+  // Universal live design-pack card preview for every other artifact
+  const packAttr =
+    item.designPack === '@monok/editorial'
+      ? 'editorial'
+      : item.designPack === '@monok/liquid-glass'
+        ? 'glass'
+        : 'solid';
+  let clicked = false;
+  const statusPill = makeBadge(formatPackLabel(item.designPack), 'mk-badge-neutral');
+  const demoBtn = el('button', {
+    type: 'button',
+    'data-scope': 'button',
+    'data-part': 'root',
+    'data-variant': 'primary',
+    'data-size': 'sm',
+    textContent: 'Try interaction',
+    onClick: () => {
+      clicked = !clicked;
+      demoBtn.textContent = clicked ? 'Active ✓' : 'Try interaction';
+      statusPill.textContent = clicked ? 'Triggered' : formatPackLabel(item.designPack);
+      statusPill.className = clicked ? 'mk-badge-preview' : 'mk-badge-neutral';
+    },
+  });
+  host.appendChild(
+    el('div', {
+      className: `mk-pack-preview${packAttr === 'glass' ? ' mk-pack-preview-glass' : ''}`,
+      'data-mk-design': packAttr,
+      'data-mk-preset': 'crisp',
+      'data-mk-mode': document.documentElement.getAttribute('data-mk-mode') || 'light',
+    }, [
+      el('div', { className: 'mk-pack-sample-box', 'data-scope': 'card', 'data-part': 'root' }, [
+        el('div', { style: 'display:flex;flex-direction:column;gap:4px;min-width:0;' }, [
+          el('span', { className: 'mk-pack-sample-title', textContent: item.name }),
+          el('span', { className: 'mk-preview-card-meta', textContent: summarizeTargets(item.implementations) }),
+        ]),
+        el('div', { className: 'mk-preview-actions' }, [statusPill, demoBtn]),
+      ]),
+    ]),
+  );
 }
 
 function getFocusableElements(container) {
@@ -1248,8 +1883,36 @@ function closeModalBackdrop(backdrop) {
   }
 }
 
+function closeDetailView(options = {}) {
+  const detailView = document.getElementById('detail-view');
+  const catalogView = document.getElementById('catalog-view');
+  if (!detailView || detailView.hidden) return;
+  detailView.hidden = true;
+  if (catalogView) catalogView.hidden = false;
+  state.activeItem = null;
+  if (options.updateHash !== false) {
+    try {
+      if (window.location.hash.startsWith('#item=')) {
+        window.history.pushState(null, '', `${window.location.pathname}${window.location.search}`);
+      }
+    } catch {
+      // Ignore history restrictions on file://.
+    }
+  }
+  window.scrollTo({ top: state.catalogScrollY || 0, behavior: 'auto' });
+  if (
+    state.lastFocused &&
+    state.lastFocused.isConnected !== false &&
+    typeof state.lastFocused.focus === 'function'
+  ) {
+    state.lastFocused.focus();
+    state.lastFocused = null;
+  }
+}
+
 function openDetailModal(item, options = {}) {
-  const backdrop = document.getElementById('detail-modal');
+  const detailView = document.getElementById('detail-view');
+  const catalogView = document.getElementById('catalog-view');
   const badgesEl = document.getElementById('detail-badges');
   const titleEl = document.getElementById('detail-title');
   const metaEl = document.getElementById('detail-meta');
@@ -1259,11 +1922,15 @@ function openDetailModal(item, options = {}) {
   const aiListEl = document.getElementById('detail-ai-list');
   const matrixBody = document.getElementById('detail-matrix-body');
 
-  if (!backdrop || !badgesEl || !titleEl || !metaEl || !summaryEl || !pickerEl || !aiListEl || !matrixBody) {
+  if (!detailView || !badgesEl || !titleEl || !metaEl || !summaryEl || !pickerEl || !aiListEl || !matrixBody) {
     return;
   }
 
-  const wasOpen = !backdrop.hidden;
+  const wasOpen = !detailView.hidden;
+  if (!wasOpen) {
+    state.catalogScrollY = window.scrollY || 0;
+    state.lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  }
   state.activeItem = item;
   const tier = getItemTier(item);
 
@@ -1297,17 +1964,25 @@ function openDetailModal(item, options = {}) {
     );
   }
 
+  const strings = getLocaleStrings();
+  renderDetailPreview(item);
+
   aiListEl.textContent = '';
   aiListEl.append(
-    renderAiRow('Use when', item.ai?.useWhen),
-    renderAiRow('Avoid when', item.ai?.avoidWhen),
-    renderAiRow('Composition', item.ai?.composition),
+    renderAiRow(strings.detailUseWhen, item.ai?.useWhen),
+    renderAiRow(strings.detailAvoidWhen, item.ai?.avoidWhen),
+    renderAiRow(strings.detailComposition, item.ai?.composition),
   );
 
   pickerEl.textContent = '';
   matrixBody.textContent = '';
 
   const impls = item.implementations || [];
+  const hasFallback = impls.some((impl) => Boolean(impl.fallback && String(impl.fallback).trim()));
+  const matrixTable = document.getElementById('detail-matrix-table');
+  if (matrixTable) {
+    matrixTable.setAttribute('data-hide-fallback', hasFallback ? 'false' : 'true');
+  }
   const dupCounts = getTargetDuplicateCounts(impls);
   let initialIndex = 0;
   if (state.framework !== 'all') {
@@ -1361,7 +2036,11 @@ function openDetailModal(item, options = {}) {
         el('td', { className: 'mk-cell-mono', textContent: impl.distribution || '—' }),
         el('td', {}, [
           makeBadge(
-            maturity.charAt(0).toUpperCase() + maturity.slice(1),
+            maturity === 'stable'
+              ? strings.detailMaturityStable
+              : maturity === 'preview'
+                ? strings.detailMaturityPreview
+                : strings.detailMaturityExperimental,
             maturity === 'preview' || maturity === 'stable'
               ? 'mk-badge-preview'
               : 'mk-badge-experimental',
@@ -1369,12 +2048,12 @@ function openDetailModal(item, options = {}) {
         ]),
         el('td', {}, [
           makeBadge(
-            nativeRebuild ? 'Required' : 'No',
+            nativeRebuild ? strings.detailYes : strings.detailNo,
             nativeRebuild ? 'mk-badge-experimental' : 'mk-badge-neutral',
           ),
         ]),
         el('td', {
-          className: 'mk-cell-fallback',
+          className: 'mk-cell-fallback mk-col-fallback',
           textContent: impl.fallback || '—',
         }),
       ],
@@ -1389,14 +2068,28 @@ function openDetailModal(item, options = {}) {
     copyAiBtn.removeAttribute('data-state');
   }
   syncDetailNavButtons();
+  if (catalogView) catalogView.hidden = true;
+  detailView.hidden = false;
+  if (options.updateHash !== false) {
+    try {
+      const nextHash = `#item=${encodeURIComponent(item.id)}`;
+      if (window.location.hash !== nextHash) {
+        window.history.pushState(null, '', `${window.location.pathname}${window.location.search}${nextHash}`);
+      }
+    } catch {
+      // Ignore history restrictions on file://.
+    }
+  }
   if (!wasOpen && options.focusModal !== false) {
-    openModalBackdrop(backdrop);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    const panel = detailView.querySelector('.mk-detail-panel');
+    if (panel instanceof HTMLElement) panel.focus();
   }
 }
 
 function navigateDetailModal(delta) {
-  const backdrop = document.getElementById('detail-modal');
-  if (!backdrop || backdrop.hidden || !state.activeItem) return;
+  const detailView = document.getElementById('detail-view');
+  if (!detailView || detailView.hidden || !state.activeItem) return;
   const list = getFilteredItems();
   if (list.length <= 1) return;
   const currentIdx = list.findIndex((entry) => entry.id === state.activeItem.id);
@@ -1479,13 +2172,14 @@ async function copyCliCommand() {
   if (!text || !copyBtn) return;
 
   const copied = await copyTextToClipboard(text);
+  const strings = getLocaleStrings();
   if (copied) {
-    copyBtn.textContent = 'Copied';
+    copyBtn.textContent = strings.detailCopied;
     copyBtn.setAttribute('data-state', 'completed');
-    showToast('Install command copied to clipboard', 'success');
+    showToast(strings.copyAiContextToast ? 'Install command copied to clipboard' : 'Copied', 'success');
     if (state.copyTimer) window.clearTimeout(state.copyTimer);
     state.copyTimer = window.setTimeout(() => {
-      copyBtn.textContent = 'Copy';
+      copyBtn.textContent = getLocaleStrings().detailCopy;
       copyBtn.removeAttribute('data-state');
     }, 1800);
   } else {
@@ -1751,27 +2445,38 @@ function bindEvents() {
   document.getElementById('open-shortcuts-btn')?.addEventListener('click', () => openModalBackdrop(shortcutsModal));
   document.getElementById('shortcuts-close-btn')?.addEventListener('click', () => closeModalBackdrop(shortcutsModal));
 
-  // Detail modal triggers
-  const detailModal = document.getElementById('detail-modal');
-  document.getElementById('detail-close-btn')?.addEventListener('click', () => closeModalBackdrop(detailModal));
+  // In-page detail view triggers
+  const detailView = document.getElementById('detail-view');
+  document.getElementById('detail-close-btn')?.addEventListener('click', () => closeDetailView());
   document.getElementById('detail-prev-btn')?.addEventListener('click', () => navigateDetailModal(-1));
   document.getElementById('detail-next-btn')?.addEventListener('click', () => navigateDetailModal(1));
   document.getElementById('copy-cli-btn')?.addEventListener('click', copyCliCommand);
   document.getElementById('copy-ai-context-btn')?.addEventListener('click', copyAiContext);
 
-  // Backdrop click dismissal
-  for (const modal of [detailModal, requestModal, shortcutsModal]) {
+  // Sync browser Back/Forward with #item=<id>
+  window.addEventListener('hashchange', () => {
+    const hash = window.location.hash || '';
+    if (hash.startsWith('#item=')) {
+      const id = decodeURIComponent(hash.slice('#item='.length));
+      const matched = state.items.find((entry) => entry.id === id);
+      if (matched) openDetailModal(matched, { updateHash: false });
+    } else if (detailView && !detailView.hidden) {
+      closeDetailView({ updateHash: false });
+    }
+  });
+
+  // Backdrop click dismissal (utility dialogs only)
+  for (const modal of [requestModal, shortcutsModal]) {
     modal?.addEventListener('click', (event) => {
       if (event.target === modal) closeModalBackdrop(modal);
     });
   }
 
-  // Global keyboard shortcuts: '/' focuses search; '?' opens shortcuts modal; Escape closes modal or clears/blurs search
+  // Global keyboard shortcuts: '/' focuses search; '?' opens shortcuts modal; Escape closes dialog/detail view or clears/blurs search
   document.addEventListener('keydown', (event) => {
     if (event.isComposing) return;
 
     const modalOpen =
-      Boolean(detailModal && !detailModal.hidden) ||
       Boolean(requestModal && !requestModal.hidden) ||
       Boolean(shortcutsModal && !shortcutsModal.hidden);
 
@@ -1792,6 +2497,7 @@ function bindEvents() {
 
     if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey) {
       if (modalOpen || isEditable) return;
+      if (detailView && !detailView.hidden) closeDetailView();
       if (searchInput instanceof HTMLInputElement) {
         event.preventDefault();
         searchInput.focus();
@@ -1801,13 +2507,11 @@ function bindEvents() {
     }
 
     const activeModal =
-      detailModal && !detailModal.hidden
-        ? detailModal
-        : requestModal && !requestModal.hidden
-          ? requestModal
-          : shortcutsModal && !shortcutsModal.hidden
-            ? shortcutsModal
-            : null;
+      requestModal && !requestModal.hidden
+        ? requestModal
+        : shortcutsModal && !shortcutsModal.hidden
+          ? shortcutsModal
+          : null;
 
     if (event.key === 'Tab' && activeModal) {
       trapFocusInModal(activeModal, event);
@@ -1815,8 +2519,9 @@ function bindEvents() {
     }
 
     if (
-      detailModal &&
-      !detailModal.hidden &&
+      detailView &&
+      !detailView.hidden &&
+      !modalOpen &&
       !event.ctrlKey &&
       !event.metaKey &&
       !event.altKey &&
@@ -1831,12 +2536,12 @@ function bindEvents() {
     }
 
     if (event.key !== 'Escape') return;
-    if (detailModal && !detailModal.hidden) {
-      closeModalBackdrop(detailModal);
-    } else if (requestModal && !requestModal.hidden) {
+    if (requestModal && !requestModal.hidden) {
       closeModalBackdrop(requestModal);
     } else if (shortcutsModal && !shortcutsModal.hidden) {
       closeModalBackdrop(shortcutsModal);
+    } else if (detailView && !detailView.hidden) {
+      closeDetailView();
     } else if (searchInput instanceof HTMLInputElement && document.activeElement === searchInput) {
       if (searchInput.value.length > 0 || state.query.length > 0) {
         searchInput.value = '';
@@ -1876,6 +2581,12 @@ async function loadRegistry() {
 
   renderSummary();
   renderCatalog();
+  const hash = window.location.hash || '';
+  if (hash.startsWith('#item=')) {
+    const id = decodeURIComponent(hash.slice('#item='.length));
+    const matched = state.items.find((entry) => entry.id === id);
+    if (matched) openDetailModal(matched, { updateHash: false, focusModal: false });
+  }
 }
 
 function init() {

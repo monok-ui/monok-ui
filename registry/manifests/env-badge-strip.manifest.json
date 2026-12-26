@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui-community/env-badge-strip",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "43rd independent community template: zero-blur DEV/STAGING/PROD deployment badge showing optional region and short commit SHA with RTL logical CSS and forced-colors mode.",
+    "summary": "Zero-blur DEV/STAGING/PROD deployment badge showing optional region and short commit SHA with RTL logical CSS and forced-colors mode.",
     "useWhen": [
       "Surfacing the active deployment environment, region, and commit SHA in console headers or diagnostics panels"
     ],
@@ -20,7 +20,10 @@
   "implementations": [
     {
       "id": "react-web",
-      "target": { "framework": "react", "platform": "web" },
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -35,12 +38,22 @@
           "sha256": "523aa65dddf9d2902854ed763812f04dee19ce9e3c72bca1b926186ff17c4804"
         }
       ],
-      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
-      "features": ["zero-core-coupling", "zero-backdrop-filter", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "zero-backdrop-filter",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     },
     {
       "id": "vue-web",
-      "target": { "framework": "vue", "platform": "web" },
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -55,8 +68,15 @@
           "sha256": "523aa65dddf9d2902854ed763812f04dee19ce9e3c72bca1b926186ff17c4804"
         }
       ],
-      "peerDependencies": { "vue": "^3.5.0" },
-      "features": ["zero-core-coupling", "zero-backdrop-filter", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "zero-backdrop-filter",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     }
   ]
 }

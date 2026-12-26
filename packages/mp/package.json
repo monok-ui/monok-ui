@@ -260,6 +260,14 @@
       "types": "./dist/range-header.d.ts",
       "import": "./dist/range-header.js"
     },
+    "./link-header": {
+      "types": "./dist/link-header.d.ts",
+      "import": "./dist/link-header.js"
+    },
+    "./content-encoding": {
+      "types": "./dist/content-encoding.d.ts",
+      "import": "./dist/content-encoding.js"
+    },
     "./sfc/*": "./sfc/*"
   },
   "scripts": {

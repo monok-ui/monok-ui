@@ -97,6 +97,7 @@ npx serve .
 # http://localhost:3000/examples/interop/button-group-http-cache-demo.html
 # http://localhost:3000/examples/interop/etag-mime-demo.html
 # http://localhost:3000/examples/interop/accept-lang-origin-demo.html
+# http://localhost:3000/examples/interop/csp-range-demo.html
 ```
 
 > Direct `file://` URLs block ES module imports in browsers due to CORS; always serve over HTTP.

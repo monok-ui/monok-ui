@@ -127,8 +127,7 @@
       "ai": {
         "summary": "Independent community zero-blur activity feed row with Unicode-safe initials avatar, semantic tone stripe, RTL logical CSS, and forced-colors mode.",
         "useWhen": [
-          "Showing team audit logs, deployment updates, or collaboration timelines",
-          "Verifying multi-author marketplace source installation without modifying @monok-ui/core"
+          "Showing team audit logs, deployment updates, or collaboration timelines"
         ],
         "avoidWhen": [
           "Full analytics event charts or rich-text comment editors (out of scope)"
@@ -175,8 +174,7 @@
         "summary": "Independent community AI-agent run status card (idle, thinking, running, awaiting-approval, completed, failed) distributed via zero-core-coupling source files with RTL logical CSS and forced-colors mode.",
         "useWhen": [
           "Displaying live LLM/agent workflow status, latency, and token usage",
-          "Human-in-the-loop approval cards requiring inline Approve / Cancel actions",
-          "Verifying multi-author open marketplace installation without modifying @monok-ui/core"
+          "Human-in-the-loop approval cards requiring inline Approve / Cancel actions"
         ],
         "avoidWhen": [
           "Full chat message threads or markdown rendering (use @monok/solid-ai-suite)",
@@ -280,7 +278,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/api-endpoint-badge.manifest.json",
       "ai": {
-        "summary": "40th independent community template milestone: zero-core-coupling HTTP method + endpoint path + tabular latency badge for API consoles and webhook diagnostics.",
+        "summary": "40th independent community template: zero-core-coupling HTTP method + endpoint path + tabular latency badge for API consoles and webhook diagnostics.",
         "useWhen": [
           "Displaying HTTP method, path, and response latency pills in developer dashboards"
         ],
@@ -367,7 +365,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/api-rate-limit-card.manifest.json",
       "ai": {
-        "summary": "31st independent community template: zero-blur API rate-limit quota card showing endpoint monospace label, tabular used/limit ratio, reset window, optional burst cap pill, RTL logical CSS, and forced-colors mode.",
+        "summary": "Zero-blur API rate-limit quota card showing endpoint monospace label, tabular used/limit ratio, reset window, optional burst cap pill, RTL logical CSS, and forced-colors mode.",
         "useWhen": [
           "Displaying per-endpoint API rate-limit consumption inside developer consoles"
         ],
@@ -448,7 +446,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/audit-export-card.manifest.json",
       "ai": {
-        "summary": "33rd independent community template (200th MIT manifest milestone): zero-blur audit log export card highlighting CSV/JSONL format, OWASP formula-safe pill, tabular event count, retention window, optional disabled-aware export trigger, RTL logical CSS, and forced-colors mode.",
+        "summary": "Zero-blur audit log export card highlighting CSV/JSONL format, OWASP formula-safe pill, tabular event count, retention window, optional disabled-aware export trigger, RTL logical CSS, and forced-colors mode.",
         "useWhen": [
           "Offering CSV or JSONL audit-log exports with explicit formula-injection safety cues in enterprise admin settings"
         ],
@@ -491,7 +489,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/audit-log-entry.manifest.json",
       "ai": {
-        "summary": "16th independent community template: zero-blur security/compliance audit log row with actor, action verb, resource target, IP metadata, severity badge, and forced-colors mode.",
+        "summary": "Zero-blur security/compliance audit log row with actor, action verb, resource target, IP metadata, severity badge, and forced-colors mode.",
         "useWhen": [
           "Displaying immutable admin, billing, or security audit trails"
         ],
@@ -628,7 +626,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/billing-cycle-card.manifest.json",
       "ai": {
-        "summary": "30th independent community template milestone: zero-blur subscription billing cycle summary card with plan title, Monthly/Annual cadence badge, tabular amount, renewal date, masked card last4, RTL logical CSS, and forced-colors mode.",
+        "summary": "30th independent community template: zero-blur subscription billing cycle summary card with plan title, Monthly/Annual cadence badge, tabular amount, renewal date, masked card last4, RTL logical CSS, and forced-colors mode.",
         "useWhen": [
           "Displaying active plan cadence, next renewal date, and payment card summary in billing settings"
         ],
@@ -1035,7 +1033,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/ci-build-row.manifest.json",
       "ai": {
-        "summary": "34th independent community template: zero-blur CI workflow run row showing status indicator dot, branch pill, short commit SHA, tabular runtime duration, RTL logical CSS, and forced-colors mode.",
+        "summary": "Zero-blur CI workflow run row showing status indicator dot, branch pill, short commit SHA, tabular runtime duration, RTL logical CSS, and forced-colors mode.",
         "useWhen": [
           "Listing pipeline, build, or deployment workflow runs with compact status and runtime metrics"
         ],
@@ -1078,7 +1076,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/cli-install-card.manifest.json",
       "ai": {
-        "summary": "37th independent community template: zero-blur interactive install card with live POSIX/PowerShell tab toggle, RTL logical CSS, and forced-colors mode.",
+        "summary": "Zero-blur interactive install card with live POSIX/PowerShell tab toggle, RTL logical CSS, and forced-colors mode.",
         "useWhen": [
           "Presenting copyable CLI or package-manager commands supporting both macOS/Linux POSIX shells and Windows PowerShell"
         ],
@@ -1435,7 +1433,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/cors-origin-pill.manifest.json",
       "ai": {
-        "summary": "44th independent community template: zero-blur ALLOW/BLOCK CORS origin status pill with optional credentials flag, RTL logical CSS, and forced-colors mode.",
+        "summary": "Zero-blur ALLOW/BLOCK CORS origin status pill with optional credentials flag, RTL logical CSS, and forced-colors mode.",
         "useWhen": [
           "Displaying audited CORS origins and credential status inside security or API configuration dashboards"
         ],
@@ -1567,7 +1565,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/csp-policy-card.manifest.json",
       "ai": {
-        "summary": "39th independent community template (500+ preview targets milestone!): zero-blur Content-Security-Policy directive card showing enforcing vs report-only mode pill, strict nonce flag, violation count, RTL logical CSS, and forced-colors mode.",
+        "summary": "Zero-blur Content-Security-Policy directive card showing enforcing vs report-only mode pill, strict nonce flag, violation count, RTL logical CSS, and forced-colors mode.",
         "useWhen": [
           "Summarizing CSP Level 3 directive enforcement and violation telemetry inside security dashboards"
         ],
@@ -1671,7 +1669,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/csp-status-card.manifest.json",
       "ai": {
-        "summary": "45th independent community template: zero-blur CSP policy audit summary card showing STRICT or finding count with RTL logical CSS and forced-colors mode.",
+        "summary": "Zero-blur CSP policy audit summary card showing STRICT or finding count with RTL logical CSS and forced-colors mode.",
         "useWhen": [
           "Presenting Content-Security-Policy audit summaries inside developer or security dashboards"
         ],
@@ -1817,7 +1815,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/deploy-progress-card.manifest.json",
       "ai": {
-        "summary": "46th independent community template: zero-blur CI/CD deployment progress card with stage label, clamped percentage, RTL logical CSS, and forced-colors mode.",
+        "summary": "Zero-blur CI/CD deployment progress card with stage label, clamped percentage, RTL logical CSS, and forced-colors mode.",
         "useWhen": [
           "Displaying active build, rollout, or release progress inside console status cards"
         ],
@@ -1860,7 +1858,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/deployment-row.manifest.json",
       "ai": {
-        "summary": "21st independent community template: zero-blur CI/CD deployment log row with environment badge (prod/staging/preview), branch, short commit SHA, build status, tabular-nums duration, Rollback trigger, and forced-colors mode.",
+        "summary": "Zero-blur CI/CD deployment log row with environment badge (prod/staging/preview), branch, short commit SHA, build status, tabular-nums duration, Rollback trigger, and forced-colors mode.",
         "useWhen": [
           "Listing production, staging, or preview deployment history inside developer console UIs"
         ],
@@ -1959,7 +1957,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/dns-record-row.manifest.json",
       "ai": {
-        "summary": "19th independent community template: zero-blur DNS zone record row with A/AAAA/CNAME/MX/TXT type badge, host, truncated value with copy action, TTL readout, propagation status, and forced-colors mode.",
+        "summary": "Zero-blur DNS zone record row with A/AAAA/CNAME/MX/TXT type badge, host, truncated value with copy action, TTL readout, propagation status, and forced-colors mode.",
         "useWhen": [
           "Displaying custom domain DNS configuration rows inside SaaS hosting/developer dashboards"
         ],
@@ -2002,7 +2000,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/domain-verify-card.manifest.json",
       "ai": {
-        "summary": "36th independent community template (500+ target implementations milestone!): zero-blur custom-domain DNS verification card showing hostname, TXT/CNAME verification status pill, optional last-checked timestamp, RTL logical CSS, and forced-colors mode.",
+        "summary": "Zero-blur custom-domain DNS verification card showing hostname, TXT/CNAME verification status pill, optional last-checked timestamp, RTL logical CSS, and forced-colors mode.",
         "useWhen": [
           "Showing custom domain TLS/DNS verification status inside workspace domain settings"
         ],
@@ -2304,7 +2302,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/empty-onboarding.manifest.json",
       "ai": {
-        "summary": "10th independent community template: zero-blur empty-state onboarding checklist card with step progress summary, primary/secondary actions, RTL logical CSS, and forced-colors mode.",
+        "summary": "Zero-blur empty-state onboarding checklist card with step progress summary, primary/secondary actions, RTL logical CSS, and forced-colors mode.",
         "useWhen": [
           "Guiding new users through first-run setup checklists inside an empty workspace"
         ],
@@ -2347,7 +2345,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/env-badge-strip.manifest.json",
       "ai": {
-        "summary": "43rd independent community template: zero-blur DEV/STAGING/PROD deployment badge showing optional region and short commit SHA with RTL logical CSS and forced-colors mode.",
+        "summary": "Zero-blur DEV/STAGING/PROD deployment badge showing optional region and short commit SHA with RTL logical CSS and forced-colors mode.",
         "useWhen": [
           "Surfacing the active deployment environment, region, and commit SHA in console headers or diagnostics panels"
         ],
@@ -2451,7 +2449,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/env-var-row.manifest.json",
       "ai": {
-        "summary": "12th independent community template: zero-blur environment variable row with scope pill, secret masking, copy action, delete trigger, RTL logical CSS, and forced-colors mode.",
+        "summary": "Zero-blur environment variable row with scope pill, secret masking, copy action, delete trigger, RTL logical CSS, and forced-colors mode.",
         "useWhen": [
           "Managing deployment environment variables, runtime secrets, and scoped config entries"
         ],
@@ -2560,7 +2558,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/feature-flag-row.manifest.json",
       "ai": {
-        "summary": "15th independent community template: zero-blur feature flag toggle row with environment badge, rollout percentage pill, accessible switch, and forced-colors mode.",
+        "summary": "Zero-blur feature flag toggle row with environment badge, rollout percentage pill, accessible switch, and forced-colors mode.",
         "useWhen": [
           "Managing feature toggles, progressive rollouts, and environment kill-switches"
         ],
@@ -3083,6 +3081,67 @@
       }
     },
     {
+      "id": "@monok/highlight-match",
+      "name": "Text Match Highlight Engine",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/highlight-match.manifest.json",
+      "ai": {
+        "summary": "Zero-DOM ES2022 text-match highlighter modeled after Ark UI v5 / Mantine Highlight. Merges overlapping multi-term intervals into XSS-safe { text, matched }[] segments without HTML strings or RegExp injection.",
+        "useWhen": [
+          "Highlighting search terms inside command palettes, combobox options, and search result snippets safely without innerHTML"
+        ],
+        "avoidWhen": [
+          "Rendering arbitrary Markdown or syntax-highlighted source code (use a dedicated highlighter)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "core-es2022",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/hotkey-scope",
       "name": "Hotkey Scope Stack",
       "version": "0.1.0",
@@ -3158,6 +3217,67 @@
         },
         {
           "id": "angular-hotkeys-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/hsts-header",
+      "name": "RFC 6797 HSTS Policy Auditor",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/hsts-header.manifest.json",
+      "ai": {
+        "summary": "Zero-DOM ES2022 RFC 6797 Strict-Transport-Security header parser and preload eligibility checker rejecting CRLF/NUL injection, duplicate directives, and invalid max-age values. Mirrored by MonokHstsService (#48).",
+        "useWhen": [
+          "Auditing Strict-Transport-Security response headers for max-age, includeSubDomains, and preload eligibility across Web, Node, RN, and mini-programs"
+        ],
+        "avoidWhen": [
+          "Auditing Content-Security-Policy directives (use @monok/csp-policy)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "core-es2022",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
           "target": {
             "framework": "angular",
             "platform": "web"
@@ -3365,7 +3485,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/incident-timeline-row.manifest.json",
       "ai": {
-        "summary": "26th independent community template: zero-blur status-page incident timeline entry with Investigating/Identified/Monitoring/Resolved phase pill, tabular timestamp, message body, RTL logical CSS, and forced-colors mode.",
+        "summary": "Zero-blur status-page incident timeline entry with Investigating/Identified/Monitoring/Resolved phase pill, tabular timestamp, message body, RTL logical CSS, and forced-colors mode.",
         "useWhen": [
           "Listing chronological status updates inside incident detail pages or outage postmortems"
         ],
@@ -3638,7 +3758,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/invoice-line-item.manifest.json",
       "ai": {
-        "summary": "20th independent community template milestone: zero-blur billing invoice line row with description, quantity, unit price, tax badge, tabular-nums subtotal, and forced-colors mode.",
+        "summary": "20th independent community template: zero-blur billing invoice line row with description, quantity, unit price, tax badge, tabular-nums subtotal, and forced-colors mode.",
         "useWhen": [
           "Rendering itemized SaaS billing invoices, receipts, or order breakdowns"
         ],
@@ -4097,7 +4217,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/maintenance-banner.manifest.json",
       "ai": {
-        "summary": "28th independent community template: zero-blur scheduled maintenance window notice banner with time window label, affected-service pills, HTTPS-only status page link, RTL logical CSS, and forced-colors mode.",
+        "summary": "Zero-blur scheduled maintenance window notice banner with time window label, affected-service pills, HTTPS-only status page link, RTL logical CSS, and forced-colors mode.",
         "useWhen": [
           "Announcing upcoming planned maintenance windows across dashboards or status pages"
         ],
@@ -4249,7 +4369,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/member-invite-row.manifest.json",
       "ai": {
-        "summary": "17th independent community template: zero-blur workspace member invitation row with email, role, inviter/expiry metadata, status badge (pending/accepted/expired), Resend/Revoke actions, and forced-colors mode.",
+        "summary": "Zero-blur workspace member invitation row with email, role, inviter/expiry metadata, status badge (pending/accepted/expired), Resend/Revoke actions, and forced-colors mode.",
         "useWhen": [
           "Managing pending or expired team/workspace email invitations inside admin settings"
         ],
@@ -4494,7 +4614,7 @@
       "author": "Monok UI Core Team",
       "manifestPath": "manifests/native-services.manifest.json",
       "ai": {
-        "summary": "Shared Swift/Kotlin MonokNativeCore services (47 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, AppMeta version/build/channel/semver, Battery level/state/low-battery threshold, Crypto SHA-256/UUID/CSPRNG, DeviceInfo brand/model/OS/emulator/formFactor, Accessibility screenReader/reduceMotion/boldText/fontScale, Keyboard IME inset/animation tracker, read-only PermissionStatus normalizer, safe DeepLinkParser URI validator, StorageEnvelope key/size/TTL validator, WCAG 2.1 ContrastService exact 0.04045, strict Gregorian ISO DateFormatService, PrivacyMaskService PII/secret redactor, SlugService URL slug/safe filename sanitizer, CsvEscapeService OWASP formula-safe RFC 4180 CSV serializer, DurationService humanized ms formatter, SemverService full SemVer 2.0.0 comparator, RetryAfterService RFC 9110 parser, JsonPointerService RFC 6901 prototype-pollution-safe parser, Base64UrlService RFC 4648 UTF-8 codec, HttpHeaderService RFC 9110 CRLF-safe header/Cache-Control parser, ETagService RFC 9110 weak/If-None-Match matcher, MimeService RFC 9110 active-content inline guard, AcceptLanguageService RFC 9110 q-value negotiator, OriginService W3C exact Origin triple matcher, CspPolicyService W3C CSP Level 3 directive auditor, RangeHeaderService RFC 9110 single byte-range parser, LinkHeaderService RFC 8288 quote-aware Link parser, and EncodingService RFC 9110 Accept-Encoding negotiator) bridged 47/47 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 48/48 warning-free tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 292/292 JVM assertions) cores are verified live on macOS Tahoe.",
+        "summary": "Shared Swift/Kotlin MonokNativeCore services (48 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, AppMeta version/build/channel/semver, Battery level/state/low-battery threshold, Crypto SHA-256/UUID/CSPRNG, DeviceInfo brand/model/OS/emulator/formFactor, Accessibility screenReader/reduceMotion/boldText/fontScale, Keyboard IME inset/animation tracker, read-only PermissionStatus normalizer, safe DeepLinkParser URI validator, StorageEnvelope key/size/TTL validator, WCAG 2.1 ContrastService exact 0.04045, strict Gregorian ISO DateFormatService, PrivacyMaskService PII/secret redactor, SlugService URL slug/safe filename sanitizer, CsvEscapeService OWASP formula-safe RFC 4180 CSV serializer, DurationService humanized ms formatter, SemverService full SemVer 2.0.0 comparator, RetryAfterService RFC 9110 parser, JsonPointerService RFC 6901 prototype-pollution-safe parser, Base64UrlService RFC 4648 UTF-8 codec, HttpHeaderService RFC 9110 CRLF-safe header/Cache-Control parser, ETagService RFC 9110 weak/If-None-Match matcher, MimeService RFC 9110 active-content inline guard, AcceptLanguageService RFC 9110 q-value negotiator, OriginService W3C exact Origin triple matcher, CspPolicyService W3C CSP Level 3 directive auditor, RangeHeaderService RFC 9110 single byte-range parser, LinkHeaderService RFC 8288 quote-aware Link parser, EncodingService RFC 9110 Accept-Encoding negotiator, and HstsService RFC 6797 Strict-Transport-Security preload auditor) bridged 48/48 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 49/49 warning-free tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 297/297 JVM assertions) cores are verified live on macOS Tahoe.",
         "useWhen": [
           "Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program",
           "Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees"
@@ -4518,7 +4638,7 @@
           "distribution": "source",
           "maturity": "preview",
           "requiresNativeRebuild": true,
-          "fallback": "Verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, arm64+x86_64 iPhoneSimulator26.5.sdk, 48/48 warning-free swift test passing across 47/47 modules incl. EncodingService); physical device check still required for stable."
+          "fallback": "Verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, arm64+x86_64 iPhoneSimulator26.5.sdk, 49/49 warning-free swift test passing across 48/48 modules incl. HstsService); physical device check still required for stable."
         },
         {
           "id": "kotlin-android-core",
@@ -4530,7 +4650,7 @@
           "distribution": "source",
           "maturity": "preview",
           "requiresNativeRebuild": true,
-          "fallback": "Compiled cleanly on macOS Tahoe with kotlinc + JDK 17 + Android SDK 36 (android.jar, -Werror 0 warnings, 292/292 JVM assertions across 47/47 modules incl. EncodingService); runtime check still required for stable."
+          "fallback": "Compiled cleanly on macOS Tahoe with kotlinc + JDK 17 + Android SDK 36 (android.jar, -Werror 0 warnings, 297/297 JVM assertions across 48/48 modules incl. HstsService); runtime check still required for stable."
         },
         {
           "id": "rn-expo-ios",
@@ -4542,7 +4662,7 @@
           "distribution": "package",
           "maturity": "experimental",
           "requiresNativeRebuild": true,
-          "fallback": "Experimental — pending Tahoe Xcode live build; JS adapters (47/47 parity) degrade gracefully without throwing when absent."
+          "fallback": "Experimental — pending Tahoe Xcode live build; JS adapters (48/48 parity) degrade gracefully without throwing when absent."
         },
         {
           "id": "uni-uts-mp-weixin",
@@ -4805,7 +4925,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/payload-encoding-pill.manifest.json",
       "ai": {
-        "summary": "48th independent community template: zero-blur HTTP content-encoding pill (br/gzip/zstd) with optional savings percentage, RTL logical CSS, and forced-colors mode.",
+        "summary": "Zero-blur HTTP content-encoding pill (br/gzip/zstd) with optional savings percentage, RTL logical CSS, and forced-colors mode.",
         "useWhen": [
           "Showing negotiated compression encoding and bandwidth savings inside network inspectors or asset cards"
         ],
@@ -4885,7 +5005,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/pricing-comparison-row.manifest.json",
       "ai": {
-        "summary": "25th independent community template milestone: zero-blur tabular plan feature comparison row supporting boolean check/cross (with accessible labels) and string values across pricing tiers, RTL logical CSS, and forced-colors mode.",
+        "summary": "25th independent community template: zero-blur tabular plan feature comparison row supporting boolean check/cross (with accessible labels) and string values across pricing tiers, RTL logical CSS, and forced-colors mode.",
         "useWhen": [
           "Comparing included features, quotas, or SLA values across Starter/Pro/Enterprise pricing tiers"
         ],
@@ -5099,7 +5219,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/progress-label.manifest.json",
       "ai": {
-        "summary": "Zero-DOM ES2022 WAI-ARIA progressbar helper (150th core subpath milestone) that suppresses aria-valuenow/aria-valuetext when indeterminate and clamps determinate percentages across React, Vue, Angular, and Sculpted Solid.",
+        "summary": "Zero-DOM ES2022 WAI-ARIA progressbar helper that suppresses aria-valuenow/aria-valuetext when indeterminate and clamps determinate percentages across React, Vue, Angular, and Sculpted Solid.",
         "useWhen": [
           "Displaying determinate or indeterminate upload, build, or deployment progress with accurate screen-reader announcements"
         ],
@@ -5221,7 +5341,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/quota-banner.manifest.json",
       "ai": {
-        "summary": "22nd independent community template: zero-blur SaaS API/storage quota warning banner displaying plan tier, usage ratio, upgrade CTA, and forced-colors mode.",
+        "summary": "Zero-blur SaaS API/storage quota warning banner displaying plan tier, usage ratio, upgrade CTA, and forced-colors mode.",
         "useWhen": [
           "Prompting users nearing plan limits inside SaaS billing, API, or storage dashboards"
         ],
@@ -5301,7 +5421,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/range-header.manifest.json",
       "ai": {
-        "summary": "Zero-DOM ES2022 RFC 9110 Section 14.1.2 single byte-range parser supporting explicit, open-ended, and suffix specs while rejecting inverted or out-of-bounds intervals, mirrored by MonokRangeHeaderService (#45 milestone).",
+        "summary": "Zero-DOM ES2022 RFC 9110 Section 14.1.2 single byte-range parser supporting explicit, open-ended, and suffix specs while rejecting inverted or out-of-bounds intervals, mirrored by MonokRangeHeaderService (#45).",
         "useWhen": [
           "Parsing or previewing HTTP Range / Content-Range headers for resumable downloads or media streaming across Web, RN, and mini-programs"
         ],
@@ -5418,7 +5538,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/rate-limit-meter.manifest.json",
       "ai": {
-        "summary": "42nd independent community template: zero-blur API rate-limit quota meter with remaining/reset metadata, warning/critical states, RTL logical CSS, and forced-colors mode.",
+        "summary": "Zero-blur API rate-limit quota meter with remaining/reset metadata, warning/critical states, RTL logical CSS, and forced-colors mode.",
         "useWhen": [
           "Showing remaining HTTP API quota requests and reset windows in dashboards or developer consoles"
         ],
@@ -5682,7 +5802,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/release-note-card.manifest.json",
       "ai": {
-        "summary": "24th independent community template: zero-blur changelog release note card with version pill, semantic date, Added/Fixed/Security summary badges, RTL logical CSS, and forced-colors mode.",
+        "summary": "Zero-blur changelog release note card with version pill, semantic date, Added/Fixed/Security summary badges, RTL logical CSS, and forced-colors mode.",
         "useWhen": [
           "Rendering changelog entries, product release notes, or versioned SDK upgrade highlights"
         ],
@@ -6044,7 +6164,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/rollback-banner.manifest.json",
       "ai": {
-        "summary": "29th independent community template: zero-blur deployment rollback action card showing environment pill, current -> target short SHA, guarded action button, RTL logical CSS, and forced-colors mode.",
+        "summary": "Zero-blur deployment rollback action card showing environment pill, current -> target short SHA, guarded action button, RTL logical CSS, and forced-colors mode.",
         "useWhen": [
           "Offering quick rollback actions inside deployment history or release incident screens"
         ],
@@ -6368,6 +6488,49 @@
       }
     },
     {
+      "id": "@community/search-snippet-card",
+      "name": "Search Snippet Card",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok Community Example",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/search-snippet-card.manifest.json",
+      "ai": {
+        "summary": "Zero-blur search result snippet card with XSS-safe inline match highlighting, RTL logical CSS, and forced-colors mode.",
+        "useWhen": [
+          "Displaying search results with highlighted query terms inside documentation sites, marketplaces, or command palettes"
+        ],
+        "avoidWhen": [
+          "Rendering untrusted HTML snippets (this template renders plain React/Vue text and <mark> nodes only)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "community",
+        "records": []
+      }
+    },
+    {
       "id": "@community/secret-rotation-row",
       "name": "Secret Rotation Row",
       "version": "0.1.0",
@@ -6377,7 +6540,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/secret-rotation-row.manifest.json",
       "ai": {
-        "summary": "35th independent community template milestone: zero-blur secret rotation status row displaying monospace secret name, last-rotated timestamp, urgency pill (healthy/soon/urgent/expired), RTL logical CSS, and forced-colors mode.",
+        "summary": "35th independent community template: zero-blur secret rotation status row displaying monospace secret name, last-rotated timestamp, urgency pill (healthy/soon/urgent/expired), RTL logical CSS, and forced-colors mode.",
         "useWhen": [
           "Tracking API token, webhook secret, or signing-key rotation schedules in security settings"
         ],
@@ -6640,7 +6803,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/session-device-row.manifest.json",
       "ai": {
-        "summary": "18th independent community template: zero-blur active login session device row displaying device/browser, location, last-active timestamp, Current badge, Sign out trigger, and forced-colors mode.",
+        "summary": "Zero-blur active login session device row displaying device/browser, location, last-active timestamp, Current badge, Sign out trigger, and forced-colors mode.",
         "useWhen": [
           "Listing active user login sessions inside account security settings"
         ],
@@ -6767,7 +6930,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/shortcut-hint-row.manifest.json",
       "ai": {
-        "summary": "47th independent community template: zero-blur action label + semantic <kbd> keycap row with RTL logical CSS and forced-colors mode.",
+        "summary": "Zero-blur action label + semantic <kbd> keycap row with RTL logical CSS and forced-colors mode.",
         "useWhen": [
           "Listing keyboard shortcuts inside command palettes, help modals, or settings drawers"
         ],
@@ -7007,7 +7170,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/sla-uptime-strip.manifest.json",
       "ai": {
-        "summary": "27th independent community template: discrete CSS operational/degraded/outage uptime pill strip (NOT a charting/data-viz engine) with accessible aria-labels, tabular uptime percentage, RTL logical CSS, and forced-colors mode.",
+        "summary": "Discrete CSS operational/degraded/outage uptime pill strip (NOT a charting/data-viz engine) with accessible aria-labels, tabular uptime percentage, RTL logical CSS, and forced-colors mode.",
         "useWhen": [
           "Displaying simple discrete daily/service health pills on a status page"
         ],
@@ -11207,7 +11370,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/status-incident-card.manifest.json",
       "ai": {
-        "summary": "13th independent community template: zero-blur service-status incident card with severity pill, affected services list, update timeline, subscribe CTA, and forced-colors mode.",
+        "summary": "Zero-blur service-status incident card with severity pill, affected services list, update timeline, subscribe CTA, and forced-colors mode.",
         "useWhen": [
           "Displaying live outages, maintenance notices, or incident updates on status pages"
         ],
@@ -11748,7 +11911,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/team-seat-meter.manifest.json",
       "ai": {
-        "summary": "32nd independent community template: zero-blur team seat allocation meter displaying active seats, pending invites, available slots, optional per-seat pricing pill, stacked progress bar, RTL logical CSS, and forced-colors mode.",
+        "summary": "Zero-blur team seat allocation meter displaying active seats, pending invites, available slots, optional per-seat pricing pill, stacked progress bar, RTL logical CSS, and forced-colors mode.",
         "useWhen": [
           "Showing workspace seat allocation and pending invitations inside SaaS billing and team settings screens"
         ],
@@ -12216,7 +12379,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/usage-quota-bar.manifest.json",
       "ai": {
-        "summary": "14th independent community template: non-chart scalar quota progress bar (storage, API requests, seats) with warning/danger thresholds, billing cycle note, upgrade trigger, and forced-colors mode.",
+        "summary": "Non-chart scalar quota progress bar (storage, API requests, seats) with warning/danger thresholds, billing cycle note, upgrade trigger, and forced-colors mode.",
         "useWhen": [
           "Showing single scalar plan limits or resource consumption inside billing/settings views"
         ],
@@ -12339,7 +12502,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/webhook-endpoint-card.manifest.json",
       "ai": {
-        "summary": "38th independent community template: zero-blur webhook destination summary card showing truncated HTTPS endpoint URL, active/paused/failing pill, subscribed event count, optional last HTTP status code, RTL logical CSS, and forced-colors mode.",
+        "summary": "Zero-blur webhook destination summary card showing truncated HTTPS endpoint URL, active/paused/failing pill, subscribed event count, optional last HTTP status code, RTL logical CSS, and forced-colors mode.",
         "useWhen": [
           "Listing registered webhook destinations and health status inside developer/integration dashboards"
         ],
@@ -12382,7 +12545,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/webhook-retry-timeline.manifest.json",
       "ai": {
-        "summary": "41st independent community template: zero-core-coupling webhook retry timeline listing attempt numbers, HTTP status codes, backoff delays, and timestamps.",
+        "summary": "Zero-core-coupling webhook retry timeline listing attempt numbers, HTTP status codes, backoff delays, and timestamps.",
         "useWhen": [
           "Rendering outbound webhook retry diagnostics and delivery audit history"
         ],
@@ -12425,7 +12588,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/webhook-secret-card.manifest.json",
       "ai": {
-        "summary": "23rd independent community template: zero-blur webhook signing secret card with masked preview, reveal/hide toggle, rotate action, last-rotated metadata, and forced-colors mode.",
+        "summary": "Zero-blur webhook signing secret card with masked preview, reveal/hide toggle, rotate action, last-rotated metadata, and forced-colors mode.",
         "useWhen": [
           "Displaying webhook signing secrets inside developer security settings"
         ],

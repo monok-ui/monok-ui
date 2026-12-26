@@ -64,6 +64,7 @@ import {
   formatMpStopwatchMs,
   getCarouselIndicators,
   getMpButtonProps,
+  getMpPaginationLinks,
   getMpCalloutSemantics,
   getMpContrastRatioHex,
   getMpRelativeLuminance,
@@ -79,15 +80,18 @@ import {
   matchesMpETagWeak,
   matchesMpIfNoneMatch,
   matchesMpMimePattern,
+  negotiateMpContentEncoding,
   negotiateMpLanguage,
   normalizeMpHexColor,
   normalizeMpShortcutBinding,
+  parseMpAcceptEncoding,
   parseMpAcceptLanguage,
   parseMpByteRangeHeader,
   parseMpCacheControlMaxAge,
   parseMpContentDispositionFilename,
   parseMpCspPolicy,
   parseMpETag,
+  parseMpLinkHeader,
   parseMpMimeType,
   parseMpSafeOrigin,
   parseMpSemver2,
@@ -4237,5 +4241,86 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     expect(parseMpByteRangeHeader('bytes=0-99999999999999999999', 1000)).toBeNull();
     expect(parseMpByteRangeHeader('bytes=0-1, 2-3', 1000)).toBeNull();
     expect(parseMpByteRangeHeader(null, 1000)).toBeNull();
+  });
+
+  it('hardens C0 control rejection and script-src-elem/attr auditing in csp-policy & range-header (MUI-H-186)', () => {
+    // Reject C0 controls beyond CRLF/NUL/DEL
+    expect(parseMpCspPolicy("default-src 'self'\x0b")).toEqual([]);
+    expect(auditMpCspPolicy("default-src 'self'\x0c").isStrictSafe).toBe(false);
+    expect(parseMpByteRangeHeader('bytes=0-10\r\n', 1000)).toBeNull();
+    expect(parseMpByteRangeHeader('\x00bytes=0-10', 1000)).toBeNull();
+
+    // Detect script-src-elem & script-src-attr bypasses
+    const elemBypass = "default-src 'none'; script-src 'none'; script-src-elem 'unsafe-inline'";
+    expect(auditMpCspPolicy(elemBypass).isStrictSafe).toBe(false);
+    expect(auditMpCspPolicy(elemBypass).findings).toEqual([
+      { code: 'unsafe-inline-script', directive: 'script-src-elem' },
+    ]);
+    const attrBypass = "default-src 'none'; script-src-attr 'unsafe-eval'";
+    expect(auditMpCspPolicy(attrBypass).findings).toEqual([
+      { code: 'unsafe-eval-script', directive: 'script-src-attr' },
+    ]);
+  });
+
+  it('parses RFC 8288 Link headers with quote awareness and scheme/control guards in link-header', () => {
+    const header =
+      '<https://api.example.com/items?page=2>; rel="next preload"; title="Next, page", ' +
+      '<https://api.example.com/items?page=1>; rel="prev"; title="Back \\"1\\"", ' +
+      '<https://api.example.com/items?page=1>; rel="first", ' +
+      '<https://api.example.com/items?page=9>; rel="last"';
+
+    expect(parseMpLinkHeader(header)).toEqual([
+      { url: 'https://api.example.com/items?page=2', rel: 'next', title: 'Next, page' },
+      { url: 'https://api.example.com/items?page=2', rel: 'preload', title: 'Next, page' },
+      { url: 'https://api.example.com/items?page=1', rel: 'prev', title: 'Back "1"' },
+      { url: 'https://api.example.com/items?page=1', rel: 'first', title: null },
+      { url: 'https://api.example.com/items?page=9', rel: 'last', title: null },
+    ]);
+
+    expect(getMpPaginationLinks(header)).toEqual({
+      next: 'https://api.example.com/items?page=2',
+      prev: 'https://api.example.com/items?page=1',
+      first: 'https://api.example.com/items?page=1',
+      last: 'https://api.example.com/items?page=9',
+    });
+
+    // Reject dangerous schemes including tab/space obfuscation & keep first rel on duplicates
+    expect(parseMpLinkHeader('<javascript:alert(1)>; rel="next"')).toEqual([]);
+    expect(parseMpLinkHeader('<java\tscript:alert(1)>; rel="next"')).toEqual([]);
+    expect(parseMpLinkHeader('<data:text/html,hi>; rel="next"')).toEqual([]);
+    expect(parseMpLinkHeader('<vbscript:msgbox(1)>; rel="next"')).toEqual([]);
+    expect(parseMpLinkHeader('<https://example.com/a>; rel="next"; rel="evil"')).toEqual([
+      { url: 'https://example.com/a', rel: 'next', title: null },
+    ]);
+    // Reject CRLF/NUL/DEL/unclosed quotes
+    expect(parseMpLinkHeader('<https://example.com>; rel="next"\r\nX-Inject: 1')).toEqual([]);
+    expect(parseMpLinkHeader('<https://example.com>; rel="next"\x00')).toEqual([]);
+    expect(parseMpLinkHeader('<https://example.com>; rel="unterminated')).toEqual([]);
+  });
+
+  it('negotiates RFC 9110 Accept-Encoding with q=0 exclusions, duplicate q= rejection, and tieBreak clarity', () => {
+    expect(parseMpAcceptEncoding('br;q=1.0, gzip;q=0.8, *;q=0')).toEqual([
+      { coding: 'br', quality: 1 },
+      { coding: 'gzip', quality: 0.8 },
+      { coding: '*', quality: 0 },
+    ]);
+    // Duplicate q= parameter is rejected
+    expect(parseMpAcceptEncoding('gzip;q=0.9;q=0.1, br;q=0.5')).toEqual([
+      { coding: 'br', quality: 0.5 },
+    ]);
+    // Explicit q=0 overrides wildcard * and duplicate positive entries conservatively
+    expect(negotiateMpContentEncoding('*, br;q=0', ['br', 'gzip'])).toBe('gzip');
+    expect(negotiateMpContentEncoding('gzip;q=0, gzip;q=1, br;q=0.5', ['gzip', 'br'])).toBe('br');
+    // Server order (default) vs client order tie-breaking
+    expect(negotiateMpContentEncoding('gzip, br', ['br', 'gzip'])).toBe('br');
+    expect(negotiateMpContentEncoding('gzip, br', ['br', 'gzip'], { tieBreak: 'client' })).toBe(
+      'gzip'
+    );
+    // Empty header only returns identity if supported includes identity
+    expect(negotiateMpContentEncoding('', ['br', 'gzip'])).toBeNull();
+    expect(negotiateMpContentEncoding('', ['br', 'gzip', 'identity'])).toBe('identity');
+    // Reject CRLF/NUL/DEL/C0 controls
+    expect(negotiateMpContentEncoding('gzip\r\nX-Inject: 1', ['gzip'])).toBeNull();
+    expect(negotiateMpContentEncoding('gzip\x00', ['gzip'])).toBeNull();
   });
 });

@@ -11,8 +11,7 @@
   "ai": {
     "summary": "Independent community zero-blur activity feed row with Unicode-safe initials avatar, semantic tone stripe, RTL logical CSS, and forced-colors mode.",
     "useWhen": [
-      "Showing team audit logs, deployment updates, or collaboration timelines",
-      "Verifying multi-author marketplace source installation without modifying @monok-ui/core"
+      "Showing team audit logs, deployment updates, or collaboration timelines"
     ],
     "avoidWhen": [
       "Full analytics event charts or rich-text comment editors (out of scope)"

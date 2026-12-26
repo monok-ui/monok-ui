@@ -212,7 +212,7 @@
     </header>
 
     <main id="catalog" class="mk-main">
-      <div class="mk-container">
+      <div class="mk-container" id="catalog-view">
         <section class="mk-hero" aria-labelledby="hero-title">
           <div class="mk-hero-eyebrow">
             <span data-scope="badge" data-part="root" data-tone="accent">MIT Open Source</span>
@@ -313,7 +313,7 @@
             <article class="mk-pack-card" data-pack-id="sculpted-solid">
               <div class="mk-pack-card-top">
                 <h3 class="mk-pack-card-name" id="pack-solid-name">Sculpted Solid</h3>
-                <span class="mk-pack-card-spec" id="pack-solid-spec">76 CSS · zero-blur</span>
+                <span class="mk-pack-card-spec" id="pack-solid-spec">78 CSS · zero-blur</span>
               </div>
               <p class="mk-pack-card-desc" id="pack-solid-desc">
                 Tactile zero-blur surfaces with inset top highlights and Crisp / Matte / Warm color themes.
@@ -328,7 +328,7 @@
             <article class="mk-pack-card" data-pack-id="editorial">
               <div class="mk-pack-card-top">
                 <h3 class="mk-pack-card-name" id="pack-editorial-name">Editorial</h3>
-                <span class="mk-pack-card-spec" id="pack-editorial-spec">68 CSS · zero-blur</span>
+                <span class="mk-pack-card-spec" id="pack-editorial-spec">70 CSS · zero-blur</span>
               </div>
               <p class="mk-pack-card-desc" id="pack-editorial-desc">
                 Ink &amp; serif hairlines, zero corner radii, and calm editorial motion with zero blur.
@@ -343,7 +343,7 @@
             <article class="mk-pack-card" data-pack-id="liquid-glass">
               <div class="mk-pack-card-top">
                 <h3 class="mk-pack-card-name" id="pack-glass-name">Liquid Glass</h3>
-                <span class="mk-pack-card-spec" id="pack-glass-spec">67 CSS · optical + fallbacks</span>
+                <span class="mk-pack-card-spec" id="pack-glass-spec">69 CSS · optical + fallbacks</span>
               </div>
               <p class="mk-pack-card-desc" id="pack-glass-desc">
                 Optional specular lens surfaces with reduced-transparency, no-supports, and forced-colors fallbacks.
@@ -579,6 +579,122 @@
           </div>
         </section>
       </div>
+
+      <!-- In-Page Component Detail View (replaces blocking popup modal) -->
+      <section class="mk-container mk-detail-view" id="detail-view" hidden aria-labelledby="detail-title">
+        <div class="mk-detail-topbar">
+          <button
+            type="button"
+            class="mk-back-btn"
+            id="detail-close-btn"
+            aria-label="Back to catalog"
+          >
+            <span aria-hidden="true">←</span>
+            <span id="detail-back-label">Back to catalog</span>
+          </button>
+          <div class="mk-modal-nav" role="group" aria-label="Browse filtered components">
+            <button
+              type="button"
+              id="detail-prev-btn"
+              class="mk-modal-nav-btn"
+              aria-label="Previous component"
+            >
+              ← Prev
+            </button>
+            <button
+              type="button"
+              id="detail-next-btn"
+              class="mk-modal-nav-btn"
+              aria-label="Next component"
+            >
+              Next →
+            </button>
+          </div>
+        </div>
+
+        <article class="mk-detail-panel" tabindex="-1">
+          <div class="mk-modal-header">
+            <div class="mk-modal-heading">
+              <div class="mk-modal-badges" id="detail-badges"></div>
+              <h2 id="detail-title" class="mk-detail-title"></h2>
+              <p class="mk-detail-id" id="detail-meta"></p>
+            </div>
+          </div>
+
+          <p id="detail-summary" class="mk-detail-summary"></p>
+
+          <section class="mk-detail-section" aria-labelledby="detail-preview-heading">
+            <div class="mk-section-head">
+              <h3 id="detail-preview-heading" class="mk-section-title">Live Preview</h3>
+              <span id="detail-preview-hint" class="mk-section-hint">Interactive sandbox</span>
+            </div>
+            <div id="detail-preview" class="mk-detail-preview"></div>
+          </section>
+
+          <section class="mk-install-section" aria-labelledby="detail-install-heading">
+            <div class="mk-section-head">
+              <h3 id="detail-install-heading" class="mk-section-title">Install via CLI</h3>
+              <a id="detail-manifest-link" class="mk-inline-link" href="../registry/index.json">
+                View manifest JSON
+              </a>
+            </div>
+            <div class="mk-target-picker" id="detail-target-picker" role="group" aria-label="Choose target"></div>
+            <div class="mk-cli-box">
+              <code id="detail-cli-command" class="mk-cli-code"></code>
+              <button
+                type="button"
+                id="copy-cli-btn"
+                data-scope="button"
+                data-part="root"
+                data-variant="ink"
+                data-size="sm"
+              >
+                Copy
+              </button>
+            </div>
+            <p id="detail-cli-note" class="mk-cli-note"></p>
+          </section>
+
+          <section class="mk-detail-section" aria-labelledby="ai-meta-heading">
+            <div class="mk-section-head">
+              <h3 id="ai-meta-heading" class="mk-section-title">AI Metadata</h3>
+              <button
+                type="button"
+                id="copy-ai-context-btn"
+                data-scope="button"
+                data-part="root"
+                data-variant="surface"
+                data-size="sm"
+              >
+                Copy AI Context
+              </button>
+            </div>
+            <div class="mk-ai-list" data-scope="list-group" data-part="root" id="detail-ai-list"></div>
+          </section>
+
+          <section class="mk-detail-section" aria-labelledby="matrix-heading">
+            <div class="mk-section-head">
+              <h3 id="matrix-heading" class="mk-section-title">Supported Platforms</h3>
+              <span id="detail-matrix-hint" class="mk-section-hint">Select a row to update the install command</span>
+            </div>
+            <div class="mk-table-wrap">
+              <table class="mk-matrix-table" id="detail-matrix-table">
+                <thead>
+                  <tr>
+                    <th id="th-framework" scope="col">Framework</th>
+                    <th id="th-platform" scope="col">Platform</th>
+                    <th id="th-distribution" scope="col">Distribution</th>
+                    <th id="th-maturity" scope="col">Maturity</th>
+                    <th id="th-native" scope="col">Native Rebuild</th>
+                    <th id="th-fallback" class="mk-col-fallback" scope="col">Fallback</th>
+                  </tr>
+                </thead>
+                <tbody id="detail-matrix-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </article>
+      </section>
     </main>
 
     <footer class="mk-footer">
@@ -614,127 +730,6 @@
         </nav>
       </div>
     </footer>
-
-    <!-- Component Detail Modal -->
-    <div
-      id="detail-modal"
-      data-scope="dialog"
-      data-part="backdrop"
-      hidden
-      aria-hidden="true"
-    >
-      <div
-        class="mk-detail-dialog"
-        data-scope="dialog"
-        data-part="content"
-        data-phase="closed"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="detail-title"
-        aria-describedby="detail-summary"
-        tabindex="-1"
-      >
-        <div class="mk-modal-header">
-          <div class="mk-modal-heading">
-            <div class="mk-modal-badges" id="detail-badges"></div>
-            <h2 id="detail-title" data-scope="dialog" data-part="title" class="mk-detail-title"></h2>
-            <p class="mk-detail-id" id="detail-meta"></p>
-          </div>
-          <div class="mk-modal-nav" role="group" aria-label="Browse filtered components">
-            <button
-              type="button"
-              id="detail-prev-btn"
-              class="mk-modal-nav-btn"
-              aria-label="Previous component"
-            >
-              ← Prev
-            </button>
-            <button
-              type="button"
-              id="detail-next-btn"
-              class="mk-modal-nav-btn"
-              aria-label="Next component"
-            >
-              Next →
-            </button>
-          </div>
-          <button
-            type="button"
-            class="mk-close-btn"
-            id="detail-close-btn"
-            aria-label="Close component details"
-          >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-            </svg>
-          </button>
-        </div>
-
-        <p id="detail-summary" data-scope="dialog" data-part="description" class="mk-detail-summary"></p>
-
-        <section class="mk-install-section" aria-label="CLI install command">
-          <div class="mk-section-head">
-            <h3 class="mk-section-title">Install via CLI</h3>
-            <a id="detail-manifest-link" class="mk-inline-link" href="../registry/index.json">
-              View manifest JSON
-            </a>
-          </div>
-          <div class="mk-target-picker" id="detail-target-picker" role="group" aria-label="Choose target"></div>
-          <div class="mk-cli-box">
-            <code id="detail-cli-command" class="mk-cli-code"></code>
-            <button
-              type="button"
-              id="copy-cli-btn"
-              data-scope="button"
-              data-part="root"
-              data-variant="ink"
-              data-size="sm"
-            >
-              Copy
-            </button>
-          </div>
-        </section>
-
-        <section class="mk-detail-section" aria-labelledby="ai-meta-heading">
-          <div class="mk-section-head">
-            <h3 id="ai-meta-heading" class="mk-section-title">AI Metadata</h3>
-            <button
-              type="button"
-              id="copy-ai-context-btn"
-              data-scope="button"
-              data-part="root"
-              data-variant="surface"
-              data-size="sm"
-            >
-              Copy AI Context
-            </button>
-          </div>
-          <div class="mk-ai-list" data-scope="list-group" data-part="root" id="detail-ai-list"></div>
-        </section>
-
-        <section class="mk-detail-section" aria-labelledby="matrix-heading">
-          <div class="mk-section-head">
-            <h3 id="matrix-heading" class="mk-section-title">Sparse Target Matrix</h3>
-            <span class="mk-section-hint">Select a row to update the install command</span>
-          </div>
-          <div class="mk-table-wrap">
-            <table class="mk-matrix-table">
-              <thead>
-                <tr>
-                  <th scope="col">Framework</th>
-                  <th scope="col">Platform</th>
-                  <th scope="col">Distribution</th>
-                  <th scope="col">Maturity</th>
-                  <th scope="col">Native Rebuild</th>
-                  <th scope="col">Fallback</th>
-                </tr>
-              </thead>
-              <tbody id="detail-matrix-body"></tbody>
-            </table>
-          </div>
-        </section>
-      </div>
-    </div>
 
     <!-- Request Component / Pack / Platform Modal -->
     <div
@@ -883,7 +878,7 @@
             <kbd class="mk-shortcut-kbd">?</kbd>
           </div>
           <div class="mk-shortcut-row" data-scope="list-group" data-part="row">
-            <span class="mk-shortcut-desc">Cycle previous / next item in detail modal</span>
+            <span class="mk-shortcut-desc">Cycle previous / next item in detail view</span>
             <kbd class="mk-shortcut-kbd">← / →</kbd>
           </div>
           <div class="mk-shortcut-row" data-scope="list-group" data-part="row">

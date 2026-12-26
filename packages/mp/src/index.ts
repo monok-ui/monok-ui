@@ -60,3 +60,5 @@ export * from './accept-language.js';
 export * from './safe-origin.js';
 export * from './csp-policy.js';
 export * from './range-header.js';
+export * from './link-header.js';
+export * from './content-encoding.js';

@@ -29,7 +29,8 @@ export interface MpCspAuditReport {
 const DIRECTIVE_NAME_RE = /^[a-z0-9-]+$/i;
 
 function hasUnsafeHeaderControlChars(value: string): boolean {
-  return /[\r\n\0\x7f]/.test(value);
+  // Reject CRLF, NUL, DEL, and all C0 controls except HTAB (\t) per RFC 9110 §5.5.
+  return /[\x00-\x08\x0a-\x1f\x7f]/.test(value);
 }
 
 export function parseMpCspPolicy(header: string | null | undefined): MpCspDirective[] {
@@ -78,25 +79,36 @@ export function auditMpCspPolicy(header: string | null | undefined): MpCspAuditR
   }
 
   const byName = new Map(directives.map((d) => [d.name, d.values]));
-  const scriptValues = byName.get('script-src') ?? byName.get('default-src');
   if (!byName.has('default-src')) {
     findings.push({ code: 'missing-default-src', directive: 'default-src' });
   }
-  if (scriptValues) {
-    const lower = scriptValues.map((v) => v.toLowerCase());
-    const targetDir = byName.has('script-src') ? 'script-src' : 'default-src';
+
+  const auditScriptDirective = (directiveName: string, values: readonly string[]) => {
+    const lower = values.map((v) => v.toLowerCase());
     if (lower.includes("'unsafe-inline'")) {
-      findings.push({ code: 'unsafe-inline-script', directive: targetDir });
+      findings.push({ code: 'unsafe-inline-script', directive: directiveName });
     }
     if (lower.includes("'unsafe-eval'")) {
-      findings.push({ code: 'unsafe-eval-script', directive: targetDir });
+      findings.push({ code: 'unsafe-eval-script', directive: directiveName });
     }
     if (lower.includes('*')) {
-      findings.push({ code: 'wildcard-script', directive: targetDir });
+      findings.push({ code: 'wildcard-script', directive: directiveName });
     }
     if (lower.includes('data:')) {
-      findings.push({ code: 'data-script', directive: targetDir });
+      findings.push({ code: 'data-script', directive: directiveName });
     }
+  };
+
+  if (byName.has('script-src')) {
+    auditScriptDirective('script-src', byName.get('script-src')!);
+  } else if (byName.has('default-src')) {
+    auditScriptDirective('default-src', byName.get('default-src')!);
+  }
+  if (byName.has('script-src-elem')) {
+    auditScriptDirective('script-src-elem', byName.get('script-src-elem')!);
+  }
+  if (byName.has('script-src-attr')) {
+    auditScriptDirective('script-src-attr', byName.get('script-src-attr')!);
   }
 
   return { directives, findings, isStrictSafe: findings.length === 0 };

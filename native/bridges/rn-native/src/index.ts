@@ -419,6 +419,7 @@ export interface MonokRnNativeModuleInterface {
   parseByteRange?(header: string, totalLength: number): { start: number; end: number; length: number; contentRange: string } | null;
   getNextLinkUrl?(header: string): string | null;
   negotiateEncoding?(header: string, supported: string[]): string | null;
+  isHstsPreloadEligible?(header: string): boolean;
   addListener?(
     eventName: 'onActionSheetEvent',
     listener: (event: ActionSheetEvent) => void
@@ -2315,4 +2316,53 @@ export function negotiateNativeEncoding(
     if (eff > bestQ) { bestQ = eff; best = cand; }
   }
   return best;
+}
+
+/**
+ * Pure RFC 6797 `Strict-Transport-Security` preload eligibility check matching `MonokHstsService` (#48).
+ */
+export function isNativeHstsPreloadEligible(
+  header: string,
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): boolean {
+  if (isNativeServiceAvailable(bridge) && bridge?.isHstsPreloadEligible) {
+    try {
+      return Boolean(bridge.isHstsPreloadEligible(header));
+    } catch {
+      // Fall through to pure JS check.
+    }
+  }
+  if (/[\x00-\x1f\x7f]/.test(header)) return false;
+  const trimmed = header.trim();
+  if (!trimmed) return false;
+  let maxAge = -1;
+  let hasAge = false;
+  let includeSub = false;
+  let preload = false;
+  const seen = new Set<string>();
+  for (const rawPart of trimmed.split(';')) {
+    const part = rawPart.trim();
+    if (!part) continue;
+    const eq = part.indexOf('=');
+    const name = (eq === -1 ? part : part.slice(0, eq)).trim().toLowerCase();
+    if (!name || seen.has(name)) return false;
+    seen.add(name);
+    if (name === 'max-age') {
+      if (eq === -1) return false;
+      let val = part.slice(eq + 1).trim();
+      if (val.length >= 2 && val.startsWith('"') && val.endsWith('"')) val = val.slice(1, -1);
+      if (!/^\d+$/.test(val)) return false;
+      const num = Number(val);
+      if (!Number.isSafeInteger(num) || num < 0) return false;
+      maxAge = num;
+      hasAge = true;
+    } else if (name === 'includesubdomains') {
+      if (eq !== -1) return false;
+      includeSub = true;
+    } else if (name === 'preload') {
+      if (eq !== -1) return false;
+      preload = true;
+    }
+  }
+  return hasAge && maxAge >= 31_536_000 && includeSub && preload;
 }

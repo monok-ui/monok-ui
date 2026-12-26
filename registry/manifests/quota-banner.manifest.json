@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui-community/quota-banner",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "22nd independent community template: zero-blur SaaS API/storage quota warning banner displaying plan tier, usage ratio, upgrade CTA, and forced-colors mode.",
+    "summary": "Zero-blur SaaS API/storage quota warning banner displaying plan tier, usage ratio, upgrade CTA, and forced-colors mode.",
     "useWhen": [
       "Prompting users nearing plan limits inside SaaS billing, API, or storage dashboards"
     ],
@@ -20,7 +20,10 @@
   "implementations": [
     {
       "id": "react-web",
-      "target": { "framework": "react", "platform": "web" },
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -35,12 +38,22 @@
           "sha256": "0a36069851329e407120a85025655e562df0e1ec0c7b874b64af322f8a52eb29"
         }
       ],
-      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
-      "features": ["zero-core-coupling", "tabular-nums", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "tabular-nums",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     },
     {
       "id": "vue-web",
-      "target": { "framework": "vue", "platform": "web" },
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -55,8 +68,15 @@
           "sha256": "0a36069851329e407120a85025655e562df0e1ec0c7b874b64af322f8a52eb29"
         }
       ],
-      "peerDependencies": { "vue": "^3.5.0" },
-      "features": ["zero-core-coupling", "tabular-nums", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "tabular-nums",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     }
   ]
 }

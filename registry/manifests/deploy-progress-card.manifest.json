@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui-community/deploy-progress-card",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "46th independent community template: zero-blur CI/CD deployment progress card with stage label, clamped percentage, RTL logical CSS, and forced-colors mode.",
+    "summary": "Zero-blur CI/CD deployment progress card with stage label, clamped percentage, RTL logical CSS, and forced-colors mode.",
     "useWhen": [
       "Displaying active build, rollout, or release progress inside console status cards"
     ],
@@ -20,7 +20,10 @@
   "implementations": [
     {
       "id": "react-web",
-      "target": { "framework": "react", "platform": "web" },
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -35,12 +38,22 @@
           "sha256": "794bbb22ce73005ad04c7a2d1ca581a9923f9e596663c0afcf1cfb0e7fe9b22d"
         }
       ],
-      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
-      "features": ["zero-core-coupling", "zero-backdrop-filter", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "zero-backdrop-filter",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     },
     {
       "id": "vue-web",
-      "target": { "framework": "vue", "platform": "web" },
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -55,8 +68,15 @@
           "sha256": "794bbb22ce73005ad04c7a2d1ca581a9923f9e596663c0afcf1cfb0e7fe9b22d"
         }
       ],
-      "peerDependencies": { "vue": "^3.5.0" },
-      "features": ["zero-core-coupling", "zero-backdrop-filter", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "zero-backdrop-filter",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     }
   ]
 }

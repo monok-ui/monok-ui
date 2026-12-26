@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui-community/webhook-retry-timeline",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "41st independent community template: zero-core-coupling webhook retry timeline listing attempt numbers, HTTP status codes, backoff delays, and timestamps.",
+    "summary": "Zero-core-coupling webhook retry timeline listing attempt numbers, HTTP status codes, backoff delays, and timestamps.",
     "useWhen": [
       "Rendering outbound webhook retry diagnostics and delivery audit history"
     ],
@@ -20,7 +20,10 @@
   "implementations": [
     {
       "id": "react-web",
-      "target": { "framework": "react", "platform": "web" },
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -35,12 +38,22 @@
           "sha256": "f4a011129c4ae1e5c8853ca1dff4d126bb11aa33a1c01c3f47c0bfdafaaed804"
         }
       ],
-      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
-      "features": ["zero-core-coupling", "webhook-retry-timeline", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "webhook-retry-timeline",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     },
     {
       "id": "vue-web",
-      "target": { "framework": "vue", "platform": "web" },
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -55,8 +68,15 @@
           "sha256": "f4a011129c4ae1e5c8853ca1dff4d126bb11aa33a1c01c3f47c0bfdafaaed804"
         }
       ],
-      "peerDependencies": { "vue": "^3.5.0" },
-      "features": ["zero-core-coupling", "webhook-retry-timeline", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "webhook-retry-timeline",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     }
   ]
 }

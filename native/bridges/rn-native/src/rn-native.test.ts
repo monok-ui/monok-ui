@@ -37,6 +37,7 @@ import {
   parseNativeByteRange,
   getNativeNextLinkUrl,
   negotiateNativeEncoding,
+  isNativeHstsPreloadEligible,
   parseSafeDeepLink,
   parseStrictIsoDate,
   presentNativeActionSheet,
@@ -999,5 +1000,13 @@ describe('@monok-ui/rn-native', () => {
     expect(negotiateNativeEncoding('*;q=0', ['br', 'gzip', 'identity'], null)).toBeNull();
     expect(negotiateNativeEncoding('', ['br', 'gzip', 'identity'], null)).toBe('identity');
     expect(negotiateNativeEncoding('br\r\nX-Evil: 1', ['br', 'identity'], null)).toBeNull();
+  });
+
+  it('checks RFC 6797 HSTS preload eligibility identically to MonokHstsService (#48)', () => {
+    expect(isNativeHstsPreloadEligible('max-age=31536000; includeSubDomains; preload', null)).toBe(true);
+    expect(isNativeHstsPreloadEligible('max-age="63072000"; includeSubDomains; preload', null)).toBe(true);
+    expect(isNativeHstsPreloadEligible('max-age=3600; includeSubDomains; preload', null)).toBe(false);
+    expect(isNativeHstsPreloadEligible('max-age=31536000; max-age=100; includeSubDomains; preload', null)).toBe(false);
+    expect(isNativeHstsPreloadEligible('max-age=31536000\r\nX-Evil: 1', null)).toBe(false);
   });
 });

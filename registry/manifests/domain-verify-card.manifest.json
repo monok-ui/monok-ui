@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui-community/domain-verify-card",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "36th independent community template (500+ target implementations milestone!): zero-blur custom-domain DNS verification card showing hostname, TXT/CNAME verification status pill, optional last-checked timestamp, RTL logical CSS, and forced-colors mode.",
+    "summary": "Zero-blur custom-domain DNS verification card showing hostname, TXT/CNAME verification status pill, optional last-checked timestamp, RTL logical CSS, and forced-colors mode.",
     "useWhen": [
       "Showing custom domain TLS/DNS verification status inside workspace domain settings"
     ],
@@ -20,7 +20,10 @@
   "implementations": [
     {
       "id": "react-web",
-      "target": { "framework": "react", "platform": "web" },
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -35,12 +38,22 @@
           "sha256": "5dbc71b87cf929244c84e1c8c814f11999f47935b7a5e51034d90e5182be1640"
         }
       ],
-      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
-      "features": ["zero-core-coupling", "dns-status-pill", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "dns-status-pill",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     },
     {
       "id": "vue-web",
-      "target": { "framework": "vue", "platform": "web" },
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -55,8 +68,15 @@
           "sha256": "5dbc71b87cf929244c84e1c8c814f11999f47935b7a5e51034d90e5182be1640"
         }
       ],
-      "peerDependencies": { "vue": "^3.5.0" },
-      "features": ["zero-core-coupling", "dns-status-pill", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "dns-status-pill",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     }
   ]
 }

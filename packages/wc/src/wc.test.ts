@@ -20,6 +20,7 @@ import {
   MONOK_COPY_FEEDBACK_TAG,
   MONOK_COUNTDOWN_BUTTON_TAG,
   MONOK_COUNTDOWN_TAG,
+  MONOK_CSP_AUDIT_BADGE_TAG,
   MONOK_CSP_NONCE_BADGE_TAG,
   MONOK_CSV_PREVIEW_TAG,
   MONOK_DIALOG_TAG,
@@ -57,6 +58,7 @@ import {
   MONOK_PROGRESS_TAG,
   MONOK_QUEUE_STATUS_TAG,
   MONOK_QUOTA_RATIO_TAG,
+  MONOK_RANGE_HEADER_BADGE_TAG,
   MONOK_RANGE_SLIDER_TAG,
   MONOK_RATING_TAG,
   MONOK_READ_MORE_TAG,
@@ -300,13 +302,20 @@ import {
   type MonokRangeSliderElement,
   type MonokRatingElement,
   type MonokReadMoreElement,
+  auditMonokCspPolicy,
+  parseMonokByteRangeHeader,
+  parseMonokCspPolicy,
+  registerMonokCspAuditBadge,
   registerMonokOriginTrustBadge,
+  registerMonokRangeHeaderBadge,
   parseMonokAcceptLanguage,
   negotiateMonokLanguage,
   parseMonokSafeOrigin,
   isMonokAllowedOrigin,
   type MonokAcceptLanguageBadgeElement,
+  type MonokCspAuditBadgeElement,
   type MonokOriginTrustBadgeElement,
+  type MonokRangeHeaderBadgeElement,
   type MonokReadMoreToggleDetail,
   type MonokReorderDetail,
   type MonokReorderListElement,
@@ -8363,6 +8372,184 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(registerMonokOriginTrustBadge()).toBe(false);
     badge.remove();
     badge.setAttribute('origin', 'https://example.com');
+    expect(badge.getAttribute('data-state')).toBe('invalid');
+  });
+
+  it('hardens CRLF/C0 rejection and per-candidate specificity in accept-language & origin-trust badges (MUI-H-186)', () => {
+    // Reject C0/CRLF/DEL control chars before trimming
+    expect(parseMonokAcceptLanguage('en-US\r\nX-Inject: 1')).toEqual([]);
+    expect(parseMonokAcceptLanguage('en-US\x0b')).toEqual([]);
+    expect(parseMonokSafeOrigin('https://example.com\r\n')).toBeNull();
+    expect(parseMonokSafeOrigin('https://example.com\x00')).toBeNull();
+    expect(parseMonokSafeOrigin('https://example.com\x7f')).toBeNull();
+
+    // Candidate's own most-specific weight (zh-Hant-TW;q=0.8) must NOT be shadowed by wildcard `*` (q=1)
+    expect(
+      negotiateMonokLanguage('*, zh-Hant;q=0, zh-Hant-TW;q=0.8', ['zh-Hant-TW', 'de'])
+    ).toBe('de');
+    expect(
+      negotiateMonokLanguage('en-US;q=0.5, en;q=0.9', ['en-US', 'en-GB'])
+    ).toBe('en-GB');
+  });
+
+  it('audits W3C CSP Level 3 directives and script-src-elem/attr in mk-wc-csp-audit-badge', () => {
+    registerMonokCspAuditBadge();
+
+    const strict = "default-src 'self'; script-src 'self' 'nonce-abc'; object-src 'none'";
+    expect(parseMonokCspPolicy(strict)).toEqual([
+      { name: 'default-src', values: ["'self'"] },
+      { name: 'script-src', values: ["'self'", "'nonce-abc'"] },
+      { name: 'object-src', values: ["'none'"] },
+    ]);
+    expect(auditMonokCspPolicy(strict).isStrictSafe).toBe(true);
+
+    // First-wins duplicate handling per CSP Level 3 §2.2.1
+    const dup = "default-src 'self'; script-src 'none'; script-src 'unsafe-inline'";
+    expect(parseMonokCspPolicy(dup)).toEqual([
+      { name: 'default-src', values: ["'self'"] },
+      { name: 'script-src', values: ["'none'"] },
+    ]);
+    expect(auditMonokCspPolicy(dup).findings).toEqual([
+      { code: 'duplicate-directive', directive: 'script-src' },
+    ]);
+
+    // script-src-elem and script-src-attr bypass detection
+    const elemBypass = "default-src 'none'; script-src 'none'; script-src-elem 'unsafe-inline'";
+    expect(auditMonokCspPolicy(elemBypass).isStrictSafe).toBe(false);
+    expect(auditMonokCspPolicy(elemBypass).findings).toEqual([
+      { code: 'unsafe-inline-script', directive: 'script-src-elem' },
+    ]);
+    const attrBypass = "default-src 'none'; script-src-attr 'unsafe-eval' data:";
+    expect(auditMonokCspPolicy(attrBypass).findings.map((f) => `${f.directive}:${f.code}`)).toEqual(
+      ['script-src-attr:unsafe-eval-script', 'script-src-attr:data-script']
+    );
+
+    // Reject CRLF/NUL/DEL/C0 controls
+    expect(parseMonokCspPolicy("default-src 'self'\r\nX-Inject: 1")).toEqual([]);
+    expect(auditMonokCspPolicy("default-src 'self'\x00").isStrictSafe).toBe(false);
+    expect(auditMonokCspPolicy("default-src 'self'\x7f").isStrictSafe).toBe(false);
+
+    const badge = document.createElement(
+      MONOK_CSP_AUDIT_BADGE_TAG
+    ) as MonokCspAuditBadgeElement;
+    badge.setAttribute('policy', strict);
+    const statusPart = document.createElement('span');
+    statusPart.setAttribute('data-part', 'status');
+    const summaryPart = document.createElement('span');
+    summaryPart.setAttribute('data-part', 'summary');
+    badge.append(statusPart, summaryPart);
+    document.body.appendChild(badge);
+
+    expect(Array.from(badge.children)).toEqual([statusPart, summaryPart]);
+    expect(badge.getAttribute('data-scope')).toBe('csp-audit-badge');
+    expect(badge.getAttribute('data-state')).toBe('safe');
+    expect(badge.getAttribute('data-safe')).toBe('true');
+    expect(badge.getAttribute('data-finding-count')).toBe('0');
+    expect(badge.getAttribute('data-directive-count')).toBe('3');
+    expect(statusPart.textContent).toBe('Strict CSP');
+    expect(summaryPart.textContent).toBe('3 dirs');
+    expect(summaryPart.hidden).toBe(false);
+
+    badge.setAttribute('policy', "script-src 'unsafe-inline' * data:");
+    expect(badge.getAttribute('data-state')).toBe('unsafe');
+    expect(badge.getAttribute('data-safe')).toBe('false');
+    expect(badge.getAttribute('data-finding-count')).toBe('4');
+    expect(statusPart.textContent).toBe('4 findings');
+
+    // Singular grammar & empty host fallback
+    const emptyHost = document.createElement(
+      MONOK_CSP_AUDIT_BADGE_TAG
+    ) as MonokCspAuditBadgeElement;
+    emptyHost.setAttribute('policy', '');
+    document.body.appendChild(emptyHost);
+    expect(emptyHost.textContent).toBe('1 finding');
+
+    // Idempotent registration & disconnected guard
+    expect(registerMonokCspAuditBadge()).toBe(false);
+    badge.remove();
+    badge.setAttribute('policy', strict);
+    expect(badge.getAttribute('data-state')).toBe('unsafe');
+  });
+
+  it('parses RFC 9110 byte ranges and rejects invalid specs in mk-wc-range-header-badge', () => {
+    registerMonokRangeHeaderBadge();
+
+    expect(parseMonokByteRangeHeader('bytes=0-99', 1000)).toEqual({
+      start: 0,
+      end: 99,
+      length: 100,
+      contentRange: 'bytes 0-99/1000',
+    });
+    expect(parseMonokByteRangeHeader('bytes=500-', 1000)).toEqual({
+      start: 500,
+      end: 999,
+      length: 500,
+      contentRange: 'bytes 500-999/1000',
+    });
+    expect(parseMonokByteRangeHeader('bytes=-200', 1000)).toEqual({
+      start: 800,
+      end: 999,
+      length: 200,
+      contentRange: 'bytes 800-999/1000',
+    });
+    expect(parseMonokByteRangeHeader('bytes=900-5000', 1000)).toEqual({
+      start: 900,
+      end: 999,
+      length: 100,
+      contentRange: 'bytes 900-999/1000',
+    });
+    expect(parseMonokByteRangeHeader('bytes=-5000', 1000)).toEqual({
+      start: 0,
+      end: 999,
+      length: 1000,
+      contentRange: 'bytes 0-999/1000',
+    });
+
+    // Strict rejections
+    expect(parseMonokByteRangeHeader('items=0-10', 1000)).toBeNull();
+    expect(parseMonokByteRangeHeader('bytes=200-100', 1000)).toBeNull();
+    expect(parseMonokByteRangeHeader('bytes=1000-1200', 1000)).toBeNull();
+    expect(parseMonokByteRangeHeader('bytes=-', 1000)).toBeNull();
+    expect(parseMonokByteRangeHeader('bytes=-0', 1000)).toBeNull();
+    expect(parseMonokByteRangeHeader('bytes=0-99999999999999999999', 1000)).toBeNull();
+    expect(parseMonokByteRangeHeader('bytes=0-1, 2-3', 1000)).toBeNull();
+    expect(parseMonokByteRangeHeader('bytes=0-10\r\n', 1000)).toBeNull();
+    expect(parseMonokByteRangeHeader('bytes=0-10', 0)).toBeNull();
+
+    const badge = document.createElement(
+      MONOK_RANGE_HEADER_BADGE_TAG
+    ) as MonokRangeHeaderBadgeElement;
+    badge.setAttribute('header', 'bytes=0-99');
+    badge.setAttribute('total-length', '1000');
+    const rangePart = document.createElement('span');
+    rangePart.setAttribute('data-part', 'range');
+    const lengthPart = document.createElement('span');
+    lengthPart.setAttribute('data-part', 'length');
+    badge.append(rangePart, lengthPart);
+    document.body.appendChild(badge);
+
+    expect(Array.from(badge.children)).toEqual([rangePart, lengthPart]);
+    expect(badge.getAttribute('data-scope')).toBe('range-header-badge');
+    expect(badge.getAttribute('data-state')).toBe('valid');
+    expect(badge.getAttribute('data-valid')).toBe('true');
+    expect(badge.getAttribute('data-start')).toBe('0');
+    expect(badge.getAttribute('data-end')).toBe('99');
+    expect(badge.getAttribute('data-length')).toBe('100');
+    expect(rangePart.textContent).toBe('bytes 0-99/1000');
+    expect(lengthPart.textContent).toBe('100 B');
+    expect(lengthPart.hidden).toBe(false);
+
+    badge.setAttribute('header', 'bytes=-');
+    expect(badge.getAttribute('data-state')).toBe('invalid');
+    expect(badge.getAttribute('data-valid')).toBe('false');
+    expect(badge.hasAttribute('data-start')).toBe(false);
+    expect(rangePart.textContent).toBe('Invalid range');
+    expect(lengthPart.hidden).toBe(true);
+
+    // Idempotent registration & disconnected guard
+    expect(registerMonokRangeHeaderBadge()).toBe(false);
+    badge.remove();
+    badge.setAttribute('header', 'bytes=0-10');
     expect(badge.getAttribute('data-state')).toBe('invalid');
   });
 });

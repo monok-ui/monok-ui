@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui-community/cli-install-card",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "37th independent community template: zero-blur interactive install card with live POSIX/PowerShell tab toggle, RTL logical CSS, and forced-colors mode.",
+    "summary": "Zero-blur interactive install card with live POSIX/PowerShell tab toggle, RTL logical CSS, and forced-colors mode.",
     "useWhen": [
       "Presenting copyable CLI or package-manager commands supporting both macOS/Linux POSIX shells and Windows PowerShell"
     ],
@@ -20,7 +20,10 @@
   "implementations": [
     {
       "id": "react-web",
-      "target": { "framework": "react", "platform": "web" },
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -35,12 +38,22 @@
           "sha256": "cbbd1b4682ed192c60e55b5010550a96da5ac2f26b2e3a25d456a86b8a3dc475"
         }
       ],
-      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
-      "features": ["zero-core-coupling", "posix-powershell-tabs", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "posix-powershell-tabs",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     },
     {
       "id": "vue-web",
-      "target": { "framework": "vue", "platform": "web" },
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -55,8 +68,15 @@
           "sha256": "cbbd1b4682ed192c60e55b5010550a96da5ac2f26b2e3a25d456a86b8a3dc475"
         }
       ],
-      "peerDependencies": { "vue": "^3.5.0" },
-      "features": ["zero-core-coupling", "posix-powershell-tabs", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "posix-powershell-tabs",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     }
   ]
 }

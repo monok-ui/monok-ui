@@ -98,7 +98,8 @@ import {
   ByteRangeResult,
   ParseByteRange,
   GetNextLinkUrl,
-  NegotiateEncoding
+  NegotiateEncoding,
+  IsHstsPreloadEligible
 } from '../interface.uts';
 import MonokHapticsService from 'monok.core.MonokHapticsService';
 import MonokHapticStyleKt from 'monok.core.MonokHapticStyle';
@@ -798,4 +799,8 @@ export const getNextLinkUrl: GetNextLinkUrl = function (header: string): string 
 
 export const negotiateEncoding: NegotiateEncoding = function (header: string, supported: string[]): string | null {
   return MonokEncodingService.negotiate(header, supported);
+};
+
+export const isHstsPreloadEligible: IsHstsPreloadEligible = function (header: string): boolean {
+  return MonokHstsService.isPreloadEligible(header);
 };

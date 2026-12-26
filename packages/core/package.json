@@ -630,6 +630,14 @@
     "./content-encoding": {
       "types": "./dist/machines/content-encoding.d.ts",
       "import": "./dist/machines/content-encoding.js"
+    },
+    "./highlight-match": {
+      "types": "./dist/machines/highlight-match.d.ts",
+      "import": "./dist/machines/highlight-match.js"
+    },
+    "./hsts-header": {
+      "types": "./dist/machines/hsts-header.d.ts",
+      "import": "./dist/machines/hsts-header.js"
     }
   },
   "scripts": {

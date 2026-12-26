@@ -78,7 +78,9 @@
     "./etag-status-pill.css": "./dist/etag-status-pill.css",
     "./mime-type-badge.css": "./dist/mime-type-badge.css",
     "./accept-language-badge.css": "./dist/accept-language-badge.css",
-    "./origin-trust-badge.css": "./dist/origin-trust-badge.css"
+    "./origin-trust-badge.css": "./dist/origin-trust-badge.css",
+    "./csp-audit-badge.css": "./dist/csp-audit-badge.css",
+    "./range-header-badge.css": "./dist/range-header-badge.css"
   },
   "files": [
     "dist",

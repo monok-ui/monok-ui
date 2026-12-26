@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui-community/webhook-endpoint-card",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "38th independent community template: zero-blur webhook destination summary card showing truncated HTTPS endpoint URL, active/paused/failing pill, subscribed event count, optional last HTTP status code, RTL logical CSS, and forced-colors mode.",
+    "summary": "Zero-blur webhook destination summary card showing truncated HTTPS endpoint URL, active/paused/failing pill, subscribed event count, optional last HTTP status code, RTL logical CSS, and forced-colors mode.",
     "useWhen": [
       "Listing registered webhook destinations and health status inside developer/integration dashboards"
     ],
@@ -20,7 +20,10 @@
   "implementations": [
     {
       "id": "react-web",
-      "target": { "framework": "react", "platform": "web" },
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -35,12 +38,22 @@
           "sha256": "e058bf0d2021f738cfa6a150a1a9c80422d29bf381bc4c485b110148d8d41bac"
         }
       ],
-      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
-      "features": ["zero-core-coupling", "webhook-status-pill", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "webhook-status-pill",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     },
     {
       "id": "vue-web",
-      "target": { "framework": "vue", "platform": "web" },
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -55,8 +68,15 @@
           "sha256": "e058bf0d2021f738cfa6a150a1a9c80422d29bf381bc4c485b110148d8d41bac"
         }
       ],
-      "peerDependencies": { "vue": "^3.5.0" },
-      "features": ["zero-core-coupling", "webhook-status-pill", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "webhook-status-pill",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     }
   ]
 }

@@ -873,6 +873,26 @@
       "types": "./dist/origin-trust-badge-register.d.ts",
       "import": "./dist/origin-trust-badge-register.js",
       "default": "./dist/origin-trust-badge-register.js"
+    },
+    "./csp-audit-badge": {
+      "types": "./dist/csp-audit-badge.d.ts",
+      "import": "./dist/csp-audit-badge.js",
+      "default": "./dist/csp-audit-badge.js"
+    },
+    "./csp-audit-badge/register": {
+      "types": "./dist/csp-audit-badge-register.d.ts",
+      "import": "./dist/csp-audit-badge-register.js",
+      "default": "./dist/csp-audit-badge-register.js"
+    },
+    "./range-header-badge": {
+      "types": "./dist/range-header-badge.d.ts",
+      "import": "./dist/range-header-badge.js",
+      "default": "./dist/range-header-badge.js"
+    },
+    "./range-header-badge/register": {
+      "types": "./dist/range-header-badge-register.d.ts",
+      "import": "./dist/range-header-badge-register.js",
+      "default": "./dist/range-header-badge-register.js"
     }
   },
   "files": [

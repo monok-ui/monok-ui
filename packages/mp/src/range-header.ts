@@ -18,6 +18,7 @@ export function parseMpByteRangeHeader(
   totalLength: number
 ): MpResolvedByteRange | null {
   if (typeof header !== 'string') return null;
+  if (/[\x00-\x08\x0a-\x1f\x7f]/.test(header)) return null;
   if (!Number.isSafeInteger(totalLength) || totalLength <= 0) return null;
   const trimmed = header.trim();
   const match = SINGLE_RANGE_RE.exec(trimmed);

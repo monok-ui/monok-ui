@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui-community/rollback-banner",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "29th independent community template: zero-blur deployment rollback action card showing environment pill, current -> target short SHA, guarded action button, RTL logical CSS, and forced-colors mode.",
+    "summary": "Zero-blur deployment rollback action card showing environment pill, current -> target short SHA, guarded action button, RTL logical CSS, and forced-colors mode.",
     "useWhen": [
       "Offering quick rollback actions inside deployment history or release incident screens"
     ],
@@ -20,7 +20,10 @@
   "implementations": [
     {
       "id": "react-web",
-      "target": { "framework": "react", "platform": "web" },
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -35,12 +38,22 @@
           "sha256": "567dc472a724ac08553c50330dbedcc5a8608cebbb0949496f57f9a0b65af444"
         }
       ],
-      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
-      "features": ["zero-core-coupling", "rollback-action", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "rollback-action",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     },
     {
       "id": "vue-web",
-      "target": { "framework": "vue", "platform": "web" },
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -55,8 +68,15 @@
           "sha256": "567dc472a724ac08553c50330dbedcc5a8608cebbb0949496f57f9a0b65af444"
         }
       ],
-      "peerDependencies": { "vue": "^3.5.0" },
-      "features": ["zero-core-coupling", "rollback-action", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "rollback-action",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     }
   ]
 }

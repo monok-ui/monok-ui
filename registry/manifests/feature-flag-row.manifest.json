@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui-community/feature-flag-row",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "15th independent community template: zero-blur feature flag toggle row with environment badge, rollout percentage pill, accessible switch, and forced-colors mode.",
+    "summary": "Zero-blur feature flag toggle row with environment badge, rollout percentage pill, accessible switch, and forced-colors mode.",
     "useWhen": [
       "Managing feature toggles, progressive rollouts, and environment kill-switches"
     ],

@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui/monok-ui",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "Zero-DOM ES2022 RFC 9110 Section 14.1.2 single byte-range parser supporting explicit, open-ended, and suffix specs while rejecting inverted or out-of-bounds intervals, mirrored by MonokRangeHeaderService (#45 milestone).",
+    "summary": "Zero-DOM ES2022 RFC 9110 Section 14.1.2 single byte-range parser supporting explicit, open-ended, and suffix specs while rejecting inverted or out-of-bounds intervals, mirrored by MonokRangeHeaderService (#45).",
     "useWhen": [
       "Parsing or previewing HTTP Range / Content-Range headers for resumable downloads or media streaming across Web, RN, and mini-programs"
     ],
@@ -20,35 +20,79 @@
   "implementations": [
     {
       "id": "core-es2022",
-      "target": { "framework": "react", "platform": "web" },
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
       "distribution": "package",
       "maturity": "preview",
-      "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./range-header" },
-      "features": ["zero-dom", "rfc-9110", "suffix-range-support"]
+      "package": {
+        "name": "@monok-ui/core",
+        "version": "^0.2.0",
+        "subpath": "./range-header"
+      },
+      "features": [
+        "zero-dom",
+        "rfc-9110",
+        "suffix-range-support"
+      ]
     },
     {
       "id": "react-web",
-      "target": { "framework": "react", "platform": "web" },
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
       "distribution": "package",
       "maturity": "preview",
-      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "exportName": "RangeHeaderBadge" },
-      "features": ["ssr-safe", "zero-backdrop-filter", "rtl-logical-css"]
+      "package": {
+        "name": "@monok-ui/react",
+        "version": "^0.2.0",
+        "exportName": "RangeHeaderBadge"
+      },
+      "features": [
+        "ssr-safe",
+        "zero-backdrop-filter",
+        "rtl-logical-css"
+      ]
     },
     {
       "id": "vue-web",
-      "target": { "framework": "vue", "platform": "web" },
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
       "distribution": "package",
       "maturity": "preview",
-      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "exportName": "MkRangeHeaderBadge" },
-      "features": ["ssr-safe", "zero-backdrop-filter", "rtl-logical-css"]
+      "package": {
+        "name": "@monok-ui/vue",
+        "version": "^0.2.0",
+        "exportName": "MkRangeHeaderBadge"
+      },
+      "features": [
+        "ssr-safe",
+        "zero-backdrop-filter",
+        "rtl-logical-css"
+      ]
     },
     {
       "id": "angular-web",
-      "target": { "framework": "angular", "platform": "web" },
+      "target": {
+        "framework": "angular",
+        "platform": "web"
+      },
       "distribution": "package",
       "maturity": "preview",
-      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "exportName": "MkRangeHeaderBadgeComponent" },
-      "features": ["standalone", "on-push", "zero-backdrop-filter"]
+      "package": {
+        "name": "@monok-ui/angular",
+        "version": "^0.2.0",
+        "exportName": "MkRangeHeaderBadgeComponent"
+      },
+      "features": [
+        "standalone",
+        "on-push",
+        "zero-backdrop-filter"
+      ]
     }
   ]
 }

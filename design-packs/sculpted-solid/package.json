@@ -97,6 +97,8 @@
     "./link-header.css": "./dist/link-header.css",
     "./skeleton-a11y.css": "./dist/skeleton-a11y.css",
     "./content-encoding.css": "./dist/content-encoding.css",
+    "./highlight-match.css": "./dist/highlight-match.css",
+    "./hsts-header.css": "./dist/hsts-header.css",
     "./a11y-webview.css": "./dist/a11y-webview.css",
     "./tokens.json": "./dist/tokens.native.json"
   },

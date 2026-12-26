@@ -648,5 +648,9 @@ class MonokRnNativeModule : Module() {
         Function("negotiateEncoding") { header: String, supported: List<String> ->
             MonokEncodingService.negotiate(header, supported)
         }
+
+        Function("isHstsPreloadEligible") { header: String ->
+            MonokHstsService.isPreloadEligible(header)
+        }
     }
 }

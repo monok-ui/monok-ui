@@ -61,6 +61,7 @@ function isValidHost(host: string): boolean {
  */
 export function parseMonokSafeOrigin(raw: string | null | undefined): MonokSafeOrigin | null {
   if (typeof raw !== 'string') return null;
+  if (/[\x00-\x08\x0a-\x1f\x7f]/.test(raw)) return null;
   const trimmed = raw.trim();
   if (!trimmed || trimmed.toLowerCase() === 'null') return null;
   const match = ORIGIN_RE.exec(trimmed);

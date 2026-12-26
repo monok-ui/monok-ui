@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui-community/api-endpoint-badge",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "40th independent community template milestone: zero-core-coupling HTTP method + endpoint path + tabular latency badge for API consoles and webhook diagnostics.",
+    "summary": "40th independent community template: zero-core-coupling HTTP method + endpoint path + tabular latency badge for API consoles and webhook diagnostics.",
     "useWhen": [
       "Displaying HTTP method, path, and response latency pills in developer dashboards"
     ],
@@ -20,7 +20,10 @@
   "implementations": [
     {
       "id": "react-web",
-      "target": { "framework": "react", "platform": "web" },
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -35,12 +38,22 @@
           "sha256": "0776cceb0eeaa4035a84f109e2a0fb6d273f735841485e41057fa135d6d5f265"
         }
       ],
-      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
-      "features": ["zero-core-coupling", "api-endpoint-badge", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "api-endpoint-badge",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     },
     {
       "id": "vue-web",
-      "target": { "framework": "vue", "platform": "web" },
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -55,8 +68,15 @@
           "sha256": "0776cceb0eeaa4035a84f109e2a0fb6d273f735841485e41057fa135d6d5f265"
         }
       ],
-      "peerDependencies": { "vue": "^3.5.0" },
-      "features": ["zero-core-coupling", "api-endpoint-badge", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "api-endpoint-badge",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     }
   ]
 }

@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui-community/empty-onboarding",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "10th independent community template: zero-blur empty-state onboarding checklist card with step progress summary, primary/secondary actions, RTL logical CSS, and forced-colors mode.",
+    "summary": "Zero-blur empty-state onboarding checklist card with step progress summary, primary/secondary actions, RTL logical CSS, and forced-colors mode.",
     "useWhen": [
       "Guiding new users through first-run setup checklists inside an empty workspace"
     ],

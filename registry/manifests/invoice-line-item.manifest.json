@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui-community/invoice-line-item",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "20th independent community template milestone: zero-blur billing invoice line row with description, quantity, unit price, tax badge, tabular-nums subtotal, and forced-colors mode.",
+    "summary": "20th independent community template: zero-blur billing invoice line row with description, quantity, unit price, tax badge, tabular-nums subtotal, and forced-colors mode.",
     "useWhen": [
       "Rendering itemized SaaS billing invoices, receipts, or order breakdowns"
     ],
@@ -20,7 +20,10 @@
   "implementations": [
     {
       "id": "react-web",
-      "target": { "framework": "react", "platform": "web" },
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -35,12 +38,22 @@
           "sha256": "66d24d82c983ac4e4613a1587441fa89a56423a95d2e6a966458f8be83c672ab"
         }
       ],
-      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
-      "features": ["zero-core-coupling", "tabular-nums", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "tabular-nums",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     },
     {
       "id": "vue-web",
-      "target": { "framework": "vue", "platform": "web" },
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -55,8 +68,15 @@
           "sha256": "66d24d82c983ac4e4613a1587441fa89a56423a95d2e6a966458f8be83c672ab"
         }
       ],
-      "peerDependencies": { "vue": "^3.5.0" },
-      "features": ["zero-core-coupling", "tabular-nums", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "tabular-nums",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     }
   ]
 }

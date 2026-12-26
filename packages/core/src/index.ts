@@ -153,3 +153,5 @@ export * from './machines/kbd-chord.js';
 export * from './machines/link-header.js';
 export * from './machines/skeleton-a11y.js';
 export * from './machines/content-encoding.js';
+export * from './machines/highlight-match.js';
+export * from './machines/hsts-header.js';

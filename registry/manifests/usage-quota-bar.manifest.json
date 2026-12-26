@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui-community/usage-quota-bar",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "14th independent community template: non-chart scalar quota progress bar (storage, API requests, seats) with warning/danger thresholds, billing cycle note, upgrade trigger, and forced-colors mode.",
+    "summary": "Non-chart scalar quota progress bar (storage, API requests, seats) with warning/danger thresholds, billing cycle note, upgrade trigger, and forced-colors mode.",
     "useWhen": [
       "Showing single scalar plan limits or resource consumption inside billing/settings views"
     ],

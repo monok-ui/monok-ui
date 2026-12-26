@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui-community/env-var-row",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "12th independent community template: zero-blur environment variable row with scope pill, secret masking, copy action, delete trigger, RTL logical CSS, and forced-colors mode.",
+    "summary": "Zero-blur environment variable row with scope pill, secret masking, copy action, delete trigger, RTL logical CSS, and forced-colors mode.",
     "useWhen": [
       "Managing deployment environment variables, runtime secrets, and scoped config entries"
     ],

@@ -414,3 +414,5 @@ export type ParseByteRange = (header: string, totalLength: number) => ByteRangeR
 export type GetNextLinkUrl = (header: string) => string | null;
 
 export type NegotiateEncoding = (header: string, supported: string[]) => string | null;
+
+export type IsHstsPreloadEligible = (header: string) => boolean;

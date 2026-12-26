@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui-community/billing-cycle-card",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "30th independent community template milestone: zero-blur subscription billing cycle summary card with plan title, Monthly/Annual cadence badge, tabular amount, renewal date, masked card last4, RTL logical CSS, and forced-colors mode.",
+    "summary": "30th independent community template: zero-blur subscription billing cycle summary card with plan title, Monthly/Annual cadence badge, tabular amount, renewal date, masked card last4, RTL logical CSS, and forced-colors mode.",
     "useWhen": [
       "Displaying active plan cadence, next renewal date, and payment card summary in billing settings"
     ],
@@ -20,7 +20,10 @@
   "implementations": [
     {
       "id": "react-web",
-      "target": { "framework": "react", "platform": "web" },
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -35,12 +38,22 @@
           "sha256": "e63889a52ce9306370a296cfb05ccd2b09d270087da6fc1740c49380cca758b8"
         }
       ],
-      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
-      "features": ["zero-core-coupling", "billing-summary", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "billing-summary",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     },
     {
       "id": "vue-web",
-      "target": { "framework": "vue", "platform": "web" },
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -55,8 +68,15 @@
           "sha256": "e63889a52ce9306370a296cfb05ccd2b09d270087da6fc1740c49380cca758b8"
         }
       ],
-      "peerDependencies": { "vue": "^3.5.0" },
-      "features": ["zero-core-coupling", "billing-summary", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "billing-summary",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     }
   ]
 }

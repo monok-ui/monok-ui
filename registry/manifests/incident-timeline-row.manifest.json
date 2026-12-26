@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui-community/incident-timeline-row",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "26th independent community template: zero-blur status-page incident timeline entry with Investigating/Identified/Monitoring/Resolved phase pill, tabular timestamp, message body, RTL logical CSS, and forced-colors mode.",
+    "summary": "Zero-blur status-page incident timeline entry with Investigating/Identified/Monitoring/Resolved phase pill, tabular timestamp, message body, RTL logical CSS, and forced-colors mode.",
     "useWhen": [
       "Listing chronological status updates inside incident detail pages or outage postmortems"
     ],
@@ -20,7 +20,10 @@
   "implementations": [
     {
       "id": "react-web",
-      "target": { "framework": "react", "platform": "web" },
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -35,12 +38,22 @@
           "sha256": "0a4a7bf4934e81eb28fa8a75ebf7df6b7e221cde116a75b93b9a26052d0f7902"
         }
       ],
-      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
-      "features": ["zero-core-coupling", "incident-phases", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "incident-phases",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     },
     {
       "id": "vue-web",
-      "target": { "framework": "vue", "platform": "web" },
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -55,8 +68,15 @@
           "sha256": "0a4a7bf4934e81eb28fa8a75ebf7df6b7e221cde116a75b93b9a26052d0f7902"
         }
       ],
-      "peerDependencies": { "vue": "^3.5.0" },
-      "features": ["zero-core-coupling", "incident-phases", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "incident-phases",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     }
   ]
 }

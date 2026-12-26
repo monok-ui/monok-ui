@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/highlight-match",
+  "name": "Text Match Highlight Engine",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Zero-DOM ES2022 text-match highlighter modeled after Ark UI v5 / Mantine Highlight. Merges overlapping multi-term intervals into XSS-safe { text, matched }[] segments without HTML strings or RegExp injection.",
+    "useWhen": [
+      "Highlighting search terms inside command palettes, combobox options, and search result snippets safely without innerHTML"
+    ],
+    "avoidWhen": [
+      "Rendering arbitrary Markdown or syntax-highlighted source code (use a dedicated highlighter)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "core-es2022",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./highlight-match" },
+      "features": ["zero-dom", "xss-safe", "interval-merge"]
+    },
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "exportName": "HighlightText" },
+      "features": ["ssr-safe", "zero-backdrop-filter", "forced-colors-hcm"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "exportName": "MkHighlightText" },
+      "features": ["ssr-safe", "zero-backdrop-filter", "forced-colors-hcm"]
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "exportName": "MkHighlightTextComponent" },
+      "features": ["standalone", "on-push", "zero-backdrop-filter"]
+    }
+  ]
+}

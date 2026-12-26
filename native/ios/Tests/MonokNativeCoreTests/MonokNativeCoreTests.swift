@@ -849,4 +849,12 @@ final class MonokNativeCoreTests: XCTestCase {
         XCTAssertEqual(MonokEncodingService.negotiate(header: "", supported: ["br", "gzip", "identity"]), "identity")
         XCTAssertNil(MonokEncodingService.negotiate(header: "br\r\nX-Evil: 1", supported: ["br", "identity"]))
     }
+
+    func testHstsServiceParsesAndChecksPreloadEligibility() {
+        XCTAssertTrue(MonokHstsService.isPreloadEligible("max-age=31536000; includeSubDomains; preload"))
+        XCTAssertTrue(MonokHstsService.isPreloadEligible("max-age=\"63072000\"; includeSubDomains; preload"))
+        XCTAssertFalse(MonokHstsService.isPreloadEligible("max-age=3600; includeSubDomains; preload"))
+        XCTAssertNil(MonokHstsService.parse("max-age=31536000; max-age=100"))
+        XCTAssertNil(MonokHstsService.parse("max-age=31536000\r\nX-Evil: 1"))
+    }
 }

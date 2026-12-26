@@ -1,0 +1,23 @@
+@layer monok.components {
+  [data-mk-design="solid"] [data-scope="highlight-match"][data-part="root"] {
+    color: var(--mk-solid-fg-primary);
+    font-family: var(--mk-solid-font-sans);
+  }
+
+  [data-mk-design="solid"] [data-scope="highlight-match"][data-part="mark"] {
+    background: var(--mk-solid-action-soft);
+    color: var(--mk-solid-fg-primary);
+    border-radius: 4px;
+    padding-block: 1px;
+    padding-inline: 3px;
+    font-weight: 600;
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="solid"] [data-scope="highlight-match"][data-part="mark"] {
+      background: Highlight;
+      color: HighlightText;
+      border: 1px solid HighlightText;
+    }
+  }
+}

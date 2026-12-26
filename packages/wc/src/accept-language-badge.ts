@@ -20,6 +20,7 @@ export function parseMonokAcceptLanguage(
   header: string | null | undefined
 ): MonokAcceptLanguageRange[] {
   if (typeof header !== 'string') return [];
+  if (/[\x00-\x08\x0a-\x1f\x7f]/.test(header)) return [];
   const trimmed = header.trim();
   if (!trimmed) return [];
 
@@ -117,21 +118,36 @@ export function negotiateMonokLanguage(
       if (!hasMoreSpecificAccepted) continue;
     }
 
+    // Per RFC 9110 §12.5.4 / RFC 4647, resolve each candidate's own most-specific matching range
+    // so an exact/prefix weight (e.g. zh-Hant-TW;q=0.8) is not overshadowed by wildcard `*` (q=1).
+    let candQ = -1;
+    let candSpec = -1;
+    let candOrder = Number.POSITIVE_INFINITY;
     for (let idx = 0; idx < accepted.length; idx += 1) {
       const r = accepted[idx]!;
       if (r.tag === '*' && excluded.has('*')) continue;
       const spec = matchScore(candLower, r.tag);
       if (spec === 0) continue;
       if (
-        r.quality > bestQ ||
-        (r.quality === bestQ && spec > bestSpecificity) ||
-        (r.quality === bestQ && spec === bestSpecificity && idx < bestOrder)
+        spec > candSpec ||
+        (spec === candSpec && r.quality > candQ) ||
+        (spec === candSpec && r.quality === candQ && idx < candOrder)
       ) {
-        bestQ = r.quality;
-        bestSpecificity = spec;
-        bestOrder = idx;
-        bestLang = cand;
+        candQ = r.quality;
+        candSpec = spec;
+        candOrder = idx;
       }
+    }
+    if (candSpec <= 0) continue;
+    if (
+      candQ > bestQ ||
+      (candQ === bestQ && candSpec > bestSpecificity) ||
+      (candQ === bestQ && candSpec === bestSpecificity && candOrder < bestOrder)
+    ) {
+      bestQ = candQ;
+      bestSpecificity = candSpec;
+      bestOrder = candOrder;
+      bestLang = cand;
     }
   }
 

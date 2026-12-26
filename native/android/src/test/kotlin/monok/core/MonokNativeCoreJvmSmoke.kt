@@ -531,5 +531,12 @@ fun main() {
     assertEq("enc-empty", "identity", MonokEncodingService.negotiate("", listOf("br", "gzip", "identity")))
     assertEq("enc-crlf", null, MonokEncodingService.negotiate("br\r\nX-Evil: 1", listOf("br", "identity")))
 
-    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=292")
+    // RFC 6797 Strict-Transport-Security parser & preload guard (#48)
+    assertEq("hsts-ok", true, MonokHstsService.isPreloadEligible("max-age=31536000; includeSubDomains; preload"))
+    assertEq("hsts-quoted", true, MonokHstsService.isPreloadEligible("max-age=\"63072000\"; includeSubDomains; preload"))
+    assertEq("hsts-short", false, MonokHstsService.isPreloadEligible("max-age=3600; includeSubDomains; preload"))
+    assertEq("hsts-dup", null, MonokHstsService.parse("max-age=31536000; max-age=100"))
+    assertEq("hsts-crlf", null, MonokHstsService.parse("max-age=31536000\r\nX-Evil: 1"))
+
+    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=297")
 }

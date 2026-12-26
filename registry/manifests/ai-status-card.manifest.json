@@ -12,8 +12,7 @@
     "summary": "Independent community AI-agent run status card (idle, thinking, running, awaiting-approval, completed, failed) distributed via zero-core-coupling source files with RTL logical CSS and forced-colors mode.",
     "useWhen": [
       "Displaying live LLM/agent workflow status, latency, and token usage",
-      "Human-in-the-loop approval cards requiring inline Approve / Cancel actions",
-      "Verifying multi-author open marketplace installation without modifying @monok-ui/core"
+      "Human-in-the-loop approval cards requiring inline Approve / Cancel actions"
     ],
     "avoidWhen": [
       "Full chat message threads or markdown rendering (use @monok/solid-ai-suite)",

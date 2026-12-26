@@ -100,6 +100,8 @@ const componentFiles = [
   'link-header.css',
   'skeleton-a11y.css',
   'content-encoding.css',
+  'highlight-match.css',
+  'hsts-header.css',
   'a11y-webview.css',
 ];
 const componentCssChunks: string[] = [];

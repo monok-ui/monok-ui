@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui-community/release-note-card",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "24th independent community template: zero-blur changelog release note card with version pill, semantic date, Added/Fixed/Security summary badges, RTL logical CSS, and forced-colors mode.",
+    "summary": "Zero-blur changelog release note card with version pill, semantic date, Added/Fixed/Security summary badges, RTL logical CSS, and forced-colors mode.",
     "useWhen": [
       "Rendering changelog entries, product release notes, or versioned SDK upgrade highlights"
     ],
@@ -20,7 +20,10 @@
   "implementations": [
     {
       "id": "react-web",
-      "target": { "framework": "react", "platform": "web" },
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -35,12 +38,22 @@
           "sha256": "a0337c021587f8fd2d4324de2769c75d548f146229928703e71d5ffdd1fd3cc9"
         }
       ],
-      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
-      "features": ["zero-core-coupling", "changelog-badges", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "changelog-badges",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     },
     {
       "id": "vue-web",
-      "target": { "framework": "vue", "platform": "web" },
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
       "distribution": "source",
       "maturity": "preview",
       "files": [
@@ -55,8 +68,15 @@
           "sha256": "a0337c021587f8fd2d4324de2769c75d548f146229928703e71d5ffdd1fd3cc9"
         }
       ],
-      "peerDependencies": { "vue": "^3.5.0" },
-      "features": ["zero-core-coupling", "changelog-badges", "rtl-logical-css", "forced-colors-hcm"]
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "changelog-badges",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
     }
   ]
 }
