@@ -16,12 +16,14 @@ import {
   MONOK_COUNTDOWN_BUTTON_TAG,
   MONOK_COUNTDOWN_TAG,
   MONOK_DIALOG_TAG,
+  MONOK_DISCLOSURE_GROUP_TAG,
   MONOK_EDITABLE_TAG,
   MONOK_EMPTY_STATE_TAG,
   MONOK_ERROR_SUMMARY_TAG,
   MONOK_FIELDSET_TAG,
   MONOK_GRID_LIST_TAG,
   MONOK_HISTORY_CONTROLS_TAG,
+  MONOK_INLINE_CONFIRM_TAG,
   MONOK_KBD_SHORTCUT_TAG,
   MONOK_LIVE_REGION_TAG,
   MONOK_METER_TAG,
@@ -68,12 +70,14 @@ import {
   registerMonokCountdown,
   registerMonokCountdownButton,
   registerMonokDialog,
+  registerMonokDisclosureGroup,
   registerMonokEditable,
   registerMonokEmptyState,
   registerMonokErrorSummary,
   registerMonokFieldset,
   registerMonokGridList,
   registerMonokHistoryControls,
+  registerMonokInlineConfirm,
   registerMonokKbdShortcut,
   registerMonokLiveRegion,
   registerMonokMeter,
@@ -125,6 +129,8 @@ import {
   type MonokCountdownButtonSendDetail,
   type MonokCountdownElement,
   type MonokDialogElement,
+  type MonokDisclosureGroupChangeDetail,
+  type MonokDisclosureGroupElement,
   type MonokEditableCancelDetail,
   type MonokEditableCommitDetail,
   type MonokEditableElement,
@@ -136,6 +142,8 @@ import {
   type MonokGridListSelectionChangeDetail,
   type MonokHistoryActionDetail,
   type MonokHistoryControlsElement,
+  type MonokInlineConfirmDetail,
+  type MonokInlineConfirmElement,
   type MonokKbdShortcutElement,
   type MonokLiveRegionAnnounceDetail,
   type MonokLiveRegionElement,
@@ -240,6 +248,8 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     registerMonokShortcutRecorder();
     registerMonokSplitButton();
     registerMonokCountdownButton();
+    registerMonokDisclosureGroup();
+    registerMonokInlineConfirm();
     document.body.innerHTML = '';
   });
 
@@ -4510,5 +4520,260 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(cd.remainingSeconds).toBe(60);
     expect(btn.contains(icon)).toBe(true);
     cd.reset();
+  });
+
+  it('registers mk-wc-disclosure-group and mk-wc-inline-confirm idempotently', () => {
+    expect(customElements.get(MONOK_DISCLOSURE_GROUP_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_INLINE_CONFIRM_TAG)).toBeDefined();
+    expect(registerMonokDisclosureGroup()).toBe(false);
+    expect(registerMonokInlineConfirm()).toBe(false);
+  });
+
+  it('manages single-expand disclosure group non-destructively and preserves hand-authored panel IDs', () => {
+    const group = document.createElement(MONOK_DISCLOSURE_GROUP_TAG) as MonokDisclosureGroupElement;
+    const makeItem = (id: string, label: string, panelId?: string) => {
+      const item = document.createElement('div');
+      item.setAttribute('data-part', 'item');
+      item.setAttribute('data-id', id);
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.setAttribute('data-part', 'trigger');
+      trigger.textContent = label;
+      const panel = document.createElement('div');
+      panel.setAttribute('data-part', 'panel');
+      if (panelId) panel.id = panelId;
+      panel.textContent = `${label} body`;
+      item.append(trigger, panel);
+      return { item, trigger, panel };
+    };
+
+    const a = makeItem('a', 'Billing', 'custom-billing-panel');
+    const b = makeItem('b', 'Security');
+    group.append(a.item, b.item);
+    document.body.appendChild(group);
+
+    expect(a.panel.id).toBe('custom-billing-panel');
+    expect(a.trigger.getAttribute('aria-controls')).toBe('custom-billing-panel');
+    expect(a.trigger.getAttribute('aria-expanded')).toBe('false');
+    expect(a.panel.hidden).toBe(true);
+    expect(b.panel.id.length).toBeGreaterThan(0);
+    expect(b.trigger.getAttribute('aria-controls')).toBe(b.panel.id);
+
+    const emitted: MonokDisclosureGroupChangeDetail[] = [];
+    group.addEventListener('mk-change', (ev) => {
+      emitted.push((ev as CustomEvent<MonokDisclosureGroupChangeDetail>).detail);
+    });
+
+    a.trigger.click();
+    expect(group.expandedIds).toEqual(['a']);
+    expect(a.trigger.getAttribute('aria-expanded')).toBe('true');
+    expect(a.panel.hidden).toBe(false);
+    expect(b.panel.hidden).toBe(true);
+
+    // Single mode replaces expanded item without deleting DOM nodes
+    b.trigger.click();
+    expect(group.expandedIds).toEqual(['b']);
+    expect(a.panel.hidden).toBe(true);
+    expect(b.panel.hidden).toBe(false);
+    expect(group.contains(a.panel)).toBe(true);
+
+    // expandAll is a no-op when allows-multiple is absent
+    expect(group.expandAll()).toEqual(['b']);
+    expect(group.collapseAll()).toEqual([]);
+    expect(emitted).toEqual([
+      { expandedIds: ['a'] },
+      { expandedIds: ['b'] },
+      { expandedIds: [] },
+    ]);
+  });
+
+  it('supports allows-multiple, expandAll, collapseAll, toggle(id), and disabled guard on mk-wc-disclosure-group', () => {
+    const group = document.createElement(MONOK_DISCLOSURE_GROUP_TAG) as MonokDisclosureGroupElement;
+    group.setAttribute('allows-multiple', '');
+    group.setAttribute('default-expanded', 'one');
+
+    const ids = ['one', 'two', 'three'];
+    const parts = ids.map((id) => {
+      const item = document.createElement('div');
+      item.setAttribute('data-part', 'item');
+      item.setAttribute('data-id', id);
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.setAttribute('data-part', 'trigger');
+      trigger.textContent = id;
+      const panel = document.createElement('div');
+      panel.setAttribute('data-part', 'panel');
+      panel.textContent = `Panel ${id}`;
+      item.append(trigger, panel);
+      group.appendChild(item);
+      return { item, trigger, panel };
+    });
+    document.body.appendChild(group);
+
+    expect(group.expandedIds).toEqual(['one']);
+    expect(group.expandAll()).toEqual(['one', 'two', 'three']);
+    expect(parts.every((p) => !p.panel.hidden)).toBe(true);
+
+    // Switching allows-multiple off collapses extras to the first expanded item
+    group.removeAttribute('allows-multiple');
+    expect(group.expandedIds).toEqual(['one']);
+    expect(parts[0]!.panel.hidden).toBe(false);
+    expect(parts[1]!.panel.hidden).toBe(true);
+
+    // Re-enable allows-multiple and test disabled guard
+    group.setAttribute('allows-multiple', '');
+    expect(group.toggle('two')).toEqual(['one', 'two']);
+    group.setAttribute('disabled', '');
+    expect(group.toggle('three')).toEqual(['one', 'two']);
+    expect(group.collapseAll()).toEqual(['one', 'two']);
+    expect(parts[0]!.trigger.disabled).toBe(true);
+  });
+
+  it('guards disconnected attributeChangedCallback on mk-wc-disclosure-group', () => {
+    const group = document.createElement(MONOK_DISCLOSURE_GROUP_TAG) as MonokDisclosureGroupElement;
+    group.setAttribute('allows-multiple', '');
+    group.setAttribute('disabled', '');
+    expect(group.getAttribute('data-scope')).toBeNull();
+    expect(group.getAttribute('data-disabled')).toBeNull();
+
+    document.body.appendChild(group);
+    expect(group.getAttribute('data-disabled')).toBe('true');
+
+    group.remove();
+    group.removeAttribute('disabled');
+    expect(group.getAttribute('data-disabled')).toBe('true');
+  });
+
+  it('implements idle -> armed -> confirmed with arming-guard-ms protection on mk-wc-inline-confirm', () => {
+    vi.useFakeTimers();
+    try {
+      vi.setSystemTime(new Date('2026-12-26T00:00:00.000Z'));
+      const host = document.createElement(MONOK_INLINE_CONFIRM_TAG) as MonokInlineConfirmElement;
+      host.setAttribute('arming-guard-ms', '250');
+      host.setAttribute('auto-reset-ms', '4000');
+      host.setAttribute('idle-label', 'Delete key');
+      host.setAttribute('armed-label', 'Click again to delete');
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.setAttribute('data-part', 'trigger');
+      trigger.textContent = 'Delete key';
+      host.appendChild(trigger);
+      document.body.appendChild(host);
+
+      const confirmed: MonokInlineConfirmDetail[] = [];
+      host.addEventListener('mk-confirm', (ev) => {
+        confirmed.push((ev as CustomEvent<MonokInlineConfirmDetail>).detail);
+      });
+
+      expect(host.phase).toBe('idle');
+      expect(trigger.textContent).toBe('Delete key');
+
+      // First click arms
+      trigger.click();
+      expect(host.phase).toBe('armed');
+      expect(host.getAttribute('data-phase')).toBe('armed');
+      expect(trigger.textContent).toBe('Click again to delete');
+      expect(confirmed).toEqual([]);
+
+      // Accidental rapid double-click at +100ms is ignored
+      vi.advanceTimersByTime(100);
+      trigger.click();
+      expect(host.phase).toBe('armed');
+      expect(confirmed).toEqual([]);
+
+      // Second click at +250ms confirms
+      vi.advanceTimersByTime(150);
+      trigger.click();
+      expect(host.phase).toBe('confirmed');
+      expect(host.getAttribute('data-phase')).toBe('confirmed');
+      expect(confirmed).toEqual([{ phase: 'confirmed' }]);
+
+      // Further clicks ignored until reset()
+      trigger.click();
+      expect(confirmed).toHaveLength(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('auto-resets armed state after auto-reset-ms and cancels on Escape in mk-wc-inline-confirm', () => {
+    vi.useFakeTimers();
+    try {
+      vi.setSystemTime(new Date('2026-12-26T00:00:00.000Z'));
+      const host = document.createElement(MONOK_INLINE_CONFIRM_TAG) as MonokInlineConfirmElement;
+      host.setAttribute('auto-reset-ms', '4000');
+      host.setAttribute('idle-label', 'Revoke');
+      host.setAttribute('armed-label', 'Confirm revoke?');
+      document.body.appendChild(host);
+
+      expect(host.getAttribute('role')).toBe('button');
+      host.click();
+      expect(host.phase).toBe('armed');
+      expect(host.textContent).toBe('Confirm revoke?');
+
+      // Auto-reset after 4000ms
+      vi.advanceTimersByTime(4000);
+      expect(host.phase).toBe('idle');
+      expect(host.textContent).toBe('Revoke');
+
+      // Re-arm and cancel on Escape
+      host.click();
+      expect(host.phase).toBe('armed');
+      host.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+      expect(host.phase).toBe('idle');
+      expect(host.textContent).toBe('Revoke');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('cleans up auto-reset timer on disconnectedCallback and respects disabled on mk-wc-inline-confirm', () => {
+    vi.useFakeTimers();
+    try {
+      vi.setSystemTime(new Date('2026-12-26T00:00:00.000Z'));
+      const host = document.createElement(MONOK_INLINE_CONFIRM_TAG) as MonokInlineConfirmElement;
+      host.setAttribute('idle-label', 'Purge');
+      host.setAttribute('armed-label', 'Sure?');
+      document.body.appendChild(host);
+
+      host.click();
+      expect(host.phase).toBe('armed');
+      host.remove();
+
+      // Timer cleared on disconnect so phase stays armed while detached
+      vi.advanceTimersByTime(10000);
+      expect(host.phase).toBe('armed');
+
+      // Disconnected attribute mutation does not stamp data attributes
+      host.setAttribute('disabled', '');
+      expect(host.getAttribute('data-disabled')).toBe('false');
+
+      // Reconnecting with disabled cancels armed back to idle
+      document.body.appendChild(host);
+      expect(host.getAttribute('data-disabled')).toBe('true');
+      expect(host.press()).toBe('ignored');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('preserves child markup and handles non-finite timing defaults on mk-wc-inline-confirm', () => {
+    const host = document.createElement(MONOK_INLINE_CONFIRM_TAG) as MonokInlineConfirmElement;
+    host.setAttribute('arming-guard-ms', '-10');
+    host.setAttribute('auto-reset-ms', 'NaN');
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.setAttribute('data-part', 'trigger');
+    const icon = document.createElement('span');
+    icon.textContent = '⚠';
+    trigger.appendChild(icon);
+    host.appendChild(trigger);
+    document.body.appendChild(host);
+
+    expect(host.armingGuardMs).toBe(250);
+    expect(host.autoResetMs).toBe(4000);
+    expect(host.press()).toBe('armed');
+    expect(trigger.contains(icon)).toBe(true);
+    host.reset();
   });
 });

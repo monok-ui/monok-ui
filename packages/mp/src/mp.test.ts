@@ -9,7 +9,9 @@ import {
   createMpAngleSliderModel,
   createMpColorSwatchModel,
   createMpCountdownButtonModel,
+  createMpDisclosureGroupModel,
   createMpGridListModel,
+  createMpInlineConfirmModel,
   createMpNavigationRailModel,
   createMpOverlayHost,
   createMpPaginationModel,
@@ -2086,5 +2088,185 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     unsub();
     model.tick(1);
     expect(seen).toEqual(['Go (2s)', 'Go (1s)']);
+  });
+
+  it('handles single-expand toggle, unknown IDs, and collapseAll in createMpDisclosureGroupModel', () => {
+    const changes: string[][] = [];
+    const model = createMpDisclosureGroupModel({
+      itemIds: ['a', 'b', 'c'],
+      defaultExpandedIds: ['a', 'b', 'missing'],
+      onExpandedChange: (ids) => changes.push(ids),
+    });
+
+    // Single mode keeps only the first valid defaultExpandedId
+    expect(model.getSnapshot()).toEqual({
+      expandedIds: ['a'],
+      allowsMultipleExpanded: false,
+      disabled: false,
+    });
+
+    expect(model.toggle('unknown')).toEqual(['a']);
+    expect(model.expandAll()).toEqual(['a']);
+    expect(model.toggle('b')).toEqual(['b']);
+    expect(model.toggle('b')).toEqual([]);
+    expect(model.expand('c')).toEqual(['c']);
+    expect(model.collapseAll()).toEqual([]);
+    expect(changes).toEqual([['b'], [], ['c'], []]);
+  });
+
+  it('supports allowsMultipleExpanded, expandAll, collapse, and narrowing to single in createMpDisclosureGroupModel', () => {
+    const changes: string[][] = [];
+    const model = createMpDisclosureGroupModel({
+      itemIds: ['one', 'two', 'three'],
+      allowsMultipleExpanded: true,
+      onExpandedChange: (ids) => changes.push(ids),
+    });
+
+    expect(model.expandAll()).toEqual(['one', 'two', 'three']);
+    expect(model.expandAll()).toEqual(['one', 'two', 'three']);
+    expect(model.collapse('two')).toEqual(['one', 'three']);
+
+    // Switching allowsMultiple off collapses extras to the first expanded item
+    expect(model.setAllowsMultiple(false)).toBe(true);
+    expect(model.getSnapshot().expandedIds).toEqual(['one']);
+    expect(changes).toEqual([['one', 'two', 'three'], ['one', 'three'], ['one']]);
+  });
+
+  it('guards disabled mutations, prunes stale IDs, and resets in createMpDisclosureGroupModel', () => {
+    const model = createMpDisclosureGroupModel({
+      itemIds: ['x', 'y', 'z'],
+      allowsMultipleExpanded: true,
+      defaultExpandedIds: ['x', 'z'],
+    });
+
+    model.setItemIds(['z', 'w']);
+    expect(model.getSnapshot().expandedIds).toEqual(['z']);
+
+    expect(model.setDisabled(true)).toBe(true);
+    expect(model.toggle('w')).toEqual(['z']);
+    expect(model.expandAll()).toEqual(['z']);
+    expect(model.collapseAll()).toEqual(['z']);
+
+    model.setDisabled(false);
+    model.setItemIds(['x', 'y', 'z']);
+    model.reset();
+    expect(model.getSnapshot().expandedIds).toEqual(['x', 'z']);
+  });
+
+  it('notifies and unsubscribes cleanly in createMpDisclosureGroupModel', () => {
+    const seen: string[][] = [];
+    const model = createMpDisclosureGroupModel({
+      itemIds: ['p', 'q'],
+      allowsMultipleExpanded: true,
+    });
+    const unsub = model.subscribe((snap) => seen.push(snap.expandedIds));
+    model.toggle('p');
+    unsub();
+    model.toggle('q');
+    expect(seen).toEqual([['p']]);
+  });
+
+  it('guards rapid double-clicks within armingGuardMs using injectable now() in createMpInlineConfirmModel', () => {
+    let clock = 1000;
+    const onConfirm = vi.fn();
+    const phases: string[] = [];
+    const model = createMpInlineConfirmModel({
+      armingGuardMs: 250,
+      autoResetMs: 4000,
+      now: () => clock,
+      onConfirm,
+      onPhaseChange: (phase) => phases.push(phase),
+    });
+
+    expect(model.getSnapshot()).toEqual({ phase: 'idle', armedAtMs: null, disabled: false });
+    expect(model.press()).toBe('armed');
+    expect(model.getSnapshot()).toEqual({ phase: 'armed', armedAtMs: 1000, disabled: false });
+
+    // Rapid accidental double-click within guard window is ignored
+    clock = 1150;
+    expect(model.press()).toBe('ignored');
+    expect(model.getSnapshot().phase).toBe('armed');
+    expect(onConfirm).not.toHaveBeenCalled();
+
+    // At exactly armingGuardMs (250ms), press confirms
+    clock = 1250;
+    expect(model.press()).toBe('confirmed');
+    expect(model.getSnapshot()).toEqual({ phase: 'confirmed', armedAtMs: null, disabled: false });
+    expect(onConfirm).toHaveBeenCalledTimes(1);
+
+    // Further presses are ignored until reset()
+    expect(model.press()).toBe('ignored');
+    expect(onConfirm).toHaveBeenCalledTimes(1);
+    expect(phases).toEqual(['armed', 'confirmed']);
+  });
+
+  it('expires armed phase on tick() after autoResetMs and supports cancel() in createMpInlineConfirmModel', () => {
+    let clock = 5000;
+    const model = createMpInlineConfirmModel({
+      armingGuardMs: 200,
+      autoResetMs: 4000,
+      now: () => clock,
+    });
+
+    expect(model.tick()).toBe(false);
+    expect(model.cancel()).toBe(false);
+
+    model.press();
+    clock = 8999;
+    expect(model.tick()).toBe(false);
+    expect(model.getSnapshot().phase).toBe('armed');
+
+    clock = 9000;
+    expect(model.tick()).toBe(true);
+    expect(model.getSnapshot()).toEqual({ phase: 'idle', armedAtMs: null, disabled: false });
+
+    model.press();
+    expect(model.cancel()).toBe(true);
+    expect(model.getSnapshot().phase).toBe('idle');
+  });
+
+  it('cancels armed phase on setDisabled(true) and ignores invalid timing fallbacks in createMpInlineConfirmModel', () => {
+    let clock = 0;
+    const onConfirm = vi.fn();
+    const model = createMpInlineConfirmModel({
+      armingGuardMs: -50,
+      autoResetMs: Number.NaN,
+      now: () => clock,
+      onConfirm,
+    });
+
+    model.press();
+    clock = 100;
+    // Default guardMs=250 blocks premature confirm
+    expect(model.press()).toBe('ignored');
+
+    expect(model.setDisabled(true)).toBe(true);
+    expect(model.getSnapshot()).toEqual({ phase: 'idle', armedAtMs: null, disabled: true });
+    expect(model.press()).toBe('ignored');
+    expect(onConfirm).not.toHaveBeenCalled();
+
+    model.setDisabled(false);
+    model.press();
+    clock = 4099;
+    expect(model.tick()).toBe(false);
+    clock = 4100;
+    expect(model.tick()).toBe(true);
+  });
+
+  it('resets confirmed state and unsubscribes cleanly in createMpInlineConfirmModel', () => {
+    let clock = 0;
+    const seen: string[] = [];
+    const model = createMpInlineConfirmModel({
+      armingGuardMs: 0,
+      now: () => clock,
+    });
+    const unsub = model.subscribe((snap) => seen.push(snap.phase));
+    model.press();
+    model.press();
+    expect(model.getSnapshot().phase).toBe('confirmed');
+    unsub();
+    model.reset();
+    expect(model.getSnapshot().phase).toBe('idle');
+    expect(seen).toEqual(['armed', 'confirmed']);
   });
 });

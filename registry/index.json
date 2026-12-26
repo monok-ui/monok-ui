@@ -464,6 +464,58 @@
       }
     },
     {
+      "id": "@monok/color-area",
+      "name": "Color Area (2D)",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/color-area.manifest.json",
+      "ai": {
+        "summary": "Keyboard & RTL-aware 2D ColorArea interaction contract clamping normalized x/y coordinates in [0, 1] with fine (0.01) / coarse Shift+Arrow (0.1) stepping and Home/End jumps.",
+        "useWhen": [
+          "Building interactive 2D saturation-brightness or lightness pickers paired with hue sliders and hex inputs"
+        ],
+        "avoidWhen": [
+          "Simple fixed brand-palette selection (use @monok/solid-color-swatch)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/color-contract",
       "name": "Color Parsing & Contrast Contract",
       "version": "0.2.0",
@@ -758,6 +810,49 @@
       ],
       "verification": {
         "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@community/dns-record-row",
+      "name": "DNS Record Row",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok Community Example",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/dns-record-row.manifest.json",
+      "ai": {
+        "summary": "19th independent community template: zero-blur DNS zone record row with A/AAAA/CNAME/MX/TXT type badge, host, truncated value with copy action, TTL readout, propagation status, and forced-colors mode.",
+        "useWhen": [
+          "Displaying custom domain DNS configuration rows inside SaaS hosting/developer dashboards"
+        ],
+        "avoidWhen": [
+          "Editable spreadsheet-style bulk DNS zone tables"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "community",
         "records": []
       }
     },
@@ -1716,6 +1811,58 @@
       }
     },
     {
+      "id": "@monok/listbox",
+      "name": "Listbox",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/listbox.manifest.json",
+      "ai": {
+        "summary": "Standalone keyboard-navigable Listbox supporting single/multiple selection, disabled skipping, Shift+Arrow range selection, Ctrl/Cmd+A, and wrap-around typeahead.",
+        "useWhen": [
+          "Rendering persistent inline option lists without a popover trigger"
+        ],
+        "avoidWhen": [
+          "Dropdown select triggers or searchable popup inputs (use @monok/solid-select or @monok/combobox)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/long-press",
       "name": "LongPress Gesture Contract",
       "version": "0.2.0",
@@ -1743,6 +1890,58 @@
             "framework": "react-native",
             "platform": "ios",
             "renderer": "fabric"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/marquee",
+      "name": "Marquee",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/marquee.manifest.json",
+      "ai": {
+        "summary": "Zero-DOM continuous Marquee track controller with pause-on-hover, reverse direction, finite speed/repeat clamping, and automatic reduced-motion freeze.",
+        "useWhen": [
+          "Displaying partner logos, release tickers, or status announcement ribbons with accessible pause controls"
+        ],
+        "avoidWhen": [
+          "Critical alerts that users must read in full without motion (use @monok/callout or @monok/solid-notice-bar)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
           },
           "distribution": "package",
           "maturity": "preview"
@@ -2004,7 +2203,7 @@
       "author": "Monok UI Core Team",
       "manifestPath": "manifests/native-services.manifest.json",
       "ai": {
-        "summary": "Shared Swift/Kotlin MonokNativeCore services (19 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, and ref-counted ScreenSecurity FLAG_SECURE/isCaptured) bridged 19/19 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 20/20 warning-free tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 110/110 JVM assertions) cores are verified live on macOS Tahoe.",
+        "summary": "Shared Swift/Kotlin MonokNativeCore services (20 modules milestone!: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, and AppMeta version/build/channel/semver) bridged 20/20 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 21/21 warning-free tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 116/116 JVM assertions) cores are verified live on macOS Tahoe.",
         "useWhen": [
           "Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program",
           "Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees"
@@ -2028,7 +2227,7 @@
           "distribution": "source",
           "maturity": "preview",
           "requiresNativeRebuild": true,
-          "fallback": "Verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, arm64+x86_64 iPhoneSimulator26.5.sdk, 20/20 warning-free swift test passing incl. ScreenSecurityService); physical device check still required for stable."
+          "fallback": "Verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, arm64+x86_64 iPhoneSimulator26.5.sdk, 21/21 warning-free swift test passing incl. AppMetaService); physical device check still required for stable."
         },
         {
           "id": "kotlin-android-core",
@@ -2040,7 +2239,7 @@
           "distribution": "source",
           "maturity": "preview",
           "requiresNativeRebuild": true,
-          "fallback": "Compiled cleanly on macOS Tahoe with kotlinc + JDK 17 + Android SDK 36 (android.jar, -Werror 0 warnings, 110/110 JVM assertions incl. ScreenSecurityService parity); runtime check still required for stable."
+          "fallback": "Compiled cleanly on macOS Tahoe with kotlinc + JDK 17 + Android SDK 36 (android.jar, -Werror 0 warnings, 116/116 JVM assertions incl. AppMetaService parity); runtime check still required for stable."
         },
         {
           "id": "rn-expo-ios",
@@ -2052,7 +2251,7 @@
           "distribution": "package",
           "maturity": "experimental",
           "requiresNativeRebuild": true,
-          "fallback": "Experimental — pending Tahoe Xcode live build; JS adapters (19/19 parity) degrade gracefully without throwing when absent."
+          "fallback": "Experimental — pending Tahoe Xcode live build; JS adapters (20/20 parity) degrade gracefully without throwing when absent."
         },
         {
           "id": "uni-uts-mp-weixin",
@@ -2381,6 +2580,58 @@
             "framework": "react-native",
             "platform": "ios",
             "renderer": "fabric"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/qr-card",
+      "name": "QR Verification Card",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/qr-card.manifest.json",
+      "ai": {
+        "summary": "Zero-DOM pass/QR verification lifecycle container tracking payload bounds, TTL expiry, refresh state, and optional screen-brightness boost without bundling a matrix renderer.",
+        "useWhen": [
+          "Framing boarding passes, MFA codes, or ticket QR slots with expiry timers and brightness boost actions"
+        ],
+        "avoidWhen": [
+          "Generating QR/barcode graphics directly (compose any MIT SVG renderer inside the slot)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
           },
           "distribution": "package",
           "maturity": "preview"
@@ -2828,6 +3079,49 @@
       ],
       "verification": {
         "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@community/session-device-row",
+      "name": "Session Device Row",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok Community Example",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/session-device-row.manifest.json",
+      "ai": {
+        "summary": "18th independent community template: zero-blur active login session device row displaying device/browser, location, last-active timestamp, Current badge, Sign out trigger, and forced-colors mode.",
+        "useWhen": [
+          "Listing active user login sessions inside account security settings"
+        ],
+        "avoidWhen": [
+          "Historical security event audit trails without session actions (use @community/audit-log-entry)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "community",
         "records": []
       }
     },
@@ -7626,7 +7920,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/uni-app-sfc.manifest.json",
       "ai": {
-        "summary": "Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength, Callout, TimeField, SearchField, ColorSwatch, NavigationRail, RangeSlider, AngleSlider, GridList, Stopwatch, ShortcutRecorder, SplitButton, CountdownButton models, and 78 easycom Vue 3 SFC templates.",
+        "summary": "Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength, Callout, TimeField, SearchField, ColorSwatch, NavigationRail, RangeSlider, AngleSlider, GridList, Stopwatch, ShortcutRecorder, SplitButton, CountdownButton, DisclosureGroup, InlineConfirm models, and 82 easycom Vue 3 SFC templates.",
         "useWhen": [
           "Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals"
         ],
@@ -7714,7 +8008,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/wc-primitives.manifest.json",
       "ai": {
-        "summary": "52 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength, callout, time-field, search-field, color-swatch-picker, navigation-rail, range-slider, angle-slider, grid-list, stopwatch, shortcut-recorder, split-button, countdown-button) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.",
+        "summary": "54 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength, callout, time-field, search-field, color-swatch-picker, navigation-rail, range-slider, angle-slider, grid-list, stopwatch, shortcut-recorder, split-button, countdown-button, disclosure-group, inline-confirm) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.",
         "useWhen": [
           "Integrating Sculpted Solid primitives into Svelte 5, SolidJS, Astro, Angular, or plain HTML without wrapper overhead"
         ],

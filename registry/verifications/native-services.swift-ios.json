@@ -2,7 +2,7 @@
   "schemaVersion": "1",
   "artifactId": "@monok/native-services",
   "version": "0.2.0",
-  "integrity": "sha256-272bd2a390979b36c73c4ab9ab257b4502210caf7012de679d6628ac017ec455",
+  "integrity": "sha256-0a1d7301610c61cb4b34503996da73190ffddc3449353194bbd0ec6973c6fee4",
   "target": {
     "framework": "swift",
     "platform": "ios",
@@ -14,7 +14,7 @@
   "checks": {
     "swift-test": {
       "status": "pass",
-      "detail": "20/20 XCTest unit tests passed in 0.011s on macOS Tahoe (warning-free Swift 6, iOS 15+/macOS 12+ ScreenSecurityService)"
+      "detail": "21/21 XCTest unit tests passed in 0.011s on macOS Tahoe (warning-free Swift 6, 20/20 modules incl. AppMetaService)"
     },
     "ios-simulator-build": {
       "status": "pass",

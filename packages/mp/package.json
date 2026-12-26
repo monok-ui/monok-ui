@@ -124,6 +124,14 @@
       "types": "./dist/countdown-button.d.ts",
       "import": "./dist/countdown-button.js"
     },
+    "./disclosure-group": {
+      "types": "./dist/disclosure-group.d.ts",
+      "import": "./dist/disclosure-group.js"
+    },
+    "./inline-confirm": {
+      "types": "./dist/inline-confirm.d.ts",
+      "import": "./dist/inline-confirm.js"
+    },
     "./sfc/*": "./sfc/*"
   },
   "scripts": {

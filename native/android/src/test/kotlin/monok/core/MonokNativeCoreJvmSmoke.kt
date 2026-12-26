@@ -258,5 +258,13 @@ fun main() {
     assertEq("sec-off", false, secOff.isProtected)
     assertEq("sec-transitions", listOf(true, false), secTransitions)
 
-    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=110")
+    // 19. AppMetaService semver comparator & channel inference parity with iOS
+    assertEq("meta-eq", 0, MonokAppMetaHelper.compareSemver("v1.2.3", "1.2.3"))
+    assertEq("meta-lt", -1, MonokAppMetaHelper.compareSemver("1.2.0", "1.10.0"))
+    assertEq("meta-gt", 1, MonokAppMetaHelper.compareSemver("2.0.0-beta.1", "1.9.9"))
+    assertEq("meta-ch-debug", AppInstallChannel.DEBUG, MonokAppMetaHelper.inferChannel(true, "com.android.vending"))
+    assertEq("meta-ch-play", AppInstallChannel.PLAY, MonokAppMetaHelper.inferChannel(false, "com.android.vending"))
+    assertEq("meta-ch-side", AppInstallChannel.SIDELOAD, MonokAppMetaHelper.inferChannel(false, null))
+
+    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=116")
 }

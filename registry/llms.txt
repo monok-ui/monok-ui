@@ -4,7 +4,7 @@
 > Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
 
 Generated: 2026-12-26T00:00:00.000Z
-Total Indexed Items: 151
+Total Indexed Items: 157
 
 ## AI Discovery & Installation
 
@@ -86,6 +86,14 @@ Total Indexed Items: 151
 - Targets: react/web (source, preview); vue/web (source, preview)
 - Manifest: `manifests/changelog-entry.manifest.json`
 
+### @monok/color-area (Color Area (2D) v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Keyboard & RTL-aware 2D ColorArea interaction contract clamping normalized x/y coordinates in [0, 1] with fine (0.01) / coarse Shift+Arrow (0.1) stepping and Home/End jumps.
+- Use when: Building interactive 2D saturation-brightness or lightness pickers paired with hue sliders and hex inputs
+- Avoid when: Simple fixed brand-palette selection (use @monok/solid-color-swatch)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/color-area.manifest.json`
+
 ### @monok/color-contract (Color Parsing & Contrast Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/color@1.0.0`
 - Summary: Zero-DOM hex color parsing, formatting, WCAG contrast ratio calculation, and readable foreground color selection (@monok-ui/core ./color).
@@ -133,6 +141,14 @@ Total Indexed Items: 151
 - Avoid when: Single standalone collapsible note without group coordination (use @monok/solid-collapsible)
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/disclosure-group.manifest.json`
+
+### @community/dns-record-row (DNS Record Row v0.1.0)
+- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: 19th independent community template: zero-blur DNS zone record row with A/AAAA/CNAME/MX/TXT type badge, host, truncated value with copy action, TTL readout, propagation status, and forced-colors mode.
+- Use when: Displaying custom domain DNS configuration rows inside SaaS hosting/developer dashboards
+- Avoid when: Editable spreadsheet-style bulk DNS zone tables
+- Targets: react/web (source, preview); vue/web (source, preview)
+- Manifest: `manifests/dns-record-row.manifest.json`
 
 ### @monok/drop-zone (DropZone v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/drop-zone@1.0.0`
@@ -286,6 +302,14 @@ Total Indexed Items: 151
 - Targets: css/web (package, preview)
 - Manifest: `manifests/liquid-glass-pack.manifest.json`
 
+### @monok/listbox (Listbox v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Standalone keyboard-navigable Listbox supporting single/multiple selection, disabled skipping, Shift+Arrow range selection, Ctrl/Cmd+A, and wrap-around typeahead.
+- Use when: Rendering persistent inline option lists without a popover trigger
+- Avoid when: Dropdown select triggers or searchable popup inputs (use @monok/solid-select or @monok/combobox)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/listbox.manifest.json`
+
 ### @monok/long-press (LongPress Gesture Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/long-press@1.0.0`
 - Summary: Zero-DOM LongPress gesture state machine (@monok-ui/core ./long-press) modeled on React Aria useLongPress with configurable thresholdMs, scroll/pointer drift cancellation (maxMovePx), and clean timer disposal.
@@ -293,6 +317,14 @@ Total Indexed Items: 151
 - Avoid when: Hover-only interactions on desktop without keyboard alternatives (pair with Shift+F10 or action buttons)
 - Targets: react-native/ios:fabric (package, preview)
 - Manifest: `manifests/long-press.manifest.json`
+
+### @monok/marquee (Marquee v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Zero-DOM continuous Marquee track controller with pause-on-hover, reverse direction, finite speed/repeat clamping, and automatic reduced-motion freeze.
+- Use when: Displaying partner logos, release tickers, or status announcement ribbons with accessible pause controls
+- Avoid when: Critical alerts that users must read in full without motion (use @monok/callout or @monok/solid-notice-bar)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/marquee.manifest.json`
 
 ### @monok/media-hooks (SSR-Safe Media, Clipboard & Viewport Hooks v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/viewport@1.0.0`
@@ -336,7 +368,7 @@ Total Indexed Items: 151
 
 ### @monok/native-services (Monok Native Core Services v0.2.0)
 - Tier: `verified` | License: `MIT`
-- Summary: Shared Swift/Kotlin MonokNativeCore services (19 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, and ref-counted ScreenSecurity FLAG_SECURE/isCaptured) bridged 19/19 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 20/20 warning-free tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 110/110 JVM assertions) cores are verified live on macOS Tahoe.
+- Summary: Shared Swift/Kotlin MonokNativeCore services (20 modules milestone!: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, and AppMeta version/build/channel/semver) bridged 20/20 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 21/21 warning-free tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 116/116 JVM assertions) cores are verified live on macOS Tahoe.
 - Use when: Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program; Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees
 - Avoid when: Rendering arbitrary custom child trees inside sheets or dialogs (use platform-owned @monok/solid-sheet or @monok/glass-sheet); Assuming production readiness before completing live Tahoe Xcode / Android SDK native build verification
 - Targets: swift/ios:uikit (source, preview, native-rebuild); kotlin/android:android-view (source, preview, native-rebuild); react-native/ios:expo-modules (package, experimental, native-rebuild); uni-app/mp-weixin-webview:uts (uni-module, experimental)
@@ -389,6 +421,14 @@ Total Indexed Items: 151
 - Avoid when: Multi-series pie/donut charts or analytics visualizations (out of scope)
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios:fabric (package, preview)
 - Manifest: `manifests/progress-circle.manifest.json`
+
+### @monok/qr-card (QR Verification Card v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Zero-DOM pass/QR verification lifecycle container tracking payload bounds, TTL expiry, refresh state, and optional screen-brightness boost without bundling a matrix renderer.
+- Use when: Framing boarding passes, MFA codes, or ticket QR slots with expiry timers and brightness boost actions
+- Avoid when: Generating QR/barcode graphics directly (compose any MIT SVG renderer inside the slot)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/qr-card.manifest.json`
 
 ### @monok/radio-group-contract (RadioGroup Behavior Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/radio-group@1.0.0`
@@ -461,6 +501,14 @@ Total Indexed Items: 151
 - Avoid when: Simple binary toggle switches (use @monok/solid-switch)
 - Targets: react/web (package, preview)
 - Manifest: `manifests/selection.manifest.json`
+
+### @community/session-device-row (Session Device Row v0.1.0)
+- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: 18th independent community template: zero-blur active login session device row displaying device/browser, location, last-active timestamp, Current badge, Sign out trigger, and forced-colors mode.
+- Use when: Listing active user login sessions inside account security settings
+- Avoid when: Historical security event audit trails without session actions (use @community/audit-log-entry)
+- Targets: react/web (source, preview); vue/web (source, preview)
+- Manifest: `manifests/session-device-row.manifest.json`
 
 ### @monok/sheet-snap (Sheet Snap & Velocity Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/sheet-snap@1.0.0`
@@ -1184,7 +1232,7 @@ Total Indexed Items: 151
 
 ### @monok/uni-app-sfc (uni-app Easycom SFCs & Zero-DOM Models v0.3.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength, Callout, TimeField, SearchField, ColorSwatch, NavigationRail, RangeSlider, AngleSlider, GridList, Stopwatch, ShortcutRecorder, SplitButton, CountdownButton models, and 78 easycom Vue 3 SFC templates.
+- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength, Callout, TimeField, SearchField, ColorSwatch, NavigationRail, RangeSlider, AngleSlider, GridList, Stopwatch, ShortcutRecorder, SplitButton, CountdownButton, DisclosureGroup, InlineConfirm models, and 82 easycom Vue 3 SFC templates.
 - Use when: Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals
 - Avoid when: Browser-only React/Vue apps (use @monok-ui/react or @monok-ui/vue)
 - Targets: uni-app/mp-weixin-webview (package, preview); uni-app/h5 (package, preview)
@@ -1200,7 +1248,7 @@ Total Indexed Items: 151
 
 ### @monok/wc-primitives (Tier-2 Light DOM Web Components v0.4.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: 52 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength, callout, time-field, search-field, color-swatch-picker, navigation-rail, range-slider, angle-slider, grid-list, stopwatch, shortcut-recorder, split-button, countdown-button) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
+- Summary: 54 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength, callout, time-field, search-field, color-swatch-picker, navigation-rail, range-slider, angle-slider, grid-list, stopwatch, shortcut-recorder, split-button, countdown-button, disclosure-group, inline-confirm) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
 - Use when: Integrating Sculpted Solid primitives into Svelte 5, SolidJS, Astro, Angular, or plain HTML without wrapper overhead
 - Avoid when: React or Vue applications where Tier-1 packages (@monok-ui/react, @monok-ui/vue) provide tighter ergonomics
 - Targets: wc/web:light-dom (package, preview)

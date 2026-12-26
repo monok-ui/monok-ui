@@ -8,7 +8,7 @@
   "author": "Monok UI Core Team",
   "repository": "https://github.com/monok-ui/monok-ui",
   "ai": {
-    "summary": "Shared Swift/Kotlin MonokNativeCore services (19 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, and ref-counted ScreenSecurity FLAG_SECURE/isCaptured) bridged 19/19 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 20/20 warning-free tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 110/110 JVM assertions) cores are verified live on macOS Tahoe.",
+    "summary": "Shared Swift/Kotlin MonokNativeCore services (20 modules milestone!: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, and AppMeta version/build/channel/semver) bridged 20/20 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 21/21 warning-free tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 116/116 JVM assertions) cores are verified live on macOS Tahoe.",
     "useWhen": [
       "Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program",
       "Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees"
@@ -109,16 +109,20 @@
           "target": "native/ios/Sources/MonokNativeCore/MonokScreenSecurityService.swift"
         },
         {
+          "source": "native/ios/Sources/MonokNativeCore/MonokAppMetaService.swift",
+          "target": "native/ios/Sources/MonokNativeCore/MonokAppMetaService.swift"
+        },
+        {
           "source": "native/ios/Sources/MonokNativeCore/MonokThemePayload.swift",
           "target": "native/ios/Sources/MonokNativeCore/MonokThemePayload.swift"
         }
       ],
       "nativeCapabilities": {
-        "optional": ["haptics", "uikit-action-sheet", "uikit-alert", "native-toast-queue", "iso-date-picker", "media-preview", "wheel-picker", "share-sheet", "clipboard", "biometric", "safe-linking", "network-status", "keep-awake", "screen-orientation", "device-state", "screen-brightness", "locale", "screen-security"],
+        "optional": ["haptics", "uikit-action-sheet", "uikit-alert", "native-toast-queue", "iso-date-picker", "media-preview", "wheel-picker", "share-sheet", "clipboard", "biometric", "safe-linking", "network-status", "keep-awake", "screen-orientation", "device-state", "screen-brightness", "locale", "screen-security", "app-meta"],
         "requiresNativeRebuild": true,
-        "fallback": "Verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, arm64+x86_64 iPhoneSimulator26.5.sdk, 20/20 warning-free swift test passing incl. ScreenSecurityService); physical device check still required for stable."
+        "fallback": "Verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, arm64+x86_64 iPhoneSimulator26.5.sdk, 21/21 warning-free swift test passing incl. AppMetaService); physical device check still required for stable."
       },
-      "features": ["haptics-service", "data-driven-action-sheet", "alert-service", "toast-queue", "date-picker-contract", "share-service", "clipboard-service", "biometric-service", "linking-service", "network-service", "keep-awake-service", "orientation-service", "device-state-service", "brightness-service", "locale-service", "screen-security-service", "theme-payload", "tahoe-simulator-verified"]
+      "features": ["haptics-service", "data-driven-action-sheet", "alert-service", "toast-queue", "date-picker-contract", "share-service", "clipboard-service", "biometric-service", "linking-service", "network-service", "keep-awake-service", "orientation-service", "device-state-service", "brightness-service", "locale-service", "screen-security-service", "app-meta-service", "theme-payload", "tahoe-simulator-verified"]
     },
     {
       "id": "kotlin-android-core",
@@ -207,16 +211,20 @@
           "target": "native/android/src/main/kotlin/monok/core/MonokScreenSecurityService.kt"
         },
         {
+          "source": "native/android/src/main/kotlin/monok/core/MonokAppMetaService.kt",
+          "target": "native/android/src/main/kotlin/monok/core/MonokAppMetaService.kt"
+        },
+        {
           "source": "native/android/src/main/kotlin/monok/core/MonokThemePayload.kt",
           "target": "native/android/src/main/kotlin/monok/core/MonokThemePayload.kt"
         }
       ],
       "nativeCapabilities": {
-        "optional": ["haptics", "android-action-sheet", "android-alert", "native-toast-queue", "android-date-picker", "media-preview", "wheel-picker", "share-sheet", "clipboard", "biometric", "safe-linking", "network-status", "keep-awake", "screen-orientation", "device-state", "screen-brightness", "locale", "screen-security"],
+        "optional": ["haptics", "android-action-sheet", "android-alert", "native-toast-queue", "android-date-picker", "media-preview", "wheel-picker", "share-sheet", "clipboard", "biometric", "safe-linking", "network-status", "keep-awake", "screen-orientation", "device-state", "screen-brightness", "locale", "screen-security", "app-meta"],
         "requiresNativeRebuild": true,
-        "fallback": "Compiled cleanly on macOS Tahoe with kotlinc + JDK 17 + Android SDK 36 (android.jar, -Werror 0 warnings, 110/110 JVM assertions incl. ScreenSecurityService parity); runtime check still required for stable."
+        "fallback": "Compiled cleanly on macOS Tahoe with kotlinc + JDK 17 + Android SDK 36 (android.jar, -Werror 0 warnings, 116/116 JVM assertions incl. AppMetaService parity); runtime check still required for stable."
       },
-      "features": ["haptics-service", "data-driven-action-sheet", "alert-service", "toast-queue", "date-picker-service", "share-service", "clipboard-service", "biometric-service", "linking-service", "network-service", "keep-awake-service", "orientation-service", "device-state-service", "brightness-service", "locale-service", "screen-security-service", "theme-payload", "android-sdk36-bytecode-verified"]
+      "features": ["haptics-service", "data-driven-action-sheet", "alert-service", "toast-queue", "date-picker-service", "share-service", "clipboard-service", "biometric-service", "linking-service", "network-service", "keep-awake-service", "orientation-service", "device-state-service", "brightness-service", "locale-service", "screen-security-service", "app-meta-service", "theme-payload", "android-sdk36-bytecode-verified"]
     },
     {
       "id": "rn-expo-ios",
@@ -232,11 +240,11 @@
         "version": "^0.2.0"
       },
       "nativeCapabilities": {
-        "optional": ["haptics", "action-sheet", "alert", "date-picker", "share-sheet", "clipboard", "biometric", "safe-linking", "network-status", "keep-awake", "screen-orientation", "device-state", "screen-brightness", "locale", "screen-security"],
+        "optional": ["haptics", "action-sheet", "alert", "date-picker", "share-sheet", "clipboard", "biometric", "safe-linking", "network-status", "keep-awake", "screen-orientation", "device-state", "screen-brightness", "locale", "screen-security", "app-meta"],
         "requiresNativeRebuild": true,
-        "fallback": "Experimental — pending Tahoe Xcode live build; JS adapters (19/19 parity) degrade gracefully without throwing when absent."
+        "fallback": "Experimental — pending Tahoe Xcode live build; JS adapters (20/20 parity) degrade gracefully without throwing when absent."
       },
-      "features": ["expo-modules-bridge", "haptics-service", "data-driven-action-sheet", "alert-helper", "date-picker-helper", "share-helper", "clipboard-helper", "biometric-helper", "linking-helper", "network-helper", "keep-awake-helper", "orientation-helper", "device-state-helper", "brightness-helper", "locale-helper", "screen-security-helper"]
+      "features": ["expo-modules-bridge", "haptics-service", "data-driven-action-sheet", "alert-helper", "date-picker-helper", "share-helper", "clipboard-helper", "biometric-helper", "linking-helper", "network-helper", "keep-awake-helper", "orientation-helper", "device-state-helper", "brightness-helper", "locale-helper", "screen-security-helper", "app-meta-helper"]
     },
     {
       "id": "uni-uts-mp-weixin",

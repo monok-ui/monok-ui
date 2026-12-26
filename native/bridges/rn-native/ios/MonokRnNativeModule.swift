@@ -387,5 +387,16 @@ public final class MonokRnNativeModule: Module {
             let snap = MonokScreenSecurityService.shared.snapshot()
             return ["isProtected": snap.isProtected, "activeTags": snap.activeTags, "isScreenCaptured": snap.isScreenCaptured]
         }
+
+        Function("getAppMetaSnapshot") { () -> [String: Any] in
+            let snap = MonokAppMetaService.shared.currentSnapshot()
+            return [
+                "appVersion": snap.appVersion,
+                "buildNumber": snap.buildNumber,
+                "bundleId": snap.bundleId,
+                "installChannel": snap.installChannel.rawValue,
+                "isDebugBuild": snap.isDebugBuild
+            ]
+        }
     }
 }

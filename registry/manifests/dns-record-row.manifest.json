@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1",
+  "id": "@community/dns-record-row",
+  "name": "DNS Record Row",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok Community Example",
+  "repository": "https://github.com/monok-ui-community/dns-record-row",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "19th independent community template: zero-blur DNS zone record row with A/AAAA/CNAME/MX/TXT type badge, host, truncated value with copy action, TTL readout, propagation status, and forced-colors mode.",
+    "useWhen": [
+      "Displaying custom domain DNS configuration rows inside SaaS hosting/developer dashboards"
+    ],
+    "avoidWhen": [
+      "Editable spreadsheet-style bulk DNS zone tables"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/dns-record-row/react-web/DnsRecordRow.tsx",
+          "target": "src/components/monok/DnsRecordRow.tsx",
+          "sha256": "d5e7d2b08ae49183f5933456f57d6dd340a66a7d493702617dd208860bd6dc63"
+        },
+        {
+          "source": "sources/dns-record-row/react-web/dns-record-row.css",
+          "target": "src/components/monok/dns-record-row.css",
+          "sha256": "c8ecf1c1af617f2f1e16e85c3a5ee3538f27592963a4fd2cbe0aaa5bd14d3ce7"
+        }
+      ],
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["zero-core-coupling", "dns-status", "rtl-logical-css", "forced-colors-hcm"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/dns-record-row/vue-web/DnsRecordRow.vue",
+          "target": "src/components/monok/DnsRecordRow.vue",
+          "sha256": "17587ec2d54522b74117307aa151ac885cecdfd7390590d06e814902af29f6d1"
+        },
+        {
+          "source": "sources/dns-record-row/react-web/dns-record-row.css",
+          "target": "src/components/monok/dns-record-row.css",
+          "sha256": "c8ecf1c1af617f2f1e16e85c3a5ee3538f27592963a4fd2cbe0aaa5bd14d3ce7"
+        }
+      ],
+      "peerDependencies": { "vue": "^3.5.0" },
+      "features": ["zero-core-coupling", "dns-status", "rtl-logical-css", "forced-colors-hcm"]
+    }
+  ]
+}

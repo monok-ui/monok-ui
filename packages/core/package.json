@@ -386,6 +386,22 @@
     "./stepper-form": {
       "types": "./dist/machines/stepper-form.d.ts",
       "import": "./dist/machines/stepper-form.js"
+    },
+    "./marquee": {
+      "types": "./dist/machines/marquee.d.ts",
+      "import": "./dist/machines/marquee.js"
+    },
+    "./color-area": {
+      "types": "./dist/machines/color-area.d.ts",
+      "import": "./dist/machines/color-area.js"
+    },
+    "./listbox": {
+      "types": "./dist/machines/listbox.d.ts",
+      "import": "./dist/machines/listbox.js"
+    },
+    "./qr-card": {
+      "types": "./dist/machines/qr-card.d.ts",
+      "import": "./dist/machines/qr-card.js"
     }
   },
   "scripts": {

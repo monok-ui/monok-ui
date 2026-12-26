@@ -411,5 +411,16 @@ class MonokRnNativeModule : Module() {
             val snap = MonokScreenSecurityService.snapshot()
             mapOf("isProtected" to snap.isProtected, "activeTags" to snap.activeTags, "isScreenCaptured" to snap.isScreenCaptured)
         }
+
+        Function("getAppMetaSnapshot") {
+            val snap = MonokAppMetaService.currentSnapshot(appContext.currentActivity)
+            mapOf(
+                "appVersion" to snap.appVersion,
+                "buildNumber" to snap.buildNumber,
+                "bundleId" to snap.bundleId,
+                "installChannel" to snap.installChannel.wireName,
+                "isDebugBuild" to snap.isDebugBuild
+            )
+        }
     }
 }

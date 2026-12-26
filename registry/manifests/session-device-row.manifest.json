@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1",
+  "id": "@community/session-device-row",
+  "name": "Session Device Row",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok Community Example",
+  "repository": "https://github.com/monok-ui-community/session-device-row",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "18th independent community template: zero-blur active login session device row displaying device/browser, location, last-active timestamp, Current badge, Sign out trigger, and forced-colors mode.",
+    "useWhen": [
+      "Listing active user login sessions inside account security settings"
+    ],
+    "avoidWhen": [
+      "Historical security event audit trails without session actions (use @community/audit-log-entry)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/session-device-row/react-web/SessionDeviceRow.tsx",
+          "target": "src/components/monok/SessionDeviceRow.tsx",
+          "sha256": "6fcb7a1cfce650d8702b456d19f2fc5baa39b5863011d0f8f8e44f21bf82e4c5"
+        },
+        {
+          "source": "sources/session-device-row/react-web/session-device-row.css",
+          "target": "src/components/monok/session-device-row.css",
+          "sha256": "5f50dfb9651fac81ad4c66cb343b902d660510e349d5d3b84d039b53451336bb"
+        }
+      ],
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["zero-core-coupling", "session-security", "rtl-logical-css", "forced-colors-hcm"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/session-device-row/vue-web/SessionDeviceRow.vue",
+          "target": "src/components/monok/SessionDeviceRow.vue",
+          "sha256": "358b423041f0e88474d7b159ff35a168acd620211a747915b65fdd884309c838"
+        },
+        {
+          "source": "sources/session-device-row/react-web/session-device-row.css",
+          "target": "src/components/monok/session-device-row.css",
+          "sha256": "5f50dfb9651fac81ad4c66cb343b902d660510e349d5d3b84d039b53451336bb"
+        }
+      ],
+      "peerDependencies": { "vue": "^3.5.0" },
+      "features": ["zero-core-coupling", "session-security", "rtl-logical-css", "forced-colors-hcm"]
+    }
+  ]
+}

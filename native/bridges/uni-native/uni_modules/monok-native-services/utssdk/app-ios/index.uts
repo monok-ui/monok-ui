@@ -50,7 +50,10 @@ import {
   EnableScreenSecurity,
   DisableScreenSecurity,
   ReleaseAllScreenSecurity,
-  GetScreenSecuritySnapshot
+  GetScreenSecuritySnapshot,
+  AppInstallChannel,
+  AppMetaSnapshot,
+  GetAppMetaSnapshot
 } from '../interface.uts';
 import {
   MonokHapticsService,
@@ -80,6 +83,7 @@ import {
   MonokBrightnessService,
   MonokLocaleService,
   MonokScreenSecurityService,
+  MonokAppMetaService,
   MonokThemePayload as SwiftThemePayload
 } from 'MonokNativeCore';
 
@@ -449,4 +453,24 @@ export const releaseAllScreenSecurity: ReleaseAllScreenSecurity = function (): S
 export const getScreenSecuritySnapshot: GetScreenSecuritySnapshot = function (): ScreenSecuritySnapshot {
   const snap = MonokScreenSecurityService.shared.snapshot();
   return { isProtected: snap.isProtected, activeTags: snap.activeTags, isScreenCaptured: snap.isScreenCaptured };
+};
+
+export const getAppMetaSnapshot: GetAppMetaSnapshot = function (): AppMetaSnapshot {
+  const snap = MonokAppMetaService.shared.currentSnapshot();
+  const rawCh = snap.installChannel.rawValue;
+  const installChannel: AppInstallChannel =
+    rawCh == 'debug'
+      ? 'debug'
+      : rawCh == 'testflight'
+        ? 'testflight'
+        : rawCh == 'appstore'
+          ? 'appstore'
+          : 'unknown';
+  return {
+    appVersion: snap.appVersion,
+    buildNumber: snap.buildNumber,
+    bundleId: snap.bundleId,
+    installChannel,
+    isDebugBuild: snap.isDebugBuild
+  };
 };

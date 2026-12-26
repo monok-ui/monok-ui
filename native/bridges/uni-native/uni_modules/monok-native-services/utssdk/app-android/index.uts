@@ -52,7 +52,10 @@ import {
   EnableScreenSecurity,
   DisableScreenSecurity,
   ReleaseAllScreenSecurity,
-  GetScreenSecuritySnapshot
+  GetScreenSecuritySnapshot,
+  AppInstallChannel,
+  AppMetaSnapshot,
+  GetAppMetaSnapshot
 } from '../interface.uts';
 import MonokHapticsService from 'monok.core.MonokHapticsService';
 import MonokHapticStyleKt from 'monok.core.MonokHapticStyle';
@@ -82,6 +85,7 @@ import MonokDeviceStateService from 'monok.core.MonokDeviceStateService';
 import MonokBrightnessService from 'monok.core.MonokBrightnessService';
 import MonokLocaleService from 'monok.core.MonokLocaleService';
 import MonokScreenSecurityService from 'monok.core.MonokScreenSecurityService';
+import MonokAppMetaService from 'monok.core.MonokAppMetaService';
 import MonokThemePayloadKt from 'monok.core.MonokThemePayload';
 
 function mapDismissReason(reason: ActionSheetDismissReasonKt): ActionSheetDismissReason {
@@ -458,4 +462,25 @@ export const releaseAllScreenSecurity: ReleaseAllScreenSecurity = function (): S
 export const getScreenSecuritySnapshot: GetScreenSecuritySnapshot = function (): ScreenSecuritySnapshot {
   const snap = MonokScreenSecurityService.snapshot();
   return { isProtected: snap.isProtected, activeTags: snap.activeTags, isScreenCaptured: snap.isScreenCaptured };
+};
+
+export const getAppMetaSnapshot: GetAppMetaSnapshot = function (): AppMetaSnapshot {
+  const activity = UTSAndroid.getUniActivity();
+  const snap = MonokAppMetaService.currentSnapshot(activity);
+  const rawCh = snap.installChannel.wireName;
+  const installChannel: AppInstallChannel =
+    rawCh == 'debug'
+      ? 'debug'
+      : rawCh == 'play'
+        ? 'play'
+        : rawCh == 'sideload'
+          ? 'sideload'
+          : 'unknown';
+  return {
+    appVersion: snap.appVersion,
+    buildNumber: snap.buildNumber,
+    bundleId: snap.bundleId,
+    installChannel,
+    isDebugBuild: snap.isDebugBuild
+  };
 };

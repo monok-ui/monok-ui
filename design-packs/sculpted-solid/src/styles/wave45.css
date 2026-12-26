@@ -1,0 +1,56 @@
+/* Sculpted Solid — Wave 45: Marquee & 2D ColorArea (zero-blur, RTL logical CSS, forced-colors) */
+
+[data-mk-design="solid"] [data-scope="marquee"][data-part="root"] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+  padding-block: 10px;
+  padding-inline: 14px;
+  border-radius: var(--mk-solid-radius-card, 12px);
+  background: var(--mk-solid-surface, #ffffff);
+  color: var(--mk-solid-fg-primary, #10131a);
+  box-shadow: inset 0 0 0 1px var(--mk-solid-border-hairline, rgba(16, 19, 26, 0.1));
+}
+
+[data-mk-design="solid"] [data-scope="marquee"] [data-part="track"] {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 16px;
+  white-space: nowrap;
+}
+
+[data-mk-design="solid"] [data-scope="color-area"][data-part="root"] {
+  position: relative;
+  inline-size: 200px;
+  block-size: 160px;
+  border-radius: var(--mk-solid-radius-card, 12px);
+  background: var(--mk-solid-surface-subtle, #f4f6fa);
+  box-shadow: inset 0 0 0 1px var(--mk-solid-border-hairline, rgba(16, 19, 26, 0.12));
+  touch-action: none;
+}
+
+[data-mk-design="solid"] [data-scope="color-area"] [data-part="thumb"] {
+  position: absolute;
+  inline-size: 16px;
+  block-size: 16px;
+  border-radius: 999px;
+  background: var(--mk-solid-surface, #ffffff);
+  box-shadow: inset 0 0 0 2px var(--mk-solid-accent, #2563eb);
+  transform: translate(-50%, 50%);
+}
+
+[data-mk-design="solid"] [data-scope="color-area"] [data-part="thumb"]:focus-visible {
+  outline: 2px solid var(--mk-solid-accent, #2563eb);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  [data-mk-design="solid"] [data-scope="marquee"][data-part="root"],
+  [data-mk-design="solid"] [data-scope="color-area"][data-part="root"],
+  [data-mk-design="solid"] [data-scope="color-area"] [data-part="thumb"] {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+}

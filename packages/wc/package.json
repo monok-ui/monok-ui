@@ -533,6 +533,26 @@
       "types": "./dist/countdown-button-register.d.ts",
       "import": "./dist/countdown-button-register.js",
       "default": "./dist/countdown-button-register.js"
+    },
+    "./disclosure-group": {
+      "types": "./dist/disclosure-group.d.ts",
+      "import": "./dist/disclosure-group.js",
+      "default": "./dist/disclosure-group.js"
+    },
+    "./disclosure-group/register": {
+      "types": "./dist/disclosure-group-register.d.ts",
+      "import": "./dist/disclosure-group-register.js",
+      "default": "./dist/disclosure-group-register.js"
+    },
+    "./inline-confirm": {
+      "types": "./dist/inline-confirm.d.ts",
+      "import": "./dist/inline-confirm.js",
+      "default": "./dist/inline-confirm.js"
+    },
+    "./inline-confirm/register": {
+      "types": "./dist/inline-confirm-register.d.ts",
+      "import": "./dist/inline-confirm-register.js",
+      "default": "./dist/inline-confirm-register.js"
     }
   },
   "files": [

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  compareAppSemver,
   createHapticsService,
   createNativeBiometricService,
   createNativeBrightnessService,
@@ -7,6 +8,7 @@ import {
   createNativeKeepAwakeService,
   createNativeOrientationService,
   createNativeScreenSecurityService,
+  getNativeAppMetaSnapshot,
   getNativeDevicePowerThermalSnapshot,
   getNativeLocaleSnapshot,
   getNativeNetworkSnapshot,
@@ -577,5 +579,37 @@ describe('@monok-ui/rn-native', () => {
     expect(svc.enable('card').activeTags).toEqual(['card', 'otp']);
     expect(svc.disable('otp').isProtected).toBe(true);
     expect(svc.releaseAll().isProtected).toBe(false);
+  });
+
+  it('reads native app meta snapshot and compares semver with iOS/Android parity', () => {
+    expect(compareAppSemver('v1.2.3', '1.2.3')).toBe(0);
+    expect(compareAppSemver('1.2.0', '1.10.0')).toBe(-1);
+    expect(compareAppSemver('2.0.0-beta.1', '1.9.9')).toBe(1);
+    expect(getNativeAppMetaSnapshot(null)).toEqual({
+      appVersion: '0.0.0',
+      buildNumber: '0',
+      bundleId: 'unknown',
+      installChannel: 'unknown',
+      isDebugBuild: false,
+      usedNative: false,
+    });
+    const bridge: MonokRnNativeModuleInterface = {
+      isAvailable: () => true,
+      triggerHaptic: () => true,
+      presentActionSheet: async () => true,
+      dismissActionSheet: () => {},
+      getAppMetaSnapshot: () => ({
+        appVersion: '2.4.1',
+        buildNumber: '402',
+        bundleId: 'ui.monok.app',
+        installChannel: 'testflight',
+        isDebugBuild: false,
+      }),
+    };
+    expect(getNativeAppMetaSnapshot(bridge)).toMatchObject({
+      appVersion: '2.4.1',
+      installChannel: 'testflight',
+      usedNative: true,
+    });
   });
 });

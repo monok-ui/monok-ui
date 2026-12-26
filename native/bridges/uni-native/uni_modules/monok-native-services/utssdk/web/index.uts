@@ -46,7 +46,9 @@ import {
   EnableScreenSecurity,
   DisableScreenSecurity,
   ReleaseAllScreenSecurity,
-  GetScreenSecuritySnapshot
+  GetScreenSecuritySnapshot,
+  AppMetaSnapshot,
+  GetAppMetaSnapshot
 } from '../interface.uts';
 
 export const triggerHaptic: TriggerHaptic = function (_style: MonokHapticStyle): boolean {
@@ -224,4 +226,14 @@ export const releaseAllScreenSecurity: ReleaseAllScreenSecurity = function (): S
 };
 export const getScreenSecuritySnapshot: GetScreenSecuritySnapshot = function (): ScreenSecuritySnapshot {
   return { isProtected: false, activeTags: [], isScreenCaptured: false };
+};
+
+export const getAppMetaSnapshot: GetAppMetaSnapshot = function (): AppMetaSnapshot {
+  return {
+    appVersion: '0.0.0',
+    buildNumber: '0',
+    bundleId: typeof location !== 'undefined' && location.hostname ? location.hostname : 'web',
+    installChannel: 'unknown',
+    isDebugBuild: false
+  };
 };

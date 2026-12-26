@@ -471,4 +471,18 @@ final class MonokNativeCoreTests: XCTestCase {
         XCTAssertFalse(cleared.isProtected)
         XCTAssertEqual(rec.values, [true, false])
     }
+
+    func testAppMetaServiceParsesSemverAndInfersChannel() {
+        XCTAssertEqual(MonokAppMetaService.compareSemver("v1.2.3", "1.2.3"), 0)
+        XCTAssertEqual(MonokAppMetaService.compareSemver("1.2.0", "1.10.0"), -1)
+        XCTAssertEqual(MonokAppMetaService.compareSemver("2.0.0-beta.1", "1.9.9"), 1)
+        XCTAssertEqual(MonokAppMetaService.inferChannel(isDebug: true, receiptLastPathComponent: "receipt"), .debug)
+        XCTAssertEqual(MonokAppMetaService.inferChannel(isDebug: false, receiptLastPathComponent: "sandboxReceipt"), .testflight)
+        XCTAssertEqual(MonokAppMetaService.inferChannel(isDebug: false, receiptLastPathComponent: "receipt"), .appstore)
+        XCTAssertEqual(MonokAppMetaService.inferChannel(isDebug: false, receiptLastPathComponent: nil), .unknown)
+
+        let snap = MonokAppMetaService.shared.currentSnapshot()
+        XCTAssertFalse(snap.appVersion.isEmpty)
+        XCTAssertFalse(snap.bundleId.isEmpty)
+    }
 }

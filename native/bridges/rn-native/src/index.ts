@@ -247,6 +247,22 @@ export interface ScreenSecuritySnapshot {
   isScreenCaptured: boolean;
 }
 
+export type AppInstallChannel =
+  | 'debug'
+  | 'testflight'
+  | 'appstore'
+  | 'play'
+  | 'sideload'
+  | 'unknown';
+
+export interface AppMetaSnapshot {
+  appVersion: string;
+  buildNumber: string;
+  bundleId: string;
+  installChannel: AppInstallChannel;
+  isDebugBuild: boolean;
+}
+
 export interface MonokRnNativeModuleInterface {
   isAvailable(): boolean;
   triggerHaptic(style: HapticStyle): boolean;
@@ -279,6 +295,7 @@ export interface MonokRnNativeModuleInterface {
   disableScreenSecurity?(tag?: string): ScreenSecuritySnapshot;
   releaseAllScreenSecurity?(): ScreenSecuritySnapshot;
   getScreenSecuritySnapshot?(): ScreenSecuritySnapshot;
+  getAppMetaSnapshot?(): AppMetaSnapshot;
   addListener?(
     eventName: 'onActionSheetEvent',
     listener: (event: ActionSheetEvent) => void
@@ -1094,4 +1111,44 @@ export function createNativeScreenSecurityService(
       }
     },
   };
+}
+
+/**
+ * Compares core `major.minor.patch` semver strings (`-1 | 0 | 1`) matching Swift/Kotlin parity.
+ */
+export function compareAppSemver(lhs: string, rhs: string): -1 | 0 | 1 {
+  const parse = (raw: string): [number, number, number] => {
+    const cleaned = raw.trim().replace(/^[vV]/, '').split(/[-+]/, 1)[0] ?? '';
+    const parts = cleaned ? cleaned.split('.').map((p) => Math.max(0, Number.parseInt(p, 10) || 0)) : [];
+    return [parts[0] ?? 0, parts[1] ?? 0, parts[2] ?? 0];
+  };
+  const a = parse(lhs);
+  const b = parse(rhs);
+  for (let i = 0; i < 3; i += 1) {
+    if (a[i]! < b[i]!) return -1;
+    if (a[i]! > b[i]!) return 1;
+  }
+  return 0;
+}
+
+/**
+ * Reads `MonokAppMetaService` version, build number, bundle/package ID, and install channel.
+ */
+export function getNativeAppMetaSnapshot(
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): AppMetaSnapshot & { usedNative: boolean } {
+  const fallback: AppMetaSnapshot & { usedNative: boolean } = {
+    appVersion: '0.0.0',
+    buildNumber: '0',
+    bundleId: 'unknown',
+    installChannel: 'unknown',
+    isDebugBuild: false,
+    usedNative: false,
+  };
+  if (!isNativeServiceAvailable(bridge) || !bridge?.getAppMetaSnapshot) return fallback;
+  try {
+    return { ...bridge.getAppMetaSnapshot(), usedNative: true };
+  } catch {
+    return fallback;
+  }
 }

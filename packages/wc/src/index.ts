@@ -334,3 +334,16 @@ export {
   registerMonokCountdownButton,
   type MonokCountdownButtonSendDetail,
 } from './countdown-button.js';
+export {
+  MONOK_DISCLOSURE_GROUP_TAG,
+  MonokDisclosureGroupElement,
+  registerMonokDisclosureGroup,
+  type MonokDisclosureGroupChangeDetail,
+} from './disclosure-group.js';
+export {
+  MONOK_INLINE_CONFIRM_TAG,
+  MonokInlineConfirmElement,
+  registerMonokInlineConfirm,
+  type MonokInlineConfirmPhase,
+  type MonokInlineConfirmDetail,
+} from './inline-confirm.js';

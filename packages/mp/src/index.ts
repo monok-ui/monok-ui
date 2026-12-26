@@ -26,3 +26,5 @@ export * from './stopwatch.js';
 export * from './shortcut-recorder.js';
 export * from './split-button.js';
 export * from './countdown-button.js';
+export * from './disclosure-group.js';
+export * from './inline-confirm.js';

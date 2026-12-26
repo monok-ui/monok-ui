@@ -92,3 +92,7 @@ export * from './machines/disclosure-group.js';
 export * from './machines/inline-confirm.js';
 export * from './machines/confirm-queue.js';
 export * from './machines/stepper-form.js';
+export * from './machines/marquee.js';
+export * from './machines/color-area.js';
+export * from './machines/listbox.js';
+export * from './machines/qr-card.js';

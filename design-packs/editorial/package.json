@@ -44,7 +44,9 @@
     "./stopwatch.css": "./dist/stopwatch.css",
     "./shortcut-recorder.css": "./dist/shortcut-recorder.css",
     "./split-button.css": "./dist/split-button.css",
-    "./countdown-button.css": "./dist/countdown-button.css"
+    "./countdown-button.css": "./dist/countdown-button.css",
+    "./disclosure-group.css": "./dist/disclosure-group.css",
+    "./inline-confirm.css": "./dist/inline-confirm.css"
   },
   "files": [
     "dist",
