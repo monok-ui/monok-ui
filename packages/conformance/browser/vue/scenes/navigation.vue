@@ -71,7 +71,7 @@ const steps = [
     <MkStepper
       :steps="steps"
       :current="1"
-      :on-step-click="(index: number, step: { id: string }) => add(`step:${index}:${step.id}`)"
+      @step-click="(index: number, step: { id: string }) => add(`step:${index}:${step.id}`)"
     />
 
     <MkStepper

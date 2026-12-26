@@ -862,7 +862,7 @@ test.describe('Stepper', () => {
 
     const accountBtn = horizontal.getByRole('button', { name: /Account/ });
     await accountBtn.click();
-    await expect(log(page)).toContainText('step:0:account');
+    await expect(log(page)).toHaveText('step:0:account');
     await expect(horizontal.getByRole('button', { name: /Billing/ })).toHaveCount(0);
     await expect(horizontal.getByRole('button', { name: /Review/ })).toHaveCount(0);
 
