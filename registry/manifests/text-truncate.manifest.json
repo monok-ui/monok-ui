@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/text-truncate",
+  "name": "Text Truncate & Truncated ID",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Zero-DOM code-point-safe end and middle truncation helpers plus zero-blur TruncatedIdText preserving file extensions, commit SHAs, and API-key suffixes.",
+    "useWhen": [
+      "Rendering long UUIDs, hashes, or filenames where prefix and extension/suffix both matter"
+    ],
+    "avoidWhen": [
+      "Multi-line collapsible body paragraphs (use ReadMore)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "core-es2022",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./text-truncate" },
+      "features": ["zero-dom", "code-point-safe", "middle-ellipsis"]
+    },
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave58" },
+      "features": ["truncated-id-text", "shortcut-chord-badge"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave58" },
+      "features": ["truncated-id-text", "shortcut-chord-badge"]
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "subpath": "./wave58" },
+      "features": ["truncated-id-text", "standalone-component"]
+    }
+  ]
+}

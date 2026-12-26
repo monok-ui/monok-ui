@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/debounce-query",
+  "name": "Debounced Query Machine",
+  "version": "0.1.0",
+  "kind": "behavior-contract",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "ai": {
+    "summary": "Zero-DOM debounced search-query state machine supporting deterministic FLUSH, immediate COMMIT_NOW, CANCEL rollback, and CLEAR.",
+    "useWhen": [
+      "Decoupling rapid input keystrokes from expensive search/filter queries in command palettes or data tables"
+    ],
+    "avoidWhen": [
+      "Simple uncontrolled text inputs (use @monok/solid-input)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "core-es2022",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./debounce-query" },
+      "features": ["zero-dom", "flush-cancel-clear", "deterministic-tests"]
+    }
+  ]
+}

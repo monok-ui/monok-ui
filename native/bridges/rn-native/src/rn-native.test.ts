@@ -12,6 +12,7 @@ import {
   getNativeAccessibilitySnapshot,
   getNativeAppMetaSnapshot,
   getNativeBatterySnapshot,
+  getNativeContrastReport,
   getNativeDeviceInfoSnapshot,
   getNativeDevicePowerThermalSnapshot,
   getNativeKeyboardInsetSnapshot,
@@ -26,6 +27,7 @@ import {
   presentNativeDatePicker,
   presentNativeShare,
   serializeThemePayload,
+  validateStorageEnvelope,
   type ActionSheetEvent,
   type ActionSheetRequest,
   type MonokRnNativeModuleInterface,
@@ -804,5 +806,36 @@ describe('@monok-ui/rn-native', () => {
     expect(parseSafeDeepLink('javascript:alert(1)', ['monok', 'https'], null).rejectionReason).toBe('blocked_scheme');
     expect(parseSafeDeepLink('https://monok.ui/a/../b', ['monok', 'https'], null).rejectionReason).toBe('path_traversal');
     expect(parseSafeDeepLink('https://user:pw@monok.ui/a', ['monok', 'https'], null).rejectionReason).toBe('credentials_blocked');
+  });
+
+  it('validates storage key charset, UTF-8 byte ceiling, and TTL expiration', () => {
+    expect(
+      validateStorageEnvelope('auth.token:v1', '{"ok":true}', {
+        expiresAtEpochMs: 2000,
+        nowEpochMs: 1000,
+        bridge: null,
+      })
+    ).toMatchObject({ isValid: true, isExpired: false, usedNative: false });
+    expect(validateStorageEnvelope('bad/key!', 'hi', { bridge: null }).rejectionReason).toBe('invalid_key');
+    expect(validateStorageEnvelope('big', '123456', { maxUtf8Bytes: 4, bridge: null }).rejectionReason).toBe(
+      'payload_too_large'
+    );
+    expect(
+      validateStorageEnvelope('ttl', 'v', { expiresAtEpochMs: 1000, nowEpochMs: 1500, bridge: null })
+    ).toMatchObject({ isValid: false, isExpired: true, rejectionReason: 'expired' });
+  });
+
+  it('computes exact WCAG 2.1 contrast ratios (0.04045 threshold) matching native core', () => {
+    expect(getNativeContrastReport('#000000', '#FFFFFF', null)).toEqual({
+      ratio: 21,
+      meetsAA: true,
+      meetsAALarge: true,
+      meetsAAA: true,
+      usedNative: false,
+    });
+    expect(getNativeContrastReport('#999999', '#AAAAAA', null)?.meetsAA).toBe(false);
+    expect(getNativeContrastReport('#bad', '#FFFFFF', null)?.meetsAA).toBe(false);
+    expect(getNativeContrastReport('not-a-color', '#FFFFFF', null)).toBeNull();
+    expect(getNativeContrastReport('12345z', '#FFFFFF', null)).toBeNull();
   });
 });

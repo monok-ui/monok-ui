@@ -329,6 +329,21 @@ export interface ParsedDeepLink {
   rejectionReason: string | null;
 }
 
+export interface StorageEnvelopeCheck {
+  isValid: boolean;
+  key: string;
+  byteLength: number;
+  isExpired: boolean;
+  rejectionReason: string | null;
+}
+
+export interface ContrastReport {
+  ratio: number;
+  meetsAA: boolean;
+  meetsAALarge: boolean;
+  meetsAAA: boolean;
+}
+
 export interface MonokRnNativeModuleInterface {
   isAvailable(): boolean;
   triggerHaptic(style: HapticStyle): boolean;
@@ -371,6 +386,13 @@ export interface MonokRnNativeModuleInterface {
   getKeyboardInsetSnapshot?(): KeyboardInsetSnapshot;
   getPermissionStatus?(capability: PermissionCapability): PermissionStatusSnapshot;
   parseDeepLink?(rawUrl: string, allowedSchemes?: string[]): ParsedDeepLink;
+  validateStorageEnvelope?(
+    key: string,
+    payload: string,
+    expiresAtEpochMs?: number,
+    maxUtf8Bytes?: number
+  ): StorageEnvelopeCheck;
+  computeContrastRatio?(fgHex: string, bgHex: string): ContrastReport | null;
   addListener?(
     eventName: 'onActionSheetEvent',
     listener: (event: ActionSheetEvent) => void
@@ -1455,6 +1477,105 @@ export function parseSafeDeepLink(
     path: parsed.pathname || '/',
     query,
     rejectionReason: null,
+    usedNative: false,
+  };
+}
+
+/**
+ * Pure JS + native storage envelope validator matching `MonokStorageEnvelopeService`.
+ */
+export function validateStorageEnvelope(
+  key: string,
+  payload: string,
+  options: {
+    expiresAtEpochMs?: number;
+    nowEpochMs?: number;
+    maxUtf8Bytes?: number;
+    bridge?: MonokRnNativeModuleInterface | null;
+  } = {}
+): StorageEnvelopeCheck & { usedNative: boolean } {
+  const bridge = options.bridge !== undefined ? options.bridge : registeredBridge;
+  if (isNativeServiceAvailable(bridge) && bridge?.validateStorageEnvelope) {
+    try {
+      return {
+        ...bridge.validateStorageEnvelope(key, payload, options.expiresAtEpochMs, options.maxUtf8Bytes),
+        usedNative: true,
+      };
+    } catch {
+      // Fall through to pure JS validation.
+    }
+  }
+  const byteLength = utf8ByteLength(payload);
+  if (!/^[a-zA-Z0-9._:-]{1,64}$/.test(key)) {
+    return { isValid: false, key, byteLength, isExpired: false, rejectionReason: 'invalid_key', usedNative: false };
+  }
+  const maxBytes =
+    options.maxUtf8Bytes !== undefined && Number.isFinite(options.maxUtf8Bytes) && options.maxUtf8Bytes > 0
+      ? Math.floor(options.maxUtf8Bytes)
+      : 65_536;
+  if (byteLength > maxBytes) {
+    return { isValid: false, key, byteLength, isExpired: false, rejectionReason: 'payload_too_large', usedNative: false };
+  }
+  if (options.expiresAtEpochMs !== undefined) {
+    const now = options.nowEpochMs ?? Date.now();
+    if (!Number.isFinite(options.expiresAtEpochMs) || !Number.isFinite(now) || options.expiresAtEpochMs <= 0) {
+      return { isValid: false, key, byteLength, isExpired: false, rejectionReason: 'invalid_expiration', usedNative: false };
+    }
+    const expired = now >= options.expiresAtEpochMs;
+    return {
+      isValid: !expired,
+      key,
+      byteLength,
+      isExpired: expired,
+      rejectionReason: expired ? 'expired' : null,
+      usedNative: false,
+    };
+  }
+  return { isValid: true, key, byteLength, isExpired: false, rejectionReason: null, usedNative: false };
+}
+
+function parseContrastRgb(raw: string): [number, number, number] | null {
+  let s = raw.trim().replace(/^#/, '');
+  if (!/^[0-9a-fA-F]+$/.test(s)) return null;
+  if (s.length === 3) s = s.split('').map((c) => c + c).join('');
+  if (s.length !== 6 && s.length !== 8) return null;
+  const val = Number.parseInt(s, 16);
+  if (!Number.isFinite(val)) return null;
+  const rgb = s.length === 8 ? val >>> 8 : val;
+  return [((rgb >> 16) & 0xff) / 255, ((rgb >> 8) & 0xff) / 255, (rgb & 0xff) / 255];
+}
+
+/**
+ * Exact WCAG 2.1 contrast ratio helper (`0.04045` threshold) matching `MonokContrastService`.
+ */
+export function getNativeContrastReport(
+  fgHex: string,
+  bgHex: string,
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): (ContrastReport & { usedNative: boolean }) | null {
+  if (isNativeServiceAvailable(bridge) && bridge?.computeContrastRatio) {
+    try {
+      const report = bridge.computeContrastRatio(fgHex, bgHex);
+      if (report) return { ...report, usedNative: true };
+    } catch {
+      // Fall through to pure JS WCAG 2.1 math.
+    }
+  }
+  const fg = parseContrastRgb(fgHex);
+  const bg = parseContrastRgb(bgHex);
+  if (!fg || !bg) return null;
+  const lum = (rgb: [number, number, number]) => {
+    const ch = (c: number) => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+    return 0.2126 * ch(rgb[0]) + 0.7152 * ch(rgb[1]) + 0.0722 * ch(rgb[2]);
+  };
+  const l1 = lum(fg);
+  const l2 = lum(bg);
+  const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  return {
+    ratio: Math.round(ratio * 100) / 100,
+    meetsAA: ratio >= 4.5,
+    meetsAALarge: ratio >= 3.0,
+    meetsAAA: ratio >= 7.0,
     usedNative: false,
   };
 }

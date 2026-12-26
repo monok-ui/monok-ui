@@ -485,5 +485,33 @@ public final class MonokRnNativeModule: Module {
                 "rejectionReason": parsed.rejectionReason as Any
             ]
         }
+
+        Function("validateStorageEnvelope") { (key: String, payload: String, expiresAtEpochMs: Double?, maxUtf8Bytes: Int?) -> [String: Any] in
+            let check = MonokStorageEnvelopeService.validate(
+                key: key,
+                payload: payload,
+                expiresAtEpochMs: expiresAtEpochMs,
+                maxUtf8Bytes: maxUtf8Bytes ?? MonokStorageEnvelopeService.defaultMaxUtf8Bytes
+            )
+            return [
+                "isValid": check.isValid,
+                "key": check.key,
+                "byteLength": check.byteLength,
+                "isExpired": check.isExpired,
+                "rejectionReason": check.rejectionReason as Any
+            ]
+        }
+
+        Function("computeContrastRatio") { (fgHex: String, bgHex: String) -> [String: Any]? in
+            guard let report = MonokContrastService.contrastRatio(fgHex: fgHex, bgHex: bgHex) else {
+                return nil
+            }
+            return [
+                "ratio": report.ratio,
+                "meetsAA": report.meetsAA,
+                "meetsAALarge": report.meetsAALarge,
+                "meetsAAA": report.meetsAAA
+            ]
+        }
     }
 }

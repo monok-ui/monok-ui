@@ -50,8 +50,10 @@ import {
   MONOK_SHORTCUT_RECORDER_TAG,
   MONOK_SLIDER_TAG,
   MONOK_SPLIT_BUTTON_TAG,
+  MONOK_STEPPER_NAV_TAG,
   MONOK_STEPS_BAR_TAG,
   MONOK_STEPS_PROGRESS_TAG,
+  MONOK_STICKY_HEADER_TAG,
   MONOK_STOPWATCH_TAG,
   MONOK_SWITCH_TAG,
   MONOK_TABS_TAG,
@@ -112,8 +114,10 @@ import {
   registerMonokShortcutRecorder,
   registerMonokSlider,
   registerMonokSplitButton,
+  registerMonokStepperNav,
   registerMonokStepsBar,
   registerMonokStepsProgress,
+  registerMonokStickyHeader,
   registerMonokStopwatch,
   registerMonokSwitch,
   registerMonokTabs,
@@ -207,9 +211,13 @@ import {
   type MonokSplitButtonElement,
   type MonokSplitButtonOpenChangeDetail,
   type MonokSplitButtonPrimaryActionDetail,
+  type MonokStepperNavChangeDetail,
+  type MonokStepperNavElement,
   type MonokStepsBarElement,
   type MonokStepsProgressElement,
   type MonokStepsProgressStepChangeDetail,
+  type MonokStickyHeaderElevatedDetail,
+  type MonokStickyHeaderElement,
   type MonokStopwatchChangeDetail,
   type MonokStopwatchElement,
   type MonokStopwatchLap,
@@ -5928,5 +5936,255 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     el.remove();
     el.setAttribute('selected-count', '0');
     expect(el.getAttribute('data-selected-count')).toBe('5');
+  });
+
+  it('applies asymmetric scroll hysteresis and emits mk-elevated-change on mk-wc-sticky-header', () => {
+    registerMonokStickyHeader();
+    const el = document.createElement(MONOK_STICKY_HEADER_TAG) as MonokStickyHeaderElement;
+    el.setAttribute('enter-px', '20');
+    el.setAttribute('exit-px', '8');
+    el.setAttribute('scroll-top', '0');
+
+    const title = document.createElement('span');
+    title.textContent = 'Monok UI';
+    el.appendChild(title);
+    document.body.appendChild(el);
+
+    const events: MonokStickyHeaderElevatedDetail[] = [];
+    el.addEventListener('mk-elevated-change', (ev) => {
+      events.push((ev as CustomEvent<MonokStickyHeaderElevatedDetail>).detail);
+    });
+
+    // Preserves child identity and starts resting
+    expect(el.firstChild).toBe(title);
+    expect(el.elevated).toBe(false);
+    expect(el.getAttribute('data-elevated')).toBe('false');
+    expect(el.getAttribute('data-state')).toBe('resting');
+
+    // Below enter-px stays resting
+    el.setAttribute('scroll-top', '19');
+    expect(el.elevated).toBe(false);
+    expect(events).toEqual([]);
+
+    // Reaches enter-px -> elevates
+    el.setAttribute('scroll-top', '20');
+    expect(el.elevated).toBe(true);
+    expect(el.getAttribute('data-elevated')).toBe('true');
+    expect(el.getAttribute('data-state')).toBe('elevated');
+
+    // Inside hysteresis deadband (between exit-px 8 and enter-px 20) stays elevated
+    el.setAttribute('scroll-top', '12');
+    expect(el.elevated).toBe(true);
+    el.setAttribute('scroll-top', '9');
+    expect(el.elevated).toBe(true);
+
+    // At/below exit-px -> rests
+    el.setAttribute('scroll-top', '8');
+    expect(el.elevated).toBe(false);
+    expect(el.getAttribute('data-elevated')).toBe('false');
+    expect(events).toEqual([{ elevated: true }, { elevated: false }]);
+  });
+
+  it('clamps exit-px to enter-px and ignores invalid numbers on mk-wc-sticky-header', () => {
+    registerMonokStickyHeader();
+    const el = document.createElement(MONOK_STICKY_HEADER_TAG) as MonokStickyHeaderElement;
+    el.setAttribute('enter-px', '10');
+    el.setAttribute('exit-px', '40');
+    el.setAttribute('scroll-top', '-5');
+    document.body.appendChild(el);
+
+    expect(el.enterPx).toBe(10);
+    expect(el.exitPx).toBe(10);
+    expect(el.scrollTop).toBe(0);
+    expect(el.elevated).toBe(false);
+
+    el.setAttribute('scroll-top', '10');
+    expect(el.elevated).toBe(true);
+    el.setAttribute('scroll-top', '9');
+    expect(el.elevated).toBe(false);
+  });
+
+  it('supports default enter-px=16 / exit-px=8 and preserves elevated initial state on mk-wc-sticky-header', () => {
+    registerMonokStickyHeader();
+    const el = document.createElement(MONOK_STICKY_HEADER_TAG) as MonokStickyHeaderElement;
+    el.setAttribute('scroll-top', '24');
+    document.body.appendChild(el);
+
+    expect(el.enterPx).toBe(16);
+    expect(el.exitPx).toBe(8);
+    expect(el.elevated).toBe(true);
+    expect(el.getAttribute('data-elevated')).toBe('true');
+
+    el.setAttribute('scroll-top', '10');
+    expect(el.elevated).toBe(true);
+    el.setAttribute('scroll-top', '6');
+    expect(el.elevated).toBe(false);
+  });
+
+  it('guards disconnected attributeChangedCallback and registers idempotently on mk-wc-sticky-header', () => {
+    expect(registerMonokStickyHeader()).toBe(false);
+    const el = document.createElement(MONOK_STICKY_HEADER_TAG) as MonokStickyHeaderElement;
+    el.setAttribute('scroll-top', '50');
+    expect(el.getAttribute('data-scope')).toBeNull();
+    expect(el.getAttribute('data-elevated')).toBeNull();
+
+    document.body.appendChild(el);
+    expect(el.getAttribute('data-scope')).toBe('sticky-header');
+    expect(el.getAttribute('data-elevated')).toBe('true');
+
+    el.remove();
+    el.setAttribute('scroll-top', '0');
+    expect(el.getAttribute('data-elevated')).toBe('true');
+  });
+
+  it('enhances [data-part="step"] buttons with aria-current="step" and emits mk-step-change on mk-wc-stepper-nav', () => {
+    registerMonokStepperNav();
+    const el = document.createElement(MONOK_STEPPER_NAV_TAG) as MonokStepperNavElement;
+    el.setAttribute('current-index', '0');
+
+    const s0 = document.createElement('button');
+    s0.type = 'button';
+    s0.setAttribute('data-part', 'step');
+    s0.setAttribute('data-step-id', 'account');
+    s0.textContent = 'Account';
+    const s1 = document.createElement('button');
+    s1.type = 'button';
+    s1.setAttribute('data-part', 'step');
+    s1.setAttribute('data-step-id', 'plan');
+    s1.textContent = 'Plan';
+    const s2 = document.createElement('button');
+    s2.type = 'button';
+    s2.setAttribute('data-part', 'step');
+    s2.setAttribute('data-step-id', 'review');
+    s2.textContent = 'Review';
+
+    el.append(s0, s1, s2);
+    document.body.appendChild(el);
+
+    // Non-destructive child identity
+    expect(el.children[0]).toBe(s0);
+    expect(el.children[1]).toBe(s1);
+    expect(el.children[2]).toBe(s2);
+    expect(el.getAttribute('role')).toBe('navigation');
+    expect(s0.getAttribute('aria-current')).toBe('step');
+    expect(s1.hasAttribute('aria-current')).toBe(false);
+    expect(s0.getAttribute('data-state')).toBe('current');
+    expect(s1.getAttribute('data-state')).toBe('upcoming');
+
+    const events: MonokStepperNavChangeDetail[] = [];
+    el.addEventListener('mk-step-change', (ev) => {
+      events.push((ev as CustomEvent<MonokStepperNavChangeDetail>).detail);
+    });
+
+    // Non-linear allows direct jump to step 2
+    s2.click();
+    expect(el.currentIndex).toBe(2);
+    expect(s0.getAttribute('data-state')).toBe('completed');
+    expect(s1.getAttribute('data-state')).toBe('completed');
+    expect(s2.getAttribute('aria-current')).toBe('step');
+    expect(s0.hasAttribute('aria-current')).toBe(false);
+    expect(events).toEqual([{ index: 2, id: 'review' }]);
+  });
+
+  it('enforces linear progression guard and allows revisiting reached steps on mk-wc-stepper-nav', () => {
+    registerMonokStepperNav();
+    const el = document.createElement(MONOK_STEPPER_NAV_TAG) as MonokStepperNavElement;
+    el.setAttribute('linear', '');
+    el.setAttribute('current-index', '0');
+
+    const steps = ['a', 'b', 'c'].map((id) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('data-part', 'step');
+      btn.setAttribute('data-step-id', id);
+      btn.textContent = id.toUpperCase();
+      return btn;
+    });
+    el.append(...steps);
+    document.body.appendChild(el);
+
+    const events: MonokStepperNavChangeDetail[] = [];
+    el.addEventListener('mk-step-change', (ev) => {
+      events.push((ev as CustomEvent<MonokStepperNavChangeDetail>).detail);
+    });
+
+    // Step 2 locked while at 0
+    expect(steps[2]!.disabled).toBe(true);
+    expect(el.goTo(2)).toBe(false);
+    expect(el.currentIndex).toBe(0);
+
+    // Advance 0 -> 1 unlocks step 2
+    steps[1]!.click();
+    expect(el.currentIndex).toBe(1);
+    expect(steps[2]!.disabled).toBe(false);
+
+    // Revisit 0, then jump forward to unlocked 2
+    steps[0]!.click();
+    expect(el.currentIndex).toBe(0);
+    expect(steps[2]!.disabled).toBe(false);
+    steps[2]!.click();
+    expect(el.currentIndex).toBe(2);
+    expect(events).toEqual([
+      { index: 1, id: 'b' },
+      { index: 0, id: 'a' },
+      { index: 2, id: 'c' },
+    ]);
+  });
+
+  it('skips individually disabled step buttons even across host disable toggles on mk-wc-stepper-nav', () => {
+    registerMonokStepperNav();
+    const el = document.createElement(MONOK_STEPPER_NAV_TAG) as MonokStepperNavElement;
+    el.setAttribute('linear', '');
+
+    const s0 = document.createElement('button');
+    s0.type = 'button';
+    s0.setAttribute('data-part', 'step');
+    s0.setAttribute('data-step-id', 'one');
+    const s1 = document.createElement('button');
+    s1.type = 'button';
+    s1.setAttribute('data-part', 'step');
+    s1.setAttribute('data-step-id', 'two');
+    s1.disabled = true;
+    const s2 = document.createElement('button');
+    s2.type = 'button';
+    s2.setAttribute('data-part', 'step');
+    s2.setAttribute('data-step-id', 'three');
+
+    el.append(s0, s1, s2);
+    document.body.appendChild(el);
+
+    // Next enabled step after 0 skips disabled s1 -> s2 is unlocked
+    expect(s1.disabled).toBe(true);
+    expect(s2.disabled).toBe(false);
+    expect(el.goTo(1)).toBe(false);
+    expect(el.goTo(2)).toBe(true);
+    expect(el.currentIndex).toBe(2);
+
+    // Host disable/re-enable preserves s1 disabled
+    el.setAttribute('disabled', '');
+    expect(s0.disabled).toBe(true);
+    expect(s1.disabled).toBe(true);
+    expect(s2.disabled).toBe(true);
+
+    el.removeAttribute('disabled');
+    expect(s0.disabled).toBe(false);
+    expect(s1.disabled).toBe(true);
+    expect(s2.disabled).toBe(false);
+  });
+
+  it('guards disconnected attributeChangedCallback and registers idempotently on mk-wc-stepper-nav', () => {
+    expect(registerMonokStepperNav()).toBe(false);
+    const el = document.createElement(MONOK_STEPPER_NAV_TAG) as MonokStepperNavElement;
+    el.setAttribute('current-index', '2');
+    expect(el.getAttribute('data-scope')).toBeNull();
+    expect(el.getAttribute('data-current-index')).toBeNull();
+
+    document.body.appendChild(el);
+    expect(el.getAttribute('data-scope')).toBe('stepper-nav');
+    expect(el.getAttribute('data-current-index')).toBe('0');
+
+    el.remove();
+    el.setAttribute('current-index', '3');
+    expect(el.getAttribute('data-current-index')).toBe('0');
   });
 });

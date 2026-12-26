@@ -9,6 +9,7 @@ import {
   createIndexBarModel,
   createMpActionBarModel,
   createMpAngleSliderModel,
+  createMpBatchSelectModel,
   createMpColorAreaModel,
   createMpColorSwatchModel,
   createMpCopyFeedbackModel,
@@ -29,6 +30,7 @@ import {
   createMpShortcutRecorderModel,
   createMpSplitButtonModel,
   createMpStepsProgressModel,
+  createMpStickyHeaderModel,
   createMpStopwatchModel,
   createMpTagInputModel,
   createMpTimeFieldModel,
@@ -58,6 +60,7 @@ import {
   pickMpReadableCheckColor,
   pointerMpAngleFromCenter,
   resolveMpNavigationRailMode,
+  resolveMpStickyElevation,
   validateField,
   validateForm,
 } from './index.js';
@@ -3001,5 +3004,191 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     unsub();
     model.clear();
     expect(seen).toEqual([5]);
+  });
+
+  it('applies asymmetric hysteresis and clamps exitPx <= enterPx in resolveMpStickyElevation', () => {
+    expect(
+      resolveMpStickyElevation({ scrollTop: 15, currentElevated: false, enterPx: 16, exitPx: 8 })
+    ).toBe(false);
+    expect(
+      resolveMpStickyElevation({ scrollTop: 16, currentElevated: false, enterPx: 16, exitPx: 8 })
+    ).toBe(true);
+    // Deadband holds elevated state
+    expect(
+      resolveMpStickyElevation({ scrollTop: 12, currentElevated: true, enterPx: 16, exitPx: 8 })
+    ).toBe(true);
+    expect(
+      resolveMpStickyElevation({ scrollTop: 9, currentElevated: true, enterPx: 16, exitPx: 8 })
+    ).toBe(true);
+    expect(
+      resolveMpStickyElevation({ scrollTop: 8, currentElevated: true, enterPx: 16, exitPx: 8 })
+    ).toBe(false);
+    // exitPx > enterPx clamps to enterPx
+    expect(
+      resolveMpStickyElevation({ scrollTop: 9, currentElevated: true, enterPx: 10, exitPx: 40 })
+    ).toBe(false);
+    expect(
+      resolveMpStickyElevation({ scrollTop: -10, currentElevated: true, enterPx: 16, exitPx: 8 })
+    ).toBe(false);
+  });
+
+  it('tracks elevated changes, threshold updates, and reset in createMpStickyHeaderModel', () => {
+    const changes: boolean[] = [];
+    const model = createMpStickyHeaderModel({
+      enterPx: 24,
+      exitPx: 10,
+      onElevatedChange: (val) => changes.push(val),
+    });
+
+    expect(model.getSnapshot()).toEqual({
+      scrollTop: 0,
+      elevated: false,
+      enterPx: 24,
+      exitPx: 10,
+    });
+    expect(model.setScrollTop(Number.NaN)).toBe(false);
+    expect(model.setScrollTop(24)).toBe(true);
+    expect(model.getSnapshot().elevated).toBe(true);
+    // Hysteresis holds at 14
+    expect(model.setScrollTop(14)).toBe(true);
+    expect(model.getSnapshot().elevated).toBe(true);
+    // Raising exit threshold past current scrollTop drops elevation
+    expect(model.setThresholds(20, 15)).toBe(true);
+    expect(model.getSnapshot().elevated).toBe(false);
+    expect(model.setThresholds(Number.NaN, 5)).toBe(false);
+
+    model.setScrollTop(40);
+    expect(model.reset()).toBe(true);
+    expect(model.getSnapshot().scrollTop).toBe(0);
+    expect(model.getSnapshot().elevated).toBe(false);
+    expect(changes).toEqual([true, false, true, false]);
+  });
+
+  it('supports default thresholds and initial elevated scrollTop in createMpStickyHeaderModel', () => {
+    const model = createMpStickyHeaderModel({ defaultScrollTop: 30 });
+    expect(model.getSnapshot()).toEqual({
+      scrollTop: 30,
+      elevated: true,
+      enterPx: 16,
+      exitPx: 8,
+    });
+    expect(model.setScrollTop(10)).toBe(true);
+    expect(model.getSnapshot().elevated).toBe(true);
+    expect(model.setScrollTop(8)).toBe(true);
+    expect(model.getSnapshot().elevated).toBe(false);
+  });
+
+  it('notifies and unsubscribes cleanly in createMpStickyHeaderModel', () => {
+    const seen: boolean[] = [];
+    const model = createMpStickyHeaderModel({ enterPx: 10, exitPx: 4 });
+    const unsub = model.subscribe((snap) => seen.push(snap.elevated));
+    model.setScrollTop(12);
+    unsub();
+    model.setScrollTop(0);
+    expect(seen).toEqual([true]);
+  });
+
+  it('toggles single items, skips disabled items, and memoizes selectedIds in createMpBatchSelectModel', () => {
+    const model = createMpBatchSelectModel({
+      items: [
+        { id: 'a' },
+        { id: 'b', disabled: true },
+        { id: 'c' },
+        { id: 'd' },
+      ],
+    });
+
+    const initialRef = model.getSnapshot().selectedIds;
+    expect(initialRef).toEqual([]);
+    expect(model.toggle('b')).toBe(false);
+    // Unchanged selection keeps identical memoized array reference
+    expect(model.getSnapshot().selectedIds).toBe(initialRef);
+
+    expect(model.toggle('a')).toBe(true);
+    const refAfterA = model.getSnapshot().selectedIds;
+    expect(refAfterA).toEqual(['a']);
+    expect(refAfterA).not.toBe(initialRef);
+    expect(model.getSnapshot()).toMatchObject({
+      selectedCount: 1,
+      selectableCount: 3,
+      allSelected: false,
+      indeterminate: true,
+    });
+    // Reading snapshot twice returns the exact same memoized array reference
+    expect(model.getSnapshot().selectedIds).toBe(refAfterA);
+
+    expect(model.toggle('a')).toBe(true);
+    expect(model.getSnapshot().selectedIds).toEqual([]);
+  });
+
+  it('supports Shift-range selection skipping disabled items in createMpBatchSelectModel', () => {
+    const model = createMpBatchSelectModel({
+      items: [
+        { id: '1' },
+        { id: '2', disabled: true },
+        { id: '3' },
+        { id: '4' },
+        { id: '5' },
+      ],
+    });
+
+    model.toggle('1');
+    expect(model.toggle('4', true)).toBe(true);
+    expect(model.getSnapshot().selectedIds).toEqual(['1', '3', '4']);
+    expect(model.getSnapshot().anchorId).toBe('4');
+
+    // Backward range from anchor '4' to '1' keeps selection idempotent
+    expect(model.selectRange('5', '3')).toBe(true);
+    expect(model.getSnapshot().selectedIds).toEqual(['1', '3', '4', '5']);
+    expect(model.selectRange('missing', '1')).toBe(false);
+  });
+
+  it('handles selectAll, clear, setItems pruning, and reset in createMpBatchSelectModel', () => {
+    const changes: string[][] = [];
+    const model = createMpBatchSelectModel({
+      items: [
+        { id: 'x' },
+        { id: 'y', disabled: true },
+        { id: 'z' },
+      ],
+      defaultSelectedIds: ['x', 'y'],
+      onSelectionChange: (ids) => changes.push([...ids]),
+    });
+
+    // Disabled default ID 'y' ignored
+    expect(model.getSnapshot().selectedIds).toEqual(['x']);
+    expect(model.selectAll()).toBe(true);
+    expect(model.selectAll()).toBe(false);
+    expect(model.getSnapshot()).toMatchObject({
+      selectedIds: ['x', 'z'],
+      allSelected: true,
+      indeterminate: false,
+    });
+
+    // setItems prunes disabled/removed IDs
+    model.setItems([{ id: 'x', disabled: true }, { id: 'z' }]);
+    expect(model.getSnapshot().selectedIds).toEqual(['z']);
+
+    expect(model.clear()).toBe(true);
+    expect(model.clear()).toBe(false);
+    expect(model.getSnapshot().selectedIds).toEqual([]);
+
+    // Restore original items and reset
+    model.setItems([{ id: 'x' }, { id: 'y', disabled: true }, { id: 'z' }]);
+    expect(model.reset()).toBe(true);
+    expect(model.getSnapshot().selectedIds).toEqual(['x']);
+    expect(changes).toEqual([['x', 'z'], ['z'], [], ['x']]);
+  });
+
+  it('notifies and unsubscribes cleanly in createMpBatchSelectModel', () => {
+    const seen: number[] = [];
+    const model = createMpBatchSelectModel({
+      items: [{ id: 'p' }, { id: 'q' }],
+    });
+    const unsub = model.subscribe((snap) => seen.push(snap.selectedCount));
+    model.toggle('p');
+    unsub();
+    model.toggle('q');
+    expect(seen).toEqual([1]);
   });
 });

@@ -340,3 +340,59 @@ export const parseDeepLink: ParseDeepLink = function (
     return { isValid: false, scheme: '', host: '', path: '', rejectionReason: 'invalid_url' };
   }
 };
+
+export const validateStorageEnvelope: ValidateStorageEnvelope = function (
+  key: string,
+  payload: string,
+  expiresAtEpochMs?: number,
+  maxUtf8Bytes: number = 65536
+): StorageEnvelopeCheck {
+  const byteLength =
+    typeof TextEncoder !== 'undefined' ? new TextEncoder().encode(payload).byteLength : payload.length;
+  if (!/^[a-zA-Z0-9._:-]{1,64}$/.test(key)) {
+    return { isValid: false, key, byteLength, isExpired: false, rejectionReason: 'invalid_key' };
+  }
+  if (byteLength > maxUtf8Bytes) {
+    return { isValid: false, key, byteLength, isExpired: false, rejectionReason: 'payload_too_large' };
+  }
+  if (expiresAtEpochMs !== undefined) {
+    if (!Number.isFinite(expiresAtEpochMs) || expiresAtEpochMs <= 0) {
+      return { isValid: false, key, byteLength, isExpired: false, rejectionReason: 'invalid_expiration' };
+    }
+    const expired = Date.now() >= expiresAtEpochMs;
+    return { isValid: !expired, key, byteLength, isExpired: expired, rejectionReason: expired ? 'expired' : null };
+  }
+  return { isValid: true, key, byteLength, isExpired: false, rejectionReason: null };
+};
+
+export const computeContrastRatio: ComputeContrastRatio = function (
+  fgHex: string,
+  bgHex: string
+): ContrastReport | null {
+  const parse = (raw: string): [number, number, number] | null => {
+    let s = raw.trim().replace(/^#/, '');
+    if (!/^[0-9a-fA-F]+$/.test(s)) return null;
+    if (s.length === 3) s = s.split('').map((c) => c + c).join('');
+    if (s.length !== 6 && s.length !== 8) return null;
+    const v = Number.parseInt(s, 16);
+    if (!Number.isFinite(v)) return null;
+    const rgb = s.length === 8 ? v >>> 8 : v;
+    return [((rgb >> 16) & 0xff) / 255, ((rgb >> 8) & 0xff) / 255, (rgb & 0xff) / 255];
+  };
+  const a = parse(fgHex);
+  const b = parse(bgHex);
+  if (!a || !b) return null;
+  const lum = (rgb: [number, number, number]) => {
+    const ch = (c: number) => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+    return 0.2126 * ch(rgb[0]) + 0.7152 * ch(rgb[1]) + 0.0722 * ch(rgb[2]);
+  };
+  const l1 = lum(a);
+  const l2 = lum(b);
+  const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  return {
+    ratio: Math.round(ratio * 100) / 100,
+    meetsAA: ratio >= 4.5,
+    meetsAALarge: ratio >= 3.0,
+    meetsAAA: ratio >= 7.0
+  };
+};

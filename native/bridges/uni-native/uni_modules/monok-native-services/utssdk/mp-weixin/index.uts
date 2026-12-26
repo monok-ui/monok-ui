@@ -511,3 +511,30 @@ export const parseDeepLink: ParseDeepLink = function (
   }
   return { isValid: true, scheme, host, path, rejectionReason: null };
 };
+
+export const validateStorageEnvelope: ValidateStorageEnvelope = function (
+  key: string,
+  payload: string,
+  expiresAtEpochMs?: number,
+  maxUtf8Bytes: number = 65536
+): StorageEnvelopeCheck {
+  const byteLength = payload.length;
+  if (!/^[a-zA-Z0-9._:-]{1,64}$/.test(key)) {
+    return { isValid: false, key, byteLength, isExpired: false, rejectionReason: 'invalid_key' };
+  }
+  if (byteLength > maxUtf8Bytes) {
+    return { isValid: false, key, byteLength, isExpired: false, rejectionReason: 'payload_too_large' };
+  }
+  if (expiresAtEpochMs != null) {
+    const expired = Date.now() >= expiresAtEpochMs!;
+    return { isValid: !expired, key, byteLength, isExpired: expired, rejectionReason: expired ? 'expired' : null };
+  }
+  return { isValid: true, key, byteLength, isExpired: false, rejectionReason: null };
+};
+
+export const computeContrastRatio: ComputeContrastRatio = function (
+  _fgHex: string,
+  _bgHex: string
+): ContrastReport | null {
+  return null;
+};

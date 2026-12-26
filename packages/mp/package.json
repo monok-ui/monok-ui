@@ -164,6 +164,14 @@
       "types": "./dist/action-bar.d.ts",
       "import": "./dist/action-bar.js"
     },
+    "./sticky-header": {
+      "types": "./dist/sticky-header.d.ts",
+      "import": "./dist/sticky-header.js"
+    },
+    "./batch-select": {
+      "types": "./dist/batch-select.d.ts",
+      "import": "./dist/batch-select.js"
+    },
     "./sfc/*": "./sfc/*"
   },
   "scripts": {

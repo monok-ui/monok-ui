@@ -435,6 +435,67 @@
       }
     },
     {
+      "id": "@monok/byte-format",
+      "name": "Byte Format & Storage Quota Summary",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/byte-format.manifest.json",
+      "ai": {
+        "summary": "Zero-DOM SI/IEC file-size formatter and zero-blur StorageQuotaSummary progress bar with finite/non-negative guards and tabular numerals.",
+        "useWhen": [
+          "Formatting download sizes, cache footprints, or storage quota meters with explicit SI vs IEC units"
+        ],
+        "avoidWhen": [
+          "Generic non-byte usage counters (use @community/usage-quota-bar)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "core-es2022",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/callout-datalist",
       "name": "Callout & Semantic DataList",
       "version": "0.2.0",
@@ -881,6 +942,39 @@
       "implementations": [
         {
           "id": "core-contract-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/debounce-query",
+      "name": "Debounced Query Machine",
+      "version": "0.1.0",
+      "kind": "behavior-contract",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "manifestPath": "manifests/debounce-query.manifest.json",
+      "ai": {
+        "summary": "Zero-DOM debounced search-query state machine supporting deterministic FLUSH, immediate COMMIT_NOW, CANCEL rollback, and CLEAR.",
+        "useWhen": [
+          "Decoupling rapid input keystrokes from expensive search/filter queries in command palettes or data tables"
+        ],
+        "avoidWhen": [
+          "Simple uncontrolled text inputs (use @monok/solid-input)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "core-es2022",
           "target": {
             "framework": "react",
             "platform": "web"
@@ -2337,6 +2431,49 @@
       }
     },
     {
+      "id": "@community/maintenance-banner",
+      "name": "Maintenance Banner",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok Community Example",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/maintenance-banner.manifest.json",
+      "ai": {
+        "summary": "28th independent community template: zero-blur scheduled maintenance window notice banner with time window label, affected-service pills, HTTPS-only status page link, RTL logical CSS, and forced-colors mode.",
+        "useWhen": [
+          "Announcing upcoming planned maintenance windows across dashboards or status pages"
+        ],
+        "avoidWhen": [
+          "Active live outage timeline entries (use @community/incident-timeline-row)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "community",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/marquee",
       "name": "Marquee",
       "version": "0.1.0",
@@ -2639,7 +2776,7 @@
       "author": "Monok UI Core Team",
       "manifestPath": "manifests/native-services.manifest.json",
       "ai": {
-        "summary": "Shared Swift/Kotlin MonokNativeCore services (27 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, AppMeta version/build/channel/semver, Battery level/state/low-battery threshold, Crypto SHA-256/UUID/CSPRNG, DeviceInfo brand/model/OS/emulator/formFactor, Accessibility screenReader/reduceMotion/boldText/fontScale, Keyboard IME inset/animation tracker, read-only PermissionStatus normalizer, and safe DeepLinkParser URI validator) bridged 27/27 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 28/28 warning-free tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 158/158 JVM assertions) cores are verified live on macOS Tahoe.",
+        "summary": "Shared Swift/Kotlin MonokNativeCore services (29 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, AppMeta version/build/channel/semver, Battery level/state/low-battery threshold, Crypto SHA-256/UUID/CSPRNG, DeviceInfo brand/model/OS/emulator/formFactor, Accessibility screenReader/reduceMotion/boldText/fontScale, Keyboard IME inset/animation tracker, read-only PermissionStatus normalizer, safe DeepLinkParser URI validator, StorageEnvelope key/size/TTL validator, and WCAG 2.1 ContrastService exact 0.04045) bridged 29/29 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 30/30 warning-free tests milestone, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 170/170 JVM assertions) cores are verified live on macOS Tahoe.",
         "useWhen": [
           "Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program",
           "Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees"
@@ -2663,7 +2800,7 @@
           "distribution": "source",
           "maturity": "preview",
           "requiresNativeRebuild": true,
-          "fallback": "Verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, arm64+x86_64 iPhoneSimulator26.5.sdk, 28/28 warning-free swift test passing incl. DeepLinkParserService #27); physical device check still required for stable."
+          "fallback": "Verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, arm64+x86_64 iPhoneSimulator26.5.sdk, 30/30 warning-free swift test milestone incl. ContrastService #29); physical device check still required for stable."
         },
         {
           "id": "kotlin-android-core",
@@ -2675,7 +2812,7 @@
           "distribution": "source",
           "maturity": "preview",
           "requiresNativeRebuild": true,
-          "fallback": "Compiled cleanly on macOS Tahoe with kotlinc + JDK 17 + Android SDK 36 (android.jar, -Werror 0 warnings, 158/158 JVM assertions incl. DeepLinkParserService #27 parity); runtime check still required for stable."
+          "fallback": "Compiled cleanly on macOS Tahoe with kotlinc + JDK 17 + Android SDK 36 (android.jar, -Werror 0 warnings, 170/170 JVM assertions incl. ContrastService #29 parity); runtime check still required for stable."
         },
         {
           "id": "rn-expo-ios",
@@ -2687,7 +2824,7 @@
           "distribution": "package",
           "maturity": "experimental",
           "requiresNativeRebuild": true,
-          "fallback": "Experimental — pending Tahoe Xcode live build; JS adapters (27/27 parity) degrade gracefully without throwing when absent."
+          "fallback": "Experimental — pending Tahoe Xcode live build; JS adapters (29/29 parity) degrade gracefully without throwing when absent."
         },
         {
           "id": "uni-uts-mp-weixin",
@@ -3633,6 +3770,49 @@
       }
     },
     {
+      "id": "@community/rollback-banner",
+      "name": "Rollback Banner",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok Community Example",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/rollback-banner.manifest.json",
+      "ai": {
+        "summary": "29th independent community template: zero-blur deployment rollback action card showing environment pill, current -> target short SHA, guarded action button, RTL logical CSS, and forced-colors mode.",
+        "useWhen": [
+          "Offering quick rollback actions inside deployment history or release incident screens"
+        ],
+        "avoidWhen": [
+          "General-purpose confirmation dialogs (use Dialog / AlertDialog)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "community",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/scroll-lock",
       "name": "Scroll Lock Lease Manager",
       "version": "0.1.0",
@@ -4001,6 +4181,39 @@
             "framework": "react-native",
             "platform": "ios",
             "renderer": "animated"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/shortcut-match",
+      "name": "Shortcut Chord Matcher",
+      "version": "0.1.0",
+      "kind": "behavior-contract",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "manifestPath": "manifests/shortcut-match.manifest.json",
+      "ai": {
+        "summary": "Zero-DOM keyboard chord parser, cross-platform Mod expander, matcher, and macOS/Windows display formatter.",
+        "useWhen": [
+          "Matching or displaying keyboard shortcuts across macOS (Cmd) and Windows/Linux (Ctrl)"
+        ],
+        "avoidWhen": [
+          "Interactive shortcut capture/rebind UI (use @monok/shortcut-recorder)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "core-es2022",
+          "target": {
+            "framework": "react",
+            "platform": "web"
           },
           "distribution": "package",
           "maturity": "preview"
@@ -8729,6 +8942,67 @@
       }
     },
     {
+      "id": "@monok/text-truncate",
+      "name": "Text Truncate & Truncated ID",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/text-truncate.manifest.json",
+      "ai": {
+        "summary": "Zero-DOM code-point-safe end and middle truncation helpers plus zero-blur TruncatedIdText preserving file extensions, commit SHAs, and API-key suffixes.",
+        "useWhen": [
+          "Rendering long UUIDs, hashes, or filenames where prefix and extension/suffix both matter"
+        ],
+        "avoidWhen": [
+          "Multi-line collapsible body paragraphs (use ReadMore)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "core-es2022",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/time-field",
       "name": "Segmented TimeField",
       "version": "0.2.0",
@@ -8972,7 +9246,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/uni-app-sfc.manifest.json",
       "ai": {
-        "summary": "Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength, Callout, TimeField, SearchField, ColorSwatch, NavigationRail, RangeSlider, AngleSlider, GridList, Stopwatch, ShortcutRecorder, SplitButton, CountdownButton, DisclosureGroup, InlineConfirm, Marquee, ColorArea, SegmentGroup, JsonTree, CopyFeedback, StepsProgress, ScrollSpy, ActionBar models (39 modules), and 98 easycom Vue 3 SFC templates.",
+        "summary": "Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength, Callout, TimeField, SearchField, ColorSwatch, NavigationRail, RangeSlider, AngleSlider, GridList, Stopwatch, ShortcutRecorder, SplitButton, CountdownButton, DisclosureGroup, InlineConfirm, Marquee, ColorArea, SegmentGroup, JsonTree, CopyFeedback, StepsProgress, ScrollSpy, ActionBar, StickyHeader, BatchSelect models (41 modules), and 102 easycom Vue 3 SFC templates milestone!.",
         "useWhen": [
           "Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals"
         ],
@@ -9112,7 +9386,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/wc-primitives.manifest.json",
       "ai": {
-        "summary": "62 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength, callout, time-field, search-field, color-swatch-picker, navigation-rail, range-slider, angle-slider, grid-list, stopwatch, shortcut-recorder, split-button, countdown-button, disclosure-group, inline-confirm, marquee, color-area, segment-group, json-tree, copy-feedback, steps-progress, scroll-spy, action-bar) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.",
+        "summary": "64 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength, callout, time-field, search-field, color-swatch-picker, navigation-rail, range-slider, angle-slider, grid-list, stopwatch, shortcut-recorder, split-button, countdown-button, disclosure-group, inline-confirm, marquee, color-area, segment-group, json-tree, copy-feedback, steps-progress, scroll-spy, action-bar, sticky-header, stepper-nav) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.",
         "useWhen": [
           "Integrating Sculpted Solid primitives into Svelte 5, SolidJS, Astro, Angular, or plain HTML without wrapper overhead"
         ],

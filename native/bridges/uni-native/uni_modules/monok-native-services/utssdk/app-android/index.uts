@@ -619,3 +619,39 @@ export const parseDeepLink: ParseDeepLink = function (
     rejectionReason: parsed.rejectionReason
   };
 };
+
+export const validateStorageEnvelope: ValidateStorageEnvelope = function (
+  key: string,
+  payload: string,
+  expiresAtEpochMs?: number,
+  maxUtf8Bytes: number = 65536
+): StorageEnvelopeCheck {
+  const check = MonokStorageEnvelopeService.validate(
+    key,
+    payload,
+    expiresAtEpochMs ?? null,
+    System.currentTimeMillis().toDouble(),
+    maxUtf8Bytes.toInt()
+  );
+  return {
+    isValid: check.isValid,
+    key: check.key,
+    byteLength: check.byteLength,
+    isExpired: check.isExpired,
+    rejectionReason: check.rejectionReason
+  };
+};
+
+export const computeContrastRatio: ComputeContrastRatio = function (
+  fgHex: string,
+  bgHex: string
+): ContrastReport | null {
+  const report = MonokContrastService.contrastRatio(fgHex, bgHex);
+  if (report == null) return null;
+  return {
+    ratio: report!.ratio,
+    meetsAA: report!.meetsAA,
+    meetsAALarge: report!.meetsAALarge,
+    meetsAAA: report!.meetsAAA
+  };
+};

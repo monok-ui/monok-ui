@@ -339,3 +339,27 @@ export type ParsedDeepLink = {
 };
 
 export type ParseDeepLink = (rawUrl: string, allowedSchemes?: string[]) => ParsedDeepLink;
+
+export type StorageEnvelopeCheck = {
+  isValid: boolean;
+  key: string;
+  byteLength: number;
+  isExpired: boolean;
+  rejectionReason: string | null;
+};
+
+export type ValidateStorageEnvelope = (
+  key: string,
+  payload: string,
+  expiresAtEpochMs?: number,
+  maxUtf8Bytes?: number
+) => StorageEnvelopeCheck;
+
+export type ContrastReport = {
+  ratio: number;
+  meetsAA: boolean;
+  meetsAALarge: boolean;
+  meetsAAA: boolean;
+};
+
+export type ComputeContrastRatio = (fgHex: string, bgHex: string) => ContrastReport | null;

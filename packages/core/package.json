@@ -458,6 +458,22 @@
     "./stepper-nav": {
       "types": "./dist/machines/stepper-nav.d.ts",
       "import": "./dist/machines/stepper-nav.js"
+    },
+    "./byte-format": {
+      "types": "./dist/machines/byte-format.d.ts",
+      "import": "./dist/machines/byte-format.js"
+    },
+    "./debounce-query": {
+      "types": "./dist/machines/debounce-query.d.ts",
+      "import": "./dist/machines/debounce-query.js"
+    },
+    "./text-truncate": {
+      "types": "./dist/machines/text-truncate.d.ts",
+      "import": "./dist/machines/text-truncate.js"
+    },
+    "./shortcut-match": {
+      "types": "./dist/machines/shortcut-match.d.ts",
+      "import": "./dist/machines/shortcut-match.js"
     }
   },
   "scripts": {

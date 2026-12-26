@@ -402,3 +402,15 @@ export {
   type MonokActionBarActionDetail,
   type MonokActionBarClearDetail,
 } from './action-bar.js';
+export {
+  MONOK_STICKY_HEADER_TAG,
+  MonokStickyHeaderElement,
+  registerMonokStickyHeader,
+  type MonokStickyHeaderElevatedDetail,
+} from './sticky-header.js';
+export {
+  MONOK_STEPPER_NAV_TAG,
+  MonokStepperNavElement,
+  registerMonokStepperNav,
+  type MonokStepperNavChangeDetail,
+} from './stepper-nav.js';

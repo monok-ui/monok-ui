@@ -342,5 +342,27 @@ fun main() {
     val dlCreds = MonokDeepLinkParserService.parse("https://user:pw@monok.ui/x")
     assertEq("dl-creds", "credentials_blocked", dlCreds.rejectionReason)
 
-    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=158")
+    // Storage envelope validator (#28)
+    val seOk = MonokStorageEnvelopeService.validate("auth.token:v1", "ok", 2000.0, 1000.0)
+    assertEq("se-ok", true, seOk.isValid)
+    val seBadKey = MonokStorageEnvelopeService.validate("bad/key!", "ok")
+    assertEq("se-bad-key", "invalid_key", seBadKey.rejectionReason)
+    val seBig = MonokStorageEnvelopeService.validate("big", "123456", maxUtf8Bytes = 4)
+    assertEq("se-big", "payload_too_large", seBig.rejectionReason)
+    val seExp = MonokStorageEnvelopeService.validate("ttl", "v", 1000.0, 1500.0)
+    assertEq("se-exp-flag", true, seExp.isExpired)
+    assertEq("se-exp-reason", "expired", seExp.rejectionReason)
+    assertEq("se-bad-ttl", "invalid_expiration", MonokStorageEnvelopeService.validate("ttl", "v", Double.NaN, 100.0).rejectionReason)
+
+    // WCAG 2.1 contrast service (#29)
+    val cBw = MonokContrastService.contrastRatio("#000000", "#FFFFFF")!!
+    assertEq("wcag-bw-ratio", 21.0, cBw.ratio)
+    assertEq("wcag-bw-aa", true, cBw.meetsAA)
+    assertEq("wcag-bw-aaa", true, cBw.meetsAAA)
+    val cLow = MonokContrastService.contrastRatio("#999999", "#AAAAAA")!!
+    assertEq("wcag-low-aa", false, cLow.meetsAA)
+    assertEq("wcag-pick-dark-bg", "#FFFFFF", MonokContrastService.pickReadableInk("#10131A"))
+    assertEq("wcag-pick-light-bg", "#10131A", MonokContrastService.pickReadableInk("#F4F6FA"))
+
+    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=170")
 }

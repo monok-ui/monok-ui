@@ -36,3 +36,5 @@ export * from './copy-feedback.js';
 export * from './steps-progress.js';
 export * from './scroll-spy.js';
 export * from './action-bar.js';
+export * from './sticky-header.js';
+export * from './batch-select.js';

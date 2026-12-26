@@ -633,6 +633,26 @@
       "types": "./dist/action-bar-register.d.ts",
       "import": "./dist/action-bar-register.js",
       "default": "./dist/action-bar-register.js"
+    },
+    "./sticky-header": {
+      "types": "./dist/sticky-header.d.ts",
+      "import": "./dist/sticky-header.js",
+      "default": "./dist/sticky-header.js"
+    },
+    "./sticky-header/register": {
+      "types": "./dist/sticky-header-register.d.ts",
+      "import": "./dist/sticky-header-register.js",
+      "default": "./dist/sticky-header-register.js"
+    },
+    "./stepper-nav": {
+      "types": "./dist/stepper-nav.d.ts",
+      "import": "./dist/stepper-nav.js",
+      "default": "./dist/stepper-nav.js"
+    },
+    "./stepper-nav/register": {
+      "types": "./dist/stepper-nav-register.d.ts",
+      "import": "./dist/stepper-nav-register.js",
+      "default": "./dist/stepper-nav-register.js"
     }
   },
   "files": [

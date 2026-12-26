@@ -619,4 +619,47 @@ final class MonokNativeCoreTests: XCTestCase {
         XCTAssertFalse(creds.isValid)
         XCTAssertEqual(creds.rejectionReason, "credentials_blocked")
     }
+
+    func testStorageEnvelopeServiceValidatesKeysBytesAndTtl() {
+        let ok = MonokStorageEnvelopeService.validate(
+            key: "auth.token:v1",
+            payload: "{\"ok\":true}",
+            expiresAtEpochMs: 2_000,
+            nowEpochMs: 1_000
+        )
+        XCTAssertTrue(ok.isValid)
+        XCTAssertFalse(ok.isExpired)
+
+        let badKey = MonokStorageEnvelopeService.validate(key: "bad/key!", payload: "hi")
+        XCTAssertFalse(badKey.isValid)
+        XCTAssertEqual(badKey.rejectionReason, "invalid_key")
+
+        let big = MonokStorageEnvelopeService.validate(key: "big", payload: "123456", maxUtf8Bytes: 4)
+        XCTAssertFalse(big.isValid)
+        XCTAssertEqual(big.rejectionReason, "payload_too_large")
+
+        let expired = MonokStorageEnvelopeService.validate(
+            key: "cache",
+            payload: "v",
+            expiresAtEpochMs: 1_000,
+            nowEpochMs: 1_500
+        )
+        XCTAssertFalse(expired.isValid)
+        XCTAssertTrue(expired.isExpired)
+        XCTAssertEqual(expired.rejectionReason, "expired")
+    }
+
+    func testContrastServiceComputesWcagRatioAndPicksReadableInk() {
+        let bw = MonokContrastService.contrastRatio(fgHex: "#000000", bgHex: "#FFFFFF")
+        XCTAssertEqual(bw?.ratio, 21.0)
+        XCTAssertEqual(bw?.meetsAA, true)
+        XCTAssertEqual(bw?.meetsAAA, true)
+
+        let low = MonokContrastService.contrastRatio(fgHex: "#999999", bgHex: "#AAAAAA")
+        XCTAssertEqual(low?.meetsAA, false)
+
+        XCTAssertEqual(MonokContrastService.pickReadableInk(bgHex: "#10131A"), "#FFFFFF")
+        XCTAssertEqual(MonokContrastService.pickReadableInk(bgHex: "#F4F6FA"), "#10131A")
+        XCTAssertNil(MonokContrastService.relativeLuminance(hex: "not-a-color"))
+    }
 }

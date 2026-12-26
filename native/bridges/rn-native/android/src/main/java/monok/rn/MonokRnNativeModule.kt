@@ -508,5 +508,31 @@ class MonokRnNativeModule : Module() {
                 "rejectionReason" to parsed.rejectionReason
             )
         }
+
+        Function("validateStorageEnvelope") { key: String, payload: String, expiresAtEpochMs: Double?, maxUtf8Bytes: Int? ->
+            val check = MonokStorageEnvelopeService.validate(
+                key = key,
+                payload = payload,
+                expiresAtEpochMs = expiresAtEpochMs,
+                maxUtf8Bytes = maxUtf8Bytes ?: MonokStorageEnvelopeService.DEFAULT_MAX_UTF8_BYTES
+            )
+            mapOf(
+                "isValid" to check.isValid,
+                "key" to check.key,
+                "byteLength" to check.byteLength,
+                "isExpired" to check.isExpired,
+                "rejectionReason" to check.rejectionReason
+            )
+        }
+
+        Function("computeContrastRatio") { fgHex: String, bgHex: String ->
+            val report = MonokContrastService.contrastRatio(fgHex, bgHex) ?: return@Function null
+            mapOf(
+                "ratio" to report.ratio,
+                "meetsAA" to report.meetsAA,
+                "meetsAALarge" to report.meetsAALarge,
+                "meetsAAA" to report.meetsAAA
+            )
+        }
     }
 }

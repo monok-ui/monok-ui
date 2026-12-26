@@ -53,7 +53,9 @@
     "./copy-feedback.css": "./dist/copy-feedback.css",
     "./steps-progress.css": "./dist/steps-progress.css",
     "./scroll-spy.css": "./dist/scroll-spy.css",
-    "./action-bar.css": "./dist/action-bar.css"
+    "./action-bar.css": "./dist/action-bar.css",
+    "./sticky-header.css": "./dist/sticky-header.css",
+    "./stepper-nav.css": "./dist/stepper-nav.css"
   },
   "files": [
     "dist",

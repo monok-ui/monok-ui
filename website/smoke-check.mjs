@@ -185,6 +185,7 @@ if (fs.existsSync(htmlPath)) {
     '../examples/interop/segment-jsontree-demo.html',
     '../examples/interop/copy-steps-demo.html',
     '../examples/interop/scrollspy-actionbar-demo.html',
+    '../examples/interop/sticky-stepper-demo.html',
   ]) {
     check(
       `live gallery link ${galleryHref}`,
@@ -199,9 +200,9 @@ if (fs.existsSync(htmlPath)) {
     'Missing #pack-compare-strip',
   );
   for (const [packId, label, spec] of [
-    ['sculpted-solid', 'Sculpted Solid', '44 CSS · zero-blur'],
-    ['editorial', 'Editorial', '44 CSS · zero-blur'],
-    ['liquid-glass', 'Liquid Glass', '43 CSS · optical + fallbacks'],
+    ['sculpted-solid', 'Sculpted Solid', '46 CSS · zero-blur'],
+    ['editorial', 'Editorial', '46 CSS · zero-blur'],
+    ['liquid-glass', 'Liquid Glass', '45 CSS · optical + fallbacks'],
   ]) {
     check(
       `pack compare card ${packId}`,
@@ -418,17 +419,17 @@ if (fs.existsSync(appJsPath)) {
     'Missing localized sort strings or safe textContent updates',
   );
   check(
-    'pack compare live specs synced to 44 / 44 / 43 in app.js',
-    js.includes("packSolidSpec: '44 CSS · zero-blur'") &&
-      js.includes("packSolidSpec: '44 CSS · 零模糊'") &&
-      js.includes("packSolidSpec: '44 CSS · بدون تمويه'") &&
-      js.includes("packEditorialSpec: '44 CSS · zero-blur'") &&
-      js.includes("packEditorialSpec: '44 CSS · 零模糊'") &&
-      js.includes("packEditorialSpec: '44 CSS · بدون تمويه'") &&
-      js.includes("packGlassSpec: '43 CSS · optical + fallbacks'") &&
-      js.includes("packGlassSpec: '43 CSS · 光学 + 降级'") &&
-      js.includes("packGlassSpec: '43 CSS · بصري + بدائل'"),
-    'Missing synced 44/44/43 design-pack spec strings in app.js',
+    'pack compare live specs synced to 46 / 46 / 45 in app.js',
+    js.includes("packSolidSpec: '46 CSS · zero-blur'") &&
+      js.includes("packSolidSpec: '46 CSS · 零模糊'") &&
+      js.includes("packSolidSpec: '46 CSS · بدون تمويه'") &&
+      js.includes("packEditorialSpec: '46 CSS · zero-blur'") &&
+      js.includes("packEditorialSpec: '46 CSS · 零模糊'") &&
+      js.includes("packEditorialSpec: '46 CSS · بدون تمويه'") &&
+      js.includes("packGlassSpec: '45 CSS · optical + fallbacks'") &&
+      js.includes("packGlassSpec: '45 CSS · 光学 + 降级'") &&
+      js.includes("packGlassSpec: '45 CSS · بصري + بدائل'"),
+    'Missing synced 46/46/45 design-pack spec strings in app.js',
   );
   check(
     'detail modal accessible Tab/Shift+Tab focus trap and focus restore in app.js',
@@ -551,6 +552,7 @@ for (const interopFile of [
   'segment-jsontree-demo.html',
   'copy-steps-demo.html',
   'scrollspy-actionbar-demo.html',
+  'sticky-stepper-demo.html',
 ]) {
   const interopPath = path.join(repoRoot, 'examples', 'interop', interopFile);
   check(`exists examples/interop/${interopFile}`, fs.existsSync(interopPath), interopPath);
@@ -585,7 +587,8 @@ for (const interopFile of [
       interopFile === 'marquee-colorarea-demo.html' ||
       interopFile === 'segment-jsontree-demo.html' ||
       interopFile === 'copy-steps-demo.html' ||
-      interopFile === 'scrollspy-actionbar-demo.html'
+      interopFile === 'scrollspy-actionbar-demo.html' ||
+      interopFile === 'sticky-stepper-demo.html'
     ) {
       const styleBlocks = [...interopHtml.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)]
         .map((m) => m[1])
@@ -611,7 +614,8 @@ for (const interopFile of [
         interopFile === 'marquee-colorarea-demo.html' ||
         interopFile === 'segment-jsontree-demo.html' ||
         interopFile === 'copy-steps-demo.html' ||
-        interopFile === 'scrollspy-actionbar-demo.html'
+        interopFile === 'scrollspy-actionbar-demo.html' ||
+        interopFile === 'sticky-stepper-demo.html'
       ) {
         const physicalMatch = styleBlocks.match(/\b(?:margin|padding|border)-(?:left|right)\s*:/i);
         check(
@@ -638,7 +642,8 @@ for (const interopFile of [
         interopFile === 'marquee-colorarea-demo.html' ||
         interopFile === 'segment-jsontree-demo.html' ||
         interopFile === 'copy-steps-demo.html' ||
-        interopFile === 'scrollspy-actionbar-demo.html'
+        interopFile === 'scrollspy-actionbar-demo.html' ||
+        interopFile === 'sticky-stepper-demo.html'
       ) {
         const hasUnsafeDom = /\.(?:innerHTML|outerHTML)\s*=/.test(interopHtml);
         check(
@@ -653,9 +658,9 @@ for (const interopFile of [
 
 // 5f. Verify design pack dist component counts match compare strip
 for (const [packDir, expectedCount, allowHigher] of [
-  ['sculpted-solid', 44, true],
-  ['editorial', 44, false],
-  ['liquid-glass', 43, false],
+  ['sculpted-solid', 46, true],
+  ['editorial', 46, false],
+  ['liquid-glass', 45, false],
 ]) {
   const distPath = path.join(repoRoot, 'design-packs', packDir, 'dist');
   if (fs.existsSync(distPath)) {
@@ -826,12 +831,26 @@ for (const relPath of [
   'design-packs/editorial/dist/action-bar.css',
   'design-packs/liquid-glass/dist/scroll-spy.css',
   'design-packs/liquid-glass/dist/action-bar.css',
+  'packages/wc/dist/sticky-header.js',
+  'packages/wc/dist/sticky-header-register.js',
+  'packages/wc/dist/stepper-nav.js',
+  'packages/wc/dist/stepper-nav-register.js',
+  'packages/mp/dist/sticky-header.js',
+  'packages/mp/dist/batch-select.js',
+  'packages/mp/sfc/mk-sticky-header.vue',
+  'packages/mp/sfc/mk-stepper-nav.vue',
+  'packages/mp/sfc/mk-pricing-comparison-row.vue',
+  'packages/mp/sfc/mk-incident-timeline-row.vue',
+  'design-packs/editorial/dist/sticky-header.css',
+  'design-packs/editorial/dist/stepper-nav.css',
+  'design-packs/liquid-glass/dist/sticky-header.css',
+  'design-packs/liquid-glass/dist/stepper-nav.css',
 ]) {
   const full = path.join(repoRoot, relPath);
   check(`artifact ${relPath}`, fs.existsSync(full), full);
 }
 
-// 5h. Verify Wave 44 counts & zero-DOM invariants across all 39 mp modules
+// 5h. Verify Wave 45 counts & zero-DOM invariants across all 41 mp modules
 const mpSrcDir = path.join(repoRoot, 'packages', 'mp', 'src');
 if (fs.existsSync(mpSrcDir)) {
   const mpSrcFiles = fs
@@ -852,13 +871,13 @@ if (fs.existsSync(mpSrcDir)) {
       );
     }
   }
-  check('mp src module count == 39', mpSrcFiles.length === 39, `Found ${mpSrcFiles.length}`);
+  check('mp src module count == 41', mpSrcFiles.length === 41, `Found ${mpSrcFiles.length}`);
 }
 
 const mpSfcDir = path.join(repoRoot, 'packages', 'mp', 'sfc');
 if (fs.existsSync(mpSfcDir)) {
   const sfcCount = fs.readdirSync(mpSfcDir).filter((f) => f.endsWith('.vue')).length;
-  check('mp easycom SFC count == 98', sfcCount === 98, `Found ${sfcCount}`);
+  check('mp easycom SFC count == 102', sfcCount === 102, `Found ${sfcCount}`);
 }
 
 const wcSrcDir = path.join(repoRoot, 'packages', 'wc', 'src');
@@ -866,7 +885,7 @@ if (fs.existsSync(wcSrcDir)) {
   const wcRegisterCount = fs
     .readdirSync(wcSrcDir)
     .filter((f) => f.endsWith('-register.ts')).length;
-  check('wc Light DOM element count == 62', wcRegisterCount === 62, `Found ${wcRegisterCount}`);
+  check('wc Light DOM element count == 64', wcRegisterCount === 64, `Found ${wcRegisterCount}`);
 }
 
 // 6. Validate ../registry/index.json and manifest references

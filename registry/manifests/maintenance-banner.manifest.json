@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1",
+  "id": "@community/maintenance-banner",
+  "name": "Maintenance Banner",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok Community Example",
+  "repository": "https://github.com/monok-ui-community/maintenance-banner",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "28th independent community template: zero-blur scheduled maintenance window notice banner with time window label, affected-service pills, HTTPS-only status page link, RTL logical CSS, and forced-colors mode.",
+    "useWhen": [
+      "Announcing upcoming planned maintenance windows across dashboards or status pages"
+    ],
+    "avoidWhen": [
+      "Active live outage timeline entries (use @community/incident-timeline-row)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/maintenance-banner/react-web/MaintenanceBanner.tsx",
+          "target": "src/components/monok/MaintenanceBanner.tsx",
+          "sha256": "14054c00270702a1856cb0520984a29ef270444e41b854e5da86aac97a4fb08e"
+        },
+        {
+          "source": "sources/maintenance-banner/react-web/maintenance-banner.css",
+          "target": "src/components/monok/maintenance-banner.css",
+          "sha256": "87fb66dd983a4afc7efa053d7f27bd44b4f3c39b52f82b6ed4674de986202932"
+        }
+      ],
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["zero-core-coupling", "https-link-guard", "rtl-logical-css", "forced-colors-hcm"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/maintenance-banner/vue-web/MaintenanceBanner.vue",
+          "target": "src/components/monok/MaintenanceBanner.vue",
+          "sha256": "923e57e0f9e7ae6d729b4c6cc31b2163cd36904a67ec08797799f0123474b5df"
+        },
+        {
+          "source": "sources/maintenance-banner/react-web/maintenance-banner.css",
+          "target": "src/components/monok/maintenance-banner.css",
+          "sha256": "87fb66dd983a4afc7efa053d7f27bd44b4f3c39b52f82b6ed4674de986202932"
+        }
+      ],
+      "peerDependencies": { "vue": "^3.5.0" },
+      "features": ["zero-core-coupling", "https-link-guard", "rtl-logical-css", "forced-colors-hcm"]
+    }
+  ]
+}
