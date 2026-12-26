@@ -2,16 +2,13 @@
 
 import React, { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import {
-  createContextMenuMachine,
   createCountdownMachine,
-  createHoverCardMachine,
-  type ContextMenuItemSpec,
   type CountdownProps as CoreCountdownProps,
-  type HoverCardProps as CoreHoverCardProps,
 } from '@monok-ui/core';
 import { copyTextToClipboard, isImeComposing } from '@monok-ui/dom';
 import { useMachine } from './use-machine.js';
 export * from './file-upload.js';
+export * from './hover-card.js';
 
 export interface CountDownProps extends CoreCountdownProps {
   className?: string;
@@ -190,134 +187,6 @@ export function AvatarGroup({
         <span data-scope="avatar-group" data-part="item" aria-label={`${overflow} more`}>
           +{overflow}
         </span>
-      ) : null}
-    </div>
-  );
-}
-
-export interface HoverCardProps extends CoreHoverCardProps {
-  trigger: ReactNode;
-  children?: ReactNode;
-  className?: string;
-}
-
-export function HoverCard({ trigger, children, className, ...coreProps }: HoverCardProps) {
-  const [snapshot, send] = useMachine(createHoverCardMachine, coreProps);
-
-  return (
-    <span
-      style={{ position: 'relative', display: 'inline-flex' }}
-      data-scope="hover-card"
-      data-part="root"
-      onPointerEnter={() => send({ type: 'POINTER_ENTER' })}
-      onPointerLeave={() => send({ type: 'POINTER_LEAVE' })}
-      onFocus={() => send({ type: 'FOCUS' })}
-      onBlur={() => send({ type: 'BLUR' })}
-      onKeyDown={(e) => {
-        if (isImeComposing(e.nativeEvent)) return;
-        if (e.key === 'Escape') send({ type: 'ESCAPE' });
-      }}
-    >
-      {trigger}
-      {snapshot.open ? (
-        <div
-          role="dialog"
-          data-scope="hover-card"
-          data-part="content"
-          className={className}
-          style={{ top: 'calc(100% + 8px)', left: 0 }}
-        >
-          {children}
-        </div>
-      ) : null}
-    </span>
-  );
-}
-
-export function ContextMenu({
-  items,
-  onSelect,
-  disabled = false,
-  children,
-}: {
-  items: ContextMenuItemSpec[];
-  onSelect?: (item: ContextMenuItemSpec) => void;
-  disabled?: boolean;
-  children?: ReactNode;
-}) {
-  const menuRef = useRef<HTMLDivElement | null>(null);
-  const [snapshot, send] = useMachine(createContextMenuMachine, {
-    items,
-    disabled,
-    onSelect,
-  });
-
-  useEffect(() => {
-    if (!snapshot.open) return;
-    const onPointerDown = (e: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
-        send({ type: 'CLOSE' });
-      }
-    };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (isImeComposing(e)) return;
-      if (e.key === 'Escape') send({ type: 'CLOSE' });
-      else if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        send({ type: 'NAVIGATE', direction: 'next' });
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        send({ type: 'NAVIGATE', direction: 'prev' });
-      } else if (e.key === 'Enter') {
-        e.preventDefault();
-        send({ type: 'SELECT' });
-      }
-    };
-    window.addEventListener('mousedown', onPointerDown);
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      window.removeEventListener('mousedown', onPointerDown);
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [snapshot.open, send]);
-
-  return (
-    <div
-      data-scope="context-menu"
-      data-part="root"
-      onContextMenu={(e) => {
-        if (disabled) return;
-        e.preventDefault();
-        send({ type: 'OPEN_AT', x: e.clientX, y: e.clientY });
-      }}
-    >
-      {children}
-      {snapshot.open ? (
-        <div
-          ref={menuRef}
-          role="menu"
-          data-scope="context-menu"
-          data-part="content"
-          style={{ left: snapshot.anchorX, top: snapshot.anchorY }}
-        >
-          {items.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              role="menuitem"
-              disabled={item.disabled}
-              data-scope="menu"
-              data-part="item"
-              data-highlighted={snapshot.highlightedId === item.id ? 'true' : undefined}
-              data-destructive={item.destructive ? 'true' : undefined}
-              onPointerEnter={() => send({ type: 'HIGHLIGHT', id: item.id })}
-              onClick={() => send({ type: 'SELECT', id: item.id })}
-            >
-              <span>{item.label}</span>
-              {item.shortcut ? <span style={{ opacity: 0.55, fontSize: 11 }}>{item.shortcut}</span> : null}
-            </button>
-          ))}
-        </div>
       ) : null}
     </div>
   );

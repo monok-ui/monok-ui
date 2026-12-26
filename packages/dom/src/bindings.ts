@@ -1,7 +1,7 @@
 /** Imperative counterparts of rendering, for adapters that own real elements instead of a virtual tree. */
 import type { FloatingAlign, FloatingSide } from '@monok-ui/core';
 import { OVERLAY_POLICY } from './controls.js';
-import { bindFloating, FLOATING_STYLE } from './floating.js';
+import { bindFloating, FLOATING_STYLE, type FloatingPoint } from './floating.js';
 import type { DomPartProps } from './normalize.js';
 import { getOverlayManager, type OverlayDismissReason } from './overlay-manager.js';
 
@@ -72,6 +72,8 @@ export interface PopupOptions {
     align: FloatingAlign;
     sideOffset: number;
     matchWidth?: boolean;
+    /** Opens here instead of next to the anchor. A press on the anchor then closes the popup. */
+    point?: FloatingPoint;
   };
   closeOnEscape?: boolean;
   initialFocus?: (element: HTMLElement) => HTMLElement | null | undefined;
@@ -94,7 +96,15 @@ export function createPopupBinding(element: HTMLElement) {
       const { id, kind, open, anchor, placement, closeOnEscape = true } = options;
 
       const nextFloating = placement
-        ? [anchor, placement.side, placement.align, placement.sideOffset, placement.matchWidth]
+        ? [
+            anchor,
+            placement.side,
+            placement.align,
+            placement.sideOffset,
+            placement.matchWidth,
+            placement.point?.x,
+            placement.point?.y,
+          ]
         : [];
       if (changed(floatingKey, nextFloating)) {
         stopFloating();
@@ -112,13 +122,14 @@ export function createPopupBinding(element: HTMLElement) {
         stopLayer = () => {};
         layerKey = nextLayer;
         if (open) {
+          const opener = placement?.point ? undefined : anchor;
           stopLayer = getOverlayManager(element.ownerDocument).register({
             ...OVERLAY_POLICY[kind],
             id,
             closeOnEscape,
             contentEl: element,
-            anchorEl: anchor,
-            returnFocusEl: anchor,
+            anchorEl: opener,
+            returnFocusEl: opener,
             initialFocusEl: options.initialFocus?.(element),
             onRequestClose: (reason) => latest?.onRequestClose(reason),
           });

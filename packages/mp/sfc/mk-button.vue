@@ -28,7 +28,7 @@ import { part, useMachine } from './internal/shared';
 
 export interface MkButtonProps {
   /** Visual weight. Use one `primary` per page. */
-  variant?: 'primary' | 'ink' | 'surface' | 'ghost';
+  variant?: 'primary' | 'ink' | 'surface' | 'ghost' | 'danger';
   size?: 'sm' | 'md' | 'lg';
   disabled?: boolean;
   /** Runs on tap. Return a promise and the button shows a spinner until it settles. */

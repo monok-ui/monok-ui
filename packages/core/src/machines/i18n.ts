@@ -59,6 +59,9 @@ export interface MonokMessages {
   stepUpcoming: string;
   selectRow: string;
   tableScrollRegion: string;
+  actions: string;
+  commands: string;
+  commandPlaceholder: string;
 }
 
 const RTL_LANG_PREFIXES = new Set(['ar', 'he', 'fa', 'ur', 'yi', 'dv', 'ps', 'ku']);
@@ -123,6 +126,9 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     stepUpcoming: 'Upcoming',
     selectRow: 'Select row {row}',
     tableScrollRegion: 'Scrollable table',
+    actions: 'Actions',
+    commands: 'Commands',
+    commandPlaceholder: 'Type a command or search',
   },
   'zh-CN': {
     close: '关闭',
@@ -182,6 +188,9 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     stepUpcoming: '待完成',
     selectRow: '选择第 {row} 行',
     tableScrollRegion: '可滚动表格',
+    actions: '操作',
+    commands: '命令',
+    commandPlaceholder: '输入命令或搜索',
   },
   ar: {
     close: 'إغلاق',
@@ -242,6 +251,9 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     stepUpcoming: 'قادم',
     selectRow: 'تحديد الصف {row}',
     tableScrollRegion: 'جدول قابل للتمرير',
+    actions: 'الإجراءات',
+    commands: 'الأوامر',
+    commandPlaceholder: 'اكتب أمرًا أو ابحث',
   },
 };
 

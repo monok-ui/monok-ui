@@ -9,6 +9,7 @@ export * from './media.js';
 export * from './field.js';
 export * from './floating.js';
 export * from './controls.js';
+export * from './overlay-controls.js';
 export * from './form-controls.js';
 export * from './value-controls.js';
 export * from './picker-controls.js';

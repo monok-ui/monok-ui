@@ -957,6 +957,223 @@ test.describe('Table', () => {
   });
 });
 
+test.describe('AlertDialog', () => {
+  test('starts on the safe answer and stays open until the action worked', async ({ page }) => {
+    await openScene(page, 'alertdialog');
+    const trigger = page.getByRole('button', { name: 'Delete project' });
+    await trigger.click();
+    const question = page.getByRole('alertdialog', { name: 'Delete this project?' });
+    await expect(question).toHaveAccessibleDescription('Its files are removed for good.');
+    const cancel = question.getByRole('button', { name: 'Cancel' });
+    const confirm = question.getByRole('button', { name: 'Delete' });
+    await expect(cancel).toBeFocused();
+    await expect(question.getByRole('button', { name: 'Close' })).toHaveCount(0);
+    await page.mouse.click(20, 650);
+    await expect(question).toBeVisible();
+
+    await confirm.click();
+    await expect(confirm).toHaveAttribute('aria-busy', 'true');
+    await expect(cancel).toBeDisabled();
+    await page.keyboard.press('Escape');
+    await expect(log(page)).toHaveText('true:|offline');
+    await expect(question).toBeVisible();
+
+    await confirm.click();
+    await expect(question).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+    await expect(log(page)).toHaveText('true:|offline|false:programmatic');
+
+    await trigger.click();
+    await expect(cancel).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(question).toHaveCount(0);
+    await trigger.click();
+    await expect(cancel).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(question).toHaveCount(0);
+    await expect(log(page)).toHaveText(
+      'true:|offline|false:programmatic|true:|false:close-trigger|true:|false:escape'
+    );
+  });
+});
+
+test.describe('Sheet', () => {
+  test('attaches to its edge, also from right to left', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openScene(page, 'sheet');
+    for (const dir of ['ltr', 'rtl']) {
+      await page.evaluate((value) => (document.documentElement.dir = value), dir);
+      for (const side of ['start', 'end', 'top', 'bottom']) {
+        await page.getByRole('button', { name: `Open ${side}` }).click();
+        const sheet = page.getByRole('dialog', { name: `Filters ${side}` });
+        const edge = { start: dir === 'ltr' ? 'left' : 'right', end: dir === 'ltr' ? 'right' : 'left' }[side] ?? side;
+        await expect
+          .poll(() =>
+            sheet.evaluate((el, name) => {
+              const box = el.getBoundingClientRect();
+              const { clientWidth, clientHeight } = document.documentElement;
+              return { left: box.left, right: clientWidth - box.right, top: box.top, bottom: clientHeight - box.bottom }[name];
+            }, edge)
+          )
+          .toBeCloseTo(0, 0);
+        await page.keyboard.press('Escape');
+        await expect(sheet).toHaveCount(0);
+      }
+    }
+  });
+
+  test('slides out before it is removed, and keeps its actions in reach', async ({ page }) => {
+    await openScene(page, 'sheet');
+    const trigger = page.getByRole('button', { name: 'Open end' });
+    await trigger.click();
+    const sheet = page.getByRole('dialog', { name: 'Filters end' });
+    await expect(sheet.getByLabel('Name')).toBeFocused();
+    await expect(sheet.getByRole('button', { name: 'Apply' })).toBeInViewport({ ratio: 1 });
+    await sheet.getByRole('button', { name: 'Apply' }).click();
+    const panel = page.locator('[data-scope="dialog"][data-part="content"]');
+    await expect(panel).toHaveAttribute('data-phase', 'exiting');
+    await expect(panel).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+    await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
+    await expect(log(page)).toHaveText('true:|false:close-trigger');
+  });
+
+  test('closes without an animation when motion is reduced', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openScene(page, 'sheet');
+    await page.getByRole('button', { name: 'Open start' }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('[data-scope="dialog"]')).toHaveCount(0);
+  });
+});
+
+test.describe('ContextMenu', () => {
+  test('opens where the user points, moves there again, and returns focus', async ({ page }) => {
+    await openScene(page, 'contextmenu');
+    const link = page.getByRole('link', { name: 'report.pdf' });
+    const menu = page.getByRole('menu', { name: 'Actions' });
+    await page.mouse.click(200, 120, { button: 'right' });
+    await expect(menu).toBeFocused();
+    const first = (await menu.boundingBox())!;
+    expect(first.x).toBeCloseTo(200, -1);
+    expect(first.y).toBeCloseTo(120, -1);
+    await page.mouse.click(60, 160, { button: 'right' });
+    await expect(menu).toHaveCount(1);
+    await expect.poll(async () => (await menu.boundingBox())!.x).toBeLessThan(80);
+    await page.keyboard.press('ArrowDown');
+    await expect(page.getByRole('menuitem', { name: 'Rename' })).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await expect(page.getByRole('menuitem', { name: 'Remove' })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(menu).toHaveCount(0);
+    await expect(log(page)).toHaveText('remove');
+
+    await link.focus();
+    await page.keyboard.press('Shift+F10');
+    await expect(page.getByRole('menuitem', { name: 'Rename' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(menu).toHaveCount(0);
+    await expect(link).toBeFocused();
+
+    await page.mouse.click(200, 120, { button: 'right' });
+    await expect(menu).toBeVisible();
+    await page.mouse.click(900, 600);
+    await expect(menu).toHaveCount(0);
+  });
+
+  test('opens on a long press without following the link under the finger', async ({ page }) => {
+    await openScene(page, 'contextmenu');
+    const link = page.getByRole('link', { name: 'report.pdf' });
+    const menu = page.getByRole('menu', { name: 'Actions' });
+    const touch = (type: string, clientX = 60, clientY = 60) =>
+      link.dispatchEvent(type, { pointerType: 'touch', isPrimary: true, bubbles: true, cancelable: true, clientX, clientY });
+    await touch('pointerdown');
+    await touch('pointermove', 60, 90);
+    await page.waitForTimeout(600);
+    await expect(menu).toHaveCount(0);
+    await touch('pointerup');
+
+    await touch('pointerdown');
+    await expect(menu).toBeVisible();
+    await touch('pointerup');
+    await link.dispatchEvent('click', { bubbles: true, cancelable: true });
+    expect(new URL(page.url()).hash).toBe('');
+    await expect(menu).toBeVisible();
+  });
+});
+
+test.describe('HoverCard', () => {
+  test('waits, lets the pointer reach the card, and never takes focus', async ({ page }) => {
+    await openScene(page, 'hovercard');
+    const link = page.getByRole('link', { name: 'Ada Lovelace' });
+    const card = page.getByText('Wrote the first program.');
+    await link.hover();
+    await expect(card).toBeVisible();
+    await page.getByRole('link', { name: 'Read more' }).hover();
+    await page.waitForTimeout(300);
+    await expect(card).toBeVisible();
+    await page.mouse.move(900, 600);
+    await expect(card).toHaveCount(0);
+    // Safari skips links on Tab, so the key only tells the browser that the keyboard is in use.
+    await page.keyboard.press('Tab');
+    await link.focus();
+    await expect(card).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(card).toHaveCount(0);
+    await expect(link).toBeFocused();
+  });
+});
+
+test.describe('CommandPalette', () => {
+  test('opens from anywhere, ranks what matches, and runs it', async ({ page }) => {
+    await openScene(page, 'command');
+    const title = page.getByLabel('Title');
+    await title.focus();
+    await page.keyboard.press('ControlOrMeta+k');
+    const palette = page.getByRole('dialog', { name: 'Commands' });
+    const search = palette.getByRole('combobox');
+    const highlighted = palette.getByRole('option', { selected: true });
+    await expect(search).toBeFocused();
+    await expect(palette.getByRole('group', { name: 'Files' }).getByRole('option')).toHaveCount(3);
+    await expect(highlighted).toHaveText('New fileN');
+    await page.keyboard.press('ArrowDown');
+    await expect(highlighted).toHaveText('Open file');
+    await page.keyboard.press('ArrowDown');
+    await expect(highlighted).toHaveText('Dark theme');
+    await expect(search).toHaveAttribute('aria-activedescendant', (await highlighted.getAttribute('id'))!);
+    await page.keyboard.press('ArrowUp');
+    await page.keyboard.press('ArrowUp');
+    await page.keyboard.press('ArrowUp');
+    await expect(highlighted).toHaveText('Recent 12');
+    await expect(highlighted).toBeInViewport({ ratio: 1 });
+
+    await search.fill('night');
+    await expect(palette.getByRole('option')).toHaveText(['Dark theme']);
+    await search.fill('zoom');
+    await page.keyboard.press('Enter');
+    await expect(palette).toHaveCount(0);
+    await expect(title).toBeFocused();
+    await expect(log(page)).toHaveText('zoom');
+
+    await page.keyboard.press('ControlOrMeta+k');
+    await expect(search).toHaveValue('');
+    await search.fill('nothing like it');
+    await expect(palette.getByRole('status')).toHaveText('No results');
+    await page.keyboard.press('Enter');
+    await expect(palette).toBeVisible();
+    await page.keyboard.press('ControlOrMeta+k');
+    await expect(palette).toHaveCount(0);
+    await page.getByRole('button', { name: 'Find a command' }).click();
+    await palette.getByRole('option', { name: 'Open file' }).click();
+    await expect(log(page)).toHaveText('zoom|open');
+    await page.getByRole('button', { name: 'Find a command' }).click();
+    await expect(search).toBeFocused();
+    await page.mouse.click(20, 650);
+    await expect(palette).toHaveCount(0);
+  });
+});
+
 const openers: Record<string, string | null> = {
   button: null,
   input: null,
@@ -972,6 +1189,11 @@ const openers: Record<string, string | null> = {
   menu: 'button',
   popover: 'button',
   dialog: 'button',
+  alertdialog: 'button',
+  sheet: 'button',
+  command: 'button',
+  hovercard: null,
+  contextmenu: null,
 };
 
 for (const [scene, opener] of Object.entries(openers)) {

@@ -37,6 +37,10 @@
       "types": "./dist/popups.d.ts",
       "import": "./dist/popups.js"
     },
+    "./overlays": {
+      "types": "./dist/overlays.d.ts",
+      "import": "./dist/overlays.js"
+    },
     "./tabs": {
       "types": "./dist/tabs.d.ts",
       "import": "./dist/tabs.js"

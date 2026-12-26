@@ -15,11 +15,13 @@ import {
   type ShallowRef,
   type VNode,
 } from 'vue';
-import type { FloatingAlign, FloatingSide } from '@monok-ui/core';
+import type { DialogEvent, DialogSnapshot, FloatingAlign, FloatingSide } from '@monok-ui/core';
 import {
   bindFloating,
+  finishDialogPhase,
   getOverlayManager,
   OVERLAY_POLICY,
+  type FloatingPoint,
   type OverlayDismissReason,
 } from '@monok-ui/dom';
 import { useDesignScope } from '../provider.js';
@@ -48,7 +50,13 @@ export const alignProp = {
 export function useFloating(options: {
   anchor: ElementSlot;
   floating: ElementSlot;
-  placement: () => { side: FloatingSide; align: FloatingAlign; sideOffset: number };
+  placement: () => {
+    side: FloatingSide;
+    align: FloatingAlign;
+    sideOffset: number;
+    /** Opens here instead of next to the anchor. */
+    point?: FloatingPoint;
+  };
   matchWidth?: boolean;
 }): void {
   watch(
@@ -58,11 +66,12 @@ export function useFloating(options: {
       () => options.placement().side,
       () => options.placement().align,
       () => options.placement().sideOffset,
+      () => options.placement().point,
     ] as const,
-    ([anchor, floating, side, align, sideOffset], _previous, onCleanup) => {
+    ([anchor, floating, side, align, sideOffset, point], _previous, onCleanup) => {
       if (!anchor || !floating) return;
       onCleanup(
-        bindFloating({ anchor, floating, side, align, sideOffset, matchWidth: options.matchWidth })
+        bindFloating({ anchor, floating, side, align, sideOffset, point, matchWidth: options.matchWidth })
       );
     },
     { flush: 'post', immediate: true }
@@ -99,6 +108,19 @@ export function useOverlayLayer(options: {
         })
       );
     },
+    { flush: 'post', immediate: true }
+  );
+}
+
+/** Keeps an animated dialog mounted until its closing animation has ended. */
+export function useDialogPhase(
+  content: ElementSlot,
+  snapshot: () => DialogSnapshot,
+  send: (event: DialogEvent) => void
+): void {
+  watch(
+    [() => snapshot().phase, () => snapshot().transitionId, () => content.value],
+    () => finishDialogPhase(content.value, snapshot(), send),
     { flush: 'post', immediate: true }
   );
 }

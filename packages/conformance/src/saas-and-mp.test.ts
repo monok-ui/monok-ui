@@ -83,6 +83,7 @@ describe('Batch 3A React SaaS & Consumer Mobile widgets', () => {
           React.createElement(Skeleton, { width: 120, height: 14 }),
           React.createElement(EmptyState, { title: 'No drafts', description: 'Run monok add' }),
           React.createElement(CommandPalette, {
+            hotkey: 'Mod+K',
             items: [{ id: 'open-flight', label: 'Open FlightCard', group: 'Registry' }],
             onSelect: onExec,
           })
@@ -91,18 +92,18 @@ describe('Batch 3A React SaaS & Consumer Mobile widgets', () => {
     });
 
     // Cmd+K opens CommandPalette
-    expect(container.querySelector('[role="dialog"]')).toBeNull();
+    expect(document.querySelector('[role="dialog"]')).toBeNull();
     await act(async () => {
-      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }));
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }));
     });
-    expect(container.querySelector('[role="dialog"]')).not.toBeNull();
+    expect(document.querySelector('[role="dialog"]')).not.toBeNull();
 
-    const opt = container.querySelector('[role="option"]') as HTMLButtonElement;
+    const opt = document.querySelector('[role="option"]') as HTMLButtonElement;
     await act(async () => {
       opt.click();
     });
     expect(onExec).toHaveBeenCalledWith(expect.objectContaining({ id: 'open-flight' }));
-    expect(container.querySelector('[role="dialog"]')).toBeNull();
+    expect(document.querySelector('[role="dialog"]')).toBeNull();
 
     // SegmentedControl click updates state
     const edBtn = container.querySelectorAll('[role="radio"]')[1] as HTMLButtonElement;

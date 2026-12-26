@@ -1,0 +1,438 @@
+import { booleanAttribute, Component, computed, ContentChildren, EventEmitter, Input, numberAttribute, Output, signal, ViewChild, type ElementRef, type QueryList } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import {
+  createCommandPaletteMachine,
+  createHoverCardMachine,
+  createMenuMachine,
+  type CommandItemSpec,
+  type CommandPaletteEvent,
+  type CommandPaletteProps,
+  type CommandPaletteSnapshot,
+  type DialogDismissReason,
+  type FloatingAlign,
+  type FloatingSide,
+  type HoverCardEvent,
+  type HoverCardProps,
+  type HoverCardSnapshot,
+  type MenuEvent,
+  type MenuProps,
+  type MenuSnapshot,
+} from '@monok-ui/core';
+import {
+  bindHotkeys,
+  connectHoverCard,
+  createCommandPaletteControl,
+  createContextMenuArea,
+  createMenuControl,
+  createPartBinding,
+  groupCommands,
+  reportUnhandledError,
+  withoutNativeMenu,
+  type DomPartProps,
+  type FloatingPoint,
+  type PopupOptions,
+  type SheetSide,
+} from '@monok-ui/dom';
+import { MkButtonComponent } from './button.js';
+import { injectMessages } from './i18n.js';
+import { MkAfterRenderDirective, MkIconComponent, MkPartDirective, MkPopupDirective, MkPortalDirective, MkSlotDirective, type MkSlotContext } from './internal/directives.js';
+import { MachineComponent } from './internal/host.js';
+import { DIALOG_END, DIALOG_FOOTER, DIALOG_START, isAction, MENU_ROWS, MkDialogComponent, TriggeredComponent, type MkMenuEntry, type MkMenuItem } from './popups.js';
+
+export type { SheetSide };
+
+/** A panel that slides in from an edge of the screen. Takes everything a dialog takes. */
+@Component({
+  selector: 'mk-sheet',
+  standalone: true,
+  imports: [MkAfterRenderDirective, MkIconComponent, MkPartDirective, MkPopupDirective, MkPortalDirective, NgTemplateOutlet],
+  host: { style: 'display: contents', '[attr.aria-label]': 'null', '[attr.title]': 'null' },
+  template: `
+    ${DIALOG_START}
+    ${DIALOG_FOOTER}
+    ${DIALOG_END}
+  `,
+})
+export class MkSheetComponent extends MkDialogComponent {
+  /** Edge of the screen it slides in from. `start` and `end` follow the reading direction. */
+  @Input() side: SheetSide = 'end';
+
+  override presentation = 'sheet' as const;
+  override presenceMode = 'animated' as const;
+  protected override readonly view = { side: () => this.side };
+}
+
+/** A question that has to be answered before anything else. */
+@Component({
+  selector: 'mk-alert-dialog',
+  standalone: true,
+  imports: [MkAfterRenderDirective, MkButtonComponent, MkIconComponent, MkPartDirective, MkPopupDirective, MkPortalDirective, NgTemplateOutlet],
+  host: { style: 'display: contents', '[attr.aria-label]': 'null', '[attr.title]': 'null' },
+  template: `
+    ${DIALOG_START}
+          <div [mkPart]="parts().footer">
+            <mk-button variant="surface" [disabled]="pending()" (press)="close()">
+              {{ cancelLabel ?? messages().cancel }}
+            </mk-button>
+            <mk-button
+              [variant]="destructive ? 'danger' : 'primary'"
+              [action]="run"
+              [onError]="report"
+              (complete)="closeDialog('programmatic')"
+            >
+              {{ confirmLabel ?? messages().confirm }}
+            </mk-button>
+          </div>
+    ${DIALOG_END}
+  `,
+})
+export class MkAlertDialogComponent extends MkDialogComponent {
+  /** Text of the confirm button. Name the action, such as "Delete". */
+  @Input() confirmLabel?: string;
+  /** Text of the cancel button. */
+  @Input() cancelLabel?: string;
+  /** Colors the confirm button as a warning. For actions that cannot be undone. */
+  @Input({ transform: booleanAttribute }) destructive = false;
+  /** Runs on confirm. Return a promise and the question stays open until it resolves. */
+  @Input() action?: () => void | Promise<void>;
+  /** Called when `action` throws or rejects. The question then stays open. */
+  @Input() onError?: (error: unknown) => void;
+  @Output() readonly confirm = new EventEmitter<void>();
+
+  override closeButton = false;
+  override closeOnBackdrop = false;
+  /** The safe answer comes first. */
+  override initialFocus = (panel: HTMLElement): HTMLElement | null =>
+    panel.querySelector<HTMLElement>('[data-scope="dialog"][data-part="footer"] button');
+  protected override readonly view = { role: 'alertdialog' as const };
+  protected readonly pending = signal(false);
+
+  protected readonly report = (error: unknown): void => (this.onError ?? reportUnhandledError)(error);
+
+  protected readonly run = async (): Promise<void> => {
+    this.pending.set(true);
+    try {
+      this.confirm.emit();
+      await this.action?.();
+    } finally {
+      this.pending.set(false);
+    }
+  };
+
+  override closeDialog(reason: DialogDismissReason = 'programmatic'): void {
+    // The action is already running, so leaving now would only hide it.
+    if (this.pending() && reason !== 'programmatic') return;
+    super.closeDialog(reason);
+  }
+}
+
+/** Opens a menu where the user right-clicks or presses long. The element itself is the area. */
+@Component({
+  selector: 'mk-context-menu',
+  standalone: true,
+  imports: [MkAfterRenderDirective, MkPartDirective, MkPopupDirective, MkPortalDirective, NgTemplateOutlet],
+  host: { style: 'display: block' },
+  template: `
+    <ng-container [mkAfterRender]="afterRender" />
+    <ng-content />
+    @if (snapshot().present) {
+      <div #menu mkPortal [mkPart]="menuPart()" [mkPopup]="popup">
+        ${MENU_ROWS}
+      </div>
+    }
+  `,
+})
+export class MkContextMenuComponent extends MachineComponent<MenuSnapshot, MenuEvent, MenuProps> {
+  /** Actions, separators and section labels. */
+  @Input() items: MkMenuEntry[] = [];
+  /** Name of the menu for screen readers. Defaults to the built-in word for actions. */
+  @Input() label?: string;
+  /** Leaves the browser's own menu in place. */
+  @Input({ transform: booleanAttribute }) disabled = false;
+  @Output() readonly openChange = new EventEmitter<boolean>();
+  /** Fires with the chosen item. Not `select`: text fields inside the area fire an event with that name. */
+  @Output() readonly itemSelect = new EventEmitter<MkMenuItem>();
+
+  @ViewChild('menu') private menu?: ElementRef<HTMLElement>;
+  @ContentChildren(MkSlotDirective) private slots?: QueryList<MkSlotDirective>;
+  private readonly messages = injectMessages();
+  private readonly point = signal<FloatingPoint>({ x: 0, y: 0 });
+  private readonly area = createContextMenuArea({
+    send: this.send,
+    onPoint: (point) => this.point.set(point),
+  });
+  private readonly areaBinding = createPartBinding(this.host);
+  private readonly control = createMenuControl({
+    id: this.uid,
+    send: this.send,
+    getTrigger: () => null,
+    getSnapshot: () => this.bridge.snapshot(),
+  });
+  private focused: unknown[] = [];
+
+  protected readonly parts = computed(() =>
+    this.control.connect(this.snapshot(), { label: this.label ?? this.messages().actions })
+  );
+  protected readonly menuPart = computed(() => withoutNativeMenu(this.parts().content));
+  protected readonly itemParts = computed(
+    () => new Map(this.items.filter(isAction).map((item) => [item, this.parts().getItem(item)]))
+  );
+  protected readonly popup = (): PopupOptions => ({
+    id: this.uid,
+    kind: 'menu',
+    open: this.bridge.snapshot().open,
+    anchor: this.host,
+    placement: { side: 'bottom', align: 'start', sideOffset: 2, point: this.point() },
+    onRequestClose: () => this.send({ type: 'CLOSE' }),
+  });
+
+  protected override createMachine = createMenuMachine;
+
+  protected override readProps(): MenuProps {
+    return {
+      items: this.items.filter(isAction),
+      onOpenChange: (open) => this.openChange.emit(open),
+      onSelect: (item) => {
+        (item as MkMenuItem).onSelect?.();
+        this.itemSelect.emit(item as MkMenuItem);
+      },
+    };
+  }
+
+  protected slot(name: string): MkSlotDirective | undefined {
+    return this.slots?.find((slot) => slot.mkSlot === name);
+  }
+
+  protected itemContext(item: unknown): MkSlotContext {
+    return { item, close: () => this.send({ type: 'CLOSE' }) };
+  }
+
+  protected override onRendered(): void {
+    this.areaBinding.update(this.area.connect({ disabled: this.disabled }));
+    const { open, highlightedId } = this.bridge.snapshot();
+    const next = [open, highlightedId, this.point()];
+    if (next.every((value, index) => value === this.focused[index])) return;
+    this.focused = next;
+    this.control.focusHighlighted(this.bridge.snapshot(), this.menu?.nativeElement ?? null);
+  }
+
+  override ngOnDestroy(): void {
+    this.area.destroy();
+    this.areaBinding.destroy();
+    super.ngOnDestroy();
+  }
+}
+
+/** Shows more about a link while the pointer rests on it. */
+@Component({
+  selector: 'mk-hover-card',
+  standalone: true,
+  imports: [MkAfterRenderDirective, MkPartDirective, MkPopupDirective, MkPortalDirective, NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <ng-container [mkAfterRender]="afterRender" />
+    <ng-content select="[mkTrigger]" />
+    @if (snapshot().open) {
+      <div mkPortal [mkPart]="parts().content" [mkPopup]="popup">
+        @if (slot('content'); as slot) {
+          <ng-container [ngTemplateOutlet]="slot.template" [ngTemplateOutletContext]="slotContext" />
+        }
+        <ng-content />
+      </div>
+    }
+  `,
+})
+export class MkHoverCardComponent extends TriggeredComponent<
+  HoverCardSnapshot,
+  HoverCardEvent,
+  HoverCardProps
+> {
+  /** Turns the card off. */
+  @Input({ transform: booleanAttribute }) disabled = false;
+  /** Time before showing, in milliseconds. */
+  @Input({ transform: numberAttribute }) openDelayMs = 500;
+  /** Time before hiding, in milliseconds. */
+  @Input({ transform: numberAttribute }) closeDelayMs = 200;
+  /** Preferred side. Flips when there is no room. */
+  @Input() side: FloatingSide = 'bottom';
+  /** Alignment along the link. */
+  @Input() align: FloatingAlign = 'start';
+
+  protected readonly scope = 'hover-card';
+  protected readonly parts = computed(() => connectHoverCard(this.snapshot(), this.send, { id: this.uid }));
+  protected readonly popup = (): PopupOptions => ({
+    id: this.uid,
+    kind: 'hovercard',
+    open: this.bridge.snapshot().open,
+    anchor: this.trigger?.element,
+    placement: { side: this.side, align: this.align, sideOffset: 8 },
+    onRequestClose: () => this.close(),
+  });
+
+  protected override createMachine = createHoverCardMachine;
+
+  protected override readProps(): HoverCardProps {
+    return {
+      open: this.open,
+      defaultOpen: this.defaultOpen,
+      disabled: this.disabled,
+      openDelayMs: this.openDelayMs,
+      closeDelayMs: this.closeDelayMs,
+      onOpenChange: (open) => this.openChange.emit(open),
+    };
+  }
+
+  protected override triggerPart(): DomPartProps {
+    return this.parts().trigger;
+  }
+
+  protected override close(): void {
+    this.send({ type: 'ESCAPE' });
+  }
+}
+
+export interface MkCommandItem extends CommandItemSpec {
+  /** Keyboard hint after the label. Display only. */
+  shortcut?: string;
+  /** Runs when this command is chosen. */
+  onSelect?: () => void;
+}
+
+/** Finds and runs any command of the app from the keyboard. */
+@Component({
+  selector: 'mk-command-palette',
+  standalone: true,
+  imports: [MkAfterRenderDirective, MkIconComponent, MkPartDirective, MkPopupDirective, MkPortalDirective, NgTemplateOutlet],
+  host: { style: 'display: contents' },
+  template: `
+    <ng-container [mkAfterRender]="afterRender" />
+    <ng-content select="[mkTrigger]" />
+    @if (snapshot().open) {
+      <div mkPortal [mkPart]="parts().backdrop">
+        <div [mkPart]="parts().content" [mkPopup]="popup">
+          <div [mkPart]="parts().search">
+            <mk-icon name="search" />
+            <input [mkPart]="parts().input" />
+          </div>
+          <div #list [mkPart]="parts().listbox">
+            @for (group of groups(); track group.name) {
+              <div [mkPart]="group.root">
+                @if (group.name) {
+                  <div [mkPart]="group.label">{{ group.name }}</div>
+                }
+                @for (row of group.rows; track row.item.id) {
+                  <div [mkPart]="row.part">
+                    @if (slot('icon'); as slot) {
+                      <ng-container [ngTemplateOutlet]="slot.template" [ngTemplateOutletContext]="itemContext(row.item)" />
+                    }
+                    <span data-scope="field" data-part="text">{{ row.item.label }}</span>
+                    @if (row.item.shortcut) {
+                      <span [mkPart]="parts().shortcut">{{ row.item.shortcut }}</span>
+                    }
+                  </div>
+                }
+              </div>
+            }
+          </div>
+          <div [mkPart]="parts().empty">{{ groups().length === 0 ? emptyLabel ?? messages().noResults : '' }}</div>
+        </div>
+      </div>
+    }
+  `,
+})
+export class MkCommandPaletteComponent extends TriggeredComponent<
+  CommandPaletteSnapshot,
+  CommandPaletteEvent,
+  CommandPaletteProps
+> {
+  /** Commands to search. */
+  @Input() items: MkCommandItem[] = [];
+  /** Keys that open and close the palette from anywhere, such as `Mod+K`. */
+  @Input() hotkey?: string;
+  /** Search text. Use with `[(query)]`. */
+  @Input() query?: string;
+  /** Name of the palette for screen readers. Defaults to the built-in word for commands. */
+  @Input() label?: string;
+  /** Text in the empty search field. */
+  @Input() placeholder?: string;
+  /** Shown when nothing matches. */
+  @Input() emptyLabel?: string;
+  @Output() readonly queryChange = new EventEmitter<string>();
+  @Output() readonly select = new EventEmitter<MkCommandItem>();
+
+  @ViewChild('list') private list?: ElementRef<HTMLElement>;
+  protected readonly messages = injectMessages();
+  private readonly control = createCommandPaletteControl({ id: this.uid, send: this.send });
+  private boundHotkey?: string;
+  private unbindHotkey = () => {};
+
+  protected readonly scope = 'dialog';
+  protected readonly parts = computed(() =>
+    this.control.connect(this.snapshot(), {
+      label: this.label ?? this.messages().commands,
+      placeholder: this.placeholder ?? this.messages().commandPlaceholder,
+    })
+  );
+  protected readonly groups = computed(() => {
+    const items = this.snapshot().filteredItems as MkCommandItem[];
+    const parts = this.parts();
+    return groupCommands(items).map((group, position) => ({
+      name: group.name,
+      ...parts.getGroup(position, group),
+      rows: group.indexes.map((index) => ({ item: items[index]!, part: parts.getItem(index) })),
+    }));
+  });
+  protected readonly popup = (): PopupOptions => ({
+    id: this.uid,
+    kind: 'dialog',
+    open: this.bridge.snapshot().open,
+    onRequestClose: () => this.close(),
+  });
+
+  protected override createMachine = createCommandPaletteMachine;
+
+  protected override readProps(): CommandPaletteProps {
+    return {
+      items: this.items,
+      open: this.open,
+      defaultOpen: this.defaultOpen,
+      query: this.query,
+      onOpenChange: (open) => this.openChange.emit(open),
+      onQueryChange: (query) => this.queryChange.emit(query),
+      onSelect: (item) => {
+        (item as MkCommandItem).onSelect?.();
+        this.select.emit(item as MkCommandItem);
+      },
+    };
+  }
+
+  protected override triggerPart(): DomPartProps {
+    return this.parts().trigger;
+  }
+
+  protected override close(): void {
+    this.send({ type: 'CLOSE' });
+  }
+
+  protected override onRendered(): void {
+    super.onRendered();
+    this.control.reveal(this.bridge.snapshot(), this.list?.nativeElement ?? null);
+  }
+
+  override ngOnChanges(): void {
+    super.ngOnChanges();
+    if (typeof window === 'undefined' || this.hotkey === this.boundHotkey) return;
+    this.unbindHotkey();
+    this.boundHotkey = this.hotkey;
+    this.unbindHotkey = this.hotkey
+      ? bindHotkeys(window, [
+          { hotkey: this.hotkey, enableInInputs: true, handler: () => this.send({ type: 'TOGGLE' }) },
+        ])
+      : () => {};
+  }
+
+  override ngOnDestroy(): void {
+    this.unbindHotkey();
+    super.ngOnDestroy();
+  }
+}
