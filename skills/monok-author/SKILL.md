@@ -31,16 +31,16 @@ Use this workflow when authoring a new component (e.g. `@community/flight-card`)
 1. Reuse an existing `@monok-ui/core` contract when applicable; declare only the concrete `(framework × platform × renderer)` implementations actually built and tested.
 2. For Web Light DOM WC elements, never mutate framework-owned child DOM nodes while disconnected or inside `connectedCallback` (guards SSR/hydration).
 3. Keep `"sideEffects": ["**/*.css", "**/*.wxss", "**/*register.js"]` on packages exporting styles or WC registrations.
-4. Author `monok.manifest.json` with `schemaVersion: "1"`, `license: "MIT"`, non-empty `ai` metadata (`summary`, `useWhen`, `avoidWhen`), and accurate `package.name`/`package.subpath`.
+4. Author `monok.manifest.json` with `schemaVersion: "1"`, `license: "MIT"`, non-empty `ai` metadata (`summary`, `useWhen`, `avoidWhen`), and accurate `package.name`/`package.subpath`. Set `maturity` to `"experimental"` unless the component passed the acceptance suite in `packages/conformance` on that platform and is listed in `ACCEPTED` in `scripts/verify-registry-exports.ts`. When referencing workspace packages, use version ranges that match the versions in this repository. No package is published on npm yet.
 5. Validate with all 7 mechanical gates + dry-run install:
    ```sh
    monok validate ./monok.manifest.json
    pnpm run build:registry
    monok stats --json
    pnpm run verify
-   monok add @scope/your-component --framework react --platform web --dry-run
+   monok add @scope/your-component --dry-run
    ```
-   `pnpm run verify` runs `verify-agent-notes`, `verify-md-links`, `verify-package-boundaries`, `verify-token-contrast`, `verify-registry-exports`, `verify-manifest-hashes`, and `verify-adapter-invariants`.
+   `monok add` accepts a full id or a short name; `--framework` and `--platform` are optional (framework comes from `monok.json` or `package.json`, platform defaults to the first supported target). `pnpm run verify` runs `verify-agent-notes`, `verify-md-links`, `verify-package-boundaries`, `verify-token-contrast`, `verify-registry-exports` (exports, version ranges, and `ACCEPTED` maturity rules), `verify-manifest-hashes`, and `verify-adapter-invariants`.
 
 ## Reference Links
 - Architecture overview: [ARCHITECTURE.md](../../docs/ARCHITECTURE.md)

@@ -66,7 +66,8 @@ Each object in `implementations[]` declares:
   - `"source"` and `"uni-module"` require a non-empty `files[]` array (`{ source, target, sha256? }`).
   - `"package"` requires `package: { name, version, subpath? }`.
 - `maturity`: `"experimental"` | `"preview"` | `"stable"` | `"deprecated"`.
-- `dependencies` / `peerDependencies`: string-to-string version maps.
+  - `"preview"` means the component passed the acceptance suite in `packages/conformance` on that platform, enforced by `verify-registry-exports` using the `ACCEPTED` list in `scripts/verify-registry-exports.ts`. Use `"experimental"` for all other targets.
+- `dependencies` / `peerDependencies`: string-to-string version maps. When referencing workspace packages, version ranges must cover the versions in this repository (enforced by `verify-registry-exports`).
 - `nativeCapabilities`: `{ required?, optional?, requiresNativeRebuild?, fallback? }`.
 - `features`: descriptive string tags (e.g., `["rtl-logical-css", "forced-colors-hcm", "zero-core-coupling"]`).
 
@@ -123,21 +124,21 @@ pnpm --filter @monok-ui/cli exec tsx src/bin.ts validate registry/manifests/my-c
 pnpm --filter @monok-ui/cli exec tsx src/bin.ts stats
 pnpm --filter @monok-ui/cli exec tsx src/bin.ts stats --json
 
-# Dry-run an install plan without writing files
-pnpm --filter @monok-ui/cli exec tsx src/bin.ts add @community/my-card --framework react --platform web --dry-run
+# Dry-run an install plan without writing files (--framework and --platform are optional)
+pnpm --filter @monok-ui/cli exec tsx src/bin.ts add @community/my-card --dry-run
 ```
 
-If you add a new manifest with `distribution: "package"`, also run [`scripts/verify-registry-exports.ts`](../scripts/verify-registry-exports.ts). To regenerate the registry index (when permitted for full PRs), run [`scripts/build-registry-index.ts`](../scripts/build-registry-index.ts).
+If you add a new manifest with `distribution: "package"`, also run [`scripts/verify-registry-exports.ts`](../scripts/verify-registry-exports.ts), which checks exports, built artifacts, version ranges against this repository, and the `ACCEPTED` maturity list. To regenerate the registry index (when permitted for full PRs), run [`scripts/build-registry-index.ts`](../scripts/build-registry-index.ts). No package is published on npm yet; outside this repository, `monok` and `monok-mcp` read the registry copy shipped inside `@monok-ui/registry-schema`.
 
 ## 6. Reference Community Templates
 
-Model new submissions on the three built-in `@community/*` reference manifests:
+Model new submissions on these three `@community/*` reference manifests:
 
 | Template | Targets | Highlights |
 | :--- | :--- | :--- |
-| [`flight-card.manifest.json`](../registry/manifests/flight-card.manifest.json) (`@community/flight-card`) | `react/web` (`preview`), `react-native/ios` Fabric (`experimental`) | Multi-platform consumer mobile card demonstrating optional `haptics` native capability with `requiresNativeRebuild: false` and graceful fallback documentation. |
-| [`ai-status-card.manifest.json`](../registry/manifests/ai-status-card.manifest.json) (`@community/ai-status-card`) | `react/web` (`preview`), `vue/web` (`preview`) | AI-agent run status card sharing a single CSS stylesheet (`ai-status-card.css`) across React and Vue with `aria-live` status announcements, RTL logical CSS, and forced-colors mode. |
-| [`metric-tile.manifest.json`](../registry/manifests/metric-tile.manifest.json) (`@community/metric-tile`) | `react/web` (`preview`), `vue/web` (`preview`) | KPI summary tile with tabular numerals, trend indicator, shared stylesheet (`metric-tile.css`), zero charting engine, and zero coupling to `@monok-ui/core`. |
+| [`flight-card.manifest.json`](../registry/manifests/flight-card.manifest.json) (`@community/flight-card`) | `react/web` (`experimental`), `react-native/ios` Fabric (`experimental`) | Multi-platform consumer mobile card demonstrating optional `haptics` native capability with `requiresNativeRebuild: false` and graceful fallback documentation. |
+| [`ai-status-card.manifest.json`](../registry/manifests/ai-status-card.manifest.json) (`@community/ai-status-card`) | `react/web` (`experimental`), `vue/web` (`experimental`) | AI-agent run status card sharing a single CSS stylesheet (`ai-status-card.css`) across React and Vue with `aria-live` status announcements, RTL logical CSS, and forced-colors mode. |
+| [`metric-tile.manifest.json`](../registry/manifests/metric-tile.manifest.json) (`@community/metric-tile`) | `react/web` (`experimental`), `vue/web` (`experimental`) | KPI summary tile with tabular numerals, trend indicator, shared stylesheet (`metric-tile.css`), zero charting engine, and zero coupling to `@monok-ui/core`. |
 
 Notice how each template keeps `"kind": "component"`, `"license": "MIT"`, clear `useWhen`/`avoidWhen` guidance (explicitly documenting out-of-scope features like charting engines), and zero references to `@monok-ui/core`.
 
@@ -150,6 +151,7 @@ Before opening a PR for a community contribution:
 - [ ] Manifest contains zero forbidden supply-chain keys (`installScript`, `postinstall`, `preinstall`, `install`, `scripts`, `exec`, `shell`).
 - [ ] Every `source` and `target` path is a clean relative path passing `isSafeRelativePath()`.
 - [ ] Every `files[].sha256` matches exact file bytes and passes `pnpm exec tsx scripts/verify-manifest-hashes.ts` (Gate 6).
+- [ ] `maturity` is `"experimental"` unless the target passed the acceptance suite in `packages/conformance` and is listed in `ACCEPTED` in `scripts/verify-registry-exports.ts`.
 - [ ] `monok stats` reports the new artifact, target implementations, and updated `communityTemplates` count.
 - [ ] Web stylesheets use logical CSS properties (no physical `margin/padding/border-left/right`) and include `@media (forced-colors: active)` system-color fallbacks.
 - [ ] Any optical (`backdrop-filter`) surface includes `@supports not (backdrop-filter: blur(1px))`, `@media (prefers-reduced-transparency: reduce)`, and forced-colors blur disable rules (see [Design Pack Authoring](./DESIGN_PACK_AUTHORING.md)).
