@@ -5,6 +5,7 @@
     "version": "1.0.0",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
-    "android": { "package": "dev.monok.probe" }
+    "android": { "package": "dev.monok.probe" },
+    "ios": { "bundleIdentifier": "dev.monok.probe" }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "monok-android-acceptance",
+  "name": "monok-native-acceptance",
   "version": "1.0.0",
   "private": true,
   "main": "index.js",

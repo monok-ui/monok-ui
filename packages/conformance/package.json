@@ -11,7 +11,9 @@
     "build:uni-app": "node uni-app/build.mjs",
     "check:examples": "node examples/check.mjs",
     "build:android": "node android/build.mjs",
-    "test:android": "node android/check.mjs"
+    "test:android": "node android/check.mjs",
+    "build:ios": "bash ios/build.sh",
+    "test:ios": "bash ios/check.sh"
   },
   "dependencies": {
     "@monok-ui/angular": "workspace:*",

@@ -19,7 +19,7 @@ const run = (command, cwd = work) =>
   execSync(command, { cwd, stdio: 'inherit', env: { ...process.env, CI: '1', NODE_ENV: 'production' } });
 
 mkdirSync(work, { recursive: true });
-cpSync(path.join(here, 'app'), work, { recursive: true });
+cpSync(path.join(here, '../native-app'), work, { recursive: true });
 rmSync(path.join(work, 'tgz'), { recursive: true, force: true });
 run('node scripts/pack-platform.mjs react-native', root);
 cpSync(path.join(root, 'artifacts'), path.join(work, 'tgz'), { recursive: true });

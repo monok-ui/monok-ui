@@ -26,4 +26,5 @@ The adapters shared state machines but not browser behavior. Each one wrote its 
 - A component counts as ready on a platform only when the acceptance suite passes there.
 - The web platforms run in Chromium, Firefox and WebKit. WebKit showed that Safari does not focus a clicked button, so `overlay-manager.ts` remembers the last pressed control to return focus to it.
 - `packages/conformance/android` builds a release app and drives it on an emulator. It is run by hand, not in CI. It showed that Android ignores `accessibilityViewIsModal` and that React Native's text field ignores `aria-label`.
-- iOS, WeChat DevTools and physical phones are not covered yet.
+- `packages/conformance/ios` does the same on an iPhone simulator with XCUITest, also by hand. Both build the app in `packages/conformance/native-app`. React Native 0.79 needs its `fmt` pod compiled as C++17 to build with Xcode 26, which `ios/build.sh` takes care of.
+- WeChat DevTools and physical phones are not covered yet.
