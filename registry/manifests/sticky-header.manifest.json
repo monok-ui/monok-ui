@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/sticky-header",
+  "name": "Sticky Elevation Header",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Zero-blur sticky header shell with asymmetric scroll hysteresis (enterPx > exitPx) preventing border/shadow flicker around thresholds, paired with read-only PermissionStatusPill.",
+    "useWhen": [
+      "Top toolbars or page headers that gain an inset hairline and elevation after scrolling"
+    ],
+    "avoidWhen": [
+      "Translucent blurred headers in zero-blur Sculpted Solid apps"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "core-es2022",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./sticky-header" },
+      "features": ["zero-dom", "scroll-hysteresis", "finite-guards"]
+    },
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave54" },
+      "features": ["scroll-hysteresis", "zero-blur", "permission-pill"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave54" },
+      "features": ["scroll-hysteresis", "zero-blur", "permission-pill"]
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "subpath": "./wave54" },
+      "features": ["scroll-hysteresis", "standalone-component"]
+    }
+  ]
+}

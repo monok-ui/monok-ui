@@ -297,6 +297,38 @@ export interface KeyboardInsetSnapshot {
   animationDurationMs: number;
 }
 
+export type PermissionCapability =
+  | 'camera'
+  | 'photos'
+  | 'microphone'
+  | 'location'
+  | 'notifications'
+  | 'contacts';
+
+export type PermissionState =
+  | 'granted'
+  | 'denied'
+  | 'not_determined'
+  | 'restricted'
+  | 'limited'
+  | 'unavailable';
+
+export interface PermissionStatusSnapshot {
+  capability: PermissionCapability;
+  state: PermissionState;
+  canRequestPrompt: boolean;
+  shouldOpenSettings: boolean;
+}
+
+export interface ParsedDeepLink {
+  isValid: boolean;
+  scheme: string;
+  host: string;
+  path: string;
+  query: Record<string, string>;
+  rejectionReason: string | null;
+}
+
 export interface MonokRnNativeModuleInterface {
   isAvailable(): boolean;
   triggerHaptic(style: HapticStyle): boolean;
@@ -337,6 +369,8 @@ export interface MonokRnNativeModuleInterface {
   getDeviceInfoSnapshot?(): DeviceInfoSnapshot;
   getAccessibilitySnapshot?(): AccessibilityPreferencesSnapshot;
   getKeyboardInsetSnapshot?(): KeyboardInsetSnapshot;
+  getPermissionStatus?(capability: PermissionCapability): PermissionStatusSnapshot;
+  parseDeepLink?(rawUrl: string, allowedSchemes?: string[]): ParsedDeepLink;
   addListener?(
     eventName: 'onActionSheetEvent',
     listener: (event: ActionSheetEvent) => void
@@ -1337,4 +1371,90 @@ export function getNativeKeyboardInsetSnapshot(
   } catch {
     return fallback;
   }
+}
+
+/**
+ * Read-only wrapper around `MonokPermissionStatusService` — never triggers OS prompts.
+ */
+export function getNativePermissionStatus(
+  capability: PermissionCapability,
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): PermissionStatusSnapshot & { usedNative: boolean } {
+  const fallback: PermissionStatusSnapshot & { usedNative: boolean } = {
+    capability,
+    state: 'unavailable',
+    canRequestPrompt: false,
+    shouldOpenSettings: false,
+    usedNative: false,
+  };
+  if (!isNativeServiceAvailable(bridge) || !bridge?.getPermissionStatus) return fallback;
+  try {
+    const snap = bridge.getPermissionStatus(capability);
+    return {
+      capability,
+      state: snap.state,
+      canRequestPrompt: snap.state === 'not_determined',
+      shouldOpenSettings: snap.state === 'denied' || snap.state === 'restricted',
+      usedNative: true,
+    };
+  } catch {
+    return fallback;
+  }
+}
+
+/**
+ * Safe JS + native deep-link parser matching `MonokDeepLinkParserService`.
+ */
+export function parseSafeDeepLink(
+  rawUrl: string,
+  allowedSchemes: readonly string[] = ['monok', 'https'],
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): ParsedDeepLink & { usedNative: boolean } {
+  if (isNativeServiceAvailable(bridge) && bridge?.parseDeepLink) {
+    try {
+      return { ...bridge.parseDeepLink(rawUrl, [...allowedSchemes]), usedNative: true };
+    } catch {
+      // Fall through to pure JS parser.
+    }
+  }
+  const trimmed = rawUrl.trim();
+  if (!trimmed || trimmed.length > 2048) {
+    return { isValid: false, scheme: '', host: '', path: '', query: {}, rejectionReason: 'invalid_length', usedNative: false };
+  }
+  if (/[\u0000-\u001f\u007f]/.test(trimmed)) {
+    return { isValid: false, scheme: '', host: '', path: '', query: {}, rejectionReason: 'control_char', usedNative: false };
+  }
+  let parsed: URL;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    return { isValid: false, scheme: '', host: '', path: '', query: {}, rejectionReason: 'invalid_url', usedNative: false };
+  }
+  const scheme = parsed.protocol.replace(/:$/, '').toLowerCase();
+  if (parsed.username || parsed.password) {
+    return { isValid: false, scheme, host: '', path: '', query: {}, rejectionReason: 'credentials_blocked', usedNative: false };
+  }
+  const allowed = new Set(allowedSchemes.map((s) => s.trim().toLowerCase()));
+  if (!allowed.has(scheme)) {
+    return { isValid: false, scheme, host: '', path: '', query: {}, rejectionReason: 'blocked_scheme', usedNative: false };
+  }
+  // Check raw path before URL normalization collapses `/../` segments.
+  const rawAfterScheme = trimmed.slice(trimmed.indexOf('://') + 3);
+  const rawPath = rawAfterScheme.split(/[?#]/)[0] ?? '';
+  if (rawPath.split('/').includes('..')) {
+    return { isValid: false, scheme, host: parsed.hostname.toLowerCase(), path: parsed.pathname, query: {}, rejectionReason: 'path_traversal', usedNative: false };
+  }
+  const query: Record<string, string> = {};
+  parsed.searchParams.forEach((value, key) => {
+    query[key] = value;
+  });
+  return {
+    isValid: true,
+    scheme,
+    host: parsed.hostname.toLowerCase(),
+    path: parsed.pathname || '/',
+    query,
+    rejectionReason: null,
+    usedNative: false,
+  };
 }

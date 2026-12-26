@@ -1,11 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   buildMpDesignClasses,
+  computeMpScrollSpyActive,
   createCarouselModel,
   createCountdownModel,
   createDateRangeModel,
   createDateRangePresets,
   createIndexBarModel,
+  createMpActionBarModel,
   createMpAngleSliderModel,
   createMpColorAreaModel,
   createMpColorSwatchModel,
@@ -21,6 +23,7 @@ import {
   createMpPaginationModel,
   createMpRangeSliderModel,
   createMpSearchFieldModel,
+  createMpScrollSpyModel,
   createMpSegmentGroupModel,
   createMpSelectionModel,
   createMpShortcutRecorderModel,
@@ -2834,5 +2837,169 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     unsub();
     model.next();
     expect(seen).toEqual([1]);
+  });
+
+  it('resolves active section sorted by top and handles empty/non-finite inputs in computeMpScrollSpyActive', () => {
+    expect(computeMpScrollSpyActive({ sections: [], scrollTop: 0 })).toBeNull();
+    expect(
+      computeMpScrollSpyActive({
+        sections: [{ id: 'bad', top: Number.NaN }],
+        scrollTop: 100,
+      })
+    ).toBeNull();
+
+    const sections = [
+      { id: 'api', top: 900 },
+      { id: 'intro', top: 0 },
+      { id: 'tokens', top: 400 },
+    ];
+    expect(computeMpScrollSpyActive({ sections, scrollTop: -50, offsetPx: 80 })).toBe('intro');
+    expect(computeMpScrollSpyActive({ sections, scrollTop: 319, offsetPx: 80 })).toBe('intro');
+    expect(computeMpScrollSpyActive({ sections, scrollTop: 320, offsetPx: 80 })).toBe('tokens');
+    expect(computeMpScrollSpyActive({ sections, scrollTop: 950, offsetPx: 80 })).toBe('api');
+  });
+
+  it('activates trailing short section via bottom-snap in computeMpScrollSpyActive', () => {
+    const sections = [
+      { id: 'overview', top: 0 },
+      { id: 'body', top: 300 },
+      { id: 'footer', top: 970 },
+    ];
+    expect(
+      computeMpScrollSpyActive({
+        sections,
+        scrollTop: 380,
+        offsetPx: 40,
+        viewportHeight: 600,
+        scrollHeight: 1000,
+      })
+    ).toBe('body');
+    expect(
+      computeMpScrollSpyActive({
+        sections,
+        scrollTop: 400,
+        offsetPx: 40,
+        viewportHeight: 600,
+        scrollHeight: 1000,
+      })
+    ).toBe('footer');
+  });
+
+  it('tracks activeId changes, viewport updates, and reset in createMpScrollSpyModel', () => {
+    const seen: Array<string | null> = [];
+    const model = createMpScrollSpyModel({
+      sections: [
+        { id: 'a', top: 0 },
+        { id: 'b', top: 300 },
+        { id: 'c', top: 800 },
+      ],
+      offsetPx: 50,
+      onActiveChange: (id) => seen.push(id),
+    });
+
+    expect(model.getSnapshot().activeId).toBe('a');
+    expect(model.setScrollTop(Number.NaN)).toBe(false);
+    expect(model.setScrollTop(260)).toBe(true);
+    expect(model.getSnapshot().activeId).toBe('b');
+
+    expect(model.setViewport(500, 760)).toBe(true);
+    expect(model.getSnapshot().activeId).toBe('c');
+
+    expect(model.setOffsetPx(100)).toBe(true);
+    expect(model.setSections([{ id: 'only', top: 0 }])).toBe(true);
+    expect(model.getSnapshot().activeId).toBe('only');
+
+    expect(model.reset()).toBe(true);
+    expect(model.getSnapshot().scrollTop).toBe(0);
+    expect(seen).toEqual(['b', 'c', 'only']);
+  });
+
+  it('notifies and unsubscribes cleanly in createMpScrollSpyModel', () => {
+    const seen: Array<string | null> = [];
+    const model = createMpScrollSpyModel({
+      sections: [
+        { id: 's1', top: 0 },
+        { id: 's2', top: 200 },
+      ],
+    });
+    const unsub = model.subscribe((snap) => seen.push(snap.activeId));
+    model.setScrollTop(200);
+    unsub();
+    model.setScrollTop(0);
+    expect(seen).toEqual(['s2']);
+  });
+
+  it('clamps selectedCount finitely and auto-closes at 0 in createMpActionBarModel', () => {
+    const model = createMpActionBarModel({ selectedCount: -3 });
+    expect(model.getSnapshot()).toEqual({
+      selectedCount: 0,
+      isOpen: false,
+      busyActionId: null,
+      isBusy: false,
+      disabled: false,
+    });
+
+    expect(model.setSelectedCount(Number.NaN)).toBe(false);
+    expect(model.setSelectedCount(3.9)).toBe(true);
+    expect(model.getSnapshot()).toMatchObject({ selectedCount: 3, isOpen: true });
+
+    expect(model.setSelectedCount(0)).toBe(true);
+    expect(model.getSnapshot().isOpen).toBe(false);
+  });
+
+  it('enforces busy-action lock during startAction/finishAction in createMpActionBarModel', () => {
+    const onAction = vi.fn();
+    const onClear = vi.fn();
+    const model = createMpActionBarModel({ selectedCount: 4, onAction, onClear });
+
+    expect(model.finishAction()).toBe(false);
+    expect(model.startAction('   ')).toBe(false);
+    expect(model.startAction('archive')).toBe(true);
+    expect(model.getSnapshot()).toMatchObject({ busyActionId: 'archive', isBusy: true });
+
+    // Busy lock blocks concurrent actions and clear
+    expect(model.startAction('delete')).toBe(false);
+    expect(model.triggerAction('export')).toBe(false);
+    expect(model.clear()).toBe(false);
+    expect(onAction).toHaveBeenCalledTimes(1);
+    expect(onClear).not.toHaveBeenCalled();
+
+    expect(model.finishAction()).toBe(true);
+    expect(model.getSnapshot().isBusy).toBe(false);
+    expect(model.triggerAction('export')).toBe(true);
+    expect(onAction).toHaveBeenLastCalledWith('export');
+    expect(model.clear()).toBe(true);
+    expect(onClear).toHaveBeenCalledWith(4);
+    expect(model.getSnapshot().isOpen).toBe(false);
+  });
+
+  it('clears busy state on setDisabled(true) and blocks mutations in createMpActionBarModel', () => {
+    const onAction = vi.fn();
+    const model = createMpActionBarModel({ selectedCount: 2, onAction });
+
+    model.startAction('move');
+    expect(model.setDisabled(true)).toBe(true);
+    expect(model.getSnapshot()).toMatchObject({
+      busyActionId: null,
+      isBusy: false,
+      disabled: true,
+    });
+    expect(model.startAction('delete')).toBe(false);
+    expect(model.triggerAction('delete')).toBe(false);
+    expect(model.clear()).toBe(false);
+    expect(onAction).toHaveBeenCalledTimes(1);
+
+    expect(model.reset()).toBe(true);
+    expect(model.reset()).toBe(false);
+  });
+
+  it('notifies and unsubscribes cleanly in createMpActionBarModel', () => {
+    const seen: number[] = [];
+    const model = createMpActionBarModel({ selectedCount: 1 });
+    const unsub = model.subscribe((snap) => seen.push(snap.selectedCount));
+    model.setSelectedCount(5);
+    unsub();
+    model.clear();
+    expect(seen).toEqual([5]);
   });
 });

@@ -577,3 +577,45 @@ export const getKeyboardInsetSnapshot: GetKeyboardInsetSnapshot = function (): K
     animationDurationMs: snap.animationDurationMs
   };
 };
+
+export const getPermissionStatus: GetPermissionStatus = function (capability: PermissionCapability): PermissionStatusSnapshot {
+  const parsed = MonokPermissionCapabilityKt.parse(capability);
+  if (parsed == null) {
+    return { capability, state: 'unavailable', canRequestPrompt: false, shouldOpenSettings: false };
+  }
+  const activity = UTSAndroid.getUniActivity();
+  const snap = MonokPermissionStatusService.status(activity, parsed!);
+  const raw = snap.state.wireName;
+  const state: PermissionState =
+    raw == 'granted'
+      ? 'granted'
+      : raw == 'denied'
+        ? 'denied'
+        : raw == 'not_determined'
+          ? 'not_determined'
+          : raw == 'restricted'
+            ? 'restricted'
+            : raw == 'limited'
+              ? 'limited'
+              : 'unavailable';
+  return {
+    capability,
+    state,
+    canRequestPrompt: snap.canRequestPrompt,
+    shouldOpenSettings: snap.shouldOpenSettings
+  };
+};
+
+export const parseDeepLink: ParseDeepLink = function (
+  rawUrl: string,
+  allowedSchemes: string[] = ['monok', 'https']
+): ParsedDeepLink {
+  const parsed = MonokDeepLinkParserService.parse(rawUrl, allowedSchemes);
+  return {
+    isValid: parsed.isValid,
+    scheme: parsed.scheme,
+    host: parsed.host,
+    path: parsed.path,
+    rejectionReason: parsed.rejectionReason
+  };
+};

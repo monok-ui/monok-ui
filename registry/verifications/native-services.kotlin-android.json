@@ -14,11 +14,11 @@
   "checks": {
     "kotlin-compile-werror": {
       "status": "pass",
-      "detail": "kotlinc -jvm-target 17 -Werror against android-36/android.jar (25 shared modules milestone, 0 warnings)"
+      "detail": "kotlinc -jvm-target 17 -Werror against android-36/android.jar (27 shared modules, 0 warnings)"
     },
     "kotlin-jvm-runtime": {
       "status": "pass",
-      "detail": "146/146 standalone JVM assertions passed on macOS Tahoe JDK 17 (incl. KeyboardService #25 parity)"
+      "detail": "158/158 standalone JVM assertions passed on macOS Tahoe JDK 17 (incl. DeepLinkParserService #27 parity)"
     },
     "android-runtime": {
       "status": "skip",

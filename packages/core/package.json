@@ -442,6 +442,22 @@
     "./hotkey-scope": {
       "types": "./dist/machines/hotkey-scope.d.ts",
       "import": "./dist/machines/hotkey-scope.js"
+    },
+    "./sticky-header": {
+      "types": "./dist/machines/sticky-header.d.ts",
+      "import": "./dist/machines/sticky-header.js"
+    },
+    "./batch-select": {
+      "types": "./dist/machines/batch-select.d.ts",
+      "import": "./dist/machines/batch-select.js"
+    },
+    "./scroll-lock": {
+      "types": "./dist/machines/scroll-lock.d.ts",
+      "import": "./dist/machines/scroll-lock.js"
+    },
+    "./stepper-nav": {
+      "types": "./dist/machines/stepper-nav.d.ts",
+      "import": "./dist/machines/stepper-nav.js"
     }
   },
   "scripts": {

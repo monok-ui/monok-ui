@@ -1,0 +1,50 @@
+/* Sculpted Solid — Wave 56: DeepLinkPreviewBadge & StepperNavBar (46 CSS modules, zero-blur, RTL logical CSS, forced-colors) */
+
+[data-mk-design="solid"] [data-scope="deeplink-badge"][data-part="root"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-block: 3px;
+  padding-inline: 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: var(--mk-solid-surface-subtle, #f4f6fa);
+  color: var(--mk-solid-fg-primary, #10131a);
+}
+
+[data-mk-design="solid"] [data-scope="deeplink-badge"][data-valid="false"] {
+  color: var(--mk-solid-danger, #b42318);
+}
+
+[data-mk-design="solid"] [data-scope="stepper-nav"][data-part="root"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+[data-mk-design="solid"] [data-scope="stepper-nav"] [data-part="step"] {
+  padding-block: 5px;
+  padding-inline: 11px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--mk-solid-surface-subtle, #f4f6fa);
+  color: var(--mk-solid-fg-secondary, #555e70);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+[data-mk-design="solid"] [data-scope="stepper-nav"] [data-part="step"][aria-current="step"] {
+  background: var(--mk-solid-ink, #10131a);
+  color: var(--mk-solid-ink-fg, #ffffff);
+}
+
+@media (forced-colors: active) {
+  [data-mk-design="solid"] [data-scope="deeplink-badge"][data-part="root"],
+  [data-mk-design="solid"] [data-scope="stepper-nav"] [data-part="step"] {
+    border: 1px solid CanvasText;
+  }
+}

@@ -106,3 +106,7 @@ export * from './machines/focus-scope.js';
 export * from './machines/action-bar.js';
 export * from './machines/scroll-spy.js';
 export * from './machines/hotkey-scope.js';
+export * from './machines/sticky-header.js';
+export * from './machines/batch-select.js';
+export * from './machines/scroll-lock.js';
+export * from './machines/stepper-nav.js';

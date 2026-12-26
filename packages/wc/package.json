@@ -613,6 +613,26 @@
       "types": "./dist/steps-progress-register.d.ts",
       "import": "./dist/steps-progress-register.js",
       "default": "./dist/steps-progress-register.js"
+    },
+    "./scroll-spy": {
+      "types": "./dist/scroll-spy.d.ts",
+      "import": "./dist/scroll-spy.js",
+      "default": "./dist/scroll-spy.js"
+    },
+    "./scroll-spy/register": {
+      "types": "./dist/scroll-spy-register.d.ts",
+      "import": "./dist/scroll-spy-register.js",
+      "default": "./dist/scroll-spy-register.js"
+    },
+    "./action-bar": {
+      "types": "./dist/action-bar.d.ts",
+      "import": "./dist/action-bar.js",
+      "default": "./dist/action-bar.js"
+    },
+    "./action-bar/register": {
+      "types": "./dist/action-bar-register.d.ts",
+      "import": "./dist/action-bar-register.js",
+      "default": "./dist/action-bar-register.js"
     }
   },
   "files": [

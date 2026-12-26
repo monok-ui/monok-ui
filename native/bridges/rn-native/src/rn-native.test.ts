@@ -17,8 +17,10 @@ import {
   getNativeKeyboardInsetSnapshot,
   getNativeLocaleSnapshot,
   getNativeNetworkSnapshot,
+  getNativePermissionStatus,
   isNativeServiceAvailable,
   openSafeExternalUrl,
+  parseSafeDeepLink,
   presentNativeActionSheet,
   presentNativeAlert,
   presentNativeDatePicker,
@@ -753,5 +755,54 @@ describe('@monok-ui/rn-native', () => {
       animationDurationMs: 0,
       usedNative: true,
     });
+  });
+
+  it('reads permission status safely without prompting and recomputes action flags', () => {
+    expect(getNativePermissionStatus('camera', null)).toEqual({
+      capability: 'camera',
+      state: 'unavailable',
+      canRequestPrompt: false,
+      shouldOpenSettings: false,
+      usedNative: false,
+    });
+    const bridge: MonokRnNativeModuleInterface = {
+      isAvailable: () => true,
+      triggerHaptic: () => true,
+      presentActionSheet: async () => true,
+      dismissActionSheet: () => {},
+      getPermissionStatus: (capability) => ({
+        capability,
+        state: capability === 'notifications' ? 'denied' : 'not_determined',
+        canRequestPrompt: false,
+        shouldOpenSettings: false,
+      }),
+    };
+    expect(getNativePermissionStatus('notifications', bridge)).toMatchObject({
+      state: 'denied',
+      canRequestPrompt: false,
+      shouldOpenSettings: true,
+      usedNative: true,
+    });
+    expect(getNativePermissionStatus('camera', bridge)).toMatchObject({
+      state: 'not_determined',
+      canRequestPrompt: true,
+      shouldOpenSettings: false,
+      usedNative: true,
+    });
+  });
+
+  it('parses safe deep links and blocks traversal, credentials, and unsafe schemes', () => {
+    const ok = parseSafeDeepLink('monok://app/settings/security?tab=keys', ['monok', 'https'], null);
+    expect(ok).toMatchObject({
+      isValid: true,
+      scheme: 'monok',
+      host: 'app',
+      path: '/settings/security',
+      query: { tab: 'keys' },
+      usedNative: false,
+    });
+    expect(parseSafeDeepLink('javascript:alert(1)', ['monok', 'https'], null).rejectionReason).toBe('blocked_scheme');
+    expect(parseSafeDeepLink('https://monok.ui/a/../b', ['monok', 'https'], null).rejectionReason).toBe('path_traversal');
+    expect(parseSafeDeepLink('https://user:pw@monok.ui/a', ['monok', 'https'], null).rejectionReason).toBe('credentials_blocked');
   });
 });

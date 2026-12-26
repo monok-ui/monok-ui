@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1",
+  "id": "@community/sla-uptime-strip",
+  "name": "SLA Uptime Strip",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok Community Example",
+  "repository": "https://github.com/monok-ui-community/sla-uptime-strip",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "27th independent community template: discrete CSS operational/degraded/outage uptime pill strip (NOT a charting/data-viz engine) with accessible aria-labels, tabular uptime percentage, RTL logical CSS, and forced-colors mode.",
+    "useWhen": [
+      "Displaying simple discrete daily/service health pills on a status page"
+    ],
+    "avoidWhen": [
+      "Continuous time-series line/area charts or interactive data visualization (out of scope)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/sla-uptime-strip/react-web/SlaUptimeStrip.tsx",
+          "target": "src/components/monok/SlaUptimeStrip.tsx",
+          "sha256": "3a05720eb02bdaec8e70c4aeb1e2d28d2ed2f57025911cf310fefe5156b34189"
+        },
+        {
+          "source": "sources/sla-uptime-strip/react-web/sla-uptime-strip.css",
+          "target": "src/components/monok/sla-uptime-strip.css",
+          "sha256": "9485c268c6d528208150c8bdaf6f8112885b2354f01b5836c12f8107fbb1eda3"
+        }
+      ],
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["zero-core-coupling", "discrete-status-pills", "rtl-logical-css", "forced-colors-hcm"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/sla-uptime-strip/vue-web/SlaUptimeStrip.vue",
+          "target": "src/components/monok/SlaUptimeStrip.vue",
+          "sha256": "14b18fede09e986db7a78ecc0acb4927aee17df6f712c510a4d530c3fecf0461"
+        },
+        {
+          "source": "sources/sla-uptime-strip/react-web/sla-uptime-strip.css",
+          "target": "src/components/monok/sla-uptime-strip.css",
+          "sha256": "9485c268c6d528208150c8bdaf6f8112885b2354f01b5836c12f8107fbb1eda3"
+        }
+      ],
+      "peerDependencies": { "vue": "^3.5.0" },
+      "features": ["zero-core-coupling", "discrete-status-pills", "rtl-logical-css", "forced-colors-hcm"]
+    }
+  ]
+}

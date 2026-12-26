@@ -94,3 +94,12 @@ Hard-won cross-platform invariants and failure modes for Monok UI. Read before m
 - **Cycle-safe memoized tree flattening (`json-tree.ts`)**: Track active ancestor objects via `WeakSet<object>` (delete on unwind so DAG/shared refs render normally while cycles become `[Circular]`), cap recursion depth, and cache `visibleNodes` keyed on `(data, maxDepth, expandedKey)` to prevent React 19 `useSyncExternalStore` update loops.
 - **Double-click protection (`inline-confirm.ts`)**: Pair `armingGuardMs` (`250ms` default ignoring rapid accidental double-clicks) with `autoResetMs` (`4000ms`) so destructive inline actions stay both effortless and safe.
 - **Centralized IME guard (Gate 7)**: Always import `isImeComposing` from `@monok-ui/dom` in React/Vue/Angular keyboard handlers rather than inlining `isComposing || keyCode === 229` checks.
+
+## 12. Wave 52–55 Hard-Won Gotchas (Keyboard Insets, Read-Only Permissions & Hysteresis)
+
+- **Android IME inset subtraction (`MonokKeyboardService`)**: Under API 30+ `WindowInsets.Type.ime()`, subtract `WindowInsets.Type.navigationBars().bottom` and clamp `>= 0` so gesture navigation bars are never double-counted; keep `animationDurationMs` clamped to `0..1000` across Swift, Kotlin, and TypeScript.
+- **Lazy mini-program listener attachment (`mp-weixin`)**: Attach `uni.onKeyboardHeightChange(...)` lazily inside `getKeyboardInsetSnapshot()` (guarded by a boolean flag + `try/catch`) to avoid module-import side effects during SSR or unit checks.
+- **Read-only permission normalization (`MonokPermissionStatusService`)**: Keep status queries completely separate from OS permission prompts so zero unintended App Store / Play Store privacy flags or SDK dependencies (`react-native-permissions`) enter `MonokNativeCore`.
+- **Sticky header hysteresis (`sticky-header.ts`)**: Use asymmetric thresholds (`enterPx > exitPx`, e.g., `16px / 8px`) so sub-pixel momentum scrolling around a single boundary never flickers header borders or shadows.
+- **Memoized `BatchSelect` arrays (`batch-select.ts`)**: Cache projected `selectedIds` by joined key so `useSyncExternalStore` + `shallowValueEqual` never loop on unchanged selection sets.
+- **Deterministic SSR IDs**: Replace any `Math.random()` DOM ID generation (fixed in `packages/angular/src/wave30.ts`) with monotonic counters or framework `useId()`.

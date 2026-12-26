@@ -451,3 +451,63 @@ export const getKeyboardInsetSnapshot: GetKeyboardInsetSnapshot = function (): K
     animationDurationMs: 250
   };
 };
+
+export const getPermissionStatus: GetPermissionStatus = function (capability: PermissionCapability): PermissionStatusSnapshot {
+  try {
+    const settings = uni.getAppAuthorizeSetting();
+    const raw =
+      capability == 'camera'
+        ? settings.cameraAuthorized
+        : capability == 'microphone'
+          ? settings.microphoneAuthorized
+          : capability == 'location'
+            ? settings.locationAuthorized
+            : capability == 'notifications'
+              ? settings.notificationAuthorized
+              : capability == 'photos'
+                ? settings.albumAuthorized
+                : 'config error';
+    const state: PermissionState =
+      raw == 'authorized'
+        ? 'granted'
+        : raw == 'denied'
+          ? 'denied'
+          : raw == 'not determined'
+            ? 'not_determined'
+            : 'unavailable';
+    return {
+      capability,
+      state,
+      canRequestPrompt: state == 'not_determined',
+      shouldOpenSettings: state == 'denied'
+    };
+  } catch (_err) {
+    return { capability, state: 'unavailable', canRequestPrompt: false, shouldOpenSettings: false };
+  }
+};
+
+export const parseDeepLink: ParseDeepLink = function (
+  rawUrl: string,
+  allowedSchemes: string[] = ['monok', 'https']
+): ParsedDeepLink {
+  const trimmed = rawUrl.trim();
+  const sep = trimmed.indexOf('://');
+  if (trimmed.length == 0 || trimmed.length > 2048 || sep <= 0) {
+    return { isValid: false, scheme: '', host: '', path: '', rejectionReason: 'invalid_url' };
+  }
+  const scheme = trimmed.slice(0, sep).toLowerCase();
+  if (!allowedSchemes.map((s) => s.toLowerCase()).includes(scheme)) {
+    return { isValid: false, scheme, host: '', path: '', rejectionReason: 'blocked_scheme' };
+  }
+  const rest = trimmed.slice(sep + 3).split('#')[0].split('?')[0];
+  if (rest.includes('@')) {
+    return { isValid: false, scheme, host: '', path: '', rejectionReason: 'credentials_blocked' };
+  }
+  const slash = rest.indexOf('/');
+  const host = (slash >= 0 ? rest.slice(0, slash) : rest).toLowerCase();
+  const path = slash >= 0 ? rest.slice(slash) : '/';
+  if (path.split('/').includes('..')) {
+    return { isValid: false, scheme, host, path, rejectionReason: 'path_traversal' };
+  }
+  return { isValid: true, scheme, host, path, rejectionReason: null };
+};

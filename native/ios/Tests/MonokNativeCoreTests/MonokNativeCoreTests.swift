@@ -575,4 +575,48 @@ final class MonokNativeCoreTests: XCTestCase {
         XCTAssertTrue(shown.isVisible)
         XCTAssertEqual(svc.snapshot(), shown)
     }
+
+    func testPermissionStatusServiceNormalizesReadOnlyStates() {
+        XCTAssertEqual(MonokPermissionStatusService.parseCapability(" CAMERA "), .camera)
+        XCTAssertNil(MonokPermissionStatusService.parseCapability("bluetooth"))
+
+        let ask = MonokPermissionStatusService.normalize(capability: .camera, rawCode: 0)
+        XCTAssertEqual(ask.state, .notDetermined)
+        XCTAssertTrue(ask.canRequestPrompt)
+        XCTAssertFalse(ask.shouldOpenSettings)
+
+        let denied = MonokPermissionStatusService.normalize(capability: .notifications, rawCode: 2)
+        XCTAssertEqual(denied.state, .denied)
+        XCTAssertFalse(denied.canRequestPrompt)
+        XCTAssertTrue(denied.shouldOpenSettings)
+
+        let limited = MonokPermissionStatusService.normalize(capability: .photos, rawCode: 4)
+        XCTAssertEqual(limited.state, .limited)
+        XCTAssertFalse(limited.shouldOpenSettings)
+
+        let granted = MonokPermissionStatusService.normalize(capability: .microphone, rawCode: 3)
+        XCTAssertEqual(granted.state, .granted)
+        XCTAssertEqual(MonokPermissionStatusService.shared.status(for: .contacts).state, .unavailable)
+    }
+
+    func testDeepLinkParserServiceValidatesSchemesCredentialsAndTraversal() {
+        let ok = MonokDeepLinkParserService.parse(rawUrl: "monok://app/settings/security?tab=keys&ref=email")
+        XCTAssertTrue(ok.isValid)
+        XCTAssertEqual(ok.scheme, "monok")
+        XCTAssertEqual(ok.host, "app")
+        XCTAssertEqual(ok.path, "/settings/security")
+        XCTAssertEqual(ok.query["tab"], "keys")
+
+        let blocked = MonokDeepLinkParserService.parse(rawUrl: "javascript:alert(1)")
+        XCTAssertFalse(blocked.isValid)
+        XCTAssertEqual(blocked.rejectionReason, "blocked_scheme")
+
+        let trav = MonokDeepLinkParserService.parse(rawUrl: "https://monok.ui/docs/../../etc/passwd")
+        XCTAssertFalse(trav.isValid)
+        XCTAssertEqual(trav.rejectionReason, "path_traversal")
+
+        let creds = MonokDeepLinkParserService.parse(rawUrl: "https://user:pass@monok.ui/app")
+        XCTAssertFalse(creds.isValid)
+        XCTAssertEqual(creds.rejectionReason, "credentials_blocked")
+    }
 }

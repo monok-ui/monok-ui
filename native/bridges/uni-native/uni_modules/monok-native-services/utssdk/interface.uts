@@ -304,3 +304,38 @@ export type KeyboardInsetSnapshot = {
 };
 
 export type GetKeyboardInsetSnapshot = () => KeyboardInsetSnapshot;
+
+export type PermissionCapability =
+  | 'camera'
+  | 'photos'
+  | 'microphone'
+  | 'location'
+  | 'notifications'
+  | 'contacts';
+
+export type PermissionState =
+  | 'granted'
+  | 'denied'
+  | 'not_determined'
+  | 'restricted'
+  | 'limited'
+  | 'unavailable';
+
+export type PermissionStatusSnapshot = {
+  capability: PermissionCapability;
+  state: PermissionState;
+  canRequestPrompt: boolean;
+  shouldOpenSettings: boolean;
+};
+
+export type GetPermissionStatus = (capability: PermissionCapability) => PermissionStatusSnapshot;
+
+export type ParsedDeepLink = {
+  isValid: boolean;
+  scheme: string;
+  host: string;
+  path: string;
+  rejectionReason: string | null;
+};
+
+export type ParseDeepLink = (rawUrl: string, allowedSchemes?: string[]) => ParsedDeepLink;

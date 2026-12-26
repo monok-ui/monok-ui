@@ -70,6 +70,10 @@
     "./wave50": {
       "types": "./dist/wave50.d.ts",
       "import": "./dist/wave50.js"
+    },
+    "./wave55": {
+      "types": "./dist/wave55.d.ts",
+      "import": "./dist/wave55.js"
     }
   },
   "scripts": {

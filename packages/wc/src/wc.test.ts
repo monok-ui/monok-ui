@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   MONOK_ACCORDION_TAG,
+  MONOK_ACTION_BAR_TAG,
   MONOK_ALERT_DIALOG_TAG,
   MONOK_ANGLE_SLIDER_TAG,
   MONOK_AVATAR_GROUP_TAG,
@@ -43,6 +44,7 @@ import {
   MONOK_READ_MORE_TAG,
   MONOK_REORDER_LIST_TAG,
   MONOK_SCROLL_AREA_TAG,
+  MONOK_SCROLL_SPY_TAG,
   MONOK_SEARCH_FIELD_TAG,
   MONOK_SEGMENT_GROUP_TAG,
   MONOK_SHORTCUT_RECORDER_TAG,
@@ -61,6 +63,7 @@ import {
   MONOK_TOOLTIP_TAG,
   MONOK_WIZARD_TAG,
   registerMonokAccordion,
+  registerMonokActionBar,
   registerMonokAlertDialog,
   registerMonokAngleSlider,
   registerMonokAvatarGroup,
@@ -103,6 +106,7 @@ import {
   registerMonokReadMore,
   registerMonokReorderList,
   registerMonokScrollArea,
+  registerMonokScrollSpy,
   registerMonokSearchField,
   registerMonokSegmentGroup,
   registerMonokShortcutRecorder,
@@ -121,6 +125,9 @@ import {
   registerMonokTooltip,
   registerMonokWizard,
   type MonokAccordionElement,
+  type MonokActionBarActionDetail,
+  type MonokActionBarClearDetail,
+  type MonokActionBarElement,
   type MonokAlertDialogElement,
   type MonokAngleSliderChangeDetail,
   type MonokAngleSliderElement,
@@ -186,6 +193,8 @@ import {
   type MonokReorderDetail,
   type MonokReorderListElement,
   type MonokScrollAreaElement,
+  type MonokScrollSpyActiveChangeDetail,
+  type MonokScrollSpyElement,
   type MonokSearchClearDetail,
   type MonokSearchFieldElement,
   type MonokSearchSubmitDetail,
@@ -5658,5 +5667,266 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     el.remove();
     el.setAttribute('step', '0');
     expect(el.getAttribute('data-step')).toBe('2');
+  });
+
+  it('tracks active section, sets aria-current="location", and emits mk-active-change on mk-wc-scroll-spy', () => {
+    registerMonokScrollSpy();
+    const el = document.createElement(MONOK_SCROLL_SPY_TAG) as MonokScrollSpyElement;
+    el.setAttribute('offset-px', '80');
+    const nav = document.createElement('nav');
+    const links = ['intro', 'tokens', 'api'].map((id) => {
+      const a = document.createElement('a');
+      a.setAttribute('data-part', 'link');
+      a.setAttribute('href', `#${id}`);
+      a.textContent = id;
+      nav.appendChild(a);
+      return a;
+    });
+    el.appendChild(nav);
+    document.body.appendChild(el);
+
+    const seen: Array<string | null> = [];
+    el.addEventListener('mk-active-change', (ev) => {
+      seen.push((ev as CustomEvent<MonokScrollSpyActiveChangeDetail>).detail.activeId);
+    });
+
+    el.setSections([
+      { id: 'intro', top: 0 },
+      { id: 'tokens', top: 400 },
+      { id: 'api', top: 900 },
+    ]);
+
+    expect(el.activeId).toBe('intro');
+    expect(links[0]!.getAttribute('aria-current')).toBe('location');
+    expect(links[1]!.hasAttribute('aria-current')).toBe(false);
+
+    el.setAttribute('scroll-top', '350');
+    // 350 + 80 = 430 >= 400 -> tokens
+    expect(el.activeId).toBe('tokens');
+    expect(links[0]!.hasAttribute('aria-current')).toBe(false);
+    expect(links[1]!.getAttribute('aria-current')).toBe('location');
+    expect(links[1]!.getAttribute('data-state')).toBe('active');
+    expect(links[0]!.getAttribute('data-state')).toBe('inactive');
+
+    el.setAttribute('scroll-top', '900');
+    expect(el.activeId).toBe('api');
+    expect(links[2]!.getAttribute('aria-current')).toBe('location');
+    expect(seen).toEqual(['intro', 'tokens', 'api']);
+  });
+
+  it('performs bottom-snap activation for short trailing sections on mk-wc-scroll-spy', () => {
+    registerMonokScrollSpy();
+    const el = document.createElement(MONOK_SCROLL_SPY_TAG) as MonokScrollSpyElement;
+    el.setAttribute('offset-px', '40');
+    el.setAttribute('viewport-height', '600');
+    el.setAttribute('scroll-height', '1000');
+    const links = ['overview', 'details', 'footer'].map((id) => {
+      const a = document.createElement('a');
+      a.setAttribute('data-part', 'link');
+      a.setAttribute('href', `#${id}`);
+      el.appendChild(a);
+      return a;
+    });
+    document.body.appendChild(el);
+
+    el.setSections([
+      { id: 'overview', top: 0 },
+      { id: 'details', top: 300 },
+      { id: 'footer', top: 960 },
+    ]);
+
+    // At scroll-top 380, threshold=420 (details), not at bottom yet (380+600=980 < 999)
+    el.setAttribute('scroll-top', '380');
+    expect(el.activeId).toBe('details');
+
+    // At scroll-top 400, 400+600=1000 >= 999 -> snaps to last section ('footer')
+    el.setAttribute('scroll-top', '400');
+    expect(el.activeId).toBe('footer');
+    expect(links[2]!.getAttribute('aria-current')).toBe('location');
+  });
+
+  it('resolves section offsets from document data-offset-top and preserves link DOM identity on mk-wc-scroll-spy', () => {
+    registerMonokScrollSpy();
+    const s1 = document.createElement('section');
+    s1.id = 'spy-s1';
+    s1.setAttribute('data-offset-top', '0');
+    const s2 = document.createElement('section');
+    s2.id = 'spy-s2';
+    s2.setAttribute('data-offset-top', '500');
+    document.body.append(s1, s2);
+
+    const el = document.createElement(MONOK_SCROLL_SPY_TAG) as MonokScrollSpyElement;
+    const nav = document.createElement('nav');
+    const l1 = document.createElement('a');
+    l1.href = '#spy-s1';
+    const l2 = document.createElement('a');
+    l2.href = '#spy-s2';
+    nav.append(l1, l2);
+    el.appendChild(nav);
+    document.body.appendChild(el);
+
+    expect(nav.children[0]).toBe(l1);
+    expect(nav.children[1]).toBe(l2);
+    expect(el.activeId).toBe('spy-s1');
+
+    el.setAttribute('scroll-top', '450');
+    expect(el.activeId).toBe('spy-s2');
+    expect(l2.getAttribute('aria-current')).toBe('location');
+
+    s1.remove();
+    s2.remove();
+  });
+
+  it('guards disconnected attributeChangedCallback and registers idempotently on mk-wc-scroll-spy', () => {
+    expect(registerMonokScrollSpy()).toBe(false);
+    const el = document.createElement(MONOK_SCROLL_SPY_TAG) as MonokScrollSpyElement;
+    el.setAttribute('offset-px', '120');
+    el.setAttribute('scroll-top', '300');
+    expect(el.getAttribute('data-scope')).toBeNull();
+    expect(el.getAttribute('data-offset-px')).toBeNull();
+
+    document.body.appendChild(el);
+    expect(el.getAttribute('data-scope')).toBe('scroll-spy');
+    expect(el.getAttribute('data-offset-px')).toBe('120');
+
+    el.remove();
+    el.setAttribute('offset-px', '40');
+    expect(el.getAttribute('data-offset-px')).toBe('120');
+  });
+
+  it('auto-hides at selected-count 0 and syncs [data-part="count"] on mk-wc-action-bar', () => {
+    registerMonokActionBar();
+    const el = document.createElement(MONOK_ACTION_BAR_TAG) as MonokActionBarElement;
+    el.setAttribute('selected-count', '0');
+    el.setAttribute('count-label', '{count} items selected');
+
+    const countEl = document.createElement('span');
+    countEl.setAttribute('data-part', 'count');
+    el.appendChild(countEl);
+    document.body.appendChild(el);
+
+    expect(el.hidden).toBe(true);
+    expect(el.open).toBe(false);
+    expect(el.getAttribute('data-open')).toBe('false');
+    expect(el.getAttribute('role')).toBe('region');
+    expect(countEl.textContent).toBe('0 items selected');
+
+    el.setAttribute('selected-count', '3');
+    expect(el.hidden).toBe(false);
+    expect(el.open).toBe(true);
+    expect(el.getAttribute('data-open')).toBe('true');
+    expect(el.getAttribute('data-state')).toBe('open');
+    expect(countEl.textContent).toBe('3 items selected');
+
+    // Negative / invalid counts clamp to 0 and auto-hide
+    el.setAttribute('selected-count', '-2');
+    expect(el.selectedCount).toBe(0);
+    expect(el.hidden).toBe(true);
+  });
+
+  it('emits mk-action with actionId and mk-clear with previousCount on mk-wc-action-bar', () => {
+    registerMonokActionBar();
+    const el = document.createElement(MONOK_ACTION_BAR_TAG) as MonokActionBarElement;
+    el.setAttribute('selected-count', '2');
+
+    const countEl = document.createElement('span');
+    countEl.setAttribute('data-part', 'count');
+    const archiveBtn = document.createElement('button');
+    archiveBtn.type = 'button';
+    archiveBtn.setAttribute('data-part', 'action');
+    archiveBtn.setAttribute('data-action-id', 'archive');
+    archiveBtn.textContent = 'Archive';
+    const clearBtn = document.createElement('button');
+    clearBtn.type = 'button';
+    clearBtn.setAttribute('data-part', 'clear');
+    clearBtn.textContent = 'Clear';
+
+    el.append(countEl, archiveBtn, clearBtn);
+    document.body.appendChild(el);
+
+    const actions: MonokActionBarActionDetail[] = [];
+    const clears: MonokActionBarClearDetail[] = [];
+    el.addEventListener('mk-action', (ev) => {
+      actions.push((ev as CustomEvent<MonokActionBarActionDetail>).detail);
+    });
+    el.addEventListener('mk-clear', (ev) => {
+      clears.push((ev as CustomEvent<MonokActionBarClearDetail>).detail);
+    });
+
+    // Preserves child identity
+    expect(el.children[1]).toBe(archiveBtn);
+    expect(el.children[2]).toBe(clearBtn);
+
+    archiveBtn.click();
+    expect(actions).toEqual([{ actionId: 'archive' }]);
+    expect(el.selectedCount).toBe(2);
+
+    clearBtn.click();
+    expect(clears).toEqual([{ previousCount: 2 }]);
+    expect(el.selectedCount).toBe(0);
+    expect(el.hidden).toBe(true);
+    expect(countEl.textContent).toBe('0 selected');
+  });
+
+  it('guards disabled host without overwriting individually disabled buttons on mk-wc-action-bar', () => {
+    registerMonokActionBar();
+    const el = document.createElement(MONOK_ACTION_BAR_TAG) as MonokActionBarElement;
+    el.setAttribute('selected-count', '4');
+
+    const enabledBtn = document.createElement('button');
+    enabledBtn.type = 'button';
+    enabledBtn.setAttribute('data-part', 'action');
+    enabledBtn.setAttribute('data-action-id', 'export');
+    const lockedBtn = document.createElement('button');
+    lockedBtn.type = 'button';
+    lockedBtn.setAttribute('data-part', 'action');
+    lockedBtn.setAttribute('data-action-id', 'delete');
+    lockedBtn.disabled = true;
+    const clearBtn = document.createElement('button');
+    clearBtn.type = 'button';
+    clearBtn.setAttribute('data-part', 'clear');
+    el.append(enabledBtn, lockedBtn, clearBtn);
+    document.body.appendChild(el);
+
+    const actions: string[] = [];
+    el.addEventListener('mk-action', (ev) => {
+      actions.push((ev as CustomEvent<MonokActionBarActionDetail>).detail.actionId);
+    });
+
+    el.setAttribute('disabled', '');
+    expect(enabledBtn.disabled).toBe(true);
+    expect(clearBtn.disabled).toBe(true);
+    expect(lockedBtn.disabled).toBe(true);
+    enabledBtn.click();
+    expect(el.triggerAction('export')).toBe(false);
+    expect(el.clear()).toBe(false);
+    expect(actions).toEqual([]);
+
+    // Re-enabling host restores only host-disabled buttons, preserving lockedBtn
+    el.removeAttribute('disabled');
+    expect(enabledBtn.disabled).toBe(false);
+    expect(clearBtn.disabled).toBe(false);
+    expect(lockedBtn.disabled).toBe(true);
+    lockedBtn.click();
+    expect(actions).toEqual([]);
+    enabledBtn.click();
+    expect(actions).toEqual(['export']);
+  });
+
+  it('guards disconnected attributeChangedCallback and registers idempotently on mk-wc-action-bar', () => {
+    expect(registerMonokActionBar()).toBe(false);
+    const el = document.createElement(MONOK_ACTION_BAR_TAG) as MonokActionBarElement;
+    el.setAttribute('selected-count', '5');
+    expect(el.getAttribute('data-scope')).toBeNull();
+    expect(el.getAttribute('data-selected-count')).toBeNull();
+
+    document.body.appendChild(el);
+    expect(el.getAttribute('data-scope')).toBe('action-bar');
+    expect(el.getAttribute('data-selected-count')).toBe('5');
+    expect(el.hidden).toBe(false);
+
+    el.remove();
+    el.setAttribute('selected-count', '0');
+    expect(el.getAttribute('data-selected-count')).toBe('5');
   });
 });

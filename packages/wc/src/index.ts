@@ -388,3 +388,17 @@ export {
   type MonokStepsProgressItemState,
   type MonokStepsProgressStepChangeDetail,
 } from './steps-progress.js';
+export {
+  MONOK_SCROLL_SPY_TAG,
+  MonokScrollSpyElement,
+  registerMonokScrollSpy,
+  type MonokScrollSpySection,
+  type MonokScrollSpyActiveChangeDetail,
+} from './scroll-spy.js';
+export {
+  MONOK_ACTION_BAR_TAG,
+  MonokActionBarElement,
+  registerMonokActionBar,
+  type MonokActionBarActionDetail,
+  type MonokActionBarClearDetail,
+} from './action-bar.js';

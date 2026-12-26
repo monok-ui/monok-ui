@@ -303,3 +303,40 @@ export const getKeyboardInsetSnapshot: GetKeyboardInsetSnapshot = function (): K
     animationDurationMs: 0
   };
 };
+
+export const getPermissionStatus: GetPermissionStatus = function (capability: PermissionCapability): PermissionStatusSnapshot {
+  return {
+    capability,
+    state: 'unavailable',
+    canRequestPrompt: false,
+    shouldOpenSettings: false
+  };
+};
+
+export const parseDeepLink: ParseDeepLink = function (
+  rawUrl: string,
+  allowedSchemes: string[] = ['monok', 'https']
+): ParsedDeepLink {
+  const trimmed = rawUrl.trim();
+  const sep = trimmed.indexOf('://');
+  if (!trimmed || trimmed.length > 2048 || sep <= 0) {
+    return { isValid: false, scheme: '', host: '', path: '', rejectionReason: 'invalid_url' };
+  }
+  try {
+    const u = new URL(trimmed);
+    const scheme = u.protocol.replace(/:$/, '').toLowerCase();
+    if (u.username || u.password) {
+      return { isValid: false, scheme, host: '', path: '', rejectionReason: 'credentials_blocked' };
+    }
+    if (!allowedSchemes.map((s) => s.toLowerCase()).includes(scheme)) {
+      return { isValid: false, scheme, host: '', path: '', rejectionReason: 'blocked_scheme' };
+    }
+    const rawPath = trimmed.slice(sep + 3).split(/[?#]/)[0] ?? '';
+    if (rawPath.split('/').includes('..')) {
+      return { isValid: false, scheme, host: u.hostname.toLowerCase(), path: u.pathname, rejectionReason: 'path_traversal' };
+    }
+    return { isValid: true, scheme, host: u.hostname.toLowerCase(), path: u.pathname || '/', rejectionReason: null };
+  } catch {
+    return { isValid: false, scheme: '', host: '', path: '', rejectionReason: 'invalid_url' };
+  }
+};

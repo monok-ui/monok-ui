@@ -34,3 +34,5 @@ export * from './segment-group.js';
 export * from './json-tree.js';
 export * from './copy-feedback.js';
 export * from './steps-progress.js';
+export * from './scroll-spy.js';
+export * from './action-bar.js';

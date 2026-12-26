@@ -452,5 +452,38 @@ public final class MonokRnNativeModule: Module {
                 "animationDurationMs": snap.animationDurationMs
             ]
         }
+
+        Function("getPermissionStatus") { (rawCapability: String) -> [String: Any] in
+            guard let cap = MonokPermissionStatusService.parseCapability(rawCapability) else {
+                return [
+                    "capability": rawCapability,
+                    "state": MonokPermissionState.unavailable.rawValue,
+                    "canRequestPrompt": false,
+                    "shouldOpenSettings": false
+                ]
+            }
+            let snap = MonokPermissionStatusService.shared.status(for: cap)
+            return [
+                "capability": snap.capability.rawValue,
+                "state": snap.state.rawValue,
+                "canRequestPrompt": snap.canRequestPrompt,
+                "shouldOpenSettings": snap.shouldOpenSettings
+            ]
+        }
+
+        Function("parseDeepLink") { (rawUrl: String, allowedSchemes: [String]?) -> [String: Any] in
+            let parsed = MonokDeepLinkParserService.parse(
+                rawUrl: rawUrl,
+                allowedSchemes: allowedSchemes ?? ["monok", "https"]
+            )
+            return [
+                "isValid": parsed.isValid,
+                "scheme": parsed.scheme,
+                "host": parsed.host,
+                "path": parsed.path,
+                "query": parsed.query,
+                "rejectionReason": parsed.rejectionReason as Any
+            ]
+        }
     }
 }

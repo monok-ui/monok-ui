@@ -476,5 +476,37 @@ class MonokRnNativeModule : Module() {
                 "animationDurationMs" to snap.animationDurationMs
             )
         }
+
+        Function("getPermissionStatus") { rawCapability: String ->
+            val cap = MonokPermissionCapability.parse(rawCapability)
+                ?: return@Function mapOf(
+                    "capability" to rawCapability,
+                    "state" to MonokPermissionState.UNAVAILABLE.wireName,
+                    "canRequestPrompt" to false,
+                    "shouldOpenSettings" to false
+                )
+            val snap = MonokPermissionStatusService.status(appContext.currentActivity, cap)
+            mapOf(
+                "capability" to snap.capability.wireName,
+                "state" to snap.state.wireName,
+                "canRequestPrompt" to snap.canRequestPrompt,
+                "shouldOpenSettings" to snap.shouldOpenSettings
+            )
+        }
+
+        Function("parseDeepLink") { rawUrl: String, allowedSchemes: List<String>? ->
+            val parsed = MonokDeepLinkParserService.parse(
+                rawUrl = rawUrl,
+                allowedSchemes = allowedSchemes ?: listOf("monok", "https")
+            )
+            mapOf(
+                "isValid" to parsed.isValid,
+                "scheme" to parsed.scheme,
+                "host" to parsed.host,
+                "path" to parsed.path,
+                "query" to parsed.query,
+                "rejectionReason" to parsed.rejectionReason
+            )
+        }
     }
 }

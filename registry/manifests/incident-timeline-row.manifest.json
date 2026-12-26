@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1",
+  "id": "@community/incident-timeline-row",
+  "name": "Incident Timeline Row",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok Community Example",
+  "repository": "https://github.com/monok-ui-community/incident-timeline-row",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "26th independent community template: zero-blur status-page incident timeline entry with Investigating/Identified/Monitoring/Resolved phase pill, tabular timestamp, message body, RTL logical CSS, and forced-colors mode.",
+    "useWhen": [
+      "Listing chronological status updates inside incident detail pages or outage postmortems"
+    ],
+    "avoidWhen": [
+      "Compact single-banner current-status summaries (use @community/status-incident-card)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/incident-timeline-row/react-web/IncidentTimelineRow.tsx",
+          "target": "src/components/monok/IncidentTimelineRow.tsx",
+          "sha256": "7e077102176507a384974c82b3c232e768763524fa4aadcd015fe1c74ebf52a2"
+        },
+        {
+          "source": "sources/incident-timeline-row/react-web/incident-timeline-row.css",
+          "target": "src/components/monok/incident-timeline-row.css",
+          "sha256": "0a4a7bf4934e81eb28fa8a75ebf7df6b7e221cde116a75b93b9a26052d0f7902"
+        }
+      ],
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["zero-core-coupling", "incident-phases", "rtl-logical-css", "forced-colors-hcm"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/incident-timeline-row/vue-web/IncidentTimelineRow.vue",
+          "target": "src/components/monok/IncidentTimelineRow.vue",
+          "sha256": "9aa4bc592e1b3e42d7136d7be188869b5bcf3593f5f09c7944acd243bc207eef"
+        },
+        {
+          "source": "sources/incident-timeline-row/react-web/incident-timeline-row.css",
+          "target": "src/components/monok/incident-timeline-row.css",
+          "sha256": "0a4a7bf4934e81eb28fa8a75ebf7df6b7e221cde116a75b93b9a26052d0f7902"
+        }
+      ],
+      "peerDependencies": { "vue": "^3.5.0" },
+      "features": ["zero-core-coupling", "incident-phases", "rtl-logical-css", "forced-colors-hcm"]
+    }
+  ]
+}

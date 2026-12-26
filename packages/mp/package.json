@@ -156,6 +156,14 @@
       "types": "./dist/steps-progress.d.ts",
       "import": "./dist/steps-progress.js"
     },
+    "./scroll-spy": {
+      "types": "./dist/scroll-spy.d.ts",
+      "import": "./dist/scroll-spy.js"
+    },
+    "./action-bar": {
+      "types": "./dist/action-bar.d.ts",
+      "import": "./dist/action-bar.js"
+    },
     "./sfc/*": "./sfc/*"
   },
   "scripts": {
