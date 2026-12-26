@@ -170,6 +170,19 @@ test.describe('NumberInput', () => {
     await expect(page.getByTestId('guests')).toHaveText('1');
   });
 
+  test('corrects text that is typed and left before the next render', async ({ page }) => {
+    await openScene(page, 'fields');
+    const guests = page.getByRole('spinbutton', { name: 'Guests' });
+    await expect(guests).toHaveValue('2');
+    await guests.focus();
+    await guests.evaluate((input: HTMLInputElement) => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, 'abc');
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.blur();
+    });
+    await expect(guests).toHaveValue('2');
+  });
+
   test('has no rounding errors and submits a plain number', async ({ page }) => {
     await openScene(page, 'fields');
     const price = page.getByRole('spinbutton', { name: 'Price' });
@@ -587,6 +600,20 @@ test.describe('Dialog', () => {
     await expect(page.locator('body')).toHaveCSS('overflow', 'hidden');
     await page.keyboard.press('Tab');
     expect(await dialog.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+  });
+
+  test('answers Escape from the moment it appears', async ({ page }) => {
+    await page.addInitScript(() => {
+      const observer = new MutationObserver(() => {
+        const dialog = document.querySelector('[role="dialog"]');
+        if (!dialog) return;
+        observer.disconnect();
+        dialog.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+      });
+      observer.observe(document, { childList: true, subtree: true });
+    });
+    await openScene(page, 'locked');
+    await expect(log(page)).toHaveText('escape');
   });
 
   test('keeps toasts usable while it is open', async ({ page }) => {

@@ -59,7 +59,8 @@ export function useOverlayLayer(options: {
     onRequestClose.current = options.onRequestClose;
   });
 
-  React.useEffect(() => {
+  // Before paint: a popup the user can already see must also react to Escape and hold focus.
+  useIsomorphicLayoutEffect(() => {
     if (!open || !hydrated) return;
     return getOverlayManager().register({
       ...policy,

@@ -16,7 +16,7 @@ const TONE_ICON: Record<AlertTone, () => React.ReactElement> = {
 };
 
 export interface AlertProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
-  /** Severity tone that selects the icon, stripe color, and ARIA role. */
+  /** Severity tone that selects the icon, colors, and ARIA role. */
   tone?: AlertTone;
   /** Short headline for the message. */
   title?: React.ReactNode;
