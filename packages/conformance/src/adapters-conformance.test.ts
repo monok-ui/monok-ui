@@ -38,6 +38,7 @@ import {
   type HapticsDriver,
   type MotionDriver,
 } from '@monok-ui/react-native';
+import { createAngular } from './angular-host.js';
 
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -130,6 +131,7 @@ describe('Cross-framework conformance: @monok-ui/react + OverlayManager + Multi-
           ReactDialog,
           {
             open: outerOpen,
+            closeButton: false,
             title: 'Outer Dialog',
             onOpenChange: (o, r) => {
               onOuterChange(o, r);
@@ -142,6 +144,7 @@ describe('Cross-framework conformance: @monok-ui/react + OverlayManager + Multi-
           ReactDialog,
           {
             open: innerOpen,
+            closeButton: false,
             title: 'Inner Dialog',
             onOpenChange: (o, r) => {
               onInnerChange(o, r);
@@ -164,8 +167,8 @@ describe('Cross-framework conformance: @monok-ui/react + OverlayManager + Multi-
     expect(appShell.getAttribute('aria-hidden')).toBe('true');
 
     // FocusTrap: Tab from last button wraps to first button inside top modal
-    const innerFirst = modalRoot.querySelector('#inner-first') as HTMLButtonElement;
-    const innerLast = modalRoot.querySelector('#inner-last') as HTMLButtonElement;
+    const innerFirst = document.querySelector('#inner-first') as HTMLButtonElement;
+    const innerLast = document.querySelector('#inner-last') as HTMLButtonElement;
     innerLast.focus();
     await act(async () => {
       window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', cancelable: true }));
@@ -322,11 +325,11 @@ describe('Cross-framework conformance: @monok-ui/vue', () => {
     await nextTick();
     expect(tab.value).toBe('two');
 
-    const backdrop = container.querySelector('[data-scope="dialog"][data-part="backdrop"]') as HTMLElement;
+    const backdrop = document.querySelector('[data-scope="dialog"][data-part="backdrop"]') as HTMLElement;
     backdrop.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     await nextTick();
     expect(open.value).toBe(false);
-    expect(container.querySelector('[role="dialog"]')).toBeNull();
+    expect(document.querySelector('[role="dialog"]')).toBeNull();
 
     app.unmount();
   });
@@ -334,7 +337,7 @@ describe('Cross-framework conformance: @monok-ui/vue', () => {
 
 describe('Cross-framework conformance: @monok-ui/angular', () => {
   it('P1: honors ngOnInit defaultChecked/defaultOpen, CVA writeValue does not fire onChange & works when disabled, controlled Dialog keeps lock on rejection', () => {
-    const btn = new MkButtonComponent();
+    const btn = createAngular(MkButtonComponent);
     const pressed = vi.fn();
     btn.press.subscribe(pressed);
     btn.ngOnInit();
@@ -343,7 +346,7 @@ describe('Cross-framework conformance: @monok-ui/angular', () => {
     btn.ngOnDestroy();
 
     // defaultChecked honored when set before ngOnInit
-    const sw = new MkSwitchComponent();
+    const sw = createAngular(MkSwitchComponent);
     sw.defaultChecked = true;
     sw.ngOnInit();
     expect(sw.bridge.snapshot().checked).toBe(true);
@@ -367,21 +370,22 @@ describe('Cross-framework conformance: @monok-ui/angular', () => {
     expect(cvaTouched).toHaveBeenCalled();
     sw.ngOnDestroy();
 
-    // Controlled Dialog: rejecting close keeps OverlayManager lock active
-    const dlg = new MkDialogComponent();
+    // Controlled Dialog: a parent that ignores the request keeps it open. The browser suite
+    // checks that the page stays locked too.
+    const dlg = createAngular(MkDialogComponent);
     dlg.open = true;
     dlg.ngOnInit();
-    expect(getOverlayManager().getScrollLockCount()).toBe(1);
     const openSpy = vi.fn();
     dlg.openChange.subscribe(openSpy);
+    const closedSpy = vi.fn();
+    dlg.closed.subscribe(closedSpy);
     dlg.closeDialog('escape'); // parent does NOT update `dlg.open = false`
-    expect(openSpy).toHaveBeenCalledWith({ open: false, reason: 'escape' });
+    expect(openSpy).toHaveBeenCalledWith(false);
+    expect(closedSpy).toHaveBeenCalledWith('escape');
     expect(dlg.bridge.snapshot().open).toBe(true);
-    expect(getOverlayManager().getScrollLockCount()).toBe(1);
     dlg.ngOnDestroy();
-    expect(getOverlayManager().getScrollLockCount()).toBe(0);
 
-    const tabs = new MkTabsComponent();
+    const tabs = createAngular(MkTabsComponent);
     tabs.items = [{ value: 'x', label: 'X' }, { value: 'y', label: 'Y' }];
     tabs.defaultValue = 'x';
     tabs.ngOnInit();

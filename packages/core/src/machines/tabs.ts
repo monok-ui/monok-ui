@@ -4,7 +4,9 @@ export type TabsOrientation = 'horizontal' | 'vertical';
 export type TabsActivationMode = 'automatic' | 'manual';
 
 export interface TabItemSpec {
+  /** Unique value of the tab. */
   value: string;
+  /** Skipped by the keyboard and not selectable. */
   disabled?: boolean;
 }
 

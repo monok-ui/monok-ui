@@ -1,18 +1,9 @@
-import { defineComponent, h, useId, type PropType } from 'vue';
-import {
-  createPinInputMachine,
-  createSliderMachine,
-  createToastQueueMachine,
-  type ToastQueueEvent,
-  type ToastQueueSnapshot,
-} from '@monok-ui/core';
-import {
-  connectPinInput,
-  connectSlider,
-  connectToastViewport,
-  toVueProps,
-} from '@monok-ui/dom';
+import { defineComponent, h, useId } from 'vue';
+import { createPinInputMachine, createSliderMachine, createToastQueueMachine } from '@monok-ui/core';
+import { connectPinInput, connectSlider, toVueProps } from '@monok-ui/dom';
 import { useMachine } from './use-machine.js';
+
+export * from './toast.js';
 
 export const MkSlider = defineComponent({
   name: 'MkSlider',
@@ -94,33 +85,6 @@ export const MkPinInput = defineComponent({
               if (target) send({ type: 'SET_CHAR', index, char: target.value });
             },
           })
-        )
-      );
-    };
-  },
-});
-
-export const MkToastViewport = defineComponent({
-  name: 'MkToastViewport',
-  props: {
-    snapshot: { type: Object as PropType<ToastQueueSnapshot>, required: true },
-    send: { type: Function as PropType<(ev: ToastQueueEvent) => void>, required: true },
-  },
-  setup(props) {
-    return () => {
-      if (props.snapshot.items.length === 0) return null;
-      const parts = connectToastViewport(props.snapshot, props.send);
-      return h(
-        'div',
-        toVueProps(parts.viewport),
-        props.snapshot.items.map((item) =>
-          h('div', { key: item.id, ...toVueProps(parts.getToastProps(item.id, item.tone)) }, [
-            h('div', { style: { display: 'flex', flexDirection: 'column', gap: '2px' } }, [
-              h('strong', { style: { fontSize: '13px' } }, item.title),
-              item.description ? h('span', { style: { fontSize: '12px', opacity: 0.78 } }, item.description) : null,
-            ]),
-            h('button', toVueProps(parts.getDismissProps(item.id)), '×'),
-          ])
         )
       );
     };

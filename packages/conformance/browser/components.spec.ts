@@ -1,0 +1,387 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+
+async function openScene(page: Page, scene: string, query = ''): Promise<void> {
+  await page.goto(`?scene=${scene}${query}`);
+  await expect(page.locator('section')).toBeVisible();
+}
+
+const log = (page: Page) => page.getByTestId('log');
+
+test.describe('Button', () => {
+  test('forwards ref, type, aria-label and onClick', async ({ page }) => {
+    await openScene(page, 'button');
+    await page.getByRole('button', { name: 'Send form' }).click();
+    await expect(log(page)).toHaveText('click|submit');
+    await page.getByRole('button', { name: 'Read ref' }).click();
+    await expect(log(page)).toHaveText('click|submit|BUTTON');
+    await expect(page.getByRole('button', { name: 'Off' })).toBeDisabled();
+  });
+
+  test('shows progress without losing focus or width', async ({ page }) => {
+    await openScene(page, 'button');
+    const save = page.getByRole('button', { name: 'Save' });
+    const before = await save.boundingBox();
+    // Safari does not focus a clicked button, so start from the keyboard.
+    await save.focus();
+    await page.keyboard.press('Enter');
+    const busy = page.locator('button[aria-busy="true"]');
+    await expect(busy).toBeFocused();
+    expect((await busy.boundingBox())!.width).toBeCloseTo(before!.width, 0);
+    await expect(page.getByRole('button', { name: 'Saved' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Save', exact: true })).toBeVisible();
+  });
+});
+
+test.describe('Input', () => {
+  test('works uncontrolled through ref and native events', async ({ page }) => {
+    await openScene(page, 'input');
+    const email = page.getByLabel('Email');
+    await email.fill('a@b.co');
+    await page.getByRole('button', { name: 'Clear' }).click();
+    await expect(email).toHaveValue('');
+    await expect(email).toBeFocused();
+    await page.getByRole('button', { name: 'Set through ref' }).click();
+    await expect(email).toHaveValue('set@by.ref');
+    await expect(log(page)).toHaveText('change:a@b.co|blur|change:|blur');
+  });
+
+  test('keeps controlled values and links error text', async ({ page }) => {
+    await openScene(page, 'input');
+    await page.getByLabel('Code').press('End');
+    await page.getByLabel('Code').pressSequentially('d');
+    await expect(page.getByLabel('Code')).toHaveValue('ABCD');
+    await expect(page.getByLabel('Broken')).toHaveAttribute('aria-invalid', 'true');
+    await expect(page.getByLabel('Broken')).toHaveAccessibleDescription('Enter a name');
+  });
+});
+
+test.describe('Checkbox and Switch', () => {
+  test('submit, validate and reset with the form', async ({ page }) => {
+    await openScene(page, 'toggles');
+    await page.getByRole('button', { name: 'Submit' }).click();
+    await expect(log(page)).toHaveText('');
+    await page.getByText('Accept terms').click();
+    await expect(page.getByRole('checkbox', { name: 'Accept terms' })).toBeChecked();
+    await page.getByRole('button', { name: 'Submit' }).click();
+    await expect(log(page)).toHaveText('terms=on&alerts=on');
+    await page.getByRole('switch', { name: 'Alerts' }).press('Space');
+    await expect(page.getByRole('switch', { name: 'Alerts' })).not.toBeChecked();
+    await page.getByRole('button', { name: 'Reset' }).click();
+    await expect(page.getByRole('switch', { name: 'Alerts' })).toBeChecked();
+    await expect(page.getByRole('checkbox', { name: 'Accept terms' })).not.toBeChecked();
+    // The real inputs behind the controls must agree, or the next submit sends old values.
+    await expect(page.locator('input[name="alerts"]')).toBeChecked();
+    await expect(page.locator('input[name="terms"]')).not.toBeChecked();
+  });
+});
+
+test.describe('Select', () => {
+  test('picks with the mouse and closes on an outside press', async ({ page }) => {
+    await openScene(page, 'select');
+    const trigger = page.getByRole('combobox', { name: 'Fruit' });
+    await trigger.click();
+    await page.getByRole('option', { name: 'Banana' }).click();
+    await expect(trigger).toHaveText('Banana');
+    await expect(page.getByRole('listbox')).toHaveCount(0);
+    await trigger.click();
+    await expect(page.getByRole('listbox')).toBeVisible();
+    await page.mouse.click(900, 300);
+    await expect(page.getByRole('listbox')).toHaveCount(0);
+    await expect(log(page)).toHaveText('banana');
+  });
+
+  test('works from the keyboard', async ({ page }) => {
+    await openScene(page, 'select');
+    const trigger = page.getByRole('combobox', { name: 'Fruit' });
+    await trigger.focus();
+    await page.keyboard.press('ArrowDown');
+    const expectActive = (label: string) =>
+      expect
+        .poll(() =>
+          trigger.evaluate(
+            (el) => document.getElementById(el.getAttribute('aria-activedescendant') ?? '')?.textContent?.trim()
+          )
+        )
+        .toBe(label);
+    await expectActive('Apple');
+    await page.keyboard.type('apr');
+    await expectActive('Apricot');
+    await page.keyboard.press('End');
+    await expectActive('Durian');
+    await page.keyboard.press('ArrowUp');
+    await expectActive('Banana');
+    await page.keyboard.press('Space');
+    await expect(trigger).toHaveText('Banana');
+    await expect(page.getByRole('listbox')).toHaveCount(0);
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('listbox')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('listbox')).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('listbox')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'After' })).toBeFocused();
+  });
+
+  test('takes keys after a mouse click', async ({ page }) => {
+    await openScene(page, 'select');
+    const trigger = page.getByRole('combobox', { name: 'Fruit' });
+    await trigger.click();
+    await expect(page.getByRole('listbox')).toBeVisible();
+    await expect(trigger).toBeFocused();
+    await page.keyboard.press('End');
+    await page.keyboard.press('Enter');
+    await expect(trigger).toHaveText('Durian');
+  });
+
+  test('is never clipped and flips when space runs out', async ({ page }) => {
+    await openScene(page, 'select');
+    await page.getByRole('combobox', { name: 'Clipped' }).click();
+    const clip = (await page.getByTestId('clip').boundingBox())!;
+    const list = (await page.getByRole('listbox').boundingBox())!;
+    expect(list.y + list.height).toBeGreaterThan(clip.y + clip.height);
+    const hit = await page.evaluate(
+      ([x, y]) => document.elementFromPoint(x!, y!)?.closest('[role="listbox"]') !== null,
+      [list.x + 20, list.y + list.height - 12]
+    );
+    expect(hit).toBe(true);
+    await page.keyboard.press('Escape');
+
+    const bottom = page.getByRole('combobox', { name: 'At the bottom' });
+    await bottom.click();
+    const flipped = (await page.getByRole('listbox').boundingBox())!;
+    expect(flipped.y + flipped.height).toBeLessThanOrEqual((await bottom.boundingBox())!.y);
+  });
+
+  test('submits and resets with the form', async ({ page }) => {
+    await openScene(page, 'select');
+    const trigger = page.getByRole('combobox', { name: 'Fruit' });
+    await trigger.click();
+    await page.getByRole('option', { name: 'Durian' }).click();
+    await page.getByRole('button', { name: 'Submit' }).click();
+    await expect(log(page)).toHaveText('durian|fruit=durian');
+    await page.getByRole('button', { name: 'Reset' }).click();
+    await expect(trigger).toHaveText('Select an option');
+  });
+});
+
+test.describe('Combobox', () => {
+  test('filters, selects, and lists everything on reopen', async ({ page }) => {
+    await openScene(page, 'combobox');
+    const field = page.getByRole('combobox', { name: 'Fruit' });
+    await field.fill('ap');
+    await expect(page.getByRole('option')).toHaveText(['Apple', 'Apricot']);
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await expect(field).toHaveValue('Apricot');
+    await field.click();
+    await expect(page.getByRole('option')).toHaveCount(5);
+    await field.fill('zzz');
+    await expect(page.getByRole('status').filter({ hasText: 'No results' })).toBeVisible();
+    await page.mouse.click(900, 600);
+    await expect(page.getByRole('listbox')).toHaveCount(0);
+    await expect(field).toHaveValue('Apricot');
+    await page.getByRole('button', { name: 'Clear' }).click();
+    await expect(field).toHaveValue('');
+    await expect(log(page)).toHaveText('apricot|empty');
+  });
+});
+
+test.describe('DropdownMenu', () => {
+  test('moves focus through items and back to the trigger', async ({ page }) => {
+    await openScene(page, 'menu');
+    const trigger = page.getByRole('button', { name: 'Actions' });
+    await expect(page.locator('button button, [role="button"] button')).toHaveCount(0);
+    await trigger.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('menuitem', { name: 'Edit' })).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await expect(page.getByRole('menuitem', { name: 'Delete' })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('menu')).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+    await expect(log(page)).toHaveText('own|delete');
+    await page.keyboard.press('ArrowUp');
+    await expect(page.getByRole('menuitem', { name: 'Delete' })).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('menu')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'After' })).toBeFocused();
+    await trigger.click();
+    await expect(page.getByRole('menu')).toBeVisible();
+    await page.mouse.click(900, 600);
+    await expect(page.getByRole('menu')).toHaveCount(0);
+  });
+});
+
+test.describe('Popover', () => {
+  test('stays open for popups inside it and closes on an outside press', async ({ page }) => {
+    await openScene(page, 'popover');
+    const trigger = page.getByRole('button', { name: 'Filters' });
+    await trigger.click();
+    const panel = page.getByRole('dialog', { name: 'Filters' });
+    const select = page.getByRole('combobox', { name: 'Fruit' });
+    await expect(select).toBeFocused();
+    await select.click();
+    await page.getByRole('option', { name: 'Banana' }).click();
+    await expect(panel).toBeVisible();
+    await select.click();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('listbox')).toHaveCount(0);
+    await expect(panel).toBeVisible();
+    await page.mouse.click(900, 600);
+    await expect(panel).toHaveCount(0);
+    await trigger.click();
+    await page.getByRole('button', { name: 'Done' }).click();
+    await expect(trigger).toBeFocused();
+    await page.getByRole('button', { name: 'Plain text trigger' }).click();
+    await expect(page.getByText('Text only')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByText('Text only')).toHaveCount(0);
+  });
+});
+
+test.describe('Tooltip', () => {
+  test('shows on hover and focus, hides on Escape, and escapes clipping', async ({ page }) => {
+    await openScene(page, 'tooltip');
+    const copy = page.getByRole('button', { name: 'Copy' });
+    await copy.hover();
+    const tip = page.getByRole('tooltip');
+    await expect(tip).toBeVisible();
+    await expect(copy).toHaveAccessibleDescription('Copies the link');
+    await page.keyboard.press('Escape');
+    await expect(tip).toHaveCount(0);
+    await page.mouse.move(900, 600);
+    await page.keyboard.press('Tab');
+    await expect(copy).toBeFocused();
+    await expect(tip).toBeVisible();
+  });
+});
+
+test.describe('Dialog', () => {
+  test('traps focus, layers popups, and restores the page', async ({ page }) => {
+    await openScene(page, 'dialog');
+    const trigger = page.getByRole('button', { name: 'Invite' });
+    await trigger.click();
+    const dialog = page.getByRole('dialog', { name: 'Invite a teammate' });
+    await expect(dialog.getByLabel('Email')).toBeFocused();
+    await expect(dialog).toHaveAccessibleDescription('They get an email.');
+    await expect(page.locator('body')).toHaveCSS('overflow', 'hidden');
+    for (let i = 0; i < 7; i += 1) await page.keyboard.press('Tab');
+    expect(await dialog.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+
+    await dialog.getByRole('combobox', { name: 'Role' }).click();
+    await page.getByRole('option', { name: 'Banana' }).click();
+    await expect(dialog.getByRole('combobox', { name: 'Role' })).toHaveText('Banana');
+    await dialog.getByRole('combobox', { name: 'Role' }).click();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('listbox')).toHaveCount(0);
+    await expect(dialog).toBeVisible();
+
+    await dialog.getByRole('combobox', { name: 'Role' }).click();
+    await expect(page.getByRole('listbox')).toBeVisible();
+    await page.mouse.click(20, 650);
+    await expect(page.getByRole('listbox')).toHaveCount(0);
+    await expect(dialog).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+    await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
+
+    await trigger.click();
+    await expect(dialog).toBeVisible();
+    await page.mouse.click(20, 650);
+    await expect(dialog).toHaveCount(0);
+    await trigger.click();
+    await page.getByRole('button', { name: 'Send invite' }).click();
+    await expect(log(page)).toHaveText(
+      'true:|false:escape|true:|false:backdrop|true:|false:close-trigger'
+    );
+  });
+
+  test('stays open and locked when the app refuses to close it', async ({ page }) => {
+    await openScene(page, 'locked');
+    const dialog = page.getByRole('dialog', { name: 'Unsaved changes' });
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press('Escape');
+    await page.mouse.click(20, 650);
+    await expect(log(page)).toHaveText('escape|backdrop');
+    await expect(dialog).toBeVisible();
+    await expect(page.locator('body')).toHaveCSS('overflow', 'hidden');
+    await page.keyboard.press('Tab');
+    expect(await dialog.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+  });
+
+  test('keeps toasts usable while it is open', async ({ page }) => {
+    await openScene(page, 'dialog');
+    await page.getByRole('button', { name: 'Invite' }).click();
+    await page.getByRole('button', { name: 'Copy link' }).click();
+    await page.getByRole('button', { name: 'Dismiss' }).click();
+    await expect(page.getByText('Link copied')).toHaveCount(0);
+    await expect(page.getByRole('dialog')).toBeVisible();
+  });
+});
+
+test.describe('Tabs', () => {
+  test('follows arrow keys and respects manual activation', async ({ page }) => {
+    await openScene(page, 'tabs');
+    await page.getByRole('tab', { name: 'One' }).click();
+    await page.keyboard.press('ArrowRight');
+    await expect(page.getByRole('tab', { name: 'Three' })).toBeFocused();
+    await expect(page.getByText('Third panel')).toBeVisible();
+    await expect(page.getByText('First panel')).toBeHidden();
+    await page.getByRole('tab', { name: 'A', exact: true }).focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(page.getByText('Panel A')).toBeVisible();
+    await page.keyboard.press('Enter');
+    await expect(page.getByText('Panel B')).toBeVisible();
+  });
+});
+
+test.describe('Toast', () => {
+  test('expires, pauses on hover, runs its action and follows promises', async ({ page }) => {
+    await openScene(page, 'toast');
+    await page.getByRole('button', { name: 'Short' }).click();
+    const saved = page.getByText('Saved');
+    await saved.hover();
+    await page.waitForTimeout(900);
+    await expect(saved).toBeVisible();
+    await page.mouse.move(400, 300);
+    await expect(saved).toHaveCount(0);
+    await page.getByRole('button', { name: 'With action' }).click();
+    await page.getByRole('button', { name: 'Undo' }).click();
+    await expect(page.getByText('Archived')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Promise' }).click();
+    await expect(page.getByText('Uploading')).toBeVisible();
+    await expect(page.getByRole('alert')).toContainText('Upload failed');
+    await expect(log(page)).toHaveText('undo|rejected');
+  });
+});
+
+const openers: Record<string, string | null> = {
+  button: null,
+  input: null,
+  toggles: null,
+  tabs: null,
+  select: '[role="combobox"]',
+  combobox: '[role="combobox"]',
+  menu: 'button',
+  popover: 'button',
+  dialog: 'button',
+};
+
+for (const [scene, opener] of Object.entries(openers)) {
+  for (const mode of ['light', 'dark']) {
+    test(`axe finds no violations: ${scene}, ${mode}`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await openScene(page, scene, `&mode=${mode}`);
+      if (opener) await page.locator(opener).first().click();
+      const { violations } = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
+    });
+  }
+}

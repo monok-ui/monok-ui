@@ -5,6 +5,7 @@ export {
   getSolidCardRnStyles,
   getSolidCheckboxRnStyles,
   getSolidInputRnStyles,
+  getSolidPopupRnStyles,
   getSolidSheetRnStyles,
   getSolidSwitchRnStyles,
   getSolidTabsRnStyles,

@@ -1,38 +1,18 @@
-import { computed, defineComponent, h, inject, provide, type InjectionKey, type PropType } from 'vue';
+import { computed, defineComponent, h, type PropType } from 'vue';
 import {
   computeMeterState,
   createReorderMachine,
   createToolbarMachine,
-  createTranslator,
-  type MonokMessages,
-  type MonokTranslator,
   type ReorderItemSpec,
   type ReorderMoveDetails,
   type ToolbarOrientation,
   type ToolbarToggleMode,
 } from '@monok-ui/core';
 import { isImeComposing } from '@monok-ui/dom';
+import { useMonokI18n } from './i18n.js';
 import { useMachine } from './use-machine.js';
 
-const DEFAULT_TRANSLATOR = createTranslator('en-US');
-
-export const MONOK_I18N_KEY: InjectionKey<MonokTranslator> = Symbol('monok-i18n');
-
-/**
- * Provides lightweight Monok UI locale messages & RTL direction to Vue descendants.
- */
-export function provideMonokI18n(
-  locale = 'en-US',
-  overrides?: Partial<MonokMessages>
-): MonokTranslator {
-  const translator = createTranslator(locale, overrides);
-  provide(MONOK_I18N_KEY, translator);
-  return translator;
-}
-
-export function useMonokI18n(): MonokTranslator {
-  return inject(MONOK_I18N_KEY, DEFAULT_TRANSLATOR);
-}
+export * from './i18n.js';
 
 export const MkMeter = defineComponent({
   name: 'MkMeter',

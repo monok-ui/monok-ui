@@ -3,21 +3,15 @@
 import React, { useEffect, useId, useMemo, useRef, type CSSProperties, type ReactNode } from 'react';
 import {
   createAccordionMachine,
-  createCheckboxMachine,
-  createInputMachine,
   type AccordionItemSpec,
   type AccordionProps as CoreAccordionProps,
-  type CheckboxProps as CoreCheckboxProps,
-  type InputProps as CoreInputProps,
 } from '@monok-ui/core';
-import {
-  connectAccordion,
-  connectCheckbox,
-  connectInput,
-  toReactProps,
-} from '@monok-ui/dom';
+import { connectAccordion, toReactProps } from '@monok-ui/dom';
 import type { SolidBadgeTone } from '@monok-ui/design-sculpted-solid/rn';
 import { useMachine } from './use-machine.js';
+
+export * from './checkbox.js';
+export * from './input.js';
 
 export interface BoxProps {
   as?: 'div' | 'section' | 'article' | 'main' | 'aside' | 'header' | 'footer';
@@ -209,92 +203,6 @@ export function Badge({ tone = 'neutral', className, children }: BadgeProps) {
     <span data-scope="badge" data-part="root" data-tone={tone} className={className}>
       {children}
     </span>
-  );
-}
-
-export interface CheckboxProps extends CoreCheckboxProps {
-  label?: ReactNode;
-  className?: string;
-}
-
-export function Checkbox({ label, className, ...coreProps }: CheckboxProps) {
-  const labelId = useId();
-  const [snapshot, send] = useMachine(createCheckboxMachine, coreProps);
-  const parts = connectCheckbox(snapshot, send, {
-    labelId: label ? labelId : undefined,
-    name: coreProps.name,
-    value: coreProps.value,
-  });
-
-  const glyph = snapshot.indeterminate ? '−' : snapshot.checked ? '✓' : '';
-
-  return (
-    <div {...toReactProps(parts.root)} className={className}>
-      <button {...toReactProps(parts.control)}>
-        <span {...toReactProps(parts.indicator)}>{glyph}</span>
-      </button>
-      {parts.hiddenInput ? (
-        <input {...toReactProps(parts.hiddenInput)} readOnly hidden />
-      ) : null}
-      {label ? <span {...toReactProps(parts.label)}>{label}</span> : null}
-    </div>
-  );
-}
-
-export interface InputProps extends CoreInputProps {
-  id?: string;
-  label?: ReactNode;
-  description?: ReactNode;
-  placeholder?: string;
-  name?: string;
-  type?: string;
-  className?: string;
-  clearLabel?: ReactNode;
-}
-
-export function Input({
-  id,
-  label,
-  description,
-  placeholder,
-  name,
-  type = 'text',
-  className,
-  clearLabel = '清除',
-  ...coreProps
-}: InputProps) {
-  const generatedId = useId();
-  const labelId = useId();
-  const descId = useId();
-  const controlId = id ?? generatedId;
-
-  const [snapshot, send] = useMachine(createInputMachine, coreProps);
-  const parts = connectInput(snapshot, send, {
-    id: controlId,
-    labelId: label ? labelId : undefined,
-    descriptionId: description ? descId : undefined,
-    name,
-    type,
-    placeholder,
-  });
-
-  const inputProps = toReactProps(parts.input);
-  delete inputProps.onInput;
-
-  return (
-    <div {...toReactProps(parts.root)} className={className}>
-      {label ? <label {...toReactProps(parts.label)}>{label}</label> : null}
-      <div {...toReactProps(parts.field)}>
-        <input
-          {...inputProps}
-          onChange={(event) => send({ type: 'CHANGE', value: event.target.value })}
-        />
-        {snapshot.showClear ? (
-          <button {...toReactProps(parts.clearTrigger)}>{clearLabel}</button>
-        ) : null}
-      </div>
-      {description ? <span {...toReactProps(parts.description)}>{description}</span> : null}
-    </div>
   );
 }
 

@@ -6,7 +6,14 @@
   "type": "module",
   "scripts": {
     "test": "vitest run",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:browser": "playwright test",
+    "build:uni-app": "node uni-app/build.mjs",
+    "check:examples": "node examples/check.mjs",
+    "build:android": "node android/build.mjs",
+    "test:android": "node android/check.mjs",
+    "build:ios": "bash ios/build.sh",
+    "test:ios": "bash ios/check.sh"
   },
   "dependencies": {
     "@monok-ui/angular": "workspace:*",
@@ -18,6 +25,15 @@
     "@monok-ui/react-native": "workspace:*",
     "@monok-ui/styles": "workspace:*",
     "@monok-ui/tokens": "workspace:*",
-    "@monok-ui/vue": "workspace:*"
+    "@monok-ui/vue": "workspace:*",
+    "@monok-ui/wc": "workspace:*"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "vite": "^6.0.0",
+    "react-native-web": "^0.22.0",
+    "vue-tsc": "^3.0.0"
   }
 }

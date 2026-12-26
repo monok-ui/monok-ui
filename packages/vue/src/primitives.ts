@@ -1,19 +1,11 @@
 import { defineComponent, h, useId, type PropType } from 'vue';
-import {
-  createAccordionMachine,
-  createCheckboxMachine,
-  createInputMachine,
-  type AccordionItemSpec,
-  type CheckedState,
-} from '@monok-ui/core';
-import {
-  connectAccordion,
-  connectCheckbox,
-  connectInput,
-  toVueProps,
-} from '@monok-ui/dom';
+import { createAccordionMachine, type AccordionItemSpec } from '@monok-ui/core';
+import { connectAccordion, toVueProps } from '@monok-ui/dom';
 import type { SolidBadgeTone } from '@monok-ui/design-sculpted-solid/rn';
 import { useMachine } from './use-machine.js';
+
+export { MkCheckbox } from './toggles.js';
+export * from './input.js';
 
 export const MkBox = defineComponent({
   name: 'MkBox',
@@ -135,118 +127,6 @@ export const MkBadge = defineComponent({
   setup(props, { slots }) {
     return () =>
       h('span', { 'data-scope': 'badge', 'data-part': 'root', 'data-tone': props.tone }, slots.default?.());
-  },
-});
-
-export const MkCheckbox = defineComponent({
-  name: 'MkCheckbox',
-  props: {
-    modelValue: { type: [Boolean, String] as PropType<CheckedState>, default: undefined },
-    defaultChecked: { type: [Boolean, String] as PropType<CheckedState>, default: false },
-    disabled: { type: Boolean, default: false },
-    readOnly: { type: Boolean, default: false },
-    required: { type: Boolean, default: false },
-    name: { type: String, default: undefined },
-    value: { type: String, default: 'on' },
-    label: { type: String, default: undefined },
-  },
-  emits: ['update:modelValue', 'change'],
-  setup(props, { slots, emit }) {
-    const labelId = useId();
-    const { snapshot, send } = useMachine(createCheckboxMachine, () => ({
-      checked: props.modelValue,
-      defaultChecked: props.defaultChecked,
-      disabled: props.disabled,
-      readOnly: props.readOnly,
-      required: props.required,
-      name: props.name,
-      value: props.value,
-      onCheckedChange: (next: CheckedState) => {
-        emit('update:modelValue', next);
-        emit('change', next);
-      },
-    }));
-
-    return () => {
-      const snap = snapshot.value;
-      const hasLabel = Boolean(props.label || slots.default);
-      const parts = connectCheckbox(snap, send, {
-        labelId: hasLabel ? labelId : undefined,
-        name: props.name,
-        value: props.value,
-      });
-      const glyph = snap.indeterminate ? '−' : snap.checked ? '✓' : '';
-      const children = [
-        h('button', toVueProps(parts.control), [h('span', toVueProps(parts.indicator), glyph)]),
-      ];
-      if (parts.hiddenInput) {
-        children.push(h('input', { ...toVueProps(parts.hiddenInput), readonly: true, hidden: true }));
-      }
-      if (hasLabel) {
-        children.push(h('span', toVueProps(parts.label), slots.default?.() ?? props.label));
-      }
-      return h('div', toVueProps(parts.root), children);
-    };
-  },
-});
-
-export const MkInput = defineComponent({
-  name: 'MkInput',
-  props: {
-    id: { type: String, default: undefined },
-    modelValue: { type: String, default: undefined },
-    defaultValue: { type: String, default: '' },
-    label: { type: String, default: undefined },
-    description: { type: String, default: undefined },
-    placeholder: { type: String, default: undefined },
-    name: { type: String, default: undefined },
-    type: { type: String, default: 'text' },
-    disabled: { type: Boolean, default: false },
-    readOnly: { type: Boolean, default: false },
-    required: { type: Boolean, default: false },
-    invalid: { type: Boolean, default: false },
-    clearable: { type: Boolean, default: false },
-    maxLength: { type: Number, default: undefined },
-    clearLabel: { type: String, default: '清除' },
-  },
-  emits: ['update:modelValue', 'clear'],
-  setup(props, { emit }) {
-    const generatedId = useId();
-    const labelId = useId();
-    const descId = useId();
-    const { snapshot, send } = useMachine(createInputMachine, () => ({
-      value: props.modelValue,
-      defaultValue: props.defaultValue,
-      disabled: props.disabled,
-      readOnly: props.readOnly,
-      required: props.required,
-      invalid: props.invalid,
-      clearable: props.clearable,
-      maxLength: props.maxLength,
-      onValueChange: (val: string) => emit('update:modelValue', val),
-      onClear: () => emit('clear'),
-    }));
-
-    return () => {
-      const snap = snapshot.value;
-      const parts = connectInput(snap, send, {
-        id: props.id ?? generatedId,
-        labelId: props.label ? labelId : undefined,
-        descriptionId: props.description ? descId : undefined,
-        name: props.name,
-        type: props.type,
-        placeholder: props.placeholder,
-      });
-
-      return h('div', toVueProps(parts.root), [
-        props.label ? h('label', toVueProps(parts.label), props.label) : null,
-        h('div', toVueProps(parts.field), [
-          h('input', toVueProps(parts.input)),
-          snap.showClear ? h('button', toVueProps(parts.clearTrigger), props.clearLabel) : null,
-        ]),
-        props.description ? h('span', toVueProps(parts.description), props.description) : null,
-      ]);
-    };
   },
 });
 

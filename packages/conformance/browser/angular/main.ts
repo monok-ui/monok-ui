@@ -1,0 +1,340 @@
+import '@angular/compiler';
+import { Component, provideExperimentalZonelessChangeDetection, signal, type Type } from '@angular/core';
+import { NgComponentOutlet } from '@angular/common';
+import { bootstrapApplication } from '@angular/platform-browser';
+import '@monok-ui/angular/styles.css';
+import {
+  MkButtonComponent,
+  MkCheckboxComponent,
+  MkComboboxComponent,
+  MkDialogComponent,
+  MkDropdownMenuComponent,
+  MkInputComponent,
+  MkPopoverComponent,
+  MkSelectComponent,
+  MkSlotDirective,
+  MkSwitchComponent,
+  MkTabsComponent,
+  MkToasterComponent,
+  MkTooltipDirective,
+  MkTriggerDirective,
+  MonokProviderDirective,
+  toast,
+  type MkMenuEntry,
+} from '@monok-ui/angular';
+
+const FRUIT = ['Apple', 'Apricot', 'Banana', 'Cherry', 'Durian'].map((label) => ({
+  value: label.toLowerCase(),
+  label,
+  disabled: label === 'Cherry',
+}));
+
+class Scene {
+  readonly fruit = FRUIT;
+  readonly entries = signal<string[]>([]);
+  add(entry: string): void {
+    this.entries.update((all) => [...all, entry]);
+  }
+  submit(event: Event): void {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget as HTMLFormElement);
+    this.add(new URLSearchParams(data as never).toString());
+  }
+}
+
+const LOG = `<output data-testid="log">{{ entries().join('|') }}</output>`;
+
+@Component({
+  selector: 'scene-button',
+  imports: [MkButtonComponent],
+  template: `
+    <form (submit)="$event.preventDefault(); add('submit')">
+      <mk-button #send type="submit" aria-label="Send form" (click)="add('click')">Send</mk-button>
+      <mk-button variant="surface" [action]="save" doneLabel="Saved">Save</mk-button>
+      <mk-button variant="ghost" (click)="add(send.element.tagName)">Read ref</mk-button>
+      <mk-button disabled (press)="add('never')">Off</mk-button>
+      ${LOG}
+    </form>
+  `,
+})
+class ButtonScene extends Scene {
+  save = () => new Promise<void>((done) => setTimeout(done, 400));
+}
+
+@Component({
+  selector: 'scene-input',
+  imports: [MkButtonComponent, MkInputComponent],
+  template: `
+    <div>
+      <mk-input
+        #email
+        name="email"
+        type="email"
+        label="Email"
+        description="Work address"
+        clearable
+        (blur)="add('blur')"
+        (input)="add('change:' + email.element.value)"
+      />
+      <mk-input label="Code" [value]="code()" (valueChange)="code.set($event.toUpperCase())" />
+      <mk-input label="Broken" error="Enter a name" />
+      <mk-button (click)="email.element.value = 'set@by.ref'">Set through ref</mk-button>
+      ${LOG}
+    </div>
+  `,
+})
+class InputScene extends Scene {
+  code = signal('abc');
+}
+
+@Component({
+  selector: 'scene-toggles',
+  imports: [MkButtonComponent, MkCheckboxComponent, MkSwitchComponent],
+  template: `
+    <form (submit)="submit($event)">
+      <mk-checkbox name="terms" required label="Accept terms" description="Needed to continue" />
+      <mk-checkbox label="Everything" defaultChecked="indeterminate" />
+      <mk-switch name="alerts" label="Alerts" [defaultChecked]="true" />
+      <mk-button type="submit">Submit</mk-button>
+      <mk-button type="reset">Reset</mk-button>
+      ${LOG}
+    </form>
+  `,
+})
+class TogglesScene extends Scene {}
+
+@Component({
+  selector: 'scene-select',
+  imports: [MkButtonComponent, MkSelectComponent],
+  template: `
+    <form (submit)="submit($event)">
+      <mk-select name="fruit" label="Fruit" [items]="fruit" (valueChange)="add($event)" />
+      <button type="button">After</button>
+      <mk-button type="submit">Submit</mk-button>
+      <mk-button type="reset">Reset</mk-button>
+      ${LOG}
+      <div data-testid="clip" style="height: 60px; overflow: auto; margin-top: 20px">
+        <mk-select aria-label="Clipped" [items]="fruit" />
+      </div>
+      <div style="position: absolute; bottom: 8px">
+        <mk-select aria-label="At the bottom" [items]="fruit" />
+      </div>
+    </form>
+  `,
+})
+class SelectScene extends Scene {}
+
+@Component({
+  selector: 'scene-combobox',
+  imports: [MkComboboxComponent],
+  template: `
+    <div>
+      <mk-combobox label="Fruit" [items]="fruit" (valueChange)="add($event || 'empty')" />
+      <button type="button">After</button>
+      ${LOG}
+    </div>
+  `,
+})
+class ComboboxScene extends Scene {}
+
+@Component({
+  selector: 'scene-menu',
+  imports: [MkButtonComponent, MkDropdownMenuComponent, MkTriggerDirective],
+  template: `
+    <div>
+      <mk-dropdown-menu [items]="items" (select)="add($event.id)">
+        <mk-button mkTrigger>Actions</mk-button>
+      </mk-dropdown-menu>
+      <button type="button">After</button>
+      ${LOG}
+    </div>
+  `,
+})
+class MenuScene extends Scene {
+  items: MkMenuEntry[] = [
+    { type: 'label', label: 'Project' },
+    { id: 'edit', label: 'Edit', shortcut: 'E' },
+    { id: 'archive', label: 'Archive', disabled: true },
+    { type: 'separator' },
+    { id: 'delete', label: 'Delete', destructive: true, onSelect: () => this.add('own') },
+  ];
+}
+
+@Component({
+  selector: 'scene-popover',
+  imports: [MkButtonComponent, MkPopoverComponent, MkSelectComponent, MkSlotDirective, MkTriggerDirective],
+  template: `
+    <div>
+      <mk-popover>
+        <mk-button mkTrigger>Filters</mk-button>
+        <ng-template mkSlot="content" let-close="close">
+          <div>
+            <mk-select label="Fruit" [items]="fruit" />
+            <button type="button" (click)="close()">Done</button>
+          </div>
+        </ng-template>
+      </mk-popover>
+      <mk-popover>
+        <button type="button" mkTrigger>Plain text trigger</button>
+        Text only
+      </mk-popover>
+      <button type="button">After</button>
+    </div>
+  `,
+})
+class PopoverScene extends Scene {}
+
+@Component({
+  selector: 'scene-tooltip',
+  imports: [MkButtonComponent, MkTooltipDirective],
+  template: `
+    <div style="overflow: hidden; height: 40px">
+      <mk-button mkTooltip="Copies the link" [tooltipOpenDelayMs]="50">Copy</mk-button>
+    </div>
+  `,
+})
+class TooltipScene extends Scene {}
+
+@Component({
+  selector: 'scene-dialog',
+  imports: [
+    MkButtonComponent,
+    MkDialogComponent,
+    MkInputComponent,
+    MkSelectComponent,
+    MkSlotDirective,
+    MkTriggerDirective,
+  ],
+  template: `
+    <div style="height: 1600px">
+      <mk-dialog
+        title="Invite a teammate"
+        description="They get an email."
+        (openChange)="$event && add('true:')"
+        (closed)="add('false:' + $event)"
+      >
+        <mk-button mkTrigger>Invite</mk-button>
+        <ng-template mkSlot="content">
+          <mk-input label="Email" />
+          <mk-select label="Role" [items]="fruit" />
+          <mk-button variant="surface" (click)="copy()">Copy link</mk-button>
+        </ng-template>
+        <ng-template mkSlot="footer" let-close="close">
+          <mk-button (click)="close()">Send invite</mk-button>
+        </ng-template>
+      </mk-dialog>
+      ${LOG}
+    </div>
+  `,
+})
+class DialogScene extends Scene {
+  copy(): void {
+    toast('Link copied', { durationMs: 0 });
+  }
+}
+
+@Component({
+  selector: 'scene-locked',
+  imports: [MkDialogComponent, MkInputComponent, MkSlotDirective],
+  template: `
+    <div>
+      <mk-dialog [open]="true" title="Unsaved changes" (closed)="add($event)">
+        <ng-template mkSlot="content"><mk-input label="Name" /></ng-template>
+      </mk-dialog>
+      ${LOG}
+    </div>
+  `,
+})
+class LockedScene extends Scene {}
+
+@Component({
+  selector: 'scene-tabs',
+  imports: [MkTabsComponent],
+  template: `
+    <div>
+      <mk-tabs label="Account" [items]="account" />
+      <mk-tabs label="Manual" activationMode="manual" [items]="manual" />
+    </div>
+  `,
+})
+class TabsScene extends Scene {
+  account = [
+    { value: 'one', label: 'One', content: 'First panel' },
+    { value: 'two', label: 'Two', content: 'Second panel', disabled: true },
+    { value: 'three', label: 'Three', content: 'Third panel' },
+  ];
+  manual = [
+    { value: 'a', label: 'A', content: 'Panel A' },
+    { value: 'b', label: 'B', content: 'Panel B' },
+  ];
+}
+
+@Component({
+  selector: 'scene-toast',
+  imports: [MkButtonComponent],
+  template: `
+    <div>
+      <mk-button (click)="short()">Short</mk-button>
+      <mk-button (click)="archive()">With action</mk-button>
+      <mk-button (click)="upload()">Promise</mk-button>
+      ${LOG}
+    </div>
+  `,
+})
+class ToastScene extends Scene {
+  short(): void {
+    toast.success('Saved', { durationMs: 600 });
+  }
+  archive(): void {
+    toast('Archived', { durationMs: 0, action: { label: 'Undo', onClick: () => this.add('undo') } });
+  }
+  upload(): void {
+    const work = new Promise((_, fail) => setTimeout(() => fail(new Error('no')), 200));
+    toast
+      .promise(work, { loading: 'Uploading', success: 'Uploaded', error: 'Upload failed' })
+      .catch(() => this.add('rejected'));
+  }
+}
+
+const scenes: Record<string, Type<Scene>> = {
+  button: ButtonScene,
+  input: InputScene,
+  toggles: TogglesScene,
+  select: SelectScene,
+  combobox: ComboboxScene,
+  menu: MenuScene,
+  popover: PopoverScene,
+  tooltip: TooltipScene,
+  dialog: DialogScene,
+  locked: LockedScene,
+  tabs: TabsScene,
+  toast: ToastScene,
+};
+const params = new URLSearchParams(location.search);
+
+@Component({
+  selector: 'app-root',
+  imports: [MkToasterComponent, MonokProviderDirective, NgComponentOutlet],
+  template: `
+    <div
+      monokProvider
+      [preset]="preset"
+      [mode]="mode"
+      style="background: var(--mk-solid-canvas); color: var(--mk-solid-fg-primary)"
+    >
+      <section><ng-container [ngComponentOutlet]="scene" /></section>
+      <mk-toaster />
+    </div>
+  `,
+})
+class App {
+  readonly scene = scenes[params.get('scene') ?? 'button']!;
+  readonly preset = params.get('preset') ?? 'crisp';
+  readonly mode = (params.get('mode') as 'light' | 'dark') ?? 'light';
+}
+
+// No zone.js: every update has to come from a signal or an Angular event.
+document.getElementById('root')!.append(document.createElement('app-root'));
+bootstrapApplication(App, { providers: [provideExperimentalZonelessChangeDetection()] }).catch((error) => {
+  console.error(error);
+});

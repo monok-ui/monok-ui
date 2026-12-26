@@ -135,9 +135,9 @@ describe('Batch 4A React, Vue & RN parity', () => {
     await act(async () => {
       trigger.click();
     });
-    const options = container.querySelectorAll('[role="option"]');
+    const options = document.querySelectorAll('[role="option"]');
     await act(async () => {
-      (options[1] as HTMLButtonElement).click();
+      (options[1] as HTMLElement).click();
     });
     expect(trigger.textContent).toContain('Warm');
 

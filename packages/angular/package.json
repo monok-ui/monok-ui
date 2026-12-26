@@ -3,7 +3,9 @@
   "version": "0.2.0",
   "license": "MIT",
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -11,6 +13,47 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./button": {
+      "types": "./dist/button.d.ts",
+      "import": "./dist/button.js"
+    },
+    "./input": {
+      "types": "./dist/input.d.ts",
+      "import": "./dist/input.js"
+    },
+    "./checkbox": {
+      "types": "./dist/checkbox.d.ts",
+      "import": "./dist/checkbox.js"
+    },
+    "./switch": {
+      "types": "./dist/switch.d.ts",
+      "import": "./dist/switch.js"
+    },
+    "./select": {
+      "types": "./dist/select.d.ts",
+      "import": "./dist/select.js"
+    },
+    "./popups": {
+      "types": "./dist/popups.d.ts",
+      "import": "./dist/popups.js"
+    },
+    "./tabs": {
+      "types": "./dist/tabs.d.ts",
+      "import": "./dist/tabs.js"
+    },
+    "./toast": {
+      "types": "./dist/toast.d.ts",
+      "import": "./dist/toast.js"
+    },
+    "./provider": {
+      "types": "./dist/provider.d.ts",
+      "import": "./dist/provider.js"
+    },
+    "./i18n": {
+      "types": "./dist/i18n.d.ts",
+      "import": "./dist/i18n.js"
+    },
+    "./styles.css": "./dist/styles.css",
     "./components": {
       "types": "./dist/components.d.ts",
       "import": "./dist/components.js"
@@ -193,8 +236,8 @@
     }
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "build": "ngc -p tsconfig.json && node ../../scripts/copy-component-css.mjs",
+    "typecheck": "ngc -p tsconfig.json --noEmit"
   },
   "dependencies": {
     "@monok-ui/core": "workspace:*",
@@ -203,7 +246,15 @@
     "@monok-ui/tokens": "workspace:*"
   },
   "peerDependencies": {
-    "@angular/core": ">=17.0.0",
-    "@angular/forms": ">=17.0.0"
-  }
+    "@angular/common": ">=17.1.0",
+    "@angular/core": ">=17.1.0",
+    "@angular/forms": ">=17.1.0"
+  },
+  "devDependencies": {
+    "@angular/compiler-cli": "^19.2.0",
+    "typescript": "~5.8.3"
+  },
+  "files": [
+    "dist"
+  ]
 }

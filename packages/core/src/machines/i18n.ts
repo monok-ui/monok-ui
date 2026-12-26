@@ -30,6 +30,12 @@ export interface MonokMessages {
   meterHigh: string;
   toolbarLabel: string;
   pageIndicator: string;
+  selectPlaceholder: string;
+  comboboxPlaceholder: string;
+  noResults: string;
+  showOptions: string;
+  dismiss: string;
+  notifications: string;
 }
 
 const RTL_LANG_PREFIXES = new Set(['ar', 'he', 'fa', 'ur', 'yi', 'dv', 'ps', 'ku']);
@@ -65,6 +71,12 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     meterHigh: 'High',
     toolbarLabel: 'Toolbar',
     pageIndicator: 'Page {page} of {pageCount}',
+    selectPlaceholder: 'Select an option',
+    comboboxPlaceholder: 'Search',
+    noResults: 'No results',
+    showOptions: 'Show options',
+    dismiss: 'Dismiss',
+    notifications: 'Notifications',
   },
   'zh-CN': {
     close: '关闭',
@@ -95,6 +107,12 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     meterHigh: '偏高',
     toolbarLabel: '工具栏',
     pageIndicator: '第 {page} / {pageCount} 页',
+    selectPlaceholder: '请选择',
+    comboboxPlaceholder: '搜索',
+    noResults: '无匹配项',
+    showOptions: '显示选项',
+    dismiss: '关闭',
+    notifications: '通知',
   },
   ar: {
     close: 'إغلاق',
@@ -126,6 +144,12 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     meterHigh: 'مرتفع',
     toolbarLabel: 'شريط الأدوات',
     pageIndicator: 'صفحة {page} من {pageCount}',
+    selectPlaceholder: 'اختر خيارًا',
+    comboboxPlaceholder: 'بحث',
+    noResults: 'لا توجد نتائج',
+    showOptions: 'عرض الخيارات',
+    dismiss: 'إغلاق',
+    notifications: 'الإشعارات',
   },
 };
 

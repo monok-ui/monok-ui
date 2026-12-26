@@ -18,8 +18,15 @@ import {
   type SolidButtonSize,
   type SolidButtonVariant,
 } from '@monok-ui/styles/rn';
+import { hiddenFromReaders } from './internal/accessibility.js';
+import { useModal } from './internal/popup.js';
 import { useMonokNative, useRnMachine } from './provider.js';
 import { getRnPrimitives, type RnAnimatedValueLike } from './runtime.js';
+
+/** Reports an error nobody handled, so a failing action is never silent. */
+function reportUnhandled(error: unknown): void {
+  console.error(error);
+}
 
 export interface NativeButtonProps extends Omit<AsyncActionProps, 'onAction'> {
   variant?: SolidButtonVariant;
@@ -28,8 +35,15 @@ export interface NativeButtonProps extends Omit<AsyncActionProps, 'onAction'> {
   loading?: boolean;
   onPress?: () => void | Promise<void>;
   children?: ReactNode;
+  /** Replaces the label while loading. */
   loadingLabel?: string;
+  /** Shown briefly after the `onPress` promise resolves. */
   doneLabel?: string;
+  'aria-label'?: string;
+  onLongPress?: () => void;
+  onPressOut?: () => void;
+  onHoverIn?: () => void;
+  onHoverOut?: () => void;
 }
 
 /**
@@ -49,47 +63,54 @@ export function Button({
   onComplete,
   onError,
   children,
-  loadingLabel = '处理中…',
-  doneLabel = '已完成 ✓',
+  loadingLabel,
+  doneLabel,
+  'aria-label': ariaLabel,
+  onLongPress,
+  onPressOut,
+  onHoverIn,
+  onHoverOut,
 }: NativeButtonProps) {
   const { Pressable, Text, Platform } = getRnPrimitives();
-  const { tokens, haptics } = useMonokNative();
+  const { tokens, haptics, messages } = useMonokNative();
   const [snapshot, send] = useRnMachine(createAsyncActionMachine, {
     disabled,
     pending: pending ?? loading,
     onAction: onPress,
     onComplete,
-    onError,
+    onError: onError ?? reportUnhandled,
   });
   const prevStatus = useRef(snapshot.status);
 
   useEffect(() => {
     if (prevStatus.current !== 'completed' && snapshot.status === 'completed') {
       haptics?.notificationSuccess?.();
-      if (doneDurationMs > 0) {
-        send({ type: 'SCHEDULE_RESET', afterMs: doneDurationMs, opSeq: snapshot.activeOpSeq });
-      }
+      send({
+        type: 'SCHEDULE_RESET',
+        afterMs: doneLabel ? doneDurationMs : 0,
+        opSeq: snapshot.activeOpSeq,
+      });
     }
     prevStatus.current = snapshot.status;
-  }, [snapshot.status, snapshot.activeOpSeq, doneDurationMs, haptics, send]);
+  }, [snapshot.status, snapshot.activeOpSeq, doneDurationMs, doneLabel, haptics, send]);
 
   const { containerStyle, textStyle } = useMemo(
     () =>
       getSolidButtonRnStyles(tokens, {
         variant,
         size,
-        completed: snapshot.status === 'completed',
+        completed: snapshot.status === 'completed' && Boolean(doneLabel),
         disabled: snapshot.disabled,
         pressed: snapshot.pressed,
         isIos: Platform.OS === 'ios',
       }),
-    [tokens, variant, size, snapshot.status, snapshot.disabled, snapshot.pressed, Platform.OS]
+    [tokens, variant, size, doneLabel, snapshot.status, snapshot.disabled, snapshot.pressed, Platform.OS]
   );
 
   const content =
     snapshot.status === 'pending'
-      ? loadingLabel
-      : snapshot.status === 'completed'
+      ? loadingLabel ?? messages.loading
+      : snapshot.status === 'completed' && doneLabel
         ? doneLabel
         : children;
 
@@ -98,10 +119,20 @@ export function Button({
       role="button"
       accessibilityRole="button"
       accessibilityState={{ disabled: snapshot.disabled, busy: snapshot.pending }}
+      aria-label={ariaLabel}
+      aria-busy={snapshot.pending || undefined}
+      hitSlop={size === 'lg' ? undefined : 8}
       disabled={!snapshot.interactive}
       android_ripple={Platform.OS === 'android' ? { color: 'rgba(255,255,255,0.22)' } : undefined}
       onPressIn={() => send({ type: 'PRESS_START' })}
-      onPressOut={() => send({ type: 'PRESS_END' })}
+      onPressOut={() => {
+        send({ type: 'PRESS_END' });
+        onPressOut?.();
+      }}
+      onLongPress={onLongPress}
+      delayLongPress={350}
+      onHoverIn={onHoverIn}
+      onHoverOut={onHoverOut}
       onPress={() => {
         haptics?.impactLight?.();
         send({ type: 'TRIGGER' });
@@ -124,6 +155,7 @@ export function Button({
 
 export interface NativeSwitchProps extends CoreSwitchProps {
   label?: string;
+  'aria-label'?: string;
 }
 
 /**
@@ -132,7 +164,7 @@ export interface NativeSwitchProps extends CoreSwitchProps {
  * - Stretches thumb width (`24 -> 29`) while pressed
  * - Fires `HapticsDriver.selection` + `MotionDriver.onSpringTransition` on toggle
  */
-export function Switch({ label, ...coreProps }: NativeSwitchProps) {
+export function Switch({ label, 'aria-label': ariaLabel, ...coreProps }: NativeSwitchProps) {
   const { View, Pressable, Text } = getRnPrimitives();
   const { tokens, haptics, motion } = useMonokNative();
   const [snapshot, send] = useRnMachine(createSwitchMachine, coreProps);
@@ -169,6 +201,9 @@ export function Switch({ label, ...coreProps }: NativeSwitchProps) {
         role="switch"
         accessibilityRole="switch"
         accessibilityState={{ checked: snapshot.checked, disabled: snapshot.disabled }}
+        aria-checked={snapshot.checked}
+        aria-label={label ?? ariaLabel}
+        hitSlop={8}
         disabled={snapshot.disabled}
         onPressIn={() => send({ type: 'PRESS_START' })}
         onPressOut={() => send({ type: 'PRESS_END' })}
@@ -302,6 +337,7 @@ export function Sheet({
   }, [snapshot.open, BackHandler, send]);
 
   const sheetStyles = useMemo(() => getSolidSheetRnStyles(tokens), [tokens]);
+  const covered = useModal(portalId, snapshot.present);
   const AnimatedView = Animated?.View ?? View;
 
   useEffect(() => {
@@ -317,6 +353,7 @@ export function Sheet({
         data-presentation="sheet"
         data-state={snapshot.state}
         data-phase={snapshot.phase}
+        {...hiddenFromReaders(covered)}
         style={sheetStyles.backdropStyle}
       >
         <Pressable
@@ -360,6 +397,7 @@ export function Sheet({
     snapshot.present,
     snapshot.state,
     snapshot.phase,
+    covered,
     portalId,
     sheetStyles,
     dragTranslateY,
@@ -404,7 +442,7 @@ export function Tabs({ items, ...coreProps }: NativeTabsProps) {
   const baseListStyle = getSolidTabsRnStyles(tokens, false).listStyle;
 
   return (
-    <View data-scope="tabs" data-part="root">
+    <View data-scope="tabs" data-part="root" style={{ gap: 14 }}>
       <View role="tablist" accessibilityRole="tablist" data-part="list" style={baseListStyle}>
         {items.map((item) => {
           const active = snapshot.value === item.value;
@@ -415,6 +453,8 @@ export function Tabs({ items, ...coreProps }: NativeTabsProps) {
               role="tab"
               accessibilityRole="tab"
               accessibilityState={{ selected: active, disabled: Boolean(item.disabled) }}
+              aria-selected={active}
+              hitSlop={6}
               disabled={item.disabled}
               data-part="trigger"
               data-state={active ? 'active' : 'inactive'}

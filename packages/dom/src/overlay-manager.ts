@@ -5,10 +5,20 @@ export type OverlayDismissReason = 'escape' | 'outside-pointer';
 export interface OverlayLayerConfig {
   id: string;
   contentEl?: HTMLElement | null;
+  /** Element the layer belongs to. Pointer presses on it never count as outside presses. */
+  anchorEl?: HTMLElement | null;
   modal?: boolean;
   closeOnEscape?: boolean;
+  /** Request close when the pointer presses outside `contentEl` and `anchorEl`. */
+  closeOnOutsidePointer?: boolean;
   lockScroll?: boolean;
   trapFocus?: boolean;
+  /** Set `false` for layers that never take focus, such as tooltips and listboxes. */
+  restoreFocus?: boolean;
+  /** Element that receives focus on close. Defaults to the element focused at registration. */
+  returnFocusEl?: HTMLElement | null;
+  /** Element that receives focus on open. Defaults to the first focusable element. */
+  initialFocusEl?: HTMLElement | null;
   onRequestClose: (reason: OverlayDismissReason) => void;
 }
 
@@ -22,6 +32,9 @@ interface SavedInertState {
   inert: boolean;
 }
 
+/** Body children carrying this attribute stay reachable while a modal layer is open. */
+const EXEMPT_ATTRIBUTE = 'data-mk-overlay-exempt';
+
 const FOCUSABLE_SELECTOR = [
   'a[href]',
   'button:not([disabled])',
@@ -33,7 +46,11 @@ const FOCUSABLE_SELECTOR = [
 
 function getFocusableElements(container: HTMLElement): HTMLElement[] {
   return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
-    (el) => !el.hasAttribute('disabled') && el.getAttribute('aria-hidden') !== 'true'
+    (el) =>
+      !el.hasAttribute('disabled') &&
+      el.getAttribute('aria-hidden') !== 'true' &&
+      el.getAttribute('tabindex') !== '-1' &&
+      !el.closest('[hidden], [inert]')
   );
 }
 
@@ -51,6 +68,8 @@ export interface OverlayManager {
   updateContentElement(id: string, contentEl: HTMLElement | null): void;
   getStackIds(): string[];
   getScrollLockCount(): number;
+  /** Id of the layer that was on top when the current pointer press began. */
+  getPointerDownLayerId(): string | null;
 }
 
 const NOOP_MANAGER: OverlayManager = {
@@ -58,13 +77,17 @@ const NOOP_MANAGER: OverlayManager = {
   updateContentElement: () => {},
   getStackIds: () => [],
   getScrollLockCount: () => 0,
+  getPointerDownLayerId: () => null,
 };
 
 function createDocumentOverlayManager(doc: Document): OverlayManager {
   const stack: ActiveLayer[] = [];
   let scrollLockCount = 0;
-  let savedBodyOverflow: string | null = null;
-  let keydownBound = false;
+  let savedBodyStyle: { overflow: string; paddingRight: string } | null = null;
+  let listenersBound = false;
+  let pointerDownLayerId: string | null = null;
+  /** The control under the last pointer press. */
+  let lastPressed: HTMLElement | null = null;
   const inertSaved = new Map<HTMLElement, SavedInertState>();
 
   const restoreAllInert = () => {
@@ -82,28 +105,33 @@ function createDocumentOverlayManager(doc: Document): OverlayManager {
     restoreAllInert();
     if (!doc.body) return;
 
-    // Find topmost modal layer that has a mounted contentEl
-    let topModal: ActiveLayer | undefined;
+    let modalIndex = -1;
     for (let i = stack.length - 1; i >= 0; i -= 1) {
       const candidate = stack[i]!;
       if (candidate.modal !== false && candidate.contentEl) {
-        topModal = candidate;
+        modalIndex = i;
         break;
       }
     }
-    if (!topModal) return;
+    if (modalIndex === -1) return;
 
-    const hostBranch = findBodyBranch(doc, topModal.contentEl);
-    if (!hostBranch) return;
+    // The modal itself and every layer opened above it (a select inside a dialog) stay reachable.
+    const reachable = new Set<HTMLElement>();
+    for (const layer of stack.slice(modalIndex)) {
+      const branch = findBodyBranch(doc, layer.contentEl);
+      if (branch) reachable.add(branch);
+    }
+    if (reachable.size === 0) return;
 
     for (const child of Array.from(doc.body.children)) {
       if (!(child instanceof HTMLElement)) continue;
-      if (child === hostBranch) continue;
+      if (reachable.has(child) || child.hasAttribute(EXEMPT_ATTRIBUTE)) continue;
       if (child.tagName === 'SCRIPT' || child.tagName === 'STYLE' || child.tagName === 'LINK') {
         continue;
       }
       const prevAriaHidden = child.getAttribute('aria-hidden');
-      const prevInert = 'inert' in child ? Boolean((child as HTMLElement & { inert: boolean }).inert) : false;
+      const prevInert =
+        'inert' in child ? Boolean((child as HTMLElement & { inert: boolean }).inert) : false;
       inertSaved.set(child, { ariaHidden: prevAriaHidden, inert: prevInert });
       child.setAttribute('aria-hidden', 'true');
       if ('inert' in child) {
@@ -115,8 +143,16 @@ function createDocumentOverlayManager(doc: Document): OverlayManager {
   const acquireScrollLock = () => {
     if (!doc.body) return;
     if (scrollLockCount === 0) {
-      savedBodyOverflow = doc.body.style.overflow;
-      doc.body.style.overflow = 'hidden';
+      const { body, documentElement } = doc;
+      savedBodyStyle = { overflow: body.style.overflow, paddingRight: body.style.paddingRight };
+      const widthBefore = documentElement.clientWidth;
+      body.style.overflow = 'hidden';
+      // Fill the space the scrollbar leaves behind so the page does not jump sideways.
+      const gained = documentElement.clientWidth - widthBefore;
+      if (gained > 0) {
+        const current = parseFloat(doc.defaultView?.getComputedStyle(body).paddingRight ?? '') || 0;
+        body.style.paddingRight = `${current + gained}px`;
+      }
     }
     scrollLockCount += 1;
   };
@@ -125,8 +161,9 @@ function createDocumentOverlayManager(doc: Document): OverlayManager {
     if (scrollLockCount <= 0) return;
     scrollLockCount -= 1;
     if (scrollLockCount === 0 && doc.body) {
-      doc.body.style.overflow = savedBodyOverflow ?? '';
-      savedBodyOverflow = null;
+      doc.body.style.overflow = savedBodyStyle?.overflow ?? '';
+      doc.body.style.paddingRight = savedBodyStyle?.paddingRight ?? '';
+      savedBodyStyle = null;
     }
   };
 
@@ -134,6 +171,10 @@ function createDocumentOverlayManager(doc: Document): OverlayManager {
     const el = layer.contentEl;
     if (!el) return;
     if (doc.activeElement && el.contains(doc.activeElement)) return;
+    if (layer.initialFocusEl && layer.initialFocusEl.isConnected) {
+      layer.initialFocusEl.focus?.();
+      return;
+    }
     const focusables = getFocusableElements(el);
     if (focusables.length > 0) {
       focusables[0]!.focus?.();
@@ -142,12 +183,31 @@ function createDocumentOverlayManager(doc: Document): OverlayManager {
     }
   };
 
+  /**
+   * The element to return focus to. Safari gives a clicked button no focus and leaves it on the
+   * page or a container around the button, so the pressed control counts instead.
+   */
+  const findOpener = (): HTMLElement | null => {
+    const active = doc.activeElement instanceof HTMLElement ? doc.activeElement : null;
+    const pressed = lastPressed?.isConnected ? lastPressed : null;
+    return pressed && (!active || active.contains(pressed)) ? pressed : active;
+  };
+
+  const findTrappingLayer = (): ActiveLayer | undefined => {
+    for (let i = stack.length - 1; i >= 0; i -= 1) {
+      const layer = stack[i]!;
+      if (layer.trapFocus !== false) return layer;
+    }
+    return undefined;
+  };
+
   const onKeyDown = (event: KeyboardEvent) => {
     const top = stack[stack.length - 1];
     if (!top) return;
 
     if (event.key === 'Escape') {
-      if (isImeComposing(event)) return;
+      // A control that already used Escape (clearing a field) keeps the layer open.
+      if (event.defaultPrevented || isImeComposing(event)) return;
       event.stopPropagation();
       if (top.closeOnEscape !== false) {
         top.onRequestClose('escape');
@@ -155,44 +215,70 @@ function createDocumentOverlayManager(doc: Document): OverlayManager {
       return;
     }
 
-    if (event.key === 'Tab' && top.trapFocus !== false && top.contentEl) {
-      const focusables = getFocusableElements(top.contentEl);
-      if (focusables.length === 0) {
-        event.preventDefault();
-        top.contentEl.focus?.();
-        return;
-      }
-      const first = focusables[0]!;
-      const last = focusables[focusables.length - 1]!;
-      const active = doc.activeElement as HTMLElement | null;
+    if (event.key !== 'Tab' || event.defaultPrevented) return;
+    const trap = findTrappingLayer();
+    if (!trap || !trap.contentEl) return;
 
-      if (event.shiftKey) {
-        if (!active || active === first || !top.contentEl.contains(active)) {
-          event.preventDefault();
-          last.focus?.();
-        }
-      } else {
-        if (!active || active === last || !top.contentEl.contains(active)) {
-          event.preventDefault();
-          first.focus?.();
-        }
+    const focusables = getFocusableElements(trap.contentEl);
+    if (focusables.length === 0) {
+      event.preventDefault();
+      trap.contentEl.focus?.();
+      return;
+    }
+    const first = focusables[0]!;
+    const last = focusables[focusables.length - 1]!;
+    const active = doc.activeElement as HTMLElement | null;
+    const outside = !active || !trap.contentEl.contains(active);
+
+    if (event.shiftKey) {
+      if (outside || active === first || active === trap.contentEl) {
+        event.preventDefault();
+        last.focus?.();
       }
+    } else if (outside || active === last) {
+      event.preventDefault();
+      first.focus?.();
     }
   };
 
-  const ensureKeydownListener = () => {
-    if (keydownBound) return;
-    const target = doc.defaultView ?? doc;
-    target.addEventListener('keydown', onKeyDown as EventListener);
-    keydownBound = true;
+  const onPointerDown = (event: Event) => {
+    const target = event.target as Node | null;
+    pointerDownLayerId = stack[stack.length - 1]?.id ?? null;
+    if (target instanceof Element && target.closest(`[${EXEMPT_ATTRIBUTE}]`)) return;
+    // Walk down from the top: each layer the press lands outside of may close, and the walk
+    // stops at the first layer that contains the press or that blocks the page behind it.
+    for (const layer of stack.slice().reverse()) {
+      if (target && (layer.contentEl?.contains(target) || layer.anchorEl?.contains(target))) return;
+      if (layer.closeOnOutsidePointer) layer.onRequestClose('outside-pointer');
+      else if (layer.modal !== false) return;
+    }
   };
 
-  const maybeDetachKeydownListener = () => {
-    if (!keydownBound || stack.length > 0) return;
+  const bindListeners = () => {
+    if (listenersBound) return;
+    const target = doc.defaultView ?? doc;
+    target.addEventListener('keydown', onKeyDown as EventListener);
+    doc.addEventListener('pointerdown', onPointerDown, true);
+    listenersBound = true;
+  };
+
+  const maybeUnbindListeners = () => {
+    if (!listenersBound || stack.length > 0) return;
     const target = doc.defaultView ?? doc;
     target.removeEventListener('keydown', onKeyDown as EventListener);
-    keydownBound = false;
+    doc.removeEventListener('pointerdown', onPointerDown, true);
+    listenersBound = false;
+    pointerDownLayerId = null;
   };
+
+  doc.addEventListener(
+    'pointerdown',
+    (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      lastPressed = target?.closest<HTMLElement>(FOCUSABLE_SELECTOR) ?? null;
+    },
+    { capture: true, passive: true }
+  );
 
   return {
     register(config) {
@@ -201,12 +287,16 @@ function createDocumentOverlayManager(doc: Document): OverlayManager {
       if (existingIdx >= 0) {
         const [existing] = stack.splice(existingIdx, 1);
         preservedReturnFocus = existing?.returnFocusTo ?? null;
-        if (existing?.lockedScroll) releaseScrollLock();
+        if (existing?.lockedScroll) {
+          existing.lockedScroll = false;
+          releaseScrollLock();
+        }
       }
 
       const returnFocusTo =
         preservedReturnFocus ??
-        (doc.activeElement instanceof HTMLElement ? doc.activeElement : null);
+        config.returnFocusEl ??
+        findOpener();
       const shouldLock = config.lockScroll !== false;
       const entry: ActiveLayer = {
         ...config,
@@ -216,32 +306,36 @@ function createDocumentOverlayManager(doc: Document): OverlayManager {
 
       stack.push(entry);
       if (shouldLock) acquireScrollLock();
-      ensureKeydownListener();
+      bindListeners();
       syncInertBackground();
       if (entry.trapFocus !== false) {
         focusLayer(entry);
       }
 
-      let active = true;
       return () => {
-        if (!active) return;
-        active = false;
-        const idx = stack.findIndex((item) => item.id === entry.id);
-        if (idx >= 0) {
-          stack.splice(idx, 1);
-        }
+        const idx = stack.indexOf(entry);
+        if (idx === -1) return;
+        stack.splice(idx, 1);
         if (entry.lockedScroll) {
+          entry.lockedScroll = false;
           releaseScrollLock();
         }
         syncInertBackground();
-        maybeDetachKeydownListener();
+        maybeUnbindListeners();
 
-        const nextTop = stack[stack.length - 1];
-        if (nextTop && nextTop.trapFocus !== false) {
-          focusLayer(nextTop);
-        } else if (entry.returnFocusTo && entry.returnFocusTo.isConnected) {
-          entry.returnFocusTo.focus?.();
-        }
+        if (entry.restoreFocus === false) return;
+        // Focus that already moved on, for example with Tab, stays where the user put it.
+        const active = doc.activeElement;
+        const isLoose = !active || active === doc.body || Boolean(entry.contentEl?.contains(active));
+        if (!isLoose) return;
+        const trap = findTrappingLayer();
+        const origin = entry.returnFocusTo;
+        const canReturn =
+          origin !== null &&
+          origin.isConnected &&
+          (!trap || !trap.contentEl || trap.contentEl.contains(origin));
+        if (canReturn) origin.focus?.();
+        else if (trap) focusLayer(trap);
       };
     },
     updateContentElement(id, contentEl) {
@@ -260,13 +354,16 @@ function createDocumentOverlayManager(doc: Document): OverlayManager {
     getScrollLockCount() {
       return scrollLockCount;
     },
+    getPointerDownLayerId() {
+      return pointerDownLayerId;
+    },
   };
 }
 
 const managersByDoc = new WeakMap<Document, OverlayManager>();
 
 /**
- * Returns the per-document shared OverlayManager coordinating Escape routing,
+ * Returns the per-document shared OverlayManager coordinating Escape routing, outside presses,
  * ref-counted scroll locking, focus trapping, focus restoration, and background `inert`
  * across all components and Design Packs on the same page.
  */

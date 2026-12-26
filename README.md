@@ -8,6 +8,35 @@
 - **AI-native distribution**: Ships [`@monok-ui/mcp`](./packages/mcp/), generated [`registry/llms.txt`](./registry/llms.txt), and official Agent Skills ([`skills/monok-use`](./skills/monok-use/SKILL.md), [`skills/monok-author`](./skills/monok-author/SKILL.md)).
 - **Explicit scope**: Foundational primitives, forms, overlays, AI/Agent UI, consumer mobile, and productivity SaaS are in scope. Charts/data-viz engines and rich-text editors stay out of scope (composable with third-party libraries).
 
+## Component status
+
+Twelve components are ready to try: Button, Input, Checkbox, Switch, Select, Combobox, DropdownMenu, Popover, Tooltip, Dialog, Tabs and Toast. Each one runs on the shared state machines in `core`. Browser behavior lives once in `dom`.
+
+| Platform | Package | Components | Acceptance tests |
+| --- | --- | --- | --- |
+| React | `@monok-ui/react` | 12 | Chromium, Firefox, WebKit |
+| Vue | `@monok-ui/vue` | 12 | The same suite as React |
+| Angular | `@monok-ui/angular` | 12 | The same suite as React |
+| React Native | `@monok-ui/react-native` | 12 | iPhone simulator and Android emulator (both run by hand), Chromium through react-native-web |
+| uni-app | `@monok-ui/mp` | 12 | H5 build on a phone screen. The WeChat build is compiled only |
+| Plain HTML | `@monok-ui/wc` | 6 | Chromium, Firefox, WebKit |
+
+WeChat itself and physical phones are not tested yet. Everything else in this repository is experimental. Nothing is published to npm yet.
+
+```sh
+pnpm run test:browser              # Acceptance tests for every platform. ENGINE=firefox or webkit switches browser
+pnpm run check:examples            # Compiles the documentation examples per platform
+pnpm run pack:platform vue         # Packs one platform to try it in an app
+
+# On a running Android emulator, with ANDROID_HOME set
+pnpm --filter @monok-ui/conformance run build:android D:/mk
+pnpm --filter @monok-ui/conformance run test:android
+
+# On a Mac with Xcode and CocoaPods. List simulator ids with: xcrun simctl list devices
+pnpm --filter @monok-ui/conformance run build:ios /tmp/mk <simulator id>
+pnpm --filter @monok-ui/conformance run test:ios /tmp/mk <simulator id>
+```
+
 ## Workspace Layout (19 Packages)
 
 ```text

@@ -6,10 +6,14 @@ import {
   type PresencePhase,
   type PresenceState,
 } from '../primitives/presence.js';
+import { findTypeaheadMatch } from '../primitives/typeahead.js';
 
 export interface SelectOptionSpec {
+  /** Unique value passed to `onValueChange`. */
   value: string;
+  /** Visible text, also used for typing to find an option. */
   label: string;
+  /** Skipped by the keyboard and not selectable. */
   disabled?: boolean;
 }
 
@@ -51,7 +55,10 @@ export type SelectEvent =
   | { type: 'SELECT'; value: string }
   | { type: 'HIGHLIGHT'; value: string }
   | { type: 'NAVIGATE'; direction: 'next' | 'prev' | 'first' | 'last' }
+  /** `char` may hold several buffered characters. */
   | { type: 'TYPEAHEAD'; char: string }
+  /** Model-to-view sync (form reset): updates the value without emitting `onValueChange`. */
+  | { type: 'SYNC_EXTERNAL'; value: string | null }
   | { type: 'EXIT_COMPLETE'; transitionId?: number };
 
 export type SelectMachine = Machine<SelectSnapshot, SelectEvent, SelectProps>;
@@ -134,11 +141,14 @@ export function createSelectMachine(initialProps: SelectProps): SelectMachine {
         case 'TOGGLE': {
           if (snap.disabled) return state;
           const nextOpen = !snap.open;
+          const highlightedValue = nextOpen
+            ? snap.value ?? enabled[0]?.value ?? null
+            : state.highlightedValue;
           effects.defer(() => props.onOpenChange?.(nextOpen));
-          if (props.open !== undefined) return state;
+          if (props.open !== undefined) return { ...state, highlightedValue };
           return {
             ...state,
-            highlightedValue: nextOpen ? snap.value ?? enabled[0]?.value ?? null : state.highlightedValue,
+            highlightedValue,
             presence: reducePresence(
               state.presence,
               nextOpen ? { type: 'OPEN', mode } : { type: 'CLOSE', mode },
@@ -178,11 +188,15 @@ export function createSelectMachine(initialProps: SelectProps): SelectMachine {
           return { ...state, highlightedValue: enabled[nextIdx]!.value };
         }
         case 'TYPEAHEAD': {
-          const ch = event.char.toLowerCase();
-          const match = enabled.find((i) => i.label.toLowerCase().startsWith(ch));
+          const current = enabled.findIndex((i) => i.value === state.highlightedValue);
+          const match = findTypeaheadMatch(enabled, current, event.char);
           if (!match) return state;
           return { ...state, highlightedValue: match.value };
         }
+        case 'SYNC_EXTERNAL':
+          return event.value === state.value
+            ? state
+            : { ...state, value: event.value, highlightedValue: event.value };
         case 'EXIT_COMPLETE': {
           const nextPresence = reducePresence(state.presence, event, mode);
           return nextPresence === state.presence ? state : { ...state, presence: nextPresence };

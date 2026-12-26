@@ -3,6 +3,9 @@
   "version": "0.2.0",
   "license": "MIT",
   "type": "module",
+  "files": [
+    "dist"
+  ],
   "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -654,6 +657,10 @@
     "./aspect-crop": {
       "types": "./dist/machines/aspect-crop.d.ts",
       "import": "./dist/machines/aspect-crop.js"
+    },
+    "./toast-api": {
+      "types": "./dist/primitives/toast-api.d.ts",
+      "import": "./dist/primitives/toast-api.js"
     }
   },
   "scripts": {

@@ -1,66 +1,53 @@
 <template>
   <view
-    :class="switchProps.rootClass"
+    :class="part('switch', 'root', { disabled })"
     role="switch"
-    :aria-checked="switchProps.ariaChecked"
-    :aria-disabled="switchProps.disabled ? 'true' : undefined"
-    @tap="handleToggle"
+    :aria-checked="snapshot.checked"
+    :aria-disabled="disabled"
+    :aria-label="label || ariaLabel"
+    @tap="onTap"
   >
-    <view
-      :class="switchProps.trackClass"
-      :hover-class="switchProps.hoverClass"
-      :hover-start-time="0"
-      :hover-stay-time="90"
-    >
-      <view :class="switchProps.thumbClass" />
+    <view :class="part('switch', 'track', { state: snapshot.state })">
+      <view :class="part('switch', 'thumb', { state: snapshot.state })"></view>
     </view>
-    <view v-if="$slots.default || label" :class="`mk-${designId}-switch__label`">
-      <slot>{{ label }}</slot>
+    <view v-if="label || description" :class="part('field', 'text')">
+      <text v-if="label" :class="part('switch', 'label')">{{ label }}</text>
+      <text v-if="description" :class="part('field', 'description')">{{ description }}</text>
     </view>
   </view>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
-import { getMpSwitchProps } from '@monok-ui/mp/helpers';
+import { createSwitchMachine } from '@monok-ui/core/switch';
+import { part, useMachine } from './internal/shared';
 
-export interface MkSwitchProps {
-  designId?: string;
-  modelValue?: boolean;
-  checked?: boolean;
-  disabled?: boolean;
-  label?: string;
-}
-
-const props = withDefaults(defineProps<MkSwitchProps>(), {
-  designId: 'solid',
-  modelValue: undefined,
-  checked: undefined,
-  disabled: false,
-  label: '',
+const props = defineProps({
+  /** State. Use with `v-model`. */
+  modelValue: { type: Boolean, default: undefined },
+  /** Initial state without `v-model`. */
+  defaultChecked: { type: Boolean, default: false },
+  label: { type: String, default: '' },
+  /** Help text below the label. */
+  description: { type: String, default: '' },
+  disabled: { type: Boolean, default: false },
+  /** Keeps the state visible but fixed. */
+  readOnly: { type: Boolean, default: false },
+  ariaLabel: { type: String, default: undefined },
 });
-
 const emit = defineEmits<{
   (e: 'update:modelValue', checked: boolean): void;
   (e: 'change', checked: boolean): void;
 }>();
 
-const effectiveChecked = computed(() =>
-  props.modelValue !== undefined ? props.modelValue : Boolean(props.checked)
-);
-
-const switchProps = computed(() =>
-  getMpSwitchProps({
-    designId: props.designId,
-    checked: effectiveChecked.value,
-    disabled: props.disabled,
-  })
-);
-
-function handleToggle() {
-  if (props.disabled) return;
-  const next = !effectiveChecked.value;
-  emit('update:modelValue', next);
-  emit('change', next);
-}
+const { snapshot, send } = useMachine(createSwitchMachine, () => ({
+  checked: props.modelValue,
+  defaultChecked: props.defaultChecked,
+  disabled: props.disabled,
+  readOnly: props.readOnly,
+  onCheckedChange: (next: boolean) => {
+    emit('update:modelValue', next);
+    emit('change', next);
+  },
+}));
+const onTap = () => send({ type: 'TOGGLE' });
 </script>

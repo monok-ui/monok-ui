@@ -1,58 +1,96 @@
 <template>
   <button
-    :class="buttonProps.class"
-    :hover-class="buttonProps.hoverClass"
-    :hover-start-time="buttonProps.hoverStartTime"
-    :hover-stay-time="buttonProps.hoverStayTime"
-    :disabled="buttonProps.disabled"
-    :loading="buttonProps.loading"
+    :class="rootClass"
+    :hover-class="snapshot.interactive ? 'mk-pressed' : 'none'"
+    :hover-start-time="0"
+    :hover-stay-time="90"
+    :disabled="snapshot.disabled"
     :open-type="openType"
-    @tap="handleTap"
+    :form-type="snapshot.interactive ? formType : undefined"
+    role="button"
+    :aria-label="ariaLabel"
+    :aria-disabled="!snapshot.interactive"
+    @tap="onTap"
   >
-    <slot />
+    <view v-if="snapshot.pending" :class="part('button', 'spinner', { inline: Boolean(loadingLabel) })" />
+    <view :class="part('button', 'label', { concealed: snapshot.pending && !loadingLabel })">
+      <text v-if="snapshot.pending && loadingLabel">{{ loadingLabel }}</text>
+      <text v-else-if="isDone">{{ doneLabel }}</text>
+      <slot v-else />
+    </view>
   </button>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
-import { getMpButtonProps } from '@monok-ui/mp/helpers';
+import { computed, watch } from 'vue';
+import { createAsyncActionMachine } from '@monok-ui/core/button';
+import { part, useMachine } from './internal/shared';
 
 export interface MkButtonProps {
-  designId?: string;
+  /** Visual weight. Use one `primary` per page. */
   variant?: 'primary' | 'ink' | 'surface' | 'ghost';
   size?: 'sm' | 'md' | 'lg';
-  state?: 'idle' | 'pending' | 'completed' | 'error';
   disabled?: boolean;
+  /** Runs on tap. Return a promise and the button shows a spinner until it settles. */
+  action?: () => void | Promise<void>;
+  /** Shows the spinner and blocks taps. */
+  loading?: boolean;
+  /** Replaces the label while loading. */
+  loadingLabel?: string;
+  /** Shown briefly after the `action` promise resolves. */
+  doneLabel?: string;
+  doneDurationMs?: number;
+  /** WeChat open capability, such as `share`. */
   openType?: string;
+  /** Submits or resets the form around it. */
+  formType?: 'submit' | 'reset';
+  ariaLabel?: string;
 }
 
 const props = withDefaults(defineProps<MkButtonProps>(), {
-  designId: 'solid',
   variant: 'primary',
   size: 'md',
-  state: 'idle',
   disabled: false,
+  action: undefined,
+  loading: undefined,
+  loadingLabel: undefined,
+  doneLabel: undefined,
+  doneDurationMs: 1400,
   openType: undefined,
+  formType: undefined,
+  ariaLabel: undefined,
 });
+const emit = defineEmits<{ (e: 'press'): void; (e: 'error', error: unknown): void }>();
 
-const emit = defineEmits<{
-  (e: 'click', event: unknown): void;
-  (e: 'press', event: unknown): void;
-}>();
-
-const buttonProps = computed(() =>
-  getMpButtonProps({
-    designId: props.designId,
-    variant: props.variant,
-    size: props.size,
-    state: props.state,
-    disabled: props.disabled,
-  })
+const { snapshot, send } = useMachine(createAsyncActionMachine, () => ({
+  disabled: props.disabled,
+  pending: props.loading,
+  onAction: () => {
+    emit('press');
+    return props.action?.();
+  },
+  onError: (error: unknown) => {
+    console.error(error);
+    emit('error', error);
+  },
+}));
+watch(
+  () => snapshot.value.status,
+  (status) => {
+    if (status !== 'completed') return;
+    const afterMs = props.doneLabel ? props.doneDurationMs : 0;
+    send({ type: 'SCHEDULE_RESET', afterMs, opSeq: snapshot.value.activeOpSeq });
+  }
 );
 
-function handleTap(event: unknown) {
-  if (buttonProps.value.disabled) return;
-  emit('press', event);
-  emit('click', event);
-}
+const isDone = computed(() => snapshot.value.status === 'completed' && Boolean(props.doneLabel));
+const rootClass = computed(() =>
+  part('button', 'root', {
+    variant: props.variant,
+    size: props.size,
+    state: isDone.value ? 'completed' : snapshot.value.pending ? 'pending' : 'idle',
+    disabled: snapshot.value.disabled,
+  })
+);
+const onTap = () => send({ type: 'TRIGGER' });
 </script>

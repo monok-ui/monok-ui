@@ -4,6 +4,18 @@ All notable changes to **Monok UI** are recorded here chronologically.
 
 ## Unreleased (2026-12-26)
 
+### Twelve components rebuilt on every platform
+Button, Input, Checkbox, Switch, Select, Combobox, DropdownMenu, Popover, Tooltip, Dialog, Tabs and Toast now work on React, Vue, Angular, React Native and uni-app. Web Components has six of them.
+
+- `@monok-ui/dom` holds the browser behavior once: positioning, focus, keyboard, dismissal and toasts. The web adapters only bind it.
+- `pnpm run test:browser` runs one acceptance suite against the built packages of every platform.
+
+**Breaking changes**
+- Built-in texts are English by default. Pass Chinese messages through the i18n provider.
+- Angular Dialog: `openChange` emits a boolean, and `closed` carries the reason.
+- Vue Button: use the `onError` prop instead of the `error` event.
+- Mini-program button, checkbox and switch: `designId`, `state`, `checked`, `indeterminate`, the label slots and the button `click` event are gone.
+
 ### Waves 66–68 (`MUI-P-333..348`, `MUI-H-141..145`)
 - **500+ Preview Targets · 100 Angular Standalone · 50+ MP Models · 150+ MP Tests · 800+ Smoke Milestones**: **`219` MIT manifests**, **`529` target impls (`505 preview` milestone! / `24 experimental`)**, **`651` Vitest tests (`89` files)**, **`react/web: 220`**, **`vue/web: 162`**, **`angular/web: 81` (`100` standalone components milestone!)**, **`react-native/ios: 52`**, **`@monok-ui/core: 136` named subpaths (`137` exports)**, **`Sculpted Solid: 58` CSS**, **`Editorial: 56` CSS**, **`Liquid Glass: 55` CSS milestone**, **`@monok-ui/wc: 74` (`187/187`)**, **`@monok-ui/mp: 51` zero-DOM / `122` SFCs (`151/151`)**, **`38/38` `MonokNativeCore`**, **`39` `@community/*` templates**, **`831` website smoke checks**.
 - **36th–38th Shared Native Modules (`MonokRetryAfterService`, `MonokJsonPointerService`, `MonokBase64UrlService`, Tahoe Verified) + `MUI-P-343` Bug Fix**: Added RFC 9110 `Retry-After` parser (#36, guarding numeric strings before `Date.parse`), RFC 6901 JSON Pointer resolver (#37, `~1`→`/` before `~0`→`~`, prototype-pollution rejection), and unpadded RFC 4648 Base64URL UTF-8 codec (#38). Fixed SemVer 2.0.0 trailing `-`/`+` bug (`MUI-P-343`, caught by Helium Wave 50) in Core, Swift, Kotlin, RN, and UTS (`packages/wc` & `packages/mp` sync queued for next wave). Live Tahoe: `swift test` **39/39** warning-free Swift 6, Simulator `** BUILD SUCCEEDED **`, `kotlinc android-36 -Werror` **0 warnings**, JDK 17 JVM **224/224** (`@monok-ui/rn-native` **34/34** Vitest).

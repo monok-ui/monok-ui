@@ -1,16 +1,11 @@
 'use client';
 
-import React, { useId, type ReactNode } from 'react';
-import {
-  createPopoverMachine,
-  createProgressMachine,
-  createTooltipMachine,
-  type PopoverProps as CorePopoverProps,
-  type ProgressProps as CoreProgressProps,
-  type TooltipProps as CoreTooltipProps,
-} from '@monok-ui/core';
-import { isImeComposing } from '@monok-ui/dom';
+import React, { type ReactNode } from 'react';
+import { createProgressMachine, type ProgressProps as CoreProgressProps } from '@monok-ui/core';
 import { useMachine } from './use-machine.js';
+
+export * from './popover.js';
+export * from './tooltip.js';
 
 export function Progress({
   ariaLabel = 'Progress',
@@ -90,78 +85,6 @@ export function AlertBanner({
         ) : null}
       </div>
       {action}
-    </div>
-  );
-}
-
-export function Tooltip({
-  content,
-  children,
-  ...coreProps
-}: CoreTooltipProps & { content: ReactNode; children?: ReactNode }) {
-  const tipId = useId();
-  const [snapshot, send] = useMachine(createTooltipMachine, coreProps);
-
-  return (
-    <span
-      data-scope="tooltip"
-      data-part="root"
-      style={{ position: 'relative', display: 'inline-flex' }}
-      aria-describedby={snapshot.open ? tipId : undefined}
-      onPointerEnter={() => send({ type: 'POINTER_ENTER' })}
-      onPointerLeave={() => send({ type: 'POINTER_LEAVE' })}
-      onFocus={() => send({ type: 'FOCUS' })}
-      onBlur={() => send({ type: 'BLUR' })}
-      onKeyDown={(e) => {
-        if (isImeComposing(e.nativeEvent)) return;
-        if (e.key === 'Escape') send({ type: 'ESCAPE' });
-      }}
-    >
-      {children}
-      {snapshot.open ? (
-        <span id={tipId} role="tooltip" data-scope="tooltip" data-part="content">
-          {content}
-        </span>
-      ) : null}
-    </span>
-  );
-}
-
-export function Popover({
-  trigger,
-  children,
-  ...coreProps
-}: CorePopoverProps & { trigger: ReactNode; children?: ReactNode }) {
-  const contentId = useId();
-  const [snapshot, send] = useMachine(createPopoverMachine, coreProps);
-
-  return (
-    <div
-      data-scope="popover"
-      data-part="root"
-      style={{ position: 'relative', display: 'inline-flex' }}
-      onKeyDown={(e) => {
-        if (isImeComposing(e.nativeEvent)) return;
-        if (e.key === 'Escape' && snapshot.open) {
-          e.preventDefault();
-          send({ type: 'CLOSE' });
-        }
-      }}
-    >
-      <div
-        role="button"
-        tabIndex={0}
-        aria-expanded={snapshot.open}
-        aria-controls={contentId}
-        onClick={() => send({ type: 'TOGGLE' })}
-      >
-        {trigger}
-      </div>
-      {snapshot.present ? (
-        <div id={contentId} role="dialog" data-scope="popover" data-part="content">
-          {children}
-        </div>
-      ) : null}
     </div>
   );
 }

@@ -1,66 +1,82 @@
 @layer monok.components {
   [data-mk-design="solid"] [data-scope="button"][data-part="root"] {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 7px;
     height: 36px;
     padding-inline: 16px;
-    border-radius: var(--mk-solid-radius-button);
     border: 0;
+    border-radius: var(--mk-solid-radius-button);
+    background: linear-gradient(180deg, var(--mk-solid-action-top) 0%, var(--mk-solid-action-bottom) 100%);
+    box-shadow: var(--mk-solid-shadow-primary-button);
+    color: var(--mk-solid-action-foreground);
+    font-family: var(--mk-solid-font-sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
     cursor: pointer;
     user-select: none;
-    font-family: var(--mk-solid-font-sans);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    background: linear-gradient(180deg, var(--mk-solid-action-top) 0%, var(--mk-solid-action-bottom) 100%);
-    color: var(--mk-solid-action-foreground);
-    box-shadow: var(--mk-solid-shadow-primary-button);
-    transition: transform var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy),
-      box-shadow var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy),
-      background var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy),
-      opacity var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy);
+    transition: transform var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy), filter var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy), background-color var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy), opacity var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy);
   }
 
   [data-mk-design="solid"] [data-scope="button"][data-part="root"][data-variant="ink"] {
     background: linear-gradient(180deg, var(--mk-solid-ink-top) 0%, var(--mk-solid-ink-bottom) 100%);
-    color: var(--mk-solid-ink-foreground);
     box-shadow: var(--mk-solid-shadow-ink-button);
+    color: var(--mk-solid-ink-foreground);
   }
 
   [data-mk-design="solid"] [data-scope="button"][data-part="root"][data-variant="surface"] {
     background: var(--mk-solid-surface);
+    box-shadow: var(--mk-solid-shadow-card), inset 0 0 0 1px var(--mk-solid-border);
     color: var(--mk-solid-fg-primary);
-    box-shadow: var(--mk-solid-shadow-card);
   }
 
   [data-mk-design="solid"] [data-scope="button"][data-part="root"][data-variant="ghost"] {
     background: transparent;
-    color: var(--mk-solid-fg-secondary);
     box-shadow: none;
+    color: var(--mk-solid-fg-primary);
+  }
+
+  @media (hover: hover) {
+    [data-mk-design="solid"] [data-scope="button"][data-part="root"]:hover:not([disabled]):not([aria-disabled="true"]) {
+      filter: brightness(1.07);
+    }
+
+    [data-mk-design="solid"] [data-scope="button"][data-part="root"][data-variant="surface"]:hover:not([disabled]):not([aria-disabled="true"]),
+    [data-mk-design="solid"] [data-scope="button"][data-part="root"][data-variant="ghost"]:hover:not([disabled]):not([aria-disabled="true"]) {
+      filter: none;
+      background: var(--mk-solid-well);
+    }
   }
 
   [data-mk-design="solid"] [data-scope="button"][data-part="root"][data-size="sm"] {
     height: 30px;
     padding-inline: 12px;
-    font-size: 12px;
+    font-size: 12.5px;
   }
 
   [data-mk-design="solid"] [data-scope="button"][data-part="root"][data-size="lg"] {
     height: 44px;
-    padding-inline: 20px;
-    font-size: 14px;
+    padding-inline: 22px;
+    font-size: 15px;
   }
 
   [data-mk-design="solid"] [data-scope="button"][data-part="root"][data-pressed="true"]:not([data-disabled="true"]),
-  [data-mk-design="solid"] [data-scope="button"][data-part="root"]:active:not([disabled]) {
-    transform: scale(0.96);
+  [data-mk-design="solid"] [data-scope="button"][data-part="root"]:active:not([disabled]):not([aria-disabled="true"]) {
+    transform: scale(0.97);
   }
 
   [data-mk-design="solid"] [data-scope="button"][data-part="root"][data-state="completed"] {
     background: linear-gradient(180deg, var(--mk-solid-success-top) 0%, var(--mk-solid-success-bottom) 100%);
     color: var(--mk-solid-success-foreground);
+  }
+
+  [data-mk-design="solid"] [data-scope="button"][data-part="root"][data-state="pending"] {
+    cursor: progress;
   }
 
   [data-mk-design="solid"] [data-scope="button"][data-part="root"][data-disabled="true"] {
@@ -71,5 +87,45 @@
   [data-mk-design="solid"] [data-scope="button"][data-part="root"]:focus-visible {
     outline: 2px solid var(--mk-solid-accent);
     outline-offset: 2px;
+  }
+
+  [data-mk-design="solid"] [data-scope="button"][data-part="label"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  [data-mk-design="solid"] [data-scope="button"][data-part="label"][data-concealed] {
+    opacity: 0;
+  }
+
+  [data-mk-design="solid"] [data-scope="button"][data-part="spinner"] {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 2px solid currentColor;
+    border-block-start-color: transparent;
+    border-radius: 9999px;
+    animation: mk-solid-button-spin 700ms linear infinite;
+  }
+
+  [data-mk-design="solid"] [data-scope="button"][data-part="spinner"][data-inline] {
+    position: static;
+  }
+
+  @keyframes mk-solid-button-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="solid"] [data-scope="button"][data-part="root"] {
+      transition: none;
+    }
+
+    [data-mk-design="solid"] [data-scope="button"][data-part="spinner"] {
+      animation-duration: 2.4s;
+    }
   }
 }

@@ -1,4 +1,7 @@
+import { getOverlayManager, OVERLAY_POLICY } from '@monok-ui/dom';
 import { SafeHTMLElement, defineCustomElementOnce } from './base.js';
+
+let dialogSequence = 0;
 
 export const MONOK_DIALOG_TAG = 'mk-wc-dialog';
 
@@ -22,9 +25,9 @@ export class MonokDialogElement extends SafeHTMLElement {
   }
 
   private attached = false;
-  private escapeAttached = false;
+  private readonly layerId = `mk-wc-dialog-${(dialogSequence += 1)}`;
+  private leaveLayer: (() => void) | null = null;
   private wasOpen = false;
-  private lastFocused: HTMLElement | null = null;
   private pendingReason: MonokDialogCloseReason | undefined;
 
   private readonly handleClick = (event: Event) => {
@@ -43,14 +46,6 @@ export class MonokDialogElement extends SafeHTMLElement {
     if (backdrop && target === backdrop && this.closeOnBackdrop) {
       this.close('backdrop');
     }
-  };
-
-  private readonly handleDocumentKeyDown = (event: KeyboardEvent) => {
-    if (!this.open || event.isComposing) return;
-    if (event.key !== 'Escape') return;
-    if (!this.closeOnEscape) return;
-    event.preventDefault();
-    this.close('escape');
   };
 
   get open(): boolean {
@@ -86,6 +81,8 @@ export class MonokDialogElement extends SafeHTMLElement {
       this.addEventListener('click', this.handleClick);
       this.attached = true;
     }
+    // Starts noting presses now, so the first opening already knows which button caused it.
+    getOverlayManager(this.ownerDocument);
     this.syncState(false);
   }
 
@@ -94,7 +91,7 @@ export class MonokDialogElement extends SafeHTMLElement {
       this.removeEventListener('click', this.handleClick);
       this.attached = false;
     }
-    this.detachEscapeListener();
+    this.exitLayer();
   }
 
   attributeChangedCallback(name: string): void {
@@ -121,16 +118,25 @@ export class MonokDialogElement extends SafeHTMLElement {
     }
   }
 
-  private attachEscapeListener(): void {
-    if (this.escapeAttached || typeof document === 'undefined') return;
-    document.addEventListener('keydown', this.handleDocumentKeyDown);
-    this.escapeAttached = true;
+  /** Focus trap, scroll lock and Escape come from the same page-wide stack every adapter uses. */
+  private enterLayer(content: HTMLElement | null): void {
+    if (this.leaveLayer) return;
+    const contentEl = content ?? this;
+    this.leaveLayer = getOverlayManager(this.ownerDocument).register({
+      ...OVERLAY_POLICY.dialog,
+      id: this.layerId,
+      contentEl,
+      initialFocusEl: contentEl.querySelector<HTMLElement>('[autofocus]') ?? contentEl,
+      onRequestClose: () => {
+        if (this.closeOnEscape) this.close('escape');
+      },
+    });
   }
 
-  private detachEscapeListener(): void {
-    if (!this.escapeAttached || typeof document === 'undefined') return;
-    document.removeEventListener('keydown', this.handleDocumentKeyDown);
-    this.escapeAttached = false;
+  private exitLayer(): void {
+    const leave = this.leaveLayer;
+    this.leaveLayer = null;
+    leave?.();
   }
 
   private getBackdrop(): HTMLElement | null {
@@ -181,15 +187,7 @@ export class MonokDialogElement extends SafeHTMLElement {
     this.pendingReason = undefined;
 
     if (isOpen && !this.wasOpen) {
-      if (typeof document !== 'undefined' && document.activeElement instanceof HTMLElement) {
-        this.lastFocused = document.activeElement !== this ? document.activeElement : null;
-      }
-      this.attachEscapeListener();
-      const focusTarget =
-        (content?.querySelector<HTMLElement>('[autofocus]') ?? content) || this;
-      if (focusTarget && typeof focusTarget.focus === 'function') {
-        focusTarget.focus();
-      }
+      this.enterLayer(content);
       this.wasOpen = true;
       if (emitChange) {
         this.dispatchEvent(
@@ -201,13 +199,8 @@ export class MonokDialogElement extends SafeHTMLElement {
         );
       }
     } else if (!isOpen && this.wasOpen) {
-      this.detachEscapeListener();
-      const restore = this.lastFocused;
-      this.lastFocused = null;
       this.wasOpen = false;
-      if (restore && restore.isConnected && typeof restore.focus === 'function') {
-        restore.focus();
-      }
+      this.exitLayer();
       if (emitChange) {
         this.dispatchEvent(
           new CustomEvent<MonokDialogOpenChangeDetail>('mk-open-change', {
@@ -218,9 +211,9 @@ export class MonokDialogElement extends SafeHTMLElement {
         );
       }
     } else if (isOpen) {
-      this.attachEscapeListener();
+      this.enterLayer(content);
     } else {
-      this.detachEscapeListener();
+      this.exitLayer();
     }
   }
 }

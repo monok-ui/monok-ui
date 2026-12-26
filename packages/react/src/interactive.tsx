@@ -1,89 +1,16 @@
 'use client';
 
-import React, { useId, type ReactNode } from 'react';
+import React, { type ReactNode } from 'react';
 import { isImeComposing } from '@monok-ui/dom';
 import {
   createHoldToConfirmMachine,
   createNumberInputMachine,
-  createSelectMachine,
   type HoldToConfirmProps as CoreHoldProps,
   type NumberInputProps as CoreNumberInputProps,
-  type SelectProps as CoreSelectProps,
 } from '@monok-ui/core';
 import { useMachine } from './use-machine.js';
 
-export interface SelectProps extends CoreSelectProps {
-  placeholder?: string;
-  className?: string;
-}
-
-export function Select({ placeholder = '请选择…', className, ...coreProps }: SelectProps) {
-  const listId = useId();
-  const [snapshot, send] = useMachine(createSelectMachine, coreProps);
-
-  return (
-    <div data-scope="select" data-part="root" className={className}>
-      <button
-        type="button"
-        role="combobox"
-        aria-expanded={snapshot.open}
-        aria-controls={listId}
-        disabled={snapshot.disabled}
-        data-scope="select"
-        data-part="trigger"
-        onClick={() => send({ type: 'TOGGLE' })}
-        onKeyDown={(e) => {
-          if (isImeComposing(e)) return;
-          if (e.key === 'ArrowDown') {
-            e.preventDefault();
-            if (!snapshot.open) send({ type: 'OPEN' });
-            else send({ type: 'NAVIGATE', direction: 'next' });
-          } else if (e.key === 'ArrowUp') {
-            e.preventDefault();
-            if (!snapshot.open) send({ type: 'OPEN' });
-            else send({ type: 'NAVIGATE', direction: 'prev' });
-          } else if (e.key === 'Escape' && snapshot.open) {
-            e.preventDefault();
-            send({ type: 'CLOSE' });
-          } else if (e.key === 'Enter' && snapshot.open && snapshot.highlightedValue) {
-            e.preventDefault();
-            send({ type: 'SELECT', value: snapshot.highlightedValue });
-          } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
-            send({ type: 'TYPEAHEAD', char: e.key });
-          }
-        }}
-      >
-        <span>{snapshot.selectedOption?.label ?? placeholder}</span>
-        <span aria-hidden="true">⌄</span>
-      </button>
-      {snapshot.present ? (
-        <div id={listId} role="listbox" data-scope="select" data-part="listbox">
-          {coreProps.items.map((item) => {
-            const selected = snapshot.value === item.value;
-            const highlighted = snapshot.highlightedValue === item.value;
-            return (
-              <button
-                key={item.value}
-                type="button"
-                role="option"
-                aria-selected={selected}
-                disabled={item.disabled}
-                data-scope="select"
-                data-part="option"
-                data-highlighted={highlighted ? 'true' : undefined}
-                onPointerEnter={() => send({ type: 'HIGHLIGHT', value: item.value })}
-                onClick={() => send({ type: 'SELECT', value: item.value })}
-              >
-                <span>{item.label}</span>
-                {selected ? <span aria-hidden="true">✓</span> : null}
-              </button>
-            );
-          })}
-        </div>
-      ) : null}
-    </div>
-  );
-}
+export * from './select.js';
 
 export interface NumberInputProps extends CoreNumberInputProps {
   ariaLabel?: string;

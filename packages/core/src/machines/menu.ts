@@ -6,11 +6,16 @@ import {
   type PresencePhase,
   type PresenceState,
 } from '../primitives/presence.js';
+import { findTypeaheadMatch } from '../primitives/typeahead.js';
 
 export interface MenuItemSpec {
+  /** Unique id of the action. */
   id: string;
+  /** Visible text, also used for typing to find an item. */
   label: string;
+  /** Skipped by the keyboard and not selectable. */
   disabled?: boolean;
+  /** Marks an action that deletes or cannot be undone. */
   destructive?: boolean;
 }
 
@@ -135,8 +140,8 @@ export function createMenuMachine(initialProps: MenuProps): MenuMachine {
           return { ...state, highlightedId: enabled[nextIdx]!.id };
         }
         case 'TYPEAHEAD': {
-          const ch = event.char.toLowerCase();
-          const hit = enabled.find((i) => i.label.toLowerCase().startsWith(ch));
+          const current = enabled.findIndex((i) => i.id === state.highlightedId);
+          const hit = findTypeaheadMatch(enabled, current, event.char);
           return hit ? { ...state, highlightedId: hit.id } : state;
         }
         case 'SELECT': {

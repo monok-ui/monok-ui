@@ -1065,7 +1065,7 @@ if (fs.existsSync(mpSrcDir)) {
 const mpSfcDir = path.join(repoRoot, 'packages', 'mp', 'sfc');
 if (fs.existsSync(mpSfcDir)) {
   const sfcCount = fs.readdirSync(mpSfcDir).filter((f) => f.endsWith('.vue')).length;
-  check('mp easycom SFC count == 154', sfcCount === 154, `Found ${sfcCount}`);
+  check('mp easycom SFC count == 168', sfcCount === 168, `Found ${sfcCount}`);
 }
 
 const wcSrcDir = path.join(repoRoot, 'packages', 'wc', 'src');

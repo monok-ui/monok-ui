@@ -1,0 +1,388 @@
+import { computed, defineComponent, h, mergeProps, useId, watch, type PropType, type SlotsType } from 'vue';
+import {
+  createDialogMachine,
+  createMenuMachine,
+  createPopoverMachine,
+  createTooltipMachine,
+  type DialogDismissReason,
+  type DialogPresentation,
+  type MenuItemSpec,
+  type PresenceMode,
+} from '@monok-ui/core';
+import {
+  connectPopover,
+  connectTooltip,
+  createDialogControl,
+  createMenuControl,
+  toVueProps,
+} from '@monok-ui/dom';
+import { useMessages } from './i18n.js';
+import {
+  alignProp,
+  createElementSlot,
+  elementRef,
+  FLOATING_STYLE,
+  Portal,
+  renderTrigger,
+  sideProp,
+  useFloating,
+  useOverlayLayer,
+} from './internal/overlay.js';
+import { closeIcon, isShown, slotOr } from './internal/render.js';
+import { useMachine } from './use-machine.js';
+
+export interface VueMenuItem extends MenuItemSpec {
+  type?: 'item';
+  /** Keyboard hint after the label. Display only. */
+  shortcut?: string;
+  /** Runs when this item is chosen. */
+  onSelect?: () => void;
+}
+
+export type VueMenuEntry = VueMenuItem | { type: 'separator' } | { type: 'label'; label: string };
+
+const isAction = (entry: VueMenuEntry): entry is VueMenuItem =>
+  entry.type !== 'separator' && entry.type !== 'label';
+
+export const MkDropdownMenu = defineComponent({
+  name: 'MkDropdownMenu',
+  inheritAttrs: false,
+  props: {
+    /** Actions, separators and section labels. */
+    items: { type: Array as PropType<VueMenuEntry[]>, required: true },
+    /** Trigger text when the `trigger` slot is empty. */
+    label: { type: String, default: 'Actions' },
+    /** Open state. Use with `v-model:open`. */
+    open: { type: Boolean, default: undefined },
+    defaultOpen: { type: Boolean, default: false },
+    /** Preferred side. Flips when there is no room. */
+    side: { ...sideProp, default: 'bottom' },
+    /** Alignment along the trigger. */
+    align: { ...alignProp, default: 'start' },
+    /** Gap between trigger and menu, in pixels. */
+    sideOffset: { type: Number, default: 6 },
+  },
+  emits: ['select', 'update:open'],
+  slots: Object as SlotsType<{ trigger: void; icon: { item: VueMenuItem } }>,
+  setup(props, { attrs, emit, slots }) {
+    const id = useId();
+    const trigger = createElementSlot();
+    const menu = createElementSlot();
+    const { snapshot, send } = useMachine(createMenuMachine, () => ({
+      items: props.items.filter(isAction),
+      open: props.open,
+      defaultOpen: props.defaultOpen,
+      onOpenChange: (open: boolean) => emit('update:open', open),
+      onSelect: (item: MenuItemSpec) => {
+        (item as VueMenuItem).onSelect?.();
+        emit('select', item);
+      },
+    }));
+    const control = createMenuControl({ id, send, getTrigger: () => trigger.value });
+
+    useFloating({
+      anchor: trigger,
+      floating: menu,
+      placement: () => ({ side: props.side, align: props.align, sideOffset: props.sideOffset }),
+    });
+    useOverlayLayer({
+      id,
+      kind: 'menu',
+      open: () => snapshot.value.open,
+      content: menu,
+      anchor: trigger,
+      onRequestClose: () => send({ type: 'CLOSE' }),
+    });
+    watch(
+      () => [snapshot.value.open, snapshot.value.highlightedId, menu.value],
+      () => control.focusHighlighted(snapshot.value, menu.value),
+      { flush: 'post' }
+    );
+
+    return () => {
+      const parts = control.connect(snapshot.value);
+      const triggerNodes = slots.trigger?.() ?? [h('span', props.label)];
+      return [
+        renderTrigger(triggerNodes, 'menu', toVueProps(parts.trigger), trigger),
+        snapshot.value.present
+          ? h(Portal, null, () => [
+              h(
+                'div',
+                mergeProps(toVueProps(parts.content), attrs, {
+                  ref: elementRef(menu),
+                  style: FLOATING_STYLE,
+                }),
+                props.items.map((entry, index) => {
+                  if (entry.type === 'separator') {
+                    return h('div', { key: `separator-${index}`, ...toVueProps(parts.separator) });
+                  }
+                  if (entry.type === 'label') {
+                    return h('div', { key: `label-${index}`, ...toVueProps(parts.label) }, entry.label);
+                  }
+                  return h('div', { key: entry.id, ...toVueProps(parts.getItem(entry)) }, [
+                    slots.icon?.({ item: entry }),
+                    h('span', { 'data-scope': 'field', 'data-part': 'text' }, entry.label),
+                    entry.shortcut
+                      ? h('span', { 'data-scope': 'menu', 'data-part': 'shortcut' }, entry.shortcut)
+                      : null,
+                  ]);
+                })
+              ),
+            ])
+          : null,
+      ];
+    };
+  },
+});
+
+export const MkPopover = defineComponent({
+  name: 'MkPopover',
+  inheritAttrs: false,
+  props: {
+    /** Open state. Use with `v-model:open`. */
+    open: { type: Boolean, default: undefined },
+    defaultOpen: { type: Boolean, default: false },
+    /** Preferred side. Flips when there is no room. */
+    side: { ...sideProp, default: 'bottom' },
+    /** Alignment along the trigger. */
+    align: { ...alignProp, default: 'start' },
+    /** Gap between trigger and popover, in pixels. */
+    sideOffset: { type: Number, default: 8 },
+    /** Returns the element to focus on open. Defaults to the first focusable element. */
+    initialFocus: {
+      type: Function as PropType<() => HTMLElement | null | undefined>,
+      default: undefined,
+    },
+  },
+  emits: ['update:open'],
+  slots: Object as SlotsType<{ trigger: void; default: { close: () => void } }>,
+  setup(props, { attrs, emit, slots }) {
+    const generatedId = useId();
+    const id = (attrs.id as string | undefined) ?? generatedId;
+    const trigger = createElementSlot();
+    const content = createElementSlot();
+    const { snapshot, send } = useMachine(createPopoverMachine, () => ({
+      open: props.open,
+      defaultOpen: props.defaultOpen,
+      onOpenChange: (open: boolean) => emit('update:open', open),
+    }));
+    const close = () => send({ type: 'CLOSE' });
+
+    useFloating({
+      anchor: trigger,
+      floating: content,
+      placement: () => ({ side: props.side, align: props.align, sideOffset: props.sideOffset }),
+    });
+    useOverlayLayer({
+      id,
+      kind: 'popover',
+      open: () => snapshot.value.open,
+      content,
+      anchor: trigger,
+      initialFocus: () => props.initialFocus?.(),
+      onRequestClose: close,
+    });
+
+    return () => {
+      const parts = connectPopover(snapshot.value, send, {
+        id,
+        triggerId: trigger.value?.id,
+        ariaLabel: attrs['aria-label'] as string | undefined,
+        ariaLabelledBy: attrs['aria-labelledby'] as string | undefined,
+      });
+      return [
+        renderTrigger(slots.trigger?.(), 'popover', toVueProps(parts.trigger), trigger),
+        snapshot.value.present
+          ? h(Portal, null, () => [
+              h(
+                'div',
+                mergeProps(toVueProps(parts.content), attrs, {
+                  ref: elementRef(content),
+                  style: FLOATING_STYLE,
+                }),
+                slots.default?.({ close })
+              ),
+            ])
+          : null,
+      ];
+    };
+  },
+});
+
+export const MkTooltip = defineComponent({
+  name: 'MkTooltip',
+  inheritAttrs: false,
+  props: {
+    /** Short text. Never put the only copy of important information here. */
+    content: { type: String, default: undefined },
+    /** Open state. Use with `v-model:open`. */
+    open: { type: Boolean, default: undefined },
+    defaultOpen: { type: Boolean, default: false },
+    /** Turns the tooltip off. */
+    disabled: { type: Boolean, default: false },
+    /** Hover time before showing, in milliseconds. Keyboard focus shows it at once. */
+    openDelayMs: { type: Number, default: undefined },
+    /** Time before hiding, in milliseconds. */
+    closeDelayMs: { type: Number, default: undefined },
+    /** Preferred side. Flips when there is no room. */
+    side: { ...sideProp, default: 'top' },
+    /** Alignment along the element. */
+    align: { ...alignProp, default: 'center' },
+  },
+  emits: ['update:open'],
+  slots: Object as SlotsType<{ default: void; content: void }>,
+  setup(props, { emit, slots }) {
+    const id = useId();
+    const anchor = createElementSlot();
+    const tip = createElementSlot();
+    const { snapshot, send } = useMachine(createTooltipMachine, () => ({
+      open: props.open,
+      defaultOpen: props.defaultOpen,
+      disabled: props.disabled,
+      openDelayMs: props.openDelayMs,
+      closeDelayMs: props.closeDelayMs,
+      onOpenChange: (open: boolean) => emit('update:open', open),
+    }));
+
+    useFloating({
+      anchor,
+      floating: tip,
+      placement: () => ({ side: props.side, align: props.align, sideOffset: 8 }),
+    });
+    useOverlayLayer({
+      id,
+      kind: 'tooltip',
+      open: () => snapshot.value.open,
+      content: tip,
+      anchor,
+      onRequestClose: () => send({ type: 'ESCAPE' }),
+    });
+
+    return () => {
+      const parts = connectTooltip(snapshot.value, send, { id });
+      return [
+        renderTrigger(slots.default?.(), 'tooltip', toVueProps(parts.trigger), anchor),
+        snapshot.value.open
+          ? h(Portal, null, () => [
+              h(
+                'div',
+                { ...toVueProps(parts.content), ref: elementRef(tip), style: FLOATING_STYLE },
+                [slotOr(slots.content as never, props.content)]
+              ),
+            ])
+          : null,
+      ];
+    };
+  },
+});
+
+export const MkDialog = defineComponent({
+  name: 'MkDialog',
+  inheritAttrs: false,
+  props: {
+    /** Open state. Use with `v-model:open`. */
+    open: { type: Boolean, default: undefined },
+    defaultOpen: { type: Boolean, default: false },
+    /** Heading, also used as the accessible name. Without it, pass `aria-label`. */
+    title: { type: String, default: undefined },
+    /** One or two sentences under the title. */
+    description: { type: String, default: undefined },
+    /** Maximum width: 400, 520 or 720 pixels. */
+    size: { type: String as PropType<'sm' | 'md' | 'lg'>, default: 'sm' },
+    /** `sheet` attaches the panel to the bottom edge. */
+    presentation: { type: String as PropType<DialogPresentation>, default: 'dialog' },
+    /** Shows the close button in the corner. */
+    closeButton: { type: Boolean, default: true },
+    /** Closes when the backdrop is clicked. */
+    closeOnBackdrop: { type: Boolean, default: true },
+    /** Closes on Escape. */
+    closeOnEscape: { type: Boolean, default: true },
+    /** `animated` keeps the panel mounted until its exit transition ends. */
+    presenceMode: { type: String as PropType<PresenceMode>, default: 'immediate' },
+    /** Returns the element to focus on open. Defaults to the first focusable element. */
+    initialFocus: {
+      type: Function as PropType<() => HTMLElement | null | undefined>,
+      default: undefined,
+    },
+  },
+  emits: ['update:open', 'openChange'],
+  slots: Object as SlotsType<{
+    trigger: void;
+    title: void;
+    description: void;
+    default: { close: () => void };
+    footer: { close: () => void };
+  }>,
+  setup(props, { attrs, emit, slots }) {
+    const generatedId = useId();
+    const id = (attrs.id as string | undefined) ?? generatedId;
+    const trigger = createElementSlot();
+    const content = createElementSlot();
+    const messages = useMessages();
+    const { snapshot, send } = useMachine(createDialogMachine, () => ({
+      open: props.open,
+      defaultOpen: props.defaultOpen,
+      presentation: props.presentation,
+      closeOnBackdrop: props.closeOnBackdrop,
+      closeOnEscape: props.closeOnEscape,
+      presenceMode: props.presenceMode,
+      onOpenChange: (open: boolean, reason?: DialogDismissReason) => {
+        emit('update:open', open);
+        emit('openChange', open, reason);
+      },
+    }));
+    const control = createDialogControl({ id, send });
+    const slotScope = { close: () => send({ type: 'REQUEST_CLOSE', reason: 'close-trigger' }) };
+    const open = computed(() => snapshot.value.open);
+
+    useOverlayLayer({
+      id,
+      kind: 'dialog',
+      open: () => open.value,
+      content,
+      anchor: trigger,
+      initialFocus: () => props.initialFocus?.(),
+      closeOnEscape: () => props.closeOnEscape,
+      onRequestClose: () => send({ type: 'REQUEST_CLOSE', reason: 'escape' }),
+    });
+
+    return () => {
+      const title = slotOr(slots.title as never, props.title);
+      const description = slotOr(slots.description as never, props.description);
+      const parts = control.connect(snapshot.value, {
+        hasTitle: isShown(title),
+        hasDescription: isShown(description),
+        ariaLabelledBy: attrs['aria-labelledby'] as string | undefined,
+        ariaDescribedBy: attrs['aria-describedby'] as string | undefined,
+        closeLabel: messages().close,
+      });
+      return [
+        slots.trigger
+          ? renderTrigger(slots.trigger(), 'dialog', toVueProps(parts.trigger), trigger)
+          : null,
+        snapshot.value.present
+          ? h(Portal, null, () => [
+              h('div', toVueProps(parts.backdrop), [
+                h(
+                  'div',
+                  mergeProps(toVueProps(parts.content), attrs, {
+                    'data-size': props.size,
+                    ref: elementRef(content),
+                  }),
+                  [
+                    isShown(title) ? h('h2', toVueProps(parts.title), [title]) : null,
+                    isShown(description) ? h('p', toVueProps(parts.description), [description]) : null,
+                    slots.default?.(slotScope),
+                    slots.footer ? h('div', toVueProps(parts.footer), slots.footer(slotScope)) : null,
+                    props.closeButton
+                      ? h('button', toVueProps(parts.closeTrigger), [closeIcon()])
+                      : null,
+                  ]
+                ),
+              ]),
+            ])
+          : null,
+      ];
+    };
+  },
+});

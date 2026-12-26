@@ -1,0 +1,161 @@
+import { Component, Directive, ElementRef, inject, Input, PLATFORM_ID, TemplateRef, type AfterViewChecked, type OnChanges, type OnDestroy, type OnInit } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import {
+  createPartBinding,
+  createPopupBinding,
+  createPortal,
+  resolveTriggerElement,
+  type DomPartProps,
+  type PartBinding,
+  type PopupOptions,
+} from '@monok-ui/dom';
+
+/** Applies the attributes and event handlers of a part to its element. */
+@Directive({ selector: '[mkPart]', standalone: true })
+export class MkPartDirective implements OnChanges, OnDestroy {
+  @Input({ required: true }) mkPart!: DomPartProps;
+  private readonly binding = createPartBinding(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement);
+
+  ngOnChanges(): void {
+    this.binding.update(this.mkPart);
+  }
+
+  ngOnDestroy(): void {
+    this.binding.destroy();
+  }
+}
+
+/** Moves its element to the end of the page and keeps the theme of the place it came from. */
+@Directive({ selector: '[mkPortal]', standalone: true })
+export class MkPortalDirective implements OnInit, OnDestroy {
+  /** `exempt` keeps the element reachable while a dialog is open. */
+  @Input() mkPortal: '' | 'exempt' = '';
+  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
+  private portal?: ReturnType<typeof createPortal>;
+
+  ngOnInit(): void {
+    if (!this.browser) return;
+    this.portal = createPortal(this.element.parentElement, {
+      exemptFromInert: this.mkPortal === 'exempt',
+    });
+    this.portal.container.append(this.element);
+  }
+
+  ngOnDestroy(): void {
+    this.portal?.destroy();
+  }
+}
+
+/** Positions its element and takes part in the overlay stack while the popup is open. */
+@Directive({ selector: '[mkPopup]', standalone: true })
+export class MkPopupDirective implements AfterViewChecked, OnDestroy {
+  @Input({ required: true }) mkPopup!: () => PopupOptions;
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly binding = createPopupBinding(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement);
+
+  ngAfterViewChecked(): void {
+    if (this.browser) this.binding.update(this.mkPopup());
+  }
+
+  ngOnDestroy(): void {
+    this.binding.destroy();
+  }
+}
+
+/**
+ * Runs a callback each time the surrounding template has rendered. A component's own lifecycle
+ * hooks belong to its parent's template, and are skipped when only a signal of the component changed.
+ */
+@Directive({ selector: '[mkAfterRender]', standalone: true })
+export class MkAfterRenderDirective implements AfterViewChecked {
+  @Input({ required: true }) mkAfterRender!: () => void;
+
+  ngAfterViewChecked(): void {
+    this.mkAfterRender();
+  }
+}
+
+export interface MkSlotContext {
+  /** Closes the surrounding dialog or popover. */
+  close: () => void;
+  /** The option or menu item being rendered. */
+  item: any;
+}
+
+/**
+ * Content for a named place in a component: `<ng-template mkSlot="footer" let-close="close">`.
+ */
+@Directive({ selector: 'ng-template[mkSlot]', standalone: true })
+export class MkSlotDirective {
+  @Input({ required: true }) mkSlot!: string;
+  readonly template = inject<TemplateRef<MkSlotContext>>(TemplateRef);
+
+  static ngTemplateContextGuard(_: MkSlotDirective, context: unknown): context is MkSlotContext {
+    return true;
+  }
+}
+
+/** Marks the button that opens the surrounding menu, popover or dialog. */
+@Directive({ selector: '[mkTrigger]', standalone: true })
+export class MkTriggerDirective implements OnDestroy {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private target: HTMLElement | null = null;
+  private binding: PartBinding | null = null;
+
+  get element(): HTMLElement {
+    return this.target ?? resolveTriggerElement(this.host);
+  }
+
+  apply(part: DomPartProps, scope: string): void {
+    if (!this.binding) {
+      this.target = resolveTriggerElement(this.host);
+      this.binding = createPartBinding(this.target);
+      if (!this.target.hasAttribute('data-scope')) {
+        this.target.setAttribute('data-scope', scope);
+        this.target.setAttribute('data-part', 'trigger');
+      }
+    }
+    // An id the app gave its button wins over the generated one.
+    const { id, ...attrs } = part.attrs;
+    const keepId = this.target!.id !== '' && this.target!.id !== id;
+    this.binding.update(keepId ? { ...part, attrs } : part);
+  }
+
+  ngOnDestroy(): void {
+    this.binding?.destroy();
+  }
+}
+
+const ICONS = {
+  chevron: 'm4.5 6.5 3.5 3.5 3.5-3.5',
+  check: 'm3.5 8.5 3 3 6-7',
+  minus: 'M4 8h8',
+  close: 'm4.5 4.5 7 7m0-7-7 7',
+} as const;
+
+@Component({
+  selector: 'mk-icon',
+  standalone: true,
+  host: { style: 'display: contents' },
+  template: `<svg
+    width="16"
+    height="16"
+    viewBox="0 0 16 16"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.75"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path [attr.d]="path" />
+  </svg>`,
+})
+export class MkIconComponent {
+  protected path: string = ICONS.check;
+  @Input({ required: true }) set name(value: keyof typeof ICONS) {
+    this.path = ICONS[value];
+  }
+}
