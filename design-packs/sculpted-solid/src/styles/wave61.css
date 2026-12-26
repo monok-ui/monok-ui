@@ -1,0 +1,27 @@
+/* Sculpted Solid — Wave 61: SlugPreviewBadge & PageSliceReadout (51 CSS modules, zero-blur, RTL logical CSS, forced-colors) */
+
+[data-mk-design="solid"] [data-scope="slug-preview"][data-part="root"],
+[data-mk-design="solid"] [data-scope="page-slice"][data-part="root"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-block: 3px;
+  padding-inline: 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  background: var(--mk-solid-surface-subtle, #f4f6fa);
+  color: var(--mk-solid-fg-secondary, #555e70);
+}
+
+[data-mk-design="solid"] [data-scope="slug-preview"][data-part="root"] {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@media (forced-colors: active) {
+  [data-mk-design="solid"] [data-scope="slug-preview"][data-part="root"],
+  [data-mk-design="solid"] [data-scope="page-slice"][data-part="root"] {
+    border: 1px solid CanvasText;
+  }
+}

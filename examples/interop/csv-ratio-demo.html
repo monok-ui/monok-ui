@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en" data-mk-design="solid" data-mk-preset="crisp" data-mk-mode="light" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Monok UI — CsvPreview &amp; QuotaRatio Light DOM Interop Demo</title>
+    <link rel="stylesheet" href="../../design-packs/sculpted-solid/dist/index.css" />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding-block: 36px;
+        padding-inline: 20px;
+        background: var(--mk-solid-canvas);
+        color: var(--mk-solid-fg-primary);
+        font-family: var(--mk-solid-font-sans);
+        line-height: 1.5;
+      }
+
+      .shell {
+        max-inline-size: 920px;
+        margin-inline: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .card {
+        background: var(--mk-solid-surface);
+        border: 1px solid var(--mk-solid-border);
+        border-radius: var(--mk-solid-radius-card);
+        box-shadow: var(--mk-solid-shadow-card);
+        padding-block: 20px;
+        padding-inline: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .card h2 {
+        margin: 0;
+        font-size: 16px;
+        letter-spacing: -0.02em;
+      }
+
+      .page-title {
+        margin: 0;
+        font-size: 22px;
+        letter-spacing: -0.03em;
+      }
+
+      .muted {
+        margin: 0;
+        font-size: 13px;
+        color: var(--mk-solid-fg-secondary);
+      }
+
+      .ctl-btn {
+        appearance: none;
+        padding-block: 6px;
+        padding-inline: 12px;
+        border: 1px solid var(--mk-solid-border);
+        border-radius: var(--mk-solid-radius-button);
+        background: var(--mk-solid-surface);
+        color: var(--mk-solid-fg-primary);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+
+      .ctl-btn:hover {
+        background: var(--mk-solid-well);
+      }
+
+      .ctl-btn:focus-visible {
+        outline: 2px solid var(--mk-solid-accent);
+        outline-offset: 2px;
+      }
+
+      .field-input {
+        padding-block: 6px;
+        padding-inline: 10px;
+        border: 1px solid var(--mk-solid-border);
+        border-radius: var(--mk-solid-radius-button);
+        background: var(--mk-solid-surface);
+        color: var(--mk-solid-fg-primary);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 13px;
+        inline-size: 280px;
+      }
+
+      .field-input:focus-visible {
+        outline: 2px solid var(--mk-solid-accent);
+        outline-offset: 2px;
+      }
+
+      .sample-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 12px;
+      }
+
+      .sample-item {
+        padding-block: 12px;
+        padding-inline: 14px;
+        border: 1px solid var(--mk-solid-hairline);
+        border-radius: var(--mk-solid-radius-inner);
+        background: var(--mk-solid-well);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        min-inline-size: 0;
+      }
+
+      .sample-name {
+        font-size: 13px;
+        color: var(--mk-solid-fg-secondary);
+        flex-shrink: 0;
+      }
+
+      mk-wc-csv-preview {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding-block: 3px;
+        padding-inline: 9px;
+        border: 1px solid var(--mk-solid-border);
+        border-radius: var(--mk-solid-radius-pill);
+        background: var(--mk-solid-surface);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--mk-solid-fg-primary);
+        max-inline-size: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      mk-wc-csv-preview[data-neutralized="true"] {
+        border-color: var(--mk-solid-danger-background);
+      }
+
+      mk-wc-csv-preview[data-empty="true"] {
+        border-style: dashed;
+        color: var(--mk-solid-fg-secondary);
+      }
+
+      mk-wc-quota-ratio {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-inline-size: 150px;
+        padding-block: 4px;
+        padding-inline: 10px;
+        border: 1px solid var(--mk-solid-border);
+        border-radius: var(--mk-solid-radius-pill);
+        background: var(--mk-solid-surface);
+        font-size: 12px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: var(--mk-solid-fg-primary);
+      }
+
+      mk-wc-quota-ratio [data-part="track"] {
+        flex: 1;
+        min-inline-size: 64px;
+        block-size: 7px;
+        border-radius: var(--mk-solid-radius-pill);
+        border: 1px solid var(--mk-solid-border);
+        background: var(--mk-solid-well);
+        overflow: hidden;
+      }
+
+      mk-wc-quota-ratio [data-part="fill"] {
+        block-size: 100%;
+        inline-size: var(--mk-ratio-pct, 0%);
+        background: var(--mk-solid-success-background);
+      }
+
+      mk-wc-quota-ratio[data-status="suboptimum"] [data-part="fill"] {
+        background: var(--mk-solid-accent);
+      }
+
+      mk-wc-quota-ratio[data-status="even-less-good"] [data-part="fill"] {
+        background: var(--mk-solid-danger-background);
+      }
+
+      .log {
+        margin: 0;
+        font-size: 12px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        color: var(--mk-solid-fg-secondary);
+        padding-block: 8px;
+        padding-inline: 10px;
+        border-radius: var(--mk-solid-radius-inner);
+        background: var(--mk-solid-well);
+      }
+
+      @media (forced-colors: active) {
+        .card,
+        .sample-item,
+        .ctl-btn,
+        .field-input,
+        mk-wc-csv-preview,
+        mk-wc-quota-ratio,
+        mk-wc-quota-ratio [data-part="track"] {
+          background: Canvas;
+          color: CanvasText;
+          border-color: CanvasText;
+          box-shadow: none;
+        }
+
+        mk-wc-quota-ratio [data-part="fill"] {
+          background: Highlight;
+        }
+
+        .ctl-btn:focus-visible,
+        .field-input:focus-visible {
+          outline: 2px solid Highlight;
+          outline-offset: 2px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1 class="page-title">CsvPreview &amp; QuotaRatio Interop</h1>
+          <p class="muted">Zero-Shadow-DOM Light DOM enhancers using Sculpted Solid tokens with zero backdrop-filter.</p>
+        </div>
+        <div class="row">
+          <button type="button" class="ctl-btn" data-preset="crisp">Crisp</button>
+          <button type="button" class="ctl-btn" data-preset="matte">Matte</button>
+          <button type="button" class="ctl-btn" data-preset="warm">Warm</button>
+          <button type="button" class="ctl-btn" id="mode-toggle">Light / Dark</button>
+          <button type="button" class="ctl-btn" id="dir-toggle">LTR / RTL</button>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>&lt;mk-wc-csv-preview&gt; (OWASP formula neutralization &amp; RFC 4180 quoting)</h2>
+        <div class="row">
+          <label for="csv-input" class="muted">Cell:</label>
+          <input id="csv-input" class="field-input" type="text" value="=SUM(A1:A2)" />
+          <button type="button" class="ctl-btn" id="neutralize-toggle">Neutralize: true</button>
+          <button type="button" class="ctl-btn" id="fullwidth-btn">Full-width ＝</button>
+          <button type="button" class="ctl-btn" id="quote-btn">RFC 4180 quote</button>
+        </div>
+
+        <div class="sample-grid">
+          <div class="sample-item">
+            <span class="sample-name">Live cell</span>
+            <mk-wc-csv-preview id="live-csv" value="=SUM(A1:A2)" neutralize="true">
+              <span data-part="badge" aria-hidden="true">CSV</span>
+              <span data-part="output"></span>
+            </mk-wc-csv-preview>
+          </div>
+          <div class="sample-item">
+            <span class="sample-name">Full-width lead</span>
+            <mk-wc-csv-preview value="＝1+1"></mk-wc-csv-preview>
+          </div>
+          <div class="sample-item">
+            <span class="sample-name">Empty fallback</span>
+            <mk-wc-csv-preview><span>No cell</span></mk-wc-csv-preview>
+          </div>
+        </div>
+
+        <p class="log" id="csv-log">neutralize=true · neutralized=true · escaped="'=SUM(A1:A2)"</p>
+      </section>
+
+      <section class="card">
+        <h2>&lt;mk-wc-quota-ratio&gt; (finite ratio clamping &amp; WHATWG meter status)</h2>
+        <div class="row">
+          <label for="ratio-range" class="muted">Value (0–100):</label>
+          <input id="ratio-range" type="range" min="-20" max="120" value="35" />
+          <button type="button" class="ctl-btn" id="optimum-toggle">Optimum: low (10)</button>
+        </div>
+
+        <div class="sample-grid">
+          <div class="sample-item">
+            <span class="sample-name">Live meter</span>
+            <mk-wc-quota-ratio id="live-ratio" value="35" min="0" max="100" low="25" high="75" optimum="10">
+              <div data-part="track"><div data-part="fill"></div></div>
+              <span data-part="value"></span>
+            </mk-wc-quota-ratio>
+          </div>
+          <div class="sample-item">
+            <span class="sample-name">Clamped overflow</span>
+            <mk-wc-quota-ratio value="150" min="0" max="100" low="25" high="75" optimum="10">
+              <div data-part="track"><div data-part="fill"></div></div>
+              <span data-part="value"></span>
+            </mk-wc-quota-ratio>
+          </div>
+          <div class="sample-item">
+            <span class="sample-name">Custom copy</span>
+            <mk-wc-quota-ratio value="62" min="0" max="100" low="25" high="75" optimum="90">
+              <div data-part="track"><div data-part="fill"></div></div>
+              <span data-part="value">62 / 100 GB</span>
+            </mk-wc-quota-ratio>
+          </div>
+        </div>
+
+        <p class="log" id="ratio-log">value=35 · percent=35% · optimum=10 · status=suboptimum</p>
+      </section>
+    </main>
+
+    <script type="module">
+      import '../../packages/wc/dist/csv-preview-register.js';
+      import '../../packages/wc/dist/quota-ratio-register.js';
+
+      const root = document.documentElement;
+      const csvInput = document.getElementById('csv-input');
+      const liveCsv = document.getElementById('live-csv');
+      const neutralizeBtn = document.getElementById('neutralize-toggle');
+      const fullwidthBtn = document.getElementById('fullwidth-btn');
+      const quoteBtn = document.getElementById('quote-btn');
+      const csvLog = document.getElementById('csv-log');
+
+      const ratioRange = document.getElementById('ratio-range');
+      const liveRatio = document.getElementById('live-ratio');
+      const optimumBtn = document.getElementById('optimum-toggle');
+      const ratioLog = document.getElementById('ratio-log');
+
+      let neutralize = true;
+      const optimumModes = [
+        { label: 'low (10)', value: 10 },
+        { label: 'center (50)', value: 50 },
+        { label: 'high (90)', value: 90 },
+      ];
+      let optimumIdx = 0;
+
+      for (const btn of document.querySelectorAll('[data-preset]')) {
+        btn.addEventListener('click', () => {
+          root.setAttribute('data-mk-preset', btn.getAttribute('data-preset'));
+        });
+      }
+
+      document.getElementById('mode-toggle')?.addEventListener('click', () => {
+        root.setAttribute(
+          'data-mk-mode',
+          root.getAttribute('data-mk-mode') === 'light' ? 'dark' : 'light'
+        );
+      });
+
+      document.getElementById('dir-toggle')?.addEventListener('click', () => {
+        const nextDir = root.getAttribute('dir') === 'rtl' ? 'ltr' : 'rtl';
+        root.setAttribute('dir', nextDir);
+        root.dir = nextDir;
+      });
+
+      const syncCsv = () => {
+        if (!liveCsv) return;
+        const val = csvInput ? csvInput.value : '';
+        liveCsv.setAttribute('value', val);
+        liveCsv.setAttribute('neutralize', neutralize ? 'true' : 'false');
+        const neutralized = liveCsv.getAttribute('data-neutralized') ?? 'false';
+        const escaped = liveCsv.getAttribute('data-escaped') ?? '';
+        if (neutralizeBtn) neutralizeBtn.textContent = `Neutralize: ${neutralize}`;
+        if (csvLog) {
+          csvLog.textContent = `neutralize=${neutralize} · neutralized=${neutralized} · escaped=${escaped || '—'}`;
+        }
+      };
+
+      csvInput?.addEventListener('input', syncCsv);
+      neutralizeBtn?.addEventListener('click', () => {
+        neutralize = !neutralize;
+        syncCsv();
+      });
+      fullwidthBtn?.addEventListener('click', () => {
+        if (csvInput) csvInput.value = '＝1+1';
+        syncCsv();
+      });
+      quoteBtn?.addEventListener('click', () => {
+        if (csvInput) csvInput.value = 'hello, "monok"\nwave 49';
+        syncCsv();
+      });
+
+      const syncRatio = () => {
+        if (!liveRatio) return;
+        const raw = ratioRange ? ratioRange.value : '35';
+        const opt = optimumModes[optimumIdx];
+        liveRatio.setAttribute('value', raw);
+        liveRatio.setAttribute('optimum', String(opt.value));
+        const clamped = liveRatio.getAttribute('aria-valuenow') ?? '0';
+        const pct = liveRatio.getAttribute('data-percent') ?? '0';
+        const status = liveRatio.getAttribute('data-status') ?? 'optimum';
+        if (optimumBtn) optimumBtn.textContent = `Optimum: ${opt.label}`;
+        if (ratioLog) {
+          ratioLog.textContent = `input=${raw} · value=${clamped} · percent=${pct}% · optimum=${opt.value} · status=${status}`;
+        }
+      };
+
+      ratioRange?.addEventListener('input', syncRatio);
+      optimumBtn?.addEventListener('click', () => {
+        optimumIdx = (optimumIdx + 1) % optimumModes.length;
+        syncRatio();
+      });
+
+      syncCsv();
+      syncRatio();
+    </script>
+  </body>
+</html>

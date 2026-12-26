@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/csv-safe",
+  "name": "OWASP Formula-Safe RFC 4180 CSV Serializer",
+  "version": "0.1.0",
+  "kind": "behavior-contract",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "ai": {
+    "summary": "Zero-DOM ES2022 RFC 4180 CSV cell/row/table serializer with OWASP formula-injection neutralization (single-quote prefix before ASCII = + - @ \\t \\r \\n and full-width ＝ ＋ － ＠) matching Swift/Kotlin MonokCsvEscapeService (#33).",
+    "useWhen": [
+      "Exporting user-generated rows to CSV from data tables, audit logs, or billing views safely for Excel/Sheets/LibreOffice"
+    ],
+    "avoidWhen": [
+      "Binary XLSX/PDF workbook generation or charting exports"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "core-es2022",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./csv-safe" },
+      "features": ["zero-dom", "owasp-formula-safe", "rfc-4180", "full-width-unicode-safe", "native-parity"]
+    }
+  ]
+}

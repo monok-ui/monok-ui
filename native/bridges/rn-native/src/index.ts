@@ -403,6 +403,10 @@ export interface MonokRnNativeModuleInterface {
   computeContrastRatio?(fgHex: string, bgHex: string): ContrastReport | null;
   parseIsoDate?(raw: string): ParsedIsoDate;
   maskPrivacyValue?(kind: 'last4' | 'email' | 'secret', raw: string): string;
+  sanitizeFilename?(raw: string, fallback?: string): string;
+  escapeCsvCell?(raw: string, neutralizeFormulas?: boolean): string;
+  formatDurationMs?(valueMs: number, maxUnits?: number, compact?: boolean): string;
+  compareSemver2?(lhs: string, rhs: string): -1 | 0 | 1 | null;
   addListener?(
     eventName: 'onActionSheetEvent',
     listener: (event: ActionSheetEvent) => void
@@ -1649,4 +1653,155 @@ export function maskPrivacyValue(
   const chars = Array.from(trimmed);
   if (chars.length <= 9) return '•'.repeat(Math.max(4, chars.length));
   return `${chars.slice(0, 3).join('')}••••${chars.slice(-4).join('')}`;
+}
+
+const RN_WINDOWS_RESERVED = new Set([
+  'con', 'prn', 'aux', 'nul',
+  'com1', 'com2', 'com3', 'com4', 'com5', 'com6', 'com7', 'com8', 'com9',
+  'lpt1', 'lpt2', 'lpt3', 'lpt4', 'lpt5', 'lpt6', 'lpt7', 'lpt8', 'lpt9',
+]);
+
+/**
+ * Safe cross-OS filename sanitizer matching Swift/Kotlin `MonokSlugService` (#32).
+ */
+export function sanitizeSafeFilename(
+  raw: string,
+  fallback = 'export',
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): string {
+  if (isNativeServiceAvailable(bridge) && bridge?.sanitizeFilename) {
+    try {
+      return bridge.sanitizeFilename(raw, fallback);
+    } catch {
+      // Fall through to pure JS sanitizer.
+    }
+  }
+  let cleaned = raw
+    .trim()
+    .replace(/[/\\:*?"<>|\u0000-\u001f\u007f]/g, '')
+    .replace(/[. ]+$/g, '');
+  if (!cleaned) cleaned = fallback;
+  const stem = cleaned.split('.')[0]?.toLowerCase() ?? '';
+  if (RN_WINDOWS_RESERVED.has(stem)) cleaned = `_${cleaned}`;
+  return cleaned.length > 120 ? cleaned.slice(0, 120) : cleaned;
+}
+
+const RN_CSV_DANGEROUS_LEAD = /^[=+\-@\t\r\n\uFF1D\uFF0B\uFF0D\uFF20]/;
+const RN_CSV_NEEDS_QUOTES = /[,"\r\n]/;
+
+/**
+ * OWASP formula-safe RFC 4180 CSV cell escaper matching Swift/Kotlin `MonokCsvEscapeService` (#33).
+ */
+export function escapeSafeCsvCell(
+  raw: string,
+  neutralizeFormulas = true,
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): string {
+  if (isNativeServiceAvailable(bridge) && bridge?.escapeCsvCell) {
+    try {
+      return bridge.escapeCsvCell(raw, neutralizeFormulas);
+    } catch {
+      // Fall through to pure JS escaper.
+    }
+  }
+  const shouldNeutralize = neutralizeFormulas && RN_CSV_DANGEROUS_LEAD.test(raw);
+  const neutralized = shouldNeutralize ? `'${raw}` : raw;
+  if (!shouldNeutralize && !RN_CSV_NEEDS_QUOTES.test(neutralized)) {
+    return neutralized;
+  }
+  return `"${neutralized.replace(/"/g, '""')}"`;
+}
+
+const RN_DURATION_UNITS = [
+  { ms: 86_400_000, compact: 'd', verbose: 'day' },
+  { ms: 3_600_000, compact: 'h', verbose: 'hr' },
+  { ms: 60_000, compact: 'm', verbose: 'min' },
+  { ms: 1_000, compact: 's', verbose: 'sec' },
+  { ms: 1, compact: 'ms', verbose: 'ms' },
+] as const;
+
+/**
+ * Humanized millisecond duration formatter matching Swift/Kotlin `MonokDurationService` (#34).
+ */
+export function formatNativeDurationMs(
+  valueMs: number,
+  maxUnits = 2,
+  compact = true,
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): string {
+  if (isNativeServiceAvailable(bridge) && bridge?.formatDurationMs) {
+    try {
+      return bridge.formatDurationMs(valueMs, maxUnits, compact);
+    } catch {
+      // Fall through to pure JS formatter.
+    }
+  }
+  if (!Number.isFinite(valueMs)) return compact ? '0ms' : '0 ms';
+  const safeMs = Math.max(0, Math.floor(Math.abs(valueMs)));
+  const cap = Number.isFinite(maxUnits) && maxUnits >= 1 ? Math.floor(maxUnits) : 2;
+  if (safeMs === 0) return compact ? '0ms' : '0 ms';
+  let remaining = safeMs;
+  const parts: string[] = [];
+  for (const unit of RN_DURATION_UNITS) {
+    if (remaining >= unit.ms || (unit.ms === 1 && parts.length === 0)) {
+      const count = Math.floor(remaining / unit.ms);
+      remaining %= unit.ms;
+      parts.push(compact ? `${count}${unit.compact}` : `${count} ${unit.verbose}`);
+      if (parts.length >= cap) break;
+    }
+  }
+  return parts.join(' ');
+}
+
+const RN_SV_NUM = /^\d+$/;
+
+function parseRnSemver2(raw: string): { major: number; minor: number; patch: number; pre: string[] } | null {
+  const cleaned = raw.trim().replace(/^[vV]/, '').split('+', 1)[0] ?? '';
+  const dashIdx = cleaned.indexOf('-');
+  const coreStr = dashIdx >= 0 ? cleaned.slice(0, dashIdx) : cleaned;
+  const preStr = dashIdx >= 0 ? cleaned.slice(dashIdx + 1) : '';
+  const parts = coreStr.split('.');
+  if (parts.length !== 3 || !parts.every((p) => RN_SV_NUM.test(p))) return null;
+  const pre = preStr ? preStr.split('.') : [];
+  if (pre.some((id) => id.length === 0)) return null;
+  return { major: Number(parts[0]), minor: Number(parts[1]), patch: Number(parts[2]), pre };
+}
+
+/**
+ * Full SemVer 2.0.0 precedence comparator matching Swift/Kotlin `MonokSemverService` (#35 milestone).
+ */
+export function compareNativeSemver2(
+  lhs: string,
+  rhs: string,
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): -1 | 0 | 1 | null {
+  if (isNativeServiceAvailable(bridge) && bridge?.compareSemver2) {
+    try {
+      return bridge.compareSemver2(lhs, rhs);
+    } catch {
+      // Fall through to pure JS comparator.
+    }
+  }
+  const a = parseRnSemver2(lhs);
+  const b = parseRnSemver2(rhs);
+  if (!a || !b) return null;
+  if (a.major !== b.major) return a.major < b.major ? -1 : 1;
+  if (a.minor !== b.minor) return a.minor < b.minor ? -1 : 1;
+  if (a.patch !== b.patch) return a.patch < b.patch ? -1 : 1;
+  if (a.pre.length === 0 && b.pre.length === 0) return 0;
+  if (a.pre.length === 0) return 1;
+  if (b.pre.length === 0) return -1;
+  const len = Math.min(a.pre.length, b.pre.length);
+  for (let i = 0; i < len; i += 1) {
+    const x = a.pre[i]!;
+    const y = b.pre[i]!;
+    if (x === y) continue;
+    const xn = RN_SV_NUM.test(x);
+    const yn = RN_SV_NUM.test(y);
+    if (xn && yn) return Number(x) < Number(y) ? -1 : 1;
+    if (xn) return -1;
+    if (yn) return 1;
+    return x < y ? -1 : 1;
+  }
+  return a.pre.length === b.pre.length ? 0 : a.pre.length < b.pre.length ? -1 : 1;
 }

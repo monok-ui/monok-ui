@@ -214,6 +214,26 @@
     "./wave60": {
       "types": "./dist/wave60.d.ts",
       "import": "./dist/wave60.js"
+    },
+    "./wave61": {
+      "types": "./dist/wave61.d.ts",
+      "import": "./dist/wave61.js"
+    },
+    "./wave62": {
+      "types": "./dist/wave62.d.ts",
+      "import": "./dist/wave62.js"
+    },
+    "./wave63": {
+      "types": "./dist/wave63.d.ts",
+      "import": "./dist/wave63.js"
+    },
+    "./wave64": {
+      "types": "./dist/wave64.d.ts",
+      "import": "./dist/wave64.js"
+    },
+    "./wave65": {
+      "types": "./dist/wave65.d.ts",
+      "import": "./dist/wave65.js"
     }
   },
   "scripts": {

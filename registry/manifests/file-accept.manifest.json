@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/file-accept",
+  "name": "Advisory Upload Accept Matcher",
+  "version": "0.1.0",
+  "kind": "behavior-contract",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "ai": {
+    "summary": "Zero-DOM ES2022 advisory client-side extension and MIME wildcard matcher (UX affordance only — never a security control; server-side magic-byte inspection remains mandatory).",
+    "useWhen": [
+      "Providing immediate client-side feedback for file dropzones matching react-dropzone/Uppy accept patterns"
+    ],
+    "avoidWhen": [
+      "Treating client-reported MIME headers or extensions as a security trust boundary"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "core-es2022",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./file-accept" },
+      "features": ["zero-dom", "advisory-ux-only", "mime-wildcard"]
+    }
+  ]
+}

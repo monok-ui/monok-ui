@@ -490,6 +490,46 @@
     "./step-queue": {
       "types": "./dist/machines/step-queue.d.ts",
       "import": "./dist/machines/step-queue.js"
+    },
+    "./slug-utils": {
+      "types": "./dist/machines/slug-utils.d.ts",
+      "import": "./dist/machines/slug-utils.js"
+    },
+    "./chunk-pager": {
+      "types": "./dist/machines/chunk-pager.d.ts",
+      "import": "./dist/machines/chunk-pager.js"
+    },
+    "./csv-safe": {
+      "types": "./dist/machines/csv-safe.d.ts",
+      "import": "./dist/machines/csv-safe.js"
+    },
+    "./ratio-clamp": {
+      "types": "./dist/machines/ratio-clamp.d.ts",
+      "import": "./dist/machines/ratio-clamp.js"
+    },
+    "./duration-format": {
+      "types": "./dist/machines/duration-format.d.ts",
+      "import": "./dist/machines/duration-format.js"
+    },
+    "./safe-redirect": {
+      "types": "./dist/machines/safe-redirect.d.ts",
+      "import": "./dist/machines/safe-redirect.js"
+    },
+    "./initials-avatar": {
+      "types": "./dist/machines/initials-avatar.d.ts",
+      "import": "./dist/machines/initials-avatar.js"
+    },
+    "./env-key-validate": {
+      "types": "./dist/machines/env-key-validate.d.ts",
+      "import": "./dist/machines/env-key-validate.js"
+    },
+    "./semver-2": {
+      "types": "./dist/machines/semver-2.d.ts",
+      "import": "./dist/machines/semver-2.js"
+    },
+    "./file-accept": {
+      "types": "./dist/machines/file-accept.d.ts",
+      "import": "./dist/machines/file-accept.js"
     }
   },
   "scripts": {

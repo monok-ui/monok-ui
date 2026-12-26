@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/chunk-pager",
+  "name": "Chunk Pager & Slug Preview Badge",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Zero-DOM deterministic page-slice range calculator paired with SlugPreviewBadge and PageSliceReadout components across React, Vue, and Angular.",
+    "useWhen": [
+      "Displaying clamped '11–20 of 42' range readouts alongside paginated tables or live URL slug previews in publishing forms"
+    ],
+    "avoidWhen": [
+      "Full page-button navigation controls (use @monok/pagination)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "core-es2022",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./chunk-pager" },
+      "features": ["zero-dom", "clamped-slices", "empty-safe"]
+    },
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave61" },
+      "features": ["slug-preview-badge", "page-slice-readout"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave61" },
+      "features": ["slug-preview-badge", "page-slice-readout"]
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "subpath": "./wave61" },
+      "features": ["slug-preview-badge", "page-slice-readout", "standalone-component"]
+    }
+  ]
+}

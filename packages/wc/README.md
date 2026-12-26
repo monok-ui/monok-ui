@@ -1,6 +1,6 @@
 # `@monok-ui/wc`
 
-Tier-2 **non-destructive Light DOM Web Components** (**66** elements) for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.
+Tier-2 **non-destructive Light DOM Web Components** (**72** elements) for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.
 
 ## Non-Destructive Invariant
 
@@ -12,7 +12,7 @@ Every custom element in `@monok-ui/wc`:
 - Never reads `window`, `document`, or `HTMLElement` at module evaluation time (SSR-safe via `SafeHTMLElement`).
 - Registers idempotently via `defineCustomElementOnce()`.
 
-## Elements & Subpath Exports (66 Total)
+## Elements & Subpath Exports (72 Total)
 
 | Element | Tag | Class Import | Auto-Register Import |
 | :--- | :--- | :--- | :--- |
@@ -82,6 +82,12 @@ Every custom element in `@monok-ui/wc`:
 | Stepper Nav | `<mk-wc-stepper-nav>` | `@monok-ui/wc/stepper-nav` | `@monok-ui/wc/stepper-nav/register` |
 | File Size | `<mk-wc-file-size>` | `@monok-ui/wc/file-size` | `@monok-ui/wc/file-size/register` |
 | Shortcut Chord | `<mk-wc-shortcut-chord>` | `@monok-ui/wc/shortcut-chord` | `@monok-ui/wc/shortcut-chord/register` |
+| Masked Value | `<mk-wc-masked-value>` | `@monok-ui/wc/masked-value` | `@monok-ui/wc/masked-value/register` |
+| Queue Status | `<mk-wc-queue-status>` | `@monok-ui/wc/queue-status` | `@monok-ui/wc/queue-status/register` |
+| Slug Preview | `<mk-wc-slug-preview>` | `@monok-ui/wc/slug-preview` | `@monok-ui/wc/slug-preview/register` |
+| Page Slice | `<mk-wc-page-slice>` | `@monok-ui/wc/page-slice` | `@monok-ui/wc/page-slice/register` |
+| CSV Preview | `<mk-wc-csv-preview>` | `@monok-ui/wc/csv-preview` | `@monok-ui/wc/csv-preview/register` |
+| Quota Ratio | `<mk-wc-quota-ratio>` | `@monok-ui/wc/quota-ratio` | `@monok-ui/wc/quota-ratio/register` |
 
 `package.json` keeps `"sideEffects": ["**/*register.js", "**/*.css"]` so bundlers never tree-shake `/register` entrypoints.
 
@@ -130,6 +136,12 @@ import '@monok-ui/wc/sticky-header/register';
 import '@monok-ui/wc/stepper-nav/register';
 import '@monok-ui/wc/file-size/register';
 import '@monok-ui/wc/shortcut-chord/register';
+import '@monok-ui/wc/masked-value/register';
+import '@monok-ui/wc/queue-status/register';
+import '@monok-ui/wc/slug-preview/register';
+import '@monok-ui/wc/page-slice/register';
+import '@monok-ui/wc/csv-preview/register';
+import '@monok-ui/wc/quota-ratio/register';
 ```
 
 ### Explicit registration
@@ -176,6 +188,12 @@ import {
   registerMonokStepperNav,
   registerMonokFileSize,
   registerMonokShortcutChord,
+  registerMonokMaskedValue,
+  registerMonokQueueStatus,
+  registerMonokSlugPreview,
+  registerMonokPageSlice,
+  registerMonokCsvPreview,
+  registerMonokQuotaRatio,
 } from '@monok-ui/wc';
 
 registerMonokErrorSummary();
@@ -218,6 +236,12 @@ registerMonokStickyHeader();
 registerMonokStepperNav();
 registerMonokFileSize();
 registerMonokShortcutChord();
+registerMonokMaskedValue();
+registerMonokQueueStatus();
+registerMonokSlugPreview();
+registerMonokPageSlice();
+registerMonokCsvPreview();
+registerMonokQuotaRatio();
 ```
 
 ### Example HTML
@@ -237,7 +261,7 @@ registerMonokShortcutChord();
 
 Controlled mode activates whenever the host sets `checked` (switch/checkbox) or `value` (tabs/accordion/editable). User interactions emit intent events (`mk-change`, `mk-press`, `commit`, `cancel`, `announce`, `stepchange`, `undo`, `redo`, etc.) without overwriting host-owned attributes until the host commits the update.
 
-See standalone browser demos in [`examples/interop/vanilla-html-example.html`](../../examples/interop/vanilla-html-example.html), [`examples/interop/wizard-and-errors-demo.html`](../../examples/interop/wizard-and-errors-demo.html), [`examples/interop/toolbar-meter-demo.html`](../../examples/interop/toolbar-meter-demo.html), [`examples/interop/breadcrumbs-tags-demo.html`](../../examples/interop/breadcrumbs-tags-demo.html), [`examples/interop/reorder-and-fieldset-demo.html`](../../examples/interop/reorder-and-fieldset-demo.html), [`examples/interop/readmore-password-demo.html`](../../examples/interop/readmore-password-demo.html), [`examples/interop/callout-timefield-demo.html`](../../examples/interop/callout-timefield-demo.html), [`examples/interop/search-swatch-demo.html`](../../examples/interop/search-swatch-demo.html), [`examples/interop/rail-rangeslider-demo.html`](../../examples/interop/rail-rangeslider-demo.html), [`examples/interop/angleslider-gridlist-demo.html`](../../examples/interop/angleslider-gridlist-demo.html), [`examples/interop/stopwatch-shortcut-demo.html`](../../examples/interop/stopwatch-shortcut-demo.html), [`examples/interop/splitbutton-cooldown-demo.html`](../../examples/interop/splitbutton-cooldown-demo.html), [`examples/interop/disclosure-inlineconfirm-demo.html`](../../examples/interop/disclosure-inlineconfirm-demo.html), [`examples/interop/marquee-colorarea-demo.html`](../../examples/interop/marquee-colorarea-demo.html), [`examples/interop/segment-jsontree-demo.html`](../../examples/interop/segment-jsontree-demo.html), [`examples/interop/copy-steps-demo.html`](../../examples/interop/copy-steps-demo.html), [`examples/interop/scrollspy-actionbar-demo.html`](../../examples/interop/scrollspy-actionbar-demo.html), [`examples/interop/sticky-stepper-demo.html`](../../examples/interop/sticky-stepper-demo.html), and [`examples/interop/filesize-chord-demo.html`](../../examples/interop/filesize-chord-demo.html).
+See standalone browser demos in [`examples/interop/vanilla-html-example.html`](../../examples/interop/vanilla-html-example.html), [`examples/interop/wizard-and-errors-demo.html`](../../examples/interop/wizard-and-errors-demo.html), [`examples/interop/toolbar-meter-demo.html`](../../examples/interop/toolbar-meter-demo.html), [`examples/interop/breadcrumbs-tags-demo.html`](../../examples/interop/breadcrumbs-tags-demo.html), [`examples/interop/reorder-and-fieldset-demo.html`](../../examples/interop/reorder-and-fieldset-demo.html), [`examples/interop/readmore-password-demo.html`](../../examples/interop/readmore-password-demo.html), [`examples/interop/callout-timefield-demo.html`](../../examples/interop/callout-timefield-demo.html), [`examples/interop/search-swatch-demo.html`](../../examples/interop/search-swatch-demo.html), [`examples/interop/rail-rangeslider-demo.html`](../../examples/interop/rail-rangeslider-demo.html), [`examples/interop/angleslider-gridlist-demo.html`](../../examples/interop/angleslider-gridlist-demo.html), [`examples/interop/stopwatch-shortcut-demo.html`](../../examples/interop/stopwatch-shortcut-demo.html), [`examples/interop/splitbutton-cooldown-demo.html`](../../examples/interop/splitbutton-cooldown-demo.html), [`examples/interop/disclosure-inlineconfirm-demo.html`](../../examples/interop/disclosure-inlineconfirm-demo.html), [`examples/interop/marquee-colorarea-demo.html`](../../examples/interop/marquee-colorarea-demo.html), [`examples/interop/segment-jsontree-demo.html`](../../examples/interop/segment-jsontree-demo.html), [`examples/interop/copy-steps-demo.html`](../../examples/interop/copy-steps-demo.html), [`examples/interop/scrollspy-actionbar-demo.html`](../../examples/interop/scrollspy-actionbar-demo.html), [`examples/interop/sticky-stepper-demo.html`](../../examples/interop/sticky-stepper-demo.html), [`examples/interop/filesize-chord-demo.html`](../../examples/interop/filesize-chord-demo.html), [`examples/interop/masked-queue-demo.html`](../../examples/interop/masked-queue-demo.html), [`examples/interop/slug-pager-demo.html`](../../examples/interop/slug-pager-demo.html), and [`examples/interop/csv-ratio-demo.html`](../../examples/interop/csv-ratio-demo.html).
 
 ## Testing
 

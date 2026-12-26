@@ -380,5 +380,37 @@ fun main() {
     assertEq("mask-secret", "sk_••••1234", MonokPrivacyMaskService.maskSecret("sk_live_abcdefgh1234"))
     assertEq("mask-short-secret", "•••••", MonokPrivacyMaskService.maskSecret("short"))
 
-    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=182")
+    // Slug & filename sanitizer (#32)
+    assertEq("slug-basic", "monok-ui-v2-0", MonokSlugService.slugify("  Monok UI v2.0!  "))
+    assertEq("file-sep", "report2026Q4.pdf", MonokSlugService.sanitizeFilename("report:2026/Q4?.pdf"))
+    assertEq("file-con", "_CON.txt", MonokSlugService.sanitizeFilename("CON.txt"))
+    assertEq("file-nul", "_nul", MonokSlugService.sanitizeFilename("nul"))
+    assertEq("file-empty", "export", MonokSlugService.sanitizeFilename("   ...  "))
+    assertEq("slug-cap", "abc", MonokSlugService.slugify("abc def", maxLength = 3))
+
+    // CSV formula-safe RFC 4180 serializer (#33)
+    assertEq("csv-plain", "plain", MonokCsvEscapeService.escapeCell("plain"))
+    assertEq("csv-quote", "\"a,b\"\"c\"", MonokCsvEscapeService.escapeCell("a,b\"c"))
+    assertEq("csv-formula-eq", "\"'=SUM(A1:A2)\"", MonokCsvEscapeService.escapeCell("=SUM(A1:A2)"))
+    assertEq("csv-formula-tab", "\"'\t=cmd\"", MonokCsvEscapeService.escapeCell("\t=cmd"))
+    assertEq("csv-formula-fw", "\"'\uFF1D1+1\"", MonokCsvEscapeService.escapeCell("\uFF1D1+1"))
+    assertEq("csv-row", "ok,\"'@evil\",\"a,b\"", MonokCsvEscapeService.serializeRow(listOf("ok", "@evil", "a,b")))
+
+    // Humanized millisecond duration formatter (#34)
+    assertEq("dur-zero", "0ms", MonokDurationService.formatMs(0.0))
+    assertEq("dur-ms", "420ms", MonokDurationService.formatMs(420.0))
+    assertEq("dur-hm", "1h 1m", MonokDurationService.formatMs(3_661_000.0))
+    assertEq("dur-3", "1h 1m 1s", MonokDurationService.formatMs(3_661_000.0, maxUnits = 3))
+    assertEq("dur-verbose", "1 hr 1 min", MonokDurationService.formatMs(3_661_000.0, compact = false))
+    assertEq("dur-nan", "0ms", MonokDurationService.formatMs(Double.NaN))
+
+    // SemVer 2.0.0 precedence (#35 milestone)
+    assertEq("sv-pre-lt-rel", -1, MonokSemverService.compare("1.0.0-alpha", "1.0.0"))
+    assertEq("sv-num-order", -1, MonokSemverService.compare("1.0.0-alpha.2", "1.0.0-alpha.10"))
+    assertEq("sv-num-lt-str", -1, MonokSemverService.compare("1.0.0-1", "1.0.0-alpha"))
+    assertEq("sv-build-ignored", 0, MonokSemverService.compare("1.0.0+build.1", "1.0.0+build.2"))
+    assertEq("sv-vprefix", 1, MonokSemverService.compare("v2.0.0", "1.9.9"))
+    assertEq("sv-invalid", null, MonokSemverService.compare("bad", "1.0.0"))
+
+    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=206")
 }

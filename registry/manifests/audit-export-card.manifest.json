@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1",
+  "id": "@community/audit-export-card",
+  "name": "Audit Export Card",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok Community Example",
+  "repository": "https://github.com/monok-ui-community/audit-export-card",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "33rd independent community template (200th MIT manifest milestone): zero-blur audit log export card highlighting CSV/JSONL format, OWASP formula-safe pill, tabular event count, retention window, optional disabled-aware export trigger, RTL logical CSS, and forced-colors mode.",
+    "useWhen": [
+      "Offering CSV or JSONL audit-log exports with explicit formula-injection safety cues in enterprise admin settings"
+    ],
+    "avoidWhen": [
+      "Full data table toolbar or multi-step import wizards"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/audit-export-card/react-web/AuditExportCard.tsx",
+          "target": "src/components/monok/AuditExportCard.tsx",
+          "sha256": "ef57a4efc4f50fe890825cef735711bb175a6270290ecc55e9128c9fcd67da01"
+        },
+        {
+          "source": "sources/audit-export-card/react-web/audit-export-card.css",
+          "target": "src/components/monok/audit-export-card.css",
+          "sha256": "68342c0e1e00b892816d77e4c68b9d85b96513902d24c6fb0e344ad6c91bcbcf"
+        }
+      ],
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["zero-core-coupling", "owasp-formula-safe-cue", "rtl-logical-css", "forced-colors-hcm"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/audit-export-card/vue-web/AuditExportCard.vue",
+          "target": "src/components/monok/AuditExportCard.vue",
+          "sha256": "0d88ded106f53fef01be2d089955b4c89f8467d34fc2553142f9ddbd767b793b"
+        },
+        {
+          "source": "sources/audit-export-card/react-web/audit-export-card.css",
+          "target": "src/components/monok/audit-export-card.css",
+          "sha256": "68342c0e1e00b892816d77e4c68b9d85b96513902d24c6fb0e344ad6c91bcbcf"
+        }
+      ],
+      "peerDependencies": { "vue": "^3.5.0" },
+      "features": ["zero-core-coupling", "owasp-formula-safe-cue", "rtl-logical-css", "forced-colors-hcm"]
+    }
+  ]
+}

@@ -180,6 +180,30 @@
       "types": "./dist/text-truncate.d.ts",
       "import": "./dist/text-truncate.js"
     },
+    "./privacy-mask": {
+      "types": "./dist/privacy-mask.d.ts",
+      "import": "./dist/privacy-mask.js"
+    },
+    "./step-queue": {
+      "types": "./dist/step-queue.d.ts",
+      "import": "./dist/step-queue.js"
+    },
+    "./slug-utils": {
+      "types": "./dist/slug-utils.d.ts",
+      "import": "./dist/slug-utils.js"
+    },
+    "./chunk-pager": {
+      "types": "./dist/chunk-pager.d.ts",
+      "import": "./dist/chunk-pager.js"
+    },
+    "./csv-safe": {
+      "types": "./dist/csv-safe.d.ts",
+      "import": "./dist/csv-safe.js"
+    },
+    "./ratio-clamp": {
+      "types": "./dist/ratio-clamp.d.ts",
+      "import": "./dist/ratio-clamp.js"
+    },
     "./sfc/*": "./sfc/*"
   },
   "scripts": {

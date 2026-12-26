@@ -66,7 +66,26 @@ import {
   DeviceInfoSnapshot,
   GetDeviceInfoSnapshot,
   AccessibilityPreferencesSnapshot,
-  GetAccessibilitySnapshot
+  GetAccessibilitySnapshot,
+  KeyboardInsetSnapshot,
+  GetKeyboardInsetSnapshot,
+  PermissionCapability,
+  PermissionState,
+  PermissionStatusSnapshot,
+  GetPermissionStatus,
+  ParsedDeepLink,
+  ParseDeepLink,
+  StorageEnvelopeCheck,
+  ValidateStorageEnvelope,
+  ContrastReport,
+  ComputeContrastRatio,
+  ParsedIsoDate,
+  ParseIsoDate,
+  MaskPrivacyValue,
+  SanitizeFilename,
+  EscapeCsvCell,
+  FormatDurationMs,
+  CompareSemver2
 } from '../interface.uts';
 import MonokHapticsService from 'monok.core.MonokHapticsService';
 import MonokHapticStyleKt from 'monok.core.MonokHapticStyle';
@@ -101,6 +120,18 @@ import MonokBatteryService from 'monok.core.MonokBatteryService';
 import MonokCryptoService from 'monok.core.MonokCryptoService';
 import MonokDeviceInfoService from 'monok.core.MonokDeviceInfoService';
 import MonokAccessibilityService from 'monok.core.MonokAccessibilityService';
+import MonokKeyboardService from 'monok.core.MonokKeyboardService';
+import MonokPermissionCapabilityKt from 'monok.core.MonokPermissionCapability';
+import MonokPermissionStatusService from 'monok.core.MonokPermissionStatusService';
+import MonokDeepLinkParserService from 'monok.core.MonokDeepLinkParserService';
+import MonokStorageEnvelopeService from 'monok.core.MonokStorageEnvelopeService';
+import MonokContrastService from 'monok.core.MonokContrastService';
+import MonokDateFormatService from 'monok.core.MonokDateFormatService';
+import MonokPrivacyMaskService from 'monok.core.MonokPrivacyMaskService';
+import MonokSlugService from 'monok.core.MonokSlugService';
+import MonokCsvEscapeService from 'monok.core.MonokCsvEscapeService';
+import MonokDurationService from 'monok.core.MonokDurationService';
+import MonokSemverService from 'monok.core.MonokSemverService';
 import MonokThemePayloadKt from 'monok.core.MonokThemePayload';
 
 function mapDismissReason(reason: ActionSheetDismissReasonKt): ActionSheetDismissReason {
@@ -671,4 +702,20 @@ export const maskPrivacyValue: MaskPrivacyValue = function (kind: 'last4' | 'ema
   if (kind == 'last4') return MonokPrivacyMaskService.maskLast4(raw);
   if (kind == 'email') return MonokPrivacyMaskService.maskEmail(raw);
   return MonokPrivacyMaskService.maskSecret(raw);
+};
+
+export const sanitizeFilename: SanitizeFilename = function (raw: string, fallback: string = 'export'): string {
+  return MonokSlugService.sanitizeFilename(raw, fallback);
+};
+
+export const escapeCsvCell: EscapeCsvCell = function (raw: string, neutralizeFormulas: boolean = true): string {
+  return MonokCsvEscapeService.escapeCell(raw, neutralizeFormulas);
+};
+
+export const formatDurationMs: FormatDurationMs = function (valueMs: number, maxUnits: number = 2, compact: boolean = true): string {
+  return MonokDurationService.formatMs(valueMs, maxUnits.toInt(), compact);
+};
+
+export const compareSemver2: CompareSemver2 = function (lhs: string, rhs: string): number | null {
+  return MonokSemverService.compare(lhs, rhs);
 };

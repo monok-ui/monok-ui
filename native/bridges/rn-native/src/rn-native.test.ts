@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   compareAppSemver,
+  compareNativeSemver2,
   createHapticsService,
   createNativeBiometricService,
   createNativeBrightnessService,
@@ -9,6 +10,8 @@ import {
   createNativeKeepAwakeService,
   createNativeOrientationService,
   createNativeScreenSecurityService,
+  escapeSafeCsvCell,
+  formatNativeDurationMs,
   getNativeAccessibilitySnapshot,
   getNativeAppMetaSnapshot,
   getNativeBatterySnapshot,
@@ -28,6 +31,7 @@ import {
   presentNativeAlert,
   presentNativeDatePicker,
   presentNativeShare,
+  sanitizeSafeFilename,
   serializeThemePayload,
   validateStorageEnvelope,
   type ActionSheetEvent,
@@ -853,5 +857,37 @@ describe('@monok-ui/rn-native', () => {
     expect(maskPrivacyValue('email', 'alice@monok.ui', null)).toBe('a***@monok.ui');
     expect(maskPrivacyValue('secret', 'sk_live_abcdefgh1234', null)).toBe('sk_••••1234');
     expect(maskPrivacyValue('secret', 'short', null)).toBe('•••••');
+  });
+
+  it('sanitizes cross-OS filenames and blocks Windows reserved device names', () => {
+    expect(sanitizeSafeFilename('report:2026/Q4?.pdf', 'export', null)).toBe('report2026Q4.pdf');
+    expect(sanitizeSafeFilename('CON.txt', 'export', null)).toBe('_CON.txt');
+    expect(sanitizeSafeFilename('   ...  ', 'export', null)).toBe('export');
+  });
+
+  it('escapes RFC 4180 CSV cells and neutralizes OWASP formula prefixes incl. full-width Unicode', () => {
+    expect(escapeSafeCsvCell('plain', true, null)).toBe('plain');
+    expect(escapeSafeCsvCell('a,b"c', true, null)).toBe('"a,b""c"');
+    expect(escapeSafeCsvCell('=SUM(A1:A2)', true, null)).toBe('"\'=SUM(A1:A2)"');
+    expect(escapeSafeCsvCell('\t=cmd', true, null)).toBe('"\'\t=cmd"');
+    expect(escapeSafeCsvCell('\uFF1D1+1', true, null)).toBe('"\'\uFF1D1+1"');
+    expect(escapeSafeCsvCell('=1+1', false, null)).toBe('=1+1');
+  });
+
+  it('formats humanized millisecond durations identically to MonokDurationService (#34)', () => {
+    expect(formatNativeDurationMs(0, 2, true, null)).toBe('0ms');
+    expect(formatNativeDurationMs(420, 2, true, null)).toBe('420ms');
+    expect(formatNativeDurationMs(3_661_000, 2, true, null)).toBe('1h 1m');
+    expect(formatNativeDurationMs(3_661_000, 3, true, null)).toBe('1h 1m 1s');
+    expect(formatNativeDurationMs(3_661_000, 2, false, null)).toBe('1 hr 1 min');
+    expect(formatNativeDurationMs(Number.NaN, 2, true, null)).toBe('0ms');
+  });
+
+  it('compares SemVer 2.0.0 prerelease precedence identically to MonokSemverService (#35)', () => {
+    expect(compareNativeSemver2('1.0.0-alpha', '1.0.0', null)).toBe(-1);
+    expect(compareNativeSemver2('1.0.0-alpha.2', '1.0.0-alpha.10', null)).toBe(-1);
+    expect(compareNativeSemver2('1.0.0-1', '1.0.0-alpha', null)).toBe(-1);
+    expect(compareNativeSemver2('1.0.0+build.1', '1.0.0+build.2', null)).toBe(0);
+    expect(compareNativeSemver2('bad', '1.0.0', null)).toBeNull();
   });
 });

@@ -57,7 +57,13 @@
     "./sticky-header.css": "./dist/sticky-header.css",
     "./stepper-nav.css": "./dist/stepper-nav.css",
     "./file-size.css": "./dist/file-size.css",
-    "./shortcut-chord.css": "./dist/shortcut-chord.css"
+    "./shortcut-chord.css": "./dist/shortcut-chord.css",
+    "./masked-value.css": "./dist/masked-value.css",
+    "./queue-status.css": "./dist/queue-status.css",
+    "./slug-preview.css": "./dist/slug-preview.css",
+    "./page-slice.css": "./dist/page-slice.css",
+    "./csv-preview.css": "./dist/csv-preview.css",
+    "./quota-ratio.css": "./dist/quota-ratio.css"
   },
   "files": [
     "dist",

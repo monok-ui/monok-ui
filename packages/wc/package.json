@@ -673,6 +673,66 @@
       "types": "./dist/shortcut-chord-register.d.ts",
       "import": "./dist/shortcut-chord-register.js",
       "default": "./dist/shortcut-chord-register.js"
+    },
+    "./masked-value": {
+      "types": "./dist/masked-value.d.ts",
+      "import": "./dist/masked-value.js",
+      "default": "./dist/masked-value.js"
+    },
+    "./masked-value/register": {
+      "types": "./dist/masked-value-register.d.ts",
+      "import": "./dist/masked-value-register.js",
+      "default": "./dist/masked-value-register.js"
+    },
+    "./queue-status": {
+      "types": "./dist/queue-status.d.ts",
+      "import": "./dist/queue-status.js",
+      "default": "./dist/queue-status.js"
+    },
+    "./queue-status/register": {
+      "types": "./dist/queue-status-register.d.ts",
+      "import": "./dist/queue-status-register.js",
+      "default": "./dist/queue-status-register.js"
+    },
+    "./slug-preview": {
+      "types": "./dist/slug-preview.d.ts",
+      "import": "./dist/slug-preview.js",
+      "default": "./dist/slug-preview.js"
+    },
+    "./slug-preview/register": {
+      "types": "./dist/slug-preview-register.d.ts",
+      "import": "./dist/slug-preview-register.js",
+      "default": "./dist/slug-preview-register.js"
+    },
+    "./page-slice": {
+      "types": "./dist/page-slice.d.ts",
+      "import": "./dist/page-slice.js",
+      "default": "./dist/page-slice.js"
+    },
+    "./page-slice/register": {
+      "types": "./dist/page-slice-register.d.ts",
+      "import": "./dist/page-slice-register.js",
+      "default": "./dist/page-slice-register.js"
+    },
+    "./csv-preview": {
+      "types": "./dist/csv-preview.d.ts",
+      "import": "./dist/csv-preview.js",
+      "default": "./dist/csv-preview.js"
+    },
+    "./csv-preview/register": {
+      "types": "./dist/csv-preview-register.d.ts",
+      "import": "./dist/csv-preview-register.js",
+      "default": "./dist/csv-preview-register.js"
+    },
+    "./quota-ratio": {
+      "types": "./dist/quota-ratio.d.ts",
+      "import": "./dist/quota-ratio.js",
+      "default": "./dist/quota-ratio.js"
+    },
+    "./quota-ratio/register": {
+      "types": "./dist/quota-ratio-register.d.ts",
+      "import": "./dist/quota-ratio-register.js",
+      "default": "./dist/quota-ratio-register.js"
     }
   },
   "files": [

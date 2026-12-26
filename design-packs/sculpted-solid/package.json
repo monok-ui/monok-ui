@@ -71,6 +71,11 @@
     "./wave58.css": "./dist/wave58.css",
     "./wave59.css": "./dist/wave59.css",
     "./wave60.css": "./dist/wave60.css",
+    "./wave61.css": "./dist/wave61.css",
+    "./wave62.css": "./dist/wave62.css",
+    "./wave63.css": "./dist/wave63.css",
+    "./wave64.css": "./dist/wave64.css",
+    "./wave65.css": "./dist/wave65.css",
     "./a11y-webview.css": "./dist/a11y-webview.css",
     "./tokens.json": "./dist/tokens.native.json"
   },

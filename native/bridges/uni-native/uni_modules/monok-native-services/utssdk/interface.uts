@@ -375,3 +375,11 @@ export type ParsedIsoDate = {
 export type ParseIsoDate = (raw: string) => ParsedIsoDate;
 
 export type MaskPrivacyValue = (kind: 'last4' | 'email' | 'secret', raw: string) => string;
+
+export type SanitizeFilename = (raw: string, fallback?: string) => string;
+
+export type EscapeCsvCell = (raw: string, neutralizeFormulas?: boolean) => string;
+
+export type FormatDurationMs = (valueMs: number, maxUnits?: number, compact?: boolean) => string;
+
+export type CompareSemver2 = (lhs: string, rhs: string) => number | null;

@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   buildMpDesignClasses,
+  computeMpPageSlice,
   computeMpQuotaPercent,
   computeMpScrollSpyActive,
   createCarouselModel,
@@ -30,6 +31,7 @@ import {
   createMpSelectionModel,
   createMpShortcutRecorderModel,
   createMpSplitButtonModel,
+  createMpStepQueueModel,
   createMpStepsProgressModel,
   createMpStickyHeaderModel,
   createMpStopwatchModel,
@@ -38,10 +40,13 @@ import {
   createMpWizardModel,
   createPickerModel,
   createSwipeCellModel,
+  escapeMpCsvCell,
   evaluateMpPasswordStrength,
   calculateDayCount,
   clampIsoDate,
+  clampMpRatio,
   clampStepValue,
+  computeMpMeterStatus,
   formatCompactNumber,
   formatCountdownTime,
   formatCurrency,
@@ -57,12 +62,18 @@ import {
   getMpSwitchProps,
   getMpTargetCapabilities,
   isValidIsoDate,
+  maskMpEmail,
+  maskMpLast4,
+  maskMpSecret,
   normalizeMpHexColor,
   normalizeMpShortcutBinding,
   pickMpReadableCheckColor,
   pointerMpAngleFromCenter,
   resolveMpNavigationRailMode,
   resolveMpStickyElevation,
+  sanitizeMpFilename,
+  serializeMpCsvRow,
+  slugifyMp,
   truncateMpEnd,
   truncateMpMiddle,
   validateField,
@@ -3258,5 +3269,344 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     expect(truncateMpMiddle('abcdef', -3)).toBe('');
     expect(truncateMpMiddle('abcdef', 4, { keepEnd: 0 })).toBe('abc…');
     expect(truncateMpMiddle('abcdef', 5, { keepEnd: 99 })).toBe('a…def');
+  });
+
+  it('masks last4 values identically to MonokPrivacyMaskService in maskMpLast4', () => {
+    expect(maskMpLast4('')).toBe('');
+    expect(maskMpLast4('   ')).toBe('');
+    expect(maskMpLast4('12')).toBe('••');
+    expect(maskMpLast4('1234')).toBe('••••');
+    expect(maskMpLast4('4242 1234 5678 9012')).toBe('•••• 9012');
+    expect(maskMpLast4('4242123456789012', '*')).toBe('**** 9012');
+  });
+
+  it('masks emails and falls back to full secret masking on malformed input in maskMpEmail', () => {
+    expect(maskMpEmail('alice@example.com')).toBe('a***@example.com');
+    expect(maskMpEmail('a@example.com')).toBe('*@example.com');
+    expect(maskMpEmail('  bob@monok.ui  ')).toBe('b***@monok.ui');
+    expect(maskMpEmail('missing-at')).toBe('••••');
+    expect(maskMpEmail('@example.com')).toBe('••••');
+    expect(maskMpEmail('alice@')).toBe('••••');
+  });
+
+  it('masks secrets with configurable visiblePrefix/visibleSuffix in maskMpSecret', () => {
+    expect(maskMpSecret('')).toBe('');
+    expect(maskMpSecret('abc')).toBe('••••');
+    expect(maskMpSecret('123456789')).toBe('•••••••••');
+    expect(maskMpSecret('sk_live_1234567890')).toBe('sk_••••7890');
+    expect(maskMpSecret('tok_abcdef123456', 4, 2)).toBe('tok_••••56');
+    expect(maskMpSecret('tok_abcdef123456', 0, 0)).toBe('••••');
+    expect(maskMpSecret('tok_abcdef123456', Number.NaN, -3)).toBe('••••');
+  });
+
+  it('handles Unicode code points cleanly in privacy-mask helpers', () => {
+    expect(maskMpLast4('😀😁😂😃😄😅')).toBe('•••• 😂😃😄😅');
+    expect(maskMpEmail('😀name@example.com')).toBe('😀***@example.com');
+    expect(maskMpSecret('🔑ab123456789', 1, 3)).toBe('🔑••••789');
+  });
+
+  it('advances FIFO steps via completeActive, skipActive, and failActive in createMpStepQueueModel', () => {
+    const snapshots: Array<{ activeId: string | null; completed: number; failed: number }> = [];
+    const queue = createMpStepQueueModel({
+      items: [
+        { id: 'build', label: 'Build' },
+        { id: 'lint', label: 'Lint' },
+        { id: 'test', label: 'Test' },
+        { id: 'deploy', label: 'Deploy' },
+      ],
+      onChange: (snap) =>
+        snapshots.push({
+          activeId: snap.activeId,
+          completed: snap.completedCount,
+          failed: snap.failedCount,
+        }),
+    });
+
+    expect(queue.getSnapshot()).toMatchObject({
+      activeId: 'build',
+      completedCount: 0,
+      failedCount: 0,
+      isFinished: false,
+    });
+    expect(queue.getSnapshot().items.map((i) => i.status)).toEqual([
+      'active',
+      'pending',
+      'pending',
+      'pending',
+    ]);
+
+    expect(queue.completeActive()).toBe(true);
+    expect(queue.skipActive()).toBe(true);
+    expect(queue.failActive()).toBe(true);
+    expect(queue.completeActive()).toBe(true);
+    expect(queue.getSnapshot().items.map((i) => i.status)).toEqual([
+      'done',
+      'skipped',
+      'failed',
+      'done',
+    ]);
+    expect(queue.getSnapshot()).toMatchObject({
+      activeId: null,
+      completedCount: 3,
+      failedCount: 1,
+      isFinished: true,
+    });
+
+    // Once finished, further transitions return false
+    expect(queue.completeActive()).toBe(false);
+    expect(queue.skipActive()).toBe(false);
+    expect(queue.failActive()).toBe(false);
+    expect(snapshots).toHaveLength(4);
+  });
+
+  it('returns memoized frozen items arrays across unchanged reads in createMpStepQueueModel', () => {
+    const queue = createMpStepQueueModel({
+      items: [
+        { id: 'a', label: 'A' },
+        { id: 'b', label: 'B' },
+      ],
+    });
+
+    const first = queue.getSnapshot().items;
+    const second = queue.getSnapshot().items;
+    expect(first).toBe(second);
+    expect(Object.isFrozen(first)).toBe(true);
+    expect(Object.isFrozen(first[0])).toBe(true);
+
+    queue.completeActive();
+    const afterStep = queue.getSnapshot().items;
+    expect(afterStep).not.toBe(first);
+    expect(afterStep).toBe(queue.getSnapshot().items);
+    expect(Object.isFrozen(afterStep)).toBe(true);
+    expect(Object.isFrozen(afterStep[0])).toBe(true);
+  });
+
+  it('resets workflow steps cleanly and handles empty queues in createMpStepQueueModel', () => {
+    const queue = createMpStepQueueModel({
+      items: [
+        { id: 's1', label: 'Step 1' },
+        { id: 's2', label: 'Step 2' },
+      ],
+    });
+
+    queue.failActive();
+    queue.completeActive();
+    expect(queue.getSnapshot().isFinished).toBe(true);
+
+    queue.reset();
+    expect(queue.getSnapshot()).toMatchObject({
+      activeId: 's1',
+      completedCount: 0,
+      failedCount: 0,
+      isFinished: false,
+    });
+    expect(queue.getSnapshot().items.map((i) => i.status)).toEqual(['active', 'pending']);
+
+    const empty = createMpStepQueueModel({ items: [] });
+    expect(empty.getSnapshot()).toEqual({
+      items: [],
+      activeId: null,
+      completedCount: 0,
+      failedCount: 0,
+      isFinished: true,
+    });
+    expect(empty.completeActive()).toBe(false);
+  });
+
+  it('notifies and unsubscribes cleanly in createMpStepQueueModel', () => {
+    const seen: Array<string | null> = [];
+    const queue = createMpStepQueueModel({
+      items: [
+        { id: 'one', label: 'One' },
+        { id: 'two', label: 'Two' },
+      ],
+    });
+
+    const unsub = queue.subscribe((snap) => seen.push(snap.activeId));
+    queue.completeActive();
+    unsub();
+    queue.completeActive();
+    expect(seen).toEqual(['two']);
+  });
+
+  it('lowercases, collapses separators, and trims hyphens in slugifyMp', () => {
+    expect(slugifyMp('  Hello, Monok UI! v2.0  ')).toBe('hello-monok-ui-v2-0');
+    expect(slugifyMp('___A & B / C___')).toBe('a-b-c');
+    expect(slugifyMp('!!!')).toBe('');
+    expect(slugifyMp('')).toBe('');
+  });
+
+  it('enforces maxLength and clamps invalid caps in slugifyMp', () => {
+    expect(slugifyMp('alpha-beta-gamma', 11)).toBe('alpha-beta');
+    expect(slugifyMp('alpha-beta-gamma', 10)).toBe('alpha-beta');
+    expect(slugifyMp('abcdef', 0)).toBe('a');
+    expect(slugifyMp('abcdef', -5)).toBe('a');
+    expect(slugifyMp('hello world', Number.NaN)).toBe('hello-world');
+  });
+
+  it('strips illegal/control chars and trailing dots/spaces in sanitizeMpFilename', () => {
+    expect(sanitizeMpFilename('  my/file:name*?"<>|.md..  ')).toBe('myfilename.md');
+    expect(sanitizeMpFilename('bad\u0000name\u001f\u007f.txt')).toBe('badname.txt');
+    expect(sanitizeMpFilename('   ', 'report')).toBe('report');
+    expect(sanitizeMpFilename('...   ')).toBe('export');
+  });
+
+  it('prefixes Windows reserved names and caps length at 120 chars in sanitizeMpFilename', () => {
+    expect(sanitizeMpFilename('CON')).toBe('_CON');
+    expect(sanitizeMpFilename('nul.tar.gz')).toBe('_nul.tar.gz');
+    expect(sanitizeMpFilename('Com9.log')).toBe('_Com9.log');
+    expect(sanitizeMpFilename('lpt1')).toBe('_lpt1');
+    expect(sanitizeMpFilename('console.log')).toBe('console.log');
+    expect(sanitizeMpFilename('a'.repeat(150)).length).toBe(120);
+  });
+
+  it('computes middle page indices and 1-based range bounds in computeMpPageSlice', () => {
+    expect(computeMpPageSlice({ total: 42, page: 2, pageSize: 10 })).toEqual({
+      page: 2,
+      pageSize: 10,
+      totalPages: 5,
+      startIndex: 10,
+      endIndexExclusive: 20,
+      rangeStart: 11,
+      rangeEnd: 20,
+    });
+  });
+
+  it('handles partial final pages and clamps out-of-range page numbers in computeMpPageSlice', () => {
+    expect(computeMpPageSlice({ total: 42, page: 99, pageSize: 10 })).toEqual({
+      page: 5,
+      pageSize: 10,
+      totalPages: 5,
+      startIndex: 40,
+      endIndexExclusive: 42,
+      rangeStart: 41,
+      rangeEnd: 42,
+    });
+    expect(computeMpPageSlice({ total: 42, page: -3, pageSize: 10 }).page).toBe(1);
+    expect(computeMpPageSlice({ total: 42, page: Number.NaN, pageSize: 10 }).page).toBe(1);
+  });
+
+  it('returns zeroed range for empty, negative, or non-finite total in computeMpPageSlice', () => {
+    const expected = {
+      page: 1,
+      pageSize: 10,
+      totalPages: 1,
+      startIndex: 0,
+      endIndexExclusive: 0,
+      rangeStart: 0,
+      rangeEnd: 0,
+    };
+    expect(computeMpPageSlice({ total: 0, page: 3, pageSize: 10 })).toEqual(expected);
+    expect(computeMpPageSlice({ total: -10, page: 1, pageSize: 10 })).toEqual(expected);
+    expect(computeMpPageSlice({ total: Number.POSITIVE_INFINITY, page: 2, pageSize: 10 })).toEqual(expected);
+  });
+
+  it('falls back to pageSize 10 on invalid pageSize and floors fractional inputs in computeMpPageSlice', () => {
+    expect(computeMpPageSlice({ total: 25.9, page: 2.7, pageSize: 0 })).toEqual({
+      page: 2,
+      pageSize: 10,
+      totalPages: 3,
+      startIndex: 10,
+      endIndexExclusive: 20,
+      rangeStart: 11,
+      rangeEnd: 20,
+    });
+    expect(computeMpPageSlice({ total: 25, page: 1, pageSize: Number.NaN }).pageSize).toBe(10);
+    expect(computeMpPageSlice({ total: 25, page: 1, pageSize: -4 }).pageSize).toBe(10);
+  });
+
+  it('neutralizes OWASP ASCII formula leads with single-quote prefix and RFC 4180 quotes in escapeMpCsvCell', () => {
+    expect(escapeMpCsvCell('=SUM(A1:A2)')).toBe('"\'=SUM(A1:A2)"');
+    expect(escapeMpCsvCell('+1+1')).toBe('"\'+1+1"');
+    expect(escapeMpCsvCell('-cmd')).toBe('"\'-cmd"');
+    expect(escapeMpCsvCell('@user')).toBe('"\'@user"');
+    expect(escapeMpCsvCell('\tlead')).toBe('"\'\tlead"');
+    expect(escapeMpCsvCell('\rlead')).toBe('"\'\rlead"');
+    expect(escapeMpCsvCell('\nlead')).toBe('"\'\nlead"');
+  });
+
+  it('neutralizes full-width formula leads and escapes RFC 4180 quotes, commas, and newlines in escapeMpCsvCell', () => {
+    expect(escapeMpCsvCell('＝1+1')).toBe('"\'＝1+1"');
+    expect(escapeMpCsvCell('＋cmd')).toBe('"\'＋cmd"');
+    expect(escapeMpCsvCell('－1')).toBe('"\'－1"');
+    expect(escapeMpCsvCell('＠foo')).toBe('"\'＠foo"');
+    expect(escapeMpCsvCell('hello, "world"\nline2')).toBe('"hello, ""world""\nline2"');
+  });
+
+  it('handles nullish/primitive cells and neutralizeFormulas: false in escapeMpCsvCell', () => {
+    expect(escapeMpCsvCell(null)).toBe('');
+    expect(escapeMpCsvCell(undefined)).toBe('');
+    expect(escapeMpCsvCell(42)).toBe('42');
+    expect(escapeMpCsvCell(true)).toBe('true');
+    expect(escapeMpCsvCell('=1+1', { neutralizeFormulas: false })).toBe('=1+1');
+    expect(escapeMpCsvCell('=1,"2"', { neutralizeFormulas: false })).toBe('"=1,""2"""');
+  });
+
+  it('serializes mixed CSV rows cleanly in serializeMpCsvRow', () => {
+    expect(serializeMpCsvRow(['name', '=HYPERLINK("x")', 'a,b', null, 7])).toBe(
+      'name,"\'=HYPERLINK(""x"")","a,b",,7'
+    );
+    expect(
+      serializeMpCsvRow(['=1+1', 'plain'], { neutralizeFormulas: false })
+    ).toBe('=1+1,plain');
+  });
+
+  it('clamps finite values and calculates ratio and rounded percent in clampMpRatio', () => {
+    expect(clampMpRatio({ value: 25, min: 0, max: 50 })).toEqual({
+      value: 25,
+      ratio: 0.5,
+      percent: 50,
+    });
+    expect(clampMpRatio({ value: -10, min: 0, max: 100 })).toEqual({
+      value: 0,
+      ratio: 0,
+      percent: 0,
+    });
+    expect(clampMpRatio({ value: 150, min: 0, max: 100 })).toEqual({
+      value: 100,
+      ratio: 1,
+      percent: 100,
+    });
+    expect(clampMpRatio({ value: 1, min: 0, max: 3 }).percent).toBe(33);
+  });
+
+  it('guards NaN, Infinity, and inverted/equal bounds in clampMpRatio', () => {
+    expect(clampMpRatio({ value: Number.NaN, min: 10, max: 50 })).toEqual({
+      value: 10,
+      ratio: 0,
+      percent: 0,
+    });
+    expect(clampMpRatio({ value: Number.POSITIVE_INFINITY, min: 0, max: 10 })).toEqual({
+      value: 0,
+      ratio: 0,
+      percent: 0,
+    });
+    expect(clampMpRatio({ value: 20, min: 10, max: 10 })).toEqual({
+      value: 11,
+      ratio: 1,
+      percent: 100,
+    });
+    expect(clampMpRatio({ value: 20, min: 10, max: 2 })).toEqual({
+      value: 11,
+      ratio: 1,
+      percent: 100,
+    });
+  });
+
+  it('classifies optimum, suboptimum, and even-less-good for center and low optimum in computeMpMeterStatus', () => {
+    expect(computeMpMeterStatus({ value: 50, low: 20, high: 80, optimum: 50 })).toBe('optimum');
+    expect(computeMpMeterStatus({ value: 10, low: 20, high: 80, optimum: 50 })).toBe('suboptimum');
+    expect(computeMpMeterStatus({ value: 90, low: 20, high: 80, optimum: 50 })).toBe('suboptimum');
+    expect(computeMpMeterStatus({ value: 10, low: 20, high: 80, optimum: 10 })).toBe('optimum');
+    expect(computeMpMeterStatus({ value: 50, low: 20, high: 80, optimum: 10 })).toBe('suboptimum');
+    expect(computeMpMeterStatus({ value: 90, low: 20, high: 80, optimum: 10 })).toBe('even-less-good');
+  });
+
+  it('classifies high optimum and clamps out-of-range thresholds in computeMpMeterStatus', () => {
+    expect(computeMpMeterStatus({ value: 90, low: 20, high: 80, optimum: 95 })).toBe('optimum');
+    expect(computeMpMeterStatus({ value: 50, low: 20, high: 80, optimum: 95 })).toBe('suboptimum');
+    expect(computeMpMeterStatus({ value: 10, low: 20, high: 80, optimum: 95 })).toBe('even-less-good');
+    expect(computeMpMeterStatus({ value: 90, min: 0, max: 100, low: 60, high: 40, optimum: 200 })).toBe('optimum');
+    expect(computeMpMeterStatus({ value: 10, min: 0, max: 100, low: 60, high: 40, optimum: 200 })).toBe('even-less-good');
   });
 });

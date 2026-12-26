@@ -58,7 +58,26 @@ import {
   DeviceInfoSnapshot,
   GetDeviceInfoSnapshot,
   AccessibilityPreferencesSnapshot,
-  GetAccessibilitySnapshot
+  GetAccessibilitySnapshot,
+  KeyboardInsetSnapshot,
+  GetKeyboardInsetSnapshot,
+  PermissionCapability,
+  PermissionState,
+  PermissionStatusSnapshot,
+  GetPermissionStatus,
+  ParsedDeepLink,
+  ParseDeepLink,
+  StorageEnvelopeCheck,
+  ValidateStorageEnvelope,
+  ContrastReport,
+  ComputeContrastRatio,
+  ParsedIsoDate,
+  ParseIsoDate,
+  MaskPrivacyValue,
+  SanitizeFilename,
+  EscapeCsvCell,
+  FormatDurationMs,
+  CompareSemver2
 } from '../interface.uts';
 
 export const triggerHaptic: TriggerHaptic = function (style: MonokHapticStyle): boolean {
@@ -566,4 +585,78 @@ export const maskPrivacyValue: MaskPrivacyValue = function (kind: 'last4' | 'ema
     return (at <= 1 ? '*' : trimmed[0] + '***') + '@' + trimmed.slice(at + 1);
   }
   return trimmed.length <= 9 ? '•'.repeat(Math.max(4, trimmed.length)) : trimmed.slice(0, 3) + '••••' + trimmed.slice(-4);
+};
+
+export const sanitizeFilename: SanitizeFilename = function (raw: string, fallback: string = 'export'): string {
+  let cleaned = raw.trim().replace(/[/\\:*?"<>|\u0000-\u001f\u007f]/g, '').replace(/[. ]+$/g, '');
+  if (cleaned.length == 0) cleaned = fallback;
+  const stem = cleaned.split('.')[0].toLowerCase();
+  if (['con', 'prn', 'aux', 'nul', 'com1', 'com2', 'com3', 'com4', 'com5', 'com6', 'com7', 'com8', 'com9', 'lpt1', 'lpt2', 'lpt3', 'lpt4', 'lpt5', 'lpt6', 'lpt7', 'lpt8', 'lpt9'].includes(stem)) {
+    cleaned = '_' + cleaned;
+  }
+  return cleaned.length > 120 ? cleaned.slice(0, 120) : cleaned;
+};
+
+export const escapeCsvCell: EscapeCsvCell = function (raw: string, neutralizeFormulas: boolean = true): string {
+  const shouldNeutralize = neutralizeFormulas && /^[=+\-@\t\r\n\uFF1D\uFF0B\uFF0D\uFF20]/.test(raw);
+  const neutralized = shouldNeutralize ? "'" + raw : raw;
+  if (!shouldNeutralize && !/[,"\r\n]/.test(neutralized)) return neutralized;
+  return '"' + neutralized.replace(/"/g, '""') + '"';
+};
+
+export const formatDurationMs: FormatDurationMs = function (valueMs: number, maxUnits: number = 2, compact: boolean = true): string {
+  if (!Number.isFinite(valueMs)) return compact ? '0ms' : '0 ms';
+  let remaining = Math.max(0, Math.floor(Math.abs(valueMs)));
+  if (remaining == 0) return compact ? '0ms' : '0 ms';
+  const cap = Math.max(1, Math.floor(maxUnits));
+  const units = [
+    { ms: 86400000, c: 'd', v: 'day' },
+    { ms: 3600000, c: 'h', v: 'hr' },
+    { ms: 60000, c: 'm', v: 'min' },
+    { ms: 1000, c: 's', v: 'sec' },
+    { ms: 1, c: 'ms', v: 'ms' }
+  ];
+  const parts: string[] = [];
+  for (const u of units) {
+    if (remaining >= u.ms || (u.ms == 1 && parts.length == 0)) {
+      const cnt = Math.floor(remaining / u.ms);
+      remaining = remaining % u.ms;
+      parts.push(compact ? `${cnt}${u.c}` : `${cnt} ${u.v}`);
+      if (parts.length >= cap) break;
+    }
+  }
+  return parts.join(' ');
+};
+
+export const compareSemver2: CompareSemver2 = function (lhs: string, rhs: string): number | null {
+  const parse = (raw: string): { core: number[]; pre: string[] } | null => {
+    const cleaned = raw.trim().replace(/^[vV]/, '').split('+')[0];
+    const dash = cleaned.indexOf('-');
+    const c = (dash >= 0 ? cleaned.slice(0, dash) : cleaned).split('.');
+    if (c.length != 3 || !c.every((p) => /^\d+$/.test(p))) return null;
+    const pre = dash >= 0 && dash + 1 < cleaned.length ? cleaned.slice(dash + 1).split('.') : [];
+    return { core: c.map((p) => parseInt(p, 10)), pre };
+  };
+  const a = parse(lhs);
+  const b = parse(rhs);
+  if (a == null || b == null) return null;
+  for (let i = 0; i < 3; i++) {
+    if (a!.core[i] != b!.core[i]) return a!.core[i] < b!.core[i] ? -1 : 1;
+  }
+  if (a!.pre.length == 0 && b!.pre.length == 0) return 0;
+  if (a!.pre.length == 0) return 1;
+  if (b!.pre.length == 0) return -1;
+  const n = Math.min(a!.pre.length, b!.pre.length);
+  for (let i = 0; i < n; i++) {
+    const x = a!.pre[i];
+    const y = b!.pre[i];
+    if (x == y) continue;
+    const xn = /^\d+$/.test(x);
+    const yn = /^\d+$/.test(y);
+    if (xn && yn) return parseInt(x, 10) < parseInt(y, 10) ? -1 : 1;
+    if (xn) return -1;
+    if (yn) return 1;
+    return x < y ? -1 : 1;
+  }
+  return a!.pre.length == b!.pre.length ? 0 : a!.pre.length < b!.pre.length ? -1 : 1;
 };

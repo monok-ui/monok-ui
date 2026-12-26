@@ -11,35 +11,35 @@
 
 ```text
 packages/
-├── core/              # Zero-DOM behavior kernel + 120 named subpaths milestone! (121 exports incl. url-query, retry-backoff, privacy-mask, step-queue, byte-format, debounce-query, text-truncate, shortcut-match, scroll-lock, stepper-nav, sticky-header, batch-select, scroll-spy, hotkey-scope, focus-scope, action-bar, copy-feedback, steps-progress, unified-timer, inline-notice, segment-group, json-tree, listbox, qr-card, marquee, color-area, confirm-queue, stepper-form, disclosure-group, inline-confirm, undo-toast, countdown-button, idle-timer, split-button, floating-panel, filter-builder, stopwatch, shortcut-recorder, angle-slider, grid-list, network-status, notification-inbox, streaming-buffer, drop-zone, progress-circle, range-slider, menubar, search-field, color-swatch, navigation-rail, time-field, callout, password-strength, pull-refresh, async-validator, relative-time, avatar, toast promise/dedupe, breadcrumbs, long-press, tag-input, i18n, meter, reorder, toolbar)
+├── core/              # Zero-DOM behavior kernel + 130 named subpaths milestone! (131 exports incl. slug-utils, chunk-pager, csv-safe, ratio-clamp, duration-format, safe-redirect, initials-avatar, env-key-validate, semver-2, file-accept, url-query, retry-backoff, privacy-mask, step-queue, byte-format, debounce-query, text-truncate, shortcut-match, scroll-lock, stepper-nav, sticky-header, batch-select, scroll-spy, hotkey-scope, focus-scope, action-bar, copy-feedback, steps-progress, unified-timer, inline-notice, segment-group, json-tree, listbox, qr-card, marquee, color-area, confirm-queue, stepper-form, disclosure-group, inline-confirm, undo-toast, countdown-button, idle-timer, split-button, floating-panel, filter-builder, stopwatch, shortcut-recorder, angle-slider, grid-list, network-status, notification-inbox, streaming-buffer, drop-zone, progress-circle, range-slider, menubar, search-field, color-swatch, navigation-rail, time-field, callout, password-strength, pull-refresh, async-validator, relative-time, avatar, toast promise/dedupe, breadcrumbs, long-press, tag-input, i18n, meter, reorder, toolbar)
 ├── dom/               # Shared per-document OverlayManager + LiveAnnouncer ZWSP singleton + Hotkeys binder + ErrorSummary focus + SSR media/clipboard helpers + IME guards
 ├── tokens/            # Open 3-tier Token Compiler (Web CSS, MP WXSS, RN TS, Native JSON) + Design Pack diff + strict WCAG 2.1 (0.04045) checker
 ├── styles/            # Official default Sculpted Solid CSS/WXSS & compact RN style re-exports
-├── react/             # React 18/19 adapter ('use client' 100%, IME 100%, 0 physical inline styles, Waves 1–60, 187 registry targets)
-├── vue/               # Vue 3.5+ adapter (useId, IME 100%, 0 physical inline styles, Waves 1–60 parity, 145 registry targets)
-├── angular/           # Angular 17–19 Signals adapter + real CVA (84 standalone components, 72 registry targets)
-├── react-native/      # RN adapter (50 registry targets milestone! incl. wave37/wave42/wave48/wave50/wave55, 120Hz Sheet, 31/31 native bridge parity)
-├── mp/                # uni-app & Mini-Program connector (43 zero-DOM modules, 106 easycom SFCs, 119 tests)
-├── wc/                # Tier-2 non-destructive Light DOM Web Components (66 elements + /register, 155 tests; Svelte 5/Solid/Astro/Vanilla interop)
+├── react/             # React 18/19 adapter ('use client' 100%, IME 100%, 0 physical inline styles, Waves 1–65, 208 registry targets milestone!)
+├── vue/               # Vue 3.5+ adapter (useId, IME 100%, 0 physical inline styles, Waves 1–65 parity, 156 registry targets)
+├── angular/           # Angular 17–19 Signals adapter + real CVA (94 standalone components, 78 registry targets)
+├── react-native/      # RN adapter (52 registry targets incl. wave37/wave42/wave48/wave50/wave55/wave65, 120Hz Sheet, 35/35 native bridge parity)
+├── mp/                # uni-app & Mini-Program connector (49 zero-DOM modules, 118 easycom SFCs, 143 tests)
+├── wc/                # Tier-2 non-destructive Light DOM Web Components (72 elements + /register, 179 tests; Svelte 5/Solid/Astro/Vanilla interop)
 ├── registry-schema/   # Strict TypeScript schemas & validators (monok.manifest.json, monok.lock, VerificationRecord)
 ├── cli/               # Declarative monok CLI (init, list, search ranked --json, stats --json, doctor, validate, inspect, add, status, diff)
 ├── mcp/               # Read-only stdio JSON-RPC 2.0 MCP server (5 tools incl. ranked search_components & compare_design_packs) + llms.txt generator
-└── conformance/       # Automated cross-framework, IME, Hotkeys, Wizard, History, UrlQuery/Backoff, PrivacyMask/StepQueue Vitest suite (230 tests; 556 repo-wide across 81 files)
+└── conformance/       # Automated cross-framework, IME, Hotkeys, Wizard, History, CSV/Redirect/SemVer2 Vitest suite (245 tests; 623 repo-wide across 86 files!)
 
 design-packs/
-├── sculpted-solid/    # Official zero-blur flagship Design Pack (crisp/matte/warm, 50 component CSS modules milestone! + WXSS, prefers-contrast, scrollbar-gutter, field-sizing, RTL logical CSS, forced-colors HCM)
-├── editorial/         # Second Design Pack (zero-blur, 48 component stylesheets under --mk-editorial-*, RTL logical CSS, forced-colors HCM)
-└── liquid-glass/      # Optional 3rd Design Pack (47 optical stylesheets + @supports / reduced-transparency / forced-colors fallbacks)
+├── sculpted-solid/    # Official zero-blur flagship Design Pack (crisp/matte/warm, 55 component CSS modules milestone! + WXSS, prefers-contrast, scrollbar-gutter, field-sizing, RTL logical CSS, forced-colors HCM)
+├── editorial/         # Second Design Pack (zero-blur, 54 component stylesheets under --mk-editorial-*, RTL logical CSS, forced-colors HCM)
+└── liquid-glass/      # Optional 3rd Design Pack (53 optical stylesheets + @supports / reduced-transparency / forced-colors fallbacks)
 
 native/
-├── ios/               # Pure Swift MonokNativeCore (31 modules incl. DateFormat, PrivacyMask; Tahoe Swift 6.3.3 32/32 warning-free + Simulator BUILD SUCCEEDED)
-├── android/           # Pure Kotlin monok.core (31 modules incl. DateFormat, PrivacyMask; Tahoe kotlinc android-36 -Werror + JDK 17 JVM 182/182)
+├── ios/               # Pure Swift MonokNativeCore (35 modules milestone incl. Slug, CsvEscape, Duration, Semver; Tahoe Swift 6.3.3 36/36 warning-free + Simulator BUILD SUCCEEDED)
+├── android/           # Pure Kotlin monok.core (35 modules milestone incl. Slug, CsvEscape, Duration, Semver; Tahoe kotlinc android-36 -Werror + JDK 17 JVM 206/206)
 └── bridges/
-    ├── rn-native/     # @monok-ui/rn-native Expo Modules bridge (31/31 module parity, 27/27 Vitest)
-    └── uni-native/    # uni_modules/monok-native-services UTS plugin (31/31 module parity across iOS/Android/MP-Weixin/Web)
+    ├── rn-native/     # @monok-ui/rn-native Expo Modules bridge (35/35 module parity, 31/31 Vitest)
+    └── uni-native/    # uni_modules/monok-native-services UTS plugin (35/35 module parity across iOS/Android/MP-Weixin/Web)
 
-registry/              # 194 MIT manifests (468 target impls, 400 verified exports milestone!, 197 hashed/verified source files, 31 community templates), index.json & llms.txt
-website/               # Independent lightweight static marketplace website prototype (zero backend DB, EN/中文/العربية, auto-RTL, URL query sync, Export Filtered JSON, detail modal focus trap + Arrow nav, ranked search + sort, pack compare, trust ribbon, Has Native & @community filters, Copy AI Context, ? shortcuts, 702 smoke checks!)
+registry/              # 210 MIT manifests (508 target impls milestone!, 430 verified exports, 225 hashed/verified source files, 36 community templates), index.json & llms.txt
+website/               # Independent lightweight static marketplace website prototype (zero backend DB, EN/中文/العربية, auto-RTL, URL query sync, Export Filtered JSON, detail modal focus trap + Arrow nav, ranked search + sort, pack compare, trust ribbon, Has Native & @community filters, Copy AI Context, ? shortcuts, 796 smoke checks!)
 skills/                # Official distributable Agent Skills (monok-use, monok-author)
 scripts/               # 7 mechanical verification gates (agent-notes, md-links, package-boundaries, token-contrast, registry-exports, manifest-hashes, adapter-invariants)
 ```

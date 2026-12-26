@@ -684,4 +684,39 @@ final class MonokNativeCoreTests: XCTestCase {
         XCTAssertEqual(MonokPrivacyMaskService.maskSecret("sk_live_abcdefgh1234"), "sk_••••1234")
         XCTAssertEqual(MonokPrivacyMaskService.maskSecret("short"), "•••••")
     }
+
+    func testSlugServiceSanitizesFilenamesAndWindowsReservedNames() {
+        XCTAssertEqual(MonokSlugService.slugify("  Monok UI v2.0!  "), "monok-ui-v2-0")
+        XCTAssertEqual(MonokSlugService.sanitizeFilename("report:2026/Q4?.pdf"), "report2026Q4.pdf")
+        XCTAssertEqual(MonokSlugService.sanitizeFilename("CON.txt"), "_CON.txt")
+        XCTAssertEqual(MonokSlugService.sanitizeFilename("nul"), "_nul")
+        XCTAssertEqual(MonokSlugService.sanitizeFilename("   ...  "), "export")
+    }
+
+    func testCsvEscapeServiceNeutralizesFormulasAndEscapesRfc4180() {
+        XCTAssertEqual(MonokCsvEscapeService.escapeCell("plain"), "plain")
+        XCTAssertEqual(MonokCsvEscapeService.escapeCell("a,b\"c"), "\"a,b\"\"c\"")
+        XCTAssertEqual(MonokCsvEscapeService.escapeCell("=SUM(A1:A2)"), "\"'=SUM(A1:A2)\"")
+        XCTAssertEqual(MonokCsvEscapeService.escapeCell("\t=cmd"), "\"'\t=cmd\"")
+        XCTAssertEqual(MonokCsvEscapeService.escapeCell("\u{FF1D}1+1"), "\"'\u{FF1D}1+1\"")
+        XCTAssertEqual(MonokCsvEscapeService.serializeRow(["ok", "@evil", "a,b"]), "ok,\"'@evil\",\"a,b\"")
+    }
+
+    func testDurationServiceFormatsCompactAndVerboseMillis() {
+        XCTAssertEqual(MonokDurationService.formatMs(0), "0ms")
+        XCTAssertEqual(MonokDurationService.formatMs(420), "420ms")
+        XCTAssertEqual(MonokDurationService.formatMs(3_661_000), "1h 1m")
+        XCTAssertEqual(MonokDurationService.formatMs(3_661_000, maxUnits: 3), "1h 1m 1s")
+        XCTAssertEqual(MonokDurationService.formatMs(3_661_000, compact: false), "1 hr 1 min")
+        XCTAssertEqual(MonokDurationService.formatMs(Double.nan), "0ms")
+    }
+
+    func testSemverServiceImplementsFullSemver2Precedence() {
+        XCTAssertEqual(MonokSemverService.compare("1.0.0-alpha", "1.0.0"), -1)
+        XCTAssertEqual(MonokSemverService.compare("1.0.0-alpha.2", "1.0.0-alpha.10"), -1)
+        XCTAssertEqual(MonokSemverService.compare("1.0.0-1", "1.0.0-alpha"), -1)
+        XCTAssertEqual(MonokSemverService.compare("1.0.0+build.1", "1.0.0+build.2"), 0)
+        XCTAssertEqual(MonokSemverService.compare("v2.0.0", "1.9.9"), 1)
+        XCTAssertNil(MonokSemverService.compare("bad", "1.0.0"))
+    }
 }

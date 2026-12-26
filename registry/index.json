@@ -335,6 +335,49 @@
       }
     },
     {
+      "id": "@community/audit-export-card",
+      "name": "Audit Export Card",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok Community Example",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/audit-export-card.manifest.json",
+      "ai": {
+        "summary": "33rd independent community template (200th MIT manifest milestone): zero-blur audit log export card highlighting CSV/JSONL format, OWASP formula-safe pill, tabular event count, retention window, optional disabled-aware export trigger, RTL logical CSS, and forced-colors mode.",
+        "useWhen": [
+          "Offering CSV or JSONL audit-log exports with explicit formula-injection safety cues in enterprise admin settings"
+        ],
+        "avoidWhen": [
+          "Full data table toolbar or multi-step import wizards"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "community",
+        "records": []
+      }
+    },
+    {
       "id": "@community/audit-log-entry",
       "name": "Audit Log Entry",
       "version": "0.1.0",
@@ -696,6 +739,110 @@
       }
     },
     {
+      "id": "@monok/chunk-pager",
+      "name": "Chunk Pager & Slug Preview Badge",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/chunk-pager.manifest.json",
+      "ai": {
+        "summary": "Zero-DOM deterministic page-slice range calculator paired with SlugPreviewBadge and PageSliceReadout components across React, Vue, and Angular.",
+        "useWhen": [
+          "Displaying clamped '11–20 of 42' range readouts alongside paginated tables or live URL slug previews in publishing forms"
+        ],
+        "avoidWhen": [
+          "Full page-button navigation controls (use @monok/pagination)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "core-es2022",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@community/ci-build-row",
+      "name": "CI Build Row",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok Community Example",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/ci-build-row.manifest.json",
+      "ai": {
+        "summary": "34th independent community template: zero-blur CI workflow run row showing status indicator dot, branch pill, short commit SHA, tabular runtime duration, RTL logical CSS, and forced-colors mode.",
+        "useWhen": [
+          "Listing pipeline, build, or deployment workflow runs with compact status and runtime metrics"
+        ],
+        "avoidWhen": [
+          "Full multi-step log viewers or deployment rollback banners (use @community/rollback-banner)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "community",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/color-area",
       "name": "Color Area (2D)",
       "version": "0.1.0",
@@ -1005,6 +1152,39 @@
       }
     },
     {
+      "id": "@monok/csv-safe",
+      "name": "OWASP Formula-Safe RFC 4180 CSV Serializer",
+      "version": "0.1.0",
+      "kind": "behavior-contract",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "manifestPath": "manifests/csv-safe.manifest.json",
+      "ai": {
+        "summary": "Zero-DOM ES2022 RFC 4180 CSV cell/row/table serializer with OWASP formula-injection neutralization (single-quote prefix before ASCII = + - @ \\t \\r \\n and full-width ＝ ＋ － ＠) matching Swift/Kotlin MonokCsvEscapeService (#33).",
+        "useWhen": [
+          "Exporting user-generated rows to CSV from data tables, audit logs, or billing views safely for Excel/Sheets/LibreOffice"
+        ],
+        "avoidWhen": [
+          "Binary XLSX/PDF workbook generation or charting exports"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "core-es2022",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/date-range",
       "name": "UTC DateRange Presets Contract",
       "version": "0.2.0",
@@ -1217,6 +1397,49 @@
       }
     },
     {
+      "id": "@community/domain-verify-card",
+      "name": "Domain Verify Card",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok Community Example",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/domain-verify-card.manifest.json",
+      "ai": {
+        "summary": "36th independent community template (500+ target implementations milestone!): zero-blur custom-domain DNS verification card showing hostname, TXT/CNAME verification status pill, optional last-checked timestamp, RTL logical CSS, and forced-colors mode.",
+        "useWhen": [
+          "Showing custom domain TLS/DNS verification status inside workspace domain settings"
+        ],
+        "avoidWhen": [
+          "Full editable DNS zone record tables (use @community/dns-record-row)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "community",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/drop-zone",
       "name": "DropZone",
       "version": "0.2.0",
@@ -1239,6 +1462,67 @@
         ]
       },
       "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/duration-format",
+      "name": "Duration Formatter & Duration Badge",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/duration-format.manifest.json",
+      "ai": {
+        "summary": "Zero-DOM millisecond duration formatter paired with tabular-nums DurationBadge (with exact ms title/aria-label) and SafeRedirectLink across React, Vue, and Angular.",
+        "useWhen": [
+          "Displaying CI build durations, request latencies, or task runtimes in monospace/tabular pills"
+        ],
+        "avoidWhen": [
+          "Live ticking countdown clocks (use @monok/countdown)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "core-es2022",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
         {
           "id": "react-web",
           "target": {
@@ -1397,6 +1681,67 @@
       }
     },
     {
+      "id": "@monok/env-key-validate",
+      "name": "POSIX Env-Key Validator",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/env-key-validate.manifest.json",
+      "ai": {
+        "summary": "Zero-DOM POSIX environment-variable key validator flagging invalid syntax, oversized names, and high-impact runtime keys (PATH, LD_PRELOAD, NODE_OPTIONS) with React/Vue/Angular status badges.",
+        "useWhen": [
+          "Validating user-entered environment variable names inside CI/CD, deployment, or secrets forms"
+        ],
+        "avoidWhen": [
+          "Encrypting or storing secret values client-side"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "core-es2022",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@community/env-var-row",
       "name": "Env Var Row",
       "version": "0.1.0",
@@ -1479,6 +1824,39 @@
       ],
       "verification": {
         "highestTier": "community",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/file-accept",
+      "name": "Advisory Upload Accept Matcher",
+      "version": "0.1.0",
+      "kind": "behavior-contract",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "manifestPath": "manifests/file-accept.manifest.json",
+      "ai": {
+        "summary": "Zero-DOM ES2022 advisory client-side extension and MIME wildcard matcher (UX affordance only — never a security control; server-side magic-byte inspection remains mandatory).",
+        "useWhen": [
+          "Providing immediate client-side feedback for file dropzones matching react-dropzone/Uppy accept patterns"
+        ],
+        "avoidWhen": [
+          "Treating client-reported MIME headers or extensions as a security trust boundary"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "core-es2022",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
         "records": []
       }
     },
@@ -2129,6 +2507,67 @@
       ],
       "verification": {
         "highestTier": "community",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/initials-avatar",
+      "name": "Unicode-Safe Initials Avatar Chip",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/initials-avatar.manifest.json",
+      "ai": {
+        "summary": "Zero-DOM Unicode code-point initials extractor and deterministic FNV-1a tone slot picker paired with InitialsChip and EnvKeyStatusBadge across React, Vue, and Angular.",
+        "useWhen": [
+          "Rendering deterministic SSR-safe fallback avatar chips when user profile images are absent"
+        ],
+        "avoidWhen": [
+          "Full stacked AvatarGroup overflow menus (use @monok/avatar-group)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "core-es2022",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
         "records": []
       }
     },
@@ -2862,7 +3301,7 @@
       "author": "Monok UI Core Team",
       "manifestPath": "manifests/native-services.manifest.json",
       "ai": {
-        "summary": "Shared Swift/Kotlin MonokNativeCore services (31 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, AppMeta version/build/channel/semver, Battery level/state/low-battery threshold, Crypto SHA-256/UUID/CSPRNG, DeviceInfo brand/model/OS/emulator/formFactor, Accessibility screenReader/reduceMotion/boldText/fontScale, Keyboard IME inset/animation tracker, read-only PermissionStatus normalizer, safe DeepLinkParser URI validator, StorageEnvelope key/size/TTL validator, WCAG 2.1 ContrastService exact 0.04045, strict Gregorian ISO DateFormatService, and PrivacyMaskService PII/secret redactor) bridged 31/31 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 32/32 warning-free tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 182/182 JVM assertions) cores are verified live on macOS Tahoe.",
+        "summary": "Shared Swift/Kotlin MonokNativeCore services (35 modules milestone: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, AppMeta version/build/channel/semver, Battery level/state/low-battery threshold, Crypto SHA-256/UUID/CSPRNG, DeviceInfo brand/model/OS/emulator/formFactor, Accessibility screenReader/reduceMotion/boldText/fontScale, Keyboard IME inset/animation tracker, read-only PermissionStatus normalizer, safe DeepLinkParser URI validator, StorageEnvelope key/size/TTL validator, WCAG 2.1 ContrastService exact 0.04045, strict Gregorian ISO DateFormatService, PrivacyMaskService PII/secret redactor, SlugService URL slug/safe filename sanitizer, CsvEscapeService OWASP formula-safe RFC 4180 CSV serializer, DurationService humanized ms formatter, and SemverService full SemVer 2.0.0 comparator) bridged 35/35 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 36/36 warning-free tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 206/206 JVM assertions) cores are verified live on macOS Tahoe.",
         "useWhen": [
           "Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program",
           "Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees"
@@ -2886,7 +3325,7 @@
           "distribution": "source",
           "maturity": "preview",
           "requiresNativeRebuild": true,
-          "fallback": "Verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, arm64+x86_64 iPhoneSimulator26.5.sdk, 32/32 warning-free swift test passing across 31/31 modules incl. PrivacyMaskService); physical device check still required for stable."
+          "fallback": "Verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, arm64+x86_64 iPhoneSimulator26.5.sdk, 36/36 warning-free swift test passing across 35/35 modules milestone incl. SemverService); physical device check still required for stable."
         },
         {
           "id": "kotlin-android-core",
@@ -2898,7 +3337,7 @@
           "distribution": "source",
           "maturity": "preview",
           "requiresNativeRebuild": true,
-          "fallback": "Compiled cleanly on macOS Tahoe with kotlinc + JDK 17 + Android SDK 36 (android.jar, -Werror 0 warnings, 182/182 JVM assertions across 31/31 modules incl. PrivacyMaskService); runtime check still required for stable."
+          "fallback": "Compiled cleanly on macOS Tahoe with kotlinc + JDK 17 + Android SDK 36 (android.jar, -Werror 0 warnings, 206/206 JVM assertions across 35/35 modules milestone incl. SemverService); runtime check still required for stable."
         },
         {
           "id": "rn-expo-ios",
@@ -2910,7 +3349,7 @@
           "distribution": "package",
           "maturity": "experimental",
           "requiresNativeRebuild": true,
-          "fallback": "Experimental — pending Tahoe Xcode live build; JS adapters (31/31 parity) degrade gracefully without throwing when absent."
+          "fallback": "Experimental — pending Tahoe Xcode live build; JS adapters (35/35 parity) degrade gracefully without throwing when absent."
         },
         {
           "id": "uni-uts-mp-weixin",
@@ -3551,6 +3990,67 @@
       }
     },
     {
+      "id": "@monok/ratio-clamp",
+      "name": "Ratio Clamp & Quota Ratio Bar",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/ratio-clamp.manifest.json",
+      "ai": {
+        "summary": "Zero-DOM finite-safe ratio clamping and WHATWG meter status classifier paired with CsvExportPreview and QuotaRatioBar components across React, Vue, and Angular.",
+        "useWhen": [
+          "Rendering semantic optimum/suboptimum/even-less-good quota bars or safe CSV row previews in SaaS consoles"
+        ],
+        "avoidWhen": [
+          "Full data-visualization charts (out of scope for Monok UI)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "core-es2022",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/read-more-back-top",
       "name": "ReadMore, BackTop & PullRefresh FSM",
       "version": "0.2.0",
@@ -3978,6 +4478,40 @@
       }
     },
     {
+      "id": "@monok/rn-wave65-utils",
+      "name": "React Native Masked Value & Duration Pill",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/rn-wave65-utils.manifest.json",
+      "ai": {
+        "summary": "React Native Wave 65 pure JS/TS utility primitives (MaskedValueTextRN, DurationPillRN, SemverBadgeRN) paired with native MonokPrivacyMaskService, MonokDurationService, and MonokSemverService.",
+        "useWhen": [
+          "Rendering redacted emails/cards/tokens, compact task durations, or SemVer badges on iOS and Android React Native screens"
+        ],
+        "avoidWhen": [
+          "Web DOM rendering (use @monok-ui/react ./wave60, ./wave63, ./wave65)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@community/rollback-banner",
       "name": "Rollback Banner",
       "version": "0.1.0",
@@ -4017,6 +4551,39 @@
       ],
       "verification": {
         "highestTier": "community",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/safe-redirect",
+      "name": "CWE-601 Safe Redirect Path Validator",
+      "version": "0.1.0",
+      "kind": "behavior-contract",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "manifestPath": "manifests/safe-redirect.manifest.json",
+      "ai": {
+        "summary": "Zero-DOM ES2022 relative redirect path validator blocking protocol-relative URLs (//evil.com), backslash tricks (/\\evil.com), control characters, and cross-origin smuggling via URL dummy-origin verification.",
+        "useWhen": [
+          "Validating untrusted ?next= or return-to paths before navigating after sign-in or form submission"
+        ],
+        "avoidWhen": [
+          "Allowlisting external https:// partner URLs (use @monok/native-services MonokLinkingService)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "core-es2022",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
         "records": []
       }
     },
@@ -4217,6 +4784,49 @@
       }
     },
     {
+      "id": "@community/secret-rotation-row",
+      "name": "Secret Rotation Row",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok Community Example",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/secret-rotation-row.manifest.json",
+      "ai": {
+        "summary": "35th independent community template milestone: zero-blur secret rotation status row displaying monospace secret name, last-rotated timestamp, urgency pill (healthy/soon/urgent/expired), RTL logical CSS, and forced-colors mode.",
+        "useWhen": [
+          "Tracking API token, webhook secret, or signing-key rotation schedules in security settings"
+        ],
+        "avoidWhen": [
+          "Full reveal/copy/revoke API key actions (use @community/api-key-row)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "community",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/segment-group",
       "name": "Segment Group",
       "version": "0.1.0",
@@ -4295,6 +4905,76 @@
           "target": {
             "framework": "react",
             "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/semver-2",
+      "name": "SemVer 2.0.0 Badge & Update Banner",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/semver-2.manifest.json",
+      "ai": {
+        "summary": "Zero-DOM SemVer 2.0.0 parser & prerelease comparator (parity with Swift/Kotlin MonokSemverService #35) paired with VersionBadge (dimmed +build metadata) and UpdateBanner across React, Vue, Angular, and React Native.",
+        "useWhen": [
+          "Displaying release tags, prerelease channels, upgrade/downgrade banners, or build metadata across Web and RN"
+        ],
+        "avoidWhen": [
+          "Simple static string pills without version semantics (use @monok/badge)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "core-es2022",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
           },
           "distribution": "package",
           "maturity": "preview"
@@ -4575,6 +5255,39 @@
       ],
       "verification": {
         "highestTier": "community",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/slug-utils",
+      "name": "Slug & Safe Filename Utilities",
+      "version": "0.1.0",
+      "kind": "behavior-contract",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "manifestPath": "manifests/slug-utils.manifest.json",
+      "ai": {
+        "summary": "Zero-DOM ES2022 URL slugifier and cross-OS safe filename sanitizer (Windows reserved device names, illegal characters, trailing dots/spaces) matching native MonokSlugService.",
+        "useWhen": [
+          "Generating deterministic URL slugs from titles or sanitizing export filenames across Web, uni-app, and native apps"
+        ],
+        "avoidWhen": [
+          "Allowlisting external redirect URLs (use @monok/native-services MonokLinkingService / MonokDeepLinkParserService)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "core-es2022",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
         "records": []
       }
     },
@@ -9183,6 +9896,49 @@
       }
     },
     {
+      "id": "@community/team-seat-meter",
+      "name": "Team Seat Meter",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok Community Example",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/team-seat-meter.manifest.json",
+      "ai": {
+        "summary": "32nd independent community template: zero-blur team seat allocation meter displaying active seats, pending invites, available slots, optional per-seat pricing pill, stacked progress bar, RTL logical CSS, and forced-colors mode.",
+        "useWhen": [
+          "Showing workspace seat allocation and pending invitations inside SaaS billing and team settings screens"
+        ],
+        "avoidWhen": [
+          "Per-endpoint API request quotas (use @community/api-rate-limit-card)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "community",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/text-truncate",
       "name": "Text Truncate & Truncated ID",
       "version": "0.1.0",
@@ -9487,7 +10243,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/uni-app-sfc.manifest.json",
       "ai": {
-        "summary": "Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength, Callout, TimeField, SearchField, ColorSwatch, NavigationRail, RangeSlider, AngleSlider, GridList, Stopwatch, ShortcutRecorder, SplitButton, CountdownButton, DisclosureGroup, InlineConfirm, Marquee, ColorArea, SegmentGroup, JsonTree, CopyFeedback, StepsProgress, ScrollSpy, ActionBar, StickyHeader, BatchSelect, ByteFormat, TextTruncate models (43 modules), and 106 easycom Vue 3 SFC templates.",
+        "summary": "Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength, Callout, TimeField, SearchField, ColorSwatch, NavigationRail, RangeSlider, AngleSlider, GridList, Stopwatch, ShortcutRecorder, SplitButton, CountdownButton, DisclosureGroup, InlineConfirm, Marquee, ColorArea, SegmentGroup, JsonTree, CopyFeedback, StepsProgress, ScrollSpy, ActionBar, StickyHeader, BatchSelect, ByteFormat, TextTruncate, PrivacyMask, StepQueue, SlugUtils, ChunkPager, CsvSafe, RatioClamp models (49 modules), and 118 easycom Vue 3 SFC templates.",
         "useWhen": [
           "Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals"
         ],
@@ -9660,7 +10416,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/wc-primitives.manifest.json",
       "ai": {
-        "summary": "66 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength, callout, time-field, search-field, color-swatch-picker, navigation-rail, range-slider, angle-slider, grid-list, stopwatch, shortcut-recorder, split-button, countdown-button, disclosure-group, inline-confirm, marquee, color-area, segment-group, json-tree, copy-feedback, steps-progress, scroll-spy, action-bar, sticky-header, stepper-nav, file-size, shortcut-chord) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.",
+        "summary": "72 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength, callout, time-field, search-field, color-swatch-picker, navigation-rail, range-slider, angle-slider, grid-list, stopwatch, shortcut-recorder, split-button, countdown-button, disclosure-group, inline-confirm, marquee, color-area, segment-group, json-tree, copy-feedback, steps-progress, scroll-spy, action-bar, sticky-header, stepper-nav, file-size, shortcut-chord, masked-value, queue-status, slug-preview, page-slice, csv-preview, quota-ratio) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.",
         "useWhen": [
           "Integrating Sculpted Solid primitives into Svelte 5, SolidJS, Astro, Angular, or plain HTML without wrapper overhead"
         ],

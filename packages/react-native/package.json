@@ -74,6 +74,10 @@
     "./wave55": {
       "types": "./dist/wave55.d.ts",
       "import": "./dist/wave55.js"
+    },
+    "./wave65": {
+      "types": "./dist/wave65.d.ts",
+      "import": "./dist/wave65.js"
     }
   },
   "scripts": {

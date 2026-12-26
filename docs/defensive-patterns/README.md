@@ -103,3 +103,13 @@ Hard-won cross-platform invariants and failure modes for Monok UI. Read before m
 - **Sticky header hysteresis (`sticky-header.ts`)**: Use asymmetric thresholds (`enterPx > exitPx`, e.g., `16px / 8px`) so sub-pixel momentum scrolling around a single boundary never flickers header borders or shadows.
 - **Memoized `BatchSelect` arrays (`batch-select.ts`)**: Cache projected `selectedIds` by joined key so `useSyncExternalStore` + `shallowValueEqual` never loop on unchanged selection sets.
 - **Deterministic SSR IDs**: Replace any `Math.random()` DOM ID generation (fixed in `packages/angular/src/wave30.ts`) with monotonic counters or framework `useId()`.
+
+## 13. Wave 61–65 Hard-Won Gotchas (CSV Injection, CWE-601 Redirects, SemVer 2.0.0 & Bridge Audits)
+
+- **OWASP CSV Injection (`MonokCsvEscapeService` / `csv-safe.ts`)**: Never neutralize formulas by prefixing `\t` — modern spreadsheet parsers evaluate leading tab as a formula vector itself. Prefix literal `'` before ASCII `=`, `+`, `-`, `@`, `\t`, `\r`, `\n`, and full-width Unicode `＝`, `＋`, `－`, `＠`, then apply RFC 4180 double-quote escaping.
+- **CWE-601 open-redirect safety (`safe-redirect.ts`)**: Reject protocol-relative `//evil.com`, backslash `/\evil.com`, and control chars (`/\t/evil.com`), and verify `new URL(raw, 'https://monok.invalid').origin === 'https://monok.invalid'`.
+- **Advisory upload `accept` matching (`file-accept.ts`)**: Document clearly that MIME/extension checks are strictly UX affordances — server-side magic-byte inspection and random storage names remain mandatory.
+- **SemVer 2.0.0 precedence (`MonokSemverService` / `semver-2.ts`)**: Normal releases outrank prereleases, numeric prerelease IDs compare numerically (`2 < 10`) and always sort lower than non-numeric IDs (`1 < alpha`), and `+build` metadata is ignored in precedence comparisons.
+- **macOS Tahoe Kotlin JVM smoke runner**: Invoke `$(dirname "$KOTLINC")/kotlin` (instead of bare `java -cp ...`) so `kotlin-stdlib.jar` is always on the runtime classpath alongside `android-36/android.jar`.
+- **Bridge import audits (`MUI-P-317`)**: Whenever adding a new `Monok*Service` module, verify top-level imports match usage in `MonokRnNativeModule.kt`, `utssdk/app-ios/index.uts`, and `utssdk/app-android/index.uts`.
+- **React Native test helper name**: Use `setRnPrimitives(...)` (not `registerRnPrimitives`) from `@monok-ui/react-native` and restore `setRnPrimitives(null)` after SSR tests.

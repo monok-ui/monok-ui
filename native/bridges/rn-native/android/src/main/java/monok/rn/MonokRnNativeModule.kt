@@ -29,6 +29,24 @@ import monok.core.MonokLocaleService
 import monok.core.MonokNetworkService
 import monok.core.MonokOrientationService
 import monok.core.MonokScreenSecurityService
+import monok.core.MonokAppMetaService
+import monok.core.MonokBatteryService
+import monok.core.MonokCryptoService
+import monok.core.MonokDeviceInfoService
+import monok.core.MonokAccessibilityService
+import monok.core.MonokKeyboardService
+import monok.core.MonokPermissionCapability
+import monok.core.MonokPermissionState
+import monok.core.MonokPermissionStatusService
+import monok.core.MonokDeepLinkParserService
+import monok.core.MonokStorageEnvelopeService
+import monok.core.MonokContrastService
+import monok.core.MonokDateFormatService
+import monok.core.MonokPrivacyMaskService
+import monok.core.MonokSlugService
+import monok.core.MonokCsvEscapeService
+import monok.core.MonokDurationService
+import monok.core.MonokSemverService
 import monok.core.OrientationLock
 import monok.core.MonokShareService
 import monok.core.OpenUrlRequest
@@ -552,6 +570,22 @@ class MonokRnNativeModule : Module() {
                 "email" -> MonokPrivacyMaskService.maskEmail(raw)
                 else -> MonokPrivacyMaskService.maskSecret(raw)
             }
+        }
+
+        Function("sanitizeFilename") { raw: String, fallback: String? ->
+            MonokSlugService.sanitizeFilename(raw, fallback ?: "export")
+        }
+
+        Function("escapeCsvCell") { raw: String, neutralizeFormulas: Boolean? ->
+            MonokCsvEscapeService.escapeCell(raw, neutralizeFormulas ?: true)
+        }
+
+        Function("formatDurationMs") { valueMs: Double, maxUnits: Int?, compact: Boolean? ->
+            MonokDurationService.formatMs(valueMs, maxUnits ?: 2, compact ?: true)
+        }
+
+        Function("compareSemver2") { lhs: String, rhs: String ->
+            MonokSemverService.compare(lhs, rhs)
         }
     }
 }

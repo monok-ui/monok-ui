@@ -64,7 +64,26 @@ import {
   DeviceInfoSnapshot,
   GetDeviceInfoSnapshot,
   AccessibilityPreferencesSnapshot,
-  GetAccessibilitySnapshot
+  GetAccessibilitySnapshot,
+  KeyboardInsetSnapshot,
+  GetKeyboardInsetSnapshot,
+  PermissionCapability,
+  PermissionState,
+  PermissionStatusSnapshot,
+  GetPermissionStatus,
+  ParsedDeepLink,
+  ParseDeepLink,
+  StorageEnvelopeCheck,
+  ValidateStorageEnvelope,
+  ContrastReport,
+  ComputeContrastRatio,
+  ParsedIsoDate,
+  ParseIsoDate,
+  MaskPrivacyValue,
+  SanitizeFilename,
+  EscapeCsvCell,
+  FormatDurationMs,
+  CompareSemver2
 } from '../interface.uts';
 import {
   MonokHapticsService,
@@ -99,6 +118,17 @@ import {
   MonokCryptoService,
   MonokDeviceInfoService,
   MonokAccessibilityService,
+  MonokKeyboardService,
+  MonokPermissionStatusService,
+  MonokDeepLinkParserService,
+  MonokStorageEnvelopeService,
+  MonokContrastService,
+  MonokDateFormatService,
+  MonokPrivacyMaskService,
+  MonokSlugService,
+  MonokCsvEscapeService,
+  MonokDurationService,
+  MonokSemverService,
   MonokThemePayload as SwiftThemePayload
 } from 'MonokNativeCore';
 
@@ -655,4 +685,20 @@ export const maskPrivacyValue: MaskPrivacyValue = function (kind: 'last4' | 'ema
   if (kind == 'last4') return MonokPrivacyMaskService.maskLast4(raw);
   if (kind == 'email') return MonokPrivacyMaskService.maskEmail(raw);
   return MonokPrivacyMaskService.maskSecret(raw);
+};
+
+export const sanitizeFilename: SanitizeFilename = function (raw: string, fallback: string = 'export'): string {
+  return MonokSlugService.sanitizeFilename(raw, fallback: fallback);
+};
+
+export const escapeCsvCell: EscapeCsvCell = function (raw: string, neutralizeFormulas: boolean = true): string {
+  return MonokCsvEscapeService.escapeCell(raw, neutralizeFormulas: neutralizeFormulas);
+};
+
+export const formatDurationMs: FormatDurationMs = function (valueMs: number, maxUnits: number = 2, compact: boolean = true): string {
+  return MonokDurationService.formatMs(valueMs, maxUnits: maxUnits.toInt(), compact: compact);
+};
+
+export const compareSemver2: CompareSemver2 = function (lhs: string, rhs: string): number | null {
+  return MonokSemverService.compare(lhs, rhs);
 };

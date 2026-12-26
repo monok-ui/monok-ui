@@ -18,6 +18,7 @@ import {
   MONOK_COPY_FEEDBACK_TAG,
   MONOK_COUNTDOWN_BUTTON_TAG,
   MONOK_COUNTDOWN_TAG,
+  MONOK_CSV_PREVIEW_TAG,
   MONOK_DIALOG_TAG,
   MONOK_DISCLOSURE_GROUP_TAG,
   MONOK_EDITABLE_TAG,
@@ -32,14 +33,18 @@ import {
   MONOK_KBD_SHORTCUT_TAG,
   MONOK_LIVE_REGION_TAG,
   MONOK_MARQUEE_TAG,
+  MONOK_MASKED_VALUE_TAG,
   MONOK_METER_TAG,
   MONOK_METRIC_TILE_TAG,
   MONOK_NAVIGATION_RAIL_TAG,
   MONOK_NOTICE_BAR_TAG,
   MONOK_NUMBER_INPUT_TAG,
+  MONOK_PAGE_SLICE_TAG,
   MONOK_PASSWORD_INPUT_TAG,
   MONOK_PASSWORD_STRENGTH_TAG,
   MONOK_PROGRESS_TAG,
+  MONOK_QUEUE_STATUS_TAG,
+  MONOK_QUOTA_RATIO_TAG,
   MONOK_RANGE_SLIDER_TAG,
   MONOK_RATING_TAG,
   MONOK_READ_MORE_TAG,
@@ -51,6 +56,7 @@ import {
   MONOK_SHORTCUT_CHORD_TAG,
   MONOK_SHORTCUT_RECORDER_TAG,
   MONOK_SLIDER_TAG,
+  MONOK_SLUG_PREVIEW_TAG,
   MONOK_SPLIT_BUTTON_TAG,
   MONOK_STEPPER_NAV_TAG,
   MONOK_STEPS_BAR_TAG,
@@ -89,8 +95,21 @@ import {
   registerMonokEditable,
   registerMonokEmptyState,
   registerMonokErrorSummary,
+  clampMonokRatio,
+  computeMonokMeterStatus,
+  computeMonokPageSlice,
+  escapeMonokCsvCell,
   formatMonokFileSize,
+  formatMonokMaskedValue,
+  formatMonokPageSlice,
+  formatMonokQueueStatus,
   formatMonokShortcutChord,
+  formatMonokSlugPreview,
+  maskMonokEmail,
+  maskMonokLast4,
+  maskMonokSecret,
+  needsMonokCsvFormulaNeutralization,
+  registerMonokCsvPreview,
   registerMonokFieldset,
   registerMonokFileSize,
   registerMonokGridList,
@@ -100,14 +119,18 @@ import {
   registerMonokKbdShortcut,
   registerMonokLiveRegion,
   registerMonokMarquee,
+  registerMonokMaskedValue,
   registerMonokMeter,
   registerMonokMetricTile,
   registerMonokNavigationRail,
   registerMonokNoticeBar,
   registerMonokNumberInput,
+  registerMonokPageSlice,
   registerMonokPasswordInput,
   registerMonokPasswordStrength,
   registerMonokProgress,
+  registerMonokQueueStatus,
+  registerMonokQuotaRatio,
   registerMonokRangeSlider,
   registerMonokRating,
   registerMonokReadMore,
@@ -119,6 +142,7 @@ import {
   registerMonokShortcutChord,
   registerMonokShortcutRecorder,
   registerMonokSlider,
+  registerMonokSlugPreview,
   registerMonokSplitButton,
   registerMonokStepperNav,
   registerMonokStepsBar,
@@ -134,6 +158,10 @@ import {
   registerMonokToolbar,
   registerMonokTooltip,
   registerMonokWizard,
+  sanitizeMonokFilename,
+  serializeMonokCsvRow,
+  serializeMonokCsvTable,
+  slugifyMonok,
   type MonokAccordionElement,
   type MonokActionBarActionDetail,
   type MonokActionBarClearDetail,
@@ -162,6 +190,7 @@ import {
   type MonokCountdownButtonElement,
   type MonokCountdownButtonSendDetail,
   type MonokCountdownElement,
+  type MonokCsvPreviewElement,
   type MonokDialogElement,
   type MonokDisclosureGroupChangeDetail,
   type MonokDisclosureGroupElement,
@@ -186,16 +215,20 @@ import {
   type MonokKbdShortcutElement,
   type MonokLiveRegionAnnounceDetail,
   type MonokLiveRegionElement,
+  type MonokMaskedValueElement,
   type MonokMeterElement,
   type MonokMetricTileElement,
   type MonokNavigationRailChangeDetail,
   type MonokNavigationRailElement,
   type MonokNoticeBarElement,
   type MonokNumberInputElement,
+  type MonokPageSliceElement,
   type MonokPasswordInputElement,
   type MonokPasswordStrengthElement,
   type MonokPasswordVisibilityDetail,
   type MonokProgressElement,
+  type MonokQueueStatusElement,
+  type MonokQuotaRatioElement,
   type MonokRangeSliderChangeDetail,
   type MonokRangeSliderElement,
   type MonokRatingElement,
@@ -216,6 +249,7 @@ import {
   type MonokShortcutConflictDetail,
   type MonokShortcutRecorderElement,
   type MonokSliderElement,
+  type MonokSlugPreviewElement,
   type MonokSplitButtonElement,
   type MonokSplitButtonOpenChangeDetail,
   type MonokSplitButtonPrimaryActionDetail,
@@ -6354,5 +6388,579 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     el.remove();
     el.setAttribute('platform', 'other');
     expect(el.textContent).toBe('⌘K');
+  });
+
+  it('redacts last4, email, and secret identically to MonokPrivacyMaskService on mk-wc-masked-value', () => {
+    registerMonokMaskedValue();
+    expect(maskMonokLast4('4242 1234 5678 9012')).toBe('•••• 9012');
+    expect(maskMonokLast4('1234')).toBe('••••');
+    expect(maskMonokEmail('alice@example.com')).toBe('a***@example.com');
+    expect(maskMonokEmail('a@example.com')).toBe('*@example.com');
+    expect(maskMonokEmail('not-an-email')).toBe('••••');
+    expect(maskMonokSecret('sk_live_1234567890')).toBe('sk_••••7890');
+    expect(maskMonokSecret('short')).toBe('•••••');
+    expect(formatMonokMaskedValue('4111 1111 1111 1111', 'last4')).toBe('•••• 1111');
+
+    const el = document.createElement(MONOK_MASKED_VALUE_TAG) as MonokMaskedValueElement;
+    el.setAttribute('value', 'sk_live_1234567890');
+    document.body.appendChild(el);
+
+    expect(el.getAttribute('data-scope')).toBe('masked-value');
+    expect(el.getAttribute('data-kind')).toBe('secret');
+    expect(el.getAttribute('data-masked')).toBe('true');
+    expect(el.getAttribute('data-revealed')).toBe('false');
+    expect(el.textContent).toBe('sk_••••7890');
+  });
+
+  it('toggles raw vs masked text inside [data-part="display"] non-destructively on mk-wc-masked-value', () => {
+    registerMonokMaskedValue();
+    const el = document.createElement(MONOK_MASKED_VALUE_TAG) as MonokMaskedValueElement;
+    el.setAttribute('kind', 'email');
+    el.setAttribute('value', 'dev@monok.ui');
+
+    const icon = document.createElement('span');
+    icon.setAttribute('data-part', 'icon');
+    icon.textContent = '🔒';
+    const display = document.createElement('span');
+    display.setAttribute('data-part', 'display');
+    el.append(icon, display);
+    document.body.appendChild(el);
+
+    expect(el.children[0]).toBe(icon);
+    expect(el.children[1]).toBe(display);
+    expect(display.textContent).toBe('d***@monok.ui');
+    expect(el.displayValue).toBe('d***@monok.ui');
+
+    el.setAttribute('revealed', '');
+    expect(el.revealed).toBe(true);
+    expect(el.getAttribute('data-masked')).toBe('false');
+    expect(el.getAttribute('data-revealed')).toBe('true');
+    expect(display.textContent).toBe('dev@monok.ui');
+
+    el.setAttribute('revealed', 'false');
+    expect(el.revealed).toBe(false);
+    expect(display.textContent).toBe('d***@monok.ui');
+    expect(el.children[0]).toBe(icon);
+  });
+
+  it('preserves existing host children when value is empty and switches kind dynamically on mk-wc-masked-value', () => {
+    registerMonokMaskedValue();
+    const el = document.createElement(MONOK_MASKED_VALUE_TAG) as MonokMaskedValueElement;
+    const fallback = document.createElement('span');
+    fallback.textContent = 'Unset';
+    el.appendChild(fallback);
+    document.body.appendChild(el);
+
+    expect(el.firstChild).toBe(fallback);
+    expect(el.hasAttribute('data-masked')).toBe(false);
+
+    const host = document.createElement(MONOK_MASKED_VALUE_TAG) as MonokMaskedValueElement;
+    host.setAttribute('value', '4242 0000 0000 8888');
+    host.setAttribute('kind', 'last4');
+    document.body.appendChild(host);
+    expect(host.textContent).toBe('•••• 8888');
+
+    host.setAttribute('kind', 'secret');
+    expect(host.textContent).toBe('424••••8888');
+  });
+
+  it('guards disconnected attributeChangedCallback and registers idempotently on mk-wc-masked-value', () => {
+    expect(registerMonokMaskedValue()).toBe(false);
+    const el = document.createElement(MONOK_MASKED_VALUE_TAG) as MonokMaskedValueElement;
+    el.setAttribute('value', 'sk_test_123456');
+    el.setAttribute('kind', 'secret');
+    expect(el.getAttribute('data-scope')).toBeNull();
+    expect(el.textContent).toBe('');
+
+    document.body.appendChild(el);
+    expect(el.getAttribute('data-scope')).toBe('masked-value');
+    expect(el.textContent).toBe('sk_••••3456');
+
+    el.remove();
+    el.setAttribute('revealed', '');
+    expect(el.textContent).toBe('sk_••••3456');
+  });
+
+  it('sets role="status", data-has-failures, and formats label on mk-wc-queue-status', () => {
+    registerMonokQueueStatus();
+    expect(formatMonokQueueStatus(2, 5, 0)).toBe('2/5 completed');
+    expect(formatMonokQueueStatus(2, 5, 1)).toBe('2/5 completed · 1 failed');
+
+    const el = document.createElement(MONOK_QUEUE_STATUS_TAG) as MonokQueueStatusElement;
+    el.setAttribute('completed', '2');
+    el.setAttribute('total', '5');
+    el.setAttribute('failed', '0');
+    document.body.appendChild(el);
+
+    expect(el.getAttribute('data-scope')).toBe('queue-status');
+    expect(el.getAttribute('role')).toBe('status');
+    expect(el.getAttribute('data-has-failures')).toBe('false');
+    expect(el.hasFailures).toBe(false);
+    expect(el.textContent).toBe('2/5 completed');
+
+    el.setAttribute('failed', '1');
+    expect(el.getAttribute('data-has-failures')).toBe('true');
+    expect(el.hasFailures).toBe(true);
+    expect(el.textContent).toBe('2/5 completed · 1 failed');
+  });
+
+  it('clamps non-finite, negative, and out-of-range counts on mk-wc-queue-status', () => {
+    registerMonokQueueStatus();
+    const el = document.createElement(MONOK_QUEUE_STATUS_TAG) as MonokQueueStatusElement;
+    el.setAttribute('total', '4');
+    el.setAttribute('completed', '99');
+    el.setAttribute('failed', '-3');
+    document.body.appendChild(el);
+
+    expect(el.total).toBe(4);
+    expect(el.completed).toBe(4);
+    expect(el.failed).toBe(0);
+    expect(el.getAttribute('data-has-failures')).toBe('false');
+    expect(el.textContent).toBe('4/4 completed');
+
+    el.setAttribute('total', 'NaN');
+    el.setAttribute('completed', 'Infinity');
+    el.setAttribute('failed', '2');
+    expect(el.total).toBe(0);
+    expect(el.completed).toBe(0);
+    expect(el.failed).toBe(2);
+    expect(el.getAttribute('data-has-failures')).toBe('true');
+    expect(el.textContent).toBe('0/0 completed · 2 failed');
+  });
+
+  it('updates [data-part="label"] non-destructively and preserves hand-authored role on mk-wc-queue-status', () => {
+    registerMonokQueueStatus();
+    const el = document.createElement(MONOK_QUEUE_STATUS_TAG) as MonokQueueStatusElement;
+    el.setAttribute('role', 'region');
+    el.setAttribute('total', '3');
+    el.setAttribute('completed', '1');
+
+    const dot = document.createElement('span');
+    dot.setAttribute('data-part', 'dot');
+    const label = document.createElement('span');
+    label.setAttribute('data-part', 'label');
+    el.append(dot, label);
+    document.body.appendChild(el);
+
+    expect(el.getAttribute('role')).toBe('region');
+    expect(el.children[0]).toBe(dot);
+    expect(el.children[1]).toBe(label);
+    expect(label.textContent).toBe('1/3 completed');
+
+    el.setAttribute('completed', '3');
+    expect(label.textContent).toBe('3/3 completed');
+    expect(el.children[0]).toBe(dot);
+  });
+
+  it('guards disconnected attributeChangedCallback and registers idempotently on mk-wc-queue-status', () => {
+    expect(registerMonokQueueStatus()).toBe(false);
+    const el = document.createElement(MONOK_QUEUE_STATUS_TAG) as MonokQueueStatusElement;
+    el.setAttribute('completed', '1');
+    el.setAttribute('total', '3');
+    el.setAttribute('failed', '1');
+    expect(el.getAttribute('data-scope')).toBeNull();
+    expect(el.textContent).toBe('');
+
+    document.body.appendChild(el);
+    expect(el.getAttribute('data-scope')).toBe('queue-status');
+    expect(el.textContent).toBe('1/3 completed · 1 failed');
+
+    el.remove();
+    el.setAttribute('completed', '2');
+    expect(el.textContent).toBe('1/3 completed · 1 failed');
+  });
+
+  it('slugifies source and mirrors MonokSlugService helpers on mk-wc-slug-preview', () => {
+    registerMonokSlugPreview();
+    expect(slugifyMonok('  Hello, Monok UI! v2.0  ')).toBe('hello-monok-ui-v2-0');
+    expect(slugifyMonok('alpha-beta-gamma', 11)).toBe('alpha-beta');
+    expect(slugifyMonok('abc', Number.NaN)).toBe('abc');
+    expect(sanitizeMonokFilename('CON.txt')).toBe('_CON.txt');
+    expect(sanitizeMonokFilename('a/b:c*?.md  ')).toBe('abc.md');
+    expect(sanitizeMonokFilename('   ', 'report')).toBe('report');
+    expect(formatMonokSlugPreview('Hello World!', '/docs/', 64)).toBe('/docs/hello-world');
+    expect(formatMonokSlugPreview('!!!', '/')).toBe('');
+
+    const el = document.createElement(MONOK_SLUG_PREVIEW_TAG) as MonokSlugPreviewElement;
+    el.setAttribute('source', 'Release Notes 2026');
+    document.body.appendChild(el);
+
+    expect(el.getAttribute('data-scope')).toBe('slug-preview');
+    expect(el.getAttribute('data-prefix')).toBe('/');
+    expect(el.getAttribute('data-max-length')).toBe('64');
+    expect(el.getAttribute('data-slug')).toBe('release-notes-2026');
+    expect(el.getAttribute('data-empty')).toBe('false');
+    expect(el.textContent).toBe('/release-notes-2026');
+  });
+
+  it('applies custom prefix/max-length and updates [data-part="value"] non-destructively on mk-wc-slug-preview', () => {
+    registerMonokSlugPreview();
+    const el = document.createElement(MONOK_SLUG_PREVIEW_TAG) as MonokSlugPreviewElement;
+    el.setAttribute('source', 'Quick Start Guide');
+    el.setAttribute('prefix', '/blog/');
+    el.setAttribute('max-length', '12');
+
+    const icon = document.createElement('span');
+    icon.setAttribute('data-part', 'icon');
+    icon.textContent = '#';
+    const val = document.createElement('span');
+    val.setAttribute('data-part', 'value');
+    el.append(icon, val);
+    document.body.appendChild(el);
+
+    expect(el.children[0]).toBe(icon);
+    expect(el.children[1]).toBe(val);
+    expect(el.slug).toBe('quick-start');
+    expect(el.preview).toBe('/blog/quick-start');
+    expect(val.textContent).toBe('/blog/quick-start');
+
+    el.setAttribute('prefix', '');
+    expect(el.prefix).toBe('');
+    expect(val.textContent).toBe('quick-start');
+
+    el.setAttribute('max-length', '0');
+    expect(el.maxLength).toBe(1);
+    expect(val.textContent).toBe('q');
+    expect(el.children[0]).toBe(icon);
+  });
+
+  it('preserves existing host children when source is empty and clears stale text for non-alphanumeric source on mk-wc-slug-preview', () => {
+    registerMonokSlugPreview();
+    const el = document.createElement(MONOK_SLUG_PREVIEW_TAG) as MonokSlugPreviewElement;
+    const fallback = document.createElement('span');
+    fallback.textContent = 'No slug';
+    el.appendChild(fallback);
+    document.body.appendChild(el);
+
+    expect(el.firstChild).toBe(fallback);
+    expect(el.getAttribute('data-empty')).toBe('true');
+    expect(el.hasAttribute('data-slug')).toBe(false);
+
+    const host = document.createElement(MONOK_SLUG_PREVIEW_TAG) as MonokSlugPreviewElement;
+    host.setAttribute('source', 'Hello');
+    document.body.appendChild(host);
+    expect(host.textContent).toBe('/hello');
+
+    host.setAttribute('source', '---');
+    expect(host.getAttribute('data-empty')).toBe('true');
+    expect(host.getAttribute('data-slug')).toBe('');
+    expect(host.textContent).toBe('');
+  });
+
+  it('guards disconnected attributeChangedCallback and registers idempotently on mk-wc-slug-preview', () => {
+    expect(registerMonokSlugPreview()).toBe(false);
+    const el = document.createElement(MONOK_SLUG_PREVIEW_TAG) as MonokSlugPreviewElement;
+    el.setAttribute('source', 'Design Tokens');
+    el.setAttribute('prefix', '/docs/');
+    expect(el.getAttribute('data-scope')).toBeNull();
+    expect(el.textContent).toBe('');
+
+    document.body.appendChild(el);
+    expect(el.getAttribute('data-scope')).toBe('slug-preview');
+    expect(el.textContent).toBe('/docs/design-tokens');
+
+    el.remove();
+    el.setAttribute('source', 'Updated Slug');
+    expect(el.textContent).toBe('/docs/design-tokens');
+  });
+
+  it('computes and formats page slices with default role="status" on mk-wc-page-slice', () => {
+    registerMonokPageSlice();
+    expect(computeMonokPageSlice({ total: 42, page: 2, pageSize: 10 })).toEqual({
+      page: 2,
+      pageSize: 10,
+      totalPages: 5,
+      startIndex: 10,
+      endIndexExclusive: 20,
+      rangeStart: 11,
+      rangeEnd: 20,
+    });
+    expect(formatMonokPageSlice({ total: 42, page: 2, pageSize: 10 })).toBe('11–20 of 42');
+    expect(formatMonokPageSlice({ total: 0, page: 1, pageSize: 10 })).toBe('0 of 0');
+
+    const el = document.createElement(MONOK_PAGE_SLICE_TAG) as MonokPageSliceElement;
+    el.setAttribute('total', '42');
+    el.setAttribute('page', '2');
+    el.setAttribute('page-size', '10');
+    document.body.appendChild(el);
+
+    expect(el.getAttribute('data-scope')).toBe('page-slice');
+    expect(el.getAttribute('role')).toBe('status');
+    expect(el.getAttribute('data-total-pages')).toBe('5');
+    expect(el.getAttribute('data-empty')).toBe('false');
+    expect(el.textContent).toBe('11–20 of 42');
+  });
+
+  it('clamps non-finite, negative, and out-of-range page attributes on mk-wc-page-slice', () => {
+    registerMonokPageSlice();
+    const el = document.createElement(MONOK_PAGE_SLICE_TAG) as MonokPageSliceElement;
+    el.setAttribute('total', '42');
+    el.setAttribute('page', '99');
+    el.setAttribute('page-size', '10');
+    document.body.appendChild(el);
+
+    expect(el.page).toBe(5);
+    expect(el.textContent).toBe('41–42 of 42');
+
+    el.setAttribute('total', '-5');
+    el.setAttribute('page', 'NaN');
+    el.setAttribute('page-size', '0');
+    expect(el.total).toBe(0);
+    expect(el.page).toBe(1);
+    expect(el.pageSize).toBe(10);
+    expect(el.getAttribute('data-empty')).toBe('true');
+    expect(el.textContent).toBe('0 of 0');
+
+    el.setAttribute('total', 'Infinity');
+    expect(el.textContent).toBe('0 of 0');
+  });
+
+  it('updates [data-part="label"] non-destructively and preserves hand-authored role on mk-wc-page-slice', () => {
+    registerMonokPageSlice();
+    const el = document.createElement(MONOK_PAGE_SLICE_TAG) as MonokPageSliceElement;
+    el.setAttribute('role', 'region');
+    el.setAttribute('total', '25');
+    el.setAttribute('page', '1');
+    el.setAttribute('page-size', '10');
+
+    const icon = document.createElement('span');
+    icon.setAttribute('data-part', 'icon');
+    const label = document.createElement('span');
+    label.setAttribute('data-part', 'label');
+    el.append(icon, label);
+    document.body.appendChild(el);
+
+    expect(el.getAttribute('role')).toBe('region');
+    expect(el.children[0]).toBe(icon);
+    expect(el.children[1]).toBe(label);
+    expect(label.textContent).toBe('1–10 of 25');
+
+    el.setAttribute('page', '3');
+    expect(label.textContent).toBe('21–25 of 25');
+    expect(el.children[0]).toBe(icon);
+  });
+
+  it('guards disconnected attributeChangedCallback and registers idempotently on mk-wc-page-slice', () => {
+    expect(registerMonokPageSlice()).toBe(false);
+    const el = document.createElement(MONOK_PAGE_SLICE_TAG) as MonokPageSliceElement;
+    el.setAttribute('total', '42');
+    el.setAttribute('page', '2');
+    el.setAttribute('page-size', '10');
+    expect(el.getAttribute('data-scope')).toBeNull();
+    expect(el.textContent).toBe('');
+
+    document.body.appendChild(el);
+    expect(el.getAttribute('data-scope')).toBe('page-slice');
+    expect(el.textContent).toBe('11–20 of 42');
+
+    el.remove();
+    el.setAttribute('page', '3');
+    expect(el.textContent).toBe('11–20 of 42');
+  });
+
+  it('neutralizes OWASP ASCII and full-width formula leads and RFC 4180 quotes on mk-wc-csv-preview', () => {
+    registerMonokCsvPreview();
+    expect(needsMonokCsvFormulaNeutralization('=SUM(A1:A2)')).toBe(true);
+    expect(needsMonokCsvFormulaNeutralization('plain')).toBe(false);
+    expect(escapeMonokCsvCell('=SUM(A1:A2)')).toBe('"\'=SUM(A1:A2)"');
+    expect(escapeMonokCsvCell('+cmd')).toBe('"\'+cmd"');
+    expect(escapeMonokCsvCell('-1+2')).toBe('"\'-1+2"');
+    expect(escapeMonokCsvCell('@SUM')).toBe('"\'@SUM"');
+    expect(escapeMonokCsvCell('\t=1')).toBe('"\'\t=1"');
+    expect(escapeMonokCsvCell('\r=1')).toBe('"\'\r=1"');
+    expect(escapeMonokCsvCell('\n=1')).toBe('"\'\n=1"');
+    expect(escapeMonokCsvCell('＝1+1')).toBe('"\'＝1+1"');
+    expect(escapeMonokCsvCell('＋1')).toBe('"\'＋1"');
+    expect(escapeMonokCsvCell('－1')).toBe('"\'－1"');
+    expect(escapeMonokCsvCell('＠a')).toBe('"\'＠a"');
+    expect(escapeMonokCsvCell('a,"b"\nc')).toBe('"a,""b""\nc"');
+    expect(serializeMonokCsvRow(['safe', '=1+1', null, 42])).toBe('safe,"\'=1+1",,42');
+    expect(serializeMonokCsvTable(['k', 'v'], [['a', '=1']])).toBe('k,v\r\na,"\'=1"');
+
+    const el = document.createElement(MONOK_CSV_PREVIEW_TAG) as MonokCsvPreviewElement;
+    el.setAttribute('value', '=HYPERLINK("https://evil.example","x")');
+    document.body.appendChild(el);
+
+    expect(el.getAttribute('data-scope')).toBe('csv-preview');
+    expect(el.getAttribute('data-neutralize')).toBe('true');
+    expect(el.getAttribute('data-neutralized')).toBe('true');
+    expect(el.getAttribute('data-empty')).toBe('false');
+    expect(el.textContent).toBe('"\'=HYPERLINK(""https://evil.example"",""x"")"');
+  });
+
+  it('respects neutralize="false" and updates [data-part="output"] non-destructively on mk-wc-csv-preview', () => {
+    registerMonokCsvPreview();
+    const el = document.createElement(MONOK_CSV_PREVIEW_TAG) as MonokCsvPreviewElement;
+    el.setAttribute('value', '=1+1');
+
+    const badge = document.createElement('span');
+    badge.setAttribute('data-part', 'badge');
+    badge.textContent = 'CSV';
+    const output = document.createElement('span');
+    output.setAttribute('data-part', 'output');
+    el.append(badge, output);
+    document.body.appendChild(el);
+
+    expect(el.children[0]).toBe(badge);
+    expect(el.children[1]).toBe(output);
+    expect(output.textContent).toBe('"\'=1+1"');
+
+    el.setAttribute('neutralize', 'false');
+    expect(el.neutralize).toBe(false);
+    expect(el.neutralized).toBe(false);
+    expect(el.getAttribute('data-neutralize')).toBe('false');
+    expect(el.getAttribute('data-neutralized')).toBe('false');
+    expect(output.textContent).toBe('=1+1');
+
+    el.setAttribute('value', '');
+    expect(el.getAttribute('data-empty')).toBe('true');
+    expect(output.textContent).toBe('');
+    expect(el.children[0]).toBe(badge);
+  });
+
+  it('preserves existing host children when value attribute is absent on mk-wc-csv-preview', () => {
+    registerMonokCsvPreview();
+    const el = document.createElement(MONOK_CSV_PREVIEW_TAG) as MonokCsvPreviewElement;
+    const fallback = document.createElement('span');
+    fallback.textContent = 'No CSV cell';
+    el.appendChild(fallback);
+    document.body.appendChild(el);
+
+    expect(el.firstChild).toBe(fallback);
+    expect(el.getAttribute('data-empty')).toBe('true');
+    expect(el.hasAttribute('data-escaped')).toBe(false);
+    expect(el.getAttribute('data-neutralized')).toBe('false');
+  });
+
+  it('guards disconnected attributeChangedCallback and registers idempotently on mk-wc-csv-preview', () => {
+    expect(registerMonokCsvPreview()).toBe(false);
+    const el = document.createElement(MONOK_CSV_PREVIEW_TAG) as MonokCsvPreviewElement;
+    el.setAttribute('value', '+cmd');
+    expect(el.getAttribute('data-scope')).toBeNull();
+    expect(el.textContent).toBe('');
+
+    document.body.appendChild(el);
+    expect(el.getAttribute('data-scope')).toBe('csv-preview');
+    expect(el.textContent).toBe('"\'+cmd"');
+
+    el.remove();
+    el.setAttribute('value', '=2+2');
+    expect(el.textContent).toBe('"\'+cmd"');
+  });
+
+  it('clamps finite/non-finite/inverted bounds and sets role="meter" and --mk-ratio-pct on mk-wc-quota-ratio', () => {
+    registerMonokQuotaRatio();
+    expect(clampMonokRatio({ value: 25, min: 0, max: 50 })).toEqual({
+      value: 25,
+      ratio: 0.5,
+      percent: 50,
+    });
+    expect(clampMonokRatio({ value: Number.NaN, min: 10, max: 50 })).toEqual({
+      value: 10,
+      ratio: 0,
+      percent: 0,
+    });
+    expect(clampMonokRatio({ value: 99, min: 10, max: 5 })).toEqual({
+      value: 11,
+      ratio: 1,
+      percent: 100,
+    });
+
+    const el = document.createElement(MONOK_QUOTA_RATIO_TAG) as MonokQuotaRatioElement;
+    el.setAttribute('value', '120');
+    el.setAttribute('min', '0');
+    el.setAttribute('max', '100');
+    document.body.appendChild(el);
+
+    expect(el.getAttribute('data-scope')).toBe('quota-ratio');
+    expect(el.getAttribute('role')).toBe('meter');
+    expect(el.getAttribute('aria-valuemin')).toBe('0');
+    expect(el.getAttribute('aria-valuemax')).toBe('100');
+    expect(el.getAttribute('aria-valuenow')).toBe('100');
+    expect(el.getAttribute('data-percent')).toBe('100');
+    expect(el.style.getPropertyValue('--mk-ratio-pct')).toBe('100%');
+
+    el.setAttribute('value', 'NaN');
+    expect(el.value).toBe(0);
+    expect(el.percent).toBe(0);
+    expect(el.style.getPropertyValue('--mk-ratio-pct')).toBe('0%');
+  });
+
+  it('classifies optimum, suboptimum, and even-less-good WHATWG meter regions on mk-wc-quota-ratio', () => {
+    registerMonokQuotaRatio();
+    expect(computeMonokMeterStatus({ value: 50, low: 20, high: 80, optimum: 50 })).toBe('optimum');
+    expect(computeMonokMeterStatus({ value: 90, low: 20, high: 80, optimum: 50 })).toBe('suboptimum');
+    expect(computeMonokMeterStatus({ value: 10, low: 20, high: 80, optimum: 10 })).toBe('optimum');
+    expect(computeMonokMeterStatus({ value: 50, low: 20, high: 80, optimum: 10 })).toBe('suboptimum');
+    expect(computeMonokMeterStatus({ value: 95, low: 20, high: 80, optimum: 10 })).toBe('even-less-good');
+    expect(computeMonokMeterStatus({ value: 95, low: 20, high: 80, optimum: 95 })).toBe('optimum');
+    expect(computeMonokMeterStatus({ value: 50, low: 20, high: 80, optimum: 95 })).toBe('suboptimum');
+    expect(computeMonokMeterStatus({ value: 10, low: 20, high: 80, optimum: 95 })).toBe('even-less-good');
+
+    const el = document.createElement(MONOK_QUOTA_RATIO_TAG) as MonokQuotaRatioElement;
+    el.setAttribute('low', '25');
+    el.setAttribute('high', '75');
+    el.setAttribute('optimum', '10');
+    el.setAttribute('value', '15');
+    document.body.appendChild(el);
+    expect(el.getAttribute('data-status')).toBe('optimum');
+
+    el.setAttribute('value', '50');
+    expect(el.getAttribute('data-status')).toBe('suboptimum');
+
+    el.setAttribute('value', '90');
+    expect(el.getAttribute('data-status')).toBe('even-less-good');
+  });
+
+  it('preserves hand-authored role and updates [data-part="fill"] and empty [data-part="value"] non-destructively on mk-wc-quota-ratio', () => {
+    registerMonokQuotaRatio();
+    const el = document.createElement(MONOK_QUOTA_RATIO_TAG) as MonokQuotaRatioElement;
+    el.setAttribute('role', 'region');
+    el.setAttribute('value', '35');
+
+    const track = document.createElement('div');
+    track.setAttribute('data-part', 'track');
+    const fill = document.createElement('div');
+    fill.setAttribute('data-part', 'fill');
+    track.appendChild(fill);
+    const valueEl = document.createElement('span');
+    valueEl.setAttribute('data-part', 'value');
+    el.append(track, valueEl);
+    document.body.appendChild(el);
+
+    expect(el.getAttribute('role')).toBe('region');
+    expect(el.children[0]).toBe(track);
+    expect(track.firstChild).toBe(fill);
+    expect(fill.style.inlineSize).toBe('35%');
+    expect(valueEl.textContent).toBe('35%');
+
+    el.setAttribute('value', '68');
+    expect(fill.style.inlineSize).toBe('68%');
+    expect(valueEl.textContent).toBe('68%');
+
+    const custom = document.createElement(MONOK_QUOTA_RATIO_TAG) as MonokQuotaRatioElement;
+    custom.setAttribute('value', '50');
+    const customText = document.createElement('span');
+    customText.setAttribute('data-part', 'value');
+    customText.textContent = '50 / 100 GB';
+    custom.appendChild(customText);
+    document.body.appendChild(custom);
+    expect(customText.textContent).toBe('50 / 100 GB');
+  });
+
+  it('guards disconnected attributeChangedCallback and registers idempotently on mk-wc-quota-ratio', () => {
+    expect(registerMonokQuotaRatio()).toBe(false);
+    const el = document.createElement(MONOK_QUOTA_RATIO_TAG) as MonokQuotaRatioElement;
+    el.setAttribute('value', '40');
+    expect(el.getAttribute('data-scope')).toBeNull();
+    expect(el.hasAttribute('role')).toBe(false);
+
+    document.body.appendChild(el);
+    expect(el.getAttribute('data-scope')).toBe('quota-ratio');
+    expect(el.getAttribute('data-percent')).toBe('40');
+
+    el.remove();
+    el.setAttribute('value', '85');
+    expect(el.getAttribute('data-percent')).toBe('40');
   });
 });

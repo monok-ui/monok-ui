@@ -532,5 +532,21 @@ public final class MonokRnNativeModule: Module {
             default: return MonokPrivacyMaskService.maskSecret(raw)
             }
         }
+
+        Function("sanitizeFilename") { (raw: String, fallback: String?) -> String in
+            return MonokSlugService.sanitizeFilename(raw, fallback: fallback ?? "export")
+        }
+
+        Function("escapeCsvCell") { (raw: String, neutralizeFormulas: Bool?) -> String in
+            return MonokCsvEscapeService.escapeCell(raw, neutralizeFormulas: neutralizeFormulas ?? true)
+        }
+
+        Function("formatDurationMs") { (valueMs: Double, maxUnits: Int?, compact: Bool?) -> String in
+            return MonokDurationService.formatMs(valueMs, maxUnits: maxUnits ?? 2, compact: compact ?? true)
+        }
+
+        Function("compareSemver2") { (lhs: String, rhs: String) -> Int? in
+            return MonokSemverService.compare(lhs, rhs)
+        }
     }
 }
