@@ -2,6 +2,8 @@ import { defineComponent, h, type PropType } from 'vue';
 import { createRadioGroupMachine, type RadioItemSpec } from '@monok-ui/core';
 import { useMachine } from './use-machine.js';
 
+export { MkSkeleton } from './display.js';
+
 export const MkKbd = defineComponent({
   name: 'MkKbd',
   setup(_props, { slots }) {
@@ -22,26 +24,6 @@ export const MkLivePill = defineComponent({
         { 'data-scope': 'live-pill', 'data-part': 'root', 'data-active': props.active ? 'true' : 'false' },
         [h('span', { 'data-scope': 'live-pill', 'data-part': 'dot', 'aria-hidden': 'true' }), h('span', props.label)]
       );
-  },
-});
-
-export const MkSkeleton = defineComponent({
-  name: 'MkSkeleton',
-  props: {
-    width: { type: [String, Number], default: '100%' },
-    height: { type: [String, Number], default: 16 },
-  },
-  setup(props) {
-    return () =>
-      h('div', {
-        'aria-hidden': 'true',
-        'data-scope': 'skeleton',
-        'data-part': 'root',
-        style: {
-          width: typeof props.width === 'number' ? `${props.width}px` : props.width,
-          height: typeof props.height === 'number' ? `${props.height}px` : props.height,
-        },
-      });
   },
 });
 

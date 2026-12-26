@@ -21,6 +21,7 @@ import {
   MkScrollArea as MkVueScrollArea,
 } from '@monok-ui/vue';
 import { MkEditableComponent, MkEmptyStateComponent, MkLiveRegionComponent } from '@monok-ui/angular';
+import { createAngular } from './angular-host.js';
 
 describe('Wave 15: Editable, LiveAnnouncer, ScrollArea & EmptyState', () => {
   it('createEditableMachine handles edit, draft, trim commit, cancel, blur, and disabled/readOnly guards', () => {
@@ -182,7 +183,7 @@ describe('Wave 15: Editable, LiveAnnouncer, ScrollArea & EmptyState', () => {
       render() {
         return h('div', [
           h(MkVueEditable, { defaultValue: 'Vue Inline' }),
-          h(MkVueEmptyState, { title: 'Empty', headingOrder: 4 }),
+          h(MkVueEmptyState, { title: 'Empty', headingLevel: 4 }),
           h(MkVueLiveRegion, { message: 'Ready' }),
           h(MkVueScrollArea, { ariaLabel: 'Logs' }, () => 'log line'),
         ]);
@@ -190,7 +191,7 @@ describe('Wave 15: Editable, LiveAnnouncer, ScrollArea & EmptyState', () => {
     });
     const html = await renderToString(app);
     expect(html).toContain('Vue Inline');
-    expect(html).toContain('<h4 data-part="title">Empty</h4>');
+    expect(html).toContain('<h4 data-scope="empty-state" data-part="title">Empty</h4>');
     expect(html).toContain('aria-live="polite"');
     expect(html).toContain('aria-label="Logs"');
 
@@ -206,8 +207,9 @@ describe('Wave 15: Editable, LiveAnnouncer, ScrollArea & EmptyState', () => {
     ngLive.message = 'OK';
     expect(ngLive.politeness).toBe('polite');
 
-    const ngEmpty = new MkEmptyStateComponent();
+    const ngEmpty = createAngular(MkEmptyStateComponent);
     ngEmpty.title = 'Nothing here';
     expect(ngEmpty.title).toBe('Nothing here');
+    ngEmpty.ngOnDestroy();
   });
 });

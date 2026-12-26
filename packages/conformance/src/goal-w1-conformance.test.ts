@@ -264,7 +264,7 @@ describe('MUI-P-006 & MUI-P-007: Forms, DataTable & AI/Agent UI v2', () => {
         React.createElement(Tag, { removable: true }, 'MIT'),
         React.createElement(SearchBar, { shortcutHint: '⌘K' }),
         React.createElement(ToggleGroup, {
-          type: 'multiple',
+          multiple: true,
           defaultValue: ['react'],
           items: [{ value: 'react', label: 'React' }, { value: 'vue', label: 'Vue' }],
         }),

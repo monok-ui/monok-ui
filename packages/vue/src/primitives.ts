@@ -1,12 +1,12 @@
 import { defineComponent, h, useId, type PropType } from 'vue';
 import { createAccordionMachine, type AccordionItemSpec } from '@monok-ui/core';
 import { connectAccordion, toVueProps } from '@monok-ui/dom';
-import type { SolidBadgeTone } from '@monok-ui/design-sculpted-solid/rn';
 import { useMachine } from './use-machine.js';
 
 export { MkCheckbox } from './toggles.js';
 export * from './input.js';
 export { MkDatePicker, MkFileUpload } from './pickers.js';
+export { MkBadge, MkCard } from './display.js';
 
 export const MkBox = defineComponent({
   name: 'MkBox',
@@ -56,34 +56,6 @@ export const MkDivider = defineComponent({
   },
 });
 
-export const MkCard = defineComponent({
-  name: 'MkCard',
-  props: {
-    title: { type: String, default: undefined },
-    description: { type: String, default: undefined },
-    elevation: { type: String as PropType<'default' | 'flat' | 'floating'>, default: 'default' },
-  },
-  setup(props, { slots }) {
-    return () =>
-      h(
-        'section',
-        { 'data-scope': 'card', 'data-part': 'root', 'data-elevation': props.elevation },
-        [
-          props.title || props.description || slots.action
-            ? h('div', { 'data-scope': 'card', 'data-part': 'header' }, [
-                h('div', [
-                  props.title ? h('h3', { 'data-scope': 'card', 'data-part': 'title' }, props.title) : null,
-                  props.description ? h('p', { 'data-scope': 'card', 'data-part': 'description' }, props.description) : null,
-                ]),
-                slots.action?.(),
-              ])
-            : null,
-          slots.default?.(),
-        ]
-      );
-  },
-});
-
 export const MkListGroup = defineComponent({
   name: 'MkListGroup',
   setup(_props, { slots }) {
@@ -117,17 +89,6 @@ export const MkText = defineComponent({
         { 'data-scope': 'text', 'data-part': 'root', 'data-size': props.size, 'data-tone': props.tone },
         slots.default?.()
       );
-  },
-});
-
-export const MkBadge = defineComponent({
-  name: 'MkBadge',
-  props: {
-    tone: { type: String as PropType<SolidBadgeTone>, default: 'neutral' },
-  },
-  setup(props, { slots }) {
-    return () =>
-      h('span', { 'data-scope': 'badge', 'data-part': 'root', 'data-tone': props.tone }, slots.default?.());
   },
 });
 

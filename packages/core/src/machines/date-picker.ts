@@ -112,7 +112,7 @@ export function createDatePickerMachine(initialProps: DatePickerProps = {}): Dat
 
   // Frameworks compare snapshots, so days that did not change have to stay the same object.
   let lastWeeks: DatePickerDay[][] = [];
-  let lastKey = '';
+  let lastWeeksKey = '';
 
   const initialValue = read(initialProps.value !== undefined ? initialProps.value : initialProps.defaultValue);
 
@@ -139,8 +139,8 @@ export function createDatePickerMachine(initialProps: DatePickerProps = {}): Dat
         })
       );
       const key = JSON.stringify(nextWeeks);
-      if (key !== lastKey) {
-        lastKey = key;
+      if (key !== lastWeeksKey) {
+        lastWeeksKey = key;
         lastWeeks = nextWeeks;
       }
       return {

@@ -49,6 +49,10 @@
       "types": "./dist/pickers.d.ts",
       "import": "./dist/pickers.js"
     },
+    "./display": {
+      "types": "./dist/display.d.ts",
+      "import": "./dist/display.js"
+    },
     "./provider": {
       "types": "./dist/provider.d.ts",
       "import": "./dist/provider.js"

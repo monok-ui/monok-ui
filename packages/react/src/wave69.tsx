@@ -1,8 +1,10 @@
 'use client';
 
 import * as React from 'react';
-import { createInputGroupMachine, createSpinnerMachine } from '@monok-ui/core';
+import { createInputGroupMachine } from '@monok-ui/core';
 import { useMachine } from './use-machine.js';
+
+export * from './spinner.js';
 
 export interface InputGroupProps {
   value?: string;
@@ -110,45 +112,5 @@ export function InputGroup({
         </span>
       ) : null}
     </div>
-  );
-}
-
-export interface SpinnerProps {
-  loading?: boolean;
-  delayMs?: number;
-  label?: string;
-  reducedMotion?: boolean;
-  className?: string;
-}
-
-export function Spinner({
-  loading = true,
-  delayMs = 0,
-  label = 'Loading',
-  reducedMotion = false,
-  className,
-}: SpinnerProps): React.ReactElement | null {
-  const [snapshot] = useMachine(
-    () => createSpinnerMachine({ loading, delayMs, label, reducedMotion }),
-    { loading, delayMs, label, reducedMotion },
-  );
-
-  if (!snapshot.visible) return null;
-
-  return (
-    <span
-      data-scope="spinner"
-      data-part="root"
-      data-phase={snapshot.phase}
-      data-reduced-motion={snapshot.reducedMotion ? 'true' : 'false'}
-      role={snapshot.role}
-      aria-live={snapshot.ariaLive}
-      className={className}
-    >
-      <span data-scope="spinner" data-part="ring" aria-hidden="true" />
-      <span data-scope="spinner" data-part="label">
-        {snapshot.label}
-      </span>
-    </span>
   );
 }

@@ -40,6 +40,7 @@ const coreFiles = [
   'toast.css',
   'value-controls.css',
   'picker-controls.css',
+  'display-components.css',
 ];
 
 const componentFiles = [

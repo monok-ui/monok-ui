@@ -1,4 +1,5 @@
 export { MkNumberInputComponent, MkSliderComponent } from './fields.js';
+export { MkProgressComponent } from './display.js';
 import {
   Component,
   EventEmitter,
@@ -11,7 +12,6 @@ import {
 import {
   createAccordionMachine,
   createDialogMachine,
-  createProgressMachine,
   createRadioGroupMachine,
   createRatingMachine,
   type AccordionEvent,
@@ -21,9 +21,6 @@ import {
   type DialogEvent,
   type DialogProps,
   type DialogSnapshot,
-  type ProgressEvent,
-  type ProgressProps,
-  type ProgressSnapshot,
   type RadioGroupEvent,
   type RadioGroupProps,
   type RadioGroupSnapshot,
@@ -236,59 +233,6 @@ export class MkAlertDialogComponent implements OnInit, OnChanges, OnDestroy {
   confirm(): void {
     this.confirmed.emit();
     this.bridge.send({ type: 'REQUEST_CLOSE', reason: 'programmatic' });
-  }
-
-  ngOnDestroy(): void {
-    this._bridge?.destroy();
-  }
-}
-
-@Component({
-  selector: 'mk-progress',
-  standalone: true,
-  template: `
-    <div
-      role="progressbar"
-      data-scope="progress"
-      data-part="root"
-      [attr.aria-valuemin]="bridge.snapshot().min"
-      [attr.aria-valuemax]="bridge.snapshot().max"
-      [attr.aria-valuenow]="bridge.snapshot().indeterminate ? null : bridge.snapshot().value"
-    >
-      <div data-scope="progress" data-part="indicator" [style.width.%]="bridge.snapshot().percent ?? 0"></div>
-    </div>
-  `,
-})
-export class MkProgressComponent implements OnInit, OnChanges, OnDestroy {
-  @Input() value?: number | null;
-  @Input() defaultValue: number | null = 0;
-  @Input() min = 0;
-  @Input() max = 100;
-
-  private _bridge: MachineSignalBridge<ProgressSnapshot, ProgressEvent, ProgressProps> | null = null;
-
-  private buildProps(): ProgressProps {
-    return {
-      value: this.value,
-      defaultValue: this.defaultValue,
-      min: this.min,
-      max: this.max,
-    };
-  }
-
-  get bridge(): MachineSignalBridge<ProgressSnapshot, ProgressEvent, ProgressProps> {
-    if (!this._bridge) {
-      this._bridge = createMachineSignal(createProgressMachine(this.buildProps()));
-    }
-    return this._bridge;
-  }
-
-  ngOnInit(): void {
-    void this.bridge;
-  }
-
-  ngOnChanges(): void {
-    this._bridge?.replaceProps(this.buildProps());
   }
 
   ngOnDestroy(): void {

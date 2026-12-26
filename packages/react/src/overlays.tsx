@@ -1,67 +1,12 @@
 'use client';
 
-import React, { type ReactNode } from 'react';
-import { createProgressMachine, type ProgressProps as CoreProgressProps } from '@monok-ui/core';
-import { useMachine } from './use-machine.js';
+import { type ReactNode } from 'react';
 
 export * from './popover.js';
 export * from './tooltip.js';
-
-export function Progress({
-  ariaLabel = 'Progress',
-  className,
-  ...coreProps
-}: CoreProgressProps & { ariaLabel?: string; className?: string }) {
-  const [snapshot] = useMachine(createProgressMachine, coreProps);
-  return (
-    <div
-      role="progressbar"
-      aria-label={ariaLabel}
-      aria-valuemin={snapshot.min}
-      aria-valuemax={snapshot.max}
-      aria-valuenow={snapshot.indeterminate ? undefined : snapshot.value ?? undefined}
-      data-scope="progress"
-      data-part="root"
-      data-indeterminate={snapshot.indeterminate ? 'true' : undefined}
-      className={className}
-    >
-      <div
-        data-scope="progress"
-        data-part="indicator"
-        style={{ width: snapshot.indeterminate ? '40%' : `${snapshot.percent ?? 0}%` }}
-      />
-    </div>
-  );
-}
-
-export function Avatar({
-  src,
-  alt = '',
-  fallback,
-  size = 36,
-  className,
-}: {
-  src?: string;
-  alt?: string;
-  fallback: string;
-  size?: number;
-  className?: string;
-}) {
-  return (
-    <span
-      data-scope="avatar"
-      data-part="root"
-      className={className}
-      style={{ width: size, height: size, fontSize: Math.round(size * 0.38) }}
-    >
-      {src ? (
-        <img src={src} alt={alt} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-      ) : (
-        <span>{fallback}</span>
-      )}
-    </span>
-  );
-}
+export * from './progress.js';
+export * from './avatar.js';
+export * from './alert.js';
 
 export function AlertBanner({
   tone = 'neutral',

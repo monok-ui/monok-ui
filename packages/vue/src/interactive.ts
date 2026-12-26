@@ -3,13 +3,13 @@ import {
   createCollapsibleMachine,
   createHoldToConfirmMachine,
   createPaginationMachine,
-  createProgressMachine,
   createRatingMachine,
 } from '@monok-ui/core';
 import { useMachine } from './use-machine.js';
 
 export { MkSelect, type VueSelectItem } from './select.js';
 export { MkNumberInput } from './fields.js';
+export { MkProgress } from './display.js';
 
 export const MkHoldToConfirm = defineComponent({
   name: 'MkHoldToConfirm',
@@ -49,38 +49,6 @@ export const MkHoldToConfirm = defineComponent({
           : snap.status === 'holding'
             ? props.holdingLabel
             : slots.default?.() ?? '按住确认'
-      );
-    };
-  },
-});
-
-export const MkProgress = defineComponent({
-  name: 'MkProgress',
-  props: {
-    value: { type: Number as PropType<number | null>, default: null },
-    min: { type: Number, default: 0 },
-    max: { type: Number, default: 100 },
-  },
-  setup(props) {
-    const { snapshot } = useMachine(createProgressMachine, () => ({
-      value: props.value,
-      min: props.min,
-      max: props.max,
-    }));
-
-    return () => {
-      const snap = snapshot.value;
-      return h(
-        'div',
-        {
-          role: 'progressbar',
-          'aria-valuemin': snap.min,
-          'aria-valuemax': snap.max,
-          'aria-valuenow': snap.indeterminate ? undefined : snap.value ?? undefined,
-          'data-scope': 'progress',
-          'data-part': 'root',
-        },
-        [h('div', { 'data-scope': 'progress', 'data-part': 'indicator', style: { width: snap.indeterminate ? '40%' : `${snap.percent ?? 0}%` } })]
       );
     };
   },

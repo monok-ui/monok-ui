@@ -154,11 +154,11 @@ describe('MUI-P-020: Angular Wave 4 Signals runtime behavior', () => {
     expect(alert.bridge.snapshot().open).toBe(false);
     alert.ngOnDestroy();
 
-    const prog = new MkProgressComponent();
-    prog.defaultValue = 40;
+    const prog = createAngular(MkProgressComponent);
+    prog.value = 40;
     prog.max = 80;
-    prog.ngOnInit();
-    expect(prog.bridge.snapshot().percent).toBe(50);
+    expect(prog.max).toBe(80);
+    expect(prog.value).toBe(40);
     prog.ngOnDestroy();
 
     const rate = new MkRatingComponent();

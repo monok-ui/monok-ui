@@ -635,12 +635,83 @@ test.describe('Toast', () => {
   });
 });
 
+test.describe('Display components', () => {
+  test('Avatar shows initials, loads valid images, and falls back after a broken image', async ({ page }) => {
+    await openScene(page, 'display');
+    await expect(page.getByRole('img', { name: 'Ada Lovelace' })).toHaveCount(1);
+    await expect(page.getByRole('img', { name: 'Ada Lovelace' })).toContainText('AL');
+
+    await expect(page.getByRole('img', { name: 'Grace Hopper' })).toHaveCount(1);
+    await expect(page.locator('[data-scope="avatar"][data-state="loaded"] img')).toHaveAttribute('alt', 'Grace Hopper');
+
+    const broken = page.getByRole('img', { name: 'Alan Turing' });
+    await expect(broken).toHaveCount(1);
+    await expect(broken).toHaveAttribute('data-state', 'fallback');
+    await expect(broken).toContainText('AT');
+    await expect(broken.locator('img')).toHaveCount(0);
+  });
+
+  test('Alert uses alert role only for danger, includes icons, and dismisses', async ({ page }) => {
+    await openScene(page, 'display');
+    const statuses = page.locator('[data-scope="alert"][data-part="root"][role="status"]');
+    await expect(statuses).toHaveCount(3);
+    for (let i = 0; i < 3; i += 1) {
+      await expect(statuses.nth(i).locator('[data-part="icon"] svg')).toHaveCount(1);
+    }
+    const danger = page.getByRole('alert').filter({ hasText: 'Payment failed' });
+    await expect(danger).toHaveCount(1);
+    await expect(danger.locator('[data-part="icon"] svg')).toHaveCount(1);
+    await danger.getByRole('button', { name: 'Retry' }).click();
+    await expect(log(page)).toHaveText('retry');
+    await danger.getByRole('button', { name: 'Close' }).click();
+    await expect(danger).toHaveCount(0);
+    await expect(log(page)).toHaveText('retry|closed');
+  });
+
+  test('Progress exposes determinate values and the indeterminate state', async ({ page }) => {
+    await openScene(page, 'display');
+    const upload = page.getByRole('progressbar', { name: 'Upload' });
+    await expect(upload).toHaveAttribute('aria-valuemin', '0');
+    await expect(upload).toHaveAttribute('aria-valuemax', '100');
+    await expect(upload).toHaveAttribute('aria-valuenow', '64');
+    await expect(upload).toHaveAttribute('aria-valuetext', '64%');
+
+    const syncing = page.getByRole('progressbar', { name: 'Syncing' });
+    await expect(syncing).toHaveAttribute('aria-valuemin', '0');
+    await expect(syncing).toHaveAttribute('aria-valuemax', '100');
+    await expect(syncing).not.toHaveAttribute('aria-valuenow');
+    await expect(syncing).toHaveAttribute('data-indeterminate', 'true');
+  });
+
+  test('Card, Spinner, Skeleton, EmptyState and Separator keep expected semantics', async ({ page }) => {
+    await openScene(page, 'display');
+    await expect(page.getByRole('heading', { level: 2, name: 'Release notes' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 3, name: 'No projects' })).toBeVisible();
+    await expect(page.getByRole('status', { name: 'Loading...' })).toBeVisible();
+
+    const skeletons = page.locator('[data-scope="skeleton"][data-part="root"]');
+    await expect(skeletons).toHaveCount(3);
+    for (let i = 0; i < 3; i += 1) {
+      await expect(skeletons.nth(i)).toHaveAttribute('aria-hidden', 'true');
+    }
+    await expect(page.locator('[data-scope="skeleton"][data-part="line"]')).toHaveCount(3);
+
+    const separators = page.getByRole('separator');
+    await expect(separators).toHaveCount(2);
+    await expect(separators.nth(0)).toHaveAttribute('aria-orientation', 'horizontal');
+    await expect(separators.nth(1)).toHaveAttribute('aria-orientation', 'vertical');
+    await expect(page.locator('[data-scope="separator"][role="none"]')).toHaveCount(2);
+    await expect(page.locator('[data-scope="separator"][data-labeled="true"]')).toContainText('Or');
+  });
+});
+
 const openers: Record<string, string | null> = {
   button: null,
   input: null,
   toggles: null,
   fields: null,
   pickers: '[data-scope="date-picker"][data-part="trigger"]',
+  display: null,
   tabs: null,
   select: '[role="combobox"]',
   combobox: '[role="combobox"]',

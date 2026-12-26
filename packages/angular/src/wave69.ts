@@ -1,15 +1,13 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output } from '@angular/core';
 import {
   createInputGroupMachine,
-  createSpinnerMachine,
   type InputGroupEvent,
   type InputGroupProps,
   type InputGroupSnapshot,
-  type SpinnerEvent,
-  type SpinnerProps,
-  type SpinnerSnapshot,
 } from '@monok-ui/core';
 import { createMachineSignal, type MachineSignalBridge } from './machine-signal.js';
+
+export { MkSpinnerComponent } from './display.js';
 
 @Component({
   selector: 'mk-input-group',
@@ -101,67 +99,6 @@ export class MkInputGroupComponent implements OnInit, OnChanges, OnDestroy {
 
   onClear(): void {
     this.bridge.send({ type: 'CLEAR' });
-  }
-
-  ngOnDestroy(): void {
-    this._bridge?.destroy();
-  }
-}
-
-@Component({
-  selector: 'mk-spinner',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    @if (bridge.snapshot().visible) {
-      <span
-        data-scope="spinner"
-        data-part="root"
-        [attr.data-phase]="bridge.snapshot().phase"
-        [attr.data-reduced-motion]="bridge.snapshot().reducedMotion ? 'true' : 'false'"
-        [attr.role]="bridge.snapshot().role ?? null"
-        [attr.aria-live]="bridge.snapshot().ariaLive ?? null"
-      >
-        <span data-scope="spinner" data-part="ring" aria-hidden="true"></span>
-        <span data-scope="spinner" data-part="label">{{ bridge.snapshot().label }}</span>
-      </span>
-    }
-  `,
-})
-export class MkSpinnerComponent implements OnInit, OnChanges, OnDestroy {
-  @Input() loading = true;
-  @Input() delayMs = 0;
-  @Input() label = 'Loading';
-  @Input() reducedMotion = false;
-
-  private _bridge?: MachineSignalBridge<SpinnerSnapshot, SpinnerEvent, SpinnerProps>;
-
-  get bridge(): MachineSignalBridge<SpinnerSnapshot, SpinnerEvent, SpinnerProps> {
-    if (!this._bridge) {
-      this._bridge = createMachineSignal(this.buildMachine());
-    }
-    return this._bridge;
-  }
-
-  private buildProps(): SpinnerProps {
-    return {
-      loading: this.loading,
-      delayMs: this.delayMs,
-      label: this.label,
-      reducedMotion: this.reducedMotion,
-    };
-  }
-
-  private buildMachine() {
-    return createSpinnerMachine(this.buildProps());
-  }
-
-  ngOnInit(): void {
-    this.bridge.replaceProps(this.buildProps());
-  }
-
-  ngOnChanges(): void {
-    this._bridge?.replaceProps(this.buildProps());
   }
 
   ngOnDestroy(): void {

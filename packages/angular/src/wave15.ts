@@ -117,21 +117,4 @@ export class MkLiveRegionComponent {
   @Input() visuallyHidden = true;
 }
 
-@Component({
-  selector: 'mk-empty-state',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <section data-scope="empty-state" data-part="root" role="status" aria-live="polite">
-      <h3 data-part="title">{{ title }}</h3>
-      @if (description) {
-        <p data-part="description">{{ description }}</p>
-      }
-      <div data-part="actions"><ng-content /></div>
-    </section>
-  `,
-})
-export class MkEmptyStateComponent {
-  @Input() title = '';
-  @Input() description = '';
-}
+export { MkEmptyStateComponent } from './display.js';
