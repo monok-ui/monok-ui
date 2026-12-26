@@ -24,6 +24,13 @@ import '@monok-ui/design-sculpted-solid/core.css';
 
 For React Native or TypeScript token access, import from `@monok-ui/design-sculpted-solid/rn`. For mini-programs, use `@monok-ui/design-sculpted-solid/mp/core.wxss` or `@monok-ui/design-sculpted-solid/mp/index.wxss`.
 
+## Design rules
+
+- Build depth from solid tonal layers, without blur.
+- Use inset hairlines, and avoid boxes nested inside boxes.
+- Give raised surfaces a subtle vertical sheen and a highlight along the top rim.
+- Put text on `actionBackground`, not on the decorative `accent`.
+
 ## Documentation
 
 Full guides and component docs: https://monok-ui.github.io

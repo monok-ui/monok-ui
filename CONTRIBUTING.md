@@ -4,7 +4,7 @@ Welcome! **Monok UI** is a 100% MIT-licensed, AI-native, open-source cross-platf
 
 ## Before You Contribute
 
-- Read [`AGENTS.md`](./AGENTS.md) for non-negotiable architectural invariants and scope boundaries (**charts/data-viz engines and rich-text WYSIWYG editors are explicitly out of scope**).
+- Read [`AGENTS.md`](./AGENTS.md) for the rules and [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) for the architecture and scope (**charts/data-viz engines and rich-text WYSIWYG editors are explicitly out of scope**).
 - Read [`skills/monok-author/SKILL.md`](./skills/monok-author/SKILL.md) when adding a component or Design Pack.
 - Check [`docs/defensive-patterns/README.md`](./docs/defensive-patterns/README.md) for hard-won runtime, IME, SSR, mini-program, and native gotchas.
 
