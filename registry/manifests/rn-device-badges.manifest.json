@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/rn-device-badges",
+  "name": "RN Device Telemetry Badges",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "React Native low-battery alert banner (BatteryNoticeBanner) and app metadata badge (AppVersionBadge) designed to pair optionally with MonokBatteryService and MonokAppMetaService.",
+    "useWhen": [
+      "Surfacing battery-saving status banners or version/channel metadata inside React Native settings or diagnostics screens"
+    ],
+    "avoidWhen": [
+      "Web-only apps without native device telemetry services"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-native-ios",
+      "target": { "framework": "react-native", "platform": "ios" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react-native", "version": "^0.2.0", "subpath": "./wave48" },
+      "features": ["battery-banner", "app-version-badge", "graceful-fallback"]
+    }
+  ]
+}

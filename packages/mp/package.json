@@ -132,6 +132,14 @@
       "types": "./dist/inline-confirm.d.ts",
       "import": "./dist/inline-confirm.js"
     },
+    "./marquee": {
+      "types": "./dist/marquee.d.ts",
+      "import": "./dist/marquee.js"
+    },
+    "./color-area": {
+      "types": "./dist/color-area.d.ts",
+      "import": "./dist/color-area.js"
+    },
     "./sfc/*": "./sfc/*"
   },
   "scripts": {

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/json-tree",
+  "name": "JSON Tree View",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Cycle-safe, depth-capped JSON Tree View inspector projecting memoized flat visibleNodes for React 19 useSyncExternalStore safety across React, Vue, and Angular.",
+    "useWhen": [
+      "Inspecting structured API payloads, tool-call outputs, or manifest JSON inside developer/AI UIs"
+    ],
+    "avoidWhen": [
+      "Rich-text document editing or data-visualization charting (both remain out of scope)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave47" },
+      "features": ["cycle-safe", "memoized-projection", "rtl-logical-styles", "zero-blur"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave47" },
+      "features": ["cycle-safe", "memoized-projection", "rtl-logical-styles", "zero-blur"]
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "subpath": "./wave47" },
+      "features": ["cycle-safe", "memoized-projection", "standalone-component"]
+    }
+  ]
+}

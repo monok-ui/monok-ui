@@ -55,7 +55,13 @@ import {
   GetScreenSecuritySnapshot,
   AppInstallChannel,
   AppMetaSnapshot,
-  GetAppMetaSnapshot
+  GetAppMetaSnapshot,
+  BatteryChargeState,
+  BatterySnapshot,
+  GetBatterySnapshot,
+  CryptoSha256Hex,
+  CryptoRandomUuid,
+  CryptoRandomHexBytes
 } from '../interface.uts';
 import MonokHapticsService from 'monok.core.MonokHapticsService';
 import MonokHapticStyleKt from 'monok.core.MonokHapticStyle';
@@ -86,6 +92,8 @@ import MonokBrightnessService from 'monok.core.MonokBrightnessService';
 import MonokLocaleService from 'monok.core.MonokLocaleService';
 import MonokScreenSecurityService from 'monok.core.MonokScreenSecurityService';
 import MonokAppMetaService from 'monok.core.MonokAppMetaService';
+import MonokBatteryService from 'monok.core.MonokBatteryService';
+import MonokCryptoService from 'monok.core.MonokCryptoService';
 import MonokThemePayloadKt from 'monok.core.MonokThemePayload';
 
 function mapDismissReason(reason: ActionSheetDismissReasonKt): ActionSheetDismissReason {
@@ -483,4 +491,36 @@ export const getAppMetaSnapshot: GetAppMetaSnapshot = function (): AppMetaSnapsh
     installChannel,
     isDebugBuild: snap.isDebugBuild
   };
+};
+
+export const getBatterySnapshot: GetBatterySnapshot = function (): BatterySnapshot {
+  const activity = UTSAndroid.getUniActivity();
+  const snap = MonokBatteryService.currentSnapshot(activity);
+  const raw = snap.state.wireName;
+  const state: BatteryChargeState =
+    raw == 'charging'
+      ? 'charging'
+      : raw == 'full'
+        ? 'full'
+        : raw == 'unplugged'
+          ? 'unplugged'
+          : 'unknown';
+  return {
+    levelPercent: snap.levelPercent,
+    state,
+    isCharging: snap.isCharging,
+    isLowBattery: snap.isLowBattery
+  };
+};
+
+export const cryptoSha256Hex: CryptoSha256Hex = function (input: string): string | null {
+  return MonokCryptoService.sha256Hex(input);
+};
+
+export const cryptoRandomUuid: CryptoRandomUuid = function (): string | null {
+  return MonokCryptoService.randomUuid();
+};
+
+export const cryptoRandomHexBytes: CryptoRandomHexBytes = function (count: number): string | null {
+  return MonokCryptoService.randomHexBytes(count.toInt());
 };

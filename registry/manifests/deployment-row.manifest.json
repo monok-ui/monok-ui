@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1",
+  "id": "@community/deployment-row",
+  "name": "Deployment Row",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok Community Example",
+  "repository": "https://github.com/monok-ui-community/deployment-row",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "21st independent community template: zero-blur CI/CD deployment log row with environment badge (prod/staging/preview), branch, short commit SHA, build status, tabular-nums duration, Rollback trigger, and forced-colors mode.",
+    "useWhen": [
+      "Listing production, staging, or preview deployment history inside developer console UIs"
+    ],
+    "avoidWhen": [
+      "Real-time streaming build terminal logs or multi-stage DAG graphs"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/deployment-row/react-web/DeploymentRow.tsx",
+          "target": "src/components/monok/DeploymentRow.tsx",
+          "sha256": "d57876c5f29fef73db8cc3ff8c711d60acd964bc4d5b47c306f357b6cdac5e9e"
+        },
+        {
+          "source": "sources/deployment-row/react-web/deployment-row.css",
+          "target": "src/components/monok/deployment-row.css",
+          "sha256": "e23dc1f4e81c62c6e4524304b37a7f8948d304af4a36527a4f0f885c16503397"
+        }
+      ],
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["zero-core-coupling", "tabular-nums", "rtl-logical-css", "forced-colors-hcm"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/deployment-row/vue-web/DeploymentRow.vue",
+          "target": "src/components/monok/DeploymentRow.vue",
+          "sha256": "d8a7293af88bcd48384e9b12183acf0a3bf61ef90eab650cec8165f8d5a263f6"
+        },
+        {
+          "source": "sources/deployment-row/react-web/deployment-row.css",
+          "target": "src/components/monok/deployment-row.css",
+          "sha256": "e23dc1f4e81c62c6e4524304b37a7f8948d304af4a36527a4f0f885c16503397"
+        }
+      ],
+      "peerDependencies": { "vue": "^3.5.0" },
+      "features": ["zero-core-coupling", "tabular-nums", "rtl-logical-css", "forced-colors-hcm"]
+    }
+  ]
+}

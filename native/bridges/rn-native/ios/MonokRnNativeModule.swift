@@ -398,5 +398,27 @@ public final class MonokRnNativeModule: Module {
                 "isDebugBuild": snap.isDebugBuild
             ]
         }
+
+        Function("getBatterySnapshot") { () -> [String: Any] in
+            let snap = MonokBatteryService.shared.currentSnapshot()
+            return [
+                "levelPercent": snap.levelPercent as Any,
+                "state": snap.state.rawValue,
+                "isCharging": snap.isCharging,
+                "isLowBattery": snap.isLowBattery
+            ]
+        }
+
+        Function("cryptoSha256Hex") { (input: String) -> String in
+            return MonokCryptoService.sha256Hex(input)
+        }
+
+        Function("cryptoRandomUuid") { () -> String in
+            return MonokCryptoService.randomUuid()
+        }
+
+        Function("cryptoRandomHexBytes") { (count: Int) -> String in
+            return MonokCryptoService.randomHexBytes(count: count)
+        }
     }
 }

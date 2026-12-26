@@ -553,6 +553,26 @@
       "types": "./dist/inline-confirm-register.d.ts",
       "import": "./dist/inline-confirm-register.js",
       "default": "./dist/inline-confirm-register.js"
+    },
+    "./marquee": {
+      "types": "./dist/marquee.d.ts",
+      "import": "./dist/marquee.js",
+      "default": "./dist/marquee.js"
+    },
+    "./marquee/register": {
+      "types": "./dist/marquee-register.d.ts",
+      "import": "./dist/marquee-register.js",
+      "default": "./dist/marquee-register.js"
+    },
+    "./color-area": {
+      "types": "./dist/color-area.d.ts",
+      "import": "./dist/color-area.js",
+      "default": "./dist/color-area.js"
+    },
+    "./color-area/register": {
+      "types": "./dist/color-area-register.d.ts",
+      "import": "./dist/color-area-register.js",
+      "default": "./dist/color-area-register.js"
     }
   },
   "files": [

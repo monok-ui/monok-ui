@@ -258,3 +258,18 @@ export type AppMetaSnapshot = {
 };
 
 export type GetAppMetaSnapshot = () => AppMetaSnapshot;
+
+export type BatteryChargeState = 'unknown' | 'unplugged' | 'charging' | 'full';
+
+export type BatterySnapshot = {
+  levelPercent: number | null;
+  state: BatteryChargeState;
+  isCharging: boolean;
+  isLowBattery: boolean;
+};
+
+export type GetBatterySnapshot = () => BatterySnapshot;
+
+export type CryptoSha256Hex = (input: string) => string | null;
+export type CryptoRandomUuid = () => string | null;
+export type CryptoRandomHexBytes = (count: number) => string | null;

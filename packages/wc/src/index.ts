@@ -347,3 +347,15 @@ export {
   type MonokInlineConfirmPhase,
   type MonokInlineConfirmDetail,
 } from './inline-confirm.js';
+export {
+  MONOK_MARQUEE_TAG,
+  MonokMarqueeElement,
+  registerMonokMarquee,
+  type MonokMarqueePauseChangeDetail,
+} from './marquee.js';
+export {
+  MONOK_COLOR_AREA_TAG,
+  MonokColorAreaElement,
+  registerMonokColorArea,
+  type MonokColorAreaChangeDetail,
+} from './color-area.js';

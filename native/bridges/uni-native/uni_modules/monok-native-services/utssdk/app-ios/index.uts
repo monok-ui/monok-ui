@@ -53,7 +53,13 @@ import {
   GetScreenSecuritySnapshot,
   AppInstallChannel,
   AppMetaSnapshot,
-  GetAppMetaSnapshot
+  GetAppMetaSnapshot,
+  BatteryChargeState,
+  BatterySnapshot,
+  GetBatterySnapshot,
+  CryptoSha256Hex,
+  CryptoRandomUuid,
+  CryptoRandomHexBytes
 } from '../interface.uts';
 import {
   MonokHapticsService,
@@ -84,6 +90,8 @@ import {
   MonokLocaleService,
   MonokScreenSecurityService,
   MonokAppMetaService,
+  MonokBatteryService,
+  MonokCryptoService,
   MonokThemePayload as SwiftThemePayload
 } from 'MonokNativeCore';
 
@@ -473,4 +481,35 @@ export const getAppMetaSnapshot: GetAppMetaSnapshot = function (): AppMetaSnapsh
     installChannel,
     isDebugBuild: snap.isDebugBuild
   };
+};
+
+export const getBatterySnapshot: GetBatterySnapshot = function (): BatterySnapshot {
+  const snap = MonokBatteryService.shared.currentSnapshot();
+  const raw = snap.state.rawValue;
+  const state: BatteryChargeState =
+    raw == 'charging'
+      ? 'charging'
+      : raw == 'full'
+        ? 'full'
+        : raw == 'unplugged'
+          ? 'unplugged'
+          : 'unknown';
+  return {
+    levelPercent: snap.levelPercent,
+    state,
+    isCharging: snap.isCharging,
+    isLowBattery: snap.isLowBattery
+  };
+};
+
+export const cryptoSha256Hex: CryptoSha256Hex = function (input: string): string | null {
+  return MonokCryptoService.sha256Hex(input);
+};
+
+export const cryptoRandomUuid: CryptoRandomUuid = function (): string | null {
+  return MonokCryptoService.randomUuid();
+};
+
+export const cryptoRandomHexBytes: CryptoRandomHexBytes = function (count: number): string | null {
+  return MonokCryptoService.randomHexBytes(count: count.toInt());
 };

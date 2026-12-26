@@ -48,7 +48,13 @@ import {
   ReleaseAllScreenSecurity,
   GetScreenSecuritySnapshot,
   AppMetaSnapshot,
-  GetAppMetaSnapshot
+  GetAppMetaSnapshot,
+  BatteryChargeState,
+  BatterySnapshot,
+  GetBatterySnapshot,
+  CryptoSha256Hex,
+  CryptoRandomUuid,
+  CryptoRandomHexBytes
 } from '../interface.uts';
 
 export const triggerHaptic: TriggerHaptic = function (style: MonokHapticStyle): boolean {
@@ -348,4 +354,38 @@ export const getAppMetaSnapshot: GetAppMetaSnapshot = function (): AppMetaSnapsh
       isDebugBuild: false
     };
   }
+};
+
+export const getBatterySnapshot: GetBatterySnapshot = function (): BatterySnapshot {
+  try {
+    const info = uni.getBatteryInfoSync();
+    const level = typeof info.level === 'number' && Number.isFinite(info.level) ? Math.round(info.level) : null;
+    const isCharging = Boolean(info.isCharging);
+    const state: BatteryChargeState = isCharging ? 'charging' : level != null ? 'unplugged' : 'unknown';
+    return {
+      levelPercent: level,
+      state,
+      isCharging,
+      isLowBattery: !isCharging && level != null && level <= 20
+    };
+  } catch (_err) {
+    return {
+      levelPercent: null,
+      state: 'unknown',
+      isCharging: false,
+      isLowBattery: false
+    };
+  }
+};
+
+export const cryptoSha256Hex: CryptoSha256Hex = function (): string | null {
+  return null;
+};
+
+export const cryptoRandomUuid: CryptoRandomUuid = function (): string | null {
+  return null;
+};
+
+export const cryptoRandomHexBytes: CryptoRandomHexBytes = function (): string | null {
+  return null;
 };

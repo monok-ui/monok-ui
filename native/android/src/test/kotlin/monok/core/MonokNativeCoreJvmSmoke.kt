@@ -266,5 +266,27 @@ fun main() {
     assertEq("meta-ch-play", AppInstallChannel.PLAY, MonokAppMetaHelper.inferChannel(false, "com.android.vending"))
     assertEq("meta-ch-side", AppInstallChannel.SIDELOAD, MonokAppMetaHelper.inferChannel(false, null))
 
-    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=116")
+    // 20. BatteryService level/scale normalization & low-battery parity with iOS
+    assertEq("bat-unknown", null, MonokBatteryHelper.normalizeLevelScale(-1, 100))
+    assertEq("bat-zero-scale", null, MonokBatteryHelper.normalizeLevelScale(50, 0))
+    assertEq("bat-pct", 75, MonokBatteryHelper.normalizeLevelScale(3, 4))
+    val batLow = MonokBatteryHelper.classify(15, 100, BatteryChargeState.UNPLUGGED)
+    assertEq("bat-low-flag", true, batLow.isLowBattery)
+    assertEq("bat-low-chg", false, batLow.isCharging)
+    val batChg = MonokBatteryHelper.classify(15, 100, BatteryChargeState.CHARGING)
+    assertEq("bat-chg-not-low", false, batChg.isLowBattery)
+    assertEq("bat-chg-flag", true, batChg.isCharging)
+
+    // 21. CryptoService SHA-256 & CSPRNG length clamping parity with iOS
+    assertEq(
+        "crypto-sha256",
+        "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+        MonokCryptoService.sha256Hex("hello")
+    )
+    assertEq("crypto-uuid-len", 36, MonokCryptoService.randomUuid().length)
+    assertEq("crypto-hex-16", 32, MonokCryptoService.randomHexBytes(16).length)
+    assertEq("crypto-hex-min", 2, MonokCryptoService.randomHexBytes(0).length)
+    assertEq("crypto-hex-max", 512, MonokCryptoService.randomHexBytes(999).length)
+
+    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=128")
 }

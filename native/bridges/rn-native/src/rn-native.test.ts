@@ -5,10 +5,12 @@ import {
   createNativeBiometricService,
   createNativeBrightnessService,
   createNativeClipboardService,
+  createNativeCryptoService,
   createNativeKeepAwakeService,
   createNativeOrientationService,
   createNativeScreenSecurityService,
   getNativeAppMetaSnapshot,
+  getNativeBatterySnapshot,
   getNativeDevicePowerThermalSnapshot,
   getNativeLocaleSnapshot,
   getNativeNetworkSnapshot,
@@ -611,5 +613,55 @@ describe('@monok-ui/rn-native', () => {
       installChannel: 'testflight',
       usedNative: true,
     });
+  });
+
+  it('reads native battery snapshot and recomputes low-battery threshold safely', () => {
+    expect(getNativeBatterySnapshot(null)).toEqual({
+      levelPercent: null,
+      state: 'unknown',
+      isCharging: false,
+      isLowBattery: false,
+      usedNative: false,
+    });
+    const bridge: MonokRnNativeModuleInterface = {
+      isAvailable: () => true,
+      triggerHaptic: () => true,
+      presentActionSheet: async () => true,
+      dismissActionSheet: () => {},
+      getBatterySnapshot: () => ({
+        levelPercent: 14,
+        state: 'unplugged',
+        isCharging: false,
+        isLowBattery: false, // helper enforces recompute!
+      }),
+    };
+    expect(getNativeBatterySnapshot(bridge)).toMatchObject({
+      levelPercent: 14,
+      isLowBattery: true,
+      usedNative: true,
+    });
+  });
+
+  it('delegates crypto digest & CSPRNG safely and clamps byte counts', () => {
+    expect(createNativeCryptoService(null).sha256Hex('hello')).toBeNull();
+    let seenCount = 0;
+    const bridge: MonokRnNativeModuleInterface = {
+      isAvailable: () => true,
+      triggerHaptic: () => true,
+      presentActionSheet: async () => true,
+      dismissActionSheet: () => {},
+      cryptoSha256Hex: (s) => `sha:${s}`,
+      cryptoRandomUuid: () => '00000000-0000-4000-8000-000000000001',
+      cryptoRandomHexBytes: (c) => {
+        seenCount = c;
+        return 'aa'.repeat(c);
+      },
+    };
+    const svc = createNativeCryptoService(bridge);
+    expect(svc.sha256Hex('hello')).toBe('sha:hello');
+    expect(svc.randomUuid()).toHaveLength(36);
+    expect(svc.randomHexBytes(999)).toHaveLength(512);
+    expect(seenCount).toBe(256);
+    expect(svc.randomHexBytes(Number.NaN)).toBeNull();
   });
 });

@@ -263,6 +263,15 @@ export interface AppMetaSnapshot {
   isDebugBuild: boolean;
 }
 
+export type BatteryChargeState = 'unknown' | 'unplugged' | 'charging' | 'full';
+
+export interface BatterySnapshot {
+  levelPercent: number | null;
+  state: BatteryChargeState;
+  isCharging: boolean;
+  isLowBattery: boolean;
+}
+
 export interface MonokRnNativeModuleInterface {
   isAvailable(): boolean;
   triggerHaptic(style: HapticStyle): boolean;
@@ -296,6 +305,10 @@ export interface MonokRnNativeModuleInterface {
   releaseAllScreenSecurity?(): ScreenSecuritySnapshot;
   getScreenSecuritySnapshot?(): ScreenSecuritySnapshot;
   getAppMetaSnapshot?(): AppMetaSnapshot;
+  getBatterySnapshot?(): BatterySnapshot;
+  cryptoSha256Hex?(input: string): string;
+  cryptoRandomUuid?(): string;
+  cryptoRandomHexBytes?(count: number): string;
   addListener?(
     eventName: 'onActionSheetEvent',
     listener: (event: ActionSheetEvent) => void
@@ -1151,4 +1164,72 @@ export function getNativeAppMetaSnapshot(
   } catch {
     return fallback;
   }
+}
+
+/**
+ * Reads `MonokBatteryService` percentage, charge state, and low-battery fallback flag.
+ */
+export function getNativeBatterySnapshot(
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): BatterySnapshot & { usedNative: boolean } {
+  const fallback: BatterySnapshot & { usedNative: boolean } = {
+    levelPercent: null,
+    state: 'unknown',
+    isCharging: false,
+    isLowBattery: false,
+    usedNative: false,
+  };
+  if (!isNativeServiceAvailable(bridge) || !bridge?.getBatterySnapshot) return fallback;
+  try {
+    const snap = bridge.getBatterySnapshot();
+    const isCharging = snap.state === 'charging' || snap.state === 'full';
+    const isLowBattery =
+      !isCharging && snap.levelPercent !== null && Number.isFinite(snap.levelPercent) && snap.levelPercent <= 20;
+    return { ...snap, isCharging, isLowBattery, usedNative: true };
+  } catch {
+    return fallback;
+  }
+}
+
+/**
+ * Cryptographic digest & CSPRNG helper wrapping `MonokCryptoService` with non-throwing fallback.
+ */
+export function createNativeCryptoService(
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+) {
+  const available = isNativeServiceAvailable(bridge);
+  return {
+    available,
+    sha256Hex(input: string): string | null {
+      if (!available || !bridge?.cryptoSha256Hex) return null;
+      try {
+        return bridge.cryptoSha256Hex(input);
+      } catch {
+        return null;
+      }
+    },
+    randomUuid(): string | null {
+      if (available && bridge?.cryptoRandomUuid) {
+        try {
+          return bridge.cryptoRandomUuid();
+        } catch {
+          return null;
+        }
+      }
+      if (typeof globalThis.crypto?.randomUUID === 'function') {
+        return globalThis.crypto.randomUUID();
+      }
+      return null;
+    },
+    randomHexBytes(count: number): string | null {
+      if (!Number.isFinite(count)) return null;
+      const safeCount = Math.min(256, Math.max(1, Math.floor(count)));
+      if (!available || !bridge?.cryptoRandomHexBytes) return null;
+      try {
+        return bridge.cryptoRandomHexBytes(safeCount);
+      } catch {
+        return null;
+      }
+    },
+  };
 }

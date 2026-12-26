@@ -402,6 +402,22 @@
     "./qr-card": {
       "types": "./dist/machines/qr-card.d.ts",
       "import": "./dist/machines/qr-card.js"
+    },
+    "./segment-group": {
+      "types": "./dist/machines/segment-group.d.ts",
+      "import": "./dist/machines/segment-group.js"
+    },
+    "./json-tree": {
+      "types": "./dist/machines/json-tree.d.ts",
+      "import": "./dist/machines/json-tree.js"
+    },
+    "./unified-timer": {
+      "types": "./dist/machines/unified-timer.d.ts",
+      "import": "./dist/machines/unified-timer.js"
+    },
+    "./inline-notice": {
+      "types": "./dist/machines/inline-notice.d.ts",
+      "import": "./dist/machines/inline-notice.js"
     }
   },
   "scripts": {

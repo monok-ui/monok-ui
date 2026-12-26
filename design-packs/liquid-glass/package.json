@@ -45,7 +45,9 @@
     "./split-button.css": "./dist/split-button.css",
     "./countdown-button.css": "./dist/countdown-button.css",
     "./disclosure-group.css": "./dist/disclosure-group.css",
-    "./inline-confirm.css": "./dist/inline-confirm.css"
+    "./inline-confirm.css": "./dist/inline-confirm.css",
+    "./marquee.css": "./dist/marquee.css",
+    "./color-area.css": "./dist/color-area.css"
   },
   "files": [
     "dist",

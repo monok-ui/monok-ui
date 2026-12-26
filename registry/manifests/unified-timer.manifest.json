@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/unified-timer",
+  "name": "Unified Timer",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Unified countdown and count-up Timer FSM with start/pause/resume/reset/restart, HH:MM:SS formatted parts, and injectable clock.",
+    "useWhen": [
+      "Building focus timers, SLA countdowns, or elapsed session timers with pause/resume controls"
+    ],
+    "avoidWhen": [
+      "Simple static cooldown send buttons (use @monok/countdown-button)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave49" },
+      "features": ["countdown-and-stopwatch", "tabular-nums", "zero-blur"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave49" },
+      "features": ["countdown-and-stopwatch", "tabular-nums", "zero-blur"]
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "subpath": "./wave49" },
+      "features": ["countdown-and-stopwatch", "standalone-component"]
+    }
+  ]
+}

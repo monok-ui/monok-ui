@@ -422,5 +422,27 @@ class MonokRnNativeModule : Module() {
                 "isDebugBuild" to snap.isDebugBuild
             )
         }
+
+        Function("getBatterySnapshot") {
+            val snap = MonokBatteryService.currentSnapshot(appContext.currentActivity)
+            mapOf(
+                "levelPercent" to snap.levelPercent,
+                "state" to snap.state.wireName,
+                "isCharging" to snap.isCharging,
+                "isLowBattery" to snap.isLowBattery
+            )
+        }
+
+        Function("cryptoSha256Hex") { input: String ->
+            MonokCryptoService.sha256Hex(input)
+        }
+
+        Function("cryptoRandomUuid") {
+            MonokCryptoService.randomUuid()
+        }
+
+        Function("cryptoRandomHexBytes") { count: Int ->
+            MonokCryptoService.randomHexBytes(count)
+        }
     }
 }

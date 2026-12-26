@@ -485,4 +485,34 @@ final class MonokNativeCoreTests: XCTestCase {
         XCTAssertFalse(snap.appVersion.isEmpty)
         XCTAssertFalse(snap.bundleId.isEmpty)
     }
+
+    func testBatteryServiceClassifiesLevelAndLowBatteryThreshold() {
+        XCTAssertNil(MonokBatteryService.normalizeFraction(-1.0))
+        XCTAssertNil(MonokBatteryService.normalizeFraction(Double.nan))
+        XCTAssertEqual(MonokBatteryService.normalizeFraction(0.18), 18)
+        XCTAssertEqual(MonokBatteryService.normalizeFraction(1.4), 100)
+
+        let lowUnplugged = MonokBatteryService.classify(levelFraction: 0.15, state: .unplugged)
+        XCTAssertTrue(lowUnplugged.isLowBattery)
+        XCTAssertFalse(lowUnplugged.isCharging)
+
+        let lowCharging = MonokBatteryService.classify(levelFraction: 0.15, state: .charging)
+        XCTAssertFalse(lowCharging.isLowBattery)
+        XCTAssertTrue(lowCharging.isCharging)
+
+        let unknown = MonokBatteryService.classify(levelFraction: -1.0, state: .unknown)
+        XCTAssertNil(unknown.levelPercent)
+        XCTAssertFalse(unknown.isLowBattery)
+    }
+
+    func testCryptoServiceComputesSha256AndRandomHex() {
+        XCTAssertEqual(
+            MonokCryptoService.sha256Hex("hello"),
+            "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+        )
+        XCTAssertEqual(MonokCryptoService.randomUuid().count, 36)
+        XCTAssertEqual(MonokCryptoService.randomHexBytes(count: 16).count, 32)
+        XCTAssertEqual(MonokCryptoService.randomHexBytes(count: 0).count, 2)
+        XCTAssertEqual(MonokCryptoService.randomHexBytes(count: 999).count, 512)
+    }
 }

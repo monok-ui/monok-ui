@@ -11,6 +11,7 @@ import {
   MONOK_CAROUSEL_TAG,
   MONOK_CHECKBOX_TAG,
   MONOK_CODE_BLOCK_TAG,
+  MONOK_COLOR_AREA_TAG,
   MONOK_COLOR_SWATCH_PICKER_TAG,
   MONOK_COPY_BUTTON_TAG,
   MONOK_COUNTDOWN_BUTTON_TAG,
@@ -26,6 +27,7 @@ import {
   MONOK_INLINE_CONFIRM_TAG,
   MONOK_KBD_SHORTCUT_TAG,
   MONOK_LIVE_REGION_TAG,
+  MONOK_MARQUEE_TAG,
   MONOK_METER_TAG,
   MONOK_METRIC_TILE_TAG,
   MONOK_NAVIGATION_RAIL_TAG,
@@ -65,6 +67,7 @@ import {
   registerMonokCarousel,
   registerMonokCheckbox,
   registerMonokCodeBlock,
+  registerMonokColorArea,
   registerMonokColorSwatchPicker,
   registerMonokCopyButton,
   registerMonokCountdown,
@@ -80,6 +83,7 @@ import {
   registerMonokInlineConfirm,
   registerMonokKbdShortcut,
   registerMonokLiveRegion,
+  registerMonokMarquee,
   registerMonokMeter,
   registerMonokMetricTile,
   registerMonokNavigationRail,
@@ -122,6 +126,8 @@ import {
   type MonokCheckboxState,
   type MonokCodeBlockCopyDetail,
   type MonokCodeBlockElement,
+  type MonokColorAreaChangeDetail,
+  type MonokColorAreaElement,
   type MonokColorSwatchChangeDetail,
   type MonokColorSwatchPickerElement,
   type MonokCopyButtonElement,
@@ -143,6 +149,8 @@ import {
   type MonokHistoryActionDetail,
   type MonokHistoryControlsElement,
   type MonokInlineConfirmDetail,
+  type MonokMarqueeElement,
+  type MonokMarqueePauseChangeDetail,
   type MonokInlineConfirmElement,
   type MonokKbdShortcutElement,
   type MonokLiveRegionAnnounceDetail,
@@ -4775,5 +4783,222 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(host.press()).toBe('armed');
     expect(trigger.contains(icon)).toBe(true);
     host.reset();
+  });
+
+  it('registers marquee and color-area idempotently and preserves track/toggle nodes', () => {
+    registerMonokMarquee();
+    registerMonokMarquee();
+    registerMonokColorArea();
+    registerMonokColorArea();
+
+    expect(customElements.get(MONOK_MARQUEE_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_COLOR_AREA_TAG)).toBeDefined();
+
+    const marquee = document.createElement(MONOK_MARQUEE_TAG) as MonokMarqueeElement;
+    const track = document.createElement('div');
+    track.setAttribute('data-part', 'track');
+    const item = document.createElement('span');
+    item.textContent = 'Monok UI';
+    track.appendChild(item);
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.setAttribute('data-part', 'toggle');
+    toggle.textContent = 'Pause';
+    marquee.append(track, toggle);
+    document.body.appendChild(marquee);
+
+    expect(marquee.getAttribute('data-scope')).toBe('marquee');
+    expect(marquee.getAttribute('data-state')).toBe('running');
+    expect(track.style.animationPlayState).toBe('running');
+    expect(toggle.getAttribute('aria-pressed')).toBe('false');
+    expect(track.contains(item)).toBe(true);
+  });
+
+  it('toggles pause, emits mk-pause-change, and syncs reverse & reduced-motion on mk-wc-marquee', () => {
+    registerMonokMarquee();
+    const marquee = document.createElement(MONOK_MARQUEE_TAG) as MonokMarqueeElement;
+    const track = document.createElement('div');
+    track.setAttribute('data-part', 'track');
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.setAttribute('data-part', 'toggle');
+    marquee.append(track, toggle);
+    document.body.appendChild(marquee);
+
+    const emitted: MonokMarqueePauseChangeDetail[] = [];
+    marquee.addEventListener('mk-pause-change', (ev) => {
+      emitted.push((ev as CustomEvent<MonokMarqueePauseChangeDetail>).detail);
+    });
+
+    toggle.click();
+    expect(marquee.paused).toBe(true);
+    expect(marquee.getAttribute('data-state')).toBe('paused');
+    expect(toggle.getAttribute('aria-pressed')).toBe('true');
+    expect(track.style.animationPlayState).toBe('paused');
+
+    toggle.click();
+    expect(marquee.paused).toBe(false);
+    expect(marquee.getAttribute('data-state')).toBe('running');
+    expect(toggle.getAttribute('aria-pressed')).toBe('false');
+    expect(emitted).toEqual([{ paused: true }, { paused: false }]);
+
+    marquee.setAttribute('reverse', '');
+    expect(track.style.animationDirection).toBe('reverse');
+    expect(marquee.getAttribute('data-reverse')).toBe('true');
+
+    marquee.setAttribute('reduced-motion', '');
+    expect(marquee.getAttribute('data-state')).toBe('paused');
+    expect(marquee.isRunning).toBe(false);
+    expect(toggle.getAttribute('aria-pressed')).toBe('false');
+  });
+
+  it('handles pointerenter/pointerleave hover pause when pause-on-hover is set on mk-wc-marquee', () => {
+    registerMonokMarquee();
+    const marquee = document.createElement(MONOK_MARQUEE_TAG) as MonokMarqueeElement;
+    marquee.setAttribute('pause-on-hover', '');
+    const track = document.createElement('div');
+    track.setAttribute('data-part', 'track');
+    marquee.appendChild(track);
+    document.body.appendChild(marquee);
+
+    const emitted: MonokMarqueePauseChangeDetail[] = [];
+    marquee.addEventListener('mk-pause-change', (ev) => {
+      emitted.push((ev as CustomEvent<MonokMarqueePauseChangeDetail>).detail);
+    });
+
+    expect(marquee.getAttribute('data-state')).toBe('running');
+    marquee.dispatchEvent(new Event('pointerenter'));
+    expect(marquee.hovered).toBe(true);
+    expect(marquee.getAttribute('data-state')).toBe('paused');
+    expect(track.style.animationPlayState).toBe('paused');
+
+    marquee.dispatchEvent(new Event('pointerleave'));
+    expect(marquee.hovered).toBe(false);
+    expect(marquee.getAttribute('data-state')).toBe('running');
+    expect(emitted).toEqual([]);
+  });
+
+  it('guards disconnected attributeChangedCallback on mk-wc-marquee', () => {
+    registerMonokMarquee();
+    const marquee = document.createElement(MONOK_MARQUEE_TAG) as MonokMarqueeElement;
+    marquee.setAttribute('paused', '');
+    marquee.setAttribute('reverse', '');
+    expect(marquee.getAttribute('data-scope')).toBeNull();
+    expect(marquee.getAttribute('data-state')).toBeNull();
+
+    document.body.appendChild(marquee);
+    expect(marquee.getAttribute('data-state')).toBe('paused');
+
+    marquee.remove();
+    marquee.removeAttribute('paused');
+    expect(marquee.getAttribute('data-state')).toBe('paused');
+  });
+
+  it('clamps non-finite x/y attributes and syncs slider ARIA + logical inset styles on mk-wc-color-area', () => {
+    registerMonokColorArea();
+    const area = document.createElement(MONOK_COLOR_AREA_TAG) as MonokColorAreaElement;
+    area.setAttribute('x', '1.8');
+    area.setAttribute('y', 'NaN');
+    const thumb = document.createElement('div');
+    thumb.setAttribute('data-part', 'thumb');
+    area.appendChild(thumb);
+    document.body.appendChild(area);
+
+    expect(area.x).toBe(1);
+    expect(area.y).toBe(0.5);
+    expect(thumb.getAttribute('role')).toBe('slider');
+    expect(thumb.getAttribute('aria-valuemin')).toBe('0');
+    expect(thumb.getAttribute('aria-valuemax')).toBe('1');
+    expect(thumb.getAttribute('aria-valuenow')).toBe('1');
+    expect(thumb.getAttribute('aria-valuetext')).toBe('100%, 50%');
+    expect(thumb.style.insetInlineStart).toBe('100%');
+    expect(thumb.style.insetBlockEnd).toBe('50%');
+
+    area.setAttribute('x', 'Infinity');
+    area.setAttribute('y', '-0.4');
+    expect(area.x).toBe(1);
+    expect(area.y).toBe(0);
+    expect(thumb.style.insetBlockEnd).toBe('0%');
+  });
+
+  it('supports fine arrows, Shift+Arrow coarse step, Home/End, and emits mk-change on mk-wc-color-area', () => {
+    registerMonokColorArea();
+    const area = document.createElement(MONOK_COLOR_AREA_TAG) as MonokColorAreaElement;
+    area.setAttribute('x', '0.5');
+    area.setAttribute('y', '0.5');
+    area.setAttribute('step', '0.01');
+    area.setAttribute('coarse-step', '0.1');
+    const thumb = document.createElement('div');
+    thumb.setAttribute('data-part', 'thumb');
+    area.appendChild(thumb);
+    document.body.appendChild(area);
+
+    const emitted: MonokColorAreaChangeDetail[] = [];
+    area.addEventListener('mk-change', (ev) => {
+      emitted.push((ev as CustomEvent<MonokColorAreaChangeDetail>).detail);
+    });
+
+    thumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+    thumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', shiftKey: true, bubbles: true, cancelable: true }));
+    thumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true, cancelable: true }));
+    thumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true, cancelable: true }));
+    thumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }));
+
+    expect(emitted).toEqual([
+      { x: 0.51, y: 0.5 },
+      { x: 0.51, y: 0.6 },
+      { x: 0, y: 0.6 },
+      { x: 1, y: 0.6 },
+      { x: 1, y: 0.59 },
+    ]);
+    expect(thumb.style.insetInlineStart).toBe('100%');
+    expect(thumb.style.insetBlockEnd).toBe('59%');
+  });
+
+  it('mirrors horizontal arrows in RTL and ignores keyboard input when disabled on mk-wc-color-area', () => {
+    registerMonokColorArea();
+    const area = document.createElement(MONOK_COLOR_AREA_TAG) as MonokColorAreaElement;
+    area.setAttribute('dir', 'rtl');
+    area.setAttribute('x', '0.5');
+    area.setAttribute('y', '0.5');
+    const thumb = document.createElement('div');
+    thumb.setAttribute('data-part', 'thumb');
+    area.appendChild(thumb);
+    document.body.appendChild(area);
+
+    const emitted: MonokColorAreaChangeDetail[] = [];
+    area.addEventListener('mk-change', (ev) => {
+      emitted.push((ev as CustomEvent<MonokColorAreaChangeDetail>).detail);
+    });
+
+    // In RTL, ArrowLeft increases x and ArrowRight decreases x
+    thumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', shiftKey: true, bubbles: true, cancelable: true }));
+    expect(area.x).toBe(0.6);
+    thumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+    expect(area.x).toBe(0.59);
+
+    area.setAttribute('disabled', '');
+    expect(thumb.getAttribute('aria-disabled')).toBe('true');
+    expect(thumb.getAttribute('tabindex')).toBe('-1');
+    thumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true, cancelable: true }));
+    expect(area.y).toBe(0.5);
+    expect(emitted).toHaveLength(2);
+  });
+
+  it('guards disconnected attributeChangedCallback on mk-wc-color-area', () => {
+    registerMonokColorArea();
+    const area = document.createElement(MONOK_COLOR_AREA_TAG) as MonokColorAreaElement;
+    area.setAttribute('x', '0.2');
+    area.setAttribute('disabled', '');
+    expect(area.getAttribute('data-scope')).toBeNull();
+    expect(area.getAttribute('data-disabled')).toBeNull();
+
+    document.body.appendChild(area);
+    expect(area.getAttribute('data-disabled')).toBe('true');
+    expect(area.x).toBe(0.2);
+
+    area.remove();
+    area.removeAttribute('disabled');
+    expect(area.getAttribute('data-disabled')).toBe('true');
   });
 });

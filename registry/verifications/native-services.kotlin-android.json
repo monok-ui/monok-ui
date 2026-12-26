@@ -2,7 +2,7 @@
   "schemaVersion": "1",
   "artifactId": "@monok/native-services",
   "version": "0.2.0",
-  "integrity": "sha256-c25254a19df0cb6c517a56d7a023e46ca618edf13441e5ca9a3c2902ea727531",
+  "integrity": "sha256-50df16a2496e1b02a409740c88053ff8b1783f30b9e25ab4a463960819c711fa",
   "target": {
     "framework": "kotlin",
     "platform": "android",
@@ -14,11 +14,11 @@
   "checks": {
     "kotlin-compile-werror": {
       "status": "pass",
-      "detail": "kotlinc -jvm-target 17 -Werror against android-36/android.jar (20 shared modules milestone, 0 warnings)"
+      "detail": "kotlinc -jvm-target 17 -Werror against android-36/android.jar (22 shared modules, 0 warnings)"
     },
     "kotlin-jvm-runtime": {
       "status": "pass",
-      "detail": "116/116 standalone JVM assertions passed on macOS Tahoe JDK 17 (incl. AppMetaService semver/channel parity)"
+      "detail": "128/128 standalone JVM assertions passed on macOS Tahoe JDK 17 (incl. CryptoService SHA-256 parity)"
     },
     "android-runtime": {
       "status": "skip",

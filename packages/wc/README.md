@@ -1,6 +1,6 @@
 # `@monok-ui/wc`
 
-Tier-2 **non-destructive Light DOM Web Components** (**54** elements) for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.
+Tier-2 **non-destructive Light DOM Web Components** (**56** elements) for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.
 
 ## Non-Destructive Invariant
 
@@ -12,7 +12,7 @@ Every custom element in `@monok-ui/wc`:
 - Never reads `window`, `document`, or `HTMLElement` at module evaluation time (SSR-safe via `SafeHTMLElement`).
 - Registers idempotently via `defineCustomElementOnce()`.
 
-## Elements & Subpath Exports (54 Total)
+## Elements & Subpath Exports (56 Total)
 
 | Element | Tag | Class Import | Auto-Register Import |
 | :--- | :--- | :--- | :--- |
@@ -70,6 +70,8 @@ Every custom element in `@monok-ui/wc`:
 | Countdown Button | `<mk-wc-countdown-button>` | `@monok-ui/wc/countdown-button` | `@monok-ui/wc/countdown-button/register` |
 | Disclosure Group | `<mk-wc-disclosure-group>` | `@monok-ui/wc/disclosure-group` | `@monok-ui/wc/disclosure-group/register` |
 | Inline Confirm | `<mk-wc-inline-confirm>` | `@monok-ui/wc/inline-confirm` | `@monok-ui/wc/inline-confirm/register` |
+| Marquee | `<mk-wc-marquee>` | `@monok-ui/wc/marquee` | `@monok-ui/wc/marquee/register` |
+| Color Area | `<mk-wc-color-area>` | `@monok-ui/wc/color-area` | `@monok-ui/wc/color-area/register` |
 
 `package.json` keeps `"sideEffects": ["**/*register.js", "**/*.css"]` so bundlers never tree-shake `/register` entrypoints.
 
@@ -106,6 +108,8 @@ import '@monok-ui/wc/split-button/register';
 import '@monok-ui/wc/countdown-button/register';
 import '@monok-ui/wc/disclosure-group/register';
 import '@monok-ui/wc/inline-confirm/register';
+import '@monok-ui/wc/marquee/register';
+import '@monok-ui/wc/color-area/register';
 ```
 
 ### Explicit registration
@@ -140,6 +144,8 @@ import {
   registerMonokCountdownButton,
   registerMonokDisclosureGroup,
   registerMonokInlineConfirm,
+  registerMonokMarquee,
+  registerMonokColorArea,
 } from '@monok-ui/wc';
 
 registerMonokErrorSummary();
@@ -170,6 +176,8 @@ registerMonokSplitButton();
 registerMonokCountdownButton();
 registerMonokDisclosureGroup();
 registerMonokInlineConfirm();
+registerMonokMarquee();
+registerMonokColorArea();
 ```
 
 ### Example HTML
@@ -189,7 +197,7 @@ registerMonokInlineConfirm();
 
 Controlled mode activates whenever the host sets `checked` (switch/checkbox) or `value` (tabs/accordion/editable). User interactions emit intent events (`mk-change`, `mk-press`, `commit`, `cancel`, `announce`, `stepchange`, `undo`, `redo`, etc.) without overwriting host-owned attributes until the host commits the update.
 
-See standalone browser demos in [`examples/interop/vanilla-html-example.html`](../../examples/interop/vanilla-html-example.html), [`examples/interop/wizard-and-errors-demo.html`](../../examples/interop/wizard-and-errors-demo.html), [`examples/interop/toolbar-meter-demo.html`](../../examples/interop/toolbar-meter-demo.html), [`examples/interop/breadcrumbs-tags-demo.html`](../../examples/interop/breadcrumbs-tags-demo.html), [`examples/interop/reorder-and-fieldset-demo.html`](../../examples/interop/reorder-and-fieldset-demo.html), [`examples/interop/readmore-password-demo.html`](../../examples/interop/readmore-password-demo.html), [`examples/interop/callout-timefield-demo.html`](../../examples/interop/callout-timefield-demo.html), [`examples/interop/search-swatch-demo.html`](../../examples/interop/search-swatch-demo.html), [`examples/interop/rail-rangeslider-demo.html`](../../examples/interop/rail-rangeslider-demo.html), [`examples/interop/angleslider-gridlist-demo.html`](../../examples/interop/angleslider-gridlist-demo.html), [`examples/interop/stopwatch-shortcut-demo.html`](../../examples/interop/stopwatch-shortcut-demo.html), [`examples/interop/splitbutton-cooldown-demo.html`](../../examples/interop/splitbutton-cooldown-demo.html), and [`examples/interop/disclosure-inlineconfirm-demo.html`](../../examples/interop/disclosure-inlineconfirm-demo.html).
+See standalone browser demos in [`examples/interop/vanilla-html-example.html`](../../examples/interop/vanilla-html-example.html), [`examples/interop/wizard-and-errors-demo.html`](../../examples/interop/wizard-and-errors-demo.html), [`examples/interop/toolbar-meter-demo.html`](../../examples/interop/toolbar-meter-demo.html), [`examples/interop/breadcrumbs-tags-demo.html`](../../examples/interop/breadcrumbs-tags-demo.html), [`examples/interop/reorder-and-fieldset-demo.html`](../../examples/interop/reorder-and-fieldset-demo.html), [`examples/interop/readmore-password-demo.html`](../../examples/interop/readmore-password-demo.html), [`examples/interop/callout-timefield-demo.html`](../../examples/interop/callout-timefield-demo.html), [`examples/interop/search-swatch-demo.html`](../../examples/interop/search-swatch-demo.html), [`examples/interop/rail-rangeslider-demo.html`](../../examples/interop/rail-rangeslider-demo.html), [`examples/interop/angleslider-gridlist-demo.html`](../../examples/interop/angleslider-gridlist-demo.html), [`examples/interop/stopwatch-shortcut-demo.html`](../../examples/interop/stopwatch-shortcut-demo.html), [`examples/interop/splitbutton-cooldown-demo.html`](../../examples/interop/splitbutton-cooldown-demo.html), [`examples/interop/disclosure-inlineconfirm-demo.html`](../../examples/interop/disclosure-inlineconfirm-demo.html), and [`examples/interop/marquee-colorarea-demo.html`](../../examples/interop/marquee-colorarea-demo.html).
 
 ## Testing
 

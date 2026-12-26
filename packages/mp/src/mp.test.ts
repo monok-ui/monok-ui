@@ -7,11 +7,13 @@ import {
   createDateRangePresets,
   createIndexBarModel,
   createMpAngleSliderModel,
+  createMpColorAreaModel,
   createMpColorSwatchModel,
   createMpCountdownButtonModel,
   createMpDisclosureGroupModel,
   createMpGridListModel,
   createMpInlineConfirmModel,
+  createMpMarqueeModel,
   createMpNavigationRailModel,
   createMpOverlayHost,
   createMpPaginationModel,
@@ -2268,5 +2270,170 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     model.reset();
     expect(model.getSnapshot().phase).toBe('idle');
     expect(seen).toEqual(['armed', 'confirmed']);
+  });
+
+  it('toggles play/pause and emits onPauseChange in createMpMarqueeModel', () => {
+    const changes: boolean[] = [];
+    const model = createMpMarqueeModel({
+      onPauseChange: (paused) => changes.push(paused),
+    });
+
+    expect(model.getSnapshot()).toMatchObject({
+      isPaused: false,
+      isHovered: false,
+      pauseOnHover: true,
+      direction: 'start',
+      reverse: false,
+      speedPxPerSec: 48,
+      repeatCount: 2,
+      reducedMotion: false,
+      isEffectivelyRunning: true,
+    });
+
+    expect(model.play()).toBe(false);
+    expect(model.pause()).toBe(true);
+    expect(model.pause()).toBe(false);
+    expect(model.getSnapshot().isEffectivelyRunning).toBe(false);
+    expect(model.toggle()).toBe(false);
+    expect(model.getSnapshot().isEffectivelyRunning).toBe(true);
+    expect(changes).toEqual([true, false]);
+  });
+
+  it('respects hover pause and reducedMotion without firing onPauseChange in createMpMarqueeModel', () => {
+    const changes: boolean[] = [];
+    const model = createMpMarqueeModel({
+      pauseOnHover: true,
+      onPauseChange: (paused) => changes.push(paused),
+    });
+
+    expect(model.hoverEnter()).toBe(true);
+    expect(model.getSnapshot().isEffectivelyRunning).toBe(false);
+    expect(model.setPauseOnHover(false)).toBe(true);
+    expect(model.getSnapshot().isEffectivelyRunning).toBe(true);
+    expect(model.hoverLeave()).toBe(true);
+
+    expect(model.setReducedMotion(true)).toBe(true);
+    expect(model.getSnapshot().isEffectivelyRunning).toBe(false);
+    expect(model.setReducedMotion(false)).toBe(true);
+    expect(model.getSnapshot().isEffectivelyRunning).toBe(true);
+    expect(changes).toEqual([]);
+  });
+
+  it('clamps speedPxPerSec and repeatCount and handles reverse/direction in createMpMarqueeModel', () => {
+    const model = createMpMarqueeModel({
+      speedPxPerSec: 999,
+      repeatCount: 12.8,
+      direction: 'end',
+      reverse: true,
+    });
+    expect(model.getSnapshot().speedPxPerSec).toBe(400);
+    expect(model.getSnapshot().repeatCount).toBe(8);
+    expect(model.getSnapshot().direction).toBe('end');
+    expect(model.getSnapshot().reverse).toBe(true);
+
+    expect(model.setSpeedPxPerSec(2)).toBe(true);
+    expect(model.getSnapshot().speedPxPerSec).toBe(8);
+    expect(model.setSpeedPxPerSec(Number.NaN)).toBe(true);
+    expect(model.getSnapshot().speedPxPerSec).toBe(48);
+    expect(model.setRepeatCount(0)).toBe(true);
+    expect(model.getSnapshot().repeatCount).toBe(1);
+    expect(model.setDirection('start')).toBe(true);
+    expect(model.setReverse(false)).toBe(true);
+    expect(model.getSnapshot().direction).toBe('start');
+    expect(model.getSnapshot().reverse).toBe(false);
+  });
+
+  it('notifies and unsubscribes cleanly in createMpMarqueeModel', () => {
+    const seen: boolean[] = [];
+    const model = createMpMarqueeModel();
+    const unsub = model.subscribe((snap) => seen.push(snap.isPaused));
+    model.pause();
+    unsub();
+    model.play();
+    expect(seen).toEqual([true]);
+  });
+
+  it('clamps non-finite coordinates and supports fine/coarse move in createMpColorAreaModel', () => {
+    const seen: Array<{ x: number; y: number }> = [];
+    const model = createMpColorAreaModel({
+      defaultValue: { x: 1.5, y: Number.NaN },
+      step: 0.01,
+      coarseStep: 0.1,
+      onChange: (pt) => seen.push(pt),
+    });
+
+    expect(model.getSnapshot()).toMatchObject({
+      x: 1,
+      y: 0.5,
+      step: 0.01,
+      coarseStep: 0.1,
+      dir: 'ltr',
+      disabled: false,
+      isDragging: false,
+      ariaValueText: '100%, 50%',
+    });
+
+    expect(model.set(Number.POSITIVE_INFINITY, 0.2)).toBe(false);
+    expect(model.set(0.5, -0.2)).toBe(true);
+    expect(model.move(-2, 1, true)).toBe(true);
+    expect(model.move(1, 2, false)).toBe(true);
+    expect(seen).toEqual([
+      { x: 0.5, y: 0 },
+      { x: 0.3, y: 0.1 },
+      { x: 0.31, y: 0.12 },
+    ]);
+  });
+
+  it('handles keyboard arrows, Shift coarse step, Home/End, and RTL mirroring in createMpColorAreaModel', () => {
+    const model = createMpColorAreaModel({
+      defaultValue: { x: 0.5, y: 0.5 },
+      dir: 'ltr',
+    });
+
+    model.handleKey('ArrowRight');
+    expect(model.getSnapshot().x).toBe(0.51);
+    model.handleKey('ArrowUp', true);
+    expect(model.getSnapshot().y).toBe(0.6);
+    model.handleKey('Home');
+    expect(model.getSnapshot().x).toBe(0);
+    model.handleKey('End');
+    expect(model.getSnapshot().x).toBe(1);
+
+    expect(model.setDir('rtl')).toBe(true);
+    model.set(0.5, 0.5);
+    // In RTL, ArrowLeft increases x and ArrowRight decreases x
+    model.handleKey('ArrowLeft', true);
+    expect(model.getSnapshot().x).toBe(0.6);
+    model.handleKey('ArrowRight');
+    expect(model.getSnapshot().x).toBe(0.59);
+  });
+
+  it('guards disabled interactions and manages dragging state in createMpColorAreaModel', () => {
+    const onChange = vi.fn();
+    const model = createMpColorAreaModel({ defaultValue: { x: 0.4, y: 0.6 }, onChange });
+
+    expect(model.dragStart()).toBe(true);
+    expect(model.getSnapshot().isDragging).toBe(true);
+
+    expect(model.setDisabled(true)).toBe(true);
+    expect(model.getSnapshot().isDragging).toBe(false);
+    expect(model.set(0.9, 0.9)).toBe(false);
+    expect(model.handleKey('ArrowUp')).toBe(false);
+    expect(model.dragStart()).toBe(false);
+    expect(onChange).not.toHaveBeenCalled();
+
+    expect(model.setDisabled(false)).toBe(true);
+    expect(model.dragStart()).toBe(true);
+    expect(model.dragEnd()).toBe(true);
+  });
+
+  it('notifies and unsubscribes cleanly in createMpColorAreaModel', () => {
+    const seen: string[] = [];
+    const model = createMpColorAreaModel({ defaultValue: { x: 0.2, y: 0.3 } });
+    const unsub = model.subscribe((snap) => seen.push(snap.ariaValueText));
+    model.set(0.5, 0.5);
+    unsub();
+    model.set(0.8, 0.9);
+    expect(seen).toEqual(['50%, 50%']);
   });
 });

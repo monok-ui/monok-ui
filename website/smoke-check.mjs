@@ -181,6 +181,7 @@ if (fs.existsSync(htmlPath)) {
     '../examples/interop/stopwatch-shortcut-demo.html',
     '../examples/interop/splitbutton-cooldown-demo.html',
     '../examples/interop/disclosure-inlineconfirm-demo.html',
+    '../examples/interop/marquee-colorarea-demo.html',
   ]) {
     check(
       `live gallery link ${galleryHref}`,
@@ -195,9 +196,9 @@ if (fs.existsSync(htmlPath)) {
     'Missing #pack-compare-strip',
   );
   for (const [packId, label, spec] of [
-    ['sculpted-solid', 'Sculpted Solid', '37 CSS · zero-blur'],
-    ['editorial', 'Editorial', '36 CSS · zero-blur'],
-    ['liquid-glass', 'Liquid Glass', '35 CSS · optical + fallbacks'],
+    ['sculpted-solid', 'Sculpted Solid', '39 CSS · zero-blur'],
+    ['editorial', 'Editorial', '38 CSS · zero-blur'],
+    ['liquid-glass', 'Liquid Glass', '37 CSS · optical + fallbacks'],
   ]) {
     check(
       `pack compare card ${packId}`,
@@ -414,17 +415,17 @@ if (fs.existsSync(appJsPath)) {
     'Missing localized sort strings or safe textContent updates',
   );
   check(
-    'pack compare live specs synced to 37 / 36 / 35 in app.js',
-    js.includes("packSolidSpec: '37 CSS · zero-blur'") &&
-      js.includes("packSolidSpec: '37 CSS · 零模糊'") &&
-      js.includes("packSolidSpec: '37 CSS · بدون تمويه'") &&
-      js.includes("packEditorialSpec: '36 CSS · zero-blur'") &&
-      js.includes("packEditorialSpec: '36 CSS · 零模糊'") &&
-      js.includes("packEditorialSpec: '36 CSS · بدون تمويه'") &&
-      js.includes("packGlassSpec: '35 CSS · optical + fallbacks'") &&
-      js.includes("packGlassSpec: '35 CSS · 光学 + 降级'") &&
-      js.includes("packGlassSpec: '35 CSS · بصري + بدائل'"),
-    'Missing synced 37/36/35 design-pack spec strings in app.js',
+    'pack compare live specs synced to 39 / 38 / 37 in app.js',
+    js.includes("packSolidSpec: '39 CSS · zero-blur'") &&
+      js.includes("packSolidSpec: '39 CSS · 零模糊'") &&
+      js.includes("packSolidSpec: '39 CSS · بدون تمويه'") &&
+      js.includes("packEditorialSpec: '38 CSS · zero-blur'") &&
+      js.includes("packEditorialSpec: '38 CSS · 零模糊'") &&
+      js.includes("packEditorialSpec: '38 CSS · بدون تمويه'") &&
+      js.includes("packGlassSpec: '37 CSS · optical + fallbacks'") &&
+      js.includes("packGlassSpec: '37 CSS · 光学 + 降级'") &&
+      js.includes("packGlassSpec: '37 CSS · بصري + بدائل'"),
+    'Missing synced 39/38/37 design-pack spec strings in app.js',
   );
   check(
     'detail modal accessible Tab/Shift+Tab focus trap and focus restore in app.js',
@@ -543,6 +544,7 @@ for (const interopFile of [
   'stopwatch-shortcut-demo.html',
   'splitbutton-cooldown-demo.html',
   'disclosure-inlineconfirm-demo.html',
+  'marquee-colorarea-demo.html',
 ]) {
   const interopPath = path.join(repoRoot, 'examples', 'interop', interopFile);
   check(`exists examples/interop/${interopFile}`, fs.existsSync(interopPath), interopPath);
@@ -573,7 +575,8 @@ for (const interopFile of [
       interopFile === 'angleslider-gridlist-demo.html' ||
       interopFile === 'stopwatch-shortcut-demo.html' ||
       interopFile === 'splitbutton-cooldown-demo.html' ||
-      interopFile === 'disclosure-inlineconfirm-demo.html'
+      interopFile === 'disclosure-inlineconfirm-demo.html' ||
+      interopFile === 'marquee-colorarea-demo.html'
     ) {
       const styleBlocks = [...interopHtml.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)]
         .map((m) => m[1])
@@ -595,7 +598,8 @@ for (const interopFile of [
         interopFile === 'angleslider-gridlist-demo.html' ||
         interopFile === 'stopwatch-shortcut-demo.html' ||
         interopFile === 'splitbutton-cooldown-demo.html' ||
-        interopFile === 'disclosure-inlineconfirm-demo.html'
+        interopFile === 'disclosure-inlineconfirm-demo.html' ||
+        interopFile === 'marquee-colorarea-demo.html'
       ) {
         const physicalMatch = styleBlocks.match(/\b(?:margin|padding|border)-(?:left|right)\s*:/i);
         check(
@@ -618,7 +622,8 @@ for (const interopFile of [
         interopFile === 'angleslider-gridlist-demo.html' ||
         interopFile === 'stopwatch-shortcut-demo.html' ||
         interopFile === 'splitbutton-cooldown-demo.html' ||
-        interopFile === 'disclosure-inlineconfirm-demo.html'
+        interopFile === 'disclosure-inlineconfirm-demo.html' ||
+        interopFile === 'marquee-colorarea-demo.html'
       ) {
         const hasUnsafeDom = /\.(?:innerHTML|outerHTML)\s*=/.test(interopHtml);
         check(
@@ -633,9 +638,9 @@ for (const interopFile of [
 
 // 5f. Verify design pack dist component counts match compare strip
 for (const [packDir, expectedCount, allowHigher] of [
-  ['sculpted-solid', 37, true],
-  ['editorial', 36, false],
-  ['liquid-glass', 35, false],
+  ['sculpted-solid', 39, true],
+  ['editorial', 38, false],
+  ['liquid-glass', 37, false],
 ]) {
   const distPath = path.join(repoRoot, 'design-packs', packDir, 'dist');
   if (fs.existsSync(distPath)) {
@@ -750,12 +755,26 @@ for (const relPath of [
   'design-packs/editorial/dist/inline-confirm.css',
   'design-packs/liquid-glass/dist/disclosure-group.css',
   'design-packs/liquid-glass/dist/inline-confirm.css',
+  'packages/wc/dist/marquee.js',
+  'packages/wc/dist/marquee-register.js',
+  'packages/wc/dist/color-area.js',
+  'packages/wc/dist/color-area-register.js',
+  'packages/mp/dist/marquee.js',
+  'packages/mp/dist/color-area.js',
+  'packages/mp/sfc/mk-marquee.vue',
+  'packages/mp/sfc/mk-color-area.vue',
+  'packages/mp/sfc/mk-member-invite-row.vue',
+  'packages/mp/sfc/mk-session-device-row.vue',
+  'design-packs/editorial/dist/marquee.css',
+  'design-packs/editorial/dist/color-area.css',
+  'design-packs/liquid-glass/dist/marquee.css',
+  'design-packs/liquid-glass/dist/color-area.css',
 ]) {
   const full = path.join(repoRoot, relPath);
   check(`artifact ${relPath}`, fs.existsSync(full), full);
 }
 
-// 5h. Verify Wave 40 counts & zero-DOM invariants across all 31 mp modules
+// 5h. Verify Wave 41 counts & zero-DOM invariants across all 33 mp modules
 const mpSrcDir = path.join(repoRoot, 'packages', 'mp', 'src');
 if (fs.existsSync(mpSrcDir)) {
   const mpSrcFiles = fs
@@ -776,13 +795,13 @@ if (fs.existsSync(mpSrcDir)) {
       );
     }
   }
-  check('mp src module count == 31', mpSrcFiles.length === 31, `Found ${mpSrcFiles.length}`);
+  check('mp src module count == 33', mpSrcFiles.length === 33, `Found ${mpSrcFiles.length}`);
 }
 
 const mpSfcDir = path.join(repoRoot, 'packages', 'mp', 'sfc');
 if (fs.existsSync(mpSfcDir)) {
   const sfcCount = fs.readdirSync(mpSfcDir).filter((f) => f.endsWith('.vue')).length;
-  check('mp easycom SFC count == 82', sfcCount === 82, `Found ${sfcCount}`);
+  check('mp easycom SFC count == 86', sfcCount === 86, `Found ${sfcCount}`);
 }
 
 const wcSrcDir = path.join(repoRoot, 'packages', 'wc', 'src');
@@ -790,7 +809,7 @@ if (fs.existsSync(wcSrcDir)) {
   const wcRegisterCount = fs
     .readdirSync(wcSrcDir)
     .filter((f) => f.endsWith('-register.ts')).length;
-  check('wc Light DOM element count == 54', wcRegisterCount === 54, `Found ${wcRegisterCount}`);
+  check('wc Light DOM element count == 56', wcRegisterCount === 56, `Found ${wcRegisterCount}`);
 }
 
 // 6. Validate ../registry/index.json and manifest references

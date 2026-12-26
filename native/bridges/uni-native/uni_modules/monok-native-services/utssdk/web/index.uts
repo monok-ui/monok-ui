@@ -48,7 +48,12 @@ import {
   ReleaseAllScreenSecurity,
   GetScreenSecuritySnapshot,
   AppMetaSnapshot,
-  GetAppMetaSnapshot
+  GetAppMetaSnapshot,
+  BatterySnapshot,
+  GetBatterySnapshot,
+  CryptoSha256Hex,
+  CryptoRandomUuid,
+  CryptoRandomHexBytes
 } from '../interface.uts';
 
 export const triggerHaptic: TriggerHaptic = function (_style: MonokHapticStyle): boolean {
@@ -236,4 +241,28 @@ export const getAppMetaSnapshot: GetAppMetaSnapshot = function (): AppMetaSnapsh
     installChannel: 'unknown',
     isDebugBuild: false
   };
+};
+
+export const getBatterySnapshot: GetBatterySnapshot = function (): BatterySnapshot {
+  return {
+    levelPercent: null,
+    state: 'unknown',
+    isCharging: false,
+    isLowBattery: false
+  };
+};
+
+export const cryptoSha256Hex: CryptoSha256Hex = function (): string | null {
+  return null;
+};
+
+export const cryptoRandomUuid: CryptoRandomUuid = function (): string | null {
+  if (typeof globalThis.crypto?.randomUUID === 'function') {
+    return globalThis.crypto.randomUUID();
+  }
+  return null;
+};
+
+export const cryptoRandomHexBytes: CryptoRandomHexBytes = function (): string | null {
+  return null;
 };

@@ -15,7 +15,7 @@ Zero-blur Editorial ink & serif Design Pack for Monok UI (`0.3.0`, MIT).
 
 | Export | Output File |
 | :--- | :--- |
-| `@monok-ui/design-editorial/index.css` | `./dist/index.css` (layers + tokens + all 36 components) |
+| `@monok-ui/design-editorial/index.css` | `./dist/index.css` (layers + tokens + all 38 components) |
 | `@monok-ui/design-editorial/tokens.css` | `./dist/tokens.web.css` |
 | `@monok-ui/design-editorial/tokens.json` | `./dist/tokens.native.json` |
 | `@monok-ui/design-editorial/button.css` | `./dist/button.css` |
@@ -54,6 +54,8 @@ Zero-blur Editorial ink & serif Design Pack for Monok UI (`0.3.0`, MIT).
 | `@monok-ui/design-editorial/countdown-button.css` | `./dist/countdown-button.css` |
 | `@monok-ui/design-editorial/disclosure-group.css` | `./dist/disclosure-group.css` |
 | `@monok-ui/design-editorial/inline-confirm.css` | `./dist/inline-confirm.css` |
+| `@monok-ui/design-editorial/marquee.css` | `./dist/marquee.css` |
+| `@monok-ui/design-editorial/color-area.css` | `./dist/color-area.css` |
 
 `package.json` sets `"sideEffects": ["**/*.css"]` so bundlers preserve CSS imports.
 
