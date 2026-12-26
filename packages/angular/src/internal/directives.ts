@@ -79,8 +79,18 @@ export class MkAfterRenderDirective implements AfterViewChecked {
 export interface MkSlotContext {
   /** Closes the surrounding dialog or popover. */
   close: () => void;
-  /** The option or menu item being rendered. */
+  /** The option, menu item, breadcrumb item, or table row being rendered. */
   item: any;
+  /** Attributes and events to bind onto a custom element, such as a router link. */
+  props?: any;
+  /** Row object for custom table cell templates. */
+  row?: any;
+  /** Column definition for custom table cell templates. */
+  column?: any;
+  /** Raw accessor value for custom table cell templates. */
+  value?: any;
+  /** Zero-based row index for custom table cell templates. */
+  index?: number;
 }
 
 /**
@@ -144,6 +154,9 @@ const ICONS = {
   right: ['m6.5 4.5 3.5 3.5-3.5 3.5'],
   calendar: ['M2.75 4.25h10.5v9H2.75zM2.75 7h10.5M5.5 2.5v3M10.5 2.5v3'],
   upload: ['M8 10.5v-7m-3 3 3-3 3 3M2.75 10.5v2.75h10.5V10.5'],
+  sort: ['m5.5 6.5 2.5-2.5 2.5 2.5', 'm5.5 9.5 2.5 2.5 2.5-2.5'],
+  sortAsc: ['m5 9.5 3-3 3 3'],
+  sortDesc: ['m5 6.5 3 3 3-3'],
 } as const;
 
 export type MkIconName = keyof typeof ICONS;

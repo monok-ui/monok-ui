@@ -4,9 +4,11 @@ import { NgComponentOutlet } from '@angular/common';
 import { bootstrapApplication } from '@angular/platform-browser';
 import '@monok-ui/angular/styles.css';
 import {
+  MkAccordionComponent,
   MkAlertComponent,
   MkAvatarComponent,
   MkBadgeComponent,
+  MkBreadcrumbComponent,
   MkButtonComponent,
   MkCardComponent,
   MkCheckboxComponent,
@@ -18,6 +20,7 @@ import {
   MkEmptyStateComponent,
   MkInputComponent,
   MkNumberInputComponent,
+  MkPaginationComponent,
   MkPinInputComponent,
   MkPopoverComponent,
   MkProgressComponent,
@@ -28,7 +31,9 @@ import {
   MkSliderComponent,
   MkSlotDirective,
   MkSpinnerComponent,
+  MkStepperComponent,
   MkSwitchComponent,
+  MkTableComponent,
   MkTabsComponent,
   MkTextareaComponent,
   MkToasterComponent,
@@ -38,6 +43,8 @@ import {
   MonokProviderDirective,
   toast,
   type MkMenuEntry,
+  type MkTableColumn,
+  type SortState,
 } from '@monok-ui/angular';
 
 const FRUIT = ['Apple', 'Apricot', 'Banana', 'Cherry', 'Durian'].map((label) => ({
@@ -477,6 +484,162 @@ class DisplayScene extends Scene {
   readonly brokenAvatar = 'data:image/png;base64,invalid';
 }
 
+@Component({
+  selector: 'scene-navigation',
+  imports: [MkAccordionComponent, MkBreadcrumbComponent, MkPaginationComponent, MkSlotDirective, MkStepperComponent],
+  template: `
+    <div style="display: flex; flex-direction: column; gap: 24px; max-width: 640px; padding: 16px">
+      <mk-accordion
+        [headingLevel]="2"
+        [defaultValue]="['one']"
+        [items]="accordionItems"
+        (valueChange)="add('acc:' + $event.join('+'))"
+      />
+
+      <mk-accordion
+        multiple
+        [value]="openMulti()"
+        [items]="multiItems"
+        (valueChange)="openMulti.set($event); add('multi:' + $event.join('+'))"
+      />
+
+      <mk-breadcrumb [items]="breadcrumbItems" [maxItems]="3">
+        <ng-template mkSlot="link" let-item="item" let-props="props">
+          <a [attr.href]="props.href" data-scope="breadcrumb" data-part="link" data-custom-link="true">{{ item.label }}</a>
+        </ng-template>
+      </mk-breadcrumb>
+
+      <mk-pagination
+        [totalItems]="120"
+        [pageSize]="10"
+        [defaultPage]="2"
+        (pageChange)="add('page:' + $event)"
+      />
+
+      <mk-pagination
+        aria-label="Linked pagination"
+        [totalItems]="50"
+        [pageSize]="10"
+        [page]="page()"
+        [getHref]="hrefFor"
+        (pageChange)="page.set($event); add('linked:' + $event)"
+      />
+
+      <mk-stepper [steps]="steps" [current]="1" (stepClick)="add('step:' + $event.index + ':' + $event.step.id)" />
+
+      <mk-stepper aria-label="Vertical progress" orientation="vertical" [steps]="steps" [current]="2" />
+
+      ${LOG}
+    </div>
+  `,
+})
+class NavigationScene extends Scene {
+  readonly openMulti = signal(['m1']);
+  readonly page = signal(3);
+  readonly hrefFor = (num: number) => `#page-${num}`;
+  readonly accordionItems = [
+    { value: 'one', title: 'Shipping', content: 'Orders ship within two days.' },
+    { value: 'two', title: 'Unavailable', content: 'Hidden disabled section.', disabled: true },
+    { value: 'three', title: 'Returns', content: 'Returns are free for 30 days.' },
+  ];
+  readonly multiItems = [
+    { value: 'm1', title: 'First multi', content: 'First open content.' },
+    { value: 'm2', title: 'Second multi', content: 'Second open content.' },
+  ];
+  readonly breadcrumbItems = [
+    { label: 'Home', href: '#home' },
+    { label: 'Docs', href: '#docs' },
+    { label: 'Components', href: '#components' },
+    { label: 'Navigation', href: '#navigation' },
+    { label: 'Breadcrumb' },
+  ];
+  readonly steps = [
+    { id: 'account', label: 'Account', description: 'Basic details' },
+    { id: 'billing', label: 'Billing', description: 'Payment method' },
+    { id: 'review', label: 'Review', description: 'Confirm order' },
+  ];
+}
+
+@Component({
+  selector: 'scene-table',
+  imports: [MkTableComponent],
+  template: `
+    <div style="display: flex; flex-direction: column; gap: 24px; max-width: 640px; padding: 16px">
+      <mk-table
+        caption="Inventory"
+        [columns]="columns"
+        [rows]="items"
+        [rowKey]="rowKey"
+        [selectedKeys]="selected()"
+        (selectedKeysChange)="onSelect($event)"
+        (sortChange)="onSort($event)"
+      />
+
+      <mk-table
+        caption="Metrics"
+        [columns]="wideColumns"
+        [rows]="wideRows"
+        [rowKey]="rowKey"
+        style="max-inline-size: 320px; max-block-size: 180px"
+      />
+
+      <mk-table
+        caption="Empty inventory"
+        [columns]="columns"
+        [rows]="[]"
+        [rowKey]="rowKey"
+        empty="Nothing in stock"
+      />
+
+      <mk-table
+        caption="Loading inventory"
+        [columns]="columns"
+        [rows]="[]"
+        [rowKey]="rowKey"
+        loading
+      />
+
+      ${LOG}
+    </div>
+  `,
+})
+class TableScene extends Scene {
+  readonly selected = signal(['r1']);
+  readonly items = [
+    { id: 'r1', name: 'Notebook', qty: 100, status: 'In stock' },
+    { id: 'r2', name: 'Pencil', qty: 12, status: 'Low' },
+    { id: 'r3', name: 'Eraser', qty: 5, status: 'In stock' },
+  ];
+  readonly columns: MkTableColumn<any>[] = [
+    { id: 'name', header: 'Item', accessor: (r) => r.name, sortable: true },
+    { id: 'qty', header: 'Quantity', accessor: (r) => r.qty, sortable: true, align: 'end' },
+    { id: 'status', header: 'Status', accessor: (r) => r.status },
+  ];
+  readonly wideRows = Array.from({ length: 8 }, (_, idx) => ({
+    id: `m-${idx}`,
+    service: `Service ${idx + 1}`,
+    region: 'us-east-1',
+    requests: (idx + 1) * 1250,
+    latency: `${20 + idx * 5} ms`,
+    uptime: '99.98%',
+  }));
+  readonly wideColumns: MkTableColumn<any>[] = [
+    { id: 'service', header: 'Service', accessor: (r) => r.service },
+    { id: 'region', header: 'Region', accessor: (r) => r.region },
+    { id: 'requests', header: 'Requests', accessor: (r) => r.requests, align: 'end' },
+    { id: 'latency', header: 'Latency', accessor: (r) => r.latency, align: 'end' },
+    { id: 'uptime', header: 'Uptime', accessor: (r) => r.uptime, align: 'end' },
+  ];
+  readonly rowKey = (r: { id: string }) => r.id;
+  onSort(next: SortState): void {
+    this.add(`sort:${next.columnId ?? 'none'}:${next.direction ?? 'none'}`);
+  }
+  onSelect(keys: string[]): void {
+    this.selected.set(keys);
+    this.add(`sel:${keys.join(',')}`);
+  }
+}
+
 const scenes: Record<string, Type<Scene>> = {
   button: ButtonScene,
   input: InputScene,
@@ -484,6 +647,8 @@ const scenes: Record<string, Type<Scene>> = {
   fields: FieldsScene,
   pickers: PickersScene,
   display: DisplayScene,
+  navigation: NavigationScene,
+  table: TableScene,
   select: SelectScene,
   combobox: ComboboxScene,
   menu: MenuScene,
@@ -495,6 +660,7 @@ const scenes: Record<string, Type<Scene>> = {
   toast: ToastScene,
 };
 const params = new URLSearchParams(location.search);
+if (params.get('dir') === 'rtl') document.documentElement.dir = 'rtl';
 
 @Component({
   selector: 'app-root',

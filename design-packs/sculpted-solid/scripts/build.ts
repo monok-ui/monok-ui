@@ -41,6 +41,8 @@ const coreFiles = [
   'value-controls.css',
   'picker-controls.css',
   'display-components.css',
+  'navigation.css',
+  'table.css',
 ];
 
 const componentFiles = [

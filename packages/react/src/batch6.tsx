@@ -4,15 +4,16 @@ import React, { useEffect, useId, type ReactNode } from 'react';
 import {
   createCollapsibleMachine,
   createDialogMachine,
-  createPaginationMachine,
   createRatingMachine,
   type CollapsibleProps as CoreCollapsibleProps,
   type DialogProps as CoreDialogProps,
-  type PaginationProps as CorePaginationProps,
   type RatingProps as CoreRatingProps,
 } from '@monok-ui/core';
 import { bindDialogDocumentEffects } from '@monok-ui/dom';
 import { useMachine } from './use-machine.js';
+
+export * from './breadcrumb.js';
+export * from './pagination.js';
 
 export function Rating({
   ariaLabel = 'Rating',
@@ -67,97 +68,6 @@ export function Rating({
         );
       })}
     </div>
-  );
-}
-
-export function Pagination({
-  ariaLabel = 'Pagination',
-  className,
-  ...coreProps
-}: CorePaginationProps & { ariaLabel?: string; className?: string }) {
-  const [snapshot, send] = useMachine(createPaginationMachine, coreProps);
-
-  return (
-    <nav aria-label={ariaLabel} data-scope="pagination" data-part="root" className={className}>
-      <button
-        type="button"
-        aria-label="Previous page"
-        disabled={!snapshot.canPrev}
-        data-scope="pagination"
-        data-part="btn"
-        onClick={() => send({ type: 'PREV' })}
-      >
-        ‹
-      </button>
-      {snapshot.tokens.map((tok, idx) =>
-        tok === 'ellipsis' ? (
-          <span key={`e-${idx}`} aria-hidden="true" style={{ padding: '0 4px', opacity: 0.5 }}>
-            …
-          </span>
-        ) : (
-          <button
-            key={tok}
-            type="button"
-            aria-current={snapshot.page === tok ? 'page' : undefined}
-            data-scope="pagination"
-            data-part="btn"
-            onClick={() => send({ type: 'SET_PAGE', page: tok })}
-          >
-            {tok}
-          </button>
-        )
-      )}
-      <button
-        type="button"
-        aria-label="Next page"
-        disabled={!snapshot.canNext}
-        data-scope="pagination"
-        data-part="btn"
-        onClick={() => send({ type: 'NEXT' })}
-      >
-        ›
-      </button>
-    </nav>
-  );
-}
-
-export function Breadcrumb({
-  items,
-  separator = '/',
-  className,
-}: {
-  items: Array<{ label: ReactNode; href?: string; onClick?: () => void }>;
-  separator?: ReactNode;
-  className?: string;
-}) {
-  return (
-    <nav aria-label="Breadcrumb" data-scope="breadcrumb" data-part="root" className={className}>
-      {items.map((item, idx) => {
-        const isLast = idx === items.length - 1;
-        return (
-          <React.Fragment key={idx}>
-            {idx > 0 ? <span aria-hidden="true" style={{ opacity: 0.45 }}>{separator}</span> : null}
-            {isLast ? (
-              <span aria-current="page" data-scope="breadcrumb" data-part="current">
-                {item.label}
-              </span>
-            ) : item.href ? (
-              <a href={item.href} style={{ color: 'inherit', textDecoration: 'none' }}>
-                {item.label}
-              </a>
-            ) : (
-              <button
-                type="button"
-                onClick={item.onClick}
-                style={{ border: 0, background: 'transparent', padding: 0, color: 'inherit', cursor: 'pointer', font: 'inherit' }}
-              >
-                {item.label}
-              </button>
-            )}
-          </React.Fragment>
-        );
-      })}
-    </nav>
   );
 }
 

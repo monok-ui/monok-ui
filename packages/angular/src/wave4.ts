@@ -1,5 +1,6 @@
 export { MkNumberInputComponent, MkSliderComponent } from './fields.js';
 export { MkProgressComponent } from './display.js';
+export { MkAccordionComponent } from './navigation.js';
 import {
   Component,
   EventEmitter,
@@ -10,14 +11,9 @@ import {
   type OnInit,
 } from '@angular/core';
 import {
-  createAccordionMachine,
   createDialogMachine,
   createRadioGroupMachine,
   createRatingMachine,
-  type AccordionEvent,
-  type AccordionItemSpec,
-  type AccordionProps,
-  type AccordionSnapshot,
   type DialogEvent,
   type DialogProps,
   type DialogSnapshot,
@@ -36,77 +32,6 @@ import {
 
 export * from './select.js';
 export { MkDropdownMenuComponent, MkPopoverComponent, MkTooltipDirective, type MkMenuEntry, type MkMenuItem } from './popups.js';
-
-@Component({
-  selector: 'mk-accordion',
-  standalone: true,
-  template: `
-    <div data-scope="accordion" data-part="root">
-      @for (item of items; track item.value) {
-        <div data-scope="accordion" data-part="item" [attr.data-state]="bridge.snapshot().value.includes(item.value) ? 'open' : 'closed'">
-          <button
-            type="button"
-            data-scope="accordion"
-            data-part="trigger"
-            [disabled]="item.disabled"
-            [attr.aria-expanded]="bridge.snapshot().value.includes(item.value) ? 'true' : 'false'"
-            (click)="toggle(item.value)"
-          >
-            <span>{{ item.title }}</span>
-            <span aria-hidden="true">⌄</span>
-          </button>
-          @if (bridge.snapshot().value.includes(item.value)) {
-            <div data-scope="accordion" data-part="content">{{ item.content }}</div>
-          }
-        </div>
-      }
-    </div>
-  `,
-})
-export class MkAccordionComponent implements OnInit, OnChanges, OnDestroy {
-  @Input() value?: string[];
-  @Input() defaultValue: string[] = [];
-  @Input() items: Array<AccordionItemSpec & { title: string; content: string }> = [];
-  @Input() multiple = false;
-  @Input() collapsible = true;
-  @Output() valueChange = new EventEmitter<string[]>();
-
-  private _bridge: MachineSignalBridge<AccordionSnapshot, AccordionEvent, AccordionProps> | null = null;
-
-  private buildProps(): AccordionProps {
-    return {
-      value: this.value,
-      defaultValue: this.defaultValue,
-      items: this.items.map(({ value, disabled }) => ({ value, disabled })),
-      multiple: this.multiple,
-      collapsible: this.collapsible,
-      onValueChange: (next) => this.valueChange.emit(next),
-    };
-  }
-
-  get bridge(): MachineSignalBridge<AccordionSnapshot, AccordionEvent, AccordionProps> {
-    if (!this._bridge) {
-      this._bridge = createMachineSignal(createAccordionMachine(this.buildProps()));
-    }
-    return this._bridge;
-  }
-
-  ngOnInit(): void {
-    void this.bridge;
-  }
-
-  ngOnChanges(): void {
-    this._bridge?.replaceProps(this.buildProps());
-  }
-
-  toggle(val: string): void {
-    this.bridge.send({ type: 'TOGGLE', value: val });
-  }
-
-  ngOnDestroy(): void {
-    this._bridge?.destroy();
-  }
-}
 
 @Component({
   selector: 'mk-segmented-control',

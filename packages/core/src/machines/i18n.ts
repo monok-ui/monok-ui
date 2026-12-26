@@ -47,6 +47,18 @@ export interface MonokMessages {
   fileWrongType: string;
   fileTooLarge: string;
   tooManyFiles: string;
+  breadcrumbLabel: string;
+  showMoreItems: string;
+  paginationLabel: string;
+  previousPage: string;
+  nextPage: string;
+  pageLabel: string;
+  stepperLabel: string;
+  stepComplete: string;
+  stepCurrent: string;
+  stepUpcoming: string;
+  selectRow: string;
+  tableScrollRegion: string;
 }
 
 const RTL_LANG_PREFIXES = new Set(['ar', 'he', 'fa', 'ur', 'yi', 'dv', 'ps', 'ku']);
@@ -99,6 +111,18 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     fileWrongType: '{label} is not an accepted type',
     fileTooLarge: '{label} is too large',
     tooManyFiles: '{label} is one file too many',
+    breadcrumbLabel: 'Breadcrumb',
+    showMoreItems: 'Show {count} more items',
+    paginationLabel: 'Pagination',
+    previousPage: 'Previous page',
+    nextPage: 'Next page',
+    pageLabel: 'Page {page}',
+    stepperLabel: 'Progress',
+    stepComplete: 'Completed',
+    stepCurrent: 'Current',
+    stepUpcoming: 'Upcoming',
+    selectRow: 'Select row {row}',
+    tableScrollRegion: 'Scrollable table',
   },
   'zh-CN': {
     close: '关闭',
@@ -146,6 +170,18 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     fileWrongType: '不支持 {label} 的类型',
     fileTooLarge: '{label} 太大',
     tooManyFiles: '{label} 超出数量上限',
+    breadcrumbLabel: '面包屑导航',
+    showMoreItems: '展开其余 {count} 项',
+    paginationLabel: '分页',
+    previousPage: '上一页',
+    nextPage: '下一页',
+    pageLabel: '第 {page} 页',
+    stepperLabel: '步骤',
+    stepComplete: '已完成',
+    stepCurrent: '当前',
+    stepUpcoming: '待完成',
+    selectRow: '选择第 {row} 行',
+    tableScrollRegion: '可滚动表格',
   },
   ar: {
     close: 'إغلاق',
@@ -194,6 +230,18 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     fileWrongType: 'نوع {label} غير مقبول',
     fileTooLarge: '{label} كبير جدًا',
     tooManyFiles: '{label} يتجاوز العدد المسموح',
+    breadcrumbLabel: 'مسار التنقل',
+    showMoreItems: 'عرض {count} عناصر أخرى',
+    paginationLabel: 'ترقيم الصفحات',
+    previousPage: 'الصفحة السابقة',
+    nextPage: 'الصفحة التالية',
+    pageLabel: 'صفحة {page}',
+    stepperLabel: 'التقدم',
+    stepComplete: 'مكتمل',
+    stepCurrent: 'حالي',
+    stepUpcoming: 'قادم',
+    selectRow: 'تحديد الصف {row}',
+    tableScrollRegion: 'جدول قابل للتمرير',
   },
 };
 

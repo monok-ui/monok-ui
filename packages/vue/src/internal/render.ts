@@ -49,6 +49,9 @@ export const chevronLeftIcon = () => icon(['m9.5 4.5-3.5 3.5 3.5 3.5']);
 export const chevronRightIcon = () => icon(['m6.5 4.5 3.5 3.5-3.5 3.5']);
 export const calendarIcon = () => icon(['M2.75 4.25h10.5v9H2.75zM2.75 7h10.5M5.5 2.5v3M10.5 2.5v3']);
 export const uploadIcon = () => icon(['M8 10.5v-7m-3 3 3-3 3 3M2.75 10.5v2.75h10.5V10.5']);
+export const sortIcon = () => icon(['m5.5 6.5 2.5-2.5 2.5 2.5', 'm5.5 9.5 2.5 2.5 2.5-2.5']);
+export const sortAscIcon = () => icon(['m5 9.5 3-3 3 3']);
+export const sortDescIcon = () => icon(['m5 6.5 3 3 3-3']);
 
 export function fieldLabel(parts: FieldParts, label: SlotContent): VNode | null {
   return isShown(label) ? h('label', toVueProps(parts.label), [label]) : null;

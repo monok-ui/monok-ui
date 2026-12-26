@@ -1,8 +1,7 @@
-import { defineComponent, h, type PropType } from 'vue';
+import { defineComponent, h } from 'vue';
 import {
   createCollapsibleMachine,
   createHoldToConfirmMachine,
-  createPaginationMachine,
   createRatingMachine,
 } from '@monok-ui/core';
 import { useMachine } from './use-machine.js';
@@ -10,6 +9,7 @@ import { useMachine } from './use-machine.js';
 export { MkSelect, type VueSelectItem } from './select.js';
 export { MkNumberInput } from './fields.js';
 export { MkProgress } from './display.js';
+export { MkPagination } from './navigation.js';
 
 export const MkHoldToConfirm = defineComponent({
   name: 'MkHoldToConfirm',
@@ -95,39 +95,6 @@ export const MkRating = defineComponent({
           );
         })
       );
-    };
-  },
-});
-
-export const MkPagination = defineComponent({
-  name: 'MkPagination',
-  props: {
-    page: { type: Number, default: undefined },
-    defaultPage: { type: Number, default: 1 },
-    totalItems: { type: Number, required: true },
-    pageSize: { type: Number, default: 10 },
-  },
-  emits: ['update:page'],
-  setup(props, { emit }) {
-    const { snapshot, send } = useMachine(createPaginationMachine, () => ({
-      page: props.page,
-      defaultPage: props.defaultPage,
-      totalItems: props.totalItems,
-      pageSize: props.pageSize,
-      onPageChange: (p: number) => emit('update:page', p),
-    }));
-
-    return () => {
-      const snap = snapshot.value;
-      return h('nav', { 'data-scope': 'pagination', 'data-part': 'root' }, [
-        h('button', { type: 'button', disabled: !snap.canPrev, 'data-scope': 'pagination', 'data-part': 'btn', onClick: () => send({ type: 'PREV' }) }, '‹'),
-        ...snap.tokens.map((tok, idx) =>
-          tok === 'ellipsis'
-            ? h('span', { key: `e-${idx}` }, '…')
-            : h('button', { key: tok, type: 'button', 'aria-current': snap.page === tok ? 'page' : undefined, 'data-scope': 'pagination', 'data-part': 'btn', onClick: () => send({ type: 'SET_PAGE', page: tok }) }, String(tok))
-        ),
-        h('button', { type: 'button', disabled: !snap.canNext, 'data-scope': 'pagination', 'data-part': 'btn', onClick: () => send({ type: 'NEXT' }) }, '›'),
-      ]);
     };
   },
 });
