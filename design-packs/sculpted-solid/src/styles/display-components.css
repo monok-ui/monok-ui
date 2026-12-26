@@ -10,7 +10,7 @@
     padding-inline: 9px;
     border: 1px solid transparent;
     border-radius: var(--mk-solid-radius-pill);
-    background: var(--mk-solid-well);
+    background: color-mix(in srgb, var(--mk-solid-fg-primary) 9%, transparent);
     color: var(--mk-solid-fg-primary);
     font-family: var(--mk-solid-font-sans);
     font-size: var(--mk-solid-text-xs);
@@ -326,7 +326,7 @@
     block-size: 8px;
     overflow: hidden;
     border-radius: var(--mk-solid-radius-pill);
-    background: var(--mk-solid-well);
+    background: color-mix(in srgb, var(--mk-solid-fg-primary) 9%, transparent);
     box-shadow: var(--mk-solid-shadow-groove);
   }
 
@@ -381,7 +381,7 @@
     box-sizing: border-box;
     inline-size: 20px;
     block-size: 20px;
-    border: 2px solid var(--mk-solid-well);
+    border: 2px solid color-mix(in srgb, var(--mk-solid-fg-primary) 14%, transparent);
     border-block-start-color: currentColor;
     border-radius: var(--mk-solid-radius-pill);
     animation: mk-solid-display-spin 720ms linear infinite;
@@ -416,7 +416,7 @@
     }
   }
 
-  /* Skeleton */
+  /* Skeleton. Its fill is see-through, so it shows on the page as well as on a card. */
 
   [data-mk-design="solid"] [data-scope="skeleton"][data-part="root"] {
     display: block;
@@ -424,8 +424,7 @@
     inline-size: 100%;
     block-size: 16px;
     border-radius: var(--mk-solid-radius-control);
-    background: var(--mk-solid-well);
-    box-shadow: inset 0 0 0 1px var(--mk-solid-border);
+    background: color-mix(in srgb, var(--mk-solid-fg-primary) 9%, transparent);
     animation: mk-solid-skeleton-pulse 1.4s ease-in-out infinite;
   }
 
@@ -446,7 +445,6 @@
     gap: var(--mk-solid-space-2);
     block-size: auto;
     background: transparent;
-    box-shadow: none;
     animation: none;
   }
 
@@ -455,8 +453,7 @@
     inline-size: 100%;
     block-size: 14px;
     border-radius: 6px;
-    background: var(--mk-solid-well);
-    box-shadow: inset 0 0 0 1px var(--mk-solid-border);
+    background: color-mix(in srgb, var(--mk-solid-fg-primary) 9%, transparent);
     animation: mk-solid-skeleton-pulse 1.4s ease-in-out infinite;
   }
 
@@ -560,7 +557,7 @@
 
   [data-mk-design="solid"] [data-scope="separator"][data-part="line"] {
     flex: 1;
-    background: var(--mk-solid-border);
+    background: color-mix(in srgb, var(--mk-solid-fg-primary) 14%, transparent);
   }
 
   [data-mk-design="solid"] [data-scope="separator"][data-part="root"][data-orientation="horizontal"] [data-part="line"] {
