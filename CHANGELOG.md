@@ -4,6 +4,16 @@ All notable changes to **Monok UI** are recorded here chronologically.
 
 ## Unreleased (2026-12-26)
 
+### Liquid Glass for all listed web components
+The Design Pack follows iOS 27: glass for what floats, plain surfaces for content, spring motion, and refraction in Chromium. Import `@monok-ui/design-liquid-glass/core.css` and set `design="glass"`. It is `experimental` until it has been compared with a device.
+
+**Fixed for every design:** a Vue popup no longer jumps to the corner of the screen when it renders again while open.
+
+**Breaking changes** in `@monok-ui/design-liquid-glass`:
+- A single stylesheet, such as `button.css`, needs `tokens.css` and `material.css` too.
+- The Button variant `glass` is now `surface`, as in the other designs.
+- In `tokens.json`, `lensShadow`, `buttonShadow` and `thumbShadow` are now `shadowLens`, `shadowButton` and `shadowThumb`.
+
 ### Accordion, Breadcrumb, Pagination, Stepper and Table for the web
 They work on React, Vue and Angular, and pass the acceptance suite in Chromium, Firefox and WebKit. With them, the common set for the web is complete.
 

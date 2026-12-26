@@ -132,7 +132,7 @@ export const MkDropdownMenu = defineComponent({
           ? h(Portal, null, () => [
               h(
                 'div',
-                mergeProps(toVueProps(parts.content), attrs, { ref: elementRef(menu) }),
+                mergeProps(toVueProps(parts.content), attrs, { ref: elementRef(menu), style: {} }),
                 menuRows(props.items, parts, slots.icon)
               ),
             ])
@@ -203,7 +203,7 @@ export const MkPopover = defineComponent({
           ? h(Portal, null, () => [
               h(
                 'div',
-                mergeProps(toVueProps(parts.content), attrs, { ref: elementRef(content) }),
+                mergeProps(toVueProps(parts.content), attrs, { ref: elementRef(content), style: {} }),
                 slots.default?.({ close })
               ),
             ])

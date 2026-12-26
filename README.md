@@ -60,7 +60,7 @@ packages/
 design-packs/
 ├── sculpted-solid/    # Official zero-blur flagship Design Pack (crisp/matte/warm, 58 component CSS modules + WXSS, prefers-contrast, scrollbar-gutter, field-sizing, RTL logical CSS, forced-colors HCM)
 ├── editorial/         # Second Design Pack (zero-blur, 56 component stylesheets under --mk-editorial-*, RTL logical CSS, forced-colors HCM)
-└── liquid-glass/      # Optional 3rd Design Pack (86 stylesheets, `core.css` for the listed components + @supports / reduced-transparency / forced-colors fallbacks)
+└── liquid-glass/      # Optional 3rd Design Pack (87 stylesheets, `core.css` for the listed components + @supports / reduced-transparency / forced-colors fallbacks)
 
 native/
 ├── ios/               # Pure Swift MonokNativeCore. swift test and a simulator build pass

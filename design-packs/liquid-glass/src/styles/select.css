@@ -7,10 +7,6 @@
       gap: 6px;
       min-inline-size: min(180px, 100%);
       font-family: var(--mk-glass-font-sans);
-
-      &[data-disabled="true"] {
-        opacity: 0.5;
-      }
     }
     &[data-part="trigger"] {
       display: flex;

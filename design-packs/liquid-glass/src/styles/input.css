@@ -6,9 +6,6 @@
       gap: 6px;
       font-family: var(--mk-glass-font-sans);
 
-      &[data-disabled="true"] {
-        opacity: 0.5;
-      }
     }
     &[data-part="label"] {
       color: var(--mk-glass-fg-primary);
@@ -36,6 +33,11 @@
       }
       &[data-invalid="true"] {
         border-color: var(--mk-glass-danger-text);
+      }
+      /* Also the field of a combobox, whose root does not know that it is disabled. */
+      &[data-disabled="true"] {
+        opacity: 0.5;
+        cursor: not-allowed;
       }
     }
     &[data-part="control"] {

@@ -21,7 +21,7 @@
       box-sizing: border-box;
       min-block-size: 112px;
       padding: 18px;
-      border: 1.5px dashed var(--mk-glass-track);
+      border: 1.5px dashed var(--mk-glass-control-edge);
       border-radius: var(--mk-glass-radius-inner);
       background: var(--mk-glass-field);
       color: var(--mk-glass-fg-secondary);

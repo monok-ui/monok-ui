@@ -37,12 +37,12 @@ Glass needs something behind it. On a plain page it looks white or black, as on 
 | File | What it has |
 | :--- | :--- |
 | `core.css` | Tokens and the 38 stylesheets of the listed components |
-| `index.css` | `core.css` and 48 stylesheets for components that are not listed yet |
+| `index.css` | `core.css` and 49 stylesheets for components that are not listed yet |
 | `tokens.css`, `tokens.json` | Tokens for the web, and for everything else |
 | `material.css` | The glass, the way popups open, and the system settings |
 | `<component>.css` | One component |
 
-`sheet.css` and `alert-dialog.css` are `dialog.css`, because these components share their markup.
+`sheet.css` is `dialog.css`, because these components share their markup. The same file styles the alert dialog of React, Vue and Angular. `alert-dialog.css` is for the Web Component.
 
 ## Fallbacks
 

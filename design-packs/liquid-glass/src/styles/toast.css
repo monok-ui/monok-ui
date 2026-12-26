@@ -132,4 +132,9 @@
       animation: mk-glass-fade 160ms ease-out;
     }
   }
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="glass"] [data-scope="toast"][data-part="close-trigger"]:active {
+      scale: 1;
+    }
+  }
 }

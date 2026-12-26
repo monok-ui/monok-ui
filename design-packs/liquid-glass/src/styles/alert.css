@@ -90,4 +90,9 @@
       border: 1px solid CanvasText;
     }
   }
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="glass"] [data-scope="alert"][data-part="close-trigger"]:active {
+      scale: 1;
+    }
+  }
 }

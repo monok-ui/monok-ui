@@ -100,7 +100,7 @@
     "./time-field.css": "./dist/time-field.css",
     "./toolbar.css": "./dist/toolbar.css",
     "./sheet.css": "./dist/dialog.css",
-    "./alert-dialog.css": "./dist/dialog.css"
+    "./alert-dialog.css": "./dist/alert-dialog.css"
   },
   "files": [
     "dist",

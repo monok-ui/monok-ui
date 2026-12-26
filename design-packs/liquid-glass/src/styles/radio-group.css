@@ -39,7 +39,7 @@
       inline-size: 22px;
       block-size: 22px;
       margin: 0;
-      border: 1.5px solid var(--mk-glass-track);
+      border: 1.5px solid var(--mk-glass-control-edge);
       border-radius: 50%;
       outline: none;
       background: var(--mk-glass-field);

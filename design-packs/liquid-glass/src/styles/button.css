@@ -31,19 +31,19 @@
         scale var(--mk-glass-spring-release-dur) var(--mk-glass-spring-release),
         opacity 200ms ease;
     }
-    &[data-size="sm"] {
+    &[data-part="root"][data-size="sm"] {
       block-size: 30px;
       padding-inline: 12px;
       font-size: 13px;
       line-height: 18px;
     }
-    &[data-size="lg"] {
+    &[data-part="root"][data-size="lg"] {
       block-size: 44px;
       padding-inline: 20px;
       font-size: 17px;
       line-height: 22px;
     }
-    &[data-variant="ink"] {
+    &[data-part="root"][data-variant="ink"] {
       background: linear-gradient(180deg, var(--mk-glass-ink-top), var(--mk-glass-ink-bottom));
       box-shadow:
         inset 0 1px 0.5px -0.25px rgba(255, 255, 255, 0.45),
@@ -52,7 +52,7 @@
         var(--mk-glass-shadow-glass);
       color: var(--mk-glass-ink-foreground);
     }
-    &[data-variant="danger"] {
+    &[data-part="root"][data-variant="danger"] {
       background: linear-gradient(
         180deg,
         color-mix(in srgb, var(--mk-glass-danger-background) 96%, white),
@@ -65,13 +65,17 @@
         var(--mk-glass-shadow-glass);
       color: var(--mk-glass-danger-foreground);
     }
-    &[data-variant="surface"] {
+    &[data-part="root"][data-variant="surface"] {
       color: var(--mk-glass-fg-primary);
     }
-    &[data-variant="ghost"] {
+    &[data-part="root"][data-variant="ghost"] {
       background: transparent;
       box-shadow: none;
       color: var(--mk-glass-action-text);
+    }
+    /* Plain glass can light up more, because its text is dark on light or has room to spare. */
+    &[data-part="root"]:is([data-variant="surface"], [data-variant="ghost"]) {
+      --mk-glass-glow: var(--mk-glass-glass-glow);
     }
     &[data-part="root"][data-state="completed"] {
       background: var(--mk-glass-success-background);
@@ -96,7 +100,7 @@
       border-radius: inherit;
       background: radial-gradient(
         circle 90px,
-        var(--mk-glass-glass-glow),
+        var(--mk-glass-glow, var(--mk-glass-glass-glow-tinted)),
         transparent
       );
       opacity: 0;

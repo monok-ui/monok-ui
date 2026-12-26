@@ -23,6 +23,7 @@
       "Dense forms over plain flat white backgrounds where optical refraction adds no contrast or craft"
     ],
     "composition": [
+      "On the Web, import tokens.css and material.css of the same package too, or core.css alone",
       "Mount inside a [data-mk-design=\"glass\"] subtree so --mk-glass-* tokens stay strictly isolated from Sculpted Solid"
     ]
   },
