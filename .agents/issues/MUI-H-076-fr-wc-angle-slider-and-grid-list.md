@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: 1b4ccde
 
 ## Summary
 Added non-destructive Light DOM Web Components `<mk-wc-angle-slider>` (`packages/wc/src/angle-slider.ts`, `angle-slider-register.ts`) and `<mk-wc-grid-list>` (`packages/wc/src/grid-list.ts`, `grid-list-register.ts`), exported both with `/register` subpaths in `packages/wc/src/index.ts` and `packages/wc/package.json` while preserving `"sideEffects": ["**/*register.js", "**/*.css"]`, and added unit tests in `packages/wc/src/wc.test.ts` (76 -> 83 tests).

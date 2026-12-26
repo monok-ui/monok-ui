@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: 1b4ccde
 
 ## Summary
 Added `angle-slider.css` and `grid-list.css` to both `design-packs/editorial` (28 -> 30 component CSS modules, zero-blur milestone) and `design-packs/liquid-glass` (27 -> 29 component CSS modules), updated `package.json` exports and `README.md` tables for both packs, and rebuilt both packs cleanly.

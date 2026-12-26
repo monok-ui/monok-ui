@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: 1b4ccde
 
 ## Summary
 Added zero-DOM ES2022 modules `packages/mp/src/angle-slider.ts` (`createMpAngleSliderModel`, `pointerMpAngleFromCenter`) and `packages/mp/src/grid-list.ts` (`createMpGridListModel`), exported both via `packages/mp/src/index.ts` and `packages/mp/package.json` (`./angle-slider`, `./grid-list`), extended `packages/mp/src/mp.test.ts` (40 -> 47 tests), and added 4 Vue 3 easycom SFCs under `packages/mp/sfc/` (66 -> 70 total): `mk-angle-slider.vue`, `mk-grid-list.vue`, `mk-api-key-row.vue`, and `mk-offline-banner.vue` (zero Vue reserved prop collisions).
