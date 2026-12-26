@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: b6315e9
 
 ## Summary
 Added non-destructive Light DOM Web Components `<mk-wc-copy-feedback>` (`packages/wc/src/copy-feedback.ts`, `copy-feedback-register.ts`) and `<mk-wc-steps-progress>` (`packages/wc/src/steps-progress.ts`, `steps-progress-register.ts`), exported both with `/register` subpaths in `packages/wc/src/index.ts` and `packages/wc/package.json` while preserving `"sideEffects": ["**/*register.js", "**/*.css"]`, and added 8 unit tests in `packages/wc/src/wc.test.ts` (131 total).

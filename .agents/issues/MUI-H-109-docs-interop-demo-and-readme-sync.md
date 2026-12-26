@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: b6315e9
 
 ## Summary
 Added `examples/interop/copy-steps-demo.html` showcasing `<mk-wc-copy-feedback>` and `<mk-wc-steps-progress>` styled with `../../design-packs/sculpted-solid/dist/index.css` (zero `backdrop-filter`, logical CSS only, preset/mode/RTL toggles, `forced-colors: active`, and `textContent`-only DOM updates).

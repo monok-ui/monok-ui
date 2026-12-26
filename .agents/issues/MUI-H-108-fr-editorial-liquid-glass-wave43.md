@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: b6315e9
 
 ## Summary
 Added `copy-feedback.css` and `steps-progress.css` to both `design-packs/editorial` (40 -> 42 component stylesheets) and `design-packs/liquid-glass` (39 -> 41 component stylesheets), exported subpaths in both `package.json` manifests, rebuilt `dist/`, and synced both pack `README.md` files.

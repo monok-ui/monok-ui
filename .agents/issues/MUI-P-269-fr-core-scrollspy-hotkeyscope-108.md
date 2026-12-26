@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: b6315e9
 
 ## Summary
 Added zero-DOM ES2022 `computeScrollSpyActive` / `createScrollSpyMachine` (`scroll-spy.ts`: pure offset threshold solver) and `createHotkeyScopeStack` (`hotkey-scope.ts`: topmost-scope keyboard shortcut isolation).
