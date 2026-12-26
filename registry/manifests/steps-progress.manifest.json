@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/steps-progress",
+  "name": "Steps Progress",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Linear and non-linear StepsProgress indicator tracking step index, progress percentage, and completion callbacks inspired by @zag-js/steps.",
+    "useWhen": [
+      "Showing multi-step onboarding, checkout, or installation progress without coupling to form validation"
+    ],
+    "avoidWhen": [
+      "Complex dirty/validity-gated forms (use @monok/stepper-form)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave50" },
+      "features": ["linear-guard", "percentage-bar", "rtl-logical-styles"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave50" },
+      "features": ["linear-guard", "percentage-bar", "rtl-logical-styles"]
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "subpath": "./wave50" },
+      "features": ["linear-guard", "standalone-component"]
+    }
+  ]
+}

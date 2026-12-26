@@ -573,6 +573,26 @@
       "types": "./dist/color-area-register.d.ts",
       "import": "./dist/color-area-register.js",
       "default": "./dist/color-area-register.js"
+    },
+    "./segment-group": {
+      "types": "./dist/segment-group.d.ts",
+      "import": "./dist/segment-group.js",
+      "default": "./dist/segment-group.js"
+    },
+    "./segment-group/register": {
+      "types": "./dist/segment-group-register.d.ts",
+      "import": "./dist/segment-group-register.js",
+      "default": "./dist/segment-group-register.js"
+    },
+    "./json-tree": {
+      "types": "./dist/json-tree.d.ts",
+      "import": "./dist/json-tree.js",
+      "default": "./dist/json-tree.js"
+    },
+    "./json-tree/register": {
+      "types": "./dist/json-tree-register.d.ts",
+      "import": "./dist/json-tree-register.js",
+      "default": "./dist/json-tree-register.js"
     }
   },
   "files": [

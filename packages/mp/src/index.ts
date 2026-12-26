@@ -30,3 +30,5 @@ export * from './disclosure-group.js';
 export * from './inline-confirm.js';
 export * from './marquee.js';
 export * from './color-area.js';
+export * from './segment-group.js';
+export * from './json-tree.js';

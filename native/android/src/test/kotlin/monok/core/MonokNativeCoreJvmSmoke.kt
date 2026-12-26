@@ -288,5 +288,24 @@ fun main() {
     assertEq("crypto-hex-min", 2, MonokCryptoService.randomHexBytes(0).length)
     assertEq("crypto-hex-max", 512, MonokCryptoService.randomHexBytes(999).length)
 
-    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=128")
+    // 22. DeviceInfoService emulator heuristic & form-factor parity with iOS
+    assertEq("dev-emu-yes", true, MonokDeviceInfoHelper.detectEmulator("generic/sdk", "Android SDK built for x86_64", "Google", "ranchu"))
+    assertEq("dev-emu-no", false, MonokDeviceInfoHelper.detectEmulator("google/husky/15", "Pixel 8 Pro", "Google", "zuma"))
+    assertEq("dev-ff-tv", DeviceFormFactor.TV, MonokDeviceInfoHelper.classifyFormFactor(720, true))
+    assertEq("dev-ff-tab", DeviceFormFactor.TABLET, MonokDeviceInfoHelper.classifyFormFactor(600, false))
+    assertEq("dev-ff-ph", DeviceFormFactor.PHONE, MonokDeviceInfoHelper.classifyFormFactor(390, false))
+    assertEq("dev-ff-unk", DeviceFormFactor.UNKNOWN, MonokDeviceInfoHelper.classifyFormFactor(0, false))
+
+    // 23. AccessibilityService reduce-motion & font-scale parity with iOS
+    val a11yNormal = MonokAccessibilityHelper.classify(false, 1f, false, 1f)
+    assertEq("a11y-norm-rm", false, a11yNormal.reduceMotionEnabled)
+    assertEq("a11y-norm-lt", false, a11yNormal.prefersLargeText)
+    val a11yLarge = MonokAccessibilityHelper.classify(true, 0f, true, 1.4f)
+    assertEq("a11y-lg-rm", true, a11yLarge.reduceMotionEnabled)
+    assertEq("a11y-lg-lt", true, a11yLarge.prefersLargeText)
+    assertEq("a11y-lg-sr", true, a11yLarge.screenReaderEnabled)
+    val a11yBad = MonokAccessibilityHelper.classify(false, 1f, false, Float.NaN)
+    assertEq("a11y-nan-scale", 1f, a11yBad.fontScale)
+
+    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=140")
 }

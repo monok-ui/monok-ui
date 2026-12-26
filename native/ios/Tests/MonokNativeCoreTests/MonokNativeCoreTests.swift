@@ -515,4 +515,43 @@ final class MonokNativeCoreTests: XCTestCase {
         XCTAssertEqual(MonokCryptoService.randomHexBytes(count: 0).count, 2)
         XCTAssertEqual(MonokCryptoService.randomHexBytes(count: 999).count, 512)
     }
+
+    func testDeviceInfoServiceClassifiesFormFactor() {
+        XCTAssertEqual(MonokDeviceInfoService.classifyFormFactor(idiomName: "phone"), .phone)
+        XCTAssertEqual(MonokDeviceInfoService.classifyFormFactor(idiomName: "pad"), .tablet)
+        XCTAssertEqual(MonokDeviceInfoService.classifyFormFactor(idiomName: "mac"), .desktop)
+        XCTAssertEqual(MonokDeviceInfoService.classifyFormFactor(idiomName: "tv"), .tv)
+        XCTAssertEqual(MonokDeviceInfoService.classifyFormFactor(idiomName: "other"), .unknown)
+        let snap = MonokDeviceInfoService.shared.currentSnapshot()
+        XCTAssertEqual(snap.brand, "Apple")
+        XCTAssertFalse(snap.osVersion.isEmpty)
+    }
+
+    func testAccessibilityServiceClassifiesPreferencesAndLargeText() {
+        let normal = MonokAccessibilityService.classify(
+            screenReader: false,
+            reduceMotion: false,
+            boldText: false,
+            fontScale: 1.0
+        )
+        XCTAssertFalse(normal.prefersLargeText)
+
+        let large = MonokAccessibilityService.classify(
+            screenReader: true,
+            reduceMotion: true,
+            boldText: true,
+            fontScale: 1.4
+        )
+        XCTAssertTrue(large.prefersLargeText)
+        XCTAssertTrue(large.screenReaderEnabled)
+        XCTAssertTrue(large.reduceMotionEnabled)
+
+        let badScale = MonokAccessibilityService.classify(
+            screenReader: false,
+            reduceMotion: false,
+            boldText: false,
+            fontScale: Double.nan
+        )
+        XCTAssertEqual(badScale.fontScale, 1.0)
+    }
 }

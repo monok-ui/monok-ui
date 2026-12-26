@@ -1,0 +1,44 @@
+/* Sculpted Solid — Wave 50: CopyFeedback & StepsProgress (42 CSS modules, zero-blur, RTL logical CSS, forced-colors) */
+
+[data-mk-design="solid"] [data-scope="copy-feedback"][data-part="root"] {
+  padding-block: 6px;
+  padding-inline: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--mk-solid-surface-subtle, #f4f6fa);
+  color: var(--mk-solid-fg-primary, #10131a);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+[data-mk-design="solid"] [data-scope="copy-feedback"][data-status="copied"] {
+  color: var(--mk-solid-success, #047857);
+}
+
+[data-mk-design="solid"] [data-scope="steps-progress"][data-part="root"] {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+[data-mk-design="solid"] [data-scope="steps-progress"] [data-part="bar"] {
+  block-size: 6px;
+  border-radius: 999px;
+  background: var(--mk-solid-surface-subtle, #f4f6fa);
+  overflow: hidden;
+}
+
+[data-mk-design="solid"] [data-scope="steps-progress"] [data-part="fill"] {
+  display: block;
+  block-size: 100%;
+  background: var(--mk-solid-accent, #2563eb);
+}
+
+@media (forced-colors: active) {
+  [data-mk-design="solid"] [data-scope="copy-feedback"][data-part="root"],
+  [data-mk-design="solid"] [data-scope="steps-progress"] [data-part="bar"] {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+}

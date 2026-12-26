@@ -1,0 +1,45 @@
+.mk-cm-quota-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding-block: 12px;
+  padding-inline: 16px;
+  border-radius: var(--mk-solid-radius-card, 12px);
+  background: var(--mk-solid-surface, #ffffff);
+  color: var(--mk-solid-fg-primary, #10131a);
+  box-shadow: inset 0 0 0 1px var(--mk-solid-border-hairline, rgba(16, 19, 26, 0.1));
+}
+
+.mk-cm-quota-banner-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mk-cm-quota-banner-sub {
+  font-size: 0.78rem;
+  color: var(--mk-solid-fg-secondary, #555e70);
+}
+
+.mk-cm-quota-banner-btn {
+  padding-block: 6px;
+  padding-inline: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--mk-solid-accent, #2563eb);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (forced-colors: active) {
+  .mk-cm-quota-banner,
+  .mk-cm-quota-banner-btn {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+}

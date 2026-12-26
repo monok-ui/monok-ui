@@ -140,6 +140,14 @@
       "types": "./dist/color-area.d.ts",
       "import": "./dist/color-area.js"
     },
+    "./segment-group": {
+      "types": "./dist/segment-group.d.ts",
+      "import": "./dist/segment-group.js"
+    },
+    "./json-tree": {
+      "types": "./dist/json-tree.d.ts",
+      "import": "./dist/json-tree.js"
+    },
     "./sfc/*": "./sfc/*"
   },
   "scripts": {

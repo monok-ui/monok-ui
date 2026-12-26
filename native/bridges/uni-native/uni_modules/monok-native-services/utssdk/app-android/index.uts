@@ -61,7 +61,12 @@ import {
   GetBatterySnapshot,
   CryptoSha256Hex,
   CryptoRandomUuid,
-  CryptoRandomHexBytes
+  CryptoRandomHexBytes,
+  DeviceFormFactor,
+  DeviceInfoSnapshot,
+  GetDeviceInfoSnapshot,
+  AccessibilityPreferencesSnapshot,
+  GetAccessibilitySnapshot
 } from '../interface.uts';
 import MonokHapticsService from 'monok.core.MonokHapticsService';
 import MonokHapticStyleKt from 'monok.core.MonokHapticStyle';
@@ -94,6 +99,8 @@ import MonokScreenSecurityService from 'monok.core.MonokScreenSecurityService';
 import MonokAppMetaService from 'monok.core.MonokAppMetaService';
 import MonokBatteryService from 'monok.core.MonokBatteryService';
 import MonokCryptoService from 'monok.core.MonokCryptoService';
+import MonokDeviceInfoService from 'monok.core.MonokDeviceInfoService';
+import MonokAccessibilityService from 'monok.core.MonokAccessibilityService';
 import MonokThemePayloadKt from 'monok.core.MonokThemePayload';
 
 function mapDismissReason(reason: ActionSheetDismissReasonKt): ActionSheetDismissReason {
@@ -523,4 +530,40 @@ export const cryptoRandomUuid: CryptoRandomUuid = function (): string | null {
 
 export const cryptoRandomHexBytes: CryptoRandomHexBytes = function (count: number): string | null {
   return MonokCryptoService.randomHexBytes(count.toInt());
+};
+
+export const getDeviceInfoSnapshot: GetDeviceInfoSnapshot = function (): DeviceInfoSnapshot {
+  const activity = UTSAndroid.getUniActivity();
+  const snap = MonokDeviceInfoService.currentSnapshot(activity);
+  const raw = snap.formFactor.wireName;
+  const formFactor: DeviceFormFactor =
+    raw == 'phone'
+      ? 'phone'
+      : raw == 'tablet'
+        ? 'tablet'
+        : raw == 'desktop'
+          ? 'desktop'
+          : raw == 'tv'
+            ? 'tv'
+            : 'unknown';
+  return {
+    brand: snap.brand,
+    model: snap.model,
+    osName: snap.osName,
+    osVersion: snap.osVersion,
+    isEmulator: snap.isEmulator,
+    formFactor
+  };
+};
+
+export const getAccessibilitySnapshot: GetAccessibilitySnapshot = function (): AccessibilityPreferencesSnapshot {
+  const activity = UTSAndroid.getUniActivity();
+  const snap = MonokAccessibilityService.currentSnapshot(activity);
+  return {
+    screenReaderEnabled: snap.screenReaderEnabled,
+    reduceMotionEnabled: snap.reduceMotionEnabled,
+    boldTextEnabled: snap.boldTextEnabled,
+    fontScale: snap.fontScale.toDouble(),
+    prefersLargeText: snap.prefersLargeText
+  };
 };

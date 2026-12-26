@@ -273,3 +273,26 @@ export type GetBatterySnapshot = () => BatterySnapshot;
 export type CryptoSha256Hex = (input: string) => string | null;
 export type CryptoRandomUuid = () => string | null;
 export type CryptoRandomHexBytes = (count: number) => string | null;
+
+export type DeviceFormFactor = 'phone' | 'tablet' | 'desktop' | 'tv' | 'unknown';
+
+export type DeviceInfoSnapshot = {
+  brand: string;
+  model: string;
+  osName: string;
+  osVersion: string;
+  isEmulator: boolean;
+  formFactor: DeviceFormFactor;
+};
+
+export type GetDeviceInfoSnapshot = () => DeviceInfoSnapshot;
+
+export type AccessibilityPreferencesSnapshot = {
+  screenReaderEnabled: boolean;
+  reduceMotionEnabled: boolean;
+  boldTextEnabled: boolean;
+  fontScale: number;
+  prefersLargeText: boolean;
+};
+
+export type GetAccessibilitySnapshot = () => AccessibilityPreferencesSnapshot;

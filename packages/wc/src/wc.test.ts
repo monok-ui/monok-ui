@@ -25,6 +25,7 @@ import {
   MONOK_GRID_LIST_TAG,
   MONOK_HISTORY_CONTROLS_TAG,
   MONOK_INLINE_CONFIRM_TAG,
+  MONOK_JSON_TREE_TAG,
   MONOK_KBD_SHORTCUT_TAG,
   MONOK_LIVE_REGION_TAG,
   MONOK_MARQUEE_TAG,
@@ -42,6 +43,7 @@ import {
   MONOK_REORDER_LIST_TAG,
   MONOK_SCROLL_AREA_TAG,
   MONOK_SEARCH_FIELD_TAG,
+  MONOK_SEGMENT_GROUP_TAG,
   MONOK_SHORTCUT_RECORDER_TAG,
   MONOK_SLIDER_TAG,
   MONOK_SPLIT_BUTTON_TAG,
@@ -81,6 +83,7 @@ import {
   registerMonokGridList,
   registerMonokHistoryControls,
   registerMonokInlineConfirm,
+  registerMonokJsonTree,
   registerMonokKbdShortcut,
   registerMonokLiveRegion,
   registerMonokMarquee,
@@ -98,6 +101,7 @@ import {
   registerMonokReorderList,
   registerMonokScrollArea,
   registerMonokSearchField,
+  registerMonokSegmentGroup,
   registerMonokShortcutRecorder,
   registerMonokSlider,
   registerMonokSplitButton,
@@ -149,6 +153,8 @@ import {
   type MonokHistoryActionDetail,
   type MonokHistoryControlsElement,
   type MonokInlineConfirmDetail,
+  type MonokJsonTreeElement,
+  type MonokJsonTreeExpandedChangeDetail,
   type MonokMarqueeElement,
   type MonokMarqueePauseChangeDetail,
   type MonokInlineConfirmElement,
@@ -176,6 +182,8 @@ import {
   type MonokSearchClearDetail,
   type MonokSearchFieldElement,
   type MonokSearchSubmitDetail,
+  type MonokSegmentGroupElement,
+  type MonokSegmentGroupValueChangeDetail,
   type MonokShortcutChangeDetail,
   type MonokShortcutConflictDetail,
   type MonokShortcutRecorderElement,
@@ -5000,5 +5008,313 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     area.remove();
     area.removeAttribute('disabled');
     expect(area.getAttribute('data-disabled')).toBe('true');
+  });
+
+  it('registers segment-group and json-tree idempotently and preserves DOM identity', () => {
+    registerMonokSegmentGroup();
+    registerMonokSegmentGroup();
+    registerMonokJsonTree();
+    registerMonokJsonTree();
+
+    expect(customElements.get(MONOK_SEGMENT_GROUP_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_JSON_TREE_TAG)).toBeDefined();
+
+    const group = document.createElement(MONOK_SEGMENT_GROUP_TAG) as MonokSegmentGroupElement;
+    const itemA = document.createElement('button');
+    itemA.type = 'button';
+    itemA.setAttribute('data-part', 'item');
+    itemA.setAttribute('data-value', 'day');
+    itemA.textContent = 'Day';
+    const itemB = document.createElement('button');
+    itemB.type = 'button';
+    itemB.setAttribute('data-part', 'item');
+    itemB.setAttribute('data-value', 'week');
+    itemB.textContent = 'Week';
+    group.append(itemA, itemB);
+    document.body.appendChild(group);
+
+    expect(group.getAttribute('data-scope')).toBe('segment-group');
+    expect(group.getAttribute('role')).toBe('radiogroup');
+    expect(group.children[0]).toBe(itemA);
+    expect(group.children[1]).toBe(itemB);
+    expect(itemA.getAttribute('role')).toBe('radio');
+    expect(itemA.getAttribute('aria-checked')).toBe('true');
+    expect(itemA.getAttribute('data-state')).toBe('checked');
+    expect(itemA.getAttribute('tabindex')).toBe('0');
+    expect(itemB.getAttribute('aria-checked')).toBe('false');
+    expect(itemB.getAttribute('data-state')).toBe('unchecked');
+    expect(itemB.getAttribute('tabindex')).toBe('-1');
+  });
+
+  it('supports RTL arrow mirroring, Home/End, disabled skip, and mk-value-change on mk-wc-segment-group', () => {
+    registerMonokSegmentGroup();
+    const group = document.createElement(MONOK_SEGMENT_GROUP_TAG) as MonokSegmentGroupElement;
+    group.setAttribute('value', 'a');
+
+    const a = document.createElement('button');
+    a.type = 'button';
+    a.setAttribute('data-part', 'item');
+    a.setAttribute('data-value', 'a');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('data-part', 'item');
+    b.setAttribute('data-value', 'b');
+    b.disabled = true;
+    const c = document.createElement('button');
+    c.type = 'button';
+    c.setAttribute('data-part', 'item');
+    c.setAttribute('data-value', 'c');
+    group.append(a, b, c);
+    document.body.appendChild(group);
+
+    const emitted: MonokSegmentGroupValueChangeDetail[] = [];
+    group.addEventListener('mk-value-change', (ev) => {
+      emitted.push((ev as CustomEvent<MonokSegmentGroupValueChangeDetail>).detail);
+    });
+
+    // LTR ArrowRight skips disabled 'b' -> lands on 'c'
+    a.focus();
+    a.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+    expect(group.value).toBe('c');
+    expect(document.activeElement).toBe(c);
+    expect(c.getAttribute('data-state')).toBe('checked');
+    expect(c.getAttribute('tabindex')).toBe('0');
+    expect(a.getAttribute('tabindex')).toBe('-1');
+
+    // Home -> 'a', End -> 'c'
+    c.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true, cancelable: true }));
+    expect(group.value).toBe('a');
+    a.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true, cancelable: true }));
+    expect(group.value).toBe('c');
+
+    // RTL: ArrowRight moves backward ('c' -> 'a'), ArrowLeft moves forward ('a' -> 'c')
+    group.setAttribute('dir', 'rtl');
+    c.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+    expect(group.value).toBe('a');
+    a.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true }));
+    expect(group.value).toBe('c');
+
+    // Clicking disabled item does not change value
+    b.click();
+    expect(group.value).toBe('c');
+
+    expect(emitted).toEqual([
+      { value: 'c' },
+      { value: 'a' },
+      { value: 'c' },
+      { value: 'a' },
+      { value: 'c' },
+    ]);
+  });
+
+  it('supports vertical orientation and blocks selection when disabled on mk-wc-segment-group', () => {
+    registerMonokSegmentGroup();
+    const group = document.createElement(MONOK_SEGMENT_GROUP_TAG) as MonokSegmentGroupElement;
+    group.setAttribute('orientation', 'vertical');
+    group.setAttribute('value', 'one');
+
+    const one = document.createElement('div');
+    one.setAttribute('data-part', 'item');
+    one.setAttribute('data-value', 'one');
+    const two = document.createElement('div');
+    two.setAttribute('data-part', 'item');
+    two.setAttribute('data-value', 'two');
+    group.append(one, two);
+    document.body.appendChild(group);
+
+    expect(group.getAttribute('aria-orientation')).toBe('vertical');
+    one.focus();
+    one.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }));
+    expect(group.value).toBe('two');
+    two.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true, cancelable: true }));
+    expect(group.value).toBe('one');
+
+    group.setAttribute('disabled', '');
+    expect(one.getAttribute('aria-disabled')).toBe('true');
+    expect(one.getAttribute('tabindex')).toBe('-1');
+    expect(group.select('two')).toBe(false);
+    two.click();
+    expect(group.value).toBe('one');
+  });
+
+  it('guards disconnected attributeChangedCallback on mk-wc-segment-group', () => {
+    registerMonokSegmentGroup();
+    const group = document.createElement(MONOK_SEGMENT_GROUP_TAG) as MonokSegmentGroupElement;
+    group.setAttribute('value', 'week');
+    group.setAttribute('orientation', 'vertical');
+    expect(group.getAttribute('data-scope')).toBeNull();
+    expect(group.getAttribute('role')).toBeNull();
+
+    const itemA = document.createElement('button');
+    itemA.setAttribute('data-part', 'item');
+    itemA.setAttribute('data-value', 'day');
+    const itemB = document.createElement('button');
+    itemB.setAttribute('data-part', 'item');
+    itemB.setAttribute('data-value', 'week');
+    group.append(itemA, itemB);
+    document.body.appendChild(group);
+    expect(group.value).toBe('week');
+
+    group.remove();
+    group.setAttribute('disabled', '');
+    expect(group.getAttribute('data-disabled')).toBe('false');
+  });
+
+  it('toggles expandable nodes, syncs aria-expanded and hidden without deleting DOM, and emits mk-expanded-change on mk-wc-json-tree', () => {
+    registerMonokJsonTree();
+    const tree = document.createElement(MONOK_JSON_TREE_TAG) as MonokJsonTreeElement;
+
+    const rootNode = document.createElement('div');
+    rootNode.setAttribute('data-part', 'node');
+    rootNode.setAttribute('data-path', '$');
+    rootNode.textContent = '$ {2}';
+
+    const childObj = document.createElement('div');
+    childObj.setAttribute('data-part', 'node');
+    childObj.setAttribute('data-path', '$.meta');
+    childObj.setAttribute('data-parent', '$');
+    childObj.setAttribute('data-expandable', 'true');
+    childObj.textContent = 'meta {1}';
+
+    const leaf = document.createElement('div');
+    leaf.setAttribute('data-part', 'node');
+    leaf.setAttribute('data-path', '$.meta.version');
+    leaf.setAttribute('data-parent', '$.meta');
+    leaf.textContent = 'version: "1.0"';
+
+    tree.append(rootNode, childObj, leaf);
+    document.body.appendChild(tree);
+
+    const emitted: MonokJsonTreeExpandedChangeDetail[] = [];
+    tree.addEventListener('mk-expanded-change', (ev) => {
+      emitted.push((ev as CustomEvent<MonokJsonTreeExpandedChangeDetail>).detail);
+    });
+
+    // Root '$' starts expanded, childObj visible & collapsed, leaf hidden (still in DOM)
+    expect(tree.getAttribute('role')).toBe('tree');
+    expect(rootNode.getAttribute('aria-expanded')).toBe('true');
+    expect(rootNode.hidden).toBe(false);
+    expect(childObj.getAttribute('aria-expanded')).toBe('false');
+    expect(childObj.hidden).toBe(false);
+    expect(leaf.hasAttribute('aria-expanded')).toBe(false);
+    expect(leaf.hidden).toBe(true);
+    expect(tree.contains(leaf)).toBe(true);
+
+    // toggle('$.meta') expands and shows leaf
+    tree.toggle('$.meta');
+    expect(childObj.getAttribute('aria-expanded')).toBe('true');
+    expect(leaf.hidden).toBe(false);
+    expect(tree.expandedPaths).toEqual(['$', '$.meta']);
+
+    // collapseAll hides descendants without deleting DOM nodes
+    tree.collapseAll();
+    expect(rootNode.getAttribute('aria-expanded')).toBe('false');
+    expect(childObj.hidden).toBe(true);
+    expect(leaf.hidden).toBe(true);
+    expect(tree.contains(childObj)).toBe(true);
+    expect(tree.contains(leaf)).toBe(true);
+
+    // expandAll re-expands every expandable node
+    tree.expandAll();
+    expect(rootNode.getAttribute('aria-expanded')).toBe('true');
+    expect(childObj.getAttribute('aria-expanded')).toBe('true');
+    expect(childObj.hidden).toBe(false);
+    expect(leaf.hidden).toBe(false);
+
+    expect(emitted).toEqual([
+      { expandedPaths: ['$', '$.meta'] },
+      { expandedPaths: [] },
+      { expandedPaths: ['$', '$.meta'] },
+    ]);
+  });
+
+  it('supports click and ArrowLeft/ArrowRight navigation and guards leaf toggles on mk-wc-json-tree', () => {
+    registerMonokJsonTree();
+    const tree = document.createElement(MONOK_JSON_TREE_TAG) as MonokJsonTreeElement;
+    tree.setAttribute('default-expanded', '');
+
+    const rootNode = document.createElement('div');
+    rootNode.setAttribute('data-part', 'node');
+    rootNode.setAttribute('data-path', 'root');
+    const toggleBtn = document.createElement('button');
+    toggleBtn.type = 'button';
+    toggleBtn.setAttribute('data-part', 'toggle');
+    toggleBtn.textContent = 'root';
+    rootNode.appendChild(toggleBtn);
+
+    const leaf = document.createElement('div');
+    leaf.setAttribute('data-part', 'node');
+    leaf.setAttribute('data-path', 'root.name');
+    leaf.setAttribute('data-parent', 'root');
+    leaf.setAttribute('tabindex', '-1');
+    leaf.textContent = 'name: "Monok"';
+
+    tree.append(rootNode, leaf);
+    document.body.appendChild(tree);
+
+    expect(rootNode.getAttribute('aria-expanded')).toBe('false');
+    expect(leaf.hidden).toBe(true);
+
+    // Clicking leaf does nothing; toggle button expands root
+    expect(tree.toggle('root.name')).toEqual([]);
+    toggleBtn.click();
+    expect(rootNode.getAttribute('aria-expanded')).toBe('true');
+    expect(leaf.hidden).toBe(false);
+
+    // ArrowRight on expanded root moves focus to visible child; ArrowLeft focuses parent; ArrowLeft again collapses
+    toggleBtn.focus();
+    toggleBtn.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+    expect(document.activeElement).toBe(leaf);
+    leaf.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true }));
+    expect(document.activeElement).toBe(toggleBtn);
+    toggleBtn.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true }));
+    expect(rootNode.getAttribute('aria-expanded')).toBe('false');
+    expect(leaf.hidden).toBe(true);
+  });
+
+  it('handles cyclic data-parent graphs safely without looping on mk-wc-json-tree', () => {
+    registerMonokJsonTree();
+    const tree = document.createElement(MONOK_JSON_TREE_TAG) as MonokJsonTreeElement;
+    tree.setAttribute('default-expanded', 'a,b');
+
+    const a = document.createElement('div');
+    a.setAttribute('data-part', 'node');
+    a.setAttribute('data-path', 'a');
+    a.setAttribute('data-parent', 'b');
+    const b = document.createElement('div');
+    b.setAttribute('data-part', 'node');
+    b.setAttribute('data-path', 'b');
+    b.setAttribute('data-parent', 'a');
+
+    tree.append(a, b);
+    document.body.appendChild(tree);
+
+    expect(a.hidden).toBe(false);
+    expect(b.hidden).toBe(false);
+    tree.collapseAll();
+    expect(a.hidden).toBe(true);
+    expect(b.hidden).toBe(true);
+  });
+
+  it('guards disconnected attributeChangedCallback on mk-wc-json-tree', () => {
+    registerMonokJsonTree();
+    const tree = document.createElement(MONOK_JSON_TREE_TAG) as MonokJsonTreeElement;
+    tree.setAttribute('expanded', '$');
+    tree.setAttribute('disabled', '');
+    expect(tree.getAttribute('data-scope')).toBeNull();
+    expect(tree.getAttribute('role')).toBeNull();
+
+    const rootNode = document.createElement('div');
+    rootNode.setAttribute('data-part', 'node');
+    rootNode.setAttribute('data-path', '$');
+    rootNode.setAttribute('data-expandable', 'true');
+    tree.appendChild(rootNode);
+    document.body.appendChild(tree);
+    expect(tree.getAttribute('data-disabled')).toBe('true');
+    expect(tree.toggle('$')).toEqual(['$']);
+
+    tree.remove();
+    tree.removeAttribute('disabled');
+    expect(tree.getAttribute('data-disabled')).toBe('true');
   });
 });

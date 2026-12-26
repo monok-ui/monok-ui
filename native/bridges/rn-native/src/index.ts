@@ -272,6 +272,25 @@ export interface BatterySnapshot {
   isLowBattery: boolean;
 }
 
+export type DeviceFormFactor = 'phone' | 'tablet' | 'desktop' | 'tv' | 'unknown';
+
+export interface DeviceInfoSnapshot {
+  brand: string;
+  model: string;
+  osName: string;
+  osVersion: string;
+  isEmulator: boolean;
+  formFactor: DeviceFormFactor;
+}
+
+export interface AccessibilityPreferencesSnapshot {
+  screenReaderEnabled: boolean;
+  reduceMotionEnabled: boolean;
+  boldTextEnabled: boolean;
+  fontScale: number;
+  prefersLargeText: boolean;
+}
+
 export interface MonokRnNativeModuleInterface {
   isAvailable(): boolean;
   triggerHaptic(style: HapticStyle): boolean;
@@ -309,6 +328,8 @@ export interface MonokRnNativeModuleInterface {
   cryptoSha256Hex?(input: string): string;
   cryptoRandomUuid?(): string;
   cryptoRandomHexBytes?(count: number): string;
+  getDeviceInfoSnapshot?(): DeviceInfoSnapshot;
+  getAccessibilitySnapshot?(): AccessibilityPreferencesSnapshot;
   addListener?(
     eventName: 'onActionSheetEvent',
     listener: (event: ActionSheetEvent) => void
@@ -1232,4 +1253,51 @@ export function createNativeCryptoService(
       }
     },
   };
+}
+
+/**
+ * Reads `MonokDeviceInfoService` brand, model, OS version, emulator flag, and form factor.
+ */
+export function getNativeDeviceInfoSnapshot(
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): DeviceInfoSnapshot & { usedNative: boolean } {
+  const fallback: DeviceInfoSnapshot & { usedNative: boolean } = {
+    brand: 'unknown',
+    model: 'unknown',
+    osName: 'unknown',
+    osVersion: '0.0.0',
+    isEmulator: false,
+    formFactor: 'unknown',
+    usedNative: false,
+  };
+  if (!isNativeServiceAvailable(bridge) || !bridge?.getDeviceInfoSnapshot) return fallback;
+  try {
+    return { ...bridge.getDeviceInfoSnapshot(), usedNative: true };
+  } catch {
+    return fallback;
+  }
+}
+
+/**
+ * Reads `MonokAccessibilityService` screen-reader, reduce-motion, bold-text, and fontScale flags.
+ */
+export function getNativeAccessibilitySnapshot(
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): AccessibilityPreferencesSnapshot & { usedNative: boolean } {
+  const fallback: AccessibilityPreferencesSnapshot & { usedNative: boolean } = {
+    screenReaderEnabled: false,
+    reduceMotionEnabled: false,
+    boldTextEnabled: false,
+    fontScale: 1,
+    prefersLargeText: false,
+    usedNative: false,
+  };
+  if (!isNativeServiceAvailable(bridge) || !bridge?.getAccessibilitySnapshot) return fallback;
+  try {
+    const snap = bridge.getAccessibilitySnapshot();
+    const fontScale = Number.isFinite(snap.fontScale) && snap.fontScale > 0 ? snap.fontScale : 1;
+    return { ...snap, fontScale, prefersLargeText: fontScale >= 1.3, usedNative: true };
+  } catch {
+    return fallback;
+  }
 }

@@ -13,12 +13,14 @@ import {
   createMpDisclosureGroupModel,
   createMpGridListModel,
   createMpInlineConfirmModel,
+  createMpJsonTreeModel,
   createMpMarqueeModel,
   createMpNavigationRailModel,
   createMpOverlayHost,
   createMpPaginationModel,
   createMpRangeSliderModel,
   createMpSearchFieldModel,
+  createMpSegmentGroupModel,
   createMpSelectionModel,
   createMpShortcutRecorderModel,
   createMpSplitButtonModel,
@@ -2435,5 +2437,199 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     unsub();
     model.set(0.8, 0.9);
     expect(seen).toEqual(['50%, 50%']);
+  });
+
+  it('selects initial enabled item and handles RTL horizontal arrows in createMpSegmentGroupModel', () => {
+    const changes: string[] = [];
+    const model = createMpSegmentGroupModel({
+      items: [
+        { value: 'day', label: 'Day' },
+        { value: 'week', label: 'Week', disabled: true },
+        { value: 'month', label: 'Month' },
+      ],
+      defaultValue: 'week',
+      orientation: 'horizontal',
+      dir: 'ltr',
+      onValueChange: (val) => changes.push(val),
+    });
+
+    // Disabled defaultValue falls back to first enabled item
+    expect(model.getSnapshot().value).toBe('day');
+    expect(model.getSnapshot().activeIndex).toBe(0);
+    expect(model.select('week')).toBe(false);
+
+    // ArrowRight skips disabled 'week' -> 'month'
+    expect(model.handleKey('ArrowRight')).toBe(true);
+    expect(model.getSnapshot().value).toBe('month');
+    expect(model.handleKey('Home')).toBe(true);
+    expect(model.getSnapshot().value).toBe('day');
+    expect(model.handleKey('End')).toBe(true);
+    expect(model.getSnapshot().value).toBe('month');
+
+    // RTL mirroring: ArrowRight goes backward ('month' -> 'day'), ArrowLeft goes forward ('day' -> 'month')
+    expect(model.setDir('rtl')).toBe(true);
+    expect(model.handleKey('ArrowRight')).toBe(true);
+    expect(model.getSnapshot().value).toBe('day');
+    expect(model.handleKey('ArrowLeft')).toBe(true);
+    expect(model.getSnapshot().value).toBe('month');
+
+    expect(changes).toEqual(['month', 'day', 'month', 'day', 'month']);
+  });
+
+  it('supports vertical orientation and blocks selection when disabled in createMpSegmentGroupModel', () => {
+    const model = createMpSegmentGroupModel({
+      items: [
+        { value: 'list', label: 'List' },
+        { value: 'grid', label: 'Grid' },
+      ],
+      orientation: 'vertical',
+      defaultValue: 'list',
+    });
+
+    expect(model.handleKey('ArrowLeft')).toBe(false);
+    expect(model.handleKey('ArrowDown')).toBe(true);
+    expect(model.getSnapshot().value).toBe('grid');
+    expect(model.handleKey('ArrowUp')).toBe(true);
+    expect(model.getSnapshot().value).toBe('list');
+
+    expect(model.setDisabled(true)).toBe(true);
+    expect(model.select('grid')).toBe(false);
+    expect(model.handleKey('ArrowDown')).toBe(false);
+    expect(model.getSnapshot().value).toBe('list');
+  });
+
+  it('prunes removed or disabled values on setItems in createMpSegmentGroupModel', () => {
+    const changes: string[] = [];
+    const model = createMpSegmentGroupModel({
+      items: [
+        { value: 'a', label: 'A' },
+        { value: 'b', label: 'B' },
+      ],
+      defaultValue: 'b',
+      onValueChange: (val) => changes.push(val),
+    });
+
+    model.setItems([
+      { value: 'a', label: 'A' },
+      { value: 'b', label: 'B', disabled: true },
+    ]);
+    expect(model.getSnapshot().value).toBe('a');
+    expect(changes).toEqual(['a']);
+
+    model.setItems([{ value: 'c', label: 'C', disabled: true }]);
+    expect(model.getSnapshot().value).toBeNull();
+    expect(model.getSnapshot().activeIndex).toBe(-1);
+  });
+
+  it('notifies and unsubscribes cleanly in createMpSegmentGroupModel', () => {
+    const seen: Array<string | null> = [];
+    const model = createMpSegmentGroupModel({
+      items: [
+        { value: 'x', label: 'X' },
+        { value: 'y', label: 'Y' },
+      ],
+    });
+    const unsub = model.subscribe((snap) => seen.push(snap.value));
+    model.select('y');
+    unsub();
+    model.select('x');
+    expect(seen).toEqual(['y']);
+  });
+
+  it('flattens objects, toggles paths, and handles expandAll/collapseAll in createMpJsonTreeModel', () => {
+    const changes: Array<readonly string[]> = [];
+    const data = {
+      name: 'monok-ui',
+      meta: {
+        version: '0.4.0',
+        tags: ['wc', 'mp'],
+      },
+    };
+    const model = createMpJsonTreeModel({
+      data,
+      onExpandedChange: (paths) => changes.push(paths),
+    });
+
+    expect(model.getSnapshot().expandedPaths).toEqual(['$']);
+    expect(model.getSnapshot().visibleNodes.map((n) => n.path)).toEqual([
+      '$',
+      '$.name',
+      '$.meta',
+    ]);
+
+    model.toggle('$.meta');
+    expect(model.getSnapshot().visibleNodes.map((n) => n.path)).toEqual([
+      '$',
+      '$.name',
+      '$.meta',
+      '$.meta.version',
+      '$.meta.tags',
+    ]);
+
+    model.expandAll();
+    expect(model.getSnapshot().expandedPaths).toEqual(['$', '$.meta', '$.meta.tags']);
+    expect(model.getSnapshot().visibleNodes.some((n) => n.path === '$.meta.tags[0]')).toBe(true);
+
+    model.collapseAll();
+    expect(model.getSnapshot().expandedPaths).toEqual([]);
+    expect(model.getSnapshot().visibleNodes).toHaveLength(1);
+    expect(changes).toEqual([
+      ['$', '$.meta'],
+      ['$', '$.meta', '$.meta.tags'],
+      [],
+    ]);
+  });
+
+  it('detects circular references with WeakSet while allowing shared DAG nodes in createMpJsonTreeModel', () => {
+    const shared = { label: 'shared' };
+    const cyclic: Record<string, unknown> = { a: shared, b: shared };
+    cyclic.self = cyclic;
+
+    const model = createMpJsonTreeModel({ data: cyclic });
+    const nodes = model.expandAll() && model.getSnapshot().visibleNodes;
+    const circularNode = nodes.find((n) => n.path === '$.self');
+    expect(circularNode).toMatchObject({
+      kind: 'circular',
+      summary: '[Circular]',
+      expandable: false,
+      expanded: false,
+    });
+    expect(nodes.some((n) => n.path === '$.a.label')).toBe(true);
+    expect(nodes.some((n) => n.path === '$.b.label')).toBe(true);
+  });
+
+  it('caps traversal depth via maxDepth in createMpJsonTreeModel', () => {
+    const nested = { l1: { l2: { l3: { value: 42 } } } };
+    const model = createMpJsonTreeModel({
+      data: nested,
+      maxDepth: 2,
+    });
+    model.expandAll();
+    const truncated = model.getSnapshot().visibleNodes.find((n) => n.path === '$.l1.l2.l3');
+    expect(truncated).toMatchObject({
+      kind: 'truncated',
+      summary: '[MaxDepth]',
+      expandable: false,
+    });
+
+    expect(model.setMaxDepth(Number.NaN)).toBe(true);
+    expect(model.getSnapshot().maxDepth).toBe(6);
+    model.expandAll();
+    expect(model.getSnapshot().visibleNodes.some((n) => n.path === '$.l1.l2.l3.value')).toBe(true);
+  });
+
+  it('memoizes visibleNodes when unchanged and unsubscribes cleanly in createMpJsonTreeModel', () => {
+    const data = { k: { v: 1 } };
+    const model = createMpJsonTreeModel({ data });
+    const first = model.getSnapshot().visibleNodes;
+    const second = model.getSnapshot().visibleNodes;
+    expect(first).toBe(second);
+
+    const seen: number[] = [];
+    const unsub = model.subscribe((snap) => seen.push(snap.expandedPaths.length));
+    model.toggle('$.k');
+    unsub();
+    model.collapseAll();
+    expect(seen).toEqual([2]);
   });
 });

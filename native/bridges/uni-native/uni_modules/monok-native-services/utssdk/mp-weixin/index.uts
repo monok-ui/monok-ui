@@ -54,7 +54,11 @@ import {
   GetBatterySnapshot,
   CryptoSha256Hex,
   CryptoRandomUuid,
-  CryptoRandomHexBytes
+  CryptoRandomHexBytes,
+  DeviceInfoSnapshot,
+  GetDeviceInfoSnapshot,
+  AccessibilityPreferencesSnapshot,
+  GetAccessibilitySnapshot
 } from '../interface.uts';
 
 export const triggerHaptic: TriggerHaptic = function (style: MonokHapticStyle): boolean {
@@ -388,4 +392,37 @@ export const cryptoRandomUuid: CryptoRandomUuid = function (): string | null {
 
 export const cryptoRandomHexBytes: CryptoRandomHexBytes = function (): string | null {
   return null;
+};
+
+export const getDeviceInfoSnapshot: GetDeviceInfoSnapshot = function (): DeviceInfoSnapshot {
+  try {
+    const info = uni.getDeviceInfo();
+    return {
+      brand: info.brand || 'unknown',
+      model: info.model || 'unknown',
+      osName: info.platform || 'mp-weixin',
+      osVersion: info.system || 'unknown',
+      isEmulator: info.platform == 'devtools',
+      formFactor: 'phone'
+    };
+  } catch (_err) {
+    return {
+      brand: 'unknown',
+      model: 'unknown',
+      osName: 'mp-weixin',
+      osVersion: 'unknown',
+      isEmulator: false,
+      formFactor: 'unknown'
+    };
+  }
+};
+
+export const getAccessibilitySnapshot: GetAccessibilitySnapshot = function (): AccessibilityPreferencesSnapshot {
+  return {
+    screenReaderEnabled: false,
+    reduceMotionEnabled: false,
+    boldTextEnabled: false,
+    fontScale: 1,
+    prefersLargeText: false
+  };
 };

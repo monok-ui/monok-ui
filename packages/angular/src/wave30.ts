@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
+let readMoreIdCounter = 0;
+
 @Component({
   selector: 'mk-read-more',
   standalone: true,
@@ -35,5 +37,5 @@ export class MkReadMoreComponent {
   @Input() expandLabel = 'Read more';
   @Input() collapseLabel = 'Collapse';
   @Input() expanded = false;
-  readonly contentId = `mk-rm-${Math.random().toString(36).slice(2, 9)}`;
+  readonly contentId = `mk-rm-${++readMoreIdCounter}`;
 }

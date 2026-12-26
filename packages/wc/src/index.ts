@@ -359,3 +359,17 @@ export {
   registerMonokColorArea,
   type MonokColorAreaChangeDetail,
 } from './color-area.js';
+export {
+  MONOK_SEGMENT_GROUP_TAG,
+  MonokSegmentGroupElement,
+  registerMonokSegmentGroup,
+  type MonokSegmentGroupOrientation,
+  type MonokSegmentGroupDir,
+  type MonokSegmentGroupValueChangeDetail,
+} from './segment-group.js';
+export {
+  MONOK_JSON_TREE_TAG,
+  MonokJsonTreeElement,
+  registerMonokJsonTree,
+  type MonokJsonTreeExpandedChangeDetail,
+} from './json-tree.js';

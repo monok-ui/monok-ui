@@ -418,6 +418,22 @@
     "./inline-notice": {
       "types": "./dist/machines/inline-notice.d.ts",
       "import": "./dist/machines/inline-notice.js"
+    },
+    "./copy-feedback": {
+      "types": "./dist/machines/copy-feedback.d.ts",
+      "import": "./dist/machines/copy-feedback.js"
+    },
+    "./steps-progress": {
+      "types": "./dist/machines/steps-progress.d.ts",
+      "import": "./dist/machines/steps-progress.js"
+    },
+    "./focus-scope": {
+      "types": "./dist/machines/focus-scope.d.ts",
+      "import": "./dist/machines/focus-scope.js"
+    },
+    "./action-bar": {
+      "types": "./dist/machines/action-bar.d.ts",
+      "import": "./dist/machines/action-bar.js"
     }
   },
   "scripts": {

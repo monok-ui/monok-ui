@@ -100,3 +100,7 @@ export * from './machines/segment-group.js';
 export * from './machines/json-tree.js';
 export * from './machines/unified-timer.js';
 export * from './machines/inline-notice.js';
+export * from './machines/copy-feedback.js';
+export * from './machines/steps-progress.js';
+export * from './machines/focus-scope.js';
+export * from './machines/action-bar.js';

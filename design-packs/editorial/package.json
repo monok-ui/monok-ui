@@ -48,7 +48,9 @@
     "./disclosure-group.css": "./dist/disclosure-group.css",
     "./inline-confirm.css": "./dist/inline-confirm.css",
     "./marquee.css": "./dist/marquee.css",
-    "./color-area.css": "./dist/color-area.css"
+    "./color-area.css": "./dist/color-area.css",
+    "./segment-group.css": "./dist/segment-group.css",
+    "./json-tree.css": "./dist/json-tree.css"
   },
   "files": [
     "dist",

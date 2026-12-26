@@ -66,6 +66,10 @@
     "./wave48": {
       "types": "./dist/wave48.d.ts",
       "import": "./dist/wave48.js"
+    },
+    "./wave50": {
+      "types": "./dist/wave50.d.ts",
+      "import": "./dist/wave50.js"
     }
   },
   "scripts": {

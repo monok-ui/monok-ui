@@ -444,5 +444,28 @@ class MonokRnNativeModule : Module() {
         Function("cryptoRandomHexBytes") { count: Int ->
             MonokCryptoService.randomHexBytes(count)
         }
+
+        Function("getDeviceInfoSnapshot") {
+            val snap = MonokDeviceInfoService.currentSnapshot(appContext.currentActivity)
+            mapOf(
+                "brand" to snap.brand,
+                "model" to snap.model,
+                "osName" to snap.osName,
+                "osVersion" to snap.osVersion,
+                "isEmulator" to snap.isEmulator,
+                "formFactor" to snap.formFactor.wireName
+            )
+        }
+
+        Function("getAccessibilitySnapshot") {
+            val snap = MonokAccessibilityService.currentSnapshot(appContext.currentActivity)
+            mapOf(
+                "screenReaderEnabled" to snap.screenReaderEnabled,
+                "reduceMotionEnabled" to snap.reduceMotionEnabled,
+                "boldTextEnabled" to snap.boldTextEnabled,
+                "fontScale" to snap.fontScale.toDouble(),
+                "prefersLargeText" to snap.prefersLargeText
+            )
+        }
     }
 }

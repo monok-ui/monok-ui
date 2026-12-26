@@ -1,0 +1,41 @@
+/* Sculpted Solid — Wave 52: SelectionActionBar & A11yStatusBadge (43 CSS modules, zero-blur, RTL logical CSS, forced-colors) */
+
+[data-mk-design="solid"] [data-scope="action-bar"][data-part="root"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding-block: 10px;
+  padding-inline: 16px;
+  border-radius: 999px;
+  background: var(--mk-solid-ink, #10131a);
+  color: var(--mk-solid-ink-fg, #ffffff);
+  box-shadow: 0 12px 32px -12px rgba(16, 19, 26, 0.35);
+}
+
+[data-mk-design="solid"] [data-scope="action-bar"] [data-part="actions"] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+[data-mk-design="solid"] [data-scope="a11y-badge"][data-part="root"] {
+  display: inline-flex;
+  align-items: center;
+  padding-block: 3px;
+  padding-inline: 9px;
+  border-radius: 999px;
+  background: var(--mk-solid-surface-subtle, #f4f6fa);
+  color: var(--mk-solid-fg-secondary, #555e70);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+@media (forced-colors: active) {
+  [data-mk-design="solid"] [data-scope="action-bar"][data-part="root"],
+  [data-mk-design="solid"] [data-scope="a11y-badge"][data-part="root"] {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+}

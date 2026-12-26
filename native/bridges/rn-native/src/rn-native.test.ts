@@ -9,8 +9,10 @@ import {
   createNativeKeepAwakeService,
   createNativeOrientationService,
   createNativeScreenSecurityService,
+  getNativeAccessibilitySnapshot,
   getNativeAppMetaSnapshot,
   getNativeBatterySnapshot,
+  getNativeDeviceInfoSnapshot,
   getNativeDevicePowerThermalSnapshot,
   getNativeLocaleSnapshot,
   getNativeNetworkSnapshot,
@@ -663,5 +665,52 @@ describe('@monok-ui/rn-native', () => {
     expect(svc.randomHexBytes(999)).toHaveLength(512);
     expect(seenCount).toBe(256);
     expect(svc.randomHexBytes(Number.NaN)).toBeNull();
+  });
+
+  it('reads native device info snapshot with safe unknown fallback', () => {
+    expect(getNativeDeviceInfoSnapshot(null).formFactor).toBe('unknown');
+    const bridge: MonokRnNativeModuleInterface = {
+      isAvailable: () => true,
+      triggerHaptic: () => true,
+      presentActionSheet: async () => true,
+      dismissActionSheet: () => {},
+      getDeviceInfoSnapshot: () => ({
+        brand: 'Apple',
+        model: 'iPhone 17',
+        osName: 'iOS',
+        osVersion: '26.5.0',
+        isEmulator: true,
+        formFactor: 'phone',
+      }),
+    };
+    expect(getNativeDeviceInfoSnapshot(bridge)).toMatchObject({
+      brand: 'Apple',
+      formFactor: 'phone',
+      isEmulator: true,
+      usedNative: true,
+    });
+  });
+
+  it('reads native accessibility preferences and recomputes prefersLargeText safely', () => {
+    expect(getNativeAccessibilitySnapshot(null).prefersLargeText).toBe(false);
+    const bridge: MonokRnNativeModuleInterface = {
+      isAvailable: () => true,
+      triggerHaptic: () => true,
+      presentActionSheet: async () => true,
+      dismissActionSheet: () => {},
+      getAccessibilitySnapshot: () => ({
+        screenReaderEnabled: true,
+        reduceMotionEnabled: true,
+        boldTextEnabled: false,
+        fontScale: 1.45,
+        prefersLargeText: false, // helper enforces recompute!
+      }),
+    };
+    expect(getNativeAccessibilitySnapshot(bridge)).toMatchObject({
+      screenReaderEnabled: true,
+      reduceMotionEnabled: true,
+      prefersLargeText: true,
+      usedNative: true,
+    });
   });
 });

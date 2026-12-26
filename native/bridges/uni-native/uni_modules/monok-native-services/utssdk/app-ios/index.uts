@@ -59,7 +59,12 @@ import {
   GetBatterySnapshot,
   CryptoSha256Hex,
   CryptoRandomUuid,
-  CryptoRandomHexBytes
+  CryptoRandomHexBytes,
+  DeviceFormFactor,
+  DeviceInfoSnapshot,
+  GetDeviceInfoSnapshot,
+  AccessibilityPreferencesSnapshot,
+  GetAccessibilitySnapshot
 } from '../interface.uts';
 import {
   MonokHapticsService,
@@ -92,6 +97,8 @@ import {
   MonokAppMetaService,
   MonokBatteryService,
   MonokCryptoService,
+  MonokDeviceInfoService,
+  MonokAccessibilityService,
   MonokThemePayload as SwiftThemePayload
 } from 'MonokNativeCore';
 
@@ -512,4 +519,38 @@ export const cryptoRandomUuid: CryptoRandomUuid = function (): string | null {
 
 export const cryptoRandomHexBytes: CryptoRandomHexBytes = function (count: number): string | null {
   return MonokCryptoService.randomHexBytes(count: count.toInt());
+};
+
+export const getDeviceInfoSnapshot: GetDeviceInfoSnapshot = function (): DeviceInfoSnapshot {
+  const snap = MonokDeviceInfoService.shared.currentSnapshot();
+  const raw = snap.formFactor.rawValue;
+  const formFactor: DeviceFormFactor =
+    raw == 'phone'
+      ? 'phone'
+      : raw == 'tablet'
+        ? 'tablet'
+        : raw == 'desktop'
+          ? 'desktop'
+          : raw == 'tv'
+            ? 'tv'
+            : 'unknown';
+  return {
+    brand: snap.brand,
+    model: snap.model,
+    osName: snap.osName,
+    osVersion: snap.osVersion,
+    isEmulator: snap.isEmulator,
+    formFactor
+  };
+};
+
+export const getAccessibilitySnapshot: GetAccessibilitySnapshot = function (): AccessibilityPreferencesSnapshot {
+  const snap = MonokAccessibilityService.shared.currentSnapshot();
+  return {
+    screenReaderEnabled: snap.screenReaderEnabled,
+    reduceMotionEnabled: snap.reduceMotionEnabled,
+    boldTextEnabled: snap.boldTextEnabled,
+    fontScale: snap.fontScale,
+    prefersLargeText: snap.prefersLargeText
+  };
 };

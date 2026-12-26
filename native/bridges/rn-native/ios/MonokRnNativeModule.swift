@@ -420,5 +420,28 @@ public final class MonokRnNativeModule: Module {
         Function("cryptoRandomHexBytes") { (count: Int) -> String in
             return MonokCryptoService.randomHexBytes(count: count)
         }
+
+        Function("getDeviceInfoSnapshot") { () -> [String: Any] in
+            let snap = MonokDeviceInfoService.shared.currentSnapshot()
+            return [
+                "brand": snap.brand,
+                "model": snap.model,
+                "osName": snap.osName,
+                "osVersion": snap.osVersion,
+                "isEmulator": snap.isEmulator,
+                "formFactor": snap.formFactor.rawValue
+            ]
+        }
+
+        Function("getAccessibilitySnapshot") { () -> [String: Any] in
+            let snap = MonokAccessibilityService.shared.currentSnapshot()
+            return [
+                "screenReaderEnabled": snap.screenReaderEnabled,
+                "reduceMotionEnabled": snap.reduceMotionEnabled,
+                "boldTextEnabled": snap.boldTextEnabled,
+                "fontScale": snap.fontScale,
+                "prefersLargeText": snap.prefersLargeText
+            ]
+        }
     }
 }

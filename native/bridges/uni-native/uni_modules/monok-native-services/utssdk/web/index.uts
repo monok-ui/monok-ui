@@ -53,7 +53,11 @@ import {
   GetBatterySnapshot,
   CryptoSha256Hex,
   CryptoRandomUuid,
-  CryptoRandomHexBytes
+  CryptoRandomHexBytes,
+  DeviceInfoSnapshot,
+  GetDeviceInfoSnapshot,
+  AccessibilityPreferencesSnapshot,
+  GetAccessibilitySnapshot
 } from '../interface.uts';
 
 export const triggerHaptic: TriggerHaptic = function (_style: MonokHapticStyle): boolean {
@@ -265,4 +269,29 @@ export const cryptoRandomUuid: CryptoRandomUuid = function (): string | null {
 
 export const cryptoRandomHexBytes: CryptoRandomHexBytes = function (): string | null {
   return null;
+};
+
+export const getDeviceInfoSnapshot: GetDeviceInfoSnapshot = function (): DeviceInfoSnapshot {
+  return {
+    brand: 'web',
+    model: 'browser',
+    osName: typeof navigator !== 'undefined' && navigator.platform ? navigator.platform : 'web',
+    osVersion: '0.0.0',
+    isEmulator: false,
+    formFactor: 'desktop'
+  };
+};
+
+export const getAccessibilitySnapshot: GetAccessibilitySnapshot = function (): AccessibilityPreferencesSnapshot {
+  const reduceMotion =
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false;
+  return {
+    screenReaderEnabled: false,
+    reduceMotionEnabled: reduceMotion,
+    boldTextEnabled: false,
+    fontScale: 1,
+    prefersLargeText: false
+  };
 };

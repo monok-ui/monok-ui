@@ -3,6 +3,58 @@
   "generatedAt": "2026-12-26T00:00:00.000Z",
   "items": [
     {
+      "id": "@monok/action-bar",
+      "name": "Selection Action Bar",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/action-bar.manifest.json",
+      "ai": {
+        "summary": "Floating multi-selection bulk ActionBar auto-closing when selectedCount hits 0, with busy-action lock to prevent duplicate bulk operations.",
+        "useWhen": [
+          "Providing contextual Archive/Export/Delete toolbars above selected table or list rows"
+        ],
+        "avoidWhen": [
+          "Persistent global app navigation toolbars (use @monok/toolbar-and-meter)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@community/activity-feed-item",
       "name": "Activity Feed Item",
       "version": "0.1.0",
@@ -628,6 +680,58 @@
         ],
         "avoidWhen": [
           "Lightweight single-row two-step delete confirmations (use @monok/inline-confirm)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/copy-feedback",
+      "name": "Copy Feedback",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/copy-feedback.manifest.json",
+      "ai": {
+        "summary": "Stateful CopyFeedback trigger (idle -> copied | error) with injectable clock timeout auto-reset inspired by @zag-js/clipboard.",
+        "useWhen": [
+          "Adding compact inline copy actions for API tokens, CLI commands, or share links"
+        ],
+        "avoidWhen": [
+          "Sensitive clipboard writes on mobile requiring OS TTL/localOnly flags (use MonokClipboardService)"
         ]
       },
       "implementations": [
@@ -1357,6 +1461,39 @@
           "id": "angular-web",
           "target": {
             "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/focus-scope",
+      "name": "Focus Scope Stack",
+      "version": "0.1.0",
+      "kind": "behavior-contract",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "manifestPath": "manifests/focus-scope.manifest.json",
+      "ai": {
+        "summary": "Zero-DOM nested FocusScope stack tracking topmost active overlay traps and restore-focus targets across Dialogs, Sheets, and Popovers.",
+        "useWhen": [
+          "Coordinating nested modal or drawer focus traps without parent traps stealing Tab focus"
+        ],
+        "avoidWhen": [
+          "Simple standalone single-layer disclosures"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "core-es2022",
+          "target": {
+            "framework": "react",
             "platform": "web"
           },
           "distribution": "package",
@@ -2393,7 +2530,7 @@
       "author": "Monok UI Core Team",
       "manifestPath": "manifests/native-services.manifest.json",
       "ai": {
-        "summary": "Shared Swift/Kotlin MonokNativeCore services (22 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, AppMeta version/build/channel/semver, Battery level/state/low-battery threshold, and Crypto SHA-256/UUID/CSPRNG) bridged 22/22 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 23/23 warning-free tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 128/128 JVM assertions) cores are verified live on macOS Tahoe.",
+        "summary": "Shared Swift/Kotlin MonokNativeCore services (24 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, AppMeta version/build/channel/semver, Battery level/state/low-battery threshold, Crypto SHA-256/UUID/CSPRNG, DeviceInfo brand/model/OS/emulator/formFactor, and Accessibility screenReader/reduceMotion/boldText/fontScale) bridged 24/24 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 25/25 warning-free tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 140/140 JVM assertions) cores are verified live on macOS Tahoe.",
         "useWhen": [
           "Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program",
           "Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees"
@@ -2417,7 +2554,7 @@
           "distribution": "source",
           "maturity": "preview",
           "requiresNativeRebuild": true,
-          "fallback": "Verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, arm64+x86_64 iPhoneSimulator26.5.sdk, 23/23 warning-free swift test passing incl. CryptoService); physical device check still required for stable."
+          "fallback": "Verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, arm64+x86_64 iPhoneSimulator26.5.sdk, 25/25 warning-free swift test passing incl. AccessibilityService); physical device check still required for stable."
         },
         {
           "id": "kotlin-android-core",
@@ -2429,7 +2566,7 @@
           "distribution": "source",
           "maturity": "preview",
           "requiresNativeRebuild": true,
-          "fallback": "Compiled cleanly on macOS Tahoe with kotlinc + JDK 17 + Android SDK 36 (android.jar, -Werror 0 warnings, 128/128 JVM assertions incl. CryptoService parity); runtime check still required for stable."
+          "fallback": "Compiled cleanly on macOS Tahoe with kotlinc + JDK 17 + Android SDK 36 (android.jar, -Werror 0 warnings, 140/140 JVM assertions incl. AccessibilityService parity); runtime check still required for stable."
         },
         {
           "id": "rn-expo-ios",
@@ -2441,7 +2578,7 @@
           "distribution": "package",
           "maturity": "experimental",
           "requiresNativeRebuild": true,
-          "fallback": "Experimental — pending Tahoe Xcode live build; JS adapters (22/22 parity) degrade gracefully without throwing when absent."
+          "fallback": "Experimental — pending Tahoe Xcode live build; JS adapters (24/24 parity) degrade gracefully without throwing when absent."
         },
         {
           "id": "uni-uts-mp-weixin",
@@ -2842,6 +2979,49 @@
       }
     },
     {
+      "id": "@community/quota-banner",
+      "name": "Quota Banner",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok Community Example",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/quota-banner.manifest.json",
+      "ai": {
+        "summary": "22nd independent community template: zero-blur SaaS API/storage quota warning banner displaying plan tier, usage ratio, upgrade CTA, and forced-colors mode.",
+        "useWhen": [
+          "Prompting users nearing plan limits inside SaaS billing, API, or storage dashboards"
+        ],
+        "avoidWhen": [
+          "Compact meter progress rows without an upgrade CTA (use @community/usage-quota-bar)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "community",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/radio-group-contract",
       "name": "RadioGroup Behavior Contract",
       "version": "0.2.0",
@@ -3158,6 +3338,40 @@
         ],
         "avoidWhen": [
           "Web-only apps without native device telemetry services"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-native-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/rn-device-info",
+      "name": "RN Device Info & Progress Rows",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/rn-device-info.manifest.json",
+      "ai": {
+        "summary": "React Native DeviceInfoCard, QuotaNoticeRow, and StepsIndicatorBar designed to pair cleanly with MonokDeviceInfoService and @monok/steps-progress.",
+        "useWhen": [
+          "Rendering diagnostics screens, quota alerts, or compact onboarding progress in React Native"
+        ],
+        "avoidWhen": [
+          "Web-only apps (use @monok/steps-progress or @community/quota-banner)"
         ]
       },
       "implementations": [
@@ -7727,6 +7941,58 @@
       }
     },
     {
+      "id": "@monok/steps-progress",
+      "name": "Steps Progress",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/steps-progress.manifest.json",
+      "ai": {
+        "summary": "Linear and non-linear StepsProgress indicator tracking step index, progress percentage, and completion callbacks inspired by @zag-js/steps.",
+        "useWhen": [
+          "Showing multi-step onboarding, checkout, or installation progress without coupling to form validation"
+        ],
+        "avoidWhen": [
+          "Complex dirty/validity-gated forms (use @monok/stepper-form)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/stopwatch",
       "name": "Stopwatch",
       "version": "0.2.0",
@@ -8205,7 +8471,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/uni-app-sfc.manifest.json",
       "ai": {
-        "summary": "Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength, Callout, TimeField, SearchField, ColorSwatch, NavigationRail, RangeSlider, AngleSlider, GridList, Stopwatch, ShortcutRecorder, SplitButton, CountdownButton, DisclosureGroup, InlineConfirm, Marquee, ColorArea models, and 86 easycom Vue 3 SFC templates.",
+        "summary": "Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength, Callout, TimeField, SearchField, ColorSwatch, NavigationRail, RangeSlider, AngleSlider, GridList, Stopwatch, ShortcutRecorder, SplitButton, CountdownButton, DisclosureGroup, InlineConfirm, Marquee, ColorArea, SegmentGroup, JsonTree models, and 90 easycom Vue 3 SFC templates milestone!.",
         "useWhen": [
           "Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals"
         ],
@@ -8345,7 +8611,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/wc-primitives.manifest.json",
       "ai": {
-        "summary": "56 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength, callout, time-field, search-field, color-swatch-picker, navigation-rail, range-slider, angle-slider, grid-list, stopwatch, shortcut-recorder, split-button, countdown-button, disclosure-group, inline-confirm, marquee, color-area) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.",
+        "summary": "58 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength, callout, time-field, search-field, color-swatch-picker, navigation-rail, range-slider, angle-slider, grid-list, stopwatch, shortcut-recorder, split-button, countdown-button, disclosure-group, inline-confirm, marquee, color-area, segment-group, json-tree) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.",
         "useWhen": [
           "Integrating Sculpted Solid primitives into Svelte 5, SolidJS, Astro, Angular, or plain HTML without wrapper overhead"
         ],
@@ -8388,6 +8654,49 @@
         ],
         "avoidWhen": [
           "Generic activity timeline items without HTTP status or retry semantics (use @community/activity-feed-item)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "community",
+        "records": []
+      }
+    },
+    {
+      "id": "@community/webhook-secret-card",
+      "name": "Webhook Secret Card",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok Community Example",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/webhook-secret-card.manifest.json",
+      "ai": {
+        "summary": "23rd independent community template: zero-blur webhook signing secret card with masked preview, reveal/hide toggle, rotate action, last-rotated metadata, and forced-colors mode.",
+        "useWhen": [
+          "Displaying webhook signing secrets inside developer security settings"
+        ],
+        "avoidWhen": [
+          "API key lists with multiple concurrent scopes/prefixes (use @community/api-key-row)"
         ]
       },
       "implementations": [
