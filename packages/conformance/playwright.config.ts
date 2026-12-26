@@ -8,9 +8,11 @@ const suites = {
   'react-native': 'native.spec.ts',
   wc: 'elements.spec.ts',
 };
+/** Set `MONOK_TEST_PORT` to run the suite in two checkouts at once. It takes this port and the next. */
+const port = Number(process.env.MONOK_TEST_PORT ?? 4188);
 /** The uni-app project is built by its own tools, then served as files. */
-const uniOrigin = 'http://127.0.0.1:4189';
-const origin = 'http://127.0.0.1:4188';
+const uniOrigin = `http://127.0.0.1:${port + 1}`;
+const origin = `http://127.0.0.1:${port}`;
 
 /**
  * `ENGINE=firefox` or `ENGINE=webkit` runs the web platforms in that browser. WebKit is the engine
