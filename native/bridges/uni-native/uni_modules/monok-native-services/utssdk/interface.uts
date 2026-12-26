@@ -296,3 +296,11 @@ export type AccessibilityPreferencesSnapshot = {
 };
 
 export type GetAccessibilitySnapshot = () => AccessibilityPreferencesSnapshot;
+
+export type KeyboardInsetSnapshot = {
+  isVisible: boolean;
+  heightPx: number;
+  animationDurationMs: number;
+};
+
+export type GetKeyboardInsetSnapshot = () => KeyboardInsetSnapshot;

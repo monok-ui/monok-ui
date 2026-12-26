@@ -170,6 +170,10 @@
     "./wave52": {
       "types": "./dist/wave52.d.ts",
       "import": "./dist/wave52.js"
+    },
+    "./wave53": {
+      "types": "./dist/wave53.d.ts",
+      "import": "./dist/wave53.js"
     }
   },
   "scripts": {

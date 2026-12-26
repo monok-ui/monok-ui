@@ -104,3 +104,5 @@ export * from './machines/copy-feedback.js';
 export * from './machines/steps-progress.js';
 export * from './machines/focus-scope.js';
 export * from './machines/action-bar.js';
+export * from './machines/scroll-spy.js';
+export * from './machines/hotkey-scope.js';

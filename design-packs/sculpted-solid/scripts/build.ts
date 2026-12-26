@@ -67,6 +67,7 @@ const componentFiles = [
   'wave48.css',
   'wave50.css',
   'wave52.css',
+  'wave53.css',
   'a11y-webview.css',
 ];
 const componentCssChunks: string[] = [];

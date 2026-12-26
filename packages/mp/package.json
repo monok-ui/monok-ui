@@ -148,6 +148,14 @@
       "types": "./dist/json-tree.d.ts",
       "import": "./dist/json-tree.js"
     },
+    "./copy-feedback": {
+      "types": "./dist/copy-feedback.d.ts",
+      "import": "./dist/copy-feedback.js"
+    },
+    "./steps-progress": {
+      "types": "./dist/steps-progress.d.ts",
+      "import": "./dist/steps-progress.js"
+    },
     "./sfc/*": "./sfc/*"
   },
   "scripts": {

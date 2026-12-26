@@ -14,6 +14,7 @@ import {
   getNativeBatterySnapshot,
   getNativeDeviceInfoSnapshot,
   getNativeDevicePowerThermalSnapshot,
+  getNativeKeyboardInsetSnapshot,
   getNativeLocaleSnapshot,
   getNativeNetworkSnapshot,
   isNativeServiceAvailable,
@@ -710,6 +711,46 @@ describe('@monok-ui/rn-native', () => {
       screenReaderEnabled: true,
       reduceMotionEnabled: true,
       prefersLargeText: true,
+      usedNative: true,
+    });
+  });
+
+  it('reads native keyboard inset snapshot with finite height and duration clamping', () => {
+    expect(getNativeKeyboardInsetSnapshot(null)).toEqual({
+      isVisible: false,
+      heightPx: 0,
+      animationDurationMs: 250,
+      usedNative: false,
+    });
+    const bridge: MonokRnNativeModuleInterface = {
+      isAvailable: () => true,
+      triggerHaptic: () => true,
+      presentActionSheet: async () => true,
+      dismissActionSheet: () => {},
+      getKeyboardInsetSnapshot: () => ({
+        isVisible: false, // helper enforces recompute from heightPx!
+        heightPx: 320,
+        animationDurationMs: 1800,
+      }),
+    };
+    expect(getNativeKeyboardInsetSnapshot(bridge)).toEqual({
+      isVisible: true,
+      heightPx: 320,
+      animationDurationMs: 1000,
+      usedNative: true,
+    });
+    const badBridge: MonokRnNativeModuleInterface = {
+      ...bridge,
+      getKeyboardInsetSnapshot: () => ({
+        isVisible: true,
+        heightPx: Number.NaN,
+        animationDurationMs: -10,
+      }),
+    };
+    expect(getNativeKeyboardInsetSnapshot(badBridge)).toEqual({
+      isVisible: false,
+      heightPx: 0,
+      animationDurationMs: 0,
       usedNative: true,
     });
   });

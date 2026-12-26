@@ -291,6 +291,12 @@ export interface AccessibilityPreferencesSnapshot {
   prefersLargeText: boolean;
 }
 
+export interface KeyboardInsetSnapshot {
+  isVisible: boolean;
+  heightPx: number;
+  animationDurationMs: number;
+}
+
 export interface MonokRnNativeModuleInterface {
   isAvailable(): boolean;
   triggerHaptic(style: HapticStyle): boolean;
@@ -330,6 +336,7 @@ export interface MonokRnNativeModuleInterface {
   cryptoRandomHexBytes?(count: number): string;
   getDeviceInfoSnapshot?(): DeviceInfoSnapshot;
   getAccessibilitySnapshot?(): AccessibilityPreferencesSnapshot;
+  getKeyboardInsetSnapshot?(): KeyboardInsetSnapshot;
   addListener?(
     eventName: 'onActionSheetEvent',
     listener: (event: ActionSheetEvent) => void
@@ -1297,6 +1304,36 @@ export function getNativeAccessibilitySnapshot(
     const snap = bridge.getAccessibilitySnapshot();
     const fontScale = Number.isFinite(snap.fontScale) && snap.fontScale > 0 ? snap.fontScale : 1;
     return { ...snap, fontScale, prefersLargeText: fontScale >= 1.3, usedNative: true };
+  } catch {
+    return fallback;
+  }
+}
+
+/**
+ * Reads `MonokKeyboardService` soft-keyboard visibility, height, and animation duration.
+ */
+export function getNativeKeyboardInsetSnapshot(
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): KeyboardInsetSnapshot & { usedNative: boolean } {
+  const fallback: KeyboardInsetSnapshot & { usedNative: boolean } = {
+    isVisible: false,
+    heightPx: 0,
+    animationDurationMs: 250,
+    usedNative: false,
+  };
+  if (!isNativeServiceAvailable(bridge) || !bridge?.getKeyboardInsetSnapshot) return fallback;
+  try {
+    const snap = bridge.getKeyboardInsetSnapshot();
+    const heightPx = Number.isFinite(snap.heightPx) && snap.heightPx > 0 ? snap.heightPx : 0;
+    const animationDurationMs = Number.isFinite(snap.animationDurationMs)
+      ? Math.min(1000, Math.max(0, Math.round(snap.animationDurationMs)))
+      : 250;
+    return {
+      isVisible: heightPx > 0,
+      heightPx,
+      animationDurationMs,
+      usedNative: true,
+    };
   } catch {
     return fallback;
   }

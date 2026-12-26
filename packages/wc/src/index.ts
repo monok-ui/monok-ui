@@ -373,3 +373,18 @@ export {
   registerMonokJsonTree,
   type MonokJsonTreeExpandedChangeDetail,
 } from './json-tree.js';
+export {
+  MONOK_COPY_FEEDBACK_TAG,
+  MonokCopyFeedbackElement,
+  registerMonokCopyFeedback,
+  type MonokCopyFeedbackStatus,
+  type MonokCopyFeedbackDetail,
+  type MonokCopyFeedbackStatusDetail,
+} from './copy-feedback.js';
+export {
+  MONOK_STEPS_PROGRESS_TAG,
+  MonokStepsProgressElement,
+  registerMonokStepsProgress,
+  type MonokStepsProgressItemState,
+  type MonokStepsProgressStepChangeDetail,
+} from './steps-progress.js';

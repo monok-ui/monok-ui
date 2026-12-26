@@ -4287,6 +4287,201 @@ const jsonTreeCss = `@layer monok.components {
 }
 `;
 
+const copyFeedbackCss = `@layer monok.components {
+  [data-mk-design="editorial"] [data-scope="copy-feedback"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--mk-editorial-space-2);
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+
+  [data-mk-design="editorial"] [data-scope="copy-feedback"][data-part="root"]:not(:has([data-part="trigger"])),
+  [data-mk-design="editorial"] [data-scope="copy-feedback"] [data-part="trigger"] {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-block: 6px;
+    padding-inline: 12px;
+    border: 1px solid var(--mk-editorial-border-strong);
+    border-radius: var(--mk-editorial-radius-button);
+    background: var(--mk-editorial-surface);
+    color: var(--mk-editorial-fg-primary);
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: var(--mk-editorial-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      background var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet),
+      color var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet),
+      border-color var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet);
+  }
+
+  [data-mk-design="editorial"] [data-scope="copy-feedback"][data-part="root"]:not(:has([data-part="trigger"])):hover:not([aria-disabled="true"]),
+  [data-mk-design="editorial"] [data-scope="copy-feedback"] [data-part="trigger"]:hover:not(:disabled) {
+    background: var(--mk-editorial-hover);
+  }
+
+  [data-mk-design="editorial"] [data-scope="copy-feedback"][data-status="copied"]:not(:has([data-part="trigger"])),
+  [data-mk-design="editorial"] [data-scope="copy-feedback"][data-status="copied"] [data-part="trigger"] {
+    border-color: var(--mk-editorial-success-background);
+    color: var(--mk-editorial-success-background);
+  }
+
+  [data-mk-design="editorial"] [data-scope="copy-feedback"][data-status="error"]:not(:has([data-part="trigger"])),
+  [data-mk-design="editorial"] [data-scope="copy-feedback"][data-status="error"] [data-part="trigger"] {
+    border-color: var(--mk-editorial-danger-background);
+    color: var(--mk-editorial-danger-background);
+  }
+
+  [data-mk-design="editorial"] [data-scope="copy-feedback"][data-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  [data-mk-design="editorial"] [data-scope="copy-feedback"][data-part="root"]:focus-visible,
+  [data-mk-design="editorial"] [data-scope="copy-feedback"] [data-part="trigger"]:focus-visible {
+    outline: 2px solid var(--mk-editorial-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="editorial"] [data-scope="copy-feedback"][data-part="root"],
+    [data-mk-design="editorial"] [data-scope="copy-feedback"] [data-part="trigger"] {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="editorial"] [data-scope="copy-feedback"][data-part="root"]:not(:has([data-part="trigger"])),
+    [data-mk-design="editorial"] [data-scope="copy-feedback"] [data-part="trigger"] {
+      background: ButtonFace;
+      color: ButtonText;
+      border-color: ButtonText;
+      box-shadow: none;
+    }
+
+    [data-mk-design="editorial"] [data-scope="copy-feedback"][data-status="copied"]:not(:has([data-part="trigger"])),
+    [data-mk-design="editorial"] [data-scope="copy-feedback"][data-status="copied"] [data-part="trigger"],
+    [data-mk-design="editorial"] [data-scope="copy-feedback"][data-status="error"]:not(:has([data-part="trigger"])),
+    [data-mk-design="editorial"] [data-scope="copy-feedback"][data-status="error"] [data-part="trigger"] {
+      border-color: Highlight;
+      color: Highlight;
+    }
+
+    [data-mk-design="editorial"] [data-scope="copy-feedback"][data-part="root"]:focus-visible,
+    [data-mk-design="editorial"] [data-scope="copy-feedback"] [data-part="trigger"]:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+  }
+}
+`;
+
+const stepsProgressCss = `@layer monok.components {
+  [data-mk-design="editorial"] [data-scope="steps-progress"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mk-editorial-space-3);
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+
+  [data-mk-design="editorial"] [data-scope="steps-progress"] [data-part="bar"] {
+    block-size: 4px;
+    inline-size: 100%;
+    border-radius: var(--mk-editorial-radius-badge);
+    background: var(--mk-editorial-well);
+    border: 1px solid var(--mk-editorial-border);
+    overflow: hidden;
+  }
+
+  [data-mk-design="editorial"] [data-scope="steps-progress"] [data-part="fill"] {
+    display: block;
+    block-size: 100%;
+    background: var(--mk-editorial-accent);
+    transition: inline-size var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet);
+  }
+
+  [data-mk-design="editorial"] [data-scope="steps-progress"] [data-part="list"] {
+    display: flex;
+    align-items: center;
+    gap: var(--mk-editorial-space-2);
+    flex-wrap: wrap;
+  }
+
+  [data-mk-design="editorial"] [data-scope="steps-progress"] [data-part="item"] {
+    appearance: none;
+    padding-block: 5px;
+    padding-inline: 10px;
+    border: 1px solid var(--mk-editorial-border);
+    border-radius: var(--mk-editorial-radius-button);
+    background: var(--mk-editorial-surface);
+    color: var(--mk-editorial-fg-secondary);
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: var(--mk-editorial-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  [data-mk-design="editorial"] [data-scope="steps-progress"] [data-part="item"][data-state="done"] {
+    border-color: var(--mk-editorial-border-strong);
+    color: var(--mk-editorial-fg-primary);
+    background: var(--mk-editorial-well);
+  }
+
+  [data-mk-design="editorial"] [data-scope="steps-progress"] [data-part="item"][data-state="current"] {
+    border-color: var(--mk-editorial-accent);
+    color: var(--mk-editorial-fg-primary);
+    background: var(--mk-editorial-surface);
+  }
+
+  [data-mk-design="editorial"] [data-scope="steps-progress"] [data-part="item"]:focus-visible {
+    outline: 2px solid var(--mk-editorial-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="editorial"] [data-scope="steps-progress"] [data-part="fill"] {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="editorial"] [data-scope="steps-progress"] [data-part="bar"] {
+      background: Canvas;
+      border-color: CanvasText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="steps-progress"] [data-part="fill"] {
+      background: Highlight;
+    }
+
+    [data-mk-design="editorial"] [data-scope="steps-progress"] [data-part="item"] {
+      background: Canvas;
+      color: ButtonText;
+      border-color: ButtonText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="steps-progress"] [data-part="item"][data-state="current"] {
+      background: Highlight;
+      color: HighlightText;
+      border-color: Highlight;
+    }
+
+    [data-mk-design="editorial"] [data-scope="steps-progress"] [data-part="item"]:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+  }
+}
+`;
+
 const parts: Record<string, string> = {
   'button.css': buttonCss,
   'card.css': cardCss,
@@ -4328,6 +4523,8 @@ const parts: Record<string, string> = {
   'color-area.css': colorAreaCss,
   'segment-group.css': segmentGroupCss,
   'json-tree.css': jsonTreeCss,
+  'copy-feedback.css': copyFeedbackCss,
+  'steps-progress.css': stepsProgressCss,
 };
 
 fs.writeFileSync(path.join(distDir, 'tokens.web.css'), compiled.webCss, 'utf8');
@@ -4340,4 +4537,4 @@ fs.writeFileSync(
   ['@layer monok.tokens, monok.components;', compiled.webCss, ...Object.values(parts)].join('\n'),
   'utf8'
 );
-console.log('[design-editorial] Built scoped editorial tokens & 40 component stylesheets (zero-blur, RTL logical, forced-colors).');
+console.log('[design-editorial] Built scoped editorial tokens & 42 component stylesheets (zero-blur, RTL logical, forced-colors).');

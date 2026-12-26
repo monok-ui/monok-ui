@@ -593,6 +593,26 @@
       "types": "./dist/json-tree-register.d.ts",
       "import": "./dist/json-tree-register.js",
       "default": "./dist/json-tree-register.js"
+    },
+    "./copy-feedback": {
+      "types": "./dist/copy-feedback.d.ts",
+      "import": "./dist/copy-feedback.js",
+      "default": "./dist/copy-feedback.js"
+    },
+    "./copy-feedback/register": {
+      "types": "./dist/copy-feedback-register.d.ts",
+      "import": "./dist/copy-feedback-register.js",
+      "default": "./dist/copy-feedback-register.js"
+    },
+    "./steps-progress": {
+      "types": "./dist/steps-progress.d.ts",
+      "import": "./dist/steps-progress.js",
+      "default": "./dist/steps-progress.js"
+    },
+    "./steps-progress/register": {
+      "types": "./dist/steps-progress-register.d.ts",
+      "import": "./dist/steps-progress-register.js",
+      "default": "./dist/steps-progress-register.js"
     }
   },
   "files": [

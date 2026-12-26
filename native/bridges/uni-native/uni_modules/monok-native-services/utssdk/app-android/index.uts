@@ -567,3 +567,13 @@ export const getAccessibilitySnapshot: GetAccessibilitySnapshot = function (): A
     prefersLargeText: snap.prefersLargeText
   };
 };
+
+export const getKeyboardInsetSnapshot: GetKeyboardInsetSnapshot = function (): KeyboardInsetSnapshot {
+  const activity = UTSAndroid.getUniActivity();
+  const snap = MonokKeyboardService.currentSnapshot(activity);
+  return {
+    isVisible: snap.isVisible,
+    heightPx: snap.heightPx,
+    animationDurationMs: snap.animationDurationMs
+  };
+};

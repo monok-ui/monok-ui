@@ -295,3 +295,11 @@ export const getAccessibilitySnapshot: GetAccessibilitySnapshot = function (): A
     prefersLargeText: false
   };
 };
+
+export const getKeyboardInsetSnapshot: GetKeyboardInsetSnapshot = function (): KeyboardInsetSnapshot {
+  return {
+    isVisible: false,
+    heightPx: 0,
+    animationDurationMs: 0
+  };
+};

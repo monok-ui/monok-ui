@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/hotkey-scope",
+  "name": "Hotkey Scope Stack",
+  "version": "0.1.0",
+  "kind": "behavior-contract",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "ai": {
+    "summary": "Zero-DOM HotkeyScope stack isolating active keyboard shortcuts to the topmost overlay without interfering with DOM focus traps.",
+    "useWhen": [
+      "Preventing global app shortcuts from firing while a command palette, dialog, or drawer is open"
+    ],
+    "avoidWhen": [
+      "DOM Tab-key focus trapping (use @monok/focus-scope)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "core-es2022",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./hotkey-scope" },
+      "features": ["zero-dom", "topmost-scope-isolation", "root-pop-guard"]
+    }
+  ]
+}

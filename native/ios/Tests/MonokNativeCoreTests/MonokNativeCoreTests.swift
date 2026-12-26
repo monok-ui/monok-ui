@@ -554,4 +554,25 @@ final class MonokNativeCoreTests: XCTestCase {
         )
         XCTAssertEqual(badScale.fontScale, 1.0)
     }
+
+    func testKeyboardServiceClampsAndTracksVisibility() {
+        let hidden = MonokKeyboardService.normalize(heightPx: 0, animationDurationMs: 250)
+        XCTAssertFalse(hidden.isVisible)
+        XCTAssertEqual(hidden.heightPx, 0)
+
+        let bad = MonokKeyboardService.normalize(heightPx: Double.nan, animationDurationMs: 2500)
+        XCTAssertFalse(bad.isVisible)
+        XCTAssertEqual(bad.heightPx, 0)
+        XCTAssertEqual(bad.animationDurationMs, 1000)
+
+        let neg = MonokKeyboardService.normalize(heightPx: -42, animationDurationMs: -10)
+        XCTAssertFalse(neg.isVisible)
+        XCTAssertEqual(neg.heightPx, 0)
+        XCTAssertEqual(neg.animationDurationMs, 0)
+
+        let svc = MonokKeyboardService()
+        let shown = svc.update(heightPx: 318.5, animationDurationMs: 280)
+        XCTAssertTrue(shown.isVisible)
+        XCTAssertEqual(svc.snapshot(), shown)
+    }
 }

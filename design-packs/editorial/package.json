@@ -50,7 +50,9 @@
     "./marquee.css": "./dist/marquee.css",
     "./color-area.css": "./dist/color-area.css",
     "./segment-group.css": "./dist/segment-group.css",
-    "./json-tree.css": "./dist/json-tree.css"
+    "./json-tree.css": "./dist/json-tree.css",
+    "./copy-feedback.css": "./dist/copy-feedback.css",
+    "./steps-progress.css": "./dist/steps-progress.css"
   },
   "files": [
     "dist",

@@ -554,3 +554,12 @@ export const getAccessibilitySnapshot: GetAccessibilitySnapshot = function (): A
     prefersLargeText: snap.prefersLargeText
   };
 };
+
+export const getKeyboardInsetSnapshot: GetKeyboardInsetSnapshot = function (): KeyboardInsetSnapshot {
+  const snap = MonokKeyboardService.shared.snapshot();
+  return {
+    isVisible: snap.isVisible,
+    heightPx: snap.heightPx,
+    animationDurationMs: snap.animationDurationMs
+  };
+};

@@ -307,5 +307,17 @@ fun main() {
     val a11yBad = MonokAccessibilityHelper.classify(false, 1f, false, Float.NaN)
     assertEq("a11y-nan-scale", 1f, a11yBad.fontScale)
 
-    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=140")
+    // Keyboard insets (#25 milestone)
+    val kbHidden = MonokKeyboardHelper.normalize(0.0, 250)
+    assertEq("kb-hidden-vis", false, kbHidden.isVisible)
+    val kbShown = MonokKeyboardHelper.normalize(312.5, 280)
+    assertEq("kb-shown-vis", true, kbShown.isVisible)
+    assertEq("kb-shown-h", 312.5, kbShown.heightPx)
+    val kbNan = MonokKeyboardHelper.normalize(Double.NaN, 2500)
+    assertEq("kb-nan-h", 0.0, kbNan.heightPx)
+    assertEq("kb-clamp-max-dur", 1000, kbNan.animationDurationMs)
+    val kbNeg = MonokKeyboardHelper.normalize(-20.0, -5)
+    assertEq("kb-clamp-min-dur", 0, kbNeg.animationDurationMs)
+
+    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=146")
 }

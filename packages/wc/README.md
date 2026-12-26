@@ -1,6 +1,6 @@
 # `@monok-ui/wc`
 
-Tier-2 **non-destructive Light DOM Web Components** (**58** elements) for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.
+Tier-2 **non-destructive Light DOM Web Components** (**60** elements) for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.
 
 ## Non-Destructive Invariant
 
@@ -12,7 +12,7 @@ Every custom element in `@monok-ui/wc`:
 - Never reads `window`, `document`, or `HTMLElement` at module evaluation time (SSR-safe via `SafeHTMLElement`).
 - Registers idempotently via `defineCustomElementOnce()`.
 
-## Elements & Subpath Exports (58 Total)
+## Elements & Subpath Exports (60 Total)
 
 | Element | Tag | Class Import | Auto-Register Import |
 | :--- | :--- | :--- | :--- |
@@ -74,6 +74,8 @@ Every custom element in `@monok-ui/wc`:
 | Color Area | `<mk-wc-color-area>` | `@monok-ui/wc/color-area` | `@monok-ui/wc/color-area/register` |
 | Segment Group | `<mk-wc-segment-group>` | `@monok-ui/wc/segment-group` | `@monok-ui/wc/segment-group/register` |
 | JSON Tree | `<mk-wc-json-tree>` | `@monok-ui/wc/json-tree` | `@monok-ui/wc/json-tree/register` |
+| Copy Feedback | `<mk-wc-copy-feedback>` | `@monok-ui/wc/copy-feedback` | `@monok-ui/wc/copy-feedback/register` |
+| Steps Progress | `<mk-wc-steps-progress>` | `@monok-ui/wc/steps-progress` | `@monok-ui/wc/steps-progress/register` |
 
 `package.json` keeps `"sideEffects": ["**/*register.js", "**/*.css"]` so bundlers never tree-shake `/register` entrypoints.
 
@@ -114,6 +116,8 @@ import '@monok-ui/wc/marquee/register';
 import '@monok-ui/wc/color-area/register';
 import '@monok-ui/wc/segment-group/register';
 import '@monok-ui/wc/json-tree/register';
+import '@monok-ui/wc/copy-feedback/register';
+import '@monok-ui/wc/steps-progress/register';
 ```
 
 ### Explicit registration
@@ -152,6 +156,8 @@ import {
   registerMonokColorArea,
   registerMonokSegmentGroup,
   registerMonokJsonTree,
+  registerMonokCopyFeedback,
+  registerMonokStepsProgress,
 } from '@monok-ui/wc';
 
 registerMonokErrorSummary();
@@ -186,6 +192,8 @@ registerMonokMarquee();
 registerMonokColorArea();
 registerMonokSegmentGroup();
 registerMonokJsonTree();
+registerMonokCopyFeedback();
+registerMonokStepsProgress();
 ```
 
 ### Example HTML
@@ -205,7 +213,7 @@ registerMonokJsonTree();
 
 Controlled mode activates whenever the host sets `checked` (switch/checkbox) or `value` (tabs/accordion/editable). User interactions emit intent events (`mk-change`, `mk-press`, `commit`, `cancel`, `announce`, `stepchange`, `undo`, `redo`, etc.) without overwriting host-owned attributes until the host commits the update.
 
-See standalone browser demos in [`examples/interop/vanilla-html-example.html`](../../examples/interop/vanilla-html-example.html), [`examples/interop/wizard-and-errors-demo.html`](../../examples/interop/wizard-and-errors-demo.html), [`examples/interop/toolbar-meter-demo.html`](../../examples/interop/toolbar-meter-demo.html), [`examples/interop/breadcrumbs-tags-demo.html`](../../examples/interop/breadcrumbs-tags-demo.html), [`examples/interop/reorder-and-fieldset-demo.html`](../../examples/interop/reorder-and-fieldset-demo.html), [`examples/interop/readmore-password-demo.html`](../../examples/interop/readmore-password-demo.html), [`examples/interop/callout-timefield-demo.html`](../../examples/interop/callout-timefield-demo.html), [`examples/interop/search-swatch-demo.html`](../../examples/interop/search-swatch-demo.html), [`examples/interop/rail-rangeslider-demo.html`](../../examples/interop/rail-rangeslider-demo.html), [`examples/interop/angleslider-gridlist-demo.html`](../../examples/interop/angleslider-gridlist-demo.html), [`examples/interop/stopwatch-shortcut-demo.html`](../../examples/interop/stopwatch-shortcut-demo.html), [`examples/interop/splitbutton-cooldown-demo.html`](../../examples/interop/splitbutton-cooldown-demo.html), [`examples/interop/disclosure-inlineconfirm-demo.html`](../../examples/interop/disclosure-inlineconfirm-demo.html), [`examples/interop/marquee-colorarea-demo.html`](../../examples/interop/marquee-colorarea-demo.html), and [`examples/interop/segment-jsontree-demo.html`](../../examples/interop/segment-jsontree-demo.html).
+See standalone browser demos in [`examples/interop/vanilla-html-example.html`](../../examples/interop/vanilla-html-example.html), [`examples/interop/wizard-and-errors-demo.html`](../../examples/interop/wizard-and-errors-demo.html), [`examples/interop/toolbar-meter-demo.html`](../../examples/interop/toolbar-meter-demo.html), [`examples/interop/breadcrumbs-tags-demo.html`](../../examples/interop/breadcrumbs-tags-demo.html), [`examples/interop/reorder-and-fieldset-demo.html`](../../examples/interop/reorder-and-fieldset-demo.html), [`examples/interop/readmore-password-demo.html`](../../examples/interop/readmore-password-demo.html), [`examples/interop/callout-timefield-demo.html`](../../examples/interop/callout-timefield-demo.html), [`examples/interop/search-swatch-demo.html`](../../examples/interop/search-swatch-demo.html), [`examples/interop/rail-rangeslider-demo.html`](../../examples/interop/rail-rangeslider-demo.html), [`examples/interop/angleslider-gridlist-demo.html`](../../examples/interop/angleslider-gridlist-demo.html), [`examples/interop/stopwatch-shortcut-demo.html`](../../examples/interop/stopwatch-shortcut-demo.html), [`examples/interop/splitbutton-cooldown-demo.html`](../../examples/interop/splitbutton-cooldown-demo.html), [`examples/interop/disclosure-inlineconfirm-demo.html`](../../examples/interop/disclosure-inlineconfirm-demo.html), [`examples/interop/marquee-colorarea-demo.html`](../../examples/interop/marquee-colorarea-demo.html), [`examples/interop/segment-jsontree-demo.html`](../../examples/interop/segment-jsontree-demo.html), and [`examples/interop/copy-steps-demo.html`](../../examples/interop/copy-steps-demo.html).
 
 ## Testing
 

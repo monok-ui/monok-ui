@@ -14,6 +14,7 @@ import {
   MONOK_COLOR_AREA_TAG,
   MONOK_COLOR_SWATCH_PICKER_TAG,
   MONOK_COPY_BUTTON_TAG,
+  MONOK_COPY_FEEDBACK_TAG,
   MONOK_COUNTDOWN_BUTTON_TAG,
   MONOK_COUNTDOWN_TAG,
   MONOK_DIALOG_TAG,
@@ -48,6 +49,7 @@ import {
   MONOK_SLIDER_TAG,
   MONOK_SPLIT_BUTTON_TAG,
   MONOK_STEPS_BAR_TAG,
+  MONOK_STEPS_PROGRESS_TAG,
   MONOK_STOPWATCH_TAG,
   MONOK_SWITCH_TAG,
   MONOK_TABS_TAG,
@@ -72,6 +74,7 @@ import {
   registerMonokColorArea,
   registerMonokColorSwatchPicker,
   registerMonokCopyButton,
+  registerMonokCopyFeedback,
   registerMonokCountdown,
   registerMonokCountdownButton,
   registerMonokDialog,
@@ -106,6 +109,7 @@ import {
   registerMonokSlider,
   registerMonokSplitButton,
   registerMonokStepsBar,
+  registerMonokStepsProgress,
   registerMonokStopwatch,
   registerMonokSwitch,
   registerMonokTabs,
@@ -135,6 +139,9 @@ import {
   type MonokColorSwatchChangeDetail,
   type MonokColorSwatchPickerElement,
   type MonokCopyButtonElement,
+  type MonokCopyFeedbackDetail,
+  type MonokCopyFeedbackElement,
+  type MonokCopyFeedbackStatusDetail,
   type MonokCountdownButtonElement,
   type MonokCountdownButtonSendDetail,
   type MonokCountdownElement,
@@ -192,6 +199,8 @@ import {
   type MonokSplitButtonOpenChangeDetail,
   type MonokSplitButtonPrimaryActionDetail,
   type MonokStepsBarElement,
+  type MonokStepsProgressElement,
+  type MonokStepsProgressStepChangeDetail,
   type MonokStopwatchChangeDetail,
   type MonokStopwatchElement,
   type MonokStopwatchLap,
@@ -5316,5 +5325,338 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     tree.remove();
     tree.removeAttribute('disabled');
     expect(tree.getAttribute('data-disabled')).toBe('true');
+  });
+
+  it('registers copy-feedback and steps-progress idempotently and preserves DOM identity', () => {
+    registerMonokCopyFeedback();
+    registerMonokCopyFeedback();
+    registerMonokStepsProgress();
+    registerMonokStepsProgress();
+
+    expect(customElements.get(MONOK_COPY_FEEDBACK_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_STEPS_PROGRESS_TAG)).toBeDefined();
+    expect(registerMonokCopyFeedback()).toBe(false);
+    expect(registerMonokStepsProgress()).toBe(false);
+
+    const copy = document.createElement(MONOK_COPY_FEEDBACK_TAG) as MonokCopyFeedbackElement;
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.setAttribute('data-part', 'trigger');
+    trigger.textContent = 'Copy token';
+    copy.appendChild(trigger);
+    document.body.appendChild(copy);
+
+    expect(copy.getAttribute('data-scope')).toBe('copy-feedback');
+    expect(copy.getAttribute('aria-live')).toBe('polite');
+    expect(copy.getAttribute('data-status')).toBe('idle');
+    expect(copy.firstChild).toBe(trigger);
+
+    const steps = document.createElement(MONOK_STEPS_PROGRESS_TAG) as MonokStepsProgressElement;
+    const bar = document.createElement('div');
+    bar.setAttribute('data-part', 'bar');
+    const fill = document.createElement('div');
+    fill.setAttribute('data-part', 'fill');
+    bar.appendChild(fill);
+    const i1 = document.createElement('div');
+    i1.setAttribute('data-part', 'item');
+    const i2 = document.createElement('div');
+    i2.setAttribute('data-part', 'item');
+    steps.append(bar, i1, i2);
+    document.body.appendChild(steps);
+
+    expect(steps.getAttribute('data-scope')).toBe('steps-progress');
+    expect(steps.firstChild).toBe(bar);
+    expect(bar.getAttribute('role')).toBe('progressbar');
+    expect(bar.getAttribute('aria-valuenow')).toBe('0');
+    expect(fill.style.inlineSize).toBe('0%');
+    expect(i1.getAttribute('data-state')).toBe('current');
+    expect(i2.getAttribute('data-state')).toBe('upcoming');
+  });
+
+  it('transitions idle -> copied -> idle via clipboard API and emits mk-copy and mk-status-change on mk-wc-copy-feedback', async () => {
+    vi.useFakeTimers();
+    const originalClipboard = navigator.clipboard;
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText },
+    });
+
+    try {
+      registerMonokCopyFeedback();
+      const el = document.createElement(MONOK_COPY_FEEDBACK_TAG) as MonokCopyFeedbackElement;
+      el.setAttribute('value', 'mk_live_123');
+      el.setAttribute('timeout-ms', '3000');
+      el.setAttribute('idle-label', 'Copy key');
+      el.setAttribute('copied-label', 'Key copied');
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.setAttribute('data-part', 'trigger');
+      el.appendChild(trigger);
+      document.body.appendChild(el);
+
+      const copies: MonokCopyFeedbackDetail[] = [];
+      const statuses: MonokCopyFeedbackStatusDetail[] = [];
+      el.addEventListener('mk-copy', (ev) => {
+        copies.push((ev as CustomEvent<MonokCopyFeedbackDetail>).detail);
+      });
+      el.addEventListener('mk-status-change', (ev) => {
+        statuses.push((ev as CustomEvent<MonokCopyFeedbackStatusDetail>).detail);
+      });
+
+      expect(trigger.textContent).toBe('Copy key');
+      const ok = await el.copy();
+      expect(ok).toBe(true);
+      expect(writeText).toHaveBeenCalledWith('mk_live_123');
+      expect(el.status).toBe('copied');
+      expect(el.copied).toBe(true);
+      expect(el.getAttribute('data-status')).toBe('copied');
+      expect(trigger.textContent).toBe('Key copied');
+
+      vi.advanceTimersByTime(2999);
+      expect(el.status).toBe('copied');
+      vi.advanceTimersByTime(1);
+      expect(el.status).toBe('idle');
+      expect(trigger.textContent).toBe('Copy key');
+
+      expect(copies).toEqual([{ value: 'mk_live_123' }]);
+      expect(statuses).toEqual([
+        { status: 'copied' },
+        { status: 'idle' },
+      ]);
+    } finally {
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: originalClipboard,
+      });
+      vi.useRealTimers();
+    }
+  });
+
+  it('falls back to execCommand on clipboard failure and transitions to error when both fail on mk-wc-copy-feedback', async () => {
+    vi.useFakeTimers();
+    const originalClipboard = navigator.clipboard;
+    const originalExecCommand = document.execCommand;
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: vi.fn().mockRejectedValue(new Error('Denied')) },
+    });
+
+    try {
+      registerMonokCopyFeedback();
+      const el = document.createElement(MONOK_COPY_FEEDBACK_TAG) as MonokCopyFeedbackElement;
+      el.setAttribute('value', 'fallback-secret');
+      el.setAttribute('error-label', 'Failed');
+      el.textContent = 'Copy';
+      document.body.appendChild(el);
+
+      const statuses: string[] = [];
+      el.addEventListener('mk-status-change', (ev) => {
+        statuses.push((ev as CustomEvent<MonokCopyFeedbackStatusDetail>).detail.status);
+      });
+
+      // Fallback succeeds
+      Object.defineProperty(document, 'execCommand', {
+        configurable: true,
+        value: vi.fn().mockReturnValue(true),
+      });
+      expect(await el.copy()).toBe(true);
+      expect(el.status).toBe('copied');
+
+      // Both fail -> error
+      Object.defineProperty(document, 'execCommand', {
+        configurable: true,
+        value: vi.fn().mockReturnValue(false),
+      });
+      expect(await el.copy()).toBe(false);
+      expect(el.status).toBe('error');
+      expect(el.getAttribute('data-status')).toBe('error');
+      expect(el.textContent).toBe('Failed');
+
+      // Timer auto-resets error back to idle
+      vi.advanceTimersByTime(3000);
+      expect(el.status).toBe('idle');
+      expect(statuses).toEqual(['copied', 'error', 'idle']);
+    } finally {
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: originalClipboard,
+      });
+      Object.defineProperty(document, 'execCommand', {
+        configurable: true,
+        value: originalExecCommand,
+      });
+      vi.useRealTimers();
+    }
+  });
+
+  it('cleans up auto-reset timer on disconnectedCallback and guards disconnected attributeChangedCallback on mk-wc-copy-feedback', async () => {
+    vi.useFakeTimers();
+    const originalClipboard = navigator.clipboard;
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: vi.fn().mockResolvedValue(undefined) },
+    });
+
+    try {
+      registerMonokCopyFeedback();
+      const el = document.createElement(MONOK_COPY_FEEDBACK_TAG) as MonokCopyFeedbackElement;
+      el.setAttribute('value', 'abc');
+      el.setAttribute('idle-label', 'Copy');
+      expect(el.getAttribute('data-scope')).toBeNull();
+      expect(el.getAttribute('aria-live')).toBeNull();
+
+      document.body.appendChild(el);
+      const statuses: string[] = [];
+      el.addEventListener('mk-status-change', (ev) => {
+        statuses.push((ev as CustomEvent<MonokCopyFeedbackStatusDetail>).detail.status);
+      });
+
+      await el.copy();
+      expect(el.status).toBe('copied');
+
+      // Disconnect clears pending timer so no idle event fires after timeout
+      el.remove();
+      el.setAttribute('disabled', '');
+      expect(el.getAttribute('data-disabled')).toBe('false');
+      vi.advanceTimersByTime(5000);
+      expect(el.status).toBe('copied');
+      expect(statuses).toEqual(['copied']);
+    } finally {
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: originalClipboard,
+      });
+      vi.useRealTimers();
+    }
+  });
+
+  it('supports next/prev/goTo/reset, logical inlineSize fill, and mk-step-change/mk-complete on mk-wc-steps-progress', () => {
+    registerMonokStepsProgress();
+    const el = document.createElement(MONOK_STEPS_PROGRESS_TAG) as MonokStepsProgressElement;
+    el.setAttribute('count', '4');
+
+    const bar = document.createElement('div');
+    bar.setAttribute('data-part', 'bar');
+    const fill = document.createElement('div');
+    fill.setAttribute('data-part', 'fill');
+    bar.appendChild(fill);
+    const items = ['Plan', 'Build', 'Verify', 'Ship'].map((label) => {
+      const node = document.createElement('button');
+      node.type = 'button';
+      node.setAttribute('data-part', 'item');
+      node.textContent = label;
+      return node;
+    });
+    el.append(bar, ...items);
+    document.body.appendChild(el);
+
+    const changes: number[] = [];
+    let completedCount = 0;
+    el.addEventListener('mk-step-change', (ev) => {
+      changes.push((ev as CustomEvent<MonokStepsProgressStepChangeDetail>).detail.step);
+    });
+    el.addEventListener('mk-complete', () => {
+      completedCount += 1;
+    });
+
+    expect(el.prev()).toBe(false);
+    expect(el.next()).toBe(true);
+    expect(el.step).toBe(1);
+    expect(el.percent).toBe(33);
+    expect(fill.style.inlineSize).toBe('33%');
+    expect(bar.getAttribute('aria-valuenow')).toBe('1');
+    expect(items.map((n) => n.getAttribute('data-state'))).toEqual([
+      'done',
+      'current',
+      'upcoming',
+      'upcoming',
+    ]);
+
+    expect(el.goTo(3)).toBe(true);
+    expect(el.step).toBe(3);
+    expect(fill.style.inlineSize).toBe('100%');
+    expect(items[3]!.getAttribute('aria-current')).toBe('step');
+
+    // next() on last step emits mk-complete and marks all items done
+    expect(el.next()).toBe(true);
+    expect(el.isCompleted).toBe(true);
+    expect(completedCount).toBe(1);
+    expect(items.map((n) => n.getAttribute('data-state'))).toEqual([
+      'done',
+      'done',
+      'done',
+      'done',
+    ]);
+    expect(el.next()).toBe(false);
+
+    // prev() uncompletes and steps back
+    expect(el.prev()).toBe(true);
+    expect(el.isCompleted).toBe(false);
+    expect(el.step).toBe(2);
+
+    // reset() restores initial step 0
+    el.reset();
+    expect(el.step).toBe(0);
+    expect(fill.style.inlineSize).toBe('0%');
+    expect(changes).toEqual([1, 3, 2]);
+  });
+
+  it('enforces linear guard against jumping ahead more than one step past maxReached on mk-wc-steps-progress', () => {
+    registerMonokStepsProgress();
+    const el = document.createElement(MONOK_STEPS_PROGRESS_TAG) as MonokStepsProgressElement;
+    el.setAttribute('count', '4');
+    el.setAttribute('linear', '');
+    document.body.appendChild(el);
+
+    expect(el.goTo(2)).toBe(false);
+    expect(el.step).toBe(0);
+    expect(el.goTo(1)).toBe(true);
+    expect(el.step).toBe(1);
+    expect(el.goTo(3)).toBe(false);
+    expect(el.goTo(2)).toBe(true);
+    expect(el.goTo(0)).toBe(true);
+    // Going back does not shrink maxReached, so jumping back to step 3 (maxReached+1) is allowed
+    expect(el.goTo(3)).toBe(true);
+    expect(el.step).toBe(3);
+  });
+
+  it('clamps step on count reduction and handles item clicks on mk-wc-steps-progress', () => {
+    registerMonokStepsProgress();
+    const el = document.createElement(MONOK_STEPS_PROGRESS_TAG) as MonokStepsProgressElement;
+    const items = [0, 1, 2].map(() => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('data-part', 'item');
+      return btn;
+    });
+    el.append(...items);
+    document.body.appendChild(el);
+
+    expect(el.count).toBe(3);
+    items[2]!.click();
+    expect(el.step).toBe(2);
+    expect(el.getAttribute('aria-valuenow')).toBe('2');
+
+    el.setAttribute('count', '2');
+    expect(el.step).toBe(1);
+    expect(el.getAttribute('aria-valuemax')).toBe('1');
+  });
+
+  it('guards disconnected attributeChangedCallback on mk-wc-steps-progress', () => {
+    registerMonokStepsProgress();
+    const el = document.createElement(MONOK_STEPS_PROGRESS_TAG) as MonokStepsProgressElement;
+    el.setAttribute('step', '2');
+    el.setAttribute('count', '4');
+    expect(el.getAttribute('data-scope')).toBeNull();
+    expect(el.getAttribute('data-step')).toBeNull();
+
+    document.body.appendChild(el);
+    expect(el.step).toBe(2);
+    expect(el.getAttribute('data-step')).toBe('2');
+
+    el.remove();
+    el.setAttribute('step', '0');
+    expect(el.getAttribute('data-step')).toBe('2');
   });
 });

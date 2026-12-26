@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1",
+  "id": "@community/release-note-card",
+  "name": "Release Note Card",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok Community Example",
+  "repository": "https://github.com/monok-ui-community/release-note-card",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "24th independent community template: zero-blur changelog release note card with version pill, semantic date, Added/Fixed/Security summary badges, RTL logical CSS, and forced-colors mode.",
+    "useWhen": [
+      "Rendering changelog entries, product release notes, or versioned SDK upgrade highlights"
+    ],
+    "avoidWhen": [
+      "Full vertical event histories with connector lines (use Timeline)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/release-note-card/react-web/ReleaseNoteCard.tsx",
+          "target": "src/components/monok/ReleaseNoteCard.tsx",
+          "sha256": "79766c7c9077818373c4266c7f876a5beb90901ea6831f0501a3ba35a2e0d77b"
+        },
+        {
+          "source": "sources/release-note-card/react-web/release-note-card.css",
+          "target": "src/components/monok/release-note-card.css",
+          "sha256": "a0337c021587f8fd2d4324de2769c75d548f146229928703e71d5ffdd1fd3cc9"
+        }
+      ],
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["zero-core-coupling", "changelog-badges", "rtl-logical-css", "forced-colors-hcm"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/release-note-card/vue-web/ReleaseNoteCard.vue",
+          "target": "src/components/monok/ReleaseNoteCard.vue",
+          "sha256": "6d3c5bc70d2e748bb26585b98e08c2a93da657bf6eb52e1c9cc2be6c05243d87"
+        },
+        {
+          "source": "sources/release-note-card/react-web/release-note-card.css",
+          "target": "src/components/monok/release-note-card.css",
+          "sha256": "a0337c021587f8fd2d4324de2769c75d548f146229928703e71d5ffdd1fd3cc9"
+        }
+      ],
+      "peerDependencies": { "vue": "^3.5.0" },
+      "features": ["zero-core-coupling", "changelog-badges", "rtl-logical-css", "forced-colors-hcm"]
+    }
+  ]
+}

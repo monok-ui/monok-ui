@@ -443,5 +443,14 @@ public final class MonokRnNativeModule: Module {
                 "prefersLargeText": snap.prefersLargeText
             ]
         }
+
+        Function("getKeyboardInsetSnapshot") { () -> [String: Any] in
+            let snap = MonokKeyboardService.shared.snapshot()
+            return [
+                "isVisible": snap.isVisible,
+                "heightPx": snap.heightPx,
+                "animationDurationMs": snap.animationDurationMs
+            ]
+        }
     }
 }

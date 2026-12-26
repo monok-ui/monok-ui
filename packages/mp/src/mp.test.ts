@@ -9,6 +9,7 @@ import {
   createMpAngleSliderModel,
   createMpColorAreaModel,
   createMpColorSwatchModel,
+  createMpCopyFeedbackModel,
   createMpCountdownButtonModel,
   createMpDisclosureGroupModel,
   createMpGridListModel,
@@ -24,6 +25,7 @@ import {
   createMpSelectionModel,
   createMpShortcutRecorderModel,
   createMpSplitButtonModel,
+  createMpStepsProgressModel,
   createMpStopwatchModel,
   createMpTagInputModel,
   createMpTimeFieldModel,
@@ -2631,5 +2633,206 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     unsub();
     model.collapseAll();
     expect(seen).toEqual([2]);
+  });
+
+  it('transitions idle -> copied -> idle with injectable now() in createMpCopyFeedbackModel', () => {
+    let clock = 1000;
+    const copies: string[] = [];
+    const statuses: string[] = [];
+    const model = createMpCopyFeedbackModel({
+      value: 'npm i @monok-ui/core',
+      timeoutMs: 3000,
+      now: () => clock,
+      onCopy: (val) => copies.push(val),
+      onStatusChange: (status) => statuses.push(status),
+    });
+
+    expect(model.getSnapshot()).toEqual({
+      value: 'npm i @monok-ui/core',
+      status: 'idle',
+      copied: false,
+      expiresAtMs: null,
+      disabled: false,
+    });
+
+    expect(model.markCopied()).toBe(true);
+    expect(model.getSnapshot()).toMatchObject({
+      status: 'copied',
+      copied: true,
+      expiresAtMs: 4000,
+    });
+
+    clock = 3999;
+    expect(model.tick()).toBe(false);
+    clock = 4000;
+    expect(model.tick()).toBe(true);
+    expect(model.getSnapshot()).toMatchObject({
+      status: 'idle',
+      copied: false,
+      expiresAtMs: null,
+    });
+    expect(copies).toEqual(['npm i @monok-ui/core']);
+    expect(statuses).toEqual(['copied', 'idle']);
+  });
+
+  it('handles markError, auto-reset timeout clamping, and reset in createMpCopyFeedbackModel', () => {
+    let clock = 0;
+    const model = createMpCopyFeedbackModel({
+      value: 'secret',
+      timeoutMs: Number.NaN,
+      now: () => clock,
+    });
+
+    // Invalid timeout falls back to 3000ms
+    expect(model.markError()).toBe(true);
+    expect(model.getSnapshot().status).toBe('error');
+    expect(model.getSnapshot().expiresAtMs).toBe(3000);
+
+    clock = 2999;
+    expect(model.tick()).toBe(false);
+    clock = 3000;
+    expect(model.tick()).toBe(true);
+    expect(model.getSnapshot().status).toBe('idle');
+
+    // Clamp overly large timeouts to 30_000ms
+    expect(model.setTimeoutMs(999_999)).toBe(true);
+    model.markCopied();
+    expect(model.getSnapshot().expiresAtMs).toBe(33_000);
+    expect(model.reset()).toBe(true);
+    expect(model.reset()).toBe(false);
+  });
+
+  it('guards disabled state and cancels active status on setDisabled(true) in createMpCopyFeedbackModel', () => {
+    const onStatusChange = vi.fn();
+    const model = createMpCopyFeedbackModel({
+      value: 'token',
+      now: () => 500,
+      onStatusChange,
+    });
+
+    model.markCopied();
+    expect(model.setDisabled(true)).toBe(true);
+    expect(model.getSnapshot()).toMatchObject({
+      status: 'idle',
+      copied: false,
+      expiresAtMs: null,
+      disabled: true,
+    });
+    expect(model.markCopied()).toBe(false);
+    expect(model.markError()).toBe(false);
+    expect(onStatusChange).toHaveBeenLastCalledWith('idle');
+
+    model.setValue('next-token');
+    expect(model.getSnapshot().value).toBe('next-token');
+  });
+
+  it('notifies and unsubscribes cleanly in createMpCopyFeedbackModel', () => {
+    const seen: string[] = [];
+    const model = createMpCopyFeedbackModel({ value: 'abc', now: () => 0 });
+    const unsub = model.subscribe((snap) => seen.push(snap.status));
+    model.markCopied();
+    unsub();
+    model.reset();
+    expect(seen).toEqual(['copied']);
+  });
+
+  it('tracks step, percent, item states, and completion in createMpStepsProgressModel', () => {
+    const steps: number[] = [];
+    let completions = 0;
+    const model = createMpStepsProgressModel({
+      count: 4,
+      onStepChange: (step) => steps.push(step),
+      onComplete: () => {
+        completions += 1;
+      },
+    });
+
+    expect(model.getSnapshot()).toEqual({
+      count: 4,
+      step: 0,
+      maxReached: 0,
+      percent: 0,
+      hasPrevStep: false,
+      hasNextStep: true,
+      isCompleted: false,
+      linear: false,
+      states: ['current', 'upcoming', 'upcoming', 'upcoming'],
+    });
+
+    expect(model.prev()).toBe(false);
+    expect(model.next()).toBe(true);
+    expect(model.getSnapshot()).toMatchObject({
+      step: 1,
+      percent: 33,
+      states: ['done', 'current', 'upcoming', 'upcoming'],
+    });
+
+    expect(model.goTo(3)).toBe(true);
+    expect(model.getSnapshot().percent).toBe(100);
+    expect(model.next()).toBe(true);
+    expect(model.getSnapshot().isCompleted).toBe(true);
+    expect(model.getSnapshot().states).toEqual(['done', 'done', 'done', 'done']);
+    expect(model.next()).toBe(false);
+    expect(completions).toBe(1);
+
+    expect(model.prev()).toBe(true);
+    expect(model.getSnapshot().isCompleted).toBe(false);
+    expect(model.getSnapshot().step).toBe(2);
+    expect(steps).toEqual([1, 3, 2]);
+  });
+
+  it('enforces linear progression guard in createMpStepsProgressModel', () => {
+    const model = createMpStepsProgressModel({ count: 4, linear: true });
+
+    expect(model.goTo(2)).toBe(false);
+    expect(model.getSnapshot().step).toBe(0);
+    expect(model.goTo(1)).toBe(true);
+    expect(model.goTo(3)).toBe(false);
+    expect(model.goTo(2)).toBe(true);
+    expect(model.goTo(0)).toBe(true);
+    expect(model.goTo(3)).toBe(true);
+    expect(model.getSnapshot().step).toBe(3);
+
+    expect(model.setLinear(false)).toBe(true);
+    expect(model.reset()).toBe(true);
+    expect(model.goTo(3)).toBe(true);
+  });
+
+  it('clamps invalid counts, non-finite targets, and supports complete() in createMpStepsProgressModel', () => {
+    const onComplete = vi.fn();
+    const model = createMpStepsProgressModel({
+      count: 0,
+      defaultStep: 5,
+      onComplete,
+    });
+
+    expect(model.getSnapshot().count).toBe(1);
+    expect(model.getSnapshot().step).toBe(0);
+    expect(model.getSnapshot().percent).toBe(0);
+
+    expect(model.setCount(3)).toBe(true);
+    expect(model.goTo(Number.NaN)).toBe(false);
+    expect(model.complete()).toBe(true);
+    expect(model.complete()).toBe(false);
+    expect(model.getSnapshot()).toMatchObject({
+      step: 2,
+      percent: 100,
+      isCompleted: true,
+    });
+    expect(onComplete).toHaveBeenCalledTimes(1);
+
+    expect(model.setCount(2)).toBe(true);
+    expect(model.getSnapshot().step).toBe(1);
+    expect(model.getSnapshot().maxReached).toBe(1);
+  });
+
+  it('notifies and unsubscribes cleanly in createMpStepsProgressModel', () => {
+    const seen: number[] = [];
+    const model = createMpStepsProgressModel({ count: 3 });
+    const unsub = model.subscribe((snap) => seen.push(snap.step));
+    model.next();
+    unsub();
+    model.next();
+    expect(seen).toEqual([1]);
   });
 });

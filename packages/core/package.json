@@ -434,6 +434,14 @@
     "./action-bar": {
       "types": "./dist/machines/action-bar.d.ts",
       "import": "./dist/machines/action-bar.js"
+    },
+    "./scroll-spy": {
+      "types": "./dist/machines/scroll-spy.d.ts",
+      "import": "./dist/machines/scroll-spy.js"
+    },
+    "./hotkey-scope": {
+      "types": "./dist/machines/hotkey-scope.d.ts",
+      "import": "./dist/machines/hotkey-scope.js"
     }
   },
   "scripts": {

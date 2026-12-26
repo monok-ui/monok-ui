@@ -467,5 +467,14 @@ class MonokRnNativeModule : Module() {
                 "prefersLargeText" to snap.prefersLargeText
             )
         }
+
+        Function("getKeyboardInsetSnapshot") {
+            val snap = MonokKeyboardService.currentSnapshot(appContext.currentActivity)
+            mapOf(
+                "isVisible" to snap.isVisible,
+                "heightPx" to snap.heightPx,
+                "animationDurationMs" to snap.animationDurationMs
+            )
+        }
     }
 }
