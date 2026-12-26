@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: c96e9df
 
 ## Summary
 Added zero-DOM ES2022 `url-query.ts` (deterministic parse/merge/stringify blocking `__proto__`, `constructor`, `prototype`) and `retry-backoff.ts` (capped exponential backoff with injectable jitter ratio).

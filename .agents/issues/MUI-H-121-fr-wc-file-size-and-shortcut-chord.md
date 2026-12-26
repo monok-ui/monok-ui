@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: c96e9df
 
 ## Summary
 Added non-destructive Light DOM Web Components `<mk-wc-file-size>` (`packages/wc/src/file-size.ts`, `file-size-register.ts`) and `<mk-wc-shortcut-chord>` (`packages/wc/src/shortcut-chord.ts`, `shortcut-chord-register.ts`), exported both with `/register` subpaths in `packages/wc/src/index.ts` and `packages/wc/package.json` while preserving `"sideEffects": ["**/*register.js", "**/*.css"]`, and added 8 unit tests in `packages/wc/src/wc.test.ts` (155 total).
