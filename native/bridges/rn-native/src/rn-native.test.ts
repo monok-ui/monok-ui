@@ -6,7 +6,9 @@ import {
   createNativeClipboardService,
   createNativeKeepAwakeService,
   createNativeOrientationService,
+  createNativeScreenSecurityService,
   getNativeDevicePowerThermalSnapshot,
+  getNativeLocaleSnapshot,
   getNativeNetworkSnapshot,
   isNativeServiceAvailable,
   openSafeExternalUrl,
@@ -527,5 +529,53 @@ describe('@monok-ui/rn-native', () => {
     expect(svc.setLevel(1.5)).toEqual({ currentLevel: 1, savedLevel: 0.4, isOverridden: true, usedNative: true });
     expect(svc.setLevel(0.75)).toEqual({ currentLevel: 0.75, savedLevel: 0.4, isOverridden: true, usedNative: true });
     expect(svc.restore()).toEqual({ currentLevel: 0.4, savedLevel: null, isOverridden: false, usedNative: true });
+  });
+
+  it('reads native locale/RTL/24h snapshot with safe en-US fallback', () => {
+    expect(getNativeLocaleSnapshot(null)).toEqual({
+      languageTag: 'en-US',
+      languageCode: 'en',
+      regionCode: 'US',
+      isRTL: false,
+      uses24HourClock: false,
+      currencyCode: 'USD',
+      usedNative: false,
+    });
+    const bridge: MonokRnNativeModuleInterface = {
+      isAvailable: () => true,
+      triggerHaptic: () => true,
+      presentActionSheet: async () => true,
+      dismissActionSheet: () => {},
+      getLocaleSnapshot: () => ({
+        languageTag: 'ar-SA',
+        languageCode: 'ar',
+        regionCode: 'SA',
+        isRTL: true,
+        uses24HourClock: true,
+        currencyCode: 'SAR',
+      }),
+    };
+    expect(getNativeLocaleSnapshot(bridge).isRTL).toBe(true);
+  });
+
+  it('manages ref-counted screen security tag leases safely', () => {
+    expect(createNativeScreenSecurityService(null).enable('otp').isProtected).toBe(false);
+    const tags = new Set<string>();
+    const snap = () => ({ isProtected: tags.size > 0, activeTags: [...tags].sort(), isScreenCaptured: false });
+    const bridge: MonokRnNativeModuleInterface = {
+      isAvailable: () => true,
+      triggerHaptic: () => true,
+      presentActionSheet: async () => true,
+      dismissActionSheet: () => {},
+      enableScreenSecurity: (tag = 'default') => { tags.add(tag); return snap(); },
+      disableScreenSecurity: (tag = 'default') => { tags.delete(tag); return snap(); },
+      releaseAllScreenSecurity: () => { tags.clear(); return snap(); },
+      getScreenSecuritySnapshot: () => snap(),
+    };
+    const svc = createNativeScreenSecurityService(bridge);
+    expect(svc.enable('otp').activeTags).toEqual(['otp']);
+    expect(svc.enable('card').activeTags).toEqual(['card', 'otp']);
+    expect(svc.disable('otp').isProtected).toBe(true);
+    expect(svc.releaseAll().isProtected).toBe(false);
   });
 });

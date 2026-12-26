@@ -11,35 +11,35 @@
 
 ```text
 packages/
-├── core/              # Zero-DOM behavior kernel + 90 named subpaths milestone! (91 exports incl. undo-toast, countdown-button, idle-timer, split-button, floating-panel, filter-builder, stopwatch, shortcut-recorder, angle-slider, grid-list, network-status, notification-inbox, streaming-buffer, drop-zone, progress-circle, range-slider, menubar, search-field, color-swatch, navigation-rail, time-field, callout, password-strength, pull-refresh, async-validator, relative-time, avatar, toast promise/dedupe, breadcrumbs, long-press, tag-input, i18n, meter, reorder, toolbar)
+├── core/              # Zero-DOM behavior kernel + 94 named subpaths (95 exports incl. confirm-queue, stepper-form, disclosure-group, inline-confirm, undo-toast, countdown-button, idle-timer, split-button, floating-panel, filter-builder, stopwatch, shortcut-recorder, angle-slider, grid-list, network-status, notification-inbox, streaming-buffer, drop-zone, progress-circle, range-slider, menubar, search-field, color-swatch, navigation-rail, time-field, callout, password-strength, pull-refresh, async-validator, relative-time, avatar, toast promise/dedupe, breadcrumbs, long-press, tag-input, i18n, meter, reorder, toolbar)
 ├── dom/               # Shared per-document OverlayManager + LiveAnnouncer ZWSP singleton + Hotkeys binder + ErrorSummary focus + SSR media/clipboard helpers + IME guards
 ├── tokens/            # Open 3-tier Token Compiler (Web CSS, MP WXSS, RN TS, Native JSON) + Design Pack diff + strict WCAG 2.1 (0.04045) checker
 ├── styles/            # Official default Sculpted Solid CSS/WXSS & compact RN style re-exports
-├── react/             # React 18/19 adapter ('use client' 100%, IME 100%, 0 physical inline styles, Waves 1–42, 134 registry targets)
-├── vue/               # Vue 3.5+ adapter (useId, IME 100%, 0 physical inline styles, Waves 1–42 parity, 107 registry targets)
-├── angular/           # Angular 17–19 Signals adapter + real CVA (54 standalone components, 50 registry targets milestone!)
-├── react-native/      # RN adapter (45 registry targets incl. wave37/wave42, 120Hz Sheet, 17/17 native bridge parity)
-├── mp/                # uni-app & Mini-Program connector (27 zero-DOM modules incl. stopwatch, shortcut-recorder, angle-slider, grid-list, 74 easycom SFCs)
-├── wc/                # Tier-2 non-destructive Light DOM Web Components (50 elements milestone! + /register; Svelte 5/Solid/Astro/Vanilla interop)
+├── react/             # React 18/19 adapter ('use client' 100%, IME 100%, 0 physical inline styles, Waves 1–44, 140 registry targets)
+├── vue/               # Vue 3.5+ adapter (useId, IME 100%, 0 physical inline styles, Waves 1–44 parity, 113 registry targets)
+├── angular/           # Angular 17–19 Signals adapter + real CVA (58 standalone components, 54 registry targets)
+├── react-native/      # RN adapter (45 registry targets incl. wave37/wave42, 120Hz Sheet, 19/19 native bridge parity)
+├── mp/                # uni-app & Mini-Program connector (29 zero-DOM modules incl. split-button, countdown-button, stopwatch, shortcut-recorder, 78 easycom SFCs)
+├── wc/                # Tier-2 non-destructive Light DOM Web Components (52 elements + /register; Svelte 5/Solid/Astro/Vanilla interop)
 ├── registry-schema/   # Strict TypeScript schemas & validators (monok.manifest.json, monok.lock, VerificationRecord)
 ├── cli/               # Declarative monok CLI (init, list, search ranked --json, stats --json, doctor, validate, inspect, add, status, diff)
 ├── mcp/               # Read-only stdio JSON-RPC 2.0 MCP server (5 tools incl. ranked search_components & compare_design_packs) + llms.txt generator
-└── conformance/       # Automated cross-framework, IME, Hotkeys, Wizard, History, IdleTimer/SplitButton, UndoToast/Cooldown Vitest suite (191 tests; 375 repo-wide across 63 files)
+└── conformance/       # Automated cross-framework, IME, Hotkeys, Wizard, History, DisclosureGroup/InlineConfirm, ConfirmQueue/StepperForm Vitest suite (195 tests; 397 repo-wide across 65 files)
 
 design-packs/
-├── sculpted-solid/    # Official zero-blur flagship Design Pack (crisp/matte/warm, 35 component CSS modules milestone! + WXSS, prefers-contrast, scrollbar-gutter, field-sizing, RTL logical CSS, forced-colors HCM)
-├── editorial/         # Second Design Pack (zero-blur, 32 component stylesheets under --mk-editorial-*, RTL logical CSS, forced-colors HCM)
-└── liquid-glass/      # Optional 3rd Design Pack (31 optical stylesheets + @supports / reduced-transparency / forced-colors fallbacks)
+├── sculpted-solid/    # Official zero-blur flagship Design Pack (crisp/matte/warm, 37 component CSS modules + WXSS, prefers-contrast, scrollbar-gutter, field-sizing, RTL logical CSS, forced-colors HCM)
+├── editorial/         # Second Design Pack (zero-blur, 34 component stylesheets under --mk-editorial-*, RTL logical CSS, forced-colors HCM)
+└── liquid-glass/      # Optional 3rd Design Pack (33 optical stylesheets + @supports / reduced-transparency / forced-colors fallbacks)
 
 native/
-├── ios/               # Pure Swift MonokNativeCore (17 modules incl. Network, KeepAwake, Orientation, DeviceState, Brightness; Tahoe Swift 6.3.3 18/18 warning-free + Simulator BUILD SUCCEEDED)
-├── android/           # Pure Kotlin monok.core (17 modules incl. Network, KeepAwake, Orientation, DeviceState, Brightness; Tahoe kotlinc android-36 -Werror + JDK 17 JVM 95/95)
+├── ios/               # Pure Swift MonokNativeCore (19 modules incl. Locale, ScreenSecurity; Tahoe Swift 6.3.3 20/20 warning-free + Simulator BUILD SUCCEEDED)
+├── android/           # Pure Kotlin monok.core (19 modules incl. Locale, ScreenSecurity; Tahoe kotlinc android-36 -Werror + JDK 17 JVM 110/110)
 └── bridges/
-    ├── rn-native/     # @monok-ui/rn-native Expo Modules bridge (17/17 module parity, 13/13 Vitest)
-    └── uni-native/    # uni_modules/monok-native-services UTS plugin (17/17 module parity across iOS/Android/MP-Weixin/Web)
+    ├── rn-native/     # @monok-ui/rn-native Expo Modules bridge (19/19 module parity, 15/15 Vitest)
+    └── uni-native/    # uni_modules/monok-native-services UTS plugin (19/19 module parity across iOS/Android/MP-Weixin/Web)
 
-registry/              # 145 MIT manifests (350 target impls milestone!, 314 verified exports, 105 hashed/verified source files, 15 community templates milestone!), index.json & llms.txt
-website/               # Independent lightweight static marketplace website prototype (zero backend DB, EN/中文/العربية, auto-RTL, URL query sync, Export Filtered JSON, detail modal Arrow nav, ranked search + sort, pack compare, trust ribbon, Has Native & @community filters, Copy AI Context, ? shortcuts, 444 smoke checks)
+registry/              # 151 MIT manifests (366 target impls, 326 verified exports, 117 hashed/verified source files, 17 community templates), index.json & llms.txt
+website/               # Independent lightweight static marketplace website prototype (zero backend DB, EN/中文/العربية, auto-RTL, URL query sync, Export Filtered JSON, detail modal focus trap + Arrow nav, ranked search + sort, pack compare, trust ribbon, Has Native & @community filters, Copy AI Context, ? shortcuts, 477 smoke checks)
 skills/                # Official distributable Agent Skills (monok-use, monok-author)
 scripts/               # 7 mechanical verification gates (agent-notes, md-links, package-boundaries, token-contrast, registry-exports, manifest-hashes, adapter-invariants)
 ```

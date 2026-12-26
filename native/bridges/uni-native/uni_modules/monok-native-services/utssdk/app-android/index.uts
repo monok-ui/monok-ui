@@ -45,7 +45,14 @@ import {
   BrightnessSnapshot,
   SetBrightness,
   RestoreBrightness,
-  GetBrightnessSnapshot
+  GetBrightnessSnapshot,
+  LocaleSnapshot,
+  GetLocaleSnapshot,
+  ScreenSecuritySnapshot,
+  EnableScreenSecurity,
+  DisableScreenSecurity,
+  ReleaseAllScreenSecurity,
+  GetScreenSecuritySnapshot
 } from '../interface.uts';
 import MonokHapticsService from 'monok.core.MonokHapticsService';
 import MonokHapticStyleKt from 'monok.core.MonokHapticStyle';
@@ -73,6 +80,8 @@ import MonokOrientationService from 'monok.core.MonokOrientationService';
 import OrientationLockKt from 'monok.core.OrientationLock';
 import MonokDeviceStateService from 'monok.core.MonokDeviceStateService';
 import MonokBrightnessService from 'monok.core.MonokBrightnessService';
+import MonokLocaleService from 'monok.core.MonokLocaleService';
+import MonokScreenSecurityService from 'monok.core.MonokScreenSecurityService';
 import MonokThemePayloadKt from 'monok.core.MonokThemePayload';
 
 function mapDismissReason(reason: ActionSheetDismissReasonKt): ActionSheetDismissReason {
@@ -413,4 +422,40 @@ export const getBrightnessSnapshot: GetBrightnessSnapshot = function (): Brightn
     savedLevel: snap.savedLevel?.toDouble() ?? null,
     isOverridden: snap.isOverridden
   };
+};
+
+export const getLocaleSnapshot: GetLocaleSnapshot = function (): LocaleSnapshot {
+  const activity = UTSAndroid.getUniActivity();
+  const snap = MonokLocaleService.currentSnapshot(activity);
+  return {
+    languageTag: snap.languageTag,
+    languageCode: snap.languageCode,
+    regionCode: snap.regionCode,
+    isRTL: snap.isRTL,
+    uses24HourClock: snap.uses24HourClock,
+    currencyCode: snap.currencyCode
+  };
+};
+
+export const enableScreenSecurity: EnableScreenSecurity = function (tag?: string): ScreenSecuritySnapshot {
+  const activity = UTSAndroid.getUniActivity();
+  const snap = MonokScreenSecurityService.enable(activity, tag ?? null);
+  return { isProtected: snap.isProtected, activeTags: snap.activeTags, isScreenCaptured: snap.isScreenCaptured };
+};
+
+export const disableScreenSecurity: DisableScreenSecurity = function (tag?: string): ScreenSecuritySnapshot {
+  const activity = UTSAndroid.getUniActivity();
+  const snap = MonokScreenSecurityService.disable(activity, tag ?? null);
+  return { isProtected: snap.isProtected, activeTags: snap.activeTags, isScreenCaptured: snap.isScreenCaptured };
+};
+
+export const releaseAllScreenSecurity: ReleaseAllScreenSecurity = function (): ScreenSecuritySnapshot {
+  const activity = UTSAndroid.getUniActivity();
+  const snap = MonokScreenSecurityService.releaseAll(activity);
+  return { isProtected: snap.isProtected, activeTags: snap.activeTags, isScreenCaptured: snap.isScreenCaptured };
+};
+
+export const getScreenSecuritySnapshot: GetScreenSecuritySnapshot = function (): ScreenSecuritySnapshot {
+  const snap = MonokScreenSecurityService.snapshot();
+  return { isProtected: snap.isProtected, activeTags: snap.activeTags, isScreenCaptured: snap.isScreenCaptured };
 };

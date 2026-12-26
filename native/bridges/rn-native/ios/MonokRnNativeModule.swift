@@ -355,5 +355,37 @@ public final class MonokRnNativeModule: Module {
                 "isOverridden": snap.isOverridden
             ]
         }
+
+        Function("getLocaleSnapshot") { () -> [String: Any] in
+            let snap = MonokLocaleService.shared.currentSnapshot()
+            return [
+                "languageTag": snap.languageTag,
+                "languageCode": snap.languageCode,
+                "regionCode": snap.regionCode as Any,
+                "isRTL": snap.isRTL,
+                "uses24HourClock": snap.uses24HourClock,
+                "currencyCode": snap.currencyCode as Any
+            ]
+        }
+
+        Function("enableScreenSecurity") { (tag: String?) -> [String: Any] in
+            let snap = MonokScreenSecurityService.shared.enable(tag: tag)
+            return ["isProtected": snap.isProtected, "activeTags": snap.activeTags, "isScreenCaptured": snap.isScreenCaptured]
+        }
+
+        Function("disableScreenSecurity") { (tag: String?) -> [String: Any] in
+            let snap = MonokScreenSecurityService.shared.disable(tag: tag)
+            return ["isProtected": snap.isProtected, "activeTags": snap.activeTags, "isScreenCaptured": snap.isScreenCaptured]
+        }
+
+        Function("releaseAllScreenSecurity") { () -> [String: Any] in
+            let snap = MonokScreenSecurityService.shared.releaseAll()
+            return ["isProtected": snap.isProtected, "activeTags": snap.activeTags, "isScreenCaptured": snap.isScreenCaptured]
+        }
+
+        Function("getScreenSecuritySnapshot") { () -> [String: Any] in
+            let snap = MonokScreenSecurityService.shared.snapshot()
+            return ["isProtected": snap.isProtected, "activeTags": snap.activeTags, "isScreenCaptured": snap.isScreenCaptured]
+        }
     }
 }

@@ -1,0 +1,51 @@
+/* Sculpted Solid — Wave 44: ConfirmQueueHost & StepperForm (zero-blur, RTL logical CSS, forced-colors) */
+
+[data-mk-design="solid"] [data-scope="confirm-queue"][data-part="root"] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-inline-size: 420px;
+  padding-block: 18px;
+  padding-inline: 20px;
+  border-radius: var(--mk-solid-radius-card, 16px);
+  background: var(--mk-solid-surface, #ffffff);
+  color: var(--mk-solid-fg-primary, #10131a);
+  box-shadow:
+    inset 0 0 0 1px var(--mk-solid-border-hairline, rgba(16, 19, 26, 0.12)),
+    0 20px 44px -14px rgba(16, 19, 26, 0.24);
+}
+
+[data-mk-design="solid"] [data-scope="confirm-queue"] [data-part="actions"] {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+[data-mk-design="solid"] [data-scope="stepper-form"][data-part="root"] {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+[data-mk-design="solid"] [data-scope="stepper-form"] [data-part="steps"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-mk-design="solid"] [data-scope="stepper-form"] [data-part="footer"] {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+@media (forced-colors: active) {
+  [data-mk-design="solid"] [data-scope="confirm-queue"][data-part="root"],
+  [data-mk-design="solid"] [data-scope="stepper-form"][data-part="root"] {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+}

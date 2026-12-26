@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1",
+  "id": "@community/audit-log-entry",
+  "name": "Audit Log Entry",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok Community Example",
+  "repository": "https://github.com/monok-ui-community/audit-log-entry",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "16th independent community template: zero-blur security/compliance audit log row with actor, action verb, resource target, IP metadata, severity badge, and forced-colors mode.",
+    "useWhen": [
+      "Displaying immutable admin, billing, or security audit trails"
+    ],
+    "avoidWhen": [
+      "Social/product feed items without compliance metadata (use @community/activity-feed-item)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/audit-log-entry/react-web/AuditLogEntry.tsx",
+          "target": "src/components/monok/AuditLogEntry.tsx",
+          "sha256": "d24844cfd4b1d173c57411c4d5759f0138e31371b16161e19d41a06ef6a47c8a"
+        },
+        {
+          "source": "sources/audit-log-entry/react-web/audit-log-entry.css",
+          "target": "src/components/monok/audit-log-entry.css",
+          "sha256": "940e52163351cae57c7684da6d152dfcdce331020069aa6b4bd9ac29faf94cd4"
+        }
+      ],
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "audit-severity",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/audit-log-entry/vue-web/AuditLogEntry.vue",
+          "target": "src/components/monok/AuditLogEntry.vue",
+          "sha256": "af4c552d156758e1db3d6b4b2bab8fd3bb7af8166a71f9b3404beed12346e684"
+        },
+        {
+          "source": "sources/audit-log-entry/react-web/audit-log-entry.css",
+          "target": "src/components/monok/audit-log-entry.css",
+          "sha256": "940e52163351cae57c7684da6d152dfcdce331020069aa6b4bd9ac29faf94cd4"
+        }
+      ],
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "audit-severity",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
+    }
+  ]
+}

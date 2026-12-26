@@ -25,8 +25,10 @@ import monok.core.MonokClipboardService
 import monok.core.MonokDeviceStateService
 import monok.core.MonokKeepAwakeService
 import monok.core.MonokLinkingService
+import monok.core.MonokLocaleService
 import monok.core.MonokNetworkService
 import monok.core.MonokOrientationService
+import monok.core.MonokScreenSecurityService
 import monok.core.OrientationLock
 import monok.core.MonokShareService
 import monok.core.OpenUrlRequest
@@ -376,6 +378,38 @@ class MonokRnNativeModule : Module() {
                 "savedLevel" to snap.savedLevel?.toDouble(),
                 "isOverridden" to snap.isOverridden
             )
+        }
+
+        Function("getLocaleSnapshot") {
+            val snap = MonokLocaleService.currentSnapshot(appContext.currentActivity)
+            mapOf(
+                "languageTag" to snap.languageTag,
+                "languageCode" to snap.languageCode,
+                "regionCode" to snap.regionCode,
+                "isRTL" to snap.isRTL,
+                "uses24HourClock" to snap.uses24HourClock,
+                "currencyCode" to snap.currencyCode
+            )
+        }
+
+        Function("enableScreenSecurity") { tag: String? ->
+            val snap = MonokScreenSecurityService.enable(appContext.currentActivity, tag)
+            mapOf("isProtected" to snap.isProtected, "activeTags" to snap.activeTags, "isScreenCaptured" to snap.isScreenCaptured)
+        }
+
+        Function("disableScreenSecurity") { tag: String? ->
+            val snap = MonokScreenSecurityService.disable(appContext.currentActivity, tag)
+            mapOf("isProtected" to snap.isProtected, "activeTags" to snap.activeTags, "isScreenCaptured" to snap.isScreenCaptured)
+        }
+
+        Function("releaseAllScreenSecurity") {
+            val snap = MonokScreenSecurityService.releaseAll(appContext.currentActivity)
+            mapOf("isProtected" to snap.isProtected, "activeTags" to snap.activeTags, "isScreenCaptured" to snap.isScreenCaptured)
+        }
+
+        Function("getScreenSecuritySnapshot") {
+            val snap = MonokScreenSecurityService.snapshot()
+            mapOf("isProtected" to snap.isProtected, "activeTags" to snap.activeTags, "isScreenCaptured" to snap.isScreenCaptured)
         }
     }
 }

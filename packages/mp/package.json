@@ -116,6 +116,14 @@
       "types": "./dist/shortcut-recorder.d.ts",
       "import": "./dist/shortcut-recorder.js"
     },
+    "./split-button": {
+      "types": "./dist/split-button.d.ts",
+      "import": "./dist/split-button.js"
+    },
+    "./countdown-button": {
+      "types": "./dist/countdown-button.d.ts",
+      "import": "./dist/countdown-button.js"
+    },
     "./sfc/*": "./sfc/*"
   },
   "scripts": {

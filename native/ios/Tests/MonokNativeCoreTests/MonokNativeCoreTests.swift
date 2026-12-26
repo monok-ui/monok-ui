@@ -435,4 +435,40 @@ final class MonokNativeCoreTests: XCTestCase {
         XCTAssertEqual(restored.currentLevel, 0.35)
         XCTAssertEqual(box.writes, [1.0, 0.8, 0.35])
     }
+
+    func testLocaleServiceDetectsRtlTagsAndNormalizesLocale() {
+        XCTAssertTrue(MonokLocaleService.isRtlLanguageCode("ar-SA"))
+        XCTAssertTrue(MonokLocaleService.isRtlLanguageCode("he_IL"))
+        XCTAssertTrue(MonokLocaleService.isRtlLanguageCode("fa"))
+        XCTAssertFalse(MonokLocaleService.isRtlLanguageCode("zh-CN"))
+        XCTAssertFalse(MonokLocaleService.isRtlLanguageCode("en-US"))
+        XCTAssertEqual(MonokLocaleService.normalizeTag("  zh_CN "), "zh-CN")
+        XCTAssertEqual(MonokLocaleService.normalizeTag(""), "en-US")
+
+        let arSnap = MonokLocaleService.shared.currentSnapshot(locale: Locale(identifier: "ar_SA"))
+        XCTAssertTrue(arSnap.isRTL)
+        XCTAssertEqual(arSnap.languageCode, "ar")
+    }
+
+    func testScreenSecurityServiceUsesRefCountedTagLeases() {
+        final class BoolRecorder: @unchecked Sendable {
+            private let lock = NSLock()
+            private var storage: [Bool] = []
+            func append(_ v: Bool) { lock.lock(); storage.append(v); lock.unlock() }
+            var values: [Bool] { lock.lock(); defer { lock.unlock() }; return storage }
+        }
+        let rec = BoolRecorder()
+        let svc = MonokScreenSecurityService(applyProtection: { rec.append($0) }, readCaptured: { true })
+
+        let s1 = svc.enable(tag: "otp")
+        XCTAssertTrue(s1.isProtected)
+        XCTAssertTrue(s1.isScreenCaptured)
+        svc.enable(tag: "api-key")
+        let s2 = svc.disable(tag: "otp")
+        XCTAssertTrue(s2.isProtected)
+        XCTAssertEqual(s2.activeTags, ["api-key"])
+        let cleared = svc.releaseAll()
+        XCTAssertFalse(cleared.isProtected)
+        XCTAssertEqual(rec.values, [true, false])
+    }
 }

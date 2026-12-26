@@ -321,3 +321,16 @@ export {
   type MonokShortcutChangeDetail,
   type MonokShortcutConflictDetail,
 } from './shortcut-recorder.js';
+export {
+  MONOK_SPLIT_BUTTON_TAG,
+  MonokSplitButtonElement,
+  registerMonokSplitButton,
+  type MonokSplitButtonOpenChangeDetail,
+  type MonokSplitButtonPrimaryActionDetail,
+} from './split-button.js';
+export {
+  MONOK_COUNTDOWN_BUTTON_TAG,
+  MonokCountdownButtonElement,
+  registerMonokCountdownButton,
+  type MonokCountdownButtonSendDetail,
+} from './countdown-button.js';

@@ -1,0 +1,61 @@
+/* Sculpted Solid — Wave 43: DisclosureGroup & InlineConfirm (zero-blur, RTL logical CSS, forced-colors) */
+
+[data-mk-design="solid"] [data-scope="disclosure-group"][data-part="root"] {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--mk-solid-radius-card, 14px);
+  background: var(--mk-solid-surface, #ffffff);
+  box-shadow: inset 0 0 0 1px var(--mk-solid-border-hairline, rgba(16, 19, 26, 0.1));
+  overflow: hidden;
+}
+
+[data-mk-design="solid"] [data-scope="disclosure-group"] [data-part="item"] {
+  box-shadow: inset 0 -1px 0 var(--mk-solid-border-hairline, rgba(16, 19, 26, 0.08));
+}
+
+[data-mk-design="solid"] [data-scope="disclosure-group"] [data-part="item"]:last-child {
+  box-shadow: none;
+}
+
+[data-mk-design="solid"] [data-scope="disclosure-group"] [data-part="trigger"] {
+  inline-size: 100%;
+  text-align: start;
+  padding-block: 12px;
+  padding-inline: 16px;
+  border: 0;
+  background: transparent;
+  color: var(--mk-solid-fg-primary, #10131a);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+[data-mk-design="solid"] [data-scope="disclosure-group"] [data-part="panel"] {
+  padding-block-end: 14px;
+  padding-inline: 16px;
+  font-size: 0.88rem;
+  color: var(--mk-solid-fg-secondary, #555e70);
+}
+
+[data-mk-design="solid"] [data-scope="inline-confirm"][data-part="root"] {
+  padding-block: 7px;
+  padding-inline: 14px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--mk-solid-surface-subtle, #f4f6fa);
+  color: var(--mk-solid-fg-primary, #10131a);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+[data-mk-design="solid"] [data-scope="inline-confirm"][data-phase="armed"] {
+  background: var(--mk-solid-danger, #b91c1c);
+  color: #ffffff;
+}
+
+@media (forced-colors: active) {
+  [data-mk-design="solid"] [data-scope="disclosure-group"][data-part="root"],
+  [data-mk-design="solid"] [data-scope="inline-confirm"][data-part="root"] {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+}

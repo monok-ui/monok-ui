@@ -8,6 +8,7 @@ import {
   createIndexBarModel,
   createMpAngleSliderModel,
   createMpColorSwatchModel,
+  createMpCountdownButtonModel,
   createMpGridListModel,
   createMpNavigationRailModel,
   createMpOverlayHost,
@@ -16,6 +17,7 @@ import {
   createMpSearchFieldModel,
   createMpSelectionModel,
   createMpShortcutRecorderModel,
+  createMpSplitButtonModel,
   createMpStopwatchModel,
   createMpTagInputModel,
   createMpTimeFieldModel,
@@ -1909,5 +1911,180 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     unsub();
     rec.setBinding('Ctrl+I');
     expect(seen).toEqual(['', 'Ctrl+B']);
+  });
+
+  it('manages open/close/toggle state and callbacks in createMpSplitButtonModel', () => {
+    const openChanges: boolean[] = [];
+    const onPrimary = vi.fn();
+    const model = createMpSplitButtonModel({
+      onOpenChange: (open) => openChanges.push(open),
+      onPrimaryAction: onPrimary,
+    });
+
+    expect(model.getSnapshot()).toEqual({ open: false, disabled: false });
+    expect(model.closeMenu()).toBe(false);
+    expect(model.openMenu()).toBe(true);
+    expect(model.openMenu()).toBe(false);
+    expect(model.getSnapshot().open).toBe(true);
+
+    // Primary action fires callback and closes open menu
+    expect(model.triggerPrimary()).toBe(true);
+    expect(onPrimary).toHaveBeenCalledTimes(1);
+    expect(model.getSnapshot().open).toBe(false);
+
+    expect(model.toggleMenu()).toBe(true);
+    expect(model.toggleMenu()).toBe(false);
+    expect(openChanges).toEqual([true, false, true, false]);
+  });
+
+  it('handles IME-safe ArrowDown/Escape keyboard transitions in createMpSplitButtonModel', () => {
+    const model = createMpSplitButtonModel();
+
+    expect(model.handleKey('ArrowDown', true)).toBe('ignored');
+    expect(model.handleKey('ArrowDown', false, 229)).toBe('ignored');
+    expect(model.getSnapshot().open).toBe(false);
+
+    expect(model.handleKey('ArrowDown')).toBe('opened');
+    expect(model.getSnapshot().open).toBe(true);
+    expect(model.handleKey('ArrowDown')).toBe('ignored');
+
+    expect(model.handleKey('Escape', true)).toBe('ignored');
+    expect(model.handleKey('Escape', false, 229)).toBe('ignored');
+    expect(model.getSnapshot().open).toBe(true);
+
+    expect(model.handleKey('Escape')).toBe('closed');
+    expect(model.getSnapshot().open).toBe(false);
+  });
+
+  it('enforces disabled guards and closes open menu when disabled in createMpSplitButtonModel', () => {
+    const onOpenChange = vi.fn();
+    const onPrimary = vi.fn();
+    const model = createMpSplitButtonModel({
+      defaultOpen: true,
+      onOpenChange,
+      onPrimaryAction: onPrimary,
+    });
+
+    expect(model.getSnapshot().open).toBe(true);
+    expect(model.setDisabled(true)).toBe(true);
+    expect(model.setDisabled(true)).toBe(false);
+    expect(model.getSnapshot()).toEqual({ open: false, disabled: true });
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+
+    expect(model.openMenu()).toBe(false);
+    expect(model.toggleMenu()).toBe(false);
+    expect(model.triggerPrimary()).toBe(false);
+    expect(model.handleKey('ArrowDown')).toBe('ignored');
+    expect(onPrimary).not.toHaveBeenCalled();
+
+    // Unsubscribe cleanly
+    const seen: boolean[] = [];
+    const unsub = model.subscribe((s) => seen.push(s.open));
+    model.setDisabled(false);
+    model.openMenu();
+    unsub();
+    model.closeMenu();
+    expect(seen).toEqual([false, true]);
+  });
+
+  it('resets to defaultOpen when enabled in createMpSplitButtonModel', () => {
+    const model = createMpSplitButtonModel({ defaultOpen: true });
+    model.closeMenu();
+    expect(model.getSnapshot().open).toBe(false);
+    model.reset();
+    expect(model.getSnapshot().open).toBe(true);
+  });
+
+  it('defaults cooldown to 60s and formats displayLabel in createMpCountdownButtonModel', () => {
+    const model = createMpCountdownButtonModel();
+    expect(model.getSnapshot()).toEqual({
+      cooldownSeconds: 60,
+      remainingSeconds: 0,
+      coolingDown: false,
+      disabled: false,
+      buttonDisabled: false,
+      idleLabel: 'Send code',
+      displayLabel: 'Send code',
+    });
+
+    const invalid = createMpCountdownButtonModel({ cooldownSeconds: Number.NaN, idleLabel: '  ' });
+    expect(invalid.getSnapshot().cooldownSeconds).toBe(60);
+    expect(invalid.getSnapshot().idleLabel).toBe('Send code');
+  });
+
+  it('triggers cooldown, ticks deterministically, fires onComplete, and resets in createMpCountdownButtonModel', () => {
+    const onSend = vi.fn();
+    const onComplete = vi.fn();
+    const model = createMpCountdownButtonModel({
+      cooldownSeconds: 3,
+      idleLabel: 'Send OTP',
+      onSend,
+      onComplete,
+    });
+
+    // Tick while idle is ignored
+    expect(model.tick(1)).toBe(false);
+    expect(model.trigger()).toBe(true);
+    expect(onSend).toHaveBeenCalledTimes(1);
+    expect(model.getSnapshot()).toMatchObject({
+      remainingSeconds: 3,
+      coolingDown: true,
+      buttonDisabled: true,
+      displayLabel: 'Send OTP (3s)',
+    });
+
+    // Re-trigger during cooldown is ignored
+    expect(model.trigger()).toBe(false);
+    expect(onSend).toHaveBeenCalledTimes(1);
+
+    // Invalid ticks are ignored
+    expect(model.tick(0)).toBe(false);
+    expect(model.tick(-2)).toBe(false);
+    expect(model.tick(Number.NaN)).toBe(false);
+
+    expect(model.tick(1)).toBe(true);
+    expect(model.getSnapshot().displayLabel).toBe('Send OTP (2s)');
+    expect(onComplete).not.toHaveBeenCalled();
+
+    expect(model.tick(5)).toBe(true);
+    expect(onComplete).toHaveBeenCalledTimes(1);
+    expect(model.getSnapshot()).toMatchObject({
+      remainingSeconds: 0,
+      coolingDown: false,
+      buttonDisabled: false,
+      displayLabel: 'Send OTP',
+    });
+
+    model.trigger();
+    model.reset();
+    expect(model.getSnapshot().coolingDown).toBe(false);
+    expect(model.getSnapshot().remainingSeconds).toBe(0);
+  });
+
+  it('respects disabled state and rejects triggers in createMpCountdownButtonModel', () => {
+    const onSend = vi.fn();
+    const model = createMpCountdownButtonModel({ disabled: true, cooldownSeconds: 10, onSend });
+    expect(model.getSnapshot().buttonDisabled).toBe(true);
+    expect(model.trigger()).toBe(false);
+    expect(onSend).not.toHaveBeenCalled();
+
+    expect(model.setDisabled(false)).toBe(true);
+    expect(model.setCooldownSeconds(15)).toBe(true);
+    expect(model.setIdleLabel('Resend')).toBe(true);
+    expect(model.getSnapshot().cooldownSeconds).toBe(15);
+    expect(model.getSnapshot().idleLabel).toBe('Resend');
+    expect(model.trigger()).toBe(true);
+    expect(model.getSnapshot().displayLabel).toBe('Resend (15s)');
+  });
+
+  it('notifies and unsubscribes cleanly in createMpCountdownButtonModel', () => {
+    const seen: string[] = [];
+    const model = createMpCountdownButtonModel({ cooldownSeconds: 2, idleLabel: 'Go' });
+    const unsub = model.subscribe((snap) => seen.push(snap.displayLabel));
+    model.trigger();
+    model.tick(1);
+    unsub();
+    model.tick(1);
+    expect(seen).toEqual(['Go (2s)', 'Go (1s)']);
   });
 });

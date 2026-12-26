@@ -154,6 +154,14 @@
     "./wave42": {
       "types": "./dist/wave42.d.ts",
       "import": "./dist/wave42.js"
+    },
+    "./wave43": {
+      "types": "./dist/wave43.d.ts",
+      "import": "./dist/wave43.js"
+    },
+    "./wave44": {
+      "types": "./dist/wave44.d.ts",
+      "import": "./dist/wave44.js"
     }
   },
   "scripts": {

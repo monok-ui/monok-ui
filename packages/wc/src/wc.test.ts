@@ -13,6 +13,7 @@ import {
   MONOK_CODE_BLOCK_TAG,
   MONOK_COLOR_SWATCH_PICKER_TAG,
   MONOK_COPY_BUTTON_TAG,
+  MONOK_COUNTDOWN_BUTTON_TAG,
   MONOK_COUNTDOWN_TAG,
   MONOK_DIALOG_TAG,
   MONOK_EDITABLE_TAG,
@@ -39,6 +40,7 @@ import {
   MONOK_SEARCH_FIELD_TAG,
   MONOK_SHORTCUT_RECORDER_TAG,
   MONOK_SLIDER_TAG,
+  MONOK_SPLIT_BUTTON_TAG,
   MONOK_STEPS_BAR_TAG,
   MONOK_STOPWATCH_TAG,
   MONOK_SWITCH_TAG,
@@ -64,6 +66,7 @@ import {
   registerMonokColorSwatchPicker,
   registerMonokCopyButton,
   registerMonokCountdown,
+  registerMonokCountdownButton,
   registerMonokDialog,
   registerMonokEditable,
   registerMonokEmptyState,
@@ -89,6 +92,7 @@ import {
   registerMonokSearchField,
   registerMonokShortcutRecorder,
   registerMonokSlider,
+  registerMonokSplitButton,
   registerMonokStepsBar,
   registerMonokStopwatch,
   registerMonokSwitch,
@@ -117,6 +121,8 @@ import {
   type MonokColorSwatchChangeDetail,
   type MonokColorSwatchPickerElement,
   type MonokCopyButtonElement,
+  type MonokCountdownButtonElement,
+  type MonokCountdownButtonSendDetail,
   type MonokCountdownElement,
   type MonokDialogElement,
   type MonokEditableCancelDetail,
@@ -158,6 +164,9 @@ import {
   type MonokShortcutConflictDetail,
   type MonokShortcutRecorderElement,
   type MonokSliderElement,
+  type MonokSplitButtonElement,
+  type MonokSplitButtonOpenChangeDetail,
+  type MonokSplitButtonPrimaryActionDetail,
   type MonokStepsBarElement,
   type MonokStopwatchChangeDetail,
   type MonokStopwatchElement,
@@ -229,6 +238,8 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     registerMonokGridList();
     registerMonokStopwatch();
     registerMonokShortcutRecorder();
+    registerMonokSplitButton();
+    registerMonokCountdownButton();
     document.body.innerHTML = '';
   });
 
@@ -4216,5 +4227,288 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     trigger.click();
     expect(rec.recording).toBe(false);
     expect(trigger.disabled).toBe(true);
+  });
+
+  it('registers mk-wc-split-button and mk-wc-countdown-button idempotently', () => {
+    expect(customElements.get(MONOK_SPLIT_BUTTON_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_COUNTDOWN_BUTTON_TAG)).toBeDefined();
+    expect(registerMonokSplitButton()).toBe(false);
+    expect(registerMonokCountdownButton()).toBe(false);
+  });
+
+  it('enhances mk-wc-split-button non-destructively and emits mk-primary-action and mk-open-change', () => {
+    const split = document.createElement(MONOK_SPLIT_BUTTON_TAG) as MonokSplitButtonElement;
+    split.setAttribute('label', 'Publish options');
+    const primary = document.createElement('button');
+    primary.type = 'button';
+    primary.setAttribute('data-part', 'primary');
+    primary.textContent = 'Publish';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.setAttribute('data-part', 'toggle');
+    toggle.textContent = '▾';
+    const menu = document.createElement('ul');
+    menu.id = 'publish-menu';
+    menu.setAttribute('data-part', 'menu');
+    const item1 = document.createElement('button');
+    item1.type = 'button';
+    item1.setAttribute('role', 'menuitem');
+    item1.textContent = 'Save draft';
+    const item2 = document.createElement('button');
+    item2.type = 'button';
+    item2.setAttribute('role', 'menuitem');
+    item2.textContent = 'Schedule';
+    menu.append(item1, item2);
+    split.append(primary, toggle, menu);
+    document.body.appendChild(split);
+
+    expect(split.firstChild).toBe(primary);
+    expect(toggle.getAttribute('aria-haspopup')).toBe('menu');
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(toggle.getAttribute('aria-controls')).toBe('publish-menu');
+    expect(menu.hidden).toBe(true);
+
+    const primaryEvents: MonokSplitButtonPrimaryActionDetail[] = [];
+    const openEvents: MonokSplitButtonOpenChangeDetail[] = [];
+    split.addEventListener('mk-primary-action', (ev) => {
+      primaryEvents.push((ev as CustomEvent<MonokSplitButtonPrimaryActionDetail>).detail);
+    });
+    split.addEventListener('mk-open-change', (ev) => {
+      openEvents.push((ev as CustomEvent<MonokSplitButtonOpenChangeDetail>).detail);
+    });
+
+    primary.click();
+    expect(primaryEvents).toEqual([{ label: 'Publish' }]);
+    expect(openEvents).toEqual([]);
+
+    toggle.click();
+    expect(split.open).toBe(true);
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    expect(menu.hidden).toBe(false);
+    expect(openEvents).toEqual([{ open: true }]);
+
+    // Clicking a menu item closes the menu non-destructively
+    item1.click();
+    expect(split.open).toBe(false);
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(menu.hidden).toBe(true);
+    expect(menu.contains(item1)).toBe(true);
+    expect(openEvents).toEqual([{ open: true }, { open: false }]);
+  });
+
+  it('opens on ArrowDown, closes on Escape, and is IME-safe on mk-wc-split-button', () => {
+    const split = document.createElement(MONOK_SPLIT_BUTTON_TAG) as MonokSplitButtonElement;
+    const primary = document.createElement('button');
+    primary.type = 'button';
+    primary.setAttribute('data-part', 'primary');
+    primary.textContent = 'Deploy';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.setAttribute('data-part', 'toggle');
+    const menu = document.createElement('div');
+    menu.setAttribute('data-part', 'menu');
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.setAttribute('role', 'menuitem');
+    item.textContent = 'Deploy preview';
+    menu.appendChild(item);
+    split.append(primary, toggle, menu);
+    document.body.appendChild(split);
+
+    const openEvents: boolean[] = [];
+    split.addEventListener('mk-open-change', (ev) => {
+      openEvents.push((ev as CustomEvent<MonokSplitButtonOpenChangeDetail>).detail.open);
+    });
+
+    // IME composing events must be ignored
+    toggle.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowDown', isComposing: true, bubbles: true, cancelable: true })
+    );
+    toggle.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowDown', keyCode: 229, bubbles: true, cancelable: true })
+    );
+    expect(split.open).toBe(false);
+
+    // ArrowDown opens menu and moves focus to first item
+    toggle.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true })
+    );
+    expect(split.open).toBe(true);
+    expect(document.activeElement).toBe(item);
+
+    // IME Escape must not close menu
+    item.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', isComposing: true, bubbles: true, cancelable: true })
+    );
+    expect(split.open).toBe(true);
+
+    // Escape closes menu and restores focus to toggle
+    item.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })
+    );
+    expect(split.open).toBe(false);
+    expect(document.activeElement).toBe(toggle);
+    expect(openEvents).toEqual([true, false]);
+  });
+
+  it('guards disconnected attributeChangedCallback and disabled state on mk-wc-split-button', () => {
+    const split = document.createElement(MONOK_SPLIT_BUTTON_TAG) as MonokSplitButtonElement;
+    split.setAttribute('open', '');
+    expect(split.getAttribute('data-state')).toBeNull();
+    expect(split.getAttribute('data-scope')).toBeNull();
+
+    const primary = document.createElement('button');
+    primary.type = 'button';
+    primary.setAttribute('data-part', 'primary');
+    primary.textContent = 'Run';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.setAttribute('data-part', 'toggle');
+    const menu = document.createElement('div');
+    menu.setAttribute('data-part', 'menu');
+    split.append(primary, toggle, menu);
+    document.body.appendChild(split);
+
+    expect(split.open).toBe(true);
+    split.setAttribute('disabled', '');
+    expect(split.open).toBe(false);
+    expect(primary.disabled).toBe(true);
+    expect(toggle.disabled).toBe(true);
+    expect(menu.hidden).toBe(true);
+    expect(split.openMenu()).toBe(false);
+
+    // Disconnect and mutate attributes: no state stamping while disconnected
+    split.remove();
+    split.removeAttribute('disabled');
+    expect(split.getAttribute('data-disabled')).toBe('true');
+  });
+
+  it('runs cooldown countdown, disables button, emits mk-send, and resets on mk-wc-countdown-button', () => {
+    vi.useFakeTimers();
+    try {
+      const cd = document.createElement(MONOK_COUNTDOWN_BUTTON_TAG) as MonokCountdownButtonElement;
+      cd.setAttribute('cooldown', '3');
+      cd.setAttribute('idle-label', 'Send OTP');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('data-part', 'button');
+      btn.textContent = 'Send OTP';
+      cd.appendChild(btn);
+      document.body.appendChild(cd);
+
+      const sent: MonokCountdownButtonSendDetail[] = [];
+      cd.addEventListener('mk-send', (ev) => {
+        sent.push((ev as CustomEvent<MonokCountdownButtonSendDetail>).detail);
+      });
+
+      expect(cd.coolingDown).toBe(false);
+      expect(cd.remainingSeconds).toBe(0);
+      expect(btn.disabled).toBe(false);
+
+      btn.click();
+      expect(cd.coolingDown).toBe(true);
+      expect(cd.remainingSeconds).toBe(3);
+      expect(btn.disabled).toBe(true);
+      expect(btn.textContent).toBe('Send OTP (3s)');
+      expect(sent).toEqual([{ cooldown: 3, remainingSeconds: 3 }]);
+
+      // Re-trigger while cooling down is a no-op
+      expect(cd.trigger()).toBe(false);
+      expect(sent).toHaveLength(1);
+
+      vi.advanceTimersByTime(1000);
+      expect(cd.remainingSeconds).toBe(2);
+      expect(btn.textContent).toBe('Send OTP (2s)');
+
+      vi.advanceTimersByTime(2000);
+      expect(cd.coolingDown).toBe(false);
+      expect(cd.remainingSeconds).toBe(0);
+      expect(btn.disabled).toBe(false);
+      expect(btn.textContent).toBe('Send OTP');
+
+      // Reset cancels active cooldown immediately
+      expect(cd.trigger()).toBe(true);
+      expect(cd.coolingDown).toBe(true);
+      cd.reset();
+      expect(cd.coolingDown).toBe(false);
+      expect(cd.remainingSeconds).toBe(0);
+      expect(btn.disabled).toBe(false);
+      expect(btn.textContent).toBe('Send OTP');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('defaults cooldown to 60 and supports host fallback on mk-wc-countdown-button', () => {
+    vi.useFakeTimers();
+    try {
+      const cd = document.createElement(MONOK_COUNTDOWN_BUTTON_TAG) as MonokCountdownButtonElement;
+      cd.textContent = 'Resend link';
+      document.body.appendChild(cd);
+
+      expect(cd.cooldown).toBe(60);
+      expect(cd.getAttribute('role')).toBe('button');
+
+      cd.click();
+      expect(cd.coolingDown).toBe(true);
+      expect(cd.remainingSeconds).toBe(60);
+      expect(cd.getAttribute('aria-disabled')).toBe('true');
+      expect(cd.textContent).toBe('Resend link (60s)');
+
+      vi.advanceTimersByTime(5000);
+      expect(cd.remainingSeconds).toBe(55);
+      expect(cd.textContent).toBe('Resend link (55s)');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('cleans up interval on disconnectedCallback and respects disabled on mk-wc-countdown-button', () => {
+    vi.useFakeTimers();
+    try {
+      const cd = document.createElement(MONOK_COUNTDOWN_BUTTON_TAG) as MonokCountdownButtonElement;
+      cd.setAttribute('cooldown', '5');
+      cd.setAttribute('idle-label', 'Verify');
+      document.body.appendChild(cd);
+
+      expect(cd.trigger()).toBe(true);
+      vi.advanceTimersByTime(1000);
+      expect(cd.remainingSeconds).toBe(4);
+
+      cd.remove();
+      expect(cd.coolingDown).toBe(false);
+      vi.advanceTimersByTime(10000);
+      expect(cd.remainingSeconds).toBe(4);
+
+      // Disconnected attribute mutation does not stamp data attributes
+      cd.setAttribute('cooldown', '12');
+      expect(cd.getAttribute('data-cooldown')).toBe('5');
+
+      // Disabled prevents trigger after reconnect
+      cd.setAttribute('disabled', '');
+      document.body.appendChild(cd);
+      expect(cd.trigger()).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('handles non-finite cooldown fallback and preserves child markup on mk-wc-countdown-button', () => {
+    const cd = document.createElement(MONOK_COUNTDOWN_BUTTON_TAG) as MonokCountdownButtonElement;
+    cd.setAttribute('cooldown', 'invalid');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.setAttribute('data-part', 'button');
+    const icon = document.createElement('span');
+    icon.textContent = '✉';
+    btn.appendChild(icon);
+    cd.appendChild(btn);
+    document.body.appendChild(cd);
+
+    expect(cd.cooldown).toBe(60);
+    expect(cd.trigger()).toBe(true);
+    expect(cd.remainingSeconds).toBe(60);
+    expect(btn.contains(icon)).toBe(true);
+    cd.reset();
   });
 });

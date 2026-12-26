@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui/monok-ui",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "50 Tier-2 non-destructive Light DOM Web Components milestone (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength, callout, time-field, search-field, color-swatch-picker, navigation-rail, range-slider, angle-slider, grid-list, stopwatch, shortcut-recorder) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.",
+    "summary": "52 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength, callout, time-field, search-field, color-swatch-picker, navigation-rail, range-slider, angle-slider, grid-list, stopwatch, shortcut-recorder, split-button, countdown-button) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.",
     "useWhen": ["Integrating Sculpted Solid primitives into Svelte 5, SolidJS, Astro, Angular, or plain HTML without wrapper overhead"],
     "avoidWhen": ["React or Vue applications where Tier-1 packages (@monok-ui/react, @monok-ui/vue) provide tighter ergonomics"]
   },
@@ -34,7 +34,7 @@
         "mk-wc-live-region", "mk-wc-scroll-area", "mk-wc-error-summary", "mk-wc-kbd-shortcut",
         "mk-wc-wizard", "mk-wc-metric-tile", "mk-wc-steps-bar", "mk-wc-history-controls",
         "mk-wc-meter", "mk-wc-toolbar", "mk-wc-breadcrumbs", "mk-wc-tag-input",
-        "mk-wc-fieldset", "mk-wc-reorder-list", "mk-wc-read-more", "mk-wc-password-strength", "mk-wc-callout", "mk-wc-time-field", "mk-wc-search-field", "mk-wc-color-swatch-picker", "mk-wc-navigation-rail", "mk-wc-range-slider", "mk-wc-angle-slider", "mk-wc-grid-list", "mk-wc-stopwatch", "mk-wc-shortcut-recorder", "light-dom", "ssr-hydration-safe"
+        "mk-wc-fieldset", "mk-wc-reorder-list", "mk-wc-read-more", "mk-wc-password-strength", "mk-wc-callout", "mk-wc-time-field", "mk-wc-search-field", "mk-wc-color-swatch-picker", "mk-wc-navigation-rail", "mk-wc-range-slider", "mk-wc-angle-slider", "mk-wc-grid-list", "mk-wc-stopwatch", "mk-wc-shortcut-recorder", "mk-wc-split-button", "mk-wc-countdown-button", "light-dom", "ssr-hydration-safe"
       ]
     }
   ]

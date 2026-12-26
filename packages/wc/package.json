@@ -513,6 +513,26 @@
       "types": "./dist/shortcut-recorder-register.d.ts",
       "import": "./dist/shortcut-recorder-register.js",
       "default": "./dist/shortcut-recorder-register.js"
+    },
+    "./split-button": {
+      "types": "./dist/split-button.d.ts",
+      "import": "./dist/split-button.js",
+      "default": "./dist/split-button.js"
+    },
+    "./split-button/register": {
+      "types": "./dist/split-button-register.d.ts",
+      "import": "./dist/split-button-register.js",
+      "default": "./dist/split-button-register.js"
+    },
+    "./countdown-button": {
+      "types": "./dist/countdown-button.d.ts",
+      "import": "./dist/countdown-button.js",
+      "default": "./dist/countdown-button.js"
+    },
+    "./countdown-button/register": {
+      "types": "./dist/countdown-button-register.d.ts",
+      "import": "./dist/countdown-button-register.js",
+      "default": "./dist/countdown-button-register.js"
     }
   },
   "files": [

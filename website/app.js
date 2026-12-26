@@ -60,15 +60,15 @@ const LOCALE_STRINGS = {
     packCompareTitle: 'Design Packs',
     packCompareSub: 'Isolated CSS token layers — mix safely on one page',
     packSolidName: 'Sculpted Solid',
-    packSolidSpec: '33 CSS · zero-blur',
+    packSolidSpec: '35 CSS · zero-blur',
     packSolidDesc:
       'Tactile zero-blur surfaces with inset top highlights and Crisp / Matte / Warm presets.',
     packEditorialName: 'Editorial',
-    packEditorialSpec: '32 CSS · zero-blur',
+    packEditorialSpec: '34 CSS · zero-blur',
     packEditorialDesc:
       'Ink & serif hairlines, zero corner radii, and calm editorial motion with zero blur.',
     packGlassName: 'Liquid Glass',
-    packGlassSpec: '31 CSS · optical + fallbacks',
+    packGlassSpec: '33 CSS · optical + fallbacks',
     packGlassDesc:
       'Optional specular lens surfaces with reduced-transparency, no-supports, and forced-colors fallbacks.',
     trustMitLabel: 'MIT',
@@ -136,13 +136,13 @@ const LOCALE_STRINGS = {
     packCompareTitle: '设计包对比',
     packCompareSub: '严格隔离的 CSS Token 层，可在同一页面安全混用',
     packSolidName: 'Sculpted Solid',
-    packSolidSpec: '33 CSS · 零模糊',
+    packSolidSpec: '35 CSS · 零模糊',
     packSolidDesc: '零模糊实体立体表面，内置 Crisp / Matte / Warm 三套预设。',
     packEditorialName: 'Editorial',
-    packEditorialSpec: '32 CSS · 零模糊',
+    packEditorialSpec: '34 CSS · 零模糊',
     packEditorialDesc: '墨水与衬线细线排版、零圆角与克制动效，全程零模糊。',
     packGlassName: 'Liquid Glass',
-    packGlassSpec: '31 CSS · 光学 + 降级',
+    packGlassSpec: '33 CSS · 光学 + 降级',
     packGlassDesc: '可选高光透镜表面，内置降透明度、无 supports 与 forced-colors 完整降级。',
     trustMitLabel: 'MIT',
     trustMitDetail: '100% 开源许可',
@@ -209,13 +209,13 @@ const LOCALE_STRINGS = {
     packCompareTitle: 'مقارنة حزم التصميم',
     packCompareSub: 'طبقات CSS معزولة بالكامل يمكن مزجها بأمان في صفحة واحدة',
     packSolidName: 'Sculpted Solid',
-    packSolidSpec: '33 CSS · بدون تمويه',
+    packSolidSpec: '35 CSS · بدون تمويه',
     packSolidDesc: 'أسطح ملموسة بدون تمويه مع إعدادات Crisp وMatte وWarm.',
     packEditorialName: 'Editorial',
-    packEditorialSpec: '32 CSS · بدون تمويه',
+    packEditorialSpec: '34 CSS · بدون تمويه',
     packEditorialDesc: 'خطوط تحريرية دقيقة وزوايا حادة وحركة هادئة بدون تمويه.',
     packGlassName: 'Liquid Glass',
-    packGlassSpec: '31 CSS · بصري + بدائل',
+    packGlassSpec: '33 CSS · بصري + بدائل',
     packGlassDesc: 'أسطح بصرية اختيارية مع بدائل كاملة لتقليل الشفافية والتباين العالي.',
     trustMitLabel: 'MIT',
     trustMitDetail: 'مفتوح المصدر 100%',
@@ -1100,6 +1100,51 @@ function renderAiRow(label, entries) {
   ]);
 }
 
+function getFocusableElements(container) {
+  if (!container) return [];
+  const selector = [
+    'button:not([disabled])',
+    'a[href]',
+    'input:not([disabled])',
+    'select:not([disabled])',
+    'textarea:not([disabled])',
+    '[tabindex]:not([tabindex="-1"])',
+  ].join(', ');
+  const candidates = container.querySelectorAll(selector);
+  const result = [];
+  for (const node of candidates) {
+    if (!(node instanceof HTMLElement)) continue;
+    if (node.hidden || node.closest('[hidden]')) continue;
+    if (node.getAttribute('aria-hidden') === 'true') continue;
+    if (node.getAttribute('disabled') !== null) continue;
+    result.push(node);
+  }
+  return result;
+}
+
+function trapFocusInModal(modal, event) {
+  if (!modal || modal.hidden || event.key !== 'Tab') return;
+  const content = modal.querySelector('[data-part="content"]') || modal;
+  const focusable = getFocusableElements(content);
+  if (focusable.length === 0) {
+    event.preventDefault();
+    if (content instanceof HTMLElement) content.focus();
+    return;
+  }
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  const active = document.activeElement;
+  if (event.shiftKey) {
+    if (!content.contains(active) || active === first || active === content) {
+      event.preventDefault();
+      last.focus();
+    }
+  } else if (!content.contains(active) || active === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
 function openModalBackdrop(backdrop) {
   if (!backdrop) return;
   state.lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -1134,7 +1179,11 @@ function closeModalBackdrop(backdrop) {
   if (!anyOpen) {
     document.body.classList.remove('mk-modal-open');
   }
-  if (state.lastFocused && typeof state.lastFocused.focus === 'function') {
+  if (
+    state.lastFocused &&
+    state.lastFocused.isConnected !== false &&
+    typeof state.lastFocused.focus === 'function'
+  ) {
     state.lastFocused.focus();
     state.lastFocused = null;
   }
@@ -1674,6 +1723,20 @@ function bindEvents() {
         searchInput.focus();
         searchInput.select();
       }
+      return;
+    }
+
+    const activeModal =
+      detailModal && !detailModal.hidden
+        ? detailModal
+        : requestModal && !requestModal.hidden
+          ? requestModal
+          : shortcutsModal && !shortcutsModal.hidden
+            ? shortcutsModal
+            : null;
+
+    if (event.key === 'Tab' && activeModal) {
+      trapFocusInModal(activeModal, event);
       return;
     }
 

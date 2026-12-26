@@ -370,6 +370,22 @@
     "./countdown-button": {
       "types": "./dist/machines/countdown-button.d.ts",
       "import": "./dist/machines/countdown-button.js"
+    },
+    "./disclosure-group": {
+      "types": "./dist/machines/disclosure-group.d.ts",
+      "import": "./dist/machines/disclosure-group.js"
+    },
+    "./inline-confirm": {
+      "types": "./dist/machines/inline-confirm.d.ts",
+      "import": "./dist/machines/inline-confirm.js"
+    },
+    "./confirm-queue": {
+      "types": "./dist/machines/confirm-queue.d.ts",
+      "import": "./dist/machines/confirm-queue.js"
+    },
+    "./stepper-form": {
+      "types": "./dist/machines/stepper-form.d.ts",
+      "import": "./dist/machines/stepper-form.js"
     }
   },
   "scripts": {

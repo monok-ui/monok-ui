@@ -43,7 +43,14 @@ import {
   BrightnessSnapshot,
   SetBrightness,
   RestoreBrightness,
-  GetBrightnessSnapshot
+  GetBrightnessSnapshot,
+  LocaleSnapshot,
+  GetLocaleSnapshot,
+  ScreenSecuritySnapshot,
+  EnableScreenSecurity,
+  DisableScreenSecurity,
+  ReleaseAllScreenSecurity,
+  GetScreenSecuritySnapshot
 } from '../interface.uts';
 import {
   MonokHapticsService,
@@ -71,6 +78,8 @@ import {
   OrientationLock as SwiftOrientationLock,
   MonokDeviceStateService,
   MonokBrightnessService,
+  MonokLocaleService,
+  MonokScreenSecurityService,
   MonokThemePayload as SwiftThemePayload
 } from 'MonokNativeCore';
 
@@ -408,4 +417,36 @@ export const getBrightnessSnapshot: GetBrightnessSnapshot = function (): Brightn
     savedLevel: snap.savedLevel,
     isOverridden: snap.isOverridden
   };
+};
+
+export const getLocaleSnapshot: GetLocaleSnapshot = function (): LocaleSnapshot {
+  const snap = MonokLocaleService.shared.currentSnapshot();
+  return {
+    languageTag: snap.languageTag,
+    languageCode: snap.languageCode,
+    regionCode: snap.regionCode,
+    isRTL: snap.isRTL,
+    uses24HourClock: snap.uses24HourClock,
+    currencyCode: snap.currencyCode
+  };
+};
+
+export const enableScreenSecurity: EnableScreenSecurity = function (tag?: string): ScreenSecuritySnapshot {
+  const snap = MonokScreenSecurityService.shared.enable(tag: tag ?? null);
+  return { isProtected: snap.isProtected, activeTags: snap.activeTags, isScreenCaptured: snap.isScreenCaptured };
+};
+
+export const disableScreenSecurity: DisableScreenSecurity = function (tag?: string): ScreenSecuritySnapshot {
+  const snap = MonokScreenSecurityService.shared.disable(tag: tag ?? null);
+  return { isProtected: snap.isProtected, activeTags: snap.activeTags, isScreenCaptured: snap.isScreenCaptured };
+};
+
+export const releaseAllScreenSecurity: ReleaseAllScreenSecurity = function (): ScreenSecuritySnapshot {
+  const snap = MonokScreenSecurityService.shared.releaseAll();
+  return { isProtected: snap.isProtected, activeTags: snap.activeTags, isScreenCaptured: snap.isScreenCaptured };
+};
+
+export const getScreenSecuritySnapshot: GetScreenSecuritySnapshot = function (): ScreenSecuritySnapshot {
+  const snap = MonokScreenSecurityService.shared.snapshot();
+  return { isProtected: snap.isProtected, activeTags: snap.activeTags, isScreenCaptured: snap.isScreenCaptured };
 };

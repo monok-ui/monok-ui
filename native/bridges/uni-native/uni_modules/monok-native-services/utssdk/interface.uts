@@ -218,3 +218,25 @@ export type BrightnessSnapshot = {
 export type SetBrightness = (level: number) => BrightnessSnapshot;
 export type RestoreBrightness = () => BrightnessSnapshot;
 export type GetBrightnessSnapshot = () => BrightnessSnapshot;
+
+export type LocaleSnapshot = {
+  languageTag: string;
+  languageCode: string;
+  regionCode: string | null;
+  isRTL: boolean;
+  uses24HourClock: boolean;
+  currencyCode: string | null;
+};
+
+export type GetLocaleSnapshot = () => LocaleSnapshot;
+
+export type ScreenSecuritySnapshot = {
+  isProtected: boolean;
+  activeTags: string[];
+  isScreenCaptured: boolean;
+};
+
+export type EnableScreenSecurity = (tag?: string) => ScreenSecuritySnapshot;
+export type DisableScreenSecurity = (tag?: string) => ScreenSecuritySnapshot;
+export type ReleaseAllScreenSecurity = () => ScreenSecuritySnapshot;
+export type GetScreenSecuritySnapshot = () => ScreenSecuritySnapshot;

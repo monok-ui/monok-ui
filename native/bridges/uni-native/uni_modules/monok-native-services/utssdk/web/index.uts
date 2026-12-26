@@ -39,7 +39,14 @@ import {
   BrightnessSnapshot,
   SetBrightness,
   RestoreBrightness,
-  GetBrightnessSnapshot
+  GetBrightnessSnapshot,
+  LocaleSnapshot,
+  GetLocaleSnapshot,
+  ScreenSecuritySnapshot,
+  EnableScreenSecurity,
+  DisableScreenSecurity,
+  ReleaseAllScreenSecurity,
+  GetScreenSecuritySnapshot
 } from '../interface.uts';
 
 export const triggerHaptic: TriggerHaptic = function (_style: MonokHapticStyle): boolean {
@@ -191,4 +198,30 @@ export const restoreBrightness: RestoreBrightness = function (): BrightnessSnaps
 
 export const getBrightnessSnapshot: GetBrightnessSnapshot = function (): BrightnessSnapshot {
   return { currentLevel: null, savedLevel: null, isOverridden: false };
+};
+
+export const getLocaleSnapshot: GetLocaleSnapshot = function (): LocaleSnapshot {
+  const tag = typeof navigator !== 'undefined' && navigator.language ? navigator.language : 'en-US';
+  const lang = tag.split('-')[0].toLowerCase();
+  return {
+    languageTag: tag,
+    languageCode: lang,
+    regionCode: tag.split('-')[1] ?? null,
+    isRTL: lang == 'ar' || lang == 'he' || lang == 'fa' || lang == 'ur',
+    uses24HourClock: false,
+    currencyCode: null
+  };
+};
+
+export const enableScreenSecurity: EnableScreenSecurity = function (): ScreenSecuritySnapshot {
+  return { isProtected: false, activeTags: [], isScreenCaptured: false };
+};
+export const disableScreenSecurity: DisableScreenSecurity = function (): ScreenSecuritySnapshot {
+  return { isProtected: false, activeTags: [], isScreenCaptured: false };
+};
+export const releaseAllScreenSecurity: ReleaseAllScreenSecurity = function (): ScreenSecuritySnapshot {
+  return { isProtected: false, activeTags: [], isScreenCaptured: false };
+};
+export const getScreenSecuritySnapshot: GetScreenSecuritySnapshot = function (): ScreenSecuritySnapshot {
+  return { isProtected: false, activeTags: [], isScreenCaptured: false };
 };

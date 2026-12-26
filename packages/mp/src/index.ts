@@ -24,3 +24,5 @@ export * from './angle-slider.js';
 export * from './grid-list.js';
 export * from './stopwatch.js';
 export * from './shortcut-recorder.js';
+export * from './split-button.js';
+export * from './countdown-button.js';

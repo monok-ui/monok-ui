@@ -232,6 +232,21 @@ export interface BrightnessSnapshot {
   isOverridden: boolean;
 }
 
+export interface LocaleSnapshot {
+  languageTag: string;
+  languageCode: string;
+  regionCode: string | null;
+  isRTL: boolean;
+  uses24HourClock: boolean;
+  currencyCode: string | null;
+}
+
+export interface ScreenSecuritySnapshot {
+  isProtected: boolean;
+  activeTags: string[];
+  isScreenCaptured: boolean;
+}
+
 export interface MonokRnNativeModuleInterface {
   isAvailable(): boolean;
   triggerHaptic(style: HapticStyle): boolean;
@@ -259,6 +274,11 @@ export interface MonokRnNativeModuleInterface {
   setBrightness?(level: number): BrightnessSnapshot;
   restoreBrightness?(): BrightnessSnapshot;
   getBrightnessSnapshot?(): BrightnessSnapshot;
+  getLocaleSnapshot?(): LocaleSnapshot;
+  enableScreenSecurity?(tag?: string): ScreenSecuritySnapshot;
+  disableScreenSecurity?(tag?: string): ScreenSecuritySnapshot;
+  releaseAllScreenSecurity?(): ScreenSecuritySnapshot;
+  getScreenSecuritySnapshot?(): ScreenSecuritySnapshot;
   addListener?(
     eventName: 'onActionSheetEvent',
     listener: (event: ActionSheetEvent) => void
@@ -999,6 +1019,76 @@ export function createNativeBrightnessService(
       if (!available || !bridge?.getBrightnessSnapshot) return emptySnap;
       try {
         return { ...bridge.getBrightnessSnapshot(), usedNative: true };
+      } catch {
+        return emptySnap;
+      }
+    },
+  };
+}
+
+/**
+ * Reads `MonokLocaleService` BCP-47 locale, RTL direction, 24h clock, and currency metadata.
+ * Safe `en-US` LTR fallback when native bridge is absent.
+ */
+export function getNativeLocaleSnapshot(
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): LocaleSnapshot & { usedNative: boolean } {
+  const fallback = {
+    languageTag: 'en-US',
+    languageCode: 'en',
+    regionCode: 'US',
+    isRTL: false,
+    uses24HourClock: false,
+    currencyCode: 'USD',
+    usedNative: false,
+  };
+  if (!isNativeServiceAvailable(bridge) || !bridge?.getLocaleSnapshot) return fallback;
+  try {
+    return { ...bridge.getLocaleSnapshot(), usedNative: true };
+  } catch {
+    return fallback;
+  }
+}
+
+/**
+ * Ref-counted screen-capture protection helper wrapping `MonokScreenSecurityService`.
+ */
+export function createNativeScreenSecurityService(
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+) {
+  const available = isNativeServiceAvailable(bridge);
+  const emptySnap = { isProtected: false, activeTags: [] as string[], isScreenCaptured: false, usedNative: false };
+
+  return {
+    available,
+    enable(tag = 'default'): ScreenSecuritySnapshot & { usedNative: boolean } {
+      if (!available || !bridge?.enableScreenSecurity) return emptySnap;
+      try {
+        return { ...bridge.enableScreenSecurity(tag), usedNative: true };
+      } catch {
+        return emptySnap;
+      }
+    },
+    disable(tag = 'default'): ScreenSecuritySnapshot & { usedNative: boolean } {
+      if (!available || !bridge?.disableScreenSecurity) return emptySnap;
+      try {
+        return { ...bridge.disableScreenSecurity(tag), usedNative: true };
+      } catch {
+        return emptySnap;
+      }
+    },
+    releaseAll(): ScreenSecuritySnapshot & { usedNative: boolean } {
+      if (!available || !bridge?.releaseAllScreenSecurity) return emptySnap;
+      try {
+        return { ...bridge.releaseAllScreenSecurity(), usedNative: true };
+      } catch {
+        return emptySnap;
+      }
+    },
+    snapshot(): ScreenSecuritySnapshot & { usedNative: boolean } {
+      if (!available || !bridge?.getScreenSecuritySnapshot) return emptySnap;
+      try {
+        return { ...bridge.getScreenSecuritySnapshot(), usedNative: true };
       } catch {
         return emptySnap;
       }

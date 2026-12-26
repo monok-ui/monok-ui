@@ -3480,6 +3480,217 @@ const shortcutRecorderCss = `@layer monok.components {
 }
 `;
 
+const splitButtonCss = `@layer monok.components {
+  [data-mk-design="editorial"] [data-scope="split-button"][data-part="root"] {
+    position: relative;
+    display: inline-flex;
+    align-items: stretch;
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+
+  [data-mk-design="editorial"] [data-scope="split-button"][data-part="root"][data-disabled="true"] {
+    opacity: 0.45;
+  }
+
+  [data-mk-design="editorial"] [data-scope="split-button"] [data-part="primary"],
+  [data-mk-design="editorial"] [data-scope="split-button"] [data-part="toggle"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-block: 8px;
+    border-radius: var(--mk-editorial-radius-button);
+    border: 1px solid var(--mk-editorial-border-strong);
+    background: var(--mk-editorial-action-background);
+    color: var(--mk-editorial-action-foreground);
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: var(--mk-editorial-text-sm);
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition:
+      background var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet),
+      border-color var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet),
+      color var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet);
+  }
+
+  [data-mk-design="editorial"] [data-scope="split-button"] [data-part="primary"] {
+    padding-inline: 16px;
+  }
+
+  [data-mk-design="editorial"] [data-scope="split-button"] [data-part="toggle"] {
+    padding-inline: 10px;
+    border-inline-start: 1px solid var(--mk-editorial-hairline);
+  }
+
+  [data-mk-design="editorial"] [data-scope="split-button"] [data-part="primary"]:hover:not(:disabled),
+  [data-mk-design="editorial"] [data-scope="split-button"] [data-part="toggle"]:hover:not(:disabled) {
+    background: var(--mk-editorial-fg-secondary);
+    border-color: var(--mk-editorial-fg-secondary);
+  }
+
+  [data-mk-design="editorial"] [data-scope="split-button"] [data-part="primary"]:focus-visible,
+  [data-mk-design="editorial"] [data-scope="split-button"] [data-part="toggle"]:focus-visible {
+    outline: 2px solid var(--mk-editorial-accent);
+    outline-offset: 2px;
+  }
+
+  [data-mk-design="editorial"] [data-scope="split-button"] [data-part="menu"] {
+    position: absolute;
+    inset-block-start: calc(100% + 4px);
+    inset-inline-end: 0;
+    z-index: 40;
+    min-inline-size: 168px;
+    margin: 0;
+    padding-block: var(--mk-editorial-space-1);
+    padding-inline: 0;
+    list-style: none;
+    border-radius: var(--mk-editorial-radius-card);
+    border: 1px solid var(--mk-editorial-border-strong);
+    background: var(--mk-editorial-surface);
+    color: var(--mk-editorial-fg-primary);
+    box-shadow: var(--mk-editorial-shadow-floating);
+  }
+
+  [data-mk-design="editorial"] [data-scope="split-button"] [data-part="menu"][hidden] {
+    display: none;
+  }
+
+  [data-mk-design="editorial"] [data-scope="split-button"] [data-part="menu"] [role="menuitem"] {
+    display: flex;
+    inline-size: 100%;
+    align-items: center;
+    padding-block: 8px;
+    padding-inline: 14px;
+    border: 0;
+    background: transparent;
+    color: var(--mk-editorial-fg-primary);
+    font-size: var(--mk-editorial-text-sm);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  [data-mk-design="editorial"] [data-scope="split-button"] [data-part="menu"] [role="menuitem"]:hover:not(:disabled),
+  [data-mk-design="editorial"] [data-scope="split-button"] [data-part="menu"] [role="menuitem"]:focus-visible {
+    background: var(--mk-editorial-hover);
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="editorial"] [data-scope="split-button"] [data-part="primary"],
+    [data-mk-design="editorial"] [data-scope="split-button"] [data-part="toggle"] {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="editorial"] [data-scope="split-button"] [data-part="primary"],
+    [data-mk-design="editorial"] [data-scope="split-button"] [data-part="toggle"],
+    [data-mk-design="editorial"] [data-scope="split-button"] [data-part="menu"] {
+      background: Canvas;
+      color: ButtonText;
+      border: 1px solid ButtonText;
+      box-shadow: none;
+    }
+
+    [data-mk-design="editorial"] [data-scope="split-button"] [data-part="primary"]:focus-visible,
+    [data-mk-design="editorial"] [data-scope="split-button"] [data-part="toggle"]:focus-visible,
+    [data-mk-design="editorial"] [data-scope="split-button"] [data-part="menu"] [role="menuitem"]:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+
+    [data-mk-design="editorial"] [data-scope="split-button"][data-part="root"][data-disabled="true"] {
+      opacity: 1;
+      color: GrayText;
+    }
+  }
+}
+`;
+
+const countdownButtonCss = `@layer monok.components {
+  [data-mk-design="editorial"] [data-scope="countdown-button"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+
+  [data-mk-design="editorial"] [data-scope="countdown-button"] [data-part="button"],
+  [data-mk-design="editorial"] [data-scope="countdown-button"][data-part="root"][role="button"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-block: 8px;
+    padding-inline: 16px;
+    border-radius: var(--mk-editorial-radius-button);
+    border: 1px solid var(--mk-editorial-border-strong);
+    background: var(--mk-editorial-surface);
+    color: var(--mk-editorial-fg-primary);
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: var(--mk-editorial-text-sm);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition:
+      background var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet),
+      border-color var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet),
+      color var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet);
+  }
+
+  [data-mk-design="editorial"] [data-scope="countdown-button"] [data-part="button"]:hover:not(:disabled),
+  [data-mk-design="editorial"] [data-scope="countdown-button"][data-part="root"][role="button"]:hover:not([aria-disabled="true"]) {
+    background: var(--mk-editorial-hover);
+  }
+
+  [data-mk-design="editorial"] [data-scope="countdown-button"][data-cooling-down="true"] [data-part="button"],
+  [data-mk-design="editorial"] [data-scope="countdown-button"] [data-part="button"]:disabled,
+  [data-mk-design="editorial"] [data-scope="countdown-button"][data-part="root"][aria-disabled="true"] {
+    background: var(--mk-editorial-well);
+    color: var(--mk-editorial-fg-secondary);
+    border-color: var(--mk-editorial-border);
+    cursor: not-allowed;
+    opacity: 0.65;
+  }
+
+  [data-mk-design="editorial"] [data-scope="countdown-button"] [data-part="button"]:focus-visible,
+  [data-mk-design="editorial"] [data-scope="countdown-button"][data-part="root"][role="button"]:focus-visible {
+    outline: 2px solid var(--mk-editorial-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="editorial"] [data-scope="countdown-button"] [data-part="button"],
+    [data-mk-design="editorial"] [data-scope="countdown-button"][data-part="root"][role="button"] {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="editorial"] [data-scope="countdown-button"] [data-part="button"],
+    [data-mk-design="editorial"] [data-scope="countdown-button"][data-part="root"][role="button"] {
+      background: Canvas;
+      color: ButtonText;
+      border: 1px solid ButtonText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="countdown-button"] [data-part="button"]:disabled,
+    [data-mk-design="editorial"] [data-scope="countdown-button"][data-part="root"][aria-disabled="true"] {
+      opacity: 1;
+      color: GrayText;
+      border-color: GrayText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="countdown-button"] [data-part="button"]:focus-visible,
+    [data-mk-design="editorial"] [data-scope="countdown-button"][data-part="root"][role="button"]:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+  }
+}
+`;
+
 const parts: Record<string, string> = {
   'button.css': buttonCss,
   'card.css': cardCss,
@@ -3513,6 +3724,8 @@ const parts: Record<string, string> = {
   'grid-list.css': gridListCss,
   'stopwatch.css': stopwatchCss,
   'shortcut-recorder.css': shortcutRecorderCss,
+  'split-button.css': splitButtonCss,
+  'countdown-button.css': countdownButtonCss,
 };
 
 fs.writeFileSync(path.join(distDir, 'tokens.web.css'), compiled.webCss, 'utf8');
@@ -3525,4 +3738,4 @@ fs.writeFileSync(
   ['@layer monok.tokens, monok.components;', compiled.webCss, ...Object.values(parts)].join('\n'),
   'utf8'
 );
-console.log('[design-editorial] Built scoped editorial tokens & 32 component stylesheets (zero-blur, RTL logical, forced-colors).');
+console.log('[design-editorial] Built scoped editorial tokens & 34 component stylesheets (zero-blur, RTL logical, forced-colors).');

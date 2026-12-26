@@ -233,5 +233,30 @@ fun main() {
     assertEq("bright-cleared-flag", true, brightnessCleared)
     assertEq("bright-writes", listOf(1f, 0.75f), brightnessWrites)
 
-    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=95")
+    // 17. LocaleService RTL detection & normalization parity with iOS
+    assertEq("loc-rtl-ar", true, isRtlLanguageCode("ar-SA"))
+    assertEq("loc-rtl-he", true, isRtlLanguageCode("he_IL"))
+    assertEq("loc-rtl-fa", true, isRtlLanguageCode("fa"))
+    assertEq("loc-ltr-zh", false, isRtlLanguageCode("zh-CN"))
+    assertEq("loc-ltr-en", false, isRtlLanguageCode("en-US"))
+    assertEq("loc-norm-zh", "zh-CN", normalizeLocaleTag("  zh_CN "))
+    assertEq("loc-norm-empty", "en-US", normalizeLocaleTag(""))
+    val arSnap = snapshotFromLocale(java.util.Locale.forLanguageTag("ar-SA"), true)
+    assertEq("loc-ar-rtl", true, arSnap.isRTL)
+    assertEq("loc-ar-24h", true, arSnap.uses24HourClock)
+
+    // 18. ScreenSecurityService ref-counted tag leases parity with iOS
+    val secTransitions = mutableListOf<Boolean>()
+    val secMgr = ScreenSecurityLeaseManager { enabled -> secTransitions.add(enabled) }
+    val sec1 = secMgr.enable("otp")
+    assertEq("sec-1-on", true, sec1.isProtected)
+    secMgr.enable("api-key")
+    val sec2 = secMgr.disable("otp")
+    assertEq("sec-2-still-on", true, sec2.isProtected)
+    assertEq("sec-2-tags", listOf("api-key"), sec2.activeTags)
+    val secOff = secMgr.releaseAll()
+    assertEq("sec-off", false, secOff.isProtected)
+    assertEq("sec-transitions", listOf(true, false), secTransitions)
+
+    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=110")
 }

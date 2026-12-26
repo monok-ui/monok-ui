@@ -31,12 +31,13 @@ Every element in `@monok-ui/wc` is a **non-destructive Light DOM enhancer**:
 | `rail-rangeslider-demo.html` | Standalone HTML + ES modules (zero `backdrop-filter`, adaptive mode toggle, RTL compact arrows, dual-thumb `insetInlineStart` & `min-distance`) | `mk-wc-navigation-rail`, `mk-wc-range-slider` |
 | `angleslider-gridlist-demo.html` | Standalone HTML + ES modules (zero `backdrop-filter`, 12-o'clock clockwise pointer dial, wrap/clamp/readonly, `Shift+Arrow` range select, `Ctrl/Cmd+A`, typeahead & inner-focus) | `mk-wc-angle-slider`, `mk-wc-grid-list` |
 | `stopwatch-shortcut-demo.html` | Standalone HTML + ES modules (zero `backdrop-filter`, `MM:SS.cc` lap deltas, IME-safe shortcut capture, `Mod` conflict detection & mac/other labels) | `mk-wc-stopwatch`, `mk-wc-shortcut-recorder` |
+| `splitbutton-cooldown-demo.html` | Standalone HTML + ES modules (zero `backdrop-filter`, primary action + `ArrowDown`/`Escape` dropdown menu, cooldown timer & interval cleanup) | `mk-wc-split-button`, `mk-wc-countdown-button` |
 
-## All Available `@monok-ui/wc` Elements (50 Total)
+## All Available `@monok-ui/wc` Elements (52 Total)
 
 Every element ships a class export (`@monok-ui/wc/<name>`) and an auto-register side-effect module (`@monok-ui/wc/<name>/register`):
 
-- **Actions & Form Controls**: `mk-wc-button`, `mk-wc-switch`, `mk-wc-checkbox`, `mk-wc-slider`, `mk-wc-range-slider`, `mk-wc-angle-slider`, `mk-wc-rating`, `mk-wc-number-input`, `mk-wc-password-input`, `mk-wc-password-strength`, `mk-wc-search-field`, `mk-wc-color-swatch-picker`, `mk-wc-shortcut-recorder`, `mk-wc-copy-button`, `mk-wc-editable`, `mk-wc-fieldset`, `mk-wc-tag-input`, `mk-wc-time-field`, `mk-wc-history-controls`, `mk-wc-toolbar`, `mk-wc-reorder-list`, `mk-wc-read-more`
+- **Actions & Form Controls**: `mk-wc-button`, `mk-wc-split-button`, `mk-wc-countdown-button`, `mk-wc-switch`, `mk-wc-checkbox`, `mk-wc-slider`, `mk-wc-range-slider`, `mk-wc-angle-slider`, `mk-wc-rating`, `mk-wc-number-input`, `mk-wc-password-input`, `mk-wc-password-strength`, `mk-wc-search-field`, `mk-wc-color-swatch-picker`, `mk-wc-shortcut-recorder`, `mk-wc-copy-button`, `mk-wc-editable`, `mk-wc-fieldset`, `mk-wc-tag-input`, `mk-wc-time-field`, `mk-wc-history-controls`, `mk-wc-toolbar`, `mk-wc-reorder-list`, `mk-wc-read-more`
 - **Navigation & Multi-Step**: `mk-wc-tabs`, `mk-wc-accordion`, `mk-wc-breadcrumbs`, `mk-wc-navigation-rail`, `mk-wc-grid-list`, `mk-wc-carousel`, `mk-wc-wizard`, `mk-wc-steps-bar`, `mk-wc-scroll-area`
 - **Display & Feedback**: `mk-wc-badge`, `mk-wc-tag`, `mk-wc-avatar-group`, `mk-wc-progress`, `mk-wc-meter`, `mk-wc-countdown`, `mk-wc-stopwatch`, `mk-wc-timeline`, `mk-wc-code-block`, `mk-wc-notice-bar`, `mk-wc-callout`, `mk-wc-empty-state`, `mk-wc-live-region`, `mk-wc-error-summary`, `mk-wc-kbd-shortcut`, `mk-wc-metric-tile`
 - **Overlays**: `mk-wc-dialog`, `mk-wc-alert-dialog`, `mk-wc-tooltip`
@@ -61,6 +62,7 @@ npx serve .
 # http://localhost:3000/examples/interop/rail-rangeslider-demo.html
 # http://localhost:3000/examples/interop/angleslider-gridlist-demo.html
 # http://localhost:3000/examples/interop/stopwatch-shortcut-demo.html
+# http://localhost:3000/examples/interop/splitbutton-cooldown-demo.html
 ```
 
 > Direct `file://` URLs block ES module imports in browsers due to CORS; always serve over HTTP.
