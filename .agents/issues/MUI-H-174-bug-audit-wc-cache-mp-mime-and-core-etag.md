@@ -1,7 +1,7 @@
-# MUI-H-174: Edge Audit for `wc/http-cache-badge`, `mp/mime-type`, & Read-Only `core/etag`
+﻿# MUI-H-174: Edge Audit for `wc/http-cache-badge`, `mp/mime-type`, & Read-Only `core/etag`
 
 - **Status:** closed
-- **Commit:** pending-commit
+- **Commit:** d297969
 - **Type:** bug
 - **Owner:** helium-wave55
 - **Created:** 2026-12-26

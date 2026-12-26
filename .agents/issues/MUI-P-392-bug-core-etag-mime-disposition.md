@@ -1,9 +1,9 @@
-# MUI-P-392 — Fix upstream ETag, MIME & Content-Disposition edge cases in `@monok-ui/core`
+﻿# MUI-P-392 — Fix upstream ETag, MIME & Content-Disposition edge cases in `@monok-ui/core`
 
 - **Type:** bug
 - **Status:** closed
 - **Owner:** parent
-- **Commit:** pending-commit
+- **Commit:** d297969
 
 ## Summary
 Resolved all upstream edge cases surfaced by Helium Wave 55 (`MUI-H-174`):

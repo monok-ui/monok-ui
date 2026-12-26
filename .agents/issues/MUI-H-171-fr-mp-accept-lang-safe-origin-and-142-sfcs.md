@@ -1,7 +1,7 @@
-# MUI-H-171: Mini-Program Wave 55 (`accept-language`, `safe-origin` — 61 Modules, 142 SFCs)
+﻿# MUI-H-171: Mini-Program Wave 55 (`accept-language`, `safe-origin` — 61 Modules, 142 SFCs)
 
 - **Status:** closed
-- **Commit:** pending-commit
+- **Commit:** d297969
 - **Type:** fr
 - **Owner:** helium-wave55
 - **Created:** 2026-12-26

@@ -3,7 +3,7 @@
 - **Type:** fr
 - **Status:** closed
 - **Owner:** parent
-- **Commit:** pending-commit
+- **Commit:** d297969
 
 ## Summary
 Add zero-DOM ES2022 WAI-ARIA `Separator` props helper (`decorative` -> `role="none"`, never emitting `aria-orientation` on `role="none"`) and W3C CSP Level 3 directive parser/auditor (`parseCspPolicy`, `auditCspPolicy`) to `@monok-ui/core`.

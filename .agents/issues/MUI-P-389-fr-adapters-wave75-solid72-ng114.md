@@ -3,7 +3,7 @@
 - **Type:** fr
 - **Status:** closed
 - **Owner:** parent
-- **Commit:** pending-commit
+- **Commit:** d297969
 
 ## Summary
 Add `wave75` React/Vue/Angular components (`ProgressLabel`, `RangeHeaderBadge`) and zero-blur logical CSS stylesheets (`progress-label.css`, `range-header.css`) in `@monok-ui/design-sculpted-solid`.

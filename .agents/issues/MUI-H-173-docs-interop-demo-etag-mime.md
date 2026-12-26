@@ -1,7 +1,7 @@
-# MUI-H-173: Interop Demo & README Updates (`etag-mime-demo.html`)
+﻿# MUI-H-173: Interop Demo & README Updates (`etag-mime-demo.html`)
 
 - **Status:** closed
-- **Commit:** pending-commit
+- **Commit:** d297969
 - **Type:** docs
 - **Owner:** helium-wave55
 - **Created:** 2026-12-26
