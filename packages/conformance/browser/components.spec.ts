@@ -943,6 +943,7 @@ test.describe('CommandPalette', () => {
     await palette.getByRole('option', { name: 'Open file' }).click();
     await expect(log(page)).toHaveText('zoom|open');
     await page.getByRole('button', { name: 'Find a command' }).click();
+    await expect(search).toBeFocused();
     await page.mouse.click(20, 650);
     await expect(palette).toHaveCount(0);
   });
