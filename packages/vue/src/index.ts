@@ -1,4 +1,5 @@
 export * from './use-machine.js';
+export * from './display.js';
 export * from './components.js';
 export * from './primitives.js';
 export * from './controls.js';

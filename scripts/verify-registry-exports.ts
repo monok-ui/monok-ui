@@ -47,6 +47,19 @@ const ACCEPTED: Record<string, string[]> = {
   '@monok/solid-radio-group': ACCEPTED_ON_WEB,
   '@monok/solid-slider': ACCEPTED_ON_WEB,
   '@monok/solid-number-input': ACCEPTED_ON_WEB,
+  '@monok/solid-pin-input': ACCEPTED_ON_WEB,
+  '@monok/solid-toggle-group': ACCEPTED_ON_WEB,
+  '@monok/solid-date-picker': ACCEPTED_ON_WEB,
+  '@monok/solid-file-upload': ACCEPTED_ON_WEB,
+  '@monok/solid-badge': ACCEPTED_ON_WEB,
+  '@monok/solid-card': ACCEPTED_ON_WEB,
+  '@monok/solid-avatar': ACCEPTED_ON_WEB,
+  '@monok/solid-alert': ACCEPTED_ON_WEB,
+  '@monok/solid-progress': ACCEPTED_ON_WEB,
+  '@monok/spinner': ACCEPTED_ON_WEB,
+  '@monok/solid-skeleton': ACCEPTED_ON_WEB,
+  '@monok/solid-empty-state': ACCEPTED_ON_WEB,
+  '@monok/separator': ACCEPTED_ON_WEB,
 };
 
 /** A range such as ^0.2.0 only covers 0.2.x, so it has to name the version this repository builds. */

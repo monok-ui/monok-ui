@@ -2,59 +2,108 @@
   "schemaVersion": "1",
   "id": "@monok/solid-empty-state",
   "name": "Sculpted Solid EmptyState",
-  "version": "0.2.0",
   "kind": "component",
   "license": "MIT",
   "author": "Monok UI Core Team",
   "repository": "https://github.com/monok-ui/monok-ui",
   "designPack": "@monok/sculpted-solid",
+  "version": "0.2.0",
   "ai": {
-    "summary": "Zero-blur accessible empty-state container with configurable heading level (h2–h6) so document outlines stay valid inside dashboards, lists, and filtered catalogs.",
+    "summary": "Says why a list is empty and what to do next.",
     "useWhen": [
-      "Zero-result search views, empty tables, first-run onboarding panels, or cleared queues"
+      "Lists, searches and new projects without content"
     ],
     "avoidWhen": [
-      "Full-page blocking success/error result summaries with status badges (use @monok/solid-result)"
-    ],
-    "composition": [
-      "Place @monok/solid-button reset or create CTAs inside the actions slot"
+      "Errors (use @monok/solid-alert)"
     ]
   },
   "implementations": [
     {
       "id": "react-web",
-      "target": { "framework": "react", "platform": "web" },
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
       "distribution": "package",
-      "maturity": "experimental",
-      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave15" },
-      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
-      "features": ["configurable-heading-order", "role-status", "rtl-logical-css", "forced-colors-hcm"]
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/react",
+        "version": "^0.2.0",
+        "subpath": "."
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
+      },
+      "usage": [
+        "import { EmptyState } from '@monok-ui/react';",
+        "import '@monok-ui/react/styles.css'; // once, in your entry file",
+        "// Wrap your app in <MonokProvider> once."
+      ]
     },
     {
       "id": "vue-web",
-      "target": { "framework": "vue", "platform": "web" },
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
       "distribution": "package",
-      "maturity": "experimental",
-      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave15" },
-      "peerDependencies": { "vue": "^3.5.0" },
-      "features": ["configurable-heading-order", "role-status"]
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/vue",
+        "version": "^0.2.0",
+        "subpath": "."
+      },
+      "peerDependencies": {
+        "vue": ">=3.5.0"
+      },
+      "usage": [
+        "import { MkEmptyState } from '@monok-ui/vue';",
+        "import '@monok-ui/vue/styles.css'; // once, in your entry file",
+        "// Wrap your app in <MonokProvider> once."
+      ]
     },
     {
       "id": "angular-web",
-      "target": { "framework": "angular", "platform": "web" },
+      "target": {
+        "framework": "angular",
+        "platform": "web"
+      },
       "distribution": "package",
-      "maturity": "experimental",
-      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "subpath": "." },
-      "peerDependencies": { "@angular/core": ">=17.0.0" },
-      "features": ["standalone-component", "role-status"]
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/angular",
+        "version": "^0.2.0",
+        "subpath": "."
+      },
+      "peerDependencies": {
+        "@angular/common": ">=17.1.0",
+        "@angular/core": ">=17.1.0",
+        "@angular/forms": ">=17.1.0"
+      },
+      "usage": [
+        "import { MkEmptyStateComponent } from '@monok-ui/angular';",
+        "// angular.json: add \"node_modules/@monok-ui/angular/dist/styles.css\" to \"styles\".",
+        "// Put monokProvider, from MonokProviderDirective, on an element around your app."
+      ]
     },
     {
       "id": "rn-ios",
-      "target": { "framework": "react-native", "platform": "ios", "renderer": "fabric" },
+      "target": {
+        "framework": "react-native",
+        "platform": "ios",
+        "renderer": "fabric"
+      },
       "distribution": "package",
       "maturity": "experimental",
-      "package": { "name": "@monok-ui/react-native", "version": "^0.2.0", "subpath": "." },
-      "features": ["empty-state-layout"]
+      "package": {
+        "name": "@monok-ui/react-native",
+        "version": "^0.2.0",
+        "subpath": "."
+      },
+      "features": [
+        "empty-state-layout"
+      ]
     }
   ]
 }

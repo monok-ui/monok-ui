@@ -35,6 +35,8 @@ const REACT_ATTR_MAP: Record<string, string> = {
   minlength: 'minLength',
   inputmode: 'inputMode',
   autocomplete: 'autoComplete',
+  autocapitalize: 'autoCapitalize',
+  spellcheck: 'spellCheck',
 };
 
 const REACT_EVENT_MAP: Record<string, string> = {
@@ -55,6 +57,10 @@ const REACT_EVENT_MAP: Record<string, string> = {
   input: 'onInput',
   change: 'onChange',
   paste: 'onPaste',
+  dragenter: 'onDragEnter',
+  dragover: 'onDragOver',
+  dragleave: 'onDragLeave',
+  drop: 'onDrop',
 };
 
 const VUE_EVENT_MAP: Record<string, string> = {

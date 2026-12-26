@@ -14,7 +14,7 @@ export function slotOr(slot: Slot | undefined, fallback?: SlotContent): SlotCont
   return content && isShown(content) ? content : fallback;
 }
 
-const icon = (path: string) =>
+const icon = (paths: string[]) =>
   h(
     'svg',
     {
@@ -29,14 +29,26 @@ const icon = (path: string) =>
       'aria-hidden': 'true',
       focusable: 'false',
     },
-    [h('path', { d: path })]
+    paths.map((d) => h('path', { d }))
   );
 
-export const chevronIcon = () => icon('m4.5 6.5 3.5 3.5 3.5-3.5');
-export const checkIcon = () => icon('m3.5 8.5 3 3 6-7');
-export const minusIcon = () => icon('M4 8h8');
-export const plusIcon = () => icon('M4 8h8M8 4v8');
-export const closeIcon = () => icon('m4.5 4.5 7 7m0-7-7 7');
+export const chevronIcon = () => icon(['m4.5 6.5 3.5 3.5 3.5-3.5']);
+export const checkIcon = () => icon(['m3.5 8.5 3 3 6-7']);
+export const minusIcon = () => icon(['M4 8h8']);
+export const plusIcon = () => icon(['M4 8h8M8 4v8']);
+export const closeIcon = () => icon(['m4.5 4.5 7 7m0-7-7 7']);
+export const infoIcon = () => icon(['M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2Z', 'M8 7.5v3.5M8 5.25h.01']);
+export const successIcon = () => icon(['M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2Z', 'm5.5 8.2 1.8 1.8 3.2-3.6']);
+export const warningIcon = () =>
+  icon([
+    'M7.15 2.75a1 1 0 0 1 1.7 0l5.1 8.85a1 1 0 0 1-.86 1.5H2.91a1 1 0 0 1-.86-1.5l5.1-8.85Z',
+    'M8 6.2v3M8 11.1h.01',
+  ]);
+export const dangerIcon = () => icon(['M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2Z', 'M8 5v3.5M8 10.9h.01']);
+export const chevronLeftIcon = () => icon(['m9.5 4.5-3.5 3.5 3.5 3.5']);
+export const chevronRightIcon = () => icon(['m6.5 4.5 3.5 3.5-3.5 3.5']);
+export const calendarIcon = () => icon(['M2.75 4.25h10.5v9H2.75zM2.75 7h10.5M5.5 2.5v3M10.5 2.5v3']);
+export const uploadIcon = () => icon(['M8 10.5v-7m-3 3 3-3 3 3M2.75 10.5v2.75h10.5V10.5']);
 
 export function fieldLabel(parts: FieldParts, label: SlotContent): VNode | null {
   return isShown(label) ? h('label', toVueProps(parts.label), [label]) : null;

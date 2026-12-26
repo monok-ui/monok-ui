@@ -86,7 +86,7 @@ export const MkToolCallCard = defineComponent({
   },
   setup(props, { slots }) {
     return () => {
-      const tone = props.status === 'success' ? 'success' : props.status === 'running' ? 'accent' : 'solid';
+      const tone = props.status === 'success' ? 'success' : props.status === 'running' ? 'accent' : 'danger';
       const label = props.status === 'success' ? '已完成' : props.status === 'running' ? '执行中' : '失败';
       return h('div', { 'data-scope': 'tool-call', 'data-part': 'root', 'data-state': props.status }, [
         h('div', { 'data-scope': 'tool-call', 'data-part': 'header' }, [

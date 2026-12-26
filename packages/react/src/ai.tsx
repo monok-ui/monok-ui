@@ -91,7 +91,7 @@ export interface ToolCallCardProps {
 }
 
 export function ToolCallCard({ toolName, status, detail, children }: ToolCallCardProps) {
-  const tone = status === 'success' ? 'success' : status === 'running' ? 'accent' : 'solid';
+  const tone = status === 'success' ? 'success' : status === 'running' ? 'accent' : 'danger';
   const label = status === 'success' ? '已完成' : status === 'running' ? '执行中' : '失败';
 
   return (

@@ -1,6 +1,8 @@
 import { defineComponent, h } from 'vue';
-import { createInputGroupMachine, createSpinnerMachine } from '@monok-ui/core';
+import { createInputGroupMachine } from '@monok-ui/core';
 import { useMachine } from './use-machine.js';
+
+export { MkSpinner } from './display.js';
 
 export const MkInputGroup = defineComponent({
   name: 'MkInputGroup',
@@ -86,53 +88,6 @@ export const MkInputGroup = defineComponent({
               )
             : null,
           slots.suffix ? h('span', { 'data-scope': 'input-group', 'data-part': 'suffix' }, slots.suffix()) : null,
-        ],
-      );
-    };
-  },
-});
-
-export const MkSpinner = defineComponent({
-  name: 'MkSpinner',
-  props: {
-    loading: { type: Boolean, default: true },
-    delayMs: { type: Number, default: 0 },
-    label: { type: String, default: 'Loading' },
-    reducedMotion: { type: Boolean, default: false },
-  },
-  setup(props) {
-    const { snapshot } = useMachine(
-      () =>
-        createSpinnerMachine({
-          loading: props.loading,
-          delayMs: props.delayMs,
-          label: props.label,
-          reducedMotion: props.reducedMotion,
-        }),
-      () => ({
-        loading: props.loading,
-        delayMs: props.delayMs,
-        label: props.label,
-        reducedMotion: props.reducedMotion,
-      }),
-    );
-
-    return () => {
-      const s = snapshot.value;
-      if (!s.visible) return null;
-      return h(
-        'span',
-        {
-          'data-scope': 'spinner',
-          'data-part': 'root',
-          'data-phase': s.phase,
-          'data-reduced-motion': s.reducedMotion ? 'true' : 'false',
-          role: s.role,
-          'aria-live': s.ariaLive,
-        },
-        [
-          h('span', { 'data-scope': 'spinner', 'data-part': 'ring', 'aria-hidden': 'true' }),
-          h('span', { 'data-scope': 'spinner', 'data-part': 'label' }, s.label),
         ],
       );
     };

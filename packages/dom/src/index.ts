@@ -11,5 +11,7 @@ export * from './floating.js';
 export * from './controls.js';
 export * from './form-controls.js';
 export * from './value-controls.js';
+export * from './picker-controls.js';
+export * from './display.js';
 export * from './toaster.js';
 export * from './bindings.js';

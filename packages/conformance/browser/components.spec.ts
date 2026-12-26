@@ -170,6 +170,19 @@ test.describe('NumberInput', () => {
     await expect(page.getByTestId('guests')).toHaveText('1');
   });
 
+  test('corrects text that is typed and left before the next render', async ({ page }) => {
+    await openScene(page, 'fields');
+    const guests = page.getByRole('spinbutton', { name: 'Guests' });
+    await expect(guests).toHaveValue('2');
+    await guests.focus();
+    await guests.evaluate((input: HTMLInputElement) => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, 'abc');
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.blur();
+    });
+    await expect(guests).toHaveValue('2');
+  });
+
   test('has no rounding errors and submits a plain number', async ({ page }) => {
     await openScene(page, 'fields');
     const price = page.getByRole('spinbutton', { name: 'Price' });
@@ -202,6 +215,153 @@ test('fields validate and reset with the form', async ({ page }) => {
   // Everything still follows the controls after a reset.
   await page.getByRole('slider', { name: 'Volume' }).press('End');
   await expect(page.getByText('100%')).toBeVisible();
+});
+
+test.describe('PinInput', () => {
+  test('takes typing, pasting and deleting like one field', async ({ page }) => {
+    await openScene(page, 'pickers');
+    const code = page.getByRole('textbox', { name: 'Code' });
+    await expect(code).toHaveAttribute('autocomplete', 'one-time-code');
+    await page.getByRole('button', { name: 'Submit' }).click();
+    await expect(log(page)).toHaveText('');
+    await code.pressSequentially('1a2');
+    await expect(code).toHaveValue('12');
+    const cells = page.locator('[data-scope="pin-input"][data-part="cell"]');
+    await expect(cells).toHaveText(['1', '2', '', '']);
+    await expect(cells.nth(2)).toHaveAttribute('data-active', 'true');
+    await page.keyboard.press('Backspace');
+    await expect(cells).toHaveText(['1', '', '', '']);
+    await code.fill('98 76 54');
+    await expect(code).toHaveValue('9876');
+    await expect(log(page)).toHaveText('done:9876');
+  });
+});
+
+test.describe('ToggleGroup', () => {
+  test('presses several, keeps one when required, and moves by arrow key', async ({ page }) => {
+    await openScene(page, 'pickers');
+    const style = page.getByRole('group', { name: 'Style' });
+    await style.getByRole('button', { name: 'Bold' }).click();
+    await style.getByRole('button', { name: 'Italic' }).click();
+    await style.getByRole('button', { name: 'Bold' }).click();
+    await expect(log(page)).toHaveText('style:bold|style:bold+italic|style:italic');
+    await expect(style.getByRole('button', { name: 'Italic', pressed: true })).toBeVisible();
+    await expect(style.getByRole('button', { name: 'Strike' })).toBeDisabled();
+    const align = page.getByRole('group', { name: 'Align' });
+    await align.getByRole('button', { name: 'Left' }).focus();
+    await page.keyboard.press('Space');
+    await expect(align.getByRole('button', { name: 'Left', pressed: true })).toBeVisible();
+    await page.keyboard.press('ArrowRight');
+    await expect(align.getByRole('button', { name: 'Right' })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(align.getByRole('button', { name: 'Right', pressed: true })).toBeVisible();
+    await expect(align.getByRole('button', { name: 'Left', pressed: false })).toBeVisible();
+  });
+});
+
+test.describe('DatePicker', () => {
+  const day = (page: Page, date: string) => page.locator(`[data-date="${date}"]`);
+
+  test('opens on the chosen day and is driven by the keyboard', async ({ page }) => {
+    await openScene(page, 'pickers');
+    const trigger = page.getByRole('button', { name: 'Day Dec 24, 2026' });
+    await trigger.focus();
+    await page.keyboard.press('ArrowDown');
+    const calendar = page.getByRole('dialog', { name: 'December 2026' });
+    await expect(calendar).toBeVisible();
+    await expect(day(page, '2026-12-24')).toBeFocused();
+    await expect(day(page, '2026-12-24')).toHaveAttribute('aria-pressed', 'true');
+    await expect(calendar.getByRole('columnheader').first()).toHaveText('M');
+    await page.keyboard.press('ArrowRight');
+    await expect(day(page, '2026-12-25')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(calendar).toBeVisible();
+    await page.keyboard.press('ArrowDown');
+    await expect(day(page, '2027-01-01')).toBeFocused();
+    await expect(page.getByRole('dialog', { name: 'January 2027' })).toBeVisible();
+    await page.keyboard.press('Home');
+    await expect(day(page, '2026-12-28')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(calendar).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Day Dec 28, 2026' })).toBeFocused();
+    await expect(log(page)).toHaveText('day:2026-12-28');
+  });
+
+  test('changes months by button, stops at its limits, and closes on Escape', async ({ page }) => {
+    await openScene(page, 'pickers');
+    await page.getByRole('button', { name: 'Day Dec 24, 2026' }).click();
+    const previous = page.getByRole('button', { name: 'Previous month' });
+    const next = page.getByRole('button', { name: 'Next month' });
+    await expect(previous).toHaveAttribute('aria-disabled', 'true');
+    await expect(day(page, '2026-12-09')).toHaveAttribute('aria-disabled', 'true');
+    // Safari does not focus a clicked button, so use the keyboard.
+    await next.focus();
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('dialog', { name: 'February 2027' })).toBeVisible();
+    await expect(next).toBeFocused();
+    await expect(next).toHaveAttribute('aria-disabled', 'true');
+    await day(page, '2027-02-21').click({ force: true });
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Day Dec 24, 2026' })).toBeFocused();
+    await expect(page.getByRole('button', { name: 'Empty Choose a date' })).toHaveAccessibleDescription('Any day');
+  });
+});
+
+test.describe('FileUpload', () => {
+  const file = (name: string, size = 10) => ({ name, mimeType: name.endsWith('.png') ? 'image/png' : 'text/plain', buffer: Buffer.alloc(size) });
+
+  test('adds, turns away and removes files, and submits what it shows', async ({ page }) => {
+    await openScene(page, 'pickers');
+    const input = page.getByLabel('Files');
+    await input.setInputFiles([file('a.txt')]);
+    await input.setInputFiles([file('b.png')]);
+    await expect(log(page)).toHaveText('files:a.txt|files:a.txt+b.png');
+    const items = page.locator('[data-scope="file-upload"][data-part="item"]');
+    await expect(items).toHaveCount(2);
+    await expect(input).toBeDisabled();
+    await page.getByRole('button', { name: 'Remove a.txt' }).click();
+    await expect(items).toHaveCount(1);
+    await input.setInputFiles([file('big.txt', 2000)]);
+    await expect(page.getByText('big.txt is too large')).toBeVisible();
+    await expect(input).toHaveAttribute('aria-invalid', 'true');
+    await input.setInputFiles([file('notes.pdf')]);
+    await expect(page.getByText('notes.pdf is not an accepted type')).toBeVisible();
+    await expect(items).toHaveCount(1);
+    expect(await input.evaluate((element: HTMLInputElement) => [...element.files!].map(({ name }) => name))).toEqual(['b.png']);
+  });
+
+  test('takes dropped files', async ({ page }) => {
+    await openScene(page, 'pickers');
+    const zone = page.locator('[data-scope="file-upload"][data-part="dropzone"]');
+    const transfer = await page.evaluateHandle(() => {
+      const data = new DataTransfer();
+      data.items.add(new File(['x'], 'dropped.txt', { type: 'text/plain' }));
+      return data;
+    });
+    await zone.dispatchEvent('dragenter', { dataTransfer: transfer });
+    await expect(zone).toHaveAttribute('data-dragging', 'true');
+    await zone.dispatchEvent('drop', { dataTransfer: transfer });
+    await expect(zone).not.toHaveAttribute('data-dragging', 'true');
+    await expect(log(page)).toHaveText('files:dropped.txt');
+  });
+});
+
+test('pickers submit and reset with the form', async ({ page }) => {
+  await openScene(page, 'pickers');
+  await page.getByRole('textbox', { name: 'Code' }).fill('1234');
+  await page.getByLabel('Files').setInputFiles([{ name: 'a.txt', mimeType: 'text/plain', buffer: Buffer.from('hi') }]);
+  await page.getByRole('button', { name: 'Submit' }).click();
+  await expect(log(page)).toContainText('code=1234&day=2026-12-24&files=');
+  await page.getByRole('button', { name: 'Day Dec 24, 2026' }).click();
+  await page.locator('[data-date="2026-12-30"]').click();
+  await page.getByRole('button', { name: 'Reset' }).click();
+  await expect(page.getByRole('textbox', { name: 'Code' })).toHaveValue('');
+  await expect(page.locator('[data-scope="pin-input"][data-part="cell"]')).toHaveText(['', '', '', '']);
+  await expect(page.getByRole('button', { name: 'Day Dec 24, 2026' })).toBeVisible();
+  await expect(page.locator('[data-scope="file-upload"][data-part="item"]')).toHaveCount(0);
 });
 
 test.describe('Select', () => {
@@ -442,6 +602,20 @@ test.describe('Dialog', () => {
     expect(await dialog.evaluate((el) => el.contains(document.activeElement))).toBe(true);
   });
 
+  test('answers Escape from the moment it appears', async ({ page }) => {
+    await page.addInitScript(() => {
+      const observer = new MutationObserver(() => {
+        const dialog = document.querySelector('[role="dialog"]');
+        if (!dialog) return;
+        observer.disconnect();
+        dialog.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+      });
+      observer.observe(document, { childList: true, subtree: true });
+    });
+    await openScene(page, 'locked');
+    await expect(log(page)).toHaveText('escape');
+  });
+
   test('keeps toasts usable while it is open', async ({ page }) => {
     await openScene(page, 'dialog');
     await page.getByRole('button', { name: 'Invite' }).click();
@@ -488,11 +662,83 @@ test.describe('Toast', () => {
   });
 });
 
+test.describe('Display components', () => {
+  test('Avatar shows initials, loads valid images, and falls back after a broken image', async ({ page }) => {
+    await openScene(page, 'display');
+    await expect(page.getByRole('img', { name: 'Ada Lovelace' })).toHaveCount(1);
+    await expect(page.getByRole('img', { name: 'Ada Lovelace' })).toContainText('AL');
+
+    await expect(page.getByRole('img', { name: 'Grace Hopper' })).toHaveCount(1);
+    await expect(page.locator('[data-scope="avatar"][data-state="loaded"] img')).toHaveAttribute('alt', 'Grace Hopper');
+
+    const broken = page.getByRole('img', { name: 'Alan Turing' });
+    await expect(broken).toHaveCount(1);
+    await expect(broken).toHaveAttribute('data-state', 'fallback');
+    await expect(broken).toContainText('AT');
+    await expect(broken.locator('img')).toHaveCount(0);
+  });
+
+  test('Alert uses alert role only for danger, includes icons, and dismisses', async ({ page }) => {
+    await openScene(page, 'display');
+    const statuses = page.locator('[data-scope="alert"][data-part="root"][role="status"]');
+    await expect(statuses).toHaveCount(3);
+    for (let i = 0; i < 3; i += 1) {
+      await expect(statuses.nth(i).locator('[data-part="icon"] svg')).toHaveCount(1);
+    }
+    const danger = page.getByRole('alert').filter({ hasText: 'Payment failed' });
+    await expect(danger).toHaveCount(1);
+    await expect(danger.locator('[data-part="icon"] svg')).toHaveCount(1);
+    await danger.getByRole('button', { name: 'Retry' }).click();
+    await expect(log(page)).toHaveText('retry');
+    await danger.getByRole('button', { name: 'Close' }).click();
+    await expect(danger).toHaveCount(0);
+    await expect(log(page)).toHaveText('retry|closed');
+  });
+
+  test('Progress exposes determinate values and the indeterminate state', async ({ page }) => {
+    await openScene(page, 'display');
+    const upload = page.getByRole('progressbar', { name: 'Upload' });
+    await expect(upload).toHaveAttribute('aria-valuemin', '0');
+    await expect(upload).toHaveAttribute('aria-valuemax', '100');
+    await expect(upload).toHaveAttribute('aria-valuenow', '64');
+    await expect(upload).toHaveAttribute('aria-valuetext', '64%');
+
+    const syncing = page.getByRole('progressbar', { name: 'Syncing' });
+    await expect(syncing).toHaveAttribute('aria-valuemin', '0');
+    await expect(syncing).toHaveAttribute('aria-valuemax', '100');
+    await expect(syncing).not.toHaveAttribute('aria-valuenow');
+    await expect(syncing).toHaveAttribute('data-indeterminate', 'true');
+  });
+
+  test('Card, Spinner, Skeleton, EmptyState and Separator keep expected semantics', async ({ page }) => {
+    await openScene(page, 'display');
+    await expect(page.getByRole('heading', { level: 2, name: 'Release notes' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 3, name: 'No projects' })).toBeVisible();
+    await expect(page.getByRole('status', { name: 'Loading...' })).toBeVisible();
+
+    const skeletons = page.locator('[data-scope="skeleton"][data-part="root"]');
+    await expect(skeletons).toHaveCount(3);
+    for (let i = 0; i < 3; i += 1) {
+      await expect(skeletons.nth(i)).toHaveAttribute('aria-hidden', 'true');
+    }
+    await expect(page.locator('[data-scope="skeleton"][data-part="line"]')).toHaveCount(3);
+
+    const separators = page.getByRole('separator');
+    await expect(separators).toHaveCount(2);
+    await expect(separators.nth(0)).toHaveAttribute('aria-orientation', 'horizontal');
+    await expect(separators.nth(1)).toHaveAttribute('aria-orientation', 'vertical');
+    await expect(page.locator('[data-scope="separator"][role="none"]')).toHaveCount(2);
+    await expect(page.locator('[data-scope="separator"][data-labeled="true"]')).toContainText('Or');
+  });
+});
+
 const openers: Record<string, string | null> = {
   button: null,
   input: null,
   toggles: null,
   fields: null,
+  pickers: '[data-scope="date-picker"][data-part="trigger"]',
+  display: null,
   tabs: null,
   select: '[role="combobox"]',
   combobox: '[role="combobox"]',

@@ -6,6 +6,12 @@ export const FRUIT = ['Apple', 'Apricot', 'Banana', 'Cherry', 'Durian'].map((lab
   disabled: label === 'Cherry',
 }));
 
+export const STYLES = [
+  { value: 'bold', label: 'Bold' },
+  { value: 'italic', label: 'Italic' },
+  { value: 'strike', label: 'Strike', disabled: true },
+];
+
 export const PLANS = [
   { value: 'free', label: 'Free' },
   { value: 'team', label: 'Team', description: 'Up to ten people' },

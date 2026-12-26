@@ -12,6 +12,9 @@ import {
 import { bindDialogDocumentEffects, isImeComposing } from '@monok-ui/dom';
 import { useMachine } from './use-machine.js';
 
+export * from './skeleton.js';
+export * from './empty-state.js';
+
 export function Kbd({ children, className }: { children?: ReactNode; className?: string }) {
   return (
     <kbd data-scope="kbd" data-part="root" className={className}>
@@ -37,57 +40,6 @@ export function LivePill({ label, active = true, className }: LivePillProps) {
       <span data-scope="live-pill" data-part="dot" aria-hidden="true" />
       <span>{label}</span>
     </span>
-  );
-}
-
-export function Skeleton({
-  width = '100%',
-  height = 16,
-  className,
-}: {
-  width?: number | string;
-  height?: number | string;
-  className?: string;
-}) {
-  return (
-    <div
-      aria-hidden="true"
-      data-scope="skeleton"
-      data-part="root"
-      className={className}
-      style={{ width, height }}
-    />
-  );
-}
-
-export interface EmptyStateProps {
-  title: ReactNode;
-  description?: ReactNode;
-  action?: ReactNode;
-  icon?: ReactNode;
-}
-
-export function EmptyState({ title, description, action, icon }: EmptyStateProps) {
-  return (
-    <div
-      data-scope="empty-state"
-      data-part="root"
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        textAlign: 'center',
-        gap: 8,
-        padding: '32px 20px',
-      }}
-    >
-      {icon ? <div style={{ marginBottom: 4 }}>{icon}</div> : null}
-      <h3 style={{ margin: 0, fontSize: 15, fontWeight: 700 }}>{title}</h3>
-      {description ? (
-        <p style={{ margin: 0, fontSize: 13, opacity: 0.72, maxWidth: 320 }}>{description}</p>
-      ) : null}
-      {action ? <div style={{ marginTop: 8 }}>{action}</div> : null}
-    </div>
   );
 }
 

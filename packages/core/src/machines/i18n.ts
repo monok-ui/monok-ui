@@ -38,6 +38,15 @@ export interface MonokMessages {
   notifications: string;
   increase: string;
   decrease: string;
+  chooseDate: string;
+  previousMonth: string;
+  nextMonth: string;
+  chooseFiles: string;
+  dropFiles: string;
+  removeItem: string;
+  fileWrongType: string;
+  fileTooLarge: string;
+  tooManyFiles: string;
 }
 
 const RTL_LANG_PREFIXES = new Set(['ar', 'he', 'fa', 'ur', 'yi', 'dv', 'ps', 'ku']);
@@ -81,6 +90,15 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     notifications: 'Notifications',
     increase: 'Increase',
     decrease: 'Decrease',
+    chooseDate: 'Choose a date',
+    previousMonth: 'Previous month',
+    nextMonth: 'Next month',
+    chooseFiles: 'Choose files',
+    dropFiles: 'or drop them here',
+    removeItem: 'Remove {label}',
+    fileWrongType: '{label} is not an accepted type',
+    fileTooLarge: '{label} is too large',
+    tooManyFiles: '{label} is one file too many',
   },
   'zh-CN': {
     close: '关闭',
@@ -119,6 +137,15 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     notifications: '通知',
     increase: '增加',
     decrease: '减少',
+    chooseDate: '选择日期',
+    previousMonth: '上个月',
+    nextMonth: '下个月',
+    chooseFiles: '选择文件',
+    dropFiles: '或拖到这里',
+    removeItem: '移除 {label}',
+    fileWrongType: '不支持 {label} 的类型',
+    fileTooLarge: '{label} 太大',
+    tooManyFiles: '{label} 超出数量上限',
   },
   ar: {
     close: 'إغلاق',
@@ -158,6 +185,15 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     notifications: 'الإشعارات',
     increase: 'زيادة',
     decrease: 'إنقاص',
+    chooseDate: 'اختر تاريخًا',
+    previousMonth: 'الشهر السابق',
+    nextMonth: 'الشهر التالي',
+    chooseFiles: 'اختر ملفات',
+    dropFiles: 'أو أفلتها هنا',
+    removeItem: 'إزالة {label}',
+    fileWrongType: 'نوع {label} غير مقبول',
+    fileTooLarge: '{label} كبير جدًا',
+    tooManyFiles: '{label} يتجاوز العدد المسموح',
   },
 };
 

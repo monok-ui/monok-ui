@@ -5887,31 +5887,22 @@
     {
       "id": "@monok/separator",
       "name": "Separator (WAI-ARIA Decorative / Semantic)",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "kind": "component",
       "license": "MIT",
       "author": "Monok UI Core Team",
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/separator.manifest.json",
       "ai": {
-        "summary": "Zero-DOM ES2022 WAI-ARIA Separator helper modeled after Radix UI / Base UI: emits role='none' without aria-orientation when decorative, and role='separator' + aria-orientation when semantic.",
+        "summary": "Line between groups of content, with an optional word in the middle.",
         "useWhen": [
-          "Rendering horizontal or vertical visual dividers cleanly for both layout and assistive tech"
+          "Separating groups when space alone is not enough"
         ],
         "avoidWhen": [
-          "Interactive draggable resize splitters (use @monok/solid-split-pane)"
+          "Between all items of a list"
         ]
       },
       "implementations": [
-        {
-          "id": "core-es2022",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "experimental"
-        },
         {
           "id": "react-web",
           "target": {
@@ -5919,7 +5910,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "experimental"
+          "maturity": "preview"
         },
         {
           "id": "vue-web",
@@ -5928,7 +5919,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "experimental"
+          "maturity": "preview"
         },
         {
           "id": "angular-web",
@@ -5937,7 +5928,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "experimental"
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -6601,6 +6592,58 @@
       }
     },
     {
+      "id": "@monok/solid-alert",
+      "name": "Sculpted Solid Alert",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/solid-alert.manifest.json",
+      "ai": {
+        "summary": "Message inside the page with an icon for its tone, and an optional action and close button.",
+        "useWhen": [
+          "Something the user should know while they stay on the page"
+        ],
+        "avoidWhen": [
+          "Confirming what just happened (use @monok/solid-toast)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/solid-aspect-ratio",
       "name": "Sculpted Solid Aspect Ratio",
       "version": "0.2.0",
@@ -6691,6 +6734,110 @@
           },
           "distribution": "package",
           "maturity": "experimental"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/solid-avatar",
+      "name": "Sculpted Solid Avatar",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/solid-avatar.manifest.json",
+      "ai": {
+        "summary": "Picture of a person. Shows initials while it loads and when it fails.",
+        "useWhen": [
+          "People in lists, comments and menus"
+        ],
+        "avoidWhen": [
+          "Logos and pictures that carry information of their own"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/solid-badge",
+      "name": "Sculpted Solid Badge",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/solid-badge.manifest.json",
+      "ai": {
+        "summary": "Short status text in one of five tones.",
+        "useWhen": [
+          "The state of an item in a list or a heading"
+        ],
+        "avoidWhen": [
+          "Messages that need a sentence (use @monok/solid-alert)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -6930,19 +7077,12 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/solid-card.manifest.json",
       "ai": {
-        "summary": "Zero-blur sculpted solid surface container with default, flat, and floating elevations, plus an Apple / Things 3 style ListGroup inset-hairline variant for avoiding nested box-in-box clutter.",
+        "summary": "Surface that groups related content, with an optional title, actions and footer.",
         "useWhen": [
-          "Grouping related consumer-app content, settings summaries, or action panels on a clean surface",
-          "Using the ListGroup / ListRow inset hairline variant for dense preference lists instead of nesting cards inside cards",
-          "Cross-platform layouts needing consistent sculpted elevation across Web (React/Vue) and React Native"
+          "Independent items that sit next to each other"
         ],
         "avoidWhen": [
-          "Wrapping every individual list item in its own bordered card (use ListGroup with inset hairlines instead)",
-          "Transient modal overlays requiring focus trapping and Escape dismissal (use @monok/solid-sheet)"
-        ],
-        "composition": [
-          "Pair Card headers with @monok/solid-button or @monok/solid-live-pill status indicators",
-          "Place @monok/solid-switch and @monok/solid-checkbox rows inside ListGroup using inset hairlines"
+          "Every section of a page, because borders everywhere stop meaning anything"
         ]
       },
       "implementations": [
@@ -6953,7 +7093,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "experimental"
+          "maturity": "preview"
         },
         {
           "id": "vue-web",
@@ -6962,7 +7102,16 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "experimental"
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         },
         {
           "id": "rn-ios",
@@ -7715,6 +7864,62 @@
       }
     },
     {
+      "id": "@monok/solid-date-picker",
+      "name": "Sculpted Solid Date Picker",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "behaviorContract": {
+        "id": "@monok/calendar",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/solid-date-picker.manifest.json",
+      "ai": {
+        "summary": "Field that opens a calendar to choose one day. Month and day names, and the first day of the week, follow the language.",
+        "useWhen": [
+          "Choosing a day near today, such as a delivery or an appointment"
+        ],
+        "avoidWhen": [
+          "Days far away that people know by heart, such as a birthday (use @monok/solid-input)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/solid-date-range-presets",
       "name": "Sculpted Solid Date Range Presets",
       "version": "0.2.0",
@@ -8088,15 +8293,12 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/solid-empty-state.manifest.json",
       "ai": {
-        "summary": "Zero-blur accessible empty-state container with configurable heading level (h2–h6) so document outlines stay valid inside dashboards, lists, and filtered catalogs.",
+        "summary": "Says why a list is empty and what to do next.",
         "useWhen": [
-          "Zero-result search views, empty tables, first-run onboarding panels, or cleared queues"
+          "Lists, searches and new projects without content"
         ],
         "avoidWhen": [
-          "Full-page blocking success/error result summaries with status badges (use @monok/solid-result)"
-        ],
-        "composition": [
-          "Place @monok/solid-button reset or create CTAs inside the actions slot"
+          "Errors (use @monok/solid-alert)"
         ]
       },
       "implementations": [
@@ -8107,7 +8309,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "experimental"
+          "maturity": "preview"
         },
         {
           "id": "vue-web",
@@ -8116,7 +8318,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "experimental"
+          "maturity": "preview"
         },
         {
           "id": "angular-web",
@@ -8125,7 +8327,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "experimental"
+          "maturity": "preview"
         },
         {
           "id": "rn-ios",
@@ -8247,15 +8449,12 @@
       },
       "manifestPath": "manifests/solid-file-upload.manifest.json",
       "ai": {
-        "summary": "React Aria DropZone + FileTrigger inspired upload zone with MIME/extension accept matching, maxSizeBytes, maxFiles, rejection reporting, and removable file list.",
+        "summary": "Drop area and file button with limits for type, size and number. A form submits exactly the files in the list.",
         "useWhen": [
-          "Document, image, or manifest attachments requiring explicit client-side validation"
+          "Attaching files in a form"
         ],
         "avoidWhen": [
-          "Simple text input fields"
-        ],
-        "composition": [
-          "Wire onReject into @monok/solid-toast for immediate validation feedback"
+          "Upload progress, which the app has to show itself (combine with @monok/solid-progress)"
         ]
       },
       "implementations": [
@@ -8266,7 +8465,25 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "experimental"
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -9014,16 +9231,12 @@
       },
       "manifestPath": "manifests/solid-pin-input.manifest.json",
       "ai": {
-        "summary": "Fixed-length OTP and passcode cell input with recessed groove cells, tabular numerals, automatic focus advance, backspace retreat, paste handling, and onComplete callback.",
+        "summary": "Field for a short code. One real input lies over the cells, so autofill from a text message, paste and screen readers work.",
         "useWhen": [
-          "One-time SMS/email verification codes, 2FA tokens, or short numeric PIN entry",
-          "High-trust confirmation steps needing clear per-character visual feedback"
+          "One-time codes and PINs of a fixed length"
         ],
         "avoidWhen": [
-          "Variable-length passwords, emails, or general search text (use @monok/solid-input)"
-        ],
-        "composition": [
-          "Pair with @monok/solid-button async submit morph inside verification cards or sheets"
+          "Passwords or codes without a fixed length (use @monok/solid-input)"
         ]
       },
       "implementations": [
@@ -9034,7 +9247,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "experimental"
+          "maturity": "preview"
         },
         {
           "id": "vue-web",
@@ -9043,7 +9256,16 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "experimental"
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -9226,17 +9448,12 @@
       },
       "manifestPath": "manifests/solid-progress.manifest.json",
       "ai": {
-        "summary": "Linear progress bar backed by @monok-ui/core createProgressMachine supporting determinate min/max percentage clamping and indeterminate loading states with role=progressbar ARIA attributes.",
+        "summary": "Bar for work with a known length, or a moving bar when the length is unknown.",
         "useWhen": [
-          "Showing completion ratio for uploads, builds, onboarding steps, or quota usage",
-          "Communicating ongoing background work with indeterminate mode when total duration is unknown"
+          "Uploads and other work that takes more than a few seconds"
         ],
         "avoidWhen": [
-          "User-adjustable numeric range selection (use @monok/solid-slider)",
-          "Transient completion messages after a task ends (use @monok/solid-toast)"
-        ],
-        "composition": [
-          "Pair inside @monok/solid-card status sections alongside a percentage readout or @monok/solid-live-pill"
+          "Short waits (use @monok/spinner)"
         ]
       },
       "implementations": [
@@ -9247,7 +9464,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "experimental"
+          "maturity": "preview"
         },
         {
           "id": "vue-web",
@@ -9256,7 +9473,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "experimental"
+          "maturity": "preview"
         },
         {
           "id": "angular-web",
@@ -9265,7 +9482,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "experimental"
+          "maturity": "preview"
         },
         {
           "id": "rn-ios",
@@ -9811,6 +10028,58 @@
           },
           "distribution": "package",
           "maturity": "experimental"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/solid-skeleton",
+      "name": "Sculpted Solid Skeleton",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/solid-skeleton.manifest.json",
+      "ai": {
+        "summary": "Placeholder in the shape of the content that is loading. Screen readers skip it.",
+        "useWhen": [
+          "Content with a known layout that takes a moment to load"
+        ],
+        "avoidWhen": [
+          "Waits after an action (use @monok/spinner or the loading state of @monok/solid-button)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -10537,16 +10806,12 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/solid-toggle-group.manifest.json",
       "ai": {
-        "summary": "Single or multi-select pill button group using aria-pressed for toolbar filters and formatting switches.",
+        "summary": "Row of buttons that stay pressed, one or several at a time.",
         "useWhen": [
-          "Compact toolbar switches or multi-facet filter toggles where zero or more options may be active"
+          "Text formatting, alignment and view options that apply right away"
         ],
         "avoidWhen": [
-          "Mutually exclusive tab panels with hidden/visible content panes (use @monok/solid-tabs)",
-          "Large descriptive option cards (use @monok/solid-radio-card)"
-        ],
-        "composition": [
-          "Keep labels short (1–2 words) so items remain visually balanced on narrow mobile widths"
+          "A choice inside a form (use @monok/solid-radio-group or @monok/solid-checkbox)"
         ]
       },
       "implementations": [
@@ -10557,7 +10822,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "experimental"
+          "maturity": "preview"
         },
         {
           "id": "vue-web",
@@ -10566,7 +10831,16 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "experimental"
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -10923,31 +11197,22 @@
     {
       "id": "@monok/spinner",
       "name": "Delayed Spinner",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "kind": "component",
       "license": "MIT",
       "author": "Monok UI Core Team",
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/spinner.manifest.json",
       "ai": {
-        "summary": "Delayed loading indicator suppressing brief flashes on fast responses via a cancellable delayMs timer, polite role='status' live announcements, and reduced-motion static indicator mode.",
+        "summary": "Small loading indicator with a name for screen readers.",
         "useWhen": [
-          "Showing non-blocking loading feedback for async actions or panel refreshes"
+          "Short waits without a known length"
         ],
         "avoidWhen": [
-          "Full-page layout placeholders with known geometry (use skeleton) or determinate progress (use progress)"
+          "Loading a whole page, where the layout is known (use @monok/solid-skeleton)"
         ]
       },
       "implementations": [
-        {
-          "id": "core-es2022",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "experimental"
-        },
         {
           "id": "react-web",
           "target": {
@@ -10955,7 +11220,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "experimental"
+          "maturity": "preview"
         },
         {
           "id": "vue-web",
@@ -10964,7 +11229,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "experimental"
+          "maturity": "preview"
         },
         {
           "id": "angular-web",
@@ -10973,7 +11238,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "experimental"
+          "maturity": "preview"
         }
       ],
       "verification": {

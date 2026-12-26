@@ -2,22 +2,35 @@ import * as React from 'react';
 import { createRoot } from 'react-dom/client';
 import '@monok-ui/react/styles.css';
 import {
+  Alert,
+  Avatar,
+  Badge,
   Button,
+  Card,
   Checkbox,
   Combobox,
+  DatePicker,
   Dialog,
   DropdownMenu,
+  FileUpload,
+  EmptyState,
   Input,
   MonokProvider,
   NumberInput,
+  PinInput,
   Popover,
+  Progress,
   RadioGroup,
   Select,
+  Separator,
+  Skeleton,
   Slider,
+  Spinner,
   Switch,
   Tabs,
   Textarea,
   Toaster,
+  ToggleGroup,
   Tooltip,
   toast,
 } from '@monok-ui/react';
@@ -27,6 +40,12 @@ const FRUIT = ['Apple', 'Apricot', 'Banana', 'Cherry', 'Durian'].map((label) => 
   label,
   disabled: label === 'Cherry',
 }));
+
+const STYLES = [
+  { value: 'bold', label: 'Bold' },
+  { value: 'italic', label: 'Italic' },
+  { value: 'strike', label: 'Strike', disabled: true },
+];
 
 const PLANS = [
   { value: 'free', label: 'Free' },
@@ -42,6 +61,17 @@ function useLog(): [string[], (entry: string) => void] {
 function Log({ entries }: { entries: string[] }) {
   return <output data-testid="log">{entries.join('|')}</output>;
 }
+
+const VALID_AVATAR =
+  'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="%230062D6"/><text x="32" y="40" font-family="sans-serif" font-size="24" fill="white" text-anchor="middle">GH</text></svg>';
+const BROKEN_AVATAR = 'data:image/png;base64,invalid';
+
+const EmptyIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+    <rect x="3" y="5" width="14" height="11" rx="2" />
+    <path d="M7 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M3 9h14" />
+  </svg>
+);
 
 const scenes: Record<string, () => React.ReactElement> = {
   button() {
@@ -146,6 +176,50 @@ const scenes: Record<string, () => React.ReactElement> = {
         <Button type="reset">Reset</Button>
         <Log entries={log} />
         <output data-testid="guests">{guests}</output>
+      </form>
+    );
+  },
+  pickers() {
+    const [log, add] = useLog();
+    const [align, setAlign] = React.useState(['left']);
+    return (
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          add(new URLSearchParams(new FormData(event.currentTarget) as never).toString());
+        }}
+      >
+        <PinInput name="code" label="Code" length={4} required onComplete={(value) => add(`done:${value}`)} />
+        <ToggleGroup label="Style" multiple items={STYLES} onValueChange={(value) => add(`style:${value.join('+')}`)} />
+        <ToggleGroup
+          label="Align"
+          required
+          items={[{ value: 'left', label: 'Left' }, { value: 'right', label: 'Right' }]}
+          value={align}
+          onValueChange={setAlign}
+        />
+        <DatePicker
+          name="day"
+          label="Day"
+          defaultValue="2026-12-24"
+          min="2026-12-10"
+          max="2027-02-20"
+          weekStart={1}
+          isDateDisabled={(date) => date === '2026-12-25'}
+          onValueChange={(value) => add(`day:${value}`)}
+        />
+        <DatePicker label="Empty" description="Any day" />
+        <FileUpload
+          name="files"
+          label="Files"
+          maxFiles={2}
+          maxSize={1000}
+          accept={['.txt', 'image/*']}
+          onFilesChange={(files) => add(`files:${files.map((file) => file.name).join('+') || 'none'}`)}
+        />
+        <Button type="submit">Submit</Button>
+        <Button type="reset">Reset</Button>
+        <Log entries={log} />
       </form>
     );
   },
@@ -304,6 +378,86 @@ const scenes: Record<string, () => React.ReactElement> = {
         >
           Promise
         </Button>
+        <Log entries={log} />
+      </div>
+    );
+  },
+  display() {
+    const [log, add] = useLog();
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 20, maxWidth: 640, padding: 24 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+          <Badge tone="neutral">Neutral</Badge>
+          <Badge tone="accent">Accent</Badge>
+          <Badge tone="success">Success</Badge>
+          <Badge tone="warning">Warning</Badge>
+          <Badge tone="danger">Danger</Badge>
+        </div>
+
+        <Card
+          title="Release notes"
+          description="Version 0.2 highlights"
+          headingLevel={2}
+          actions={<Button variant="surface" size="sm" onClick={() => add('edit')}>Edit</Button>}
+          footer={<Button size="sm" onClick={() => add('publish')}>Publish</Button>}
+        >
+          <p style={{ margin: 0 }}>Display components share one DOM contract across React, Vue, and Angular.</p>
+        </Card>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <Avatar name="Ada Lovelace" size="sm" />
+          <Avatar name="Grace Hopper" src={VALID_AVATAR} size="md" />
+          <Avatar name="Alan Turing" src={BROKEN_AVATAR} size="lg" />
+          <Spinner />
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <Alert tone="info" title="Heads up">Sync runs automatically every hour.</Alert>
+          <Alert tone="success" title="Saved">All changes are published.</Alert>
+          <Alert tone="warning" title="Check settings">Two webhooks need attention.</Alert>
+          <Alert
+            tone="danger"
+            title="Payment failed"
+            closable
+            action={<Button variant="surface" size="sm" onClick={() => add('retry')}>Retry</Button>}
+            onClose={() => add('closed')}
+          >
+            Update your billing details to continue.
+          </Alert>
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <Progress label="Upload" value={64} valueText="64%" />
+          <Progress label="Syncing" />
+        </div>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+          <Skeleton shape="circle" />
+          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <Skeleton shape="text" lines={3} />
+          </div>
+          <Skeleton shape="rect" width={120} height={44} />
+        </div>
+
+        <EmptyState
+          icon={<EmptyIcon />}
+          title="No projects"
+          description="Create one to get started."
+          headingLevel={3}
+          action={<Button size="sm" onClick={() => add('create')}>New project</Button>}
+        />
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <Separator />
+          <Separator label="Or" />
+          <Separator decorative={false} />
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, blockSize: 20 }}>
+            <span>Start</span>
+            <Separator orientation="vertical" decorative={false} />
+            <span>End</span>
+          </div>
+        </div>
+
         <Log entries={log} />
       </div>
     );

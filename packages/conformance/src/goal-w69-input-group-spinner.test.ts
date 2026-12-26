@@ -66,7 +66,7 @@ describe('Wave 69: InputGroup & delayed Spinner', () => {
         React.Fragment,
         null,
         React.createElement(InputGroup, { defaultValue: 'monok', clearable: true, prefix: 'https://', 'aria-label': 'Domain' }),
-        React.createElement(Spinner, { loading: true, label: 'Loading data' }),
+        React.createElement(Spinner, { label: 'Loading data' }),
       ),
     );
     expect(reactHtml).toContain('data-scope="input-group"');
@@ -79,7 +79,7 @@ describe('Wave 69: InputGroup & delayed Spinner', () => {
         render: () =>
           h('div', [
             h(MkInputGroup, { defaultValue: 'monok', clearable: true }, { prefix: () => 'https://' }),
-            h(MkSpinner, { loading: true, label: 'Loading data' }),
+            h(MkSpinner, { label: 'Loading data' }),
           ]),
       }),
     );

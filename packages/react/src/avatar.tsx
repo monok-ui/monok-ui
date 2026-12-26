@@ -1,0 +1,68 @@
+'use client';
+
+import * as React from 'react';
+import {
+  connectAvatar,
+  syncAvatarImageStatus,
+  toReactProps,
+  type AvatarImageStatus,
+  type AvatarSize,
+} from '@monok-ui/dom';
+import { mergePartProps } from './internal/props.js';
+
+export type { AvatarSize };
+
+export interface AvatarProps extends React.HTMLAttributes<HTMLSpanElement> {
+  /** Full name used for the accessible label and fallback initials. */
+  name: string;
+  /** URL of the portrait image to display. */
+  src?: string;
+  /** Size preset for the circular frame. */
+  size?: AvatarSize;
+  /** Extra image attributes such as loading or crossOrigin. */
+  imgProps?: Omit<React.ImgHTMLAttributes<HTMLImageElement>, 'src' | 'alt'>;
+}
+
+export const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
+  { name, src, size = 'md', imgProps, className, style, ...rest },
+  ref
+) {
+  const hasSrc = Boolean(src && src.trim().length > 0);
+  const [status, setStatus] = React.useState<AvatarImageStatus>(hasSrc ? 'loading' : 'idle');
+  const [trackedSrc, setTrackedSrc] = React.useState(src);
+  const imgRef = React.useRef<HTMLImageElement | null>(null);
+
+  if (trackedSrc !== src) {
+    setTrackedSrc(src);
+    setStatus(hasSrc ? 'loading' : 'idle');
+  }
+
+  React.useEffect(() => {
+    if (hasSrc) syncAvatarImageStatus(imgRef.current, setStatus);
+  }, [hasSrc, src]);
+
+  const parts = connectAvatar({
+    name,
+    src,
+    status,
+    size,
+    onStatusChange: setStatus,
+  });
+
+  return (
+    <span
+      {...mergePartProps(toReactProps(parts.root), rest)}
+      className={className}
+      style={style}
+      ref={ref}
+    >
+      {parts.showImage ? (
+        <img
+          {...mergePartProps(toReactProps(parts.image), (imgProps ?? {}) as Record<string, unknown>)}
+          ref={imgRef}
+        />
+      ) : null}
+      {parts.showFallback ? <span {...toReactProps(parts.fallback)}>{parts.initials}</span> : null}
+    </span>
+  );
+});

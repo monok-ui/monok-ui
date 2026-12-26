@@ -13,6 +13,8 @@ export * from './machines/slider.js';
 export * from './machines/pin-input.js';
 export * from './machines/command.js';
 export * from './machines/radio-group.js';
+export * from './machines/date-picker.js';
+export * from './machines/toggle-group.js';
 export * from './machines/select.js';
 export * from './machines/stepper.js';
 export * from './machines/hold-to-confirm.js';

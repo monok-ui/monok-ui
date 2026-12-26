@@ -77,8 +77,8 @@ describe('Batch 5A React feedback & overlay primitives', () => {
         React.createElement(
           MonokProvider,
           null,
-          React.createElement(Progress, { value: 64 }),
-          React.createElement(Avatar, { fallback: 'MK' }),
+          React.createElement(Progress, { value: 64, label: 'Sync' }),
+          React.createElement(Avatar, { name: 'Monok Kit' }),
           React.createElement(AlertBanner, { tone: 'success', title: 'Synced', description: '21 manifests ready' }),
           React.createElement(Tooltip, {
             content: 'Copy SHA-256',

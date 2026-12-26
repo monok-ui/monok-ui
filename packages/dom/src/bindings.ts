@@ -26,25 +26,33 @@ export interface PartBinding {
   destroy(): void;
 }
 
-/** Keeps an element in step with a part. Only attributes that changed are written. */
+/** Keeps an element in step with a part. Of the attributes, only those that changed are written. */
 export function createPartBinding(element: HTMLElement): PartBinding {
   let current: DomPartProps = { attrs: {} };
   const listeners = new Map<string, (event: Event) => void>();
+  // Typed text can be rejected before the next render. The value then looks unchanged, but the field
+  // still shows the text. A value the app sets on the element fires no event, and stays.
+  let typed = false;
   return {
     update(next) {
       for (const name of Object.keys(current.attrs)) {
         if (!(name in next.attrs)) write(element, name, undefined);
       }
       for (const [name, value] of Object.entries(next.attrs)) {
-        if (value !== current.attrs[name] || !(name in current.attrs)) write(element, name, value);
+        const changed = value !== current.attrs[name] || !(name in current.attrs);
+        if (changed || (name === 'value' && typed)) write(element, name, value);
       }
       for (const name of Object.keys(next.events ?? {})) {
         if (listeners.has(name)) continue;
-        const listener = (event: Event) => current.events?.[name]?.(event);
+        const listener = (event: Event) => {
+          current.events?.[name]?.(event);
+          if (name === 'input') typed = true;
+        };
         listeners.set(name, listener);
         element.addEventListener(name, listener);
       }
       current = next;
+      typed = false;
     },
     destroy() {
       for (const [name, listener] of listeners) element.removeEventListener(name, listener);
@@ -66,7 +74,7 @@ export interface PopupOptions {
     matchWidth?: boolean;
   };
   closeOnEscape?: boolean;
-  initialFocus?: () => HTMLElement | null | undefined;
+  initialFocus?: (element: HTMLElement) => HTMLElement | null | undefined;
   onRequestClose: (reason: OverlayDismissReason) => void;
 }
 
@@ -111,7 +119,7 @@ export function createPopupBinding(element: HTMLElement) {
             contentEl: element,
             anchorEl: anchor,
             returnFocusEl: anchor,
-            initialFocusEl: options.initialFocus?.(),
+            initialFocusEl: options.initialFocus?.(element),
             onRequestClose: (reason) => latest?.onRequestClose(reason),
           });
         }
