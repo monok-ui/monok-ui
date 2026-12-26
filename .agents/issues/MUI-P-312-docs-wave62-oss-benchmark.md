@@ -5,7 +5,7 @@
 - **Owner:** parent
 - **Created:** 2026-12-26
 - **Closed:** 2026-12-26
-- **Commit:** pending-commit
+- **Commit:** 00f57c9
 
 ## Scope
 Benchmark OWASP CSV/Formula Injection neutralization (`= + - @ \t \r \n` plus full-width Unicode `＝ ＋ － ＠`, single-quote prefixing instead of obsolete `\t` prefixing), RFC 4180 cell quoting, and React Aria / Ark UI / Mantine lightweight `Meter` / ratio primitives.

@@ -5,7 +5,7 @@
 - **Owner:** parent
 - **Created:** 2026-12-26
 - **Closed:** 2026-12-26
-- **Commit:** pending-commit
+- **Commit:** 00f57c9
 
 ## Scope
 During Wave 62 audit, discovered missing top-level imports for Wave 49–61 `Monok*Service` classes in `MonokRnNativeModule.kt` and corresponding `interface.uts` / Swift / Kotlin imports across `utssdk/{app-ios,app-android,mp-weixin,web}/index.uts`.

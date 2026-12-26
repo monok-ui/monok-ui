@@ -5,7 +5,7 @@
 - **Owner:** parent
 - **Created:** 2026-12-26
 - **Closed:** 2026-12-26
-- **Commit:** pending-commit
+- **Commit:** 00f57c9
 
 ## Scope
 Add independent zero-core-coupling React + Vue + CSS community template `@community/audit-export-card` (#33) with SHA-256 hashes plus `csv-safe` and `ratio-clamp` manifests, pushing the registry from **197 → 200 MIT manifests**.

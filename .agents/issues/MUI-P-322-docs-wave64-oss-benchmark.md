@@ -5,7 +5,7 @@
 - **Owner:** parent
 - **Created:** 2026-12-26
 - **Closed:** 2026-12-26
-- **Commit:** pending-commit
+- **Commit:** 00f57c9
 
 ## Scope
 Benchmark Mantine/Radix/Clerk Unicode-safe avatar initials extraction + deterministic color bucketing (zero `Math.random()`), POSIX env-key validation with security warnings (`LD_PRELOAD`, `NODE_OPTIONS`, `PATH`), and secret-rotation/domain-verification row UX.

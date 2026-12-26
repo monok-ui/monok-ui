@@ -5,7 +5,7 @@
 - **Owner:** parent
 - **Created:** 2026-12-26
 - **Closed:** 2026-12-26
-- **Commit:** pending-commit
+- **Commit:** 00f57c9
 
 ## Scope
 Benchmark Vercel Geist / GitHub Primer / Mantine duration badge ergonomics (tabular/monospace numerals, `maxUnits`, compact vs verbose labels, exact millisecond `aria-label`/`title`) and CWE-601 open-redirect prevention (`//evil.com`, `/\evil.com`, ASCII control characters, `URL` dummy-origin check).

@@ -5,7 +5,7 @@
 - **Owner:** parent
 - **Created:** 2026-12-26
 - **Closed:** 2026-12-26
-- **Commit:** pending-commit
+- **Commit:** 00f57c9
 
 ## Scope
 Add zero-DOM ES2022 `duration-format.ts` (`formatDurationMs` with `maxUnits`, `compact`, finite guard, exact ms label helper) and `safe-redirect.ts` (`isSafeRelativeRedirectPath`, `resolveSafeRedirect` blocking `//`, `/\`, control chars, and cross-origin URL smuggling).

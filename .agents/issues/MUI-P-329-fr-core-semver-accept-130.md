@@ -5,7 +5,7 @@
 - **Owner:** parent
 - **Created:** 2026-12-26
 - **Closed:** 2026-12-26
-- **Commit:** pending-commit
+- **Commit:** 00f57c9
 
 ## Scope
 Add zero-DOM ES2022 `semver-2.ts` (`parseSemver2`, `compareSemver2`) matching `MonokSemverService` #35 and `file-accept.ts` (`matchesAcceptPattern`, advisory UX only).

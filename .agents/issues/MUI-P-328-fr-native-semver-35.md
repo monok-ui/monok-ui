@@ -5,7 +5,7 @@
 - **Owner:** parent
 - **Created:** 2026-12-26
 - **Closed:** 2026-12-26
-- **Commit:** pending-commit
+- **Commit:** 00f57c9
 
 ## Scope
 Add pure Swift/Kotlin `MonokSemverService` (#35 milestone) implementing exact SemVer 2.0.0 parsing and prerelease comparison (ignoring `+build` metadata, numeric < non-numeric). Bridge 35/35 into `@monok-ui/rn-native` and all 5 UTS files, verify live on macOS Tahoe.

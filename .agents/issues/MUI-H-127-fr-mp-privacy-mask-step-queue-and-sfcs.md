@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: 00f57c9
 
 ## Summary
 Added 2 pure zero-DOM ES2022 runtime modules (`packages/mp/src/privacy-mask.ts` and `packages/mp/src/step-queue.ts`) and 4 Vue 3 `easycom` SFC templates under `packages/mp/sfc/` (`mk-masked-value.vue`, `mk-queue-status.vue`, `mk-rollback-banner.vue`, `mk-billing-cycle-card.vue`), bringing totals to **45 zero-DOM modules** and **110 easycom SFCs**. Exported both modules in `packages/mp/src/index.ts` and `packages/mp/package.json`, and added 8 unit tests in `packages/mp/src/mp.test.ts` (127 total).

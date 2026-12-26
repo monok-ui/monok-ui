@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: 00f57c9
 
 ## Summary
 Added 2 pure zero-DOM ES2022 runtime modules (`packages/mp/src/slug-utils.ts` and `packages/mp/src/chunk-pager.ts`) and 4 Vue 3 `easycom` SFC templates under `packages/mp/sfc/` (`mk-slug-preview.vue`, `mk-page-slice.vue`, `mk-api-rate-limit-card.vue`, `mk-team-seat-meter.vue`), bringing totals to **47 zero-DOM modules** and **114 easycom SFCs**. Exported both modules in `packages/mp/src/index.ts` and `packages/mp/package.json`, and added 8 unit tests in `packages/mp/src/mp.test.ts` (127 -> **135** total).

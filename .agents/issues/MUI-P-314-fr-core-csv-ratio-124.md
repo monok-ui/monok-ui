@@ -5,7 +5,7 @@
 - **Owner:** parent
 - **Created:** 2026-12-26
 - **Closed:** 2026-12-26
-- **Commit:** pending-commit
+- **Commit:** 00f57c9
 
 ## Scope
 Add zero-DOM ES2022 `packages/core/src/machines/csv-safe.ts` (`escapeCsvCell`, `serializeCsvRow`, `serializeCsvTable`) matching `MonokCsvEscapeService` #33 and `packages/core/src/machines/ratio-clamp.ts` (`clampRatio`, `computeMeterStatus` matching WHATWG `<meter>` optimum/suboptimum/even-less-good rules).

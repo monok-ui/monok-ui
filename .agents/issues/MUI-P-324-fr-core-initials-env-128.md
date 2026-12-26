@@ -5,7 +5,7 @@
 - **Owner:** parent
 - **Created:** 2026-12-26
 - **Closed:** 2026-12-26
-- **Commit:** pending-commit
+- **Commit:** 00f57c9
 
 ## Scope
 Add zero-DOM ES2022 `initials-avatar.ts` (`extractInitials`, deterministic FNV-1a `pickAvatarToneIndex`) and `env-key-validate.ts` (`validateEnvKey` with POSIX pattern + risky-system-var warnings).

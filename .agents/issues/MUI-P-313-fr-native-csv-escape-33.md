@@ -5,7 +5,7 @@
 - **Owner:** parent
 - **Created:** 2026-12-26
 - **Closed:** 2026-12-26
-- **Commit:** pending-commit
+- **Commit:** 00f57c9
 
 ## Scope
 Add pure Swift/Kotlin `MonokCsvEscapeService` (#33) neutralizing OWASP dangerous leading characters (`=`, `+`, `-`, `@`, `\t`, `\r`, `\n`, and full-width `＝`, `＋`, `－`, `＠`) with single-quote prefixing and RFC 4180 double-quote escaping. Wire through `@monok-ui/rn-native` and all 5 UTS files (`monok-native-services`). Verify live on macOS Tahoe.

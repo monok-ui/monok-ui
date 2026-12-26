@@ -5,7 +5,7 @@
 - **Owner:** parent
 - **Created:** 2026-12-26
 - **Closed:** 2026-12-26
-- **Commit:** pending-commit
+- **Commit:** 00f57c9
 
 ## Scope
 Add pure Swift/Kotlin `MonokDurationService` (#34) matching `@monok-ui/core` `formatDurationMs` (`maxUnits`, `compact`, finite/negative guards). Wire into `@monok-ui/rn-native` and all 5 UTS files, verify live on macOS Tahoe.
