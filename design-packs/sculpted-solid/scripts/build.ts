@@ -41,6 +41,7 @@ const coreFiles = [
   'value-controls.css',
   'picker-controls.css',
   'display-components.css',
+  'overlay-components.css',
 ];
 
 const componentFiles = [

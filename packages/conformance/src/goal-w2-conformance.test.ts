@@ -70,7 +70,7 @@ describe('MUI-P-009: Vue 3 parity for Menus, Combobox, Calendar, Forms & AI v2',
 
     app.mount(container);
     await nextTick();
-    expect(container.querySelector('[role="alertdialog"]')).not.toBeNull();
+    expect(document.querySelector('[role="alertdialog"]')).not.toBeNull();
     expect(container.querySelector('[data-scope="streaming-cursor"]')).not.toBeNull();
 
     const dayBtn = container.querySelector('[aria-label="2026-12-26"]') as HTMLButtonElement;

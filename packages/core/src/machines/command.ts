@@ -1,10 +1,16 @@
 import { createStoreMachine, type Machine } from '../kernel.js';
+import { scoreSearchMatch } from './search-rank.js';
 
 export interface CommandItemSpec {
+  /** Unique id of the command. */
   id: string;
+  /** Visible text, also searched. */
   label: string;
+  /** Other words that find this command. Not shown. */
   keywords?: string[];
+  /** Heading it is listed under. Searched too. */
   group?: string;
+  /** Shown, but skipped by the keyboard and not selectable. */
   disabled?: boolean;
 }
 
@@ -53,12 +59,28 @@ export type CommandPaletteMachine = Machine<
 
 function filterItems(items: CommandItemSpec[], query: string): CommandItemSpec[] {
   const q = query.trim().toLowerCase();
-  if (!q) return items;
-  return items.filter((item) => {
-    if (item.label.toLowerCase().includes(q)) return true;
-    if (item.group?.toLowerCase().includes(q)) return true;
-    return item.keywords?.some((kw) => kw.toLowerCase().includes(q)) ?? false;
-  });
+  const score = (item: CommandItemSpec): number => {
+    const best = (words: string[]) =>
+      Math.max(0, ...words.filter((word) => word.toLowerCase().includes(q)).map((word) => scoreSearchMatch(word, q)));
+    // A match in the heading fits every command below it, so it counts less than one in a command.
+    return best([item.label, ...(item.keywords ?? [])]) || best([item.group ?? '']) / 1000;
+  };
+  const matches = q
+    ? items
+        .map((item) => ({ item, score: score(item) }))
+        .filter((entry) => entry.score > 0)
+        .sort((a, b) => b.score - a.score)
+        .map((entry) => entry.item)
+    : items;
+  // Commands of one group stay together, so the arrow keys follow the order on screen. The group
+  // with the best match comes first.
+  const groups = new Map<string, CommandItemSpec[]>();
+  for (const item of matches) {
+    const group = groups.get(item.group ?? '');
+    if (group) group.push(item);
+    else groups.set(item.group ?? '', [item]);
+  }
+  return [...groups.values()].flat();
 }
 
 function firstEnabledId(items: CommandItemSpec[]): string | null {
@@ -115,9 +137,11 @@ export function createCommandPaletteMachine(
     projectSnapshot: project,
     onPropsChange(state, _prev, next) {
       const open = next.open !== undefined ? next.open : state.open;
-      const query = next.query !== undefined ? next.query : state.query;
+      // Like closing it by hand, closing it through `open` starts the next search empty.
+      const closed = state.open && !open;
+      const query = next.query !== undefined ? next.query : closed ? '' : state.query;
       if (open === state.open && query === state.query) return state;
-      return { ...state, open, query };
+      return { ...state, open, query, activeId: open === state.open ? state.activeId : null };
     },
     reduce(state, event, props, effects) {
       const snap = project(state, props);
@@ -141,7 +165,7 @@ export function createCommandPaletteMachine(
           effects.defer(() => props.onOpenChange?.(nextOpen));
           return props.open !== undefined
             ? state
-            : { ...state, open: nextOpen, query: nextOpen ? state.query : '' };
+            : { ...state, open: nextOpen, query: nextOpen ? state.query : '', activeId: null };
         }
         case 'SET_QUERY': {
           const nextFiltered = filterItems(props.items, event.query);

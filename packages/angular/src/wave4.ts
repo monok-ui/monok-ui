@@ -11,16 +11,12 @@ import {
 } from '@angular/core';
 import {
   createAccordionMachine,
-  createDialogMachine,
   createRadioGroupMachine,
   createRatingMachine,
   type AccordionEvent,
   type AccordionItemSpec,
   type AccordionProps,
   type AccordionSnapshot,
-  type DialogEvent,
-  type DialogProps,
-  type DialogSnapshot,
   type RadioGroupEvent,
   type RadioGroupProps,
   type RadioGroupSnapshot,
@@ -35,6 +31,7 @@ import {
 } from './machine-signal.js';
 
 export * from './select.js';
+export * from './overlays.js';
 export { MkDropdownMenuComponent, MkPopoverComponent, MkTooltipDirective, type MkMenuEntry, type MkMenuItem } from './popups.js';
 
 @Component({
@@ -162,77 +159,6 @@ export class MkSegmentedControlComponent implements OnInit, OnChanges, OnDestroy
 
   ngOnChanges(): void {
     this._bridge?.replaceProps(this.buildProps());
-  }
-
-  ngOnDestroy(): void {
-    this._bridge?.destroy();
-  }
-}
-
-@Component({
-  selector: 'mk-alert-dialog',
-  standalone: true,
-  template: `
-    @if (bridge.snapshot().present) {
-      <div data-scope="dialog" data-part="backdrop" [attr.data-state]="bridge.snapshot().state">
-        <div role="alertdialog" aria-modal="true" data-scope="dialog" data-part="content">
-          <h2 data-scope="dialog" data-part="title">{{ title }}</h2>
-          @if (description) {
-            <p data-scope="dialog" data-part="description">{{ description }}</p>
-          }
-          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">
-            <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" (click)="cancel()">{{ cancelLabel }}</button>
-            <button type="button" data-scope="button" data-part="root" data-variant="primary" data-size="sm" (click)="confirm()">{{ confirmLabel }}</button>
-          </div>
-        </div>
-      </div>
-    }
-  `,
-})
-export class MkAlertDialogComponent implements OnInit, OnChanges, OnDestroy {
-  @Input() open?: boolean;
-  @Input() defaultOpen = false;
-  @Input() title = '';
-  @Input() description?: string;
-  @Input() confirmLabel = '确认';
-  @Input() cancelLabel = '取消';
-  @Output() openChange = new EventEmitter<boolean>();
-  @Output() confirmed = new EventEmitter<void>();
-
-  private _bridge: MachineSignalBridge<DialogSnapshot, DialogEvent, DialogProps> | null = null;
-
-  private buildProps(): DialogProps {
-    return {
-      open: this.open,
-      defaultOpen: this.defaultOpen,
-      closeOnBackdrop: false,
-      closeOnEscape: false,
-      onOpenChange: (o) => this.openChange.emit(o),
-    };
-  }
-
-  get bridge(): MachineSignalBridge<DialogSnapshot, DialogEvent, DialogProps> {
-    if (!this._bridge) {
-      this._bridge = createMachineSignal(createDialogMachine(this.buildProps()));
-    }
-    return this._bridge;
-  }
-
-  ngOnInit(): void {
-    void this.bridge;
-  }
-
-  ngOnChanges(): void {
-    this._bridge?.replaceProps(this.buildProps());
-  }
-
-  cancel(): void {
-    this.bridge.send({ type: 'REQUEST_CLOSE', reason: 'close-trigger' });
-  }
-
-  confirm(): void {
-    this.confirmed.emit();
-    this.bridge.send({ type: 'REQUEST_CLOSE', reason: 'programmatic' });
   }
 
   ngOnDestroy(): void {

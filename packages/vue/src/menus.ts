@@ -1,47 +1,10 @@
-import { defineComponent, h, useId, type PropType } from 'vue';
-import { createCalendarMachine, createDialogMachine, type CalendarSelectionMode } from '@monok-ui/core';
+import { defineComponent, h, type PropType } from 'vue';
+import { createCalendarMachine, type CalendarSelectionMode } from '@monok-ui/core';
 import { useMachine } from './use-machine.js';
 
 export { MkCombobox, type VueComboboxItem } from './select.js';
+export * from './overlays.js';
 export { MkDropdownMenu, MkPopover, MkTooltip, type VueMenuEntry, type VueMenuItem } from './popups.js';
-
-export const MkAlertDialog = defineComponent({
-  name: 'MkAlertDialog',
-  props: {
-    open: { type: Boolean, default: undefined },
-    defaultOpen: { type: Boolean, default: false },
-    title: { type: String, required: true },
-    description: { type: String, default: undefined },
-    confirmLabel: { type: String, default: '确认' },
-    cancelLabel: { type: String, default: '取消' },
-  },
-  emits: ['update:open', 'confirm'],
-  setup(props, { emit }) {
-    const titleId = useId();
-    const { snapshot, send } = useMachine(createDialogMachine, () => ({
-      open: props.open,
-      defaultOpen: props.defaultOpen,
-      closeOnBackdrop: false,
-      closeOnEscape: false,
-      onOpenChange: (o: boolean) => emit('update:open', o),
-    }));
-
-    return () => {
-      const snap = snapshot.value;
-      if (!snap.present) return null;
-      return h('div', { 'data-scope': 'dialog', 'data-part': 'backdrop', 'data-state': snap.state }, [
-        h('div', { role: 'alertdialog', 'aria-modal': 'true', 'aria-labelledby': titleId, 'data-scope': 'dialog', 'data-part': 'content' }, [
-          h('h2', { id: titleId, 'data-scope': 'dialog', 'data-part': 'title' }, props.title),
-          props.description ? h('p', { 'data-scope': 'dialog', 'data-part': 'description' }, props.description) : null,
-          h('div', { style: { display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '16px' } }, [
-            h('button', { type: 'button', 'data-scope': 'button', 'data-part': 'root', 'data-variant': 'surface', 'data-size': 'sm', onClick: () => send({ type: 'REQUEST_CLOSE', reason: 'close-trigger' }) }, props.cancelLabel),
-            h('button', { type: 'button', 'data-scope': 'button', 'data-part': 'root', 'data-variant': 'primary', 'data-size': 'sm', onClick: () => { emit('confirm'); send({ type: 'REQUEST_CLOSE', reason: 'programmatic' }); } }, props.confirmLabel),
-          ]),
-        ]),
-      ]);
-    };
-  },
-});
 
 const WEEKDAYS = ['日', '一', '二', '三', '四', '五', '六'];
 

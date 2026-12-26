@@ -60,6 +60,11 @@ const ACCEPTED: Record<string, string[]> = {
   '@monok/solid-skeleton': ACCEPTED_ON_WEB,
   '@monok/solid-empty-state': ACCEPTED_ON_WEB,
   '@monok/separator': ACCEPTED_ON_WEB,
+  '@monok/solid-alert-dialog': ACCEPTED_ON_WEB,
+  '@monok/solid-sheet': ACCEPTED_ON_WEB,
+  '@monok/solid-context-menu': ACCEPTED_ON_WEB,
+  '@monok/solid-hover-card': ACCEPTED_ON_WEB,
+  '@monok/solid-command-palette': ACCEPTED_ON_WEB,
 };
 
 /** A range such as ^0.2.0 only covers 0.2.x, so it has to name the version this repository builds. */

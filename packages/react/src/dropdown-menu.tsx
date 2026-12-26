@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { createMenuMachine, type MenuItemSpec } from '@monok-ui/core';
+import { createMenuMachine } from '@monok-ui/core';
 import { createMenuControl, toReactProps } from '@monok-ui/dom';
 import {
   FLOATING_STYLE,
@@ -10,31 +10,22 @@ import {
   type FloatingAlign,
   type FloatingSide,
 } from './internal/floating.js';
+import {
+  isAction,
+  MenuEntries,
+  type DropdownMenuEntry,
+  type DropdownMenuItem,
+} from './internal/menu-entries.js';
 import { Portal } from './internal/portal.js';
 import { TriggerSlot } from './internal/trigger.js';
 import { useMachine } from './use-machine.js';
 
-export interface DropdownMenuItem extends MenuItemSpec {
-  /** Can be omitted. Use `separator` or `label` entries to group actions. */
-  type?: 'item';
-  /** Icon before the label. */
-  icon?: React.ReactNode;
-  /** Keyboard hint after the label. Display only. */
-  shortcut?: React.ReactNode;
-  /** Runs when this item is chosen. */
-  onSelect?: () => void;
-}
-
-export interface DropdownMenuSeparator {
-  type: 'separator';
-}
-
-export interface DropdownMenuLabel {
-  type: 'label';
-  label: React.ReactNode;
-}
-
-export type DropdownMenuEntry = DropdownMenuItem | DropdownMenuSeparator | DropdownMenuLabel;
+export type {
+  DropdownMenuEntry,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+} from './internal/menu-entries.js';
 
 export interface DropdownMenuProps {
   /** The button that opens the menu. Text gets wrapped in a button. */
@@ -57,10 +48,6 @@ export interface DropdownMenuProps {
   sideOffset?: number;
   /** Class for the menu panel. */
   className?: string;
-}
-
-function isAction(entry: DropdownMenuEntry): entry is DropdownMenuItem {
-  return entry.type !== 'separator' && entry.type !== 'label';
 }
 
 export const DropdownMenu = React.forwardRef<HTMLDivElement, DropdownMenuProps>(function DropdownMenu(
@@ -131,31 +118,7 @@ export const DropdownMenu = React.forwardRef<HTMLDivElement, DropdownMenuProps>(
             className={className}
             style={FLOATING_STYLE}
           >
-            {items.map((entry, index) => {
-              if (entry.type === 'separator') {
-                return <div key={`separator-${index}`} {...toReactProps(parts.separator)} />;
-              }
-              if (entry.type === 'label') {
-                return (
-                  <div key={`label-${index}`} {...toReactProps(parts.label)}>
-                    {entry.label}
-                  </div>
-                );
-              }
-              return (
-                <div key={entry.id} {...toReactProps(parts.getItem(entry))}>
-                  {entry.icon}
-                  <span data-scope="field" data-part="text">
-                    {entry.label}
-                  </span>
-                  {entry.shortcut ? (
-                    <span data-scope="menu" data-part="shortcut">
-                      {entry.shortcut}
-                    </span>
-                  ) : null}
-                </div>
-              );
-            })}
+            <MenuEntries items={items} parts={parts} />
           </div>
         </Portal>
       ) : null}

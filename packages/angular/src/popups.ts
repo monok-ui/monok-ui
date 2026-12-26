@@ -31,10 +31,12 @@ import {
   createDialogControl,
   createMenuControl,
   createPartBinding,
+  finishDialogPhase,
   resolveTriggerElement,
   type DomPartProps,
   type PartBinding,
   type PopupOptions,
+  type SheetSide,
 } from '@monok-ui/dom';
 import { injectMessages } from './i18n.js';
 import { MkAfterRenderDirective, MkIconComponent, MkPartDirective, MkPopupDirective, MkPortalDirective, MkSlotDirective, MkTriggerDirective, type MkSlotContext } from './internal/directives.js';
@@ -42,7 +44,7 @@ import { MachineComponent } from './internal/host.js';
 
 /** What menus, popovers and dialogs have in common: a trigger, slots and an open state. */
 @Directive()
-abstract class TriggeredComponent<TSnapshot, TEvent, TProps> extends MachineComponent<
+export abstract class TriggeredComponent<TSnapshot, TEvent, TProps> extends MachineComponent<
   TSnapshot,
   TEvent,
   TProps
@@ -84,8 +86,29 @@ export interface MkMenuItem extends MenuItemSpec {
 
 export type MkMenuEntry = MkMenuItem | { type: 'separator' } | { type: 'label'; label: string };
 
-const isAction = (entry: MkMenuEntry): entry is MkMenuItem =>
+export const isAction = (entry: MkMenuEntry): entry is MkMenuItem =>
   entry.type !== 'separator' && entry.type !== 'label';
+
+/** The rows of a menu, the same for the dropdown menu and the context menu. */
+export const MENU_ROWS = `
+  @for (entry of items; track $index) {
+    @if (entry.type === 'separator') {
+      <div [mkPart]="parts().separator"></div>
+    } @else if (entry.type === 'label') {
+      <div [mkPart]="parts().label">{{ entry.label }}</div>
+    } @else {
+      <div [mkPart]="itemParts().get(entry)!">
+        @if (slot('icon'); as slot) {
+          <ng-container [ngTemplateOutlet]="slot.template" [ngTemplateOutletContext]="itemContext(entry)" />
+        }
+        <span data-scope="field" data-part="text">{{ entry.label }}</span>
+        @if (entry.shortcut) {
+          <span data-scope="menu" data-part="shortcut">{{ entry.shortcut }}</span>
+        }
+      </div>
+    }
+  }
+`;
 
 @Component({
   selector: 'mk-dropdown-menu',
@@ -97,23 +120,7 @@ const isAction = (entry: MkMenuEntry): entry is MkMenuItem =>
     <ng-content select="[mkTrigger]" />
     @if (snapshot().present) {
       <div #menu mkPortal [mkPart]="parts().content" [mkPopup]="popup">
-        @for (entry of items; track $index) {
-          @if (entry.type === 'separator') {
-            <div [mkPart]="parts().separator"></div>
-          } @else if (entry.type === 'label') {
-            <div [mkPart]="parts().label">{{ entry.label }}</div>
-          } @else {
-            <div [mkPart]="itemParts().get(entry)!">
-              @if (slot('icon'); as slot) {
-                <ng-container [ngTemplateOutlet]="slot.template" [ngTemplateOutletContext]="itemContext(entry)" />
-              }
-              <span data-scope="field" data-part="text">{{ entry.label }}</span>
-              @if (entry.shortcut) {
-                <span data-scope="menu" data-part="shortcut">{{ entry.shortcut }}</span>
-              }
-            </div>
-          }
-        }
+        ${MENU_ROWS}
       </div>
     }
   `,
@@ -254,17 +261,13 @@ export class MkPopoverComponent extends TriggeredComponent<
   }
 }
 
-@Component({
-  selector: 'mk-dialog',
-  standalone: true,
-  imports: [MkAfterRenderDirective, MkIconComponent, MkPartDirective, MkPopupDirective, MkPortalDirective, NgTemplateOutlet],
-  host: { style: 'display: contents', '[attr.aria-label]': 'null', '[attr.title]': 'null' },
-  template: `
+/** The panel around the footer, the same for the dialog, the sheet and the alert dialog. */
+export const DIALOG_START = `
     <ng-container [mkAfterRender]="afterRender" />
     <ng-content select="[mkTrigger]" />
     @if (snapshot().present) {
       <div mkPortal [mkPart]="parts().backdrop">
-        <div [mkPart]="parts().content" [mkPopup]="popup" [attr.data-size]="size" [attr.aria-label]="ariaLabel">
+        <div #content [mkPart]="parts().content" [mkPopup]="popup" [attr.data-size]="size" [attr.aria-label]="ariaLabel">
           @if (title) {
             <h2 [mkPart]="parts().title">{{ title }}</h2>
           }
@@ -275,17 +278,32 @@ export class MkPopoverComponent extends TriggeredComponent<
             <ng-container [ngTemplateOutlet]="slot.template" [ngTemplateOutletContext]="slotContext" />
           }
           <ng-content />
-          @if (slot('footer'); as slot) {
-            <div [mkPart]="parts().footer">
-              <ng-container [ngTemplateOutlet]="slot.template" [ngTemplateOutletContext]="slotContext" />
-            </div>
-          }
+`;
+export const DIALOG_END = `
           @if (closeButton) {
             <button [mkPart]="parts().closeTrigger"><mk-icon name="close" /></button>
           }
         </div>
       </div>
     }
+`;
+export const DIALOG_FOOTER = `
+          @if (slot('footer'); as slot) {
+            <div [mkPart]="parts().footer">
+              <ng-container [ngTemplateOutlet]="slot.template" [ngTemplateOutletContext]="slotContext" />
+            </div>
+          }
+`;
+
+@Component({
+  selector: 'mk-dialog',
+  standalone: true,
+  imports: [MkAfterRenderDirective, MkIconComponent, MkPartDirective, MkPopupDirective, MkPortalDirective, NgTemplateOutlet],
+  host: { style: 'display: contents', '[attr.aria-label]': 'null', '[attr.title]': 'null' },
+  template: `
+    ${DIALOG_START}
+    ${DIALOG_FOOTER}
+    ${DIALOG_END}
   `,
 })
 export class MkDialogComponent extends TriggeredComponent<DialogSnapshot, DialogEvent, DialogProps> {
@@ -303,16 +321,20 @@ export class MkDialogComponent extends TriggeredComponent<DialogSnapshot, Dialog
   @Input() closeOnBackdrop = true;
   /** Closes on Escape. */
   @Input() closeOnEscape = true;
-  /** `animated` keeps the panel mounted until its exit transition ends. */
+  /** `animated` keeps the panel mounted until its closing animation ends. */
   @Input() presenceMode: PresenceMode = 'immediate';
   /** Returns the element to focus on open. Defaults to the first focusable element. */
-  @Input() initialFocus?: () => HTMLElement | null | undefined;
+  @Input() initialFocus?: (panel: HTMLElement) => HTMLElement | null | undefined;
   @Input('aria-label') ariaLabel?: string;
   /** Fires when something asks the dialog to close, with the reason. */
   @Output() readonly closed = new EventEmitter<DialogDismissReason>();
 
-  private readonly messages = injectMessages();
+  protected readonly messages = injectMessages();
+  /** Set by the sheet and the alert dialog. */
+  protected readonly view: { side?: () => SheetSide; role?: 'alertdialog' } = {};
   private readonly control = createDialogControl({ id: this.uid, send: this.send });
+  @ViewChild('content') private content?: ElementRef<HTMLElement>;
+  private finished = 0;
 
   protected readonly scope = 'dialog';
   protected readonly parts = computed(() =>
@@ -320,6 +342,8 @@ export class MkDialogComponent extends TriggeredComponent<DialogSnapshot, Dialog
       hasTitle: Boolean(this.title),
       hasDescription: Boolean(this.description),
       closeLabel: this.messages().close,
+      side: this.view.side?.(),
+      role: this.view.role,
     })
   );
   protected readonly popup = (): PopupOptions => ({
@@ -355,6 +379,14 @@ export class MkDialogComponent extends TriggeredComponent<DialogSnapshot, Dialog
 
   protected override close(): void {
     this.closeDialog('close-trigger');
+  }
+
+  protected override onRendered(): void {
+    super.onRendered();
+    const snapshot = this.bridge.snapshot();
+    if (snapshot.transitionId === this.finished) return;
+    this.finished = snapshot.transitionId;
+    finishDialogPhase(this.content?.nativeElement ?? null, snapshot, this.send);
   }
 
   openDialog(): void {

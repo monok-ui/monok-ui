@@ -17,4 +17,4 @@ createServer((request, response) => {
   if (statSync(file).isDirectory()) file = join(file, 'index.html');
   response.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' });
   createReadStream(file).pipe(response);
-}).listen(4189, '127.0.0.1');
+}).listen(Number(process.env.MONOK_TEST_PORT ?? 4188) + 1, '127.0.0.1');

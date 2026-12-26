@@ -1,9 +1,11 @@
 import * as React from 'react';
-import type { FloatingAlign, FloatingSide } from '@monok-ui/core';
+import type { DialogEvent, DialogSnapshot, FloatingAlign, FloatingSide } from '@monok-ui/core';
 import {
   bindFloating,
+  finishDialogPhase,
   getOverlayManager,
   OVERLAY_POLICY,
+  type FloatingPoint,
   type OverlayDismissReason,
 } from '@monok-ui/dom';
 import { useHydrated } from './portal.js';
@@ -25,15 +27,17 @@ export function useFloating(options: {
   align: FloatingAlign;
   sideOffset: number;
   matchWidth?: boolean;
+  /** Opens here instead of next to the anchor. */
+  point?: FloatingPoint;
 }): void {
-  const { open, anchorRef, floatingRef, side, align, sideOffset, matchWidth } = options;
+  const { open, anchorRef, floatingRef, side, align, sideOffset, matchWidth, point } = options;
   const hydrated = useHydrated();
   useIsomorphicLayoutEffect(() => {
     const anchor = anchorRef.current;
     const floating = floatingRef.current;
     if (!open || !hydrated || !anchor || !floating) return;
-    return bindFloating({ anchor, floating, side, align, sideOffset, matchWidth });
-  }, [open, hydrated, anchorRef, floatingRef, side, align, sideOffset, matchWidth]);
+    return bindFloating({ anchor, floating, side, align, sideOffset, matchWidth, point });
+  }, [open, hydrated, anchorRef, floatingRef, side, align, sideOffset, matchWidth, point]);
 }
 
 /** Registers a mounted popup with the page-wide overlay stack for as long as it is open. */
@@ -59,20 +63,47 @@ export function useOverlayLayer(options: {
     onRequestClose.current = options.onRequestClose;
   });
 
+  const release = React.useRef<(() => void) | null>(null);
   // Before paint: a popup the user can already see must also react to Escape and hold focus.
+  // The layer is released here and not in a cleanup. React puts focus back where it was after the
+  // cleanups ran, which would take it from the trigger while the popup is still closing.
   useIsomorphicLayoutEffect(() => {
-    if (!open || !hydrated) return;
-    return getOverlayManager().register({
-      ...policy,
-      id,
-      trapFocus,
-      lockScroll,
-      closeOnEscape,
-      contentEl: contentRef.current,
-      anchorEl: anchorRef?.current,
-      returnFocusEl: anchorRef?.current,
-      initialFocusEl: initialFocusRef?.current,
-      onRequestClose: (reason) => onRequestClose.current(reason),
-    });
+    const previous = release.current;
+    release.current =
+      open && hydrated
+        ? getOverlayManager().register({
+            ...policy,
+            id,
+            trapFocus,
+            lockScroll,
+            closeOnEscape,
+            contentEl: contentRef.current,
+            anchorEl: anchorRef?.current,
+            returnFocusEl: anchorRef?.current,
+            initialFocusEl: initialFocusRef?.current,
+            onRequestClose: (reason) => onRequestClose.current(reason),
+          })
+        : null;
+    // Registering the same id again has already replaced the old layer, so focus stays in the popup.
+    previous?.();
   }, [id, policy, open, hydrated, contentRef, anchorRef, initialFocusRef, trapFocus, lockScroll, closeOnEscape]);
+  useIsomorphicLayoutEffect(
+    () => () => {
+      release.current?.();
+      release.current = null;
+    },
+    []
+  );
+}
+
+/** Keeps an animated dialog mounted until its closing animation has ended. */
+export function useDialogPhase(
+  contentRef: ElementRef,
+  snapshot: DialogSnapshot,
+  send: (event: DialogEvent) => void
+): void {
+  const hydrated = useHydrated();
+  useIsomorphicLayoutEffect(() => {
+    if (hydrated) finishDialogPhase(contentRef.current, snapshot, send);
+  }, [hydrated, contentRef, snapshot.phase, snapshot.transitionId, send]);
 }

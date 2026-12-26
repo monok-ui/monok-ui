@@ -47,6 +47,9 @@ export interface MonokMessages {
   fileWrongType: string;
   fileTooLarge: string;
   tooManyFiles: string;
+  actions: string;
+  commands: string;
+  commandPlaceholder: string;
 }
 
 const RTL_LANG_PREFIXES = new Set(['ar', 'he', 'fa', 'ur', 'yi', 'dv', 'ps', 'ku']);
@@ -99,6 +102,9 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     fileWrongType: '{label} is not an accepted type',
     fileTooLarge: '{label} is too large',
     tooManyFiles: '{label} is one file too many',
+    actions: 'Actions',
+    commands: 'Commands',
+    commandPlaceholder: 'Type a command or search',
   },
   'zh-CN': {
     close: '关闭',
@@ -146,6 +152,9 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     fileWrongType: '不支持 {label} 的类型',
     fileTooLarge: '{label} 太大',
     tooManyFiles: '{label} 超出数量上限',
+    actions: '操作',
+    commands: '命令',
+    commandPlaceholder: '输入命令或搜索',
   },
   ar: {
     close: 'إغلاق',
@@ -194,6 +203,9 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     fileWrongType: 'نوع {label} غير مقبول',
     fileTooLarge: '{label} كبير جدًا',
     tooManyFiles: '{label} يتجاوز العدد المسموح',
+    actions: 'الإجراءات',
+    commands: 'الأوامر',
+    commandPlaceholder: 'اكتب أمرًا أو ابحث',
   },
 };
 

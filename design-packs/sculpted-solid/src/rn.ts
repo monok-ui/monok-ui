@@ -2,7 +2,7 @@ import type { ColorMode, DesignPackModeTokens, ElevationSpec } from '@monok-ui/t
 import { designPackTokens, resolveDesignPackTokens } from './generated-tokens.js';
 
 export type SolidPresetName = 'crisp' | 'matte' | 'warm';
-export type SolidButtonVariant = 'primary' | 'ink' | 'surface' | 'ghost';
+export type SolidButtonVariant = 'primary' | 'ink' | 'surface' | 'ghost' | 'danger';
 export type SolidButtonSize = 'sm' | 'md' | 'lg';
 
 export interface RnStyleRecord {
@@ -118,6 +118,9 @@ export function getSolidButtonRnStyles(
     baseContainer.backgroundColor = tokens.colors.inkBottom;
     Object.assign(baseContainer, pickShadow(tokens.elevations.inkButton));
     baseText.color = tokens.colors.inkForeground;
+  } else if (options.variant === 'danger') {
+    baseContainer.backgroundColor = tokens.colors.danger;
+    baseText.color = tokens.colors.surface;
   } else if (options.variant === 'surface') {
     baseContainer.backgroundColor = tokens.colors.surface;
     Object.assign(baseContainer, pickShadow(tokens.elevations.card));

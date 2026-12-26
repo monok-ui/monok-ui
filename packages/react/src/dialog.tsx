@@ -9,7 +9,7 @@ import {
 } from '@monok-ui/core';
 import { createDialogControl, toReactProps } from '@monok-ui/dom';
 import { useMonokI18n } from './i18n.js';
-import { useOverlayLayer } from './internal/floating.js';
+import { useDialogPhase, useOverlayLayer } from './internal/floating.js';
 import { CloseIcon } from './internal/icons.js';
 import { Portal } from './internal/portal.js';
 import { isShown, mergePartProps, useMergedRef } from './internal/props.js';
@@ -52,7 +52,7 @@ export interface DialogProps
   trapFocus?: boolean;
   /** Stops the page behind from scrolling. */
   lockScroll?: boolean;
-  /** `animated` keeps the panel mounted until its exit transition ends. */
+  /** `animated` keeps the panel mounted until its closing animation ends. */
   presenceMode?: PresenceMode;
 }
 
@@ -125,6 +125,8 @@ export const Dialog = React.forwardRef<HTMLDivElement, DialogProps>(function Dia
     closeOnEscape,
     onRequestClose: () => send({ type: 'REQUEST_CLOSE', reason: 'escape' }),
   });
+
+  useDialogPhase(contentRef, snapshot, send);
 
   const renderSlot = (slot: DialogSlot) => (typeof slot === 'function' ? slot({ close }) : slot);
   const content = { ...toReactProps(parts.content), 'data-size': size };

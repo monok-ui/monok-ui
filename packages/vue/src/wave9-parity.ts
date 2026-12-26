@@ -3,7 +3,6 @@ import {
   applyMentionReplacement,
   computeVirtualWindow,
   createCascaderMachine,
-  createHoverCardMachine,
   createTourMachine,
   createTreeViewMachine,
   detectActiveMention,
@@ -90,33 +89,6 @@ export const MkTour = defineComponent({
         h('button', { type: 'button', onClick: () => send({ type: 'NEXT' }) }, snap.isLast ? '完成' : '下一步'),
       ]);
     };
-  },
-});
-
-export const MkHoverCard = defineComponent({
-  name: 'MkHoverCard',
-  props: {
-    openDelayMs: { type: Number, default: 250 },
-    closeDelayMs: { type: Number, default: 120 },
-  },
-  setup(props, { slots }) {
-    const { snapshot, send } = useMachine(createHoverCardMachine, () => ({
-      openDelayMs: props.openDelayMs,
-      closeDelayMs: props.closeDelayMs,
-    }));
-    return () =>
-      h('span', {
-        'data-scope': 'hover-card',
-        'data-part': 'root',
-        onPointerenter: () => send({ type: 'POINTER_ENTER' }),
-        onPointerleave: () => send({ type: 'POINTER_LEAVE' }),
-        onFocus: () => send({ type: 'FOCUS' }),
-        onBlur: () => send({ type: 'BLUR' }),
-        onKeydown: (e: KeyboardEvent) => { if (e.key === 'Escape') send({ type: 'ESCAPE' }); },
-      }, [
-        slots.trigger?.(),
-        snapshot.value.open ? h('div', { role: 'dialog', 'data-scope': 'hover-card', 'data-part': 'content' }, slots.default?.()) : null,
-      ]);
   },
 });
 

@@ -20,6 +20,13 @@ export interface FloatingOptions {
   sideOffset: number;
   /** Makes the popup at least as wide as its anchor. */
   matchWidth?: boolean;
+  /** Opens at this place on the screen, such as the pointer, instead of next to the anchor. */
+  point?: FloatingPoint;
+}
+
+export interface FloatingPoint {
+  x: number;
+  y: number;
 }
 
 function isAnchorVisible(anchor: HTMLElement, rect: DOMRect, width: number, height: number): boolean {
@@ -46,11 +53,11 @@ function isAnchorVisible(anchor: HTMLElement, rect: DOMRect, width: number, heig
  * Returns the function that stops it.
  */
 export function bindFloating(options: FloatingOptions): () => void {
-  const { anchor, floating, side, align, sideOffset, matchWidth = false } = options;
+  const { anchor, floating, side, align, sideOffset, matchWidth = false, point } = options;
   const root = anchor.ownerDocument.documentElement;
 
   const update = () => {
-    const rect = anchor.getBoundingClientRect();
+    const rect = point ? new DOMRect(point.x, point.y, 0, 0) : anchor.getBoundingClientRect();
     const width = root.clientWidth || window.innerWidth;
     const height = root.clientHeight || window.innerHeight;
     const vertical = side === 'top' || side === 'bottom';
@@ -76,7 +83,10 @@ export function bindFloating(options: FloatingOptions): () => void {
     floating.style.left = `${Math.round(position.x)}px`;
     floating.style.top = `${Math.round(position.y)}px`;
     floating.setAttribute('data-side', position.side);
-    floating.toggleAttribute('data-anchor-hidden', !isAnchorVisible(anchor, rect, width, height));
+    floating.toggleAttribute(
+      'data-anchor-hidden',
+      !point && !isAnchorVisible(anchor, rect, width, height)
+    );
   };
 
   update();

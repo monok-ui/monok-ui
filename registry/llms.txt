@@ -1080,10 +1080,10 @@ Total Indexed Items: 239
 
 ### @monok/solid-alert-dialog (Sculpted Solid Alert Dialog v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/dialog@1.0.0`
-- Summary: Non-accidental destructive confirmation dialog (role='alertdialog') that locks backdrop click and Escape dismissal by default.
-- Use when: Confirming irreversible or destructive actions such as deleting data, revoking keys, or discarding unsaved work; Interrupting workflows where accidental backdrop dismissal must be prevented
-- Avoid when: Informational modals or multi-field forms that users expect to close via Escape/backdrop (use @monok/solid-sheet or Dialog)
-- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
+- Summary: Question that must be answered before anything else, with a safe answer that has focus and a confirm button that waits for its action.
+- Use when: Confirming something that cannot be undone, such as deleting
+- Avoid when: Input or optional information (use @monok/solid-dialog); Undoable actions (do them at once and offer undo in @monok/solid-toast)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-alert-dialog.manifest.json`
 
 ### @monok/solid-alert (Sculpted Solid Alert v0.2.0)
@@ -1224,18 +1224,18 @@ Total Indexed Items: 239
 
 ### @monok/solid-command-palette (Sculpted Solid Command Palette v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/command-palette@1.0.0`
-- Summary: Keyboard-first command palette modal backed by @monok-ui/core CommandPaletteMachine with global Cmd/Ctrl+K shortcut binding, live filtering, group labels, ArrowUp/ArrowDown navigation, and Enter execution.
-- Use when: Desktop and web productivity apps offering rapid Cmd/Ctrl+K navigation and action execution; Power-user jump menus paired with visible Kbd shortcut hints
-- Avoid when: Simple inline text filtering of a visible table or list (use @monok/solid-input); Mobile-only screens without hardware keyboard expectations (prefer @monok/solid-sheet)
-- Targets: react/web (package, experimental)
+- Summary: Searchable list of the commands of an app, opened with a shortcut and driven from the keyboard.
+- Use when: Apps with many pages or actions that people use often
+- Avoid when: Choosing a value in a form (use @monok/solid-combobox)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-command-palette.manifest.json`
 
 ### @monok/solid-context-menu (Sculpted Solid Context Menu v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/context-menu@1.0.0`
-- Summary: Base UI 1.0 inspired right-click pointer-anchored menu with disabled-item skipping, Arrow/Enter keyboard selection, shortcut labels, and outside click dismissal.
-- Use when: Desktop canvas, file-tree, or table-row secondary actions triggered via contextmenu
-- Avoid when: Primary visible buttons (use @monok/solid-dropdown-menu); Touch-only action lists (use @monok/solid-action-sheet)
-- Targets: react/web (package, experimental)
+- Summary: Menu of actions at the pointer, opened by a right click, a long press or the menu key.
+- Use when: Shortcuts for actions on a file, a row or a canvas
+- Avoid when: Actions that exist nowhere else (offer them in @monok/solid-dropdown-menu too)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-context-menu.manifest.json`
 
 ### @monok/solid-copy-button (Sculpted Solid Copy Button v0.2.0)
@@ -1368,10 +1368,10 @@ Total Indexed Items: 239
 
 ### @monok/solid-hover-card (Sculpted Solid Hover Card v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/hover-card@1.0.0`
-- Summary: React Aria PreviewTrigger / Radix HoverCard inspired floating preview panel with cancellable open/close delay timers and Escape dismissal.
-- Use when: Rich link, profile, or citation previews triggered on pointer hover or keyboard focus
-- Avoid when: Critical form inputs or mobile-first primary actions (use @monok/solid-popover or @monok/solid-sheet)
-- Targets: react/web (package, experimental); vue/web (package, experimental)
+- Summary: Preview of what a link leads to, shown while the pointer or keyboard focus rests on it.
+- Use when: A preview of a person, a page or an issue behind a link
+- Avoid when: Content people need, because touch screens have no hover (use @monok/solid-popover); One line of text (use @monok/solid-tooltip)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-hover-card.manifest.json`
 
 ### @monok/solid-input (Sculpted Solid Input v0.2.0)
@@ -1534,12 +1534,12 @@ Total Indexed Items: 239
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental)
 - Manifest: `manifests/solid-select.manifest.json`
 
-### @monok/solid-sheet (Sculpted Solid Sheet v0.1.0)
+### @monok/solid-sheet (Sculpted Solid Sheet v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/sheet@1.0.0`
-- Summary: Interruptible Presence bottom sheet for arbitrary React/Vue/RN/MP children. Arbitrary-children containers stay platform-owned (never bridged across native JSON serializers); WeChat MP coordinates overlays through a single page-level <page-container> OverlayHost.
-- Use when: Contextual forms, filters, or rich custom views presented from the bottom edge; Overlays requiring interruptible open/close transitions and shared OverlayManager Escape/focus-trap coordination
-- Avoid when: Simple fixed-option OS action menus with no custom child tree (use shared native ActionSheet service); Critical blocking confirmations better suited to a centered Dialog
-- Targets: react/web (package, experimental); react-native/ios:reanimated (package, experimental); uni-app/mp-weixin-webview (package, experimental); angular/web (package, experimental)
+- Summary: Panel that slides in from an edge of the screen, with a title, a body and actions that stay in reach.
+- Use when: Filters, details or a longer form next to the page the user came from
+- Avoid when: A short question (use @monok/solid-alert-dialog)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios:reanimated (package, experimental); uni-app/mp-weixin-webview (package, experimental)
 - Manifest: `manifests/solid-sheet.manifest.json`
 
 ### @monok/solid-signature-pad (Sculpted Solid Signature Pad v0.2.0)

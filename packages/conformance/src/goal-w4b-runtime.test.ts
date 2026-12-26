@@ -142,14 +142,15 @@ describe('MUI-P-020: Angular Wave 4 Signals runtime behavior', () => {
     expect(seg.bridge.snapshot().value).toBe('dark');
     seg.ngOnDestroy();
 
-    const alert = new MkAlertDialogComponent();
+    const alert = createAngular(MkAlertDialogComponent);
     alert.defaultOpen = true;
     const confirmed = vi.fn();
-    alert.confirmed.subscribe(confirmed);
+    alert.confirm.subscribe(confirmed);
     alert.ngOnInit();
     alert.bridge.send({ type: 'REQUEST_CLOSE', reason: 'backdrop' });
     expect(alert.bridge.snapshot().open).toBe(true); // locked!
-    alert.confirm();
+    alert.confirm.emit();
+    alert.closeDialog();
     expect(confirmed).toHaveBeenCalledTimes(1);
     expect(alert.bridge.snapshot().open).toBe(false);
     alert.ngOnDestroy();
