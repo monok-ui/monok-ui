@@ -2,8 +2,11 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 /** React Native components drawn by react-native-web. Covers logic and layout, not a device. */
+/** `MONOK_DESIGN=glass` runs the suite in the Liquid Glass design. */
+const design = process.env.MONOK_DESIGN ?? 'solid';
+
 async function openScene(page: Page, scene: string, query = ''): Promise<void> {
-  await page.goto(`?scene=${scene}${query}`);
+  await page.goto(`?scene=${scene}&design=${design}${query}`);
   await expect(page.getByTestId('scene')).toBeVisible();
 }
 

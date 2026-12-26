@@ -1,4 +1,4 @@
-import type { ColorMode, DesignPackModeTokens, ElevationSpec } from '@monok-ui/tokens';
+import type { ColorMode, DesignPackModeTokens, ElevationSpec, NativeDesign } from '@monok-ui/tokens';
 import { designPackTokens, resolveDesignPackTokens } from './generated-tokens.js';
 
 export type SolidPresetName = 'crisp' | 'matte' | 'warm';
@@ -460,6 +460,7 @@ export function getSolidPopupRnStyles(tokens: DesignPackModeTokens) {
       ...pickShadow(elevations.floating),
     },
     dialogTitle: { fontSize: 18, fontWeight: '700', color: colors.fgPrimary },
+    close: { width: 32, height: 32, alignItems: 'center', justifyContent: 'center' },
     toast: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -470,3 +471,18 @@ export function getSolidPopupRnStyles(tokens: DesignPackModeTokens) {
     },
   } satisfies Record<string, RnStyleRecord>;
 }
+
+export const solidNativeDesign: NativeDesign = {
+  id: 'solid',
+  defaultPreset: designPackTokens.defaultPreset,
+  resolveTokens: resolveDesignPackTokens,
+  button: getSolidButtonRnStyles,
+  switch: getSolidSwitchRnStyles,
+  sheet: getSolidSheetRnStyles,
+  tabs: getSolidTabsRnStyles,
+  card: getSolidCardRnStyles,
+  badge: getSolidBadgeRnStyles,
+  checkbox: getSolidCheckboxRnStyles,
+  input: getSolidInputRnStyles,
+  popup: getSolidPopupRnStyles,
+};

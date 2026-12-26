@@ -9,7 +9,6 @@ import {
   type ProgressProps as CoreProgressProps,
   type RatingProps as CoreRatingProps,
 } from '@monok-ui/core';
-import { getSolidCardRnStyles, getSolidSheetRnStyles } from '@monok-ui/styles/rn';
 import { useMonokNative, useRnMachine } from './provider.js';
 import { getRnPrimitives } from './runtime.js';
 
@@ -184,13 +183,13 @@ export function Result({
   extra?: ReactNode;
 }) {
   const { View, Text } = getRnPrimitives();
-  const { tokens } = useMonokNative();
+  const { tokens, nativeDesign } = useMonokNative();
   const glyph = status === 'success' ? '✓' : status === 'error' ? '!' : status === 'empty' ? '∅' : 'i';
   return (
     <View
       data-scope="result"
       data-status={status}
-      style={{ ...getSolidCardRnStyles(tokens, 'default'), alignItems: 'center', padding: 28, gap: 8 }}
+      style={{ ...nativeDesign.card(tokens, 'default'), alignItems: 'center', padding: 28, gap: 8 }}
     >
       <View
         style={{
@@ -311,9 +310,9 @@ export function ActionSheet({
   onOpenChange: (open: boolean) => void;
 }) {
   const { View, Pressable, Text } = getRnPrimitives();
-  const { tokens, haptics, mountPortal, unmountPortal } = useMonokNative();
+  const { tokens, haptics, mountPortal, unmountPortal, nativeDesign } = useMonokNative();
   const portalId = useId();
-  const sheetStyles = useMemo(() => getSolidSheetRnStyles(tokens), [tokens]);
+  const sheetStyles = useMemo(() => nativeDesign.sheet(tokens), [nativeDesign, tokens]);
 
   useEffect(() => {
     if (!open) {

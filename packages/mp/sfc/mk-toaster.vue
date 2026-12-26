@@ -27,8 +27,10 @@
 
 <script setup lang="ts">
 import { onScopeDispose, shallowRef } from 'vue';
-import { part, useTheme } from './internal/shared';
+import { usePart, useTheme } from './internal/shared';
 import { getToastAction, getToastQueue } from './toast';
+
+const part = usePart();
 
 const theme = useTheme();
 const queue = getToastQueue();

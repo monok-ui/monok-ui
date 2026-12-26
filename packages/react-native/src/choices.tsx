@@ -7,6 +7,7 @@ import {
   type FloatingSide,
   type SelectOptionSpec,
 } from '@monok-ui/core';
+import { CheckIcon, CrossIcon } from './internal/icons.js';
 import { AnchoredPopup, useBackButton, usePopupStyles } from './internal/popup.js';
 import { useMonokNative, useRnMachine } from './provider.js';
 import { getRnPrimitives, type RnMeasurable } from './runtime.js';
@@ -117,11 +118,7 @@ function Options({
               <Text style={styles.rowText}>{item.label}</Text>
               {item.description ? <Text style={styles.secondary}>{item.description}</Text> : null}
             </View>
-            {selected ? (
-              <Text aria-hidden style={styles.check}>
-                ✓
-              </Text>
-            ) : null}
+            {selected ? <CheckIcon color={styles.check.color} /> : null}
           </Pressable>
         );
       })}
@@ -300,7 +297,7 @@ export function Combobox({
             onPress={() => send({ type: 'CLEAR' })}
             style={{ width: 28, height: 28, alignItems: 'center', justifyContent: 'center' }}
           >
-            <Text style={{ fontSize: 18, color: tokens.colors.fgSecondary }}>×</Text>
+            <CrossIcon size={11} color={tokens.colors.fgSecondary} />
           </Pressable>
         ) : null}
       </View>

@@ -11,8 +11,8 @@ import React, {
   type ReactNode,
 } from 'react';
 import { createTranslator, type Machine, type MonokMessages } from '@monok-ui/core';
-import type { ColorMode, DesignPackModeTokens } from '@monok-ui/tokens';
-import { resolveSolidTokens, type SolidPresetName } from '@monok-ui/styles/rn';
+import type { ColorMode, DesignPackModeTokens, NativeDesign } from '@monok-ui/tokens';
+import { solidNativeDesign, type SolidPresetName } from '@monok-ui/styles/rn';
 import { hiddenFromReaders } from './internal/accessibility.js';
 import {
   defaultMotionDriver,
@@ -21,6 +21,25 @@ import {
   type MotionDriver,
   type RnMeasurable,
 } from './runtime.js';
+
+/** Follows a system setting, such as reduced motion. */
+function useSystemSetting(event: string, read: 'isReduceMotionEnabled' | 'isReduceTransparencyEnabled'): boolean {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const { AccessibilityInfo } = getRnPrimitives();
+    let current = true;
+    AccessibilityInfo?.[read]?.().then(
+      (value) => current && setOn(Boolean(value)),
+      () => undefined
+    );
+    const subscription = AccessibilityInfo?.addEventListener?.(event, (value) => setOn(Boolean(value)));
+    return () => {
+      current = false;
+      subscription?.remove();
+    };
+  }, [event, read]);
+  return on;
+}
 
 interface PortalEntry {
   id: string;
@@ -92,7 +111,9 @@ function AppSurface({ store, style, children }: { store: PortalStore; style: obj
 export interface MonokNativeContextValue {
   hasProvider: boolean;
   design: string;
-  preset: SolidPresetName;
+  /** Component styles of the active Design Pack. */
+  nativeDesign: NativeDesign;
+  preset: string;
   mode: ColorMode;
   tokens: DesignPackModeTokens;
   /** Built-in text in the reader's language. */
@@ -103,6 +124,12 @@ export interface MonokNativeContextValue {
   modals: Pick<PortalStore, 'subscribe' | 'getTopModal' | 'setModal'>;
   haptics?: HapticsDriver;
   motion: MotionDriver;
+  /** The system asks for less motion. */
+  reduceMotion: boolean;
+  /** The system asks for opaque panels. */
+  reduceTransparency: boolean;
+  /** The app behind the popups, for designs that blur it. */
+  blurTargetRef: React.RefObject<unknown>;
   hasActiveSheet: boolean;
   mountPortal: (id: string, node: ReactNode) => void;
   unmountPortal: (id: string) => void;
@@ -112,8 +139,10 @@ export interface MonokNativeContextValue {
 const MonokNativeContext = createContext<MonokNativeContextValue | null>(null);
 
 export interface MonokNativeProviderProps {
-  design?: string;
-  preset?: SolidPresetName;
+  /** Styles of a Design Pack, such as `liquidGlass()`. Sculpted Solid by default. */
+  design?: string | NativeDesign;
+  /** Color theme inside the Design Pack. */
+  preset?: SolidPresetName | (string & {});
   mode?: ColorMode;
   haptics?: HapticsDriver;
   motion?: MotionDriver;
@@ -131,8 +160,8 @@ export interface MonokNativeProviderProps {
  * - Tracks `hasActiveSheet` for the iOS scale-behind (`0.925`) root surface effect
  */
 export function MonokNativeProvider({
-  design = 'solid',
-  preset = 'crisp',
+  design = solidNativeDesign,
+  preset: chosenPreset,
   mode = 'light',
   haptics,
   motion = defaultMotionDriver,
@@ -143,6 +172,9 @@ export function MonokNativeProvider({
   const { View } = getRnPrimitives();
   const [store] = useState(createPortalStore);
   const layerRef = useRef<RnMeasurable | null>(null);
+  const blurTargetRef = useRef<unknown>(null);
+  const reduceMotion = useSystemSetting('reduceMotionChanged', 'isReduceMotionEnabled');
+  const reduceTransparency = useSystemSetting('reduceTransparencyChanged', 'isReduceTransparencyEnabled');
   const messages = useMemo(() => createTranslator(locale, overrides).messages, [locale, overrides]);
   const [activeSheets, setActiveSheets] = useState<Set<string>>(() => new Set());
 
@@ -160,13 +192,17 @@ export function MonokNativeProvider({
     });
   }, []);
 
-  const tokens = useMemo(() => resolveSolidTokens(preset, mode), [preset, mode]);
+  const nativeDesign = typeof design === 'string' ? solidNativeDesign : design;
+  const designId = typeof design === 'string' ? design : design.id;
+  const preset = chosenPreset ?? nativeDesign.defaultPreset;
+  const tokens = useMemo(() => nativeDesign.resolveTokens(preset, mode), [nativeDesign, preset, mode]);
   const hasActiveSheet = activeSheets.size > 0;
 
   const value = useMemo<MonokNativeContextValue>(
     () => ({
       hasProvider: true,
-      design,
+      design: designId,
+      nativeDesign,
       preset,
       mode,
       tokens,
@@ -175,12 +211,15 @@ export function MonokNativeProvider({
       modals: store,
       haptics,
       motion,
+      reduceMotion,
+      reduceTransparency,
+      blurTargetRef,
       hasActiveSheet,
       mountPortal,
       unmountPortal,
       setSheetActive,
     }),
-    [design, preset, mode, tokens, messages, store, haptics, motion, hasActiveSheet, mountPortal, unmountPortal, setSheetActive]
+    [designId, nativeDesign, preset, mode, tokens, messages, store, haptics, motion, reduceMotion, reduceTransparency, hasActiveSheet, mountPortal, unmountPortal, setSheetActive]
   );
 
   const rootSurfaceStyle = hasActiveSheet
@@ -196,16 +235,24 @@ export function MonokNativeProvider({
         backgroundColor: tokens.colors.canvas,
       };
 
+  const BlurTarget = nativeDesign.BlurTarget as React.ComponentType<Record<string, unknown>> | undefined;
+
   return (
     <MonokNativeContext.Provider value={value}>
       <View
         data-monok-rn-root="true"
-        data-mk-design={design}
+        data-mk-design={designId}
         data-sheet-active={hasActiveSheet ? 'true' : 'false'}
         style={{ flex: 1, backgroundColor: '#000000' }}
       >
         <AppSurface store={store} style={rootSurfaceStyle}>
-          {children}
+          {BlurTarget ? (
+            <BlurTarget ref={blurTargetRef} style={{ flex: 1, backgroundColor: tokens.colors.canvas }}>
+              {children}
+            </BlurTarget>
+          ) : (
+            children
+          )}
         </AppSurface>
         <View
           ref={layerRef}
@@ -225,6 +272,7 @@ let warnedMissingProvider = false;
 const DEFAULT_MESSAGES = createTranslator('en-US').messages;
 const NO_LAYER: React.RefObject<RnMeasurable | null> = { current: null };
 const NO_MODALS = createPortalStore();
+const NO_TARGET: React.RefObject<unknown> = { current: null };
 
 export function resetMissingProviderWarningForTests(): void {
   warnedMissingProvider = false;
@@ -233,10 +281,11 @@ export function resetMissingProviderWarningForTests(): void {
 export function useMonokNative(): MonokNativeContextValue {
   const ctx = useContext(MonokNativeContext);
   if (!ctx) {
-    const tokens = resolveSolidTokens('crisp', 'light');
+    const tokens = solidNativeDesign.resolveTokens('crisp', 'light');
     return {
       hasProvider: false,
       design: 'solid',
+      nativeDesign: solidNativeDesign,
       preset: 'crisp',
       mode: 'light',
       tokens,
@@ -244,6 +293,9 @@ export function useMonokNative(): MonokNativeContextValue {
       layerRef: NO_LAYER,
       modals: NO_MODALS,
       motion: defaultMotionDriver,
+      reduceMotion: false,
+      reduceTransparency: false,
+      blurTargetRef: NO_TARGET,
       hasActiveSheet: false,
       mountPortal: () => {
         if (!warnedMissingProvider) {

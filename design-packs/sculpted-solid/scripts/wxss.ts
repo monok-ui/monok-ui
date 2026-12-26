@@ -8,11 +8,11 @@ const UNSUPPORTED = /[[\]*]|:has\(|:hover|:focus|:is\(|:where\(|::-webkit-|::pla
 const word = (value: string) => value.replace(/[^\w-]/g, '-');
 
 /** Turns one selector into classes, or returns `null` when a mini-program has no equivalent. */
-function toClasses(selector: string): string | null {
+function toClasses(selector: string, design: string): string | null {
   const converted = selector
-    .replace(/\[data-mk-design="solid"\]\s+/g, '')
-    .replace(/\[data-scope="([\w-]+)"\]\[data-part="([\w-]+)"\]/g, '.mk-solid-$1__$2')
-    .replace(/\[data-part="([\w-]+)"\]/g, '.mk-solid-part__$1')
+    .replace(new RegExp(`\\[data-mk-design="${design}"\\]\\s+`, 'g'), '')
+    .replace(/\[data-scope="([\w-]+)"\]\[data-part="([\w-]+)"\]/g, `.mk-${design}-$1__$2`)
+    .replace(/\[data-part="([\w-]+)"\]/g, `.mk-${design}-part__$1`)
     .replace(/:not\(\[(?:aria-)?disabled(?:="true")?\]\)/g, ':not(.mk-disabled)')
     .replace(/\[(?:aria-)?disabled(?:="true")?\]/g, '.mk-disabled')
     .replace(/\[hidden\]/g, '.mk-hidden')
@@ -28,7 +28,7 @@ function toClasses(selector: string): string | null {
  * Mini-program stylesheet. Rules are flattened out of cascade layers and matched by class,
  * because components there are isolated and cannot be reached through ancestors or attributes.
  */
-export function toWxss(css: string): string {
+export function toWxss(css: string, design = 'solid'): string {
   const sheet = postcss.parse(css);
   sheet.walkAtRules('media', (rule) => {
     if (DROPPED_MEDIA.test(rule.params)) rule.remove();
@@ -39,7 +39,7 @@ export function toWxss(css: string): string {
   });
   sheet.walkRules((rule) => {
     if (rule.parent?.type === 'atrule' && (rule.parent as AtRule).name.endsWith('keyframes')) return;
-    const selectors = [...new Set(rule.selectors.map(toClasses).filter((s): s is string => s !== null))];
+    const selectors = [...new Set(rule.selectors.map((selector) => toClasses(selector, design)).filter((s): s is string => s !== null))];
     if (selectors.length === 0) rule.remove();
     else rule.selectors = selectors;
   });

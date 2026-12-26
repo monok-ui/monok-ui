@@ -11,15 +11,12 @@ import {
   type TabsProps as CoreTabsProps,
 } from '@monok-ui/core';
 import {
-  getSolidButtonRnStyles,
-  getSolidSheetRnStyles,
-  getSolidSwitchRnStyles,
-  getSolidTabsRnStyles,
   type SolidButtonSize,
   type SolidButtonVariant,
 } from '@monok-ui/styles/rn';
 import { hiddenFromReaders } from './internal/accessibility.js';
-import { useModal } from './internal/popup.js';
+import { getAnimatedView, SpringPressable, useSpringStyle } from './internal/motion.js';
+import { Panel, useModal } from './internal/popup.js';
 import { useMonokNative, useRnMachine } from './provider.js';
 import { getRnPrimitives, type RnAnimatedValueLike } from './runtime.js';
 
@@ -71,8 +68,8 @@ export function Button({
   onHoverIn,
   onHoverOut,
 }: NativeButtonProps) {
-  const { Pressable, Text, Platform } = getRnPrimitives();
-  const { tokens, haptics, messages } = useMonokNative();
+  const { Text, Platform } = getRnPrimitives();
+  const { tokens, haptics, messages, nativeDesign } = useMonokNative();
   const [snapshot, send] = useRnMachine(createAsyncActionMachine, {
     disabled,
     pending: pending ?? loading,
@@ -96,7 +93,7 @@ export function Button({
 
   const { containerStyle, textStyle } = useMemo(
     () =>
-      getSolidButtonRnStyles(tokens, {
+      nativeDesign.button(tokens, {
         variant,
         size,
         completed: snapshot.status === 'completed' && Boolean(doneLabel),
@@ -104,7 +101,7 @@ export function Button({
         pressed: snapshot.pressed,
         isIos: Platform.OS === 'ios',
       }),
-    [tokens, variant, size, doneLabel, snapshot.status, snapshot.disabled, snapshot.pressed, Platform.OS]
+    [nativeDesign, tokens, variant, size, doneLabel, snapshot.status, snapshot.disabled, snapshot.pressed, Platform.OS]
   );
 
   const content =
@@ -115,7 +112,7 @@ export function Button({
         : children;
 
   return (
-    <Pressable
+    <SpringPressable
       role="button"
       accessibilityRole="button"
       accessibilityState={{ disabled: snapshot.disabled, busy: snapshot.pending }}
@@ -123,7 +120,10 @@ export function Button({
       aria-busy={snapshot.pending || undefined}
       hitSlop={size === 'lg' ? undefined : 8}
       disabled={!snapshot.interactive}
-      android_ripple={Platform.OS === 'android' ? { color: 'rgba(255,255,255,0.22)' } : undefined}
+      // Designs with a press spring look the same on both systems.
+      android_ripple={
+        Platform.OS === 'android' && !tokens.motion.press ? { color: 'rgba(255,255,255,0.22)' } : undefined
+      }
       onPressIn={() => send({ type: 'PRESS_START' })}
       onPressOut={() => {
         send({ type: 'PRESS_END' });
@@ -149,7 +149,7 @@ export function Button({
       ) : (
         content
       )}
-    </Pressable>
+    </SpringPressable>
   );
 }
 
@@ -166,7 +166,7 @@ export interface NativeSwitchProps extends CoreSwitchProps {
  */
 export function Switch({ label, 'aria-label': ariaLabel, ...coreProps }: NativeSwitchProps) {
   const { View, Pressable, Text } = getRnPrimitives();
-  const { tokens, haptics, motion } = useMonokNative();
+  const { tokens, haptics, motion, nativeDesign } = useMonokNative();
   const [snapshot, send] = useRnMachine(createSwitchMachine, coreProps);
   const prevChecked = useRef(snapshot.checked);
 
@@ -187,13 +187,16 @@ export function Switch({ label, 'aria-label': ariaLabel, ...coreProps }: NativeS
 
   const { rootStyle, trackStyle, thumbStyle, labelStyle } = useMemo(
     () =>
-      getSolidSwitchRnStyles(tokens, {
+      nativeDesign.switch(tokens, {
         checked: snapshot.checked,
         pressed: snapshot.pressed,
         disabled: snapshot.disabled,
       }),
-    [tokens, snapshot.checked, snapshot.pressed, snapshot.disabled]
+    [nativeDesign, tokens, snapshot.checked, snapshot.pressed, snapshot.disabled]
   );
+
+  const AnimatedView = getAnimatedView();
+  const thumb = useSpringStyle(thumbStyle, tokens.motion.thumb?.rn);
 
   return (
     <View style={rootStyle} data-scope="switch" data-state={snapshot.state}>
@@ -212,7 +215,7 @@ export function Switch({ label, 'aria-label': ariaLabel, ...coreProps }: NativeS
         data-state={snapshot.state}
         style={trackStyle}
       >
-        <View data-part="thumb" style={thumbStyle} />
+        <AnimatedView data-part="thumb" style={thumb} />
       </Pressable>
       {label ? (
         <Text
@@ -257,7 +260,7 @@ export function Sheet({
   ...coreProps
 }: NativeSheetProps) {
   const { View, Pressable, Text, Animated, PanResponder, BackHandler } = getRnPrimitives();
-  const { tokens, haptics, motion, mountPortal, unmountPortal, setSheetActive } = useMonokNative();
+  const { tokens, haptics, motion, mountPortal, unmountPortal, setSheetActive, nativeDesign, reduceMotion } = useMonokNative();
   const portalId = useId();
 
   const [snapshot, send] = useRnMachine(createDialogMachine, {
@@ -316,7 +319,11 @@ export function Sheet({
     setSheetActive(portalId, snapshot.open);
     const sheetSpring = tokens.motion.sheet?.rn;
     if (snapshot.open && sheetSpring) {
-      dragTranslateY?.setValue(0);
+      const slides = Boolean(tokens.motion.open && Animated?.spring) && !reduceMotion;
+      dragTranslateY?.setValue(slides ? 700 : 0);
+      if (slides && dragTranslateY) {
+        Animated!.spring!(dragTranslateY, { toValue: 0, ...sheetSpring, useNativeDriver: true }).start();
+      }
       motion.onSpringTransition?.({
         target: 'sheet.translateY',
         toValue: 0,
@@ -324,7 +331,7 @@ export function Sheet({
       });
     }
     return () => setSheetActive(portalId, false);
-  }, [portalId, snapshot.open, setSheetActive, motion, tokens.motion.sheet, dragTranslateY]);
+  }, [portalId, snapshot.open, setSheetActive, motion, tokens.motion.sheet, tokens.motion.open, dragTranslateY, Animated, reduceMotion]);
 
   // Intercept Android hardware back button while Sheet is open
   useEffect(() => {
@@ -336,9 +343,8 @@ export function Sheet({
     return () => sub.remove();
   }, [snapshot.open, BackHandler, send]);
 
-  const sheetStyles = useMemo(() => getSolidSheetRnStyles(tokens), [tokens]);
+  const sheetStyles = useMemo(() => nativeDesign.sheet(tokens), [nativeDesign, tokens]);
   const covered = useModal(portalId, snapshot.present);
-  const AnimatedView = Animated?.View ?? View;
 
   useEffect(() => {
     if (!snapshot.present) {
@@ -361,7 +367,8 @@ export function Sheet({
           style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
           onPress={() => send({ type: 'REQUEST_CLOSE', reason: 'backdrop' })}
         />
-        <AnimatedView
+        <Panel
+          enterFrom={1}
           data-part="content"
           accessibilityViewIsModal
           style={{
@@ -387,7 +394,7 @@ export function Sheet({
             </Text>
           ) : null}
           {children}
-        </AnimatedView>
+        </Panel>
       </View>
     );
 
@@ -409,7 +416,6 @@ export function Sheet({
     unmountPortal,
     send,
     View,
-    AnimatedView,
     Pressable,
     Text,
   ]);
@@ -428,7 +434,7 @@ export interface NativeTabsProps extends Omit<CoreTabsProps, 'items'> {
 
 export function Tabs({ items, ...coreProps }: NativeTabsProps) {
   const { View, Pressable, Text } = getRnPrimitives();
-  const { tokens, haptics } = useMonokNative();
+  const { tokens, haptics, nativeDesign } = useMonokNative();
   const itemSpecs = useMemo(
     () => items.map(({ value, disabled }) => ({ value, disabled })),
     [items]
@@ -439,14 +445,14 @@ export function Tabs({ items, ...coreProps }: NativeTabsProps) {
   });
 
   const activeItem = items.find((item) => item.value === snapshot.value);
-  const baseListStyle = getSolidTabsRnStyles(tokens, false).listStyle;
+  const baseListStyle = nativeDesign.tabs(tokens, false).listStyle;
 
   return (
     <View data-scope="tabs" data-part="root" style={{ gap: 14 }}>
       <View role="tablist" accessibilityRole="tablist" data-part="list" style={baseListStyle}>
         {items.map((item) => {
           const active = snapshot.value === item.value;
-          const styles = getSolidTabsRnStyles(tokens, active);
+          const styles = nativeDesign.tabs(tokens, active);
           return (
             <Pressable
               key={item.value}

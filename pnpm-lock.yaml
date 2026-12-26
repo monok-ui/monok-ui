@@ -67,6 +67,10 @@ importers:
         version: link:../../packages/tokens
 
   design-packs/liquid-glass:
+    dependencies:
+      '@monok-ui/tokens':
+        specifier: workspace:*
+        version: link:../../packages/tokens
     devDependencies:
       esbuild:
         specifier: ^0.28.2

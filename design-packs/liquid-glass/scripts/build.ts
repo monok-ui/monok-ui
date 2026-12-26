@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { transform } from 'esbuild';
+import { toWxss } from '../../sculpted-solid/scripts/wxss.js';
 import { type Lens, lensFilter } from './lens.js';
 
 /** Builds the stylesheets and tokens. Sources: `tokens.json` and `src/styles`. */
@@ -127,6 +128,50 @@ const tokens = tokensCss();
 write('tokens.web.css', tokens);
 write('tokens.native.json', `${JSON.stringify(pack, null, 2)}\n`);
 
+/** React Native has no CSS variables, and its components use a few names of their own. */
+function nativeTokens(tokens: ModeTokens) {
+  const { colors, effects, radii, spacing, typography } = tokens;
+  const spring = ([response, damping]: [number, number]) => {
+    const speed = (2 * Math.PI) / response;
+    return { rn: { stiffness: Math.round(speed ** 2), damping: Number((2 * damping * speed).toFixed(1)), mass: 1 } };
+  };
+  const { press, glide, open, sheet, lift } = pack.springs;
+  return {
+    colors: {
+      ...colors,
+      surface: colors.content,
+      hover: colors.well,
+      controlBorder: colors.track,
+      border: colors.hairline,
+      danger: colors.dangerText,
+      amber: colors.warningAccent,
+    },
+    radii,
+    spacing,
+    typography,
+    elevations: {},
+    shadows: { glass: effects.shadowGlass, panel: effects.shadowPanel, knob: effects.shadowKnob },
+    motion: {
+      press: spring(press!),
+      thumb: spring(lift!),
+      open: spring(open!),
+      sheet: spring(sheet!),
+      bouncy: spring(glide!),
+    },
+  };
+}
+const native = Object.fromEntries(
+  Object.entries(pack.presets).map(([preset, modes]) => [
+    preset,
+    Object.fromEntries(Object.entries(modes).map(([mode, tokens]) => [mode, nativeTokens(tokens)])),
+  ])
+);
+fs.writeFileSync(
+  path.join(pkgDir, 'src/generated-tokens.ts'),
+  `/* Generated from tokens.json by scripts/build.ts. */\nexport const nativeTokens = ${JSON.stringify(native, null, 2)};\n`,
+  'utf8'
+);
+
 /** The listed components. Shipped together as `core.css`. */
 const core: string[] = [];
 for (const file of listCss(stylesDir)) {
@@ -144,9 +189,54 @@ for (const file of listCss(path.join(stylesDir, 'more'))) {
 write('core.css', [order, tokens, ...core].join('\n'));
 write('index.css', [order, tokens, ...core, ...more].join('\n'));
 
+/** Stylesheets that the uni-app components use. */
+const miniProgram = ['material', 'field', 'button', 'input', 'checkbox', 'switch', 'select', 'menu', 'dialog', 'tabs', 'toast'];
+
+/** `a:is(b, c)` as `ab, ac`, because mini-programs cannot be relied on to know `:is()`. */
+function expandIs(css: string): string {
+  const rule = /([^{}();,]*):is\(([^()]*)\)([^{}(),]*)(?=[,{])/;
+  let out = css;
+  for (let match = rule.exec(out); match; match = rule.exec(out)) {
+    const [all, before, options, after] = match as unknown as [string, string, string, string];
+    out = out.replace(all, () => options.split(',').map((it) => `${before}${it.trim()}${after}`).join(','));
+  }
+  return out;
+}
+
+function miniProgramCss(): string {
+  const scopeClass = `.mk-design-${pack.designId}`;
+  const rules = [`${scopeClass} {`, ...Object.entries(pack.springs).flatMap(([name, spring]) => springVars(kebab(name), spring)), '}'];
+  for (const [preset, modes] of Object.entries(pack.presets)) {
+    for (const [mode, tokens] of Object.entries(modes)) {
+      const first = preset === pack.defaultPreset ? [`${scopeClass}.mk-mode-${mode}`] : [];
+      if (first.length > 0 && mode === 'light') first.unshift(scopeClass);
+      rules.push(`${[...first, `${scopeClass}--${preset}.mk-mode-${mode}`].join(', ')} {`, ...modeVars(tokens), '}');
+    }
+  }
+  const sources = [
+    ...miniProgram.map((name) => fs.readFileSync(path.join(distDir, `${name}.css`), 'utf8')),
+    fs.readFileSync(path.join(pkgDir, 'src/mini-program.css'), 'utf8'),
+  ];
+  const styles = sources.map((source) =>
+    toWxss(
+      expandIs(source)
+        // A page cannot bend what is behind an element.
+        .replace(/var\(--mk-glass-lens-control, var\(--mk-glass-lens-button,\)\)|var\(--mk-glass-lens-\w+,\)/g, '')
+        .replace(/\[([\w-]+)=([\w-]+)\]/g, '[$1="$2"]')
+        .replace(/\[data-mk-design="glass"\]\[data-mk-mode="dark"\](?=\s*[,{])/g, `${scopeClass}.mk-mode-dark`)
+        .replace(/\[data-mk-design="glass"\](?=\s*[,{])/g, scopeClass)
+        .replace(/\[data-mk-design="glass"\]\s+/g, ''),
+      pack.designId
+    )
+  );
+  return ['/* Liquid Glass for mini-programs. Sizes stay in px. */', ...rules, ...styles.filter(Boolean)].join('\n');
+}
+fs.mkdirSync(path.join(distDir, 'mp'), { recursive: true });
+fs.writeFileSync(path.join(distDir, 'mp/core.wxss'), miniProgramCss(), 'utf8');
+
 // The folder itself stays, because a dev server stops watching a folder that is replaced.
 for (const file of fs.readdirSync(distDir)) {
-  if (!written.has(file)) fs.rmSync(path.join(distDir, file), { recursive: true });
+  if (file.endsWith('.css') && !written.has(file)) fs.rmSync(path.join(distDir, file));
 }
 
 console.log(`[design-liquid-glass] Built tokens, ${core.length} core and ${more.length} other stylesheets.`);

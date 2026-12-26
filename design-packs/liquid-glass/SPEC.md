@@ -91,5 +91,5 @@ System blue `#0088FF` (dark `#0091FF`), green `#34C759` (`#30D158`), red `#FF383
 | --- | --- |
 | Chromium | Real, of the live page |
 | Safari and Firefox | Blur, tone, edge light and motion, without the bend |
-| React Native | To be tested. It has to look the same on iOS and Android |
-| Mini-programs | No bend: a page cannot read what is behind an element |
+| React Native | Blur, tone, edge light and motion, without the bend. Blur needs a library that the app chooses |
+| Mini-programs | Blur, tone, edge light and motion. A page cannot read what is behind an element |

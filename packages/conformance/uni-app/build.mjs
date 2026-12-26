@@ -19,7 +19,7 @@ rmSync(`${here}tgz`, { recursive: true, force: true });
 rmSync(`${here}dist`, { recursive: true, force: true });
 mkdirSync(`${here}tgz`);
 await Promise.all(
-  ['core', 'tokens', 'design-sculpted-solid', 'mp'].map((name) =>
+  ['core', 'tokens', 'design-sculpted-solid', 'design-liquid-glass', 'mp'].map((name) =>
     run(`pnpm --filter @monok-ui/${name} pack --pack-destination "${here}tgz"`, root)
   )
 );

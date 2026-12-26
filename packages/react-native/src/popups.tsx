@@ -10,7 +10,9 @@ import {
   type MenuItemSpec,
 } from '@monok-ui/core';
 import { hiddenFromReaders } from './internal/accessibility.js';
-import { AnchoredPopup, FILL, Portal, useBackButton, useModal, usePopupStyles } from './internal/popup.js';
+import { CrossIcon } from './internal/icons.js';
+import { getAnimatedView, useEntrance } from './internal/motion.js';
+import { AnchoredPopup, FILL, Panel, Portal, useBackButton, useModal, usePopupStyles } from './internal/popup.js';
 import { useMonokNative, useRnMachine } from './provider.js';
 import { getRnPrimitives, type RnMeasurable } from './runtime.js';
 
@@ -124,6 +126,7 @@ export function DropdownMenu({
           sideOffset={6}
           onDismiss={close}
           dismissLabel={messages.close}
+          enterFrom={0.4}
           panelProps={{ role: 'menu', style: { padding: 5, minWidth: 200 } }}
         >
           {() =>
@@ -215,6 +218,7 @@ export function Popover({
           sideOffset={8}
           onDismiss={close}
           dismissLabel={messages.close}
+          enterFrom={0.4}
           panelProps={{ role: 'dialog', 'aria-label': ariaLabel, style: { padding: 16, minWidth: 220 } }}
         >
           {() => asText(renderSlot(children, close), styles.rowText)}
@@ -272,6 +276,12 @@ export function Tooltip({
   );
 }
 
+/** Darkens the app behind a dialog. */
+function Backdrop({ color }: { color: string | undefined }) {
+  const AnimatedView = getAnimatedView();
+  return <AnimatedView pointerEvents="none" style={{ ...FILL, ...useEntrance(1), backgroundColor: color }} />;
+}
+
 export interface NativeDialogProps {
   /** Optional button that opens the dialog. */
   trigger?: ReactNode;
@@ -321,15 +331,17 @@ export function Dialog({
             data-scope="dialog"
             {...hiddenFromReaders(covered)}
           >
+            <Backdrop color={tokens.colors.backdrop} />
             <Pressable
-              style={{ ...FILL, backgroundColor: tokens.colors.backdrop }}
+              style={FILL}
               focusable={false}
               tabIndex={-1}
               role="button"
               aria-label={messages.close}
               onPress={() => send({ type: 'REQUEST_CLOSE', reason: 'backdrop' })}
             />
-            <View
+            <Panel
+              enterFrom={1.12}
               role="dialog"
               aria-modal
               accessibilityViewIsModal
@@ -367,12 +379,12 @@ export function Dialog({
                   aria-label={messages.close}
                   hitSlop={8}
                   onPress={close}
-                  style={{ position: 'absolute', top: 14, right: 14, width: 32, height: 32, alignItems: 'center', justifyContent: 'center' }}
+                  style={{ ...styles.close, position: 'absolute', top: 14, right: 14 }}
                 >
-                  <Text style={{ fontSize: 20, lineHeight: 24, color: tokens.colors.fgSecondary }}>×</Text>
+                  <CrossIcon color={tokens.colors.fgSecondary} />
                 </Pressable>
               ) : null}
-            </View>
+            </Panel>
           </View>
         </Portal>
       ) : null}

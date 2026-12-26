@@ -19,7 +19,9 @@
 
 <script setup lang="ts">
 import { createSwitchMachine } from '@monok-ui/core/switch';
-import { part, useMachine } from './internal/shared';
+import { useMachine, usePart } from './internal/shared';
+
+const part = usePart();
 
 const props = defineProps({
   /** State. Use with `v-model`. */

@@ -24,12 +24,13 @@ export function useMachine<TSnapshot, TEvent, TProps>(
  * Class names of a part. State is a class because isolated components cannot be styled through
  * attributes or ancestors.
  */
-export function part(
+function partClasses(
+  design: string,
   scope: string,
   name: string,
   state: Record<string, string | boolean | undefined> = {}
 ): string {
-  const classes = [`mk-solid-${scope}__${name}`, `mk-solid-part__${name}`];
+  const classes = [`mk-${design}-${scope}__${name}`, `mk-${design}-part__${name}`];
   for (const [key, value] of Object.entries(state)) {
     if (value === true) classes.push(`mk-${key}`);
     else if (value) classes.push(`mk-${key}-${value}`);
@@ -38,14 +39,15 @@ export function part(
 }
 
 export interface MpTheme {
+  design: string;
   classes: string;
   messages: MonokMessages;
 }
 
 const THEME_KEY: InjectionKey<ComputedRef<MpTheme>> = Symbol('monok-mp-theme');
 
-export function themeClasses(preset: string, mode: string): string {
-  return `mk-design-solid mk-design-solid--${preset} mk-mode-${mode}`;
+export function themeClasses(design: string, preset: string, mode: string): string {
+  return `mk-design-${design} mk-design-${design}--${preset} mk-mode-${mode}`;
 }
 
 export function provideTheme(theme: ComputedRef<MpTheme>): void {
@@ -53,11 +55,19 @@ export function provideTheme(theme: ComputedRef<MpTheme>): void {
 }
 
 const DEFAULT_THEME = computed<MpTheme>(() => ({
-  classes: themeClasses('crisp', 'light'),
+  design: 'solid',
+  classes: themeClasses('solid', 'crisp', 'light'),
   messages: createTranslator('en-US').messages,
 }));
 
 /** Theme and built-in text of the nearest `mk-provider`. */
 export function useTheme(): ComputedRef<MpTheme> {
   return inject(THEME_KEY, DEFAULT_THEME);
+}
+
+/** Class names of the parts of a component, in the design of the nearest `mk-provider`. */
+export function usePart() {
+  const theme = useTheme();
+  return (scope: string, name: string, state?: Record<string, string | boolean | undefined>) =>
+    partClasses(theme.value.design, scope, name, state);
 }

@@ -10,6 +10,7 @@ export {
   getSolidSwitchRnStyles,
   getSolidTabsRnStyles,
   resolveSolidTokens,
+  solidNativeDesign,
   solidStaticRnStyles,
   type RnStyleRecord,
   type SolidBadgeTone,

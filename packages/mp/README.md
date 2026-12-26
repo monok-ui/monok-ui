@@ -89,6 +89,8 @@ Import the compiled WXSS pack once in `App.vue` (no global `px` → `rpx` conver
 @import "../../design-packs/sculpted-solid/dist/mp/index.wxss";
 ```
 
+For Liquid Glass, import `@monok-ui/design-liquid-glass/mp/core.wxss` too and set `<mk-provider design="glass">`.
+
 ## Single `<page-container>` OverlayHost Invariant
 
 WeChat Mini-Program allows at most **one** `<page-container>` per page. Queue concurrent sheets/dialogs through a single shared host from `createMpOverlayHost()` and pass it to `<mk-sheet :host="overlayHost">` or `<mk-action-sheet :host="overlayHost">`.

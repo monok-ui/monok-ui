@@ -25,7 +25,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { createTabsMachine } from '@monok-ui/core/tabs';
-import { part, useMachine } from './internal/shared';
+import { useMachine, usePart } from './internal/shared';
+
+const part = usePart();
 
 export interface MkTabItem {
   value: string;

@@ -24,10 +24,12 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { createSelectMachine } from '@monok-ui/core/select';
-import { part, useMachine, useTheme } from './internal/shared';
+import { useMachine, usePart, useTheme } from './internal/shared';
 import MkField from './mk-field.vue';
 import MkOptions, { type MkOption } from './mk-options.vue';
 import MkPopup from './mk-popup.vue';
+
+const part = usePart();
 
 export interface MkSelectProps {
   items: MkOption[];

@@ -1,0 +1,150 @@
+/* What only mini-programs have: `popup` is every panel, and a press sets a class. A page there cannot
+   bend what is behind an element, so glass is blur, tone and light. */
+[data-scope="button"][data-part="root"] {
+  margin: 0;
+}
+[data-scope="button"][data-part="root"]::after {
+  display: none;
+}
+/* The platform gives a disabled button its own text color. */
+[data-scope="button"][data-part="root"][data-disabled="true"] {
+  color: var(--mk-glass-fg-primary);
+}
+[data-scope="button"][data-part="root"][data-disabled="true"][data-variant="primary"],
+[data-scope="button"][data-part="root"][data-disabled="true"][data-variant="danger"] {
+  color: #fff;
+}
+[data-scope="button"][data-part="root"][data-disabled="true"][data-variant="ink"] {
+  color: var(--mk-glass-ink-foreground);
+}
+[data-scope="button"][data-part="root"][data-pressed="true"] {
+  scale: 1.045;
+  filter: brightness(1.12);
+}
+[data-scope="input"][data-part="placeholder"] {
+  color: var(--mk-glass-fg-muted);
+}
+[data-scope="checkbox"][data-part="control"][data-state="unchecked"] {
+  background: var(--mk-glass-field);
+}
+[data-scope="popup"][data-part="mask"] {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 60;
+}
+[data-scope="popup"][data-part="mask"][data-dim="true"] {
+  background: var(--mk-glass-backdrop);
+  animation: mk-glass-dim 260ms ease-out;
+}
+[data-scope="popup"][data-part="panel"] {
+  --mk-glass-field: var(--mk-glass-well);
+  --mk-glass-fg-secondary: var(--mk-glass-glass-secondary);
+  --mk-glass-fg-muted: var(--mk-glass-glass-secondary);
+  --mk-glass-danger-text: var(--mk-glass-glass-danger);
+  position: fixed;
+  z-index: 61;
+  box-sizing: border-box;
+  background: var(--mk-glass-glass-face, transparent);
+  box-shadow: var(--mk-glass-rim), var(--mk-glass-shadow-panel);
+  color: var(--mk-glass-fg-primary);
+  font-family: var(--mk-glass-font-sans);
+  -webkit-backdrop-filter: var(--mk-glass-blur-large) var(--mk-glass-glass-large);
+  backdrop-filter: var(--mk-glass-blur-large) var(--mk-glass-glass-large);
+}
+[data-scope="popup"][data-part="panel"][data-placement="sheet"] {
+  right: 8px;
+  bottom: 8px;
+  bottom: max(8px, env(safe-area-inset-bottom));
+  left: 8px;
+  display: flex;
+  flex-direction: column;
+  max-height: 80vh;
+  padding: 20px 14px 14px;
+  border-radius: var(--mk-glass-radius-panel);
+  animation: mk-glass-sheet-up var(--mk-glass-spring-sheet-dur) var(--mk-glass-spring-sheet);
+}
+[data-scope="popup"][data-part="panel"][data-placement="center"] {
+  top: 50%;
+  right: 20px;
+  left: 20px;
+  max-width: 400px;
+  max-height: 86vh;
+  margin: 0 auto;
+  padding: 24px;
+  overflow-y: auto;
+  border-radius: var(--mk-glass-radius-panel);
+  transform: translateY(-50%);
+  animation: mk-glass-fade 200ms ease-out;
+}
+[data-scope="popup"][data-part="panel"][data-placement="anchored"] {
+  max-width: calc(100vw - 16px);
+  padding: 6px;
+  border-radius: var(--mk-glass-radius-inner);
+}
+[data-scope="popup"][data-part="panel"][data-tooltip="true"] {
+  padding: 7px 10px;
+  border-radius: 17px;
+  font-size: 13px;
+}
+[data-scope="popup"][data-part="heading"] {
+  padding: 0 40px 12px 14px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 22px;
+}
+[data-scope="popup"][data-part="body"] {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+[data-scope="popup"][data-part="close"] {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--mk-glass-well);
+  color: var(--mk-glass-fg-secondary);
+  font-size: 20px;
+}
+[data-scope="popup"][data-part="row"] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 17px;
+  line-height: 22px;
+}
+[data-scope="popup"][data-part="row"][data-selected="true"],
+[data-scope="popup"][data-part="row"][data-pressed="true"] {
+  background: var(--mk-glass-row-active);
+}
+[data-scope="popup"][data-part="row"][data-disabled="true"] {
+  opacity: 0.45;
+}
+[data-scope="popup"][data-part="row"][data-destructive="true"] {
+  color: var(--mk-glass-danger-text);
+}
+[data-scope="popup"][data-part="check"] {
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-scope="popup"][data-part="panel"][data-placement="sheet"] {
+    animation: mk-glass-fade 160ms ease-out;
+  }
+}
+@keyframes mk-glass-sheet-up {
+  from {
+    transform: translateY(110%);
+  }
+}

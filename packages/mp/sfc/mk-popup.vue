@@ -22,7 +22,9 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import { part, useTheme } from './internal/shared';
+import { usePart, useTheme } from './internal/shared';
+
+const part = usePart();
 
 /** Building block of every popup: a mask and a panel above the page. */
 export interface MkPopupProps {

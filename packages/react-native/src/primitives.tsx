@@ -8,12 +8,10 @@ import {
   type CheckboxProps as CoreCheckboxProps,
 } from '@monok-ui/core';
 import {
-  getSolidBadgeRnStyles,
-  getSolidCardRnStyles,
-  getSolidCheckboxRnStyles,
-  getSolidInputRnStyles,
   type SolidBadgeTone,
 } from '@monok-ui/styles/rn';
+import { CheckIcon, CrossIcon, MinusIcon } from './internal/icons.js';
+import { SpringPressable } from './internal/motion.js';
 import { useMonokNative, useRnMachine } from './provider.js';
 import { getRnPrimitives } from './runtime.js';
 
@@ -77,8 +75,8 @@ export function Card({
   children?: ReactNode;
 }) {
   const { View, Text } = getRnPrimitives();
-  const { tokens } = useMonokNative();
-  const cardStyle = useMemo(() => getSolidCardRnStyles(tokens, elevation), [tokens, elevation]);
+  const { tokens, nativeDesign } = useMonokNative();
+  const cardStyle = useMemo(() => nativeDesign.card(tokens, elevation), [nativeDesign, tokens, elevation]);
 
   return (
     <View data-scope="card" data-part="root" style={cardStyle}>
@@ -99,8 +97,8 @@ export function Card({
 
 export function Badge({ tone = 'neutral', children }: { tone?: SolidBadgeTone; children?: ReactNode }) {
   const { View, Text } = getRnPrimitives();
-  const { tokens } = useMonokNative();
-  const { containerStyle, textStyle } = useMemo(() => getSolidBadgeRnStyles(tokens, tone), [tokens, tone]);
+  const { tokens, nativeDesign } = useMonokNative();
+  const { containerStyle, textStyle } = useMemo(() => nativeDesign.badge(tokens, tone), [nativeDesign, tokens, tone]);
   return (
     <View data-scope="badge" data-part="root" data-tone={tone} style={containerStyle}>
       <Text style={textStyle}>{children}</Text>
@@ -121,25 +119,23 @@ export function Checkbox({
   'aria-label': ariaLabel,
   ...coreProps
 }: NativeCheckboxProps) {
-  const { View, Pressable, Text } = getRnPrimitives();
-  const { tokens, haptics } = useMonokNative();
+  const { View, Text } = getRnPrimitives();
+  const { tokens, haptics, nativeDesign } = useMonokNative();
   const [snapshot, send] = useRnMachine(createCheckboxMachine, coreProps);
   const styles = useMemo(
     () =>
-      getSolidCheckboxRnStyles(tokens, {
+      nativeDesign.checkbox(tokens, {
         checked: snapshot.checked === true,
         indeterminate: snapshot.indeterminate,
         pressed: snapshot.pressed,
         disabled: snapshot.disabled,
       }),
-    [tokens, snapshot.checked, snapshot.indeterminate, snapshot.pressed, snapshot.disabled]
+    [nativeDesign, tokens, snapshot.checked, snapshot.indeterminate, snapshot.pressed, snapshot.disabled]
   );
-
-  const glyph = snapshot.indeterminate ? '−' : snapshot.checked === true ? '✓' : '';
 
   return (
     <View data-scope="checkbox" data-state={snapshot.state} style={styles.rootStyle}>
-      <Pressable
+      <SpringPressable
         role="checkbox"
         accessibilityRole="checkbox"
         accessibilityState={{
@@ -160,8 +156,12 @@ export function Checkbox({
         data-part="control"
         style={styles.controlStyle}
       >
-        <Text style={styles.indicatorStyle}>{glyph}</Text>
-      </Pressable>
+        {snapshot.indeterminate ? (
+          <MinusIcon color={styles.indicatorStyle.color} />
+        ) : snapshot.checked === true ? (
+          <CheckIcon color={styles.indicatorStyle.color} />
+        ) : null}
+      </SpringPressable>
       {label || description ? (
         <View style={{ flexShrink: 1, gap: 2 }}>
           {label ? (
@@ -212,7 +212,7 @@ export function Input({
   ...coreProps
 }: NativeInputProps) {
   const { View, Text, TextInput, Pressable } = getRnPrimitives();
-  const { tokens, messages } = useMonokNative();
+  const { tokens, messages, nativeDesign } = useMonokNative();
   const [snapshot, send] = useRnMachine(createInputMachine, {
     ...coreProps,
     disabled,
@@ -221,12 +221,12 @@ export function Input({
   });
   const styles = useMemo(
     () =>
-      getSolidInputRnStyles(tokens, {
+      nativeDesign.input(tokens, {
         focused: snapshot.focused,
         invalid: snapshot.invalid,
         disabled: snapshot.disabled,
       }),
-    [tokens, snapshot.focused, snapshot.invalid, snapshot.disabled]
+    [nativeDesign, tokens, snapshot.focused, snapshot.invalid, snapshot.disabled]
   );
 
   const ControlInput = TextInput ?? Text;
@@ -265,7 +265,7 @@ export function Input({
             style={{ width: 28, height: 28, alignItems: 'center', justifyContent: 'center' }}
             onPress={() => send({ type: 'CLEAR' })}
           >
-            <Text style={{ fontSize: 18, color: tokens.colors.fgSecondary }}>×</Text>
+            <CrossIcon size={11} color={tokens.colors.fgSecondary} />
           </Pressable>
         ) : null}
       </View>
@@ -290,12 +290,12 @@ export interface NativeAccordionProps extends Omit<CoreAccordionProps, 'items'> 
 
 export function Accordion({ items, ...coreProps }: NativeAccordionProps) {
   const { View, Pressable, Text } = getRnPrimitives();
-  const { tokens, haptics } = useMonokNative();
+  const { tokens, haptics, nativeDesign } = useMonokNative();
   const itemSpecs = useMemo(() => items.map(({ value, disabled }) => ({ value, disabled })), [items]);
   const [snapshot, send] = useRnMachine(createAccordionMachine, { ...coreProps, items: itemSpecs });
 
   return (
-    <View data-scope="accordion" data-part="root" style={getSolidCardRnStyles(tokens, 'default')}>
+    <View data-scope="accordion" data-part="root" style={nativeDesign.card(tokens, 'default')}>
       {items.map((item) => {
         const open = snapshot.value.includes(item.value);
         return (

@@ -1,15 +1,54 @@
 import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { computeFloatingPosition, type FloatingAlign, type FloatingSide } from '@monok-ui/core';
-import { getSolidPopupRnStyles } from '@monok-ui/styles/rn';
+import type { NativeStyle } from '@monok-ui/tokens';
 import { useMonokNative } from '../provider.js';
 import { getRnPrimitives, type RnMeasurable } from '../runtime.js';
+import { getAnimatedView, useEntrance } from './motion.js';
 
 const FILL = { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 } as const;
 const PADDING = 8;
 
 export function usePopupStyles() {
-  const { tokens } = useMonokNative();
-  return useMemo(() => getSolidPopupRnStyles(tokens), [tokens]);
+  const { tokens, nativeDesign } = useMonokNative();
+  return useMemo(() => nativeDesign.popup(tokens), [nativeDesign, tokens]);
+}
+
+/** A floating panel. In designs that blur, its color lies over the blur and under its content. */
+export function Panel({
+  style,
+  enterFrom,
+  ready,
+  children,
+  ...rest
+}: {
+  style: NativeStyle;
+  /** Size it grows from. */
+  enterFrom: number;
+  ready?: boolean;
+  children?: ReactNode;
+} & Record<string, unknown>) {
+  const { View } = getRnPrimitives();
+  const { nativeDesign, mode, tokens, reduceTransparency, blurTargetRef } = useMonokNative();
+  const AnimatedView = getAnimatedView();
+  const entrance = useEntrance(enterFrom, ready);
+  const { backgroundColor, borderRadius, boxShadow } = style;
+  const { renderBlur } = nativeDesign;
+  const face: NativeStyle = { ...entrance, ...style };
+  if (renderBlur) face.backgroundColor = 'transparent';
+  // Until it is placed, the caller keeps it invisible.
+  if (ready !== false && entrance) face.opacity = entrance.opacity;
+  const under = reduceTransparency ? tokens.colors.surface : undefined;
+  return (
+    <AnimatedView collapsable={false} {...rest} style={face}>
+      {renderBlur ? (
+        <View pointerEvents="none" style={{ ...FILL, borderRadius, overflow: 'hidden', backgroundColor: under }}>
+          {reduceTransparency ? null : renderBlur({ target: blurTargetRef, mode })}
+          <View style={{ ...FILL, borderRadius, backgroundColor, boxShadow }} />
+        </View>
+      ) : null}
+      {children}
+    </AnimatedView>
+  );
 }
 
 /** Shows its children in the provider's layer above the app. */
@@ -89,6 +128,8 @@ export interface AnchoredPopupProps {
   dismissLabel?: string;
   /** Accessibility props and extra style for the panel. */
   panelProps?: Record<string, unknown>;
+  /** Size the panel grows from, in designs that move. */
+  enterFrom?: number;
   children: (available: { maxHeight: number }) => ReactNode;
 }
 
@@ -102,6 +143,7 @@ export function AnchoredPopup({
   onDismiss,
   dismissLabel,
   panelProps,
+  enterFrom = 0.92,
   children,
 }: AnchoredPopupProps) {
   const { View, Pressable } = getRnPrimitives();
@@ -144,7 +186,15 @@ export function AnchoredPopup({
         sideOffset,
         collisionPadding: PADDING,
       });
-      placement = { ...widths, left: x, top: y };
+      const from = (center: number, start: number, length: number) =>
+        `${Math.round(Math.min(Math.max(center - start, 0), length))}px`;
+      placement = {
+        ...widths,
+        left: x,
+        top: y,
+        // It grows from the middle of its anchor.
+        transformOrigin: `${from(anchor.x + anchor.width / 2, x, size.width)} ${from(anchor.y + anchor.height / 2, y, size.height)}`,
+      };
     }
   }
 
@@ -161,9 +211,10 @@ export function AnchoredPopup({
             onPress={onDismiss}
           />
         ) : null}
-        <View
+        <Panel
           {...panelProps}
-          collapsable={false}
+          enterFrom={enterFrom}
+          ready={Boolean(frame && size)}
           onLayout={(event: { nativeEvent: { layout: { width: number; height: number } } }) => {
             const { width, height } = event.nativeEvent.layout;
             setSize((previous) =>
@@ -175,7 +226,7 @@ export function AnchoredPopup({
           style={{ ...styles.panel, ...(panelProps?.style as object), position: 'absolute', ...placement }}
         >
           {children({ maxHeight })}
-        </View>
+        </Panel>
       </View>
     </Portal>
   );
