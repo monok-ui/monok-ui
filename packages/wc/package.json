@@ -473,6 +473,26 @@
       "types": "./dist/range-slider-register.d.ts",
       "import": "./dist/range-slider-register.js",
       "default": "./dist/range-slider-register.js"
+    },
+    "./angle-slider": {
+      "types": "./dist/angle-slider.d.ts",
+      "import": "./dist/angle-slider.js",
+      "default": "./dist/angle-slider.js"
+    },
+    "./angle-slider/register": {
+      "types": "./dist/angle-slider-register.d.ts",
+      "import": "./dist/angle-slider-register.js",
+      "default": "./dist/angle-slider-register.js"
+    },
+    "./grid-list": {
+      "types": "./dist/grid-list.d.ts",
+      "import": "./dist/grid-list.js",
+      "default": "./dist/grid-list.js"
+    },
+    "./grid-list/register": {
+      "types": "./dist/grid-list-register.d.ts",
+      "import": "./dist/grid-list-register.js",
+      "default": "./dist/grid-list-register.js"
     }
   },
   "files": [

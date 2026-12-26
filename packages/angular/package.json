@@ -78,6 +78,18 @@
     "./wave36": {
       "types": "./dist/wave36.d.ts",
       "import": "./dist/wave36.js"
+    },
+    "./wave38": {
+      "types": "./dist/wave38.d.ts",
+      "import": "./dist/wave38.js"
+    },
+    "./wave39": {
+      "types": "./dist/wave39.d.ts",
+      "import": "./dist/wave39.js"
+    },
+    "./wave40": {
+      "types": "./dist/wave40.d.ts",
+      "import": "./dist/wave40.js"
     }
   },
   "scripts": {

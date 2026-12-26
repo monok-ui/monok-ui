@@ -80,3 +80,7 @@ export * from './machines/streaming-buffer.js';
 export * from './machines/network-status.js';
 export * from './machines/angle-slider.js';
 export * from './machines/grid-list.js';
+export * from './machines/stopwatch.js';
+export * from './machines/shortcut-recorder.js';
+export * from './machines/floating-panel.js';
+export * from './machines/filter-builder.js';

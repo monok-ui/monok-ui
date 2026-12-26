@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1",
+  "id": "@community/webhook-delivery-row",
+  "name": "Webhook Delivery Row",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok Community Example",
+  "repository": "https://github.com/monok-ui-community/webhook-delivery-row",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Independent community zero-blur webhook delivery log row with HTTP status badge, latency readout, retry trigger, collapsible JSON payload preview, and forced-colors mode.",
+    "useWhen": [
+      "Inspecting webhook delivery attempts, retries, and response payloads in developer consoles"
+    ],
+    "avoidWhen": [
+      "Generic activity timeline items without HTTP status or retry semantics (use @community/activity-feed-item)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/webhook-delivery-row/react-web/WebhookDeliveryRow.tsx",
+          "target": "src/components/monok/WebhookDeliveryRow.tsx",
+          "sha256": "1845f8bf6ca99960d983019b294b02c1e5edf327e5a1208e936ebf5e57fbe87c"
+        },
+        {
+          "source": "sources/webhook-delivery-row/react-web/webhook-delivery-row.css",
+          "target": "src/components/monok/webhook-delivery-row.css",
+          "sha256": "afdafefed8b80f0c5a1c138511d1e1721f5c7684b4825d8addef7689c71ffc60"
+        }
+      ],
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "status-badge",
+        "retry-action",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/webhook-delivery-row/vue-web/WebhookDeliveryRow.vue",
+          "target": "src/components/monok/WebhookDeliveryRow.vue",
+          "sha256": "34e56b2dc1f25c905d70b465448b1d3c38990369c3b64df84ad054e1adcf13e8"
+        },
+        {
+          "source": "sources/webhook-delivery-row/react-web/webhook-delivery-row.css",
+          "target": "src/components/monok/webhook-delivery-row.css",
+          "sha256": "afdafefed8b80f0c5a1c138511d1e1721f5c7684b4825d8addef7689c71ffc60"
+        }
+      ],
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "status-badge",
+        "retry-action",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
+    }
+  ]
+}

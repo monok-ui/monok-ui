@@ -75,3 +75,11 @@ Hard-won cross-platform invariants and failure modes for Monok UI. Read before m
 - **Remaining `Math.max`/`Math.min` `NaN` propagation**: Guard `maxChars` (`avatar.ts`), `thresholdPx`/`maxPullPx`/`damping` (`pull-refresh.ts`), `openDelayMs`/`closeDelayMs` (`hover-card.ts`), `itemsBeforeCollapse`/`itemsAfterCollapse` (`breadcrumbs.ts`), and `minRatio`/`maxRatio`/`delta` (`splitter.ts`).
 - **Native mobile privacy & anti-spoof defaults**: Default `localOnly: true` for sensitive clipboard writes (Android 13 `EXTRA_IS_SENSITIVE`, iOS silent `hasStrings`), never auto-retry biometric lockout errors (`MonokBiometricService`), and match `*.domain` with a literal leading dot in `MonokLinkingService` to block `evil-domain.com` suffix spoofs.
 - **Manifest `behaviorContract` shape**: Schema v1 requires `{ "id": "@monok/...", "version": "1.0.0" }`, never a bare string.
+
+## 10. Hard-Won Wave 36–40 Gotchas
+
+- **Canonical `createStoreMachine` required by React/Vue adapters**: Standalone closure machines missing `getSnapshot()`, `deriveSnapshot()`, `replaceProps()`, `revive()`, and `isDestroyed()` break `useMachine` (`useSyncExternalStore` + StrictMode revival). Always author core contracts via `createStoreMachine`.
+- **Swift 6 strict concurrency in tests**: Capturing a mutable local `var` inside a `@Sendable` closure triggers `#SendableClosureCaptures` warnings/errors in Swift 6; wrap test recorders in a locked `@unchecked Sendable` helper class.
+- **`MonokNativeProvider` SSR wrapper markup**: `MonokNativeProvider` mounts empty overlay host `<View>` containers; when testing components returning `null` (e.g., `OfflineBanner` online), assert absence of `data-scope="..."` rather than `html === ''`.
+- **`selectionMode: 'none'` sanitization**: Passing `defaultSelectedIds` without `selectionMode: 'single' | 'multiple'` intentionally sanitizes selection to `[]` in `grid-list.ts` — always configure `selectionMode` explicitly.
+- **Power & thermal graded fallback**: Query `MonokDeviceStateService` (`ProcessInfo.isLowPowerModeEnabled`/`thermalState` on iOS; API 29 `PowerManager.isPowerSaveMode`/`currentThermalStatus` on Android) to throttle springs and disable optical blur under thermal or battery pressure without degrading functional semantics.

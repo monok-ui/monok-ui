@@ -1,0 +1,109 @@
+.mk-cm-onboarding {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  max-inline-size: 460px;
+  padding-block: 24px;
+  padding-inline: 24px;
+  border-radius: var(--mk-solid-radius-card, 16px);
+  background: var(--mk-solid-surface, #ffffff);
+  color: var(--mk-solid-fg-primary, #10131a);
+  box-shadow: inset 0 0 0 1px var(--mk-solid-border-hairline, rgba(16, 19, 26, 0.1));
+}
+
+.mk-cm-onboarding-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.mk-cm-onboarding-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--mk-solid-fg-secondary, #555e70);
+}
+
+.mk-cm-onboarding-progress {
+  inline-size: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mk-cm-onboarding-progress-meta {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--mk-solid-fg-secondary, #555e70);
+}
+
+.mk-cm-onboarding-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mk-cm-onboarding-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+}
+
+.mk-cm-onboarding-step[data-completed="true"] {
+  color: var(--mk-solid-fg-secondary, #555e70);
+  text-decoration: line-through;
+}
+
+.mk-cm-onboarding-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: 999px;
+  background: var(--mk-solid-surface-subtle, #f4f6fa);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.mk-cm-onboarding-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-block-start: 4px;
+}
+
+.mk-cm-onboarding-btn-primary,
+.mk-cm-onboarding-btn-secondary {
+  padding-block: 8px;
+  padding-inline: 16px;
+  border: 0;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mk-cm-onboarding-btn-primary {
+  background: var(--mk-solid-action-bg, #005ec4);
+  color: var(--mk-solid-action-fg, #ffffff);
+}
+
+.mk-cm-onboarding-btn-secondary {
+  background: var(--mk-solid-surface-subtle, #f4f6fa);
+  color: var(--mk-solid-fg-primary, #10131a);
+}
+
+@media (forced-colors: active) {
+  .mk-cm-onboarding,
+  .mk-cm-onboarding-btn-primary,
+  .mk-cm-onboarding-btn-secondary {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+}

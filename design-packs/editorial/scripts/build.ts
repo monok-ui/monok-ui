@@ -3057,6 +3057,204 @@ const rangeSliderCss = `@layer monok.components {
 }
 `;
 
+const angleSliderCss = `@layer monok.components {
+  [data-mk-design="editorial"] [data-scope="angle-slider"][data-part="root"] {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--mk-editorial-space-2);
+    font-family: var(--mk-editorial-font-sans);
+    user-select: none;
+    touch-action: none;
+  }
+
+  [data-mk-design="editorial"] [data-scope="angle-slider"][data-part="root"][data-disabled="true"] {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+
+  [data-mk-design="editorial"] [data-scope="angle-slider"] [data-part="control"] {
+    position: relative;
+    inline-size: 96px;
+    block-size: 96px;
+    border-radius: 50%;
+    border: 1px solid var(--mk-editorial-border-strong);
+    background: var(--mk-editorial-surface);
+    display: grid;
+    place-items: center;
+  }
+
+  [data-mk-design="editorial"] [data-scope="angle-slider"] [data-part="thumb"] {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    transform: rotate(var(--mk-angle, 0deg));
+    cursor: grab;
+    transition: transform var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet);
+  }
+
+  [data-mk-design="editorial"] [data-scope="angle-slider"] [data-part="thumb"]::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 6px;
+    inset-inline-start: 50%;
+    inline-size: 3px;
+    block-size: 24px;
+    background: var(--mk-editorial-accent);
+    transform: translateX(-50%);
+  }
+
+  [data-mk-design="editorial"] [data-scope="angle-slider"] [data-part="thumb"]:active {
+    cursor: grabbing;
+  }
+
+  [data-mk-design="editorial"] [data-scope="angle-slider"] [data-part="thumb"]:focus-visible {
+    outline: 2px solid var(--mk-editorial-accent);
+    outline-offset: 3px;
+  }
+
+  [data-mk-design="editorial"] [data-scope="angle-slider"] [data-part="value"] {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: var(--mk-editorial-text-sm);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--mk-editorial-fg-primary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="editorial"] [data-scope="angle-slider"] [data-part="thumb"] {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="editorial"] [data-scope="angle-slider"] [data-part="control"] {
+      background: Canvas;
+      border-color: ButtonText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="angle-slider"] [data-part="thumb"]::after {
+      background: Highlight;
+    }
+
+    [data-mk-design="editorial"] [data-scope="angle-slider"] [data-part="thumb"]:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 3px;
+    }
+
+    [data-mk-design="editorial"] [data-scope="angle-slider"][data-part="root"][data-disabled="true"] {
+      opacity: 1;
+      color: GrayText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="angle-slider"][data-part="root"][data-disabled="true"] [data-part="thumb"]::after {
+      background: GrayText;
+    }
+  }
+}
+`;
+
+const gridListCss = `@layer monok.components {
+  [data-mk-design="editorial"] [data-scope="grid-list"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    border-block-start: 1px solid var(--mk-editorial-border-strong);
+    border-block-end: 1px solid var(--mk-editorial-border-strong);
+    background: var(--mk-editorial-surface);
+    color: var(--mk-editorial-fg-primary);
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+
+  [data-mk-design="editorial"] [data-scope="grid-list"][data-part="root"][data-disabled="true"] {
+    opacity: 0.45;
+  }
+
+  [data-mk-design="editorial"] [data-scope="grid-list"] [data-part="item"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--mk-editorial-space-3);
+    min-block-size: 42px;
+    padding-block: var(--mk-editorial-space-2);
+    padding-inline: var(--mk-editorial-space-3);
+    border-inline-start: 3px solid transparent;
+    border-block-end: 1px solid var(--mk-editorial-hairline);
+    color: var(--mk-editorial-fg-primary);
+    font-size: var(--mk-editorial-text-sm);
+    text-align: start;
+    cursor: pointer;
+    transition:
+      background var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet),
+      border-color var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet);
+  }
+
+  [data-mk-design="editorial"] [data-scope="grid-list"] [data-part="item"]:last-child {
+    border-block-end: 0;
+  }
+
+  [data-mk-design="editorial"] [data-scope="grid-list"] [data-part="item"]:hover:not([aria-disabled="true"]) {
+    background: var(--mk-editorial-hover);
+  }
+
+  [data-mk-design="editorial"] [data-scope="grid-list"] [data-part="item"][data-selected="true"],
+  [data-mk-design="editorial"] [data-scope="grid-list"] [data-part="item"][aria-selected="true"] {
+    background: var(--mk-editorial-accent-soft);
+    border-inline-start-color: var(--mk-editorial-accent);
+  }
+
+  [data-mk-design="editorial"] [data-scope="grid-list"] [data-part="item"][data-inner-focus="true"] {
+    border-inline-start-style: double;
+  }
+
+  [data-mk-design="editorial"] [data-scope="grid-list"] [data-part="item"]:focus-visible {
+    outline: 2px solid var(--mk-editorial-accent);
+    outline-offset: -2px;
+  }
+
+  [data-mk-design="editorial"] [data-scope="grid-list"] [data-part="item"][aria-disabled="true"] {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="editorial"] [data-scope="grid-list"] [data-part="item"] {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="editorial"] [data-scope="grid-list"][data-part="root"] {
+      background: Canvas;
+      color: CanvasText;
+      border-color: ButtonText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="grid-list"] [data-part="item"] {
+      background: Canvas;
+      color: CanvasText;
+      border-block-end-color: ButtonText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="grid-list"] [data-part="item"][data-selected="true"],
+    [data-mk-design="editorial"] [data-scope="grid-list"] [data-part="item"][aria-selected="true"] {
+      background: Highlight;
+      color: HighlightText;
+      border-inline-start-color: HighlightText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="grid-list"] [data-part="item"]:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+
+    [data-mk-design="editorial"] [data-scope="grid-list"] [data-part="item"][aria-disabled="true"] {
+      opacity: 1;
+      color: GrayText;
+    }
+  }
+}
+`;
+
 const parts: Record<string, string> = {
   'button.css': buttonCss,
   'card.css': cardCss,
@@ -3086,6 +3284,8 @@ const parts: Record<string, string> = {
   'color-swatch-picker.css': colorSwatchPickerCss,
   'navigation-rail.css': navigationRailCss,
   'range-slider.css': rangeSliderCss,
+  'angle-slider.css': angleSliderCss,
+  'grid-list.css': gridListCss,
 };
 
 fs.writeFileSync(path.join(distDir, 'tokens.web.css'), compiled.webCss, 'utf8');
@@ -3098,4 +3298,4 @@ fs.writeFileSync(
   ['@layer monok.tokens, monok.components;', compiled.webCss, ...Object.values(parts)].join('\n'),
   'utf8'
 );
-console.log('[design-editorial] Built scoped editorial tokens & 28 component stylesheets (zero-blur, RTL logical, forced-colors).');
+console.log('[design-editorial] Built scoped editorial tokens & 30 component stylesheets (zero-blur, RTL logical, forced-colors).');

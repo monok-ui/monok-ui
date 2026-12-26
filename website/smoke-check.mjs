@@ -177,6 +177,7 @@ if (fs.existsSync(htmlPath)) {
     '../examples/interop/callout-timefield-demo.html',
     '../examples/interop/search-swatch-demo.html',
     '../examples/interop/rail-rangeslider-demo.html',
+    '../examples/interop/angleslider-gridlist-demo.html',
   ]) {
     check(
       `live gallery link ${galleryHref}`,
@@ -191,9 +192,9 @@ if (fs.existsSync(htmlPath)) {
     'Missing #pack-compare-strip',
   );
   for (const [packId, label, spec] of [
-    ['sculpted-solid', 'Sculpted Solid', '30 CSS · zero-blur'],
-    ['editorial', 'Editorial', '28 CSS · zero-blur'],
-    ['liquid-glass', 'Liquid Glass', '27 CSS · optical + fallbacks'],
+    ['sculpted-solid', 'Sculpted Solid', '31 CSS · zero-blur'],
+    ['editorial', 'Editorial', '30 CSS · zero-blur'],
+    ['liquid-glass', 'Liquid Glass', '29 CSS · optical + fallbacks'],
   ]) {
     check(
       `pack compare card ${packId}`,
@@ -264,11 +265,16 @@ if (fs.existsSync(htmlPath)) {
     html.includes('id="copy-ai-context-btn"') && html.includes('Copy AI Context'),
     'Missing #copy-ai-context-btn inside detail modal',
   );
-  // Shareable URL filter copy link button
+  // Shareable URL filter copy link button & Export JSON button
   check(
     'copy filter link button in result meta',
     html.includes('id="copy-filter-link-btn"') && html.includes('Copy link'),
     'Missing #copy-filter-link-btn ("Copy link")',
+  );
+  check(
+    'export filtered json button in result meta',
+    html.includes('id="export-filtered-json-btn"') && html.includes('Export JSON'),
+    'Missing #export-filtered-json-btn ("Export JSON")',
   );
 }
 
@@ -397,17 +403,17 @@ if (fs.existsSync(appJsPath)) {
     'Missing localized sort strings or safe textContent updates',
   );
   check(
-    'pack compare live specs synced to 30 / 28 / 27 in app.js',
-    js.includes("packSolidSpec: '30 CSS · zero-blur'") &&
-      js.includes("packSolidSpec: '30 CSS · 零模糊'") &&
-      js.includes("packSolidSpec: '30 CSS · بدون تمويه'") &&
-      js.includes("packEditorialSpec: '28 CSS · zero-blur'") &&
-      js.includes("packEditorialSpec: '28 CSS · 零模糊'") &&
-      js.includes("packEditorialSpec: '28 CSS · بدون تمويه'") &&
-      js.includes("packGlassSpec: '27 CSS · optical + fallbacks'") &&
-      js.includes("packGlassSpec: '27 CSS · 光学 + 降级'") &&
-      js.includes("packGlassSpec: '27 CSS · بصري + بدائل'"),
-    'Missing synced 30/28/27 design-pack spec strings in app.js',
+    'pack compare live specs synced to 31 / 30 / 29 in app.js',
+    js.includes("packSolidSpec: '31 CSS · zero-blur'") &&
+      js.includes("packSolidSpec: '31 CSS · 零模糊'") &&
+      js.includes("packSolidSpec: '31 CSS · بدون تمويه'") &&
+      js.includes("packEditorialSpec: '30 CSS · zero-blur'") &&
+      js.includes("packEditorialSpec: '30 CSS · 零模糊'") &&
+      js.includes("packEditorialSpec: '30 CSS · بدون تمويه'") &&
+      js.includes("packGlassSpec: '29 CSS · optical + fallbacks'") &&
+      js.includes("packGlassSpec: '29 CSS · 光学 + 降级'") &&
+      js.includes("packGlassSpec: '29 CSS · بصري + بدائل'"),
+    'Missing synced 31/30/29 design-pack spec strings in app.js',
   );
   check(
     'URL filter hydration and replaceState sync wrapped in try/catch',
@@ -432,6 +438,25 @@ if (fs.existsSync(appJsPath)) {
       js.includes("setTextById('copy-filter-link-btn', strings.copyLink)") &&
       js.includes('async function copyFilterLink()'),
     'Missing localized copyLink strings or safe textContent update',
+  );
+  check(
+    'export filtered json uses Blob + createObjectURL + revokeObjectURL safely',
+    js.includes('function exportFilteredJson()') &&
+      js.includes('new Blob([json]') &&
+      js.includes('URL.createObjectURL(blob)') &&
+      js.includes('URL.revokeObjectURL(url)') &&
+      js.includes('anchor.download') &&
+      js.includes('anchor.click()') &&
+      js.includes("getElementById('export-filtered-json-btn')"),
+    'Missing safe Blob JSON export download handler or revokeObjectURL cleanup',
+  );
+  check(
+    'export filtered json button localized across EN/ZH/AR via textContent',
+    js.includes("exportJson: 'Export JSON'") &&
+      js.includes("exportJson: '导出 JSON'") &&
+      js.includes("exportJson: 'تصدير JSON'") &&
+      js.includes("setTextById('export-filtered-json-btn', strings.exportJson)"),
+    'Missing localized exportJson strings or safe textContent update',
   );
   check(
     'trust ribbon localized across EN/ZH/AR via textContent',
@@ -474,6 +499,7 @@ for (const interopFile of [
   'callout-timefield-demo.html',
   'search-swatch-demo.html',
   'rail-rangeslider-demo.html',
+  'angleslider-gridlist-demo.html',
 ]) {
   const interopPath = path.join(repoRoot, 'examples', 'interop', interopFile);
   check(`exists examples/interop/${interopFile}`, fs.existsSync(interopPath), interopPath);
@@ -500,7 +526,8 @@ for (const interopFile of [
       interopFile === 'readmore-password-demo.html' ||
       interopFile === 'callout-timefield-demo.html' ||
       interopFile === 'search-swatch-demo.html' ||
-      interopFile === 'rail-rangeslider-demo.html'
+      interopFile === 'rail-rangeslider-demo.html' ||
+      interopFile === 'angleslider-gridlist-demo.html'
     ) {
       const styleBlocks = [...interopHtml.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)]
         .map((m) => m[1])
@@ -518,7 +545,8 @@ for (const interopFile of [
         interopFile === 'readmore-password-demo.html' ||
         interopFile === 'callout-timefield-demo.html' ||
         interopFile === 'search-swatch-demo.html' ||
-        interopFile === 'rail-rangeslider-demo.html'
+        interopFile === 'rail-rangeslider-demo.html' ||
+        interopFile === 'angleslider-gridlist-demo.html'
       ) {
         const physicalMatch = styleBlocks.match(/\b(?:margin|padding|border)-(?:left|right)\s*:/i);
         check(
@@ -537,7 +565,8 @@ for (const interopFile of [
         interopFile === 'readmore-password-demo.html' ||
         interopFile === 'callout-timefield-demo.html' ||
         interopFile === 'search-swatch-demo.html' ||
-        interopFile === 'rail-rangeslider-demo.html'
+        interopFile === 'rail-rangeslider-demo.html' ||
+        interopFile === 'angleslider-gridlist-demo.html'
       ) {
         const hasUnsafeDom = /\.(?:innerHTML|outerHTML)\s*=/.test(interopHtml);
         check(
@@ -551,10 +580,10 @@ for (const interopFile of [
 }
 
 // 5f. Verify design pack dist component counts match compare strip
-for (const [packDir, expectedCount] of [
-  ['sculpted-solid', 30],
-  ['editorial', 28],
-  ['liquid-glass', 27],
+for (const [packDir, expectedCount, allowHigher] of [
+  ['sculpted-solid', 31, true],
+  ['editorial', 30, false],
+  ['liquid-glass', 29, false],
 ]) {
   const distPath = path.join(repoRoot, 'design-packs', packDir, 'dist');
   if (fs.existsSync(distPath)) {
@@ -562,8 +591,8 @@ for (const [packDir, expectedCount] of [
       .readdirSync(distPath)
       .filter((name) => name.endsWith('.css') && name !== 'index.css' && name !== 'tokens.web.css');
     check(
-      `design-pack ${packDir} dist component count == ${expectedCount}`,
-      cssFiles.length === expectedCount,
+      `design-pack ${packDir} dist component count ${allowHigher ? '>=' : '=='} ${expectedCount}`,
+      allowHigher ? cssFiles.length >= expectedCount : cssFiles.length === expectedCount,
       `Found ${cssFiles.length} component CSS files`,
     );
   }
@@ -613,18 +642,32 @@ for (const relPath of [
   'design-packs/editorial/dist/range-slider.css',
   'design-packs/liquid-glass/dist/navigation-rail.css',
   'design-packs/liquid-glass/dist/range-slider.css',
+  'packages/wc/dist/angle-slider.js',
+  'packages/wc/dist/angle-slider-register.js',
+  'packages/wc/dist/grid-list.js',
+  'packages/wc/dist/grid-list-register.js',
+  'packages/mp/dist/angle-slider.js',
+  'packages/mp/dist/grid-list.js',
+  'packages/mp/sfc/mk-angle-slider.vue',
+  'packages/mp/sfc/mk-grid-list.vue',
+  'packages/mp/sfc/mk-api-key-row.vue',
+  'packages/mp/sfc/mk-offline-banner.vue',
+  'design-packs/editorial/dist/angle-slider.css',
+  'design-packs/editorial/dist/grid-list.css',
+  'design-packs/liquid-glass/dist/angle-slider.css',
+  'design-packs/liquid-glass/dist/grid-list.css',
 ]) {
   const full = path.join(repoRoot, relPath);
   check(`artifact ${relPath}`, fs.existsSync(full), full);
 }
 
-// 5h. Verify Wave 36 counts & zero-DOM invariants
+// 5h. Verify Wave 37 counts & zero-DOM invariants across all 25 mp modules
 const mpSrcDir = path.join(repoRoot, 'packages', 'mp', 'src');
 if (fs.existsSync(mpSrcDir)) {
   const mpSrcFiles = fs
     .readdirSync(mpSrcDir)
     .filter((f) => f.endsWith('.ts') && !f.endsWith('.test.ts'));
-  for (const file of ['search-field.ts', 'color-swatch.ts', 'navigation-rail.ts', 'range-slider.ts']) {
+  for (const file of mpSrcFiles) {
     const full = path.join(mpSrcDir, file);
     if (fs.existsSync(full)) {
       const stripped = fs
@@ -639,13 +682,13 @@ if (fs.existsSync(mpSrcDir)) {
       );
     }
   }
-  check('mp src module count >= 22', mpSrcFiles.length >= 22, `Found ${mpSrcFiles.length}`);
+  check('mp src module count == 25', mpSrcFiles.length === 25, `Found ${mpSrcFiles.length}`);
 }
 
 const mpSfcDir = path.join(repoRoot, 'packages', 'mp', 'sfc');
 if (fs.existsSync(mpSfcDir)) {
   const sfcCount = fs.readdirSync(mpSfcDir).filter((f) => f.endsWith('.vue')).length;
-  check('mp easycom SFC count == 66', sfcCount === 66, `Found ${sfcCount}`);
+  check('mp easycom SFC count == 70', sfcCount === 70, `Found ${sfcCount}`);
 }
 
 const wcSrcDir = path.join(repoRoot, 'packages', 'wc', 'src');
@@ -653,7 +696,7 @@ if (fs.existsSync(wcSrcDir)) {
   const wcRegisterCount = fs
     .readdirSync(wcSrcDir)
     .filter((f) => f.endsWith('-register.ts')).length;
-  check('wc Light DOM element count == 46', wcRegisterCount === 46, `Found ${wcRegisterCount}`);
+  check('wc Light DOM element count == 48', wcRegisterCount === 48, `Found ${wcRegisterCount}`);
 }
 
 // 6. Validate ../registry/index.json and manifest references

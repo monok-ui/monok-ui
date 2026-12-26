@@ -6,7 +6,9 @@ import {
   createDateRangeModel,
   createDateRangePresets,
   createIndexBarModel,
+  createMpAngleSliderModel,
   createMpColorSwatchModel,
+  createMpGridListModel,
   createMpNavigationRailModel,
   createMpOverlayHost,
   createMpPaginationModel,
@@ -36,6 +38,7 @@ import {
   isValidIsoDate,
   normalizeMpHexColor,
   pickMpReadableCheckColor,
+  pointerMpAngleFromCenter,
   resolveMpNavigationRailMode,
   validateField,
   validateForm,
@@ -1534,5 +1537,191 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     unsubRange();
     range.setThumb('start', 30);
     expect(rangeSeen).toEqual([20]);
+  });
+
+  it('computes 12-o-clock clockwise degrees and finite guards in pointerMpAngleFromCenter', () => {
+    expect(pointerMpAngleFromCenter(0, -10)).toBe(0);
+    expect(pointerMpAngleFromCenter(10, 0)).toBe(90);
+    expect(pointerMpAngleFromCenter(0, 10)).toBe(180);
+    expect(pointerMpAngleFromCenter(-10, 0)).toBe(270);
+    expect(pointerMpAngleFromCenter(0, 0)).toBeNull();
+    expect(pointerMpAngleFromCenter(Number.NaN, 10)).toBeNull();
+    expect(pointerMpAngleFromCenter(10, Number.POSITIVE_INFINITY)).toBeNull();
+  });
+
+  it('handles wrap/clamp, Shift 10x, PageUp/PageDown, and Home/End in createMpAngleSliderModel', () => {
+    const seen: number[] = [];
+    const dial = createMpAngleSliderModel({
+      min: 0,
+      max: 360,
+      step: 1,
+      largeStep: 45,
+      defaultValue: 0,
+      onValueChange: (val) => seen.push(val),
+    });
+
+    expect(dial.getSnapshot().angleCss).toBe('0deg');
+    expect(dial.getSnapshot().ariaValueText).toBe('0°');
+
+    // Wrap mode: ArrowLeft from 0 wraps to 359
+    expect(dial.handleKey('ArrowLeft')).toBe(true);
+    expect(dial.getSnapshot().value).toBe(359);
+
+    // ArrowRight wraps back to 0, Shift+ArrowUp +10, PageUp +45, PageDown -45
+    dial.handleKey('ArrowRight');
+    dial.handleKey('ArrowUp', true);
+    expect(dial.getSnapshot().value).toBe(10);
+    dial.handleKey('PageUp');
+    expect(dial.getSnapshot().value).toBe(55);
+    dial.handleKey('PageDown');
+    expect(dial.getSnapshot().value).toBe(10);
+    dial.handleKey('End');
+    expect(dial.getSnapshot().value).toBe(359);
+    dial.handleKey('Home');
+    expect(dial.getSnapshot().value).toBe(0);
+
+    // Switch to clamp mode
+    expect(dial.setWrap(false)).toBe(true);
+    dial.handleKey('ArrowLeft');
+    expect(dial.getSnapshot().value).toBe(0);
+    dial.handleKey('End');
+    expect(dial.getSnapshot().value).toBe(360);
+    expect(dial.setFromPointer(10, 0)).toBe(true);
+    expect(dial.getSnapshot().value).toBe(90);
+    expect(dial.setValue(Number.NaN)).toBe(false);
+    expect(seen).toEqual([359, 0, 10, 55, 10, 359, 0, 360, 90]);
+  });
+
+  it('guards disabled and readOnly mutations in createMpAngleSliderModel', () => {
+    const dial = createMpAngleSliderModel({ defaultValue: 45, readOnly: true });
+    expect(dial.setValue(90)).toBe(false);
+    expect(dial.setFromPointer(0, 10)).toBe(false);
+    expect(dial.handleKey('ArrowUp')).toBe(false);
+    expect(dial.step(15)).toBe(false);
+    expect(dial.getSnapshot().value).toBe(45);
+
+    expect(dial.setReadOnly(false)).toBe(true);
+    expect(dial.setDisabled(true)).toBe(true);
+    expect(dial.setValue(180)).toBe(false);
+    expect(dial.getSnapshot().value).toBe(45);
+  });
+
+  it('supports Shift+Arrow range selection, Ctrl/Cmd+A, and disabled skip in createMpGridListModel', () => {
+    const selections: string[][] = [];
+    const activated: string[] = [];
+    const grid = createMpGridListModel({
+      items: [
+        { id: 'a', textValue: 'Alpha' },
+        { id: 'b', textValue: 'Beta', disabled: true },
+        { id: 'c', textValue: 'Gamma' },
+        { id: 'd', textValue: 'Delta' },
+      ],
+      selectionMode: 'multiple',
+      onSelectionChange: (ids) => selections.push(ids),
+      onActivate: (id) => activated.push(id),
+    });
+
+    expect(grid.getSnapshot().focusedId).toBe('a');
+    expect(grid.toggleSelect('b')).toBe(false);
+
+    // Shift+ArrowDown skips disabled 'b' -> range ['a', 'c']
+    grid.handleKey('ArrowDown', { shiftKey: true });
+    expect(grid.getSnapshot().selectedIds).toEqual(['a', 'c']);
+    expect(grid.getSnapshot().focusedId).toBe('c');
+
+    // Ctrl+A selects all enabled (skips disabled 'b')
+    grid.handleKey('a', { ctrlKey: true });
+    expect(grid.getSnapshot().selectedIds).toEqual(['a', 'c', 'd']);
+
+    // Escape clears selection, Space toggles focused 'c', Enter toggles off + activates
+    grid.handleKey('Escape');
+    expect(grid.getSnapshot().selectedIds).toEqual([]);
+    grid.handleKey(' ');
+    expect(grid.getSnapshot().selectedIds).toEqual(['c']);
+    grid.handleKey('Enter');
+    expect(grid.getSnapshot().selectedIds).toEqual([]);
+    expect(activated).toEqual(['c']);
+    expect(selections).toEqual([['a', 'c'], ['a', 'c', 'd'], [], ['c'], []]);
+  });
+
+  it('handles wrap-around typeahead with timeout reset and innerFocusActive in createMpGridListModel', () => {
+    let clock = 1000;
+    const grid = createMpGridListModel({
+      items: [
+        { id: '1', textValue: 'Apple' },
+        { id: '2', textValue: 'Apricot' },
+        { id: '3', textValue: 'Banana' },
+        { id: '4', textValue: 'Cherry' },
+      ],
+      selectionMode: 'single',
+      typeaheadTimeoutMs: 500,
+      now: () => clock,
+    });
+
+    grid.typeahead('b');
+    expect(grid.getSnapshot().focusedId).toBe('3');
+
+    // Advance past timeout so buffer resets; 'a' wraps to Apple ('1'), then 'p' -> Apricot? Wait: buffer is 'ap' matches Apple or wraps
+    clock += 800;
+    grid.typeahead('a');
+    expect(grid.getSnapshot().focusedId).toBe('1');
+    grid.handleKey(' ');
+    expect(grid.getSnapshot().selectedIds).toEqual(['1']);
+
+    // ArrowRight enables innerFocusActive; Escape clears innerFocusActive without clearing selection
+    grid.handleKey('ArrowRight');
+    expect(grid.getSnapshot().innerFocusActive).toBe(true);
+    grid.handleKey('Escape');
+    expect(grid.getSnapshot().innerFocusActive).toBe(false);
+    expect(grid.getSnapshot().selectedIds).toEqual(['1']);
+
+    // ArrowRight then ArrowLeft exits innerFocusActive
+    grid.handleKey('ArrowRight');
+    grid.handleKey('ArrowLeft');
+    expect(grid.getSnapshot().innerFocusActive).toBe(false);
+  });
+
+  it('prunes stale and newly disabled IDs on setItems in createMpGridListModel', () => {
+    const grid = createMpGridListModel({
+      items: [
+        { id: 'x', textValue: 'Xray' },
+        { id: 'y', textValue: 'Yankee' },
+        { id: 'z', textValue: 'Zulu' },
+      ],
+      selectionMode: 'multiple',
+      defaultSelectedIds: ['x', 'y', 'z'],
+    });
+
+    expect(grid.getSnapshot().selectedIds).toEqual(['x', 'y', 'z']);
+    grid.focusItem('y');
+    grid.setItems([
+      { id: 'x', textValue: 'Xray', disabled: true },
+      { id: 'z', textValue: 'Zulu' },
+    ]);
+    expect(grid.getSnapshot().selectedIds).toEqual(['z']);
+    expect(grid.getSnapshot().focusedId).toBe('z');
+  });
+
+  it('notifies and unsubscribes listeners cleanly in angle-slider and grid-list models', () => {
+    const angleSeen: number[] = [];
+    const dial = createMpAngleSliderModel({ defaultValue: 10 });
+    const unsubAngle = dial.subscribe((s) => angleSeen.push(s.value));
+    dial.setValue(25);
+    unsubAngle();
+    dial.setValue(40);
+    expect(angleSeen).toEqual([25]);
+
+    const gridSeen: string[] = [];
+    const grid = createMpGridListModel({
+      items: [
+        { id: '1', textValue: 'One' },
+        { id: '2', textValue: 'Two' },
+      ],
+    });
+    const unsubGrid = grid.subscribe((s) => gridSeen.push(s.focusedId ?? ''));
+    grid.focusItem('2');
+    unsubGrid();
+    grid.focusItem('1');
+    expect(gridSeen).toEqual(['2']);
   });
 });

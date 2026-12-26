@@ -28,7 +28,14 @@ import {
   ActivateKeepAwake,
   DeactivateKeepAwake,
   ReleaseAllKeepAwake,
-  GetKeepAwakeSnapshot
+  GetKeepAwakeSnapshot,
+  OrientationLock,
+  OrientationSnapshot,
+  SetOrientationLock,
+  UnlockOrientation,
+  GetOrientationSnapshot,
+  DevicePowerThermalSnapshot,
+  GetDevicePowerThermalSnapshot
 } from '../interface.uts';
 
 export const triggerHaptic: TriggerHaptic = function (_style: MonokHapticStyle): boolean {
@@ -147,4 +154,25 @@ export const releaseAllKeepAwake: ReleaseAllKeepAwake = function (): KeepAwakeSn
 export const getKeepAwakeSnapshot: GetKeepAwakeSnapshot = function (): KeepAwakeSnapshot {
   const tags = Array.from(webKeepAwakeTags).sort();
   return { isActive: tags.length > 0, activeTags: tags };
+};
+
+export const setOrientationLock: SetOrientationLock = function (lock: OrientationLock): OrientationSnapshot {
+  return { lock, preferenceOnly: true };
+};
+
+export const unlockOrientation: UnlockOrientation = function (): OrientationSnapshot {
+  return { lock: 'unlocked', preferenceOnly: true };
+};
+
+export const getOrientationSnapshot: GetOrientationSnapshot = function (): OrientationSnapshot {
+  return { lock: 'unlocked', preferenceOnly: true };
+};
+
+export const getDevicePowerThermalSnapshot: GetDevicePowerThermalSnapshot = function (): DevicePowerThermalSnapshot {
+  return {
+    isLowPowerMode: false,
+    thermalLevel: 'nominal',
+    shouldThrottleMotion: false,
+    shouldDisableOpticalBlur: false
+  };
 };

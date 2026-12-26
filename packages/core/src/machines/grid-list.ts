@@ -1,8 +1,9 @@
+import { createStoreMachine, type Machine } from '../kernel.js';
+
 /**
  * Zero-DOM ES2022 GridList state machine benchmarked against React Aria `GridList`.
- * Supports interactive row children (`keyboardNavigationBehavior: 'arrow' | 'tab'`),
- * `selectionMode: 'none' | 'single' | 'multiple'`, Shift+Arrow range selection,
- * Ctrl/Cmd+A select-all, disabled skipping, wrap-around typeahead, and stale ID pruning.
+ * Uses canonical `createStoreMachine` with memoized `selectedIds` / `items` arrays
+ * for React 18/19 `useSyncExternalStore` stability and StrictMode revival.
  */
 
 export interface GridListItem {
@@ -29,11 +30,11 @@ export interface GridListProps {
   onActivate?: (id: string) => void;
 }
 
-export interface GridListState {
+export interface GridListSnapshot {
   items: readonly GridListItem[];
   focusedId: string | null;
   anchorId: string | null;
-  selectedIds: string[];
+  selectedIds: readonly string[];
   innerFocusActive: boolean;
   selectionMode: GridListSelectionMode;
   keyboardNavigationBehavior: GridListKeyboardBehavior;
@@ -55,342 +56,286 @@ export type GridListEvent =
       metaKey?: boolean;
     };
 
-export function createGridListMachine(initialProps: GridListProps) {
-  let props: GridListProps = { ...initialProps };
-  let items: GridListItem[] = initialProps.items.map((item) => ({ ...item }));
-  const selectionMode: () => GridListSelectionMode = () => props.selectionMode ?? 'none';
-  const kbBehavior: () => GridListKeyboardBehavior = () => props.keyboardNavigationBehavior ?? 'arrow';
-  const nowFn = () => (props.now ? props.now() : Date.now());
+export type GridListMachine = Machine<GridListSnapshot, GridListEvent, GridListProps>;
 
-  const validEnabledIds = () => items.filter((item) => !item.disabled).map((item) => item.id);
-  const idExists = (id: string | null) => id !== null && items.some((item) => item.id === id);
-  const isItemDisabled = (id: string) => Boolean(items.find((item) => item.id === id)?.disabled);
+interface GridListInternalState {
+  items: readonly GridListItem[];
+  focusedId: string | null;
+  anchorId: string | null;
+  selectedIds: readonly string[];
+  innerFocusActive: boolean;
+  typeaheadBuffer: string;
+  lastTypeaheadAt: number;
+}
 
-  let internalSelected: string[] = sanitizeSelection(props.defaultSelectedIds ?? []);
-  let focusedId: string | null = validEnabledIds()[0] ?? null;
-  let anchorId: string | null = focusedId;
-  let innerFocusActive = false;
-  let typeaheadBuffer = '';
-  let lastTypeaheadAt = 0;
+function enabledIdsOf(items: readonly GridListItem[]): string[] {
+  return items.filter((item) => !item.disabled).map((item) => item.id);
+}
 
-  const listeners = new Set<(state: GridListState) => void>();
-
-  function sanitizeSelection(raw: readonly string[]): string[] {
-    const mode = selectionMode();
-    if (mode === 'none') return [];
-    const seen = new Set<string>();
-    const out: string[] = [];
-    for (const id of raw) {
-      if (seen.has(id)) continue;
-      if (!idExists(id) || isItemDisabled(id)) continue;
-      seen.add(id);
-      out.push(id);
-      if (mode === 'single') break;
-    }
-    return out;
+function sanitizeSelection(
+  raw: readonly string[],
+  items: readonly GridListItem[],
+  mode: GridListSelectionMode
+): readonly string[] {
+  if (mode === 'none') return [];
+  const valid = new Set(enabledIdsOf(items));
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const id of raw) {
+    if (seen.has(id) || !valid.has(id)) continue;
+    seen.add(id);
+    out.push(id);
+    if (mode === 'single') break;
   }
+  return out;
+}
 
-  function getSelectedIds(): string[] {
-    if (props.selectedIds !== undefined) {
-      return sanitizeSelection(props.selectedIds);
-    }
-    return sanitizeSelection(internalSelected);
-  }
+function findAdjacent(items: readonly GridListItem[], fromId: string | null, delta: number): string | null {
+  const enabled = enabledIdsOf(items);
+  if (enabled.length === 0) return null;
+  if (!fromId) return (delta >= 0 ? enabled[0] : enabled[enabled.length - 1]) ?? null;
+  const idx = enabled.indexOf(fromId);
+  if (idx === -1) return enabled[0] ?? null;
+  const nextIdx = Math.max(0, Math.min(enabled.length - 1, idx + delta));
+  return enabled[nextIdx] ?? null;
+}
 
-  function getState(): GridListState {
-    return {
-      items: items.map((item) => ({ ...item })),
-      focusedId,
-      anchorId,
-      selectedIds: getSelectedIds(),
-      innerFocusActive,
-      selectionMode: selectionMode(),
-      keyboardNavigationBehavior: kbBehavior(),
-      disabled: Boolean(props.disabled),
-    };
-  }
+function selectRange(items: readonly GridListItem[], fromId: string, toId: string): string[] {
+  const enabled = enabledIdsOf(items);
+  const a = enabled.indexOf(fromId);
+  const b = enabled.indexOf(toId);
+  if (a === -1 || b === -1) return [toId];
+  const start = Math.min(a, b);
+  const end = Math.max(a, b);
+  return enabled.filter((_, idx) => idx >= start && idx <= end);
+}
 
-  function emit(): void {
-    const snap = getState();
-    for (const listener of listeners) {
-      listener(snap);
-    }
-  }
+export function createGridListMachine(initialProps: GridListProps): GridListMachine {
+  const initItems = initialProps.items;
+  const initMode = initialProps.selectionMode ?? 'none';
+  const initFirst = enabledIdsOf(initItems)[0] ?? null;
 
-  function commitSelection(nextRaw: readonly string[]): void {
-    const next = sanitizeSelection(nextRaw);
-    if (props.selectedIds === undefined) {
-      internalSelected = next;
-    }
-    props.onSelectionChange?.(next);
-  }
+  let cachedSelectedKey = '';
+  let cachedSelectedValue: readonly string[] = [];
 
-  function moveFocus(nextId: string | null): void {
-    if (nextId !== focusedId) {
-      focusedId = nextId;
-      innerFocusActive = false;
-      props.onFocusChange?.(nextId);
-    }
-  }
-
-  function findAdjacentEnabled(fromId: string | null, delta: number): string | null {
-    const enabled = validEnabledIds();
-    if (enabled.length === 0) return null;
-    if (!fromId) return (delta >= 0 ? enabled[0] : enabled[enabled.length - 1]) ?? null;
-    const currentIdx = enabled.indexOf(fromId);
-    if (currentIdx === -1) return enabled[0] ?? null;
-    const nextIdx = Math.max(0, Math.min(enabled.length - 1, currentIdx + delta));
-    return enabled[nextIdx] ?? null;
-  }
-
-  function selectRange(fromId: string, toId: string): string[] {
-    const enabled = validEnabledIds();
-    const a = enabled.indexOf(fromId);
-    const b = enabled.indexOf(toId);
-    if (a === -1 || b === -1) return [toId];
-    const start = Math.min(a, b);
-    const end = Math.max(a, b);
-    return enabled.filter((_, idx) => idx >= start && idx <= end);
-  }
-
-  function send(event: GridListEvent): GridListState {
-    if (event.type === 'SET_ITEMS') {
-      items = event.items.map((item) => ({ ...item }));
-      const nextSelected = sanitizeSelection(internalSelected);
-      internalSelected = nextSelected;
-      if (!idExists(focusedId) || (focusedId !== null && isItemDisabled(focusedId))) {
-        focusedId = validEnabledIds()[0] ?? null;
-        innerFocusActive = false;
+  return createStoreMachine<
+    GridListInternalState,
+    GridListEvent,
+    GridListProps,
+    GridListSnapshot
+  >({
+    initialProps,
+    initialState: {
+      items: initItems,
+      focusedId: initFirst,
+      anchorId: initFirst,
+      selectedIds: sanitizeSelection(initialProps.defaultSelectedIds ?? [], initItems, initMode),
+      innerFocusActive: false,
+      typeaheadBuffer: '',
+      lastTypeaheadAt: 0,
+    },
+    projectSnapshot(state, props) {
+      const mode = props.selectionMode ?? 'none';
+      const rawSel = props.selectedIds !== undefined ? props.selectedIds : state.selectedIds;
+      const selKey = `${mode}|${state.items.length}|${rawSel.join(',')}`;
+      if (selKey !== cachedSelectedKey) {
+        cachedSelectedKey = selKey;
+        cachedSelectedValue = sanitizeSelection(rawSel, state.items, mode);
       }
-      if (!idExists(anchorId) || (anchorId !== null && isItemDisabled(anchorId))) {
-        anchorId = focusedId;
-      }
-      emit();
-      return getState();
-    }
+      return {
+        items: state.items,
+        focusedId: state.focusedId,
+        anchorId: state.anchorId,
+        selectedIds: cachedSelectedValue,
+        innerFocusActive: state.innerFocusActive,
+        selectionMode: mode,
+        keyboardNavigationBehavior: props.keyboardNavigationBehavior ?? 'arrow',
+        disabled: Boolean(props.disabled),
+      };
+    },
+    reduce(state, event, props, effects) {
+      const mode = props.selectionMode ?? 'none';
+      const kbBehavior = props.keyboardNavigationBehavior ?? 'arrow';
+      const currentSelected =
+        props.selectedIds !== undefined
+          ? sanitizeSelection(props.selectedIds, state.items, mode)
+          : state.selectedIds;
 
-    if (props.disabled) return getState();
+      const commitSelection = (raw: readonly string[]): readonly string[] => {
+        const next = sanitizeSelection(raw, state.items, mode);
+        effects.defer(() => props.onSelectionChange?.([...next]));
+        return props.selectedIds !== undefined ? state.selectedIds : next;
+      };
 
-    switch (event.type) {
-      case 'FOCUS_ITEM': {
-        if (!idExists(event.id) || isItemDisabled(event.id)) return getState();
-        moveFocus(event.id);
-        anchorId = event.id;
-        emit();
-        return getState();
-      }
-      case 'TOGGLE_SELECT': {
-        const mode = selectionMode();
-        if (mode === 'none' || !idExists(event.id) || isItemDisabled(event.id)) {
-          return getState();
+      const withFocus = (nextId: string | null, anchor = nextId): Partial<GridListInternalState> => {
+        if (nextId !== state.focusedId) {
+          effects.defer(() => props.onFocusChange?.(nextId));
         }
+        return { focusedId: nextId, anchorId: anchor, innerFocusActive: false };
+      };
+
+      if (event.type === 'SET_ITEMS') {
+        const nextItems = event.items;
+        const enabled = enabledIdsOf(nextItems);
+        const focusedId =
+          state.focusedId !== null && enabled.includes(state.focusedId)
+            ? state.focusedId
+            : (enabled[0] ?? null);
+        const anchorId =
+          state.anchorId !== null && enabled.includes(state.anchorId)
+            ? state.anchorId
+            : focusedId;
+        return {
+          ...state,
+          items: nextItems,
+          focusedId,
+          anchorId,
+          innerFocusActive: focusedId === state.focusedId ? state.innerFocusActive : false,
+          selectedIds: sanitizeSelection(state.selectedIds, nextItems, mode),
+        };
+      }
+
+      if (props.disabled) return state;
+
+      const toggleId = (id: string, shiftKey?: boolean): GridListInternalState => {
+        const enabled = enabledIdsOf(state.items);
+        if (mode === 'none' || !enabled.includes(id)) return state;
+        let nextSel: readonly string[];
+        let nextAnchor = state.anchorId;
         if (mode === 'single') {
-          const current = getSelectedIds();
-          commitSelection(current[0] === event.id ? [] : [event.id]);
-        } else if (event.shiftKey && anchorId) {
-          commitSelection(selectRange(anchorId, event.id));
+          nextSel = currentSelected[0] === id ? [] : [id];
+        } else if (shiftKey && state.anchorId) {
+          nextSel = selectRange(state.items, state.anchorId, id);
         } else {
-          const current = getSelectedIds();
-          const exists = current.includes(event.id);
-          commitSelection(
-            exists ? current.filter((id) => id !== event.id) : [...current, event.id]
-          );
-          anchorId = event.id;
+          const exists = currentSelected.includes(id);
+          nextSel = exists ? currentSelected.filter((entry) => entry !== id) : [...currentSelected, id];
+          nextAnchor = id;
         }
-        emit();
-        return getState();
-      }
-      case 'SELECT_ALL': {
-        if (selectionMode() !== 'multiple') return getState();
-        commitSelection(validEnabledIds());
-        emit();
-        return getState();
-      }
-      case 'CLEAR_SELECTION': {
-        if (selectionMode() === 'none') return getState();
-        commitSelection([]);
-        emit();
-        return getState();
-      }
-      case 'TYPEAHEAD': {
-        if (!event.char || event.char.length !== 1) return getState();
+        return { ...state, anchorId: nextAnchor, selectedIds: commitSelection(nextSel) };
+      };
+
+      const handleTypeahead = (char: string): GridListInternalState => {
+        if (char.length !== 1) return state;
         const timeoutMs =
-          props.typeaheadTimeoutMs !== undefined && Number.isFinite(props.typeaheadTimeoutMs) && props.typeaheadTimeoutMs > 0
+          props.typeaheadTimeoutMs !== undefined &&
+          Number.isFinite(props.typeaheadTimeoutMs) &&
+          props.typeaheadTimeoutMs > 0
             ? props.typeaheadTimeoutMs
             : 600;
-        const ts = nowFn();
-        if (ts - lastTypeaheadAt > timeoutMs) {
-          typeaheadBuffer = '';
-        }
-        lastTypeaheadAt = ts;
-        typeaheadBuffer += event.char.toLowerCase();
-
-        const enabled = items.filter((item) => !item.disabled);
-        if (enabled.length === 0) return getState();
-        const startIdx = focusedId ? enabled.findIndex((item) => item.id === focusedId) : -1;
+        const ts = props.now ? props.now() : Date.now();
+        const prefix = (ts - state.lastTypeaheadAt > timeoutMs ? '' : state.typeaheadBuffer) + char.toLowerCase();
+        const enabled = state.items.filter((item) => !item.disabled);
+        if (enabled.length === 0) return state;
+        const startIdx = state.focusedId
+          ? enabled.findIndex((item) => item.id === state.focusedId)
+          : -1;
         for (let offset = 1; offset <= enabled.length; offset += 1) {
           const candidate = enabled[(startIdx + offset + enabled.length) % enabled.length];
-          if (candidate && candidate.textValue.toLowerCase().startsWith(typeaheadBuffer)) {
-            moveFocus(candidate.id);
-            anchorId = candidate.id;
-            emit();
-            break;
+          if (candidate && candidate.textValue.toLowerCase().startsWith(prefix)) {
+            return {
+              ...state,
+              ...withFocus(candidate.id),
+              typeaheadBuffer: prefix,
+              lastTypeaheadAt: ts,
+            };
           }
         }
-        return getState();
-      }
-      case 'KEY_DOWN': {
-        const pageSize =
-          props.pageSize !== undefined && Number.isFinite(props.pageSize) && props.pageSize > 0
-            ? Math.floor(props.pageSize)
-            : 5;
+        return { ...state, typeaheadBuffer: prefix, lastTypeaheadAt: ts };
+      };
 
-        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'a') {
-          return send({ type: 'SELECT_ALL' });
+      switch (event.type) {
+        case 'FOCUS_ITEM': {
+          if (!enabledIdsOf(state.items).includes(event.id)) return state;
+          return { ...state, ...withFocus(event.id) };
         }
+        case 'TOGGLE_SELECT':
+          return toggleId(event.id, event.shiftKey);
+        case 'SELECT_ALL': {
+          if (mode !== 'multiple') return state;
+          return { ...state, selectedIds: commitSelection(enabledIdsOf(state.items)) };
+        }
+        case 'CLEAR_SELECTION': {
+          if (mode === 'none') return state;
+          return { ...state, selectedIds: commitSelection([]) };
+        }
+        case 'TYPEAHEAD':
+          return handleTypeahead(event.char);
+        case 'KEY_DOWN': {
+          const pageSize =
+            props.pageSize !== undefined && Number.isFinite(props.pageSize) && props.pageSize > 0
+              ? Math.floor(props.pageSize)
+              : 5;
 
-        switch (event.key) {
-          case 'ArrowDown': {
-            const next = findAdjacentEnabled(focusedId, 1);
-            if (!next) return getState();
-            moveFocus(next);
-            if (event.shiftKey && selectionMode() === 'multiple' && anchorId) {
-              commitSelection(selectRange(anchorId, next));
-            } else {
-              anchorId = next;
+          if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'a') {
+            if (mode !== 'multiple') return state;
+            return { ...state, selectedIds: commitSelection(enabledIdsOf(state.items)) };
+          }
+
+          switch (event.key) {
+            case 'ArrowDown':
+            case 'ArrowUp': {
+              const delta = event.key === 'ArrowDown' ? 1 : -1;
+              const next = findAdjacent(state.items, state.focusedId, delta);
+              if (!next) return state;
+              if (event.shiftKey && mode === 'multiple' && state.anchorId) {
+                const ranged = selectRange(state.items, state.anchorId, next);
+                return {
+                  ...state,
+                  ...withFocus(next, state.anchorId),
+                  selectedIds: commitSelection(ranged),
+                };
+              }
+              return { ...state, ...withFocus(next) };
             }
-            emit();
-            return getState();
-          }
-          case 'ArrowUp': {
-            const next = findAdjacentEnabled(focusedId, -1);
-            if (!next) return getState();
-            moveFocus(next);
-            if (event.shiftKey && selectionMode() === 'multiple' && anchorId) {
-              commitSelection(selectRange(anchorId, next));
-            } else {
-              anchorId = next;
+            case 'PageDown':
+            case 'PageUp': {
+              const delta = event.key === 'PageDown' ? pageSize : -pageSize;
+              const next = findAdjacent(state.items, state.focusedId, delta);
+              return next ? { ...state, ...withFocus(next) } : state;
             }
-            emit();
-            return getState();
-          }
-          case 'PageDown': {
-            const next = findAdjacentEnabled(focusedId, pageSize);
-            if (!next) return getState();
-            moveFocus(next);
-            anchorId = next;
-            emit();
-            return getState();
-          }
-          case 'PageUp': {
-            const next = findAdjacentEnabled(focusedId, -pageSize);
-            if (!next) return getState();
-            moveFocus(next);
-            anchorId = next;
-            emit();
-            return getState();
-          }
-          case 'Home': {
-            const first = validEnabledIds()[0];
-            if (!first) return getState();
-            moveFocus(first);
-            anchorId = first;
-            emit();
-            return getState();
-          }
-          case 'End': {
-            const enabled = validEnabledIds();
-            const last = enabled[enabled.length - 1];
-            if (!last) return getState();
-            moveFocus(last);
-            anchorId = last;
-            emit();
-            return getState();
-          }
-          case 'ArrowRight': {
-            if (kbBehavior() === 'arrow' && focusedId) {
-              innerFocusActive = true;
-              emit();
+            case 'Home': {
+              const first = enabledIdsOf(state.items)[0];
+              return first ? { ...state, ...withFocus(first) } : state;
             }
-            return getState();
-          }
-          case 'ArrowLeft': {
-            if (kbBehavior() === 'arrow' && innerFocusActive) {
-              innerFocusActive = false;
-              emit();
+            case 'End': {
+              const enabled = enabledIdsOf(state.items);
+              const last = enabled[enabled.length - 1];
+              return last ? { ...state, ...withFocus(last) } : state;
             }
-            return getState();
-          }
-          case 'Escape': {
-            if (innerFocusActive) {
-              innerFocusActive = false;
-              emit();
-              return getState();
+            case 'ArrowRight':
+              if (kbBehavior === 'arrow' && state.focusedId) {
+                return { ...state, innerFocusActive: true };
+              }
+              return state;
+            case 'ArrowLeft':
+              if (kbBehavior === 'arrow' && state.innerFocusActive) {
+                return { ...state, innerFocusActive: false };
+              }
+              return state;
+            case 'Escape':
+              if (state.innerFocusActive) {
+                return { ...state, innerFocusActive: false };
+              }
+              return mode === 'none' ? state : { ...state, selectedIds: commitSelection([]) };
+            case ' ':
+            case 'Spacebar':
+              return state.focusedId ? toggleId(state.focusedId, event.shiftKey) : state;
+            case 'Enter': {
+              if (!state.focusedId) return state;
+              const nextState =
+                mode !== 'none' ? toggleId(state.focusedId, event.shiftKey) : state;
+              const activeId = state.focusedId;
+              effects.defer(() => props.onActivate?.(activeId));
+              return nextState;
             }
-            return send({ type: 'CLEAR_SELECTION' });
-          }
-          case ' ':
-          case 'Spacebar': {
-            if (focusedId && selectionMode() !== 'none') {
-              return send({ type: 'TOGGLE_SELECT', id: focusedId, shiftKey: event.shiftKey });
-            }
-            return getState();
-          }
-          case 'Enter': {
-            if (!focusedId) return getState();
-            if (selectionMode() !== 'none') {
-              send({ type: 'TOGGLE_SELECT', id: focusedId, shiftKey: event.shiftKey });
-            }
-            props.onActivate?.(focusedId);
-            return getState();
-          }
-          default: {
-            if (event.key.length === 1 && !event.ctrlKey && !event.metaKey) {
-              return send({ type: 'TYPEAHEAD', char: event.key });
-            }
-            return getState();
+            default:
+              if (event.key.length === 1 && !event.ctrlKey && !event.metaKey) {
+                return handleTypeahead(event.key);
+              }
+              return state;
           }
         }
       }
-    }
-  }
-
-  function patchProps(next: Partial<GridListProps>): GridListState {
-    props = { ...props, ...next };
-    if (next.items) {
-      return send({ type: 'SET_ITEMS', items: next.items });
-    }
-    emit();
-    return getState();
-  }
-
-  function getItemProps(id: string) {
-    const state = getState();
-    const item = items.find((entry) => entry.id === id);
-    const disabled = Boolean(item?.disabled) || state.disabled;
-    const selected = state.selectedIds.includes(id);
-    const focused = state.focusedId === id;
-    return {
-      role: 'row' as const,
-      tabIndex: disabled ? -1 : focused ? 0 : -1,
-      'aria-selected': state.selectionMode === 'none' ? undefined : selected,
-      'aria-disabled': disabled || undefined,
-      'data-focused': focused ? 'true' : undefined,
-      'data-selected': selected ? 'true' : undefined,
-      'data-inner-focus': focused && state.innerFocusActive ? 'true' : undefined,
-    };
-  }
-
-  function subscribe(listener: (state: GridListState) => void): () => void {
-    listeners.add(listener);
-    return () => listeners.delete(listener);
-  }
-
-  return {
-    getState,
-    send,
-    patchProps,
-    getItemProps,
-    subscribe,
-  };
+    },
+  });
 }

@@ -100,6 +100,14 @@
       "types": "./dist/range-slider.d.ts",
       "import": "./dist/range-slider.js"
     },
+    "./angle-slider": {
+      "types": "./dist/angle-slider.d.ts",
+      "import": "./dist/angle-slider.js"
+    },
+    "./grid-list": {
+      "types": "./dist/grid-list.d.ts",
+      "import": "./dist/grid-list.js"
+    },
     "./sfc/*": "./sfc/*"
   },
   "scripts": {

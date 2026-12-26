@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   MONOK_ACCORDION_TAG,
   MONOK_ALERT_DIALOG_TAG,
+  MONOK_ANGLE_SLIDER_TAG,
   MONOK_AVATAR_GROUP_TAG,
   MONOK_BADGE_TAG,
   MONOK_BREADCRUMBS_TAG,
@@ -18,6 +19,7 @@ import {
   MONOK_EMPTY_STATE_TAG,
   MONOK_ERROR_SUMMARY_TAG,
   MONOK_FIELDSET_TAG,
+  MONOK_GRID_LIST_TAG,
   MONOK_HISTORY_CONTROLS_TAG,
   MONOK_KBD_SHORTCUT_TAG,
   MONOK_LIVE_REGION_TAG,
@@ -48,6 +50,7 @@ import {
   MONOK_WIZARD_TAG,
   registerMonokAccordion,
   registerMonokAlertDialog,
+  registerMonokAngleSlider,
   registerMonokAvatarGroup,
   registerMonokBadge,
   registerMonokBreadcrumbs,
@@ -64,6 +67,7 @@ import {
   registerMonokEmptyState,
   registerMonokErrorSummary,
   registerMonokFieldset,
+  registerMonokGridList,
   registerMonokHistoryControls,
   registerMonokKbdShortcut,
   registerMonokLiveRegion,
@@ -94,6 +98,8 @@ import {
   registerMonokWizard,
   type MonokAccordionElement,
   type MonokAlertDialogElement,
+  type MonokAngleSliderChangeDetail,
+  type MonokAngleSliderElement,
   type MonokAvatarGroupElement,
   type MonokBreadcrumbsElement,
   type MonokCalloutCloseDetail,
@@ -115,6 +121,9 @@ import {
   type MonokEmptyStateElement,
   type MonokErrorSummaryElement,
   type MonokFieldsetElement,
+  type MonokGridListActivateDetail,
+  type MonokGridListElement,
+  type MonokGridListSelectionChangeDetail,
   type MonokHistoryActionDetail,
   type MonokHistoryControlsElement,
   type MonokKbdShortcutElement,
@@ -206,6 +215,8 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     registerMonokColorSwatchPicker();
     registerMonokNavigationRail();
     registerMonokRangeSlider();
+    registerMonokAngleSlider();
+    registerMonokGridList();
     document.body.innerHTML = '';
   });
 
@@ -3604,5 +3615,289 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(slider.end).toBe(75);
     expect(slider.setThumb('start', Number.NaN)).toBe(false);
     expect(slider.start).toBe(25);
+  });
+
+  it('guards disconnected attributeChangedCallback on Wave 37 WC elements', () => {
+    const angle = document.createElement(MONOK_ANGLE_SLIDER_TAG) as MonokAngleSliderElement;
+    angle.setAttribute('value', '90');
+    angle.setAttribute('wrap', 'false');
+    expect(angle.hasAttribute('data-scope')).toBe(false);
+    expect(angle.style.getPropertyValue('--mk-angle')).toBe('');
+
+    const grid = document.createElement(MONOK_GRID_LIST_TAG) as MonokGridListElement;
+    grid.setAttribute('selection-mode', 'multiple');
+    grid.setAttribute('selected', 'a,b');
+    expect(grid.hasAttribute('role')).toBe(false);
+    expect(grid.hasAttribute('data-selection-mode')).toBe(false);
+  });
+
+  it('registers Wave 37 elements idempotently', () => {
+    expect(customElements.get(MONOK_ANGLE_SLIDER_TAG)).toBeDefined();
+    expect(customElements.get(MONOK_GRID_LIST_TAG)).toBeDefined();
+    expect(registerMonokAngleSlider()).toBe(false);
+    expect(registerMonokGridList()).toBe(false);
+  });
+
+  it('computes 12-o-clock clockwise pointer angles and updates --mk-angle and readout on mk-wc-angle-slider', () => {
+    const angle = document.createElement(MONOK_ANGLE_SLIDER_TAG) as MonokAngleSliderElement;
+    angle.setAttribute('min', '0');
+    angle.setAttribute('max', '360');
+    angle.setAttribute('step', '1');
+    angle.setAttribute('label', 'Hue rotation');
+
+    const thumb = document.createElement('div');
+    thumb.setAttribute('data-part', 'thumb');
+    const readout = document.createElement('span');
+    readout.setAttribute('data-part', 'value');
+    angle.append(thumb, readout);
+    document.body.appendChild(angle);
+
+    // Non-destructive child identity
+    expect(angle.children[0]).toBe(thumb);
+    expect(angle.children[1]).toBe(readout);
+    expect(thumb.getAttribute('role')).toBe('slider');
+    expect(thumb.getAttribute('aria-label')).toBe('Hue rotation');
+    expect(thumb.getAttribute('aria-valuemin')).toBe('0');
+    expect(thumb.getAttribute('aria-valuemax')).toBe('360');
+    expect(thumb.getAttribute('aria-valuenow')).toBe('0');
+    expect(thumb.getAttribute('aria-valuetext')).toBe('0°');
+    expect(angle.style.getPropertyValue('--mk-angle')).toBe('0deg');
+    expect(thumb.style.getPropertyValue('--mk-angle')).toBe('0deg');
+    expect(readout.textContent).toBe('0°');
+
+    const seen: number[] = [];
+    angle.addEventListener('mk-change', (ev) => {
+      seen.push((ev as CustomEvent<MonokAngleSliderChangeDetail>).detail.value);
+    });
+
+    // 3 o'clock = 90°, 6 o'clock = 180°, 9 o'clock = 270°, 12 o'clock = 0°
+    expect(angle.setFromPointer(10, 0)).toBe(true);
+    expect(angle.value).toBe(90);
+    expect(angle.style.getPropertyValue('--mk-angle')).toBe('90deg');
+    expect(readout.textContent).toBe('90°');
+
+    expect(angle.setFromPointer(0, 10)).toBe(true);
+    expect(angle.value).toBe(180);
+
+    expect(angle.setFromPointer(-10, 0)).toBe(true);
+    expect(angle.value).toBe(270);
+
+    // Center (0, 0) and non-finite inputs ignored
+    expect(angle.setFromPointer(0, 0)).toBe(false);
+    expect(angle.setFromPointer(Number.NaN, 5)).toBe(false);
+    expect(angle.setFromPointer(5, Number.POSITIVE_INFINITY)).toBe(false);
+    expect(angle.value).toBe(270);
+
+    expect(angle.setFromPointer(0, -10)).toBe(true);
+    expect(angle.value).toBe(0);
+    expect(seen).toEqual([90, 180, 270, 0]);
+  });
+
+  it('handles wrap/clamp, Shift 10x, PageUp/PageDown, Home/End, disabled, and readonly on mk-wc-angle-slider', () => {
+    const angle = document.createElement(MONOK_ANGLE_SLIDER_TAG) as MonokAngleSliderElement;
+    angle.setAttribute('value', '0');
+    angle.setAttribute('step', '1');
+    angle.setAttribute('large-step', '45');
+    const thumb = document.createElement('div');
+    thumb.setAttribute('data-part', 'thumb');
+    angle.appendChild(thumb);
+    document.body.appendChild(angle);
+
+    // Wrap mode: ArrowLeft from 0 wraps to 359, ArrowRight wraps back to 0
+    thumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true }));
+    expect(angle.value).toBe(359);
+    thumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+    expect(angle.value).toBe(0);
+
+    // Shift+ArrowUp = +10, PageUp = +45, PageDown = -45, Shift+ArrowDown = -10
+    thumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', shiftKey: true, bubbles: true, cancelable: true }));
+    expect(angle.value).toBe(10);
+    thumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'PageUp', bubbles: true, cancelable: true }));
+    expect(angle.value).toBe(55);
+    thumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'PageDown', bubbles: true, cancelable: true }));
+    expect(angle.value).toBe(10);
+    thumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', shiftKey: true, bubbles: true, cancelable: true }));
+    expect(angle.value).toBe(0);
+
+    // End in wrap mode = max - step (359); Home = min (0)
+    thumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true, cancelable: true }));
+    expect(angle.value).toBe(359);
+    thumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true, cancelable: true }));
+    expect(angle.value).toBe(0);
+
+    // Clamp mode (wrap="false")
+    angle.setAttribute('wrap', 'false');
+    thumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true }));
+    expect(angle.value).toBe(0);
+    thumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true, cancelable: true }));
+    expect(angle.value).toBe(360);
+
+    // Non-finite attribute update ignored
+    angle.setAttribute('value', 'not-a-number');
+    expect(angle.value).toBe(360);
+
+    // Readonly blocks keyboard & pointer
+    angle.setAttribute('readonly', '');
+    expect(thumb.getAttribute('aria-readonly')).toBe('true');
+    thumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true, cancelable: true }));
+    expect(angle.setFromPointer(10, 0)).toBe(false);
+    expect(angle.value).toBe(360);
+
+    // Disabled sets tabindex="-1" and blocks interaction
+    angle.removeAttribute('readonly');
+    angle.setAttribute('disabled', '');
+    expect(thumb.getAttribute('tabindex')).toBe('-1');
+    expect(thumb.getAttribute('aria-disabled')).toBe('true');
+    thumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true, cancelable: true }));
+    expect(angle.value).toBe(360);
+  });
+
+  it('supports roving Arrow/Home/End skipping disabled items and wrap-around typeahead on mk-wc-grid-list', () => {
+    const grid = document.createElement(MONOK_GRID_LIST_TAG) as MonokGridListElement;
+    grid.setAttribute('label', 'Files');
+
+    const rows = [
+      { id: 'r1', text: 'Alpha.md', disabled: false },
+      { id: 'r2', text: 'Beta.md', disabled: true },
+      { id: 'r3', text: 'Gamma.md', disabled: false },
+      { id: 'r4', text: 'Delta.md', disabled: false },
+    ].map((spec) => {
+      const el = document.createElement('div');
+      el.setAttribute('data-part', 'item');
+      el.setAttribute('data-id', spec.id);
+      el.setAttribute('data-text', spec.text);
+      if (spec.disabled) el.setAttribute('disabled', '');
+      el.textContent = spec.text;
+      return el;
+    });
+
+    grid.append(...rows);
+    document.body.appendChild(grid);
+
+    // Non-destructive child identity & ARIA defaults
+    expect(grid.children[0]).toBe(rows[0]);
+    expect(grid.getAttribute('role')).toBe('grid');
+    expect(grid.getAttribute('aria-label')).toBe('Files');
+    expect(rows[0]!.getAttribute('role')).toBe('row');
+    expect(rows[0]!.getAttribute('tabindex')).toBe('0');
+    expect(rows[1]!.getAttribute('tabindex')).toBe('-1');
+    expect(rows[1]!.getAttribute('aria-disabled')).toBe('true');
+    expect(rows[0]!.hasAttribute('aria-selected')).toBe(false);
+
+    // ArrowDown skips disabled r2 -> r3
+    rows[0]!.focus();
+    rows[0]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }));
+    expect(document.activeElement).toBe(rows[2]);
+
+    // End -> r4, Home -> r1
+    rows[2]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true, cancelable: true }));
+    expect(document.activeElement).toBe(rows[3]);
+    rows[3]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true, cancelable: true }));
+    expect(document.activeElement).toBe(rows[0]);
+
+    // Typeahead 'g' jumps to Gamma (r3), skipping disabled Beta if 'b' pressed
+    rows[0]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'g', bubbles: true, cancelable: true }));
+    expect(document.activeElement).toBe(rows[2]);
+  });
+
+  it('handles Shift+Arrow range select, Ctrl/Cmd+A, Space/Enter, and mk-selection-change on mk-wc-grid-list', () => {
+    const grid = document.createElement(MONOK_GRID_LIST_TAG) as MonokGridListElement;
+    grid.setAttribute('selection-mode', 'multiple');
+
+    const rows = [
+      { id: 'a', text: 'One', disabled: false },
+      { id: 'b', text: 'Two', disabled: true },
+      { id: 'c', text: 'Three', disabled: false },
+      { id: 'd', text: 'Four', disabled: false },
+    ].map((spec) => {
+      const el = document.createElement('div');
+      el.setAttribute('data-part', 'item');
+      el.setAttribute('data-id', spec.id);
+      el.setAttribute('data-text', spec.text);
+      if (spec.disabled) el.setAttribute('aria-disabled', 'true');
+      return el;
+    });
+    grid.append(...rows);
+    document.body.appendChild(grid);
+
+    const selections: string[][] = [];
+    const activated: string[] = [];
+    grid.addEventListener('mk-selection-change', (ev) => {
+      selections.push((ev as CustomEvent<MonokGridListSelectionChangeDetail>).detail.selectedIds);
+    });
+    grid.addEventListener('mk-activate', (ev) => {
+      activated.push((ev as CustomEvent<MonokGridListActivateDetail>).detail.id);
+    });
+
+    expect(grid.getAttribute('aria-multiselectable')).toBe('true');
+
+    // Shift+ArrowDown from 'a' skips disabled 'b' and range-selects ['a', 'c']
+    rows[0]!.focus();
+    rows[0]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', shiftKey: true, bubbles: true, cancelable: true }));
+    expect(grid.selectedIds).toEqual(['a', 'c']);
+    expect(rows[0]!.getAttribute('aria-selected')).toBe('true');
+    expect(rows[2]!.getAttribute('aria-selected')).toBe('true');
+
+    // Ctrl+A selects all enabled items (skips disabled 'b')
+    rows[2]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'a', ctrlKey: true, bubbles: true, cancelable: true }));
+    expect(grid.selectedIds).toEqual(['a', 'c', 'd']);
+
+    // Escape clears selection
+    rows[2]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    expect(grid.selectedIds).toEqual([]);
+
+    // Space toggles current item ('c'), Enter toggles off and emits mk-activate
+    rows[2]!.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true }));
+    expect(grid.selectedIds).toEqual(['c']);
+    rows[2]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+    expect(grid.selectedIds).toEqual([]);
+    expect(activated).toEqual(['c']);
+    expect(selections).toEqual([['a', 'c'], ['a', 'c', 'd'], [], ['c'], []]);
+  });
+
+  it('tracks data-inner-focus with ArrowRight/ArrowLeft/Escape and supports single selection on mk-wc-grid-list', () => {
+    const grid = document.createElement(MONOK_GRID_LIST_TAG) as MonokGridListElement;
+    grid.setAttribute('selection-mode', 'single');
+
+    const r1 = document.createElement('div');
+    r1.setAttribute('data-part', 'item');
+    r1.setAttribute('data-id', 'doc-1');
+    const actionBtn = document.createElement('button');
+    actionBtn.textContent = 'Open';
+    r1.appendChild(actionBtn);
+
+    const r2 = document.createElement('div');
+    r2.setAttribute('data-part', 'item');
+    r2.setAttribute('data-id', 'doc-2');
+    r2.textContent = 'Second';
+
+    grid.append(r1, r2);
+    document.body.appendChild(grid);
+
+    // ArrowRight enables inner-focus on focused row; Escape clears inner-focus first without clearing selection
+    r1.focus();
+    r1.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true }));
+    expect(grid.selectedIds).toEqual(['doc-1']);
+
+    r1.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+    expect(grid.innerFocus).toBe(true);
+    expect(r1.getAttribute('data-inner-focus')).toBe('true');
+
+    r1.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    expect(grid.innerFocus).toBe(false);
+    expect(r1.hasAttribute('data-inner-focus')).toBe(false);
+    expect(grid.selectedIds).toEqual(['doc-1']);
+
+    // ArrowRight then ArrowLeft exits inner-focus
+    r1.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+    expect(grid.innerFocus).toBe(true);
+    r1.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true }));
+    expect(grid.innerFocus).toBe(false);
+
+    // Single selection mode replaces previous selection when selecting doc-2
+    r2.click();
+    expect(grid.selectedIds).toEqual(['doc-2']);
+    expect(r1.getAttribute('aria-selected')).toBe('false');
+    expect(r2.getAttribute('aria-selected')).toBe('true');
   });
 });

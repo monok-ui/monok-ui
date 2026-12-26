@@ -4,7 +4,7 @@
 > Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
 
 Generated: 2026-12-26T00:00:00.000Z
-Total Indexed Items: 129
+Total Indexed Items: 138
 
 ## AI Discovery & Installation
 
@@ -29,6 +29,14 @@ Total Indexed Items: 129
 - Avoid when: Full chat message threads or markdown rendering (use @monok/solid-ai-suite); Rich-text editors or analytics token-burn charts (out of scope)
 - Targets: react/web (source, preview); vue/web (source, preview)
 - Manifest: `manifests/ai-status-card.manifest.json`
+
+### @monok/angle-slider (Angle Slider v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/angle-slider@1.0.0`
+- Summary: Ark UI-inspired circular angle dial (0..360 deg) with wrap/clamp modes, clockwise 12-o'clock pointer math, Shift 10x step, PageUp/PageDown large steps, and --mk-angle CSS variable.
+- Use when: Picking gradient directions, compass bearings, audio panning angles, or rotation degrees
+- Avoid when: Standard linear scalar values (use @monok/solid-slider)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/angle-slider.manifest.json`
 
 ### @community/api-key-row (API Key Row v0.1.0)
 - Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -118,6 +126,30 @@ Total Indexed Items: 129
 - Targets: css/web (package, preview)
 - Manifest: `manifests/editorial-pack.manifest.json`
 
+### @community/empty-onboarding (Empty Onboarding v0.1.0)
+- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: 10th independent community template: zero-blur empty-state onboarding checklist card with step progress summary, primary/secondary actions, RTL logical CSS, and forced-colors mode.
+- Use when: Guiding new users through first-run setup checklists inside an empty workspace
+- Avoid when: Single icon+caption empty views without steps (use @monok/solid-empty-state)
+- Targets: react/web (source, preview); vue/web (source, preview)
+- Manifest: `manifests/empty-onboarding.manifest.json`
+
+### @community/env-var-row (Env Var Row v0.1.0)
+- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: 12th independent community template: zero-blur environment variable row with scope pill, secret masking, copy action, delete trigger, RTL logical CSS, and forced-colors mode.
+- Use when: Managing deployment environment variables, runtime secrets, and scoped config entries
+- Avoid when: Single developer API tokens needing prefix/suffix previews and rotate flows (use @community/api-key-row)
+- Targets: react/web (source, preview); vue/web (source, preview)
+- Manifest: `manifests/env-var-row.manifest.json`
+
+### @monok/filter-builder (Filter Builder v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/filter-builder@1.0.0`
+- Summary: Composable structured filter pills builder with field/operator/value rules, single-step undo removal, and URL-safe queryString serialization.
+- Use when: Building multi-facet filter bars for tables, logs, issues, or marketplace listings
+- Avoid when: Simple single keyword text input (use @monok/search-field)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/filter-builder.manifest.json`
+
 ### @community/flight-card (Flight Status Card v0.1.0)
 - Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Independent community consumer-mobile boarding and flight-status card installed via source distribution with zero changes to @monok-ui/core and optional Haptics integration.
@@ -134,6 +166,14 @@ Total Indexed Items: 129
 - Targets: react/web (package, preview)
 - Manifest: `manifests/floating-bubble.manifest.json`
 
+### @monok/floating-panel (Floating Panel v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/floating-panel@1.0.0`
+- Summary: Ark UI-inspired draggable/stageable FloatingPanel (default, minimized, maximized) with viewport clamping, restore geometry memory, and finite coordinate guards.
+- Use when: Building floating inspectors, mini-players, debug consoles, or persistent tool palettes
+- Avoid when: Modal confirmation dialogs requiring focus trap (use @monok/solid-alert-dialog)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/floating-panel.manifest.json`
+
 ### @monok/glass-sheet (Liquid Glass Sheet v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/liquid-glass` | Contract: `@monok/sheet@1.0.0`
 - Summary: Optional optical Liquid Glass bottom sheet restricted to React Web and React Native iOS. Uses translucent specular surfaces on Web and requires native rebuild for iOS optical glass material while keeping arbitrary children platform-owned.
@@ -149,6 +189,14 @@ Total Indexed Items: 129
 - Avoid when: Android, React Native, or WeChat Mini-Program targets where this CSS lens pack is not shipped (use @monok/solid-switch); Dense forms over plain flat white backgrounds where optical refraction adds no contrast or craft
 - Targets: react/web (package, experimental)
 - Manifest: `manifests/glass-switch.manifest.json`
+
+### @monok/grid-list (Grid List v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/grid-list@1.0.0`
+- Summary: React Aria-inspired interactive GridList supporting single/multiple selection, Shift+Arrow range selection, Ctrl/Cmd+A, inner-focus row navigation, wrap-around typeahead, and stale ID pruning.
+- Use when: Displaying selectable lists whose rows contain interactive buttons, checkboxes, or links
+- Avoid when: Multi-column sortable tabular data (use @monok/solid-data-table)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/grid-list.manifest.json`
 
 ### @monok/hotkeys (Cross-Platform Hotkeys Engine v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/hotkeys@1.0.0`
@@ -224,7 +272,7 @@ Total Indexed Items: 129
 
 ### @monok/native-services (Monok Native Core Services v0.2.0)
 - Tier: `verified` | License: `MIT`
-- Summary: Shared Swift/Kotlin MonokNativeCore services (14 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, and ref-counted KeepAwake) bridged 14/14 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 15/15 tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 73/73 JVM assertions) cores are verified live on macOS Tahoe.
+- Summary: Shared Swift/Kotlin MonokNativeCore services (16 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, and Device Power/Thermal Fallback) bridged 16/16 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 17/17 warning-free tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 88/88 JVM assertions) cores are verified live on macOS Tahoe.
 - Use when: Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program; Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees
 - Avoid when: Rendering arbitrary custom child trees inside sheets or dialogs (use platform-owned @monok/solid-sheet or @monok/glass-sheet); Assuming production readiness before completing live Tahoe Xcode / Android SDK native build verification
 - Targets: swift/ios:uikit (source, preview, native-rebuild); kotlin/android:android-view (source, preview, native-rebuild); react-native/ios:expo-modules (package, experimental, native-rebuild); uni-app/mp-weixin-webview:uts (uni-module, experimental)
@@ -357,6 +405,14 @@ Total Indexed Items: 129
 - Avoid when: Simple modal dialogs with no drag or detent physics (use @monok/solid-sheet or @monok/solid-alert-dialog)
 - Targets: react/web (package, preview); react-native/ios:animated (package, preview)
 - Manifest: `manifests/sheet-snap.manifest.json`
+
+### @monok/shortcut-recorder (Shortcut Recorder v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/shortcut-recorder@1.0.0`
+- Summary: IME-safe keyboard chord recorder with modifier canonicalization, reserved-binding conflict detection, and macOS vs Windows/Linux label formatting.
+- Use when: Letting users customize hotkeys in command-palette apps or settings dialogs
+- Avoid when: Read-only display of fixed shortcuts (use @community/shortcuts-card)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/shortcut-recorder.manifest.json`
 
 ### @community/shortcuts-card (Shortcuts Card v0.1.0)
 - Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -966,6 +1022,14 @@ Total Indexed Items: 129
 - Targets: react/web (package, preview); vue/web (package, preview)
 - Manifest: `manifests/solid-watermark.manifest.json`
 
+### @monok/stopwatch (Stopwatch v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/stopwatch@1.0.0`
+- Summary: Accessible count-up stopwatch with injectable monotonic clock, start/pause/reset controls, and immutable lap split deltas.
+- Use when: Timing workouts, focus sessions, task durations, or live events with lap splits
+- Avoid when: Counting down to zero (use @monok/solid-countdown)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/stopwatch.manifest.json`
+
 ### @monok/buffered-streaming-text (BufferedStreamingText v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/streaming-buffer@1.0.0`
 - Summary: Reduced-motion-safe AI BufferedStreamingText display backed by a zero-DOM token-coalescing buffer controller (complementing static @monok/solid-ai-v2 StreamingText).
@@ -1024,7 +1088,7 @@ Total Indexed Items: 129
 
 ### @monok/uni-app-sfc (uni-app Easycom SFCs & Zero-DOM Models v0.3.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength, Callout, TimeField, SearchField, ColorSwatch, NavigationRail, RangeSlider models, and 66 easycom Vue 3 SFC templates.
+- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength, Callout, TimeField, SearchField, ColorSwatch, NavigationRail, RangeSlider, AngleSlider, GridList models, and 70 easycom Vue 3 SFC templates.
 - Use when: Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals
 - Avoid when: Browser-only React/Vue apps (use @monok-ui/react or @monok-ui/vue)
 - Targets: uni-app/mp-weixin-webview (package, preview); uni-app/h5 (package, preview)
@@ -1032,11 +1096,19 @@ Total Indexed Items: 129
 
 ### @monok/wc-primitives (Tier-2 Light DOM Web Components v0.4.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: 46 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength, callout, time-field, search-field, color-swatch-picker, navigation-rail, range-slider) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
+- Summary: 48 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength, callout, time-field, search-field, color-swatch-picker, navigation-rail, range-slider, angle-slider, grid-list) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
 - Use when: Integrating Sculpted Solid primitives into Svelte 5, SolidJS, Astro, Angular, or plain HTML without wrapper overhead
 - Avoid when: React or Vue applications where Tier-1 packages (@monok-ui/react, @monok-ui/vue) provide tighter ergonomics
 - Targets: wc/web:light-dom (package, preview)
 - Manifest: `manifests/wc-primitives.manifest.json`
+
+### @community/webhook-delivery-row (Webhook Delivery Row v0.1.0)
+- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Independent community zero-blur webhook delivery log row with HTTP status badge, latency readout, retry trigger, collapsible JSON payload preview, and forced-colors mode.
+- Use when: Inspecting webhook delivery attempts, retries, and response payloads in developer consoles
+- Avoid when: Generic activity timeline items without HTTP status or retry semantics (use @community/activity-feed-item)
+- Targets: react/web (source, preview); vue/web (source, preview)
+- Manifest: `manifests/webhook-delivery-row.manifest.json`
 
 ### @monok/wizard-history (Wizard & History State Contracts v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/wizard@1.0.0`

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1",
+  "id": "@community/env-var-row",
+  "name": "Env Var Row",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok Community Example",
+  "repository": "https://github.com/monok-ui-community/env-var-row",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "12th independent community template: zero-blur environment variable row with scope pill, secret masking, copy action, delete trigger, RTL logical CSS, and forced-colors mode.",
+    "useWhen": [
+      "Managing deployment environment variables, runtime secrets, and scoped config entries"
+    ],
+    "avoidWhen": [
+      "Single developer API tokens needing prefix/suffix previews and rotate flows (use @community/api-key-row)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/env-var-row/react-web/EnvVarRow.tsx",
+          "target": "src/components/monok/EnvVarRow.tsx",
+          "sha256": "3d5653d4bd55a524b88bbe457513b6ac3a31072abb3c3ad679c13023d392604e"
+        },
+        {
+          "source": "sources/env-var-row/react-web/env-var-row.css",
+          "target": "src/components/monok/env-var-row.css",
+          "sha256": "782847bbd27314da6a63ed0855a65a433a42e93f3bfe5481b828c9562ff07d0d"
+        }
+      ],
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "secret-mask",
+        "copy-action",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/env-var-row/vue-web/EnvVarRow.vue",
+          "target": "src/components/monok/EnvVarRow.vue",
+          "sha256": "9827e4d8ed66730e92fb804718d41db24fe1259509dbe47e7cf61394cb46940b"
+        },
+        {
+          "source": "sources/env-var-row/react-web/env-var-row.css",
+          "target": "src/components/monok/env-var-row.css",
+          "sha256": "782847bbd27314da6a63ed0855a65a433a42e93f3bfe5481b828c9562ff07d0d"
+        }
+      ],
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "secret-mask",
+        "copy-action",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
+    }
+  ]
+}

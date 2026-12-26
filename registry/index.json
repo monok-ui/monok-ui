@@ -102,6 +102,62 @@
       }
     },
     {
+      "id": "@monok/angle-slider",
+      "name": "Angle Slider",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "behaviorContract": {
+        "id": "@monok/angle-slider",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/angle-slider.manifest.json",
+      "ai": {
+        "summary": "Ark UI-inspired circular angle dial (0..360 deg) with wrap/clamp modes, clockwise 12-o'clock pointer math, Shift 10x step, PageUp/PageDown large steps, and --mk-angle CSS variable.",
+        "useWhen": [
+          "Picking gradient directions, compass bearings, audio panning angles, or rotation degrees"
+        ],
+        "avoidWhen": [
+          "Standard linear scalar values (use @monok/solid-slider)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@community/api-key-row",
       "name": "API Key Row",
       "version": "0.1.0",
@@ -632,6 +688,148 @@
       }
     },
     {
+      "id": "@community/empty-onboarding",
+      "name": "Empty Onboarding",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok Community Example",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/empty-onboarding.manifest.json",
+      "ai": {
+        "summary": "10th independent community template: zero-blur empty-state onboarding checklist card with step progress summary, primary/secondary actions, RTL logical CSS, and forced-colors mode.",
+        "useWhen": [
+          "Guiding new users through first-run setup checklists inside an empty workspace"
+        ],
+        "avoidWhen": [
+          "Single icon+caption empty views without steps (use @monok/solid-empty-state)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "community",
+        "records": []
+      }
+    },
+    {
+      "id": "@community/env-var-row",
+      "name": "Env Var Row",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok Community Example",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/env-var-row.manifest.json",
+      "ai": {
+        "summary": "12th independent community template: zero-blur environment variable row with scope pill, secret masking, copy action, delete trigger, RTL logical CSS, and forced-colors mode.",
+        "useWhen": [
+          "Managing deployment environment variables, runtime secrets, and scoped config entries"
+        ],
+        "avoidWhen": [
+          "Single developer API tokens needing prefix/suffix previews and rotate flows (use @community/api-key-row)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "community",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/filter-builder",
+      "name": "Filter Builder",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "behaviorContract": {
+        "id": "@monok/filter-builder",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/filter-builder.manifest.json",
+      "ai": {
+        "summary": "Composable structured filter pills builder with field/operator/value rules, single-step undo removal, and URL-safe queryString serialization.",
+        "useWhen": [
+          "Building multi-facet filter bars for tables, logs, issues, or marketplace listings"
+        ],
+        "avoidWhen": [
+          "Simple single keyword text input (use @monok/search-field)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@community/flight-card",
       "name": "Flight Status Card",
       "version": "0.1.0",
@@ -711,6 +909,62 @@
           "id": "react-web",
           "target": {
             "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/floating-panel",
+      "name": "Floating Panel",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "behaviorContract": {
+        "id": "@monok/floating-panel",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/floating-panel.manifest.json",
+      "ai": {
+        "summary": "Ark UI-inspired draggable/stageable FloatingPanel (default, minimized, maximized) with viewport clamping, restore geometry memory, and finite coordinate guards.",
+        "useWhen": [
+          "Building floating inspectors, mini-players, debug consoles, or persistent tool palettes"
+        ],
+        "avoidWhen": [
+          "Modal confirmation dialogs requiring focus trap (use @monok/solid-alert-dialog)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
             "platform": "web"
           },
           "distribution": "package",
@@ -818,6 +1072,62 @@
           "maturity": "experimental",
           "requiresNativeRebuild": false,
           "fallback": "Degrades gracefully to --mk-glass-solid-fallback-bg when backdrop-filter is unsupported and to opaque high-contrast --mk-glass-reduced-bg under prefers-reduced-transparency: reduce."
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/grid-list",
+      "name": "Grid List",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "behaviorContract": {
+        "id": "@monok/grid-list",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/grid-list.manifest.json",
+      "ai": {
+        "summary": "React Aria-inspired interactive GridList supporting single/multiple selection, Shift+Arrow range selection, Ctrl/Cmd+A, inner-focus row navigation, wrap-around typeahead, and stale ID pruning.",
+        "useWhen": [
+          "Displaying selectable lists whose rows contain interactive buttons, checkboxes, or links"
+        ],
+        "avoidWhen": [
+          "Multi-column sortable tabular data (use @monok/solid-data-table)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -1276,7 +1586,7 @@
       "author": "Monok UI Core Team",
       "manifestPath": "manifests/native-services.manifest.json",
       "ai": {
-        "summary": "Shared Swift/Kotlin MonokNativeCore services (14 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, and ref-counted KeepAwake) bridged 14/14 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 15/15 tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 73/73 JVM assertions) cores are verified live on macOS Tahoe.",
+        "summary": "Shared Swift/Kotlin MonokNativeCore services (16 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, and Device Power/Thermal Fallback) bridged 16/16 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 17/17 warning-free tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 88/88 JVM assertions) cores are verified live on macOS Tahoe.",
         "useWhen": [
           "Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program",
           "Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees"
@@ -1300,7 +1610,7 @@
           "distribution": "source",
           "maturity": "preview",
           "requiresNativeRebuild": true,
-          "fallback": "Verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, arm64+x86_64 iPhoneSimulator26.5.sdk, 15/15 swift test passing incl. KeepAwakeService tag leases); physical device check still required for stable."
+          "fallback": "Verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, arm64+x86_64 iPhoneSimulator26.5.sdk, 17/17 warning-free swift test passing incl. DeviceStateService); physical device check still required for stable."
         },
         {
           "id": "kotlin-android-core",
@@ -1312,7 +1622,7 @@
           "distribution": "source",
           "maturity": "preview",
           "requiresNativeRebuild": true,
-          "fallback": "Compiled cleanly on macOS Tahoe with kotlinc + JDK 17 + Android SDK 36 (android.jar, -Werror 0 warnings, 73/73 JVM assertions incl. KeepAwakeLeaseManager parity); runtime check still required for stable."
+          "fallback": "Compiled cleanly on macOS Tahoe with kotlinc + JDK 17 + Android SDK 36 (android.jar, -Werror 0 warnings, 88/88 JVM assertions incl. DeviceStateService parity); runtime check still required for stable."
         },
         {
           "id": "rn-expo-ios",
@@ -1324,7 +1634,7 @@
           "distribution": "package",
           "maturity": "experimental",
           "requiresNativeRebuild": true,
-          "fallback": "Experimental — pending Tahoe Xcode live build; JS adapters (14/14 parity) degrade gracefully without throwing when absent."
+          "fallback": "Experimental — pending Tahoe Xcode live build; JS adapters (16/16 parity) degrade gracefully without throwing when absent."
         },
         {
           "id": "uni-uts-mp-weixin",
@@ -2144,6 +2454,62 @@
             "framework": "react-native",
             "platform": "ios",
             "renderer": "animated"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/shortcut-recorder",
+      "name": "Shortcut Recorder",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "behaviorContract": {
+        "id": "@monok/shortcut-recorder",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/shortcut-recorder.manifest.json",
+      "ai": {
+        "summary": "IME-safe keyboard chord recorder with modifier canonicalization, reserved-binding conflict detection, and macOS vs Windows/Linux label formatting.",
+        "useWhen": [
+          "Letting users customize hotkeys in command-palette apps or settings dialogs"
+        ],
+        "avoidWhen": [
+          "Read-only display of fixed shortcuts (use @community/shortcuts-card)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
           },
           "distribution": "package",
           "maturity": "preview"
@@ -6209,6 +6575,62 @@
       }
     },
     {
+      "id": "@monok/stopwatch",
+      "name": "Stopwatch",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "behaviorContract": {
+        "id": "@monok/stopwatch",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/stopwatch.manifest.json",
+      "ai": {
+        "summary": "Accessible count-up stopwatch with injectable monotonic clock, start/pause/reset controls, and immutable lap split deltas.",
+        "useWhen": [
+          "Timing workouts, focus sessions, task durations, or live events with lap splits"
+        ],
+        "avoidWhen": [
+          "Counting down to zero (use @monok/solid-countdown)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/buffered-streaming-text",
       "name": "BufferedStreamingText",
       "version": "0.2.0",
@@ -6566,7 +6988,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/uni-app-sfc.manifest.json",
       "ai": {
-        "summary": "Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength, Callout, TimeField, SearchField, ColorSwatch, NavigationRail, RangeSlider models, and 66 easycom Vue 3 SFC templates.",
+        "summary": "Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength, Callout, TimeField, SearchField, ColorSwatch, NavigationRail, RangeSlider, AngleSlider, GridList models, and 70 easycom Vue 3 SFC templates.",
         "useWhen": [
           "Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals"
         ],
@@ -6611,7 +7033,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/wc-primitives.manifest.json",
       "ai": {
-        "summary": "46 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength, callout, time-field, search-field, color-swatch-picker, navigation-rail, range-slider) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.",
+        "summary": "48 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength, callout, time-field, search-field, color-swatch-picker, navigation-rail, range-slider, angle-slider, grid-list) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.",
         "useWhen": [
           "Integrating Sculpted Solid primitives into Svelte 5, SolidJS, Astro, Angular, or plain HTML without wrapper overhead"
         ],
@@ -6635,6 +7057,49 @@
       ],
       "verification": {
         "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@community/webhook-delivery-row",
+      "name": "Webhook Delivery Row",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok Community Example",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/webhook-delivery-row.manifest.json",
+      "ai": {
+        "summary": "Independent community zero-blur webhook delivery log row with HTTP status badge, latency readout, retry trigger, collapsible JSON payload preview, and forced-colors mode.",
+        "useWhen": [
+          "Inspecting webhook delivery attempts, retries, and response payloads in developer consoles"
+        ],
+        "avoidWhen": [
+          "Generic activity timeline items without HTTP status or retry semantics (use @community/activity-feed-item)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "community",
         "records": []
       }
     },

@@ -21,9 +21,12 @@ import monok.core.BiometricAuthRequest
 import monok.core.ClipboardWriteRequest
 import monok.core.MonokBiometricService
 import monok.core.MonokClipboardService
+import monok.core.MonokDeviceStateService
 import monok.core.MonokKeepAwakeService
 import monok.core.MonokLinkingService
 import monok.core.MonokNetworkService
+import monok.core.MonokOrientationService
+import monok.core.OrientationLock
 import monok.core.MonokShareService
 import monok.core.OpenUrlRequest
 import monok.core.MonokThemePayload
@@ -320,6 +323,31 @@ class MonokRnNativeModule : Module() {
         Function("getKeepAwakeSnapshot") {
             val snap = MonokKeepAwakeService.snapshot()
             mapOf("isActive" to snap.isActive, "activeTags" to snap.activeTags)
+        }
+
+        Function("setOrientationLock") { rawLock: String ->
+            val snap = MonokOrientationService.setLock(appContext.currentActivity, OrientationLock.parse(rawLock))
+            mapOf("lock" to snap.lock.wireName, "preferenceOnly" to snap.preferenceOnly)
+        }
+
+        Function("unlockOrientation") {
+            val snap = MonokOrientationService.unlock(appContext.currentActivity)
+            mapOf("lock" to snap.lock.wireName, "preferenceOnly" to snap.preferenceOnly)
+        }
+
+        Function("getOrientationSnapshot") {
+            val snap = MonokOrientationService.snapshot()
+            mapOf("lock" to snap.lock.wireName, "preferenceOnly" to snap.preferenceOnly)
+        }
+
+        Function("getDevicePowerThermalSnapshot") {
+            val snap = MonokDeviceStateService.currentSnapshot(appContext.currentActivity)
+            mapOf(
+                "isLowPowerMode" to snap.isLowPowerMode,
+                "thermalLevel" to snap.thermalLevel.wireName,
+                "shouldThrottleMotion" to snap.shouldThrottleMotion,
+                "shouldDisableOpticalBlur" to snap.shouldDisableOpticalBlur
+            )
         }
     }
 }

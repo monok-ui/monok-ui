@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/stopwatch",
+  "name": "Stopwatch",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "behaviorContract": { "id": "@monok/stopwatch", "version": "1.0.0" },
+  "ai": {
+    "summary": "Accessible count-up stopwatch with injectable monotonic clock, start/pause/reset controls, and immutable lap split deltas.",
+    "useWhen": ["Timing workouts, focus sessions, task durations, or live events with lap splits"],
+    "avoidWhen": ["Counting down to zero (use @monok/solid-countdown)"]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave39" }
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave39" }
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "subpath": "./wave39" }
+    }
+  ]
+}

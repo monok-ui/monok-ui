@@ -179,3 +179,32 @@ export type ActivateKeepAwake = (tag?: string) => KeepAwakeSnapshot;
 export type DeactivateKeepAwake = (tag?: string) => KeepAwakeSnapshot;
 export type ReleaseAllKeepAwake = () => KeepAwakeSnapshot;
 export type GetKeepAwakeSnapshot = () => KeepAwakeSnapshot;
+
+export type OrientationLock =
+  | 'unlocked'
+  | 'portrait'
+  | 'portrait_upside_down'
+  | 'landscape'
+  | 'landscape_left'
+  | 'landscape_right'
+  | 'all';
+
+export type OrientationSnapshot = {
+  lock: OrientationLock;
+  preferenceOnly: boolean;
+};
+
+export type SetOrientationLock = (lock: OrientationLock) => OrientationSnapshot;
+export type UnlockOrientation = () => OrientationSnapshot;
+export type GetOrientationSnapshot = () => OrientationSnapshot;
+
+export type DeviceThermalLevel = 'nominal' | 'fair' | 'serious' | 'critical';
+
+export type DevicePowerThermalSnapshot = {
+  isLowPowerMode: boolean;
+  thermalLevel: DeviceThermalLevel;
+  shouldThrottleMotion: boolean;
+  shouldDisableOpticalBlur: boolean;
+};
+
+export type GetDevicePowerThermalSnapshot = () => DevicePowerThermalSnapshot;

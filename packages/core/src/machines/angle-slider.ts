@@ -1,7 +1,8 @@
+import { createStoreMachine, type Machine } from '../kernel.js';
+
 /**
  * Zero-DOM ES2022 AngleSlider state machine benchmarked against Ark UI `AngleSlider` (Zag.js).
- * Supports circular wrap-around `[0, 360)` or clamped `[min, max]`, step quantization,
- * Shift 10x acceleration, PageUp/PageDown large steps, and 12-o'clock clockwise pointer math.
+ * Uses canonical `createStoreMachine` for React 18/19 StrictMode revival & `useSyncExternalStore`.
  */
 
 export interface AngleSliderProps {
@@ -17,7 +18,7 @@ export interface AngleSliderProps {
   onValueChange?: (value: number) => void;
 }
 
-export interface AngleSliderState {
+export interface AngleSliderSnapshot {
   value: number;
   min: number;
   max: number;
@@ -26,6 +27,7 @@ export interface AngleSliderState {
   wrap: boolean;
   disabled: boolean;
   readOnly: boolean;
+  angleCss: string;
 }
 
 export type AngleSliderEvent =
@@ -36,6 +38,16 @@ export type AngleSliderEvent =
   | { type: 'KEY_DOWN'; key: string; shiftKey?: boolean }
   | { type: 'HOME' }
   | { type: 'END' };
+
+export type AngleSliderMachine = Machine<
+  AngleSliderSnapshot,
+  AngleSliderEvent,
+  AngleSliderProps
+>;
+
+interface AngleSliderInternalState {
+  value: number;
+}
 
 export function normalizeAngle(value: number, min = 0, max = 360, wrap = true): number {
   if (!Number.isFinite(value)) return min;
@@ -51,7 +63,6 @@ export function normalizeAngle(value: number, min = 0, max = 360, wrap = true): 
 function snapToStep(value: number, min: number, step: number): number {
   const safeStep = Number.isFinite(step) && step > 0 ? step : 1;
   const snapped = Math.round((value - min) / safeStep) * safeStep + min;
-  // Avoid IEEE-754 drift such as 30.000000000000004.
   return Number(snapped.toFixed(6));
 }
 
@@ -81,136 +92,107 @@ function sanitizeConfig(props: AngleSliderProps) {
   return { min, max, step, largeStep, wrap };
 }
 
-export function createAngleSliderMachine(initialProps: AngleSliderProps = {}) {
-  let props: AngleSliderProps = { ...initialProps };
-  let cfg = sanitizeConfig(props);
-  const startRaw = props.value ?? props.defaultValue ?? cfg.min;
-  let internalValue = normalizeAngle(snapToStep(startRaw, cfg.min, cfg.step), cfg.min, cfg.max, cfg.wrap);
+function resolveAngle(raw: number, props: AngleSliderProps): number {
+  const cfg = sanitizeConfig(props);
+  return normalizeAngle(snapToStep(raw, cfg.min, cfg.step), cfg.min, cfg.max, cfg.wrap);
+}
 
-  const listeners = new Set<(state: AngleSliderState) => void>();
+export function createAngleSliderMachine(
+  initialProps: AngleSliderProps = {}
+): AngleSliderMachine {
+  const initCfg = sanitizeConfig(initialProps);
+  const initialVal = resolveAngle(
+    initialProps.value ?? initialProps.defaultValue ?? initCfg.min,
+    initialProps
+  );
 
-  function getValue(): number {
-    if (props.value !== undefined && Number.isFinite(props.value)) {
-      return normalizeAngle(snapToStep(props.value, cfg.min, cfg.step), cfg.min, cfg.max, cfg.wrap);
-    }
-    return internalValue;
-  }
+  return createStoreMachine<
+    AngleSliderInternalState,
+    AngleSliderEvent,
+    AngleSliderProps,
+    AngleSliderSnapshot
+  >({
+    initialProps,
+    initialState: { value: initialVal },
+    projectSnapshot(state, props) {
+      const cfg = sanitizeConfig(props);
+      const activeRaw =
+        props.value !== undefined && Number.isFinite(props.value) ? props.value : state.value;
+      const value = resolveAngle(activeRaw, props);
+      return {
+        value,
+        min: cfg.min,
+        max: cfg.max,
+        step: cfg.step,
+        largeStep: cfg.largeStep,
+        wrap: cfg.wrap,
+        disabled: Boolean(props.disabled),
+        readOnly: Boolean(props.readOnly),
+        angleCss: `${value}deg`,
+      };
+    },
+    reduce(state, event, props, effects) {
+      if (props.disabled || props.readOnly) return state;
+      const cfg = sanitizeConfig(props);
+      const current = resolveAngle(
+        props.value !== undefined && Number.isFinite(props.value) ? props.value : state.value,
+        props
+      );
 
-  function getState(): AngleSliderState {
-    return {
-      value: getValue(),
-      min: cfg.min,
-      max: cfg.max,
-      step: cfg.step,
-      largeStep: cfg.largeStep,
-      wrap: cfg.wrap,
-      disabled: Boolean(props.disabled),
-      readOnly: Boolean(props.readOnly),
-    };
-  }
+      const commit = (rawNext: number): AngleSliderInternalState => {
+        if (!Number.isFinite(rawNext)) return state;
+        const next = resolveAngle(rawNext, props);
+        if (next === current) return state;
+        effects.defer(() => props.onValueChange?.(next));
+        if (props.value !== undefined) return state;
+        return { value: next };
+      };
 
-  function emit(): void {
-    const snap = getState();
-    for (const listener of listeners) {
-      listener(snap);
-    }
-  }
-
-  function commit(nextRaw: number): AngleSliderState {
-    if (!Number.isFinite(nextRaw)) return getState();
-    const next = normalizeAngle(snapToStep(nextRaw, cfg.min, cfg.step), cfg.min, cfg.max, cfg.wrap);
-    const prev = getValue();
-    if (next === prev) return getState();
-    if (props.value === undefined) {
-      internalValue = next;
-    }
-    props.onValueChange?.(next);
-    emit();
-    return getState();
-  }
-
-  function send(event: AngleSliderEvent): AngleSliderState {
-    if (props.disabled || props.readOnly) return getState();
-    const current = getValue();
-
-    switch (event.type) {
-      case 'SET_VALUE':
-        return commit(event.value);
-      case 'SET_FROM_POINTER': {
-        const deg = pointerAngleFromCenter(event.dx, event.dy);
-        if (deg === null) return getState();
-        const scaled = cfg.min + (deg / 360) * (cfg.max - cfg.min);
-        return commit(scaled);
-      }
-      case 'INCREMENT': {
-        const delta = event.large ? cfg.largeStep : event.shiftKey ? cfg.step * 10 : cfg.step;
-        return commit(current + delta);
-      }
-      case 'DECREMENT': {
-        const delta = event.large ? cfg.largeStep : event.shiftKey ? cfg.step * 10 : cfg.step;
-        return commit(current - delta);
-      }
-      case 'HOME':
-        return commit(cfg.min);
-      case 'END':
-        return commit(cfg.wrap ? cfg.max - cfg.step : cfg.max);
-      case 'KEY_DOWN': {
-        switch (event.key) {
-          case 'ArrowRight':
-          case 'ArrowUp':
-            return send({ type: 'INCREMENT', shiftKey: event.shiftKey });
-          case 'ArrowLeft':
-          case 'ArrowDown':
-            return send({ type: 'DECREMENT', shiftKey: event.shiftKey });
-          case 'PageUp':
-            return send({ type: 'INCREMENT', large: true });
-          case 'PageDown':
-            return send({ type: 'DECREMENT', large: true });
-          case 'Home':
-            return send({ type: 'HOME' });
-          case 'End':
-            return send({ type: 'END' });
-          default:
-            return getState();
+      switch (event.type) {
+        case 'SET_VALUE':
+          return commit(event.value);
+        case 'SET_FROM_POINTER': {
+          const deg = pointerAngleFromCenter(event.dx, event.dy);
+          if (deg === null) return state;
+          return commit(cfg.min + (deg / 360) * (cfg.max - cfg.min));
+        }
+        case 'INCREMENT': {
+          const delta = event.large ? cfg.largeStep : event.shiftKey ? cfg.step * 10 : cfg.step;
+          return commit(current + delta);
+        }
+        case 'DECREMENT': {
+          const delta = event.large ? cfg.largeStep : event.shiftKey ? cfg.step * 10 : cfg.step;
+          return commit(current - delta);
+        }
+        case 'HOME':
+          return commit(cfg.min);
+        case 'END':
+          return commit(cfg.wrap ? cfg.max - cfg.step : cfg.max);
+        case 'KEY_DOWN': {
+          switch (event.key) {
+            case 'ArrowRight':
+            case 'ArrowUp': {
+              const d = event.shiftKey ? cfg.step * 10 : cfg.step;
+              return commit(current + d);
+            }
+            case 'ArrowLeft':
+            case 'ArrowDown': {
+              const d = event.shiftKey ? cfg.step * 10 : cfg.step;
+              return commit(current - d);
+            }
+            case 'PageUp':
+              return commit(current + cfg.largeStep);
+            case 'PageDown':
+              return commit(current - cfg.largeStep);
+            case 'Home':
+              return commit(cfg.min);
+            case 'End':
+              return commit(cfg.wrap ? cfg.max - cfg.step : cfg.max);
+            default:
+              return state;
+          }
         }
       }
-    }
-  }
-
-  function patchProps(next: Partial<AngleSliderProps>): AngleSliderState {
-    props = { ...props, ...next };
-    cfg = sanitizeConfig(props);
-    internalValue = normalizeAngle(snapToStep(internalValue, cfg.min, cfg.step), cfg.min, cfg.max, cfg.wrap);
-    emit();
-    return getState();
-  }
-
-  function getThumbProps() {
-    const s = getState();
-    return {
-      role: 'slider' as const,
-      tabIndex: s.disabled ? -1 : 0,
-      'aria-valuemin': s.min,
-      'aria-valuemax': s.max,
-      'aria-valuenow': s.value,
-      'aria-valuetext': `${s.value}°`,
-      'aria-disabled': s.disabled || undefined,
-      'aria-readonly': s.readOnly || undefined,
-      'data-disabled': s.disabled ? 'true' : undefined,
-      style: { '--mk-angle': `${s.value}deg` } as Record<string, string>,
-    };
-  }
-
-  function subscribe(listener: (state: AngleSliderState) => void): () => void {
-    listeners.add(listener);
-    return () => listeners.delete(listener);
-  }
-
-  return {
-    getState,
-    send,
-    patchProps,
-    getThumbProps,
-    subscribe,
-  };
+    },
+  });
 }

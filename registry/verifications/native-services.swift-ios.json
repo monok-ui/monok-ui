@@ -2,7 +2,7 @@
   "schemaVersion": "1",
   "artifactId": "@monok/native-services",
   "version": "0.2.0",
-  "integrity": "sha256-1d06ad165aa3372a249b4e8b5468a9a05deb6ce22f1663ebe0fb2472766bad98",
+  "integrity": "sha256-c7dfe0cee003a77665eb9290ced319e559efe67114161d1d34312c736831529a",
   "target": {
     "framework": "swift",
     "platform": "ios",
@@ -14,7 +14,7 @@
   "checks": {
     "swift-test": {
       "status": "pass",
-      "detail": "15/15 XCTest unit tests passed in 0.007s on macOS Tahoe (incl. KeepAwakeService ref-counted tag leases)"
+      "detail": "17/17 XCTest unit tests passed in 0.007s on macOS Tahoe (warning-free Swift 6, incl. DeviceStateService power/thermal fallback)"
     },
     "ios-simulator-build": {
       "status": "pass",

@@ -188,5 +188,30 @@ fun main() {
     assertEq("awake-clear-all", false, cleared.isActive)
     assertEq("awake-transitions-2", listOf(true, false, true, false), awakeTransitions)
 
-    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=73")
+    // 14. OrientationService semantic lock parser & state tracker parity with iOS
+    assertEq("orient-parse-portrait", OrientationLock.PORTRAIT, OrientationLock.parse("  PORTRAIT "))
+    assertEq("orient-parse-left", OrientationLock.LANDSCAPE_LEFT, OrientationLock.parse("landscape_left"))
+    assertEq("orient-parse-fallback", OrientationLock.UNLOCKED, OrientationLock.parse("bogus"))
+    assertEq("orient-portrait-flag", true, OrientationLock.PORTRAIT.isPortraitLocked)
+    assertEq("orient-landscape-flag", true, OrientationLock.LANDSCAPE_RIGHT.isLandscapeLocked)
+    val orientMgr = OrientationLockManager { lock -> lock == OrientationLock.LANDSCAPE }
+    val orientLocked = orientMgr.setLock(OrientationLock.LANDSCAPE)
+    assertEq("orient-locked", OrientationLock.LANDSCAPE, orientLocked.lock)
+    assertEq("orient-pref-only", true, orientLocked.preferenceOnly)
+    val orientUnlocked = orientMgr.unlock()
+    assertEq("orient-unlocked", OrientationLock.UNLOCKED, orientUnlocked.lock)
+
+    // 15. DeviceStateService power & thermal graded fallback parity with iOS
+    assertEq("thermal-none", DeviceThermalLevel.NOMINAL, mapAndroidThermalStatus(0))
+    assertEq("thermal-mod", DeviceThermalLevel.FAIR, mapAndroidThermalStatus(2))
+    assertEq("thermal-severe", DeviceThermalLevel.SERIOUS, mapAndroidThermalStatus(3))
+    assertEq("thermal-crit", DeviceThermalLevel.CRITICAL, mapAndroidThermalStatus(4))
+    val normalState = classifyDevicePowerThermal(isLowPowerMode = false, thermalLevel = DeviceThermalLevel.NOMINAL)
+    assertEq("dev-normal-blur", false, normalState.shouldDisableOpticalBlur)
+    val lowPowerState = classifyDevicePowerThermal(isLowPowerMode = true, thermalLevel = DeviceThermalLevel.NOMINAL)
+    assertEq("dev-lowpower-motion", true, lowPowerState.shouldThrottleMotion)
+    val severeState = classifyDevicePowerThermal(isLowPowerMode = false, thermalLevel = DeviceThermalLevel.SERIOUS)
+    assertEq("dev-severe-blur", true, severeState.shouldDisableOpticalBlur)
+
+    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=88")
 }

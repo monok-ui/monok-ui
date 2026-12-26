@@ -653,6 +653,7 @@ body.mk-modal-open {
 .mk-result-meta {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--mk-solid-space-3);
   margin-inline-start: auto;
 }

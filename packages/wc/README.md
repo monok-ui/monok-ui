@@ -1,6 +1,6 @@
 # `@monok-ui/wc`
 
-Tier-2 **non-destructive Light DOM Web Components** (**46** elements) for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.
+Tier-2 **non-destructive Light DOM Web Components** (**48** elements) for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.
 
 ## Non-Destructive Invariant
 
@@ -12,7 +12,7 @@ Every custom element in `@monok-ui/wc`:
 - Never reads `window`, `document`, or `HTMLElement` at module evaluation time (SSR-safe via `SafeHTMLElement`).
 - Registers idempotently via `defineCustomElementOnce()`.
 
-## Elements & Subpath Exports (46 Total)
+## Elements & Subpath Exports (48 Total)
 
 | Element | Tag | Class Import | Auto-Register Import |
 | :--- | :--- | :--- | :--- |
@@ -62,6 +62,8 @@ Every custom element in `@monok-ui/wc`:
 | Color Swatch Picker | `<mk-wc-color-swatch-picker>` | `@monok-ui/wc/color-swatch-picker` | `@monok-ui/wc/color-swatch-picker/register` |
 | Navigation Rail | `<mk-wc-navigation-rail>` | `@monok-ui/wc/navigation-rail` | `@monok-ui/wc/navigation-rail/register` |
 | Range Slider | `<mk-wc-range-slider>` | `@monok-ui/wc/range-slider` | `@monok-ui/wc/range-slider/register` |
+| Angle Slider | `<mk-wc-angle-slider>` | `@monok-ui/wc/angle-slider` | `@monok-ui/wc/angle-slider/register` |
+| Grid List | `<mk-wc-grid-list>` | `@monok-ui/wc/grid-list` | `@monok-ui/wc/grid-list/register` |
 
 `package.json` keeps `"sideEffects": ["**/*register.js", "**/*.css"]` so bundlers never tree-shake `/register` entrypoints.
 
@@ -90,6 +92,8 @@ import '@monok-ui/wc/search-field/register';
 import '@monok-ui/wc/color-swatch-picker/register';
 import '@monok-ui/wc/navigation-rail/register';
 import '@monok-ui/wc/range-slider/register';
+import '@monok-ui/wc/angle-slider/register';
+import '@monok-ui/wc/grid-list/register';
 ```
 
 ### Explicit registration
@@ -116,6 +120,8 @@ import {
   registerMonokColorSwatchPicker,
   registerMonokNavigationRail,
   registerMonokRangeSlider,
+  registerMonokAngleSlider,
+  registerMonokGridList,
 } from '@monok-ui/wc';
 
 registerMonokErrorSummary();
@@ -138,6 +144,8 @@ registerMonokSearchField();
 registerMonokColorSwatchPicker();
 registerMonokNavigationRail();
 registerMonokRangeSlider();
+registerMonokAngleSlider();
+registerMonokGridList();
 ```
 
 ### Example HTML
@@ -157,7 +165,7 @@ registerMonokRangeSlider();
 
 Controlled mode activates whenever the host sets `checked` (switch/checkbox) or `value` (tabs/accordion/editable). User interactions emit intent events (`mk-change`, `mk-press`, `commit`, `cancel`, `announce`, `stepchange`, `undo`, `redo`, etc.) without overwriting host-owned attributes until the host commits the update.
 
-See standalone browser demos in [`examples/interop/vanilla-html-example.html`](../../examples/interop/vanilla-html-example.html), [`examples/interop/wizard-and-errors-demo.html`](../../examples/interop/wizard-and-errors-demo.html), [`examples/interop/toolbar-meter-demo.html`](../../examples/interop/toolbar-meter-demo.html), [`examples/interop/breadcrumbs-tags-demo.html`](../../examples/interop/breadcrumbs-tags-demo.html), [`examples/interop/reorder-and-fieldset-demo.html`](../../examples/interop/reorder-and-fieldset-demo.html), [`examples/interop/readmore-password-demo.html`](../../examples/interop/readmore-password-demo.html), [`examples/interop/callout-timefield-demo.html`](../../examples/interop/callout-timefield-demo.html), [`examples/interop/search-swatch-demo.html`](../../examples/interop/search-swatch-demo.html), and [`examples/interop/rail-rangeslider-demo.html`](../../examples/interop/rail-rangeslider-demo.html).
+See standalone browser demos in [`examples/interop/vanilla-html-example.html`](../../examples/interop/vanilla-html-example.html), [`examples/interop/wizard-and-errors-demo.html`](../../examples/interop/wizard-and-errors-demo.html), [`examples/interop/toolbar-meter-demo.html`](../../examples/interop/toolbar-meter-demo.html), [`examples/interop/breadcrumbs-tags-demo.html`](../../examples/interop/breadcrumbs-tags-demo.html), [`examples/interop/reorder-and-fieldset-demo.html`](../../examples/interop/reorder-and-fieldset-demo.html), [`examples/interop/readmore-password-demo.html`](../../examples/interop/readmore-password-demo.html), [`examples/interop/callout-timefield-demo.html`](../../examples/interop/callout-timefield-demo.html), [`examples/interop/search-swatch-demo.html`](../../examples/interop/search-swatch-demo.html), [`examples/interop/rail-rangeslider-demo.html`](../../examples/interop/rail-rangeslider-demo.html), and [`examples/interop/angleslider-gridlist-demo.html`](../../examples/interop/angleslider-gridlist-demo.html).
 
 ## Testing
 

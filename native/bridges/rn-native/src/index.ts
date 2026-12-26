@@ -203,6 +203,29 @@ export interface KeepAwakeSnapshot {
   activeTags: string[];
 }
 
+export type OrientationLock =
+  | 'unlocked'
+  | 'portrait'
+  | 'portrait_upside_down'
+  | 'landscape'
+  | 'landscape_left'
+  | 'landscape_right'
+  | 'all';
+
+export interface OrientationSnapshot {
+  lock: OrientationLock;
+  preferenceOnly: boolean;
+}
+
+export type DeviceThermalLevel = 'nominal' | 'fair' | 'serious' | 'critical';
+
+export interface DevicePowerThermalSnapshot {
+  isLowPowerMode: boolean;
+  thermalLevel: DeviceThermalLevel;
+  shouldThrottleMotion: boolean;
+  shouldDisableOpticalBlur: boolean;
+}
+
 export interface MonokRnNativeModuleInterface {
   isAvailable(): boolean;
   triggerHaptic(style: HapticStyle): boolean;
@@ -223,6 +246,10 @@ export interface MonokRnNativeModuleInterface {
   deactivateKeepAwake?(tag?: string): KeepAwakeSnapshot;
   releaseAllKeepAwake?(): KeepAwakeSnapshot;
   getKeepAwakeSnapshot?(): KeepAwakeSnapshot;
+  setOrientationLock?(lock: OrientationLock): OrientationSnapshot;
+  unlockOrientation?(): OrientationSnapshot;
+  getOrientationSnapshot?(): OrientationSnapshot;
+  getDevicePowerThermalSnapshot?(): DevicePowerThermalSnapshot;
   addListener?(
     eventName: 'onActionSheetEvent',
     listener: (event: ActionSheetEvent) => void
@@ -847,4 +874,84 @@ export function createNativeKeepAwakeService(
       }
     },
   };
+}
+
+/**
+ * Semantic screen orientation lock helper wrapping `MonokOrientationService`.
+ * Safe no-op fallback returning `preferenceOnly: true` when native bridge is absent.
+ */
+export function createNativeOrientationService(
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+) {
+  const available = isNativeServiceAvailable(bridge);
+  const fallback = (lock: OrientationLock): OrientationSnapshot & { usedNative: boolean } => ({
+    lock,
+    preferenceOnly: true,
+    usedNative: false,
+  });
+
+  return {
+    available,
+    setLock(lock: OrientationLock): OrientationSnapshot & { usedNative: boolean } {
+      if (!available || !bridge?.setOrientationLock) return fallback(lock);
+      try {
+        return { ...bridge.setOrientationLock(lock), usedNative: true };
+      } catch {
+        return fallback(lock);
+      }
+    },
+    unlock(): OrientationSnapshot & { usedNative: boolean } {
+      if (!available || !bridge?.unlockOrientation) return fallback('unlocked');
+      try {
+        return { ...bridge.unlockOrientation(), usedNative: true };
+      } catch {
+        return fallback('unlocked');
+      }
+    },
+    snapshot(): OrientationSnapshot & { usedNative: boolean } {
+      if (!available || !bridge?.getOrientationSnapshot) return fallback('unlocked');
+      try {
+        return { ...bridge.getOrientationSnapshot(), usedNative: true };
+      } catch {
+        return fallback('unlocked');
+      }
+    },
+  };
+}
+
+/**
+ * Reads `MonokDeviceStateService` power/thermal telemetry powering graded fallbacks
+ * (`shouldThrottleMotion`, `shouldDisableOpticalBlur`). Safe no-op fallback when absent.
+ */
+export function getNativeDevicePowerThermalSnapshot(
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): DevicePowerThermalSnapshot & { usedNative: boolean } {
+  if (!isNativeServiceAvailable(bridge) || !bridge?.getDevicePowerThermalSnapshot) {
+    return {
+      isLowPowerMode: false,
+      thermalLevel: 'nominal',
+      shouldThrottleMotion: false,
+      shouldDisableOpticalBlur: false,
+      usedNative: false,
+    };
+  }
+  try {
+    const snap = bridge.getDevicePowerThermalSnapshot();
+    const pressure =
+      snap.isLowPowerMode || snap.thermalLevel === 'serious' || snap.thermalLevel === 'critical';
+    return {
+      ...snap,
+      shouldThrottleMotion: pressure,
+      shouldDisableOpticalBlur: pressure,
+      usedNative: true,
+    };
+  } catch {
+    return {
+      isLowPowerMode: false,
+      thermalLevel: 'nominal',
+      shouldThrottleMotion: false,
+      shouldDisableOpticalBlur: false,
+      usedNative: false,
+    };
+  }
 }

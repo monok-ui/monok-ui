@@ -31,7 +31,15 @@ import {
   ActivateKeepAwake,
   DeactivateKeepAwake,
   ReleaseAllKeepAwake,
-  GetKeepAwakeSnapshot
+  GetKeepAwakeSnapshot,
+  OrientationLock,
+  OrientationSnapshot,
+  SetOrientationLock,
+  UnlockOrientation,
+  GetOrientationSnapshot,
+  DeviceThermalLevel,
+  DevicePowerThermalSnapshot,
+  GetDevicePowerThermalSnapshot
 } from '../interface.uts';
 import {
   MonokHapticsService,
@@ -55,6 +63,9 @@ import {
   LinkingOutcome as SwiftLinkingOutcome,
   OpenUrlRequest as SwiftOpenUrlRequest,
   MonokKeepAwakeService,
+  MonokOrientationService,
+  OrientationLock as SwiftOrientationLock,
+  MonokDeviceStateService,
   MonokThemePayload as SwiftThemePayload
 } from 'MonokNativeCore';
 
@@ -322,4 +333,47 @@ export const releaseAllKeepAwake: ReleaseAllKeepAwake = function (): KeepAwakeSn
 export const getKeepAwakeSnapshot: GetKeepAwakeSnapshot = function (): KeepAwakeSnapshot {
   const snap = MonokKeepAwakeService.shared.snapshot();
   return { isActive: snap.isActive, activeTags: snap.activeTags };
+};
+
+function mapOrientationLockFromRaw(raw: string): OrientationLock {
+  if (raw == 'portrait') return 'portrait';
+  if (raw == 'portrait_upside_down') return 'portrait_upside_down';
+  if (raw == 'landscape') return 'landscape';
+  if (raw == 'landscape_left') return 'landscape_left';
+  if (raw == 'landscape_right') return 'landscape_right';
+  if (raw == 'all') return 'all';
+  return 'unlocked';
+}
+
+export const setOrientationLock: SetOrientationLock = function (lock: OrientationLock): OrientationSnapshot {
+  const snap = MonokOrientationService.shared.setLock(MonokOrientationService.parseLock(lock));
+  return { lock: mapOrientationLockFromRaw(snap.lock.rawValue), preferenceOnly: snap.preferenceOnly };
+};
+
+export const unlockOrientation: UnlockOrientation = function (): OrientationSnapshot {
+  const snap = MonokOrientationService.shared.unlock();
+  return { lock: mapOrientationLockFromRaw(snap.lock.rawValue), preferenceOnly: snap.preferenceOnly };
+};
+
+export const getOrientationSnapshot: GetOrientationSnapshot = function (): OrientationSnapshot {
+  const snap = MonokOrientationService.shared.snapshot();
+  return { lock: mapOrientationLockFromRaw(snap.lock.rawValue), preferenceOnly: snap.preferenceOnly };
+};
+
+export const getDevicePowerThermalSnapshot: GetDevicePowerThermalSnapshot = function (): DevicePowerThermalSnapshot {
+  const snap = MonokDeviceStateService.shared.currentSnapshot();
+  const level: DeviceThermalLevel =
+    snap.thermalLevel.rawValue == 'fair'
+      ? 'fair'
+      : snap.thermalLevel.rawValue == 'serious'
+        ? 'serious'
+        : snap.thermalLevel.rawValue == 'critical'
+          ? 'critical'
+          : 'nominal';
+  return {
+    isLowPowerMode: snap.isLowPowerMode,
+    thermalLevel: level,
+    shouldThrottleMotion: snap.shouldThrottleMotion,
+    shouldDisableOpticalBlur: snap.shouldDisableOpticalBlur
+  };
 };

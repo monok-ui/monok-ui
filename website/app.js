@@ -49,18 +49,22 @@ const LOCALE_STRINGS = {
     copyLinkDone: 'Copied',
     copyLinkToast: 'Filter link copied to clipboard',
     copyLinkError: 'Could not copy filter link',
+    exportJson: 'Export JSON',
+    exportJsonDone: 'Exported',
+    exportJsonToast: (n) => `Exported ${n} filtered item(s) as JSON`,
+    exportJsonError: 'Could not export filtered JSON',
     packCompareTitle: 'Design Packs',
     packCompareSub: 'Isolated CSS token layers — mix safely on one page',
     packSolidName: 'Sculpted Solid',
-    packSolidSpec: '30 CSS · zero-blur',
+    packSolidSpec: '31 CSS · zero-blur',
     packSolidDesc:
       'Tactile zero-blur surfaces with inset top highlights and Crisp / Matte / Warm presets.',
     packEditorialName: 'Editorial',
-    packEditorialSpec: '28 CSS · zero-blur',
+    packEditorialSpec: '30 CSS · zero-blur',
     packEditorialDesc:
       'Ink & serif hairlines, zero corner radii, and calm editorial motion with zero blur.',
     packGlassName: 'Liquid Glass',
-    packGlassSpec: '27 CSS · optical + fallbacks',
+    packGlassSpec: '29 CSS · optical + fallbacks',
     packGlassDesc:
       'Optional specular lens surfaces with reduced-transparency, no-supports, and forced-colors fallbacks.',
     trustMitLabel: 'MIT',
@@ -117,16 +121,20 @@ const LOCALE_STRINGS = {
     copyLinkDone: '已复制',
     copyLinkToast: '已复制当前筛选链接',
     copyLinkError: '无法复制筛选链接',
+    exportJson: '导出 JSON',
+    exportJsonDone: '已导出',
+    exportJsonToast: (n) => `已导出 ${n} 条筛选结果为 JSON`,
+    exportJsonError: '无法导出筛选 JSON',
     packCompareTitle: '设计包对比',
     packCompareSub: '严格隔离的 CSS Token 层，可在同一页面安全混用',
     packSolidName: 'Sculpted Solid',
-    packSolidSpec: '30 CSS · 零模糊',
+    packSolidSpec: '31 CSS · 零模糊',
     packSolidDesc: '零模糊实体立体表面，内置 Crisp / Matte / Warm 三套预设。',
     packEditorialName: 'Editorial',
-    packEditorialSpec: '28 CSS · 零模糊',
+    packEditorialSpec: '30 CSS · 零模糊',
     packEditorialDesc: '墨水与衬线细线排版、零圆角与克制动效，全程零模糊。',
     packGlassName: 'Liquid Glass',
-    packGlassSpec: '27 CSS · 光学 + 降级',
+    packGlassSpec: '29 CSS · 光学 + 降级',
     packGlassDesc: '可选高光透镜表面，内置降透明度、无 supports 与 forced-colors 完整降级。',
     trustMitLabel: 'MIT',
     trustMitDetail: '100% 开源许可',
@@ -182,16 +190,20 @@ const LOCALE_STRINGS = {
     copyLinkDone: 'تم النسخ',
     copyLinkToast: 'تم نسخ رابط التصفية إلى الحافظة',
     copyLinkError: 'تعذر نسخ رابط التصفية',
+    exportJson: 'تصدير JSON',
+    exportJsonDone: 'تم التصدير',
+    exportJsonToast: (n) => `تم تصدير ${n} عنصر بصيغة JSON`,
+    exportJsonError: 'تعذر تصدير ملف JSON',
     packCompareTitle: 'مقارنة حزم التصميم',
     packCompareSub: 'طبقات CSS معزولة بالكامل يمكن مزجها بأمان في صفحة واحدة',
     packSolidName: 'Sculpted Solid',
-    packSolidSpec: '30 CSS · بدون تمويه',
+    packSolidSpec: '31 CSS · بدون تمويه',
     packSolidDesc: 'أسطح ملموسة بدون تمويه مع إعدادات Crisp وMatte وWarm.',
     packEditorialName: 'Editorial',
-    packEditorialSpec: '28 CSS · بدون تمويه',
+    packEditorialSpec: '30 CSS · بدون تمويه',
     packEditorialDesc: 'خطوط تحريرية دقيقة وزوايا حادة وحركة هادئة بدون تمويه.',
     packGlassName: 'Liquid Glass',
-    packGlassSpec: '27 CSS · بصري + بدائل',
+    packGlassSpec: '29 CSS · بصري + بدائل',
     packGlassDesc: 'أسطح بصرية اختيارية مع بدائل كاملة لتقليل الشفافية والتباين العالي.',
     trustMitLabel: 'MIT',
     trustMitDetail: 'مفتوح المصدر 100%',
@@ -366,6 +378,7 @@ const state = {
   copyTimer: null,
   aiCopyTimer: null,
   linkCopyTimer: null,
+  exportJsonTimer: null,
 };
 
 const VALID_FRAMEWORKS = new Set(['react', 'vue', 'angular', 'react-native', 'uni-app', 'wc']);
@@ -648,6 +661,7 @@ function applyLocale(locale, options = {}) {
   setTextById('empty-desc', strings.emptyDesc);
   setTextById('copy-ai-context-btn', strings.copyAiContext);
   setTextById('copy-filter-link-btn', strings.copyLink);
+  setTextById('export-filtered-json-btn', strings.exportJson);
   setTextById('pack-compare-title', strings.packCompareTitle);
   setTextById('pack-compare-sub', strings.packCompareSub);
   setTextById('pack-solid-name', strings.packSolidName);
@@ -894,13 +908,7 @@ function getTargetCount(item) {
   return seen.size;
 }
 
-function renderCatalog() {
-  const grid = document.getElementById('catalog-grid');
-  const empty = document.getElementById('empty-state');
-  const countEl = document.getElementById('result-count');
-  const resetBtn = document.getElementById('reset-filters-btn');
-  if (!grid || !empty || !countEl || !resetBtn) return;
-
+function getFilteredItems() {
   const filtered = state.items.filter(matchesFilters);
   if (state.sort === 'name') {
     filtered.sort((a, b) => {
@@ -934,6 +942,17 @@ function renderCatalog() {
       return String(a.id || '').localeCompare(String(b.id || ''));
     });
   }
+  return filtered;
+}
+
+function renderCatalog() {
+  const grid = document.getElementById('catalog-grid');
+  const empty = document.getElementById('empty-state');
+  const countEl = document.getElementById('result-count');
+  const resetBtn = document.getElementById('reset-filters-btn');
+  if (!grid || !empty || !countEl || !resetBtn) return;
+
+  const filtered = getFilteredItems();
   const hasActiveFilter =
     Boolean(state.query) ||
     state.category !== 'all' ||
@@ -1348,6 +1367,56 @@ async function copyFilterLink() {
   }
 }
 
+function exportFilteredJson() {
+  const btn = document.getElementById('export-filtered-json-btn');
+  const strings = getLocaleStrings();
+  try {
+    const filtered = getFilteredItems();
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      filters: {
+        q: state.query || null,
+        category: state.category,
+        framework: state.framework,
+        pack: state.pack,
+        tier: state.tier,
+        maturity: state.maturity,
+        communityOnly: state.communityOnly,
+        nativeOnly: state.nativeOnly,
+        sort: state.sort,
+      },
+      count: filtered.length,
+      items: filtered,
+    };
+    const json = JSON.stringify(payload, null, 2);
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    try {
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.download = 'monok-filtered-registry.json';
+      anchor.style.display = 'none';
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+    if (btn) {
+      btn.textContent = strings.exportJsonDone;
+      btn.setAttribute('data-state', 'completed');
+      if (state.exportJsonTimer) window.clearTimeout(state.exportJsonTimer);
+      state.exportJsonTimer = window.setTimeout(() => {
+        btn.textContent = getLocaleStrings().exportJson;
+        btn.removeAttribute('data-state');
+      }, 1800);
+    }
+    showToast(strings.exportJsonToast(filtered.length), 'success');
+  } catch {
+    showToast(strings.exportJsonError, 'error');
+  }
+}
+
 function resetAllFilters() {
   state.query = '';
   state.category = 'all';
@@ -1470,8 +1539,9 @@ function bindEvents() {
     });
   }
 
-  // Copy shareable filter link
+  // Copy shareable filter link & export filtered JSON
   document.getElementById('copy-filter-link-btn')?.addEventListener('click', copyFilterLink);
+  document.getElementById('export-filtered-json-btn')?.addEventListener('click', exportFilteredJson);
 
   // Reset buttons
   document.getElementById('reset-filters-btn')?.addEventListener('click', resetAllFilters);

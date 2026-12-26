@@ -367,4 +367,41 @@ final class MonokNativeCoreTests: XCTestCase {
         XCTAssertEqual(cleared.activeTags, [])
         XCTAssertEqual(recorder.values, [true, false, true, false])
     }
+
+    func testOrientationServiceParsesSemanticLocksAndTracksState() {
+        XCTAssertEqual(MonokOrientationService.parseLock("  PORTRAIT "), .portrait)
+        XCTAssertEqual(MonokOrientationService.parseLock("landscape_left"), .landscapeLeft)
+        XCTAssertEqual(MonokOrientationService.parseLock("invalid"), .unlocked)
+        XCTAssertTrue(OrientationLock.portrait.isPortraitLocked)
+        XCTAssertTrue(OrientationLock.landscapeRight.isLandscapeLocked)
+        XCTAssertFalse(OrientationLock.unlocked.isPortraitLocked)
+
+        let svc = MonokOrientationService { lock in
+            return lock == .landscape
+        }
+        let locked = svc.setLock(.landscape)
+        XCTAssertEqual(locked.lock, .landscape)
+        XCTAssertTrue(locked.preferenceOnly)
+        XCTAssertEqual(svc.snapshot().lock, .landscape)
+        let unlocked = svc.unlock()
+        XCTAssertEqual(unlocked.lock, .unlocked)
+        XCTAssertFalse(unlocked.preferenceOnly)
+    }
+
+    func testDeviceStateServiceClassifiesPowerAndThermalFallbacks() {
+        let normal = MonokDeviceStateService.classify(isLowPowerMode: false, thermalLevel: .nominal)
+        XCTAssertFalse(normal.shouldThrottleMotion)
+        XCTAssertFalse(normal.shouldDisableOpticalBlur)
+
+        let fair = MonokDeviceStateService.classify(isLowPowerMode: false, thermalLevel: .fair)
+        XCTAssertFalse(fair.shouldDisableOpticalBlur)
+
+        let lowPower = MonokDeviceStateService.classify(isLowPowerMode: true, thermalLevel: .nominal)
+        XCTAssertTrue(lowPower.shouldThrottleMotion)
+        XCTAssertTrue(lowPower.shouldDisableOpticalBlur)
+
+        let serious = MonokDeviceStateService.classify(isLowPowerMode: false, thermalLevel: .serious)
+        XCTAssertTrue(serious.shouldThrottleMotion)
+        XCTAssertTrue(serious.shouldDisableOpticalBlur)
+    }
 }

@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui/monok-ui",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength, Callout, TimeField, SearchField, ColorSwatch, NavigationRail, RangeSlider models, and 66 easycom Vue 3 SFC templates.",
+    "summary": "Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength, Callout, TimeField, SearchField, ColorSwatch, NavigationRail, RangeSlider, AngleSlider, GridList models, and 70 easycom Vue 3 SFC templates.",
     "useWhen": ["Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals"],
     "avoidWhen": ["Browser-only React/Vue apps (use @monok-ui/react or @monok-ui/vue)"]
   },
@@ -25,8 +25,8 @@
         "fallback": "Uses single page-level <page-container> OverlayHost and hover-class touch feedback without DOM globals."
       },
       "features": [
-        "overlay-host", "index-bar", "countdown", "swipe-cell", "carousel", "picker", "date-range", "number-format", "selection", "form-validation", "wizard", "pagination", "tag-input", "relative-time", "password-strength", "callout", "time-field", "search-field", "color-swatch", "navigation-rail", "range-slider",
-        "66-easycom-sfcs", "mk-button", "mk-switch", "mk-checkbox", "mk-sheet",
+        "overlay-host", "index-bar", "countdown", "swipe-cell", "carousel", "picker", "date-range", "number-format", "selection", "form-validation", "wizard", "pagination", "tag-input", "relative-time", "password-strength", "callout", "time-field", "search-field", "color-swatch", "navigation-rail", "range-slider", "angle-slider", "grid-list",
+        "70-easycom-sfcs", "mk-button", "mk-switch", "mk-checkbox", "mk-sheet",
         "mk-action-sheet", "mk-notice-bar", "mk-price", "mk-result", "mk-count-down",
         "mk-avatar-group", "mk-timeline", "mk-tag", "mk-stepper", "mk-fab", "mk-empty",
         "mk-form-field", "mk-password-input", "mk-descriptions", "mk-code-block", "mk-banner",
@@ -39,7 +39,8 @@
         "mk-read-more", "mk-password-strength", "mk-pull-refresh", "mk-status-dot",
         "mk-callout", "mk-data-list", "mk-time-field", "mk-changelog-entry",
         "mk-search-field", "mk-color-swatch-picker", "mk-navigation-rail", "mk-shortcuts-card",
-        "mk-release-banner", "mk-pricing-tier", "mk-range-slider", "mk-progress-circle"
+        "mk-release-banner", "mk-pricing-tier", "mk-range-slider", "mk-progress-circle",
+        "mk-angle-slider", "mk-grid-list", "mk-api-key-row", "mk-offline-banner"
       ]
     },
     {
@@ -48,7 +49,7 @@
       "distribution": "package",
       "maturity": "preview",
       "package": { "name": "@monok-ui/mp", "version": "^0.3.0", "subpath": "." },
-      "features": ["overlay-host", "index-bar", "countdown", "swipe-cell", "carousel", "picker", "date-range", "number-format", "selection", "form-validation", "wizard", "pagination", "tag-input", "relative-time", "password-strength", "callout", "time-field", "search-field", "color-swatch", "navigation-rail", "range-slider", "66-easycom-sfcs"]
+      "features": ["overlay-host", "index-bar", "countdown", "swipe-cell", "carousel", "picker", "date-range", "number-format", "selection", "form-validation", "wizard", "pagination", "tag-input", "relative-time", "password-strength", "callout", "time-field", "search-field", "color-swatch", "navigation-rail", "range-slider", "angle-slider", "grid-list", "70-easycom-sfcs"]
     }
   ]
 }

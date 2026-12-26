@@ -33,7 +33,15 @@ import {
   ActivateKeepAwake,
   DeactivateKeepAwake,
   ReleaseAllKeepAwake,
-  GetKeepAwakeSnapshot
+  GetKeepAwakeSnapshot,
+  OrientationLock,
+  OrientationSnapshot,
+  SetOrientationLock,
+  UnlockOrientation,
+  GetOrientationSnapshot,
+  DeviceThermalLevel,
+  DevicePowerThermalSnapshot,
+  GetDevicePowerThermalSnapshot
 } from '../interface.uts';
 import MonokHapticsService from 'monok.core.MonokHapticsService';
 import MonokHapticStyleKt from 'monok.core.MonokHapticStyle';
@@ -57,6 +65,9 @@ import LinkingOutcomeKt from 'monok.core.LinkingOutcome';
 import OpenUrlRequestKt from 'monok.core.OpenUrlRequest';
 import MonokNetworkService from 'monok.core.MonokNetworkService';
 import MonokKeepAwakeService from 'monok.core.MonokKeepAwakeService';
+import MonokOrientationService from 'monok.core.MonokOrientationService';
+import OrientationLockKt from 'monok.core.OrientationLock';
+import MonokDeviceStateService from 'monok.core.MonokDeviceStateService';
 import MonokThemePayloadKt from 'monok.core.MonokThemePayload';
 
 function mapDismissReason(reason: ActionSheetDismissReasonKt): ActionSheetDismissReason {
@@ -322,4 +333,50 @@ export const releaseAllKeepAwake: ReleaseAllKeepAwake = function (): KeepAwakeSn
 export const getKeepAwakeSnapshot: GetKeepAwakeSnapshot = function (): KeepAwakeSnapshot {
   const snap = MonokKeepAwakeService.snapshot();
   return { isActive: snap.isActive, activeTags: snap.activeTags };
+};
+
+function mapKtOrientation(raw: string): OrientationLock {
+  if (raw == 'portrait') return 'portrait';
+  if (raw == 'portrait_upside_down') return 'portrait_upside_down';
+  if (raw == 'landscape') return 'landscape';
+  if (raw == 'landscape_left') return 'landscape_left';
+  if (raw == 'landscape_right') return 'landscape_right';
+  if (raw == 'all') return 'all';
+  return 'unlocked';
+}
+
+export const setOrientationLock: SetOrientationLock = function (lock: OrientationLock): OrientationSnapshot {
+  const activity = UTSAndroid.getUniActivity();
+  const snap = MonokOrientationService.setLock(activity, OrientationLockKt.parse(lock));
+  return { lock: mapKtOrientation(snap.lock.wireName), preferenceOnly: snap.preferenceOnly };
+};
+
+export const unlockOrientation: UnlockOrientation = function (): OrientationSnapshot {
+  const activity = UTSAndroid.getUniActivity();
+  const snap = MonokOrientationService.unlock(activity);
+  return { lock: mapKtOrientation(snap.lock.wireName), preferenceOnly: snap.preferenceOnly };
+};
+
+export const getOrientationSnapshot: GetOrientationSnapshot = function (): OrientationSnapshot {
+  const snap = MonokOrientationService.snapshot();
+  return { lock: mapKtOrientation(snap.lock.wireName), preferenceOnly: snap.preferenceOnly };
+};
+
+export const getDevicePowerThermalSnapshot: GetDevicePowerThermalSnapshot = function (): DevicePowerThermalSnapshot {
+  const activity = UTSAndroid.getUniActivity();
+  const snap = MonokDeviceStateService.currentSnapshot(activity);
+  const level: DeviceThermalLevel =
+    snap.thermalLevel.wireName == 'fair'
+      ? 'fair'
+      : snap.thermalLevel.wireName == 'serious'
+        ? 'serious'
+        : snap.thermalLevel.wireName == 'critical'
+          ? 'critical'
+          : 'nominal';
+  return {
+    isLowPowerMode: snap.isLowPowerMode,
+    thermalLevel: level,
+    shouldThrottleMotion: snap.shouldThrottleMotion,
+    shouldDisableOpticalBlur: snap.shouldDisableOpticalBlur
+  };
 };

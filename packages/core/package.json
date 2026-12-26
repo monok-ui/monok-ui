@@ -338,6 +338,22 @@
     "./grid-list": {
       "types": "./dist/machines/grid-list.d.ts",
       "import": "./dist/machines/grid-list.js"
+    },
+    "./stopwatch": {
+      "types": "./dist/machines/stopwatch.d.ts",
+      "import": "./dist/machines/stopwatch.js"
+    },
+    "./shortcut-recorder": {
+      "types": "./dist/machines/shortcut-recorder.d.ts",
+      "import": "./dist/machines/shortcut-recorder.js"
+    },
+    "./floating-panel": {
+      "types": "./dist/machines/floating-panel.d.ts",
+      "import": "./dist/machines/floating-panel.js"
+    },
+    "./filter-builder": {
+      "types": "./dist/machines/filter-builder.d.ts",
+      "import": "./dist/machines/filter-builder.js"
     }
   },
   "scripts": {

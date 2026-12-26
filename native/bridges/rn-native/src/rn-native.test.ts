@@ -4,6 +4,8 @@ import {
   createNativeBiometricService,
   createNativeClipboardService,
   createNativeKeepAwakeService,
+  createNativeOrientationService,
+  getNativeDevicePowerThermalSnapshot,
   getNativeNetworkSnapshot,
   isNativeServiceAvailable,
   openSafeExternalUrl,
@@ -427,5 +429,71 @@ describe('@monok-ui/rn-native', () => {
     expect(awake.activate('qr')).toEqual({ isActive: true, activeTags: ['qr', 'video'], usedNative: true });
     expect(awake.deactivate('video')).toEqual({ isActive: true, activeTags: ['qr'], usedNative: true });
     expect(awake.releaseAll()).toEqual({ isActive: false, activeTags: [], usedNative: true });
+  });
+
+  it('locks and unlocks semantic screen orientation safely with preferenceOnly fallback', () => {
+    const fallback = createNativeOrientationService(null);
+    expect(fallback.setLock('landscape')).toEqual({
+      lock: 'landscape',
+      preferenceOnly: true,
+      usedNative: false,
+    });
+    expect(fallback.unlock().lock).toBe('unlocked');
+
+    let current: 'unlocked' | 'portrait' | 'landscape' = 'unlocked';
+    const bridge: MonokRnNativeModuleInterface = {
+      isAvailable: () => true,
+      triggerHaptic: () => true,
+      presentActionSheet: async () => true,
+      dismissActionSheet: () => {},
+      setOrientationLock: (lock) => {
+        current = lock === 'portrait' ? 'portrait' : lock === 'landscape' ? 'landscape' : 'unlocked';
+        return { lock, preferenceOnly: false };
+      },
+      unlockOrientation: () => {
+        current = 'unlocked';
+        return { lock: 'unlocked', preferenceOnly: false };
+      },
+      getOrientationSnapshot: () => ({ lock: current, preferenceOnly: false }),
+    };
+
+    const orient = createNativeOrientationService(bridge);
+    expect(orient.setLock('portrait')).toEqual({
+      lock: 'portrait',
+      preferenceOnly: false,
+      usedNative: true,
+    });
+    expect(orient.snapshot().lock).toBe('portrait');
+    expect(orient.unlock().lock).toBe('unlocked');
+  });
+
+  it('derives graded fallback flags from device power/thermal telemetry', () => {
+    expect(getNativeDevicePowerThermalSnapshot(null)).toEqual({
+      isLowPowerMode: false,
+      thermalLevel: 'nominal',
+      shouldThrottleMotion: false,
+      shouldDisableOpticalBlur: false,
+      usedNative: false,
+    });
+
+    const bridge: MonokRnNativeModuleInterface = {
+      isAvailable: () => true,
+      triggerHaptic: () => true,
+      presentActionSheet: async () => true,
+      dismissActionSheet: () => {},
+      getDevicePowerThermalSnapshot: () => ({
+        isLowPowerMode: false,
+        thermalLevel: 'serious',
+        shouldThrottleMotion: false,
+        shouldDisableOpticalBlur: false,
+      }),
+    };
+    expect(getNativeDevicePowerThermalSnapshot(bridge)).toEqual({
+      isLowPowerMode: false,
+      thermalLevel: 'serious',
+      shouldThrottleMotion: true,
+      shouldDisableOpticalBlur: true,
+      usedNative: true,
+    });
   });
 });

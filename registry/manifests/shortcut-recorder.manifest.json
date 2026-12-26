@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/shortcut-recorder",
+  "name": "Shortcut Recorder",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "behaviorContract": { "id": "@monok/shortcut-recorder", "version": "1.0.0" },
+  "ai": {
+    "summary": "IME-safe keyboard chord recorder with modifier canonicalization, reserved-binding conflict detection, and macOS vs Windows/Linux label formatting.",
+    "useWhen": ["Letting users customize hotkeys in command-palette apps or settings dialogs"],
+    "avoidWhen": ["Read-only display of fixed shortcuts (use @community/shortcuts-card)"]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave39" }
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave39" }
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "subpath": "./wave39" }
+    }
+  ]
+}

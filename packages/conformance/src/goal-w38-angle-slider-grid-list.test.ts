@@ -6,7 +6,7 @@ import {
   pointerAngleFromCenter,
 } from '@monok-ui/core';
 
-describe('Wave 38: AngleSlider & GridList core machines (MUI-P-194 / MUI-P-195)', () => {
+describe('Wave 38: AngleSlider & GridList canonical createStoreMachine (MUI-P-194 / 195 / 198)', () => {
   it('supports AngleSlider circular wrap, clamp, Shift 10x, PageUp/Down, and pointer math', () => {
     expect(pointerAngleFromCenter(0, -10)).toBe(0);
     expect(pointerAngleFromCenter(10, 0)).toBe(90);
@@ -24,19 +24,29 @@ describe('Wave 38: AngleSlider & GridList core machines (MUI-P-194 / MUI-P-195)'
       largeStep: 45,
       onValueChange: (v) => changes.push(v),
     });
-    expect(dial.send({ type: 'KEY_DOWN', key: 'ArrowRight' }).value).toBe(0);
-    expect(dial.send({ type: 'KEY_DOWN', key: 'ArrowLeft' }).value).toBe(355);
-    expect(dial.send({ type: 'KEY_DOWN', key: 'ArrowRight', shiftKey: true }).value).toBe(45);
-    expect(dial.send({ type: 'KEY_DOWN', key: 'PageDown' }).value).toBe(0);
-    expect(dial.send({ type: 'SET_FROM_POINTER', dx: 10, dy: 0 }).value).toBe(90);
-    expect(dial.send({ type: 'SET_VALUE', value: Number.NaN }).value).toBe(90);
-    expect(dial.getThumbProps().style['--mk-angle']).toBe('90deg');
-    expect(dial.send({ type: 'KEY_DOWN', key: 'End' }).value).toBe(355);
-    expect(dial.send({ type: 'KEY_DOWN', key: 'Home' }).value).toBe(0);
+    dial.send({ type: 'KEY_DOWN', key: 'ArrowRight' });
+    expect(dial.getSnapshot().value).toBe(0);
+    dial.send({ type: 'KEY_DOWN', key: 'ArrowLeft' });
+    expect(dial.getSnapshot().value).toBe(355);
+    dial.send({ type: 'KEY_DOWN', key: 'ArrowRight', shiftKey: true });
+    expect(dial.getSnapshot().value).toBe(45);
+    dial.send({ type: 'KEY_DOWN', key: 'PageDown' });
+    expect(dial.getSnapshot().value).toBe(0);
+    dial.send({ type: 'SET_FROM_POINTER', dx: 10, dy: 0 });
+    expect(dial.getSnapshot().value).toBe(90);
+    dial.send({ type: 'SET_VALUE', value: Number.NaN });
+    expect(dial.getSnapshot().value).toBe(90);
+    expect(dial.getSnapshot().angleCss).toBe('90deg');
+    dial.send({ type: 'KEY_DOWN', key: 'End' });
+    expect(dial.getSnapshot().value).toBe(355);
+    dial.send({ type: 'KEY_DOWN', key: 'Home' });
+    expect(dial.getSnapshot().value).toBe(0);
     expect(changes).toEqual([0, 355, 45, 0, 90, 355, 0]);
 
     dial.patchProps({ disabled: true });
-    expect(dial.send({ type: 'SET_VALUE', value: 180 }).value).toBe(0);
+    dial.send({ type: 'SET_VALUE', value: 180 });
+    expect(dial.getSnapshot().value).toBe(0);
+    dial.destroy();
   });
 
   it('supports GridList selection, Shift+Arrow range, Ctrl+A, typeahead, inner focus, and stale pruning', () => {
@@ -55,40 +65,34 @@ describe('Wave 38: AngleSlider & GridList core machines (MUI-P-194 / MUI-P-195)'
       ],
     });
 
-    expect(list.getState().focusedId).toBe('a');
-    // ArrowDown skips disabled 'b' and lands on 'c'.
-    expect(list.send({ type: 'KEY_DOWN', key: 'ArrowDown' }).focusedId).toBe('c');
-    // ArrowRight enters inner row focus; Escape exits inner focus without clearing selection.
-    list.send({ type: 'KEY_DOWN', key: ' ' });
-    expect(list.getState().selectedIds).toEqual(['c']);
-    expect(list.send({ type: 'KEY_DOWN', key: 'ArrowRight' }).innerFocusActive).toBe(true);
-    expect(list.send({ type: 'KEY_DOWN', key: 'Escape' }).innerFocusActive).toBe(false);
-    expect(list.getState().selectedIds).toEqual(['c']);
+    expect(list.getSnapshot().focusedId).toBe('a');
+    list.send({ type: 'KEY_DOWN', key: 'ArrowDown' });
+    expect(list.getSnapshot().focusedId).toBe('c');
 
-    // Shift+ArrowDown selects range ['c', 'd'].
-    expect(list.send({ type: 'KEY_DOWN', key: 'ArrowDown', shiftKey: true }).selectedIds).toEqual([
-      'c',
-      'd',
-    ]);
-    // Ctrl+A selects all enabled items (excludes disabled 'b').
-    expect(list.send({ type: 'KEY_DOWN', key: 'a', ctrlKey: true }).selectedIds).toEqual([
-      'a',
-      'c',
-      'd',
-    ]);
-    // Typeahead wraps around after timeout reset.
+    list.send({ type: 'KEY_DOWN', key: ' ' });
+    expect(list.getSnapshot().selectedIds).toEqual(['c']);
+    list.send({ type: 'KEY_DOWN', key: 'ArrowRight' });
+    expect(list.getSnapshot().innerFocusActive).toBe(true);
+    list.send({ type: 'KEY_DOWN', key: 'Escape' });
+    expect(list.getSnapshot().innerFocusActive).toBe(false);
+    expect(list.getSnapshot().selectedIds).toEqual(['c']);
+
+    list.send({ type: 'KEY_DOWN', key: 'ArrowDown', shiftKey: true });
+    expect(list.getSnapshot().selectedIds).toEqual(['c', 'd']);
+
+    list.send({ type: 'KEY_DOWN', key: 'a', ctrlKey: true });
+    expect(list.getSnapshot().selectedIds).toEqual(['a', 'c', 'd']);
+
     clock += 1000;
-    expect(list.send({ type: 'KEY_DOWN', key: 'a' }).focusedId).toBe('a');
-    // Enter activates focused item.
+    list.send({ type: 'KEY_DOWN', key: 'a' });
+    expect(list.getSnapshot().focusedId).toBe('a');
+
     list.send({ type: 'KEY_DOWN', key: 'Enter' });
     expect(onActivate).toHaveBeenCalledWith('a');
 
-    // SET_ITEMS prunes removed IDs cleanly.
-    const next = list.send({
-      type: 'SET_ITEMS',
-      items: [{ id: 'c', textValue: 'Charlie' }],
-    });
-    expect(next.focusedId).toBe('c');
-    expect(next.selectedIds).toEqual(['c']);
+    list.send({ type: 'SET_ITEMS', items: [{ id: 'c', textValue: 'Charlie' }] });
+    expect(list.getSnapshot().focusedId).toBe('c');
+    expect(list.getSnapshot().selectedIds).toEqual(['c']);
+    list.destroy();
   });
 });

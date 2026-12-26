@@ -37,7 +37,9 @@
     "./search-field.css": "./dist/search-field.css",
     "./color-swatch-picker.css": "./dist/color-swatch-picker.css",
     "./navigation-rail.css": "./dist/navigation-rail.css",
-    "./range-slider.css": "./dist/range-slider.css"
+    "./range-slider.css": "./dist/range-slider.css",
+    "./angle-slider.css": "./dist/angle-slider.css",
+    "./grid-list.css": "./dist/grid-list.css"
   },
   "files": [
     "dist",

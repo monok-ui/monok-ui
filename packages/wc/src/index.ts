@@ -289,3 +289,17 @@ export {
   type MonokRangeThumb,
   type MonokRangeSliderChangeDetail,
 } from './range-slider.js';
+export {
+  MONOK_ANGLE_SLIDER_TAG,
+  MonokAngleSliderElement,
+  registerMonokAngleSlider,
+  type MonokAngleSliderChangeDetail,
+} from './angle-slider.js';
+export {
+  MONOK_GRID_LIST_TAG,
+  MonokGridListElement,
+  registerMonokGridList,
+  type MonokGridListSelectionMode,
+  type MonokGridListSelectionChangeDetail,
+  type MonokGridListActivateDetail,
+} from './grid-list.js';

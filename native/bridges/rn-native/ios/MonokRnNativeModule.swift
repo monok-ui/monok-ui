@@ -303,5 +303,30 @@ public final class MonokRnNativeModule: Module {
             let snap = MonokKeepAwakeService.shared.snapshot()
             return ["isActive": snap.isActive, "activeTags": snap.activeTags]
         }
+
+        Function("setOrientationLock") { (rawLock: String) -> [String: Any] in
+            let snap = MonokOrientationService.shared.setLock(MonokOrientationService.parseLock(rawLock))
+            return ["lock": snap.lock.rawValue, "preferenceOnly": snap.preferenceOnly]
+        }
+
+        Function("unlockOrientation") { () -> [String: Any] in
+            let snap = MonokOrientationService.shared.unlock()
+            return ["lock": snap.lock.rawValue, "preferenceOnly": snap.preferenceOnly]
+        }
+
+        Function("getOrientationSnapshot") { () -> [String: Any] in
+            let snap = MonokOrientationService.shared.snapshot()
+            return ["lock": snap.lock.rawValue, "preferenceOnly": snap.preferenceOnly]
+        }
+
+        Function("getDevicePowerThermalSnapshot") { () -> [String: Any] in
+            let snap = MonokDeviceStateService.shared.currentSnapshot()
+            return [
+                "isLowPowerMode": snap.isLowPowerMode,
+                "thermalLevel": snap.thermalLevel.rawValue,
+                "shouldThrottleMotion": snap.shouldThrottleMotion,
+                "shouldDisableOpticalBlur": snap.shouldDisableOpticalBlur
+            ]
+        }
     }
 }

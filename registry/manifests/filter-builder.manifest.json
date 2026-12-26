@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/filter-builder",
+  "name": "Filter Builder",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "behaviorContract": { "id": "@monok/filter-builder", "version": "1.0.0" },
+  "ai": {
+    "summary": "Composable structured filter pills builder with field/operator/value rules, single-step undo removal, and URL-safe queryString serialization.",
+    "useWhen": ["Building multi-facet filter bars for tables, logs, issues, or marketplace listings"],
+    "avoidWhen": ["Simple single keyword text input (use @monok/search-field)"]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave40" }
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave40" }
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "subpath": "./wave40" }
+    }
+  ]
+}
