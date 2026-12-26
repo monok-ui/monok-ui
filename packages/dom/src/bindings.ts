@@ -66,7 +66,7 @@ export interface PopupOptions {
     matchWidth?: boolean;
   };
   closeOnEscape?: boolean;
-  initialFocus?: () => HTMLElement | null | undefined;
+  initialFocus?: (element: HTMLElement) => HTMLElement | null | undefined;
   onRequestClose: (reason: OverlayDismissReason) => void;
 }
 
@@ -111,7 +111,7 @@ export function createPopupBinding(element: HTMLElement) {
             contentEl: element,
             anchorEl: anchor,
             returnFocusEl: anchor,
-            initialFocusEl: options.initialFocus?.(),
+            initialFocusEl: options.initialFocus?.(element),
             onRequestClose: (reason) => latest?.onRequestClose(reason),
           });
         }

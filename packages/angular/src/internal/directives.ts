@@ -133,6 +133,10 @@ const ICONS = {
   minus: 'M4 8h8',
   plus: 'M4 8h8M8 4v8',
   close: 'm4.5 4.5 7 7m0-7-7 7',
+  left: 'm9.5 4.5-3.5 3.5 3.5 3.5',
+  right: 'm6.5 4.5 3.5 3.5-3.5 3.5',
+  calendar: 'M2.75 4.25h10.5v9H2.75zM2.75 7h10.5M5.5 2.5v3M10.5 2.5v3',
+  upload: 'M8 10.5v-7m-3 3 3-3 3 3M2.75 10.5v2.75h10.5V10.5',
 } as const;
 
 @Component({

@@ -6,6 +6,7 @@ import { useMachine } from './use-machine.js';
 
 export { MkCheckbox } from './toggles.js';
 export * from './input.js';
+export { MkDatePicker, MkFileUpload } from './pickers.js';
 
 export const MkBox = defineComponent({
   name: 'MkBox',

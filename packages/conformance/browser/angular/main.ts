@@ -7,10 +7,13 @@ import {
   MkButtonComponent,
   MkCheckboxComponent,
   MkComboboxComponent,
+  MkDatePickerComponent,
   MkDialogComponent,
   MkDropdownMenuComponent,
+  MkFileUploadComponent,
   MkInputComponent,
   MkNumberInputComponent,
+  MkPinInputComponent,
   MkPopoverComponent,
   MkRadioGroupComponent,
   MkSelectComponent,
@@ -20,6 +23,7 @@ import {
   MkTabsComponent,
   MkTextareaComponent,
   MkToasterComponent,
+  MkToggleGroupComponent,
   MkTooltipDirective,
   MkTriggerDirective,
   MonokProviderDirective,
@@ -32,6 +36,12 @@ const FRUIT = ['Apple', 'Apricot', 'Banana', 'Cherry', 'Durian'].map((label) => 
   label,
   disabled: label === 'Cherry',
 }));
+
+const STYLES = [
+  { value: 'bold', label: 'Bold' },
+  { value: 'italic', label: 'Italic' },
+  { value: 'strike', label: 'Strike', disabled: true },
+];
 
 const PLANS = [
   { value: 'free', label: 'Free' },
@@ -112,6 +122,33 @@ class InputScene extends Scene {
   `,
 })
 class TogglesScene extends Scene {}
+
+@Component({
+  selector: 'scene-pickers',
+  imports: [MkButtonComponent, MkDatePickerComponent, MkFileUploadComponent, MkPinInputComponent, MkToggleGroupComponent],
+  template: `
+    <form (submit)="submit($event)">
+      <mk-pin-input name="code" label="Code" [length]="4" required (complete)="add('done:' + $event)" />
+      <mk-toggle-group label="Style" multiple [items]="styles" (valueChange)="add('style:' + $event.join('+'))" />
+      <mk-toggle-group label="Align" required [items]="sides" [value]="align()" (valueChange)="align.set($event)" />
+      <mk-date-picker name="day" label="Day" defaultValue="2026-12-24" min="2026-12-10" max="2027-02-20" [weekStart]="1" [isDateDisabled]="closed" (valueChange)="add('day:' + $event)" />
+      <mk-date-picker label="Empty" description="Any day" />
+      <mk-file-upload name="files" label="Files" [maxFiles]="2" [maxSize]="1000" [accept]="['.txt', 'image/*']" (filesChange)="names($event)" />
+      <mk-button type="submit">Submit</mk-button>
+      <mk-button type="reset">Reset</mk-button>
+      ${LOG}
+    </form>
+  `,
+})
+class PickersScene extends Scene {
+  readonly styles = STYLES;
+  readonly sides = [{ value: 'left', label: 'Left' }, { value: 'right', label: 'Right' }];
+  readonly align = signal(['left']);
+  readonly closed = (date: string) => date === '2026-12-25';
+  names(files: File[]): void {
+    this.add('files:' + (files.map((file) => file.name).join('+') || 'none'));
+  }
+}
 
 @Component({
   selector: 'scene-fields',
@@ -336,6 +373,7 @@ const scenes: Record<string, Type<Scene>> = {
   input: InputScene,
   toggles: TogglesScene,
   fields: FieldsScene,
+  pickers: PickersScene,
   select: SelectScene,
   combobox: ComboboxScene,
   menu: MenuScene,

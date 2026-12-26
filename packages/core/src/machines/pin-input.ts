@@ -37,7 +37,8 @@ export type PinInputEvent =
   | { type: 'PASTE'; text: string; index?: number }
   | { type: 'BACKSPACE'; index: number }
   | { type: 'FOCUS'; index: number }
-  | { type: 'CLEAR' };
+  | { type: 'CLEAR' }
+  | { type: 'SYNC_EXTERNAL'; value: string };
 
 export type PinInputMachine = Machine<PinInputSnapshot, PinInputEvent, PinInputProps>;
 
@@ -102,6 +103,10 @@ export function createPinInputMachine(initialProps: PinInputProps = {}): PinInpu
       const isNumeric = Boolean(props.numericOnly);
 
       switch (event.type) {
+        case 'SYNC_EXTERNAL': {
+          const value = sanitizePinText(event.value, isNumeric).slice(0, snap.length);
+          return { ...state, value, activeIndex: Math.min(snap.length - 1, value.length), cachedKey: '' };
+        }
         case 'FOCUS':
           return { ...state, activeIndex: Math.min(snap.length - 1, Math.max(0, event.index)) };
         case 'SET_CHAR': {

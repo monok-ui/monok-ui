@@ -4,16 +4,14 @@ import React, { useEffect, useId, useRef, useState, type ReactNode } from 'react
 import {
   createContextMenuMachine,
   createCountdownMachine,
-  createFileUploadMachine,
   createHoverCardMachine,
   type ContextMenuItemSpec,
   type CountdownProps as CoreCountdownProps,
-  type FileDescriptor,
-  type FileUploadProps as CoreFileUploadProps,
   type HoverCardProps as CoreHoverCardProps,
 } from '@monok-ui/core';
 import { copyTextToClipboard, isImeComposing } from '@monok-ui/dom';
 import { useMachine } from './use-machine.js';
+export * from './file-upload.js';
 
 export interface CountDownProps extends CoreCountdownProps {
   className?: string;
@@ -320,98 +318,6 @@ export function ContextMenu({
             </button>
           ))}
         </div>
-      ) : null}
-    </div>
-  );
-}
-
-export interface FileUploadProps extends CoreFileUploadProps {
-  label?: ReactNode;
-  className?: string;
-}
-
-export function FileUpload({
-  label = '拖拽或点击选择文件',
-  className,
-  ...coreProps
-}: FileUploadProps) {
-  const inputRef = useRef<HTMLInputElement | null>(null);
-  const [snapshot, send] = useMachine(createFileUploadMachine, coreProps);
-
-  const toDescriptors = (list: FileList | null): FileDescriptor[] => {
-    if (!list) return [];
-    return Array.from(list).map((f, idx) => ({
-      id: `${f.name}-${f.size}-${Date.now()}-${idx}`,
-      name: f.name,
-      size: f.size,
-      type: f.type,
-    }));
-  };
-
-  return (
-    <div data-scope="file-upload" data-part="root" className={className}>
-      <div
-        role="button"
-        tabIndex={snapshot.disabled ? -1 : 0}
-        aria-disabled={snapshot.disabled ? 'true' : undefined}
-        data-scope="file-upload"
-        data-part="dropzone"
-        data-dragging={snapshot.dragging ? 'true' : 'false'}
-        onClick={() => {
-          if (snapshot.canAddMore) inputRef.current?.click();
-        }}
-        onKeyDown={(e) => {
-          if (isImeComposing(e.nativeEvent)) return;
-          if ((e.key === 'Enter' || e.key === ' ') && snapshot.canAddMore) {
-            e.preventDefault();
-            inputRef.current?.click();
-          }
-        }}
-        onDragEnter={(e) => {
-          e.preventDefault();
-          send({ type: 'DRAG_ENTER' });
-        }}
-        onDragOver={(e) => {
-          e.preventDefault();
-        }}
-        onDragLeave={() => send({ type: 'DRAG_LEAVE' })}
-        onDrop={(e) => {
-          e.preventDefault();
-          send({ type: 'ADD_FILES', files: toDescriptors(e.dataTransfer?.files ?? null) });
-        }}
-      >
-        <input
-          ref={inputRef}
-          type="file"
-          hidden
-          multiple={coreProps.maxFiles === undefined || coreProps.maxFiles > 1}
-          accept={coreProps.accept?.join(',')}
-          onChange={(e) => {
-            send({ type: 'ADD_FILES', files: toDescriptors(e.target.files) });
-            e.target.value = '';
-          }}
-        />
-        <strong style={{ fontSize: 13 }}>{label}</strong>
-      </div>
-      {snapshot.files.length > 0 ? (
-        <ul style={{ listStyle: 'none', margin: '8px 0 0', padding: 0, display: 'grid', gap: 6 }}>
-          {snapshot.files.map((file) => (
-            <li
-              key={file.id}
-              style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 12.5 }}
-            >
-              <span>{file.name}</span>
-              <button
-                type="button"
-                aria-label={`Remove ${file.name}`}
-                onClick={() => send({ type: 'REMOVE_FILE', id: file.id })}
-                style={{ border: 0, background: 'transparent', cursor: 'pointer' }}
-              >
-                ×
-              </button>
-            </li>
-          ))}
-        </ul>
       ) : null}
     </div>
   );

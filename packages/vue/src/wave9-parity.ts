@@ -13,6 +13,7 @@ import {
 } from '@monok-ui/core';
 import { isImeComposing } from '@monok-ui/dom';
 import { useMachine } from './use-machine.js';
+export { MkToggleGroup, type VueToggleOption } from './pickers.js';
 
 export const MkTreeView = defineComponent({
   name: 'MkTreeView',
@@ -143,39 +144,6 @@ export const MkSearchBar = defineComponent({
           },
         }),
       ]);
-  },
-});
-
-export const MkToggleGroup = defineComponent({
-  name: 'MkToggleGroup',
-  props: {
-    items: { type: Array as PropType<Array<{ value: string; label: string; disabled?: boolean }>>, required: true },
-    modelValue: { type: Array as PropType<string[]>, default: () => [] },
-    multiple: { type: Boolean, default: false },
-  },
-  emits: ['update:modelValue'],
-  setup(props, { emit }) {
-    return () =>
-      h('div', { role: 'group', 'data-scope': 'segmented', 'data-part': 'root' },
-        props.items.map((item) => {
-          const pressed = props.modelValue.includes(item.value);
-          return h('button', {
-            key: item.value,
-            type: 'button',
-            'aria-pressed': String(pressed),
-            disabled: item.disabled,
-            'data-scope': 'segmented',
-            'data-part': 'item',
-            'data-state': pressed ? 'checked' : 'unchecked',
-            onClick: () => {
-              const next = props.multiple
-                ? pressed ? props.modelValue.filter((v) => v !== item.value) : [...props.modelValue, item.value]
-                : pressed ? [] : [item.value];
-              emit('update:modelValue', next);
-            },
-          }, item.label);
-        })
-      );
   },
 });
 

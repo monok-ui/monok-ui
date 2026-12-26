@@ -5,11 +5,14 @@ import {
   Button,
   Checkbox,
   Combobox,
+  DatePicker,
   Dialog,
   DropdownMenu,
+  FileUpload,
   Input,
   MonokProvider,
   NumberInput,
+  PinInput,
   Popover,
   RadioGroup,
   Select,
@@ -18,6 +21,7 @@ import {
   Tabs,
   Textarea,
   Toaster,
+  ToggleGroup,
   Tooltip,
   toast,
 } from '@monok-ui/react';
@@ -27,6 +31,12 @@ const FRUIT = ['Apple', 'Apricot', 'Banana', 'Cherry', 'Durian'].map((label) => 
   label,
   disabled: label === 'Cherry',
 }));
+
+const STYLES = [
+  { value: 'bold', label: 'Bold' },
+  { value: 'italic', label: 'Italic' },
+  { value: 'strike', label: 'Strike', disabled: true },
+];
 
 const PLANS = [
   { value: 'free', label: 'Free' },
@@ -146,6 +156,50 @@ const scenes: Record<string, () => React.ReactElement> = {
         <Button type="reset">Reset</Button>
         <Log entries={log} />
         <output data-testid="guests">{guests}</output>
+      </form>
+    );
+  },
+  pickers() {
+    const [log, add] = useLog();
+    const [align, setAlign] = React.useState(['left']);
+    return (
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          add(new URLSearchParams(new FormData(event.currentTarget) as never).toString());
+        }}
+      >
+        <PinInput name="code" label="Code" length={4} required onComplete={(value) => add(`done:${value}`)} />
+        <ToggleGroup label="Style" multiple items={STYLES} onValueChange={(value) => add(`style:${value.join('+')}`)} />
+        <ToggleGroup
+          label="Align"
+          required
+          items={[{ value: 'left', label: 'Left' }, { value: 'right', label: 'Right' }]}
+          value={align}
+          onValueChange={setAlign}
+        />
+        <DatePicker
+          name="day"
+          label="Day"
+          defaultValue="2026-12-24"
+          min="2026-12-10"
+          max="2027-02-20"
+          weekStart={1}
+          isDateDisabled={(date) => date === '2026-12-25'}
+          onValueChange={(value) => add(`day:${value}`)}
+        />
+        <DatePicker label="Empty" description="Any day" />
+        <FileUpload
+          name="files"
+          label="Files"
+          maxFiles={2}
+          maxSize={1000}
+          accept={['.txt', 'image/*']}
+          onFilesChange={(files) => add(`files:${files.map((file) => file.name).join('+') || 'none'}`)}
+        />
+        <Button type="submit">Submit</Button>
+        <Button type="reset">Reset</Button>
+        <Log entries={log} />
       </form>
     );
   },

@@ -39,6 +39,7 @@ const coreFiles = [
   'tabs.css',
   'toast.css',
   'value-controls.css',
+  'picker-controls.css',
 ];
 
 const componentFiles = [

@@ -52,10 +52,13 @@ export function useFloating(options: {
   matchWidth?: boolean;
 }): void {
   watch(
-    () => {
-      const { side, align, sideOffset } = options.placement();
-      return [options.anchor.value, options.floating.value, side, align, sideOffset] as const;
-    },
+    [
+      () => options.anchor.value,
+      () => options.floating.value,
+      () => options.placement().side,
+      () => options.placement().align,
+      () => options.placement().sideOffset,
+    ] as const,
     ([anchor, floating, side, align, sideOffset], _previous, onCleanup) => {
       if (!anchor || !floating) return;
       onCleanup(
@@ -78,8 +81,9 @@ export function useOverlayLayer(options: {
   onRequestClose: (reason: OverlayDismissReason) => void;
 }): void {
   const closeOnEscape = () => options.closeOnEscape?.() ?? true;
+  // Separate getters: Vue runs a watcher on every update for one array, and for a shallow ref itself.
   watch(
-    () => [options.open(), options.content.value, closeOnEscape()] as const,
+    [options.open, () => options.content.value, closeOnEscape] as const,
     ([open, content, escape], _previous, onCleanup) => {
       if (!open || !content) return;
       onCleanup(

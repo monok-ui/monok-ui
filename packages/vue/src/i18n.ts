@@ -20,9 +20,15 @@ export function useMonokI18n(): MonokTranslator {
   return toValue(inject(MONOK_I18N_KEY, DEFAULT_TRANSLATOR));
 }
 
-export function useMessages(): () => MonokMessages {
+/** Reads the translator on every call, so a language change shows up. */
+export function useTranslator(): () => MonokTranslator {
   const source = inject(MONOK_I18N_KEY, DEFAULT_TRANSLATOR);
-  return () => toValue(source).messages;
+  return () => toValue(source);
+}
+
+export function useMessages(): () => MonokMessages {
+  const translator = useTranslator();
+  return () => translator().messages;
 }
 
 /** Supplies the built-in text (placeholders, close buttons) in the reader's language. */

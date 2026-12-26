@@ -3,6 +3,7 @@
 import React, { useMemo, useState, type ReactNode } from 'react';
 import { isImeComposing } from '@monok-ui/dom';
 export * from './textarea.js';
+export * from './toggle-group.js';
 
 export function Tag({
   children,
@@ -85,59 +86,6 @@ export function SearchBar({
       ) : shortcutHint ? (
         <kbd data-scope="kbd" data-part="root">{shortcutHint}</kbd>
       ) : null}
-    </div>
-  );
-}
-
-export function ToggleGroup({
-  items,
-  type = 'single',
-  value,
-  defaultValue = [],
-  onValueChange,
-}: {
-  items: Array<{ value: string; label: ReactNode; disabled?: boolean }>;
-  type?: 'single' | 'multiple';
-  value?: string[];
-  defaultValue?: string[];
-  onValueChange?: (next: string[]) => void;
-}) {
-  const [internal, setInternal] = useState<string[]>(defaultValue);
-  const active = value !== undefined ? value : internal;
-
-  const toggle = (val: string) => {
-    const has = active.includes(val);
-    const next =
-      type === 'multiple'
-        ? has
-          ? active.filter((v) => v !== val)
-          : [...active, val]
-        : has
-          ? []
-          : [val];
-    if (value === undefined) setInternal(next);
-    onValueChange?.(next);
-  };
-
-  return (
-    <div role="group" data-scope="segmented" data-part="root">
-      {items.map((item) => {
-        const pressed = active.includes(item.value);
-        return (
-          <button
-            key={item.value}
-            type="button"
-            aria-pressed={pressed}
-            disabled={item.disabled}
-            data-scope="segmented"
-            data-part="item"
-            data-state={pressed ? 'checked' : 'unchecked'}
-            onClick={() => toggle(item.value)}
-          >
-            {item.label}
-          </button>
-        );
-      })}
     </div>
   );
 }
