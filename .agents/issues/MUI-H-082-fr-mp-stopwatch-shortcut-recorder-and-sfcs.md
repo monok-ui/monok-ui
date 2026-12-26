@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: 9e63283
 
 ## Summary
 Added zero-DOM ES2022 modules `packages/mp/src/stopwatch.ts` (`createMpStopwatchModel`, `formatMpStopwatchMs`) and `packages/mp/src/shortcut-recorder.ts` (`createMpShortcutRecorderModel`, `normalizeMpShortcutBinding`, `formatMpShortcutBinding`), exported both via `packages/mp/src/index.ts` and `packages/mp/package.json` (`./stopwatch`, `./shortcut-recorder`), extended `packages/mp/src/mp.test.ts`, and added 4 Vue 3 easycom SFCs under `packages/mp/sfc/`: `mk-stopwatch.vue`, `mk-shortcut-recorder.vue`, `mk-webhook-delivery-row.vue`, and `mk-env-var-row.vue` (zero Vue reserved prop collisions).

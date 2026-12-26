@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: 9e63283
 
 ## Summary
 Added non-destructive Light DOM Web Components `<mk-wc-stopwatch>` (`packages/wc/src/stopwatch.ts`, `stopwatch-register.ts`) and `<mk-wc-shortcut-recorder>` (`packages/wc/src/shortcut-recorder.ts`, `shortcut-recorder-register.ts`), exported both with `/register` subpaths in `packages/wc/src/index.ts` and `packages/wc/package.json` while preserving `"sideEffects": ["**/*register.js", "**/*.css"]`, and added unit tests in `packages/wc/src/wc.test.ts`.
