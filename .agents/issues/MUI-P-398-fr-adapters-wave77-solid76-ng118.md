@@ -3,7 +3,7 @@
 - **Type:** fr
 - **Status:** closed
 - **Owner:** parent
-- **Commit:** pending-commit
+- **Commit:** 828a819
 
 ## Summary
 Add `wave77` React/Vue/Angular components (`SkeletonBlock`, `EncodingBadge`) and zero-blur logical CSS stylesheets (`skeleton-a11y.css`, `content-encoding.css`) in `@monok-ui/design-sculpted-solid`.

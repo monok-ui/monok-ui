@@ -1,7 +1,7 @@
 # MUI-H-177: Mini-Program Wave 56 (`csp-policy`, `range-header`, & 146 Easycom SFCs)
 
 - **Status:** closed
-- **Commit:** pending-commit
+- **Commit:** 828a819
 - **Type:** fr
 - **Owner:** helium-wave56
 - **Created:** 2026-12-26

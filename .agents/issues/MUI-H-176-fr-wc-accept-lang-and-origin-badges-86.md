@@ -1,7 +1,7 @@
 # MUI-H-176: Web Components Wave 56 (`accept-language-badge`, `origin-trust-badge` — 86 Elements)
 
 - **Status:** closed
-- **Commit:** pending-commit
+- **Commit:** 828a819
 - **Type:** fr
 - **Owner:** helium-wave56
 - **Created:** 2026-12-26

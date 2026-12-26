@@ -1,7 +1,7 @@
 # MUI-H-179: Interop Demo for `AcceptLanguageBadge` & `OriginTrustBadge`
 
 - **Status:** closed
-- **Commit:** pending-commit
+- **Commit:** 828a819
 - **Type:** docs
 - **Owner:** helium-wave56
 - **Created:** 2026-12-26

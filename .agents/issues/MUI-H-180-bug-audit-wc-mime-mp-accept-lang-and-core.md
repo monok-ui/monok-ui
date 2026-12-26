@@ -1,7 +1,7 @@
 # MUI-H-180: Edge Audit for `wc/mime-type-badge`, `mp/accept-language`, & Read-Only `core`
 
 - **Status:** closed
-- **Commit:** pending-commit
+- **Commit:** 828a819
 - **Type:** bug
 - **Owner:** helium-wave56
 - **Created:** 2026-12-26

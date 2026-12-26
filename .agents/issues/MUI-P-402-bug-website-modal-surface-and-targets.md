@@ -3,7 +3,7 @@
 - Type: `bug`
 - Status: `closed`
 - Owner: Parent
-- Commit: `pending-commit`
+- Commit: `828a819`
 
 ## Problem (User Report + Screenshot)
 On `https://monok-ui.github.io/marketplace/website/` with `#detail-modal` open for `@monok/accept-language`:

@@ -3,7 +3,7 @@
 - **Type:** fr
 - **Status:** closed
 - **Owner:** parent
-- **Commit:** pending-commit
+- **Commit:** 828a819
 
 ## Summary
 Implement pure Swift/Kotlin `MonokEncodingService` (#47), verify on macOS Tahoe (`swift test` 48/48, Simulator build, `kotlinc android-36 -Werror`, JVM 293 assertions), and wire 47/47 parity across `@monok-ui/rn-native` and UTS bridges.
