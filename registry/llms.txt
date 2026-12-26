@@ -4,7 +4,7 @@
 > Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
 
 Generated: 2026-12-26T00:00:00.000Z
-Total Indexed Items: 250
+Total Indexed Items: 256
 
 ## AI Discovery & Installation
 
@@ -77,6 +77,14 @@ Total Indexed Items: 250
 - Avoid when: Account-wide monthly seat or billing quotas (use @community/usage-quota-bar)
 - Targets: react/web (source, preview); vue/web (source, preview)
 - Manifest: `manifests/api-rate-limit-card.manifest.json`
+
+### @monok/aspect-crop (Responsive Focal-Point Crop Calculator v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Zero-DOM cover-crop rectangle and CSS object-position calculator that clamps focal coordinates to [0, 1] and guards against zero or non-finite image dimensions.
+- Use when: Framing responsive avatars, hero thumbnails, and media cards consistently across Web, React Native, and mini-programs
+- Avoid when: Running client-side raster image editing or binary decoding
+- Targets: react/web (package, preview); react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/aspect-crop.manifest.json`
 
 ### @monok/async-validator (Race-Free Async Field Validator v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/async-validator@1.0.0`
@@ -165,6 +173,14 @@ Total Indexed Items: 250
 - Avoid when: Full rich-text WYSIWYG release authoring or commit analytics graphs (out of scope)
 - Targets: react/web (source, preview); vue/web (source, preview)
 - Manifest: `manifests/changelog-entry.manifest.json`
+
+### @community/changelog-release-card (Changelog Release Card v0.1.0)
+- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Zero-blur release changelog card with monospace version pill, tabular publish date, category tags, RTL logical CSS, and forced-colors mode.
+- Use when: Displaying product release notes, SDK updates, and patch summaries inside docs sites or dashboards
+- Avoid when: Rendering full long-form Markdown release posts (use a docs page or article layout)
+- Targets: react/web (source, preview); vue/web (source, preview)
+- Manifest: `manifests/changelog-release-card.manifest.json`
 
 ### @monok/chunk-pager (Chunk Pager & Slug Preview Badge v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -349,6 +365,14 @@ Total Indexed Items: 250
 - Avoid when: Full editable DNS zone record tables (use @community/dns-record-row)
 - Targets: react/web (source, preview); vue/web (source, preview)
 - Manifest: `manifests/domain-verify-card.manifest.json`
+
+### @monok/download-trigger (Safe Download Trigger v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Zero-DOM download descriptor and trigger modeled after Ark UI v5 DownloadTrigger. Sanitizes filenames against path traversal, Windows reserved names, and control chars while validating MIME essence tokens.
+- Use when: Offering safe file export and download buttons across web dashboards and docs sites
+- Avoid when: Streaming large binary uploads (use FileUpload)
+- Targets: react/web (package, preview); react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/download-trigger.manifest.json`
 
 ### @monok/drawer-mode (Responsive Drawer / Dialog Mode Switcher v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -566,6 +590,14 @@ Total Indexed Items: 250
 - Targets: react/web (package, preview); react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/http-header.manifest.json`
 
+### @monok/http-status (RFC 9110 HTTP Status Classifier v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Zero-DOM ES2022 RFC 9110 Section 15 HTTP status code classifier (1xx–5xx) with retryable-code detection (408/425/429/500/502/503/504). Mirrored by MonokHttpStatusService (#50).
+- Use when: Rendering network status badges or deciding automatic retry policies across Web, Node, RN, and mini-programs
+- Avoid when: Parsing Retry-After delay headers (use @monok/retry-after)
+- Targets: react/web (package, preview); react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/http-status.manifest.json`
+
 ### @monok/i18n-provider (Monok I18n & RTL Direction Provider v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/i18n@1.0.0`
 - Summary: Lightweight zero-DOM UI chrome i18n dictionary and automatic RTL direction resolver (en-US, zh-CN, ar built in, plus custom overrides for i18next/react-intl/vue-i18n), paired with React MonokI18nProvider and Vue provideMonokI18n.
@@ -710,6 +742,14 @@ Total Indexed Items: 250
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/marquee.manifest.json`
 
+### @community/media-focal-card (Media Focal-Point Card v0.1.0)
+- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Zero-blur responsive media card displaying an aspect-ratio stage with a clamped focal-point indicator dot, RTL logical CSS, and forced-colors mode.
+- Use when: Previewing focal-point coordinates and responsive crop framing for thumbnails or hero banners
+- Avoid when: Building a full raster image cropping editor with canvas exports
+- Targets: react/web (source, preview); vue/web (source, preview)
+- Manifest: `manifests/media-focal-card.manifest.json`
+
 ### @monok/media-hooks (SSR-Safe Media, Clipboard & Viewport Hooks v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/viewport@1.0.0`
 - Summary: SSR-hydration-safe useMediaQuery, useReducedMotion, useColorScheme, useForcedColors, and useClipboard hooks (React & Vue) backed by @monok-ui/dom/media and pure @monok-ui/core/viewport breakpoint & infinite-scroll helpers.
@@ -760,7 +800,7 @@ Total Indexed Items: 250
 
 ### @monok/native-services (Monok Native Core Services v0.2.0)
 - Tier: `verified` | License: `MIT`
-- Summary: Shared Swift/Kotlin MonokNativeCore services (48 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, AppMeta version/build/channel/semver, Battery level/state/low-battery threshold, Crypto SHA-256/UUID/CSPRNG, DeviceInfo brand/model/OS/emulator/formFactor, Accessibility screenReader/reduceMotion/boldText/fontScale, Keyboard IME inset/animation tracker, read-only PermissionStatus normalizer, safe DeepLinkParser URI validator, StorageEnvelope key/size/TTL validator, WCAG 2.1 ContrastService exact 0.04045, strict Gregorian ISO DateFormatService, PrivacyMaskService PII/secret redactor, SlugService URL slug/safe filename sanitizer, CsvEscapeService OWASP formula-safe RFC 4180 CSV serializer, DurationService humanized ms formatter, SemverService full SemVer 2.0.0 comparator, RetryAfterService RFC 9110 parser, JsonPointerService RFC 6901 prototype-pollution-safe parser, Base64UrlService RFC 4648 UTF-8 codec, HttpHeaderService RFC 9110 CRLF-safe header/Cache-Control parser, ETagService RFC 9110 weak/If-None-Match matcher, MimeService RFC 9110 active-content inline guard, AcceptLanguageService RFC 9110 q-value negotiator, OriginService W3C exact Origin triple matcher, CspPolicyService W3C CSP Level 3 directive auditor, RangeHeaderService RFC 9110 single byte-range parser, LinkHeaderService RFC 8288 quote-aware Link parser, EncodingService RFC 9110 Accept-Encoding negotiator, and HstsService RFC 6797 Strict-Transport-Security preload auditor) bridged 48/48 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 49/49 warning-free tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 297/297 JVM assertions) cores are verified live on macOS Tahoe.
+- Summary: Shared Swift/Kotlin MonokNativeCore services (50 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, AppMeta version/build/channel/semver, Battery level/state/low-battery threshold, Crypto SHA-256/UUID/CSPRNG, DeviceInfo brand/model/OS/emulator/formFactor, Accessibility screenReader/reduceMotion/boldText/fontScale, Keyboard IME inset/animation tracker, read-only PermissionStatus normalizer, safe DeepLinkParser URI validator, StorageEnvelope key/size/TTL validator, WCAG 2.1 ContrastService exact 0.04045, strict Gregorian ISO DateFormatService, PrivacyMaskService PII/secret redactor, SlugService URL slug/safe filename sanitizer, CsvEscapeService OWASP formula-safe RFC 4180 CSV serializer, DurationService humanized ms formatter, SemverService full SemVer 2.0.0 comparator, RetryAfterService RFC 9110 parser, JsonPointerService RFC 6901 prototype-pollution-safe parser, Base64UrlService RFC 4648 UTF-8 codec, HttpHeaderService RFC 9110 CRLF-safe header/Cache-Control parser, ETagService RFC 9110 weak/If-None-Match matcher, MimeService RFC 9110 active-content inline guard, AcceptLanguageService RFC 9110 q-value negotiator, OriginService W3C exact Origin triple matcher, CspPolicyService W3C CSP Level 3 directive auditor, RangeHeaderService RFC 9110 single byte-range parser, LinkHeaderService RFC 8288 quote-aware Link parser, EncodingService RFC 9110 Accept-Encoding negotiator, HstsService RFC 6797 Strict-Transport-Security preload auditor, VaryService RFC 9110 Vary header parser/merger, and HttpStatusService RFC 9110 status classifier) bridged 50/50 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 51/51 warning-free tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 307/307 JVM assertions) cores are verified live on macOS Tahoe.
 - Use when: Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program; Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees
 - Avoid when: Rendering arbitrary custom child trees inside sheets or dialogs (use platform-owned @monok/solid-sheet or @monok/glass-sheet); Assuming production readiness before completing live Tahoe Xcode / Android SDK native build verification
 - Targets: swift/ios:uikit (source, preview, native-rebuild); kotlin/android:android-view (source, preview, native-rebuild); react-native/ios:expo-modules (package, experimental, native-rebuild); uni-app/mp-weixin-webview:uts (uni-module, experimental)
@@ -1965,6 +2005,14 @@ Total Indexed Items: 250
 - Avoid when: Multi-series time-series analytics or charting (out of scope for Monok UI)
 - Targets: react/web (source, preview); vue/web (source, preview)
 - Manifest: `manifests/usage-quota-bar.manifest.json`
+
+### @monok/vary-header (RFC 9110 Vary Header Parser v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Zero-DOM ES2022 RFC 9110 Section 12.5.5 Vary response header parser, deduplicator, and merger with wildcard detection and CRLF/token guards. Mirrored by MonokVaryService (#49).
+- Use when: Auditing and merging HTTP Vary cache keys across CDN configs, API gateways, and diagnostics UIs
+- Avoid when: Parsing Cache-Control directives (use @monok/http-header)
+- Targets: react/web (package, preview); react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/vary-header.manifest.json`
 
 ### @monok/wc-primitives (Tier-2 Light DOM Web Components v0.4.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`

@@ -53,6 +53,8 @@
 | **RFC 8288 Web Linking (`Link:`) Parser** (`parse`, `nextPageUrl`) | ✅ Shared (`MonokLinkHeaderService`) | Expo Module bridge + JS (`getNativeNextLinkUrl`) | App: UTS bridge · MP/Web: pure parser |
 | **RFC 9110 `Accept-Encoding` Negotiator** (`parse`, `negotiate`) | ✅ Shared (`MonokEncodingService`) | Expo Module bridge + JS (`negotiateNativeEncoding`) | App: UTS bridge · MP/Web: pure negotiator |
 | **RFC 6797 `Strict-Transport-Security` Auditor** (`parse`, `isPreloadEligible`) | ✅ Shared (`MonokHstsService`) | Expo Module bridge + JS (`isNativeHstsPreloadEligible`) | App: UTS bridge · MP/Web: pure auditor |
+| **RFC 9110 `Vary:` Header Parser & Merger** (`parse`, `merge`) | ✅ Shared (`MonokVaryService`) | Expo Module bridge + JS (`mergeNativeVaryHeaders`) | App: UTS bridge · MP/Web: pure merger |
+| **RFC 9110 HTTP Status Classifier** (`statusClass`, `isRetryable`) | ✅ Shared (`MonokHttpStatusService`) | Expo Module bridge + JS (`isNativeRetryableHttpStatus`) | App: UTS bridge · MP/Web: pure classifier |
 | **Simple Text Native Toast** | ✅ Shared | Expo Module bridge | App: UTS bridge · MP: `uni.showToast` |
 | **Arbitrary-Children `<Sheet>` / `<Dialog>`** | ❌ (not over JSON bridge) | RN tree + Gesture Handler + Reanimated UI thread | App-Vue: WebView container · MP: single page `OverlayHost` (`<page-container>` + `<root-portal>`) |
 | **Inline Native Views** (`ContextMenu` anchor, `SquircleView`) | ❌ (layout engines incompatible) | Deferred RN-only Fabric views | Vue + CSS / MP native tags |

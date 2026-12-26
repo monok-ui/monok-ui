@@ -1,0 +1,9 @@
+@layer monok.components {
+  [data-mk-design="solid"] [data-scope="aspect-crop"][data-part="root"] {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    border-radius: var(--mk-solid-radius-inner);
+    background: var(--mk-solid-well);
+  }
+}

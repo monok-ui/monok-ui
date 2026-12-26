@@ -60,15 +60,15 @@ const LOCALE_STRINGS = {
     packCompareTitle: 'Design Packs',
     packCompareSub: 'Isolated CSS token layers — mix safely on one page',
     packSolidName: 'Sculpted Solid',
-    packSolidSpec: '78 CSS · zero-blur',
+    packSolidSpec: '82 CSS · zero-blur',
     packSolidDesc:
       'Tactile zero-blur surfaces with inset top highlights and Crisp / Matte / Warm color themes.',
     packEditorialName: 'Editorial',
-    packEditorialSpec: '70 CSS · zero-blur',
+    packEditorialSpec: '72 CSS · zero-blur',
     packEditorialDesc:
       'Ink & serif hairlines, zero corner radii, and calm editorial motion with zero blur.',
     packGlassName: 'Liquid Glass',
-    packGlassSpec: '69 CSS · optical + fallbacks',
+    packGlassSpec: '71 CSS · optical + fallbacks',
     packGlassDesc:
       'Optional specular lens surfaces with reduced-transparency, no-supports, and forced-colors fallbacks.',
     detailPreviewTitle: 'Live Preview',
@@ -163,13 +163,13 @@ const LOCALE_STRINGS = {
     packCompareTitle: '设计包对比',
     packCompareSub: '严格隔离的 CSS Token 层，可在同一页面安全混用',
     packSolidName: 'Sculpted Solid',
-    packSolidSpec: '78 CSS · 零模糊',
+    packSolidSpec: '82 CSS · 零模糊',
     packSolidDesc: '零模糊实体立体表面，内置 Crisp / Matte / Warm 三套色彩主题。',
     packEditorialName: 'Editorial',
-    packEditorialSpec: '70 CSS · 零模糊',
+    packEditorialSpec: '72 CSS · 零模糊',
     packEditorialDesc: '墨水与衬线细线排版、零圆角与克制动效，全程零模糊。',
     packGlassName: 'Liquid Glass',
-    packGlassSpec: '69 CSS · 光学 + 降级',
+    packGlassSpec: '71 CSS · 光学 + 降级',
     packGlassDesc: '可选高光透镜表面，内置降透明度、无 supports 与 forced-colors 完整降级。',
     detailPreviewTitle: '交互预览',
     detailPreviewHint: '可实时操作体验',
@@ -263,13 +263,13 @@ const LOCALE_STRINGS = {
     packCompareTitle: 'مقارنة حزم التصميم',
     packCompareSub: 'طبقات CSS معزولة بالكامل يمكن مزجها بأمان في صفحة واحدة',
     packSolidName: 'Sculpted Solid',
-    packSolidSpec: '78 CSS · بدون تمويه',
+    packSolidSpec: '82 CSS · بدون تمويه',
     packSolidDesc: 'أسطح ملموسة بدون تمويه مع سمات ألوان Crisp وMatte وWarm.',
     packEditorialName: 'Editorial',
-    packEditorialSpec: '70 CSS · بدون تمويه',
+    packEditorialSpec: '72 CSS · بدون تمويه',
     packEditorialDesc: 'خطوط تحريرية دقيقة وزوايا حادة وحركة هادئة بدون تمويه.',
     packGlassName: 'Liquid Glass',
-    packGlassSpec: '69 CSS · بصري + بدائل',
+    packGlassSpec: '71 CSS · بصري + بدائل',
     packGlassDesc: 'أسطح بصرية اختيارية مع بدائل كاملة لتقليل الشفافية والتباين العالي.',
     detailPreviewTitle: 'معاينة تفاعلية',
     detailPreviewHint: 'تجربة مباشرة',
@@ -1748,6 +1748,249 @@ function renderDetailPreview(item) {
             el('kbd', { className: 'mk-shortcut-kbd', textContent: 'K' }),
           ]),
         ]),
+      ]),
+    );
+    return;
+  }
+
+  if (id === '@monok/vary-header') {
+    const input = el('input', {
+      type: 'text',
+      className: 'mk-preview-input',
+      value: 'Accept-Encoding, origin, Origin',
+      'aria-label': 'Vary header',
+    });
+    const badge = makeBadge('accept-encoding, origin', 'mk-badge-preview');
+    const evaluate = () => {
+      const raw = input.value;
+      if (/[\x00-\x1f\x7f]/.test(raw)) {
+        badge.textContent = 'Invalid Vary';
+        badge.className = 'mk-badge-experimental';
+        return;
+      }
+      const seen = new Set();
+      const out = [];
+      let star = false;
+      let bad = false;
+      for (const part of raw.split(',')) {
+        const tok = part.trim();
+        if (!tok) continue;
+        if (tok === '*') { star = true; continue; }
+        if (!/^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/.test(tok)) { bad = true; break; }
+        const lower = tok.toLowerCase();
+        if (!seen.has(lower)) { seen.add(lower); out.push(lower); }
+      }
+      if (bad) {
+        badge.textContent = 'Invalid Vary';
+        badge.className = 'mk-badge-experimental';
+      } else if (star) {
+        badge.textContent = 'Vary: *';
+        badge.className = 'mk-badge-experimental';
+      } else {
+        badge.textContent = out.length ? `Vary: ${out.join(', ')}` : 'Vary: (none)';
+        badge.className = 'mk-badge-preview';
+      }
+    };
+    input.addEventListener('input', evaluate);
+    evaluate();
+    host.append(el('div', { className: 'mk-preview-input-row' }, [input]), el('div', { className: 'mk-preview-card' }, [badge]));
+    return;
+  }
+
+  if (id === '@monok/download-trigger') {
+    const input = el('input', {
+      type: 'text',
+      className: 'mk-preview-input',
+      value: '../../quarterly:report?.csv',
+      'aria-label': 'Download filename',
+    });
+    const out = el('code', { className: 'mk-cli-code' });
+    const evaluate = () => {
+      const clean = input.value
+        .replace(/[\x00-\x1f\x7f\\/:*?"<>|]/g, '-')
+        .replace(/\.{2,}/g, '')
+        .replace(/-{2,}/g, '-')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .replace(/^[-.\s]+/, '')
+        .replace(/[-.\s]+$/, '');
+      const reserved = /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\..*)?$/i.test(clean);
+      out.textContent = !clean || reserved ? 'download.txt' : clean.slice(0, 128);
+    };
+    input.addEventListener('input', evaluate);
+    evaluate();
+    host.append(el('div', { className: 'mk-preview-input-row' }, [input]), el('div', { className: 'mk-preview-card' }, [out]));
+    return;
+  }
+
+  if (id === '@monok/content-encoding') {
+    const supported = ['br', 'gzip', 'identity'];
+    const input = el('input', {
+      type: 'text',
+      className: 'mk-preview-input',
+      value: 'gzip;q=0.8, br;q=1.0',
+      'aria-label': 'Accept-Encoding header',
+    });
+    const badge = makeBadge('br', 'mk-badge-preview');
+    const evaluate = () => {
+      const raw = input.value;
+      if (/[\r\n\0\x7f]/.test(raw)) { badge.textContent = 'Invalid header'; badge.className = 'mk-badge-experimental'; return; }
+      if (!raw.trim()) { badge.textContent = 'identity'; badge.className = 'mk-badge-preview'; return; }
+      const weights = new Map();
+      for (const part of raw.split(',')) {
+        const segs = part.trim().split(';');
+        const c = (segs[0] || '').trim().toLowerCase();
+        if (!/^(?:\*|[a-z0-9-]+)$/.test(c)) continue;
+        let q = 1;
+        for (let i = 1; i < segs.length; i += 1) {
+          const kv = segs[i].trim().split('=');
+          if (kv[0] && kv[0].trim().toLowerCase() === 'q' && kv[1] !== undefined) {
+            const n = Number(kv[1].trim());
+            if (!Number.isNaN(n) && n >= 0 && n <= 1) q = n;
+          }
+        }
+        weights.set(c, q);
+      }
+      let best = null;
+      let bestQ = -1;
+      const wild = weights.get('*');
+      for (const cand of supported) {
+        const eff = weights.has(cand) ? weights.get(cand) : (wild !== undefined ? wild : (cand === 'identity' ? 0.0001 : 0));
+        if (eff > 0 && eff > bestQ) { bestQ = eff; best = cand; }
+      }
+      badge.textContent = best || '406 Not Acceptable';
+      badge.className = best ? 'mk-badge-preview' : 'mk-badge-experimental';
+    };
+    input.addEventListener('input', evaluate);
+    evaluate();
+    host.append(el('div', { className: 'mk-preview-input-row' }, [input]), el('div', { className: 'mk-preview-card' }, [badge]));
+    return;
+  }
+
+  if (id === '@monok/csp-policy') {
+    const input = el('input', {
+      type: 'text',
+      className: 'mk-preview-input',
+      value: "default-src 'self'; script-src 'self' 'unsafe-inline'",
+      'aria-label': 'CSP header',
+    });
+    const badge = makeBadge('Findings', 'mk-badge-experimental');
+    const note = el('span', { className: 'mk-preview-card-meta' });
+    const evaluate = () => {
+      const raw = input.value;
+      const flags = [];
+      if (/unsafe-inline/i.test(raw)) flags.push('unsafe-inline');
+      if (/unsafe-eval/i.test(raw)) flags.push('unsafe-eval');
+      if (/\bscript-src[^;]*\*/i.test(raw)) flags.push('wildcard *');
+      if (/\bscript-src[^;]*data:/i.test(raw)) flags.push('data:');
+      if (flags.length === 0 && raw.trim()) {
+        badge.textContent = 'Strict CSP';
+        badge.className = 'mk-badge-preview';
+        note.textContent = 'No unsafe script-src flags detected';
+      } else {
+        badge.textContent = flags.length ? `${flags.length} finding(s)` : 'Empty';
+        badge.className = 'mk-badge-experimental';
+        note.textContent = flags.join(', ') || 'Enter a Content-Security-Policy header';
+      }
+    };
+    input.addEventListener('input', evaluate);
+    evaluate();
+    host.append(
+      el('div', { className: 'mk-preview-input-row' }, [input]),
+      el('div', { className: 'mk-preview-card' }, [el('div', { className: 'mk-preview-card-head' }, [badge, note])]),
+    );
+    return;
+  }
+
+  if (id === '@monok/safe-origin') {
+    const input = el('input', {
+      type: 'text',
+      className: 'mk-preview-input',
+      value: 'https://app.example.com',
+      'aria-label': 'Origin to validate',
+    });
+    const badge = makeBadge('Allowed', 'mk-badge-preview');
+    const note = el('span', { className: 'mk-preview-card-meta', textContent: 'Allowlist: https://app.example.com' });
+    const evaluate = () => {
+      const val = input.value.trim().toLowerCase();
+      const ok = val === 'https://app.example.com' || val === 'https://app.example.com:443';
+      badge.textContent = ok ? 'Allowed' : 'Blocked';
+      badge.className = ok ? 'mk-badge-preview' : 'mk-badge-experimental';
+    };
+    input.addEventListener('input', evaluate);
+    evaluate();
+    host.append(
+      el('div', { className: 'mk-preview-input-row' }, [input]),
+      el('div', { className: 'mk-preview-card' }, [el('div', { className: 'mk-preview-card-head' }, [badge, note])]),
+    );
+    return;
+  }
+
+  if (id === '@monok/range-header') {
+    const total = 1024;
+    const input = el('input', {
+      type: 'text',
+      className: 'mk-preview-input',
+      value: 'bytes=0-99',
+      'aria-label': 'Byte range header',
+    });
+    const badge = makeBadge('bytes 0-99/1024', 'mk-badge-preview');
+    const evaluate = () => {
+      const m = /^bytes=(\d*)-(\d*)$/i.exec(input.value.trim());
+      if (!m || (!m[1] && !m[2])) { badge.textContent = 'Invalid range'; badge.className = 'mk-badge-experimental'; return; }
+      let start = m[1] ? Number(m[1]) : Math.max(0, total - Number(m[2]));
+      let end = m[1] ? (m[2] ? Math.min(Number(m[2]), total - 1) : total - 1) : total - 1;
+      if (start > end || start >= total || Number.isNaN(start) || Number.isNaN(end)) {
+        badge.textContent = '416 Out of bounds';
+        badge.className = 'mk-badge-experimental';
+      } else {
+        badge.textContent = `bytes ${start}-${end}/${total} (${end - start + 1}B)`;
+        badge.className = 'mk-badge-preview';
+      }
+    };
+    input.addEventListener('input', evaluate);
+    evaluate();
+    host.append(el('div', { className: 'mk-preview-input-row' }, [input]), el('div', { className: 'mk-preview-card' }, [badge]));
+    return;
+  }
+
+  if (id === '@monok/http-status') {
+    const input = el('input', {
+      type: 'number',
+      className: 'mk-preview-input',
+      value: '429',
+      min: '100',
+      max: '599',
+      'aria-label': 'HTTP status code',
+    });
+    const badge = makeBadge('429 (4xx) · Retryable', 'mk-badge-experimental');
+    const evaluate = () => {
+      const code = Number(input.value);
+      if (!Number.isInteger(code) || code < 100 || code > 599) {
+        badge.textContent = 'Invalid status';
+        badge.className = 'mk-badge-experimental';
+        return;
+      }
+      const cls = `${Math.floor(code / 100)}xx`;
+      const retry = [408, 425, 429, 500, 502, 503, 504].includes(code);
+      badge.textContent = `${code} (${cls})${retry ? ' · Retryable' : ''}`;
+      badge.className = code >= 200 && code < 300 ? 'mk-badge-preview' : (code >= 400 ? 'mk-badge-experimental' : 'mk-badge-official');
+    };
+    input.addEventListener('input', evaluate);
+    evaluate();
+    host.append(el('div', { className: 'mk-preview-input-row' }, [input]), el('div', { className: 'mk-preview-card' }, [badge]));
+    return;
+  }
+
+  if (id === '@community/changelog-release-card') {
+    host.appendChild(
+      el('div', { className: 'mk-preview-card' }, [
+        el('div', { className: 'mk-preview-card-head' }, [
+          makeBadge('v0.2.0', 'mk-badge-official'),
+          el('span', { className: 'mk-preview-card-meta', textContent: '2026-12-26' }),
+        ]),
+        el('span', { className: 'mk-preview-card-title', textContent: 'Inline marketplace previews & in-page detail view' }),
+        el('p', { className: 'mk-preview-output', textContent: 'Browse live mini-previews directly in the catalog grid and test interactive sandboxes without popup overlays.' }),
       ]),
     );
     return;

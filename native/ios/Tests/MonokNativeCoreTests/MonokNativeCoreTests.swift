@@ -857,4 +857,20 @@ final class MonokNativeCoreTests: XCTestCase {
         XCTAssertNil(MonokHstsService.parse("max-age=31536000; max-age=100"))
         XCTAssertNil(MonokHstsService.parse("max-age=31536000\r\nX-Evil: 1"))
     }
+
+    func testVaryServiceParsesAndMergesHeaders() {
+        XCTAssertEqual(MonokVaryService.parse("Accept-Encoding, origin, Origin"), ["accept-encoding", "origin"])
+        XCTAssertEqual(MonokVaryService.parse("Origin, *"), ["*"])
+        XCTAssertEqual(MonokVaryService.merge("Accept-Encoding, Origin", "origin, Accept-Language"), "accept-encoding, origin, accept-language")
+        XCTAssertEqual(MonokVaryService.merge("Origin", "*"), "*")
+        XCTAssertNil(MonokVaryService.parse("Origin\r\nX-Evil: 1"))
+    }
+
+    func testHttpStatusServiceClassifiesAndDetectsRetryableCodes() {
+        XCTAssertEqual(MonokHttpStatusService.statusClass(200), "2xx")
+        XCTAssertEqual(MonokHttpStatusService.statusClass(503), "5xx")
+        XCTAssertNil(MonokHttpStatusService.statusClass(99))
+        XCTAssertTrue(MonokHttpStatusService.isRetryable(429))
+        XCTAssertFalse(MonokHttpStatusService.isRetryable(404))
+    }
 }

@@ -33,6 +33,7 @@ describe('Wave 77: SkeletonA11y & RFC 9110 Accept-Encoding negotiator', () => {
     expect(negotiateContentEncoding('br;q=0, gzip;q=0.5', ['br', 'gzip', 'identity'])).toBe('gzip');
     expect(negotiateContentEncoding('*;q=0', ['br', 'gzip', 'identity'])).toBeNull();
     expect(negotiateContentEncoding('', ['br', 'gzip', 'identity'])).toBe('identity');
+    expect(negotiateContentEncoding('identity;q=0;q=0', ['br', 'gzip', 'identity'])).toBeNull();
     expect(negotiateContentEncoding('br\r\nX-Evil: 1', ['br', 'identity'])).toBeNull();
   });
 

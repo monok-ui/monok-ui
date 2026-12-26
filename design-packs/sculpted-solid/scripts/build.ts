@@ -102,6 +102,10 @@ const componentFiles = [
   'content-encoding.css',
   'highlight-match.css',
   'hsts-header.css',
+  'vary-header.css',
+  'download-trigger.css',
+  'http-status.css',
+  'aspect-crop.css',
   'a11y-webview.css',
 ];
 const componentCssChunks: string[] = [];

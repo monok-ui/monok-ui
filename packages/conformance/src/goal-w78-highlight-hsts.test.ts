@@ -40,6 +40,13 @@ describe('Wave 78: HighlightMatch & RFC 6797 HSTS policy auditor', () => {
     expect(parseHstsHeader('max-age=31536000; max-age=100')).toBeNull();
     expect(parseHstsHeader('max-age=31536000; includeSubDomains=true')).toBeNull();
     expect(parseHstsHeader('max-age=31536000\r\nX-Evil: 1')).toBeNull();
+    expect(parseHstsHeader('max-age=31536000; ext="a;includeSubDomains"')?.includeSubDomains).toBe(false);
+    expect(parseHstsHeader('max-age=31536000; bad token')).toBeNull();
+    expect(parseHstsHeader('max-age=31536000;\tpreload')?.preload).toBe(true);
+    expect(splitHighlightSegments('İ foo bar', 'bar')).toEqual([
+      { text: 'İ foo ', matched: false },
+      { text: 'bar', matched: true },
+    ]);
   });
 
   it('renders SSR-safe React and Vue markup for HighlightText and HstsStatusBadge', async () => {

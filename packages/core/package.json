@@ -638,6 +638,22 @@
     "./hsts-header": {
       "types": "./dist/machines/hsts-header.d.ts",
       "import": "./dist/machines/hsts-header.js"
+    },
+    "./vary-header": {
+      "types": "./dist/machines/vary-header.d.ts",
+      "import": "./dist/machines/vary-header.js"
+    },
+    "./download-trigger": {
+      "types": "./dist/machines/download-trigger.d.ts",
+      "import": "./dist/machines/download-trigger.js"
+    },
+    "./http-status": {
+      "types": "./dist/machines/http-status.d.ts",
+      "import": "./dist/machines/http-status.js"
+    },
+    "./aspect-crop": {
+      "types": "./dist/machines/aspect-crop.d.ts",
+      "import": "./dist/machines/aspect-crop.js"
     }
   },
   "scripts": {

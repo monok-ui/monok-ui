@@ -893,6 +893,26 @@
       "types": "./dist/range-header-badge-register.d.ts",
       "import": "./dist/range-header-badge-register.js",
       "default": "./dist/range-header-badge-register.js"
+    },
+    "./link-rel-badge": {
+      "types": "./dist/link-rel-badge.d.ts",
+      "import": "./dist/link-rel-badge.js",
+      "default": "./dist/link-rel-badge.js"
+    },
+    "./link-rel-badge/register": {
+      "types": "./dist/link-rel-badge-register.d.ts",
+      "import": "./dist/link-rel-badge-register.js",
+      "default": "./dist/link-rel-badge-register.js"
+    },
+    "./encoding-badge": {
+      "types": "./dist/encoding-badge.d.ts",
+      "import": "./dist/encoding-badge.js",
+      "default": "./dist/encoding-badge.js"
+    },
+    "./encoding-badge/register": {
+      "types": "./dist/encoding-badge-register.d.ts",
+      "import": "./dist/encoding-badge-register.js",
+      "default": "./dist/encoding-badge-register.js"
     }
   },
   "files": [

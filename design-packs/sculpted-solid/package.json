@@ -99,6 +99,10 @@
     "./content-encoding.css": "./dist/content-encoding.css",
     "./highlight-match.css": "./dist/highlight-match.css",
     "./hsts-header.css": "./dist/hsts-header.css",
+    "./vary-header.css": "./dist/vary-header.css",
+    "./download-trigger.css": "./dist/download-trigger.css",
+    "./http-status.css": "./dist/http-status.css",
+    "./aspect-crop.css": "./dist/aspect-crop.css",
     "./a11y-webview.css": "./dist/a11y-webview.css",
     "./tokens.json": "./dist/tokens.native.json"
   },

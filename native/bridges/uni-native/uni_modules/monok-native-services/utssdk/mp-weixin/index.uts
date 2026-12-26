@@ -91,7 +91,9 @@ import {
   ParseByteRange,
   GetNextLinkUrl,
   NegotiateEncoding,
-  IsHstsPreloadEligible
+  IsHstsPreloadEligible,
+  MergeVaryHeaders,
+  IsRetryableHttpStatus
 } from '../interface.uts';
 
 export const triggerHaptic: TriggerHaptic = function (style: MonokHapticStyle): boolean {
@@ -999,4 +1001,30 @@ export const isHstsPreloadEligible: IsHstsPreloadEligible = function (header: st
     }
   }
   return hasAge && maxAge >= 31536000 && includeSub && preload;
+};
+
+export const mergeVaryHeaders: MergeVaryHeaders = function (first: string, second: string): string | null {
+  const tokenRe = /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/;
+  const seen: Record<string, boolean> = {};
+  const out: string[] = [];
+  for (const h of [first, second]) {
+    if (!h) continue;
+    if (/[\x00-\x1f\x7f]/.test(h)) return null;
+    for (const raw of h.split(',')) {
+      const tok = raw.trim();
+      if (!tok) continue;
+      if (tok === '*') return '*';
+      if (!tokenRe.test(tok)) return null;
+      const lower = tok.toLowerCase();
+      if (!Object.prototype.hasOwnProperty.call(seen, lower)) {
+        seen[lower] = true;
+        out.push(lower);
+      }
+    }
+  }
+  return out.join(', ');
+};
+
+export const isRetryableHttpStatus: IsRetryableHttpStatus = function (code: number): boolean {
+  return code === 408 || code === 425 || code === 429 || code === 500 || code === 502 || code === 503 || code === 504;
 };

@@ -399,6 +399,67 @@
       }
     },
     {
+      "id": "@monok/aspect-crop",
+      "name": "Responsive Focal-Point Crop Calculator",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/aspect-crop.manifest.json",
+      "ai": {
+        "summary": "Zero-DOM cover-crop rectangle and CSS object-position calculator that clamps focal coordinates to [0, 1] and guards against zero or non-finite image dimensions.",
+        "useWhen": [
+          "Framing responsive avatars, hero thumbnails, and media cards consistently across Web, React Native, and mini-programs"
+        ],
+        "avoidWhen": [
+          "Running client-side raster image editing or binary decoding"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "core-es2022",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/async-validator",
       "name": "Race-Free Async Field Validator",
       "version": "0.2.0",
@@ -935,6 +996,49 @@
         ],
         "composition": [
           "Pair date strings with @monok-ui/core ./relative-time or copy feedback with ./toast"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "community",
+        "records": []
+      }
+    },
+    {
+      "id": "@community/changelog-release-card",
+      "name": "Changelog Release Card",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok Community Example",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/changelog-release-card.manifest.json",
+      "ai": {
+        "summary": "Zero-blur release changelog card with monospace version pill, tabular publish date, category tags, RTL logical CSS, and forced-colors mode.",
+        "useWhen": [
+          "Displaying product release notes, SDK updates, and patch summaries inside docs sites or dashboards"
+        ],
+        "avoidWhen": [
+          "Rendering full long-form Markdown release posts (use a docs page or article layout)"
         ]
       },
       "implementations": [
@@ -2030,6 +2134,67 @@
       ],
       "verification": {
         "highestTier": "community",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/download-trigger",
+      "name": "Safe Download Trigger",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/download-trigger.manifest.json",
+      "ai": {
+        "summary": "Zero-DOM download descriptor and trigger modeled after Ark UI v5 DownloadTrigger. Sanitizes filenames against path traversal, Windows reserved names, and control chars while validating MIME essence tokens.",
+        "useWhen": [
+          "Offering safe file export and download buttons across web dashboards and docs sites"
+        ],
+        "avoidWhen": [
+          "Streaming large binary uploads (use FileUpload)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "core-es2022",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
         "records": []
       }
     },
@@ -3353,6 +3518,67 @@
       }
     },
     {
+      "id": "@monok/http-status",
+      "name": "RFC 9110 HTTP Status Classifier",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/http-status.manifest.json",
+      "ai": {
+        "summary": "Zero-DOM ES2022 RFC 9110 Section 15 HTTP status code classifier (1xx–5xx) with retryable-code detection (408/425/429/500/502/503/504). Mirrored by MonokHttpStatusService (#50).",
+        "useWhen": [
+          "Rendering network status badges or deciding automatic retry policies across Web, Node, RN, and mini-programs"
+        ],
+        "avoidWhen": [
+          "Parsing Retry-After delay headers (use @monok/retry-after)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "core-es2022",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/i18n-provider",
       "name": "Monok I18n & RTL Direction Provider",
       "version": "0.2.0",
@@ -4303,6 +4529,49 @@
       }
     },
     {
+      "id": "@community/media-focal-card",
+      "name": "Media Focal-Point Card",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok Community Example",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/media-focal-card.manifest.json",
+      "ai": {
+        "summary": "Zero-blur responsive media card displaying an aspect-ratio stage with a clamped focal-point indicator dot, RTL logical CSS, and forced-colors mode.",
+        "useWhen": [
+          "Previewing focal-point coordinates and responsive crop framing for thumbnails or hero banners"
+        ],
+        "avoidWhen": [
+          "Building a full raster image cropping editor with canvas exports"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "community",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/media-hooks",
       "name": "SSR-Safe Media, Clipboard & Viewport Hooks",
       "version": "0.2.0",
@@ -4614,7 +4883,7 @@
       "author": "Monok UI Core Team",
       "manifestPath": "manifests/native-services.manifest.json",
       "ai": {
-        "summary": "Shared Swift/Kotlin MonokNativeCore services (48 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, AppMeta version/build/channel/semver, Battery level/state/low-battery threshold, Crypto SHA-256/UUID/CSPRNG, DeviceInfo brand/model/OS/emulator/formFactor, Accessibility screenReader/reduceMotion/boldText/fontScale, Keyboard IME inset/animation tracker, read-only PermissionStatus normalizer, safe DeepLinkParser URI validator, StorageEnvelope key/size/TTL validator, WCAG 2.1 ContrastService exact 0.04045, strict Gregorian ISO DateFormatService, PrivacyMaskService PII/secret redactor, SlugService URL slug/safe filename sanitizer, CsvEscapeService OWASP formula-safe RFC 4180 CSV serializer, DurationService humanized ms formatter, SemverService full SemVer 2.0.0 comparator, RetryAfterService RFC 9110 parser, JsonPointerService RFC 6901 prototype-pollution-safe parser, Base64UrlService RFC 4648 UTF-8 codec, HttpHeaderService RFC 9110 CRLF-safe header/Cache-Control parser, ETagService RFC 9110 weak/If-None-Match matcher, MimeService RFC 9110 active-content inline guard, AcceptLanguageService RFC 9110 q-value negotiator, OriginService W3C exact Origin triple matcher, CspPolicyService W3C CSP Level 3 directive auditor, RangeHeaderService RFC 9110 single byte-range parser, LinkHeaderService RFC 8288 quote-aware Link parser, EncodingService RFC 9110 Accept-Encoding negotiator, and HstsService RFC 6797 Strict-Transport-Security preload auditor) bridged 48/48 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 49/49 warning-free tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 297/297 JVM assertions) cores are verified live on macOS Tahoe.",
+        "summary": "Shared Swift/Kotlin MonokNativeCore services (50 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, AppMeta version/build/channel/semver, Battery level/state/low-battery threshold, Crypto SHA-256/UUID/CSPRNG, DeviceInfo brand/model/OS/emulator/formFactor, Accessibility screenReader/reduceMotion/boldText/fontScale, Keyboard IME inset/animation tracker, read-only PermissionStatus normalizer, safe DeepLinkParser URI validator, StorageEnvelope key/size/TTL validator, WCAG 2.1 ContrastService exact 0.04045, strict Gregorian ISO DateFormatService, PrivacyMaskService PII/secret redactor, SlugService URL slug/safe filename sanitizer, CsvEscapeService OWASP formula-safe RFC 4180 CSV serializer, DurationService humanized ms formatter, SemverService full SemVer 2.0.0 comparator, RetryAfterService RFC 9110 parser, JsonPointerService RFC 6901 prototype-pollution-safe parser, Base64UrlService RFC 4648 UTF-8 codec, HttpHeaderService RFC 9110 CRLF-safe header/Cache-Control parser, ETagService RFC 9110 weak/If-None-Match matcher, MimeService RFC 9110 active-content inline guard, AcceptLanguageService RFC 9110 q-value negotiator, OriginService W3C exact Origin triple matcher, CspPolicyService W3C CSP Level 3 directive auditor, RangeHeaderService RFC 9110 single byte-range parser, LinkHeaderService RFC 8288 quote-aware Link parser, EncodingService RFC 9110 Accept-Encoding negotiator, HstsService RFC 6797 Strict-Transport-Security preload auditor, VaryService RFC 9110 Vary header parser/merger, and HttpStatusService RFC 9110 status classifier) bridged 50/50 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 51/51 warning-free tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 307/307 JVM assertions) cores are verified live on macOS Tahoe.",
         "useWhen": [
           "Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program",
           "Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees"
@@ -4638,7 +4907,7 @@
           "distribution": "source",
           "maturity": "preview",
           "requiresNativeRebuild": true,
-          "fallback": "Verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, arm64+x86_64 iPhoneSimulator26.5.sdk, 49/49 warning-free swift test passing across 48/48 modules incl. HstsService); physical device check still required for stable."
+          "fallback": "Verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, arm64+x86_64 iPhoneSimulator26.5.sdk, 51/51 warning-free swift test passing across 50/50 modules incl. HttpStatusService); physical device check still required for stable."
         },
         {
           "id": "kotlin-android-core",
@@ -4650,7 +4919,7 @@
           "distribution": "source",
           "maturity": "preview",
           "requiresNativeRebuild": true,
-          "fallback": "Compiled cleanly on macOS Tahoe with kotlinc + JDK 17 + Android SDK 36 (android.jar, -Werror 0 warnings, 297/297 JVM assertions across 48/48 modules incl. HstsService); runtime check still required for stable."
+          "fallback": "Compiled cleanly on macOS Tahoe with kotlinc + JDK 17 + Android SDK 36 (android.jar, -Werror 0 warnings, 307/307 JVM assertions across 50/50 modules incl. HttpStatusService); runtime check still required for stable."
         },
         {
           "id": "rn-expo-ios",
@@ -4662,7 +4931,7 @@
           "distribution": "package",
           "maturity": "experimental",
           "requiresNativeRebuild": true,
-          "fallback": "Experimental — pending Tahoe Xcode live build; JS adapters (48/48 parity) degrade gracefully without throwing when absent."
+          "fallback": "Experimental — pending Tahoe Xcode live build; JS adapters (50/50 parity) degrade gracefully without throwing when absent."
         },
         {
           "id": "uni-uts-mp-weixin",
@@ -12409,6 +12678,67 @@
       ],
       "verification": {
         "highestTier": "community",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/vary-header",
+      "name": "RFC 9110 Vary Header Parser",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/vary-header.manifest.json",
+      "ai": {
+        "summary": "Zero-DOM ES2022 RFC 9110 Section 12.5.5 Vary response header parser, deduplicator, and merger with wildcard detection and CRLF/token guards. Mirrored by MonokVaryService (#49).",
+        "useWhen": [
+          "Auditing and merging HTTP Vary cache keys across CDN configs, API gateways, and diagnostics UIs"
+        ],
+        "avoidWhen": [
+          "Parsing Cache-Control directives (use @monok/http-header)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "core-es2022",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
         "records": []
       }
     },

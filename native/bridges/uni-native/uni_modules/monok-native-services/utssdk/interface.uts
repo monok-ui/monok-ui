@@ -416,3 +416,7 @@ export type GetNextLinkUrl = (header: string) => string | null;
 export type NegotiateEncoding = (header: string, supported: string[]) => string | null;
 
 export type IsHstsPreloadEligible = (header: string) => boolean;
+
+export type MergeVaryHeaders = (first: string, second: string) => string | null;
+
+export type IsRetryableHttpStatus = (code: number) => boolean;

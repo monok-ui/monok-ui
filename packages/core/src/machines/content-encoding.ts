@@ -1,7 +1,7 @@
 /**
  * Zero-DOM ES2022 RFC 9110 Section 12.5.3 `Accept-Encoding` negotiator.
- * Honors `q=` quality weights (0..1), explicit `q=0` exclusions before wildcard `*`,
- * and prefers server order on equal weights.
+ * Honors `q=` quality weights (0..1), rejects duplicate `q=` parameters,
+ * applies explicit `q=0` exclusions before wildcard `*`, and prefers server order on ties.
  */
 
 const Q_RE = /^(?:0(?:\.\d{0,3})?|1(?:\.0{0,3})?)$/;
@@ -16,6 +16,7 @@ export function negotiateContentEncoding(
   if (/[\r\n\0\x7f]/.test(header)) return null;
 
   const weights = new Map<string, number>();
+  let validRanges = 0;
   for (const rawItem of header.split(',')) {
     const item = rawItem.trim();
     if (!item) continue;
@@ -23,6 +24,7 @@ export function negotiateContentEncoding(
     const coding = (parts[0] ?? '').trim().toLowerCase();
     if (!CODING_RE.test(coding)) continue;
     let q = 1;
+    let seenQ = false;
     let ok = true;
     for (let i = 1; i < parts.length; i += 1) {
       const p = (parts[i] ?? '').trim();
@@ -32,12 +34,18 @@ export function negotiateContentEncoding(
       const k = p.slice(0, eq).trim().toLowerCase();
       const v = p.slice(eq + 1).trim();
       if (k === 'q') {
-        if (!Q_RE.test(v)) { ok = false; break; }
+        if (seenQ || !Q_RE.test(v)) { ok = false; break; }
+        seenQ = true;
         q = Number(v);
       }
     }
-    if (ok) weights.set(coding, q);
+    if (ok) {
+      validRanges += 1;
+      weights.set(coding, q);
+    }
   }
+
+  if (validRanges === 0) return null;
 
   let bestCoding: string | null = null;
   let bestQ = -1;

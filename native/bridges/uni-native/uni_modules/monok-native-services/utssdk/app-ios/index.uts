@@ -97,7 +97,9 @@ import {
   ParseByteRange,
   GetNextLinkUrl,
   NegotiateEncoding,
-  IsHstsPreloadEligible
+  IsHstsPreloadEligible,
+  MergeVaryHeaders,
+  IsRetryableHttpStatus
 } from '../interface.uts';
 import {
   MonokHapticsService,
@@ -786,4 +788,12 @@ export const negotiateEncoding: NegotiateEncoding = function (header: string, su
 
 export const isHstsPreloadEligible: IsHstsPreloadEligible = function (header: string): boolean {
   return MonokHstsService.isPreloadEligible(header);
+};
+
+export const mergeVaryHeaders: MergeVaryHeaders = function (first: string, second: string): string | null {
+  return MonokVaryService.merge(first, second);
+};
+
+export const isRetryableHttpStatus: IsRetryableHttpStatus = function (code: number): boolean {
+  return MonokHttpStatusService.isRetryable(code);
 };

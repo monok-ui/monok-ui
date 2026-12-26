@@ -620,3 +620,23 @@ export {
   type MonokResolvedByteRange,
   type MonokRangeHeaderState,
 } from './range-header-badge.js';
+export {
+  MONOK_LINK_REL_BADGE_TAG,
+  MonokLinkRelBadgeElement,
+  parseMonokLinkHeader,
+  getMonokPaginationLinks,
+  registerMonokLinkRelBadge,
+  type MonokParsedWebLink,
+  type MonokPaginationLinks,
+  type MonokLinkRelState,
+} from './link-rel-badge.js';
+export {
+  MONOK_ENCODING_BADGE_TAG,
+  MonokEncodingBadgeElement,
+  parseMonokAcceptEncoding,
+  negotiateMonokContentEncoding,
+  registerMonokEncodingBadge,
+  type MonokAcceptEncodingRange,
+  type MonokContentEncodingOptions,
+  type MonokEncodingState,
+} from './encoding-badge.js';

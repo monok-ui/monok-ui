@@ -72,6 +72,7 @@ import {
   getMpTargetCapabilities,
   isValidIsoDate,
   isMpAllowedOrigin,
+  isMpHstsPreloadEligible,
   isValidMpHttpHeaderName,
   isValidMpHttpHeaderValue,
   maskMpEmail,
@@ -91,6 +92,7 @@ import {
   parseMpContentDispositionFilename,
   parseMpCspPolicy,
   parseMpETag,
+  parseMpHstsHeader,
   parseMpLinkHeader,
   parseMpMimeType,
   parseMpSafeOrigin,
@@ -102,6 +104,7 @@ import {
   sanitizeMpFilename,
   serializeMpCsvRow,
   slugifyMp,
+  splitMpHighlightSegments,
   truncateMpEnd,
   truncateMpMiddle,
   validateField,
@@ -4322,5 +4325,94 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     // Reject CRLF/NUL/DEL/C0 controls
     expect(negotiateMpContentEncoding('gzip\r\nX-Inject: 1', ['gzip'])).toBeNull();
     expect(negotiateMpContentEncoding('gzip\x00', ['gzip'])).toBeNull();
+  });
+
+  it('hardens angle-bracket delimiters, quoted-pair escapes, and malformed-only encoding headers (MUI-H-192)', () => {
+    // RFC 8288 allows , and ; inside <...> URI references
+    expect(parseMpLinkHeader('<https://api.example.com/a,b;c=1>; rel="next"')).toEqual([
+      { url: 'https://api.example.com/a,b;c=1', rel: 'next', title: null },
+    ]);
+    // Nested angle brackets inside URI rejected
+    expect(parseMpLinkHeader('<https://a><https://b>; rel="next"')).toEqual([]);
+    // Non-empty malformed-only Accept-Encoding must NOT silently fall back to identity
+    expect(negotiateMpContentEncoding('identity;q=0;q=0', ['br', 'gzip', 'identity'])).toBeNull();
+    expect(negotiateMpContentEncoding('gzip;q=999', ['br', 'gzip', 'identity'])).toBeNull();
+  });
+
+  it('splits XSS-safe highlight segments with interval merging, zero RegExp injection, and Unicode safety', () => {
+    expect(splitMpHighlightSegments('', 'foo')).toEqual([]);
+    expect(splitMpHighlightSegments('Hello world', '   ')).toEqual([
+      { text: 'Hello world', matched: false },
+    ]);
+    // RegExp metacharacters treated literally
+    expect(splitMpHighlightSegments('price is $10.00 (USD)', '$10.00')).toEqual([
+      { text: 'price is ', matched: false },
+      { text: '$10.00', matched: true },
+      { text: ' (USD)', matched: false },
+    ]);
+    // Overlapping / adjacent terms merged deterministically
+    expect(splitMpHighlightSegments('monok-ui kit', ['monok', 'ok-ui'])).toEqual([
+      { text: 'monok-ui', matched: true },
+      { text: ' kit', matched: false },
+    ]);
+    // Whole-word & case-sensitive options
+    expect(splitMpHighlightSegments('cat catalog Cat', 'cat', { wholeWord: true })).toEqual([
+      { text: 'cat', matched: true },
+      { text: ' catalog ', matched: false },
+      { text: 'Cat', matched: true },
+    ]);
+    expect(splitMpHighlightSegments('Cat cat', 'cat', { caseSensitive: true })).toEqual([
+      { text: 'Cat ', matched: false },
+      { text: 'cat', matched: true },
+    ]);
+    // Expanding Unicode lowercase (İ -> i\u0307) must NOT drift slice offsets
+    expect(splitMpHighlightSegments('İSTANBUL monok', 'monok')).toEqual([
+      { text: 'İSTANBUL ', matched: false },
+      { text: 'monok', matched: true },
+    ]);
+    // Surrogate-pair word boundary check
+    expect(splitMpHighlightSegments('🚀cat🚀', 'cat', { wholeWord: true })).toEqual([
+      { text: '🚀', matched: false },
+      { text: 'cat', matched: true },
+      { text: '🚀', matched: false },
+    ]);
+  });
+
+  it('strictly parses RFC 6797 HSTS headers and preload eligibility in hsts-header', () => {
+    expect(parseMpHstsHeader('max-age=31536000; includeSubDomains; preload')).toEqual({
+      maxAge: 31536000,
+      includeSubDomains: true,
+      preload: true,
+      preloadEligible: true,
+    });
+    expect(isMpHstsPreloadEligible('max-age="63072000"; includeSubDomains; preload')).toBe(true);
+    expect(isMpHstsPreloadEligible('max-age=31535999; includeSubDomains; preload')).toBe(false);
+    expect(isMpHstsPreloadEligible('max-age=31536000; includeSubDomains')).toBe(false);
+
+    // Quote-aware semicolon splitting prevents spoofed includeSubDomains
+    expect(parseMpHstsHeader('max-age=31536000; ext="a;includeSubDomains"; preload')).toEqual({
+      maxAge: 31536000,
+      includeSubDomains: false,
+      preload: true,
+      preloadEligible: false,
+    });
+    // HTAB allowed per RFC 9110 §5.5
+    expect(parseMpHstsHeader('max-age=31536000;\tincludeSubDomains')).toEqual({
+      maxAge: 31536000,
+      includeSubDomains: true,
+      preload: false,
+      preloadEligible: false,
+    });
+
+    // Strict rejections
+    expect(parseMpHstsHeader('includeSubDomains; preload')).toBeNull();
+    expect(parseMpHstsHeader('max-age=100; max-age=200')).toBeNull();
+    expect(parseMpHstsHeader('max-age=100; includeSubDomains=true')).toBeNull();
+    expect(parseMpHstsHeader('max-age=100; preload=1')).toBeNull();
+    expect(parseMpHstsHeader('max-age=100; bad token')).toBeNull();
+    expect(parseMpHstsHeader('max-age=100\r\nX-Inject: 1')).toBeNull();
+    expect(parseMpHstsHeader('max-age=100\x00')).toBeNull();
+    expect(parseMpHstsHeader('max-age=99999999999999999999')).toBeNull();
+    expect(parseMpHstsHeader('max-age=100; ext="unterminated')).toBeNull();
   });
 });

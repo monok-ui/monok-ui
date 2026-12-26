@@ -13,11 +13,19 @@ export interface MonokResolvedByteRange {
 
 const SINGLE_RANGE_RE = /^bytes=(\d*)-(\d*)$/i;
 
+function trimHttpOws(value: string): string {
+  let start = 0;
+  let end = value.length;
+  while (start < end && (value[start] === ' ' || value[start] === '\t')) start += 1;
+  while (end > start && (value[end - 1] === ' ' || value[end - 1] === '\t')) end -= 1;
+  return value.slice(start, end);
+}
+
 /**
  * RFC 9110 Section 14.1.2 HTTP `Range: bytes=...` single-range parser.
  * Supports explicit (`bytes=0-99`), open-ended (`bytes=500-`), and suffix (`bytes=-200`) specs.
  * Rejects CRLF/NUL/DEL/C0 controls, non-bytes units, inverted intervals, overflow, `bytes=-`,
- * `bytes=-0`, multi-range specs, and non-positive or non-safe `totalLength`.
+ * `bytes=-0`, multi-range specs, non-ASCII OWS stripping, and non-positive or non-safe `totalLength`.
  */
 export function parseMonokByteRangeHeader(
   header: string | null | undefined,
@@ -27,7 +35,7 @@ export function parseMonokByteRangeHeader(
   if (/[\x00-\x08\x0a-\x1f\x7f]/.test(header)) return null;
   if (!Number.isSafeInteger(totalLength) || totalLength <= 0) return null;
 
-  const trimmed = header.trim();
+  const trimmed = trimHttpOws(header);
   const match = SINGLE_RANGE_RE.exec(trimmed);
   if (!match) return null;
 

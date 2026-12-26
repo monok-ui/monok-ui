@@ -33,6 +33,14 @@ function hasUnsafeHeaderControlChars(value: string): boolean {
   return /[\x00-\x08\x0a-\x1f\x7f]/.test(value);
 }
 
+function trimHttpOws(value: string): string {
+  let start = 0;
+  let end = value.length;
+  while (start < end && (value[start] === ' ' || value[start] === '\t')) start += 1;
+  while (end > start && (value[end - 1] === ' ' || value[end - 1] === '\t')) end -= 1;
+  return value.slice(start, end);
+}
+
 /**
  * W3C CSP Level 3 directive parser.
  * Rejects CRLF/NUL/DEL/C0 control characters and preserves the first directive on duplicates (§2.2.1).
@@ -42,9 +50,9 @@ export function parseMonokCspPolicy(header: string | null | undefined): MonokCsp
   const seen = new Set<string>();
   const out: MonokCspDirective[] = [];
   for (const part of header.split(';')) {
-    const trimmed = part.trim();
+    const trimmed = trimHttpOws(part);
     if (!trimmed) continue;
-    const tokens = trimmed.split(/\s+/);
+    const tokens = trimmed.split(/[ \t]+/);
     const name = (tokens[0] ?? '').toLowerCase();
     if (!DIRECTIVE_NAME_RE.test(name)) continue;
     if (seen.has(name)) continue;
@@ -73,9 +81,9 @@ export function auditMonokCspPolicy(header: string | null | undefined): MonokCsp
   const seen = new Set<string>();
   const directives: MonokCspDirective[] = [];
   for (const part of header.split(';')) {
-    const trimmed = part.trim();
+    const trimmed = trimHttpOws(part);
     if (!trimmed) continue;
-    const tokens = trimmed.split(/\s+/);
+    const tokens = trimmed.split(/[ \t]+/);
     const name = (tokens[0] ?? '').toLowerCase();
     if (!DIRECTIVE_NAME_RE.test(name)) continue;
     if (seen.has(name)) {
@@ -102,7 +110,7 @@ export function auditMonokCspPolicy(header: string | null | undefined): MonokCsp
     if (lower.includes('*')) {
       findings.push({ code: 'wildcard-script', directive: directiveName });
     }
-    if (lower.includes('data:')) {
+    if (lower.some((v) => v === 'data:' || v.startsWith('data:'))) {
       findings.push({ code: 'data-script', directive: directiveName });
     }
   };

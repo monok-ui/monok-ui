@@ -31,6 +31,7 @@ import {
   MONOK_DISCLOSURE_GROUP_TAG,
   MONOK_EDITABLE_TAG,
   MONOK_EMPTY_STATE_TAG,
+  MONOK_ENCODING_BADGE_TAG,
   MONOK_ERROR_SUMMARY_TAG,
   MONOK_FIELDSET_TAG,
   MONOK_FILE_SIZE_TAG,
@@ -42,6 +43,7 @@ import {
   MONOK_JSON_PATH_PILL_TAG,
   MONOK_JSON_TREE_TAG,
   MONOK_KBD_SHORTCUT_TAG,
+  MONOK_LINK_REL_BADGE_TAG,
   MONOK_LIVE_REGION_TAG,
   MONOK_MARQUEE_TAG,
   MONOK_MASKED_VALUE_TAG,
@@ -303,9 +305,15 @@ import {
   type MonokRatingElement,
   type MonokReadMoreElement,
   auditMonokCspPolicy,
+  getMonokPaginationLinks,
+  negotiateMonokContentEncoding,
+  parseMonokAcceptEncoding,
   parseMonokByteRangeHeader,
   parseMonokCspPolicy,
+  parseMonokLinkHeader,
   registerMonokCspAuditBadge,
+  registerMonokEncodingBadge,
+  registerMonokLinkRelBadge,
   registerMonokOriginTrustBadge,
   registerMonokRangeHeaderBadge,
   parseMonokAcceptLanguage,
@@ -314,6 +322,8 @@ import {
   isMonokAllowedOrigin,
   type MonokAcceptLanguageBadgeElement,
   type MonokCspAuditBadgeElement,
+  type MonokEncodingBadgeElement,
+  type MonokLinkRelBadgeElement,
   type MonokOriginTrustBadgeElement,
   type MonokRangeHeaderBadgeElement,
   type MonokReadMoreToggleDetail,
@@ -8551,5 +8561,142 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     badge.remove();
     badge.setAttribute('header', 'bytes=0-10');
     expect(badge.getAttribute('data-state')).toBe('invalid');
+  });
+
+  it('hardens HTTP OWS trimming and data: prefix detection in csp-audit-badge & range-header-badge (MUI-H-192)', () => {
+    // Reject NBSP / non-ASCII whitespace rather than treating it as HTTP OWS
+    expect(parseMonokCspPolicy("default-src\u00a0'self'")).toEqual([]);
+    expect(auditMonokCspPolicy("default-src 'self'; script-src data:text/javascript,alert(1)").findings).toEqual([
+      { code: 'data-script', directive: 'script-src' },
+    ]);
+    expect(parseMonokByteRangeHeader('\u00a0bytes=0-10', 1000)).toBeNull();
+    expect(parseMonokByteRangeHeader('\ufeffbytes=0-10', 1000)).toBeNull();
+    expect(parseMonokByteRangeHeader('\tbytes=0-10\t', 1000)).toEqual({
+      start: 0,
+      end: 10,
+      length: 11,
+      contentRange: 'bytes 0-10/1000',
+    });
+  });
+
+  it('parses RFC 8288 Link headers with quote/angle awareness and scheme/control guards in mk-wc-link-rel-badge', () => {
+    registerMonokLinkRelBadge();
+
+    const header =
+      '<https://api.example.com/items?page=2,a;b=1>; rel="next preload"; title="Next, page", ' +
+      '<https://api.example.com/items?page=1>; rel="prev"; title="Back \\"1\\""';
+    expect(parseMonokLinkHeader(header)).toEqual([
+      { url: 'https://api.example.com/items?page=2,a;b=1', rel: 'next', title: 'Next, page' },
+      { url: 'https://api.example.com/items?page=2,a;b=1', rel: 'preload', title: 'Next, page' },
+      { url: 'https://api.example.com/items?page=1', rel: 'prev', title: 'Back "1"' },
+    ]);
+    expect(getMonokPaginationLinks(header)).toEqual({
+      next: 'https://api.example.com/items?page=2,a;b=1',
+      prev: 'https://api.example.com/items?page=1',
+      first: null,
+      last: null,
+    });
+
+    // Reject dangerous schemes (incl. obfuscated), CRLF/NUL/DEL, unclosed quotes, and nested angle brackets
+    expect(parseMonokLinkHeader('<javascript:alert(1)>; rel="next"')).toEqual([]);
+    expect(parseMonokLinkHeader('<java\tscript:alert(1)>; rel="next"')).toEqual([]);
+    expect(parseMonokLinkHeader('<data:text/html,hi>; rel="next"')).toEqual([]);
+    expect(parseMonokLinkHeader('<vbscript:msgbox(1)>; rel="next"')).toEqual([]);
+    expect(parseMonokLinkHeader('<https://a><https://b>; rel="next"')).toEqual([]);
+    expect(parseMonokLinkHeader('<https://example.com>; rel="next"\r\nX-Inject: 1')).toEqual([]);
+    expect(parseMonokLinkHeader('<https://example.com>; rel="next"\x00')).toEqual([]);
+    expect(parseMonokLinkHeader('<https://example.com>; rel="unterminated')).toEqual([]);
+    expect(parseMonokLinkHeader('<https://example.com/a>; rel="next"; rel="evil"')).toEqual([
+      { url: 'https://example.com/a', rel: 'next', title: null },
+    ]);
+
+    const badge = document.createElement(MONOK_LINK_REL_BADGE_TAG) as MonokLinkRelBadgeElement;
+    badge.setAttribute('header', header);
+    badge.setAttribute('rel', 'next');
+    const statusPart = document.createElement('span');
+    statusPart.setAttribute('data-part', 'status');
+    const summaryPart = document.createElement('span');
+    summaryPart.setAttribute('data-part', 'summary');
+    badge.append(statusPart, summaryPart);
+    document.body.appendChild(badge);
+
+    expect(Array.from(badge.children)).toEqual([statusPart, summaryPart]);
+    expect(badge.getAttribute('data-scope')).toBe('link-rel-badge');
+    expect(badge.getAttribute('data-state')).toBe('valid');
+    expect(badge.getAttribute('data-valid')).toBe('true');
+    expect(badge.getAttribute('data-link-count')).toBe('1');
+    expect(statusPart.textContent).toBe('rel=next');
+    expect(summaryPart.textContent).toBe('https://api.example.com/items?page=2,a;b=1');
+    expect(summaryPart.hidden).toBe(false);
+
+    badge.setAttribute('header', '<javascript:alert(1)>; rel="next"');
+    expect(badge.getAttribute('data-state')).toBe('invalid');
+    expect(badge.getAttribute('data-valid')).toBe('false');
+    expect(statusPart.textContent).toBe('Invalid link');
+    expect(summaryPart.hidden).toBe(true);
+
+    badge.setAttribute('header', '');
+    expect(badge.getAttribute('data-state')).toBe('empty');
+    expect(statusPart.textContent).toBe('No links');
+
+    // Idempotent registration & disconnected guard
+    expect(registerMonokLinkRelBadge()).toBe(false);
+    badge.remove();
+    badge.setAttribute('header', header);
+    expect(badge.getAttribute('data-state')).toBe('empty');
+  });
+
+  it('negotiates RFC 9110 Accept-Encoding in mk-wc-encoding-badge', () => {
+    registerMonokEncodingBadge();
+
+    expect(parseMonokAcceptEncoding('br;q=1.0, gzip;q=0.8, *;q=0')).toEqual([
+      { coding: 'br', quality: 1 },
+      { coding: 'gzip', quality: 0.8 },
+      { coding: '*', quality: 0 },
+    ]);
+    // Reject duplicate q=, CRLF/NUL, and non-empty malformed header fallback
+    expect(parseMonokAcceptEncoding('gzip;q=0.9;q=0.1, br;q=0.5')).toEqual([
+      { coding: 'br', quality: 0.5 },
+    ]);
+    expect(negotiateMonokContentEncoding('identity;q=0;q=0', ['br', 'gzip', 'identity'])).toBeNull();
+    expect(negotiateMonokContentEncoding('gzip\r\nX-Inject: 1', ['gzip'])).toBeNull();
+    expect(negotiateMonokContentEncoding('gzip\x00', ['gzip'])).toBeNull();
+    // Honor q=0 before *
+    expect(negotiateMonokContentEncoding('*, br;q=0', ['br', 'gzip'])).toBe('gzip');
+    expect(negotiateMonokContentEncoding('gzip, br', ['br', 'gzip'])).toBe('br');
+    expect(negotiateMonokContentEncoding('gzip, br', ['br', 'gzip'], { tieBreak: 'client' })).toBe('gzip');
+    expect(negotiateMonokContentEncoding('', ['br', 'gzip'])).toBeNull();
+    expect(negotiateMonokContentEncoding('', ['br', 'gzip', 'identity'])).toBe('identity');
+
+    const badge = document.createElement(MONOK_ENCODING_BADGE_TAG) as MonokEncodingBadgeElement;
+    badge.setAttribute('header', '*, br;q=0, identity;q=0');
+    badge.setAttribute('supported', 'br,gzip,identity');
+    const encodingPart = document.createElement('span');
+    encodingPart.setAttribute('data-part', 'encoding');
+    const statusPart = document.createElement('span');
+    statusPart.setAttribute('data-part', 'status');
+    badge.append(encodingPart, statusPart);
+    document.body.appendChild(badge);
+
+    expect(Array.from(badge.children)).toEqual([encodingPart, statusPart]);
+    expect(badge.getAttribute('data-scope')).toBe('encoding-badge');
+    expect(badge.getAttribute('data-state')).toBe('matched');
+    expect(badge.getAttribute('data-matched')).toBe('true');
+    expect(badge.getAttribute('data-encoding')).toBe('gzip');
+    expect(encodingPart.textContent).toBe('gzip');
+    expect(statusPart.textContent).toBe('Negotiated');
+
+    badge.setAttribute('header', 'br;q=0, gzip;q=0, identity;q=0');
+    expect(badge.getAttribute('data-state')).toBe('none');
+    expect(badge.getAttribute('data-matched')).toBe('false');
+    expect(badge.hasAttribute('data-encoding')).toBe(false);
+    expect(encodingPart.textContent).toBe('No match');
+    expect(statusPart.textContent).toBe('406');
+
+    // Idempotent registration & disconnected guard
+    expect(registerMonokEncodingBadge()).toBe(false);
+    badge.remove();
+    badge.setAttribute('header', 'br');
+    expect(badge.getAttribute('data-state')).toBe('none');
   });
 });

@@ -652,5 +652,13 @@ class MonokRnNativeModule : Module() {
         Function("isHstsPreloadEligible") { header: String ->
             MonokHstsService.isPreloadEligible(header)
         }
+
+        Function("mergeVaryHeaders") { first: String, second: String ->
+            MonokVaryService.merge(first, second)
+        }
+
+        Function("isRetryableHttpStatus") { code: Int ->
+            MonokHttpStatusService.isRetryable(code)
+        }
     }
 }

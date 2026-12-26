@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-mk-design="solid" data-mk-preset="crisp" data-mk-mode="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Link Relation &amp; Content-Encoding Badges — Monok UI Interop Demo</title>
+    <link rel="stylesheet" href="../../design-packs/sculpted-solid/dist/index.css" />
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        background: var(--mk-solid-canvas);
+        color: var(--mk-solid-fg-primary);
+        font-family: var(--mk-solid-font-sans);
+      }
+      .demo-shell {
+        max-inline-size: 780px;
+        margin-inline: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .demo-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .demo-card {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 18px;
+        border-radius: var(--mk-solid-radius-card);
+        border: 1px solid var(--mk-solid-border);
+        background: var(--mk-solid-surface);
+        box-shadow: var(--mk-solid-shadow-card);
+      }
+      .demo-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      mk-wc-link-rel-badge,
+      mk-wc-encoding-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-block-size: 26px;
+        padding-block: 4px;
+        padding-inline: 10px;
+        border-radius: var(--mk-solid-radius-pill);
+        border: 1px solid var(--mk-solid-border);
+        background: var(--mk-solid-well);
+        color: var(--mk-solid-fg-primary);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      mk-wc-link-rel-badge[data-state="valid"],
+      mk-wc-encoding-badge[data-state="matched"] {
+        border-color: var(--mk-solid-success-background, var(--mk-solid-border));
+      }
+      mk-wc-link-rel-badge[data-state="invalid"],
+      mk-wc-encoding-badge[data-state="none"] {
+        border-color: var(--mk-solid-danger-background, var(--mk-solid-border));
+      }
+      [data-part="summary"],
+      [data-part="status"] {
+        padding-inline-start: 8px;
+        border-inline-start: 1px solid var(--mk-solid-border);
+        color: var(--mk-solid-fg-secondary);
+        font-weight: 500;
+        text-align: start;
+      }
+      [data-part="summary"][hidden] {
+        display: none;
+      }
+      @media (forced-colors: active) {
+        .demo-card,
+        mk-wc-link-rel-badge,
+        mk-wc-encoding-badge {
+          border: 1px solid CanvasText;
+          background: Canvas;
+          color: CanvasText;
+          box-shadow: none;
+        }
+        [data-part="summary"],
+        [data-part="status"] {
+          color: CanvasText;
+          border-inline-start-color: ButtonText;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="demo-shell">
+      <div class="demo-bar">
+        <h1 style="margin: 0; font-size: 20px;">Link Relation &amp; Content-Encoding Badges</h1>
+        <div class="demo-row">
+          <button type="button" id="toggle-mode" data-scope="button" data-part="root" data-variant="surface" data-size="sm">Light / Dark</button>
+          <button type="button" id="toggle-dir" data-scope="button" data-part="root" data-variant="surface" data-size="sm">LTR / RTL</button>
+          <button type="button" id="toggle-preset" data-scope="button" data-part="root" data-variant="surface" data-size="sm">Preset: crisp</button>
+        </div>
+      </div>
+      <section class="demo-card">
+        <h2 style="margin: 0; font-size: 14px;">RFC 8288 Web Linking (Link:)</h2>
+        <div class="demo-row">
+          <mk-wc-link-rel-badge
+            header='&lt;https://api.example.com/items?page=2,a;b=1&gt;; rel="next"; title="Next, page", &lt;https://api.example.com/items?page=1&gt;; rel="prev"'
+            rel="next"
+          >
+            <span data-part="status"></span>
+            <span data-part="summary"></span>
+          </mk-wc-link-rel-badge>
+          <mk-wc-link-rel-badge header='&lt;javascript:alert(1)&gt;; rel="next"'>
+            <span data-part="status"></span>
+            <span data-part="summary"></span>
+          </mk-wc-link-rel-badge>
+        </div>
+      </section>
+      <section class="demo-card">
+        <h2 style="margin: 0; font-size: 14px;">RFC 9110 §12.5.3 Accept-Encoding Negotiation</h2>
+        <div class="demo-row">
+          <mk-wc-encoding-badge header="*, br;q=0, identity;q=0" supported="br,gzip,identity">
+            <span data-part="encoding"></span>
+            <span data-part="status"></span>
+          </mk-wc-encoding-badge>
+          <mk-wc-encoding-badge header="br;q=0, gzip;q=0, identity;q=0" supported="br,gzip,identity">
+            <span data-part="encoding"></span>
+            <span data-part="status"></span>
+          </mk-wc-encoding-badge>
+        </div>
+      </section>
+    </main>
+    <script type="module">
+      import '../../packages/wc/dist/link-rel-badge-register.js';
+      import '../../packages/wc/dist/encoding-badge-register.js';
+
+      const presets = ['crisp', 'warm', 'cobalt'];
+      let presetIndex = 0;
+
+      document.getElementById('toggle-mode').addEventListener('click', () => {
+        const root = document.documentElement;
+        root.dataset.mkMode = root.dataset.mkMode === 'dark' ? 'light' : 'dark';
+      });
+      document.getElementById('toggle-dir').addEventListener('click', () => {
+        const root = document.documentElement;
+        root.dir = root.dir === 'rtl' ? 'ltr' : 'rtl';
+      });
+      document.getElementById('toggle-preset').addEventListener('click', (event) => {
+        presetIndex = (presetIndex + 1) % presets.length;
+        const nextPreset = presets[presetIndex];
+        document.documentElement.dataset.mkPreset = nextPreset;
+        event.currentTarget.textContent = `Preset: ${nextPreset}`;
+      });
+    </script>
+  </body>
+</html>

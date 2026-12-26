@@ -101,7 +101,7 @@ export function negotiateMpContentEncoding(
 
   const ranges = parseMpAcceptEncoding(header);
   if (ranges.length === 0) {
-    return identityCandidate;
+    return null;
   }
 
   const weights = new Map<string, number>();

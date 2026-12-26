@@ -6389,6 +6389,150 @@ const rangeHeaderBadgeCss = `@layer monok.components {
 }
 `;
 
+const linkRelBadgeCss = `@layer monok.components {
+  [data-mk-design="editorial"] [data-scope="link-rel-badge"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-block-size: 24px;
+    padding-block: 3px;
+    padding-inline: 10px;
+    border: 1px solid var(--mk-editorial-border);
+    border-radius: var(--mk-editorial-radius-badge);
+    background: var(--mk-editorial-well);
+    color: var(--mk-editorial-fg-primary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: var(--mk-editorial-text-xs);
+    line-height: 1.3;
+    transition:
+      border-color var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet),
+      background var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet);
+  }
+
+  [data-mk-design="editorial"] [data-scope="link-rel-badge"][data-part="root"][data-state="valid"] {
+    background: var(--mk-editorial-success-soft);
+    border-color: var(--mk-editorial-success-background);
+    color: var(--mk-editorial-success-text);
+  }
+
+  [data-mk-design="editorial"] [data-scope="link-rel-badge"][data-part="root"][data-state="invalid"] {
+    background: var(--mk-editorial-danger-soft);
+    border-color: var(--mk-editorial-danger-background);
+    color: var(--mk-editorial-danger-text);
+  }
+
+  [data-mk-design="editorial"] [data-scope="link-rel-badge"][data-part="root"][data-state="empty"] {
+    background: var(--mk-editorial-well);
+    border-color: var(--mk-editorial-border);
+    color: var(--mk-editorial-fg-secondary);
+  }
+
+  [data-mk-design="editorial"] [data-scope="link-rel-badge"] [data-part="summary"] {
+    padding-inline-start: 8px;
+    border-inline-start: 1px solid var(--mk-editorial-border);
+    color: var(--mk-editorial-fg-secondary);
+    text-align: start;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-inline-size: 26ch;
+  }
+
+  [data-mk-design="editorial"] [data-scope="link-rel-badge"] [data-part="summary"][hidden] {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="editorial"] [data-scope="link-rel-badge"][data-part="root"] {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="editorial"] [data-scope="link-rel-badge"][data-part="root"],
+    [data-mk-design="editorial"] [data-scope="link-rel-badge"][data-part="root"][data-state="valid"],
+    [data-mk-design="editorial"] [data-scope="link-rel-badge"][data-part="root"][data-state="invalid"],
+    [data-mk-design="editorial"] [data-scope="link-rel-badge"][data-part="root"][data-state="empty"] {
+      background: Canvas;
+      color: CanvasText;
+      border-color: ButtonText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="link-rel-badge"] [data-part="summary"] {
+      color: CanvasText;
+      border-inline-start-color: ButtonText;
+    }
+  }
+}
+`;
+
+const encodingBadgeCss = `@layer monok.components {
+  [data-mk-design="editorial"] [data-scope="encoding-badge"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-block-size: 24px;
+    padding-block: 3px;
+    padding-inline: 10px;
+    border: 1px solid var(--mk-editorial-border);
+    border-radius: var(--mk-editorial-radius-badge);
+    background: var(--mk-editorial-well);
+    color: var(--mk-editorial-fg-primary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: var(--mk-editorial-text-xs);
+    line-height: 1.3;
+    transition:
+      border-color var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet),
+      background var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet);
+  }
+
+  [data-mk-design="editorial"] [data-scope="encoding-badge"][data-part="root"][data-state="matched"] {
+    background: var(--mk-editorial-success-soft);
+    border-color: var(--mk-editorial-success-background);
+    color: var(--mk-editorial-success-text);
+  }
+
+  [data-mk-design="editorial"] [data-scope="encoding-badge"][data-part="root"][data-state="none"] {
+    background: var(--mk-editorial-danger-soft);
+    border-color: var(--mk-editorial-danger-background);
+    color: var(--mk-editorial-danger-text);
+  }
+
+  [data-mk-design="editorial"] [data-scope="encoding-badge"] [data-part="status"] {
+    padding-inline-start: 8px;
+    border-inline-start: 1px solid var(--mk-editorial-border);
+    color: var(--mk-editorial-fg-secondary);
+    text-align: start;
+    white-space: nowrap;
+  }
+
+  [data-mk-design="editorial"] [data-scope="encoding-badge"] [data-part="status"][hidden] {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="editorial"] [data-scope="encoding-badge"][data-part="root"] {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="editorial"] [data-scope="encoding-badge"][data-part="root"],
+    [data-mk-design="editorial"] [data-scope="encoding-badge"][data-part="root"][data-state="matched"],
+    [data-mk-design="editorial"] [data-scope="encoding-badge"][data-part="root"][data-state="none"] {
+      background: Canvas;
+      color: CanvasText;
+      border-color: ButtonText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="encoding-badge"] [data-part="status"] {
+      color: CanvasText;
+      border-inline-start-color: ButtonText;
+    }
+  }
+}
+`;
+
 const parts: Record<string, string> = {
   'button.css': buttonCss,
   'card.css': cardCss,
@@ -6460,6 +6604,8 @@ const parts: Record<string, string> = {
   'origin-trust-badge.css': originTrustBadgeCss,
   'csp-audit-badge.css': cspAuditBadgeCss,
   'range-header-badge.css': rangeHeaderBadgeCss,
+  'link-rel-badge.css': linkRelBadgeCss,
+  'encoding-badge.css': encodingBadgeCss,
 };
 
 fs.writeFileSync(path.join(distDir, 'tokens.web.css'), compiled.webCss, 'utf8');
@@ -6472,4 +6618,4 @@ fs.writeFileSync(
   ['@layer monok.tokens, monok.components;', compiled.webCss, ...Object.values(parts)].join('\n'),
   'utf8'
 );
-console.log('[design-editorial] Built scoped editorial tokens & 70 component stylesheets (zero-blur, RTL logical, forced-colors).');
+console.log('[design-editorial] Built scoped editorial tokens & 72 component stylesheets (zero-blur, RTL logical, forced-colors).');

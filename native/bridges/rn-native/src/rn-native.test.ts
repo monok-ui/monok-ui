@@ -38,6 +38,8 @@ import {
   getNativeNextLinkUrl,
   negotiateNativeEncoding,
   isNativeHstsPreloadEligible,
+  mergeNativeVaryHeaders,
+  isNativeRetryableHttpStatus,
   parseSafeDeepLink,
   parseStrictIsoDate,
   presentNativeActionSheet,
@@ -1008,5 +1010,20 @@ describe('@monok-ui/rn-native', () => {
     expect(isNativeHstsPreloadEligible('max-age=3600; includeSubDomains; preload', null)).toBe(false);
     expect(isNativeHstsPreloadEligible('max-age=31536000; max-age=100; includeSubDomains; preload', null)).toBe(false);
     expect(isNativeHstsPreloadEligible('max-age=31536000\r\nX-Evil: 1', null)).toBe(false);
+  });
+
+  it('merges RFC 9110 Vary headers identically to MonokVaryService (#49)', () => {
+    expect(mergeNativeVaryHeaders('Accept-Encoding, Origin', 'origin, Accept-Language', null)).toBe(
+      'accept-encoding, origin, accept-language',
+    );
+    expect(mergeNativeVaryHeaders('Origin', '*', null)).toBe('*');
+    expect(mergeNativeVaryHeaders('Origin\r\nX-Evil: 1', 'Accept', null)).toBeNull();
+  });
+
+  it('checks retryable RFC 9110 HTTP status codes identically to MonokHttpStatusService (#50)', () => {
+    expect(isNativeRetryableHttpStatus(429, null)).toBe(true);
+    expect(isNativeRetryableHttpStatus(503, null)).toBe(true);
+    expect(isNativeRetryableHttpStatus(404, null)).toBe(false);
+    expect(isNativeRetryableHttpStatus(99, null)).toBe(false);
   });
 });

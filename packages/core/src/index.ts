@@ -155,3 +155,7 @@ export * from './machines/skeleton-a11y.js';
 export * from './machines/content-encoding.js';
 export * from './machines/highlight-match.js';
 export * from './machines/hsts-header.js';
+export * from './machines/vary-header.js';
+export * from './machines/download-trigger.js';
+export * from './machines/http-status.js';
+export * from './machines/aspect-crop.js';

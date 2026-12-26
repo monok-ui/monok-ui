@@ -420,6 +420,8 @@ export interface MonokRnNativeModuleInterface {
   getNextLinkUrl?(header: string): string | null;
   negotiateEncoding?(header: string, supported: string[]): string | null;
   isHstsPreloadEligible?(header: string): boolean;
+  mergeVaryHeaders?(first: string, second: string): string | null;
+  isRetryableHttpStatus?(code: number): boolean;
   addListener?(
     eventName: 'onActionSheetEvent',
     listener: (event: ActionSheetEvent) => void
@@ -2365,4 +2367,60 @@ export function isNativeHstsPreloadEligible(
     }
   }
   return hasAge && maxAge >= 31_536_000 && includeSub && preload;
+}
+
+/**
+ * Pure RFC 9110 §12.5.5 `Vary:` header merger matching `MonokVaryService` (#49).
+ */
+export function mergeNativeVaryHeaders(
+  first: string,
+  second: string,
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): string | null {
+  if (isNativeServiceAvailable(bridge) && bridge?.mergeVaryHeaders) {
+    try {
+      return bridge.mergeVaryHeaders(first, second);
+    } catch {
+      // Fall through to pure JS merger.
+    }
+  }
+  const tokenRe = /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/;
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const h of [first, second]) {
+    if (!h) continue;
+    if (/[\x00-\x1f\x7f]/.test(h)) return null;
+    for (const raw of h.split(',')) {
+      const tok = raw.trim();
+      if (!tok) continue;
+      if (tok === '*') return '*';
+      if (!tokenRe.test(tok)) return null;
+      const lower = tok.toLowerCase();
+      if (!seen.has(lower)) {
+        seen.add(lower);
+        out.push(lower);
+      }
+    }
+  }
+  return out.join(', ');
+}
+
+/**
+ * Pure RFC 9110 §15 retryable HTTP status check matching `MonokHttpStatusService` (#50 milestone).
+ */
+export function isNativeRetryableHttpStatus(
+  code: number,
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): boolean {
+  if (isNativeServiceAvailable(bridge) && bridge?.isRetryableHttpStatus) {
+    try {
+      return Boolean(bridge.isRetryableHttpStatus(code));
+    } catch {
+      // Fall through to pure JS check.
+    }
+  }
+  return (
+    Number.isInteger(code) &&
+    (code === 408 || code === 425 || code === 429 || code === 500 || code === 502 || code === 503 || code === 504)
+  );
 }

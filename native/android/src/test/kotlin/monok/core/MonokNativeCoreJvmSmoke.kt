@@ -538,5 +538,19 @@ fun main() {
     assertEq("hsts-dup", null, MonokHstsService.parse("max-age=31536000; max-age=100"))
     assertEq("hsts-crlf", null, MonokHstsService.parse("max-age=31536000\r\nX-Evil: 1"))
 
-    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=297")
+    // RFC 9110 Vary header parser & merger (#49)
+    assertEq("vary-dedup", listOf("accept-encoding", "origin"), MonokVaryService.parse("Accept-Encoding, origin, Origin"))
+    assertEq("vary-star", listOf("*"), MonokVaryService.parse("Origin, *"))
+    assertEq("vary-merge", "accept-encoding, origin, accept-language", MonokVaryService.merge("Accept-Encoding, Origin", "origin, Accept-Language"))
+    assertEq("vary-merge-star", "*", MonokVaryService.merge("Origin", "*"))
+    assertEq("vary-crlf", null, MonokVaryService.parse("Origin\r\nX-Evil: 1"))
+
+    // RFC 9110 HTTP status classifier (#50 milestone)
+    assertEq("http-200", "2xx", MonokHttpStatusService.statusClass(200))
+    assertEq("http-503", "5xx", MonokHttpStatusService.statusClass(503))
+    assertEq("http-99", null, MonokHttpStatusService.statusClass(99))
+    assertEq("http-429-retry", true, MonokHttpStatusService.isRetryable(429))
+    assertEq("http-404-noretry", false, MonokHttpStatusService.isRetryable(404))
+
+    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=307")
 }

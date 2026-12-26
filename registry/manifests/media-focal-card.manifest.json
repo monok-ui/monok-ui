@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1",
+  "id": "@community/media-focal-card",
+  "name": "Media Focal-Point Card",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok Community Example",
+  "repository": "https://github.com/monok-ui-community/media-focal-card",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Zero-blur responsive media card displaying an aspect-ratio stage with a clamped focal-point indicator dot, RTL logical CSS, and forced-colors mode.",
+    "useWhen": [
+      "Previewing focal-point coordinates and responsive crop framing for thumbnails or hero banners"
+    ],
+    "avoidWhen": [
+      "Building a full raster image cropping editor with canvas exports"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/media-focal-card/react-web/MediaFocalCard.tsx",
+          "target": "src/components/monok/MediaFocalCard.tsx",
+          "sha256": "7f3682d8995edbebf074b1d7db72c5a88a61b8524216ba3b0321588eeeee27cd"
+        },
+        {
+          "source": "sources/media-focal-card/react-web/media-focal-card.css",
+          "target": "src/components/monok/media-focal-card.css",
+          "sha256": "005754cda5cf5fcf3294df2166094b67fdd73554ecc84ef2154f3c0f726fd6f2"
+        }
+      ],
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "zero-backdrop-filter",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/media-focal-card/vue-web/MediaFocalCard.vue",
+          "target": "src/components/monok/MediaFocalCard.vue",
+          "sha256": "c4ef18f6b1ee3dc283285d6f13ff4c36dea2b0e8779f34cc039794bced3ce300"
+        },
+        {
+          "source": "sources/media-focal-card/react-web/media-focal-card.css",
+          "target": "src/components/monok/media-focal-card.css",
+          "sha256": "005754cda5cf5fcf3294df2166094b67fdd73554ecc84ef2154f3c0f726fd6f2"
+        }
+      ],
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "zero-backdrop-filter",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
+    }
+  ]
+}

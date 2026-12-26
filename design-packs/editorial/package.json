@@ -80,7 +80,9 @@
     "./accept-language-badge.css": "./dist/accept-language-badge.css",
     "./origin-trust-badge.css": "./dist/origin-trust-badge.css",
     "./csp-audit-badge.css": "./dist/csp-audit-badge.css",
-    "./range-header-badge.css": "./dist/range-header-badge.css"
+    "./range-header-badge.css": "./dist/range-header-badge.css",
+    "./link-rel-badge.css": "./dist/link-rel-badge.css",
+    "./encoding-badge.css": "./dist/encoding-badge.css"
   },
   "files": [
     "dist",

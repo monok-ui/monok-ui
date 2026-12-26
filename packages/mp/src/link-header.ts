@@ -26,7 +26,7 @@ function hasUnsafeHeaderControlChars(value: string): boolean {
 }
 
 function isBlockedLinkTarget(url: string): boolean {
-  if (!url) return true;
+  if (!url || url.includes('<') || url.includes('>')) return true;
   const normalized = url.replace(CONTROL_AND_SPACE_RE, '');
   return !normalized || UNSAFE_SCHEME_RE.test(normalized);
 }
@@ -35,6 +35,7 @@ function splitQuoteAware(input: string, delimiter: string): string[] | null {
   const out: string[] = [];
   let buf = '';
   let inQuotes = false;
+  let inAngle = false;
   let escaped = false;
   for (let i = 0; i < input.length; i += 1) {
     const ch = input[i]!;
@@ -48,15 +49,28 @@ function splitQuoteAware(input: string, delimiter: string): string[] | null {
       escaped = true;
       continue;
     }
-    if (ch === '"') inQuotes = !inQuotes;
-    if (ch === delimiter && !inQuotes) {
+    if (ch === '"' && !inAngle) {
+      inQuotes = !inQuotes;
+      buf += ch;
+      continue;
+    }
+    if (!inQuotes) {
+      if (ch === '<') {
+        if (inAngle) return null;
+        inAngle = true;
+      } else if (ch === '>') {
+        if (!inAngle) return null;
+        inAngle = false;
+      }
+    }
+    if (ch === delimiter && !inQuotes && !inAngle) {
       out.push(buf);
       buf = '';
     } else {
       buf += ch;
     }
   }
-  if (inQuotes || escaped) return null;
+  if (inQuotes || inAngle || escaped) return null;
   out.push(buf);
   return out;
 }
@@ -64,7 +78,7 @@ function splitQuoteAware(input: string, delimiter: string): string[] | null {
 function unquoteParam(raw: string): string {
   const s = raw.trim();
   if (s.length >= 2 && s.startsWith('"') && s.endsWith('"')) {
-    return s.slice(1, -1).replace(/\\(["\\])/g, '$1');
+    return s.slice(1, -1).replace(/\\(.)/g, '$1');
   }
   return s;
 }

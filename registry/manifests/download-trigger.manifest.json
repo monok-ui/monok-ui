@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/download-trigger",
+  "name": "Safe Download Trigger",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Zero-DOM download descriptor and trigger modeled after Ark UI v5 DownloadTrigger. Sanitizes filenames against path traversal, Windows reserved names, and control chars while validating MIME essence tokens.",
+    "useWhen": [
+      "Offering safe file export and download buttons across web dashboards and docs sites"
+    ],
+    "avoidWhen": [
+      "Streaming large binary uploads (use FileUpload)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "core-es2022",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./download-trigger" },
+      "features": ["zero-dom", "safe-filename", "mime-check"]
+    },
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "exportName": "DownloadButton" },
+      "features": ["ssr-safe", "zero-backdrop-filter", "rtl-logical-css"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "exportName": "MkDownloadButton" },
+      "features": ["ssr-safe", "zero-backdrop-filter", "rtl-logical-css"]
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "exportName": "MkDownloadButtonComponent" },
+      "features": ["standalone", "on-push", "zero-backdrop-filter"]
+    }
+  ]
+}
