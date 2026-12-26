@@ -35,14 +35,16 @@ export function parseCacheControlMaxAge(headerValue: string): number | null {
 
 export function parseContentDispositionFilename(headerValue: string): string | null {
   if (!isValidHttpHeaderValue(headerValue)) return null;
-  const extMatch = /filename\*\s*=\s*UTF-8''([^;\s]+)/i.exec(headerValue);
+  const extMatch = /filename\*\s*=\s*UTF-8''([^;\s]*)/i.exec(headerValue);
   let rawName: string | null = null;
-  if (extMatch && extMatch[1]) {
+  if (extMatch) {
+    if (!extMatch[1]) return null;
     try {
       rawName = decodeURIComponent(extMatch[1]);
     } catch {
       return null;
     }
+    if (!isValidHttpHeaderValue(rawName)) return null;
   } else {
     const quoted = /filename\s*=\s*"([^"]+)"/i.exec(headerValue);
     const bare = /filename\s*=\s*([^;\s"]+)/i.exec(headerValue);

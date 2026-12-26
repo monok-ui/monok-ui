@@ -46,6 +46,11 @@ describe('Wave 70: ButtonGroup (WCAG 2.2) & RFC 9110 HTTP Header helpers', () =>
     expect(parseContentDispositionFilename('attachment; filename="../../secret.csv"')).toBe('secret.csv');
     expect(parseContentDispositionFilename("attachment; filename*=UTF-8''report%20Q4.pdf")).toBe('report Q4.pdf');
     expect(parseContentDispositionFilename('attachment; filename=".."')).toBeNull();
+    // MUI-P-381 regression guards (reported by Helium Wave 54 MUI-H-168)
+    expect(parseContentDispositionFilename('attachment; filename*=UTF-8\'\'; filename="fallback.pdf"')).toBeNull();
+    expect(parseContentDispositionFilename("attachment; filename*=UTF-8''a%0d%0ab.txt")).toBeNull();
+    expect(parseContentDispositionFilename("attachment; filename*=UTF-8''bad%00name.txt")).toBeNull();
+    expect(parseContentDispositionFilename("attachment; filename*=UTF-8''%ZZ.txt")).toBeNull();
   });
 
   it('renders SSR-safe React and Vue markup for ButtonGroup and HttpCacheBadge', async () => {

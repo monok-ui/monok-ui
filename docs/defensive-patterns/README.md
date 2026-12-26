@@ -121,3 +121,10 @@ Hard-won cross-platform invariants and failure modes for Monok UI. Read before m
 - **SemVer 2.0.0 empty build identifiers (`MUI-P-356` / `MUI-P-362`)**: Checking only trailing `+` misses `1.2.3+build..1`, `1.2.3+build.`, and `1.2.3+.build`. Always reject `build.split('.').some((id) => id.length === 0)` across Core, Swift, Kotlin, WC, MP, RN, and UTS.
 - **RFC 6901 strict `~` escapes (`json-pointer.ts`)**: Unescaped `~` or sequences other than `~0`/`~1` (e.g., `~2`, trailing `~`) must be rejected with `/~(?![01])/` before unescaping.
 - **Design Pack vs Color Theme taxonomy**: `Sculpted Solid`'s `crisp`, `matte`, and `warm` share identical spacing, typography, elevation formulas, and motion curves — present them clearly as **color themes** under `Sculpted Solid`, distinct from structural Design Packs (`Sculpted Solid`, `Editorial`, `Liquid Glass`).
+
+## 15. NumberField, `Accept-Language`, and UTS Bridge Deduplication (Waves 71–72)
+
+- **Avoid `role="spinbutton"` for mobile numeric inputs**: Per React Aria findings, iOS VoiceOver mishandles increment/navigation gestures on `role="spinbutton"`. Use `role="textbox"` + `inputMode="decimal" | "numeric"` alongside `aria-valuenow`, `aria-valuemin`, `aria-valuemax`, and `aria-valuetext`.
+- **Eliminate IEEE-754 step drift**: Round stepped values to the decimal precision of `step` (`Math.round((value + Number.EPSILON) * factor) / factor`) and normalize `-0` to `0` via `Object.is`.
+- **Evaluate `q=0` exclusions before `Accept-Language` wildcard fallback**: Reject explicitly excluded tags (`en;q=0`, `fr;q=0`) before applying `*`, and enforce exact 3-decimal `q` syntax (`0..1`) per RFC 9110 §12.5.4.
+- **Check UTS bridge files for duplicate declarations after conflict/revert edits**: Verify unique import/export identifiers across `utssdk/{mp-weixin,web}/index.uts` (captured by `MUI-P-369`).

@@ -574,6 +574,30 @@
     "./etag": {
       "types": "./dist/machines/etag.d.ts",
       "import": "./dist/machines/etag.js"
+    },
+    "./mime-type": {
+      "types": "./dist/machines/mime-type.d.ts",
+      "import": "./dist/machines/mime-type.js"
+    },
+    "./drawer-mode": {
+      "types": "./dist/machines/drawer-mode.d.ts",
+      "import": "./dist/machines/drawer-mode.js"
+    },
+    "./number-field": {
+      "types": "./dist/machines/number-field.d.ts",
+      "import": "./dist/machines/number-field.js"
+    },
+    "./accept-language": {
+      "types": "./dist/machines/accept-language.d.ts",
+      "import": "./dist/machines/accept-language.js"
+    },
+    "./fieldset": {
+      "types": "./dist/machines/fieldset.d.ts",
+      "import": "./dist/machines/fieldset.js"
+    },
+    "./safe-origin": {
+      "types": "./dist/machines/safe-origin.d.ts",
+      "import": "./dist/machines/safe-origin.js"
     }
   },
   "scripts": {

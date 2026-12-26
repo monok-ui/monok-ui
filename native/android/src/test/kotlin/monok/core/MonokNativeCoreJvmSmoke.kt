@@ -458,5 +458,41 @@ fun main() {
     assertEq("et-inm-star", true, MonokETagService.matchesIfNoneMatch("*", "\"v1\""))
     assertEq("et-inm-miss", false, MonokETagService.matchesIfNoneMatch("\"x\", \"y\"", "\"v1\""))
 
-    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=241")
+    // RFC 9110 Media Type (MIME) parser & active-content inline guard (#41)
+    assertEq(
+        "mime-json",
+        MonokParsedMimeType("application", "json", "application/json", "utf-8", true),
+        MonokMimeService.parse("Application/JSON; charset=\"UTF-8\"")
+    )
+    assertEq("mime-png-safe", true, MonokMimeService.isSafeInline("image/png"))
+    assertEq("mime-pdf-safe", true, MonokMimeService.isSafeInline("application/pdf"))
+    assertEq("mime-html-unsafe", false, MonokMimeService.isSafeInline("text/html; charset=utf-8"))
+    assertEq("mime-svg-unsafe", false, MonokMimeService.isSafeInline("image/svg+xml"))
+    assertEq("mime-xhtml-unsafe", false, MonokMimeService.isSafeInline("application/xhtml+xml"))
+    assertEq("mime-js-unsafe", false, MonokMimeService.isSafeInline("text/javascript"))
+    assertEq("mime-invalid", null, MonokMimeService.parse("not-a-mime"))
+    assertEq("mime-extra-slash", false, MonokMimeService.isSafeInline("bad/type/extra"))
+
+    // RFC 9110 Accept-Language parser & BCP-47 negotiator (#42)
+    val alRanges = MonokAcceptLanguageService.parse("fr-CH, fr;q=0.9, en;q=0.8, de;q=0.7, *;q=0.5")
+    assertEq("al-first", "fr-ch", alRanges.first().tag)
+    assertEq("al-first-q", 1.0, alRanges.first().quality)
+    assertEq("al-last", "*", alRanges.last().tag)
+    assertEq("al-prefix", "zh-Hans", MonokAcceptLanguageService.negotiate("zh-CN,zh;q=0.9,en;q=0.8", listOf("en", "zh-Hans")))
+    assertEq("al-q0-excl", "ar", MonokAcceptLanguageService.negotiate("en;q=0, *;q=0.5", listOf("en", "ar")))
+    assertEq("al-q0-all", null, MonokAcceptLanguageService.negotiate("en;q=0, *;q=0", listOf("en")))
+    assertEq("al-bad-q", "de", MonokAcceptLanguageService.negotiate("bad;q=1.5, de;q=0.4", listOf("en", "de")))
+    assertEq("al-fallback", "en", MonokAcceptLanguageService.negotiate("ja-JP", listOf("en", "fr"), fallback = "en"))
+
+    // W3C Origin triple parser & exact allowlist matcher (#43)
+    assertEq("org-https-443", "https://example.com", MonokOriginService.parse("HTTPS://Example.COM:443")?.canonical)
+    assertEq("org-http-80", "http://localhost", MonokOriginService.parse("http://localhost:80")?.canonical)
+    assertEq("org-ipv6", "https://[::1]:8443", MonokOriginService.parse("https://[::1]:8443")?.canonical)
+    assertEq("org-null", null, MonokOriginService.parse("null"))
+    assertEq("org-cred", null, MonokOriginService.parse("https://user:pass@example.com"))
+    assertEq("org-path", null, MonokOriginService.parse("https://example.com/path"))
+    assertEq("org-allow", true, MonokOriginService.isAllowed("https://app.example.com:443", listOf("https://app.example.com")))
+    assertEq("org-spoof", false, MonokOriginService.isAllowed("https://app.example.com.evil.test", listOf("https://app.example.com")))
+
+    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=266")
 }

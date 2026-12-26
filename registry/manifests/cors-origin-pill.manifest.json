@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1",
+  "id": "@community/cors-origin-pill",
+  "name": "CORS Origin Status Pill",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok Community Example",
+  "repository": "https://github.com/monok-ui-community/cors-origin-pill",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "44th independent community template: zero-blur ALLOW/BLOCK CORS origin status pill with optional credentials flag, RTL logical CSS, and forced-colors mode.",
+    "useWhen": [
+      "Displaying audited CORS origins and credential status inside security or API configuration dashboards"
+    ],
+    "avoidWhen": [
+      "Displaying deployment environment tiers and commit SHAs (use @community/env-badge-strip)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/cors-origin-pill/react-web/CorsOriginPill.tsx",
+          "target": "src/components/monok/CorsOriginPill.tsx",
+          "sha256": "60061cfb6d7b6d816bad8d5caccfa1fc5c2ac8a3af7ef5e39381c39f7b8aaeda"
+        },
+        {
+          "source": "sources/cors-origin-pill/react-web/cors-origin-pill.css",
+          "target": "src/components/monok/cors-origin-pill.css",
+          "sha256": "9613ec862d1520400a25c27962cb9706033ec346d5ef7be85a0a6935b3900f6e"
+        }
+      ],
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["zero-core-coupling", "zero-backdrop-filter", "rtl-logical-css", "forced-colors-hcm"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/cors-origin-pill/vue-web/CorsOriginPill.vue",
+          "target": "src/components/monok/CorsOriginPill.vue",
+          "sha256": "72518e238c48e116912a3090b824bc853fa248dc78f1d19f60c3b6a85d91703f"
+        },
+        {
+          "source": "sources/cors-origin-pill/react-web/cors-origin-pill.css",
+          "target": "src/components/monok/cors-origin-pill.css",
+          "sha256": "9613ec862d1520400a25c27962cb9706033ec346d5ef7be85a0a6935b3900f6e"
+        }
+      ],
+      "peerDependencies": { "vue": "^3.5.0" },
+      "features": ["zero-core-coupling", "zero-backdrop-filter", "rtl-logical-css", "forced-colors-hcm"]
+    }
+  ]
+}

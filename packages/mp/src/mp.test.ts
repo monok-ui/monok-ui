@@ -12,6 +12,7 @@ import {
   createMpActionBarModel,
   createMpAngleSliderModel,
   createMpBatchSelectModel,
+  createMpButtonGroupModel,
   createMpColorAreaModel,
   createMpColorSwatchModel,
   createMpCopyFeedbackModel,
@@ -68,11 +69,20 @@ import {
   getMpSwitchProps,
   getMpTargetCapabilities,
   isValidIsoDate,
+  isValidMpHttpHeaderName,
+  isValidMpHttpHeaderValue,
   maskMpEmail,
   maskMpLast4,
   maskMpSecret,
+  matchesMpETagWeak,
+  matchesMpIfNoneMatch,
+  matchesMpMimePattern,
   normalizeMpHexColor,
   normalizeMpShortcutBinding,
+  parseMpCacheControlMaxAge,
+  parseMpContentDispositionFilename,
+  parseMpETag,
+  parseMpMimeType,
   parseMpSemver2,
   pickMpReadableCheckColor,
   pointerMpAngleFromCenter,
@@ -3915,5 +3925,166 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     expect(spinner.getSnapshot().label).toBe('Loading');
     expect(spinner.setReducedMotion(true)).toBe(true);
     expect(spinner.getSnapshot().reducedMotion).toBe(true);
+  });
+
+  it('enforces WCAG 2.2 >=24px target floor, roving index math, RTL arrows, and disabled guards in createMpButtonGroupModel', () => {
+    const seen: number[] = [];
+    const group = createMpButtonGroupModel({
+      itemCount: 3,
+      minTargetPx: 16,
+      onActiveIndexChange: (index) => seen.push(index),
+    });
+
+    expect(group.getSnapshot()).toEqual({
+      orientation: 'horizontal',
+      attached: true,
+      disabled: false,
+      itemCount: 3,
+      activeIndex: 0,
+      minTargetPx: 24,
+      role: 'group',
+    });
+
+    expect(group.moveNext()).toBe(1);
+    expect(group.moveNext()).toBe(2);
+    expect(group.moveNext()).toBe(0);
+    expect(group.movePrev()).toBe(2);
+    expect(group.moveFirst()).toBe(0);
+    expect(group.moveLast()).toBe(2);
+    expect(group.focusItem(99)).toBe(2);
+    expect(group.focusItem(-4)).toBe(0);
+
+    // RTL horizontal arrows mirror movement
+    expect(group.handleKey('ArrowLeft', 'rtl')).toBe(1);
+    expect(group.handleKey('ArrowRight', 'rtl')).toBe(0);
+
+    // Vertical orientation responds to ArrowDown/ArrowUp
+    expect(group.setConfig({ orientation: 'vertical', minTargetPx: Number.NaN })).toBe(true);
+    expect(group.getSnapshot().minTargetPx).toBe(32);
+    expect(group.handleKey('ArrowDown')).toBe(1);
+    expect(group.handleKey('ArrowUp')).toBe(0);
+
+    // Disabled blocks navigation
+    expect(group.setConfig({ disabled: true })).toBe(true);
+    expect(group.moveNext()).toBe(0);
+    expect(group.handleKey('End')).toBe(0);
+
+    // Item count shrinkage clamps activeIndex
+    expect(group.setConfig({ disabled: false })).toBe(true);
+    group.focusItem(2);
+    expect(group.setConfig({ itemCount: 2 })).toBe(true);
+    expect(group.getSnapshot().activeIndex).toBe(1);
+
+    expect(seen).toEqual([1, 2, 0, 2, 0, 2, 0, 1, 0, 1, 0, 2]);
+  });
+
+  it('validates RFC 9110 header names/values and enforces Cache-Control & Content-Disposition edge cases (MUI-H-162) in http-header', () => {
+    expect(isValidMpHttpHeaderName('X-Request-Id')).toBe(true);
+    expect(isValidMpHttpHeaderName('Cache-Control')).toBe(true);
+    expect(isValidMpHttpHeaderName('')).toBe(false);
+    expect(isValidMpHttpHeaderName('Bad Name')).toBe(false);
+    expect(isValidMpHttpHeaderName('Bad:Name')).toBe(false);
+
+    expect(isValidMpHttpHeaderValue('public, max-age=3600')).toBe(true);
+    expect(isValidMpHttpHeaderValue('a\tb')).toBe(true);
+    expect(isValidMpHttpHeaderValue('bad\r\nX-Injected: 1')).toBe(false);
+    expect(isValidMpHttpHeaderValue('bad\0null')).toBe(false);
+    expect(isValidMpHttpHeaderValue('bad\x7fdel')).toBe(false);
+    expect(isValidMpHttpHeaderValue('bad\x0bvt')).toBe(false);
+
+    expect(parseMpCacheControlMaxAge('public, max-age=3600')).toBe(3600);
+    expect(parseMpCacheControlMaxAge('max-age=0')).toBe(0);
+    // Edge case (MUI-H-162): no-store MUST win even when max-age precedes it
+    expect(parseMpCacheControlMaxAge('max-age=3600, no-store')).toBeNull();
+    expect(parseMpCacheControlMaxAge('public, max-age=60, private, NO-STORE')).toBeNull();
+    expect(parseMpCacheControlMaxAge('max-age=abc')).toBeNull();
+    expect(parseMpCacheControlMaxAge('max-age=-10')).toBeNull();
+    expect(parseMpCacheControlMaxAge('max-age=60\r\nX-Bad: 1')).toBeNull();
+
+    // Content-Disposition extraction & security guards
+    expect(parseMpContentDispositionFilename('attachment; filename="report.pdf"')).toBe('report.pdf');
+    expect(parseMpContentDispositionFilename('attachment; filename=notes.txt')).toBe('notes.txt');
+    expect(
+      parseMpContentDispositionFilename("attachment; filename*=UTF-8''hello%20world%20%E4%B8%AD.pdf")
+    ).toBe('hello world 中.pdf');
+    // Edge case (MUI-H-162): malformed %ZZ percent-encoding MUST return null (no silent fallback)
+    expect(
+      parseMpContentDispositionFilename("attachment; filename*=UTF-8''bad%ZZname.pdf; filename=\"fallback.pdf\"")
+    ).toBeNull();
+    expect(parseMpContentDispositionFilename("attachment; filename*=UTF-8''")).toBeNull();
+    // Decoded CRLF / null injection rejected
+    expect(parseMpContentDispositionFilename("attachment; filename*=UTF-8''a%0d%0ab.txt")).toBeNull();
+    // Directory traversal stripped
+    expect(parseMpContentDispositionFilename('attachment; filename="../../etc/passwd"')).toBe('passwd');
+    expect(parseMpContentDispositionFilename('attachment; filename=".."')).toBeNull();
+    expect(parseMpContentDispositionFilename('attachment; filename="."')).toBeNull();
+  });
+
+  it('does not mutate or emit on reset() in controlled mode (MUI-H-168) in button-group', () => {
+    const snapshots: number[] = [];
+    const group = createMpButtonGroupModel({
+      itemCount: 3,
+      activeIndex: 2,
+      defaultActiveIndex: 0,
+    });
+    group.subscribe((snap) => snapshots.push(snap.activeIndex));
+    expect(group.getSnapshot().activeIndex).toBe(2);
+    expect(group.reset()).toBe(false);
+    expect(group.getSnapshot().activeIndex).toBe(2);
+    expect(snapshots).toEqual([]);
+  });
+
+  it('parses RFC 9110 ETags and performs weak If-None-Match matching in etag', () => {
+    expect(parseMpETag('"abc123"')).toEqual({ opaqueTag: 'abc123', isWeak: false });
+    expect(parseMpETag('  W/"abc123"  ')).toEqual({ opaqueTag: 'abc123', isWeak: true });
+    expect(parseMpETag('""')).toEqual({ opaqueTag: '', isWeak: false });
+    expect(parseMpETag('abc123')).toBeNull();
+    expect(parseMpETag('w/"abc123"')).toBeNull();
+    expect(parseMpETag('"bad\\slash"')).toBeNull();
+    expect(parseMpETag('"bad space"')).toBeNull();
+    expect(parseMpETag('"bad\x7f"')).toBeNull();
+    expect(parseMpETag('')).toBeNull();
+
+    expect(matchesMpETagWeak('"v1"', 'W/"v1"')).toBe(true);
+    expect(matchesMpETagWeak('W/"v1"', 'W/"v1"')).toBe(true);
+    expect(matchesMpETagWeak('"v1"', '"v2"')).toBe(false);
+    expect(matchesMpETagWeak('invalid', '"v1"')).toBe(false);
+
+    expect(matchesMpIfNoneMatch('*', '"anything"')).toBe(true);
+    expect(matchesMpIfNoneMatch('"v1", W/"v2", "v3"', '"v2"')).toBe(true);
+    expect(matchesMpIfNoneMatch('"v1", "v3"', '"v2"')).toBe(false);
+    expect(matchesMpIfNoneMatch('"v1"', 'bad-etag')).toBe(false);
+  });
+
+  it('parses RFC 9110 MIME types, marks active-content unsafe inline, and matches wildcard patterns in mime-type', () => {
+    expect(parseMpMimeType('application/json; charset="UTF-8"')).toEqual({
+      type: 'application',
+      subtype: 'json',
+      essence: 'application/json',
+      charset: 'utf-8',
+      isSafeInline: true,
+    });
+    expect(parseMpMimeType('IMAGE/PNG')).toEqual({
+      type: 'image',
+      subtype: 'png',
+      essence: 'image/png',
+      charset: null,
+      isSafeInline: true,
+    });
+    expect(parseMpMimeType('image/svg+xml')?.isSafeInline).toBe(false);
+    expect(parseMpMimeType('text/html; charset=utf-8')?.isSafeInline).toBe(false);
+    expect(parseMpMimeType('application/javascript')?.isSafeInline).toBe(false);
+    expect(parseMpMimeType('application/xhtml+xml')?.isSafeInline).toBe(false);
+    expect(parseMpMimeType('invalid')).toBeNull();
+    expect(parseMpMimeType('a/b/c')).toBeNull();
+    expect(parseMpMimeType(null)).toBeNull();
+    expect(parseMpMimeType(undefined)).toBeNull();
+
+    expect(matchesMpMimePattern('image/png', '*/*')).toBe(true);
+    expect(matchesMpMimePattern('image/png', 'image/*')).toBe(true);
+    expect(matchesMpMimePattern('image/png', 'text/*')).toBe(false);
+    expect(matchesMpMimePattern('application/json; charset=utf-8', 'APPLICATION/JSON')).toBe(true);
+    expect(matchesMpMimePattern('bad-mime', '*/*')).toBe(false);
+    expect(matchesMpMimePattern('image/png', '')).toBe(false);
   });
 });

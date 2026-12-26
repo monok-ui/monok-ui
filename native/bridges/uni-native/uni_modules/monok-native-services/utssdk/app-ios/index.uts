@@ -88,7 +88,10 @@ import {
   ParseJsonPointer,
   EncodeBase64UrlUtf8,
   ParseCacheControlMaxAge,
-  MatchesIfNoneMatch
+  MatchesIfNoneMatch,
+  IsSafeInlineMime,
+  NegotiateLanguage,
+  IsAllowedOrigin
 } from '../interface.uts';
 import {
   MonokHapticsService,
@@ -139,6 +142,9 @@ import {
   MonokBase64UrlService,
   MonokHttpHeaderService,
   MonokETagService,
+  MonokMimeService,
+  MonokAcceptLanguageService,
+  MonokOriginService,
   MonokThemePayload as SwiftThemePayload
 } from 'MonokNativeCore';
 
@@ -731,4 +737,16 @@ export const parseCacheControlMaxAge: ParseCacheControlMaxAge = function (header
 
 export const matchesIfNoneMatch: MatchesIfNoneMatch = function (header: string, currentETag: string): boolean {
   return MonokETagService.matchesIfNoneMatch(header: header, currentETag: currentETag);
+};
+
+export const isSafeInlineMime: IsSafeInlineMime = function (raw: string): boolean {
+  return MonokMimeService.isSafeInline(raw);
+};
+
+export const negotiateLanguage: NegotiateLanguage = function (header: string, supported: string[], fallback?: string): string | null {
+  return MonokAcceptLanguageService.negotiate(header: header, supported: supported, fallback: fallback);
+};
+
+export const isAllowedOrigin: IsAllowedOrigin = function (candidate: string, allowlist: string[]): boolean {
+  return MonokOriginService.isAllowed(candidate, allowlist: allowlist);
 };

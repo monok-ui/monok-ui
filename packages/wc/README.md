@@ -1,6 +1,6 @@
 # `@monok-ui/wc`
 
-Tier-2 **non-destructive Light DOM Web Components** (**78** elements) for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.
+Tier-2 **non-destructive Light DOM Web Components** (**82** elements) for Angular Hydration, Svelte 5, SolidJS, Astro, and Vanilla HTML.
 
 ## Non-Destructive Invariant
 
@@ -12,7 +12,7 @@ Every custom element in `@monok-ui/wc`:
 - Never reads `window`, `document`, or `HTMLElement` at module evaluation time (SSR-safe via `SafeHTMLElement`).
 - Registers idempotently via `defineCustomElementOnce()`.
 
-## Elements & Subpath Exports (78 Total)
+## Elements & Subpath Exports (82 Total)
 
 | Element | Tag | Class Import | Auto-Register Import |
 | :--- | :--- | :--- | :--- |
@@ -94,6 +94,10 @@ Every custom element in `@monok-ui/wc`:
 | External Link | `<mk-wc-external-link>` | `@monok-ui/wc/external-link` | `@monok-ui/wc/external-link/register` |
 | Encoded Token Pill | `<mk-wc-encoded-token-pill>` | `@monok-ui/wc/encoded-token-pill` | `@monok-ui/wc/encoded-token-pill/register` |
 | CSP Nonce Badge | `<mk-wc-csp-nonce-badge>` | `@monok-ui/wc/csp-nonce-badge` | `@monok-ui/wc/csp-nonce-badge/register` |
+| Input Group | `<mk-wc-input-group>` | `@monok-ui/wc/input-group` | `@monok-ui/wc/input-group/register` |
+| Spinner | `<mk-wc-spinner>` | `@monok-ui/wc/spinner` | `@monok-ui/wc/spinner/register` |
+| Button Group | `<mk-wc-button-group>` | `@monok-ui/wc/button-group` | `@monok-ui/wc/button-group/register` |
+| HTTP Cache Badge | `<mk-wc-http-cache-badge>` | `@monok-ui/wc/http-cache-badge` | `@monok-ui/wc/http-cache-badge/register` |
 
 `package.json` keeps `"sideEffects": ["**/*register.js", "**/*.css"]` so bundlers never tree-shake `/register` entrypoints.
 
@@ -154,6 +158,10 @@ import '@monok-ui/wc/json-path-pill/register';
 import '@monok-ui/wc/external-link/register';
 import '@monok-ui/wc/encoded-token-pill/register';
 import '@monok-ui/wc/csp-nonce-badge/register';
+import '@monok-ui/wc/input-group/register';
+import '@monok-ui/wc/spinner/register';
+import '@monok-ui/wc/button-group/register';
+import '@monok-ui/wc/http-cache-badge/register';
 ```
 
 ### Explicit registration
@@ -212,6 +220,10 @@ import {
   registerMonokExternalLink,
   registerMonokEncodedTokenPill,
   registerMonokCspNonceBadge,
+  registerMonokInputGroup,
+  registerMonokSpinner,
+  registerMonokButtonGroup,
+  registerMonokHttpCacheBadge,
 } from '@monok-ui/wc';
 
 registerMonokErrorSummary();
@@ -266,6 +278,10 @@ registerMonokJsonPathPill();
 registerMonokExternalLink();
 registerMonokEncodedTokenPill();
 registerMonokCspNonceBadge();
+registerMonokInputGroup();
+registerMonokSpinner();
+registerMonokButtonGroup();
+registerMonokHttpCacheBadge();
 ```
 
 ### Intentional `strip-referrer` Default Difference (`<mk-wc-external-link>` vs `@monok-ui/core`)
@@ -293,7 +309,7 @@ By contrast, `<mk-wc-external-link>` (`resolveMonokExternalLinkRel` in `packages
 
 Controlled mode activates whenever the host sets `checked` (switch/checkbox) or `value` (tabs/accordion/editable). User interactions emit intent events (`mk-change`, `mk-press`, `commit`, `cancel`, `announce`, `stepchange`, `undo`, `redo`, etc.) without overwriting host-owned attributes until the host commits the update.
 
-See standalone browser demos in [`examples/interop/vanilla-html-example.html`](../../examples/interop/vanilla-html-example.html), [`examples/interop/wizard-and-errors-demo.html`](../../examples/interop/wizard-and-errors-demo.html), [`examples/interop/toolbar-meter-demo.html`](../../examples/interop/toolbar-meter-demo.html), [`examples/interop/breadcrumbs-tags-demo.html`](../../examples/interop/breadcrumbs-tags-demo.html), [`examples/interop/reorder-and-fieldset-demo.html`](../../examples/interop/reorder-and-fieldset-demo.html), [`examples/interop/readmore-password-demo.html`](../../examples/interop/readmore-password-demo.html), [`examples/interop/callout-timefield-demo.html`](../../examples/interop/callout-timefield-demo.html), [`examples/interop/search-swatch-demo.html`](../../examples/interop/search-swatch-demo.html), [`examples/interop/rail-rangeslider-demo.html`](../../examples/interop/rail-rangeslider-demo.html), [`examples/interop/angleslider-gridlist-demo.html`](../../examples/interop/angleslider-gridlist-demo.html), [`examples/interop/stopwatch-shortcut-demo.html`](../../examples/interop/stopwatch-shortcut-demo.html), [`examples/interop/splitbutton-cooldown-demo.html`](../../examples/interop/splitbutton-cooldown-demo.html), [`examples/interop/disclosure-inlineconfirm-demo.html`](../../examples/interop/disclosure-inlineconfirm-demo.html), [`examples/interop/marquee-colorarea-demo.html`](../../examples/interop/marquee-colorarea-demo.html), [`examples/interop/segment-jsontree-demo.html`](../../examples/interop/segment-jsontree-demo.html), [`examples/interop/copy-steps-demo.html`](../../examples/interop/copy-steps-demo.html), [`examples/interop/scrollspy-actionbar-demo.html`](../../examples/interop/scrollspy-actionbar-demo.html), [`examples/interop/sticky-stepper-demo.html`](../../examples/interop/sticky-stepper-demo.html), [`examples/interop/filesize-chord-demo.html`](../../examples/interop/filesize-chord-demo.html), [`examples/interop/masked-queue-demo.html`](../../examples/interop/masked-queue-demo.html), [`examples/interop/slug-pager-demo.html`](../../examples/interop/slug-pager-demo.html), [`examples/interop/csv-ratio-demo.html`](../../examples/interop/csv-ratio-demo.html), [`examples/interop/duration-semver-demo.html`](../../examples/interop/duration-semver-demo.html), [`examples/interop/json-pointer-link-demo.html`](../../examples/interop/json-pointer-link-demo.html), and [`examples/interop/encoded-token-nonce-demo.html`](../../examples/interop/encoded-token-nonce-demo.html).
+See standalone browser demos in [`examples/interop/vanilla-html-example.html`](../../examples/interop/vanilla-html-example.html), [`examples/interop/wizard-and-errors-demo.html`](../../examples/interop/wizard-and-errors-demo.html), [`examples/interop/toolbar-meter-demo.html`](../../examples/interop/toolbar-meter-demo.html), [`examples/interop/breadcrumbs-tags-demo.html`](../../examples/interop/breadcrumbs-tags-demo.html), [`examples/interop/reorder-and-fieldset-demo.html`](../../examples/interop/reorder-and-fieldset-demo.html), [`examples/interop/readmore-password-demo.html`](../../examples/interop/readmore-password-demo.html), [`examples/interop/callout-timefield-demo.html`](../../examples/interop/callout-timefield-demo.html), [`examples/interop/search-swatch-demo.html`](../../examples/interop/search-swatch-demo.html), [`examples/interop/rail-rangeslider-demo.html`](../../examples/interop/rail-rangeslider-demo.html), [`examples/interop/angleslider-gridlist-demo.html`](../../examples/interop/angleslider-gridlist-demo.html), [`examples/interop/stopwatch-shortcut-demo.html`](../../examples/interop/stopwatch-shortcut-demo.html), [`examples/interop/splitbutton-cooldown-demo.html`](../../examples/interop/splitbutton-cooldown-demo.html), [`examples/interop/disclosure-inlineconfirm-demo.html`](../../examples/interop/disclosure-inlineconfirm-demo.html), [`examples/interop/marquee-colorarea-demo.html`](../../examples/interop/marquee-colorarea-demo.html), [`examples/interop/segment-jsontree-demo.html`](../../examples/interop/segment-jsontree-demo.html), [`examples/interop/copy-steps-demo.html`](../../examples/interop/copy-steps-demo.html), [`examples/interop/scrollspy-actionbar-demo.html`](../../examples/interop/scrollspy-actionbar-demo.html), [`examples/interop/sticky-stepper-demo.html`](../../examples/interop/sticky-stepper-demo.html), [`examples/interop/filesize-chord-demo.html`](../../examples/interop/filesize-chord-demo.html), [`examples/interop/masked-queue-demo.html`](../../examples/interop/masked-queue-demo.html), [`examples/interop/slug-pager-demo.html`](../../examples/interop/slug-pager-demo.html), [`examples/interop/csv-ratio-demo.html`](../../examples/interop/csv-ratio-demo.html), [`examples/interop/duration-semver-demo.html`](../../examples/interop/duration-semver-demo.html), [`examples/interop/json-pointer-link-demo.html`](../../examples/interop/json-pointer-link-demo.html), [`examples/interop/encoded-token-nonce-demo.html`](../../examples/interop/encoded-token-nonce-demo.html), [`examples/interop/input-group-spinner-demo.html`](../../examples/interop/input-group-spinner-demo.html), and [`examples/interop/button-group-http-cache-demo.html`](../../examples/interop/button-group-http-cache-demo.html).
 
 ## Testing
 

@@ -228,6 +228,22 @@
       "types": "./dist/spinner.d.ts",
       "import": "./dist/spinner.js"
     },
+    "./button-group": {
+      "types": "./dist/button-group.d.ts",
+      "import": "./dist/button-group.js"
+    },
+    "./http-header": {
+      "types": "./dist/http-header.d.ts",
+      "import": "./dist/http-header.js"
+    },
+    "./etag": {
+      "types": "./dist/etag.d.ts",
+      "import": "./dist/etag.js"
+    },
+    "./mime-type": {
+      "types": "./dist/mime-type.d.ts",
+      "import": "./dist/mime-type.js"
+    },
     "./sfc/*": "./sfc/*"
   },
   "scripts": {

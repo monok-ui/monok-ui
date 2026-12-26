@@ -412,6 +412,9 @@ export interface MonokRnNativeModuleInterface {
   encodeBase64UrlUtf8?(raw: string): string;
   parseCacheControlMaxAge?(headerValue: string): number | null;
   matchesIfNoneMatch?(header: string, currentETag: string): boolean;
+  isSafeInlineMime?(raw: string): boolean;
+  negotiateLanguage?(header: string, supported: string[], fallback?: string): string | null;
+  isAllowedOrigin?(candidate: string, allowlist: string[]): boolean;
   addListener?(
     eventName: 'onActionSheetEvent',
     listener: (event: ActionSheetEvent) => void
@@ -1970,4 +1973,165 @@ export function matchesNativeIfNoneMatch(
   const current = parseRnETag(currentETag);
   if (current === null) return false;
   return h.split(',').some((part) => parseRnETag(part) === current);
+}
+
+const RN_MIME_TOKEN_RE = /^[a-z0-9!#$&^_.+-]+$/i;
+const RN_UNSAFE_INLINE_MIMES = new Set([
+  'text/html',
+  'text/javascript',
+  'text/xml',
+  'application/javascript',
+  'application/x-javascript',
+  'application/xhtml+xml',
+  'application/xml',
+  'image/svg+xml',
+]);
+
+/**
+ * Pure RFC 9110 Section 8.3.1 MIME inline-safety guard matching `MonokMimeService` (#41).
+ */
+export function isNativeSafeInlineMime(
+  raw: string,
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): boolean {
+  if (isNativeServiceAvailable(bridge) && bridge?.isSafeInlineMime) {
+    try {
+      return bridge.isSafeInlineMime(raw);
+    } catch {
+      // Fall through to pure JS guard.
+    }
+  }
+  const trimmed = raw.trim();
+  if (!trimmed) return false;
+  const essenceRaw = (trimmed.split(';')[0] ?? '').trim().toLowerCase();
+  const slashIdx = essenceRaw.indexOf('/');
+  if (slashIdx <= 0 || slashIdx !== essenceRaw.lastIndexOf('/')) return false;
+  const type = essenceRaw.slice(0, slashIdx).trim();
+  const subtype = essenceRaw.slice(slashIdx + 1).trim();
+  if (!RN_MIME_TOKEN_RE.test(type) || !RN_MIME_TOKEN_RE.test(subtype)) return false;
+  return !RN_UNSAFE_INLINE_MIMES.has(`${type}/${subtype}`);
+}
+
+const RN_LANG_TAG_RE = /^(?:\*|[a-zA-Z]{1,8}(?:-[a-zA-Z0-9]{1,8})*)$/;
+const RN_Q_VALUE_RE = /^(?:0(?:\.\d{0,3})?|1(?:\.0{0,3})?)$/;
+
+/**
+ * Pure RFC 9110 Section 12.5.4 `Accept-Language` negotiator matching `MonokAcceptLanguageService` (#42).
+ */
+export function negotiateNativeLanguage(
+  header: string,
+  supported: readonly string[],
+  fallback?: string,
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): string | null {
+  if (isNativeServiceAvailable(bridge) && bridge?.negotiateLanguage) {
+    try {
+      return bridge.negotiateLanguage(header, [...supported], fallback);
+    } catch {
+      // Fall through to pure JS negotiator.
+    }
+  }
+  if (supported.length === 0) return fallback ?? null;
+  const parsed: Array<{ tag: string; quality: number; order: number }> = [];
+  const items = header.trim().split(',');
+  for (let i = 0; i < items.length; i += 1) {
+    const s = (items[i] ?? '').trim();
+    if (!s) continue;
+    const parts = s.split(';');
+    const tag = (parts[0] ?? '').trim().toLowerCase();
+    if (!RN_LANG_TAG_RE.test(tag)) continue;
+    let quality = 1;
+    let valid = true;
+    for (let j = 1; j < parts.length; j += 1) {
+      const p = (parts[j] ?? '').trim();
+      if (!p) continue;
+      const eq = p.indexOf('=');
+      if (eq <= 0) {
+        valid = false;
+        break;
+      }
+      const k = p.slice(0, eq).trim().toLowerCase();
+      const v = p.slice(eq + 1).trim();
+      if (k === 'q') {
+        if (!RN_Q_VALUE_RE.test(v)) {
+          valid = false;
+          break;
+        }
+        quality = Number(v);
+      }
+    }
+    if (valid) parsed.push({ tag, quality, order: i });
+  }
+  if (parsed.length === 0) return fallback ?? supported[0] ?? null;
+  const excluded = new Set(parsed.filter((r) => r.quality === 0).map((r) => r.tag));
+  const accepted = parsed
+    .filter((r) => r.quality > 0)
+    .sort((a, b) => (b.quality !== a.quality ? b.quality - a.quality : a.order - b.order));
+  let bestLang: string | null = null;
+  let bestQ = -1;
+  let bestSpec = -1;
+  for (const cand of supported) {
+    const lower = cand.trim().toLowerCase();
+    if (!lower || excluded.has(lower)) continue;
+    const base = lower.split('-')[0] ?? lower;
+    if (excluded.has(base) && !accepted.some((r) => r.tag === lower)) continue;
+    for (const r of accepted) {
+      if (r.tag === '*' && excluded.has('*')) continue;
+      const spec =
+        r.tag === lower
+          ? 3
+          : r.tag === '*'
+            ? 1
+            : lower.startsWith(`${r.tag}-`) || r.tag.startsWith(`${lower}-`)
+              ? 2
+              : 0;
+      if (spec === 0) continue;
+      if (r.quality > bestQ || (r.quality === bestQ && spec > bestSpec)) {
+        bestQ = r.quality;
+        bestSpec = spec;
+        bestLang = cand;
+      }
+    }
+  }
+  return bestLang ?? fallback ?? null;
+}
+
+const RN_ORIGIN_RE = /^(https?):\/\/(\[[0-9a-fA-F:]+\]|[a-zA-Z0-9.-]+)(?::(\d{1,5}))?$/i;
+
+function canonicalizeRnOrigin(raw: string): string | null {
+  const trimmed = raw.trim();
+  if (!trimmed || trimmed.toLowerCase() === 'null') return null;
+  const match = RN_ORIGIN_RE.exec(trimmed);
+  if (!match) return null;
+  const scheme = match[1]!.toLowerCase();
+  const host = match[2]!.toLowerCase();
+  if (host.startsWith('.') || host.endsWith('.') || host.includes('..')) return null;
+  if (!host.startsWith('[') && !/^[a-z0-9-]+(?:\.[a-z0-9-]+)*$/.test(host)) return null;
+  let port: number | null = null;
+  if (match[3] !== undefined) {
+    const p = Number(match[3]);
+    if (!Number.isInteger(p) || p < 1 || p > 65535) return null;
+    port = (scheme === 'http' && p === 80) || (scheme === 'https' && p === 443) ? null : p;
+  }
+  return port === null ? `${scheme}://${host}` : `${scheme}://${host}:${port}`;
+}
+
+/**
+ * Pure W3C/WHATWG `Origin` triple matcher matching `MonokOriginService` (#43).
+ */
+export function isNativeAllowedOrigin(
+  candidate: string,
+  allowlist: readonly string[],
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): boolean {
+  if (isNativeServiceAvailable(bridge) && bridge?.isAllowedOrigin) {
+    try {
+      return bridge.isAllowedOrigin(candidate, [...allowlist]);
+    } catch {
+      // Fall through to pure JS matcher.
+    }
+  }
+  const canon = canonicalizeRnOrigin(candidate);
+  if (!canon) return false;
+  return allowlist.some((entry) => canonicalizeRnOrigin(entry) === canon);
 }

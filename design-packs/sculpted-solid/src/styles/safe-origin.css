@@ -1,0 +1,39 @@
+@layer monok.components {
+  [data-mk-design="solid"] [data-scope="safe-origin"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding-block: 4px;
+    padding-inline: 10px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--mk-solid-surface, #ffffff);
+    border: 1px solid var(--mk-solid-border-subtle, #d7dce4);
+    box-shadow: var(--mk-solid-shadow-control, 0 1px 2px rgba(17, 19, 24, 0.06));
+  }
+
+  [data-mk-design="solid"] [data-scope="safe-origin"][data-part="root"][data-allowed="true"] {
+    color: #0b6b3a;
+    border-color: #9dd4b5;
+    background: #eefaf2;
+  }
+
+  [data-mk-design="solid"] [data-scope="safe-origin"][data-part="root"][data-allowed="false"] {
+    color: #a62b17;
+    border-color: #ebb0a7;
+    background: #fdf1ef;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="solid"] [data-scope="safe-origin"][data-part="root"] {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="solid"] [data-scope="safe-origin"][data-part="root"] {
+      border-color: CanvasText;
+    }
+  }
+}

@@ -531,3 +531,35 @@ export {
   registerMonokCspNonceBadge,
   type MonokCspNonceCheck,
 } from './csp-nonce-badge.js';
+export {
+  MONOK_INPUT_GROUP_TAG,
+  MonokInputGroupElement,
+  registerMonokInputGroup,
+  type MonokInputGroupValueChangeDetail,
+  type MonokInputGroupClearDetail,
+} from './input-group.js';
+export {
+  MONOK_SPINNER_TAG,
+  MonokSpinnerElement,
+  registerMonokSpinner,
+  type MonokSpinnerPhase,
+  type MonokSpinnerVisibilityDetail,
+} from './spinner.js';
+export {
+  MONOK_BUTTON_GROUP_TAG,
+  MonokButtonGroupElement,
+  registerMonokButtonGroup,
+  type MonokButtonGroupOrientation,
+  type MonokButtonGroupActiveChangeDetail,
+} from './button-group.js';
+export {
+  MONOK_HTTP_CACHE_BADGE_TAG,
+  MonokHttpCacheBadgeElement,
+  isValidMonokHttpHeaderName,
+  isValidMonokHttpHeaderValue,
+  hasMonokCacheControlNoStore,
+  parseMonokCacheControlMaxAge,
+  parseMonokContentDispositionFilename,
+  registerMonokHttpCacheBadge,
+  type MonokHttpCacheState,
+} from './http-cache-badge.js';

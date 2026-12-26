@@ -83,6 +83,12 @@
     "./spinner.css": "./dist/spinner.css",
     "./button-group.css": "./dist/button-group.css",
     "./http-header.css": "./dist/http-header.css",
+    "./mime-type.css": "./dist/mime-type.css",
+    "./drawer-mode.css": "./dist/drawer-mode.css",
+    "./number-field.css": "./dist/number-field.css",
+    "./accept-language.css": "./dist/accept-language.css",
+    "./fieldset.css": "./dist/fieldset.css",
+    "./safe-origin.css": "./dist/safe-origin.css",
     "./a11y-webview.css": "./dist/a11y-webview.css",
     "./tokens.json": "./dist/tokens.native.json"
   },

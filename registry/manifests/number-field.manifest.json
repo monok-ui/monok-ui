@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/number-field",
+  "name": "NumberField (Localized & Precision-Safe)",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Zero-DOM ES2022 NumberField state machine modeled after React Aria, Base UI v1, and Ark UI: projects role='textbox' + inputMode to avoid iOS VoiceOver spinbutton bugs, parses localized separators and Unicode minus, and eliminates IEEE-754 step drift.",
+    "useWhen": [
+      "Collecting bounded numeric quantities, prices, or percentages with keyboard/button steppers across Web, RN, and mini-programs"
+    ],
+    "avoidWhen": [
+      "Continuous visual range scrubbing between two endpoints (use @monok/range-slider)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "core-es2022",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./number-field" },
+      "features": ["zero-dom", "textbox-inputmode", "precision-safe-step", "localized-parse"]
+    },
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "exportName": "NumberField" },
+      "features": ["ssr-safe", "zero-backdrop-filter", "rtl-logical-css", "aria-valuenow"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "exportName": "MkNumberField" },
+      "features": ["ssr-safe", "zero-backdrop-filter", "rtl-logical-css", "aria-valuenow"]
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "exportName": "MkNumberFieldComponent" },
+      "features": ["standalone", "on-push", "signals", "zero-backdrop-filter"]
+    }
+  ]
+}

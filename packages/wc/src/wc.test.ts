@@ -7,6 +7,7 @@ import {
   MONOK_AVATAR_GROUP_TAG,
   MONOK_BADGE_TAG,
   MONOK_BREADCRUMBS_TAG,
+  MONOK_BUTTON_GROUP_TAG,
   MONOK_BUTTON_TAG,
   MONOK_CALLOUT_TAG,
   MONOK_CAROUSEL_TAG,
@@ -32,7 +33,9 @@ import {
   MONOK_FILE_SIZE_TAG,
   MONOK_GRID_LIST_TAG,
   MONOK_HISTORY_CONTROLS_TAG,
+  MONOK_HTTP_CACHE_BADGE_TAG,
   MONOK_INLINE_CONFIRM_TAG,
+  MONOK_INPUT_GROUP_TAG,
   MONOK_JSON_PATH_PILL_TAG,
   MONOK_JSON_TREE_TAG,
   MONOK_KBD_SHORTCUT_TAG,
@@ -62,6 +65,7 @@ import {
   MONOK_SHORTCUT_RECORDER_TAG,
   MONOK_SLIDER_TAG,
   MONOK_SLUG_PREVIEW_TAG,
+  MONOK_SPINNER_TAG,
   MONOK_SPLIT_BUTTON_TAG,
   MONOK_STEPPER_NAV_TAG,
   MONOK_STEPS_BAR_TAG,
@@ -86,6 +90,7 @@ import {
   registerMonokBadge,
   registerMonokBreadcrumbs,
   registerMonokButton,
+  registerMonokButtonGroup,
   registerMonokCallout,
   registerMonokCarousel,
   registerMonokCheckbox,
@@ -118,8 +123,13 @@ import {
   formatMonokSemver2,
   formatMonokShortcutChord,
   formatMonokSlugPreview,
+  hasMonokCacheControlNoStore,
   isBlockedMonokHref,
   isExternalMonokUrl,
+  isValidMonokHttpHeaderName,
+  isValidMonokHttpHeaderValue,
+  parseMonokCacheControlMaxAge,
+  parseMonokContentDispositionFilename,
   maskMonokEmail,
   maskMonokLast4,
   maskMonokSecret,
@@ -135,7 +145,9 @@ import {
   registerMonokFileSize,
   registerMonokGridList,
   registerMonokHistoryControls,
+  registerMonokHttpCacheBadge,
   registerMonokInlineConfirm,
+  registerMonokInputGroup,
   registerMonokJsonPathPill,
   registerMonokJsonTree,
   registerMonokKbdShortcut,
@@ -165,6 +177,7 @@ import {
   registerMonokShortcutRecorder,
   registerMonokSlider,
   registerMonokSlugPreview,
+  registerMonokSpinner,
   registerMonokSplitButton,
   registerMonokStepperNav,
   registerMonokStepsBar,
@@ -197,8 +210,11 @@ import {
   type MonokAngleSliderElement,
   type MonokAvatarGroupElement,
   type MonokBreadcrumbsElement,
+  type MonokButtonGroupActiveChangeDetail,
+  type MonokButtonGroupElement,
   type MonokCalloutCloseDetail,
   type MonokCalloutElement,
+  type MonokHttpCacheBadgeElement,
   type MonokCarouselChangeDetail,
   type MonokCarouselElement,
   type MonokCheckboxElement,
@@ -231,6 +247,11 @@ import {
   type MonokExternalLinkElement,
   type MonokFieldsetElement,
   type MonokFileSizeElement,
+  type MonokInputGroupClearDetail,
+  type MonokInputGroupElement,
+  type MonokInputGroupValueChangeDetail,
+  type MonokSpinnerElement,
+  type MonokSpinnerVisibilityDetail,
   type MonokGridListActivateDetail,
   type MonokGridListElement,
   type MonokGridListSelectionChangeDetail,
@@ -7619,5 +7640,421 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     el.remove();
     el.setAttribute('nonce', 'bad!');
     expect(el.getAttribute('data-valid')).toBe('true');
+  });
+
+  it('enhances child input, clear button, prefix/suffix, and focus/invalid/disabled state without moving DOM on mk-wc-input-group', () => {
+    registerMonokInputGroup();
+    const group = document.createElement(MONOK_INPUT_GROUP_TAG) as MonokInputGroupElement;
+    group.setAttribute('value', 'monok.dev');
+
+    const prefix = document.createElement('span');
+    prefix.setAttribute('data-part', 'prefix');
+    prefix.textContent = 'https://';
+    const input = document.createElement('input');
+    input.type = 'text';
+    const clearBtn = document.createElement('button');
+    clearBtn.setAttribute('data-part', 'clear');
+    clearBtn.textContent = '×';
+    const suffix = document.createElement('span');
+    suffix.setAttribute('data-part', 'suffix');
+    suffix.textContent = '/docs';
+    group.append(prefix, input, clearBtn, suffix);
+    document.body.appendChild(group);
+
+    // Preserves framework-owned child identity and order
+    expect(Array.from(group.children)).toEqual([prefix, input, clearBtn, suffix]);
+    expect(group.getAttribute('data-scope')).toBe('input-group');
+    expect(group.getAttribute('data-part')).toBe('root');
+    expect(group.getAttribute('data-focused')).toBe('false');
+    expect(group.getAttribute('data-filled')).toBe('true');
+    expect(group.getAttribute('data-disabled')).toBe('false');
+    expect(group.getAttribute('data-invalid')).toBe('false');
+    expect(group.getAttribute('data-has-prefix')).toBe('true');
+    expect(group.getAttribute('data-has-suffix')).toBe('true');
+    expect(input.value).toBe('monok.dev');
+    expect(input.getAttribute('data-part')).toBe('input');
+    expect(clearBtn.hidden).toBe(false);
+    expect(clearBtn.type).toBe('button');
+
+    // Focus tracking keeps data-focused=true when moving focus inside the group
+    input.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    expect(group.focused).toBe(true);
+    expect(group.getAttribute('data-focused')).toBe('true');
+    input.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: clearBtn }));
+    expect(group.getAttribute('data-focused')).toBe('true');
+    clearBtn.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: document.body }));
+    expect(group.getAttribute('data-focused')).toBe('false');
+
+    // Invalid and disabled propagation
+    group.setAttribute('invalid', '');
+    expect(group.getAttribute('data-invalid')).toBe('true');
+    expect(input.getAttribute('aria-invalid')).toBe('true');
+
+    input.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    expect(group.getAttribute('data-focused')).toBe('true');
+    group.setAttribute('disabled', '');
+    expect(group.getAttribute('data-disabled')).toBe('true');
+    expect(group.getAttribute('data-focused')).toBe('false');
+    expect(input.disabled).toBe(true);
+    expect(clearBtn.hidden).toBe(true);
+    expect(group.clear()).toBe(false);
+
+    // Re-enable and clear via clear button click
+    group.removeAttribute('disabled');
+    const clears: MonokInputGroupClearDetail[] = [];
+    const changes: MonokInputGroupValueChangeDetail[] = [];
+    group.addEventListener('mk-clear', (ev) => {
+      clears.push((ev as CustomEvent<MonokInputGroupClearDetail>).detail);
+    });
+    group.addEventListener('mk-value-change', (ev) => {
+      changes.push((ev as CustomEvent<MonokInputGroupValueChangeDetail>).detail);
+    });
+
+    clearBtn.click();
+    expect(input.value).toBe('');
+    expect(group.getAttribute('data-filled')).toBe('false');
+    expect(clearBtn.hidden).toBe(true);
+    expect(clears).toEqual([{ previousValue: 'monok.dev' }]);
+    expect(changes).toEqual([{ value: '' }]);
+    expect(document.activeElement).toBe(input);
+
+    // Typing emits mk-value-change and shows clear button again
+    input.value = 'docs.monok.dev';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(group.getAttribute('data-filled')).toBe('true');
+    expect(clearBtn.hidden).toBe(false);
+    expect(changes).toEqual([{ value: '' }, { value: 'docs.monok.dev' }]);
+  });
+
+  it('guards disconnected attributeChangedCallback, clearable=false, listener cleanup, and idempotent registration on mk-wc-input-group', () => {
+    expect(registerMonokInputGroup()).toBe(false);
+    const group = document.createElement(MONOK_INPUT_GROUP_TAG) as MonokInputGroupElement;
+    group.setAttribute('value', 'abc');
+    group.setAttribute('invalid', '');
+    expect(group.getAttribute('data-scope')).toBeNull();
+
+    const input = document.createElement('input');
+    const clearBtn = document.createElement('button');
+    clearBtn.setAttribute('data-part', 'clear');
+    group.append(input, clearBtn);
+    document.body.appendChild(group);
+
+    expect(group.getAttribute('data-filled')).toBe('true');
+    group.setAttribute('clearable', 'false');
+    expect(clearBtn.hidden).toBe(true);
+
+    const changes: string[] = [];
+    group.addEventListener('mk-value-change', (ev) => {
+      changes.push((ev as CustomEvent<MonokInputGroupValueChangeDetail>).detail.value);
+    });
+
+    group.remove();
+    // Disconnected attribute mutation is ignored
+    group.setAttribute('invalid', 'false');
+    expect(group.getAttribute('data-invalid')).toBe('true');
+    // Listeners were removed on disconnect
+    input.value = 'after-disconnect';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(changes).toEqual([]);
+  });
+
+  it('honors delay-ms, sets role="status"/aria-live="polite" only when visible, and updates label non-destructively on mk-wc-spinner', () => {
+    vi.useFakeTimers();
+    try {
+      registerMonokSpinner();
+      const spinner = document.createElement(MONOK_SPINNER_TAG) as MonokSpinnerElement;
+      spinner.setAttribute('delay-ms', '250');
+      spinner.setAttribute('label', 'Saving changes');
+      const ring = document.createElement('span');
+      ring.setAttribute('data-part', 'ring');
+      const label = document.createElement('span');
+      label.setAttribute('data-part', 'label');
+      spinner.append(ring, label);
+      document.body.appendChild(spinner);
+
+      const events: MonokSpinnerVisibilityDetail[] = [];
+      spinner.addEventListener('mk-visibility-change', (ev) => {
+        events.push((ev as CustomEvent<MonokSpinnerVisibilityDetail>).detail);
+      });
+
+      // Idle: no role/aria-live, children preserved
+      expect(Array.from(spinner.children)).toEqual([ring, label]);
+      expect(spinner.currentPhase).toBe('idle');
+      expect(spinner.visible).toBe(false);
+      expect(spinner.hasAttribute('role')).toBe(false);
+      expect(spinner.hasAttribute('aria-live')).toBe(false);
+      expect(label.textContent).toBe('Saving changes');
+
+      // Toggle loading ON -> waiting (still hidden from AT)
+      spinner.setAttribute('loading', '');
+      expect(spinner.currentPhase).toBe('waiting');
+      expect(spinner.visible).toBe(false);
+      expect(spinner.hasPendingTimer).toBe(true);
+      expect(spinner.hasAttribute('role')).toBe(false);
+      expect(spinner.hasAttribute('aria-live')).toBe(false);
+
+      vi.advanceTimersByTime(249);
+      expect(spinner.visible).toBe(false);
+      expect(spinner.hasAttribute('role')).toBe(false);
+
+      vi.advanceTimersByTime(1);
+      expect(spinner.currentPhase).toBe('visible');
+      expect(spinner.visible).toBe(true);
+      expect(spinner.hasPendingTimer).toBe(false);
+      expect(spinner.getAttribute('role')).toBe('status');
+      expect(spinner.getAttribute('aria-live')).toBe('polite');
+      expect(spinner.getAttribute('aria-label')).toBe('Saving changes');
+      expect(events).toEqual([{ visible: true, phase: 'visible' }]);
+
+      // Toggling loading OFF removes role & aria-live immediately
+      spinner.removeAttribute('loading');
+      expect(spinner.currentPhase).toBe('idle');
+      expect(spinner.visible).toBe(false);
+      expect(spinner.hasAttribute('role')).toBe(false);
+      expect(spinner.hasAttribute('aria-live')).toBe(false);
+      expect(events).toEqual([
+        { visible: true, phase: 'visible' },
+        { visible: false, phase: 'idle' },
+      ]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('cancels pending timers immediately on loading off, delay-ms change, and disconnectedCallback (MUI-H-162) on mk-wc-spinner', () => {
+    vi.useFakeTimers();
+    try {
+      expect(registerMonokSpinner()).toBe(false);
+      const spinner = document.createElement(MONOK_SPINNER_TAG) as MonokSpinnerElement;
+      spinner.setAttribute('delay-ms', '200');
+      spinner.setAttribute('loading', '');
+      // Disconnected before connect: no attributes stamped, no timer scheduled
+      expect(spinner.getAttribute('data-scope')).toBeNull();
+      expect(spinner.hasPendingTimer).toBe(false);
+
+      document.body.appendChild(spinner);
+      expect(spinner.currentPhase).toBe('waiting');
+      expect(spinner.hasPendingTimer).toBe(true);
+
+      // Edge 1: loading toggle off cancels timer immediately
+      vi.advanceTimersByTime(100);
+      spinner.setAttribute('loading', 'false');
+      expect(spinner.hasPendingTimer).toBe(false);
+      expect(spinner.currentPhase).toBe('idle');
+      vi.advanceTimersByTime(500);
+      expect(spinner.visible).toBe(false);
+      expect(spinner.hasAttribute('role')).toBe(false);
+
+      // Edge 2: delay-ms change cancels previous pending timer and reschedules with new delay
+      spinner.setAttribute('loading', '');
+      vi.advanceTimersByTime(150);
+      expect(spinner.visible).toBe(false);
+      spinner.setAttribute('delay-ms', '600');
+      expect(spinner.hasPendingTimer).toBe(true);
+      // Old 200ms mark (50ms later) must NOT fire!
+      vi.advanceTimersByTime(100);
+      expect(spinner.visible).toBe(false);
+      expect(spinner.hasAttribute('role')).toBe(false);
+      // Changing delay-ms to 0 while waiting cancels timer and shows immediately
+      spinner.setAttribute('delay-ms', '0');
+      expect(spinner.hasPendingTimer).toBe(false);
+      expect(spinner.visible).toBe(true);
+      expect(spinner.getAttribute('role')).toBe('status');
+
+      // Edge 3: disconnectedCallback cancels pending timer immediately
+      spinner.removeAttribute('loading');
+      spinner.setAttribute('delay-ms', '400');
+      spinner.setAttribute('loading', '');
+      expect(spinner.hasPendingTimer).toBe(true);
+      const events: MonokSpinnerVisibilityDetail[] = [];
+      spinner.addEventListener('mk-visibility-change', (ev) => {
+        events.push((ev as CustomEvent<MonokSpinnerVisibilityDetail>).detail);
+      });
+      spinner.remove();
+      expect(spinner.hasPendingTimer).toBe(false);
+      vi.advanceTimersByTime(1000);
+      expect(spinner.visible).toBe(false);
+      expect(spinner.hasAttribute('role')).toBe(false);
+      expect(events).toEqual([]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('guards clearable=false click and preserves host-authored disabled/readonly on child input (MUI-H-168) on mk-wc-input-group', () => {
+    registerMonokInputGroup();
+    const group = document.createElement(MONOK_INPUT_GROUP_TAG) as MonokInputGroupElement;
+    group.setAttribute('clearable', 'false');
+    group.setAttribute('value', 'keep-me');
+    const input = document.createElement('input');
+    input.disabled = true;
+    input.readOnly = true;
+    const clearBtn = document.createElement('button');
+    clearBtn.setAttribute('data-part', 'clear');
+    group.append(input, clearBtn);
+    document.body.appendChild(group);
+
+    // Group is not disabled/readonly, so child native flags must NOT be wiped
+    expect(input.disabled).toBe(true);
+    expect(input.readOnly).toBe(true);
+    // Programmatic click on clear button must be ignored when clearable="false"
+    clearBtn.click();
+    expect(input.value).toBe('keep-me');
+    expect(group.getAttribute('data-filled')).toBe('true');
+
+    // Toggling group disabled on/off must still preserve the host-authored input.disabled
+    group.setAttribute('disabled', '');
+    expect(input.disabled).toBe(true);
+    group.removeAttribute('disabled');
+    expect(input.disabled).toBe(true);
+  });
+
+  it('enhances Light DOM buttons with roving Arrow/Home/End focus, RTL mirroring, WCAG >=24px floor, and non-destructive disabled propagation on mk-wc-button-group', () => {
+    registerMonokButtonGroup();
+    const group = document.createElement(MONOK_BUTTON_GROUP_TAG) as MonokButtonGroupElement;
+    group.setAttribute('min-target-px', '16');
+
+    const b1 = document.createElement('button');
+    b1.textContent = 'Day';
+    const b2 = document.createElement('button');
+    b2.textContent = 'Week';
+    b2.disabled = true;
+    const b3 = document.createElement('button');
+    b3.textContent = 'Month';
+    group.append(b1, b2, b3);
+    document.body.appendChild(group);
+
+    // Non-destructive child identity & order preserved
+    expect(Array.from(group.children)).toEqual([b1, b2, b3]);
+    expect(group.getAttribute('data-scope')).toBe('button-group');
+    expect(group.getAttribute('data-part')).toBe('root');
+    expect(group.getAttribute('role')).toBe('group');
+    expect(group.getAttribute('data-orientation')).toBe('horizontal');
+    expect(group.getAttribute('data-attached')).toBe('true');
+    expect(group.getAttribute('data-min-target-px')).toBe('24');
+    expect(b1.getAttribute('data-min-target-px')).toBe('24');
+    expect(b1.getAttribute('tabindex')).toBe('0');
+    expect(b2.getAttribute('tabindex')).toBe('-1');
+    expect(b3.getAttribute('tabindex')).toBe('-1');
+
+    const events: MonokButtonGroupActiveChangeDetail[] = [];
+    group.addEventListener('mk-active-change', (ev) => {
+      events.push((ev as CustomEvent<MonokButtonGroupActiveChangeDetail>).detail);
+    });
+
+    // ArrowRight skips disabled b2 and lands on b3
+    b1.focus();
+    b1.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    expect(group.activeIndex).toBe(2);
+    expect(document.activeElement).toBe(b3);
+    expect(b1.getAttribute('tabindex')).toBe('-1');
+    expect(b3.getAttribute('tabindex')).toBe('0');
+
+    // Home returns to b1, End moves to b3
+    b3.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
+    expect(document.activeElement).toBe(b1);
+    b1.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true }));
+    expect(document.activeElement).toBe(b3);
+
+    // RTL mirrors ArrowRight to move backwards (skipping b2 -> b1)
+    group.setAttribute('dir', 'rtl');
+    b3.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    expect(document.activeElement).toBe(b1);
+
+    // Vertical orientation responds to ArrowDown/ArrowUp
+    group.setAttribute('orientation', 'vertical');
+    b1.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+    expect(document.activeElement).toBe(b3);
+    b3.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true }));
+    expect(document.activeElement).toBe(b1);
+
+    // Group disabled disables all, then restores ONLY group-disabled buttons (b2 stays disabled!)
+    group.setAttribute('disabled', '');
+    expect(b1.disabled).toBe(true);
+    expect(b2.disabled).toBe(true);
+    expect(b3.disabled).toBe(true);
+    expect(b1.getAttribute('tabindex')).toBe('-1');
+    b1.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+    expect(events.length).toBe(6);
+
+    group.removeAttribute('disabled');
+    expect(b1.disabled).toBe(false);
+    expect(b2.disabled).toBe(true);
+    expect(b3.disabled).toBe(false);
+    expect(b1.getAttribute('tabindex')).toBe('0');
+
+    // Idempotent registration & disconnected guard
+    expect(registerMonokButtonGroup()).toBe(false);
+    group.remove();
+    group.setAttribute('orientation', 'horizontal');
+    expect(group.getAttribute('data-orientation')).toBe('vertical');
+  });
+
+  it('uses directive-list no-store detection, strict RFC 9110 validation, and non-destructive parts on mk-wc-http-cache-badge', () => {
+    registerMonokHttpCacheBadge();
+    expect(isValidMonokHttpHeaderName('Cache-Control')).toBe(true);
+    expect(isValidMonokHttpHeaderName('Bad Name')).toBe(false);
+    expect(isValidMonokHttpHeaderValue('public, max-age=60')).toBe(true);
+    expect(isValidMonokHttpHeaderValue('a\r\nb')).toBe(false);
+
+    // Directive-list no-store: substring "no-store" in another token MUST NOT trigger no-store
+    expect(hasMonokCacheControlNoStore('x-no-store, max-age=60')).toBe(false);
+    expect(parseMonokCacheControlMaxAge('x-no-store, max-age=60')).toBe(60);
+    expect(parseMonokCacheControlMaxAge('public, no-store-hint, max-age=120')).toBe(120);
+    // Real no-store directive wins even when max-age precedes it
+    expect(hasMonokCacheControlNoStore('max-age=3600, NO-STORE')).toBe(true);
+    expect(parseMonokCacheControlMaxAge('max-age=3600, NO-STORE')).toBeNull();
+
+    // Content-Disposition edge cases (MUI-H-162 parity)
+    expect(parseMonokContentDispositionFilename("attachment; filename*=UTF-8''bad%ZZ.pdf; filename=\"fallback.pdf\"")).toBeNull();
+    expect(parseMonokContentDispositionFilename("attachment; filename*=UTF-8''; filename=\"fallback.pdf\"")).toBeNull();
+    expect(parseMonokContentDispositionFilename("attachment; filename*=UTF-8''a%0d%0ab.txt")).toBeNull();
+    expect(parseMonokContentDispositionFilename('attachment; filename="../../secret.txt"')).toBe('secret.txt');
+
+    const badge = document.createElement(MONOK_HTTP_CACHE_BADGE_TAG) as MonokHttpCacheBadgeElement;
+    badge.setAttribute('cache-control', 'x-no-store, max-age=60');
+    badge.setAttribute('content-disposition', 'attachment; filename="report.csv"');
+    const label = document.createElement('span');
+    label.setAttribute('data-part', 'label');
+    const filename = document.createElement('span');
+    filename.setAttribute('data-part', 'filename');
+    badge.append(label, filename);
+    document.body.appendChild(badge);
+
+    expect(Array.from(badge.children)).toEqual([label, filename]);
+    expect(badge.getAttribute('data-scope')).toBe('http-cache-badge');
+    expect(badge.getAttribute('data-state')).toBe('cacheable');
+    expect(badge.getAttribute('data-cacheable')).toBe('true');
+    expect(badge.getAttribute('data-no-store')).toBe('false');
+    expect(badge.getAttribute('data-max-age')).toBe('60');
+    expect(badge.getAttribute('data-has-filename')).toBe('true');
+    expect(label.textContent).toBe('max-age=60s');
+    expect(filename.textContent).toBe('report.csv');
+    expect(filename.hidden).toBe(false);
+
+    // Switching to real no-store directive hides max-age
+    badge.setAttribute('cache-control', 'max-age=3600, no-store');
+    expect(badge.getAttribute('data-state')).toBe('no-store');
+    expect(badge.getAttribute('data-no-store')).toBe('true');
+    expect(badge.getAttribute('data-cacheable')).toBe('false');
+    expect(badge.hasAttribute('data-max-age')).toBe(false);
+    expect(label.textContent).toBe('No store');
+
+    // Empty filename*=UTF-8'' clears filename part cleanly without fallback
+    badge.setAttribute('content-disposition', "attachment; filename*=UTF-8''; filename=\"fallback.csv\"");
+    expect(badge.getAttribute('data-has-filename')).toBe('false');
+    expect(filename.hidden).toBe(true);
+
+    // CRLF header injection flagged invalid
+    badge.setAttribute('cache-control', 'max-age=60\r\nX-Inject: 1');
+    expect(badge.getAttribute('data-state')).toBe('invalid');
+    expect(badge.getAttribute('data-valid')).toBe('false');
+    expect(label.textContent).toBe('Invalid header');
+
+    // Idempotent registration & disconnected guard
+    expect(registerMonokHttpCacheBadge()).toBe(false);
+    badge.remove();
+    badge.setAttribute('cache-control', 'public, max-age=120');
+    expect(badge.getAttribute('data-state')).toBe('invalid');
   });
 });

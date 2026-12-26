@@ -86,6 +86,12 @@ const componentFiles = [
   'spinner.css',
   'button-group.css',
   'http-header.css',
+  'mime-type.css',
+  'drawer-mode.css',
+  'number-field.css',
+  'accept-language.css',
+  'fieldset.css',
+  'safe-origin.css',
   'a11y-webview.css',
 ];
 const componentCssChunks: string[] = [];

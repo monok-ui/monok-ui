@@ -52,6 +52,9 @@ import monok.core.MonokJsonPointerService
 import monok.core.MonokBase64UrlService
 import monok.core.MonokHttpHeaderService
 import monok.core.MonokETagService
+import monok.core.MonokMimeService
+import monok.core.MonokAcceptLanguageService
+import monok.core.MonokOriginService
 import monok.core.OrientationLock
 import monok.core.MonokShareService
 import monok.core.OpenUrlRequest
@@ -611,6 +614,18 @@ class MonokRnNativeModule : Module() {
 
         Function("matchesIfNoneMatch") { header: String, currentETag: String ->
             MonokETagService.matchesIfNoneMatch(header, currentETag)
+        }
+
+        Function("isSafeInlineMime") { raw: String ->
+            MonokMimeService.isSafeInline(raw)
+        }
+
+        Function("negotiateLanguage") { header: String, supported: List<String>, fallback: String? ->
+            MonokAcceptLanguageService.negotiate(header, supported, fallback)
+        }
+
+        Function("isAllowedOrigin") { candidate: String, allowlist: List<String> ->
+            MonokOriginService.isAllowed(candidate, allowlist)
         }
     }
 }

@@ -793,6 +793,46 @@
       "types": "./dist/csp-nonce-badge-register.d.ts",
       "import": "./dist/csp-nonce-badge-register.js",
       "default": "./dist/csp-nonce-badge-register.js"
+    },
+    "./input-group": {
+      "types": "./dist/input-group.d.ts",
+      "import": "./dist/input-group.js",
+      "default": "./dist/input-group.js"
+    },
+    "./input-group/register": {
+      "types": "./dist/input-group-register.d.ts",
+      "import": "./dist/input-group-register.js",
+      "default": "./dist/input-group-register.js"
+    },
+    "./spinner": {
+      "types": "./dist/spinner.d.ts",
+      "import": "./dist/spinner.js",
+      "default": "./dist/spinner.js"
+    },
+    "./spinner/register": {
+      "types": "./dist/spinner-register.d.ts",
+      "import": "./dist/spinner-register.js",
+      "default": "./dist/spinner-register.js"
+    },
+    "./button-group": {
+      "types": "./dist/button-group.d.ts",
+      "import": "./dist/button-group.js",
+      "default": "./dist/button-group.js"
+    },
+    "./button-group/register": {
+      "types": "./dist/button-group-register.d.ts",
+      "import": "./dist/button-group-register.js",
+      "default": "./dist/button-group-register.js"
+    },
+    "./http-cache-badge": {
+      "types": "./dist/http-cache-badge.d.ts",
+      "import": "./dist/http-cache-badge.js",
+      "default": "./dist/http-cache-badge.js"
+    },
+    "./http-cache-badge/register": {
+      "types": "./dist/http-cache-badge-register.d.ts",
+      "import": "./dist/http-cache-badge-register.js",
+      "default": "./dist/http-cache-badge-register.js"
     }
   },
   "files": [

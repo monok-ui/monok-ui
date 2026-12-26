@@ -1,0 +1,47 @@
+.mk-cors-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 4px;
+  padding-inline: 10px;
+  border-radius: 9999px;
+  background: var(--mk-solid-surface, #ffffff);
+  color: var(--mk-solid-fg-primary, #111318);
+  border: 1px solid var(--mk-solid-border-subtle, #d7dce4);
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.mk-cors-pill__badge {
+  padding-block: 2px;
+  padding-inline: 8px;
+  border-radius: 9999px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.mk-cors-pill[data-trusted="true"] .mk-cors-pill__badge {
+  color: #0b6b3a;
+  background: #e6f6ec;
+}
+
+.mk-cors-pill[data-trusted="false"] .mk-cors-pill__badge {
+  color: #a62b17;
+  background: #fdf1ef;
+}
+
+.mk-cors-pill__origin {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+}
+
+.mk-cors-pill__flag {
+  color: var(--mk-solid-fg-muted, #5c6470);
+  font-size: 11px;
+}
+
+@media (forced-colors: active) {
+  .mk-cors-pill {
+    border-color: CanvasText;
+  }
+}

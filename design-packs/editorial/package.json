@@ -70,7 +70,11 @@
     "./json-path-pill.css": "./dist/json-path-pill.css",
     "./external-link.css": "./dist/external-link.css",
     "./encoded-token-pill.css": "./dist/encoded-token-pill.css",
-    "./csp-nonce-badge.css": "./dist/csp-nonce-badge.css"
+    "./csp-nonce-badge.css": "./dist/csp-nonce-badge.css",
+    "./input-group.css": "./dist/input-group.css",
+    "./spinner.css": "./dist/spinner.css",
+    "./button-group.css": "./dist/button-group.css",
+    "./http-cache-badge.css": "./dist/http-cache-badge.css"
   },
   "files": [
     "dist",

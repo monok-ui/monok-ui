@@ -393,3 +393,9 @@ export type EncodeBase64UrlUtf8 = (raw: string) => string;
 export type ParseCacheControlMaxAge = (headerValue: string) => number | null;
 
 export type MatchesIfNoneMatch = (header: string, currentETag: string) => boolean;
+
+export type IsSafeInlineMime = (raw: string) => boolean;
+
+export type NegotiateLanguage = (header: string, supported: string[], fallback?: string) => string | null;
+
+export type IsAllowedOrigin = (candidate: string, allowlist: string[]) => boolean;

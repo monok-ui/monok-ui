@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/fieldset",
+  "name": "Fieldset (Contextual Group State)",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Zero-DOM ES2022 Fieldset state machine avoiding native <fieldset> flex/grid browser bugs while cascading disabled, readOnly, required, invalid, aria-labelledby, and aria-describedby deterministically.",
+    "useWhen": [
+      "Grouping related form controls in flex/grid layouts with shared invalid, required, or disabled semantics"
+    ],
+    "avoidWhen": [
+      "Grouping purely action buttons without form validation state (use @monok/button-group)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "core-es2022",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./fieldset" },
+      "features": ["zero-dom", "contextual-state", "aria-describedby-chain"]
+    },
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "exportName": "FieldsetGroup" },
+      "features": ["ssr-safe", "zero-backdrop-filter", "rtl-logical-css"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "exportName": "MkFieldsetGroup" },
+      "features": ["ssr-safe", "zero-backdrop-filter", "rtl-logical-css"]
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "exportName": "MkFieldsetGroupComponent" },
+      "features": ["standalone", "on-push", "signals", "zero-backdrop-filter"]
+    }
+  ]
+}

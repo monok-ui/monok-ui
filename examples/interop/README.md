@@ -45,14 +45,16 @@ Every element in `@monok-ui/wc` is a **non-destructive Light DOM enhancer**:
 | `duration-semver-demo.html` | Standalone HTML + ES modules (zero `backdrop-filter`, humanized ms durations with exact tooltip & SemVer 2.0.0 dimmed `+build` metadata) | `mk-wc-duration-badge`, `mk-wc-version-badge` |
 | `json-pointer-link-demo.html` | Standalone HTML + ES modules (zero `backdrop-filter`, RFC 6901 JSON Pointer unescaping/validation & safe external link `rel` / scheme guard) | `mk-wc-json-path-pill`, `mk-wc-external-link` |
 | `encoded-token-nonce-demo.html` | Standalone HTML + ES modules (zero `backdrop-filter`, zero-`Buffer` Base64URL UTF-8 codec & W3C CSP Level 3 128-bit nonce validator) | `mk-wc-encoded-token-pill`, `mk-wc-csp-nonce-badge` |
+| `input-group-spinner-demo.html` | Standalone HTML + ES modules (zero `backdrop-filter`, non-destructive prefix/suffix/clear input-group & delayed polite spinner) | `mk-wc-input-group`, `mk-wc-spinner` |
+| `button-group-http-cache-demo.html` | Standalone HTML + ES modules (zero `backdrop-filter`, roving-focus button-group & directive-list no-store cache badge) | `mk-wc-button-group`, `mk-wc-http-cache-badge` |
 
-## All Available `@monok-ui/wc` Elements (78 Total)
+## All Available `@monok-ui/wc` Elements (82 Total)
 
 Every element ships a class export (`@monok-ui/wc/<name>`) and an auto-register side-effect module (`@monok-ui/wc/<name>/register`):
 
-- **Actions & Form Controls**: `mk-wc-button`, `mk-wc-split-button`, `mk-wc-countdown-button`, `mk-wc-inline-confirm`, `mk-wc-action-bar`, `mk-wc-switch`, `mk-wc-checkbox`, `mk-wc-segment-group`, `mk-wc-slider`, `mk-wc-range-slider`, `mk-wc-angle-slider`, `mk-wc-color-area`, `mk-wc-rating`, `mk-wc-number-input`, `mk-wc-password-input`, `mk-wc-password-strength`, `mk-wc-search-field`, `mk-wc-color-swatch-picker`, `mk-wc-shortcut-recorder`, `mk-wc-copy-button`, `mk-wc-copy-feedback`, `mk-wc-editable`, `mk-wc-fieldset`, `mk-wc-tag-input`, `mk-wc-time-field`, `mk-wc-history-controls`, `mk-wc-toolbar`, `mk-wc-reorder-list`, `mk-wc-read-more`
+- **Actions & Form Controls**: `mk-wc-button`, `mk-wc-button-group`, `mk-wc-split-button`, `mk-wc-countdown-button`, `mk-wc-inline-confirm`, `mk-wc-action-bar`, `mk-wc-switch`, `mk-wc-checkbox`, `mk-wc-segment-group`, `mk-wc-slider`, `mk-wc-range-slider`, `mk-wc-angle-slider`, `mk-wc-color-area`, `mk-wc-rating`, `mk-wc-number-input`, `mk-wc-password-input`, `mk-wc-password-strength`, `mk-wc-search-field`, `mk-wc-input-group`, `mk-wc-color-swatch-picker`, `mk-wc-shortcut-recorder`, `mk-wc-copy-button`, `mk-wc-copy-feedback`, `mk-wc-editable`, `mk-wc-fieldset`, `mk-wc-tag-input`, `mk-wc-time-field`, `mk-wc-history-controls`, `mk-wc-toolbar`, `mk-wc-reorder-list`, `mk-wc-read-more`
 - **Navigation & Multi-Step**: `mk-wc-tabs`, `mk-wc-accordion`, `mk-wc-disclosure-group`, `mk-wc-breadcrumbs`, `mk-wc-external-link`, `mk-wc-navigation-rail`, `mk-wc-sticky-header`, `mk-wc-scroll-spy`, `mk-wc-grid-list`, `mk-wc-carousel`, `mk-wc-marquee`, `mk-wc-wizard`, `mk-wc-stepper-nav`, `mk-wc-steps-bar`, `mk-wc-steps-progress`, `mk-wc-scroll-area`
-- **Display & Feedback**: `mk-wc-badge`, `mk-wc-tag`, `mk-wc-avatar-group`, `mk-wc-progress`, `mk-wc-meter`, `mk-wc-quota-ratio`, `mk-wc-queue-status`, `mk-wc-page-slice`, `mk-wc-countdown`, `mk-wc-stopwatch`, `mk-wc-duration-badge`, `mk-wc-version-badge`, `mk-wc-json-path-pill`, `mk-wc-encoded-token-pill`, `mk-wc-csp-nonce-badge`, `mk-wc-file-size`, `mk-wc-masked-value`, `mk-wc-slug-preview`, `mk-wc-csv-preview`, `mk-wc-timeline`, `mk-wc-code-block`, `mk-wc-json-tree`, `mk-wc-notice-bar`, `mk-wc-callout`, `mk-wc-empty-state`, `mk-wc-live-region`, `mk-wc-error-summary`, `mk-wc-kbd-shortcut`, `mk-wc-shortcut-chord`, `mk-wc-metric-tile`
+- **Display & Feedback**: `mk-wc-badge`, `mk-wc-tag`, `mk-wc-avatar-group`, `mk-wc-progress`, `mk-wc-meter`, `mk-wc-quota-ratio`, `mk-wc-queue-status`, `mk-wc-page-slice`, `mk-wc-countdown`, `mk-wc-stopwatch`, `mk-wc-spinner`, `mk-wc-duration-badge`, `mk-wc-version-badge`, `mk-wc-json-path-pill`, `mk-wc-encoded-token-pill`, `mk-wc-csp-nonce-badge`, `mk-wc-http-cache-badge`, `mk-wc-file-size`, `mk-wc-masked-value`, `mk-wc-slug-preview`, `mk-wc-csv-preview`, `mk-wc-timeline`, `mk-wc-code-block`, `mk-wc-json-tree`, `mk-wc-notice-bar`, `mk-wc-callout`, `mk-wc-empty-state`, `mk-wc-live-region`, `mk-wc-error-summary`, `mk-wc-kbd-shortcut`, `mk-wc-shortcut-chord`, `mk-wc-metric-tile`
 - **Overlays**: `mk-wc-dialog`, `mk-wc-alert-dialog`, `mk-wc-tooltip`
 
 See [`packages/wc/README.md`](../../packages/wc/README.md) for the complete subpath export table and usage snippets.
@@ -89,6 +91,8 @@ npx serve .
 # http://localhost:3000/examples/interop/duration-semver-demo.html
 # http://localhost:3000/examples/interop/json-pointer-link-demo.html
 # http://localhost:3000/examples/interop/encoded-token-nonce-demo.html
+# http://localhost:3000/examples/interop/input-group-spinner-demo.html
+# http://localhost:3000/examples/interop/button-group-http-cache-demo.html
 ```
 
 > Direct `file://` URLs block ES module imports in browsers due to CORS; always serve over HTTP.

@@ -83,7 +83,9 @@ import {
   EncodeBase64UrlUtf8,
   ParseCacheControlMaxAge,
   MatchesIfNoneMatch,
-  ParseCacheControlMaxAge
+  IsSafeInlineMime,
+  NegotiateLanguage,
+  IsAllowedOrigin
 } from '../interface.uts';
 
 export const triggerHaptic: TriggerHaptic = function (style: MonokHapticStyle): boolean {
@@ -757,21 +759,89 @@ export const matchesIfNoneMatch: MatchesIfNoneMatch = function (header: string, 
   return h.split(',').some((part) => parse(part) === current);
 };
 
-export const parseCacheControlMaxAge: ParseCacheControlMaxAge = function (headerValue: string): number | null {
-  if (/[\r\n\0\x7f]/.test(headerValue)) return null;
-  for (let i = 0; i < headerValue.length; i++) {
-    const code = headerValue.charCodeAt(i);
-    if (code < 0x20 && code !== 0x09) return null;
+export const isSafeInlineMime: IsSafeInlineMime = function (raw: string): boolean {
+  const trimmed = raw.trim();
+  if (!trimmed) return false;
+  const essenceRaw = (trimmed.split(';')[0] ?? '').trim().toLowerCase();
+  const slashIdx = essenceRaw.indexOf('/');
+  if (slashIdx <= 0 || slashIdx !== essenceRaw.lastIndexOf('/')) return false;
+  const type = essenceRaw.slice(0, slashIdx).trim();
+  const subtype = essenceRaw.slice(slashIdx + 1).trim();
+  const tokenRe = /^[a-z0-9!#$&^_.+-]+$/i;
+  if (!tokenRe.test(type) || !tokenRe.test(subtype)) return false;
+  const unsafe = ['text/html', 'text/javascript', 'text/xml', 'application/javascript', 'application/x-javascript', 'application/xhtml+xml', 'application/xml', 'image/svg+xml'];
+  return unsafe.indexOf(`${type}/${subtype}`) < 0;
+};
+
+export const negotiateLanguage: NegotiateLanguage = function (header: string, supported: string[], fallback?: string): string | null {
+  if (supported.length === 0) return fallback ?? null;
+  const tagRe = /^(?:\*|[a-zA-Z]{1,8}(?:-[a-zA-Z0-9]{1,8})*)$/;
+  const qRe = /^(?:0(?:\.\d{0,3})?|1(?:\.0{0,3})?)$/;
+  const items = header.trim().split(',');
+  const parsed: Array<{ tag: string; q: number; order: number }> = [];
+  for (let i = 0; i < items.length; i++) {
+    const s = items[i].trim();
+    if (!s) continue;
+    const parts = s.split(';');
+    const tag = parts[0].trim().toLowerCase();
+    if (!tagRe.test(tag)) continue;
+    let q = 1;
+    let ok = true;
+    for (let j = 1; j < parts.length; j++) {
+      const p = parts[j].trim();
+      if (!p) continue;
+      const eq = p.indexOf('=');
+      if (eq <= 0) { ok = false; break; }
+      const k = p.slice(0, eq).trim().toLowerCase();
+      const v = p.slice(eq + 1).trim();
+      if (k === 'q') {
+        if (!qRe.test(v)) { ok = false; break; }
+        q = Number(v);
+      }
+    }
+    if (ok) parsed.push({ tag, q, order: i });
   }
-  const parts = headerValue.split(',').map((p) => p.trim().toLowerCase());
-  if (parts.indexOf('no-store') >= 0) return null;
-  for (const part of parts) {
-    if (part.startsWith('max-age=')) {
-      const raw = part.slice(8);
-      if (!/^\d+$/.test(raw)) return null;
-      const n = Number(raw);
-      return Number.isSafeInteger(n) ? n : null;
+  if (parsed.length === 0) return fallback ?? supported[0] ?? null;
+  const excluded = parsed.filter((r) => r.q === 0).map((r) => r.tag);
+  const accepted = parsed.filter((r) => r.q > 0).sort((a, b) => (b.q !== a.q ? b.q - a.q : a.order - b.order));
+  let best: string | null = null;
+  let bestQ = -1;
+  let bestSpec = -1;
+  for (const cand of supported) {
+    const lower = cand.trim().toLowerCase();
+    if (!lower || excluded.indexOf(lower) >= 0) continue;
+    const base = lower.split('-')[0];
+    if (excluded.indexOf(base) >= 0 && !accepted.some((r) => r.tag === lower)) continue;
+    for (const r of accepted) {
+      if (r.tag === '*' && excluded.indexOf('*') >= 0) continue;
+      const spec = r.tag === lower ? 3 : r.tag === '*' ? 1 : (lower.startsWith(`${r.tag}-`) || r.tag.startsWith(`${lower}-`) ? 2 : 0);
+      if (spec === 0) continue;
+      if (r.q > bestQ || (r.q === bestQ && spec > bestSpec)) { bestQ = r.q; bestSpec = spec; best = cand; }
     }
   }
-  return null;
+  return best ?? fallback ?? null;
+};
+
+export const isAllowedOrigin: IsAllowedOrigin = function (candidate: string, allowlist: string[]): boolean {
+  const re = /^(https?):\/\/(\[[0-9a-fA-F:]+\]|[a-zA-Z0-9.-]+)(?::(\d{1,5}))?$/i;
+  const canon = (raw: string): string | null => {
+    const t = raw.trim();
+    if (!t || t.toLowerCase() === 'null') return null;
+    const m = re.exec(t);
+    if (!m) return null;
+    const s = m[1].toLowerCase();
+    const h = m[2].toLowerCase();
+    if (h.startsWith('.') || h.endsWith('.') || h.indexOf('..') >= 0) return null;
+    if (!h.startsWith('[') && !/^[a-z0-9-]+(?:\.[a-z0-9-]+)*$/.test(h)) return null;
+    let p: number | null = null;
+    if (m[3] !== undefined && m[3] !== '') {
+      const n = Number(m[3]);
+      if (!Number.isInteger(n) || n < 1 || n > 65535) return null;
+      p = (s === 'http' && n === 80) || (s === 'https' && n === 443) ? null : n;
+    }
+    return p === null ? `${s}://${h}` : `${s}://${h}:${p}`;
+  };
+  const c = canon(candidate);
+  if (c === null) return false;
+  return allowlist.some((entry) => canon(entry) === c);
 };

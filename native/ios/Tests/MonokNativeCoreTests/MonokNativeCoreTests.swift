@@ -772,4 +772,40 @@ final class MonokNativeCoreTests: XCTestCase {
         XCTAssertTrue(MonokETagService.matchesIfNoneMatch(header: "*", currentETag: "\"v1\""))
         XCTAssertFalse(MonokETagService.matchesIfNoneMatch(header: "\"x\", \"y\"", currentETag: "\"v1\""))
     }
+
+    func testMimeServiceParsesAndBlocksUnsafeInline() {
+        let parsed = MonokMimeService.parse("Application/JSON; charset=\"UTF-8\"")
+        XCTAssertEqual(parsed, MonokParsedMimeType(type: "application", subtype: "json", essence: "application/json", charset: "utf-8", isSafeInline: true))
+        XCTAssertTrue(MonokMimeService.isSafeInline("image/png"))
+        XCTAssertTrue(MonokMimeService.isSafeInline("application/pdf"))
+        XCTAssertFalse(MonokMimeService.isSafeInline("text/html; charset=utf-8"))
+        XCTAssertFalse(MonokMimeService.isSafeInline("image/svg+xml"))
+        XCTAssertFalse(MonokMimeService.isSafeInline("application/xhtml+xml"))
+        XCTAssertFalse(MonokMimeService.isSafeInline("text/javascript"))
+        XCTAssertNil(MonokMimeService.parse("not-a-mime"))
+        XCTAssertFalse(MonokMimeService.isSafeInline("bad/type/extra"))
+    }
+
+    func testAcceptLanguageServiceNegotiatesQValuesAndExclusions() {
+        let ranges = MonokAcceptLanguageService.parse("fr-CH, fr;q=0.9, en;q=0.8, de;q=0.7, *;q=0.5")
+        XCTAssertEqual(ranges.first?.tag, "fr-ch")
+        XCTAssertEqual(ranges.first?.quality, 1.0)
+        XCTAssertEqual(ranges.last?.tag, "*")
+        XCTAssertEqual(MonokAcceptLanguageService.negotiate(header: "zh-CN,zh;q=0.9,en;q=0.8", supported: ["en", "zh-Hans"]), "zh-Hans")
+        XCTAssertEqual(MonokAcceptLanguageService.negotiate(header: "en;q=0, *;q=0.5", supported: ["en", "ar"]), "ar")
+        XCTAssertNil(MonokAcceptLanguageService.negotiate(header: "en;q=0, *;q=0", supported: ["en"]))
+        XCTAssertEqual(MonokAcceptLanguageService.negotiate(header: "bad;q=1.5, de;q=0.4", supported: ["en", "de"]), "de")
+        XCTAssertEqual(MonokAcceptLanguageService.negotiate(header: "ja-JP", supported: ["en", "fr"], fallback: "en"), "en")
+    }
+
+    func testOriginServiceNormalizesDefaultPortsAndBlocksSpoofs() {
+        XCTAssertEqual(MonokOriginService.parse("HTTPS://Example.COM:443")?.canonical, "https://example.com")
+        XCTAssertEqual(MonokOriginService.parse("http://localhost:80")?.canonical, "http://localhost")
+        XCTAssertEqual(MonokOriginService.parse("https://[::1]:8443")?.canonical, "https://[::1]:8443")
+        XCTAssertNil(MonokOriginService.parse("null"))
+        XCTAssertNil(MonokOriginService.parse("https://user:pass@example.com"))
+        XCTAssertNil(MonokOriginService.parse("https://example.com/path"))
+        XCTAssertTrue(MonokOriginService.isAllowed("https://app.example.com:443", allowlist: ["https://app.example.com"]))
+        XCTAssertFalse(MonokOriginService.isAllowed("https://app.example.com.evil.test", allowlist: ["https://app.example.com"]))
+    }
 }

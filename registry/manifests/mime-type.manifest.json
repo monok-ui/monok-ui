@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/mime-type",
+  "name": "RFC 9110 Media Type (MIME) Guard",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Zero-DOM ES2022 RFC 9110 Section 8.3.1 Media Type parser, accept-pattern matcher, and active-content inline guard mirroring MonokMimeService (#41), with React, Vue, Angular, and Sculpted Solid badge adapters.",
+    "useWhen": [
+      "Displaying uploaded attachment MIME types and flagging active content (text/html, image/svg+xml, JS) as download-only"
+    ],
+    "avoidWhen": [
+      "Parsing Content-Disposition filenames or Cache-Control headers (use @monok/http-header)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "core-es2022",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./mime-type" },
+      "features": ["zero-dom", "rfc-9110", "active-content-guard"]
+    },
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "exportName": "MimeTypeBadge" },
+      "features": ["ssr-safe", "zero-backdrop-filter", "rtl-logical-css"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "exportName": "MkMimeTypeBadge" },
+      "features": ["ssr-safe", "zero-backdrop-filter", "rtl-logical-css"]
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "exportName": "MkMimeTypeBadgeComponent" },
+      "features": ["standalone", "on-push", "zero-backdrop-filter"]
+    }
+  ]
+}

@@ -43,6 +43,11 @@
 | **RFC 9110 `Retry-After` Parser** (`parseDeltaSeconds`) | ✅ Shared (`MonokRetryAfterService`) | Expo Module bridge + JS (`parseNativeRetryAfterSeconds`) | App: UTS bridge · MP/Web: pure parser |
 | **RFC 6901 JSON Pointer Guard** (`escapeToken`, `unescapeToken`, `parse`) | ✅ Shared (`MonokJsonPointerService`) | Expo Module bridge + JS (`parseNativeJsonPointer`) | App: UTS bridge · MP/Web: pure parser |
 | **RFC 4648 Base64URL UTF-8 Codec** (`encodeUtf8`, `decodeUtf8`) | ✅ Shared (`MonokBase64UrlService`) | Expo Module bridge + JS (`encodeNativeBase64UrlUtf8`) | App: UTS bridge · MP/Web: pure codec |
+| **RFC 9110 HTTP Header & Cache-Control Parser** (`isValidHeaderName`, `isValidHeaderValue`, `parseCacheControlMaxAge`) | ✅ Shared (`MonokHttpHeaderService`) | Expo Module bridge + JS (`parseNativeCacheControlMaxAge`) | App: UTS bridge · MP/Web: pure parser |
+| **RFC 9110 ETag & `If-None-Match` Matcher** (`parse`, `matchesWeak`, `matchesIfNoneMatch`) | ✅ Shared (`MonokETagService`) | Expo Module bridge + JS (`matchesNativeIfNoneMatch`) | App: UTS bridge · MP/Web: pure matcher |
+| **RFC 9110 Media Type (MIME) Inline Guard** (`parse`, `isSafeInline`) | ✅ Shared (`MonokMimeService`) | Expo Module bridge + JS (`isNativeSafeInlineMime`) | App: UTS bridge · MP/Web: pure guard |
+| **RFC 9110 `Accept-Language` Negotiator** (`parse`, `negotiate`) | ✅ Shared (`MonokAcceptLanguageService`) | Expo Module bridge + JS (`negotiateNativeLanguage`) | App: UTS bridge · MP/Web: pure negotiator |
+| **W3C Safe `Origin` Triple Matcher** (`parse`, `isAllowed`) | ✅ Shared (`MonokOriginService`) | Expo Module bridge + JS (`isNativeAllowedOrigin`) | App: UTS bridge · MP/Web: pure matcher |
 | **Simple Text Native Toast** | ✅ Shared | Expo Module bridge | App: UTS bridge · MP: `uni.showToast` |
 | **Arbitrary-Children `<Sheet>` / `<Dialog>`** | ❌ (not over JSON bridge) | RN tree + Gesture Handler + Reanimated UI thread | App-Vue: WebView container · MP: single page `OverlayHost` (`<page-container>` + `<root-portal>`) |
 | **Inline Native Views** (`ContextMenu` anchor, `SquircleView`) | ❌ (layout engines incompatible) | Deferred RN-only Fabric views | Vue + CSS / MP native tags |

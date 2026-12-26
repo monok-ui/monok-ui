@@ -30,6 +30,9 @@ import {
   parseNativeJsonPointer,
   parseNativeCacheControlMaxAge,
   matchesNativeIfNoneMatch,
+  isNativeSafeInlineMime,
+  negotiateNativeLanguage,
+  isNativeAllowedOrigin,
   parseSafeDeepLink,
   parseStrictIsoDate,
   presentNativeActionSheet,
@@ -931,5 +934,32 @@ describe('@monok-ui/rn-native', () => {
     expect(matchesNativeIfNoneMatch('*', '"v1"', null)).toBe(true);
     expect(matchesNativeIfNoneMatch('"x", "y"', '"v1"', null)).toBe(false);
     expect(matchesNativeIfNoneMatch('w/"v1"', '"v1"', null)).toBe(false);
+  });
+
+  it('guards active-content MIME types identically to MonokMimeService (#41)', () => {
+    expect(isNativeSafeInlineMime('Application/JSON; charset="UTF-8"', null)).toBe(true);
+    expect(isNativeSafeInlineMime('image/png', null)).toBe(true);
+    expect(isNativeSafeInlineMime('text/html; charset=utf-8', null)).toBe(false);
+    expect(isNativeSafeInlineMime('image/svg+xml', null)).toBe(false);
+    expect(isNativeSafeInlineMime('application/xhtml+xml', null)).toBe(false);
+    expect(isNativeSafeInlineMime('not-a-mime', null)).toBe(false);
+    expect(isNativeSafeInlineMime('bad/type/extra', null)).toBe(false);
+  });
+
+  it('negotiates RFC 9110 Accept-Language identically to MonokAcceptLanguageService (#42)', () => {
+    expect(negotiateNativeLanguage('zh-CN,zh;q=0.9,en;q=0.8', ['en', 'zh-Hans'], undefined, null)).toBe('zh-Hans');
+    expect(negotiateNativeLanguage('en;q=0, *;q=0.5', ['en', 'ar'], undefined, null)).toBe('ar');
+    expect(negotiateNativeLanguage('en;q=0, *;q=0', ['en'], undefined, null)).toBeNull();
+    expect(negotiateNativeLanguage('bad;q=1.5, de;q=0.4', ['en', 'de'], undefined, null)).toBe('de');
+    expect(negotiateNativeLanguage('ja-JP', ['en', 'fr'], 'en', null)).toBe('en');
+  });
+
+  it('matches exact W3C Origin triples and blocks prefix spoofs identically to MonokOriginService (#43)', () => {
+    expect(isNativeAllowedOrigin('https://app.example.com:443', ['https://app.example.com'], null)).toBe(true);
+    expect(isNativeAllowedOrigin('HTTPS://APP.EXAMPLE.COM', ['https://app.example.com'], null)).toBe(true);
+    expect(isNativeAllowedOrigin('https://app.example.com.evil.test', ['https://app.example.com'], null)).toBe(false);
+    expect(isNativeAllowedOrigin('null', ['https://app.example.com'], null)).toBe(false);
+    expect(isNativeAllowedOrigin('https://user:pass@app.example.com', ['https://app.example.com'], null)).toBe(false);
+    expect(isNativeAllowedOrigin('https://app.example.com/path', ['https://app.example.com'], null)).toBe(false);
   });
 });

@@ -568,5 +568,17 @@ public final class MonokRnNativeModule: Module {
         Function("matchesIfNoneMatch") { (header: String, currentETag: String) -> Bool in
             return MonokETagService.matchesIfNoneMatch(header: header, currentETag: currentETag)
         }
+
+        Function("isSafeInlineMime") { (raw: String) -> Bool in
+            return MonokMimeService.isSafeInline(raw)
+        }
+
+        Function("negotiateLanguage") { (header: String, supported: [String], fallback: String?) -> String? in
+            return MonokAcceptLanguageService.negotiate(header: header, supported: supported, fallback: fallback)
+        }
+
+        Function("isAllowedOrigin") { (candidate: String, allowlist: [String]) -> Bool in
+            return MonokOriginService.isAllowed(candidate, allowlist: allowlist)
+        }
     }
 }
