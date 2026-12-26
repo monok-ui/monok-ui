@@ -86,6 +86,30 @@ jobs:
       - name: Test the components
         run: pnpm run test:browser
 
+  install:
+    name: Install into empty apps from a local npm registry
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build the packages
+        run: pnpm run build
+
+      - name: Install the browser
+        run: pnpm --filter @monok-ui/conformance exec playwright install --with-deps chromium
+
+      - name: Install, build and open an app per platform
+        run: pnpm --filter @monok-ui/conformance run test:install
+
   ios-native-core:
     name: Swift MonokNativeCore Tests (macOS)
     runs-on: macos-15

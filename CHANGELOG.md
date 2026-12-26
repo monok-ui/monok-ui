@@ -4,6 +4,14 @@ All notable changes to **Monok UI** are recorded here chronologically.
 
 ## Unreleased (2026-12-26)
 
+### Components can be installed
+`monok add select` finds the framework of the app, installs the package and shows the import. The registry now ships inside `@monok-ui/registry-schema`, so the CLI and the MCP server work outside this repository. Nothing is on npm yet.
+
+- `preview` in the registry now means that a component passed the acceptance suite on that platform. Everything else is `experimental`, and a check enforces it.
+- `@monok/solid-button` installs the package instead of copying the old button. `@monok/solid-dialog` is new.
+
+**Removed**, because it is not UI: `accept-language`, `link-header`, `content-encoding`, `http-header`, `range-header`, `etag`, `hsts-header`, `vary-header`, `retry-after`, `http-status`, `mime-type`, `csp-policy`, `csp-nonce`, `safe-origin`, `safe-redirect`, `semver-2`, `base64-url`, `json-pointer`, `csv-safe`, `slug-utils`, `shell-quote`, `env-key-validate`, `url-query`, `retry-backoff`, and the native crypto, deep link and storage envelope services. This covers the core modules, their components on every platform, and their Swift and Kotlin code.
+
 ### Twelve components rebuilt on every platform
 Button, Input, Checkbox, Switch, Select, Combobox, DropdownMenu, Popover, Tooltip, Dialog, Tabs and Toast now work on React, Vue, Angular, React Native and uni-app. Web Components has six of them.
 

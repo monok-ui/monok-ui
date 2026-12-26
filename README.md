@@ -27,6 +27,7 @@ WeChat itself and physical phones are not tested yet. Everything else in this re
 pnpm run test:browser              # Acceptance tests for every platform. ENGINE=firefox or webkit switches browser
 pnpm run check:examples            # Compiles the documentation examples per platform
 pnpm run pack:platform vue         # Packs one platform to try it in an app
+pnpm --filter @monok-ui/conformance run test:install   # Installs every platform into an empty app from a local npm registry
 
 # On a running Android emulator, with ANDROID_HOME set
 pnpm --filter @monok-ui/conformance run build:android D:/mk
