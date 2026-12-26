@@ -9,9 +9,9 @@
   "repository": "https://github.com/monok-ui/monok-ui",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "Zero-DOM finite-safe ratio clamping and WHATWG meter status classifier paired with CsvExportPreview and QuotaRatioBar components across React, Vue, and Angular.",
+    "summary": "Zero-DOM finite-safe ratio clamping and WHATWG meter status classifier paired with QuotaRatioBar components across React, Vue, and Angular.",
     "useWhen": [
-      "Rendering semantic optimum/suboptimum/even-less-good quota bars or safe CSV row previews in SaaS consoles"
+      "Rendering semantic optimum/suboptimum/even-less-good quota bars in SaaS consoles"
     ],
     "avoidWhen": [
       "Full data-visualization charts (out of scope for Monok UI)"
@@ -32,7 +32,7 @@
       "distribution": "package",
       "maturity": "experimental",
       "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave62" },
-      "features": ["csv-export-preview", "quota-ratio-bar"]
+      "features": ["quota-ratio-bar"]
     },
     {
       "id": "vue-web",
@@ -40,7 +40,7 @@
       "distribution": "package",
       "maturity": "experimental",
       "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave62" },
-      "features": ["csv-export-preview", "quota-ratio-bar"]
+      "features": ["quota-ratio-bar"]
     },
     {
       "id": "angular-web",
@@ -48,7 +48,7 @@
       "distribution": "package",
       "maturity": "experimental",
       "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "subpath": "./wave62" },
-      "features": ["csv-export-preview", "quota-ratio-bar", "standalone-component"]
+      "features": ["quota-ratio-bar", "standalone-component"]
     }
   ]
 }

@@ -1,24 +1,5 @@
 import { defineComponent, h, type PropType } from 'vue';
-import { clampRatio, computeMeterStatus, serializeCsvRow } from '@monok-ui/core';
-
-export const MkCsvExportPreview = defineComponent({
-  name: 'MkCsvExportPreview',
-  props: {
-    cells: {
-      type: Array as PropType<ReadonlyArray<string | number | boolean | null | undefined>>,
-      required: true,
-    },
-    neutralizeFormulas: { type: Boolean, default: true },
-  },
-  setup(props) {
-    return () =>
-      h(
-        'code',
-        { 'data-scope': 'csv-preview', 'data-part': 'root' },
-        serializeCsvRow(props.cells, { neutralizeFormulas: props.neutralizeFormulas })
-      );
-  },
-});
+import { clampRatio, computeMeterStatus } from '@monok-ui/core';
 
 export const MkQuotaRatioBar = defineComponent({
   name: 'MkQuotaRatioBar',

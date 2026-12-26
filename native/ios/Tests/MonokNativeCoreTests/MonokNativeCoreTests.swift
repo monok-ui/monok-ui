@@ -505,16 +505,6 @@ final class MonokNativeCoreTests: XCTestCase {
         XCTAssertFalse(unknown.isLowBattery)
     }
 
-    func testCryptoServiceComputesSha256AndRandomHex() {
-        XCTAssertEqual(
-            MonokCryptoService.sha256Hex("hello"),
-            "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
-        )
-        XCTAssertEqual(MonokCryptoService.randomUuid().count, 36)
-        XCTAssertEqual(MonokCryptoService.randomHexBytes(count: 16).count, 32)
-        XCTAssertEqual(MonokCryptoService.randomHexBytes(count: 0).count, 2)
-        XCTAssertEqual(MonokCryptoService.randomHexBytes(count: 999).count, 512)
-    }
 
     func testDeviceInfoServiceClassifiesFormFactor() {
         XCTAssertEqual(MonokDeviceInfoService.classifyFormFactor(idiomName: "phone"), .phone)
@@ -599,55 +589,7 @@ final class MonokNativeCoreTests: XCTestCase {
         XCTAssertEqual(MonokPermissionStatusService.shared.status(for: .contacts).state, .unavailable)
     }
 
-    func testDeepLinkParserServiceValidatesSchemesCredentialsAndTraversal() {
-        let ok = MonokDeepLinkParserService.parse(rawUrl: "monok://app/settings/security?tab=keys&ref=email")
-        XCTAssertTrue(ok.isValid)
-        XCTAssertEqual(ok.scheme, "monok")
-        XCTAssertEqual(ok.host, "app")
-        XCTAssertEqual(ok.path, "/settings/security")
-        XCTAssertEqual(ok.query["tab"], "keys")
 
-        let blocked = MonokDeepLinkParserService.parse(rawUrl: "javascript:alert(1)")
-        XCTAssertFalse(blocked.isValid)
-        XCTAssertEqual(blocked.rejectionReason, "blocked_scheme")
-
-        let trav = MonokDeepLinkParserService.parse(rawUrl: "https://monok.ui/docs/../../etc/passwd")
-        XCTAssertFalse(trav.isValid)
-        XCTAssertEqual(trav.rejectionReason, "path_traversal")
-
-        let creds = MonokDeepLinkParserService.parse(rawUrl: "https://user:pass@monok.ui/app")
-        XCTAssertFalse(creds.isValid)
-        XCTAssertEqual(creds.rejectionReason, "credentials_blocked")
-    }
-
-    func testStorageEnvelopeServiceValidatesKeysBytesAndTtl() {
-        let ok = MonokStorageEnvelopeService.validate(
-            key: "auth.token:v1",
-            payload: "{\"ok\":true}",
-            expiresAtEpochMs: 2_000,
-            nowEpochMs: 1_000
-        )
-        XCTAssertTrue(ok.isValid)
-        XCTAssertFalse(ok.isExpired)
-
-        let badKey = MonokStorageEnvelopeService.validate(key: "bad/key!", payload: "hi")
-        XCTAssertFalse(badKey.isValid)
-        XCTAssertEqual(badKey.rejectionReason, "invalid_key")
-
-        let big = MonokStorageEnvelopeService.validate(key: "big", payload: "123456", maxUtf8Bytes: 4)
-        XCTAssertFalse(big.isValid)
-        XCTAssertEqual(big.rejectionReason, "payload_too_large")
-
-        let expired = MonokStorageEnvelopeService.validate(
-            key: "cache",
-            payload: "v",
-            expiresAtEpochMs: 1_000,
-            nowEpochMs: 1_500
-        )
-        XCTAssertFalse(expired.isValid)
-        XCTAssertTrue(expired.isExpired)
-        XCTAssertEqual(expired.rejectionReason, "expired")
-    }
 
     func testContrastServiceComputesWcagRatioAndPicksReadableInk() {
         let bw = MonokContrastService.contrastRatio(fgHex: "#000000", bgHex: "#FFFFFF")
@@ -685,22 +627,7 @@ final class MonokNativeCoreTests: XCTestCase {
         XCTAssertEqual(MonokPrivacyMaskService.maskSecret("short"), "•••••")
     }
 
-    func testSlugServiceSanitizesFilenamesAndWindowsReservedNames() {
-        XCTAssertEqual(MonokSlugService.slugify("  Monok UI v2.0!  "), "monok-ui-v2-0")
-        XCTAssertEqual(MonokSlugService.sanitizeFilename("report:2026/Q4?.pdf"), "report2026Q4.pdf")
-        XCTAssertEqual(MonokSlugService.sanitizeFilename("CON.txt"), "_CON.txt")
-        XCTAssertEqual(MonokSlugService.sanitizeFilename("nul"), "_nul")
-        XCTAssertEqual(MonokSlugService.sanitizeFilename("   ...  "), "export")
-    }
 
-    func testCsvEscapeServiceNeutralizesFormulasAndEscapesRfc4180() {
-        XCTAssertEqual(MonokCsvEscapeService.escapeCell("plain"), "plain")
-        XCTAssertEqual(MonokCsvEscapeService.escapeCell("a,b\"c"), "\"a,b\"\"c\"")
-        XCTAssertEqual(MonokCsvEscapeService.escapeCell("=SUM(A1:A2)"), "\"'=SUM(A1:A2)\"")
-        XCTAssertEqual(MonokCsvEscapeService.escapeCell("\t=cmd"), "\"'\t=cmd\"")
-        XCTAssertEqual(MonokCsvEscapeService.escapeCell("\u{FF1D}1+1"), "\"'\u{FF1D}1+1\"")
-        XCTAssertEqual(MonokCsvEscapeService.serializeRow(["ok", "@evil", "a,b"]), "ok,\"'@evil\",\"a,b\"")
-    }
 
     func testDurationServiceFormatsCompactAndVerboseMillis() {
         XCTAssertEqual(MonokDurationService.formatMs(0), "0ms")
@@ -711,166 +638,4 @@ final class MonokNativeCoreTests: XCTestCase {
         XCTAssertEqual(MonokDurationService.formatMs(Double.nan), "0ms")
     }
 
-    func testSemverServiceImplementsFullSemver2Precedence() {
-        XCTAssertEqual(MonokSemverService.compare("1.0.0-alpha", "1.0.0"), -1)
-        XCTAssertEqual(MonokSemverService.compare("1.0.0-alpha.2", "1.0.0-alpha.10"), -1)
-        XCTAssertEqual(MonokSemverService.compare("1.0.0-1", "1.0.0-alpha"), -1)
-        XCTAssertEqual(MonokSemverService.compare("1.0.0+build.1", "1.0.0+build.2"), 0)
-        XCTAssertEqual(MonokSemverService.compare("v2.0.0", "1.9.9"), 1)
-        XCTAssertNil(MonokSemverService.compare("bad", "1.0.0"))
-        XCTAssertNil(MonokSemverService.parse("1.2.3-"))
-        XCTAssertNil(MonokSemverService.parse("1.2.3+"))
-        XCTAssertNil(MonokSemverService.parse("1.2.3+build..1"))
-        XCTAssertNil(MonokSemverService.parse("1.2.3+build."))
-        XCTAssertNil(MonokSemverService.parse("1.2.3+.build"))
-    }
-
-    func testRetryAfterServiceParsesAndClampsDeltaSeconds() {
-        XCTAssertEqual(MonokRetryAfterService.parseDeltaSeconds("120"), 120)
-        XCTAssertEqual(MonokRetryAfterService.parseDeltaSeconds("  0 "), 0)
-        XCTAssertEqual(MonokRetryAfterService.parseDeltaSeconds("999999", maxSeconds: 300), 300)
-        XCTAssertNil(MonokRetryAfterService.parseDeltaSeconds("-5"))
-        XCTAssertNil(MonokRetryAfterService.parseDeltaSeconds("12s"))
-    }
-
-    func testJsonPointerServiceEscapesUnescapesAndBlocksPollution() {
-        XCTAssertEqual(MonokJsonPointerService.escapeToken("a/b~c"), "a~1b~0c")
-        XCTAssertEqual(MonokJsonPointerService.unescapeToken("~01"), "~1")
-        XCTAssertEqual(MonokJsonPointerService.parse("/a~1b/c~0d"), ["a/b", "c~d"])
-        XCTAssertNil(MonokJsonPointerService.parse("/__proto__/x"))
-        XCTAssertNil(MonokJsonPointerService.parse("/constructor/prototype"))
-        XCTAssertNil(MonokJsonPointerService.parse("no-slash"))
-    }
-
-    func testBase64UrlServiceRoundTripsUtf8WithoutPadding() {
-        let encoded = MonokBase64UrlService.encodeUtf8("Hello, 世界! 👋")
-        XCTAssertFalse(encoded.contains("="))
-        XCTAssertFalse(encoded.contains("+"))
-        XCTAssertFalse(encoded.contains("/"))
-        XCTAssertEqual(MonokBase64UrlService.decodeUtf8(encoded), "Hello, 世界! 👋")
-        XCTAssertNil(MonokBase64UrlService.decodeUtf8("a"))
-    }
-
-    func testHttpHeaderServiceRejectsCrlfAndParsesCacheControl() {
-        XCTAssertTrue(MonokHttpHeaderService.isValidHeaderName("X-Request-Id"))
-        XCTAssertFalse(MonokHttpHeaderService.isValidHeaderName("Bad Header"))
-        XCTAssertFalse(MonokHttpHeaderService.isValidHeaderName(""))
-        XCTAssertTrue(MonokHttpHeaderService.isValidHeaderValue("application/json; charset=utf-8"))
-        XCTAssertFalse(MonokHttpHeaderService.isValidHeaderValue("ok\r\nX-Evil: 1"))
-        XCTAssertEqual(MonokHttpHeaderService.parseCacheControlMaxAge("public, max-age=300"), 300)
-        XCTAssertNil(MonokHttpHeaderService.parseCacheControlMaxAge("private, no-store, max-age=60"))
-        XCTAssertNil(MonokHttpHeaderService.parseCacheControlMaxAge("max-age=-5"))
-    }
-
-    func testETagServiceParsesWeakAndMatchesIfNoneMatch() {
-        XCTAssertEqual(MonokETagService.parse("W/\"abc123\""), MonokParsedETag(opaqueTag: "abc123", isWeak: true))
-        XCTAssertEqual(MonokETagService.parse("\"abc123\""), MonokParsedETag(opaqueTag: "abc123", isWeak: false))
-        XCTAssertNil(MonokETagService.parse("w/\"abc\""))
-        XCTAssertNil(MonokETagService.parse("abc"))
-        XCTAssertTrue(MonokETagService.matchesWeak("W/\"v1\"", "\"v1\""))
-        XCTAssertTrue(MonokETagService.matchesIfNoneMatch(header: "\"x\", W/\"v1\"", currentETag: "\"v1\""))
-        XCTAssertTrue(MonokETagService.matchesIfNoneMatch(header: "*", currentETag: "\"v1\""))
-        XCTAssertFalse(MonokETagService.matchesIfNoneMatch(header: "\"x\", \"y\"", currentETag: "\"v1\""))
-    }
-
-    func testMimeServiceParsesAndBlocksUnsafeInline() {
-        let parsed = MonokMimeService.parse("Application/JSON; charset=\"UTF-8\"")
-        XCTAssertEqual(parsed, MonokParsedMimeType(type: "application", subtype: "json", essence: "application/json", charset: "utf-8", isSafeInline: true))
-        XCTAssertTrue(MonokMimeService.isSafeInline("image/png"))
-        XCTAssertTrue(MonokMimeService.isSafeInline("application/pdf"))
-        XCTAssertFalse(MonokMimeService.isSafeInline("text/html; charset=utf-8"))
-        XCTAssertFalse(MonokMimeService.isSafeInline("image/svg+xml"))
-        XCTAssertFalse(MonokMimeService.isSafeInline("application/xhtml+xml"))
-        XCTAssertFalse(MonokMimeService.isSafeInline("text/javascript"))
-        XCTAssertNil(MonokMimeService.parse("not-a-mime"))
-        XCTAssertFalse(MonokMimeService.isSafeInline("bad/type/extra"))
-    }
-
-    func testAcceptLanguageServiceNegotiatesQValuesAndExclusions() {
-        let ranges = MonokAcceptLanguageService.parse("fr-CH, fr;q=0.9, en;q=0.8, de;q=0.7, *;q=0.5")
-        XCTAssertEqual(ranges.first?.tag, "fr-ch")
-        XCTAssertEqual(ranges.first?.quality, 1.0)
-        XCTAssertEqual(ranges.last?.tag, "*")
-        XCTAssertEqual(MonokAcceptLanguageService.negotiate(header: "zh-CN,zh;q=0.9,en;q=0.8", supported: ["en", "zh-Hans"]), "zh-Hans")
-        XCTAssertEqual(MonokAcceptLanguageService.negotiate(header: "en;q=0, *;q=0.5", supported: ["en", "ar"]), "ar")
-        XCTAssertNil(MonokAcceptLanguageService.negotiate(header: "en;q=0, *;q=0", supported: ["en"]))
-        XCTAssertEqual(MonokAcceptLanguageService.negotiate(header: "bad;q=1.5, de;q=0.4", supported: ["en", "de"]), "de")
-        XCTAssertEqual(MonokAcceptLanguageService.negotiate(header: "ja-JP", supported: ["en", "fr"], fallback: "en"), "en")
-    }
-
-    func testOriginServiceNormalizesDefaultPortsAndBlocksSpoofs() {
-        XCTAssertEqual(MonokOriginService.parse("HTTPS://Example.COM:443")?.canonical, "https://example.com")
-        XCTAssertEqual(MonokOriginService.parse("http://localhost:80")?.canonical, "http://localhost")
-        XCTAssertEqual(MonokOriginService.parse("https://[::1]:8443")?.canonical, "https://[::1]:8443")
-        XCTAssertNil(MonokOriginService.parse("null"))
-        XCTAssertNil(MonokOriginService.parse("https://user:pass@example.com"))
-        XCTAssertNil(MonokOriginService.parse("https://example.com/path"))
-        XCTAssertTrue(MonokOriginService.isAllowed("https://app.example.com:443", allowlist: ["https://app.example.com"]))
-        XCTAssertFalse(MonokOriginService.isAllowed("https://app.example.com.evil.test", allowlist: ["https://app.example.com"]))
-    }
-
-    func testCspPolicyServiceAuditsDirectivesAndRejectsUnsafeSources() {
-        XCTAssertTrue(MonokCspPolicyService.isStrictSafe("default-src 'self'; script-src 'nonce-abc123' 'strict-dynamic'"))
-        let unsafe = MonokCspPolicyService.auditFindings("default-src 'self'; script-src 'unsafe-inline' 'unsafe-eval' * data:; default-src 'none'")
-        XCTAssertTrue(unsafe.contains("unsafe-inline-script"))
-        XCTAssertTrue(unsafe.contains("unsafe-eval-script"))
-        XCTAssertTrue(unsafe.contains("wildcard-script"))
-        XCTAssertTrue(unsafe.contains("data-script"))
-        XCTAssertTrue(unsafe.contains("duplicate-directive"))
-        XCTAssertFalse(MonokCspPolicyService.isStrictSafe("script-src 'self'"))
-        XCTAssertFalse(MonokCspPolicyService.isStrictSafe("default-src 'self'\r\nX-Evil: 1"))
-    }
-
-    func testRangeHeaderServiceParsesSingleSuffixAndClampsBounds() {
-        XCTAssertEqual(MonokRangeHeaderService.parse("bytes=0-99", totalLength: 1000)?.contentRange, "bytes 0-99/1000")
-        XCTAssertEqual(MonokRangeHeaderService.parse("bytes=0-99", totalLength: 1000)?.length, 100)
-        XCTAssertEqual(MonokRangeHeaderService.parse("bytes=900-", totalLength: 1000)?.contentRange, "bytes 900-999/1000")
-        XCTAssertEqual(MonokRangeHeaderService.parse("bytes=-250", totalLength: 1000)?.contentRange, "bytes 750-999/1000")
-        XCTAssertEqual(MonokRangeHeaderService.parse("bytes=0-5000", totalLength: 1000)?.end, 999)
-        XCTAssertNil(MonokRangeHeaderService.parse("bytes=500-100", totalLength: 1000))
-        XCTAssertNil(MonokRangeHeaderService.parse("bytes=1000-1200", totalLength: 1000))
-        XCTAssertNil(MonokRangeHeaderService.parse("items=0-5", totalLength: 1000))
-    }
-
-    func testLinkHeaderServiceSplitsQuotedCommasAndBlocksUnsafeSchemes() {
-        let header = "<https://api.example.com/items?page=2>; rel=\"next\"; title=\"Page 2, Next\", <https://api.example.com/items?page=5>; rel=\"last\""
-        let links = MonokLinkHeaderService.parse(header)
-        XCTAssertEqual(links.count, 2)
-        XCTAssertEqual(links[0].title, "Page 2, Next")
-        XCTAssertEqual(MonokLinkHeaderService.nextPageUrl(header), "https://api.example.com/items?page=2")
-        XCTAssertTrue(MonokLinkHeaderService.parse("<javascript:alert(1)>; rel=\"next\"").isEmpty)
-        XCTAssertTrue(MonokLinkHeaderService.parse("<https://a.test>; rel=\"next\"\r\nX-Evil: 1").isEmpty)
-    }
-
-    func testEncodingServiceNegotiatesAcceptEncodingAndExclusions() {
-        XCTAssertEqual(MonokEncodingService.negotiate(header: "gzip;q=0.8, br;q=1.0", supported: ["gzip", "br", "identity"]), "br")
-        XCTAssertEqual(MonokEncodingService.negotiate(header: "br;q=0, gzip;q=0.5", supported: ["br", "gzip", "identity"]), "gzip")
-        XCTAssertNil(MonokEncodingService.negotiate(header: "*;q=0", supported: ["br", "gzip", "identity"]))
-        XCTAssertEqual(MonokEncodingService.negotiate(header: "", supported: ["br", "gzip", "identity"]), "identity")
-        XCTAssertNil(MonokEncodingService.negotiate(header: "br\r\nX-Evil: 1", supported: ["br", "identity"]))
-    }
-
-    func testHstsServiceParsesAndChecksPreloadEligibility() {
-        XCTAssertTrue(MonokHstsService.isPreloadEligible("max-age=31536000; includeSubDomains; preload"))
-        XCTAssertTrue(MonokHstsService.isPreloadEligible("max-age=\"63072000\"; includeSubDomains; preload"))
-        XCTAssertFalse(MonokHstsService.isPreloadEligible("max-age=3600; includeSubDomains; preload"))
-        XCTAssertNil(MonokHstsService.parse("max-age=31536000; max-age=100"))
-        XCTAssertNil(MonokHstsService.parse("max-age=31536000\r\nX-Evil: 1"))
-    }
-
-    func testVaryServiceParsesAndMergesHeaders() {
-        XCTAssertEqual(MonokVaryService.parse("Accept-Encoding, origin, Origin"), ["accept-encoding", "origin"])
-        XCTAssertEqual(MonokVaryService.parse("Origin, *"), ["*"])
-        XCTAssertEqual(MonokVaryService.merge("Accept-Encoding, Origin", "origin, Accept-Language"), "accept-encoding, origin, accept-language")
-        XCTAssertEqual(MonokVaryService.merge("Origin", "*"), "*")
-        XCTAssertNil(MonokVaryService.parse("Origin\r\nX-Evil: 1"))
-    }
-
-    func testHttpStatusServiceClassifiesAndDetectsRetryableCodes() {
-        XCTAssertEqual(MonokHttpStatusService.statusClass(200), "2xx")
-        XCTAssertEqual(MonokHttpStatusService.statusClass(503), "5xx")
-        XCTAssertNil(MonokHttpStatusService.statusClass(99))
-        XCTAssertTrue(MonokHttpStatusService.isRetryable(429))
-        XCTAssertFalse(MonokHttpStatusService.isRetryable(404))
-    }
 }

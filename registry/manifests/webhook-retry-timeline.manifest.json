@@ -14,7 +14,7 @@
       "Rendering outbound webhook retry diagnostics and delivery audit history"
     ],
     "avoidWhen": [
-      "Computing retry backoff math (use @monok/retry-backoff)"
+      "Computing retry backoff math (out of scope for Monok UI)"
     ]
   },
   "implementations": [

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Monok UI — JsonPathPill &amp; ExternalLink Light DOM Interop Demo</title>
+    <title>Monok UI — ExternalLink Light DOM Interop Demo</title>
     <link rel="stylesheet" href="../../design-packs/sculpted-solid/dist/index.css" />
     <style>
       *,
@@ -141,35 +141,6 @@
         flex-shrink: 0;
       }
 
-      mk-wc-json-path-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        padding-block: 3px;
-        padding-inline: 9px;
-        border: 1px solid var(--mk-solid-border);
-        border-radius: var(--mk-solid-radius-pill);
-        background: var(--mk-solid-surface);
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 12px;
-        font-weight: 600;
-        color: var(--mk-solid-fg-primary);
-        white-space: nowrap;
-        max-inline-size: 100%;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-
-      mk-wc-json-path-pill[data-root="true"] {
-        border-color: var(--mk-solid-accent);
-      }
-
-      mk-wc-json-path-pill[data-valid="false"],
-      mk-wc-json-path-pill[data-empty="true"] {
-        border-style: dashed;
-        color: var(--mk-solid-fg-secondary);
-      }
-
       mk-wc-external-link {
         display: inline-flex;
         align-items: center;
@@ -216,8 +187,7 @@
         .card,
         .sample-item,
         .ctl-btn,
-        .field-input,
-        mk-wc-json-path-pill {
+        .field-input {
           background: Canvas;
           color: CanvasText;
           border-color: CanvasText;
@@ -245,8 +215,8 @@
     <main class="shell">
       <header class="topbar">
         <div>
-          <h1 class="page-title">JsonPathPill &amp; ExternalLink Interop</h1>
-          <p class="muted">Zero-Shadow-DOM Light DOM enhancers using Sculpted Solid tokens with zero backdrop-filter.</p>
+          <h1 class="page-title">ExternalLink Interop</h1>
+          <p class="muted">Zero-Shadow-DOM Light DOM enhancer using Sculpted Solid tokens with zero backdrop-filter.</p>
         </div>
         <div class="row">
           <button type="button" class="ctl-btn" data-preset="crisp">Crisp</button>
@@ -256,37 +226,6 @@
           <button type="button" class="ctl-btn" id="dir-toggle">LTR / RTL</button>
         </div>
       </header>
-
-      <section class="card">
-        <h2>&lt;mk-wc-json-path-pill&gt; (RFC 6901 JSON Pointer validation &amp; unescaping)</h2>
-        <div class="row">
-          <label for="pointer-input" class="muted">Pointer:</label>
-          <input id="pointer-input" class="field-input" type="text" value="/users/0/a~1b/~01" />
-          <button type="button" class="ctl-btn" id="ptr-root-btn">Root ""</button>
-          <button type="button" class="ctl-btn" id="ptr-tilde-btn">Escaped ~01</button>
-          <button type="button" class="ctl-btn" id="ptr-bad-btn">Invalid ~2</button>
-          <button type="button" class="ctl-btn" id="ptr-proto-btn">__proto__</button>
-        </div>
-
-        <div class="sample-grid">
-          <div class="sample-item">
-            <span class="sample-name">Live pill</span>
-            <mk-wc-json-path-pill id="live-pointer" pointer="/users/0/a~1b/~01">
-              <span data-part="label"></span>
-            </mk-wc-json-path-pill>
-          </div>
-          <div class="sample-item">
-            <span class="sample-name">Custom sep</span>
-            <mk-wc-json-path-pill pointer="/config/theme/tokens" separator=" / "></mk-wc-json-path-pill>
-          </div>
-          <div class="sample-item">
-            <span class="sample-name">Empty fallback</span>
-            <mk-wc-json-path-pill><span>No path</span></mk-wc-json-path-pill>
-          </div>
-        </div>
-
-        <p class="log" id="pointer-log">valid=true · root=false · depth=4 · formatted=users › 0 › a/b › ~1</p>
-      </section>
 
       <section class="card">
         <h2>&lt;mk-wc-external-link&gt; (safe rel="noopener noreferrer", origin check &amp; scheme guard)</h2>
@@ -337,14 +276,9 @@
     </main>
 
     <script type="module">
-      import '../../packages/wc/dist/json-path-pill-register.js';
       import '../../packages/wc/dist/external-link-register.js';
 
       const root = document.documentElement;
-      const pointerInput = document.getElementById('pointer-input');
-      const livePointer = document.getElementById('live-pointer');
-      const pointerLog = document.getElementById('pointer-log');
-
       const hrefInput = document.getElementById('href-input');
       const liveLink = document.getElementById('live-link');
       const liveAnchor = liveLink ? liveLink.querySelector('[data-part="anchor"]') : null;
@@ -370,37 +304,6 @@
         const nextDir = root.getAttribute('dir') === 'rtl' ? 'ltr' : 'rtl';
         root.setAttribute('dir', nextDir);
         root.dir = nextDir;
-      });
-
-      const syncPointer = () => {
-        if (!livePointer) return;
-        const raw = pointerInput ? pointerInput.value : '';
-        livePointer.setAttribute('pointer', raw);
-        if (pointerLog) {
-          const valid = livePointer.getAttribute('data-valid') ?? 'false';
-          const isRoot = livePointer.getAttribute('data-root') ?? 'false';
-          const depth = livePointer.getAttribute('data-depth') ?? '0';
-          const formatted = livePointer.getAttribute('data-formatted') ?? '—';
-          pointerLog.textContent = `valid=${valid} · root=${isRoot} · depth=${depth} · formatted=${formatted}`;
-        }
-      };
-
-      pointerInput?.addEventListener('input', syncPointer);
-      document.getElementById('ptr-root-btn')?.addEventListener('click', () => {
-        if (pointerInput) pointerInput.value = '';
-        syncPointer();
-      });
-      document.getElementById('ptr-tilde-btn')?.addEventListener('click', () => {
-        if (pointerInput) pointerInput.value = '/a~1b/~01/end';
-        syncPointer();
-      });
-      document.getElementById('ptr-bad-btn')?.addEventListener('click', () => {
-        if (pointerInput) pointerInput.value = '/bad~2escape';
-        syncPointer();
-      });
-      document.getElementById('ptr-proto-btn')?.addEventListener('click', () => {
-        if (pointerInput) pointerInput.value = '/__proto__/polluted';
-        syncPointer();
       });
 
       const syncLink = () => {
@@ -442,7 +345,6 @@
         syncLink();
       });
 
-      syncPointer();
       syncLink();
     </script>
   </body>

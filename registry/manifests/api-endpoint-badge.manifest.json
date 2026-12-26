@@ -14,7 +14,7 @@
       "Displaying HTTP method, path, and response latency pills in developer dashboards"
     ],
     "avoidWhen": [
-      "Validating HTTP header values or Cache-Control directives (use MonokHttpHeaderService)"
+      "Validating HTTP header values or Cache-Control directives (out of scope for Monok UI)"
     ]
   },
   "implementations": [

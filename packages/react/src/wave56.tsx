@@ -4,33 +4,6 @@ import * as React from 'react';
 import { createStepperNavMachine, type StepperNavItem } from '@monok-ui/core';
 import { useMachine } from './use-machine.js';
 
-export interface DeepLinkPreviewBadgeProps {
-  scheme: string;
-  path: string;
-  isValid: boolean;
-  rejectionReason?: string | null;
-  className?: string;
-}
-
-export function DeepLinkPreviewBadge({
-  scheme,
-  path,
-  isValid,
-  rejectionReason,
-  className,
-}: DeepLinkPreviewBadgeProps): React.ReactElement {
-  return (
-    <span
-      data-scope="deeplink-badge"
-      data-part="root"
-      data-valid={isValid ? 'true' : 'false'}
-      className={className}
-    >
-      {isValid ? `${scheme}://${path}` : `Blocked (${rejectionReason ?? 'invalid'})`}
-    </span>
-  );
-}
-
 export interface StepperNavBarProps {
   steps: readonly StepperNavItem[];
   initialIndex?: number;

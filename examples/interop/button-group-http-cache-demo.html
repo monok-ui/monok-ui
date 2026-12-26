@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Monok UI — ButtonGroup &amp; HttpCacheBadge Light DOM Interop Demo</title>
+    <title>Monok UI — ButtonGroup Light DOM Interop Demo</title>
     <link rel="stylesheet" href="../../design-packs/sculpted-solid/dist/index.css" />
     <style>
       *,
@@ -168,25 +168,6 @@
         cursor: not-allowed;
       }
 
-      mk-wc-http-cache-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding-block: 4px;
-        padding-inline: 10px;
-        border: 1px solid var(--mk-solid-border);
-        border-radius: var(--mk-solid-radius-inner);
-        background: var(--mk-solid-surface);
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 12px;
-      }
-
-      mk-wc-http-cache-badge [data-part="filename"] {
-        padding-inline-start: 8px;
-        border-inline-start: 1px solid var(--mk-solid-hairline);
-        color: var(--mk-solid-fg-secondary);
-      }
-
       .log {
         margin: 0;
         font-size: 12px;
@@ -202,8 +183,7 @@
         .card,
         .sample-item,
         .ctl-btn,
-        mk-wc-button-group [data-part="item"],
-        mk-wc-http-cache-badge {
+        mk-wc-button-group [data-part="item"] {
           background: Canvas;
           color: CanvasText;
           border-color: CanvasText;
@@ -228,8 +208,8 @@
     <main class="shell">
       <header class="topbar">
         <div>
-          <h1 class="page-title">ButtonGroup &amp; HttpCacheBadge Interop</h1>
-          <p class="muted">Zero-Shadow-DOM Light DOM enhancers (82 WC elements milestone) using Sculpted Solid tokens with logical CSS and zero blur filters.</p>
+          <h1 class="page-title">ButtonGroup Interop</h1>
+          <p class="muted">Zero-Shadow-DOM Light DOM enhancer using Sculpted Solid tokens with logical CSS and zero blur filters.</p>
         </div>
         <div class="row">
           <button type="button" class="ctl-btn" data-preset="crisp">Crisp</button>
@@ -271,49 +251,14 @@
 
         <p class="log" id="group-log">orientation=horizontal · attached=true · disabled=false · min-target-px=24 · activeIndex=0</p>
       </section>
-
-      <section class="card">
-        <h2>&lt;mk-wc-http-cache-badge&gt; (Directive-list no-store &amp; RFC 9110 guards)</h2>
-        <div class="row">
-          <button type="button" class="ctl-btn" data-cc="public, max-age=3600" data-cd='attachment; filename="bundle.js"'>Cacheable</button>
-          <button type="button" class="ctl-btn" data-cc="x-no-store, max-age=120" data-cd='attachment; filename="notes.txt"'>x-no-store token</button>
-          <button type="button" class="ctl-btn" data-cc="max-age=3600, no-store" data-cd="attachment; filename*=UTF-8''report%20Q4.pdf">no-store wins</button>
-          <button type="button" class="ctl-btn" data-cc="public, max-age=0" data-cd="attachment; filename*=UTF-8''; filename=&quot;fallback.pdf&quot;">Empty filename*</button>
-          <button type="button" class="ctl-btn" data-cc="public, max-age=60" data-cd="attachment; filename*=UTF-8''bad%ZZ.pdf">Malformed %ZZ</button>
-        </div>
-
-        <div class="sample-grid">
-          <div class="sample-item">
-            <span class="sample-name">Live header inspector</span>
-            <mk-wc-http-cache-badge
-              id="live-cache"
-              cache-control="public, max-age=3600"
-              content-disposition='attachment; filename="bundle.js"'
-            >
-              <span data-part="label"></span>
-              <span data-part="filename"></span>
-            </mk-wc-http-cache-badge>
-          </div>
-
-          <div class="sample-item">
-            <span class="sample-name">Empty host fallback</span>
-            <mk-wc-http-cache-badge cache-control="private, no-store"></mk-wc-http-cache-badge>
-          </div>
-        </div>
-
-        <p class="log" id="cache-log">state=cacheable · valid=true · no-store=false · max-age=3600 · has-filename=true</p>
-      </section>
     </main>
 
     <script type="module">
       import '../../packages/wc/dist/button-group-register.js';
-      import '../../packages/wc/dist/http-cache-badge-register.js';
 
       const root = document.documentElement;
       const liveGroup = document.getElementById('live-group');
       const groupLog = document.getElementById('group-log');
-      const liveCache = document.getElementById('live-cache');
-      const cacheLog = document.getElementById('cache-log');
 
       for (const btn of document.querySelectorAll('[data-preset]')) {
         btn.addEventListener('click', () => {
@@ -369,27 +314,7 @@
         syncGroupLog();
       });
 
-      const syncCacheLog = () => {
-        if (!liveCache || !cacheLog) return;
-        const state = liveCache.getAttribute('data-state') ?? 'none';
-        const valid = liveCache.getAttribute('data-valid') ?? 'true';
-        const noStore = liveCache.getAttribute('data-no-store') ?? 'false';
-        const maxAge = liveCache.getAttribute('data-max-age') ?? 'none';
-        const hasFilename = liveCache.getAttribute('data-has-filename') ?? 'false';
-        cacheLog.textContent = `state=${state} · valid=${valid} · no-store=${noStore} · max-age=${maxAge} · has-filename=${hasFilename}`;
-      };
-
-      for (const btn of document.querySelectorAll('[data-cc]')) {
-        btn.addEventListener('click', () => {
-          if (!liveCache) return;
-          liveCache.setAttribute('cache-control', btn.getAttribute('data-cc') ?? '');
-          liveCache.setAttribute('content-disposition', btn.getAttribute('data-cd') ?? '');
-          syncCacheLog();
-        });
-      }
-
       syncGroupLog();
-      syncCacheLog();
     </script>
   </body>
 </html>

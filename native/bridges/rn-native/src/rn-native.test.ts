@@ -1,17 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
   compareAppSemver,
-  compareNativeSemver2,
   createHapticsService,
   createNativeBiometricService,
   createNativeBrightnessService,
   createNativeClipboardService,
-  createNativeCryptoService,
   createNativeKeepAwakeService,
   createNativeOrientationService,
   createNativeScreenSecurityService,
-  encodeNativeBase64UrlUtf8,
-  escapeSafeCsvCell,
   formatNativeDurationMs,
   getNativeAccessibilitySnapshot,
   getNativeAppMetaSnapshot,
@@ -26,29 +22,12 @@ import {
   isNativeServiceAvailable,
   maskPrivacyValue,
   openSafeExternalUrl,
-  parseNativeRetryAfterSeconds,
-  parseNativeJsonPointer,
-  parseNativeCacheControlMaxAge,
-  matchesNativeIfNoneMatch,
-  isNativeSafeInlineMime,
-  negotiateNativeLanguage,
-  isNativeAllowedOrigin,
-  isNativeStrictSafeCsp,
-  parseNativeByteRange,
-  getNativeNextLinkUrl,
-  negotiateNativeEncoding,
-  isNativeHstsPreloadEligible,
-  mergeNativeVaryHeaders,
-  isNativeRetryableHttpStatus,
-  parseSafeDeepLink,
   parseStrictIsoDate,
   presentNativeActionSheet,
   presentNativeAlert,
   presentNativeDatePicker,
   presentNativeShare,
-  sanitizeSafeFilename,
   serializeThemePayload,
-  validateStorageEnvelope,
   type ActionSheetEvent,
   type ActionSheetRequest,
   type MonokRnNativeModuleInterface,
@@ -670,29 +649,6 @@ describe('@monok-ui/rn-native', () => {
     });
   });
 
-  it('delegates crypto digest & CSPRNG safely and clamps byte counts', () => {
-    expect(createNativeCryptoService(null).sha256Hex('hello')).toBeNull();
-    let seenCount = 0;
-    const bridge: MonokRnNativeModuleInterface = {
-      isAvailable: () => true,
-      triggerHaptic: () => true,
-      presentActionSheet: async () => true,
-      dismissActionSheet: () => {},
-      cryptoSha256Hex: (s) => `sha:${s}`,
-      cryptoRandomUuid: () => '00000000-0000-4000-8000-000000000001',
-      cryptoRandomHexBytes: (c) => {
-        seenCount = c;
-        return 'aa'.repeat(c);
-      },
-    };
-    const svc = createNativeCryptoService(bridge);
-    expect(svc.sha256Hex('hello')).toBe('sha:hello');
-    expect(svc.randomUuid()).toHaveLength(36);
-    expect(svc.randomHexBytes(999)).toHaveLength(512);
-    expect(seenCount).toBe(256);
-    expect(svc.randomHexBytes(Number.NaN)).toBeNull();
-  });
-
   it('reads native device info snapshot with safe unknown fallback', () => {
     expect(getNativeDeviceInfoSnapshot(null).formFactor).toBe('unknown');
     const bridge: MonokRnNativeModuleInterface = {
@@ -814,38 +770,6 @@ describe('@monok-ui/rn-native', () => {
     });
   });
 
-  it('parses safe deep links and blocks traversal, credentials, and unsafe schemes', () => {
-    const ok = parseSafeDeepLink('monok://app/settings/security?tab=keys', ['monok', 'https'], null);
-    expect(ok).toMatchObject({
-      isValid: true,
-      scheme: 'monok',
-      host: 'app',
-      path: '/settings/security',
-      query: { tab: 'keys' },
-      usedNative: false,
-    });
-    expect(parseSafeDeepLink('javascript:alert(1)', ['monok', 'https'], null).rejectionReason).toBe('blocked_scheme');
-    expect(parseSafeDeepLink('https://monok.ui/a/../b', ['monok', 'https'], null).rejectionReason).toBe('path_traversal');
-    expect(parseSafeDeepLink('https://user:pw@monok.ui/a', ['monok', 'https'], null).rejectionReason).toBe('credentials_blocked');
-  });
-
-  it('validates storage key charset, UTF-8 byte ceiling, and TTL expiration', () => {
-    expect(
-      validateStorageEnvelope('auth.token:v1', '{"ok":true}', {
-        expiresAtEpochMs: 2000,
-        nowEpochMs: 1000,
-        bridge: null,
-      })
-    ).toMatchObject({ isValid: true, isExpired: false, usedNative: false });
-    expect(validateStorageEnvelope('bad/key!', 'hi', { bridge: null }).rejectionReason).toBe('invalid_key');
-    expect(validateStorageEnvelope('big', '123456', { maxUtf8Bytes: 4, bridge: null }).rejectionReason).toBe(
-      'payload_too_large'
-    );
-    expect(
-      validateStorageEnvelope('ttl', 'v', { expiresAtEpochMs: 1000, nowEpochMs: 1500, bridge: null })
-    ).toMatchObject({ isValid: false, isExpired: true, rejectionReason: 'expired' });
-  });
-
   it('computes exact WCAG 2.1 contrast ratios (0.04045 threshold) matching native core', () => {
     expect(getNativeContrastReport('#000000', '#FFFFFF', null)).toEqual({
       ratio: 21,
@@ -874,21 +798,6 @@ describe('@monok-ui/rn-native', () => {
     expect(maskPrivacyValue('secret', 'short', null)).toBe('•••••');
   });
 
-  it('sanitizes cross-OS filenames and blocks Windows reserved device names', () => {
-    expect(sanitizeSafeFilename('report:2026/Q4?.pdf', 'export', null)).toBe('report2026Q4.pdf');
-    expect(sanitizeSafeFilename('CON.txt', 'export', null)).toBe('_CON.txt');
-    expect(sanitizeSafeFilename('   ...  ', 'export', null)).toBe('export');
-  });
-
-  it('escapes RFC 4180 CSV cells and neutralizes OWASP formula prefixes incl. full-width Unicode', () => {
-    expect(escapeSafeCsvCell('plain', true, null)).toBe('plain');
-    expect(escapeSafeCsvCell('a,b"c', true, null)).toBe('"a,b""c"');
-    expect(escapeSafeCsvCell('=SUM(A1:A2)', true, null)).toBe('"\'=SUM(A1:A2)"');
-    expect(escapeSafeCsvCell('\t=cmd', true, null)).toBe('"\'\t=cmd"');
-    expect(escapeSafeCsvCell('\uFF1D1+1', true, null)).toBe('"\'\uFF1D1+1"');
-    expect(escapeSafeCsvCell('=1+1', false, null)).toBe('=1+1');
-  });
-
   it('formats humanized millisecond durations identically to MonokDurationService (#34)', () => {
     expect(formatNativeDurationMs(0, 2, true, null)).toBe('0ms');
     expect(formatNativeDurationMs(420, 2, true, null)).toBe('420ms');
@@ -896,134 +805,5 @@ describe('@monok-ui/rn-native', () => {
     expect(formatNativeDurationMs(3_661_000, 3, true, null)).toBe('1h 1m 1s');
     expect(formatNativeDurationMs(3_661_000, 2, false, null)).toBe('1 hr 1 min');
     expect(formatNativeDurationMs(Number.NaN, 2, true, null)).toBe('0ms');
-  });
-
-  it('compares SemVer 2.0.0 prerelease precedence identically to MonokSemverService (#35)', () => {
-    expect(compareNativeSemver2('1.0.0-alpha', '1.0.0', null)).toBe(-1);
-    expect(compareNativeSemver2('1.0.0-alpha.2', '1.0.0-alpha.10', null)).toBe(-1);
-    expect(compareNativeSemver2('1.0.0-1', '1.0.0-alpha', null)).toBe(-1);
-    expect(compareNativeSemver2('1.0.0+build.1', '1.0.0+build.2', null)).toBe(0);
-    expect(compareNativeSemver2('bad', '1.0.0', null)).toBeNull();
-    expect(compareNativeSemver2('1.2.3-', '1.2.3', null)).toBeNull();
-    expect(compareNativeSemver2('1.2.3+', '1.2.3', null)).toBeNull();
-  });
-
-  it('parses and clamps RFC 9110 Retry-After delta-seconds identically to MonokRetryAfterService (#36)', () => {
-    expect(parseNativeRetryAfterSeconds('120', 86_400, null)).toBe(120);
-    expect(parseNativeRetryAfterSeconds('  0 ', 86_400, null)).toBe(0);
-    expect(parseNativeRetryAfterSeconds('999999', 300, null)).toBe(300);
-    expect(parseNativeRetryAfterSeconds('-5', 86_400, null)).toBeNull();
-    expect(parseNativeRetryAfterSeconds('12s', 86_400, null)).toBeNull();
-  });
-
-  it('parses RFC 6901 JSON Pointers and rejects prototype-pollution keys (#37)', () => {
-    expect(parseNativeJsonPointer('/a~1b/~01', null)).toEqual(['a/b', '~1']);
-    expect(parseNativeJsonPointer('/__proto__/x', null)).toBeNull();
-    expect(parseNativeJsonPointer('/constructor/prototype', null)).toBeNull();
-    expect(parseNativeJsonPointer('bad', null)).toBeNull();
-  });
-
-  it('encodes RFC 4648 Base64URL UTF-8 identically to MonokBase64UrlService (#38)', () => {
-    const out = encodeNativeBase64UrlUtf8('Hello, 世界! 👋', null);
-    expect(out).toBe('SGVsbG8sIOS4lueVjCEg8J-Riw');
-    expect(out).not.toMatch(/[=+/]/);
-  });
-
-  it('validates HTTP headers and parses Cache-Control max-age identically to MonokHttpHeaderService (#39)', () => {
-    expect(parseNativeCacheControlMaxAge('public, max-age=300', null)).toBe(300);
-    expect(parseNativeCacheControlMaxAge('private, no-store, max-age=60', null)).toBeNull();
-    expect(parseNativeCacheControlMaxAge('max-age=60\r\nX-Evil: 1', null)).toBeNull();
-    expect(parseNativeCacheControlMaxAge('max-age=-5', null)).toBeNull();
-  });
-
-  it('matches RFC 9110 ETags and If-None-Match headers identically to MonokETagService (#40)', () => {
-    expect(matchesNativeIfNoneMatch('"x", W/"v1"', '"v1"', null)).toBe(true);
-    expect(matchesNativeIfNoneMatch('*', '"v1"', null)).toBe(true);
-    expect(matchesNativeIfNoneMatch('"x", "y"', '"v1"', null)).toBe(false);
-    expect(matchesNativeIfNoneMatch('w/"v1"', '"v1"', null)).toBe(false);
-  });
-
-  it('guards active-content MIME types identically to MonokMimeService (#41)', () => {
-    expect(isNativeSafeInlineMime('Application/JSON; charset="UTF-8"', null)).toBe(true);
-    expect(isNativeSafeInlineMime('image/png', null)).toBe(true);
-    expect(isNativeSafeInlineMime('text/html; charset=utf-8', null)).toBe(false);
-    expect(isNativeSafeInlineMime('image/svg+xml', null)).toBe(false);
-    expect(isNativeSafeInlineMime('application/xhtml+xml', null)).toBe(false);
-    expect(isNativeSafeInlineMime('not-a-mime', null)).toBe(false);
-    expect(isNativeSafeInlineMime('bad/type/extra', null)).toBe(false);
-  });
-
-  it('negotiates RFC 9110 Accept-Language identically to MonokAcceptLanguageService (#42)', () => {
-    expect(negotiateNativeLanguage('zh-CN,zh;q=0.9,en;q=0.8', ['en', 'zh-Hans'], undefined, null)).toBe('zh-Hans');
-    expect(negotiateNativeLanguage('en;q=0, *;q=0.5', ['en', 'ar'], undefined, null)).toBe('ar');
-    expect(negotiateNativeLanguage('en;q=0, *;q=0', ['en'], undefined, null)).toBeNull();
-    expect(negotiateNativeLanguage('bad;q=1.5, de;q=0.4', ['en', 'de'], undefined, null)).toBe('de');
-    expect(negotiateNativeLanguage('ja-JP', ['en', 'fr'], 'en', null)).toBe('en');
-  });
-
-  it('matches exact W3C Origin triples and blocks prefix spoofs identically to MonokOriginService (#43)', () => {
-    expect(isNativeAllowedOrigin('https://app.example.com:443', ['https://app.example.com'], null)).toBe(true);
-    expect(isNativeAllowedOrigin('HTTPS://APP.EXAMPLE.COM', ['https://app.example.com'], null)).toBe(true);
-    expect(isNativeAllowedOrigin('https://app.example.com.evil.test', ['https://app.example.com'], null)).toBe(false);
-    expect(isNativeAllowedOrigin('null', ['https://app.example.com'], null)).toBe(false);
-    expect(isNativeAllowedOrigin('https://user:pass@app.example.com', ['https://app.example.com'], null)).toBe(false);
-    expect(isNativeAllowedOrigin('https://app.example.com/path', ['https://app.example.com'], null)).toBe(false);
-  });
-
-  it('audits W3C CSP Level 3 headers identically to MonokCspPolicyService (#44)', () => {
-    expect(isNativeStrictSafeCsp("default-src 'self'; script-src 'nonce-abc123' 'strict-dynamic'", null)).toBe(true);
-    expect(isNativeStrictSafeCsp("default-src 'self'; script-src 'unsafe-inline'", null)).toBe(false);
-    expect(isNativeStrictSafeCsp("default-src 'self'; script-src data:", null)).toBe(false);
-    expect(isNativeStrictSafeCsp("default-src 'self'; default-src 'none'", null)).toBe(false);
-    expect(isNativeStrictSafeCsp("script-src 'self'", null)).toBe(false);
-    expect(isNativeStrictSafeCsp("default-src 'self'\r\nX-Evil: 1", null)).toBe(false);
-  });
-
-  it('parses RFC 9110 single byte-ranges identically to MonokRangeHeaderService (#45)', () => {
-    expect(parseNativeByteRange('bytes=0-99', 1000, null)?.contentRange).toBe('bytes 0-99/1000');
-    expect(parseNativeByteRange('bytes=900-', 1000, null)?.contentRange).toBe('bytes 900-999/1000');
-    expect(parseNativeByteRange('bytes=-250', 1000, null)?.contentRange).toBe('bytes 750-999/1000');
-    expect(parseNativeByteRange('bytes=0-5000', 1000, null)?.end).toBe(999);
-    expect(parseNativeByteRange('bytes=500-100', 1000, null)).toBeNull();
-    expect(parseNativeByteRange('bytes=1000-1200', 1000, null)).toBeNull();
-    expect(parseNativeByteRange('items=0-5', 1000, null)).toBeNull();
-  });
-
-  it('extracts RFC 8288 Link rel=next identically to MonokLinkHeaderService (#46)', () => {
-    const hdr = '<https://api.example.com/items?page=2>; rel="next"; title="Page 2, Next", <https://api.example.com/items?page=5>; rel="last"';
-    expect(getNativeNextLinkUrl(hdr, null)).toBe('https://api.example.com/items?page=2');
-    expect(getNativeNextLinkUrl('<javascript:alert(1)>; rel="next"', null)).toBeNull();
-    expect(getNativeNextLinkUrl('<https://a.test>; rel="next"\r\nX-Evil: 1', null)).toBeNull();
-  });
-
-  it('negotiates RFC 9110 Accept-Encoding identically to MonokEncodingService (#47)', () => {
-    expect(negotiateNativeEncoding('gzip;q=0.8, br;q=1.0', ['gzip', 'br', 'identity'], null)).toBe('br');
-    expect(negotiateNativeEncoding('br;q=0, gzip;q=0.5', ['br', 'gzip', 'identity'], null)).toBe('gzip');
-    expect(negotiateNativeEncoding('*;q=0', ['br', 'gzip', 'identity'], null)).toBeNull();
-    expect(negotiateNativeEncoding('', ['br', 'gzip', 'identity'], null)).toBe('identity');
-    expect(negotiateNativeEncoding('br\r\nX-Evil: 1', ['br', 'identity'], null)).toBeNull();
-  });
-
-  it('checks RFC 6797 HSTS preload eligibility identically to MonokHstsService (#48)', () => {
-    expect(isNativeHstsPreloadEligible('max-age=31536000; includeSubDomains; preload', null)).toBe(true);
-    expect(isNativeHstsPreloadEligible('max-age="63072000"; includeSubDomains; preload', null)).toBe(true);
-    expect(isNativeHstsPreloadEligible('max-age=3600; includeSubDomains; preload', null)).toBe(false);
-    expect(isNativeHstsPreloadEligible('max-age=31536000; max-age=100; includeSubDomains; preload', null)).toBe(false);
-    expect(isNativeHstsPreloadEligible('max-age=31536000\r\nX-Evil: 1', null)).toBe(false);
-  });
-
-  it('merges RFC 9110 Vary headers identically to MonokVaryService (#49)', () => {
-    expect(mergeNativeVaryHeaders('Accept-Encoding, Origin', 'origin, Accept-Language', null)).toBe(
-      'accept-encoding, origin, accept-language',
-    );
-    expect(mergeNativeVaryHeaders('Origin', '*', null)).toBe('*');
-    expect(mergeNativeVaryHeaders('Origin\r\nX-Evil: 1', 'Accept', null)).toBeNull();
-  });
-
-  it('checks retryable RFC 9110 HTTP status codes identically to MonokHttpStatusService (#50)', () => {
-    expect(isNativeRetryableHttpStatus(429, null)).toBe(true);
-    expect(isNativeRetryableHttpStatus(503, null)).toBe(true);
-    expect(isNativeRetryableHttpStatus(404, null)).toBe(false);
-    expect(isNativeRetryableHttpStatus(99, null)).toBe(false);
   });
 });

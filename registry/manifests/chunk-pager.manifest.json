@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1",
   "id": "@monok/chunk-pager",
-  "name": "Chunk Pager & Slug Preview Badge",
+  "name": "Chunk Pager",
   "version": "0.1.0",
   "kind": "component",
   "license": "MIT",
@@ -9,9 +9,9 @@
   "repository": "https://github.com/monok-ui/monok-ui",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "Zero-DOM deterministic page-slice range calculator paired with SlugPreviewBadge and PageSliceReadout components across React, Vue, and Angular.",
+    "summary": "Zero-DOM deterministic page-slice range calculator paired with PageSliceReadout components across React, Vue, and Angular.",
     "useWhen": [
-      "Displaying clamped '11–20 of 42' range readouts alongside paginated tables or live URL slug previews in publishing forms"
+      "Displaying clamped '11–20 of 42' range readouts alongside paginated tables"
     ],
     "avoidWhen": [
       "Full page-button navigation controls (use @monok/pagination)"
@@ -32,7 +32,7 @@
       "distribution": "package",
       "maturity": "experimental",
       "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave61" },
-      "features": ["slug-preview-badge", "page-slice-readout"]
+      "features": ["page-slice-readout"]
     },
     {
       "id": "vue-web",
@@ -40,7 +40,7 @@
       "distribution": "package",
       "maturity": "experimental",
       "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave61" },
-      "features": ["slug-preview-badge", "page-slice-readout"]
+      "features": ["page-slice-readout"]
     },
     {
       "id": "angular-web",
@@ -48,7 +48,7 @@
       "distribution": "package",
       "maturity": "experimental",
       "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "subpath": "./wave61" },
-      "features": ["slug-preview-badge", "page-slice-readout", "standalone-component"]
+      "features": ["page-slice-readout", "standalone-component"]
     }
   ]
 }

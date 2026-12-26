@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { createButtonGroupMachine, parseCacheControlMaxAge, type ButtonGroupOrientation } from '@monok-ui/core';
+import { createButtonGroupMachine, type ButtonGroupOrientation } from '@monok-ui/core';
 import { useMachine } from './use-machine.js';
 
 export interface ButtonGroupProps {
@@ -44,26 +44,5 @@ export function ButtonGroup({
     >
       {children}
     </div>
-  );
-}
-
-export interface HttpCacheBadgeProps {
-  cacheControl: string;
-  className?: string;
-}
-
-export function HttpCacheBadge({ cacheControl, className }: HttpCacheBadgeProps): React.ReactElement {
-  const maxAge = parseCacheControlMaxAge(cacheControl);
-  const cacheable = maxAge !== null;
-  const label = cacheable ? `Cache ${maxAge}s` : 'No cache';
-  return (
-    <span
-      data-scope="http-cache"
-      data-part="root"
-      data-cacheable={cacheable ? 'true' : 'false'}
-      className={className}
-    >
-      {label}
-    </span>
   );
 }

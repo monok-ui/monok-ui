@@ -1,21 +1,5 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { computePageSlice, slugify } from '@monok-ui/core';
-
-@Component({
-  selector: 'mk-slug-preview-badge',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<span data-scope="slug-preview" data-part="root">{{ prefix }}{{ slug }}</span>`,
-})
-export class MkSlugPreviewBadgeComponent {
-  @Input() source = '';
-  @Input() prefix = '/';
-  @Input() maxLength = 64;
-
-  get slug(): string {
-    return slugify(this.source, this.maxLength);
-  }
-}
+import { computePageSlice } from '@monok-ui/core';
 
 @Component({
   selector: 'mk-page-slice-readout',

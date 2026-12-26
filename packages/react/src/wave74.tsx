@@ -2,7 +2,6 @@
 
 import * as React from 'react';
 import {
-  auditCspPolicy,
   resolveSeparatorSemantics,
   type SeparatorOrientation,
 } from '@monok-ui/core';
@@ -29,24 +28,5 @@ export function Separator({
       data-decorative={sem.decorative ? 'true' : 'false'}
       className={className}
     />
-  );
-}
-
-export interface CspAuditBadgeProps {
-  policy: string;
-  className?: string;
-}
-
-export function CspAuditBadge({ policy, className }: CspAuditBadgeProps): React.ReactElement {
-  const report = auditCspPolicy(policy);
-  return (
-    <span
-      data-scope="csp-policy"
-      data-part="root"
-      data-safe={report.isStrictSafe ? 'true' : 'false'}
-      className={className}
-    >
-      {report.isStrictSafe ? 'CSP strict' : `CSP ${report.findings.length} issue(s)`}
-    </span>
   );
 }

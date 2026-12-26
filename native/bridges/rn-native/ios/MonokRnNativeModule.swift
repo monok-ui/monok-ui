@@ -409,18 +409,6 @@ public final class MonokRnNativeModule: Module {
             ]
         }
 
-        Function("cryptoSha256Hex") { (input: String) -> String in
-            return MonokCryptoService.sha256Hex(input)
-        }
-
-        Function("cryptoRandomUuid") { () -> String in
-            return MonokCryptoService.randomUuid()
-        }
-
-        Function("cryptoRandomHexBytes") { (count: Int) -> String in
-            return MonokCryptoService.randomHexBytes(count: count)
-        }
-
         Function("getDeviceInfoSnapshot") { () -> [String: Any] in
             let snap = MonokDeviceInfoService.shared.currentSnapshot()
             return [
@@ -471,37 +459,6 @@ public final class MonokRnNativeModule: Module {
             ]
         }
 
-        Function("parseDeepLink") { (rawUrl: String, allowedSchemes: [String]?) -> [String: Any] in
-            let parsed = MonokDeepLinkParserService.parse(
-                rawUrl: rawUrl,
-                allowedSchemes: allowedSchemes ?? ["monok", "https"]
-            )
-            return [
-                "isValid": parsed.isValid,
-                "scheme": parsed.scheme,
-                "host": parsed.host,
-                "path": parsed.path,
-                "query": parsed.query,
-                "rejectionReason": parsed.rejectionReason as Any
-            ]
-        }
-
-        Function("validateStorageEnvelope") { (key: String, payload: String, expiresAtEpochMs: Double?, maxUtf8Bytes: Int?) -> [String: Any] in
-            let check = MonokStorageEnvelopeService.validate(
-                key: key,
-                payload: payload,
-                expiresAtEpochMs: expiresAtEpochMs,
-                maxUtf8Bytes: maxUtf8Bytes ?? MonokStorageEnvelopeService.defaultMaxUtf8Bytes
-            )
-            return [
-                "isValid": check.isValid,
-                "key": check.key,
-                "byteLength": check.byteLength,
-                "isExpired": check.isExpired,
-                "rejectionReason": check.rejectionReason as Any
-            ]
-        }
-
         Function("computeContrastRatio") { (fgHex: String, bgHex: String) -> [String: Any]? in
             guard let report = MonokContrastService.contrastRatio(fgHex: fgHex, bgHex: bgHex) else {
                 return nil
@@ -533,81 +490,9 @@ public final class MonokRnNativeModule: Module {
             }
         }
 
-        Function("sanitizeFilename") { (raw: String, fallback: String?) -> String in
-            return MonokSlugService.sanitizeFilename(raw, fallback: fallback ?? "export")
-        }
-
-        Function("escapeCsvCell") { (raw: String, neutralizeFormulas: Bool?) -> String in
-            return MonokCsvEscapeService.escapeCell(raw, neutralizeFormulas: neutralizeFormulas ?? true)
-        }
-
         Function("formatDurationMs") { (valueMs: Double, maxUnits: Int?, compact: Bool?) -> String in
             return MonokDurationService.formatMs(valueMs, maxUnits: maxUnits ?? 2, compact: compact ?? true)
         }
 
-        Function("compareSemver2") { (lhs: String, rhs: String) -> Int? in
-            return MonokSemverService.compare(lhs, rhs)
-        }
-
-        Function("parseRetryAfterSeconds") { (raw: String, maxSeconds: Int?) -> Int? in
-            return MonokRetryAfterService.parseDeltaSeconds(raw, maxSeconds: maxSeconds ?? 86_400)
-        }
-
-        Function("parseJsonPointer") { (pointer: String) -> [String]? in
-            return MonokJsonPointerService.parse(pointer)
-        }
-
-        Function("encodeBase64UrlUtf8") { (raw: String) -> String in
-            return MonokBase64UrlService.encodeUtf8(raw)
-        }
-
-        Function("parseCacheControlMaxAge") { (headerValue: String) -> Int? in
-            return MonokHttpHeaderService.parseCacheControlMaxAge(headerValue)
-        }
-
-        Function("matchesIfNoneMatch") { (header: String, currentETag: String) -> Bool in
-            return MonokETagService.matchesIfNoneMatch(header: header, currentETag: currentETag)
-        }
-
-        Function("isSafeInlineMime") { (raw: String) -> Bool in
-            return MonokMimeService.isSafeInline(raw)
-        }
-
-        Function("negotiateLanguage") { (header: String, supported: [String], fallback: String?) -> String? in
-            return MonokAcceptLanguageService.negotiate(header: header, supported: supported, fallback: fallback)
-        }
-
-        Function("isAllowedOrigin") { (candidate: String, allowlist: [String]) -> Bool in
-            return MonokOriginService.isAllowed(candidate, allowlist: allowlist)
-        }
-
-        Function("isStrictSafeCsp") { (header: String) -> Bool in
-            return MonokCspPolicyService.isStrictSafe(header)
-        }
-
-        Function("parseByteRange") { (header: String, totalLength: Double) -> [String: Any]? in
-            guard let total = Int64(exactly: totalLength), let r = MonokRangeHeaderService.parse(header, totalLength: total) else { return nil }
-            return ["start": r.start, "end": r.end, "length": r.length, "contentRange": r.contentRange]
-        }
-
-        Function("getNextLinkUrl") { (header: String) -> String? in
-            return MonokLinkHeaderService.nextPageUrl(header)
-        }
-
-        Function("negotiateEncoding") { (header: String, supported: [String]) -> String? in
-            return MonokEncodingService.negotiate(header: header, supported: supported)
-        }
-
-        Function("isHstsPreloadEligible") { (header: String) -> Bool in
-            return MonokHstsService.isPreloadEligible(header)
-        }
-
-        Function("mergeVaryHeaders") { (first: String, second: String) -> String? in
-            return MonokVaryService.merge(first, second)
-        }
-
-        Function("isRetryableHttpStatus") { (code: Int) -> Bool in
-            return MonokHttpStatusService.isRetryable(code)
-        }
     }
 }

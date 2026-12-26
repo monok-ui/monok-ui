@@ -13,7 +13,7 @@
       "Building accessible outbound Link or Button-as-anchor wrappers across React, Vue, and Angular"
     ],
     "avoidWhen": [
-      "Validating untrusted redirect URLs (use @monok/safe-redirect)"
+      "Validating untrusted redirect URLs (out of scope for Monok UI)"
     ]
   },
   "implementations": [

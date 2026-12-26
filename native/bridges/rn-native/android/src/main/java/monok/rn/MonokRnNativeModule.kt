@@ -31,34 +31,16 @@ import monok.core.MonokOrientationService
 import monok.core.MonokScreenSecurityService
 import monok.core.MonokAppMetaService
 import monok.core.MonokBatteryService
-import monok.core.MonokCryptoService
 import monok.core.MonokDeviceInfoService
 import monok.core.MonokAccessibilityService
 import monok.core.MonokKeyboardService
 import monok.core.MonokPermissionCapability
 import monok.core.MonokPermissionState
 import monok.core.MonokPermissionStatusService
-import monok.core.MonokDeepLinkParserService
-import monok.core.MonokStorageEnvelopeService
 import monok.core.MonokContrastService
 import monok.core.MonokDateFormatService
 import monok.core.MonokPrivacyMaskService
-import monok.core.MonokSlugService
-import monok.core.MonokCsvEscapeService
 import monok.core.MonokDurationService
-import monok.core.MonokSemverService
-import monok.core.MonokRetryAfterService
-import monok.core.MonokJsonPointerService
-import monok.core.MonokBase64UrlService
-import monok.core.MonokHttpHeaderService
-import monok.core.MonokETagService
-import monok.core.MonokMimeService
-import monok.core.MonokAcceptLanguageService
-import monok.core.MonokOriginService
-import monok.core.MonokCspPolicyService
-import monok.core.MonokRangeHeaderService
-import monok.core.MonokLinkHeaderService
-import monok.core.MonokEncodingService
 import monok.core.OrientationLock
 import monok.core.MonokShareService
 import monok.core.OpenUrlRequest
@@ -463,18 +445,6 @@ class MonokRnNativeModule : Module() {
             )
         }
 
-        Function("cryptoSha256Hex") { input: String ->
-            MonokCryptoService.sha256Hex(input)
-        }
-
-        Function("cryptoRandomUuid") {
-            MonokCryptoService.randomUuid()
-        }
-
-        Function("cryptoRandomHexBytes") { count: Int ->
-            MonokCryptoService.randomHexBytes(count)
-        }
-
         Function("getDeviceInfoSnapshot") {
             val snap = MonokDeviceInfoService.currentSnapshot(appContext.currentActivity)
             mapOf(
@@ -524,37 +494,6 @@ class MonokRnNativeModule : Module() {
             )
         }
 
-        Function("parseDeepLink") { rawUrl: String, allowedSchemes: List<String>? ->
-            val parsed = MonokDeepLinkParserService.parse(
-                rawUrl = rawUrl,
-                allowedSchemes = allowedSchemes ?: listOf("monok", "https")
-            )
-            mapOf(
-                "isValid" to parsed.isValid,
-                "scheme" to parsed.scheme,
-                "host" to parsed.host,
-                "path" to parsed.path,
-                "query" to parsed.query,
-                "rejectionReason" to parsed.rejectionReason
-            )
-        }
-
-        Function("validateStorageEnvelope") { key: String, payload: String, expiresAtEpochMs: Double?, maxUtf8Bytes: Int? ->
-            val check = MonokStorageEnvelopeService.validate(
-                key = key,
-                payload = payload,
-                expiresAtEpochMs = expiresAtEpochMs,
-                maxUtf8Bytes = maxUtf8Bytes ?: MonokStorageEnvelopeService.DEFAULT_MAX_UTF8_BYTES
-            )
-            mapOf(
-                "isValid" to check.isValid,
-                "key" to check.key,
-                "byteLength" to check.byteLength,
-                "isExpired" to check.isExpired,
-                "rejectionReason" to check.rejectionReason
-            )
-        }
-
         Function("computeContrastRatio") { fgHex: String, bgHex: String ->
             val report = MonokContrastService.contrastRatio(fgHex, bgHex) ?: return@Function null
             mapOf(
@@ -584,81 +523,8 @@ class MonokRnNativeModule : Module() {
             }
         }
 
-        Function("sanitizeFilename") { raw: String, fallback: String? ->
-            MonokSlugService.sanitizeFilename(raw, fallback ?: "export")
-        }
-
-        Function("escapeCsvCell") { raw: String, neutralizeFormulas: Boolean? ->
-            MonokCsvEscapeService.escapeCell(raw, neutralizeFormulas ?: true)
-        }
-
         Function("formatDurationMs") { valueMs: Double, maxUnits: Int?, compact: Boolean? ->
             MonokDurationService.formatMs(valueMs, maxUnits ?: 2, compact ?: true)
-        }
-
-        Function("compareSemver2") { lhs: String, rhs: String ->
-            MonokSemverService.compare(lhs, rhs)
-        }
-
-        Function("parseRetryAfterSeconds") { raw: String, maxSeconds: Int? ->
-            MonokRetryAfterService.parseDeltaSeconds(raw, maxSeconds ?: 86_400)
-        }
-
-        Function("parseJsonPointer") { pointer: String ->
-            MonokJsonPointerService.parse(pointer)
-        }
-
-        Function("encodeBase64UrlUtf8") { raw: String ->
-            MonokBase64UrlService.encodeUtf8(raw)
-        }
-
-        Function("parseCacheControlMaxAge") { headerValue: String ->
-            MonokHttpHeaderService.parseCacheControlMaxAge(headerValue)
-        }
-
-        Function("matchesIfNoneMatch") { header: String, currentETag: String ->
-            MonokETagService.matchesIfNoneMatch(header, currentETag)
-        }
-
-        Function("isSafeInlineMime") { raw: String ->
-            MonokMimeService.isSafeInline(raw)
-        }
-
-        Function("negotiateLanguage") { header: String, supported: List<String>, fallback: String? ->
-            MonokAcceptLanguageService.negotiate(header, supported, fallback)
-        }
-
-        Function("isAllowedOrigin") { candidate: String, allowlist: List<String> ->
-            MonokOriginService.isAllowed(candidate, allowlist)
-        }
-
-        Function("isStrictSafeCsp") { header: String ->
-            MonokCspPolicyService.isStrictSafe(header)
-        }
-
-        Function("parseByteRange") { header: String, totalLength: Double ->
-            val r = MonokRangeHeaderService.parse(header, totalLength.toLong()) ?: return@Function null
-            mapOf("start" to r.start, "end" to r.end, "length" to r.length, "contentRange" to r.contentRange)
-        }
-
-        Function("getNextLinkUrl") { header: String ->
-            MonokLinkHeaderService.nextPageUrl(header)
-        }
-
-        Function("negotiateEncoding") { header: String, supported: List<String> ->
-            MonokEncodingService.negotiate(header, supported)
-        }
-
-        Function("isHstsPreloadEligible") { header: String ->
-            MonokHstsService.isPreloadEligible(header)
-        }
-
-        Function("mergeVaryHeaders") { first: String, second: String ->
-            MonokVaryService.merge(first, second)
-        }
-
-        Function("isRetryableHttpStatus") { code: Int ->
-            MonokHttpStatusService.isRetryable(code)
         }
     }
 }

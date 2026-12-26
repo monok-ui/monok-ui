@@ -9,27 +9,6 @@ import {
 import { createStepperNavMachine, type StepperNavItem } from '@monok-ui/core';
 
 @Component({
-  selector: 'mk-deeplink-preview-badge',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <span data-scope="deeplink-badge" data-part="root" [attr.data-valid]="isValid ? 'true' : 'false'">
-      {{ label }}
-    </span>
-  `,
-})
-export class MkDeepLinkPreviewBadgeComponent {
-  @Input() scheme = '';
-  @Input() path = '/';
-  @Input() isValid = true;
-  @Input() rejectionReason = '';
-
-  get label(): string {
-    return this.isValid ? `${this.scheme}://${this.path}` : `Blocked (${this.rejectionReason || 'invalid'})`;
-  }
-}
-
-@Component({
   selector: 'mk-stepper-nav-bar',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,

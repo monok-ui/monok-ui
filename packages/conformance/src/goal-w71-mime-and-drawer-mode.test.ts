@@ -1,37 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
-import {
-  createDrawerModeMachine,
-  matchesMimePattern,
-  parseMimeType,
-} from '@monok-ui/core';
+import { createDrawerModeMachine } from '@monok-ui/core';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { MimeTypeBadge, ResponsiveOverlayFrame } from '@monok-ui/react';
+import { ResponsiveOverlayFrame } from '@monok-ui/react';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
-import { MkMimeTypeBadge, MkResponsiveOverlayFrame } from '@monok-ui/vue';
+import { MkResponsiveOverlayFrame } from '@monok-ui/vue';
 
-describe('Wave 71: RFC 9110 MIME guard & Responsive Drawer/Dialog mode', () => {
-  it('parses RFC 9110 media types, extracts charset, matches patterns, and blocks active inline content', () => {
-    expect(parseMimeType('Application/JSON; charset="UTF-8"')).toEqual({
-      type: 'application',
-      subtype: 'json',
-      essence: 'application/json',
-      charset: 'utf-8',
-      isSafeInline: true,
-    });
-    expect(parseMimeType('image/svg+xml')?.isSafeInline).toBe(false);
-    expect(parseMimeType('text/html; charset=utf-8')?.isSafeInline).toBe(false);
-    expect(parseMimeType('application/xhtml+xml')?.isSafeInline).toBe(false);
-    expect(parseMimeType('text/javascript')?.isSafeInline).toBe(false);
-    expect(parseMimeType('not-a-mime')).toBeNull();
-    expect(parseMimeType('a/b/c')).toBeNull();
-    expect(matchesMimePattern('image/png', 'image/*')).toBe(true);
-    expect(matchesMimePattern('image/png', '*/*')).toBe(true);
-    expect(matchesMimePattern('image/png', 'application/pdf')).toBe(false);
-    expect(matchesMimePattern('text/plain', 'text/plain')).toBe(true);
-  });
-
+describe('Wave 71: Responsive Drawer/Dialog mode', () => {
   it('switches presentation between drawer and dialog while preserving open, modality, and reducedMotion', () => {
     const onRequestClose = vi.fn();
     const m = createDrawerModeMachine({
@@ -75,39 +51,27 @@ describe('Wave 71: RFC 9110 MIME guard & Responsive Drawer/Dialog mode', () => {
     expect(m.getSnapshot().open).toBe(true);
   });
 
-  it('renders SSR-safe React and Vue markup for MimeTypeBadge and ResponsiveOverlayFrame', async () => {
+  it('renders SSR-safe React and Vue markup for ResponsiveOverlayFrame', async () => {
     const reactHtml = renderToStaticMarkup(
       React.createElement(
-        React.Fragment,
-        null,
-        React.createElement(MimeTypeBadge, { mime: 'image/svg+xml' }),
-        React.createElement(
-          ResponsiveOverlayFrame,
-          { open: true, viewportWidth: 390, title: 'Filters' },
-          React.createElement('p', null, 'Body'),
-        ),
+        ResponsiveOverlayFrame,
+        { open: true, viewportWidth: 390, title: 'Filters' },
+        React.createElement('p', null, 'Body'),
       ),
     );
-    expect(reactHtml).toContain('data-safe-inline="false"');
-    expect(reactHtml).toContain('image/svg+xml (download only)');
     expect(reactHtml).toContain('data-presentation="drawer"');
     expect(reactHtml).toContain('aria-modal="true"');
 
     const vueHtml = await renderToString(
       createSSRApp({
         render: () =>
-          h('div', [
-            h(MkMimeTypeBadge, { mime: 'application/pdf' }),
-            h(
-              MkResponsiveOverlayFrame,
-              { open: true, viewportWidth: 1280, modality: 'non-modal', title: 'Inspector' },
-              { default: () => h('p', 'Body') },
-            ),
-          ]),
+          h(
+            MkResponsiveOverlayFrame,
+            { open: true, viewportWidth: 1280, modality: 'non-modal', title: 'Inspector' },
+            { default: () => h('p', 'Body') },
+          ),
       }),
     );
-    expect(vueHtml).toContain('data-safe-inline="true"');
-    expect(vueHtml).toContain('application/pdf');
     expect(vueHtml).toContain('data-presentation="dialog"');
     expect(vueHtml).not.toContain('aria-modal');
   });

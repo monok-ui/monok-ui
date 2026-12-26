@@ -3,7 +3,6 @@
 import * as React from 'react';
 import {
   createNumberFieldMachine,
-  negotiateLanguage,
 } from '@monok-ui/core';
 import { isImeComposing } from '@monok-ui/dom';
 import { useMachine } from './use-machine.js';
@@ -151,31 +150,5 @@ export function NumberField({
         </button>
       </div>
     </div>
-  );
-}
-
-export interface AcceptLanguageBadgeProps {
-  header: string;
-  supported: readonly string[];
-  fallback?: string;
-  className?: string;
-}
-
-export function AcceptLanguageBadge({
-  header,
-  supported,
-  fallback,
-  className,
-}: AcceptLanguageBadgeProps): React.ReactElement {
-  const matched = negotiateLanguage(header, supported, fallback);
-  return (
-    <span
-      data-scope="accept-language"
-      data-part="root"
-      data-matched={matched ? 'true' : 'false'}
-      className={className}
-    >
-      {matched ?? 'No match'}
-    </span>
   );
 }

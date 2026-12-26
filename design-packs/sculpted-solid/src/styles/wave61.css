@@ -1,6 +1,5 @@
-/* Sculpted Solid — Wave 61: SlugPreviewBadge & PageSliceReadout (51 CSS modules, zero-blur, RTL logical CSS, forced-colors) */
+/* Sculpted Solid — Wave 61: PageSliceReadout (zero-blur, RTL logical CSS, forced-colors) */
 
-[data-mk-design="solid"] [data-scope="slug-preview"][data-part="root"],
 [data-mk-design="solid"] [data-scope="page-slice"][data-part="root"] {
   display: inline-flex;
   align-items: center;
@@ -15,12 +14,7 @@
   color: var(--mk-solid-fg-secondary, #555e70);
 }
 
-[data-mk-design="solid"] [data-scope="slug-preview"][data-part="root"] {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-}
-
 @media (forced-colors: active) {
-  [data-mk-design="solid"] [data-scope="slug-preview"][data-part="root"],
   [data-mk-design="solid"] [data-scope="page-slice"][data-part="root"] {
     border: 1px solid CanvasText;
   }

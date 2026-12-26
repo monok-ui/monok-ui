@@ -4,7 +4,7 @@
 > Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
 
 Generated: 2026-12-26T00:00:00.000Z
-Total Indexed Items: 257
+Total Indexed Items: 233
 
 ## AI Discovery & Installation
 
@@ -13,14 +13,6 @@ Total Indexed Items: 257
 - Skills: `skills/monok-use/SKILL.md`, `skills/monok-author/SKILL.md`
 
 ## Components & Sparse Target Matrix
-
-### @monok/accept-language (RFC 9110 Accept-Language Negotiator v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM ES2022 RFC 9110 Section 12.5.4 Accept-Language parser and BCP-47 negotiator honoring q= weights, q=0 exclusions, wildcard *, and prefix fallback, mirrored by MonokAcceptLanguageService (#42).
-- Use when: Negotiating user-preferred locales from HTTP Accept-Language headers consistently across Web, Node, RN, and mini-programs
-- Avoid when: Inspecting the device OS current locale and 24-hour clock flag (use MonokLocaleService #18)
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/accept-language.manifest.json`
 
 ### @monok/action-bar (Selection Action Bar v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -58,7 +50,7 @@ Total Indexed Items: 257
 - Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: 40th independent community template: zero-core-coupling HTTP method + endpoint path + tabular latency badge for API consoles and webhook diagnostics.
 - Use when: Displaying HTTP method, path, and response latency pills in developer dashboards
-- Avoid when: Validating HTTP header values or Cache-Control directives (use MonokHttpHeaderService)
+- Avoid when: Validating HTTP header values or Cache-Control directives (out of scope for Monok UI)
 - Targets: react/web (source, experimental); vue/web (source, experimental)
 - Manifest: `manifests/api-endpoint-badge.manifest.json`
 
@@ -109,14 +101,6 @@ Total Indexed Items: 257
 - Avoid when: Social/product feed items without compliance metadata (use @community/activity-feed-item)
 - Targets: react/web (source, experimental); vue/web (source, experimental)
 - Manifest: `manifests/audit-log-entry.manifest.json`
-
-### @monok/base64-url (RFC 4648 Base64URL Token Pill v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Pure zero-DOM ES2022 RFC 4648 Base64URL UTF-8 codec (zero Buffer/btoa/atob/TextEncoder globals, native parity with MonokBase64UrlService #38) paired with EncodedTokenPill and CspNonceBadge across React, Vue, and Angular.
-- Use when: Encoding URL-safe tokens, query payloads, or state parameters consistently across browsers, Node, Hermes, and WeChat Mini-Programs
-- Avoid when: Cryptographic hashing or signing (use @monok/native-services MonokCryptoService)
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/base64-url.manifest.json`
 
 ### @monok/batch-select (Batch Select Manager v0.1.0)
 - Tier: `official` | License: `MIT`
@@ -182,10 +166,10 @@ Total Indexed Items: 257
 - Targets: react/web (source, experimental); vue/web (source, experimental)
 - Manifest: `manifests/changelog-release-card.manifest.json`
 
-### @monok/chunk-pager (Chunk Pager & Slug Preview Badge v0.1.0)
+### @monok/chunk-pager (Chunk Pager v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM deterministic page-slice range calculator paired with SlugPreviewBadge and PageSliceReadout components across React, Vue, and Angular.
-- Use when: Displaying clamped '11–20 of 42' range readouts alongside paginated tables or live URL slug previews in publishing forms
+- Summary: Zero-DOM deterministic page-slice range calculator paired with PageSliceReadout components across React, Vue, and Angular.
+- Use when: Displaying clamped '11–20 of 42' range readouts alongside paginated tables
 - Avoid when: Full page-button navigation controls (use @monok/pagination)
 - Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/chunk-pager.manifest.json`
@@ -238,14 +222,6 @@ Total Indexed Items: 257
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/confirm-queue.manifest.json`
 
-### @monok/content-encoding (RFC 9110 Accept-Encoding Negotiator v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM ES2022 RFC 9110 Section 12.5.3 Accept-Encoding negotiator supporting br/zstd/gzip/identity, q=0 exclusions, and CRLF guards, mirrored by MonokEncodingService (#47).
-- Use when: Negotiating HTTP payload compression formats consistently across Web, Node, RN, and mini-programs
-- Avoid when: Negotiating user UI languages via Accept-Language (use @monok/accept-language)
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/content-encoding.manifest.json`
-
 ### @monok/copy-feedback (Copy Feedback v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Stateful CopyFeedback trigger (idle -> copied | error) with injectable clock timeout auto-reset inspired by @zag-js/clipboard.
@@ -270,29 +246,13 @@ Total Indexed Items: 257
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/countdown-button.manifest.json`
 
-### @monok/csp-nonce (W3C CSP Level 3 Nonce Validator v0.1.0)
-- Tier: `official` | License: `MIT`
-- Summary: Zero-DOM ES2022 W3C CSP Level 3 nonce validator checking Base64/Base64URL syntax and minimum 128-bit (16 raw bytes) pre-encoding length.
-- Use when: Auditing CSP script-src/style-src nonces in security diagnostics or developer settings
-- Avoid when: Generating random nonces (always use a CSPRNG)
-- Targets: react/web (package, experimental)
-- Manifest: `manifests/csp-nonce.manifest.json`
-
 ### @community/csp-policy-card (CSP Policy Card v0.1.0)
 - Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Zero-blur Content-Security-Policy directive card showing enforcing vs report-only mode pill, strict nonce flag, violation count, RTL logical CSS, and forced-colors mode.
 - Use when: Summarizing CSP Level 3 directive enforcement and violation telemetry inside security dashboards
-- Avoid when: Validating individual nonce entropy strings (use @monok/csp-nonce)
+- Avoid when: Validating individual nonce entropy strings (out of scope for Monok UI)
 - Targets: react/web (source, experimental); vue/web (source, experimental)
 - Manifest: `manifests/csp-policy-card.manifest.json`
-
-### @monok/csp-policy (W3C CSP Level 3 Policy Auditor v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM ES2022 W3C CSP Level 3 directive parser and strict-safety auditor flagging unsafe-inline, unsafe-eval, wildcard *, data: script sources, duplicate directives, and missing default-src, mirrored by MonokCspPolicyService (#44).
-- Use when: Auditing Content-Security-Policy headers in security dashboards, CI gates, or Web/RN/mini-program diagnostic tools
-- Avoid when: Validating an individual nonce token entropy (use @monok/csp-nonce)
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/csp-policy.manifest.json`
 
 ### @community/csp-status-card (CSP Policy Status Card v0.1.0)
 - Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -301,14 +261,6 @@ Total Indexed Items: 257
 - Avoid when: Displaying individual CORS origin allowlist entries (use @community/cors-origin-pill)
 - Targets: react/web (source, experimental); vue/web (source, experimental)
 - Manifest: `manifests/csp-status-card.manifest.json`
-
-### @monok/csv-safe (OWASP Formula-Safe RFC 4180 CSV Serializer v0.1.0)
-- Tier: `official` | License: `MIT`
-- Summary: Zero-DOM ES2022 RFC 4180 CSV cell/row/table serializer with OWASP formula-injection neutralization (single-quote prefix before ASCII = + - @ \t \r \n and full-width ＝ ＋ － ＠) matching Swift/Kotlin MonokCsvEscapeService (#33).
-- Use when: Exporting user-generated rows to CSV from data tables, audit logs, or billing views safely for Excel/Sheets/LibreOffice
-- Avoid when: Binary XLSX/PDF workbook generation or charting exports
-- Targets: react/web (package, experimental)
-- Manifest: `manifests/csv-safe.manifest.json`
 
 ### @monok/date-range (UTC DateRange Presets Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/date-range@1.0.0`
@@ -392,7 +344,7 @@ Total Indexed Items: 257
 
 ### @monok/duration-format (Duration Formatter & Duration Badge v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM millisecond duration formatter paired with tabular-nums DurationBadge (with exact ms title/aria-label) and SafeRedirectLink across React, Vue, and Angular.
+- Summary: Zero-DOM millisecond duration formatter paired with tabular-nums DurationBadge (with exact ms title/aria-label) across React, Vue, and Angular.
 - Use when: Displaying CI build durations, request latencies, or task runtimes in monospace/tabular pills
 - Avoid when: Live ticking countdown clocks (use @monok/countdown)
 - Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
@@ -430,14 +382,6 @@ Total Indexed Items: 257
 - Targets: react/web (source, experimental); vue/web (source, experimental)
 - Manifest: `manifests/env-badge-strip.manifest.json`
 
-### @monok/env-key-validate (POSIX Env-Key Validator v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM POSIX environment-variable key validator flagging invalid syntax, oversized names, and high-impact runtime keys (PATH, LD_PRELOAD, NODE_OPTIONS) with React/Vue/Angular status badges.
-- Use when: Validating user-entered environment variable names inside CI/CD, deployment, or secrets forms
-- Avoid when: Encrypting or storing secret values client-side
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/env-key-validate.manifest.json`
-
 ### @community/env-var-row (Env Var Row v0.1.0)
 - Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Zero-blur environment variable row with scope pill, secret masking, copy action, delete trigger, RTL logical CSS, and forced-colors mode.
@@ -446,19 +390,11 @@ Total Indexed Items: 257
 - Targets: react/web (source, experimental); vue/web (source, experimental)
 - Manifest: `manifests/env-var-row.manifest.json`
 
-### @monok/etag (RFC 9110 ETag & If-None-Match v0.1.0)
-- Tier: `official` | License: `MIT`
-- Summary: Zero-DOM ES2022 RFC 9110 ETag parser, weak-comparison helper, and If-None-Match wildcard/list matcher mirroring MonokETagService (#40).
-- Use when: Checking conditional GET cache validity with strong or weak ETags across Web, RN, and mini-programs
-- Avoid when: Parsing Cache-Control max-age or Content-Disposition headers (use @monok/http-header)
-- Targets: react/web (package, experimental)
-- Manifest: `manifests/etag.manifest.json`
-
 ### @monok/external-link-rel (Smart External Link Rel Resolver v0.1.0)
 - Tier: `official` | License: `MIT`
 - Summary: Zero-DOM ES2022 anchor rel resolver adding noopener on target=_blank while making noreferrer/ugc opt-in so trusted outbound analytics stay intact.
 - Use when: Building accessible outbound Link or Button-as-anchor wrappers across React, Vue, and Angular
-- Avoid when: Validating untrusted redirect URLs (use @monok/safe-redirect)
+- Avoid when: Validating untrusted redirect URLs (out of scope for Monok UI)
 - Targets: react/web (package, experimental)
 - Manifest: `manifests/external-link-rel.manifest.json`
 
@@ -574,30 +510,6 @@ Total Indexed Items: 257
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/hotkeys.manifest.json`
 
-### @monok/hsts-header (RFC 6797 HSTS Policy Auditor v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM ES2022 RFC 6797 Strict-Transport-Security header parser and preload eligibility checker rejecting CRLF/NUL injection, duplicate directives, and invalid max-age values. Mirrored by MonokHstsService (#48).
-- Use when: Auditing Strict-Transport-Security response headers for max-age, includeSubDomains, and preload eligibility across Web, Node, RN, and mini-programs
-- Avoid when: Auditing Content-Security-Policy directives (use @monok/csp-policy)
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/hsts-header.manifest.json`
-
-### @monok/http-header (HTTP Header & Cache-Control Utilities v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM RFC 9110 HTTP header validator (CRLF injection guard, tchar names), Cache-Control max-age parser, safe Content-Disposition filename extractor, and HttpCacheBadge adapters.
-- Use when: Auditing HTTP response headers, download filenames, or caching telemetry in SaaS dashboards
-- Avoid when: Matching HTTP ETag lists natively (use MonokETagService)
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/http-header.manifest.json`
-
-### @monok/http-status (RFC 9110 HTTP Status Classifier v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM ES2022 RFC 9110 Section 15 HTTP status code classifier (1xx–5xx) with retryable-code detection (408/425/429/500/502/503/504). Mirrored by MonokHttpStatusService (#50).
-- Use when: Rendering network status badges or deciding automatic retry policies across Web, Node, RN, and mini-programs
-- Avoid when: Parsing Retry-After delay headers (use @monok/retry-after)
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/http-status.manifest.json`
-
 ### @monok/i18n-provider (Monok I18n & RTL Direction Provider v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/i18n@1.0.0`
 - Summary: Lightweight zero-DOM UI chrome i18n dictionary and automatic RTL direction resolver (en-US, zh-CN, ar built in, plus custom overrides for i18next/react-intl/vue-i18n), paired with React MonokI18nProvider and Vue provideMonokI18n.
@@ -624,7 +536,7 @@ Total Indexed Items: 257
 
 ### @monok/initials-avatar (Unicode-Safe Initials Avatar Chip v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM Unicode code-point initials extractor and deterministic FNV-1a tone slot picker paired with InitialsChip and EnvKeyStatusBadge across React, Vue, and Angular.
+- Summary: Zero-DOM Unicode code-point initials extractor and deterministic FNV-1a tone slot picker paired with InitialsChip across React, Vue, and Angular.
 - Use when: Rendering deterministic SSR-safe fallback avatar chips when user profile images are absent
 - Avoid when: Full stacked AvatarGroup overflow menus (use @monok/avatar-group)
 - Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
@@ -662,14 +574,6 @@ Total Indexed Items: 257
 - Targets: react/web (source, experimental); vue/web (source, experimental)
 - Manifest: `manifests/invoice-line-item.manifest.json`
 
-### @monok/json-pointer (RFC 6901 JSON Pointer Pill v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM RFC 6901 JSON Pointer parser/getter with prototype-pollution rejection (native parity with MonokJsonPointerService #37) paired with JsonPathPill and ExternalLink across React, Vue, and Angular.
-- Use when: Displaying escaped JSON schema/config paths or safely reading nested values from untrusted pointers
-- Avoid when: Full JSONPath query expressions with wildcards or filters
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/json-pointer.manifest.json`
-
 ### @monok/json-tree (JSON Tree View v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Cycle-safe, depth-capped JSON Tree View inspector projecting memoized flat visibleNodes for React 19 useSyncExternalStore safety across React, Vue, and Angular.
@@ -685,14 +589,6 @@ Total Indexed Items: 257
 - Avoid when: Capturing live user keystrokes to bind custom shortcuts (use @monok/shortcut-recorder)
 - Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/kbd-chord.manifest.json`
-
-### @monok/link-header (RFC 8288 Web Linking (Link:) Parser v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM ES2022 RFC 8288 HTTP Link: header parser with quote-aware comma splitting, unsafe-scheme filtering, and pagination rel helpers (next/prev/first/last), mirrored by MonokLinkHeaderService (#46).
-- Use when: Parsing REST API pagination Link headers across Web, Node, RN, and mini-programs
-- Avoid when: Validating standalone single-byte Range headers (use @monok/range-header)
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/link-header.manifest.json`
 
 ### @monok/liquid-glass-button (Liquid Glass Button v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/liquid-glass` | Contract: `@monok/button@1.0.0`
@@ -790,17 +686,9 @@ Total Indexed Items: 257
 - Targets: react/web (source, experimental); vue/web (source, experimental)
 - Manifest: `manifests/metric-tile.manifest.json`
 
-### @monok/mime-type (RFC 9110 Media Type (MIME) Guard v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM ES2022 RFC 9110 Section 8.3.1 Media Type parser, accept-pattern matcher, and active-content inline guard mirroring MonokMimeService (#41), with React, Vue, Angular, and Sculpted Solid badge adapters.
-- Use when: Displaying uploaded attachment MIME types and flagging active content (text/html, image/svg+xml, JS) as download-only
-- Avoid when: Parsing Content-Disposition filenames or Cache-Control headers (use @monok/http-header)
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/mime-type.manifest.json`
-
 ### @monok/native-services (Monok Native Core Services v0.2.0)
 - Tier: `verified` | License: `MIT`
-- Summary: Shared Swift/Kotlin MonokNativeCore services (50 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, AppMeta version/build/channel/semver, Battery level/state/low-battery threshold, Crypto SHA-256/UUID/CSPRNG, DeviceInfo brand/model/OS/emulator/formFactor, Accessibility screenReader/reduceMotion/boldText/fontScale, Keyboard IME inset/animation tracker, read-only PermissionStatus normalizer, safe DeepLinkParser URI validator, StorageEnvelope key/size/TTL validator, WCAG 2.1 ContrastService exact 0.04045, strict Gregorian ISO DateFormatService, PrivacyMaskService PII/secret redactor, SlugService URL slug/safe filename sanitizer, CsvEscapeService OWASP formula-safe RFC 4180 CSV serializer, DurationService humanized ms formatter, SemverService full SemVer 2.0.0 comparator, RetryAfterService RFC 9110 parser, JsonPointerService RFC 6901 prototype-pollution-safe parser, Base64UrlService RFC 4648 UTF-8 codec, HttpHeaderService RFC 9110 CRLF-safe header/Cache-Control parser, ETagService RFC 9110 weak/If-None-Match matcher, MimeService RFC 9110 active-content inline guard, AcceptLanguageService RFC 9110 q-value negotiator, OriginService W3C exact Origin triple matcher, CspPolicyService W3C CSP Level 3 directive auditor, RangeHeaderService RFC 9110 single byte-range parser, LinkHeaderService RFC 8288 quote-aware Link parser, EncodingService RFC 9110 Accept-Encoding negotiator, HstsService RFC 6797 Strict-Transport-Security preload auditor, VaryService RFC 9110 Vary header parser/merger, and HttpStatusService RFC 9110 status classifier) bridged 50/50 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 51/51 warning-free tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 307/307 JVM assertions) cores are verified live on macOS Tahoe.
+- Summary: Shared Swift/Kotlin MonokNativeCore services (29 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, AppMeta version/build/channel/semver, Battery level/state/low-battery threshold, DeviceInfo brand/model/OS/emulator/formFactor, Accessibility screenReader/reduceMotion/boldText/fontScale, Keyboard IME inset/animation tracker, read-only PermissionStatus normalizer, WCAG 2.1 ContrastService exact 0.04045, strict Gregorian ISO DateFormatService, PrivacyMaskService PII/secret redactor, and DurationService humanized ms formatter) bridged 29/29 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services).
 - Use when: Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program; Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees
 - Avoid when: Rendering arbitrary custom child trees inside sheets or dialogs (use platform-owned @monok/solid-sheet or @monok/glass-sheet); Assuming production readiness before completing live Tahoe Xcode / Android SDK native build verification
 - Targets: swift/ios:uikit (source, experimental, native-rebuild); kotlin/android:android-view (source, experimental, native-rebuild); react-native/ios:expo-modules (package, experimental, native-rebuild); uni-app/mp-weixin-webview:uts (uni-module, experimental)
@@ -842,7 +730,7 @@ Total Indexed Items: 257
 - Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Zero-blur HTTP content-encoding pill (br/gzip/zstd) with optional savings percentage, RTL logical CSS, and forced-colors mode.
 - Use when: Showing negotiated compression encoding and bandwidth savings inside network inspectors or asset cards
-- Avoid when: Displaying Cache-Control TTL values (use @monok/http-header)
+- Avoid when: Displaying Cache-Control TTL values (use a general badge or metadata row)
 - Targets: react/web (source, experimental); vue/web (source, experimental)
 - Manifest: `manifests/payload-encoding-pill.manifest.json`
 
@@ -918,14 +806,6 @@ Total Indexed Items: 257
 - Targets: react/web (package, experimental)
 - Manifest: `manifests/radio-group-contract.manifest.json`
 
-### @monok/range-header (RFC 9110 HTTP Byte-Range Parser v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM ES2022 RFC 9110 Section 14.1.2 single byte-range parser supporting explicit, open-ended, and suffix specs while rejecting inverted or out-of-bounds intervals, mirrored by MonokRangeHeaderService (#45).
-- Use when: Parsing or previewing HTTP Range / Content-Range headers for resumable downloads or media streaming across Web, RN, and mini-programs
-- Avoid when: Validating HTTP Cache-Control max-age or Content-Disposition headers (use @monok/http-header)
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/range-header.manifest.json`
-
 ### @monok/range-slider (RangeSlider v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/range-slider@1.0.0`
 - Summary: Dual-thumb WAI-ARIA APG RangeSlider with independent thumb tab stops, minDistance gap enforcement, non-crossing bounds, RTL arrow mirroring, PageUp/PageDown, and Home/End.
@@ -944,8 +824,8 @@ Total Indexed Items: 257
 
 ### @monok/ratio-clamp (Ratio Clamp & Quota Ratio Bar v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM finite-safe ratio clamping and WHATWG meter status classifier paired with CsvExportPreview and QuotaRatioBar components across React, Vue, and Angular.
-- Use when: Rendering semantic optimum/suboptimum/even-less-good quota bars or safe CSV row previews in SaaS consoles
+- Summary: Zero-DOM finite-safe ratio clamping and WHATWG meter status classifier paired with QuotaRatioBar components across React, Vue, and Angular.
+- Use when: Rendering semantic optimum/suboptimum/even-less-good quota bars in SaaS consoles
 - Avoid when: Full data-visualization charts (out of scope for Monok UI)
 - Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/ratio-clamp.manifest.json`
@@ -990,22 +870,6 @@ Total Indexed Items: 257
 - Targets: react/web (package, experimental); vue/web (package, experimental)
 - Manifest: `manifests/reorderable-list.manifest.json`
 
-### @monok/retry-after (RFC 9110 Retry-After Banner v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM RFC 9110 Retry-After parser (delta-seconds + HTTP-date with clock-skew clamping, native parity with MonokRetryAfterService #36) paired with RetryAfterBanner and ShellSnippetBlock across React, Vue, and Angular.
-- Use when: Displaying rate-limit backoff notices after HTTP 429 or 503 responses
-- Avoid when: Static API quota gauges without throttling headers (use @community/api-rate-limit-card)
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/retry-after.manifest.json`
-
-### @monok/retry-backoff (Retry Backoff & QueryParam Badges v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM capped exponential retry backoff calculator with deterministic jitter plus QueryParamBadge and RetryCountdownPill UI primitives.
-- Use when: Showing retry delays on offline banners, webhook replay queues, or toast error actions
-- Avoid when: Continuous stopwatch or countdown timers (use @monok/unified-timer)
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/retry-backoff.manifest.json`
-
 ### @monok/rn-device-badges (RN Device Telemetry Badges v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: React Native low-battery alert banner (BatteryNoticeBanner) and app metadata badge (AppVersionBadge) designed to pair optionally with MonokBatteryService and MonokAppMetaService.
@@ -1032,9 +896,9 @@ Total Indexed Items: 257
 
 ### @monok/rn-wave65-utils (React Native Masked Value & Duration Pill v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: React Native Wave 65 pure JS/TS utility primitives (MaskedValueTextRN, DurationPillRN, SemverBadgeRN) paired with native MonokPrivacyMaskService, MonokDurationService, and MonokSemverService.
-- Use when: Rendering redacted emails/cards/tokens, compact task durations, or SemVer badges on iOS and Android React Native screens
-- Avoid when: Web DOM rendering (use @monok-ui/react ./wave60, ./wave63, ./wave65)
+- Summary: React Native Wave 65 pure JS/TS utility primitives (MaskedValueTextRN, DurationPillRN) paired with native MonokPrivacyMaskService and MonokDurationService.
+- Use when: Rendering redacted emails/cards/tokens or compact task durations on iOS and Android React Native screens
+- Avoid when: Web DOM rendering (use @monok-ui/react ./wave60, ./wave63)
 - Targets: react-native/ios (package, experimental)
 - Manifest: `manifests/rn-wave65-utils.manifest.json`
 
@@ -1045,22 +909,6 @@ Total Indexed Items: 257
 - Avoid when: General-purpose confirmation dialogs (use Dialog / AlertDialog)
 - Targets: react/web (source, experimental); vue/web (source, experimental)
 - Manifest: `manifests/rollback-banner.manifest.json`
-
-### @monok/safe-origin (W3C Safe Origin Triple Matcher v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM ES2022 W3C/WHATWG Origin triple parser and exact allowlist matcher normalizing default ports and casing while blocking prefix spoofs, credentials, paths, and opaque null origins, mirrored by MonokOriginService (#43).
-- Use when: Validating postMessage event.origin values or CORS allowlists across Web, Node, RN, and mini-programs
-- Avoid when: Validating full redirect URLs with paths and query parameters (use @monok/safe-redirect)
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/safe-origin.manifest.json`
-
-### @monok/safe-redirect (CWE-601 Safe Redirect Path Validator v0.1.0)
-- Tier: `official` | License: `MIT`
-- Summary: Zero-DOM ES2022 relative redirect path validator blocking protocol-relative URLs (//evil.com), backslash tricks (/\evil.com), control characters, and cross-origin smuggling via URL dummy-origin verification.
-- Use when: Validating untrusted ?next= or return-to paths before navigating after sign-in or form submission
-- Avoid when: Allowlisting external https:// partner URLs (use @monok/native-services MonokLinkingService)
-- Targets: react/web (package, experimental)
-- Manifest: `manifests/safe-redirect.manifest.json`
 
 ### @monok/scroll-lock (Scroll Lock Lease Manager v0.1.0)
 - Tier: `official` | License: `MIT`
@@ -1126,14 +974,6 @@ Total Indexed Items: 257
 - Targets: react/web (package, experimental)
 - Manifest: `manifests/selection.manifest.json`
 
-### @monok/semver-2 (SemVer 2.0.0 Badge & Update Banner v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM SemVer 2.0.0 parser & prerelease comparator (parity with Swift/Kotlin MonokSemverService #35) paired with VersionBadge (dimmed +build metadata) and UpdateBanner across React, Vue, Angular, and React Native.
-- Use when: Displaying release tags, prerelease channels, upgrade/downgrade banners, or build metadata across Web and RN
-- Avoid when: Simple static string pills without version semantics (use @monok/badge)
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental)
-- Manifest: `manifests/semver-2.manifest.json`
-
 ### @monok/separator (Separator (WAI-ARIA Decorative / Semantic) v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Zero-DOM ES2022 WAI-ARIA Separator helper modeled after Radix UI / Base UI: emits role='none' without aria-orientation when decorative, and role='separator' + aria-orientation when semantic.
@@ -1157,14 +997,6 @@ Total Indexed Items: 257
 - Avoid when: Simple modal dialogs with no drag or detent physics (use @monok/solid-sheet or @monok/solid-alert-dialog)
 - Targets: react/web (package, experimental); react-native/ios:animated (package, experimental)
 - Manifest: `manifests/sheet-snap.manifest.json`
-
-### @monok/shell-quote (Shell-Safe Copy Snippet Quoter v0.1.0)
-- Tier: `official` | License: `MIT`
-- Summary: Zero-DOM ES2022 shell argument quoting for POSIX ('\'') and PowerShell ('') copyable CLI/cURL snippets, stripping control characters and normalizing smart quotes.
-- Use when: Generating copyable bash/zsh or PowerShell commands from dynamic arguments or API payloads
-- Avoid when: Executing arbitrary shell strings client-side
-- Targets: react/web (package, experimental)
-- Manifest: `manifests/shell-quote.manifest.json`
 
 ### @community/shortcut-hint-row (Shortcut Hint Row v0.1.0)
 - Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -1213,14 +1045,6 @@ Total Indexed Items: 257
 - Avoid when: Continuous time-series line/area charts or interactive data visualization (out of scope)
 - Targets: react/web (source, experimental); vue/web (source, experimental)
 - Manifest: `manifests/sla-uptime-strip.manifest.json`
-
-### @monok/slug-utils (Slug & Safe Filename Utilities v0.1.0)
-- Tier: `official` | License: `MIT`
-- Summary: Zero-DOM ES2022 URL slugifier and cross-OS safe filename sanitizer (Windows reserved device names, illegal characters, trailing dots/spaces) matching native MonokSlugService.
-- Use when: Generating deterministic URL slugs from titles or sanitizing export filenames across Web, uni-app, and native apps
-- Avoid when: Allowlisting external redirect URLs (use @monok/native-services MonokLinkingService / MonokDeepLinkParserService)
-- Targets: react/web (package, experimental)
-- Manifest: `manifests/slug-utils.manifest.json`
 
 ### @monok/solid-accordion (Sculpted Solid Accordion v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/accordion@1.0.0`
@@ -1872,7 +1696,7 @@ Total Indexed Items: 257
 
 ### @monok/stepper-nav (Stepper Navigation Bar v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur discrete step navigation bar with optional linear progression guard, disabled-step skipping, and DeepLinkPreviewBadge companion.
+- Summary: Zero-blur discrete step navigation bar with optional linear progression guard and disabled-step skipping.
 - Use when: Rendering horizontal onboarding or checkout step indicators with aria-current=step
 - Avoid when: Full multi-field wizard state machines with dirty tracking (use @monok/stepper-form)
 - Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
@@ -1984,7 +1808,7 @@ Total Indexed Items: 257
 
 ### @monok/uni-app-sfc (uni-app Easycom SFCs & Zero-DOM Models v0.3.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength, Callout, TimeField, SearchField, ColorSwatch, NavigationRail, RangeSlider, AngleSlider, GridList, Stopwatch, ShortcutRecorder, SplitButton, CountdownButton, DisclosureGroup, InlineConfirm, Marquee, ColorArea, SegmentGroup, JsonTree, CopyFeedback, StepsProgress, ScrollSpy, ActionBar, StickyHeader, BatchSelect, ByteFormat, TextTruncate, PrivacyMask, StepQueue, SlugUtils, ChunkPager, CsvSafe, RatioClamp, DurationFormat, Semver2 models (51 modules milestone!), and 122 easycom Vue 3 SFC templates.
+- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength, Callout, TimeField, SearchField, ColorSwatch, NavigationRail, RangeSlider, AngleSlider, GridList, Stopwatch, ShortcutRecorder, SplitButton, CountdownButton, DisclosureGroup, InlineConfirm, Marquee, ColorArea, SegmentGroup, JsonTree, CopyFeedback, StepsProgress, ScrollSpy, ActionBar, StickyHeader, BatchSelect, ByteFormat, TextTruncate, PrivacyMask, StepQueue, ChunkPager, RatioClamp, DurationFormat models, and easycom Vue 3 SFC templates.
 - Use when: Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals
 - Avoid when: Browser-only React/Vue apps (use @monok-ui/react or @monok-ui/vue)
 - Targets: uni-app/mp-weixin-webview (package, experimental); uni-app/h5 (package, experimental)
@@ -1998,14 +1822,6 @@ Total Indexed Items: 257
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/unified-timer.manifest.json`
 
-### @monok/url-query (Safe URL Query Helpers v0.1.0)
-- Tier: `official` | License: `MIT`
-- Summary: Zero-DOM deterministic URL query parser, safe merger (blocks __proto__/constructor/prototype keys), and canonically sorted serializer.
-- Use when: Syncing marketplace/table filters to shareable query strings without prototype-pollution risks
-- Avoid when: Client-side router history orchestration
-- Targets: react/web (package, experimental)
-- Manifest: `manifests/url-query.manifest.json`
-
 ### @community/usage-quota-bar (Usage Quota Bar v0.1.0)
 - Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Non-chart scalar quota progress bar (storage, API requests, seats) with warning/danger thresholds, billing cycle note, upgrade trigger, and forced-colors mode.
@@ -2014,17 +1830,9 @@ Total Indexed Items: 257
 - Targets: react/web (source, experimental); vue/web (source, experimental)
 - Manifest: `manifests/usage-quota-bar.manifest.json`
 
-### @monok/vary-header (RFC 9110 Vary Header Parser v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM ES2022 RFC 9110 Section 12.5.5 Vary response header parser, deduplicator, and merger with wildcard detection and CRLF/token guards. Mirrored by MonokVaryService (#49).
-- Use when: Auditing and merging HTTP Vary cache keys across CDN configs, API gateways, and diagnostics UIs
-- Avoid when: Parsing Cache-Control directives (use @monok/http-header)
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/vary-header.manifest.json`
-
 ### @monok/wc-primitives (Tier-2 Light DOM Web Components v0.4.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: 74 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength, callout, time-field, search-field, color-swatch-picker, navigation-rail, range-slider, angle-slider, grid-list, stopwatch, shortcut-recorder, split-button, countdown-button, disclosure-group, inline-confirm, marquee, color-area, segment-group, json-tree, copy-feedback, steps-progress, scroll-spy, action-bar, sticky-header, stepper-nav, file-size, shortcut-chord, masked-value, queue-status, slug-preview, page-slice, csv-preview, quota-ratio, duration-badge, version-badge) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
+- Summary: Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength, callout, time-field, search-field, color-swatch-picker, navigation-rail, range-slider, angle-slider, grid-list, stopwatch, shortcut-recorder, split-button, countdown-button, disclosure-group, inline-confirm, marquee, color-area, segment-group, json-tree, copy-feedback, steps-progress, scroll-spy, action-bar, sticky-header, stepper-nav, file-size, shortcut-chord, masked-value, queue-status, page-slice, quota-ratio, duration-badge) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
 - Use when: Integrating Sculpted Solid primitives into Svelte 5, SolidJS, Astro, Angular, or plain HTML without wrapper overhead
 - Avoid when: React or Vue applications where Tier-1 packages (@monok-ui/react, @monok-ui/vue) provide tighter ergonomics
 - Targets: wc/web:light-dom (package, experimental)
@@ -2050,7 +1858,7 @@ Total Indexed Items: 257
 - Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Zero-core-coupling webhook retry timeline listing attempt numbers, HTTP status codes, backoff delays, and timestamps.
 - Use when: Rendering outbound webhook retry diagnostics and delivery audit history
-- Avoid when: Computing retry backoff math (use @monok/retry-backoff)
+- Avoid when: Computing retry backoff math (out of scope for Monok UI)
 - Targets: react/web (source, experimental); vue/web (source, experimental)
 - Manifest: `manifests/webhook-retry-timeline.manifest.json`
 

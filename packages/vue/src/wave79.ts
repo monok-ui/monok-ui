@@ -1,26 +1,5 @@
 import { defineComponent, h } from 'vue';
-import { createDownloadDescriptor, parseVaryHeader } from '@monok-ui/core';
-
-export const MkVaryHeaderBadge = defineComponent({
-  name: 'MkVaryHeaderBadge',
-  props: {
-    header: { type: String, required: true },
-  },
-  setup(props) {
-    return () => {
-      const parsed = parseVaryHeader(props.header);
-      const state = !parsed ? 'invalid' : parsed.wildcard ? 'wildcard' : parsed.headers.length === 0 ? 'empty' : 'valid';
-      const label = !parsed
-        ? 'Invalid Vary'
-        : parsed.wildcard
-          ? 'Vary: *'
-          : parsed.headers.length === 0
-            ? 'Vary: (none)'
-            : `Vary: ${parsed.headers.join(', ')}`;
-      return h('span', { 'data-scope': 'vary-header', 'data-part': 'root', 'data-state': state }, label);
-    };
-  },
-});
+import { createDownloadDescriptor } from '@monok-ui/core';
 
 export const MkDownloadButton = defineComponent({
   name: 'MkDownloadButton',

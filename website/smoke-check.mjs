@@ -205,9 +205,9 @@ if (fs.existsSync(htmlPath)) {
     'Missing #pack-compare-strip',
   );
   for (const [packId, label, spec] of [
-    ['sculpted-solid', 'Sculpted Solid', '82 CSS · zero-blur'],
-    ['editorial', 'Editorial', '72 CSS · zero-blur'],
-    ['liquid-glass', 'Liquid Glass', '71 CSS · optical + fallbacks'],
+    ['sculpted-solid', 'Sculpted Solid', '67 CSS · zero-blur'],
+    ['editorial', 'Editorial', '57 CSS · zero-blur'],
+    ['liquid-glass', 'Liquid Glass', '56 CSS · optical + fallbacks'],
   ]) {
     check(
       `pack compare card ${packId}`,
@@ -518,15 +518,15 @@ if (fs.existsSync(appJsPath)) {
   );
   check(
     'pack compare live specs synced to 82 / 72 / 71 in app.js',
-    js.includes("packSolidSpec: '82 CSS · zero-blur'") &&
-      js.includes("packSolidSpec: '82 CSS · 零模糊'") &&
-      js.includes("packSolidSpec: '82 CSS · بدون تمويه'") &&
-      js.includes("packEditorialSpec: '72 CSS · zero-blur'") &&
-      js.includes("packEditorialSpec: '72 CSS · 零模糊'") &&
-      js.includes("packEditorialSpec: '72 CSS · بدون تمويه'") &&
-      js.includes("packGlassSpec: '71 CSS · optical + fallbacks'") &&
-      js.includes("packGlassSpec: '71 CSS · 光学 + 降级'") &&
-      js.includes("packGlassSpec: '71 CSS · بصري + بدائل'"),
+    js.includes("packSolidSpec: '67 CSS · zero-blur'") &&
+      js.includes("packSolidSpec: '67 CSS · 零模糊'") &&
+      js.includes("packSolidSpec: '67 CSS · بدون تمويه'") &&
+      js.includes("packEditorialSpec: '57 CSS · zero-blur'") &&
+      js.includes("packEditorialSpec: '57 CSS · 零模糊'") &&
+      js.includes("packEditorialSpec: '57 CSS · بدون تمويه'") &&
+      js.includes("packGlassSpec: '56 CSS · optical + fallbacks'") &&
+      js.includes("packGlassSpec: '56 CSS · 光学 + 降级'") &&
+      js.includes("packGlassSpec: '56 CSS · بصري + بدائل'"),
     'Missing synced 82/72/71 design-pack spec strings in app.js',
   );
   check(
@@ -776,9 +776,9 @@ for (const interopFile of [
 
 // 5f. Verify design pack dist component counts match compare strip
 for (const [packDir, expectedCount, allowHigher] of [
-  ['sculpted-solid', 82, true],
-  ['editorial', 72, false],
-  ['liquid-glass', 71, false],
+  ['sculpted-solid', 67, true],
+  ['editorial', 57, false],
+  ['liquid-glass', 56, false],
 ]) {
   const distPath = path.join(repoRoot, 'design-packs', packDir, 'dist');
   if (fs.existsSync(distPath)) {
@@ -991,54 +991,36 @@ for (const relPath of [
   'design-packs/editorial/dist/queue-status.css',
   'design-packs/liquid-glass/dist/masked-value.css',
   'design-packs/liquid-glass/dist/queue-status.css',
-  'packages/wc/dist/slug-preview.js',
-  'packages/wc/dist/slug-preview-register.js',
   'packages/wc/dist/page-slice.js',
   'packages/wc/dist/page-slice-register.js',
-  'packages/mp/dist/slug-utils.js',
   'packages/mp/dist/chunk-pager.js',
-  'packages/mp/sfc/mk-slug-preview.vue',
   'packages/mp/sfc/mk-page-slice.vue',
   'packages/mp/sfc/mk-api-rate-limit-card.vue',
   'packages/mp/sfc/mk-team-seat-meter.vue',
-  'design-packs/editorial/dist/slug-preview.css',
   'design-packs/editorial/dist/page-slice.css',
-  'design-packs/liquid-glass/dist/slug-preview.css',
   'design-packs/liquid-glass/dist/page-slice.css',
-  'packages/wc/dist/csv-preview.js',
-  'packages/wc/dist/csv-preview-register.js',
   'packages/wc/dist/quota-ratio.js',
   'packages/wc/dist/quota-ratio-register.js',
-  'packages/mp/dist/csv-safe.js',
   'packages/mp/dist/ratio-clamp.js',
-  'packages/mp/sfc/mk-csv-preview.vue',
   'packages/mp/sfc/mk-quota-ratio.vue',
   'packages/mp/sfc/mk-audit-export-card.vue',
   'packages/mp/sfc/mk-ci-build-row.vue',
-  'design-packs/editorial/dist/csv-preview.css',
   'design-packs/editorial/dist/quota-ratio.css',
-  'design-packs/liquid-glass/dist/csv-preview.css',
   'design-packs/liquid-glass/dist/quota-ratio.css',
   'packages/wc/dist/duration-badge.js',
   'packages/wc/dist/duration-badge-register.js',
-  'packages/wc/dist/version-badge.js',
-  'packages/wc/dist/version-badge-register.js',
   'packages/mp/dist/duration-format.js',
-  'packages/mp/dist/semver-2.js',
   'packages/mp/sfc/mk-duration-badge.vue',
-  'packages/mp/sfc/mk-version-badge.vue',
   'packages/mp/sfc/mk-secret-rotation-row.vue',
   'packages/mp/sfc/mk-domain-verify-card.vue',
   'design-packs/editorial/dist/duration-badge.css',
-  'design-packs/editorial/dist/version-badge.css',
   'design-packs/liquid-glass/dist/duration-badge.css',
-  'design-packs/liquid-glass/dist/version-badge.css',
 ]) {
   const full = path.join(repoRoot, relPath);
   check(`artifact ${relPath}`, fs.existsSync(full), full);
 }
 
-// 5h. Verify Wave 50 counts & zero-DOM invariants across all 51 mp modules
+// 5h. Verify zero-DOM invariants across all 52 mp modules
 const mpSrcDir = path.join(repoRoot, 'packages', 'mp', 'src');
 if (fs.existsSync(mpSrcDir)) {
   const mpSrcFiles = fs
@@ -1059,13 +1041,13 @@ if (fs.existsSync(mpSrcDir)) {
       );
     }
   }
-  check('mp src module count == 67', mpSrcFiles.length === 67, `Found ${mpSrcFiles.length}`);
+  check('mp src module count == 52', mpSrcFiles.length === 52, `Found ${mpSrcFiles.length}`);
 }
 
 const mpSfcDir = path.join(repoRoot, 'packages', 'mp', 'sfc');
 if (fs.existsSync(mpSfcDir)) {
   const sfcCount = fs.readdirSync(mpSfcDir).filter((f) => f.endsWith('.vue')).length;
-  check('mp easycom SFC count == 168', sfcCount === 168, `Found ${sfcCount}`);
+  check('mp easycom SFC count == 150', sfcCount === 150, `Found ${sfcCount}`);
 }
 
 const wcSrcDir = path.join(repoRoot, 'packages', 'wc', 'src');
@@ -1073,7 +1055,7 @@ if (fs.existsSync(wcSrcDir)) {
   const wcRegisterCount = fs
     .readdirSync(wcSrcDir)
     .filter((f) => f.endsWith('-register.ts')).length;
-  check('wc Light DOM element count == 90', wcRegisterCount === 90, `Found ${wcRegisterCount}`);
+  check('wc Light DOM element count == 75', wcRegisterCount === 75, `Found ${wcRegisterCount}`);
 }
 
 // 6. Validate ../registry/index.json and manifest references

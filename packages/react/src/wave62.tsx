@@ -1,25 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { clampRatio, computeMeterStatus, serializeCsvRow } from '@monok-ui/core';
-
-export interface CsvExportPreviewProps {
-  cells: ReadonlyArray<string | number | boolean | null | undefined>;
-  neutralizeFormulas?: boolean;
-  className?: string;
-}
-
-export function CsvExportPreview({
-  cells,
-  neutralizeFormulas = true,
-  className,
-}: CsvExportPreviewProps): React.ReactElement {
-  return (
-    <code data-scope="csv-preview" data-part="root" className={className}>
-      {serializeCsvRow(cells, { neutralizeFormulas })}
-    </code>
-  );
-}
+import { clampRatio, computeMeterStatus } from '@monok-ui/core';
 
 export interface QuotaRatioBarProps {
   label: string;

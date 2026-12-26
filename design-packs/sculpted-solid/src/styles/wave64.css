@@ -1,4 +1,4 @@
-/* Sculpted Solid — Wave 64: InitialsChip & EnvKeyStatusBadge (54 CSS modules, zero-blur, RTL logical CSS, forced-colors) */
+/* Sculpted Solid — Wave 64: InitialsChip (zero-blur, RTL logical CSS, forced-colors) */
 
 [data-mk-design="solid"] [data-scope="initials-chip"][data-part="root"] {
   display: inline-flex;
@@ -14,31 +14,8 @@
   box-shadow: inset 0 0 0 1px var(--mk-solid-border-hairline, rgba(16, 19, 26, 0.1));
 }
 
-[data-mk-design="solid"] [data-scope="env-key-badge"][data-part="root"] {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding-block: 2px;
-  padding-inline: 8px;
-  border-radius: 999px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.74rem;
-  font-weight: 600;
-  background: var(--mk-solid-surface-subtle, #f4f6fa);
-  color: var(--mk-solid-fg-primary, #10131a);
-}
-
-[data-mk-design="solid"] [data-scope="env-key-badge"][data-part="root"][data-state="risky"] {
-  color: #92400e;
-}
-
-[data-mk-design="solid"] [data-scope="env-key-badge"][data-part="root"][data-state="invalid"] {
-  color: var(--mk-solid-danger, #dc2626);
-}
-
 @media (forced-colors: active) {
-  [data-mk-design="solid"] [data-scope="initials-chip"][data-part="root"],
-  [data-mk-design="solid"] [data-scope="env-key-badge"][data-part="root"] {
+  [data-mk-design="solid"] [data-scope="initials-chip"][data-part="root"] {
     border: 1px solid CanvasText;
     box-shadow: none;
   }

@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui/monok-ui",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "Zero-blur discrete step navigation bar with optional linear progression guard, disabled-step skipping, and DeepLinkPreviewBadge companion.",
+    "summary": "Zero-blur discrete step navigation bar with optional linear progression guard and disabled-step skipping.",
     "useWhen": [
       "Rendering horizontal onboarding or checkout step indicators with aria-current=step"
     ],
@@ -32,7 +32,7 @@
       "distribution": "package",
       "maturity": "experimental",
       "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave56" },
-      "features": ["aria-current-step", "deeplink-badge", "zero-blur"]
+      "features": ["aria-current-step", "zero-blur"]
     },
     {
       "id": "vue-web",
@@ -40,7 +40,7 @@
       "distribution": "package",
       "maturity": "experimental",
       "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave56" },
-      "features": ["aria-current-step", "deeplink-badge", "zero-blur"]
+      "features": ["aria-current-step", "zero-blur"]
     },
     {
       "id": "angular-web",

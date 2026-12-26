@@ -1,36 +1,12 @@
 import { ChangeDetectionStrategy, Component, Input, OnChanges, OnDestroy, OnInit } from '@angular/core';
 import {
   createDrawerModeMachine,
-  parseMimeType,
   type DrawerModeEvent,
   type DrawerModeProps,
   type DrawerModeSnapshot,
   type OverlayModality,
 } from '@monok-ui/core';
 import { createMachineSignal, type MachineSignalBridge } from './machine-signal.js';
-
-@Component({
-  selector: 'mk-mime-type-badge',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<span data-scope="mime-type" data-part="root" [attr.data-safe-inline]="safeInlineStr">{{ label }}</span>`,
-})
-export class MkMimeTypeBadgeComponent {
-  @Input() mime = '';
-
-  get parsed() {
-    return parseMimeType(this.mime);
-  }
-
-  get safeInlineStr(): string {
-    return this.parsed?.isSafeInline ? 'true' : 'false';
-  }
-
-  get label(): string {
-    const p = this.parsed;
-    return p ? (p.isSafeInline ? p.essence : `${p.essence} (download only)`) : 'Invalid MIME';
-  }
-}
 
 @Component({
   selector: 'mk-responsive-overlay-frame',

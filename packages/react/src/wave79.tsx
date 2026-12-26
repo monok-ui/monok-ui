@@ -1,37 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { createDownloadDescriptor, parseVaryHeader } from '@monok-ui/core';
-
-export interface VaryHeaderBadgeProps {
-  header: string;
-  className?: string;
-}
-
-export function VaryHeaderBadge({
-  header,
-  className,
-}: VaryHeaderBadgeProps): React.ReactElement {
-  const parsed = parseVaryHeader(header);
-  const state = !parsed ? 'invalid' : parsed.wildcard ? 'wildcard' : parsed.headers.length === 0 ? 'empty' : 'valid';
-  const label = !parsed
-    ? 'Invalid Vary'
-    : parsed.wildcard
-      ? 'Vary: *'
-      : parsed.headers.length === 0
-        ? 'Vary: (none)'
-        : `Vary: ${parsed.headers.join(', ')}`;
-  return (
-    <span
-      data-scope="vary-header"
-      data-part="root"
-      data-state={state}
-      className={className}
-    >
-      {label}
-    </span>
-  );
-}
+import { createDownloadDescriptor } from '@monok-ui/core';
 
 export interface DownloadButtonProps {
   fileName: string;

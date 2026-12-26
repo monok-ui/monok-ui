@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { createFieldsetMachine, isAllowedOrigin } from '@monok-ui/core';
+import { createFieldsetMachine } from '@monok-ui/core';
 import { useMachine } from './use-machine.js';
 
 export interface FieldsetGroupProps {
@@ -75,29 +75,5 @@ export function FieldsetGroup({
         </p>
       ) : null}
     </div>
-  );
-}
-
-export interface OriginTrustBadgeProps {
-  origin: string;
-  allowlist: readonly string[];
-  className?: string;
-}
-
-export function OriginTrustBadge({
-  origin,
-  allowlist,
-  className,
-}: OriginTrustBadgeProps): React.ReactElement {
-  const allowed = isAllowedOrigin(origin, allowlist);
-  return (
-    <span
-      data-scope="safe-origin"
-      data-part="root"
-      data-allowed={allowed ? 'true' : 'false'}
-      className={className}
-    >
-      {allowed ? 'Trusted origin' : 'Untrusted origin'}
-    </span>
   );
 }

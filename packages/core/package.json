@@ -478,14 +478,6 @@
       "types": "./dist/machines/shortcut-match.d.ts",
       "import": "./dist/machines/shortcut-match.js"
     },
-    "./url-query": {
-      "types": "./dist/machines/url-query.d.ts",
-      "import": "./dist/machines/url-query.js"
-    },
-    "./retry-backoff": {
-      "types": "./dist/machines/retry-backoff.d.ts",
-      "import": "./dist/machines/retry-backoff.js"
-    },
     "./privacy-mask": {
       "types": "./dist/machines/privacy-mask.d.ts",
       "import": "./dist/machines/privacy-mask.js"
@@ -494,17 +486,9 @@
       "types": "./dist/machines/step-queue.d.ts",
       "import": "./dist/machines/step-queue.js"
     },
-    "./slug-utils": {
-      "types": "./dist/machines/slug-utils.d.ts",
-      "import": "./dist/machines/slug-utils.js"
-    },
     "./chunk-pager": {
       "types": "./dist/machines/chunk-pager.d.ts",
       "import": "./dist/machines/chunk-pager.js"
-    },
-    "./csv-safe": {
-      "types": "./dist/machines/csv-safe.d.ts",
-      "import": "./dist/machines/csv-safe.js"
     },
     "./ratio-clamp": {
       "types": "./dist/machines/ratio-clamp.d.ts",
@@ -514,49 +498,17 @@
       "types": "./dist/machines/duration-format.d.ts",
       "import": "./dist/machines/duration-format.js"
     },
-    "./safe-redirect": {
-      "types": "./dist/machines/safe-redirect.d.ts",
-      "import": "./dist/machines/safe-redirect.js"
-    },
     "./initials-avatar": {
       "types": "./dist/machines/initials-avatar.d.ts",
       "import": "./dist/machines/initials-avatar.js"
-    },
-    "./env-key-validate": {
-      "types": "./dist/machines/env-key-validate.d.ts",
-      "import": "./dist/machines/env-key-validate.js"
-    },
-    "./semver-2": {
-      "types": "./dist/machines/semver-2.d.ts",
-      "import": "./dist/machines/semver-2.js"
     },
     "./file-accept": {
       "types": "./dist/machines/file-accept.d.ts",
       "import": "./dist/machines/file-accept.js"
     },
-    "./retry-after": {
-      "types": "./dist/machines/retry-after.d.ts",
-      "import": "./dist/machines/retry-after.js"
-    },
-    "./shell-quote": {
-      "types": "./dist/machines/shell-quote.d.ts",
-      "import": "./dist/machines/shell-quote.js"
-    },
-    "./json-pointer": {
-      "types": "./dist/machines/json-pointer.d.ts",
-      "import": "./dist/machines/json-pointer.js"
-    },
     "./external-link-rel": {
       "types": "./dist/machines/external-link-rel.d.ts",
       "import": "./dist/machines/external-link-rel.js"
-    },
-    "./base64-url": {
-      "types": "./dist/machines/base64-url.d.ts",
-      "import": "./dist/machines/base64-url.js"
-    },
-    "./csp-nonce": {
-      "types": "./dist/machines/csp-nonce.d.ts",
-      "import": "./dist/machines/csp-nonce.js"
     },
     "./input-group": {
       "types": "./dist/machines/input-group.d.ts",
@@ -570,18 +522,6 @@
       "types": "./dist/machines/button-group.d.ts",
       "import": "./dist/machines/button-group.js"
     },
-    "./http-header": {
-      "types": "./dist/machines/http-header.d.ts",
-      "import": "./dist/machines/http-header.js"
-    },
-    "./etag": {
-      "types": "./dist/machines/etag.d.ts",
-      "import": "./dist/machines/etag.js"
-    },
-    "./mime-type": {
-      "types": "./dist/machines/mime-type.d.ts",
-      "import": "./dist/machines/mime-type.js"
-    },
     "./drawer-mode": {
       "types": "./dist/machines/drawer-mode.d.ts",
       "import": "./dist/machines/drawer-mode.js"
@@ -590,69 +530,33 @@
       "types": "./dist/machines/number-field.d.ts",
       "import": "./dist/machines/number-field.js"
     },
-    "./accept-language": {
-      "types": "./dist/machines/accept-language.d.ts",
-      "import": "./dist/machines/accept-language.js"
-    },
     "./fieldset": {
       "types": "./dist/machines/fieldset.d.ts",
       "import": "./dist/machines/fieldset.js"
-    },
-    "./safe-origin": {
-      "types": "./dist/machines/safe-origin.d.ts",
-      "import": "./dist/machines/safe-origin.js"
     },
     "./separator": {
       "types": "./dist/machines/separator.d.ts",
       "import": "./dist/machines/separator.js"
     },
-    "./csp-policy": {
-      "types": "./dist/machines/csp-policy.d.ts",
-      "import": "./dist/machines/csp-policy.js"
-    },
     "./progress-label": {
       "types": "./dist/machines/progress-label.d.ts",
       "import": "./dist/machines/progress-label.js"
-    },
-    "./range-header": {
-      "types": "./dist/machines/range-header.d.ts",
-      "import": "./dist/machines/range-header.js"
     },
     "./kbd-chord": {
       "types": "./dist/machines/kbd-chord.d.ts",
       "import": "./dist/machines/kbd-chord.js"
     },
-    "./link-header": {
-      "types": "./dist/machines/link-header.d.ts",
-      "import": "./dist/machines/link-header.js"
-    },
     "./skeleton-a11y": {
       "types": "./dist/machines/skeleton-a11y.d.ts",
       "import": "./dist/machines/skeleton-a11y.js"
-    },
-    "./content-encoding": {
-      "types": "./dist/machines/content-encoding.d.ts",
-      "import": "./dist/machines/content-encoding.js"
     },
     "./highlight-match": {
       "types": "./dist/machines/highlight-match.d.ts",
       "import": "./dist/machines/highlight-match.js"
     },
-    "./hsts-header": {
-      "types": "./dist/machines/hsts-header.d.ts",
-      "import": "./dist/machines/hsts-header.js"
-    },
-    "./vary-header": {
-      "types": "./dist/machines/vary-header.d.ts",
-      "import": "./dist/machines/vary-header.js"
-    },
     "./download-trigger": {
       "types": "./dist/machines/download-trigger.d.ts",
       "import": "./dist/machines/download-trigger.js"
-    },
-    "./http-status": {
-      "types": "./dist/machines/http-status.d.ts",
-      "import": "./dist/machines/http-status.js"
     },
     "./aspect-crop": {
       "types": "./dist/machines/aspect-crop.d.ts",

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { parseByteRangeHeader, resolveProgressLabel } from '@monok-ui/core';
+import { resolveProgressLabel } from '@monok-ui/core';
 
 @Component({
   selector: 'mk-progress-status-bar',
@@ -48,20 +48,5 @@ export class MkProgressStatusBarComponent {
       indeterminate: this.indeterminate,
       unit: this.unit,
     });
-  }
-}
-
-@Component({
-  selector: 'mk-range-header-badge',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<span data-scope="range-header" data-part="root" [attr.data-valid]="resolved ? 'true' : 'false'">{{ resolved ? resolved.contentRange : '416 Range Not Satisfiable' }}</span>`,
-})
-export class MkRangeHeaderBadgeComponent {
-  @Input() header = '';
-  @Input() totalLength = 0;
-
-  get resolved() {
-    return parseByteRangeHeader(this.header, this.totalLength);
   }
 }

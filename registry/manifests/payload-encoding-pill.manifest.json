@@ -14,7 +14,7 @@
       "Showing negotiated compression encoding and bandwidth savings inside network inspectors or asset cards"
     ],
     "avoidWhen": [
-      "Displaying Cache-Control TTL values (use @monok/http-header)"
+      "Displaying Cache-Control TTL values (use a general badge or metadata row)"
     ]
   },
   "implementations": [

@@ -1,6 +1,6 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
-  MONOK_ACCEPT_LANGUAGE_BADGE_TAG,
+ beforeEach, describe, expect, it, vi } from 'vitest';
+import {
   MONOK_ACCORDION_TAG,
   MONOK_ACTION_BAR_TAG,
   MONOK_ALERT_DIALOG_TAG,
@@ -20,47 +20,35 @@ import {
   MONOK_COPY_FEEDBACK_TAG,
   MONOK_COUNTDOWN_BUTTON_TAG,
   MONOK_COUNTDOWN_TAG,
-  MONOK_CSP_AUDIT_BADGE_TAG,
-  MONOK_CSP_NONCE_BADGE_TAG,
-  MONOK_CSV_PREVIEW_TAG,
   MONOK_DIALOG_TAG,
   MONOK_DURATION_BADGE_TAG,
-  MONOK_ENCODED_TOKEN_PILL_TAG,
-  MONOK_ETAG_STATUS_PILL_TAG,
   MONOK_EXTERNAL_LINK_TAG,
   MONOK_DISCLOSURE_GROUP_TAG,
   MONOK_EDITABLE_TAG,
   MONOK_EMPTY_STATE_TAG,
-  MONOK_ENCODING_BADGE_TAG,
   MONOK_ERROR_SUMMARY_TAG,
   MONOK_FIELDSET_TAG,
   MONOK_FILE_SIZE_TAG,
   MONOK_GRID_LIST_TAG,
   MONOK_HISTORY_CONTROLS_TAG,
-  MONOK_HTTP_CACHE_BADGE_TAG,
   MONOK_INLINE_CONFIRM_TAG,
   MONOK_INPUT_GROUP_TAG,
-  MONOK_JSON_PATH_PILL_TAG,
   MONOK_JSON_TREE_TAG,
   MONOK_KBD_SHORTCUT_TAG,
-  MONOK_LINK_REL_BADGE_TAG,
   MONOK_LIVE_REGION_TAG,
   MONOK_MARQUEE_TAG,
   MONOK_MASKED_VALUE_TAG,
   MONOK_METER_TAG,
   MONOK_METRIC_TILE_TAG,
-  MONOK_MIME_TYPE_BADGE_TAG,
   MONOK_NAVIGATION_RAIL_TAG,
   MONOK_NOTICE_BAR_TAG,
   MONOK_NUMBER_INPUT_TAG,
-  MONOK_ORIGIN_TRUST_BADGE_TAG,
   MONOK_PAGE_SLICE_TAG,
   MONOK_PASSWORD_INPUT_TAG,
   MONOK_PASSWORD_STRENGTH_TAG,
   MONOK_PROGRESS_TAG,
   MONOK_QUEUE_STATUS_TAG,
   MONOK_QUOTA_RATIO_TAG,
-  MONOK_RANGE_HEADER_BADGE_TAG,
   MONOK_RANGE_SLIDER_TAG,
   MONOK_RATING_TAG,
   MONOK_READ_MORE_TAG,
@@ -72,7 +60,6 @@ import {
   MONOK_SHORTCUT_CHORD_TAG,
   MONOK_SHORTCUT_RECORDER_TAG,
   MONOK_SLIDER_TAG,
-  MONOK_SLUG_PREVIEW_TAG,
   MONOK_SPINNER_TAG,
   MONOK_SPLIT_BUTTON_TAG,
   MONOK_STEPPER_NAV_TAG,
@@ -88,9 +75,7 @@ import {
   MONOK_TIMELINE_TAG,
   MONOK_TOOLBAR_TAG,
   MONOK_TOOLTIP_TAG,
-  MONOK_VERSION_BADGE_TAG,
   MONOK_WIZARD_TAG,
-  registerMonokAcceptLanguageBadge,
   registerMonokAccordion,
   registerMonokActionBar,
   registerMonokAlertDialog,
@@ -116,55 +101,27 @@ import {
   registerMonokEmptyState,
   registerMonokErrorSummary,
   clampMonokRatio,
-  compareMonokSemver2,
   computeMonokMeterStatus,
   computeMonokPageSlice,
-  decodeMonokBase64UrlUtf8,
-  encodeMonokBase64UrlUtf8,
-  escapeMonokCsvCell,
-  escapeMonokJsonPointerToken,
   formatMonokDurationMs,
   formatMonokFileSize,
-  formatMonokJsonPointer,
   formatMonokMaskedValue,
   formatMonokPageSlice,
   formatMonokQueueStatus,
-  formatMonokSemver2,
   formatMonokShortcutChord,
-  formatMonokSlugPreview,
-  hasMonokCacheControlNoStore,
   isBlockedMonokHref,
   isExternalMonokUrl,
-  isValidMonokHttpHeaderName,
-  isValidMonokHttpHeaderValue,
-  matchesMonokETagWeak,
-  matchesMonokIfNoneMatch,
-  matchesMonokMimePattern,
-  parseMonokCacheControlMaxAge,
-  parseMonokContentDispositionFilename,
-  parseMonokETag,
-  parseMonokMimeType,
-  splitMonokIfNoneMatchList,
   maskMonokEmail,
   maskMonokLast4,
   maskMonokSecret,
-  needsMonokCsvFormulaNeutralization,
-  parseMonokJsonPointer,
-  parseMonokSemver2,
-  registerMonokCsvPreview,
-  registerMonokCspNonceBadge,
   registerMonokDurationBadge,
-  registerMonokEncodedTokenPill,
-  registerMonokETagStatusPill,
   registerMonokExternalLink,
   registerMonokFieldset,
   registerMonokFileSize,
   registerMonokGridList,
   registerMonokHistoryControls,
-  registerMonokHttpCacheBadge,
   registerMonokInlineConfirm,
   registerMonokInputGroup,
-  registerMonokJsonPathPill,
   registerMonokJsonTree,
   registerMonokKbdShortcut,
   registerMonokLiveRegion,
@@ -172,7 +129,6 @@ import {
   registerMonokMaskedValue,
   registerMonokMeter,
   registerMonokMetricTile,
-  registerMonokMimeTypeBadge,
   registerMonokNavigationRail,
   registerMonokNoticeBar,
   registerMonokNumberInput,
@@ -193,7 +149,6 @@ import {
   registerMonokShortcutChord,
   registerMonokShortcutRecorder,
   registerMonokSlider,
-  registerMonokSlugPreview,
   registerMonokSpinner,
   registerMonokSplitButton,
   registerMonokStepperNav,
@@ -209,15 +164,8 @@ import {
   registerMonokTimeline,
   registerMonokToolbar,
   registerMonokTooltip,
-  registerMonokVersionBadge,
   registerMonokWizard,
   resolveMonokExternalLinkRel,
-  sanitizeMonokFilename,
-  serializeMonokCsvRow,
-  serializeMonokCsvTable,
-  slugifyMonok,
-  unescapeMonokJsonPointerToken,
-  validateMonokCspNonce,
   type MonokAccordionElement,
   type MonokActionBarActionDetail,
   type MonokActionBarClearDetail,
@@ -231,9 +179,6 @@ import {
   type MonokButtonGroupElement,
   type MonokCalloutCloseDetail,
   type MonokCalloutElement,
-  type MonokETagStatusPillElement,
-  type MonokHttpCacheBadgeElement,
-  type MonokMimeTypeBadgeElement,
   type MonokCarouselChangeDetail,
   type MonokCarouselElement,
   type MonokCheckboxElement,
@@ -251,8 +196,6 @@ import {
   type MonokCountdownButtonElement,
   type MonokCountdownButtonSendDetail,
   type MonokCountdownElement,
-  type MonokCspNonceBadgeElement,
-  type MonokCsvPreviewElement,
   type MonokDialogElement,
   type MonokDisclosureGroupChangeDetail,
   type MonokDisclosureGroupElement,
@@ -261,7 +204,6 @@ import {
   type MonokEditableCommitDetail,
   type MonokEditableElement,
   type MonokEmptyStateElement,
-  type MonokEncodedTokenPillElement,
   type MonokErrorSummaryElement,
   type MonokExternalLinkElement,
   type MonokFieldsetElement,
@@ -277,7 +219,6 @@ import {
   type MonokHistoryActionDetail,
   type MonokHistoryControlsElement,
   type MonokInlineConfirmDetail,
-  type MonokJsonPathPillElement,
   type MonokJsonTreeElement,
   type MonokJsonTreeExpandedChangeDetail,
   type MonokMarqueeElement,
@@ -304,28 +245,6 @@ import {
   type MonokRangeSliderElement,
   type MonokRatingElement,
   type MonokReadMoreElement,
-  auditMonokCspPolicy,
-  getMonokPaginationLinks,
-  negotiateMonokContentEncoding,
-  parseMonokAcceptEncoding,
-  parseMonokByteRangeHeader,
-  parseMonokCspPolicy,
-  parseMonokLinkHeader,
-  registerMonokCspAuditBadge,
-  registerMonokEncodingBadge,
-  registerMonokLinkRelBadge,
-  registerMonokOriginTrustBadge,
-  registerMonokRangeHeaderBadge,
-  parseMonokAcceptLanguage,
-  negotiateMonokLanguage,
-  parseMonokSafeOrigin,
-  isMonokAllowedOrigin,
-  type MonokAcceptLanguageBadgeElement,
-  type MonokCspAuditBadgeElement,
-  type MonokEncodingBadgeElement,
-  type MonokLinkRelBadgeElement,
-  type MonokOriginTrustBadgeElement,
-  type MonokRangeHeaderBadgeElement,
   type MonokReadMoreToggleDetail,
   type MonokReorderDetail,
   type MonokReorderListElement,
@@ -342,7 +261,6 @@ import {
   type MonokShortcutConflictDetail,
   type MonokShortcutRecorderElement,
   type MonokSliderElement,
-  type MonokSlugPreviewElement,
   type MonokSplitButtonElement,
   type MonokSplitButtonOpenChangeDetail,
   type MonokSplitButtonPrimaryActionDetail,
@@ -367,7 +285,6 @@ import {
   type MonokToolbarChangeDetail,
   type MonokToolbarElement,
   type MonokTooltipElement,
-  type MonokVersionBadgeElement,
   type MonokWizardElement,
   type MonokWizardStepChangeDetail,
 } from './index.js';
@@ -6664,100 +6581,6 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(el.textContent).toBe('1/3 completed · 1 failed');
   });
 
-  it('slugifies source and mirrors MonokSlugService helpers on mk-wc-slug-preview', () => {
-    registerMonokSlugPreview();
-    expect(slugifyMonok('  Hello, Monok UI! v2.0  ')).toBe('hello-monok-ui-v2-0');
-    expect(slugifyMonok('alpha-beta-gamma', 11)).toBe('alpha-beta');
-    expect(slugifyMonok('abc', Number.NaN)).toBe('abc');
-    expect(sanitizeMonokFilename('CON.txt')).toBe('_CON.txt');
-    expect(sanitizeMonokFilename('a/b:c*?.md  ')).toBe('abc.md');
-    expect(sanitizeMonokFilename('   ', 'report')).toBe('report');
-    expect(formatMonokSlugPreview('Hello World!', '/docs/', 64)).toBe('/docs/hello-world');
-    expect(formatMonokSlugPreview('!!!', '/')).toBe('');
-
-    const el = document.createElement(MONOK_SLUG_PREVIEW_TAG) as MonokSlugPreviewElement;
-    el.setAttribute('source', 'Release Notes 2026');
-    document.body.appendChild(el);
-
-    expect(el.getAttribute('data-scope')).toBe('slug-preview');
-    expect(el.getAttribute('data-prefix')).toBe('/');
-    expect(el.getAttribute('data-max-length')).toBe('64');
-    expect(el.getAttribute('data-slug')).toBe('release-notes-2026');
-    expect(el.getAttribute('data-empty')).toBe('false');
-    expect(el.textContent).toBe('/release-notes-2026');
-  });
-
-  it('applies custom prefix/max-length and updates [data-part="value"] non-destructively on mk-wc-slug-preview', () => {
-    registerMonokSlugPreview();
-    const el = document.createElement(MONOK_SLUG_PREVIEW_TAG) as MonokSlugPreviewElement;
-    el.setAttribute('source', 'Quick Start Guide');
-    el.setAttribute('prefix', '/blog/');
-    el.setAttribute('max-length', '12');
-
-    const icon = document.createElement('span');
-    icon.setAttribute('data-part', 'icon');
-    icon.textContent = '#';
-    const val = document.createElement('span');
-    val.setAttribute('data-part', 'value');
-    el.append(icon, val);
-    document.body.appendChild(el);
-
-    expect(el.children[0]).toBe(icon);
-    expect(el.children[1]).toBe(val);
-    expect(el.slug).toBe('quick-start');
-    expect(el.preview).toBe('/blog/quick-start');
-    expect(val.textContent).toBe('/blog/quick-start');
-
-    el.setAttribute('prefix', '');
-    expect(el.prefix).toBe('');
-    expect(val.textContent).toBe('quick-start');
-
-    el.setAttribute('max-length', '0');
-    expect(el.maxLength).toBe(1);
-    expect(val.textContent).toBe('q');
-    expect(el.children[0]).toBe(icon);
-  });
-
-  it('preserves existing host children when source is empty and clears stale text for non-alphanumeric source on mk-wc-slug-preview', () => {
-    registerMonokSlugPreview();
-    const el = document.createElement(MONOK_SLUG_PREVIEW_TAG) as MonokSlugPreviewElement;
-    const fallback = document.createElement('span');
-    fallback.textContent = 'No slug';
-    el.appendChild(fallback);
-    document.body.appendChild(el);
-
-    expect(el.firstChild).toBe(fallback);
-    expect(el.getAttribute('data-empty')).toBe('true');
-    expect(el.hasAttribute('data-slug')).toBe(false);
-
-    const host = document.createElement(MONOK_SLUG_PREVIEW_TAG) as MonokSlugPreviewElement;
-    host.setAttribute('source', 'Hello');
-    document.body.appendChild(host);
-    expect(host.textContent).toBe('/hello');
-
-    host.setAttribute('source', '---');
-    expect(host.getAttribute('data-empty')).toBe('true');
-    expect(host.getAttribute('data-slug')).toBe('');
-    expect(host.textContent).toBe('');
-  });
-
-  it('guards disconnected attributeChangedCallback and registers idempotently on mk-wc-slug-preview', () => {
-    expect(registerMonokSlugPreview()).toBe(false);
-    const el = document.createElement(MONOK_SLUG_PREVIEW_TAG) as MonokSlugPreviewElement;
-    el.setAttribute('source', 'Design Tokens');
-    el.setAttribute('prefix', '/docs/');
-    expect(el.getAttribute('data-scope')).toBeNull();
-    expect(el.textContent).toBe('');
-
-    document.body.appendChild(el);
-    expect(el.getAttribute('data-scope')).toBe('slug-preview');
-    expect(el.textContent).toBe('/docs/design-tokens');
-
-    el.remove();
-    el.setAttribute('source', 'Updated Slug');
-    expect(el.textContent).toBe('/docs/design-tokens');
-  });
-
   it('computes and formats page slices with default role="status" on mk-wc-page-slice', () => {
     registerMonokPageSlice();
     expect(computeMonokPageSlice({ total: 42, page: 2, pageSize: 10 })).toEqual({
@@ -6850,96 +6673,6 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     el.remove();
     el.setAttribute('page', '3');
     expect(el.textContent).toBe('11–20 of 42');
-  });
-
-  it('neutralizes OWASP ASCII and full-width formula leads and RFC 4180 quotes on mk-wc-csv-preview', () => {
-    registerMonokCsvPreview();
-    expect(needsMonokCsvFormulaNeutralization('=SUM(A1:A2)')).toBe(true);
-    expect(needsMonokCsvFormulaNeutralization('plain')).toBe(false);
-    expect(escapeMonokCsvCell('=SUM(A1:A2)')).toBe('"\'=SUM(A1:A2)"');
-    expect(escapeMonokCsvCell('+cmd')).toBe('"\'+cmd"');
-    expect(escapeMonokCsvCell('-1+2')).toBe('"\'-1+2"');
-    expect(escapeMonokCsvCell('@SUM')).toBe('"\'@SUM"');
-    expect(escapeMonokCsvCell('\t=1')).toBe('"\'\t=1"');
-    expect(escapeMonokCsvCell('\r=1')).toBe('"\'\r=1"');
-    expect(escapeMonokCsvCell('\n=1')).toBe('"\'\n=1"');
-    expect(escapeMonokCsvCell('＝1+1')).toBe('"\'＝1+1"');
-    expect(escapeMonokCsvCell('＋1')).toBe('"\'＋1"');
-    expect(escapeMonokCsvCell('－1')).toBe('"\'－1"');
-    expect(escapeMonokCsvCell('＠a')).toBe('"\'＠a"');
-    expect(escapeMonokCsvCell('a,"b"\nc')).toBe('"a,""b""\nc"');
-    expect(serializeMonokCsvRow(['safe', '=1+1', null, 42])).toBe('safe,"\'=1+1",,42');
-    expect(serializeMonokCsvTable(['k', 'v'], [['a', '=1']])).toBe('k,v\r\na,"\'=1"');
-
-    const el = document.createElement(MONOK_CSV_PREVIEW_TAG) as MonokCsvPreviewElement;
-    el.setAttribute('value', '=HYPERLINK("https://evil.example","x")');
-    document.body.appendChild(el);
-
-    expect(el.getAttribute('data-scope')).toBe('csv-preview');
-    expect(el.getAttribute('data-neutralize')).toBe('true');
-    expect(el.getAttribute('data-neutralized')).toBe('true');
-    expect(el.getAttribute('data-empty')).toBe('false');
-    expect(el.textContent).toBe('"\'=HYPERLINK(""https://evil.example"",""x"")"');
-  });
-
-  it('respects neutralize="false" and updates [data-part="output"] non-destructively on mk-wc-csv-preview', () => {
-    registerMonokCsvPreview();
-    const el = document.createElement(MONOK_CSV_PREVIEW_TAG) as MonokCsvPreviewElement;
-    el.setAttribute('value', '=1+1');
-
-    const badge = document.createElement('span');
-    badge.setAttribute('data-part', 'badge');
-    badge.textContent = 'CSV';
-    const output = document.createElement('span');
-    output.setAttribute('data-part', 'output');
-    el.append(badge, output);
-    document.body.appendChild(el);
-
-    expect(el.children[0]).toBe(badge);
-    expect(el.children[1]).toBe(output);
-    expect(output.textContent).toBe('"\'=1+1"');
-
-    el.setAttribute('neutralize', 'false');
-    expect(el.neutralize).toBe(false);
-    expect(el.neutralized).toBe(false);
-    expect(el.getAttribute('data-neutralize')).toBe('false');
-    expect(el.getAttribute('data-neutralized')).toBe('false');
-    expect(output.textContent).toBe('=1+1');
-
-    el.setAttribute('value', '');
-    expect(el.getAttribute('data-empty')).toBe('true');
-    expect(output.textContent).toBe('');
-    expect(el.children[0]).toBe(badge);
-  });
-
-  it('preserves existing host children when value attribute is absent on mk-wc-csv-preview', () => {
-    registerMonokCsvPreview();
-    const el = document.createElement(MONOK_CSV_PREVIEW_TAG) as MonokCsvPreviewElement;
-    const fallback = document.createElement('span');
-    fallback.textContent = 'No CSV cell';
-    el.appendChild(fallback);
-    document.body.appendChild(el);
-
-    expect(el.firstChild).toBe(fallback);
-    expect(el.getAttribute('data-empty')).toBe('true');
-    expect(el.hasAttribute('data-escaped')).toBe(false);
-    expect(el.getAttribute('data-neutralized')).toBe('false');
-  });
-
-  it('guards disconnected attributeChangedCallback and registers idempotently on mk-wc-csv-preview', () => {
-    expect(registerMonokCsvPreview()).toBe(false);
-    const el = document.createElement(MONOK_CSV_PREVIEW_TAG) as MonokCsvPreviewElement;
-    el.setAttribute('value', '+cmd');
-    expect(el.getAttribute('data-scope')).toBeNull();
-    expect(el.textContent).toBe('');
-
-    document.body.appendChild(el);
-    expect(el.getAttribute('data-scope')).toBe('csv-preview');
-    expect(el.textContent).toBe('"\'+cmd"');
-
-    el.remove();
-    el.setAttribute('value', '=2+2');
-    expect(el.textContent).toBe('"\'+cmd"');
   });
 
   it('clamps finite/non-finite/inverted bounds and sets role="meter" and --mk-ratio-pct on mk-wc-quota-ratio', () => {
@@ -7167,232 +6900,6 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(el.textContent).toBe('1m 5s');
   });
 
-  it('parses and compares SemVer 2.0.0 strings and stamps data-prerelease and aria-label on mk-wc-version-badge', () => {
-    registerMonokVersionBadge();
-    const parsed = parseMonokSemver2('v2.1.0-beta.10+sha.abc123');
-    expect(parsed).toEqual({
-      major: 2,
-      minor: 1,
-      patch: 0,
-      core: '2.1.0',
-      prerelease: ['beta', '10'],
-      build: 'sha.abc123',
-      isPrerelease: true,
-    });
-    expect(formatMonokSemver2(parsed!)).toBe('2.1.0-beta.10+sha.abc123');
-    expect(compareMonokSemver2('1.0.0-alpha.2', '1.0.0-alpha.10')).toBe(-1);
-    expect(compareMonokSemver2('1.0.0-1', '1.0.0-alpha')).toBe(-1);
-    expect(compareMonokSemver2('1.0.0-rc.1', '1.0.0')).toBe(-1);
-    expect(compareMonokSemver2('1.0.0+build.1', '1.0.0+build.2')).toBe(0);
-    expect(compareMonokSemver2('invalid', '1.0.0')).toBeNull();
-
-    const el = document.createElement(MONOK_VERSION_BADGE_TAG) as MonokVersionBadgeElement;
-    el.setAttribute('version', 'v2.1.0-beta.10+sha.abc123');
-    document.body.appendChild(el);
-
-    expect(el.getAttribute('data-scope')).toBe('version-badge');
-    expect(el.getAttribute('data-prerelease')).toBe('true');
-    expect(el.getAttribute('data-valid')).toBe('true');
-    expect(el.getAttribute('data-core')).toBe('2.1.0');
-    expect(el.getAttribute('data-build')).toBe('sha.abc123');
-    expect(el.getAttribute('aria-label')).toBe('Version 2.1.0, prerelease beta.10, build sha.abc123');
-    expect(el.textContent).toBe('2.1.0-beta.10+sha.abc123');
-
-    el.setAttribute('version', '2.1.0');
-    expect(el.getAttribute('data-prerelease')).toBe('false');
-    expect(el.hasAttribute('data-build')).toBe(false);
-    expect(el.getAttribute('aria-label')).toBe('Version 2.1.0');
-    expect(el.textContent).toBe('2.1.0');
-  });
-
-  it('splits dimmed +build metadata into [data-part="build"] when present on mk-wc-version-badge', () => {
-    registerMonokVersionBadge();
-    const el = document.createElement(MONOK_VERSION_BADGE_TAG) as MonokVersionBadgeElement;
-    el.setAttribute('version', '1.4.0-rc.1+20261226');
-
-    const label = document.createElement('span');
-    label.setAttribute('data-part', 'label');
-    const build = document.createElement('span');
-    build.setAttribute('data-part', 'build');
-    el.append(label, build);
-    document.body.appendChild(el);
-
-    expect(el.children[0]).toBe(label);
-    expect(el.children[1]).toBe(build);
-    expect(label.textContent).toBe('1.4.0-rc.1');
-    expect(build.textContent).toBe('+20261226');
-    expect(build.hidden).toBe(false);
-    expect(build.getAttribute('data-dimmed')).toBe('true');
-
-    el.setAttribute('version', '1.4.0');
-    expect(label.textContent).toBe('1.4.0');
-    expect(build.textContent).toBe('');
-    expect(build.hidden).toBe(true);
-    expect(build.hasAttribute('data-dimmed')).toBe(false);
-
-    const singleLabel = document.createElement(
-      MONOK_VERSION_BADGE_TAG
-    ) as MonokVersionBadgeElement;
-    singleLabel.setAttribute('version', '3.0.0+exp.5114f85');
-    const onlyLabel = document.createElement('span');
-    onlyLabel.setAttribute('data-part', 'label');
-    singleLabel.appendChild(onlyLabel);
-    document.body.appendChild(singleLabel);
-    expect(onlyLabel.textContent).toBe('3.0.0+exp.5114f85');
-  });
-
-  it('handles invalid SemVer strings and preserves host children when version is absent on mk-wc-version-badge', () => {
-    registerMonokVersionBadge();
-    const fallbackHost = document.createElement(
-      MONOK_VERSION_BADGE_TAG
-    ) as MonokVersionBadgeElement;
-    const fallback = document.createElement('span');
-    fallback.textContent = 'Unversioned';
-    fallbackHost.appendChild(fallback);
-    document.body.appendChild(fallbackHost);
-
-    expect(fallbackHost.firstChild).toBe(fallback);
-    expect(fallbackHost.getAttribute('data-empty')).toBe('true');
-    expect(fallbackHost.hasAttribute('data-prerelease')).toBe(false);
-
-    const invalid = document.createElement(MONOK_VERSION_BADGE_TAG) as MonokVersionBadgeElement;
-    invalid.setAttribute('version', 'not-a-semver');
-    invalid.setAttribute('aria-label', 'Custom release tag');
-    document.body.appendChild(invalid);
-
-    expect(invalid.getAttribute('data-valid')).toBe('false');
-    expect(invalid.getAttribute('data-prerelease')).toBe('false');
-    expect(invalid.getAttribute('aria-label')).toBe('Custom release tag');
-    expect(invalid.textContent).toBe('not-a-semver');
-  });
-
-  it('guards disconnected attributeChangedCallback and registers idempotently on mk-wc-version-badge', () => {
-    expect(registerMonokVersionBadge()).toBe(false);
-    const el = document.createElement(MONOK_VERSION_BADGE_TAG) as MonokVersionBadgeElement;
-    el.setAttribute('version', '1.2.3-alpha.1');
-    expect(el.getAttribute('data-scope')).toBeNull();
-    expect(el.hasAttribute('data-prerelease')).toBe(false);
-    expect(el.textContent).toBe('');
-
-    document.body.appendChild(el);
-    expect(el.getAttribute('data-scope')).toBe('version-badge');
-    expect(el.getAttribute('data-prerelease')).toBe('true');
-    expect(el.textContent).toBe('1.2.3-alpha.1');
-
-    el.remove();
-    el.setAttribute('version', '2.0.0');
-    expect(el.textContent).toBe('1.2.3-alpha.1');
-  });
-
-  it('rejects trailing dash/plus and empty prerelease or build identifiers in parseMonokSemver2 (MUI-P-343)', () => {
-    registerMonokVersionBadge();
-    expect(parseMonokSemver2('1.2.3-')).toBeNull();
-    expect(parseMonokSemver2('1.2.3+')).toBeNull();
-    expect(parseMonokSemver2('1.2.3-+build')).toBeNull();
-    expect(parseMonokSemver2('V0.0.0-rc.1+')).toBeNull();
-    expect(parseMonokSemver2('1.2.3-alpha.')).toBeNull();
-    expect(parseMonokSemver2('1.2.3-alpha..1')).toBeNull();
-    expect(parseMonokSemver2('1.2.3+build.')).toBeNull();
-    expect(parseMonokSemver2('1.2.3+build..1')).toBeNull();
-    expect(parseMonokSemver2('1.2.3+.build')).toBeNull();
-    expect(compareMonokSemver2('1.2.3-', '1.2.3')).toBeNull();
-    expect(compareMonokSemver2('1.2.3+', '1.2.3')).toBeNull();
-
-    const el = document.createElement(MONOK_VERSION_BADGE_TAG) as MonokVersionBadgeElement;
-    el.setAttribute('version', '1.2.3-');
-    document.body.appendChild(el);
-    expect(el.getAttribute('data-valid')).toBe('false');
-    expect(el.getAttribute('data-prerelease')).toBe('false');
-    expect(el.getAttribute('aria-label')).toBe('Invalid version 1.2.3-');
-
-    el.setAttribute('version', '1.2.3+');
-    expect(el.getAttribute('data-valid')).toBe('false');
-    expect(el.hasAttribute('data-build')).toBe(false);
-    expect(el.getAttribute('aria-label')).toBe('Invalid version 1.2.3+');
-  });
-
-  it('parses, unescapes, and formats RFC 6901 JSON Pointers on mk-wc-json-path-pill', () => {
-    registerMonokJsonPathPill();
-    expect(escapeMonokJsonPointerToken('a/b~c')).toBe('a~1b~0c');
-    expect(unescapeMonokJsonPointerToken('a~1b~0c')).toBe('a/b~c');
-    expect(unescapeMonokJsonPointerToken('~01')).toBe('~1');
-    expect(unescapeMonokJsonPointerToken('a~2b')).toBeNull();
-    expect(unescapeMonokJsonPointerToken('trailing~')).toBeNull();
-
-    expect(parseMonokJsonPointer('')).toEqual([]);
-    expect(parseMonokJsonPointer('/users/0/a~1b/~01')).toEqual(['users', '0', 'a/b', '~1']);
-    expect(parseMonokJsonPointer('users/0')).toBeNull();
-    expect(parseMonokJsonPointer('/a~2b')).toBeNull();
-    expect(parseMonokJsonPointer('/a~')).toBeNull();
-    expect(parseMonokJsonPointer('/__proto__/polluted')).toBeNull();
-    expect(parseMonokJsonPointer('/constructor/name')).toBeNull();
-    expect(parseMonokJsonPointer('/prototype/x')).toBeNull();
-    expect(formatMonokJsonPointer('')).toBe('(root)');
-    expect(formatMonokJsonPointer('/users/0/a~1b', ' / ')).toBe('users / 0 / a/b');
-
-    const el = document.createElement(MONOK_JSON_PATH_PILL_TAG) as MonokJsonPathPillElement;
-    el.setAttribute('pointer', '/items/0/a~1b/~01');
-    document.body.appendChild(el);
-    expect(el.getAttribute('data-scope')).toBe('json-path-pill');
-    expect(el.getAttribute('data-valid')).toBe('true');
-    expect(el.getAttribute('data-root')).toBe('false');
-    expect(el.getAttribute('data-depth')).toBe('4');
-    expect(el.getAttribute('data-formatted')).toBe('items › 0 › a/b › ~1');
-    expect(el.textContent).toBe('items › 0 › a/b › ~1');
-
-    el.setAttribute('separator', ' / ');
-    expect(el.textContent).toBe('items / 0 / a/b / ~1');
-
-    el.setAttribute('pointer', '');
-    expect(el.getAttribute('data-valid')).toBe('true');
-    expect(el.getAttribute('data-root')).toBe('true');
-    expect(el.getAttribute('data-depth')).toBe('0');
-    expect(el.textContent).toBe('(root)');
-  });
-
-  it('rejects invalid tilde escapes and preserves framework-owned children on mk-wc-json-path-pill', () => {
-    registerMonokJsonPathPill();
-    const invalid = document.createElement(MONOK_JSON_PATH_PILL_TAG) as MonokJsonPathPillElement;
-    invalid.setAttribute('pointer', '/bad~2escape');
-    const icon = document.createElement('span');
-    icon.setAttribute('data-part', 'icon');
-    const label = document.createElement('span');
-    label.setAttribute('data-part', 'label');
-    invalid.append(icon, label);
-    document.body.appendChild(invalid);
-
-    expect(invalid.children[0]).toBe(icon);
-    expect(invalid.children[1]).toBe(label);
-    expect(invalid.isValid).toBe(false);
-    expect(invalid.getAttribute('data-valid')).toBe('false');
-    expect(invalid.getAttribute('aria-label')).toBe('Invalid JSON Pointer /bad~2escape');
-    expect(label.textContent).toBe('/bad~2escape');
-
-    const emptyHost = document.createElement(MONOK_JSON_PATH_PILL_TAG) as MonokJsonPathPillElement;
-    const custom = document.createElement('span');
-    custom.textContent = 'Custom path';
-    emptyHost.appendChild(custom);
-    document.body.appendChild(emptyHost);
-    expect(emptyHost.firstChild).toBe(custom);
-    expect(emptyHost.getAttribute('data-empty')).toBe('true');
-  });
-
-  it('guards disconnected attributeChangedCallback and registers idempotently on mk-wc-json-path-pill', () => {
-    expect(registerMonokJsonPathPill()).toBe(false);
-    const el = document.createElement(MONOK_JSON_PATH_PILL_TAG) as MonokJsonPathPillElement;
-    el.setAttribute('pointer', '/a/b');
-    expect(el.getAttribute('data-scope')).toBeNull();
-    expect(el.textContent).toBe('');
-
-    document.body.appendChild(el);
-    expect(el.getAttribute('data-scope')).toBe('json-path-pill');
-    expect(el.textContent).toBe('a › b');
-
-    el.remove();
-    el.setAttribute('pointer', '/x/y');
-    expect(el.textContent).toBe('a › b');
-  });
-
   it('enhances anchor rel="noopener noreferrer", opt-out strip-referrer, and external detection on mk-wc-external-link', () => {
     registerMonokExternalLink();
     expect(resolveMonokExternalLinkRel({ target: '_blank' })).toBe('noopener noreferrer');
@@ -7526,161 +7033,6 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     wrap.setAttribute('href', '   JAVASCRIPT:void(0)');
     expect(wrap.isBlocked).toBe(true);
     expect(a.hasAttribute('href')).toBe(false);
-  });
-
-  it('encodes and decodes RFC 4648 Base64URL UTF-8 without Buffer and preserves children on mk-wc-encoded-token-pill', () => {
-    registerMonokEncodedTokenPill();
-    expect(encodeMonokBase64UrlUtf8('')).toBe('');
-    expect(decodeMonokBase64UrlUtf8('')).toBe('');
-    expect(encodeMonokBase64UrlUtf8('subjects?_d=1')).toBe('c3ViamVjdHM_X2Q9MQ');
-    expect(encodeMonokBase64UrlUtf8('Monok 🚀 中文')).not.toMatch(/[+/=]/);
-    expect(decodeMonokBase64UrlUtf8(encodeMonokBase64UrlUtf8('Monok 🚀 中文'))).toBe('Monok 🚀 中文');
-    expect(decodeMonokBase64UrlUtf8('a')).toBeNull();
-    expect(decodeMonokBase64UrlUtf8('ab+c')).toBeNull();
-    expect(decodeMonokBase64UrlUtf8('ab/c')).toBeNull();
-
-    const pill = document.createElement(
-      MONOK_ENCODED_TOKEN_PILL_TAG
-    ) as MonokEncodedTokenPillElement;
-    pill.setAttribute('label', 'token');
-    pill.setAttribute('value', 'subjects?_d=1');
-    const keyEl = document.createElement('span');
-    keyEl.setAttribute('data-part', 'key');
-    const valEl = document.createElement('span');
-    valEl.setAttribute('data-part', 'value');
-    pill.append(keyEl, valEl);
-    document.body.appendChild(pill);
-
-    expect(pill.children[0]).toBe(keyEl);
-    expect(pill.children[1]).toBe(valEl);
-    expect(keyEl.textContent).toBe('token');
-    expect(valEl.textContent).toBe('c3ViamVjdHM_X2Q9MQ');
-    expect(pill.getAttribute('data-scope')).toBe('encoded-token-pill');
-    expect(pill.getAttribute('data-mode')).toBe('encode');
-    expect(pill.getAttribute('data-valid')).toBe('true');
-    expect(pill.output).toBe('c3ViamVjdHM_X2Q9MQ');
-    expect(pill.getAttribute('aria-label')).toBe('token: Encoded token c3ViamVjdHM_X2Q9MQ');
-
-    pill.setAttribute('mode', 'decode');
-    pill.setAttribute('value', 'c3ViamVjdHM_X2Q9MQ');
-    expect(pill.isValid).toBe(true);
-    expect(valEl.textContent).toBe('subjects?_d=1');
-
-    pill.setAttribute('value', 'bad+token!');
-    expect(pill.isValid).toBe(false);
-    expect(pill.output).toBeNull();
-    expect(pill.getAttribute('data-valid')).toBe('false');
-    expect(pill.hasAttribute('data-output')).toBe(false);
-    expect(valEl.textContent).toBe('Invalid Base64URL');
-
-    // Preserves hand-authored host content when value attribute is absent
-    const empty = document.createElement(
-      MONOK_ENCODED_TOKEN_PILL_TAG
-    ) as MonokEncodedTokenPillElement;
-    const custom = document.createElement('span');
-    custom.textContent = 'Custom token';
-    empty.appendChild(custom);
-    document.body.appendChild(empty);
-    expect(empty.firstChild).toBe(custom);
-    expect(empty.getAttribute('data-empty')).toBe('true');
-  });
-
-  it('guards disconnected attributeChangedCallback and registers idempotently on mk-wc-encoded-token-pill', () => {
-    expect(registerMonokEncodedTokenPill()).toBe(false);
-    const el = document.createElement(
-      MONOK_ENCODED_TOKEN_PILL_TAG
-    ) as MonokEncodedTokenPillElement;
-    el.setAttribute('value', 'hello');
-    expect(el.getAttribute('data-scope')).toBeNull();
-    expect(el.textContent).toBe('');
-
-    document.body.appendChild(el);
-    expect(el.getAttribute('data-scope')).toBe('encoded-token-pill');
-    expect(el.textContent).toBe('aGVsbG8');
-
-    el.remove();
-    el.setAttribute('value', 'world');
-    expect(el.textContent).toBe('aGVsbG8');
-  });
-
-  it('validates 128-bit W3C CSP Level 3 nonces and preserves children on mk-wc-csp-nonce-badge', () => {
-    registerMonokCspNonceBadge();
-    expect(validateMonokCspNonce('AAAAAAAAAAAAAAAAAAAAAA')).toEqual({
-      isValid: true,
-      rawByteLength: 16,
-      reason: null,
-    });
-    expect(validateMonokCspNonce('shortnonce==')).toEqual({
-      isValid: false,
-      rawByteLength: 7,
-      reason: 'insufficient_entropy',
-    });
-    expect(validateMonokCspNonce('bad space!')).toEqual({
-      isValid: false,
-      rawByteLength: 0,
-      reason: 'invalid_charset',
-    });
-    expect(validateMonokCspNonce('')).toEqual({
-      isValid: false,
-      rawByteLength: 0,
-      reason: 'empty',
-    });
-    expect(validateMonokCspNonce('AAAAAAAAAAAAAAAAAAAAA')).toEqual({
-      isValid: false,
-      rawByteLength: 0,
-      reason: 'invalid_charset',
-    });
-
-    const badge = document.createElement(MONOK_CSP_NONCE_BADGE_TAG) as MonokCspNonceBadgeElement;
-    badge.setAttribute('nonce', 'AbCdEfGhIjKlMnOpQrStUv==');
-    const statusEl = document.createElement('span');
-    statusEl.setAttribute('data-part', 'status');
-    const entropyEl = document.createElement('span');
-    entropyEl.setAttribute('data-part', 'entropy');
-    badge.append(statusEl, entropyEl);
-    document.body.appendChild(badge);
-
-    expect(badge.children[0]).toBe(statusEl);
-    expect(badge.children[1]).toBe(entropyEl);
-    expect(badge.isValid).toBe(true);
-    expect(badge.getAttribute('role')).toBe('status');
-    expect(badge.getAttribute('data-valid')).toBe('true');
-    expect(badge.getAttribute('data-bytes')).toBe('16');
-    expect(badge.getAttribute('data-bits')).toBe('128');
-    expect(badge.hasAttribute('data-reason')).toBe(false);
-    expect(statusEl.textContent).toBe('Valid CSP nonce');
-    expect(entropyEl.textContent).toBe('128b');
-
-    badge.setAttribute('min-raw-bytes', '24');
-    expect(badge.isValid).toBe(false);
-    expect(badge.getAttribute('data-reason')).toBe('insufficient_entropy');
-    expect(statusEl.textContent).toBe('Low entropy');
-
-    badge.setAttribute('min-raw-bytes', 'not-a-number');
-    expect(badge.minRawBytes).toBe(16);
-    expect(badge.isValid).toBe(true);
-
-    badge.setAttribute('nonce', '   ');
-    expect(badge.getAttribute('data-reason')).toBe('empty');
-    expect(statusEl.textContent).toBe('Missing nonce');
-    expect(entropyEl.textContent).toBe('0b');
-  });
-
-  it('guards disconnected attributeChangedCallback and registers idempotently on mk-wc-csp-nonce-badge', () => {
-    expect(registerMonokCspNonceBadge()).toBe(false);
-    const el = document.createElement(MONOK_CSP_NONCE_BADGE_TAG) as MonokCspNonceBadgeElement;
-    el.setAttribute('nonce', 'AAAAAAAAAAAAAAAAAAAAAA');
-    expect(el.getAttribute('data-scope')).toBeNull();
-    expect(el.textContent).toBe('');
-
-    document.body.appendChild(el);
-    expect(el.getAttribute('data-scope')).toBe('csp-nonce-badge');
-    expect(el.getAttribute('data-valid')).toBe('true');
-    expect(el.textContent).toBe('Valid CSP nonce · 128b');
-
-    el.remove();
-    el.setAttribute('nonce', 'bad!');
-    expect(el.getAttribute('data-valid')).toBe('true');
   });
 
   it('enhances child input, clear button, prefix/suffix, and focus/invalid/disabled state without moving DOM on mk-wc-input-group', () => {
@@ -8031,672 +7383,4 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(group.getAttribute('data-orientation')).toBe('vertical');
   });
 
-  it('uses directive-list no-store detection, strict RFC 9110 validation, and non-destructive parts on mk-wc-http-cache-badge', () => {
-    registerMonokHttpCacheBadge();
-    expect(isValidMonokHttpHeaderName('Cache-Control')).toBe(true);
-    expect(isValidMonokHttpHeaderName('Bad Name')).toBe(false);
-    expect(isValidMonokHttpHeaderValue('public, max-age=60')).toBe(true);
-    expect(isValidMonokHttpHeaderValue('a\r\nb')).toBe(false);
-
-    // Directive-list no-store: substring "no-store" in another token MUST NOT trigger no-store
-    expect(hasMonokCacheControlNoStore('x-no-store, max-age=60')).toBe(false);
-    expect(parseMonokCacheControlMaxAge('x-no-store, max-age=60')).toBe(60);
-    expect(parseMonokCacheControlMaxAge('public, no-store-hint, max-age=120')).toBe(120);
-    // Real no-store directive wins even when max-age precedes it
-    expect(hasMonokCacheControlNoStore('max-age=3600, NO-STORE')).toBe(true);
-    expect(parseMonokCacheControlMaxAge('max-age=3600, NO-STORE')).toBeNull();
-
-    // Content-Disposition edge cases (MUI-H-162 parity)
-    expect(parseMonokContentDispositionFilename("attachment; filename*=UTF-8''bad%ZZ.pdf; filename=\"fallback.pdf\"")).toBeNull();
-    expect(parseMonokContentDispositionFilename("attachment; filename*=UTF-8''; filename=\"fallback.pdf\"")).toBeNull();
-    expect(parseMonokContentDispositionFilename("attachment; filename*=UTF-8''a%0d%0ab.txt")).toBeNull();
-    expect(parseMonokContentDispositionFilename('attachment; filename="../../secret.txt"')).toBe('secret.txt');
-
-    const badge = document.createElement(MONOK_HTTP_CACHE_BADGE_TAG) as MonokHttpCacheBadgeElement;
-    badge.setAttribute('cache-control', 'x-no-store, max-age=60');
-    badge.setAttribute('content-disposition', 'attachment; filename="report.csv"');
-    const label = document.createElement('span');
-    label.setAttribute('data-part', 'label');
-    const filename = document.createElement('span');
-    filename.setAttribute('data-part', 'filename');
-    badge.append(label, filename);
-    document.body.appendChild(badge);
-
-    expect(Array.from(badge.children)).toEqual([label, filename]);
-    expect(badge.getAttribute('data-scope')).toBe('http-cache-badge');
-    expect(badge.getAttribute('data-state')).toBe('cacheable');
-    expect(badge.getAttribute('data-cacheable')).toBe('true');
-    expect(badge.getAttribute('data-no-store')).toBe('false');
-    expect(badge.getAttribute('data-max-age')).toBe('60');
-    expect(badge.getAttribute('data-has-filename')).toBe('true');
-    expect(label.textContent).toBe('max-age=60s');
-    expect(filename.textContent).toBe('report.csv');
-    expect(filename.hidden).toBe(false);
-
-    // Switching to real no-store directive hides max-age
-    badge.setAttribute('cache-control', 'max-age=3600, no-store');
-    expect(badge.getAttribute('data-state')).toBe('no-store');
-    expect(badge.getAttribute('data-no-store')).toBe('true');
-    expect(badge.getAttribute('data-cacheable')).toBe('false');
-    expect(badge.hasAttribute('data-max-age')).toBe(false);
-    expect(label.textContent).toBe('No store');
-
-    // Empty filename*=UTF-8'' clears filename part cleanly without fallback
-    badge.setAttribute('content-disposition', "attachment; filename*=UTF-8''; filename=\"fallback.csv\"");
-    expect(badge.getAttribute('data-has-filename')).toBe('false');
-    expect(filename.hidden).toBe(true);
-
-    // CRLF header injection flagged invalid
-    badge.setAttribute('cache-control', 'max-age=60\r\nX-Inject: 1');
-    expect(badge.getAttribute('data-state')).toBe('invalid');
-    expect(badge.getAttribute('data-valid')).toBe('false');
-    expect(label.textContent).toBe('Invalid header');
-
-    // Idempotent registration & disconnected guard
-    expect(registerMonokHttpCacheBadge()).toBe(false);
-    badge.remove();
-    badge.setAttribute('cache-control', 'public, max-age=120');
-    expect(badge.getAttribute('data-state')).toBe('invalid');
-  });
-
-  it('rejects lookalike filename parameters in mk-wc-http-cache-badge (MUI-H-174)', () => {
-    expect(parseMonokContentDispositionFilename('attachment; x-filename="evil.txt"')).toBeNull();
-    expect(parseMonokContentDispositionFilename("attachment; x-filename*=UTF-8''evil.txt")).toBeNull();
-    expect(parseMonokContentDispositionFilename('filename="direct.txt"')).toBe('direct.txt');
-    expect(parseMonokContentDispositionFilename('attachment; x-filename="ignore.txt"; filename="real.txt"')).toBe('real.txt');
-  });
-
-  it('parses RFC 9110 ETags with quote-aware If-None-Match lists in mk-wc-etag-status-pill', () => {
-    registerMonokETagStatusPill();
-
-    expect(parseMonokETag('"abc123"')).toEqual({ opaqueTag: 'abc123', isWeak: false });
-    expect(parseMonokETag('W/"a,b"')).toEqual({ opaqueTag: 'a,b', isWeak: true });
-    expect(parseMonokETag('w/"abc"')).toBeNull();
-    expect(parseMonokETag('W/ "abc"')).toBeNull();
-    expect(parseMonokETag('W /"abc"')).toBeNull();
-    expect(parseMonokETag('"bad\\slash"')).toBeNull();
-    expect(parseMonokETag('"bad space"')).toBeNull();
-    expect(parseMonokETag('"bad\x7f"')).toBeNull();
-    expect(parseMonokETag('"bad\u0100"')).toBeNull();
-
-    // Quote-aware comma splitting preserves opaque tags containing commas
-    expect(splitMonokIfNoneMatchList('"a,b", W/"c,d", "e"')).toEqual(['"a,b"', 'W/"c,d"', '"e"']);
-    expect(matchesMonokIfNoneMatch('"a,b", "c"', '"a,b"')).toBe(true);
-    expect(matchesMonokIfNoneMatch('"a,b", "c"', 'W/"a,b"')).toBe(true);
-    expect(matchesMonokIfNoneMatch('*', 'not-an-etag')).toBe(false);
-    expect(matchesMonokETagWeak('"v1"', 'W/"v1"')).toBe(true);
-
-    const pill = document.createElement(MONOK_ETAG_STATUS_PILL_TAG) as MonokETagStatusPillElement;
-    pill.setAttribute('etag', 'W/"a,b"');
-    pill.setAttribute('if-none-match', '"a,b", "c"');
-    const tagPart = document.createElement('span');
-    tagPart.setAttribute('data-part', 'tag');
-    const statusPart = document.createElement('span');
-    statusPart.setAttribute('data-part', 'status');
-    pill.append(tagPart, statusPart);
-    document.body.appendChild(pill);
-
-    expect(Array.from(pill.children)).toEqual([tagPart, statusPart]);
-    expect(pill.getAttribute('data-scope')).toBe('etag-status-pill');
-    expect(pill.getAttribute('data-valid')).toBe('true');
-    expect(pill.getAttribute('data-weak')).toBe('true');
-    expect(pill.getAttribute('data-matched')).toBe('true');
-    expect(pill.getAttribute('data-state')).toBe('match');
-    expect(tagPart.textContent).toBe('W/"a,b"');
-    expect(statusPart.textContent).toBe('304 Match');
-    expect(statusPart.hidden).toBe(false);
-
-    pill.setAttribute('if-none-match', '"other"');
-    expect(pill.getAttribute('data-matched')).toBe('false');
-    expect(pill.getAttribute('data-state')).toBe('stale');
-    expect(statusPart.textContent).toBe('200 Stale');
-
-    pill.removeAttribute('if-none-match');
-    expect(pill.hasAttribute('data-matched')).toBe(false);
-    expect(pill.getAttribute('data-state')).toBe('weak');
-    expect(statusPart.textContent).toBe('Weak');
-
-    pill.setAttribute('etag', 'invalid');
-    expect(pill.getAttribute('data-valid')).toBe('false');
-    expect(pill.getAttribute('data-state')).toBe('invalid');
-    expect(tagPart.textContent).toBe('Invalid ETag');
-    expect(statusPart.hidden).toBe(true);
-
-    // Idempotent registration & disconnected guard
-    expect(registerMonokETagStatusPill()).toBe(false);
-    pill.remove();
-    pill.setAttribute('etag', '"v1"');
-    expect(pill.getAttribute('data-state')).toBe('invalid');
-  });
-
-  it('guards active-content MIME types inline and preserves Light DOM parts in mk-wc-mime-type-badge', () => {
-    registerMonokMimeTypeBadge();
-
-    expect(parseMonokMimeType('text/html; charset=utf-8')?.isSafeInline).toBe(false);
-    expect(parseMonokMimeType('image/svg+xml')?.isSafeInline).toBe(false);
-    expect(parseMonokMimeType('application/xhtml+xml')?.isSafeInline).toBe(false);
-    expect(parseMonokMimeType('application/javascript')?.isSafeInline).toBe(false);
-    expect(parseMonokMimeType('text/javascript')?.isSafeInline).toBe(false);
-    expect(parseMonokMimeType('text/ecmascript')?.isSafeInline).toBe(false);
-    expect(parseMonokMimeType('application/ecmascript')?.isSafeInline).toBe(false);
-    expect(parseMonokMimeType('text/plain; charset="utf-8\r\nX-Inject: 1"')?.charset).toBeNull();
-    expect(matchesMonokMimePattern('image/png', 'image/*; q=0.8')).toBe(true);
-    expect(matchesMonokMimePattern('image/png', 'text/*')).toBe(false);
-
-    const badge = document.createElement(MONOK_MIME_TYPE_BADGE_TAG) as MonokMimeTypeBadgeElement;
-    badge.setAttribute('mime-type', 'image/svg+xml');
-    badge.setAttribute('accept', 'image/*; q=0.9');
-    const essencePart = document.createElement('span');
-    essencePart.setAttribute('data-part', 'essence');
-    const charsetPart = document.createElement('span');
-    charsetPart.setAttribute('data-part', 'charset');
-    const safetyPart = document.createElement('span');
-    safetyPart.setAttribute('data-part', 'safety');
-    badge.append(essencePart, charsetPart, safetyPart);
-    document.body.appendChild(badge);
-
-    expect(Array.from(badge.children)).toEqual([essencePart, charsetPart, safetyPart]);
-    expect(badge.getAttribute('data-scope')).toBe('mime-type-badge');
-    expect(badge.getAttribute('data-valid')).toBe('true');
-    expect(badge.getAttribute('data-safe-inline')).toBe('false');
-    expect(badge.getAttribute('data-state')).toBe('unsafe');
-    expect(badge.getAttribute('data-essence')).toBe('image/svg+xml');
-    expect(badge.getAttribute('data-accepted')).toBe('true');
-    expect(essencePart.textContent).toBe('image/svg+xml');
-    expect(charsetPart.hidden).toBe(true);
-    expect(safetyPart.textContent).toBe('Download only');
-
-    badge.setAttribute('mime-type', 'application/json; charset="UTF-8"');
-    expect(badge.getAttribute('data-safe-inline')).toBe('true');
-    expect(badge.getAttribute('data-state')).toBe('safe');
-    expect(badge.getAttribute('data-charset')).toBe('utf-8');
-    expect(badge.getAttribute('data-accepted')).toBe('false');
-    expect(charsetPart.textContent).toBe('utf-8');
-    expect(charsetPart.hidden).toBe(false);
-    expect(safetyPart.textContent).toBe('Inline safe');
-
-    badge.setAttribute('mime-type', 'not-a-mime');
-    expect(badge.getAttribute('data-valid')).toBe('false');
-    expect(badge.getAttribute('data-state')).toBe('invalid');
-    expect(badge.hasAttribute('data-essence')).toBe(false);
-    expect(essencePart.textContent).toBe('invalid/mime');
-    expect(safetyPart.hidden).toBe(true);
-
-    // Idempotent registration & disconnected guard
-    expect(registerMonokMimeTypeBadge()).toBe(false);
-    badge.remove();
-    badge.setAttribute('mime-type', 'image/png');
-    expect(badge.getAttribute('data-state')).toBe('invalid');
-  });
-
-  it('hardens MIME parsing with quote-aware params, no slash whitespace, and first-wins charset (MUI-H-180)', () => {
-    expect(parseMonokMimeType('text/plain; title="a;charset=evil"; charset=utf-8')?.charset).toBe(
-      'utf-8'
-    );
-    expect(parseMonokMimeType('text/plain; title="a;charset=evil"')?.charset).toBeNull();
-    expect(parseMonokMimeType('text / html')).toBeNull();
-    expect(parseMonokMimeType('text/plain; charset=utf-8; charset=latin1')?.charset).toBe('utf-8');
-  });
-
-  it('negotiates RFC 9110 Accept-Language headers with q=0 exclusions before * in mk-wc-accept-language-badge', () => {
-    registerMonokAcceptLanguageBadge();
-
-    expect(parseMonokAcceptLanguage('en-US, fr;q=0.8, de;q=0')).toEqual([
-      { tag: 'en-us', quality: 1 },
-      { tag: 'fr', quality: 0.8 },
-      { tag: 'de', quality: 0 },
-    ]);
-    // Duplicate q= parameter is rejected
-    expect(parseMonokAcceptLanguage('fr;q=0.9;q=0.1, en;q=0.5')).toEqual([
-      { tag: 'en', quality: 0.5 },
-    ]);
-    // Exact and ancestor q=0 exclusions block candidates before wildcard `*`
-    expect(negotiateMonokLanguage('*, de;q=0', ['de', 'ja'])).toBe('ja');
-    expect(negotiateMonokLanguage('*, zh-Hant;q=0', ['zh-Hant-TW', 'fr'])).toBe('fr');
-    expect(negotiateMonokLanguage('*, zh-Hant;q=0, zh-Hant-TW;q=0.8', ['zh-Hant-TW'])).toBe(
-      'zh-Hant-TW'
-    );
-    // Equal q + specificity breaks ties by header order
-    expect(negotiateMonokLanguage('en-US;q=0.7, fr-FR;q=0.7', ['fr-FR', 'en-US'])).toBe('en-US');
-
-    const badge = document.createElement(
-      MONOK_ACCEPT_LANGUAGE_BADGE_TAG
-    ) as MonokAcceptLanguageBadgeElement;
-    badge.setAttribute('header', 'fr-CA;q=0.9, en-US;q=0.8');
-    badge.setAttribute('supported', 'en-US, fr, de');
-    const langPart = document.createElement('span');
-    langPart.setAttribute('data-part', 'lang');
-    const qualityPart = document.createElement('span');
-    qualityPart.setAttribute('data-part', 'quality');
-    const statusPart = document.createElement('span');
-    statusPart.setAttribute('data-part', 'status');
-    badge.append(langPart, qualityPart, statusPart);
-    document.body.appendChild(badge);
-
-    expect(Array.from(badge.children)).toEqual([langPart, qualityPart, statusPart]);
-    expect(badge.getAttribute('data-scope')).toBe('accept-language-badge');
-    expect(badge.getAttribute('data-resolved')).toBe('true');
-    expect(badge.getAttribute('data-state')).toBe('matched');
-    expect(badge.getAttribute('data-lang')).toBe('fr');
-    expect(badge.getAttribute('data-quality')).toBe('0.9');
-    expect(badge.getAttribute('data-range-count')).toBe('2');
-    expect(langPart.textContent).toBe('fr');
-    expect(qualityPart.textContent).toBe('q=0.9');
-    expect(qualityPart.hidden).toBe(false);
-    expect(statusPart.textContent).toBe('Matched');
-    expect(statusPart.hidden).toBe(false);
-
-    // Ancestor q=0 falls back cleanly when fallback attr is set
-    badge.setAttribute('header', '*, zh-Hant;q=0');
-    badge.setAttribute('supported', 'zh-Hant-TW');
-    badge.setAttribute('fallback', 'en-US');
-    expect(badge.getAttribute('data-state')).toBe('fallback');
-    expect(badge.getAttribute('data-lang')).toBe('en-US');
-    expect(statusPart.textContent).toBe('Fallback');
-
-    // No match and no fallback
-    badge.removeAttribute('fallback');
-    badge.setAttribute('header', 'en;q=0, *;q=0');
-    badge.setAttribute('supported', 'en');
-    expect(badge.getAttribute('data-resolved')).toBe('false');
-    expect(badge.getAttribute('data-state')).toBe('none');
-    expect(badge.hasAttribute('data-lang')).toBe(false);
-    expect(langPart.textContent).toBe('No match');
-    expect(qualityPart.hidden).toBe(true);
-    expect(statusPart.hidden).toBe(true);
-
-    // Idempotent registration & disconnected guard
-    expect(registerMonokAcceptLanguageBadge()).toBe(false);
-    badge.remove();
-    badge.setAttribute('header', 'en-US');
-    expect(badge.getAttribute('data-state')).toBe('none');
-  });
-
-  it('enforces strict W3C Origin matching, IPv6 syntax, and anti-spoof guards in mk-wc-origin-trust-badge', () => {
-    registerMonokOriginTrustBadge();
-
-    expect(parseMonokSafeOrigin('HTTPS://Example.COM:443')).toEqual({
-      scheme: 'https',
-      host: 'example.com',
-      port: null,
-      canonical: 'https://example.com',
-    });
-    expect(parseMonokSafeOrigin('http://localhost:80')?.canonical).toBe('http://localhost');
-    expect(parseMonokSafeOrigin('https://[::1]:8443')?.canonical).toBe('https://[::1]:8443');
-    expect(parseMonokSafeOrigin('https://[2001:db8::1]')?.canonical).toBe('https://[2001:db8::1]');
-    // Strict rejections
-    expect(parseMonokSafeOrigin('null')).toBeNull();
-    expect(parseMonokSafeOrigin('https://[::::]')).toBeNull();
-    expect(parseMonokSafeOrigin('https://[1::2::3]')).toBeNull();
-    expect(parseMonokSafeOrigin('https://[1:2:3:4:5:6:7:8:9]')).toBeNull();
-    expect(parseMonokSafeOrigin('https://example.com.')).toBeNull();
-    expect(parseMonokSafeOrigin('https://example.com:0443')).toBeNull();
-    expect(parseMonokSafeOrigin('http://example.com:00080')).toBeNull();
-    expect(parseMonokSafeOrigin('https://-bad.example.com')).toBeNull();
-    expect(parseMonokSafeOrigin('https://999.999.999.999')).toBeNull();
-    expect(parseMonokSafeOrigin('https://user:pass@example.com')).toBeNull();
-    expect(parseMonokSafeOrigin('https://example.com/path')).toBeNull();
-    expect(isMonokAllowedOrigin('https://example.com.evil.test', ['https://example.com'])).toBe(
-      false
-    );
-    expect(isMonokAllowedOrigin('null', ['null', 'https://example.com'])).toBe(false);
-
-    const badge = document.createElement(
-      MONOK_ORIGIN_TRUST_BADGE_TAG
-    ) as MonokOriginTrustBadgeElement;
-    badge.setAttribute('origin', 'HTTPS://Example.COM:443');
-    badge.setAttribute('allowlist', 'https://example.com, http://localhost:3000');
-    const originPart = document.createElement('span');
-    originPart.setAttribute('data-part', 'origin');
-    const statusPart = document.createElement('span');
-    statusPart.setAttribute('data-part', 'status');
-    badge.append(originPart, statusPart);
-    document.body.appendChild(badge);
-
-    expect(Array.from(badge.children)).toEqual([originPart, statusPart]);
-    expect(badge.getAttribute('data-scope')).toBe('origin-trust-badge');
-    expect(badge.getAttribute('data-valid')).toBe('true');
-    expect(badge.getAttribute('data-allowed')).toBe('true');
-    expect(badge.getAttribute('data-scheme')).toBe('https');
-    expect(badge.getAttribute('data-state')).toBe('trusted');
-    expect(originPart.textContent).toBe('https://example.com');
-    expect(statusPart.textContent).toBe('Trusted');
-
-    // Prefix spoof blocked
-    badge.setAttribute('origin', 'https://example.com.evil.test');
-    expect(badge.getAttribute('data-valid')).toBe('true');
-    expect(badge.getAttribute('data-allowed')).toBe('false');
-    expect(badge.getAttribute('data-state')).toBe('untrusted');
-    expect(statusPart.textContent).toBe('Untrusted');
-
-    // Opaque null / malformed IPv6 blocked as invalid
-    badge.setAttribute('origin', 'https://[::::]');
-    expect(badge.getAttribute('data-valid')).toBe('false');
-    expect(badge.getAttribute('data-allowed')).toBe('false');
-    expect(badge.getAttribute('data-state')).toBe('invalid');
-    expect(badge.hasAttribute('data-scheme')).toBe(false);
-    expect(originPart.textContent).toBe('Invalid origin');
-    expect(statusPart.textContent).toBe('Blocked');
-
-    // Idempotent registration & disconnected guard
-    expect(registerMonokOriginTrustBadge()).toBe(false);
-    badge.remove();
-    badge.setAttribute('origin', 'https://example.com');
-    expect(badge.getAttribute('data-state')).toBe('invalid');
-  });
-
-  it('hardens CRLF/C0 rejection and per-candidate specificity in accept-language & origin-trust badges (MUI-H-186)', () => {
-    // Reject C0/CRLF/DEL control chars before trimming
-    expect(parseMonokAcceptLanguage('en-US\r\nX-Inject: 1')).toEqual([]);
-    expect(parseMonokAcceptLanguage('en-US\x0b')).toEqual([]);
-    expect(parseMonokSafeOrigin('https://example.com\r\n')).toBeNull();
-    expect(parseMonokSafeOrigin('https://example.com\x00')).toBeNull();
-    expect(parseMonokSafeOrigin('https://example.com\x7f')).toBeNull();
-
-    // Candidate's own most-specific weight (zh-Hant-TW;q=0.8) must NOT be shadowed by wildcard `*` (q=1)
-    expect(
-      negotiateMonokLanguage('*, zh-Hant;q=0, zh-Hant-TW;q=0.8', ['zh-Hant-TW', 'de'])
-    ).toBe('de');
-    expect(
-      negotiateMonokLanguage('en-US;q=0.5, en;q=0.9', ['en-US', 'en-GB'])
-    ).toBe('en-GB');
-  });
-
-  it('audits W3C CSP Level 3 directives and script-src-elem/attr in mk-wc-csp-audit-badge', () => {
-    registerMonokCspAuditBadge();
-
-    const strict = "default-src 'self'; script-src 'self' 'nonce-abc'; object-src 'none'";
-    expect(parseMonokCspPolicy(strict)).toEqual([
-      { name: 'default-src', values: ["'self'"] },
-      { name: 'script-src', values: ["'self'", "'nonce-abc'"] },
-      { name: 'object-src', values: ["'none'"] },
-    ]);
-    expect(auditMonokCspPolicy(strict).isStrictSafe).toBe(true);
-
-    // First-wins duplicate handling per CSP Level 3 §2.2.1
-    const dup = "default-src 'self'; script-src 'none'; script-src 'unsafe-inline'";
-    expect(parseMonokCspPolicy(dup)).toEqual([
-      { name: 'default-src', values: ["'self'"] },
-      { name: 'script-src', values: ["'none'"] },
-    ]);
-    expect(auditMonokCspPolicy(dup).findings).toEqual([
-      { code: 'duplicate-directive', directive: 'script-src' },
-    ]);
-
-    // script-src-elem and script-src-attr bypass detection
-    const elemBypass = "default-src 'none'; script-src 'none'; script-src-elem 'unsafe-inline'";
-    expect(auditMonokCspPolicy(elemBypass).isStrictSafe).toBe(false);
-    expect(auditMonokCspPolicy(elemBypass).findings).toEqual([
-      { code: 'unsafe-inline-script', directive: 'script-src-elem' },
-    ]);
-    const attrBypass = "default-src 'none'; script-src-attr 'unsafe-eval' data:";
-    expect(auditMonokCspPolicy(attrBypass).findings.map((f) => `${f.directive}:${f.code}`)).toEqual(
-      ['script-src-attr:unsafe-eval-script', 'script-src-attr:data-script']
-    );
-
-    // Reject CRLF/NUL/DEL/C0 controls
-    expect(parseMonokCspPolicy("default-src 'self'\r\nX-Inject: 1")).toEqual([]);
-    expect(auditMonokCspPolicy("default-src 'self'\x00").isStrictSafe).toBe(false);
-    expect(auditMonokCspPolicy("default-src 'self'\x7f").isStrictSafe).toBe(false);
-
-    const badge = document.createElement(
-      MONOK_CSP_AUDIT_BADGE_TAG
-    ) as MonokCspAuditBadgeElement;
-    badge.setAttribute('policy', strict);
-    const statusPart = document.createElement('span');
-    statusPart.setAttribute('data-part', 'status');
-    const summaryPart = document.createElement('span');
-    summaryPart.setAttribute('data-part', 'summary');
-    badge.append(statusPart, summaryPart);
-    document.body.appendChild(badge);
-
-    expect(Array.from(badge.children)).toEqual([statusPart, summaryPart]);
-    expect(badge.getAttribute('data-scope')).toBe('csp-audit-badge');
-    expect(badge.getAttribute('data-state')).toBe('safe');
-    expect(badge.getAttribute('data-safe')).toBe('true');
-    expect(badge.getAttribute('data-finding-count')).toBe('0');
-    expect(badge.getAttribute('data-directive-count')).toBe('3');
-    expect(statusPart.textContent).toBe('Strict CSP');
-    expect(summaryPart.textContent).toBe('3 dirs');
-    expect(summaryPart.hidden).toBe(false);
-
-    badge.setAttribute('policy', "script-src 'unsafe-inline' * data:");
-    expect(badge.getAttribute('data-state')).toBe('unsafe');
-    expect(badge.getAttribute('data-safe')).toBe('false');
-    expect(badge.getAttribute('data-finding-count')).toBe('4');
-    expect(statusPart.textContent).toBe('4 findings');
-
-    // Singular grammar & empty host fallback
-    const emptyHost = document.createElement(
-      MONOK_CSP_AUDIT_BADGE_TAG
-    ) as MonokCspAuditBadgeElement;
-    emptyHost.setAttribute('policy', '');
-    document.body.appendChild(emptyHost);
-    expect(emptyHost.textContent).toBe('1 finding');
-
-    // Idempotent registration & disconnected guard
-    expect(registerMonokCspAuditBadge()).toBe(false);
-    badge.remove();
-    badge.setAttribute('policy', strict);
-    expect(badge.getAttribute('data-state')).toBe('unsafe');
-  });
-
-  it('parses RFC 9110 byte ranges and rejects invalid specs in mk-wc-range-header-badge', () => {
-    registerMonokRangeHeaderBadge();
-
-    expect(parseMonokByteRangeHeader('bytes=0-99', 1000)).toEqual({
-      start: 0,
-      end: 99,
-      length: 100,
-      contentRange: 'bytes 0-99/1000',
-    });
-    expect(parseMonokByteRangeHeader('bytes=500-', 1000)).toEqual({
-      start: 500,
-      end: 999,
-      length: 500,
-      contentRange: 'bytes 500-999/1000',
-    });
-    expect(parseMonokByteRangeHeader('bytes=-200', 1000)).toEqual({
-      start: 800,
-      end: 999,
-      length: 200,
-      contentRange: 'bytes 800-999/1000',
-    });
-    expect(parseMonokByteRangeHeader('bytes=900-5000', 1000)).toEqual({
-      start: 900,
-      end: 999,
-      length: 100,
-      contentRange: 'bytes 900-999/1000',
-    });
-    expect(parseMonokByteRangeHeader('bytes=-5000', 1000)).toEqual({
-      start: 0,
-      end: 999,
-      length: 1000,
-      contentRange: 'bytes 0-999/1000',
-    });
-
-    // Strict rejections
-    expect(parseMonokByteRangeHeader('items=0-10', 1000)).toBeNull();
-    expect(parseMonokByteRangeHeader('bytes=200-100', 1000)).toBeNull();
-    expect(parseMonokByteRangeHeader('bytes=1000-1200', 1000)).toBeNull();
-    expect(parseMonokByteRangeHeader('bytes=-', 1000)).toBeNull();
-    expect(parseMonokByteRangeHeader('bytes=-0', 1000)).toBeNull();
-    expect(parseMonokByteRangeHeader('bytes=0-99999999999999999999', 1000)).toBeNull();
-    expect(parseMonokByteRangeHeader('bytes=0-1, 2-3', 1000)).toBeNull();
-    expect(parseMonokByteRangeHeader('bytes=0-10\r\n', 1000)).toBeNull();
-    expect(parseMonokByteRangeHeader('bytes=0-10', 0)).toBeNull();
-
-    const badge = document.createElement(
-      MONOK_RANGE_HEADER_BADGE_TAG
-    ) as MonokRangeHeaderBadgeElement;
-    badge.setAttribute('header', 'bytes=0-99');
-    badge.setAttribute('total-length', '1000');
-    const rangePart = document.createElement('span');
-    rangePart.setAttribute('data-part', 'range');
-    const lengthPart = document.createElement('span');
-    lengthPart.setAttribute('data-part', 'length');
-    badge.append(rangePart, lengthPart);
-    document.body.appendChild(badge);
-
-    expect(Array.from(badge.children)).toEqual([rangePart, lengthPart]);
-    expect(badge.getAttribute('data-scope')).toBe('range-header-badge');
-    expect(badge.getAttribute('data-state')).toBe('valid');
-    expect(badge.getAttribute('data-valid')).toBe('true');
-    expect(badge.getAttribute('data-start')).toBe('0');
-    expect(badge.getAttribute('data-end')).toBe('99');
-    expect(badge.getAttribute('data-length')).toBe('100');
-    expect(rangePart.textContent).toBe('bytes 0-99/1000');
-    expect(lengthPart.textContent).toBe('100 B');
-    expect(lengthPart.hidden).toBe(false);
-
-    badge.setAttribute('header', 'bytes=-');
-    expect(badge.getAttribute('data-state')).toBe('invalid');
-    expect(badge.getAttribute('data-valid')).toBe('false');
-    expect(badge.hasAttribute('data-start')).toBe(false);
-    expect(rangePart.textContent).toBe('Invalid range');
-    expect(lengthPart.hidden).toBe(true);
-
-    // Idempotent registration & disconnected guard
-    expect(registerMonokRangeHeaderBadge()).toBe(false);
-    badge.remove();
-    badge.setAttribute('header', 'bytes=0-10');
-    expect(badge.getAttribute('data-state')).toBe('invalid');
-  });
-
-  it('hardens HTTP OWS trimming and data: prefix detection in csp-audit-badge & range-header-badge (MUI-H-192)', () => {
-    // Reject NBSP / non-ASCII whitespace rather than treating it as HTTP OWS
-    expect(parseMonokCspPolicy("default-src\u00a0'self'")).toEqual([]);
-    expect(auditMonokCspPolicy("default-src 'self'; script-src data:text/javascript,alert(1)").findings).toEqual([
-      { code: 'data-script', directive: 'script-src' },
-    ]);
-    expect(parseMonokByteRangeHeader('\u00a0bytes=0-10', 1000)).toBeNull();
-    expect(parseMonokByteRangeHeader('\ufeffbytes=0-10', 1000)).toBeNull();
-    expect(parseMonokByteRangeHeader('\tbytes=0-10\t', 1000)).toEqual({
-      start: 0,
-      end: 10,
-      length: 11,
-      contentRange: 'bytes 0-10/1000',
-    });
-  });
-
-  it('parses RFC 8288 Link headers with quote/angle awareness and scheme/control guards in mk-wc-link-rel-badge', () => {
-    registerMonokLinkRelBadge();
-
-    const header =
-      '<https://api.example.com/items?page=2,a;b=1>; rel="next preload"; title="Next, page", ' +
-      '<https://api.example.com/items?page=1>; rel="prev"; title="Back \\"1\\""';
-    expect(parseMonokLinkHeader(header)).toEqual([
-      { url: 'https://api.example.com/items?page=2,a;b=1', rel: 'next', title: 'Next, page' },
-      { url: 'https://api.example.com/items?page=2,a;b=1', rel: 'preload', title: 'Next, page' },
-      { url: 'https://api.example.com/items?page=1', rel: 'prev', title: 'Back "1"' },
-    ]);
-    expect(getMonokPaginationLinks(header)).toEqual({
-      next: 'https://api.example.com/items?page=2,a;b=1',
-      prev: 'https://api.example.com/items?page=1',
-      first: null,
-      last: null,
-    });
-
-    // Reject dangerous schemes (incl. obfuscated), CRLF/NUL/DEL, unclosed quotes, and nested angle brackets
-    expect(parseMonokLinkHeader('<javascript:alert(1)>; rel="next"')).toEqual([]);
-    expect(parseMonokLinkHeader('<java\tscript:alert(1)>; rel="next"')).toEqual([]);
-    expect(parseMonokLinkHeader('<data:text/html,hi>; rel="next"')).toEqual([]);
-    expect(parseMonokLinkHeader('<vbscript:msgbox(1)>; rel="next"')).toEqual([]);
-    expect(parseMonokLinkHeader('<https://a><https://b>; rel="next"')).toEqual([]);
-    expect(parseMonokLinkHeader('<https://example.com>; rel="next"\r\nX-Inject: 1')).toEqual([]);
-    expect(parseMonokLinkHeader('<https://example.com>; rel="next"\x00')).toEqual([]);
-    expect(parseMonokLinkHeader('<https://example.com>; rel="unterminated')).toEqual([]);
-    expect(parseMonokLinkHeader('<https://example.com/a>; rel="next"; rel="evil"')).toEqual([
-      { url: 'https://example.com/a', rel: 'next', title: null },
-    ]);
-
-    const badge = document.createElement(MONOK_LINK_REL_BADGE_TAG) as MonokLinkRelBadgeElement;
-    badge.setAttribute('header', header);
-    badge.setAttribute('rel', 'next');
-    const statusPart = document.createElement('span');
-    statusPart.setAttribute('data-part', 'status');
-    const summaryPart = document.createElement('span');
-    summaryPart.setAttribute('data-part', 'summary');
-    badge.append(statusPart, summaryPart);
-    document.body.appendChild(badge);
-
-    expect(Array.from(badge.children)).toEqual([statusPart, summaryPart]);
-    expect(badge.getAttribute('data-scope')).toBe('link-rel-badge');
-    expect(badge.getAttribute('data-state')).toBe('valid');
-    expect(badge.getAttribute('data-valid')).toBe('true');
-    expect(badge.getAttribute('data-link-count')).toBe('1');
-    expect(statusPart.textContent).toBe('rel=next');
-    expect(summaryPart.textContent).toBe('https://api.example.com/items?page=2,a;b=1');
-    expect(summaryPart.hidden).toBe(false);
-
-    badge.setAttribute('header', '<javascript:alert(1)>; rel="next"');
-    expect(badge.getAttribute('data-state')).toBe('invalid');
-    expect(badge.getAttribute('data-valid')).toBe('false');
-    expect(statusPart.textContent).toBe('Invalid link');
-    expect(summaryPart.hidden).toBe(true);
-
-    badge.setAttribute('header', '');
-    expect(badge.getAttribute('data-state')).toBe('empty');
-    expect(statusPart.textContent).toBe('No links');
-
-    // Idempotent registration & disconnected guard
-    expect(registerMonokLinkRelBadge()).toBe(false);
-    badge.remove();
-    badge.setAttribute('header', header);
-    expect(badge.getAttribute('data-state')).toBe('empty');
-  });
-
-  it('negotiates RFC 9110 Accept-Encoding in mk-wc-encoding-badge', () => {
-    registerMonokEncodingBadge();
-
-    expect(parseMonokAcceptEncoding('br;q=1.0, gzip;q=0.8, *;q=0')).toEqual([
-      { coding: 'br', quality: 1 },
-      { coding: 'gzip', quality: 0.8 },
-      { coding: '*', quality: 0 },
-    ]);
-    // Reject duplicate q=, CRLF/NUL, and non-empty malformed header fallback
-    expect(parseMonokAcceptEncoding('gzip;q=0.9;q=0.1, br;q=0.5')).toEqual([
-      { coding: 'br', quality: 0.5 },
-    ]);
-    expect(negotiateMonokContentEncoding('identity;q=0;q=0', ['br', 'gzip', 'identity'])).toBeNull();
-    expect(negotiateMonokContentEncoding('gzip\r\nX-Inject: 1', ['gzip'])).toBeNull();
-    expect(negotiateMonokContentEncoding('gzip\x00', ['gzip'])).toBeNull();
-    // Honor q=0 before *
-    expect(negotiateMonokContentEncoding('*, br;q=0', ['br', 'gzip'])).toBe('gzip');
-    expect(negotiateMonokContentEncoding('gzip, br', ['br', 'gzip'])).toBe('br');
-    expect(negotiateMonokContentEncoding('gzip, br', ['br', 'gzip'], { tieBreak: 'client' })).toBe('gzip');
-    expect(negotiateMonokContentEncoding('', ['br', 'gzip'])).toBeNull();
-    expect(negotiateMonokContentEncoding('', ['br', 'gzip', 'identity'])).toBe('identity');
-
-    const badge = document.createElement(MONOK_ENCODING_BADGE_TAG) as MonokEncodingBadgeElement;
-    badge.setAttribute('header', '*, br;q=0, identity;q=0');
-    badge.setAttribute('supported', 'br,gzip,identity');
-    const encodingPart = document.createElement('span');
-    encodingPart.setAttribute('data-part', 'encoding');
-    const statusPart = document.createElement('span');
-    statusPart.setAttribute('data-part', 'status');
-    badge.append(encodingPart, statusPart);
-    document.body.appendChild(badge);
-
-    expect(Array.from(badge.children)).toEqual([encodingPart, statusPart]);
-    expect(badge.getAttribute('data-scope')).toBe('encoding-badge');
-    expect(badge.getAttribute('data-state')).toBe('matched');
-    expect(badge.getAttribute('data-matched')).toBe('true');
-    expect(badge.getAttribute('data-encoding')).toBe('gzip');
-    expect(encodingPart.textContent).toBe('gzip');
-    expect(statusPart.textContent).toBe('Negotiated');
-
-    badge.setAttribute('header', 'br;q=0, gzip;q=0, identity;q=0');
-    expect(badge.getAttribute('data-state')).toBe('none');
-    expect(badge.getAttribute('data-matched')).toBe('false');
-    expect(badge.hasAttribute('data-encoding')).toBe(false);
-    expect(encodingPart.textContent).toBe('No match');
-    expect(statusPart.textContent).toBe('406');
-
-    // Idempotent registration & disconnected guard
-    expect(registerMonokEncodingBadge()).toBe(false);
-    badge.remove();
-    badge.setAttribute('header', 'br');
-    expect(badge.getAttribute('data-state')).toBe('none');
-  });
 });

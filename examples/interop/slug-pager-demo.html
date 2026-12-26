@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Monok UI — SlugPreview &amp; PageSlice Light DOM Interop Demo</title>
+    <title>Monok UI — PageSlice Light DOM Interop Demo</title>
     <link rel="stylesheet" href="../../design-packs/sculpted-solid/dist/index.css" />
     <style>
       *,
@@ -141,30 +141,6 @@
         flex-shrink: 0;
       }
 
-      mk-wc-slug-preview {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding-block: 3px;
-        padding-inline: 9px;
-        border: 1px solid var(--mk-solid-border);
-        border-radius: var(--mk-solid-radius-pill);
-        background: var(--mk-solid-surface);
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 12px;
-        font-weight: 600;
-        color: var(--mk-solid-fg-primary);
-        max-inline-size: 100%;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-
-      mk-wc-slug-preview[data-empty="true"] {
-        border-style: dashed;
-        color: var(--mk-solid-fg-secondary);
-      }
-
       mk-wc-page-slice {
         display: inline-flex;
         align-items: center;
@@ -201,7 +177,6 @@
         .sample-item,
         .ctl-btn,
         .field-input,
-        mk-wc-slug-preview,
         mk-wc-page-slice {
           background: Canvas;
           color: CanvasText;
@@ -221,8 +196,8 @@
     <main class="shell">
       <header class="topbar">
         <div>
-          <h1 class="page-title">SlugPreview &amp; PageSlice Interop</h1>
-          <p class="muted">Zero-Shadow-DOM Light DOM enhancers using Sculpted Solid tokens with zero backdrop-filter.</p>
+          <h1 class="page-title">PageSlice Interop</h1>
+          <p class="muted">Zero-Shadow-DOM Light DOM enhancer using Sculpted Solid tokens with zero backdrop-filter.</p>
         </div>
         <div class="row">
           <button type="button" class="ctl-btn" data-preset="crisp">Crisp</button>
@@ -232,36 +207,6 @@
           <button type="button" class="ctl-btn" id="dir-toggle">LTR / RTL</button>
         </div>
       </header>
-
-      <section class="card">
-        <h2>&lt;mk-wc-slug-preview&gt; (URL slug sanitization &amp; prefixing)</h2>
-        <div class="row">
-          <label for="slug-input" class="muted">Title:</label>
-          <input id="slug-input" class="field-input" type="text" value="Release Notes — Wave 48!" />
-          <button type="button" class="ctl-btn" id="prefix-toggle">Prefix: /docs/</button>
-          <button type="button" class="ctl-btn" id="maxlen-toggle">Max: 64</button>
-        </div>
-
-        <div class="sample-grid">
-          <div class="sample-item">
-            <span class="sample-name">Live output</span>
-            <mk-wc-slug-preview id="live-slug" source="Release Notes — Wave 48!" prefix="/docs/" max-length="64">
-              <span data-part="icon" aria-hidden="true">#</span>
-              <span data-part="value"></span>
-            </mk-wc-slug-preview>
-          </div>
-          <div class="sample-item">
-            <span class="sample-name">Default prefix</span>
-            <mk-wc-slug-preview source="Getting Started Guide"></mk-wc-slug-preview>
-          </div>
-          <div class="sample-item">
-            <span class="sample-name">Empty fallback</span>
-            <mk-wc-slug-preview><span>No slug</span></mk-wc-slug-preview>
-          </div>
-        </div>
-
-        <p class="log" id="slug-log">prefix=/docs/ · maxLength=64 · slug=release-notes-wave-48</p>
-      </section>
 
       <section class="card">
         <h2>&lt;mk-wc-page-slice&gt; (deterministic pagination range readout)</h2>
@@ -295,27 +240,15 @@
     </main>
 
     <script type="module">
-      import '../../packages/wc/dist/slug-preview-register.js';
       import '../../packages/wc/dist/page-slice-register.js';
 
       const root = document.documentElement;
-      const slugInput = document.getElementById('slug-input');
-      const liveSlug = document.getElementById('live-slug');
-      const prefixBtn = document.getElementById('prefix-toggle');
-      const maxlenBtn = document.getElementById('maxlen-toggle');
-      const slugLog = document.getElementById('slug-log');
-
       const liveSlice = document.getElementById('live-slice');
       const prevPageBtn = document.getElementById('prev-page-btn');
       const nextPageBtn = document.getElementById('next-page-btn');
       const sizeBtn = document.getElementById('size-toggle');
       const emptyBtn = document.getElementById('empty-toggle');
       const sliceLog = document.getElementById('slice-log');
-
-      const prefixes = ['/docs/', '/blog/', '/'];
-      let prefixIdx = 0;
-      const maxLens = [64, 18, 10];
-      let maxLenIdx = 0;
 
       let total = 42;
       let page = 2;
@@ -339,32 +272,6 @@
         const nextDir = root.getAttribute('dir') === 'rtl' ? 'ltr' : 'rtl';
         root.setAttribute('dir', nextDir);
         root.dir = nextDir;
-      });
-
-      const syncSlug = () => {
-        if (!liveSlug) return;
-        const prefix = prefixes[prefixIdx];
-        const maxLength = maxLens[maxLenIdx];
-        const source = slugInput ? slugInput.value : '';
-        liveSlug.setAttribute('source', source);
-        liveSlug.setAttribute('prefix', prefix);
-        liveSlug.setAttribute('max-length', String(maxLength));
-        if (prefixBtn) prefixBtn.textContent = `Prefix: ${prefix}`;
-        if (maxlenBtn) maxlenBtn.textContent = `Max: ${maxLength}`;
-        if (slugLog) {
-          const currentSlug = liveSlug.getAttribute('data-slug') ?? '';
-          slugLog.textContent = `prefix=${prefix} · maxLength=${maxLength} · slug=${currentSlug || '—'}`;
-        }
-      };
-
-      slugInput?.addEventListener('input', syncSlug);
-      prefixBtn?.addEventListener('click', () => {
-        prefixIdx = (prefixIdx + 1) % prefixes.length;
-        syncSlug();
-      });
-      maxlenBtn?.addEventListener('click', () => {
-        maxLenIdx = (maxLenIdx + 1) % maxLens.length;
-        syncSlug();
       });
 
       const syncSlice = () => {
@@ -401,7 +308,6 @@
         syncSlice();
       });
 
-      syncSlug();
       syncSlice();
     </script>
   </body>

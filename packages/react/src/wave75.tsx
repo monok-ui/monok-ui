@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { parseByteRangeHeader, resolveProgressLabel } from '@monok-ui/core';
+import { resolveProgressLabel } from '@monok-ui/core';
 
 export interface ProgressStatusBarProps {
   label: string;
@@ -46,29 +46,5 @@ export function ProgressStatusBar({
         />
       </div>
     </div>
-  );
-}
-
-export interface RangeHeaderBadgeProps {
-  header: string;
-  totalLength: number;
-  className?: string;
-}
-
-export function RangeHeaderBadge({
-  header,
-  totalLength,
-  className,
-}: RangeHeaderBadgeProps): React.ReactElement {
-  const resolved = parseByteRangeHeader(header, totalLength);
-  return (
-    <span
-      data-scope="range-header"
-      data-part="root"
-      data-valid={resolved ? 'true' : 'false'}
-      className={className}
-    >
-      {resolved ? resolved.contentRange : '416 Range Not Satisfiable'}
-    </span>
   );
 }

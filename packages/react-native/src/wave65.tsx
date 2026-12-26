@@ -1,5 +1,5 @@
 import React from 'react';
-import { formatDurationMs, maskEmail, maskLast4, maskSecret, parseSemver2 } from '@monok-ui/core';
+import { formatDurationMs, maskEmail, maskLast4, maskSecret } from '@monok-ui/core';
 import { getRnPrimitives } from './runtime.js';
 
 export interface MaskedValueTextRNProps {
@@ -32,22 +32,5 @@ export function DurationPillRN({
     View,
     { 'data-scope': 'rn-duration-pill' },
     React.createElement(Text, null, formatDurationMs(ms, { maxUnits, compact }))
-  );
-}
-
-export interface SemverBadgeRNProps {
-  version: string;
-}
-
-export function SemverBadgeRN({ version }: SemverBadgeRNProps): React.ReactElement {
-  const { View, Text } = getRnPrimitives();
-  const parsed = parseSemver2(version);
-  const label = parsed
-    ? `${parsed.core}${parsed.isPrerelease ? `-${parsed.prerelease.join('.')}` : ''}`
-    : version;
-  return React.createElement(
-    View,
-    { 'data-scope': 'rn-semver-badge', 'data-prerelease': parsed?.isPrerelease ? 'true' : 'false' },
-    React.createElement(Text, null, label)
   );
 }

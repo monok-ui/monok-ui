@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import {
-  auditCspPolicy,
   resolveSeparatorSemantics,
   type SeparatorOrientation,
 } from '@monok-ui/core';
@@ -29,24 +28,5 @@ export class MkSeparatorComponent {
       orientation: this.orientation,
       decorative: this.decorative,
     });
-  }
-}
-
-@Component({
-  selector: 'mk-csp-audit-badge',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<span data-scope="csp-policy" data-part="root" [attr.data-safe]="report.isStrictSafe ? 'true' : 'false'">{{ label }}</span>`,
-})
-export class MkCspAuditBadgeComponent {
-  @Input() policy = '';
-
-  get report() {
-    return auditCspPolicy(this.policy);
-  }
-
-  get label(): string {
-    const r = this.report;
-    return r.isStrictSafe ? 'CSP strict' : `CSP ${r.findings.length} issue(s)`;
   }
 }

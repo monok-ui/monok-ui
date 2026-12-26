@@ -1,5 +1,5 @@
 import { defineComponent, h, useId, type PropType } from 'vue';
-import { createNumberFieldMachine, negotiateLanguage } from '@monok-ui/core';
+import { createNumberFieldMachine } from '@monok-ui/core';
 import { isImeComposing } from '@monok-ui/dom';
 import { useMachine } from './use-machine.js';
 
@@ -135,29 +135,6 @@ export const MkNumberField = defineComponent({
             ),
           ]),
         ],
-      );
-    };
-  },
-});
-
-export const MkAcceptLanguageBadge = defineComponent({
-  name: 'MkAcceptLanguageBadge',
-  props: {
-    header: { type: String, required: true },
-    supported: { type: Array as PropType<readonly string[]>, required: true },
-    fallback: { type: String, default: undefined },
-  },
-  setup(props) {
-    return () => {
-      const matched = negotiateLanguage(props.header, props.supported, props.fallback);
-      return h(
-        'span',
-        {
-          'data-scope': 'accept-language',
-          'data-part': 'root',
-          'data-matched': matched ? 'true' : 'false',
-        },
-        matched ?? 'No match',
       );
     };
   },

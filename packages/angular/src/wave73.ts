@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, Input, OnChanges, OnDestroy, OnInit } from '@angular/core';
 import {
   createFieldsetMachine,
-  isAllowedOrigin,
   type FieldsetEvent,
   type FieldsetProps,
   type FieldsetSnapshot,
@@ -91,20 +90,5 @@ export class MkFieldsetGroupComponent implements OnInit, OnChanges, OnDestroy {
 
   ngOnDestroy(): void {
     this._bridge?.destroy();
-  }
-}
-
-@Component({
-  selector: 'mk-origin-trust-badge',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<span data-scope="safe-origin" data-part="root" [attr.data-allowed]="allowed ? 'true' : 'false'">{{ allowed ? 'Trusted origin' : 'Untrusted origin' }}</span>`,
-})
-export class MkOriginTrustBadgeComponent {
-  @Input() origin = '';
-  @Input() allowlist: readonly string[] = [];
-
-  get allowed(): boolean {
-    return isAllowedOrigin(this.origin, this.allowlist);
   }
 }

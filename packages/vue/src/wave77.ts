@@ -1,5 +1,5 @@
-import { defineComponent, h, type PropType } from 'vue';
-import { negotiateContentEncoding, resolveSkeletonA11y } from '@monok-ui/core';
+import { defineComponent, h } from 'vue';
+import { resolveSkeletonA11y } from '@monok-ui/core';
 
 export const MkSkeletonBlock = defineComponent({
   name: 'MkSkeletonBlock',
@@ -19,24 +19,6 @@ export const MkSkeletonBlock = defineComponent({
         'data-part': 'root',
         'data-decorative': a11y.decorative ? 'true' : 'false',
       });
-    };
-  },
-});
-
-export const MkEncodingBadge = defineComponent({
-  name: 'MkEncodingBadge',
-  props: {
-    acceptEncoding: { type: String, required: true },
-    supported: { type: Array as PropType<readonly string[]>, default: () => ['br', 'gzip', 'identity'] },
-  },
-  setup(props) {
-    return () => {
-      const chosen = negotiateContentEncoding(props.acceptEncoding, props.supported);
-      return h(
-        'span',
-        { 'data-scope': 'content-encoding', 'data-part': 'root', 'data-encoding': chosen ?? 'none' },
-        chosen ?? '406 Not Acceptable',
-      );
     };
   },
 });
