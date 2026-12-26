@@ -20,6 +20,7 @@ import {
   MONOK_COUNTDOWN_TAG,
   MONOK_CSV_PREVIEW_TAG,
   MONOK_DIALOG_TAG,
+  MONOK_DURATION_BADGE_TAG,
   MONOK_DISCLOSURE_GROUP_TAG,
   MONOK_EDITABLE_TAG,
   MONOK_EMPTY_STATE_TAG,
@@ -71,6 +72,7 @@ import {
   MONOK_TIMELINE_TAG,
   MONOK_TOOLBAR_TAG,
   MONOK_TOOLTIP_TAG,
+  MONOK_VERSION_BADGE_TAG,
   MONOK_WIZARD_TAG,
   registerMonokAccordion,
   registerMonokActionBar,
@@ -96,20 +98,25 @@ import {
   registerMonokEmptyState,
   registerMonokErrorSummary,
   clampMonokRatio,
+  compareMonokSemver2,
   computeMonokMeterStatus,
   computeMonokPageSlice,
   escapeMonokCsvCell,
+  formatMonokDurationMs,
   formatMonokFileSize,
   formatMonokMaskedValue,
   formatMonokPageSlice,
   formatMonokQueueStatus,
+  formatMonokSemver2,
   formatMonokShortcutChord,
   formatMonokSlugPreview,
   maskMonokEmail,
   maskMonokLast4,
   maskMonokSecret,
   needsMonokCsvFormulaNeutralization,
+  parseMonokSemver2,
   registerMonokCsvPreview,
+  registerMonokDurationBadge,
   registerMonokFieldset,
   registerMonokFileSize,
   registerMonokGridList,
@@ -157,6 +164,7 @@ import {
   registerMonokTimeline,
   registerMonokToolbar,
   registerMonokTooltip,
+  registerMonokVersionBadge,
   registerMonokWizard,
   sanitizeMonokFilename,
   serializeMonokCsvRow,
@@ -194,6 +202,7 @@ import {
   type MonokDialogElement,
   type MonokDisclosureGroupChangeDetail,
   type MonokDisclosureGroupElement,
+  type MonokDurationBadgeElement,
   type MonokEditableCancelDetail,
   type MonokEditableCommitDetail,
   type MonokEditableElement,
@@ -274,6 +283,7 @@ import {
   type MonokToolbarChangeDetail,
   type MonokToolbarElement,
   type MonokTooltipElement,
+  type MonokVersionBadgeElement,
   type MonokWizardElement,
   type MonokWizardStepChangeDetail,
 } from './index.js';
@@ -6962,5 +6972,231 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     el.remove();
     el.setAttribute('value', '85');
     expect(el.getAttribute('data-percent')).toBe('40');
+  });
+
+  it('formats humanized millisecond durations with compact/verbose modes and max-units on mk-wc-duration-badge', () => {
+    registerMonokDurationBadge();
+    expect(formatMonokDurationMs(0)).toBe('0ms');
+    expect(formatMonokDurationMs(0, { compact: false })).toBe('0 ms');
+    expect(formatMonokDurationMs(90_500)).toBe('1m 30s');
+    expect(formatMonokDurationMs(90_500, { maxUnits: 3 })).toBe('1m 30s 500ms');
+    expect(formatMonokDurationMs(90_500, { compact: false, maxUnits: 2 })).toBe('1 min 30 sec');
+    expect(formatMonokDurationMs(90_061_000, { maxUnits: 2 })).toBe('1d 1h');
+
+    const el = document.createElement(MONOK_DURATION_BADGE_TAG) as MonokDurationBadgeElement;
+    el.setAttribute('ms', '90500');
+    document.body.appendChild(el);
+
+    expect(el.getAttribute('data-scope')).toBe('duration-badge');
+    expect(el.getAttribute('data-compact')).toBe('true');
+    expect(el.getAttribute('data-max-units')).toBe('2');
+    expect(el.getAttribute('data-ms')).toBe('90500');
+    expect(el.getAttribute('data-valid')).toBe('true');
+    expect(el.getAttribute('title')).toBe('90500 ms');
+    expect(el.getAttribute('aria-label')).toBe('1m 30s (90500 ms)');
+    expect(el.textContent).toBe('1m 30s');
+
+    el.setAttribute('compact', 'false');
+    el.setAttribute('max-units', '3');
+    expect(el.compact).toBe(false);
+    expect(el.maxUnits).toBe(3);
+    expect(el.textContent).toBe('1 min 30 sec 500 ms');
+    expect(el.getAttribute('aria-label')).toBe('1 min 30 sec 500 ms (90500 ms)');
+  });
+
+  it('guards non-finite and negative durations cleanly on mk-wc-duration-badge', () => {
+    registerMonokDurationBadge();
+    expect(formatMonokDurationMs(Number.NaN)).toBe('0ms');
+    expect(formatMonokDurationMs(Number.POSITIVE_INFINITY)).toBe('0ms');
+    expect(formatMonokDurationMs(-5_200)).toBe('5s 200ms');
+
+    const el = document.createElement(MONOK_DURATION_BADGE_TAG) as MonokDurationBadgeElement;
+    el.setAttribute('ms', 'NaN');
+    document.body.appendChild(el);
+
+    expect(el.getAttribute('data-valid')).toBe('false');
+    expect(el.getAttribute('data-ms')).toBe('0');
+    expect(el.getAttribute('title')).toBe('0 ms');
+    expect(el.getAttribute('aria-label')).toBe('0ms (0 ms)');
+    expect(el.textContent).toBe('0ms');
+
+    el.setAttribute('ms', '-5200.9');
+    expect(el.ms).toBe(5200);
+    expect(el.getAttribute('data-valid')).toBe('true');
+    expect(el.getAttribute('title')).toBe('5200 ms');
+    expect(el.textContent).toBe('5s 200ms');
+
+    el.setAttribute('ms', 'Infinity');
+    expect(el.getAttribute('data-valid')).toBe('false');
+    expect(el.textContent).toBe('0ms');
+  });
+
+  it('updates [data-part="label"] non-destructively and preserves hand-authored title/aria-label and empty host children on mk-wc-duration-badge', () => {
+    registerMonokDurationBadge();
+    const el = document.createElement(MONOK_DURATION_BADGE_TAG) as MonokDurationBadgeElement;
+    el.setAttribute('ms', '125000');
+    el.setAttribute('title', 'Custom latency tooltip');
+    el.setAttribute('aria-label', 'Request latency');
+
+    const icon = document.createElement('span');
+    icon.setAttribute('data-part', 'icon');
+    const label = document.createElement('span');
+    label.setAttribute('data-part', 'label');
+    el.append(icon, label);
+    document.body.appendChild(el);
+
+    expect(el.children[0]).toBe(icon);
+    expect(el.children[1]).toBe(label);
+    expect(el.getAttribute('title')).toBe('Custom latency tooltip');
+    expect(el.getAttribute('aria-label')).toBe('Request latency');
+    expect(label.textContent).toBe('2m 5s');
+
+    el.setAttribute('ms', '3600000');
+    expect(label.textContent).toBe('1h');
+
+    const fallbackHost = document.createElement(
+      MONOK_DURATION_BADGE_TAG
+    ) as MonokDurationBadgeElement;
+    const fallback = document.createElement('span');
+    fallback.textContent = 'No duration';
+    fallbackHost.appendChild(fallback);
+    document.body.appendChild(fallbackHost);
+    expect(fallbackHost.firstChild).toBe(fallback);
+    expect(fallbackHost.getAttribute('data-empty')).toBe('true');
+    expect(fallbackHost.hasAttribute('title')).toBe(false);
+  });
+
+  it('guards disconnected attributeChangedCallback and registers idempotently on mk-wc-duration-badge', () => {
+    expect(registerMonokDurationBadge()).toBe(false);
+    const el = document.createElement(MONOK_DURATION_BADGE_TAG) as MonokDurationBadgeElement;
+    el.setAttribute('ms', '65000');
+    expect(el.getAttribute('data-scope')).toBeNull();
+    expect(el.hasAttribute('title')).toBe(false);
+    expect(el.textContent).toBe('');
+
+    document.body.appendChild(el);
+    expect(el.getAttribute('data-scope')).toBe('duration-badge');
+    expect(el.textContent).toBe('1m 5s');
+
+    el.remove();
+    el.setAttribute('ms', '120000');
+    expect(el.textContent).toBe('1m 5s');
+  });
+
+  it('parses and compares SemVer 2.0.0 strings and stamps data-prerelease and aria-label on mk-wc-version-badge', () => {
+    registerMonokVersionBadge();
+    const parsed = parseMonokSemver2('v2.1.0-beta.10+sha.abc123');
+    expect(parsed).toEqual({
+      major: 2,
+      minor: 1,
+      patch: 0,
+      core: '2.1.0',
+      prerelease: ['beta', '10'],
+      build: 'sha.abc123',
+      isPrerelease: true,
+    });
+    expect(formatMonokSemver2(parsed!)).toBe('2.1.0-beta.10+sha.abc123');
+    expect(compareMonokSemver2('1.0.0-alpha.2', '1.0.0-alpha.10')).toBe(-1);
+    expect(compareMonokSemver2('1.0.0-1', '1.0.0-alpha')).toBe(-1);
+    expect(compareMonokSemver2('1.0.0-rc.1', '1.0.0')).toBe(-1);
+    expect(compareMonokSemver2('1.0.0+build.1', '1.0.0+build.2')).toBe(0);
+    expect(compareMonokSemver2('invalid', '1.0.0')).toBeNull();
+
+    const el = document.createElement(MONOK_VERSION_BADGE_TAG) as MonokVersionBadgeElement;
+    el.setAttribute('version', 'v2.1.0-beta.10+sha.abc123');
+    document.body.appendChild(el);
+
+    expect(el.getAttribute('data-scope')).toBe('version-badge');
+    expect(el.getAttribute('data-prerelease')).toBe('true');
+    expect(el.getAttribute('data-valid')).toBe('true');
+    expect(el.getAttribute('data-core')).toBe('2.1.0');
+    expect(el.getAttribute('data-build')).toBe('sha.abc123');
+    expect(el.getAttribute('aria-label')).toBe('Version 2.1.0, prerelease beta.10, build sha.abc123');
+    expect(el.textContent).toBe('2.1.0-beta.10+sha.abc123');
+
+    el.setAttribute('version', '2.1.0');
+    expect(el.getAttribute('data-prerelease')).toBe('false');
+    expect(el.hasAttribute('data-build')).toBe(false);
+    expect(el.getAttribute('aria-label')).toBe('Version 2.1.0');
+    expect(el.textContent).toBe('2.1.0');
+  });
+
+  it('splits dimmed +build metadata into [data-part="build"] when present on mk-wc-version-badge', () => {
+    registerMonokVersionBadge();
+    const el = document.createElement(MONOK_VERSION_BADGE_TAG) as MonokVersionBadgeElement;
+    el.setAttribute('version', '1.4.0-rc.1+20261226');
+
+    const label = document.createElement('span');
+    label.setAttribute('data-part', 'label');
+    const build = document.createElement('span');
+    build.setAttribute('data-part', 'build');
+    el.append(label, build);
+    document.body.appendChild(el);
+
+    expect(el.children[0]).toBe(label);
+    expect(el.children[1]).toBe(build);
+    expect(label.textContent).toBe('1.4.0-rc.1');
+    expect(build.textContent).toBe('+20261226');
+    expect(build.hidden).toBe(false);
+    expect(build.getAttribute('data-dimmed')).toBe('true');
+
+    el.setAttribute('version', '1.4.0');
+    expect(label.textContent).toBe('1.4.0');
+    expect(build.textContent).toBe('');
+    expect(build.hidden).toBe(true);
+    expect(build.hasAttribute('data-dimmed')).toBe(false);
+
+    const singleLabel = document.createElement(
+      MONOK_VERSION_BADGE_TAG
+    ) as MonokVersionBadgeElement;
+    singleLabel.setAttribute('version', '3.0.0+exp.5114f85');
+    const onlyLabel = document.createElement('span');
+    onlyLabel.setAttribute('data-part', 'label');
+    singleLabel.appendChild(onlyLabel);
+    document.body.appendChild(singleLabel);
+    expect(onlyLabel.textContent).toBe('3.0.0+exp.5114f85');
+  });
+
+  it('handles invalid SemVer strings and preserves host children when version is absent on mk-wc-version-badge', () => {
+    registerMonokVersionBadge();
+    const fallbackHost = document.createElement(
+      MONOK_VERSION_BADGE_TAG
+    ) as MonokVersionBadgeElement;
+    const fallback = document.createElement('span');
+    fallback.textContent = 'Unversioned';
+    fallbackHost.appendChild(fallback);
+    document.body.appendChild(fallbackHost);
+
+    expect(fallbackHost.firstChild).toBe(fallback);
+    expect(fallbackHost.getAttribute('data-empty')).toBe('true');
+    expect(fallbackHost.hasAttribute('data-prerelease')).toBe(false);
+
+    const invalid = document.createElement(MONOK_VERSION_BADGE_TAG) as MonokVersionBadgeElement;
+    invalid.setAttribute('version', 'not-a-semver');
+    invalid.setAttribute('aria-label', 'Custom release tag');
+    document.body.appendChild(invalid);
+
+    expect(invalid.getAttribute('data-valid')).toBe('false');
+    expect(invalid.getAttribute('data-prerelease')).toBe('false');
+    expect(invalid.getAttribute('aria-label')).toBe('Custom release tag');
+    expect(invalid.textContent).toBe('not-a-semver');
+  });
+
+  it('guards disconnected attributeChangedCallback and registers idempotently on mk-wc-version-badge', () => {
+    expect(registerMonokVersionBadge()).toBe(false);
+    const el = document.createElement(MONOK_VERSION_BADGE_TAG) as MonokVersionBadgeElement;
+    el.setAttribute('version', '1.2.3-alpha.1');
+    expect(el.getAttribute('data-scope')).toBeNull();
+    expect(el.hasAttribute('data-prerelease')).toBe(false);
+    expect(el.textContent).toBe('');
+
+    document.body.appendChild(el);
+    expect(el.getAttribute('data-scope')).toBe('version-badge');
+    expect(el.getAttribute('data-prerelease')).toBe('true');
+    expect(el.textContent).toBe('1.2.3-alpha.1');
+
+    el.remove();
+    el.setAttribute('version', '2.0.0');
+    expect(el.textContent).toBe('1.2.3-alpha.1');
   });
 });

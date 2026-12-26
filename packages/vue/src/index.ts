@@ -50,3 +50,6 @@ export * from './wave62.js';
 export * from './wave63.js';
 export * from './wave64.js';
 export * from './wave65.js';
+export * from './wave66.js';
+export * from './wave67.js';
+export * from './wave68.js';

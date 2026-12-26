@@ -113,3 +113,4 @@ Hard-won cross-platform invariants and failure modes for Monok UI. Read before m
 - **macOS Tahoe Kotlin JVM smoke runner**: Invoke `$(dirname "$KOTLINC")/kotlin` (instead of bare `java -cp ...`) so `kotlin-stdlib.jar` is always on the runtime classpath alongside `android-36/android.jar`.
 - **Bridge import audits (`MUI-P-317`)**: Whenever adding a new `Monok*Service` module, verify top-level imports match usage in `MonokRnNativeModule.kt`, `utssdk/app-ios/index.uts`, and `utssdk/app-android/index.uts`.
 - **React Native test helper name**: Use `setRnPrimitives(...)` (not `registerRnPrimitives`) from `@monok-ui/react-native` and restore `setRnPrimitives(null)` after SSR tests.
+- **V8 `Date.parse('-5')` trap (`retry-after.ts`)**: Node/V8 parses `'-5'` as May 1, 2001 instead of `NaN`. Always reject `/^[+-]?\d+(?:\.\d+)?$/` before falling through from RFC 9110 `delta-seconds` to `Date.parse(...)`.

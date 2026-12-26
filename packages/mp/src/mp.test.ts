@@ -46,11 +46,13 @@ import {
   clampIsoDate,
   clampMpRatio,
   clampStepValue,
+  compareMpSemver2,
   computeMpMeterStatus,
   formatCompactNumber,
   formatCountdownTime,
   formatCurrency,
   formatMpBytes,
+  formatMpDurationMs,
   formatMpRelativeTime,
   formatMpShortcutBinding,
   formatMpStopwatchMs,
@@ -67,6 +69,7 @@ import {
   maskMpSecret,
   normalizeMpHexColor,
   normalizeMpShortcutBinding,
+  parseMpSemver2,
   pickMpReadableCheckColor,
   pointerMpAngleFromCenter,
   resolveMpNavigationRailMode,
@@ -3608,5 +3611,95 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     expect(computeMpMeterStatus({ value: 10, low: 20, high: 80, optimum: 95 })).toBe('even-less-good');
     expect(computeMpMeterStatus({ value: 90, min: 0, max: 100, low: 60, high: 40, optimum: 200 })).toBe('optimum');
     expect(computeMpMeterStatus({ value: 10, min: 0, max: 100, low: 60, high: 40, optimum: 200 })).toBe('even-less-good');
+  });
+
+  it('formats compact millisecond durations with default maxUnits=2 in formatMpDurationMs', () => {
+    expect(formatMpDurationMs(0)).toBe('0ms');
+    expect(formatMpDurationMs(45)).toBe('45ms');
+    expect(formatMpDurationMs(1_500)).toBe('1s 500ms');
+    expect(formatMpDurationMs(90_500)).toBe('1m 30s');
+    expect(formatMpDurationMs(3_661_000)).toBe('1h 1m');
+    expect(formatMpDurationMs(90_061_000)).toBe('1d 1h');
+  });
+
+  it('supports verbose mode and custom maxUnits in formatMpDurationMs', () => {
+    expect(formatMpDurationMs(0, { compact: false })).toBe('0 ms');
+    expect(formatMpDurationMs(90_500, { compact: false })).toBe('1 min 30 sec');
+    expect(formatMpDurationMs(90_500, { maxUnits: 3 })).toBe('1m 30s 500ms');
+    expect(formatMpDurationMs(90_500, { compact: false, maxUnits: 3 })).toBe('1 min 30 sec 500 ms');
+    expect(formatMpDurationMs(90_061_000, { compact: false, maxUnits: 4 })).toBe('1 day 1 hr 1 min 1 sec');
+  });
+
+  it('guards non-finite and invalid maxUnits values in formatMpDurationMs', () => {
+    expect(formatMpDurationMs(Number.NaN)).toBe('0ms');
+    expect(formatMpDurationMs(Number.POSITIVE_INFINITY)).toBe('0ms');
+    expect(formatMpDurationMs(Number.NEGATIVE_INFINITY)).toBe('0ms');
+    expect(formatMpDurationMs(90_500, { maxUnits: 0 })).toBe('1m 30s');
+    expect(formatMpDurationMs(90_500, { maxUnits: -2 })).toBe('1m 30s');
+    expect(formatMpDurationMs(90_500, { maxUnits: Number.NaN })).toBe('1m 30s');
+  });
+
+  it('uses absolute floored magnitude for negative and fractional values in formatMpDurationMs', () => {
+    expect(formatMpDurationMs(-90_500.9)).toBe('1m 30s');
+    expect(formatMpDurationMs(-0.4)).toBe('0ms');
+    expect(formatMpDurationMs(1_999.9)).toBe('1s 999ms');
+  });
+
+  it('parses valid SemVer 2.0.0 strings with optional v-prefix, prerelease, and build in parseMpSemver2', () => {
+    expect(parseMpSemver2('1.2.3')).toEqual({
+      major: 1,
+      minor: 2,
+      patch: 3,
+      core: '1.2.3',
+      prerelease: [],
+      build: null,
+      isPrerelease: false,
+    });
+    expect(parseMpSemver2('  v2.0.1-alpha.1+build.42  ')).toEqual({
+      major: 2,
+      minor: 0,
+      patch: 1,
+      core: '2.0.1',
+      prerelease: ['alpha', '1'],
+      build: 'build.42',
+      isPrerelease: true,
+    });
+    expect(parseMpSemver2('V0.0.0-rc.1+')).toEqual({
+      major: 0,
+      minor: 0,
+      patch: 0,
+      core: '0.0.0',
+      prerelease: ['rc', '1'],
+      build: null,
+      isPrerelease: true,
+    });
+  });
+
+  it('rejects malformed SemVer 2.0.0 strings in parseMpSemver2', () => {
+    expect(parseMpSemver2('')).toBeNull();
+    expect(parseMpSemver2('1.2')).toBeNull();
+    expect(parseMpSemver2('1.2.3.4')).toBeNull();
+    expect(parseMpSemver2('1.a.3')).toBeNull();
+    expect(parseMpSemver2('1.2.3-alpha..1')).toBeNull();
+    expect(parseMpSemver2('1.2.3-alpha.')).toBeNull();
+  });
+
+  it('compares SemVer 2.0.0 precedence per spec in compareMpSemver2', () => {
+    expect(compareMpSemver2('1.0.0', '2.0.0')).toBe(-1);
+    expect(compareMpSemver2('2.1.0', '2.0.9')).toBe(1);
+    expect(compareMpSemver2('1.0.0-alpha', '1.0.0')).toBe(-1);
+    expect(compareMpSemver2('1.0.0-alpha', '1.0.0-alpha.1')).toBe(-1);
+    expect(compareMpSemver2('1.0.0-alpha.1', '1.0.0-alpha.beta')).toBe(-1);
+    expect(compareMpSemver2('1.0.0-beta', '1.0.0-beta.2')).toBe(-1);
+    expect(compareMpSemver2('1.0.0-beta.2', '1.0.0-beta.11')).toBe(-1);
+    expect(compareMpSemver2('1.0.0-beta.11', '1.0.0-rc.1')).toBe(-1);
+    expect(compareMpSemver2('1.0.0-rc.1', '1.0.0')).toBe(-1);
+  });
+
+  it('ignores build metadata and returns null for invalid operands in compareMpSemver2', () => {
+    expect(compareMpSemver2('1.0.0+20130313', '1.0.0+exp.sha.5114f85')).toBe(0);
+    expect(compareMpSemver2('v1.0.0-alpha.1+a', '1.0.0-alpha.1+b')).toBe(0);
+    expect(compareMpSemver2('bad', '1.0.0')).toBeNull();
+    expect(compareMpSemver2('1.0.0', 'bad')).toBeNull();
   });
 });

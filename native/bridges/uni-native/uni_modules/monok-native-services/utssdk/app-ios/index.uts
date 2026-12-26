@@ -83,7 +83,10 @@ import {
   SanitizeFilename,
   EscapeCsvCell,
   FormatDurationMs,
-  CompareSemver2
+  CompareSemver2,
+  ParseRetryAfterSeconds,
+  ParseJsonPointer,
+  EncodeBase64UrlUtf8
 } from '../interface.uts';
 import {
   MonokHapticsService,
@@ -129,6 +132,9 @@ import {
   MonokCsvEscapeService,
   MonokDurationService,
   MonokSemverService,
+  MonokRetryAfterService,
+  MonokJsonPointerService,
+  MonokBase64UrlService,
   MonokThemePayload as SwiftThemePayload
 } from 'MonokNativeCore';
 
@@ -701,4 +707,16 @@ export const formatDurationMs: FormatDurationMs = function (valueMs: number, max
 
 export const compareSemver2: CompareSemver2 = function (lhs: string, rhs: string): number | null {
   return MonokSemverService.compare(lhs, rhs);
+};
+
+export const parseRetryAfterSeconds: ParseRetryAfterSeconds = function (raw: string, maxSeconds: number = 86400): number | null {
+  return MonokRetryAfterService.parseDeltaSeconds(raw, maxSeconds: maxSeconds.toInt());
+};
+
+export const parseJsonPointer: ParseJsonPointer = function (pointer: string): string[] | null {
+  return MonokJsonPointerService.parse(pointer);
+};
+
+export const encodeBase64UrlUtf8: EncodeBase64UrlUtf8 = function (raw: string): string {
+  return MonokBase64UrlService.encodeUtf8(raw);
 };

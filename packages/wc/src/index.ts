@@ -482,3 +482,19 @@ export {
   type MonokRatioResult,
   type MonokMeterStatusInput,
 } from './quota-ratio.js';
+export {
+  MONOK_DURATION_BADGE_TAG,
+  MonokDurationBadgeElement,
+  formatMonokDurationMs,
+  registerMonokDurationBadge,
+  type MonokFormatDurationOptions,
+} from './duration-badge.js';
+export {
+  MONOK_VERSION_BADGE_TAG,
+  MonokVersionBadgeElement,
+  parseMonokSemver2,
+  compareMonokSemver2,
+  formatMonokSemver2,
+  registerMonokVersionBadge,
+  type MonokParsedSemver2,
+} from './version-badge.js';

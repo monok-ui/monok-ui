@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/retry-after",
+  "name": "RFC 9110 Retry-After Banner",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Zero-DOM RFC 9110 Retry-After parser (delta-seconds + HTTP-date with clock-skew clamping, native parity with MonokRetryAfterService #36) paired with RetryAfterBanner and ShellSnippetBlock across React, Vue, and Angular.",
+    "useWhen": [
+      "Displaying rate-limit backoff notices after HTTP 429 or 503 responses"
+    ],
+    "avoidWhen": [
+      "Static API quota gauges without throttling headers (use @community/api-rate-limit-card)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "core-es2022",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./retry-after" },
+      "features": ["zero-dom", "rfc-9110", "clock-skew-clamped"]
+    },
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave66" },
+      "features": ["retry-after-banner", "shell-snippet-block"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave66" },
+      "features": ["retry-after-banner", "shell-snippet-block"]
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "subpath": "./wave66" },
+      "features": ["retry-after-banner", "shell-snippet-block", "standalone-component"]
+    }
+  ]
+}

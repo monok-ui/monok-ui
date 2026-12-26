@@ -407,6 +407,9 @@ export interface MonokRnNativeModuleInterface {
   escapeCsvCell?(raw: string, neutralizeFormulas?: boolean): string;
   formatDurationMs?(valueMs: number, maxUnits?: number, compact?: boolean): string;
   compareSemver2?(lhs: string, rhs: string): -1 | 0 | 1 | null;
+  parseRetryAfterSeconds?(raw: string, maxSeconds?: number): number | null;
+  parseJsonPointer?(pointer: string): string[] | null;
+  encodeBase64UrlUtf8?(raw: string): string;
   addListener?(
     eventName: 'onActionSheetEvent',
     listener: (event: ActionSheetEvent) => void
@@ -1756,8 +1759,12 @@ export function formatNativeDurationMs(
 const RN_SV_NUM = /^\d+$/;
 
 function parseRnSemver2(raw: string): { major: number; minor: number; patch: number; pre: string[] } | null {
-  const cleaned = raw.trim().replace(/^[vV]/, '').split('+', 1)[0] ?? '';
+  const rawNoV = raw.trim().replace(/^[vV]/, '');
+  const plusIdx = rawNoV.indexOf('+');
+  if (plusIdx >= 0 && plusIdx + 1 === rawNoV.length) return null;
+  const cleaned = plusIdx >= 0 ? rawNoV.slice(0, plusIdx) : rawNoV;
   const dashIdx = cleaned.indexOf('-');
+  if (dashIdx >= 0 && dashIdx + 1 === cleaned.length) return null;
   const coreStr = dashIdx >= 0 ? cleaned.slice(0, dashIdx) : cleaned;
   const preStr = dashIdx >= 0 ? cleaned.slice(dashIdx + 1) : '';
   const parts = coreStr.split('.');
@@ -1804,4 +1811,94 @@ export function compareNativeSemver2(
     return x < y ? -1 : 1;
   }
   return a.pre.length === b.pre.length ? 0 : a.pre.length < b.pre.length ? -1 : 1;
+}
+
+/**
+ * RFC 9110 `Retry-After` `delta-seconds` parser matching Swift/Kotlin `MonokRetryAfterService` (#36).
+ */
+export function parseNativeRetryAfterSeconds(
+  raw: string,
+  maxSeconds = 86_400,
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): number | null {
+  if (isNativeServiceAvailable(bridge) && bridge?.parseRetryAfterSeconds) {
+    try {
+      return bridge.parseRetryAfterSeconds(raw, maxSeconds);
+    } catch {
+      // Fall through to pure JS parser.
+    }
+  }
+  const trimmed = raw.trim();
+  if (!/^\d+$/.test(trimmed)) return null;
+  const parsed = Number(trimmed);
+  const cap = Number.isFinite(maxSeconds) && maxSeconds >= 0 ? Math.floor(maxSeconds) : 86_400;
+  if (!Number.isFinite(parsed)) return cap;
+  return Math.min(cap, Math.max(0, parsed));
+}
+
+const RN_JP_FORBIDDEN = new Set(['__proto__', 'constructor', 'prototype']);
+
+/**
+ * RFC 6901 JSON Pointer parser with prototype-pollution key rejection matching `MonokJsonPointerService` (#37).
+ */
+export function parseNativeJsonPointer(
+  pointer: string,
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): string[] | null {
+  if (isNativeServiceAvailable(bridge) && bridge?.parseJsonPointer) {
+    try {
+      return bridge.parseJsonPointer(pointer);
+    } catch {
+      // Fall through to pure JS parser.
+    }
+  }
+  if (pointer === '') return [];
+  if (!pointer.startsWith('/')) return null;
+  const tokens = pointer.slice(1).split('/').map((t) => t.replace(/~1/g, '/').replace(/~0/g, '~'));
+  if (tokens.some((t) => RN_JP_FORBIDDEN.has(t))) return null;
+  return tokens;
+}
+
+const RN_B64U_ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+
+/**
+ * Pure zero-Buffer RFC 4648 Base64URL UTF-8 encoder matching `MonokBase64UrlService` (#38).
+ */
+export function encodeNativeBase64UrlUtf8(
+  raw: string,
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): string {
+  if (isNativeServiceAvailable(bridge) && bridge?.encodeBase64UrlUtf8) {
+    try {
+      return bridge.encodeBase64UrlUtf8(raw);
+    } catch {
+      // Fall through to pure JS encoder.
+    }
+  }
+  const bytes: number[] = [];
+  for (let i = 0; i < raw.length; i += 1) {
+    let cp = raw.charCodeAt(i);
+    if (cp >= 0xd800 && cp <= 0xdbff && i + 1 < raw.length) {
+      const n = raw.charCodeAt(i + 1);
+      if (n >= 0xdc00 && n <= 0xdfff) {
+        cp = 0x10000 + ((cp - 0xd800) << 10) + (n - 0xdc00);
+        i += 1;
+      }
+    }
+    if (cp <= 0x7f) bytes.push(cp);
+    else if (cp <= 0x7ff) bytes.push(0xc0 | (cp >> 6), 0x80 | (cp & 0x3f));
+    else if (cp <= 0xffff) bytes.push(0xe0 | (cp >> 12), 0x80 | ((cp >> 6) & 0x3f), 0x80 | (cp & 0x3f));
+    else bytes.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 0x3f), 0x80 | ((cp >> 6) & 0x3f), 0x80 | (cp & 0x3f));
+  }
+  let out = '';
+  for (let i = 0; i < bytes.length; i += 3) {
+    const b0 = bytes[i]!;
+    const h1 = i + 1 < bytes.length;
+    const h2 = i + 2 < bytes.length;
+    const v = (b0 << 16) | ((h1 ? bytes[i + 1]! : 0) << 8) | (h2 ? bytes[i + 2]! : 0);
+    out += RN_B64U_ALPHA[(v >> 18) & 63]! + RN_B64U_ALPHA[(v >> 12) & 63]!;
+    if (h1) out += RN_B64U_ALPHA[(v >> 6) & 63]!;
+    if (h2) out += RN_B64U_ALPHA[v & 63]!;
+  }
+  return out;
 }

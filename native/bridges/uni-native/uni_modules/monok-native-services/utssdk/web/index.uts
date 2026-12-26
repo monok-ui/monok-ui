@@ -76,7 +76,10 @@ import {
   SanitizeFilename,
   EscapeCsvCell,
   FormatDurationMs,
-  CompareSemver2
+  CompareSemver2,
+  ParseRetryAfterSeconds,
+  ParseJsonPointer,
+  EncodeBase64UrlUtf8
 } from '../interface.uts';
 
 export const triggerHaptic: TriggerHaptic = function (_style: MonokHapticStyle): boolean {
@@ -488,11 +491,16 @@ export const formatDurationMs: FormatDurationMs = function (valueMs: number, max
 
 export const compareSemver2: CompareSemver2 = function (lhs: string, rhs: string): number | null {
   const parse = (raw: string): { core: number[]; pre: string[] } | null => {
-    const cleaned = raw.trim().replace(/^[vV]/, '').split('+')[0] ?? '';
+    const rawNoV = raw.trim().replace(/^[vV]/, '');
+    const plus = rawNoV.indexOf('+');
+    if (plus >= 0 && plus + 1 === rawNoV.length) return null;
+    const cleaned = plus >= 0 ? rawNoV.slice(0, plus) : rawNoV;
     const dash = cleaned.indexOf('-');
+    if (dash >= 0 && dash + 1 === cleaned.length) return null;
     const c = (dash >= 0 ? cleaned.slice(0, dash) : cleaned).split('.');
     if (c.length !== 3 || !c.every((p) => /^\d+$/.test(p))) return null;
-    const pre = dash >= 0 && dash + 1 < cleaned.length ? cleaned.slice(dash + 1).split('.') : [];
+    const pre = dash >= 0 ? cleaned.slice(dash + 1).split('.') : [];
+    if (pre.some((id) => id.length === 0)) return null;
     return { core: c.map((p) => Number(p)), pre };
   };
   const a = parse(lhs);
@@ -517,4 +525,50 @@ export const compareSemver2: CompareSemver2 = function (lhs: string, rhs: string
     return x < y ? -1 : 1;
   }
   return a.pre.length === b.pre.length ? 0 : a.pre.length < b.pre.length ? -1 : 1;
+};
+
+export const parseRetryAfterSeconds: ParseRetryAfterSeconds = function (raw: string, maxSeconds: number = 86400): number | null {
+  const trimmed = raw.trim();
+  if (!/^\d+$/.test(trimmed)) return null;
+  const parsed = Number(trimmed);
+  const cap = Math.max(0, Math.floor(maxSeconds));
+  return Number.isFinite(parsed) ? Math.min(cap, Math.max(0, parsed)) : cap;
+};
+
+export const parseJsonPointer: ParseJsonPointer = function (pointer: string): string[] | null {
+  if (pointer === '') return [];
+  if (!pointer.startsWith('/')) return null;
+  const tokens = pointer.slice(1).split('/').map((t) => t.replace(/~1/g, '/').replace(/~0/g, '~'));
+  if (tokens.some((t) => ['__proto__', 'constructor', 'prototype'].includes(t))) return null;
+  return tokens;
+};
+
+export const encodeBase64UrlUtf8: EncodeBase64UrlUtf8 = function (raw: string): string {
+  const alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+  const bytes: number[] = [];
+  for (let i = 0; i < raw.length; i += 1) {
+    let cp = raw.charCodeAt(i);
+    if (cp >= 0xd800 && cp <= 0xdbff && i + 1 < raw.length) {
+      const n = raw.charCodeAt(i + 1);
+      if (n >= 0xdc00 && n <= 0xdfff) {
+        cp = 0x10000 + ((cp - 0xd800) << 10) + (n - 0xdc00);
+        i += 1;
+      }
+    }
+    if (cp <= 0x7f) bytes.push(cp);
+    else if (cp <= 0x7ff) bytes.push(0xc0 | (cp >> 6), 0x80 | (cp & 0x3f));
+    else if (cp <= 0xffff) bytes.push(0xe0 | (cp >> 12), 0x80 | ((cp >> 6) & 0x3f), 0x80 | (cp & 0x3f));
+    else bytes.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 0x3f), 0x80 | ((cp >> 6) & 0x3f), 0x80 | (cp & 0x3f));
+  }
+  let out = '';
+  for (let i = 0; i < bytes.length; i += 3) {
+    const b0 = bytes[i]!;
+    const h1 = i + 1 < bytes.length;
+    const h2 = i + 2 < bytes.length;
+    const v = (b0 << 16) | ((h1 ? bytes[i + 1]! : 0) << 8) | (h2 ? bytes[i + 2]! : 0);
+    out += alpha[(v >> 18) & 63]! + alpha[(v >> 12) & 63]!;
+    if (h1) out += alpha[(v >> 6) & 63]!;
+    if (h2) out += alpha[v & 63]!;
+  }
+  return out;
 };

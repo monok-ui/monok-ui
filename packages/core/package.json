@@ -530,6 +530,30 @@
     "./file-accept": {
       "types": "./dist/machines/file-accept.d.ts",
       "import": "./dist/machines/file-accept.js"
+    },
+    "./retry-after": {
+      "types": "./dist/machines/retry-after.d.ts",
+      "import": "./dist/machines/retry-after.js"
+    },
+    "./shell-quote": {
+      "types": "./dist/machines/shell-quote.d.ts",
+      "import": "./dist/machines/shell-quote.js"
+    },
+    "./json-pointer": {
+      "types": "./dist/machines/json-pointer.d.ts",
+      "import": "./dist/machines/json-pointer.js"
+    },
+    "./external-link-rel": {
+      "types": "./dist/machines/external-link-rel.d.ts",
+      "import": "./dist/machines/external-link-rel.js"
+    },
+    "./base64-url": {
+      "types": "./dist/machines/base64-url.d.ts",
+      "import": "./dist/machines/base64-url.js"
+    },
+    "./csp-nonce": {
+      "types": "./dist/machines/csp-nonce.d.ts",
+      "import": "./dist/machines/csp-nonce.js"
     }
   },
   "scripts": {

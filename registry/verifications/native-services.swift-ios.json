@@ -14,7 +14,7 @@
   "checks": {
     "swift-test": {
       "status": "pass",
-      "detail": "36/36 XCTest unit tests passed in 0.017s on macOS Tahoe (warning-free Swift 6, 35/35 modules milestone incl. SemverService)"
+      "detail": "39/39 XCTest unit tests passed in 0.017s on macOS Tahoe (warning-free Swift 6, 38/38 modules incl. Base64UrlService)"
     },
     "ios-simulator-build": {
       "status": "pass",

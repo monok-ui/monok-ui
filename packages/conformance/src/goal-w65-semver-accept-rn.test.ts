@@ -22,6 +22,9 @@ describe('Wave 65: SemVer 2.0.0, File Accept, 55 CSS & RN Wave 65 (MUI-P-329 / M
     expect(compareSemver2('1.0.0+a', '1.0.0+b')).toBe(0);
     expect(compareSemver2('1.0.0', '2.0.0-beta')).toBe(-1);
     expect(compareSemver2('bad', '1.0.0')).toBeNull();
+    expect(parseSemver2('1.2.3-')).toBeNull();
+    expect(parseSemver2('1.2.3+')).toBeNull();
+    expect(parseSemver2('1.2.3-alpha.')).toBeNull();
   });
 
   it('matches advisory client-side MIME and extension patterns', () => {

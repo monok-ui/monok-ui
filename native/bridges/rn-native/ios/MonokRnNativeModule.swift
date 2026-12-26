@@ -548,5 +548,17 @@ public final class MonokRnNativeModule: Module {
         Function("compareSemver2") { (lhs: String, rhs: String) -> Int? in
             return MonokSemverService.compare(lhs, rhs)
         }
+
+        Function("parseRetryAfterSeconds") { (raw: String, maxSeconds: Int?) -> Int? in
+            return MonokRetryAfterService.parseDeltaSeconds(raw, maxSeconds: maxSeconds ?? 86_400)
+        }
+
+        Function("parseJsonPointer") { (pointer: String) -> [String]? in
+            return MonokJsonPointerService.parse(pointer)
+        }
+
+        Function("encodeBase64UrlUtf8") { (raw: String) -> String in
+            return MonokBase64UrlService.encodeUtf8(raw)
+        }
     }
 }

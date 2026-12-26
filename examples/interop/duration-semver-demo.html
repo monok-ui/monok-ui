@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en" data-mk-design="solid" data-mk-preset="crisp" data-mk-mode="light" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Monok UI — DurationBadge &amp; VersionBadge Light DOM Interop Demo</title>
+    <link rel="stylesheet" href="../../design-packs/sculpted-solid/dist/index.css" />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding-block: 36px;
+        padding-inline: 20px;
+        background: var(--mk-solid-canvas);
+        color: var(--mk-solid-fg-primary);
+        font-family: var(--mk-solid-font-sans);
+        line-height: 1.5;
+      }
+
+      .shell {
+        max-inline-size: 920px;
+        margin-inline: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .card {
+        background: var(--mk-solid-surface);
+        border: 1px solid var(--mk-solid-border);
+        border-radius: var(--mk-solid-radius-card);
+        box-shadow: var(--mk-solid-shadow-card);
+        padding-block: 20px;
+        padding-inline: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .card h2 {
+        margin: 0;
+        font-size: 16px;
+        letter-spacing: -0.02em;
+      }
+
+      .page-title {
+        margin: 0;
+        font-size: 22px;
+        letter-spacing: -0.03em;
+      }
+
+      .muted {
+        margin: 0;
+        font-size: 13px;
+        color: var(--mk-solid-fg-secondary);
+      }
+
+      .ctl-btn {
+        appearance: none;
+        padding-block: 6px;
+        padding-inline: 12px;
+        border: 1px solid var(--mk-solid-border);
+        border-radius: var(--mk-solid-radius-button);
+        background: var(--mk-solid-surface);
+        color: var(--mk-solid-fg-primary);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+
+      .ctl-btn:hover {
+        background: var(--mk-solid-well);
+      }
+
+      .ctl-btn:focus-visible {
+        outline: 2px solid var(--mk-solid-accent);
+        outline-offset: 2px;
+      }
+
+      .field-input {
+        padding-block: 6px;
+        padding-inline: 10px;
+        border: 1px solid var(--mk-solid-border);
+        border-radius: var(--mk-solid-radius-button);
+        background: var(--mk-solid-surface);
+        color: var(--mk-solid-fg-primary);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 13px;
+        inline-size: 240px;
+      }
+
+      .field-input:focus-visible {
+        outline: 2px solid var(--mk-solid-accent);
+        outline-offset: 2px;
+      }
+
+      .sample-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 12px;
+      }
+
+      .sample-item {
+        padding-block: 12px;
+        padding-inline: 14px;
+        border: 1px solid var(--mk-solid-hairline);
+        border-radius: var(--mk-solid-radius-inner);
+        background: var(--mk-solid-well);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        min-inline-size: 0;
+      }
+
+      .sample-name {
+        font-size: 13px;
+        color: var(--mk-solid-fg-secondary);
+        flex-shrink: 0;
+      }
+
+      mk-wc-duration-badge,
+      mk-wc-version-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding-block: 3px;
+        padding-inline: 9px;
+        border: 1px solid var(--mk-solid-border);
+        border-radius: var(--mk-solid-radius-pill);
+        background: var(--mk-solid-surface);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: var(--mk-solid-fg-primary);
+        white-space: nowrap;
+      }
+
+      mk-wc-duration-badge[data-compact="false"] {
+        font-family: var(--mk-solid-font-sans);
+      }
+
+      mk-wc-version-badge[data-prerelease="true"] {
+        border-color: var(--mk-solid-accent);
+      }
+
+      mk-wc-version-badge [data-part="build"] {
+        color: var(--mk-solid-fg-secondary);
+        font-weight: 500;
+      }
+
+      mk-wc-duration-badge[data-valid="false"],
+      mk-wc-duration-badge[data-empty="true"],
+      mk-wc-version-badge[data-valid="false"],
+      mk-wc-version-badge[data-empty="true"] {
+        border-style: dashed;
+        color: var(--mk-solid-fg-secondary);
+      }
+
+      .log {
+        margin: 0;
+        font-size: 12px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        color: var(--mk-solid-fg-secondary);
+        padding-block: 8px;
+        padding-inline: 10px;
+        border-radius: var(--mk-solid-radius-inner);
+        background: var(--mk-solid-well);
+      }
+
+      @media (forced-colors: active) {
+        .card,
+        .sample-item,
+        .ctl-btn,
+        .field-input,
+        mk-wc-duration-badge,
+        mk-wc-version-badge {
+          background: Canvas;
+          color: CanvasText;
+          border-color: CanvasText;
+          box-shadow: none;
+        }
+
+        mk-wc-version-badge [data-part="build"] {
+          color: GrayText;
+        }
+
+        .ctl-btn:focus-visible,
+        .field-input:focus-visible {
+          outline: 2px solid Highlight;
+          outline-offset: 2px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1 class="page-title">DurationBadge &amp; VersionBadge Interop</h1>
+          <p class="muted">Zero-Shadow-DOM Light DOM enhancers using Sculpted Solid tokens with zero backdrop-filter.</p>
+        </div>
+        <div class="row">
+          <button type="button" class="ctl-btn" data-preset="crisp">Crisp</button>
+          <button type="button" class="ctl-btn" data-preset="matte">Matte</button>
+          <button type="button" class="ctl-btn" data-preset="warm">Warm</button>
+          <button type="button" class="ctl-btn" id="mode-toggle">Light / Dark</button>
+          <button type="button" class="ctl-btn" id="dir-toggle">LTR / RTL</button>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>&lt;mk-wc-duration-badge&gt; (humanized ms formatting &amp; exact tooltip)</h2>
+        <div class="row">
+          <label for="ms-input" class="muted">ms:</label>
+          <input id="ms-input" class="field-input" type="text" value="90500" />
+          <button type="button" class="ctl-btn" id="compact-toggle">Compact: true</button>
+          <button type="button" class="ctl-btn" id="units-toggle">Max units: 2</button>
+          <button type="button" class="ctl-btn" id="ms-day-btn">1d 1h 1m</button>
+          <button type="button" class="ctl-btn" id="ms-nan-btn">NaN guard</button>
+        </div>
+
+        <div class="sample-grid">
+          <div class="sample-item">
+            <span class="sample-name">Live badge</span>
+            <mk-wc-duration-badge id="live-duration" ms="90500" max-units="2" compact="true">
+              <span data-part="label"></span>
+            </mk-wc-duration-badge>
+          </div>
+          <div class="sample-item">
+            <span class="sample-name">Verbose host</span>
+            <mk-wc-duration-badge ms="3661000" max-units="3" compact="false"></mk-wc-duration-badge>
+          </div>
+          <div class="sample-item">
+            <span class="sample-name">Empty fallback</span>
+            <mk-wc-duration-badge><span>No timing</span></mk-wc-duration-badge>
+          </div>
+        </div>
+
+        <p class="log" id="duration-log">ms=90500 · formatted=1m 30s · compact=true · maxUnits=2</p>
+      </section>
+
+      <section class="card">
+        <h2>&lt;mk-wc-version-badge&gt; (SemVer 2.0.0 parsing &amp; dimmed +build metadata)</h2>
+        <div class="row">
+          <label for="version-input" class="muted">Version:</label>
+          <input id="version-input" class="field-input" type="text" value="v2.1.0-beta.10+sha.abc123" />
+          <button type="button" class="ctl-btn" id="ver-stable-btn">Stable</button>
+          <button type="button" class="ctl-btn" id="ver-rc-btn">RC + build</button>
+          <button type="button" class="ctl-btn" id="ver-bad-btn">Invalid</button>
+        </div>
+
+        <div class="sample-grid">
+          <div class="sample-item">
+            <span class="sample-name">Split +build</span>
+            <mk-wc-version-badge id="live-version" version="v2.1.0-beta.10+sha.abc123">
+              <span data-part="label"></span>
+              <span data-part="build"></span>
+            </mk-wc-version-badge>
+          </div>
+          <div class="sample-item">
+            <span class="sample-name">Stable release</span>
+            <mk-wc-version-badge version="2.4.0"></mk-wc-version-badge>
+          </div>
+          <div class="sample-item">
+            <span class="sample-name">Empty fallback</span>
+            <mk-wc-version-badge><span>Unversioned</span></mk-wc-version-badge>
+          </div>
+        </div>
+
+        <p class="log" id="version-log">valid=true · prerelease=true · core=2.1.0 · build=sha.abc123</p>
+      </section>
+    </main>
+
+    <script type="module">
+      import '../../packages/wc/dist/duration-badge-register.js';
+      import '../../packages/wc/dist/version-badge-register.js';
+
+      const root = document.documentElement;
+      const msInput = document.getElementById('ms-input');
+      const liveDuration = document.getElementById('live-duration');
+      const compactBtn = document.getElementById('compact-toggle');
+      const unitsBtn = document.getElementById('units-toggle');
+      const msDayBtn = document.getElementById('ms-day-btn');
+      const msNanBtn = document.getElementById('ms-nan-btn');
+      const durationLog = document.getElementById('duration-log');
+
+      const versionInput = document.getElementById('version-input');
+      const liveVersion = document.getElementById('live-version');
+      const verStableBtn = document.getElementById('ver-stable-btn');
+      const verRcBtn = document.getElementById('ver-rc-btn');
+      const verBadBtn = document.getElementById('ver-bad-btn');
+      const versionLog = document.getElementById('version-log');
+
+      let compact = true;
+      const unitChoices = [1, 2, 3, 4];
+      let unitIdx = 1;
+
+      for (const btn of document.querySelectorAll('[data-preset]')) {
+        btn.addEventListener('click', () => {
+          root.setAttribute('data-mk-preset', btn.getAttribute('data-preset'));
+        });
+      }
+
+      document.getElementById('mode-toggle')?.addEventListener('click', () => {
+        root.setAttribute(
+          'data-mk-mode',
+          root.getAttribute('data-mk-mode') === 'light' ? 'dark' : 'light'
+        );
+      });
+
+      document.getElementById('dir-toggle')?.addEventListener('click', () => {
+        const nextDir = root.getAttribute('dir') === 'rtl' ? 'ltr' : 'rtl';
+        root.setAttribute('dir', nextDir);
+        root.dir = nextDir;
+      });
+
+      const syncDuration = () => {
+        if (!liveDuration) return;
+        const raw = msInput ? msInput.value : '0';
+        const maxUnits = unitChoices[unitIdx];
+        liveDuration.setAttribute('ms', raw);
+        liveDuration.setAttribute('compact', compact ? 'true' : 'false');
+        liveDuration.setAttribute('max-units', String(maxUnits));
+        if (compactBtn) compactBtn.textContent = `Compact: ${compact}`;
+        if (unitsBtn) unitsBtn.textContent = `Max units: ${maxUnits}`;
+        if (durationLog) {
+          const safeMs = liveDuration.getAttribute('data-ms') ?? '0';
+          const formatted = liveDuration.getAttribute('data-formatted') ?? '0ms';
+          const valid = liveDuration.getAttribute('data-valid') ?? 'true';
+          durationLog.textContent = `ms=${safeMs} · valid=${valid} · formatted=${formatted} · compact=${compact} · maxUnits=${maxUnits}`;
+        }
+      };
+
+      msInput?.addEventListener('input', syncDuration);
+      compactBtn?.addEventListener('click', () => {
+        compact = !compact;
+        syncDuration();
+      });
+      unitsBtn?.addEventListener('click', () => {
+        unitIdx = (unitIdx + 1) % unitChoices.length;
+        syncDuration();
+      });
+      msDayBtn?.addEventListener('click', () => {
+        if (msInput) msInput.value = '90061000';
+        syncDuration();
+      });
+      msNanBtn?.addEventListener('click', () => {
+        if (msInput) msInput.value = 'NaN';
+        syncDuration();
+      });
+
+      const syncVersion = () => {
+        if (!liveVersion) return;
+        const raw = versionInput ? versionInput.value : '';
+        liveVersion.setAttribute('version', raw);
+        if (versionLog) {
+          const valid = liveVersion.getAttribute('data-valid') ?? 'false';
+          const pre = liveVersion.getAttribute('data-prerelease') ?? 'false';
+          const core = liveVersion.getAttribute('data-core') ?? '—';
+          const build = liveVersion.getAttribute('data-build') ?? 'none';
+          versionLog.textContent = `valid=${valid} · prerelease=${pre} · core=${core} · build=${build}`;
+        }
+      };
+
+      versionInput?.addEventListener('input', syncVersion);
+      verStableBtn?.addEventListener('click', () => {
+        if (versionInput) versionInput.value = '2.4.0';
+        syncVersion();
+      });
+      verRcBtn?.addEventListener('click', () => {
+        if (versionInput) versionInput.value = '1.5.0-rc.2+20261226';
+        syncVersion();
+      });
+      verBadBtn?.addEventListener('click', () => {
+        if (versionInput) versionInput.value = 'not-a-semver';
+        syncVersion();
+      });
+
+      syncDuration();
+      syncVersion();
+    </script>
+  </body>
+</html>

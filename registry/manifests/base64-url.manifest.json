@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/base64-url",
+  "name": "RFC 4648 Base64URL Token Pill",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Pure zero-DOM ES2022 RFC 4648 Base64URL UTF-8 codec (zero Buffer/btoa/atob/TextEncoder globals, native parity with MonokBase64UrlService #38) paired with EncodedTokenPill and CspNonceBadge across React, Vue, and Angular.",
+    "useWhen": [
+      "Encoding URL-safe tokens, query payloads, or state parameters consistently across browsers, Node, Hermes, and WeChat Mini-Programs"
+    ],
+    "avoidWhen": [
+      "Cryptographic hashing or signing (use @monok/native-services MonokCryptoService)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "core-es2022",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./base64-url" },
+      "features": ["zero-dom", "rfc-4648", "utf8-safe", "zero-globals", "native-parity"]
+    },
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave68" },
+      "features": ["encoded-token-pill", "csp-nonce-badge"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave68" },
+      "features": ["encoded-token-pill", "csp-nonce-badge"]
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "subpath": "./wave68" },
+      "features": ["encoded-token-pill", "csp-nonce-badge", "standalone-component"]
+    }
+  ]
+}

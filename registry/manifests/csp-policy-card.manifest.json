@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1",
+  "id": "@community/csp-policy-card",
+  "name": "CSP Policy Card",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok Community Example",
+  "repository": "https://github.com/monok-ui-community/csp-policy-card",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "39th independent community template (500+ preview targets milestone!): zero-blur Content-Security-Policy directive card showing enforcing vs report-only mode pill, strict nonce flag, violation count, RTL logical CSS, and forced-colors mode.",
+    "useWhen": [
+      "Summarizing CSP Level 3 directive enforcement and violation telemetry inside security dashboards"
+    ],
+    "avoidWhen": [
+      "Validating individual nonce entropy strings (use @monok/csp-nonce)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/csp-policy-card/react-web/CspPolicyCard.tsx",
+          "target": "src/components/monok/CspPolicyCard.tsx",
+          "sha256": "55ab6d9474c8a51b3b2469455f60b0cae69b0546ffd3aa7ec47e0030734bdd0a"
+        },
+        {
+          "source": "sources/csp-policy-card/react-web/csp-policy-card.css",
+          "target": "src/components/monok/csp-policy-card.css",
+          "sha256": "c8377602488686514f8b01336a97148ff0ed23260f564230407f76bca0769874"
+        }
+      ],
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["zero-core-coupling", "csp-directive-card", "rtl-logical-css", "forced-colors-hcm"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/csp-policy-card/vue-web/CspPolicyCard.vue",
+          "target": "src/components/monok/CspPolicyCard.vue",
+          "sha256": "cb18d2e9cdec238a0227d36ecfbae701e330e254e745fbcc5fe69e9d2685676b"
+        },
+        {
+          "source": "sources/csp-policy-card/react-web/csp-policy-card.css",
+          "target": "src/components/monok/csp-policy-card.css",
+          "sha256": "c8377602488686514f8b01336a97148ff0ed23260f564230407f76bca0769874"
+        }
+      ],
+      "peerDependencies": { "vue": "^3.5.0" },
+      "features": ["zero-core-coupling", "csp-directive-card", "rtl-logical-css", "forced-colors-hcm"]
+    }
+  ]
+}

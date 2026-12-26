@@ -411,6 +411,31 @@ fun main() {
     assertEq("sv-build-ignored", 0, MonokSemverService.compare("1.0.0+build.1", "1.0.0+build.2"))
     assertEq("sv-vprefix", 1, MonokSemverService.compare("v2.0.0", "1.9.9"))
     assertEq("sv-invalid", null, MonokSemverService.compare("bad", "1.0.0"))
+    assertEq("sv-trail-dash", null, MonokSemverService.parse("1.2.3-"))
+    assertEq("sv-trail-plus", null, MonokSemverService.parse("1.2.3+"))
 
-    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=206")
+    // RFC 9110 Retry-After delta-seconds parser (#36)
+    assertEq("ra-120", 120, MonokRetryAfterService.parseDeltaSeconds("120"))
+    assertEq("ra-zero", 0, MonokRetryAfterService.parseDeltaSeconds("  0 "))
+    assertEq("ra-cap", 300, MonokRetryAfterService.parseDeltaSeconds("999999", maxSeconds = 300))
+    assertEq("ra-neg", null, MonokRetryAfterService.parseDeltaSeconds("-5"))
+    assertEq("ra-bad", null, MonokRetryAfterService.parseDeltaSeconds("12s"))
+
+    // RFC 6901 JSON Pointer & prototype-pollution guard (#37)
+    assertEq("jp-escape", "a~1b~0c", MonokJsonPointerService.escapeToken("a/b~c"))
+    assertEq("jp-order", "~1", MonokJsonPointerService.unescapeToken("~01"))
+    assertEq("jp-parse", listOf("a/b", "c~d"), MonokJsonPointerService.parse("/a~1b/c~0d"))
+    assertEq("jp-proto", null, MonokJsonPointerService.parse("/__proto__/x"))
+    assertEq("jp-ctor", null, MonokJsonPointerService.parse("/constructor/prototype"))
+    assertEq("jp-noslash", null, MonokJsonPointerService.parse("no-slash"))
+
+    // RFC 4648 Base64URL UTF-8 codec (#38)
+    val b64 = MonokBase64UrlService.encodeUtf8("Hello, 世界! 👋")
+    assertEq("b64-nopad", false, b64.contains("="))
+    assertEq("b64-url-plus", false, b64.contains("+"))
+    assertEq("b64-url-slash", false, b64.contains("/"))
+    assertEq("b64-roundtrip", "Hello, 世界! 👋", MonokBase64UrlService.decodeUtf8(b64))
+    assertEq("b64-invalid-len", null, MonokBase64UrlService.decodeUtf8("a"))
+
+    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=224")
 }

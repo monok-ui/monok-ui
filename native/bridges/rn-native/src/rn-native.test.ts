@@ -10,6 +10,7 @@ import {
   createNativeKeepAwakeService,
   createNativeOrientationService,
   createNativeScreenSecurityService,
+  encodeNativeBase64UrlUtf8,
   escapeSafeCsvCell,
   formatNativeDurationMs,
   getNativeAccessibilitySnapshot,
@@ -25,6 +26,8 @@ import {
   isNativeServiceAvailable,
   maskPrivacyValue,
   openSafeExternalUrl,
+  parseNativeRetryAfterSeconds,
+  parseNativeJsonPointer,
   parseSafeDeepLink,
   parseStrictIsoDate,
   presentNativeActionSheet,
@@ -889,5 +892,28 @@ describe('@monok-ui/rn-native', () => {
     expect(compareNativeSemver2('1.0.0-1', '1.0.0-alpha', null)).toBe(-1);
     expect(compareNativeSemver2('1.0.0+build.1', '1.0.0+build.2', null)).toBe(0);
     expect(compareNativeSemver2('bad', '1.0.0', null)).toBeNull();
+    expect(compareNativeSemver2('1.2.3-', '1.2.3', null)).toBeNull();
+    expect(compareNativeSemver2('1.2.3+', '1.2.3', null)).toBeNull();
+  });
+
+  it('parses and clamps RFC 9110 Retry-After delta-seconds identically to MonokRetryAfterService (#36)', () => {
+    expect(parseNativeRetryAfterSeconds('120', 86_400, null)).toBe(120);
+    expect(parseNativeRetryAfterSeconds('  0 ', 86_400, null)).toBe(0);
+    expect(parseNativeRetryAfterSeconds('999999', 300, null)).toBe(300);
+    expect(parseNativeRetryAfterSeconds('-5', 86_400, null)).toBeNull();
+    expect(parseNativeRetryAfterSeconds('12s', 86_400, null)).toBeNull();
+  });
+
+  it('parses RFC 6901 JSON Pointers and rejects prototype-pollution keys (#37)', () => {
+    expect(parseNativeJsonPointer('/a~1b/~01', null)).toEqual(['a/b', '~1']);
+    expect(parseNativeJsonPointer('/__proto__/x', null)).toBeNull();
+    expect(parseNativeJsonPointer('/constructor/prototype', null)).toBeNull();
+    expect(parseNativeJsonPointer('bad', null)).toBeNull();
+  });
+
+  it('encodes RFC 4648 Base64URL UTF-8 identically to MonokBase64UrlService (#38)', () => {
+    const out = encodeNativeBase64UrlUtf8('Hello, 世界! 👋', null);
+    expect(out).toBe('SGVsbG8sIOS4lueVjCEg8J-Riw');
+    expect(out).not.toMatch(/[=+/]/);
   });
 });

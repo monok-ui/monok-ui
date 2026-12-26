@@ -204,6 +204,14 @@
       "types": "./dist/ratio-clamp.d.ts",
       "import": "./dist/ratio-clamp.js"
     },
+    "./duration-format": {
+      "types": "./dist/duration-format.d.ts",
+      "import": "./dist/duration-format.js"
+    },
+    "./semver-2": {
+      "types": "./dist/semver-2.d.ts",
+      "import": "./dist/semver-2.js"
+    },
     "./sfc/*": "./sfc/*"
   },
   "scripts": {

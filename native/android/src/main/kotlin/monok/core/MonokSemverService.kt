@@ -21,10 +21,12 @@ object MonokSemverService {
         var s = raw.trim()
         if (s.startsWith("v") || s.startsWith("V")) s = s.substring(1)
         val plusIdx = s.indexOf('+')
+        if (plusIdx >= 0 && plusIdx + 1 == s.length) return null
         val coreAndPre = if (plusIdx >= 0) s.substring(0, plusIdx) else s
-        val build = if (plusIdx >= 0 && plusIdx + 1 < s.length) s.substring(plusIdx + 1) else null
+        val build = if (plusIdx >= 0) s.substring(plusIdx + 1) else null
 
         val dashIdx = coreAndPre.indexOf('-')
+        if (dashIdx >= 0 && dashIdx + 1 == coreAndPre.length) return null
         val coreStr = if (dashIdx >= 0) coreAndPre.substring(0, dashIdx) else coreAndPre
         val preStr = if (dashIdx >= 0) coreAndPre.substring(dashIdx + 1) else ""
 

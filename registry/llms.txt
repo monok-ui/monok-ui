@@ -4,7 +4,7 @@
 > Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
 
 Generated: 2026-12-26T00:00:00.000Z
-Total Indexed Items: 210
+Total Indexed Items: 219
 
 ## AI Discovery & Installation
 
@@ -86,6 +86,14 @@ Total Indexed Items: 210
 - Targets: react/web (source, preview); vue/web (source, preview)
 - Manifest: `manifests/audit-log-entry.manifest.json`
 
+### @monok/base64-url (RFC 4648 Base64URL Token Pill v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Pure zero-DOM ES2022 RFC 4648 Base64URL UTF-8 codec (zero Buffer/btoa/atob/TextEncoder globals, native parity with MonokBase64UrlService #38) paired with EncodedTokenPill and CspNonceBadge across React, Vue, and Angular.
+- Use when: Encoding URL-safe tokens, query payloads, or state parameters consistently across browsers, Node, Hermes, and WeChat Mini-Programs
+- Avoid when: Cryptographic hashing or signing (use @monok/native-services MonokCryptoService)
+- Targets: react/web (package, preview); react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/base64-url.manifest.json`
+
 ### @monok/batch-select (Batch Select Manager v0.1.0)
 - Tier: `official` | License: `MIT`
 - Summary: Zero-DOM Shift-range batch row selection manager with toggle, select-all, clear, disabled-item skipping, indeterminate state, and memoized selectedIds snapshots.
@@ -150,6 +158,14 @@ Total Indexed Items: 210
 - Targets: react/web (source, preview); vue/web (source, preview)
 - Manifest: `manifests/ci-build-row.manifest.json`
 
+### @community/cli-install-card (CLI Install Card (POSIX / PowerShell) v0.1.0)
+- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: 37th independent community template: zero-blur interactive install card with live POSIX/PowerShell tab toggle, RTL logical CSS, and forced-colors mode.
+- Use when: Presenting copyable CLI or package-manager commands supporting both macOS/Linux POSIX shells and Windows PowerShell
+- Avoid when: Multi-line syntax-highlighted source files (use @monok/solid-code-block)
+- Targets: react/web (source, preview); vue/web (source, preview)
+- Manifest: `manifests/cli-install-card.manifest.json`
+
 ### @monok/color-area (Color Area (2D) v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Keyboard & RTL-aware 2D ColorArea interaction contract clamping normalized x/y coordinates in [0, 1] with fine (0.01) / coarse Shift+Arrow (0.1) stepping and Home/End jumps.
@@ -197,6 +213,22 @@ Total Indexed Items: 210
 - Avoid when: Standalone elapsed lap timers (use @monok/stopwatch)
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/countdown-button.manifest.json`
+
+### @monok/csp-nonce (W3C CSP Level 3 Nonce Validator v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Zero-DOM ES2022 W3C CSP Level 3 nonce validator checking Base64/Base64URL syntax and minimum 128-bit (16 raw bytes) pre-encoding length.
+- Use when: Auditing CSP script-src/style-src nonces in security diagnostics or developer settings
+- Avoid when: Generating random nonces (always use a CSPRNG)
+- Targets: react/web (package, preview)
+- Manifest: `manifests/csp-nonce.manifest.json`
+
+### @community/csp-policy-card (CSP Policy Card v0.1.0)
+- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: 39th independent community template (500+ preview targets milestone!): zero-blur Content-Security-Policy directive card showing enforcing vs report-only mode pill, strict nonce flag, violation count, RTL logical CSS, and forced-colors mode.
+- Use when: Summarizing CSP Level 3 directive enforcement and violation telemetry inside security dashboards
+- Avoid when: Validating individual nonce entropy strings (use @monok/csp-nonce)
+- Targets: react/web (source, preview); vue/web (source, preview)
+- Manifest: `manifests/csp-policy-card.manifest.json`
 
 ### @monok/csv-safe (OWASP Formula-Safe RFC 4180 CSV Serializer v0.1.0)
 - Tier: `official` | License: `MIT`
@@ -309,6 +341,14 @@ Total Indexed Items: 210
 - Avoid when: Single developer API tokens needing prefix/suffix previews and rotate flows (use @community/api-key-row)
 - Targets: react/web (source, preview); vue/web (source, preview)
 - Manifest: `manifests/env-var-row.manifest.json`
+
+### @monok/external-link-rel (Smart External Link Rel Resolver v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Zero-DOM ES2022 anchor rel resolver adding noopener on target=_blank while making noreferrer/ugc opt-in so trusted outbound analytics stay intact.
+- Use when: Building accessible outbound Link or Button-as-anchor wrappers across React, Vue, and Angular
+- Avoid when: Validating untrusted redirect URLs (use @monok/safe-redirect)
+- Targets: react/web (package, preview)
+- Manifest: `manifests/external-link-rel.manifest.json`
 
 ### @community/feature-flag-row (Feature Flag Row v0.1.0)
 - Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -462,6 +502,14 @@ Total Indexed Items: 210
 - Targets: react/web (source, preview); vue/web (source, preview)
 - Manifest: `manifests/invoice-line-item.manifest.json`
 
+### @monok/json-pointer (RFC 6901 JSON Pointer Pill v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Zero-DOM RFC 6901 JSON Pointer parser/getter with prototype-pollution rejection (native parity with MonokJsonPointerService #37) paired with JsonPathPill and ExternalLink across React, Vue, and Angular.
+- Use when: Displaying escaped JSON schema/config paths or safely reading nested values from untrusted pointers
+- Avoid when: Full JSONPath query expressions with wildcards or filters
+- Targets: react/web (package, preview); react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/json-pointer.manifest.json`
+
 ### @monok/json-tree (JSON Tree View v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Cycle-safe, depth-capped JSON Tree View inspector projecting memoized flat visibleNodes for React 19 useSyncExternalStore safety across React, Vue, and Angular.
@@ -560,7 +608,7 @@ Total Indexed Items: 210
 
 ### @monok/native-services (Monok Native Core Services v0.2.0)
 - Tier: `verified` | License: `MIT`
-- Summary: Shared Swift/Kotlin MonokNativeCore services (35 modules milestone: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, AppMeta version/build/channel/semver, Battery level/state/low-battery threshold, Crypto SHA-256/UUID/CSPRNG, DeviceInfo brand/model/OS/emulator/formFactor, Accessibility screenReader/reduceMotion/boldText/fontScale, Keyboard IME inset/animation tracker, read-only PermissionStatus normalizer, safe DeepLinkParser URI validator, StorageEnvelope key/size/TTL validator, WCAG 2.1 ContrastService exact 0.04045, strict Gregorian ISO DateFormatService, PrivacyMaskService PII/secret redactor, SlugService URL slug/safe filename sanitizer, CsvEscapeService OWASP formula-safe RFC 4180 CSV serializer, DurationService humanized ms formatter, and SemverService full SemVer 2.0.0 comparator) bridged 35/35 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 36/36 warning-free tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 206/206 JVM assertions) cores are verified live on macOS Tahoe.
+- Summary: Shared Swift/Kotlin MonokNativeCore services (38 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, AppMeta version/build/channel/semver, Battery level/state/low-battery threshold, Crypto SHA-256/UUID/CSPRNG, DeviceInfo brand/model/OS/emulator/formFactor, Accessibility screenReader/reduceMotion/boldText/fontScale, Keyboard IME inset/animation tracker, read-only PermissionStatus normalizer, safe DeepLinkParser URI validator, StorageEnvelope key/size/TTL validator, WCAG 2.1 ContrastService exact 0.04045, strict Gregorian ISO DateFormatService, PrivacyMaskService PII/secret redactor, SlugService URL slug/safe filename sanitizer, CsvEscapeService OWASP formula-safe RFC 4180 CSV serializer, DurationService humanized ms formatter, SemverService full SemVer 2.0.0 comparator, RetryAfterService RFC 9110 parser, JsonPointerService RFC 6901 prototype-pollution-safe parser, and Base64UrlService RFC 4648 UTF-8 codec) bridged 38/38 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 39/39 warning-free tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 224/224 JVM assertions) cores are verified live on macOS Tahoe.
 - Use when: Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program; Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees
 - Avoid when: Rendering arbitrary custom child trees inside sheets or dialogs (use platform-owned @monok/solid-sheet or @monok/glass-sheet); Assuming production readiness before completing live Tahoe Xcode / Android SDK native build verification
 - Targets: swift/ios:uikit (source, preview, native-rebuild); kotlin/android:android-view (source, preview, native-rebuild); react-native/ios:expo-modules (package, experimental, native-rebuild); uni-app/mp-weixin-webview:uts (uni-module, experimental)
@@ -710,6 +758,14 @@ Total Indexed Items: 210
 - Targets: react/web (package, preview); vue/web (package, preview)
 - Manifest: `manifests/reorderable-list.manifest.json`
 
+### @monok/retry-after (RFC 9110 Retry-After Banner v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Zero-DOM RFC 9110 Retry-After parser (delta-seconds + HTTP-date with clock-skew clamping, native parity with MonokRetryAfterService #36) paired with RetryAfterBanner and ShellSnippetBlock across React, Vue, and Angular.
+- Use when: Displaying rate-limit backoff notices after HTTP 429 or 503 responses
+- Avoid when: Static API quota gauges without throttling headers (use @community/api-rate-limit-card)
+- Targets: react/web (package, preview); react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/retry-after.manifest.json`
+
 ### @monok/retry-backoff (Retry Backoff & QueryParam Badges v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Zero-DOM capped exponential retry backoff calculator with deterministic jitter plus QueryParamBadge and RetryCountdownPill UI primitives.
@@ -845,6 +901,14 @@ Total Indexed Items: 210
 - Avoid when: Simple modal dialogs with no drag or detent physics (use @monok/solid-sheet or @monok/solid-alert-dialog)
 - Targets: react/web (package, preview); react-native/ios:animated (package, preview)
 - Manifest: `manifests/sheet-snap.manifest.json`
+
+### @monok/shell-quote (Shell-Safe Copy Snippet Quoter v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Zero-DOM ES2022 shell argument quoting for POSIX ('\'') and PowerShell ('') copyable CLI/cURL snippets, stripping control characters and normalizing smart quotes.
+- Use when: Generating copyable bash/zsh or PowerShell commands from dynamic arguments or API payloads
+- Avoid when: Executing arbitrary shell strings client-side
+- Targets: react/web (package, preview)
+- Manifest: `manifests/shell-quote.manifest.json`
 
 ### @monok/shortcut-match (Shortcut Chord Matcher v0.1.0)
 - Tier: `official` | License: `MIT`
@@ -1632,7 +1696,7 @@ Total Indexed Items: 210
 
 ### @monok/uni-app-sfc (uni-app Easycom SFCs & Zero-DOM Models v0.3.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength, Callout, TimeField, SearchField, ColorSwatch, NavigationRail, RangeSlider, AngleSlider, GridList, Stopwatch, ShortcutRecorder, SplitButton, CountdownButton, DisclosureGroup, InlineConfirm, Marquee, ColorArea, SegmentGroup, JsonTree, CopyFeedback, StepsProgress, ScrollSpy, ActionBar, StickyHeader, BatchSelect, ByteFormat, TextTruncate, PrivacyMask, StepQueue, SlugUtils, ChunkPager, CsvSafe, RatioClamp models (49 modules), and 118 easycom Vue 3 SFC templates.
+- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength, Callout, TimeField, SearchField, ColorSwatch, NavigationRail, RangeSlider, AngleSlider, GridList, Stopwatch, ShortcutRecorder, SplitButton, CountdownButton, DisclosureGroup, InlineConfirm, Marquee, ColorArea, SegmentGroup, JsonTree, CopyFeedback, StepsProgress, ScrollSpy, ActionBar, StickyHeader, BatchSelect, ByteFormat, TextTruncate, PrivacyMask, StepQueue, SlugUtils, ChunkPager, CsvSafe, RatioClamp, DurationFormat, Semver2 models (51 modules milestone!), and 122 easycom Vue 3 SFC templates.
 - Use when: Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals
 - Avoid when: Browser-only React/Vue apps (use @monok-ui/react or @monok-ui/vue)
 - Targets: uni-app/mp-weixin-webview (package, preview); uni-app/h5 (package, preview)
@@ -1664,7 +1728,7 @@ Total Indexed Items: 210
 
 ### @monok/wc-primitives (Tier-2 Light DOM Web Components v0.4.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: 72 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength, callout, time-field, search-field, color-swatch-picker, navigation-rail, range-slider, angle-slider, grid-list, stopwatch, shortcut-recorder, split-button, countdown-button, disclosure-group, inline-confirm, marquee, color-area, segment-group, json-tree, copy-feedback, steps-progress, scroll-spy, action-bar, sticky-header, stepper-nav, file-size, shortcut-chord, masked-value, queue-status, slug-preview, page-slice, csv-preview, quota-ratio) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
+- Summary: 74 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength, callout, time-field, search-field, color-swatch-picker, navigation-rail, range-slider, angle-slider, grid-list, stopwatch, shortcut-recorder, split-button, countdown-button, disclosure-group, inline-confirm, marquee, color-area, segment-group, json-tree, copy-feedback, steps-progress, scroll-spy, action-bar, sticky-header, stepper-nav, file-size, shortcut-chord, masked-value, queue-status, slug-preview, page-slice, csv-preview, quota-ratio, duration-badge, version-badge) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
 - Use when: Integrating Sculpted Solid primitives into Svelte 5, SolidJS, Astro, Angular, or plain HTML without wrapper overhead
 - Avoid when: React or Vue applications where Tier-1 packages (@monok-ui/react, @monok-ui/vue) provide tighter ergonomics
 - Targets: wc/web:light-dom (package, preview)
@@ -1677,6 +1741,14 @@ Total Indexed Items: 210
 - Avoid when: Generic activity timeline items without HTTP status or retry semantics (use @community/activity-feed-item)
 - Targets: react/web (source, preview); vue/web (source, preview)
 - Manifest: `manifests/webhook-delivery-row.manifest.json`
+
+### @community/webhook-endpoint-card (Webhook Endpoint Card v0.1.0)
+- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: 38th independent community template: zero-blur webhook destination summary card showing truncated HTTPS endpoint URL, active/paused/failing pill, subscribed event count, optional last HTTP status code, RTL logical CSS, and forced-colors mode.
+- Use when: Listing registered webhook destinations and health status inside developer/integration dashboards
+- Avoid when: Individual delivery attempt logs (use @community/webhook-delivery-row) or signing secrets (use @community/webhook-secret-card)
+- Targets: react/web (source, preview); vue/web (source, preview)
+- Manifest: `manifests/webhook-endpoint-card.manifest.json`
 
 ### @community/webhook-secret-card (Webhook Secret Card v0.1.0)
 - Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`

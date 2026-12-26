@@ -218,6 +218,18 @@
     "./wave65": {
       "types": "./dist/wave65.d.ts",
       "import": "./dist/wave65.js"
+    },
+    "./wave66": {
+      "types": "./dist/wave66.d.ts",
+      "import": "./dist/wave66.js"
+    },
+    "./wave67": {
+      "types": "./dist/wave67.d.ts",
+      "import": "./dist/wave67.js"
+    },
+    "./wave68": {
+      "types": "./dist/wave68.d.ts",
+      "import": "./dist/wave68.js"
     }
   },
   "scripts": {

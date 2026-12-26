@@ -733,6 +733,26 @@
       "types": "./dist/quota-ratio-register.d.ts",
       "import": "./dist/quota-ratio-register.js",
       "default": "./dist/quota-ratio-register.js"
+    },
+    "./duration-badge": {
+      "types": "./dist/duration-badge.d.ts",
+      "import": "./dist/duration-badge.js",
+      "default": "./dist/duration-badge.js"
+    },
+    "./duration-badge/register": {
+      "types": "./dist/duration-badge-register.d.ts",
+      "import": "./dist/duration-badge-register.js",
+      "default": "./dist/duration-badge-register.js"
+    },
+    "./version-badge": {
+      "types": "./dist/version-badge.d.ts",
+      "import": "./dist/version-badge.js",
+      "default": "./dist/version-badge.js"
+    },
+    "./version-badge/register": {
+      "types": "./dist/version-badge-register.d.ts",
+      "import": "./dist/version-badge-register.js",
+      "default": "./dist/version-badge-register.js"
     }
   },
   "files": [

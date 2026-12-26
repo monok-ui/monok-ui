@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/external-link-rel",
+  "name": "Smart External Link Rel Resolver",
+  "version": "0.1.0",
+  "kind": "behavior-contract",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "ai": {
+    "summary": "Zero-DOM ES2022 anchor rel resolver adding noopener on target=_blank while making noreferrer/ugc opt-in so trusted outbound analytics stay intact.",
+    "useWhen": [
+      "Building accessible outbound Link or Button-as-anchor wrappers across React, Vue, and Angular"
+    ],
+    "avoidWhen": [
+      "Validating untrusted redirect URLs (use @monok/safe-redirect)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "core-es2022",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./external-link-rel" },
+      "features": ["zero-dom", "noopener-safe", "selective-noreferrer"]
+    }
+  ]
+}

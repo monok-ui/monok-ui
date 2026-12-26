@@ -383,3 +383,9 @@ export type EscapeCsvCell = (raw: string, neutralizeFormulas?: boolean) => strin
 export type FormatDurationMs = (valueMs: number, maxUnits?: number, compact?: boolean) => string;
 
 export type CompareSemver2 = (lhs: string, rhs: string) => number | null;
+
+export type ParseRetryAfterSeconds = (raw: string, maxSeconds?: number) => number | null;
+
+export type ParseJsonPointer = (pointer: string) => string[] | null;
+
+export type EncodeBase64UrlUtf8 = (raw: string) => string;

@@ -718,5 +718,33 @@ final class MonokNativeCoreTests: XCTestCase {
         XCTAssertEqual(MonokSemverService.compare("1.0.0+build.1", "1.0.0+build.2"), 0)
         XCTAssertEqual(MonokSemverService.compare("v2.0.0", "1.9.9"), 1)
         XCTAssertNil(MonokSemverService.compare("bad", "1.0.0"))
+        XCTAssertNil(MonokSemverService.parse("1.2.3-"))
+        XCTAssertNil(MonokSemverService.parse("1.2.3+"))
+    }
+
+    func testRetryAfterServiceParsesAndClampsDeltaSeconds() {
+        XCTAssertEqual(MonokRetryAfterService.parseDeltaSeconds("120"), 120)
+        XCTAssertEqual(MonokRetryAfterService.parseDeltaSeconds("  0 "), 0)
+        XCTAssertEqual(MonokRetryAfterService.parseDeltaSeconds("999999", maxSeconds: 300), 300)
+        XCTAssertNil(MonokRetryAfterService.parseDeltaSeconds("-5"))
+        XCTAssertNil(MonokRetryAfterService.parseDeltaSeconds("12s"))
+    }
+
+    func testJsonPointerServiceEscapesUnescapesAndBlocksPollution() {
+        XCTAssertEqual(MonokJsonPointerService.escapeToken("a/b~c"), "a~1b~0c")
+        XCTAssertEqual(MonokJsonPointerService.unescapeToken("~01"), "~1")
+        XCTAssertEqual(MonokJsonPointerService.parse("/a~1b/c~0d"), ["a/b", "c~d"])
+        XCTAssertNil(MonokJsonPointerService.parse("/__proto__/x"))
+        XCTAssertNil(MonokJsonPointerService.parse("/constructor/prototype"))
+        XCTAssertNil(MonokJsonPointerService.parse("no-slash"))
+    }
+
+    func testBase64UrlServiceRoundTripsUtf8WithoutPadding() {
+        let encoded = MonokBase64UrlService.encodeUtf8("Hello, 世界! 👋")
+        XCTAssertFalse(encoded.contains("="))
+        XCTAssertFalse(encoded.contains("+"))
+        XCTAssertFalse(encoded.contains("/"))
+        XCTAssertEqual(MonokBase64UrlService.decodeUtf8(encoded), "Hello, 世界! 👋")
+        XCTAssertNil(MonokBase64UrlService.decodeUtf8("a"))
     }
 }

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1",
+  "id": "@community/cli-install-card",
+  "name": "CLI Install Card (POSIX / PowerShell)",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok Community Example",
+  "repository": "https://github.com/monok-ui-community/cli-install-card",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "37th independent community template: zero-blur interactive install card with live POSIX/PowerShell tab toggle, RTL logical CSS, and forced-colors mode.",
+    "useWhen": [
+      "Presenting copyable CLI or package-manager commands supporting both macOS/Linux POSIX shells and Windows PowerShell"
+    ],
+    "avoidWhen": [
+      "Multi-line syntax-highlighted source files (use @monok/solid-code-block)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/cli-install-card/react-web/CliInstallCard.tsx",
+          "target": "src/components/monok/CliInstallCard.tsx",
+          "sha256": "2b4dcd49001e5f1ba8a40af78bed45575f48890980083f29cb448c045eef623c"
+        },
+        {
+          "source": "sources/cli-install-card/react-web/cli-install-card.css",
+          "target": "src/components/monok/cli-install-card.css",
+          "sha256": "cbbd1b4682ed192c60e55b5010550a96da5ac2f26b2e3a25d456a86b8a3dc475"
+        }
+      ],
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["zero-core-coupling", "posix-powershell-tabs", "rtl-logical-css", "forced-colors-hcm"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/cli-install-card/vue-web/CliInstallCard.vue",
+          "target": "src/components/monok/CliInstallCard.vue",
+          "sha256": "56a3b9bf5ea4fa63047c1a04b6f9b3d04cf7c4a75153ebf4595ed4a7e8d057e2"
+        },
+        {
+          "source": "sources/cli-install-card/react-web/cli-install-card.css",
+          "target": "src/components/monok/cli-install-card.css",
+          "sha256": "cbbd1b4682ed192c60e55b5010550a96da5ac2f26b2e3a25d456a86b8a3dc475"
+        }
+      ],
+      "peerDependencies": { "vue": "^3.5.0" },
+      "features": ["zero-core-coupling", "posix-powershell-tabs", "rtl-logical-css", "forced-colors-hcm"]
+    }
+  ]
+}

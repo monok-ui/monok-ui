@@ -64,7 +64,9 @@
     "./slug-preview.css": "./dist/slug-preview.css",
     "./page-slice.css": "./dist/page-slice.css",
     "./csv-preview.css": "./dist/csv-preview.css",
-    "./quota-ratio.css": "./dist/quota-ratio.css"
+    "./quota-ratio.css": "./dist/quota-ratio.css",
+    "./duration-badge.css": "./dist/duration-badge.css",
+    "./version-badge.css": "./dist/version-badge.css"
   },
   "files": [
     "dist",

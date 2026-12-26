@@ -6371,6 +6371,155 @@ const quotaRatioCss = `@layer monok.components {
 }
 `;
 
+const durationBadgeCss = `@layer monok.components {
+  [data-mk-design="glass"] [data-scope="duration-badge"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding-block: 3px;
+    padding-inline: 10px;
+    border-radius: var(--mk-glass-radius-pill);
+    border: 1px solid var(--mk-glass-border);
+    background:
+      linear-gradient(180deg, var(--mk-glass-specular-top) 0%, var(--mk-glass-specular-bottom) 46%, transparent 100%),
+      var(--mk-glass-surface);
+    backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    box-shadow: var(--mk-glass-shadow-thumb);
+    color: var(--mk-glass-fg-primary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: var(--mk-glass-text-xs);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  [data-mk-design="glass"] [data-scope="duration-badge"][data-compact="false"] {
+    font-family: var(--mk-glass-font-sans);
+  }
+
+  [data-mk-design="glass"] [data-scope="duration-badge"][data-valid="false"],
+  [data-mk-design="glass"] [data-scope="duration-badge"][data-empty="true"] {
+    border-style: dashed;
+    color: var(--mk-glass-fg-secondary);
+  }
+
+  [data-mk-design="glass"] [data-scope="duration-badge"] [data-part="label"] {
+    color: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    [data-mk-design="glass"] [data-scope="duration-badge"][data-part="root"] {
+      background: var(--mk-glass-solid-fallback-bg);
+      border-color: var(--mk-glass-solid-fallback-border);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    [data-mk-design="glass"] [data-scope="duration-badge"][data-part="root"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: var(--mk-glass-reduced-bg);
+      border-color: var(--mk-glass-reduced-border);
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="glass"] [data-scope="duration-badge"][data-part="root"],
+    [data-mk-design="glass"] [data-scope="duration-badge"][data-valid="false"],
+    [data-mk-design="glass"] [data-scope="duration-badge"][data-empty="true"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: Canvas;
+      color: CanvasText;
+      border-color: ButtonText;
+      box-shadow: none;
+    }
+  }
+}
+`;
+
+const versionBadgeCss = `@layer monok.components {
+  [data-mk-design="glass"] [data-scope="version-badge"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding-block: 3px;
+    padding-inline: 10px;
+    border-radius: var(--mk-glass-radius-pill);
+    border: 1px solid var(--mk-glass-border);
+    background:
+      linear-gradient(180deg, var(--mk-glass-specular-top) 0%, var(--mk-glass-specular-bottom) 46%, transparent 100%),
+      var(--mk-glass-surface);
+    backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    box-shadow: var(--mk-glass-shadow-thumb);
+    color: var(--mk-glass-fg-primary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: var(--mk-glass-text-xs);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  [data-mk-design="glass"] [data-scope="version-badge"][data-prerelease="true"] {
+    border-color: var(--mk-glass-accent);
+    background: var(--mk-glass-action-soft);
+  }
+
+  [data-mk-design="glass"] [data-scope="version-badge"][data-valid="false"],
+  [data-mk-design="glass"] [data-scope="version-badge"][data-empty="true"] {
+    border-style: dashed;
+    color: var(--mk-glass-fg-secondary);
+  }
+
+  [data-mk-design="glass"] [data-scope="version-badge"] [data-part="label"] {
+    color: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+
+  [data-mk-design="glass"] [data-scope="version-badge"] [data-part="build"] {
+    color: var(--mk-glass-fg-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    [data-mk-design="glass"] [data-scope="version-badge"][data-part="root"] {
+      background: var(--mk-glass-solid-fallback-bg);
+      border-color: var(--mk-glass-solid-fallback-border);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    [data-mk-design="glass"] [data-scope="version-badge"][data-part="root"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: var(--mk-glass-reduced-bg);
+      border-color: var(--mk-glass-reduced-border);
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="glass"] [data-scope="version-badge"][data-part="root"],
+    [data-mk-design="glass"] [data-scope="version-badge"][data-prerelease="true"],
+    [data-mk-design="glass"] [data-scope="version-badge"][data-valid="false"],
+    [data-mk-design="glass"] [data-scope="version-badge"][data-empty="true"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: Canvas;
+      color: CanvasText;
+      border-color: ButtonText;
+      box-shadow: none;
+    }
+
+    [data-mk-design="glass"] [data-scope="version-badge"] [data-part="build"] {
+      color: GrayText;
+    }
+  }
+}
+`;
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const pkgDir = path.resolve(__dirname, '..');
 const distDir = path.join(pkgDir, 'dist');
@@ -6436,6 +6585,8 @@ const componentFiles: Record<string, string> = {
   'page-slice.css': pageSliceCss,
   'csv-preview.css': csvPreviewCss,
   'quota-ratio.css': quotaRatioCss,
+  'duration-badge.css': durationBadgeCss,
+  'version-badge.css': versionBadgeCss,
 };
 const indexCss = [
   '@layer monok.tokens, monok.components;',
@@ -6450,4 +6601,4 @@ for (const [fileName, css] of Object.entries(componentFiles)) {
 }
 fs.writeFileSync(path.join(distDir, 'index.css'), indexCss, 'utf8');
 
-console.log('[design-liquid-glass] Built scoped optical lens tokens, 53 component stylesheets, RTL logical rules, forced-colors, and graded fallbacks.');
+console.log('[design-liquid-glass] Built scoped optical lens tokens, 55 component stylesheets, RTL logical rules, forced-colors, and graded fallbacks.');

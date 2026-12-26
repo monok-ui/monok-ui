@@ -29,10 +29,12 @@ public final class MonokSemverService: Sendable {
         var s = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if s.hasPrefix("v") || s.hasPrefix("V") { s.removeFirst() }
         let buildSplit = s.split(separator: "+", maxSplits: 1, omittingEmptySubsequences: false)
+        if buildSplit.count > 1 && buildSplit[1].isEmpty { return nil }
         let coreAndPre = String(buildSplit[0])
-        let build = buildSplit.count > 1 && !buildSplit[1].isEmpty ? String(buildSplit[1]) : nil
+        let build = buildSplit.count > 1 ? String(buildSplit[1]) : nil
 
         let preSplit = coreAndPre.split(separator: "-", maxSplits: 1, omittingEmptySubsequences: false)
+        if preSplit.count > 1 && preSplit[1].isEmpty { return nil }
         let coreParts = preSplit[0].split(separator: ".", omittingEmptySubsequences: false)
         guard coreParts.count == 3,
               let major = Int(coreParts[0]), major >= 0,

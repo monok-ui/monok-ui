@@ -20,10 +20,12 @@ export function parseSemver2(raw: string): ParsedSemver2 | null {
   const cleaned = raw.trim().replace(/^[vV]/, '');
   if (!cleaned) return null;
   const plusIdx = cleaned.indexOf('+');
+  if (plusIdx >= 0 && plusIdx + 1 === cleaned.length) return null;
   const coreAndPre = plusIdx >= 0 ? cleaned.slice(0, plusIdx) : cleaned;
-  const build = plusIdx >= 0 && plusIdx + 1 < cleaned.length ? cleaned.slice(plusIdx + 1) : null;
+  const build = plusIdx >= 0 ? cleaned.slice(plusIdx + 1) : null;
 
   const dashIdx = coreAndPre.indexOf('-');
+  if (dashIdx >= 0 && dashIdx + 1 === coreAndPre.length) return null;
   const coreStr = dashIdx >= 0 ? coreAndPre.slice(0, dashIdx) : coreAndPre;
   const preStr = dashIdx >= 0 ? coreAndPre.slice(dashIdx + 1) : '';
 
