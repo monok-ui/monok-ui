@@ -274,6 +274,8 @@ export function Sheet({
   }
   const dragTranslateY = dragTranslateYRef.current;
 
+  const dragFrom = useRef(0);
+
   const panResponder = useMemo(() => {
     if (!PanResponder) return null;
     const sheetSpring = tokens.motion.sheet?.rn;
@@ -304,8 +306,15 @@ export function Sheet({
     return PanResponder.create({
       onStartShouldSetPanResponder: () => true,
       onMoveShouldSetPanResponder: (_ev, gesture) => Math.abs(gesture.dy) > 2,
+      onPanResponderGrant: () => {
+        // The sheet may still be sliding in. It stays under the finger.
+        dragFrom.current = 0;
+        dragTranslateY?.stopAnimation?.((value) => {
+          dragFrom.current = value;
+        });
+      },
       onPanResponderMove: (_ev, gesture) => {
-        const offset = computeRubberBandOffset(gesture.dy);
+        const offset = computeRubberBandOffset(dragFrom.current + gesture.dy);
         dragTranslateY?.setValue(offset);
         motion.onDragFrame?.({ target: 'sheet.translateY', value: offset });
       },
@@ -319,11 +328,6 @@ export function Sheet({
     setSheetActive(portalId, snapshot.open);
     const sheetSpring = tokens.motion.sheet?.rn;
     if (snapshot.open && sheetSpring) {
-      const slides = Boolean(tokens.motion.open && Animated?.spring) && !reduceMotion;
-      dragTranslateY?.setValue(slides ? 700 : 0);
-      if (slides && dragTranslateY) {
-        Animated!.spring!(dragTranslateY, { toValue: 0, ...sheetSpring, useNativeDriver: true }).start();
-      }
       motion.onSpringTransition?.({
         target: 'sheet.translateY',
         toValue: 0,
@@ -331,7 +335,19 @@ export function Sheet({
       });
     }
     return () => setSheetActive(portalId, false);
-  }, [portalId, snapshot.open, setSheetActive, motion, tokens.motion.sheet, tokens.motion.open, dragTranslateY, Animated, reduceMotion]);
+  }, [portalId, snapshot.open, setSheetActive, motion, tokens.motion.sheet]);
+
+  // Slides in once each time it opens, not when the theme changes while it is open.
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    const opens = snapshot.open && !wasOpen.current;
+    wasOpen.current = snapshot.open;
+    if (!opens || !dragTranslateY) return;
+    const spring = tokens.motion.open && !reduceMotion ? tokens.motion.sheet?.rn : undefined;
+    const slides = Boolean(spring && Animated?.spring);
+    dragTranslateY.setValue(slides ? 700 : 0);
+    if (slides) Animated!.spring!(dragTranslateY, { toValue: 0, ...spring, useNativeDriver: true }).start();
+  }, [snapshot.open, dragTranslateY, Animated, tokens.motion, reduceMotion]);
 
   // Intercept Android hardware back button while Sheet is open
   useEffect(() => {

@@ -1,4 +1,4 @@
-import type { ColorMode, DesignPackModeTokens } from './compiler.js';
+import type { ColorMode, DesignPackModeTokens } from '@monok-ui/tokens';
 
 /** A React Native style object. */
 export type NativeStyle = Record<string, unknown>;
@@ -11,11 +11,14 @@ export type NativeBadgeTone = 'neutral' | 'accent' | 'success' | 'solid' | 'ink'
 export type NativePopupStyles = Record<
   | 'panel' | 'row' | 'rowActive' | 'rowText' | 'danger' | 'secondary' | 'label' | 'error' | 'check'
   | 'separator' | 'trigger' | 'triggerOpen' | 'triggerInvalid' | 'chevron' | 'tooltip' | 'tooltipText'
-  | 'dialog' | 'dialogTitle' | 'toast' | 'close',
+  | 'dialog' | 'dialogTitle' | 'toast' | 'close' | 'toastClose',
   NativeStyle
 >;
 
-/** What a Design Pack gives React Native components: tokens, and the styles of each component. */
+/**
+ * What a Design Pack gives React Native components: tokens, and the styles of each component.
+ * Packs match this shape without importing it, because they are built first.
+ */
 export interface NativeDesign {
   id: string;
   defaultPreset: string;

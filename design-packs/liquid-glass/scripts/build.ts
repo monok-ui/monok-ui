@@ -222,6 +222,9 @@ function miniProgramCss(): string {
       expandIs(source)
         // A page cannot bend what is behind an element.
         .replace(/var\(--mk-glass-lens-control, var\(--mk-glass-lens-button,\)\)|var\(--mk-glass-lens-\w+,\)/g, '')
+        // Older phones do not know `color-mix()`, and would drop the whole declaration.
+        .replace(/color-mix\(in srgb, currentColor 20%, transparent\)/g, 'transparent')
+        .replace(/color-mix\(in srgb, (var\([\w-]+\)) \d+%, (?:white|transparent)\)/g, '$1')
         .replace(/\[([\w-]+)=([\w-]+)\]/g, '[$1="$2"]')
         .replace(/\[data-mk-design="glass"\]\[data-mk-mode="dark"\](?=\s*[,{])/g, `${scopeClass}.mk-mode-dark`)
         .replace(/\[data-mk-design="glass"\](?=\s*[,{])/g, scopeClass)

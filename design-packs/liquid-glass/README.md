@@ -35,28 +35,42 @@ Without a framework, put the scope on any element. Presets are `frost` (default)
 ```tsx
 import { liquidGlass } from '@monok-ui/design-liquid-glass/rn';
 
-<MonokNativeProvider design={liquidGlass()} mode="light">…</MonokNativeProvider>
+// Outside the component, so that it stays the same object.
+const glass = liquidGlass();
+
+<MonokNativeProvider design={glass} mode="light">…</MonokNativeProvider>
 ```
 
-Panels are opaque, because React Native has no blur of its own. With a blur library they become glass. The pack draws its own tone over the blur, so iOS and Android look the same:
+Panels are opaque, because React Native has no blur of its own. With a blur library they become glass, for example `expo-blur` 55 or later. The pack draws its own tone over the blur, so iOS and Android look the same:
 
 ```tsx
+import { useEffect, useState } from 'react';
+import { StyleSheet } from 'react-native';
 import { BlurTargetView, BlurView } from 'expo-blur';
 
-const glass = liquidGlass({
-  BlurTarget: BlurTargetView,
-  renderBlur: ({ target, mode }) => (
+// On Android, expo-blur 58 forgets the intensity when it finds its target. Changing it afterwards helps.
+function Blur({ target, mode }) {
+  const [intensity, setIntensity] = useState(99);
+  useEffect(() => {
+    const timer = setTimeout(() => setIntensity(100), 0);
+    return () => clearTimeout(timer);
+  }, []);
+  return (
     <BlurView
       blurTarget={target}
       blurMethod="dimezisBlurView"
       blurReductionFactor={2}
-      intensity={100}
+      intensity={intensity}
       tint={mode}
       style={StyleSheet.absoluteFill}
     />
-  ),
-});
+  );
+}
+
+const glass = liquidGlass({ BlurTarget: BlurTargetView, renderBlur: (props) => <Blur {...props} /> });
 ```
+
+Choose the design once. Changing to one with a `BlurTarget` while the app runs mounts the app again.
 
 It needs React Native 0.76 or later with the New Architecture, for `boxShadow`.
 
@@ -79,7 +93,7 @@ Glass needs something behind it. On a plain page it looks white or black, as on 
 | `core.css` | Tokens and the 38 stylesheets of the listed components |
 | `index.css` | `core.css` and 48 stylesheets for components that are not listed yet |
 | `rn` | `liquidGlass()` for React Native |
-| `mp/core.wxss` | Everything the uni-app components use |
+| `mp/core.wxss` | The twelve uni-app components that follow `mk-provider`, such as `mk-button` and `mk-select` |
 | `tokens.css`, `tokens.json` | Tokens for the web, and for everything else |
 | `material.css` | The glass, the way popups open, and the system settings |
 | `<component>.css` | One component |

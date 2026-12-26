@@ -11,8 +11,9 @@ import React, {
   type ReactNode,
 } from 'react';
 import { createTranslator, type Machine, type MonokMessages } from '@monok-ui/core';
-import type { ColorMode, DesignPackModeTokens, NativeDesign } from '@monok-ui/tokens';
+import type { ColorMode, DesignPackModeTokens } from '@monok-ui/tokens';
 import { solidNativeDesign, type SolidPresetName } from '@monok-ui/styles/rn';
+import type { NativeDesign } from './design.js';
 import { hiddenFromReaders } from './internal/accessibility.js';
 import {
   defaultMotionDriver,
@@ -192,7 +193,7 @@ export function MonokNativeProvider({
     });
   }, []);
 
-  const nativeDesign = typeof design === 'string' ? solidNativeDesign : design;
+  const nativeDesign: NativeDesign = typeof design === 'string' ? solidNativeDesign : design;
   const designId = typeof design === 'string' ? design : design.id;
   const preset = chosenPreset ?? nativeDesign.defaultPreset;
   const tokens = useMemo(() => nativeDesign.resolveTokens(preset, mode), [nativeDesign, preset, mode]);

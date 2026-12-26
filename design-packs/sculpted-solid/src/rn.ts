@@ -1,4 +1,4 @@
-import type { ColorMode, DesignPackModeTokens, ElevationSpec, NativeDesign } from '@monok-ui/tokens';
+import type { ColorMode, DesignPackModeTokens, ElevationSpec } from '@monok-ui/tokens';
 import { designPackTokens, resolveDesignPackTokens } from './generated-tokens.js';
 
 export type SolidPresetName = 'crisp' | 'matte' | 'warm';
@@ -461,6 +461,7 @@ export function getSolidPopupRnStyles(tokens: DesignPackModeTokens) {
     },
     dialogTitle: { fontSize: 18, fontWeight: '700', color: colors.fgPrimary },
     close: { width: 32, height: 32, alignItems: 'center', justifyContent: 'center' },
+    toastClose: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
     toast: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -472,7 +473,8 @@ export function getSolidPopupRnStyles(tokens: DesignPackModeTokens) {
   } satisfies Record<string, RnStyleRecord>;
 }
 
-export const solidNativeDesign: NativeDesign = {
+/** Sculpted Solid for `<MonokNativeProvider design>`. */
+export const solidNativeDesign = {
   id: 'solid',
   defaultPreset: designPackTokens.defaultPreset,
   resolveTokens: resolveDesignPackTokens,

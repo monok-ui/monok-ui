@@ -1,6 +1,7 @@
-import type { ColorMode, DesignPackModeTokens, NativeDesign, NativeStyle } from '@monok-ui/tokens';
+import type { ColorMode, DesignPackModeTokens } from '@monok-ui/tokens';
 import { nativeTokens } from './generated-tokens.js';
 
+type NativeStyle = Record<string, unknown>;
 export type GlassPresetName = keyof typeof nativeTokens;
 
 export interface LiquidGlassOptions {
@@ -8,7 +9,7 @@ export interface LiquidGlassOptions {
    * Draws a blur that fills a panel, from any blur library. Without it, panels are opaque.
    * The pack puts its own tone over the blur, so it looks the same on iOS and Android.
    */
-  renderBlur?: NativeDesign['renderBlur'];
+  renderBlur?: (props: { target: { current: any }; mode: ColorMode }) => any;
   /** The library's component for the content to blur, if it needs one. */
   BlurTarget?: unknown;
 }
@@ -28,8 +29,8 @@ const text = (fontSize: number, lineHeight: number, color: string | undefined, f
 
 /** The tone over a blur. Text on it has 4.5:1 contrast, whatever is behind. */
 const TONE: Record<ColorMode, { panel: string; control: string }> = {
-  light: { panel: 'rgba(252, 252, 254, 0.82)', control: 'rgba(255, 255, 255, 0.72)' },
-  dark: { panel: 'rgba(24, 24, 27, 0.84)', control: 'rgba(58, 58, 62, 0.72)' },
+  light: { panel: 'rgba(252, 252, 254, 0.92)', control: 'rgba(255, 255, 255, 0.72)' },
+  dark: { panel: 'rgba(24, 24, 27, 0.9)', control: 'rgba(58, 58, 62, 0.72)' },
 };
 const modeOf = (tokens: DesignPackModeTokens): ColorMode => (tokens.colors.fgPrimary === '#FFFFFF' ? 'dark' : 'light');
 
@@ -38,9 +39,10 @@ function glassEdge(tokens: DesignPackModeTokens, shadow: 'glass' | 'panel'): Nat
   const { glassLight, glassEdge: edge } = tokens.colors;
   const { shadows } = tokens as DesignPackModeTokens & { shadows: Record<string, string> };
   return {
+    // No blur in an inset shadow: under 1 pixel it crashes Android before React Native 0.79.
     boxShadow: [
-      `inset 0 1px 0.5px -0.25px ${glassLight}`,
-      `inset 0 -1px 0.5px -0.25px ${glassLight}`,
+      `inset 0 1px 0 -0.25px ${glassLight}`,
+      `inset 0 -1px 0 -0.25px ${glassLight}`,
       `0 0 0 0.5px ${edge}`,
       shadows[shadow],
     ].join(', '),
@@ -48,7 +50,7 @@ function glassEdge(tokens: DesignPackModeTokens, shadow: 'glass' | 'panel'): Nat
 }
 
 /** Liquid Glass for `<MonokNativeProvider design={liquidGlass()}>`. */
-export function liquidGlass({ renderBlur, BlurTarget }: LiquidGlassOptions = {}): NativeDesign {
+export function liquidGlass({ renderBlur, BlurTarget }: LiquidGlassOptions = {}) {
   const card = (tokens: DesignPackModeTokens, elevation = 'default'): NativeStyle => ({
     padding: 20,
     borderRadius: tokens.radii.card,
@@ -76,12 +78,21 @@ export function liquidGlass({ renderBlur, BlurTarget }: LiquidGlassOptions = {})
     defaultPreset: 'frost',
     renderBlur,
     BlurTarget,
-    resolveTokens: (preset, mode) =>
+    resolveTokens: (preset: string | undefined, mode: ColorMode) =>
       ((nativeTokens as Record<string, Record<string, unknown>>)[preset ?? 'frost'] ?? nativeTokens.frost)[
         mode
       ] as DesignPackModeTokens,
 
-    button(tokens, { variant, size, completed, disabled, pressed }) {
+    button(
+      tokens: DesignPackModeTokens,
+      { variant, size, completed, disabled, pressed }: {
+        variant: 'primary' | 'ink' | 'surface' | 'ghost' | 'danger';
+        size: 'sm' | 'md' | 'lg';
+        completed?: boolean;
+        disabled?: boolean;
+        pressed?: boolean;
+      }
+    ) {
       const { colors } = tokens;
       const { fontSize, ...box } = SIZES[size];
       const [backgroundColor, color] = completed
@@ -110,7 +121,10 @@ export function liquidGlass({ renderBlur, BlurTarget }: LiquidGlassOptions = {})
       };
     },
 
-    switch(tokens, { checked, pressed, disabled }) {
+    switch(
+      tokens: DesignPackModeTokens,
+      { checked, pressed, disabled }: { checked: boolean; pressed: boolean; disabled: boolean }
+    ) {
       const { colors } = tokens;
       const { shadows } = tokens as DesignPackModeTokens & { shadows: Record<string, string> };
       return {
@@ -129,7 +143,7 @@ export function liquidGlass({ renderBlur, BlurTarget }: LiquidGlassOptions = {})
           // Held, it lifts off the track and lets its color through.
           backgroundColor: pressed ? 'rgba(255, 255, 255, 0.35)' : colors.knob,
           boxShadow: pressed
-            ? `inset 0 1px 1px ${colors.glassLight}, inset 0 -1px 1px ${colors.glassLight}, 0 0 0 0.5px ${colors.glassEdge}, 0 4px 12px rgba(0, 0, 0, 0.14)`
+            ? `inset 0 1px 0 ${colors.glassLight}, inset 0 -1px 0 ${colors.glassLight}, 0 0 0 0.5px ${colors.glassEdge}, 0 4px 12px rgba(0, 0, 0, 0.14)`
             : shadows.knob,
           transform: [
             { translateX: checked ? 22 : 0 },
@@ -141,7 +155,7 @@ export function liquidGlass({ renderBlur, BlurTarget }: LiquidGlassOptions = {})
       };
     },
 
-    sheet: (tokens) => ({
+    sheet: (tokens: DesignPackModeTokens) => ({
       backdropStyle: {
         position: 'absolute',
         top: 0,
@@ -157,7 +171,7 @@ export function liquidGlass({ renderBlur, BlurTarget }: LiquidGlassOptions = {})
       descriptionStyle: { ...text(15, 20, tokens.colors.glassSecondary), marginTop: 4, marginBottom: 16 },
     }),
 
-    tabs: (tokens, active) => ({
+    tabs: (tokens: DesignPackModeTokens, active: boolean) => ({
       listStyle: {
         flexDirection: 'row',
         alignSelf: 'flex-start',
@@ -179,7 +193,7 @@ export function liquidGlass({ renderBlur, BlurTarget }: LiquidGlassOptions = {})
 
     card,
 
-    badge(tokens, tone = 'neutral') {
+    badge(tokens: DesignPackModeTokens, tone: 'neutral' | 'accent' | 'success' | 'solid' | 'ink' = 'neutral') {
       const { colors } = tokens;
       const [backgroundColor, color] = {
         neutral: [colors.wellStrong, colors.fgPrimary],
@@ -202,7 +216,10 @@ export function liquidGlass({ renderBlur, BlurTarget }: LiquidGlassOptions = {})
       };
     },
 
-    checkbox(tokens, { checked, indeterminate, pressed, disabled }) {
+    checkbox(
+      tokens: DesignPackModeTokens,
+      { checked, indeterminate, pressed, disabled }: { checked: boolean; indeterminate: boolean; pressed: boolean; disabled: boolean }
+    ) {
       const { colors } = tokens;
       const on = checked || indeterminate;
       return {
@@ -223,7 +240,10 @@ export function liquidGlass({ renderBlur, BlurTarget }: LiquidGlassOptions = {})
       };
     },
 
-    input: (tokens, { focused, invalid, disabled }) => ({
+    input: (
+      tokens: DesignPackModeTokens,
+      { focused, invalid, disabled }: { focused: boolean; invalid: boolean; disabled: boolean }
+    ) => ({
       rootStyle: { gap: 6, opacity: disabled ? 0.5 : 1 },
       labelStyle: text(13, 18, tokens.colors.fgPrimary, '600'),
       fieldStyle: {
@@ -236,9 +256,19 @@ export function liquidGlass({ renderBlur, BlurTarget }: LiquidGlassOptions = {})
       descriptionStyle: text(13, 18, tokens.colors.fgSecondary),
     }),
 
-    popup(tokens) {
+    popup(tokens: DesignPackModeTokens) {
       const { colors, radii } = tokens;
+      const close = {
+        width: 30,
+        height: 30,
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderRadius: FILL,
+        backgroundColor: colors.well,
+      };
       return {
+        close,
+        toastClose: close,
         panel: { borderRadius: radii.card, ...panel(tokens) },
         row: {
           flexDirection: 'row',
@@ -274,14 +304,6 @@ export function liquidGlass({ renderBlur, BlurTarget }: LiquidGlassOptions = {})
         tooltipText: text(13, 18, colors.fgPrimary, '500'),
         dialog: { width: '100%', padding: 24, borderRadius: radii.panel, ...panel(tokens) },
         dialogTitle: text(17, 22, colors.fgPrimary, '600'),
-        close: {
-          width: 30,
-          height: 30,
-          alignItems: 'center',
-          justifyContent: 'center',
-          borderRadius: FILL,
-          backgroundColor: colors.well,
-        },
         toast: {
           flexDirection: 'row',
           alignItems: 'center',

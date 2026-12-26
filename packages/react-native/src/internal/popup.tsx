@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { computeFloatingPosition, type FloatingAlign, type FloatingSide } from '@monok-ui/core';
-import type { NativeStyle } from '@monok-ui/tokens';
+import type { NativeStyle } from '../design.js';
 import { useMonokNative } from '../provider.js';
 import { getRnPrimitives, type RnMeasurable } from '../runtime.js';
 import { getAnimatedView, useEntrance } from './motion.js';

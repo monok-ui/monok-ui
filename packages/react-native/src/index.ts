@@ -1,4 +1,5 @@
 export * from './runtime.js';
+export type * from './design.js';
 export * from './provider.js';
 export * from './components.js';
 export * from './primitives.js';

@@ -10,9 +10,11 @@
 [data-scope="button"][data-part="root"][data-disabled="true"] {
   color: var(--mk-glass-fg-primary);
 }
-[data-scope="button"][data-part="root"][data-disabled="true"][data-variant="primary"],
+[data-scope="button"][data-part="root"][data-disabled="true"][data-variant="primary"] {
+  color: var(--mk-glass-action-foreground);
+}
 [data-scope="button"][data-part="root"][data-disabled="true"][data-variant="danger"] {
-  color: #fff;
+  color: var(--mk-glass-danger-foreground);
 }
 [data-scope="button"][data-part="root"][data-disabled="true"][data-variant="ink"] {
   color: var(--mk-glass-ink-foreground);
@@ -20,6 +22,9 @@
 [data-scope="button"][data-part="root"][data-pressed="true"] {
   scale: 1.045;
   filter: brightness(1.12);
+}
+[data-scope="input"][data-part="field"][data-disabled="true"] {
+  opacity: 0.5;
 }
 [data-scope="input"][data-part="placeholder"] {
   color: var(--mk-glass-fg-muted);
@@ -47,7 +52,11 @@
   position: fixed;
   z-index: 61;
   box-sizing: border-box;
-  background: var(--mk-glass-glass-face, transparent);
+  /* Glass never lies on glass: a plain button in here is a fill. */
+  --mk-glass-glass-face: var(--mk-glass-well-strong);
+  --mk-glass-blur-regular: none;
+  --mk-glass-glass-regular: ;
+  background: var(--mk-glass-panel-face, transparent);
   box-shadow: var(--mk-glass-rim), var(--mk-glass-shadow-panel);
   color: var(--mk-glass-fg-primary);
   font-family: var(--mk-glass-font-sans);
@@ -114,6 +123,15 @@
   color: var(--mk-glass-fg-secondary);
   font-size: 20px;
 }
+/* 44 to press. */
+[data-scope="popup"][data-part="close"]::after {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  bottom: -7px;
+  left: -7px;
+  content: "";
+}
 [data-scope="popup"][data-part="row"] {
   display: flex;
   align-items: center;
@@ -138,7 +156,18 @@
 [data-scope="popup"][data-part="check"] {
   font-weight: 600;
 }
+.mk-design-glass {
+  --mk-glass-focus: 0 0 0 3px var(--mk-glass-action-soft);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .mk-design-glass {
+    --mk-glass-panel-face: var(--mk-glass-glass-opaque);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
+  [data-scope="button"][data-part="root"][data-pressed="true"] {
+    scale: 1;
+  }
   [data-scope="popup"][data-part="panel"][data-placement="sheet"] {
     animation: mk-glass-fade 160ms ease-out;
   }

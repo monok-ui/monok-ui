@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, type ReactNode } from 'react';
-import type { NativeStyle, SpringSpec } from '@monok-ui/tokens';
+import type { SpringSpec } from '@monok-ui/tokens';
+import type { NativeStyle } from '../design.js';
 import { useMonokNative } from '../provider.js';
 import { getRnPrimitives, type RnAnimatedValueLike } from '../runtime.js';
 
@@ -21,7 +22,10 @@ export function useSpringStyle(style: NativeStyle, spring: Spring | undefined): 
   const { Animated } = getRnPrimitives();
   const { reduceMotion } = useMonokNative();
   const values = useRef(new Map<string, { value: RnAnimatedValueLike; to: number }>()).current;
-  const steps = ((style.transform ?? []) as Array<Record<string, number>>).flatMap((step) => Object.entries(step));
+  // With reduced motion nothing grows. A thumb still has to change sides.
+  const steps = ((style.transform ?? []) as Array<Record<string, number>>)
+    .flatMap((step) => Object.entries(step))
+    .map(([name, to]): [string, number] => [name, reduceMotion && name.startsWith('scale') ? 1 : to]);
   const moves = Boolean(spring && Animated?.spring);
   if (moves) {
     for (const [name, to] of steps) {

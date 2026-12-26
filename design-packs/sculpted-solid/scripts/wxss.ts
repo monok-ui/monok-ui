@@ -33,6 +33,10 @@ export function toWxss(css: string, design = 'solid'): string {
   sheet.walkAtRules('media', (rule) => {
     if (DROPPED_MEDIA.test(rule.params)) rule.remove();
   });
+  // The rule that draws what `anchor()` places needs `:has()`, so its counterpart has to go too.
+  sheet.walkAtRules('supports', (rule) => {
+    if (rule.params.includes('anchor')) rule.remove();
+  });
   sheet.walkAtRules('layer', (rule: AtRule) => {
     if (rule.nodes) rule.replaceWith(rule.nodes);
     else rule.remove();

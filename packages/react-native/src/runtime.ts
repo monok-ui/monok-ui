@@ -32,6 +32,7 @@ export interface RnBackHandler {
 export interface RnAnimatedValueLike {
   setValue(value: number): void;
   getValue?: () => number;
+  stopAnimation?: (done?: (value: number) => void) => void;
 }
 
 export interface RnAnimatedLike {
@@ -59,6 +60,7 @@ export interface RnPanResponderLike {
   create(config: {
     onStartShouldSetPanResponder?: () => boolean;
     onMoveShouldSetPanResponder?: (_ev: unknown, gesture: RnPanGestureState) => boolean;
+    onPanResponderGrant?: () => void;
     onPanResponderMove?: (_ev: unknown, gesture: RnPanGestureState) => void;
     onPanResponderRelease?: (_ev: unknown, gesture: RnPanGestureState) => void;
     onPanResponderTerminate?: (_ev: unknown, gesture: RnPanGestureState) => void;

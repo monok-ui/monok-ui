@@ -88,9 +88,9 @@ export function Toaster({
               <Pressable
                 role="button"
                 aria-label={messages.dismiss}
-                hitSlop={6}
+                hitSlop={8}
                 onPress={() => dismiss(item.id)}
-                style={styles.close}
+                style={styles.toastClose}
               >
                 <CrossIcon size={12} color={colors.fgSecondary} />
               </Pressable>
