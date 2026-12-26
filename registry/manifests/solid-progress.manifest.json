@@ -2,7 +2,6 @@
   "schemaVersion": "1",
   "id": "@monok/solid-progress",
   "name": "Sculpted Solid Progress",
-  "version": "0.2.0",
   "kind": "component",
   "license": "MIT",
   "author": "Monok UI Core Team",
@@ -12,18 +11,14 @@
     "version": "1.0.0"
   },
   "designPack": "@monok/sculpted-solid",
+  "version": "0.2.0",
   "ai": {
-    "summary": "Linear progress bar backed by @monok-ui/core createProgressMachine supporting determinate min/max percentage clamping and indeterminate loading states with role=progressbar ARIA attributes.",
+    "summary": "Bar for work with a known length, or a moving bar when the length is unknown.",
     "useWhen": [
-      "Showing completion ratio for uploads, builds, onboarding steps, or quota usage",
-      "Communicating ongoing background work with indeterminate mode when total duration is unknown"
+      "Uploads and other work that takes more than a few seconds"
     ],
     "avoidWhen": [
-      "User-adjustable numeric range selection (use @monok/solid-slider)",
-      "Transient completion messages after a task ends (use @monok/solid-toast)"
-    ],
-    "composition": [
-      "Pair inside @monok/solid-card status sections alongside a percentage readout or @monok/solid-live-pill"
+      "Short waits (use @monok/spinner)"
     ]
   },
   "implementations": [
@@ -34,22 +29,20 @@
         "platform": "web"
       },
       "distribution": "package",
-      "maturity": "experimental",
+      "maturity": "preview",
       "package": {
         "name": "@monok-ui/react",
         "version": "^0.2.0",
-        "subpath": "./overlays"
-      },
-      "dependencies": {
-        "@monok-ui/core": "^0.2.0"
+        "subpath": "."
       },
       "peerDependencies": {
-        "react": "^18.0.0 || ^19.0.0"
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
       },
-      "features": [
-        "determinate-indeterminate",
-        "min-max-percent",
-        "role-progressbar-aria"
+      "usage": [
+        "import { Progress } from '@monok-ui/react';",
+        "import '@monok-ui/react/styles.css'; // once, in your entry file",
+        "// Wrap your app in <MonokProvider> once."
       ]
     },
     {
@@ -59,22 +52,19 @@
         "platform": "web"
       },
       "distribution": "package",
-      "maturity": "experimental",
+      "maturity": "preview",
       "package": {
         "name": "@monok-ui/vue",
         "version": "^0.2.0",
-        "subpath": "./interactive"
-      },
-      "dependencies": {
-        "@monok-ui/core": "^0.2.0"
+        "subpath": "."
       },
       "peerDependencies": {
-        "vue": "^3.5.0"
+        "vue": ">=3.5.0"
       },
-      "features": [
-        "determinate-indeterminate",
-        "min-max-percent",
-        "role-progressbar-aria"
+      "usage": [
+        "import { MkProgress } from '@monok-ui/vue';",
+        "import '@monok-ui/vue/styles.css'; // once, in your entry file",
+        "// Wrap your app in <MonokProvider> once."
       ]
     },
     {
@@ -84,22 +74,21 @@
         "platform": "web"
       },
       "distribution": "package",
-      "maturity": "experimental",
+      "maturity": "preview",
       "package": {
         "name": "@monok-ui/angular",
         "version": "^0.2.0",
         "subpath": "."
       },
-      "dependencies": {
-        "@monok-ui/core": "^0.2.0"
-      },
       "peerDependencies": {
-        "@angular/core": ">=17.0.0",
-        "@angular/forms": ">=17.0.0"
+        "@angular/common": ">=17.1.0",
+        "@angular/core": ">=17.1.0",
+        "@angular/forms": ">=17.1.0"
       },
-      "features": [
-        "angular-signals",
-        "standalone-component"
+      "usage": [
+        "import { MkProgressComponent } from '@monok-ui/angular';",
+        "// angular.json: add \"node_modules/@monok-ui/angular/dist/styles.css\" to \"styles\".",
+        "// Put monokProvider, from MonokProviderDirective, on an element around your app."
       ]
     },
     {

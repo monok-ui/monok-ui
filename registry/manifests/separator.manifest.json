@@ -2,53 +2,90 @@
   "schemaVersion": "1",
   "id": "@monok/separator",
   "name": "Separator (WAI-ARIA Decorative / Semantic)",
-  "version": "0.1.0",
   "kind": "component",
   "license": "MIT",
   "author": "Monok UI Core Team",
   "repository": "https://github.com/monok-ui/monok-ui",
   "designPack": "@monok/sculpted-solid",
+  "version": "0.2.0",
   "ai": {
-    "summary": "Zero-DOM ES2022 WAI-ARIA Separator helper modeled after Radix UI / Base UI: emits role='none' without aria-orientation when decorative, and role='separator' + aria-orientation when semantic.",
+    "summary": "Line between groups of content, with an optional word in the middle.",
     "useWhen": [
-      "Rendering horizontal or vertical visual dividers cleanly for both layout and assistive tech"
+      "Separating groups when space alone is not enough"
     ],
     "avoidWhen": [
-      "Interactive draggable resize splitters (use @monok/solid-split-pane)"
+      "Between all items of a list"
     ]
   },
   "implementations": [
     {
-      "id": "core-es2022",
-      "target": { "framework": "react", "platform": "web" },
-      "distribution": "package",
-      "maturity": "experimental",
-      "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./separator" },
-      "features": ["zero-dom", "wai-aria-separator", "decorative-role-none"]
-    },
-    {
       "id": "react-web",
-      "target": { "framework": "react", "platform": "web" },
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
       "distribution": "package",
-      "maturity": "experimental",
-      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "exportName": "Separator" },
-      "features": ["ssr-safe", "zero-backdrop-filter", "rtl-logical-css"]
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/react",
+        "version": "^0.2.0",
+        "subpath": "."
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
+      },
+      "usage": [
+        "import { Separator } from '@monok-ui/react';",
+        "import '@monok-ui/react/styles.css'; // once, in your entry file",
+        "// Wrap your app in <MonokProvider> once."
+      ]
     },
     {
       "id": "vue-web",
-      "target": { "framework": "vue", "platform": "web" },
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
       "distribution": "package",
-      "maturity": "experimental",
-      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "exportName": "MkSeparator" },
-      "features": ["ssr-safe", "zero-backdrop-filter", "rtl-logical-css"]
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/vue",
+        "version": "^0.2.0",
+        "subpath": "."
+      },
+      "peerDependencies": {
+        "vue": ">=3.5.0"
+      },
+      "usage": [
+        "import { MkSeparator } from '@monok-ui/vue';",
+        "import '@monok-ui/vue/styles.css'; // once, in your entry file",
+        "// Wrap your app in <MonokProvider> once."
+      ]
     },
     {
       "id": "angular-web",
-      "target": { "framework": "angular", "platform": "web" },
+      "target": {
+        "framework": "angular",
+        "platform": "web"
+      },
       "distribution": "package",
-      "maturity": "experimental",
-      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "exportName": "MkSeparatorComponent" },
-      "features": ["standalone", "on-push", "zero-backdrop-filter"]
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/angular",
+        "version": "^0.2.0",
+        "subpath": "."
+      },
+      "peerDependencies": {
+        "@angular/common": ">=17.1.0",
+        "@angular/core": ">=17.1.0",
+        "@angular/forms": ">=17.1.0"
+      },
+      "usage": [
+        "import { MkSeparatorComponent } from '@monok-ui/angular';",
+        "// angular.json: add \"node_modules/@monok-ui/angular/dist/styles.css\" to \"styles\".",
+        "// Put monokProvider, from MonokProviderDirective, on an element around your app."
+      ]
     }
   ]
 }

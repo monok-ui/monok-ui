@@ -4,6 +4,16 @@ All notable changes to **Monok UI** are recorded here chronologically.
 
 ## Unreleased (2026-12-26)
 
+### Thirteen more components for the web
+PinInput, ToggleGroup, DatePicker, FileUpload, Badge, Card, Avatar, Alert, Progress, Spinner, Skeleton, EmptyState and Separator work on React, Vue and Angular, and pass the acceptance suite in Chromium, Firefox and WebKit.
+
+**Breaking changes**, because they replace the old components with the same names:
+- PinInput is one real input. It accepts digits only unless `numericOnly` is off.
+- ToggleGroup takes `multiple` instead of `type`.
+- FileUpload reports real `File` objects, and takes `maxSize` instead of `maxSizeBytes`. One file is the default.
+- Avatar takes `name` instead of `fallback`. EmptyState takes `headingLevel` instead of `headingOrder`. Badge uses the tone `danger` instead of `solid`.
+- Spinner has no `loading` or `delayMs`: render it when you need it. Separator is decorative unless `decorative` is off.
+
 ### Textarea, RadioGroup, Slider and NumberInput for the web
 React, Vue and Angular share one browser layer for them, and the real form control does the work. They submit, validate and reset with the form.
 
