@@ -1,7 +1,7 @@
-# MUI-H-167: Interop Demo & Docs (`button-group-http-cache-demo.html`, WC 82, MP 59/138)
+﻿# MUI-H-167: Interop Demo & Docs (`button-group-http-cache-demo.html`, WC 82, MP 59/138)
 
 - **Status:** closed
-- **Commit:** pending-commit
+- **Commit:** 07259ce
 - **Type:** docs
 - **Owner:** helium-wave54
 - **Created:** 2026-12-26

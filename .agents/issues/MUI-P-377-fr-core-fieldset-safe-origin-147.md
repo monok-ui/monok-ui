@@ -3,7 +3,7 @@
 - **Type:** fr
 - **Status:** closed
 - **Owner:** parent
-- **Commit:** pending-commit
+- **Commit:** 07259ce
 
 ## Summary
 Add zero-DOM ES2022 `createFieldsetMachine` and strict W3C `parseSafeOrigin` / `isAllowedOrigin` helpers to `@monok-ui/core`.

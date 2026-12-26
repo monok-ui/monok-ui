@@ -1,7 +1,7 @@
-# MUI-H-166: Editorial 64 & Liquid Glass 63 Component CSS (`button-group`, `http-cache-badge`)
+﻿# MUI-H-166: Editorial 64 & Liquid Glass 63 Component CSS (`button-group`, `http-cache-badge`)
 
 - **Status:** closed
-- **Commit:** pending-commit
+- **Commit:** 07259ce
 - **Type:** fr
 - **Owner:** helium-wave54
 - **Created:** 2026-12-26

@@ -3,7 +3,7 @@
 - **Type:** fr
 - **Status:** closed
 - **Owner:** parent
-- **Commit:** pending-commit
+- **Commit:** 07259ce
 
 ## Summary
 Add `wave72` React/Vue/Angular components (`NumberField`, `AcceptLanguageBadge`) and zero-blur logical CSS stylesheets (`number-field.css`, `accept-language.css`) in `@monok-ui/design-sculpted-solid`.

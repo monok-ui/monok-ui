@@ -1,7 +1,7 @@
-# MUI-H-168: Edge Audit for `wc/input-group`, `mp/button-group`, & Read-Only `core/http-header`
+﻿# MUI-H-168: Edge Audit for `wc/input-group`, `mp/button-group`, & Read-Only `core/http-header`
 
 - **Status:** closed
-- **Commit:** pending-commit
+- **Commit:** 07259ce
 - **Type:** bug
 - **Owner:** helium-wave54
 - **Created:** 2026-12-26

@@ -1,7 +1,7 @@
-# MUI-H-158: Web Components Wave 53 (`input-group`, `spinner` — 80 Elements)
+﻿# MUI-H-158: Web Components Wave 53 (`input-group`, `spinner` — 80 Elements)
 
 - **Status:** closed
-- **Commit:** pending-commit
+- **Commit:** 07259ce
 - **Type:** fr
 - **Owner:** helium-wave53
 - **Created:** 2026-12-26

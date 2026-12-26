@@ -1,9 +1,9 @@
-# MUI-P-382 — Fix Gate 7 IME guards in `wave72` & zero-alloc `ariaDescribedBy` in `fieldset.ts`
+﻿# MUI-P-382 — Fix Gate 7 IME guards in `wave72` & zero-alloc `ariaDescribedBy` in `fieldset.ts`
 
 - **Type:** bug
 - **Status:** closed
 - **Owner:** parent
-- **Commit:** pending-commit
+- **Commit:** 07259ce
 
 ## Summary
 Resolved all 4 violations reported by `verify-adapter-invariants`:

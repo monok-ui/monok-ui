@@ -1,7 +1,7 @@
-# MUI-H-160: Editorial 62 & Liquid Glass 61 Component CSS (`input-group`, `spinner`)
+﻿# MUI-H-160: Editorial 62 & Liquid Glass 61 Component CSS (`input-group`, `spinner`)
 
 - **Status:** closed
-- **Commit:** pending-commit
+- **Commit:** 07259ce
 - **Type:** fr
 - **Owner:** helium-wave53
 - **Created:** 2026-12-26

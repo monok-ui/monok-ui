@@ -3,7 +3,7 @@
 - **Type:** fr
 - **Status:** closed
 - **Owner:** parent
-- **Commit:** pending-commit
+- **Commit:** 07259ce
 
 ## Summary
 Add independent zero-blur MIT community template `@community/cors-origin-pill` (`react-web` + `vue-web`, RTL logical CSS, forced-colors HCM) with SHA-256 verified manifest.

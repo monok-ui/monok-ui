@@ -1,7 +1,7 @@
-# MUI-H-164: Web Components Wave 54 (`button-group`, `http-cache-badge` — 82 Elements)
+﻿# MUI-H-164: Web Components Wave 54 (`button-group`, `http-cache-badge` — 82 Elements)
 
 - **Status:** closed
-- **Commit:** pending-commit
+- **Commit:** 07259ce
 - **Type:** fr
 - **Owner:** helium-wave54
 - **Created:** 2026-12-26

@@ -1,7 +1,7 @@
-# MUI-H-162: Edge Audit for `<mk-wc-spinner>` & `packages/mp/src/http-header.ts`
+﻿# MUI-H-162: Edge Audit for `<mk-wc-spinner>` & `packages/mp/src/http-header.ts`
 
 - **Status:** closed
-- **Commit:** pending-commit
+- **Commit:** 07259ce
 - **Type:** bug
 - **Owner:** helium-wave53
 - **Created:** 2026-12-26

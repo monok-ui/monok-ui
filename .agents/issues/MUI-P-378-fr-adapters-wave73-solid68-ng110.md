@@ -3,7 +3,7 @@
 - **Type:** fr
 - **Status:** closed
 - **Owner:** parent
-- **Commit:** pending-commit
+- **Commit:** 07259ce
 
 ## Summary
 Add `wave73` React/Vue/Angular components (`FieldsetGroup`, `OriginTrustBadge`) and zero-blur logical CSS stylesheets (`fieldset.css`, `safe-origin.css`) in `@monok-ui/design-sculpted-solid`.

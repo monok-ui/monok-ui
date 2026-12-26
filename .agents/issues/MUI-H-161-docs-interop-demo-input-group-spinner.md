@@ -1,7 +1,7 @@
-# MUI-H-161: Interop Demo & Docs (`input-group-spinner-demo.html`, WC 80, MP 57/134)
+﻿# MUI-H-161: Interop Demo & Docs (`input-group-spinner-demo.html`, WC 80, MP 57/134)
 
 - **Status:** closed
-- **Commit:** pending-commit
+- **Commit:** 07259ce
 - **Type:** docs
 - **Owner:** helium-wave53
 - **Created:** 2026-12-26

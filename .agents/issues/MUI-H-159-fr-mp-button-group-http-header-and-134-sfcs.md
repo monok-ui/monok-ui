@@ -1,7 +1,7 @@
-# MUI-H-159: MP Wave 53 (`button-group`, `http-header` — 57 Modules, 134 Easycom SFCs)
+﻿# MUI-H-159: MP Wave 53 (`button-group`, `http-header` — 57 Modules, 134 Easycom SFCs)
 
 - **Status:** closed
-- **Commit:** pending-commit
+- **Commit:** 07259ce
 - **Type:** fr
 - **Owner:** helium-wave53
 - **Created:** 2026-12-26

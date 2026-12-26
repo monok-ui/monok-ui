@@ -1,9 +1,9 @@
-# MUI-P-381 — Fix `parseContentDispositionFilename` empty `filename*=` fallback & decoded CRLF/null in `@monok-ui/core`
+﻿# MUI-P-381 — Fix `parseContentDispositionFilename` empty `filename*=` fallback & decoded CRLF/null in `@monok-ui/core`
 
 - **Type:** bug
 - **Status:** closed
 - **Owner:** parent
-- **Commit:** pending-commit
+- **Commit:** 07259ce
 
 ## Summary
 Addressed both upstream gaps reported by Helium Wave 54 (`MUI-H-168`) in `packages/core/src/machines/http-header.ts`:
