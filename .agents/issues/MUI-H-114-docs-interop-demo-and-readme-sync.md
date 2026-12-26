@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: d171856
 
 ## Summary
 Added `examples/interop/scrollspy-actionbar-demo.html` showcasing `<mk-wc-scroll-spy>` and `<mk-wc-action-bar>` styled with `../../design-packs/sculpted-solid/dist/index.css` (zero `backdrop-filter`, logical CSS only, preset/mode/RTL toggles, `forced-colors: active`, and `textContent`-only DOM updates).

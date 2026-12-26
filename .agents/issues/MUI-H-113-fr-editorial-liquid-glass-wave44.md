@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: d171856
 
 ## Summary
 Added `scroll-spy.css` and `action-bar.css` to both `design-packs/editorial` (42 -> 44 component stylesheets) and `design-packs/liquid-glass` (41 -> 43 component stylesheets), exported subpaths in both `package.json` manifests, rebuilt `dist/`, and synced both pack `README.md` files.

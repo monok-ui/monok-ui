@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: d171856
 
 ## Summary
 Studied read-only native permission status normalization (zero external SDKs), scroll-hysteresis sticky headers, Shift-range batch row selection managers, and plan feature comparison rows. Recorded in `docs/benchmarks/2026-12-26-oss-wave54-permissions-sticky-batch.md`.

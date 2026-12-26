@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: d171856
 
 ## Summary
 Added non-destructive Light DOM Web Components `<mk-wc-scroll-spy>` (`packages/wc/src/scroll-spy.ts`, `scroll-spy-register.ts`) and `<mk-wc-action-bar>` (`packages/wc/src/action-bar.ts`, `action-bar-register.ts`), exported both with `/register` subpaths in `packages/wc/src/index.ts` and `packages/wc/package.json` while preserving `"sideEffects": ["**/*register.js", "**/*.css"]`, and added 8 unit tests in `packages/wc/src/wc.test.ts` (139 total).

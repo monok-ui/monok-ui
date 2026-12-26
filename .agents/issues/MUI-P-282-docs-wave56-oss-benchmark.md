@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: d171856
 
 ## Summary
 Studied safe mobile deep-link URI route parsing (control-char/traversal rejection, scheme allowlisting), ref-counted nested overlay scroll-lock managers, and discrete uptime status strips. Recorded in `docs/benchmarks/2026-12-26-oss-wave56-deeplink-scrolllock.md`.

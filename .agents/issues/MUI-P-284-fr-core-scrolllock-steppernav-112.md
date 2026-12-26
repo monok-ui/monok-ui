@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: d171856
 
 ## Summary
 Added zero-DOM ES2022 `scroll-lock.ts` (ref-counted tag-lease lock preventing nested modal unlock races) and `stepper-nav.ts` (navigation step validation & progress calculation).
