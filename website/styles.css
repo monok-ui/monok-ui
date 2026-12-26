@@ -133,8 +133,30 @@ body.mk-modal-open {
 }
 
 [data-mk-design="solid"] .mk-toggle-group[data-scope="segmented"][data-part="root"] [data-part="item"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   padding: 5px 10px;
   font-size: var(--mk-solid-text-xs);
+}
+
+.mk-theme-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.mk-theme-dot[data-theme-dot="crisp"] {
+  background: #0062d6;
+}
+
+.mk-theme-dot[data-theme-dot="matte"] {
+  background: #1d54d4;
+}
+
+.mk-theme-dot[data-theme-dot="warm"] {
+  background: #c4341e;
 }
 
 [data-mk-design="solid"] .mk-toggle-group[data-scope="segmented"][data-part="root"] [data-part="item"]:focus-visible {

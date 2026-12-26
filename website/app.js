@@ -62,7 +62,7 @@ const LOCALE_STRINGS = {
     packSolidName: 'Sculpted Solid',
     packSolidSpec: '58 CSS · zero-blur',
     packSolidDesc:
-      'Tactile zero-blur surfaces with inset top highlights and Crisp / Matte / Warm presets.',
+      'Tactile zero-blur surfaces with inset top highlights and Crisp / Matte / Warm color themes.',
     packEditorialName: 'Editorial',
     packEditorialSpec: '56 CSS · zero-blur',
     packEditorialDesc:
@@ -137,7 +137,7 @@ const LOCALE_STRINGS = {
     packCompareSub: '严格隔离的 CSS Token 层，可在同一页面安全混用',
     packSolidName: 'Sculpted Solid',
     packSolidSpec: '58 CSS · 零模糊',
-    packSolidDesc: '零模糊实体立体表面，内置 Crisp / Matte / Warm 三套预设。',
+    packSolidDesc: '零模糊实体立体表面，内置 Crisp / Matte / Warm 三套色彩主题。',
     packEditorialName: 'Editorial',
     packEditorialSpec: '56 CSS · 零模糊',
     packEditorialDesc: '墨水与衬线细线排版、零圆角与克制动效，全程零模糊。',
@@ -210,7 +210,7 @@ const LOCALE_STRINGS = {
     packCompareSub: 'طبقات CSS معزولة بالكامل يمكن مزجها بأمان في صفحة واحدة',
     packSolidName: 'Sculpted Solid',
     packSolidSpec: '58 CSS · بدون تمويه',
-    packSolidDesc: 'أسطح ملموسة بدون تمويه مع إعدادات Crisp وMatte وWarm.',
+    packSolidDesc: 'أسطح ملموسة بدون تمويه مع سمات ألوان Crisp وMatte وWarm.',
     packEditorialName: 'Editorial',
     packEditorialSpec: '56 CSS · بدون تمويه',
     packEditorialDesc: 'خطوط تحريرية دقيقة وزوايا حادة وحركة هادئة بدون تمويه.',
