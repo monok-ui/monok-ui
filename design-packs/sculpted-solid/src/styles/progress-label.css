@@ -1,0 +1,54 @@
+@layer monok.components {
+  [data-mk-design="solid"] [data-scope="progress-label"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  [data-mk-design="solid"] [data-scope="progress-label"][data-part="header"] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+  }
+
+  [data-mk-design="solid"] [data-scope="progress-label"][data-part="label"] {
+    font-weight: 600;
+    color: var(--mk-solid-fg-primary, #111318);
+  }
+
+  [data-mk-design="solid"] [data-scope="progress-label"][data-part="value"] {
+    font-variant-numeric: tabular-nums;
+    color: var(--mk-solid-fg-muted, #5c6470);
+  }
+
+  [data-mk-design="solid"] [data-scope="progress-label"][data-part="track"] {
+    inline-size: 100%;
+    block-size: 8px;
+    border-radius: 9999px;
+    overflow: hidden;
+    background: var(--mk-solid-surface-hover, #e8ecf2);
+  }
+
+  [data-mk-design="solid"] [data-scope="progress-label"][data-part="fill"] {
+    block-size: 100%;
+    border-radius: 9999px;
+    background: var(--mk-solid-action-bg, #0062d6);
+    transition: inline-size 180ms ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="solid"] [data-scope="progress-label"][data-part="fill"] {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="solid"] [data-scope="progress-label"][data-part="track"] {
+      border: 1px solid CanvasText;
+    }
+    [data-mk-design="solid"] [data-scope="progress-label"][data-part="fill"] {
+      background: Highlight;
+    }
+  }
+}

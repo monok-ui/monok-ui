@@ -580,5 +580,14 @@ public final class MonokRnNativeModule: Module {
         Function("isAllowedOrigin") { (candidate: String, allowlist: [String]) -> Bool in
             return MonokOriginService.isAllowed(candidate, allowlist: allowlist)
         }
+
+        Function("isStrictSafeCsp") { (header: String) -> Bool in
+            return MonokCspPolicyService.isStrictSafe(header)
+        }
+
+        Function("parseByteRange") { (header: String, totalLength: Double) -> [String: Any]? in
+            guard let total = Int64(exactly: totalLength), let r = MonokRangeHeaderService.parse(header, totalLength: total) else { return nil }
+            return ["start": r.start, "end": r.end, "length": r.length, "contentRange": r.contentRange]
+        }
     }
 }

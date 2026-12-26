@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en" data-mk-design="solid" data-mk-preset="crisp" data-mk-mode="light" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Monok UI — ETagStatusPill &amp; MimeTypeBadge Light DOM Interop Demo</title>
+    <link rel="stylesheet" href="../../design-packs/sculpted-solid/dist/index.css" />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding-block: 36px;
+        padding-inline: 20px;
+        background: var(--mk-solid-canvas);
+        color: var(--mk-solid-fg-primary);
+        font-family: var(--mk-solid-font-sans);
+        line-height: 1.5;
+      }
+
+      .shell {
+        max-inline-size: 920px;
+        margin-inline: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .card {
+        background: var(--mk-solid-surface);
+        border: 1px solid var(--mk-solid-border);
+        border-radius: var(--mk-solid-radius-card);
+        box-shadow: var(--mk-solid-shadow-card);
+        padding-block: 20px;
+        padding-inline: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .card h2 {
+        margin: 0;
+        font-size: 16px;
+        letter-spacing: -0.02em;
+      }
+
+      .page-title {
+        margin: 0;
+        font-size: 22px;
+        letter-spacing: -0.03em;
+      }
+
+      .muted {
+        margin: 0;
+        font-size: 13px;
+        color: var(--mk-solid-fg-secondary);
+      }
+
+      .ctl-btn {
+        appearance: none;
+        padding-block: 6px;
+        padding-inline: 12px;
+        border: 1px solid var(--mk-solid-border);
+        border-radius: var(--mk-solid-radius-button);
+        background: var(--mk-solid-surface);
+        color: var(--mk-solid-fg-primary);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+
+      .ctl-btn:hover {
+        background: var(--mk-solid-well);
+      }
+
+      .ctl-btn:focus-visible {
+        outline: 2px solid var(--mk-solid-accent);
+        outline-offset: 2px;
+      }
+
+      .sample-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 12px;
+      }
+
+      .sample-item {
+        padding-block: 12px;
+        padding-inline: 14px;
+        border: 1px solid var(--mk-solid-hairline);
+        border-radius: var(--mk-solid-radius-inner);
+        background: var(--mk-solid-well);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-inline-size: 0;
+      }
+
+      .sample-name {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--mk-solid-fg-secondary);
+      }
+
+      mk-wc-etag-status-pill,
+      mk-wc-mime-type-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding-block: 4px;
+        padding-inline: 10px;
+        border: 1px solid var(--mk-solid-border);
+        border-radius: var(--mk-solid-radius-inner);
+        background: var(--mk-solid-surface);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+      }
+
+      mk-wc-etag-status-pill[data-weak="true"] [data-part="tag"] {
+        font-style: italic;
+      }
+
+      mk-wc-etag-status-pill [data-part="status"],
+      mk-wc-mime-type-badge [data-part="charset"],
+      mk-wc-mime-type-badge [data-part="safety"] {
+        padding-inline-start: 8px;
+        border-inline-start: 1px solid var(--mk-solid-hairline);
+        color: var(--mk-solid-fg-secondary);
+        text-align: start;
+      }
+
+      mk-wc-etag-status-pill [data-part="status"][hidden],
+      mk-wc-mime-type-badge [data-part="charset"][hidden],
+      mk-wc-mime-type-badge [data-part="safety"][hidden] {
+        display: none;
+      }
+
+      .log {
+        margin: 0;
+        font-size: 12px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        color: var(--mk-solid-fg-secondary);
+        padding-block: 8px;
+        padding-inline: 10px;
+        border-radius: var(--mk-solid-radius-inner);
+        background: var(--mk-solid-well);
+      }
+
+      @media (forced-colors: active) {
+        .card,
+        .sample-item,
+        .ctl-btn,
+        mk-wc-etag-status-pill,
+        mk-wc-mime-type-badge {
+          background: Canvas;
+          color: CanvasText;
+          border-color: CanvasText;
+          box-shadow: none;
+        }
+
+        .ctl-btn:focus-visible {
+          outline: 2px solid Highlight;
+          outline-offset: 2px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1 class="page-title">ETagStatusPill &amp; MimeTypeBadge Interop</h1>
+          <p class="muted">Zero-Shadow-DOM Light DOM enhancers (84 WC elements milestone) using Sculpted Solid tokens with logical CSS and zero blur filters.</p>
+        </div>
+        <div class="row">
+          <button type="button" class="ctl-btn" data-preset="crisp">Crisp</button>
+          <button type="button" class="ctl-btn" data-preset="matte">Matte</button>
+          <button type="button" class="ctl-btn" data-preset="warm">Warm</button>
+          <button type="button" class="ctl-btn" id="mode-toggle">Light / Dark</button>
+          <button type="button" class="ctl-btn" id="dir-toggle">LTR / RTL</button>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>&lt;mk-wc-etag-status-pill&gt; (RFC 9110 weak ETag &amp; quote-aware If-None-Match)</h2>
+        <div class="row">
+          <button type="button" class="ctl-btn" data-etag='W/"a,b"' data-inm='"a,b", "c"'>Quoted comma match</button>
+          <button type="button" class="ctl-btn" data-etag='"v2"' data-inm='"v1", "v3"'>200 Stale</button>
+          <button type="button" class="ctl-btn" data-etag='"v4"' data-inm="">Strong only</button>
+          <button type="button" class="ctl-btn" data-etag='W/ "bad"' data-inm='"bad"'>Invalid W/ space</button>
+        </div>
+
+        <div class="sample-grid">
+          <div class="sample-item">
+            <span class="sample-name">Live ETag comparator</span>
+            <mk-wc-etag-status-pill id="live-etag" etag='W/"a,b"' if-none-match='"a,b", "c"'>
+              <span data-part="tag"></span>
+              <span data-part="status"></span>
+            </mk-wc-etag-status-pill>
+          </div>
+
+          <div class="sample-item">
+            <span class="sample-name">Empty host fallback</span>
+            <mk-wc-etag-status-pill etag='"release-55"' if-none-match="*"></mk-wc-etag-status-pill>
+          </div>
+        </div>
+
+        <p class="log" id="etag-log">state=match · valid=true · weak=true · matched=true</p>
+      </section>
+
+      <section class="card">
+        <h2>&lt;mk-wc-mime-type-badge&gt; (RFC 9110 active-content inline guard)</h2>
+        <div class="row">
+          <button type="button" class="ctl-btn" data-mime="image/svg+xml" data-accept="image/*; q=0.9">SVG (unsafe inline)</button>
+          <button type="button" class="ctl-btn" data-mime="text/html; charset=utf-8" data-accept="text/*">HTML (unsafe inline)</button>
+          <button type="button" class="ctl-btn" data-mime='application/json; charset="UTF-8"' data-accept="application/json">JSON (inline safe)</button>
+          <button type="button" class="ctl-btn" data-mime="text/ecmascript" data-accept="text/*">ECMAScript (unsafe)</button>
+          <button type="button" class="ctl-btn" data-mime="not-a-mime" data-accept="*/*">Invalid MIME</button>
+        </div>
+
+        <div class="sample-grid">
+          <div class="sample-item">
+            <span class="sample-name">Live MIME inspector</span>
+            <mk-wc-mime-type-badge id="live-mime" mime-type="image/svg+xml" accept="image/*; q=0.9">
+              <span data-part="essence"></span>
+              <span data-part="charset"></span>
+              <span data-part="safety"></span>
+            </mk-wc-mime-type-badge>
+          </div>
+
+          <div class="sample-item">
+            <span class="sample-name">Empty host fallback</span>
+            <mk-wc-mime-type-badge mime-type="image/png"></mk-wc-mime-type-badge>
+          </div>
+        </div>
+
+        <p class="log" id="mime-log">state=unsafe · valid=true · safe-inline=false · essence=image/svg+xml · accepted=true</p>
+      </section>
+    </main>
+
+    <script type="module">
+      import '../../packages/wc/dist/etag-status-pill-register.js';
+      import '../../packages/wc/dist/mime-type-badge-register.js';
+
+      const root = document.documentElement;
+      const liveEtag = document.getElementById('live-etag');
+      const etagLog = document.getElementById('etag-log');
+      const liveMime = document.getElementById('live-mime');
+      const mimeLog = document.getElementById('mime-log');
+
+      for (const btn of document.querySelectorAll('[data-preset]')) {
+        btn.addEventListener('click', () => {
+          root.setAttribute('data-mk-preset', btn.getAttribute('data-preset'));
+        });
+      }
+
+      document.getElementById('mode-toggle')?.addEventListener('click', () => {
+        root.setAttribute(
+          'data-mk-mode',
+          root.getAttribute('data-mk-mode') === 'light' ? 'dark' : 'light'
+        );
+      });
+
+      document.getElementById('dir-toggle')?.addEventListener('click', () => {
+        const nextDir = root.getAttribute('dir') === 'rtl' ? 'ltr' : 'rtl';
+        root.setAttribute('dir', nextDir);
+        root.dir = nextDir;
+      });
+
+      const syncEtagLog = () => {
+        if (!liveEtag || !etagLog) return;
+        const state = liveEtag.getAttribute('data-state') ?? 'invalid';
+        const valid = liveEtag.getAttribute('data-valid') ?? 'false';
+        const weak = liveEtag.getAttribute('data-weak') ?? 'false';
+        const matched = liveEtag.getAttribute('data-matched') ?? 'none';
+        etagLog.textContent = `state=${state} · valid=${valid} · weak=${weak} · matched=${matched}`;
+      };
+
+      for (const btn of document.querySelectorAll('[data-etag]')) {
+        btn.addEventListener('click', () => {
+          if (!liveEtag) return;
+          liveEtag.setAttribute('etag', btn.getAttribute('data-etag') ?? '');
+          const inm = btn.getAttribute('data-inm') ?? '';
+          if (inm) {
+            liveEtag.setAttribute('if-none-match', inm);
+          } else {
+            liveEtag.removeAttribute('if-none-match');
+          }
+          syncEtagLog();
+        });
+      }
+
+      const syncMimeLog = () => {
+        if (!liveMime || !mimeLog) return;
+        const state = liveMime.getAttribute('data-state') ?? 'invalid';
+        const valid = liveMime.getAttribute('data-valid') ?? 'false';
+        const safe = liveMime.getAttribute('data-safe-inline') ?? 'false';
+        const essence = liveMime.getAttribute('data-essence') ?? 'none';
+        const accepted = liveMime.getAttribute('data-accepted') ?? 'none';
+        mimeLog.textContent = `state=${state} · valid=${valid} · safe-inline=${safe} · essence=${essence} · accepted=${accepted}`;
+      };
+
+      for (const btn of document.querySelectorAll('[data-mime]')) {
+        btn.addEventListener('click', () => {
+          if (!liveMime) return;
+          liveMime.setAttribute('mime-type', btn.getAttribute('data-mime') ?? '');
+          liveMime.setAttribute('accept', btn.getAttribute('data-accept') ?? '');
+          syncMimeLog();
+        });
+      }
+
+      syncEtagLog();
+      syncMimeLog();
+    </script>
+  </body>
+</html>

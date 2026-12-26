@@ -74,7 +74,9 @@
     "./input-group.css": "./dist/input-group.css",
     "./spinner.css": "./dist/spinner.css",
     "./button-group.css": "./dist/button-group.css",
-    "./http-cache-badge.css": "./dist/http-cache-badge.css"
+    "./http-cache-badge.css": "./dist/http-cache-badge.css",
+    "./etag-status-pill.css": "./dist/etag-status-pill.css",
+    "./mime-type-badge.css": "./dist/mime-type-badge.css"
   },
   "files": [
     "dist",

@@ -89,6 +89,10 @@
     "./accept-language.css": "./dist/accept-language.css",
     "./fieldset.css": "./dist/fieldset.css",
     "./safe-origin.css": "./dist/safe-origin.css",
+    "./separator.css": "./dist/separator.css",
+    "./csp-policy.css": "./dist/csp-policy.css",
+    "./progress-label.css": "./dist/progress-label.css",
+    "./range-header.css": "./dist/range-header.css",
     "./a11y-webview.css": "./dist/a11y-webview.css",
     "./tokens.json": "./dist/tokens.native.json"
   },

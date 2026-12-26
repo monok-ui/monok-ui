@@ -93,7 +93,10 @@ import {
   MatchesIfNoneMatch,
   IsSafeInlineMime,
   NegotiateLanguage,
-  IsAllowedOrigin
+  IsAllowedOrigin,
+  IsStrictSafeCsp,
+  ByteRangeResult,
+  ParseByteRange
 } from '../interface.uts';
 import MonokHapticsService from 'monok.core.MonokHapticsService';
 import MonokHapticStyleKt from 'monok.core.MonokHapticStyle';
@@ -148,6 +151,8 @@ import MonokETagService from 'monok.core.MonokETagService';
 import MonokMimeService from 'monok.core.MonokMimeService';
 import MonokAcceptLanguageService from 'monok.core.MonokAcceptLanguageService';
 import MonokOriginService from 'monok.core.MonokOriginService';
+import MonokCspPolicyService from 'monok.core.MonokCspPolicyService';
+import MonokRangeHeaderService from 'monok.core.MonokRangeHeaderService';
 import MonokThemePayloadKt from 'monok.core.MonokThemePayload';
 
 function mapDismissReason(reason: ActionSheetDismissReasonKt): ActionSheetDismissReason {
@@ -766,4 +771,19 @@ export const negotiateLanguage: NegotiateLanguage = function (header: string, su
 
 export const isAllowedOrigin: IsAllowedOrigin = function (candidate: string, allowlist: string[]): boolean {
   return MonokOriginService.isAllowed(candidate, allowlist);
+};
+
+export const isStrictSafeCsp: IsStrictSafeCsp = function (header: string): boolean {
+  return MonokCspPolicyService.isStrictSafe(header);
+};
+
+export const parseByteRange: ParseByteRange = function (header: string, totalLength: number): ByteRangeResult | null {
+  const r = MonokRangeHeaderService.parse(header, totalLength.toLong());
+  if (r == null) return null;
+  return {
+    start: r.start.toDouble(),
+    end: r.end.toDouble(),
+    length: r.length.toDouble(),
+    contentRange: r.contentRange
+  };
 };

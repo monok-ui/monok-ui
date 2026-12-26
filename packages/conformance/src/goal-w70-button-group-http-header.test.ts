@@ -87,5 +87,10 @@ describe('Wave 70: ButtonGroup (WCAG 2.2) & RFC 9110 HTTP Header helpers', () =>
     expect(matchesIfNoneMatch('"x", W/"v1"', '"v1"')).toBe(true);
     expect(matchesIfNoneMatch('*', '"v1"')).toBe(true);
     expect(matchesIfNoneMatch('"x", "y"', '"v1"')).toBe(false);
+    // MUI-P-392 regression guards (reported by Helium Wave 55 MUI-H-174)
+    expect(matchesIfNoneMatch('"a,b", "c"', '"a,b"')).toBe(true);
+    expect(matchesIfNoneMatch('*', 'not-an-etag')).toBe(false);
+    expect(parseETag('"a\u0100b"')).toBeNull();
+    expect(parseContentDispositionFilename('attachment; x-filename="evil.txt"')).toBeNull();
   });
 });

@@ -55,6 +55,8 @@ import monok.core.MonokETagService
 import monok.core.MonokMimeService
 import monok.core.MonokAcceptLanguageService
 import monok.core.MonokOriginService
+import monok.core.MonokCspPolicyService
+import monok.core.MonokRangeHeaderService
 import monok.core.OrientationLock
 import monok.core.MonokShareService
 import monok.core.OpenUrlRequest
@@ -626,6 +628,15 @@ class MonokRnNativeModule : Module() {
 
         Function("isAllowedOrigin") { candidate: String, allowlist: List<String> ->
             MonokOriginService.isAllowed(candidate, allowlist)
+        }
+
+        Function("isStrictSafeCsp") { header: String ->
+            MonokCspPolicyService.isStrictSafe(header)
+        }
+
+        Function("parseByteRange") { header: String, totalLength: Double ->
+            val r = MonokRangeHeaderService.parse(header, totalLength.toLong()) ?: return@Function null
+            mapOf("start" to r.start, "end" to r.end, "length" to r.length, "contentRange" to r.contentRange)
         }
     }
 }

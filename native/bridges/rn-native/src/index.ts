@@ -415,6 +415,8 @@ export interface MonokRnNativeModuleInterface {
   isSafeInlineMime?(raw: string): boolean;
   negotiateLanguage?(header: string, supported: string[], fallback?: string): string | null;
   isAllowedOrigin?(candidate: string, allowlist: string[]): boolean;
+  isStrictSafeCsp?(header: string): boolean;
+  parseByteRange?(header: string, totalLength: number): { start: number; end: number; length: number; contentRange: string } | null;
   addListener?(
     eventName: 'onActionSheetEvent',
     listener: (event: ActionSheetEvent) => void
@@ -2134,4 +2136,78 @@ export function isNativeAllowedOrigin(
   const canon = canonicalizeRnOrigin(candidate);
   if (!canon) return false;
   return allowlist.some((entry) => canonicalizeRnOrigin(entry) === canon);
+}
+
+/**
+ * Pure W3C CSP Level 3 strict-safety check matching `MonokCspPolicyService` (#44).
+ */
+export function isNativeStrictSafeCsp(
+  header: string,
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): boolean {
+  if (isNativeServiceAvailable(bridge) && bridge?.isStrictSafeCsp) {
+    try {
+      return bridge.isStrictSafeCsp(header);
+    } catch {
+      // Fall through to pure JS check.
+    }
+  }
+  if (/[\r\n\0\x7f]/.test(header)) return false;
+  const seen = new Set<string>();
+  const map = new Map<string, string[]>();
+  for (const part of header.split(';')) {
+    const t = part.trim();
+    if (!t) continue;
+    const tokens = t.split(/\s+/);
+    const name = (tokens[0] ?? '').toLowerCase();
+    if (!/^[a-z0-9-]+$/.test(name)) continue;
+    if (seen.has(name)) return false;
+    seen.add(name);
+    map.set(name, tokens.slice(1).map((v) => v.toLowerCase()));
+  }
+  if (!map.has('default-src')) return false;
+  const scripts = map.get('script-src') ?? map.get('default-src') ?? [];
+  return !scripts.some((v) => v === "'unsafe-inline'" || v === "'unsafe-eval'" || v === '*' || v === 'data:');
+}
+
+/**
+ * Pure RFC 9110 §14.1.2 single byte-range parser matching `MonokRangeHeaderService` (#45).
+ */
+export function parseNativeByteRange(
+  header: string,
+  totalLength: number,
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): { start: number; end: number; length: number; contentRange: string } | null {
+  if (isNativeServiceAvailable(bridge) && bridge?.parseByteRange) {
+    try {
+      return bridge.parseByteRange(header, totalLength);
+    } catch {
+      // Fall through to pure JS parser.
+    }
+  }
+  if (!Number.isSafeInteger(totalLength) || totalLength <= 0) return null;
+  const m = /^bytes=(\d*)-(\d*)$/i.exec(header.trim());
+  if (!m) return null;
+  const sRaw = m[1] ?? '';
+  const eRaw = m[2] ?? '';
+  if (!sRaw && !eRaw) return null;
+  let start: number;
+  let end: number;
+  if (!sRaw) {
+    const suffix = Number(eRaw);
+    if (!Number.isSafeInteger(suffix) || suffix <= 0) return null;
+    start = Math.max(0, totalLength - suffix);
+    end = totalLength - 1;
+  } else {
+    start = Number(sRaw);
+    if (!Number.isSafeInteger(start) || start < 0 || start >= totalLength) return null;
+    if (!eRaw) {
+      end = totalLength - 1;
+    } else {
+      end = Number(eRaw);
+      if (!Number.isSafeInteger(end) || end < start) return null;
+      end = Math.min(end, totalLength - 1);
+    }
+  }
+  return { start, end, length: end - start + 1, contentRange: `bytes ${start}-${end}/${totalLength}` };
 }

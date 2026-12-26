@@ -33,6 +33,8 @@ import {
   isNativeSafeInlineMime,
   negotiateNativeLanguage,
   isNativeAllowedOrigin,
+  isNativeStrictSafeCsp,
+  parseNativeByteRange,
   parseSafeDeepLink,
   parseStrictIsoDate,
   presentNativeActionSheet,
@@ -961,5 +963,24 @@ describe('@monok-ui/rn-native', () => {
     expect(isNativeAllowedOrigin('null', ['https://app.example.com'], null)).toBe(false);
     expect(isNativeAllowedOrigin('https://user:pass@app.example.com', ['https://app.example.com'], null)).toBe(false);
     expect(isNativeAllowedOrigin('https://app.example.com/path', ['https://app.example.com'], null)).toBe(false);
+  });
+
+  it('audits W3C CSP Level 3 headers identically to MonokCspPolicyService (#44)', () => {
+    expect(isNativeStrictSafeCsp("default-src 'self'; script-src 'nonce-abc123' 'strict-dynamic'", null)).toBe(true);
+    expect(isNativeStrictSafeCsp("default-src 'self'; script-src 'unsafe-inline'", null)).toBe(false);
+    expect(isNativeStrictSafeCsp("default-src 'self'; script-src data:", null)).toBe(false);
+    expect(isNativeStrictSafeCsp("default-src 'self'; default-src 'none'", null)).toBe(false);
+    expect(isNativeStrictSafeCsp("script-src 'self'", null)).toBe(false);
+    expect(isNativeStrictSafeCsp("default-src 'self'\r\nX-Evil: 1", null)).toBe(false);
+  });
+
+  it('parses RFC 9110 single byte-ranges identically to MonokRangeHeaderService (#45)', () => {
+    expect(parseNativeByteRange('bytes=0-99', 1000, null)?.contentRange).toBe('bytes 0-99/1000');
+    expect(parseNativeByteRange('bytes=900-', 1000, null)?.contentRange).toBe('bytes 900-999/1000');
+    expect(parseNativeByteRange('bytes=-250', 1000, null)?.contentRange).toBe('bytes 750-999/1000');
+    expect(parseNativeByteRange('bytes=0-5000', 1000, null)?.end).toBe(999);
+    expect(parseNativeByteRange('bytes=500-100', 1000, null)).toBeNull();
+    expect(parseNativeByteRange('bytes=1000-1200', 1000, null)).toBeNull();
+    expect(parseNativeByteRange('items=0-5', 1000, null)).toBeNull();
   });
 });

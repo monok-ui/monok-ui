@@ -91,7 +91,10 @@ import {
   MatchesIfNoneMatch,
   IsSafeInlineMime,
   NegotiateLanguage,
-  IsAllowedOrigin
+  IsAllowedOrigin,
+  IsStrictSafeCsp,
+  ByteRangeResult,
+  ParseByteRange
 } from '../interface.uts';
 import {
   MonokHapticsService,
@@ -145,6 +148,8 @@ import {
   MonokMimeService,
   MonokAcceptLanguageService,
   MonokOriginService,
+  MonokCspPolicyService,
+  MonokRangeHeaderService,
   MonokThemePayload as SwiftThemePayload
 } from 'MonokNativeCore';
 
@@ -749,4 +754,19 @@ export const negotiateLanguage: NegotiateLanguage = function (header: string, su
 
 export const isAllowedOrigin: IsAllowedOrigin = function (candidate: string, allowlist: string[]): boolean {
   return MonokOriginService.isAllowed(candidate, allowlist: allowlist);
+};
+
+export const isStrictSafeCsp: IsStrictSafeCsp = function (header: string): boolean {
+  return MonokCspPolicyService.isStrictSafe(header);
+};
+
+export const parseByteRange: ParseByteRange = function (header: string, totalLength: number): ByteRangeResult | null {
+  const r = MonokRangeHeaderService.parse(header, totalLength: totalLength.toInt64());
+  if (r == null) return null;
+  return {
+    start: r.start.toNumber(),
+    end: r.end.toNumber(),
+    length: r.length.toNumber(),
+    contentRange: r.contentRange
+  };
 };

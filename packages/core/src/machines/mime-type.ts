@@ -15,9 +15,11 @@ const MIME_TOKEN_RE = /^[a-z0-9!#$&^_.+-]+$/i;
 const UNSAFE_INLINE_ESSENCES = new Set([
   'text/html',
   'text/javascript',
+  'text/ecmascript',
   'text/xml',
   'application/javascript',
   'application/x-javascript',
+  'application/ecmascript',
   'application/xhtml+xml',
   'application/xml',
   'image/svg+xml',
@@ -43,7 +45,7 @@ export function parseMimeType(raw: string | null | undefined): ParsedMimeType | 
     if (eq <= 0) continue;
     const key = part.slice(0, eq).trim().toLowerCase();
     const val = part.slice(eq + 1).trim().replace(/^"(.*)"$/, '$1').trim();
-    if (key === 'charset' && val) {
+    if (key === 'charset' && val && !/[\u0000-\u001f\u007f]/.test(val)) {
       charset = val.toLowerCase();
     }
   }
@@ -60,7 +62,7 @@ export function parseMimeType(raw: string | null | undefined): ParsedMimeType | 
 
 export function matchesMimePattern(rawMime: string, pattern: string): boolean {
   const parsed = parseMimeType(rawMime);
-  const p = pattern.trim().toLowerCase();
+  const p = (pattern.split(';')[0] ?? '').trim().toLowerCase();
   if (!parsed || !p) return false;
   if (p === '*/*') return true;
   if (p.endsWith('/*')) {

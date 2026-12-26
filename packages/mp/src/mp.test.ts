@@ -69,6 +69,7 @@ import {
   getMpSwitchProps,
   getMpTargetCapabilities,
   isValidIsoDate,
+  isMpAllowedOrigin,
   isValidMpHttpHeaderName,
   isValidMpHttpHeaderValue,
   maskMpEmail,
@@ -77,12 +78,15 @@ import {
   matchesMpETagWeak,
   matchesMpIfNoneMatch,
   matchesMpMimePattern,
+  negotiateMpLanguage,
   normalizeMpHexColor,
   normalizeMpShortcutBinding,
+  parseMpAcceptLanguage,
   parseMpCacheControlMaxAge,
   parseMpContentDispositionFilename,
   parseMpETag,
   parseMpMimeType,
+  parseMpSafeOrigin,
   parseMpSemver2,
   pickMpReadableCheckColor,
   pointerMpAngleFromCenter,
@@ -4086,5 +4090,59 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     expect(matchesMpMimePattern('application/json; charset=utf-8', 'APPLICATION/JSON')).toBe(true);
     expect(matchesMpMimePattern('bad-mime', '*/*')).toBe(false);
     expect(matchesMpMimePattern('image/png', '')).toBe(false);
+    // MUI-H-174 edge fixes: legacy ECMAScript, charset control chars, parameterized wildcards
+    expect(parseMpMimeType('text/ecmascript')?.isSafeInline).toBe(false);
+    expect(parseMpMimeType('application/ecmascript')?.isSafeInline).toBe(false);
+    expect(parseMpMimeType('text/plain; charset="utf-8\r\nX-Inject: 1"')?.charset).toBeNull();
+    expect(matchesMpMimePattern('image/png', 'image/*; q=0.8')).toBe(true);
+  });
+
+  it('parses RFC 9110 Accept-Language headers with q=0 exclusions before wildcard in accept-language', () => {
+    expect(parseMpAcceptLanguage('en-US, fr;q=0.8, de;q=0')).toEqual([
+      { tag: 'en-us', quality: 1 },
+      { tag: 'fr', quality: 0.8 },
+      { tag: 'de', quality: 0 },
+    ]);
+    expect(parseMpAcceptLanguage('en;q=1.5, ja;q=0.5')).toEqual([{ tag: 'ja', quality: 0.5 }]);
+    expect(parseMpAcceptLanguage(null)).toEqual([]);
+
+    expect(negotiateMpLanguage('fr-CA, en;q=0.8', ['en', 'fr', 'de'])).toBe('fr');
+    // q=0 exclusion blocks candidate before wildcard `*`
+    expect(negotiateMpLanguage('*, de;q=0', ['de', 'ja'])).toBe('ja');
+    expect(negotiateMpLanguage('*, en;q=0', ['en', 'en-US'], 'zh-CN')).toBe('zh-CN');
+    expect(negotiateMpLanguage('en-US;q=1, en;q=0', ['en', 'en-US'])).toBe('en-US');
+    expect(negotiateMpLanguage('*, *;q=0', ['en'], 'en')).toBe('en');
+  });
+
+  it('normalizes default ports and blocks prefix spoofing in safe-origin', () => {
+    expect(parseMpSafeOrigin('HTTPS://Example.COM:443')).toEqual({
+      scheme: 'https',
+      host: 'example.com',
+      port: null,
+      canonical: 'https://example.com',
+    });
+    expect(parseMpSafeOrigin('http://localhost:80')).toEqual({
+      scheme: 'http',
+      host: 'localhost',
+      port: null,
+      canonical: 'http://localhost',
+    });
+    expect(parseMpSafeOrigin('https://api.example.com:8443')?.canonical).toBe(
+      'https://api.example.com:8443'
+    );
+    expect(parseMpSafeOrigin('null')).toBeNull();
+    expect(parseMpSafeOrigin('https://user:pass@example.com')).toBeNull();
+    expect(parseMpSafeOrigin('https://example.com/path')).toBeNull();
+    expect(parseMpSafeOrigin('https://example.com?a=1')).toBeNull();
+    expect(parseMpSafeOrigin('https://example.com#hash')).toBeNull();
+    expect(parseMpSafeOrigin('ftp://example.com')).toBeNull();
+    expect(parseMpSafeOrigin('https://example.com:99999')).toBeNull();
+
+    const allowlist = ['https://example.com:443', 'http://localhost:3000'];
+    expect(isMpAllowedOrigin('https://example.com', allowlist)).toBe(true);
+    expect(isMpAllowedOrigin('http://example.com', allowlist)).toBe(false);
+    expect(isMpAllowedOrigin('https://example.com.evil.test', allowlist)).toBe(false);
+    expect(isMpAllowedOrigin('http://localhost:3000', allowlist)).toBe(true);
+    expect(isMpAllowedOrigin('http://localhost:3001', allowlist)).toBe(false);
   });
 });

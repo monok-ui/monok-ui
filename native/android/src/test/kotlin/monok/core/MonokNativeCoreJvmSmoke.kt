@@ -494,5 +494,26 @@ fun main() {
     assertEq("org-allow", true, MonokOriginService.isAllowed("https://app.example.com:443", listOf("https://app.example.com")))
     assertEq("org-spoof", false, MonokOriginService.isAllowed("https://app.example.com.evil.test", listOf("https://app.example.com")))
 
-    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=266")
+    // W3C CSP Level 3 directive parser & strict-safety auditor (#44)
+    assertEq("csp-strict", true, MonokCspPolicyService.isStrictSafe("default-src 'self'; script-src 'nonce-abc123' 'strict-dynamic'"))
+    val cspFindings = MonokCspPolicyService.auditFindings("default-src 'self'; script-src 'unsafe-inline' 'unsafe-eval' * data:; default-src 'none'")
+    assertEq("csp-inline", true, "unsafe-inline-script" in cspFindings)
+    assertEq("csp-eval", true, "unsafe-eval-script" in cspFindings)
+    assertEq("csp-wild", true, "wildcard-script" in cspFindings)
+    assertEq("csp-data", true, "data-script" in cspFindings)
+    assertEq("csp-dup", true, "duplicate-directive" in cspFindings)
+    assertEq("csp-no-default", false, MonokCspPolicyService.isStrictSafe("script-src 'self'"))
+    assertEq("csp-crlf", false, MonokCspPolicyService.isStrictSafe("default-src 'self'\r\nX-Evil: 1"))
+
+    // RFC 9110 single byte-range parser (#45 milestone)
+    assertEq("rng-0-99", "bytes 0-99/1000", MonokRangeHeaderService.parse("bytes=0-99", 1000L)?.contentRange)
+    assertEq("rng-len", 100L, MonokRangeHeaderService.parse("bytes=0-99", 1000L)?.length)
+    assertEq("rng-open", "bytes 900-999/1000", MonokRangeHeaderService.parse("bytes=900-", 1000L)?.contentRange)
+    assertEq("rng-suffix", "bytes 750-999/1000", MonokRangeHeaderService.parse("bytes=-250", 1000L)?.contentRange)
+    assertEq("rng-clamp", 999L, MonokRangeHeaderService.parse("bytes=0-5000", 1000L)?.end)
+    assertEq("rng-invert", null, MonokRangeHeaderService.parse("bytes=500-100", 1000L))
+    assertEq("rng-oob", null, MonokRangeHeaderService.parse("bytes=1000-1200", 1000L))
+    assertEq("rng-unit", null, MonokRangeHeaderService.parse("items=0-5", 1000L))
+
+    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=282")
 }

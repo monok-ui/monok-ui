@@ -60,7 +60,7 @@ export function parseMonokCacheControlMaxAge(headerValue: string): number | null
  */
 export function parseMonokContentDispositionFilename(headerValue: string): string | null {
   if (!isValidMonokHttpHeaderValue(headerValue)) return null;
-  const extMatch = /filename\*\s*=\s*UTF-8''([^;\s]*)/i.exec(headerValue);
+  const extMatch = /(?:^|;)\s*filename\*\s*=\s*UTF-8''([^;\s]*)/i.exec(headerValue);
   let rawName: string | null = null;
   if (extMatch) {
     const encoded = extMatch[1] ?? '';
@@ -72,8 +72,8 @@ export function parseMonokContentDispositionFilename(headerValue: string): strin
     }
     if (!isValidMonokHttpHeaderValue(rawName)) return null;
   } else {
-    const quoted = /filename\s*=\s*"([^"]+)"/i.exec(headerValue);
-    const bare = /filename\s*=\s*([^;\s"]+)/i.exec(headerValue);
+    const quoted = /(?:^|;)\s*filename\s*=\s*"([^"]+)"/i.exec(headerValue);
+    const bare = /(?:^|;)\s*filename\s*=\s*([^;\s"]+)/i.exec(headerValue);
     rawName = quoted?.[1] ?? bare?.[1] ?? null;
   }
   if (!rawName) return null;

@@ -9,6 +9,7 @@ export interface ParsedETag {
 }
 
 export function parseETag(raw: string): ParsedETag | null {
+  if (typeof raw !== 'string') return null;
   const trimmed = raw.trim();
   if (!trimmed) return null;
   let isWeak = false;
@@ -21,9 +22,27 @@ export function parseETag(raw: string): ParsedETag | null {
   const inner = slice.slice(1, -1);
   for (let i = 0; i < inner.length; i += 1) {
     const code = inner.charCodeAt(i);
-    if (code === 0x22 || code === 0x5c || code < 0x21 || code === 0x7f) return null;
+    if (code === 0x22 || code === 0x5c || code < 0x21 || code === 0x7f || code > 0xff) return null;
   }
   return { opaqueTag: inner, isWeak };
+}
+
+function splitQuotedETagList(header: string): string[] {
+  const parts: string[] = [];
+  let current = '';
+  let inQuotes = false;
+  for (let i = 0; i < header.length; i += 1) {
+    const ch = header[i]!;
+    if (ch === '"') inQuotes = !inQuotes;
+    if (ch === ',' && !inQuotes) {
+      parts.push(current);
+      current = '';
+    } else {
+      current += ch;
+    }
+  }
+  parts.push(current);
+  return parts;
 }
 
 export function matchesETagWeak(a: string, b: string): boolean {
@@ -34,11 +53,12 @@ export function matchesETagWeak(a: string, b: string): boolean {
 }
 
 export function matchesIfNoneMatch(header: string, currentETag: string): boolean {
-  const h = header.trim();
-  if (h === '*') return true;
+  if (typeof header !== 'string') return false;
   const current = parseETag(currentETag);
   if (!current) return false;
-  return h.split(',').some((part) => {
+  const h = header.trim();
+  if (h === '*') return true;
+  return splitQuotedETagList(h).some((part) => {
     const candidate = parseETag(part);
     return candidate !== null && candidate.opaqueTag === current.opaqueTag;
   });

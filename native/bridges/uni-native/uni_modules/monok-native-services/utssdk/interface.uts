@@ -399,3 +399,14 @@ export type IsSafeInlineMime = (raw: string) => boolean;
 export type NegotiateLanguage = (header: string, supported: string[], fallback?: string) => string | null;
 
 export type IsAllowedOrigin = (candidate: string, allowlist: string[]) => boolean;
+
+export type IsStrictSafeCsp = (header: string) => boolean;
+
+export type ByteRangeResult = {
+  start: number;
+  end: number;
+  length: number;
+  contentRange: string;
+};
+
+export type ParseByteRange = (header: string, totalLength: number) => ByteRangeResult | null;

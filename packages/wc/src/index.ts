@@ -563,3 +563,23 @@ export {
   registerMonokHttpCacheBadge,
   type MonokHttpCacheState,
 } from './http-cache-badge.js';
+export {
+  MONOK_ETAG_STATUS_PILL_TAG,
+  MonokETagStatusPillElement,
+  parseMonokETag,
+  splitMonokIfNoneMatchList,
+  matchesMonokETagWeak,
+  matchesMonokIfNoneMatch,
+  registerMonokETagStatusPill,
+  type MonokParsedETag,
+  type MonokETagStatusState,
+} from './etag-status-pill.js';
+export {
+  MONOK_MIME_TYPE_BADGE_TAG,
+  MonokMimeTypeBadgeElement,
+  parseMonokMimeType,
+  matchesMonokMimePattern,
+  registerMonokMimeTypeBadge,
+  type MonokParsedMimeType,
+  type MonokMimeTypeState,
+} from './mime-type-badge.js';

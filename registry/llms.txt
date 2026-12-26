@@ -4,7 +4,7 @@
 > Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
 
 Generated: 2026-12-26T00:00:00.000Z
-Total Indexed Items: 235
+Total Indexed Items: 241
 
 ## AI Discovery & Installation
 
@@ -262,6 +262,22 @@ Total Indexed Items: 235
 - Targets: react/web (source, preview); vue/web (source, preview)
 - Manifest: `manifests/csp-policy-card.manifest.json`
 
+### @monok/csp-policy (W3C CSP Level 3 Policy Auditor v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Zero-DOM ES2022 W3C CSP Level 3 directive parser and strict-safety auditor flagging unsafe-inline, unsafe-eval, wildcard *, data: script sources, duplicate directives, and missing default-src, mirrored by MonokCspPolicyService (#44).
+- Use when: Auditing Content-Security-Policy headers in security dashboards, CI gates, or Web/RN/mini-program diagnostic tools
+- Avoid when: Validating an individual nonce token entropy (use @monok/csp-nonce)
+- Targets: react/web (package, preview); react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/csp-policy.manifest.json`
+
+### @community/csp-status-card (CSP Policy Status Card v0.1.0)
+- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: 45th independent community template: zero-blur CSP policy audit summary card showing STRICT or finding count with RTL logical CSS and forced-colors mode.
+- Use when: Presenting Content-Security-Policy audit summaries inside developer or security dashboards
+- Avoid when: Displaying individual CORS origin allowlist entries (use @community/cors-origin-pill)
+- Targets: react/web (source, preview); vue/web (source, preview)
+- Manifest: `manifests/csp-status-card.manifest.json`
+
 ### @monok/csv-safe (OWASP Formula-Safe RFC 4180 CSV Serializer v0.1.0)
 - Tier: `official` | License: `MIT`
 - Summary: Zero-DOM ES2022 RFC 4180 CSV cell/row/table serializer with OWASP formula-injection neutralization (single-quote prefix before ASCII = + - @ \t \r \n and full-width ＝ ＋ － ＠) matching Swift/Kotlin MonokCsvEscapeService (#33).
@@ -285,6 +301,14 @@ Total Indexed Items: 235
 - Avoid when: Simple uncontrolled text inputs (use @monok/solid-input)
 - Targets: react/web (package, preview)
 - Manifest: `manifests/debounce-query.manifest.json`
+
+### @community/deploy-progress-card (Deploy Progress Card v0.1.0)
+- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: 46th independent community template: zero-blur CI/CD deployment progress card with stage label, clamped percentage, RTL logical CSS, and forced-colors mode.
+- Use when: Displaying active build, rollout, or release progress inside console status cards
+- Avoid when: Showing static environment tiers without live progress (use @community/env-badge-strip)
+- Targets: react/web (source, preview); vue/web (source, preview)
+- Manifest: `manifests/deploy-progress-card.manifest.json`
 
 ### @community/deployment-row (Deployment Row v0.1.0)
 - Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -696,7 +720,7 @@ Total Indexed Items: 235
 
 ### @monok/native-services (Monok Native Core Services v0.2.0)
 - Tier: `verified` | License: `MIT`
-- Summary: Shared Swift/Kotlin MonokNativeCore services (43 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, AppMeta version/build/channel/semver, Battery level/state/low-battery threshold, Crypto SHA-256/UUID/CSPRNG, DeviceInfo brand/model/OS/emulator/formFactor, Accessibility screenReader/reduceMotion/boldText/fontScale, Keyboard IME inset/animation tracker, read-only PermissionStatus normalizer, safe DeepLinkParser URI validator, StorageEnvelope key/size/TTL validator, WCAG 2.1 ContrastService exact 0.04045, strict Gregorian ISO DateFormatService, PrivacyMaskService PII/secret redactor, SlugService URL slug/safe filename sanitizer, CsvEscapeService OWASP formula-safe RFC 4180 CSV serializer, DurationService humanized ms formatter, SemverService full SemVer 2.0.0 comparator, RetryAfterService RFC 9110 parser, JsonPointerService RFC 6901 prototype-pollution-safe parser, Base64UrlService RFC 4648 UTF-8 codec, HttpHeaderService RFC 9110 CRLF-safe header/Cache-Control parser, ETagService RFC 9110 weak/If-None-Match matcher, MimeService RFC 9110 active-content inline guard, AcceptLanguageService RFC 9110 q-value negotiator, and OriginService W3C exact Origin triple matcher) bridged 43/43 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 44/44 warning-free tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 266/266 JVM assertions) cores are verified live on macOS Tahoe.
+- Summary: Shared Swift/Kotlin MonokNativeCore services (45 modules milestone: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, AppMeta version/build/channel/semver, Battery level/state/low-battery threshold, Crypto SHA-256/UUID/CSPRNG, DeviceInfo brand/model/OS/emulator/formFactor, Accessibility screenReader/reduceMotion/boldText/fontScale, Keyboard IME inset/animation tracker, read-only PermissionStatus normalizer, safe DeepLinkParser URI validator, StorageEnvelope key/size/TTL validator, WCAG 2.1 ContrastService exact 0.04045, strict Gregorian ISO DateFormatService, PrivacyMaskService PII/secret redactor, SlugService URL slug/safe filename sanitizer, CsvEscapeService OWASP formula-safe RFC 4180 CSV serializer, DurationService humanized ms formatter, SemverService full SemVer 2.0.0 comparator, RetryAfterService RFC 9110 parser, JsonPointerService RFC 6901 prototype-pollution-safe parser, Base64UrlService RFC 4648 UTF-8 codec, HttpHeaderService RFC 9110 CRLF-safe header/Cache-Control parser, ETagService RFC 9110 weak/If-None-Match matcher, MimeService RFC 9110 active-content inline guard, AcceptLanguageService RFC 9110 q-value negotiator, OriginService W3C exact Origin triple matcher, CspPolicyService W3C CSP Level 3 directive auditor, and RangeHeaderService RFC 9110 single byte-range parser) bridged 45/45 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 46/46 warning-free tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 282/282 JVM assertions) cores are verified live on macOS Tahoe.
 - Use when: Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program; Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees
 - Avoid when: Rendering arbitrary custom child trees inside sheets or dialogs (use platform-owned @monok/solid-sheet or @monok/glass-sheet); Assuming production readiness before completing live Tahoe Xcode / Android SDK native build verification
 - Targets: swift/ios:uikit (source, preview, native-rebuild); kotlin/android:android-view (source, preview, native-rebuild); react-native/ios:expo-modules (package, experimental, native-rebuild); uni-app/mp-weixin-webview:uts (uni-module, experimental)
@@ -774,6 +798,14 @@ Total Indexed Items: 235
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios:fabric (package, preview)
 - Manifest: `manifests/progress-circle.manifest.json`
 
+### @monok/progress-label (ProgressStatusBar (WAI-ARIA Indeterminate-Safe) v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Zero-DOM ES2022 WAI-ARIA progressbar helper (150th core subpath milestone) that suppresses aria-valuenow/aria-valuetext when indeterminate and clamps determinate percentages across React, Vue, Angular, and Sculpted Solid.
+- Use when: Displaying determinate or indeterminate upload, build, or deployment progress with accurate screen-reader announcements
+- Avoid when: Tiny inline busy spinners without a track or percentage (use @monok/spinner)
+- Targets: react/web (package, preview); react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/progress-label.manifest.json`
+
 ### @monok/qr-card (QR Verification Card v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Zero-DOM pass/QR verification lifecycle container tracking payload bounds, TTL expiry, refresh state, and optional screen-brightness boost without bundling a matrix renderer.
@@ -797,6 +829,14 @@ Total Indexed Items: 235
 - Avoid when: Multi-select checklists (use @monok/solid-checkbox or @monok/selection)
 - Targets: react/web (package, preview)
 - Manifest: `manifests/radio-group-contract.manifest.json`
+
+### @monok/range-header (RFC 9110 HTTP Byte-Range Parser v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Zero-DOM ES2022 RFC 9110 Section 14.1.2 single byte-range parser supporting explicit, open-ended, and suffix specs while rejecting inverted or out-of-bounds intervals, mirrored by MonokRangeHeaderService (#45 milestone).
+- Use when: Parsing or previewing HTTP Range / Content-Range headers for resumable downloads or media streaming across Web, RN, and mini-programs
+- Avoid when: Validating HTTP Cache-Control max-age or Content-Disposition headers (use @monok/http-header)
+- Targets: react/web (package, preview); react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/range-header.manifest.json`
 
 ### @monok/range-slider (RangeSlider v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/range-slider@1.0.0`
@@ -997,6 +1037,14 @@ Total Indexed Items: 235
 - Avoid when: Simple static string pills without version semantics (use @monok/badge)
 - Targets: react/web (package, preview); react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview)
 - Manifest: `manifests/semver-2.manifest.json`
+
+### @monok/separator (Separator (WAI-ARIA Decorative / Semantic) v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Zero-DOM ES2022 WAI-ARIA Separator helper modeled after Radix UI / Base UI: emits role='none' without aria-orientation when decorative, and role='separator' + aria-orientation when semantic.
+- Use when: Rendering horizontal or vertical visual dividers cleanly for both layout and assistive tech
+- Avoid when: Interactive draggable resize splitters (use @monok/solid-split-pane)
+- Targets: react/web (package, preview); react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/separator.manifest.json`
 
 ### @community/session-device-row (Session Device Row v0.1.0)
 - Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`

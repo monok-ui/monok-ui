@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1",
+  "id": "@community/deploy-progress-card",
+  "name": "Deploy Progress Card",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok Community Example",
+  "repository": "https://github.com/monok-ui-community/deploy-progress-card",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "46th independent community template: zero-blur CI/CD deployment progress card with stage label, clamped percentage, RTL logical CSS, and forced-colors mode.",
+    "useWhen": [
+      "Displaying active build, rollout, or release progress inside console status cards"
+    ],
+    "avoidWhen": [
+      "Showing static environment tiers without live progress (use @community/env-badge-strip)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/deploy-progress-card/react-web/DeployProgressCard.tsx",
+          "target": "src/components/monok/DeployProgressCard.tsx",
+          "sha256": "ba7a13c76cf6371d6f72e854ca3beddbe9ec260751d202a822219b5780e494b5"
+        },
+        {
+          "source": "sources/deploy-progress-card/react-web/deploy-progress-card.css",
+          "target": "src/components/monok/deploy-progress-card.css",
+          "sha256": "794bbb22ce73005ad04c7a2d1ca581a9923f9e596663c0afcf1cfb0e7fe9b22d"
+        }
+      ],
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["zero-core-coupling", "zero-backdrop-filter", "rtl-logical-css", "forced-colors-hcm"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/deploy-progress-card/vue-web/DeployProgressCard.vue",
+          "target": "src/components/monok/DeployProgressCard.vue",
+          "sha256": "e54ae0d7f1ab2281068e4cb5e2f6ae4ee5c35462adb2e5b8b1d5d29c9d39fae7"
+        },
+        {
+          "source": "sources/deploy-progress-card/react-web/deploy-progress-card.css",
+          "target": "src/components/monok/deploy-progress-card.css",
+          "sha256": "794bbb22ce73005ad04c7a2d1ca581a9923f9e596663c0afcf1cfb0e7fe9b22d"
+        }
+      ],
+      "peerDependencies": { "vue": "^3.5.0" },
+      "features": ["zero-core-coupling", "zero-backdrop-filter", "rtl-logical-css", "forced-colors-hcm"]
+    }
+  ]
+}

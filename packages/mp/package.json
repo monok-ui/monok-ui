@@ -244,6 +244,14 @@
       "types": "./dist/mime-type.d.ts",
       "import": "./dist/mime-type.js"
     },
+    "./accept-language": {
+      "types": "./dist/accept-language.d.ts",
+      "import": "./dist/accept-language.js"
+    },
+    "./safe-origin": {
+      "types": "./dist/safe-origin.d.ts",
+      "import": "./dist/safe-origin.js"
+    },
     "./sfc/*": "./sfc/*"
   },
   "scripts": {

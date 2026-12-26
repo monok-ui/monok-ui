@@ -833,6 +833,26 @@
       "types": "./dist/http-cache-badge-register.d.ts",
       "import": "./dist/http-cache-badge-register.js",
       "default": "./dist/http-cache-badge-register.js"
+    },
+    "./etag-status-pill": {
+      "types": "./dist/etag-status-pill.d.ts",
+      "import": "./dist/etag-status-pill.js",
+      "default": "./dist/etag-status-pill.js"
+    },
+    "./etag-status-pill/register": {
+      "types": "./dist/etag-status-pill-register.d.ts",
+      "import": "./dist/etag-status-pill-register.js",
+      "default": "./dist/etag-status-pill-register.js"
+    },
+    "./mime-type-badge": {
+      "types": "./dist/mime-type-badge.d.ts",
+      "import": "./dist/mime-type-badge.js",
+      "default": "./dist/mime-type-badge.js"
+    },
+    "./mime-type-badge/register": {
+      "types": "./dist/mime-type-badge-register.d.ts",
+      "import": "./dist/mime-type-badge-register.js",
+      "default": "./dist/mime-type-badge-register.js"
     }
   },
   "files": [

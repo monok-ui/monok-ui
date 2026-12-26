@@ -808,4 +808,27 @@ final class MonokNativeCoreTests: XCTestCase {
         XCTAssertTrue(MonokOriginService.isAllowed("https://app.example.com:443", allowlist: ["https://app.example.com"]))
         XCTAssertFalse(MonokOriginService.isAllowed("https://app.example.com.evil.test", allowlist: ["https://app.example.com"]))
     }
+
+    func testCspPolicyServiceAuditsDirectivesAndRejectsUnsafeSources() {
+        XCTAssertTrue(MonokCspPolicyService.isStrictSafe("default-src 'self'; script-src 'nonce-abc123' 'strict-dynamic'"))
+        let unsafe = MonokCspPolicyService.auditFindings("default-src 'self'; script-src 'unsafe-inline' 'unsafe-eval' * data:; default-src 'none'")
+        XCTAssertTrue(unsafe.contains("unsafe-inline-script"))
+        XCTAssertTrue(unsafe.contains("unsafe-eval-script"))
+        XCTAssertTrue(unsafe.contains("wildcard-script"))
+        XCTAssertTrue(unsafe.contains("data-script"))
+        XCTAssertTrue(unsafe.contains("duplicate-directive"))
+        XCTAssertFalse(MonokCspPolicyService.isStrictSafe("script-src 'self'"))
+        XCTAssertFalse(MonokCspPolicyService.isStrictSafe("default-src 'self'\r\nX-Evil: 1"))
+    }
+
+    func testRangeHeaderServiceParsesSingleSuffixAndClampsBounds() {
+        XCTAssertEqual(MonokRangeHeaderService.parse("bytes=0-99", totalLength: 1000)?.contentRange, "bytes 0-99/1000")
+        XCTAssertEqual(MonokRangeHeaderService.parse("bytes=0-99", totalLength: 1000)?.length, 100)
+        XCTAssertEqual(MonokRangeHeaderService.parse("bytes=900-", totalLength: 1000)?.contentRange, "bytes 900-999/1000")
+        XCTAssertEqual(MonokRangeHeaderService.parse("bytes=-250", totalLength: 1000)?.contentRange, "bytes 750-999/1000")
+        XCTAssertEqual(MonokRangeHeaderService.parse("bytes=0-5000", totalLength: 1000)?.end, 999)
+        XCTAssertNil(MonokRangeHeaderService.parse("bytes=500-100", totalLength: 1000))
+        XCTAssertNil(MonokRangeHeaderService.parse("bytes=1000-1200", totalLength: 1000))
+        XCTAssertNil(MonokRangeHeaderService.parse("items=0-5", totalLength: 1000))
+    }
 }

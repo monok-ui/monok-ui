@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/csp-policy",
+  "name": "W3C CSP Level 3 Policy Auditor",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Zero-DOM ES2022 W3C CSP Level 3 directive parser and strict-safety auditor flagging unsafe-inline, unsafe-eval, wildcard *, data: script sources, duplicate directives, and missing default-src, mirrored by MonokCspPolicyService (#44).",
+    "useWhen": [
+      "Auditing Content-Security-Policy headers in security dashboards, CI gates, or Web/RN/mini-program diagnostic tools"
+    ],
+    "avoidWhen": [
+      "Validating an individual nonce token entropy (use @monok/csp-nonce)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "core-es2022",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./csp-policy" },
+      "features": ["zero-dom", "w3c-csp-l3", "crlf-safe"]
+    },
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "exportName": "CspAuditBadge" },
+      "features": ["ssr-safe", "zero-backdrop-filter", "rtl-logical-css"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "exportName": "MkCspAuditBadge" },
+      "features": ["ssr-safe", "zero-backdrop-filter", "rtl-logical-css"]
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "exportName": "MkCspAuditBadgeComponent" },
+      "features": ["standalone", "on-push", "zero-backdrop-filter"]
+    }
+  ]
+}

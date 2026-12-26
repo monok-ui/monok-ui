@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/progress-label",
+  "name": "ProgressStatusBar (WAI-ARIA Indeterminate-Safe)",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Zero-DOM ES2022 WAI-ARIA progressbar helper (150th core subpath milestone) that suppresses aria-valuenow/aria-valuetext when indeterminate and clamps determinate percentages across React, Vue, Angular, and Sculpted Solid.",
+    "useWhen": [
+      "Displaying determinate or indeterminate upload, build, or deployment progress with accurate screen-reader announcements"
+    ],
+    "avoidWhen": [
+      "Tiny inline busy spinners without a track or percentage (use @monok/spinner)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "core-es2022",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./progress-label" },
+      "features": ["zero-dom", "wai-aria-progressbar", "indeterminate-safe"]
+    },
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "exportName": "ProgressStatusBar" },
+      "features": ["ssr-safe", "zero-backdrop-filter", "rtl-logical-css"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "exportName": "MkProgressStatusBar" },
+      "features": ["ssr-safe", "zero-backdrop-filter", "rtl-logical-css"]
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "exportName": "MkProgressStatusBarComponent" },
+      "features": ["standalone", "on-push", "zero-backdrop-filter"]
+    }
+  ]
+}

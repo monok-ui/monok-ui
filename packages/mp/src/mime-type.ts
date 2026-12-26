@@ -16,13 +16,23 @@ const MIME_TOKEN_RE = /^[a-z0-9!#$&^_.+-]+$/i;
 const UNSAFE_INLINE_ESSENCES = new Set([
   'text/html',
   'text/javascript',
+  'text/ecmascript',
   'text/xml',
   'application/javascript',
   'application/x-javascript',
+  'application/ecmascript',
   'application/xhtml+xml',
   'application/xml',
   'image/svg+xml',
 ]);
+
+function hasUnsafeControlChars(value: string): boolean {
+  for (let i = 0; i < value.length; i += 1) {
+    const code = value.charCodeAt(i);
+    if (code < 0x20 || code === 0x7f) return true;
+  }
+  return false;
+}
 
 export function parseMpMimeType(raw: string | null | undefined): MpParsedMimeType | null {
   if (typeof raw !== 'string') return null;
@@ -44,7 +54,7 @@ export function parseMpMimeType(raw: string | null | undefined): MpParsedMimeTyp
     if (eq <= 0) continue;
     const key = part.slice(0, eq).trim().toLowerCase();
     const val = part.slice(eq + 1).trim().replace(/^"(.*)"$/, '$1').trim();
-    if (key === 'charset' && val) {
+    if (key === 'charset' && val && !hasUnsafeControlChars(val)) {
       charset = val.toLowerCase();
     }
   }
@@ -62,7 +72,7 @@ export function parseMpMimeType(raw: string | null | undefined): MpParsedMimeTyp
 export function matchesMpMimePattern(rawMime: string, pattern: string): boolean {
   const parsed = parseMpMimeType(rawMime);
   if (!parsed || typeof pattern !== 'string') return false;
-  const p = pattern.trim().toLowerCase();
+  const p = (pattern.split(';')[0] ?? '').trim().toLowerCase();
   if (!p) return false;
   if (p === '*/*') return true;
   if (p.endsWith('/*')) {

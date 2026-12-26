@@ -24,6 +24,7 @@ import {
   MONOK_DIALOG_TAG,
   MONOK_DURATION_BADGE_TAG,
   MONOK_ENCODED_TOKEN_PILL_TAG,
+  MONOK_ETAG_STATUS_PILL_TAG,
   MONOK_EXTERNAL_LINK_TAG,
   MONOK_DISCLOSURE_GROUP_TAG,
   MONOK_EDITABLE_TAG,
@@ -44,6 +45,7 @@ import {
   MONOK_MASKED_VALUE_TAG,
   MONOK_METER_TAG,
   MONOK_METRIC_TILE_TAG,
+  MONOK_MIME_TYPE_BADGE_TAG,
   MONOK_NAVIGATION_RAIL_TAG,
   MONOK_NOTICE_BAR_TAG,
   MONOK_NUMBER_INPUT_TAG,
@@ -128,8 +130,14 @@ import {
   isExternalMonokUrl,
   isValidMonokHttpHeaderName,
   isValidMonokHttpHeaderValue,
+  matchesMonokETagWeak,
+  matchesMonokIfNoneMatch,
+  matchesMonokMimePattern,
   parseMonokCacheControlMaxAge,
   parseMonokContentDispositionFilename,
+  parseMonokETag,
+  parseMonokMimeType,
+  splitMonokIfNoneMatchList,
   maskMonokEmail,
   maskMonokLast4,
   maskMonokSecret,
@@ -140,6 +148,7 @@ import {
   registerMonokCspNonceBadge,
   registerMonokDurationBadge,
   registerMonokEncodedTokenPill,
+  registerMonokETagStatusPill,
   registerMonokExternalLink,
   registerMonokFieldset,
   registerMonokFileSize,
@@ -156,6 +165,7 @@ import {
   registerMonokMaskedValue,
   registerMonokMeter,
   registerMonokMetricTile,
+  registerMonokMimeTypeBadge,
   registerMonokNavigationRail,
   registerMonokNoticeBar,
   registerMonokNumberInput,
@@ -214,7 +224,9 @@ import {
   type MonokButtonGroupElement,
   type MonokCalloutCloseDetail,
   type MonokCalloutElement,
+  type MonokETagStatusPillElement,
   type MonokHttpCacheBadgeElement,
+  type MonokMimeTypeBadgeElement,
   type MonokCarouselChangeDetail,
   type MonokCarouselElement,
   type MonokCheckboxElement,
@@ -8055,6 +8067,136 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(registerMonokHttpCacheBadge()).toBe(false);
     badge.remove();
     badge.setAttribute('cache-control', 'public, max-age=120');
+    expect(badge.getAttribute('data-state')).toBe('invalid');
+  });
+
+  it('rejects lookalike filename parameters in mk-wc-http-cache-badge (MUI-H-174)', () => {
+    expect(parseMonokContentDispositionFilename('attachment; x-filename="evil.txt"')).toBeNull();
+    expect(parseMonokContentDispositionFilename("attachment; x-filename*=UTF-8''evil.txt")).toBeNull();
+    expect(parseMonokContentDispositionFilename('filename="direct.txt"')).toBe('direct.txt');
+    expect(parseMonokContentDispositionFilename('attachment; x-filename="ignore.txt"; filename="real.txt"')).toBe('real.txt');
+  });
+
+  it('parses RFC 9110 ETags with quote-aware If-None-Match lists in mk-wc-etag-status-pill', () => {
+    registerMonokETagStatusPill();
+
+    expect(parseMonokETag('"abc123"')).toEqual({ opaqueTag: 'abc123', isWeak: false });
+    expect(parseMonokETag('W/"a,b"')).toEqual({ opaqueTag: 'a,b', isWeak: true });
+    expect(parseMonokETag('w/"abc"')).toBeNull();
+    expect(parseMonokETag('W/ "abc"')).toBeNull();
+    expect(parseMonokETag('W /"abc"')).toBeNull();
+    expect(parseMonokETag('"bad\\slash"')).toBeNull();
+    expect(parseMonokETag('"bad space"')).toBeNull();
+    expect(parseMonokETag('"bad\x7f"')).toBeNull();
+    expect(parseMonokETag('"bad\u0100"')).toBeNull();
+
+    // Quote-aware comma splitting preserves opaque tags containing commas
+    expect(splitMonokIfNoneMatchList('"a,b", W/"c,d", "e"')).toEqual(['"a,b"', 'W/"c,d"', '"e"']);
+    expect(matchesMonokIfNoneMatch('"a,b", "c"', '"a,b"')).toBe(true);
+    expect(matchesMonokIfNoneMatch('"a,b", "c"', 'W/"a,b"')).toBe(true);
+    expect(matchesMonokIfNoneMatch('*', 'not-an-etag')).toBe(false);
+    expect(matchesMonokETagWeak('"v1"', 'W/"v1"')).toBe(true);
+
+    const pill = document.createElement(MONOK_ETAG_STATUS_PILL_TAG) as MonokETagStatusPillElement;
+    pill.setAttribute('etag', 'W/"a,b"');
+    pill.setAttribute('if-none-match', '"a,b", "c"');
+    const tagPart = document.createElement('span');
+    tagPart.setAttribute('data-part', 'tag');
+    const statusPart = document.createElement('span');
+    statusPart.setAttribute('data-part', 'status');
+    pill.append(tagPart, statusPart);
+    document.body.appendChild(pill);
+
+    expect(Array.from(pill.children)).toEqual([tagPart, statusPart]);
+    expect(pill.getAttribute('data-scope')).toBe('etag-status-pill');
+    expect(pill.getAttribute('data-valid')).toBe('true');
+    expect(pill.getAttribute('data-weak')).toBe('true');
+    expect(pill.getAttribute('data-matched')).toBe('true');
+    expect(pill.getAttribute('data-state')).toBe('match');
+    expect(tagPart.textContent).toBe('W/"a,b"');
+    expect(statusPart.textContent).toBe('304 Match');
+    expect(statusPart.hidden).toBe(false);
+
+    pill.setAttribute('if-none-match', '"other"');
+    expect(pill.getAttribute('data-matched')).toBe('false');
+    expect(pill.getAttribute('data-state')).toBe('stale');
+    expect(statusPart.textContent).toBe('200 Stale');
+
+    pill.removeAttribute('if-none-match');
+    expect(pill.hasAttribute('data-matched')).toBe(false);
+    expect(pill.getAttribute('data-state')).toBe('weak');
+    expect(statusPart.textContent).toBe('Weak');
+
+    pill.setAttribute('etag', 'invalid');
+    expect(pill.getAttribute('data-valid')).toBe('false');
+    expect(pill.getAttribute('data-state')).toBe('invalid');
+    expect(tagPart.textContent).toBe('Invalid ETag');
+    expect(statusPart.hidden).toBe(true);
+
+    // Idempotent registration & disconnected guard
+    expect(registerMonokETagStatusPill()).toBe(false);
+    pill.remove();
+    pill.setAttribute('etag', '"v1"');
+    expect(pill.getAttribute('data-state')).toBe('invalid');
+  });
+
+  it('guards active-content MIME types inline and preserves Light DOM parts in mk-wc-mime-type-badge', () => {
+    registerMonokMimeTypeBadge();
+
+    expect(parseMonokMimeType('text/html; charset=utf-8')?.isSafeInline).toBe(false);
+    expect(parseMonokMimeType('image/svg+xml')?.isSafeInline).toBe(false);
+    expect(parseMonokMimeType('application/xhtml+xml')?.isSafeInline).toBe(false);
+    expect(parseMonokMimeType('application/javascript')?.isSafeInline).toBe(false);
+    expect(parseMonokMimeType('text/javascript')?.isSafeInline).toBe(false);
+    expect(parseMonokMimeType('text/ecmascript')?.isSafeInline).toBe(false);
+    expect(parseMonokMimeType('application/ecmascript')?.isSafeInline).toBe(false);
+    expect(parseMonokMimeType('text/plain; charset="utf-8\r\nX-Inject: 1"')?.charset).toBeNull();
+    expect(matchesMonokMimePattern('image/png', 'image/*; q=0.8')).toBe(true);
+    expect(matchesMonokMimePattern('image/png', 'text/*')).toBe(false);
+
+    const badge = document.createElement(MONOK_MIME_TYPE_BADGE_TAG) as MonokMimeTypeBadgeElement;
+    badge.setAttribute('mime-type', 'image/svg+xml');
+    badge.setAttribute('accept', 'image/*; q=0.9');
+    const essencePart = document.createElement('span');
+    essencePart.setAttribute('data-part', 'essence');
+    const charsetPart = document.createElement('span');
+    charsetPart.setAttribute('data-part', 'charset');
+    const safetyPart = document.createElement('span');
+    safetyPart.setAttribute('data-part', 'safety');
+    badge.append(essencePart, charsetPart, safetyPart);
+    document.body.appendChild(badge);
+
+    expect(Array.from(badge.children)).toEqual([essencePart, charsetPart, safetyPart]);
+    expect(badge.getAttribute('data-scope')).toBe('mime-type-badge');
+    expect(badge.getAttribute('data-valid')).toBe('true');
+    expect(badge.getAttribute('data-safe-inline')).toBe('false');
+    expect(badge.getAttribute('data-state')).toBe('unsafe');
+    expect(badge.getAttribute('data-essence')).toBe('image/svg+xml');
+    expect(badge.getAttribute('data-accepted')).toBe('true');
+    expect(essencePart.textContent).toBe('image/svg+xml');
+    expect(charsetPart.hidden).toBe(true);
+    expect(safetyPart.textContent).toBe('Download only');
+
+    badge.setAttribute('mime-type', 'application/json; charset="UTF-8"');
+    expect(badge.getAttribute('data-safe-inline')).toBe('true');
+    expect(badge.getAttribute('data-state')).toBe('safe');
+    expect(badge.getAttribute('data-charset')).toBe('utf-8');
+    expect(badge.getAttribute('data-accepted')).toBe('false');
+    expect(charsetPart.textContent).toBe('utf-8');
+    expect(charsetPart.hidden).toBe(false);
+    expect(safetyPart.textContent).toBe('Inline safe');
+
+    badge.setAttribute('mime-type', 'not-a-mime');
+    expect(badge.getAttribute('data-valid')).toBe('false');
+    expect(badge.getAttribute('data-state')).toBe('invalid');
+    expect(badge.hasAttribute('data-essence')).toBe(false);
+    expect(essencePart.textContent).toBe('invalid/mime');
+    expect(safetyPart.hidden).toBe(true);
+
+    // Idempotent registration & disconnected guard
+    expect(registerMonokMimeTypeBadge()).toBe(false);
+    badge.remove();
+    badge.setAttribute('mime-type', 'image/png');
     expect(badge.getAttribute('data-state')).toBe('invalid');
   });
 });

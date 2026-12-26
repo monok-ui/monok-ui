@@ -92,6 +92,10 @@ const componentFiles = [
   'accept-language.css',
   'fieldset.css',
   'safe-origin.css',
+  'separator.css',
+  'csp-policy.css',
+  'progress-label.css',
+  'range-header.css',
   'a11y-webview.css',
 ];
 const componentCssChunks: string[] = [];

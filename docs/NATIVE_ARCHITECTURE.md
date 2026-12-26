@@ -48,6 +48,8 @@
 | **RFC 9110 Media Type (MIME) Inline Guard** (`parse`, `isSafeInline`) | ✅ Shared (`MonokMimeService`) | Expo Module bridge + JS (`isNativeSafeInlineMime`) | App: UTS bridge · MP/Web: pure guard |
 | **RFC 9110 `Accept-Language` Negotiator** (`parse`, `negotiate`) | ✅ Shared (`MonokAcceptLanguageService`) | Expo Module bridge + JS (`negotiateNativeLanguage`) | App: UTS bridge · MP/Web: pure negotiator |
 | **W3C Safe `Origin` Triple Matcher** (`parse`, `isAllowed`) | ✅ Shared (`MonokOriginService`) | Expo Module bridge + JS (`isNativeAllowedOrigin`) | App: UTS bridge · MP/Web: pure matcher |
+| **W3C CSP Level 3 Policy Auditor** (`auditFindings`, `isStrictSafe`) | ✅ Shared (`MonokCspPolicyService`) | Expo Module bridge + JS (`isNativeStrictSafeCsp`) | App: UTS bridge · MP/Web: pure auditor |
+| **RFC 9110 Single Byte-Range Parser** (`parse`) | ✅ Shared (`MonokRangeHeaderService`) | Expo Module bridge + JS (`parseNativeByteRange`) | App: UTS bridge · MP/Web: pure parser |
 | **Simple Text Native Toast** | ✅ Shared | Expo Module bridge | App: UTS bridge · MP: `uni.showToast` |
 | **Arbitrary-Children `<Sheet>` / `<Dialog>`** | ❌ (not over JSON bridge) | RN tree + Gesture Handler + Reanimated UI thread | App-Vue: WebView container · MP: single page `OverlayHost` (`<page-container>` + `<root-portal>`) |
 | **Inline Native Views** (`ContextMenu` anchor, `SquircleView`) | ❌ (layout engines incompatible) | Deferred RN-only Fabric views | Vue + CSS / MP native tags |

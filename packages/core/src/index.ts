@@ -145,3 +145,7 @@ export * from './machines/number-field.js';
 export * from './machines/accept-language.js';
 export * from './machines/fieldset.js';
 export * from './machines/safe-origin.js';
+export * from './machines/separator.js';
+export * from './machines/csp-policy.js';
+export * from './machines/progress-label.js';
+export * from './machines/range-header.js';

@@ -5933,6 +5933,167 @@ const httpCacheBadgeCss = `@layer monok.components {
 }
 `;
 
+const etagStatusPillCss = `@layer monok.components {
+  [data-mk-design="editorial"] [data-scope="etag-status-pill"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-block-size: 24px;
+    padding-block: 3px;
+    padding-inline: 10px;
+    border: 1px solid var(--mk-editorial-border);
+    border-radius: var(--mk-editorial-radius-badge);
+    background: var(--mk-editorial-well);
+    color: var(--mk-editorial-fg-primary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: var(--mk-editorial-text-xs);
+    line-height: 1.3;
+    transition:
+      border-color var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet),
+      background var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet);
+  }
+
+  [data-mk-design="editorial"] [data-scope="etag-status-pill"][data-part="root"][data-state="match"] {
+    background: var(--mk-editorial-success-soft);
+    border-color: var(--mk-editorial-success-background);
+    color: var(--mk-editorial-success-text);
+  }
+
+  [data-mk-design="editorial"] [data-scope="etag-status-pill"][data-part="root"][data-state="stale"] {
+    border-color: var(--mk-editorial-border-strong);
+    color: var(--mk-editorial-fg-primary);
+  }
+
+  [data-mk-design="editorial"] [data-scope="etag-status-pill"][data-part="root"][data-state="invalid"] {
+    background: var(--mk-editorial-danger-soft);
+    border-color: var(--mk-editorial-danger-background);
+    color: var(--mk-editorial-danger-text);
+  }
+
+  [data-mk-design="editorial"] [data-scope="etag-status-pill"][data-part="root"][data-weak="true"] [data-part="tag"] {
+    font-style: italic;
+  }
+
+  [data-mk-design="editorial"] [data-scope="etag-status-pill"] [data-part="status"] {
+    padding-inline-start: 8px;
+    border-inline-start: 1px solid var(--mk-editorial-border);
+    color: var(--mk-editorial-fg-secondary);
+    text-align: start;
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: var(--mk-editorial-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  [data-mk-design="editorial"] [data-scope="etag-status-pill"] [data-part="status"][hidden] {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="editorial"] [data-scope="etag-status-pill"][data-part="root"] {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="editorial"] [data-scope="etag-status-pill"][data-part="root"],
+    [data-mk-design="editorial"] [data-scope="etag-status-pill"][data-part="root"][data-state="match"],
+    [data-mk-design="editorial"] [data-scope="etag-status-pill"][data-part="root"][data-state="stale"],
+    [data-mk-design="editorial"] [data-scope="etag-status-pill"][data-part="root"][data-state="invalid"] {
+      background: Canvas;
+      color: CanvasText;
+      border-color: ButtonText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="etag-status-pill"] [data-part="status"] {
+      color: CanvasText;
+      border-inline-start-color: ButtonText;
+    }
+  }
+}
+`;
+
+const mimeTypeBadgeCss = `@layer monok.components {
+  [data-mk-design="editorial"] [data-scope="mime-type-badge"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-block-size: 24px;
+    padding-block: 3px;
+    padding-inline: 10px;
+    border: 1px solid var(--mk-editorial-border);
+    border-radius: var(--mk-editorial-radius-badge);
+    background: var(--mk-editorial-well);
+    color: var(--mk-editorial-fg-primary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: var(--mk-editorial-text-xs);
+    line-height: 1.3;
+    transition:
+      border-color var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet),
+      background var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet);
+  }
+
+  [data-mk-design="editorial"] [data-scope="mime-type-badge"][data-part="root"][data-state="safe"] {
+    background: var(--mk-editorial-success-soft);
+    border-color: var(--mk-editorial-success-background);
+    color: var(--mk-editorial-success-text);
+  }
+
+  [data-mk-design="editorial"] [data-scope="mime-type-badge"][data-part="root"][data-state="unsafe"],
+  [data-mk-design="editorial"] [data-scope="mime-type-badge"][data-part="root"][data-state="invalid"] {
+    background: var(--mk-editorial-danger-soft);
+    border-color: var(--mk-editorial-danger-background);
+    color: var(--mk-editorial-danger-text);
+  }
+
+  [data-mk-design="editorial"] [data-scope="mime-type-badge"] [data-part="charset"],
+  [data-mk-design="editorial"] [data-scope="mime-type-badge"] [data-part="safety"] {
+    padding-inline-start: 8px;
+    border-inline-start: 1px solid var(--mk-editorial-border);
+    color: var(--mk-editorial-fg-secondary);
+    text-align: start;
+    white-space: nowrap;
+  }
+
+  [data-mk-design="editorial"] [data-scope="mime-type-badge"] [data-part="safety"] {
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  [data-mk-design="editorial"] [data-scope="mime-type-badge"] [data-part="charset"][hidden],
+  [data-mk-design="editorial"] [data-scope="mime-type-badge"] [data-part="safety"][hidden] {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="editorial"] [data-scope="mime-type-badge"][data-part="root"] {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="editorial"] [data-scope="mime-type-badge"][data-part="root"],
+    [data-mk-design="editorial"] [data-scope="mime-type-badge"][data-part="root"][data-state="safe"],
+    [data-mk-design="editorial"] [data-scope="mime-type-badge"][data-part="root"][data-state="unsafe"],
+    [data-mk-design="editorial"] [data-scope="mime-type-badge"][data-part="root"][data-state="invalid"] {
+      background: Canvas;
+      color: CanvasText;
+      border-color: ButtonText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="mime-type-badge"] [data-part="charset"],
+    [data-mk-design="editorial"] [data-scope="mime-type-badge"] [data-part="safety"] {
+      color: CanvasText;
+      border-inline-start-color: ButtonText;
+    }
+  }
+}
+`;
+
 const parts: Record<string, string> = {
   'button.css': buttonCss,
   'card.css': cardCss,
@@ -5998,6 +6159,8 @@ const parts: Record<string, string> = {
   'spinner.css': spinnerCss,
   'button-group.css': buttonGroupCss,
   'http-cache-badge.css': httpCacheBadgeCss,
+  'etag-status-pill.css': etagStatusPillCss,
+  'mime-type-badge.css': mimeTypeBadgeCss,
 };
 
 fs.writeFileSync(path.join(distDir, 'tokens.web.css'), compiled.webCss, 'utf8');
@@ -6010,4 +6173,4 @@ fs.writeFileSync(
   ['@layer monok.tokens, monok.components;', compiled.webCss, ...Object.values(parts)].join('\n'),
   'utf8'
 );
-console.log('[design-editorial] Built scoped editorial tokens & 64 component stylesheets (zero-blur, RTL logical, forced-colors).');
+console.log('[design-editorial] Built scoped editorial tokens & 66 component stylesheets (zero-blur, RTL logical, forced-colors).');
