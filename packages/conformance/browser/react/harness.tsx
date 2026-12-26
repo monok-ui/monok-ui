@@ -3,17 +3,21 @@ import { createRoot } from 'react-dom/client';
 import '@monok-ui/react/styles.css';
 import {
   Alert,
+  AlertDialog,
   Avatar,
   Badge,
   Button,
   Card,
   Checkbox,
   Combobox,
+  CommandPalette,
+  ContextMenu,
   DatePicker,
   Dialog,
   DropdownMenu,
   FileUpload,
   EmptyState,
+  HoverCard,
   Input,
   MonokProvider,
   NumberInput,
@@ -23,6 +27,7 @@ import {
   RadioGroup,
   Select,
   Separator,
+  Sheet,
   Skeleton,
   Slider,
   Spinner,
@@ -33,6 +38,7 @@ import {
   ToggleGroup,
   Tooltip,
   toast,
+  type DropdownMenuEntry,
 } from '@monok-ui/react';
 
 const FRUIT = ['Apple', 'Apricot', 'Banana', 'Cherry', 'Durian'].map((label) => ({
@@ -51,6 +57,22 @@ const PLANS = [
   { value: 'free', label: 'Free' },
   { value: 'team', label: 'Team', description: 'Up to ten people' },
   { value: 'big', label: 'Company', disabled: true },
+];
+
+const COMMANDS = [
+  { id: 'new', label: 'New file', group: 'Files', shortcut: 'N' },
+  { id: 'open', label: 'Open file', group: 'Files' },
+  { id: 'lock', label: 'Lock file', group: 'Files', disabled: true },
+  { id: 'dark', label: 'Dark theme', group: 'View', keywords: ['night'] },
+  { id: 'zoom', label: 'Zoom to file', group: 'View' },
+  ...Array.from({ length: 12 }, (_, index) => ({ id: `recent-${index}`, label: `Recent ${index + 1}`, group: 'Recent' })),
+];
+
+const FILE_MENU: DropdownMenuEntry[] = [
+  { id: 'rename', label: 'Rename' },
+  { id: 'share', label: 'Share', disabled: true },
+  { type: 'separator' },
+  { id: 'remove', label: 'Remove', destructive: true },
 ];
 
 function useLog(): [string[], (entry: string) => void] {
@@ -272,6 +294,94 @@ const scenes: Record<string, () => React.ReactElement> = {
           ]}
         />
         <button type="button">After</button>
+        <Log entries={log} />
+      </div>
+    );
+  },
+  alertdialog() {
+    const [log, add] = useLog();
+    const [fails, setFails] = React.useState(true);
+    return (
+      <div>
+        <AlertDialog
+          trigger={<Button>Delete project</Button>}
+          title="Delete this project?"
+          description="Its files are removed for good."
+          confirmLabel="Delete"
+          destructive
+          onConfirm={() =>
+            new Promise<void>((resolve, reject) =>
+              setTimeout(() => {
+                setFails(false);
+                if (fails) reject(new Error('offline'));
+                else resolve();
+              }, 300)
+            )
+          }
+          onError={(error) => add((error as Error).message)}
+          onOpenChange={(open, reason) => add(`${open}:${reason ?? ''}`)}
+        />
+        <Log entries={log} />
+      </div>
+    );
+  },
+  sheet() {
+    const [log, add] = useLog();
+    return (
+      <div style={{ height: 1600 }}>
+        {(['start', 'end', 'top', 'bottom'] as const).map((side) => (
+          <Sheet
+            key={side}
+            side={side}
+            title={`Filters ${side}`}
+            description="Narrow the list."
+            trigger={<Button>Open {side}</Button>}
+            onOpenChange={(open, reason) => add(`${open}:${reason ?? ''}`)}
+            footer={({ close }) => <Button onClick={close}>Apply</Button>}
+          >
+            <Input label="Name" />
+            {side === 'end' ? <div style={{ height: 1200 }}>Long content</div> : null}
+          </Sheet>
+        ))}
+        <Log entries={log} />
+      </div>
+    );
+  },
+  contextmenu() {
+    const [log, add] = useLog();
+    return (
+      <div>
+        <ContextMenu items={FILE_MENU} onSelect={(item) => add(item.id)}>
+          <div style={{ width: 400, height: 200, padding: 20, border: '1px solid' }}>
+            <a href="#opened" style={{ color: 'inherit' }}>report.pdf</a>
+          </div>
+        </ContextMenu>
+        <button type="button">After</button>
+        <Log entries={log} />
+      </div>
+    );
+  },
+  hovercard() {
+    return (
+      <div style={{ padding: 40 }}>
+        <HoverCard trigger={<a href="#ada" style={{ color: 'inherit' }}>Ada Lovelace</a>} openDelayMs={100} closeDelayMs={150}>
+          Wrote the first program. <a href="#more">Read more</a>
+        </HoverCard>
+        <button type="button">After</button>
+      </div>
+    );
+  },
+  command() {
+    const [log, add] = useLog();
+    return (
+      <div>
+        <CommandPalette
+          items={COMMANDS}
+          hotkey="Mod+K"
+          trigger={<Button>Find a command</Button>}
+          onSelect={(item) => add(item.id)}
+        />
+        <Input label="Title" />
         <Log entries={log} />
       </div>
     );

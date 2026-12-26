@@ -39,7 +39,7 @@
     [data-mk-design="solid"] [data-scope="select"][data-part="trigger"],
     [data-mk-design="solid"] [data-scope="select"][data-part="listbox"],
     [data-mk-design="solid"] [data-scope="combobox"][data-part="listbox"],
-    [data-mk-design="solid"] [data-scope="command-palette"][data-part="panel"],
+    [data-mk-design="solid"] [data-scope="command-palette"][data-part="content"],
     [data-mk-design="solid"] [data-scope="toast"][data-part="item"],
     [data-mk-design="solid"] [data-scope="tooltip"][data-part="content"],
     [data-mk-design="solid"] [data-scope="badge"][data-part="root"],
@@ -63,7 +63,7 @@
     [data-mk-design="solid"] [data-scope="tabs"][data-part="trigger"][data-state="active"],
     [data-mk-design="solid"] [data-scope="menu"][data-part="item"][data-highlighted="true"],
     [data-mk-design="solid"] [data-scope="select"][data-part="option"][data-highlighted="true"],
-    [data-mk-design="solid"] [data-scope="command-palette"][data-part="item"][data-active="true"],
+    [data-mk-design="solid"] [data-scope="command-palette"][data-part="item"][data-highlighted="true"],
     [data-mk-design="solid"] [data-scope="pagination"][data-part="btn"][aria-current="page"],
     [data-mk-design="solid"] [data-scope="calendar"][data-part="day"][data-selected="true"] {
       background-color: Highlight;

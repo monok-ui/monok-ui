@@ -4,6 +4,15 @@ All notable changes to **Monok UI** are recorded here chronologically.
 
 ## Unreleased (2026-12-26)
 
+### AlertDialog, Sheet, ContextMenu, HoverCard and CommandPalette for the web
+They work on React, Vue and Angular, share the overlay behavior of Dialog and Popover, and pass the acceptance suite in Chromium, Firefox and WebKit. Button has a new variant, `danger`.
+
+**Breaking changes**, because they replace the old components with the same names:
+- AlertDialog closes on Escape, the same way as Cancel. It waits for the promise of its action and stays open when the action fails. Angular emits `confirm` instead of `confirmed`.
+- CommandPalette has no shortcut until you set `hotkey`, such as `Mod+K`.
+- ContextMenu takes the same items as DropdownMenu. HoverCard opens after 500 ms instead of 300.
+- Dialog with `presenceMode="animated"` waits for its animations to end, not for a transition.
+
 ### Thirteen more components for the web
 PinInput, ToggleGroup, DatePicker, FileUpload, Badge, Card, Avatar, Alert, Progress, Spinner, Skeleton, EmptyState and Separator work on React, Vue and Angular, and pass the acceptance suite in Chromium, Firefox and WebKit.
 

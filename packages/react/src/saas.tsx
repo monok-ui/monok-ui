@@ -2,10 +2,7 @@
 
 import React, { useEffect, useId, useRef, type ReactNode } from 'react';
 import {
-  createCommandPaletteMachine,
   createRadioGroupMachine,
-  type CommandItemSpec,
-  type CommandPaletteProps as CoreCommandPaletteProps,
   type RadioGroupProps as CoreRadioGroupProps,
   type RadioItemSpec,
 } from '@monok-ui/core';
@@ -14,6 +11,7 @@ import { useMachine } from './use-machine.js';
 
 export * from './skeleton.js';
 export * from './empty-state.js';
+export * from './command-palette.js';
 
 export function Kbd({ children, className }: { children?: ReactNode; className?: string }) {
   return (
@@ -131,115 +129,3 @@ export function SegmentedControl({
   );
 }
 
-export interface CommandPaletteProps extends CoreCommandPaletteProps {
-  placeholder?: string;
-  emptyLabel?: string;
-  bindGlobalShortcut?: boolean;
-}
-
-export function CommandPalette({
-  placeholder = '搜索组件、命令或快捷操作…',
-  emptyLabel = '未找到匹配命令',
-  bindGlobalShortcut = true,
-  ...coreProps
-}: CommandPaletteProps) {
-  const layerId = useId();
-  const [snapshot, send] = useMachine(createCommandPaletteMachine, coreProps);
-
-  useEffect(() => {
-    if (!bindGlobalShortcut || typeof window === 'undefined') return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        send({ type: 'TOGGLE' });
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [bindGlobalShortcut, send]);
-
-  useEffect(() => {
-    return bindDialogDocumentEffects({
-      id: `mk-cmd-${layerId}`,
-      open: snapshot.open,
-      closeOnEscape: true,
-      onEscape: () => send({ type: 'CLOSE' }),
-    });
-  }, [layerId, snapshot.open, send]);
-
-  if (!snapshot.open) return null;
-
-  return (
-    <div
-      data-scope="dialog"
-      data-part="backdrop"
-      data-state="open"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) send({ type: 'CLOSE' });
-      }}
-    >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="Command palette"
-        data-scope="command-palette"
-        data-part="panel"
-      >
-        <input
-          type="text"
-          role="combobox"
-          aria-expanded="true"
-          aria-autocomplete="list"
-          placeholder={placeholder}
-          value={snapshot.query}
-          data-scope="command-palette"
-          data-part="input"
-          onChange={(e) => send({ type: 'SET_QUERY', query: e.target.value })}
-          onKeyDown={(e) => {
-            if (isImeComposing(e)) return;
-            if (e.key === 'ArrowDown') {
-              e.preventDefault();
-              send({ type: 'NAVIGATE', direction: 'next' });
-            } else if (e.key === 'ArrowUp') {
-              e.preventDefault();
-              send({ type: 'NAVIGATE', direction: 'prev' });
-            } else if (e.key === 'Enter') {
-              e.preventDefault();
-              send({ type: 'EXECUTE' });
-            }
-          }}
-        />
-        <div role="listbox" style={{ padding: 6, maxHeight: 320, overflowY: 'auto' }}>
-          {snapshot.filteredItems.length === 0 ? (
-            <div style={{ padding: '18px 12px', textAlign: 'center', fontSize: 13, opacity: 0.65 }}>
-              {emptyLabel}
-            </div>
-          ) : (
-            snapshot.filteredItems.map((item: CommandItemSpec) => {
-              const active = snapshot.activeId === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="option"
-                  aria-selected={active}
-                  disabled={item.disabled}
-                  data-scope="command-palette"
-                  data-part="item"
-                  data-active={active ? 'true' : 'false'}
-                  onPointerEnter={() => send({ type: 'SET_ACTIVE', id: item.id })}
-                  onClick={() => send({ type: 'EXECUTE', id: item.id })}
-                >
-                  <span>{item.label}</span>
-                  {item.group ? (
-                    <span style={{ fontSize: 11.5, opacity: 0.58 }}>{item.group}</span>
-                  ) : null}
-                </button>
-              );
-            })
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}

@@ -23,7 +23,7 @@ import type {
 import { connectDialog } from './connectors.js';
 import { connectField, type FieldParts, type FieldView } from './field.js';
 import { scrollItemIntoList } from './floating.js';
-import { isImeComposing, type DomPartProps } from './normalize.js';
+import { isImeComposing, type CanonicalEvents, type DomPartProps } from './normalize.js';
 import { getOverlayManager, type OverlayLayerConfig } from './overlay-manager.js';
 
 type LayerPolicy = Pick<
@@ -37,6 +37,7 @@ export const OVERLAY_POLICY = {
   menu: { modal: false, trapFocus: false, lockScroll: false, restoreFocus: true, closeOnOutsidePointer: true },
   popover: { modal: false, trapFocus: true, lockScroll: false, restoreFocus: true, closeOnOutsidePointer: true },
   tooltip: { modal: false, trapFocus: false, lockScroll: false, restoreFocus: false, closeOnOutsidePointer: false },
+  hovercard: { modal: false, trapFocus: false, lockScroll: false, restoreFocus: false, closeOnOutsidePointer: true },
   dialog: { modal: true, trapFocus: true, lockScroll: true, restoreFocus: true, closeOnOutsidePointer: false },
 } as const satisfies Record<string, LayerPolicy>;
 
@@ -466,7 +467,8 @@ export function createMenuControl(config: {
         : null;
       (item ?? menu).focus({ preventScroll: !item });
     },
-    connect(snapshot: MenuSnapshot) {
+    /** `label` names a menu that has no button to take its name from. */
+    connect(snapshot: MenuSnapshot, view: { label?: string } = {}) {
       return {
         trigger: {
           attrs: {
@@ -495,7 +497,8 @@ export function createMenuControl(config: {
             id,
             role: 'menu',
             tabindex: -1,
-            'aria-labelledby': getTrigger()?.id || triggerId,
+            'aria-label': view.label,
+            'aria-labelledby': view.label ? undefined : getTrigger()?.id || triggerId,
             'data-scope': 'menu',
             'data-part': 'content',
             'data-floating': '',
@@ -567,7 +570,7 @@ export function connectPopover(
 
 /* Tooltip */
 
-function isKeyboardFocus(element: Element): boolean {
+export function isKeyboardFocus(element: Element): boolean {
   try {
     return element.matches(':focus-visible');
   } catch {
@@ -612,7 +615,48 @@ export function connectTooltip(
 
 /* Dialog */
 
+/** Tells a press on the backdrop from one that only ends there or that closed a popup above it. */
+export function createBackdropPress(id: string, onPress: () => void): CanonicalEvents {
+  let beganOnBackdrop: boolean | null = null;
+  return {
+    pointerdown: (event: PointerEvent) => {
+      beganOnBackdrop = event.target === event.currentTarget;
+    },
+    click: (event: MouseEvent) => {
+      const began = beganOnBackdrop;
+      beganOnBackdrop = null;
+      if (event.target !== event.currentTarget || began === false) return;
+      const pressedLayer = getOverlayManager().getPointerDownLayerId();
+      if (pressedLayer !== null && pressedLayer !== id) return;
+      onPress();
+    },
+  };
+}
+
+/**
+ * Call after rendering a dialog. Reports the end of its opening or closing animation. Without an
+ * animation, as with reduced motion, that is right away.
+ */
+export function finishDialogPhase(
+  content: HTMLElement | null,
+  snapshot: DialogSnapshot,
+  send: (event: DialogEvent) => void
+): void {
+  const { phase, transitionId } = snapshot;
+  if (!content || (phase !== 'entering' && phase !== 'exiting')) return;
+  const running = [content, content.parentElement].flatMap((el) => el?.getAnimations?.() ?? []);
+  void Promise.allSettled(running.map((animation) => animation.finished)).then(() =>
+    send({ type: phase === 'entering' ? 'ENTER_COMPLETE' : 'EXIT_COMPLETE', transitionId })
+  );
+}
+
+/** The edge of the screen a sheet is attached to. */
+export type SheetSide = 'start' | 'end' | 'top' | 'bottom';
+
 export interface DialogView {
+  /** `alertdialog` for a question that has to be answered. */
+  role?: 'dialog' | 'alertdialog';
+  side?: SheetSide;
   hasTitle?: boolean;
   hasDescription?: boolean;
   ariaLabelledBy?: string;
@@ -622,7 +666,7 @@ export interface DialogView {
 
 export function createDialogControl(config: { id: string; send: (event: DialogEvent) => void }) {
   const { id, send } = config;
-  let pressBeganOnBackdrop: boolean | null = null;
+  const backdropPress = createBackdropPress(id, () => send({ type: 'REQUEST_CLOSE', reason: 'backdrop' }));
   // Starts noting presses now, so the first dialog already knows which button opened it.
   getOverlayManager();
 
@@ -639,35 +683,16 @@ export function createDialogControl(config: { id: string; send: (event: DialogEv
         } satisfies DomPartProps,
         backdrop: {
           attrs: base.backdrop.attrs,
-          events: {
-            pointerdown: (event: PointerEvent) => {
-              pressBeganOnBackdrop = event.target === event.currentTarget;
-            },
-            click: (event: MouseEvent) => {
-              const began = pressBeganOnBackdrop;
-              pressBeganOnBackdrop = null;
-              // Ignore selections that end on the backdrop, and presses that closed a popup above.
-              if (event.target !== event.currentTarget || began === false) return;
-              const pressedLayer = getOverlayManager().getPointerDownLayerId();
-              if (pressedLayer !== null && pressedLayer !== id) return;
-              send({ type: 'REQUEST_CLOSE', reason: 'backdrop' });
-            },
-          },
+          events: backdropPress,
         } satisfies DomPartProps,
         content: {
           attrs: {
             ...base.content.attrs,
             id,
+            role: view.role ?? 'dialog',
             'aria-labelledby': view.ariaLabelledBy ?? titleId,
             'aria-describedby': view.ariaDescribedBy ?? descriptionId,
-          },
-          events: {
-            transitionend: (event: TransitionEvent) => {
-              if (event.target !== event.currentTarget) return;
-              const { transitionId } = snapshot;
-              if (snapshot.phase === 'entering') send({ type: 'ENTER_COMPLETE', transitionId });
-              else if (snapshot.phase === 'exiting') send({ type: 'EXIT_COMPLETE', transitionId });
-            },
+            'data-side': view.side,
           },
         } satisfies DomPartProps,
         closeTrigger: {

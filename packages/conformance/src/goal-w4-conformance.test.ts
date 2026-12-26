@@ -222,7 +222,7 @@ describe('MUI-P-016: React & Vue Wave 4 components', () => {
     await act(async () => {
       ctxArea.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: 40, clientY: 80 }));
     });
-    expect(container.querySelector('[data-scope="context-menu"][data-part="content"]')).not.toBeNull();
+    expect(document.querySelector('[role="menu"][aria-label="Actions"]')).not.toBeNull();
 
     // CopyButton morphs to completed
     const copyBtn = Array.from(container.querySelectorAll('button')).find((b) =>

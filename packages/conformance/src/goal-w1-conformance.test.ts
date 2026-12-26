@@ -73,7 +73,7 @@ describe('MUI-P-003: IME composition safety', () => {
       );
     });
 
-    const cmdInput = container.querySelector('[data-scope="command-palette"][data-part="input"]') as HTMLInputElement;
+    const cmdInput = document.querySelector('[data-scope="command-palette"][data-part="input"]') as HTMLInputElement;
     const imeEnter = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
     Object.defineProperty(imeEnter, 'isComposing', { value: true });
     await act(async () => {
@@ -234,13 +234,18 @@ describe('MUI-P-005: Vaul SheetSnap, Menu, Combobox, Calendar & AlertDialog', ()
       );
     });
 
-    const alertDlg = container.querySelector('[role="alertdialog"]');
+    const alertDlg = document.querySelector('[role="alertdialog"]');
     expect(alertDlg).not.toBeNull();
-    // Escape must NOT close AlertDialog by default
+    // A press beside the question must not answer it. Escape does, the same way as Cancel.
+    await act(async () => {
+      (alertDlg!.parentElement as HTMLElement).click();
+    });
+    expect(document.querySelector('[role="alertdialog"]')).not.toBeNull();
     await act(async () => {
       window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     });
-    expect(container.querySelector('[role="alertdialog"]')).not.toBeNull();
+    expect(document.querySelector('[role="alertdialog"]')).toBeNull();
+    expect(onConfirm).not.toHaveBeenCalled();
 
     await act(async () => {
       root.unmount();

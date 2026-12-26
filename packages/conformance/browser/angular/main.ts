@@ -5,17 +5,21 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import '@monok-ui/angular/styles.css';
 import {
   MkAlertComponent,
+  MkAlertDialogComponent,
   MkAvatarComponent,
   MkBadgeComponent,
   MkButtonComponent,
   MkCardComponent,
   MkCheckboxComponent,
   MkComboboxComponent,
+  MkCommandPaletteComponent,
+  MkContextMenuComponent,
   MkDatePickerComponent,
   MkDialogComponent,
   MkDropdownMenuComponent,
   MkFileUploadComponent,
   MkEmptyStateComponent,
+  MkHoverCardComponent,
   MkInputComponent,
   MkNumberInputComponent,
   MkPinInputComponent,
@@ -24,6 +28,7 @@ import {
   MkRadioGroupComponent,
   MkSelectComponent,
   MkSeparatorComponent,
+  MkSheetComponent,
   MkSkeletonComponent,
   MkSliderComponent,
   MkSlotDirective,
@@ -56,6 +61,22 @@ const PLANS = [
   { value: 'free', label: 'Free' },
   { value: 'team', label: 'Team', description: 'Up to ten people' },
   { value: 'big', label: 'Company', disabled: true },
+];
+
+const COMMANDS = [
+  { id: 'new', label: 'New file', group: 'Files', shortcut: 'N' },
+  { id: 'open', label: 'Open file', group: 'Files' },
+  { id: 'lock', label: 'Lock file', group: 'Files', disabled: true },
+  { id: 'dark', label: 'Dark theme', group: 'View', keywords: ['night'] },
+  { id: 'zoom', label: 'Zoom to file', group: 'View' },
+  ...Array.from({ length: 12 }, (_, index) => ({ id: `recent-${index}`, label: `Recent ${index + 1}`, group: 'Recent' })),
+];
+
+const FILE_MENU: MkMenuEntry[] = [
+  { id: 'rename', label: 'Rename' },
+  { id: 'share', label: 'Share', disabled: true },
+  { type: 'separator' },
+  { id: 'remove', label: 'Remove', destructive: true },
 ];
 
 class Scene {
@@ -477,6 +498,124 @@ class DisplayScene extends Scene {
   readonly brokenAvatar = 'data:image/png;base64,invalid';
 }
 
+@Component({
+  selector: 'scene-alertdialog',
+  imports: [MkAlertDialogComponent, MkButtonComponent, MkTriggerDirective],
+  template: `
+    <div>
+      <mk-alert-dialog
+        title="Delete this project?"
+        description="Its files are removed for good."
+        confirmLabel="Delete"
+        destructive
+        [action]="remove"
+        [onError]="report"
+        (openChange)="$event && add('true:')"
+        (closed)="add('false:' + $event)"
+      >
+        <mk-button mkTrigger>Delete project</mk-button>
+      </mk-alert-dialog>
+      ${LOG}
+    </div>
+  `,
+})
+class AlertDialogScene extends Scene {
+  private fails = true;
+  readonly report = (error: unknown) => this.add((error as Error).message);
+  readonly remove = () =>
+    new Promise<void>((resolve, reject) =>
+      setTimeout(() => {
+        if (this.fails) reject(new Error('offline'));
+        else resolve();
+        this.fails = false;
+      }, 300)
+    );
+}
+
+@Component({
+  selector: 'scene-sheet',
+  imports: [MkButtonComponent, MkInputComponent, MkSheetComponent, MkSlotDirective, MkTriggerDirective],
+  template: `
+    <div style="height: 1600px">
+      @for (side of sides; track side) {
+        <mk-sheet
+          [side]="side"
+          [title]="'Filters ' + side"
+          description="Narrow the list."
+          (openChange)="$event && add('true:')"
+          (closed)="add('false:' + $event)"
+        >
+          <mk-button mkTrigger>Open {{ side }}</mk-button>
+          <ng-template mkSlot="content">
+            <mk-input label="Name" />
+            @if (side === 'end') {
+              <div style="height: 1200px">Long content</div>
+            }
+          </ng-template>
+          <ng-template mkSlot="footer" let-close="close">
+            <mk-button (click)="close()">Apply</mk-button>
+          </ng-template>
+        </mk-sheet>
+      }
+      ${LOG}
+    </div>
+  `,
+})
+class SheetScene extends Scene {
+  readonly sides = ['start', 'end', 'top', 'bottom'] as const;
+}
+
+@Component({
+  selector: 'scene-contextmenu',
+  imports: [MkContextMenuComponent],
+  template: `
+    <div>
+      <mk-context-menu [items]="menu" (itemSelect)="add($event.id)">
+        <div style="width: 400px; height: 200px; padding: 20px; border: 1px solid">
+          <a href="#opened" style="color: inherit">report.pdf</a>
+        </div>
+      </mk-context-menu>
+      <button type="button">After</button>
+      ${LOG}
+    </div>
+  `,
+})
+class ContextMenuScene extends Scene {
+  readonly menu = FILE_MENU;
+}
+
+@Component({
+  selector: 'scene-hovercard',
+  imports: [MkHoverCardComponent, MkSlotDirective, MkTriggerDirective],
+  template: `
+    <div style="padding: 40px">
+      <mk-hover-card [openDelayMs]="100" [closeDelayMs]="150">
+        <a mkTrigger href="#ada">Ada Lovelace</a>
+        <ng-template mkSlot="content">Wrote the first program. <a href="#more">Read more</a></ng-template>
+      </mk-hover-card>
+      <button type="button">After</button>
+    </div>
+  `,
+})
+class HoverCardScene extends Scene {}
+
+@Component({
+  selector: 'scene-command',
+  imports: [MkButtonComponent, MkCommandPaletteComponent, MkInputComponent, MkTriggerDirective],
+  template: `
+    <div>
+      <mk-command-palette [items]="commands" hotkey="Mod+K" (select)="add($event.id)">
+        <mk-button mkTrigger>Find a command</mk-button>
+      </mk-command-palette>
+      <mk-input label="Title" />
+      ${LOG}
+    </div>
+  `,
+})
+class CommandScene extends Scene {
+  readonly commands = COMMANDS;
+}
+
 const scenes: Record<string, Type<Scene>> = {
   button: ButtonScene,
   input: InputScene,
@@ -493,6 +632,11 @@ const scenes: Record<string, Type<Scene>> = {
   locked: LockedScene,
   tabs: TabsScene,
   toast: ToastScene,
+  alertdialog: AlertDialogScene,
+  sheet: SheetScene,
+  contextmenu: ContextMenuScene,
+  hovercard: HoverCardScene,
+  command: CommandScene,
 };
 const params = new URLSearchParams(location.search);
 

@@ -102,3 +102,9 @@ export const DangerIcon = () => (
     <path d="M8 5v3.5M8 10.9h.01" />
   </Icon>
 );
+
+export const SearchIcon = () => (
+  <Icon>
+    <path d="M7 11.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm3.25-1.25L13.5 13.5" />
+  </Icon>
+);

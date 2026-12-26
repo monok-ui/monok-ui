@@ -73,48 +73,6 @@
     box-shadow: 0 0 0 3px rgba(48, 209, 88, 0.25);
   }
 
-  [data-mk-design="solid"] [data-scope="command-palette"][data-part="panel"] {
-    width: min(520px, calc(100vw - 32px));
-    border-radius: var(--mk-solid-radius-card);
-    border: 1px solid var(--mk-solid-border);
-    background: var(--mk-solid-surface);
-    box-shadow: var(--mk-solid-shadow-floating);
-    overflow: hidden;
-    font-family: var(--mk-solid-font-sans);
-  }
-
-  [data-mk-design="solid"] [data-scope="command-palette"][data-part="input"] {
-    width: 100%;
-    padding: 15px 18px;
-    border: 0;
-    border-bottom: 1px solid var(--mk-solid-hairline);
-    outline: none;
-    background: transparent;
-    color: var(--mk-solid-fg-primary);
-    font-family: var(--mk-solid-font-sans);
-    font-size: 14.5px;
-  }
-
-  [data-mk-design="solid"] [data-scope="command-palette"][data-part="item"] {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 14px;
-    border: 0;
-    border-radius: var(--mk-solid-radius-inner);
-    background: transparent;
-    color: var(--mk-solid-fg-primary);
-    font-family: var(--mk-solid-font-sans);
-    font-size: 13.5px;
-    cursor: pointer;
-    text-align: start;
-  }
-
-  [data-mk-design="solid"] [data-scope="command-palette"][data-part="item"][data-active="true"] {
-    background: var(--mk-solid-well);
-  }
-
   [data-mk-design="solid"] [data-scope="skeleton"][data-part="root"] {
     border-radius: 8px;
     background: var(--mk-solid-well);

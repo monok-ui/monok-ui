@@ -1,0 +1,431 @@
+import { computed, defineComponent, h, mergeProps, onBeforeUnmount, onMounted, ref, shallowRef, useId, watch, type ComponentPublicInstance, type PropType, type SlotsType } from 'vue';
+import {
+  createCommandPaletteMachine,
+  createHoverCardMachine,
+  createMenuMachine,
+  type CommandItemSpec,
+  type DialogDismissReason,
+  type MenuItemSpec,
+} from '@monok-ui/core';
+import {
+  bindHotkeys,
+  connectHoverCard,
+  createCommandPaletteControl,
+  createContextMenuArea,
+  createMenuControl,
+  groupCommands,
+  toVueProps,
+  withoutNativeMenu,
+  type FloatingPoint,
+  type SheetSide,
+} from '@monok-ui/dom';
+import { MkButton } from './button.js';
+import { useMessages } from './i18n.js';
+import {
+  alignProp,
+  createElementSlot,
+  elementRef,
+  FLOATING_STYLE,
+  Portal,
+  renderTrigger,
+  sideProp,
+  useFloating,
+  useOverlayLayer,
+} from './internal/overlay.js';
+import { searchIcon, slotOr } from './internal/render.js';
+import { dialogProps, dialogSlots, isAction, menuRows, MkDialog, type VueMenuEntry, type VueMenuItem } from './popups.js';
+import { useMachine } from './use-machine.js';
+
+export type { SheetSide };
+
+const { presentation: _presentation, presenceMode: _presenceMode, ...sheetProps } = dialogProps;
+
+export const MkSheet = defineComponent({
+  name: 'MkSheet',
+  inheritAttrs: false,
+  props: {
+    ...sheetProps,
+    /** Edge of the screen it slides in from. `start` and `end` follow the reading direction. */
+    side: { type: String as PropType<SheetSide>, default: 'end' },
+  },
+  emits: ['update:open', 'openChange'],
+  slots: dialogSlots,
+  setup(props, { attrs, emit, slots }) {
+    return () => {
+      const { side, ...rest } = props;
+      return h(
+        MkDialog,
+        {
+          ...attrs,
+          ...rest,
+          presentation: 'sheet',
+          presenceMode: 'animated',
+          'data-side': side,
+          'onUpdate:open': (open: boolean) => emit('update:open', open),
+          onOpenChange: (open: boolean, reason?: DialogDismissReason) => emit('openChange', open, reason),
+        },
+        slots
+      );
+    };
+  },
+});
+
+export const MkAlertDialog = defineComponent({
+  name: 'MkAlertDialog',
+  inheritAttrs: false,
+  props: {
+    /** The question, such as "Delete this project?". */
+    title: { type: String, required: true },
+    /** What happens after confirming. */
+    description: { type: String, default: undefined },
+    /** Text of the confirm button. Name the action, such as "Delete". */
+    confirmLabel: { type: String, default: undefined },
+    /** Text of the cancel button. */
+    cancelLabel: { type: String, default: undefined },
+    /** Colors the confirm button as a warning. For actions that cannot be undone. */
+    destructive: { type: Boolean, default: false },
+    /** Runs on confirm. Return a promise and the question stays open until it resolves. */
+    action: { type: Function as PropType<() => void | Promise<void>>, default: undefined },
+    /** Called when `action` throws or rejects. The question then stays open. */
+    onError: { type: Function as PropType<(error: unknown) => void>, default: undefined },
+    /** Open state. Use with `v-model:open`. */
+    open: { type: Boolean, default: undefined },
+    defaultOpen: { type: Boolean, default: false },
+  },
+  emits: ['update:open', 'openChange', 'confirm'],
+  slots: Object as SlotsType<{ trigger: void; default: void }>,
+  setup(props, { attrs, emit, slots }) {
+    const messages = useMessages();
+    const ownOpen = ref(props.defaultOpen);
+    const pending = ref(false);
+    const cancel = shallowRef<ComponentPublicInstance | null>(null);
+    const change = (open: boolean, reason?: DialogDismissReason) => {
+      // The action is already running, so leaving now would only hide it.
+      if (pending.value && !open && reason !== 'programmatic') return;
+      ownOpen.value = open;
+      emit('update:open', open);
+      emit('openChange', open, reason);
+    };
+    const run = async () => {
+      pending.value = true;
+      try {
+        emit('confirm');
+        await props.action?.();
+      } finally {
+        pending.value = false;
+      }
+    };
+    return () =>
+      h(
+        MkDialog,
+        {
+          ...attrs,
+          role: 'alertdialog',
+          title: props.title,
+          description: props.description,
+          open: props.open ?? ownOpen.value,
+          closeButton: false,
+          closeOnBackdrop: false,
+          initialFocus: () => cancel.value?.$el as HTMLElement | undefined,
+          onOpenChange: change,
+        },
+        {
+          ...(slots.trigger ? { trigger: slots.trigger } : {}),
+          default: () => slots.default?.(),
+          footer: ({ close }: { close: () => void }) => [
+            h(
+              MkButton,
+              { ref: cancel, variant: 'surface', disabled: pending.value, onClick: close },
+              () => props.cancelLabel ?? messages().cancel
+            ),
+            h(
+              MkButton,
+              {
+                variant: props.destructive ? 'danger' : 'primary',
+                action: run,
+                onComplete: () => change(false, 'programmatic'),
+                onError: props.onError,
+              },
+              () => props.confirmLabel ?? messages().confirm
+            ),
+          ],
+        }
+      );
+  },
+});
+
+export const MkContextMenu = defineComponent({
+  name: 'MkContextMenu',
+  inheritAttrs: false,
+  props: {
+    /** Actions, separators and section labels. */
+    items: { type: Array as PropType<VueMenuEntry[]>, required: true },
+    /** Name of the menu for screen readers. Defaults to the built-in word for actions. */
+    label: { type: String, default: undefined },
+    /** Leaves the browser's own menu in place. */
+    disabled: { type: Boolean, default: false },
+  },
+  emits: ['select', 'openChange'],
+  slots: Object as SlotsType<{ default: void; icon: { item: VueMenuItem } }>,
+  setup(props, { attrs, emit, slots }) {
+    const id = useId();
+    const area = createElementSlot();
+    const menu = createElementSlot();
+    const point = shallowRef<FloatingPoint>({ x: 0, y: 0 });
+    const messages = useMessages();
+    const { snapshot, send } = useMachine(createMenuMachine, () => ({
+      items: props.items.filter(isAction),
+      onOpenChange: (open: boolean) => emit('openChange', open),
+      onSelect: (item: MenuItemSpec) => {
+        (item as VueMenuItem).onSelect?.();
+        emit('select', item);
+      },
+    }));
+    const control = createMenuControl({ id, send, getTrigger: () => null });
+    const opener = createContextMenuArea({
+      send,
+      onPoint: (next) => {
+        point.value = next;
+      },
+    });
+    onBeforeUnmount(() => opener.destroy());
+
+    useFloating({
+      anchor: area,
+      floating: menu,
+      placement: () => ({ side: 'bottom', align: 'start', sideOffset: 2, point: point.value }),
+    });
+    useOverlayLayer({
+      id,
+      kind: 'menu',
+      open: () => snapshot.value.open,
+      content: menu,
+      onRequestClose: () => send({ type: 'CLOSE' }),
+    });
+    watch(
+      // `point` is new each time the menu opens, also when it moves from one place to the next.
+      () => [snapshot.value.open, snapshot.value.highlightedId, menu.value, point.value],
+      () => control.focusHighlighted(snapshot.value, menu.value),
+      { flush: 'post' }
+    );
+
+    return () => {
+      const parts = control.connect(snapshot.value, { label: props.label ?? messages().actions });
+      return [
+        h(
+          'div',
+          mergeProps(toVueProps(opener.connect({ disabled: props.disabled })), attrs, {
+            ref: elementRef(area),
+          }),
+          slots.default?.()
+        ),
+        snapshot.value.present
+          ? h(Portal, null, () => [
+              h(
+                'div',
+                {
+                  ...toVueProps(withoutNativeMenu(parts.content)),
+                  ref: elementRef(menu),
+                  style: FLOATING_STYLE,
+                },
+                menuRows(props.items, parts, slots.icon)
+              ),
+            ])
+          : null,
+      ];
+    };
+  },
+});
+
+export const MkHoverCard = defineComponent({
+  name: 'MkHoverCard',
+  inheritAttrs: false,
+  props: {
+    /** Open state. Use with `v-model:open`. */
+    open: { type: Boolean, default: undefined },
+    defaultOpen: { type: Boolean, default: false },
+    /** Turns the card off. */
+    disabled: { type: Boolean, default: false },
+    /** Time before showing, in milliseconds. */
+    openDelayMs: { type: Number, default: 500 },
+    /** Time before hiding, in milliseconds. */
+    closeDelayMs: { type: Number, default: 200 },
+    /** Preferred side. Flips when there is no room. */
+    side: { ...sideProp, default: 'bottom' },
+    /** Alignment along the link. */
+    align: { ...alignProp, default: 'start' },
+  },
+  emits: ['update:open'],
+  slots: Object as SlotsType<{ trigger: void; default: void }>,
+  setup(props, { attrs, emit, slots }) {
+    const generatedId = useId();
+    const id = (attrs.id as string | undefined) ?? generatedId;
+    const trigger = createElementSlot();
+    const content = createElementSlot();
+    const { snapshot, send } = useMachine(createHoverCardMachine, () => ({
+      open: props.open,
+      defaultOpen: props.defaultOpen,
+      disabled: props.disabled,
+      openDelayMs: props.openDelayMs,
+      closeDelayMs: props.closeDelayMs,
+      onOpenChange: (open: boolean) => emit('update:open', open),
+    }));
+
+    useFloating({
+      anchor: trigger,
+      floating: content,
+      placement: () => ({ side: props.side, align: props.align, sideOffset: 8 }),
+    });
+    useOverlayLayer({
+      id,
+      kind: 'hovercard',
+      open: () => snapshot.value.open,
+      content,
+      anchor: trigger,
+      onRequestClose: () => send({ type: 'ESCAPE' }),
+    });
+
+    return () => {
+      const parts = connectHoverCard(snapshot.value, send, { id });
+      return [
+        renderTrigger(slots.trigger?.(), 'hover-card', toVueProps(parts.trigger), trigger),
+        snapshot.value.open
+          ? h(Portal, null, () => [
+              h(
+                'div',
+                mergeProps(toVueProps(parts.content), attrs, {
+                  ref: elementRef(content),
+                  style: FLOATING_STYLE,
+                }),
+                slots.default?.()
+              ),
+            ])
+          : null,
+      ];
+    };
+  },
+});
+
+export interface VueCommandItem extends CommandItemSpec {
+  /** Keyboard hint after the label. Display only. */
+  shortcut?: string;
+  /** Runs when this command is chosen. */
+  onSelect?: () => void;
+}
+
+export const MkCommandPalette = defineComponent({
+  name: 'MkCommandPalette',
+  inheritAttrs: false,
+  props: {
+    /** Commands to search. */
+    items: { type: Array as PropType<VueCommandItem[]>, required: true },
+    /** Keys that open and close the palette from anywhere, such as `Mod+K`. */
+    hotkey: { type: String, default: undefined },
+    /** Open state. Use with `v-model:open`. */
+    open: { type: Boolean, default: undefined },
+    defaultOpen: { type: Boolean, default: false },
+    /** Search text. Use with `v-model:query`. */
+    query: { type: String, default: undefined },
+    /** Name of the palette for screen readers. Defaults to the built-in word for commands. */
+    label: { type: String, default: undefined },
+    /** Text in the empty search field. */
+    placeholder: { type: String, default: undefined },
+    /** Shown when nothing matches. */
+    emptyLabel: { type: String, default: undefined },
+  },
+  emits: ['select', 'update:open', 'update:query'],
+  slots: Object as SlotsType<{ trigger: void; icon: { item: VueCommandItem }; empty: void }>,
+  setup(props, { attrs, emit, slots }) {
+    const id = useId();
+    const trigger = createElementSlot();
+    const content = createElementSlot();
+    const list = createElementSlot();
+    const messages = useMessages();
+    const { snapshot, send } = useMachine(createCommandPaletteMachine, () => ({
+      items: props.items,
+      open: props.open,
+      defaultOpen: props.defaultOpen,
+      query: props.query,
+      onOpenChange: (open: boolean) => emit('update:open', open),
+      onQueryChange: (query: string) => emit('update:query', query),
+      onSelect: (item: CommandItemSpec) => {
+        (item as VueCommandItem).onSelect?.();
+        emit('select', item);
+      },
+    }));
+    const control = createCommandPaletteControl({ id, send });
+    const isOpen = computed(() => snapshot.value.open);
+
+    useOverlayLayer({
+      id,
+      kind: 'dialog',
+      open: () => isOpen.value,
+      content,
+      onRequestClose: () => send({ type: 'CLOSE' }),
+    });
+    watch(
+      () => [isOpen.value, snapshot.value.activeId, snapshot.value.query, list.value],
+      () => control.reveal(snapshot.value, list.value),
+      { flush: 'post' }
+    );
+    onMounted(() => {
+      watch(
+        () => props.hotkey,
+        (hotkey, _previous, onCleanup) => {
+          if (!hotkey) return;
+          onCleanup(
+            bindHotkeys(window, [
+              { hotkey, enableInInputs: true, handler: () => send({ type: 'TOGGLE' }) },
+            ])
+          );
+        },
+        { immediate: true }
+      );
+    });
+
+    return () => {
+      const parts = control.connect(snapshot.value, {
+        label: props.label ?? messages().commands,
+        placeholder: props.placeholder ?? messages().commandPlaceholder,
+      });
+      const items = snapshot.value.filteredItems as VueCommandItem[];
+      return [
+        slots.trigger
+          ? renderTrigger(slots.trigger(), 'dialog', toVueProps(parts.trigger), trigger)
+          : null,
+        snapshot.value.open
+          ? h(Portal, null, () => [
+              h('div', toVueProps(parts.backdrop), [
+                h('div', mergeProps(toVueProps(parts.content), attrs, { ref: elementRef(content) }), [
+                  h('div', toVueProps(parts.search), [searchIcon(), h('input', toVueProps(parts.input))]),
+                  h(
+                    'div',
+                    { ...toVueProps(parts.listbox), ref: elementRef(list) },
+                    groupCommands(items).map((group, position) => {
+                      const own = parts.getGroup(position, group);
+                      return h('div', { key: group.name, ...toVueProps(own.root) }, [
+                        group.name ? h('div', toVueProps(own.label), group.name) : null,
+                        group.indexes.map((index) => {
+                          const item = items[index]!;
+                          return h('div', { key: item.id, ...toVueProps(parts.getItem(index)) }, [
+                            slots.icon?.({ item }),
+                            h('span', { 'data-scope': 'field', 'data-part': 'text' }, item.label),
+                            item.shortcut ? h('span', toVueProps(parts.shortcut), item.shortcut) : null,
+                          ]);
+                        }),
+                      ]);
+                    })
+                  ),
+                  h('div', toVueProps(parts.empty), [
+                    items.length === 0
+                      ? slotOr(slots.empty as never, props.emptyLabel ?? messages().noResults)
+                      : null,
+                  ]),
+                ]),
+              ]),
+            ])
+          : null,
+      ];
+    };
+  },
+});

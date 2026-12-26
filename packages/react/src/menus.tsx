@@ -1,111 +1,17 @@
 'use client';
 
-import React, { useEffect, useId, useRef, type ReactNode } from 'react';
+import React from 'react';
 import {
   createCalendarMachine,
-  createDialogMachine,
   type CalendarProps as CoreCalendarProps,
-  type DialogProps as CoreDialogProps,
 } from '@monok-ui/core';
-import { bindDialogDocumentEffects } from '@monok-ui/dom';
 import { useMachine } from './use-machine.js';
 
 export * from './combobox.js';
 export * from './dropdown-menu.js';
-
-/**
- * Non-accidental destructive confirmation dialog (`role="alertdialog"`).
- * Locks backdrop click and Escape by default per WAI-ARIA / Radix AlertDialog spec.
- */
-export interface AlertDialogProps extends Omit<CoreDialogProps, 'closeOnBackdrop' | 'closeOnEscape'> {
-  title: ReactNode;
-  description?: ReactNode;
-  confirmLabel?: ReactNode;
-  cancelLabel?: ReactNode;
-  onConfirm?: () => void;
-  closeOnEscape?: boolean;
-  children?: ReactNode;
-}
-
-export function AlertDialog({
-  title,
-  description,
-  confirmLabel = '确认',
-  cancelLabel = '取消',
-  onConfirm,
-  closeOnEscape = false,
-  children,
-  ...coreProps
-}: AlertDialogProps) {
-  const layerId = useId();
-  const titleId = useId();
-  const descId = useId();
-  const [snapshot, send] = useMachine(createDialogMachine, {
-    ...coreProps,
-    closeOnBackdrop: false,
-    closeOnEscape,
-  });
-
-  useEffect(() => {
-    return bindDialogDocumentEffects({
-      id: `mk-alertdlg-${layerId}`,
-      open: snapshot.open,
-      closeOnEscape,
-      onEscape: () => send({ type: 'REQUEST_CLOSE', reason: 'escape' }),
-    });
-  }, [layerId, snapshot.open, closeOnEscape, send]);
-
-  if (!snapshot.present) return null;
-
-  return (
-    <div data-scope="dialog" data-part="backdrop" data-state={snapshot.state}>
-      <div
-        role="alertdialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        aria-describedby={description ? descId : undefined}
-        data-scope="dialog"
-        data-part="content"
-        data-state={snapshot.state}
-      >
-        <h2 id={titleId} data-scope="dialog" data-part="title">
-          {title}
-        </h2>
-        {description ? (
-          <p id={descId} data-scope="dialog" data-part="description">
-            {description}
-          </p>
-        ) : null}
-        {children}
-        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 16 }}>
-          <button
-            type="button"
-            data-scope="button"
-            data-part="root"
-            data-variant="surface"
-            data-size="sm"
-            onClick={() => send({ type: 'REQUEST_CLOSE', reason: 'close-trigger' })}
-          >
-            {cancelLabel}
-          </button>
-          <button
-            type="button"
-            data-scope="button"
-            data-part="root"
-            data-variant="primary"
-            data-size="sm"
-            onClick={() => {
-              onConfirm?.();
-              send({ type: 'REQUEST_CLOSE', reason: 'programmatic' });
-            }}
-          >
-            {confirmLabel}
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-}
+export * from './alert-dialog.js';
+export * from './sheet.js';
+export * from './context-menu.js';
 
 const WEEKDAYS = ['日', '一', '二', '三', '四', '五', '六'];
 

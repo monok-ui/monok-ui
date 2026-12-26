@@ -41,6 +41,12 @@
     color: var(--mk-solid-fg-primary);
   }
 
+  [data-mk-design="solid"] [data-scope="button"][data-part="root"][data-variant="danger"] {
+    background: var(--mk-solid-danger);
+    box-shadow: var(--mk-solid-shadow-card);
+    color: var(--mk-solid-surface);
+  }
+
   @media (hover: hover) {
     [data-mk-design="solid"] [data-scope="button"][data-part="root"]:hover:not([disabled]):not([aria-disabled="true"]) {
       filter: brightness(1.07);

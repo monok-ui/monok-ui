@@ -1,4 +1,4 @@
-import { computed, defineComponent, h, mergeProps, useId, watch, type PropType, type SlotsType } from 'vue';
+import { computed, defineComponent, h, mergeProps, useId, watch, type PropType, type SlotsType, type VNode, type VNodeChild } from 'vue';
 import {
   createDialogMachine,
   createMenuMachine,
@@ -25,6 +25,7 @@ import {
   Portal,
   renderTrigger,
   sideProp,
+  useDialogPhase,
   useFloating,
   useOverlayLayer,
 } from './internal/overlay.js';
@@ -41,8 +42,31 @@ export interface VueMenuItem extends MenuItemSpec {
 
 export type VueMenuEntry = VueMenuItem | { type: 'separator' } | { type: 'label'; label: string };
 
-const isAction = (entry: VueMenuEntry): entry is VueMenuItem =>
+export const isAction = (entry: VueMenuEntry): entry is VueMenuItem =>
   entry.type !== 'separator' && entry.type !== 'label';
+
+/** The rows of a menu, the same for the dropdown menu and the context menu. */
+export function menuRows(
+  items: VueMenuEntry[],
+  parts: ReturnType<ReturnType<typeof createMenuControl>['connect']>,
+  icon?: (scope: { item: VueMenuItem }) => VNodeChild
+): VNode[] {
+  return items.map((entry, index) => {
+    if (entry.type === 'separator') {
+      return h('div', { key: `separator-${index}`, ...toVueProps(parts.separator) });
+    }
+    if (entry.type === 'label') {
+      return h('div', { key: `label-${index}`, ...toVueProps(parts.label) }, entry.label);
+    }
+    return h('div', { key: entry.id, ...toVueProps(parts.getItem(entry)) }, [
+      icon?.({ item: entry }),
+      h('span', { 'data-scope': 'field', 'data-part': 'text' }, entry.label),
+      entry.shortcut
+        ? h('span', { 'data-scope': 'menu', 'data-part': 'shortcut' }, entry.shortcut)
+        : null,
+    ]);
+  });
+}
 
 export const MkDropdownMenu = defineComponent({
   name: 'MkDropdownMenu',
@@ -112,21 +136,7 @@ export const MkDropdownMenu = defineComponent({
                   ref: elementRef(menu),
                   style: FLOATING_STYLE,
                 }),
-                props.items.map((entry, index) => {
-                  if (entry.type === 'separator') {
-                    return h('div', { key: `separator-${index}`, ...toVueProps(parts.separator) });
-                  }
-                  if (entry.type === 'label') {
-                    return h('div', { key: `label-${index}`, ...toVueProps(parts.label) }, entry.label);
-                  }
-                  return h('div', { key: entry.id, ...toVueProps(parts.getItem(entry)) }, [
-                    slots.icon?.({ item: entry }),
-                    h('span', { 'data-scope': 'field', 'data-part': 'text' }, entry.label),
-                    entry.shortcut
-                      ? h('span', { 'data-scope': 'menu', 'data-part': 'shortcut' }, entry.shortcut)
-                      : null,
-                  ]);
-                })
+                menuRows(props.items, parts, slots.icon)
               ),
             ])
           : null,
@@ -276,43 +286,47 @@ export const MkTooltip = defineComponent({
   },
 });
 
+export const dialogProps = {
+  /** Open state. Use with `v-model:open`. */
+  open: { type: Boolean, default: undefined },
+  defaultOpen: { type: Boolean, default: false },
+  /** Heading, also used as the accessible name. Without it, pass `aria-label`. */
+  title: { type: String, default: undefined },
+  /** One or two sentences under the title. */
+  description: { type: String, default: undefined },
+  /** Maximum width: 400, 520 or 720 pixels. */
+  size: { type: String as PropType<'sm' | 'md' | 'lg'>, default: 'sm' },
+  /** `sheet` attaches the panel to the bottom edge. */
+  presentation: { type: String as PropType<DialogPresentation>, default: 'dialog' },
+  /** Shows the close button in the corner. */
+  closeButton: { type: Boolean, default: true },
+  /** Closes when the backdrop is clicked. */
+  closeOnBackdrop: { type: Boolean, default: true },
+  /** Closes on Escape. */
+  closeOnEscape: { type: Boolean, default: true },
+  /** `animated` keeps the panel mounted until its closing animation ends. */
+  presenceMode: { type: String as PropType<PresenceMode>, default: 'immediate' },
+  /** Returns the element to focus on open. Defaults to the first focusable element. */
+  initialFocus: {
+    type: Function as PropType<() => HTMLElement | null | undefined>,
+    default: undefined,
+  },
+} as const;
+
+export const dialogSlots = Object as SlotsType<{
+  trigger: void;
+  title: void;
+  description: void;
+  default: { close: () => void };
+  footer: { close: () => void };
+}>;
+
 export const MkDialog = defineComponent({
   name: 'MkDialog',
   inheritAttrs: false,
-  props: {
-    /** Open state. Use with `v-model:open`. */
-    open: { type: Boolean, default: undefined },
-    defaultOpen: { type: Boolean, default: false },
-    /** Heading, also used as the accessible name. Without it, pass `aria-label`. */
-    title: { type: String, default: undefined },
-    /** One or two sentences under the title. */
-    description: { type: String, default: undefined },
-    /** Maximum width: 400, 520 or 720 pixels. */
-    size: { type: String as PropType<'sm' | 'md' | 'lg'>, default: 'sm' },
-    /** `sheet` attaches the panel to the bottom edge. */
-    presentation: { type: String as PropType<DialogPresentation>, default: 'dialog' },
-    /** Shows the close button in the corner. */
-    closeButton: { type: Boolean, default: true },
-    /** Closes when the backdrop is clicked. */
-    closeOnBackdrop: { type: Boolean, default: true },
-    /** Closes on Escape. */
-    closeOnEscape: { type: Boolean, default: true },
-    /** `animated` keeps the panel mounted until its exit transition ends. */
-    presenceMode: { type: String as PropType<PresenceMode>, default: 'immediate' },
-    /** Returns the element to focus on open. Defaults to the first focusable element. */
-    initialFocus: {
-      type: Function as PropType<() => HTMLElement | null | undefined>,
-      default: undefined,
-    },
-  },
+  props: dialogProps,
   emits: ['update:open', 'openChange'],
-  slots: Object as SlotsType<{
-    trigger: void;
-    title: void;
-    description: void;
-    default: { close: () => void };
-    footer: { close: () => void };
-  }>,
+  slots: dialogSlots,
   setup(props, { attrs, emit, slots }) {
     const generatedId = useId();
     const id = (attrs.id as string | undefined) ?? generatedId;
@@ -345,6 +359,7 @@ export const MkDialog = defineComponent({
       closeOnEscape: () => props.closeOnEscape,
       onRequestClose: () => send({ type: 'REQUEST_CLOSE', reason: 'escape' }),
     });
+    useDialogPhase(content, () => snapshot.value, send);
 
     return () => {
       const title = slotOr(slots.title as never, props.title);

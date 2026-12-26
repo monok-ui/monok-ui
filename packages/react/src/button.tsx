@@ -9,7 +9,7 @@ import { useMachine } from './use-machine.js';
 
 export interface ButtonProps
   extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onError'> {
-  /** Visual weight. Use one `primary` per view. */
+  /** Visual weight. Use one `primary` per view, and `danger` only for what cannot be undone. */
   variant?: SolidButtonVariant;
   /** Control height: 30, 36 or 44 pixels. */
   size?: SolidButtonSize;
