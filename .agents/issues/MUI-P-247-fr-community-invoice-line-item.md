@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 721b01a
 
 ## Summary
 Added 20th independent MIT community template milestone `@community/invoice-line-item` (React/Vue + zero-blur logical CSS with tabular-nums subtotal, `forced-colors: active`, and SHA-256 manifest hashes).

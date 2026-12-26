@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: 721b01a
 
 ## Summary
 Added non-destructive Light DOM Web Components `<mk-wc-marquee>` (`packages/wc/src/marquee.ts`, `marquee-register.ts`) and `<mk-wc-color-area>` (`packages/wc/src/color-area.ts`, `color-area-register.ts`), exported both with `/register` subpaths in `packages/wc/src/index.ts` and `packages/wc/package.json` while preserving `"sideEffects": ["**/*register.js", "**/*.css"]`, and added 8 unit tests in `packages/wc/src/wc.test.ts` (115 total).

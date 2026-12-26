@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 721b01a
 
 ## Summary
 Added 21st independent MIT community template `@community/deployment-row` (React/Vue + zero-blur logical CSS with commit SHA, environment badge, status, duration tabular-nums, `Rollback` action, `forced-colors: active`, and SHA-256 manifest hashes).

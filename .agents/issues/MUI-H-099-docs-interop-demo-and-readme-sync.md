@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: 721b01a
 
 ## Summary
 Added `examples/interop/marquee-colorarea-demo.html` showcasing `<mk-wc-marquee>` and `<mk-wc-color-area>` styled with `../../design-packs/sculpted-solid/dist/index.css` (zero `backdrop-filter`, logical CSS only, preset/mode/RTL toggles, `forced-colors: active`, and `textContent`-only DOM updates).

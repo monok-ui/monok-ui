@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 721b01a
 
 ## Summary
 Studied Ark UI/Chakra v3 `SegmentGroup` & `JSON Tree View`, Mantine `SegmentedControl`, and `expo-battery` (`UIDevice` / `BatteryManager`). Recorded Wave 48 design decisions in `docs/benchmarks/2026-12-26-oss-wave48-battery-segment-jsontree.md`.
