@@ -128,12 +128,21 @@ export class MkTriggerDirective implements OnDestroy {
 }
 
 const ICONS = {
-  chevron: 'm4.5 6.5 3.5 3.5 3.5-3.5',
-  check: 'm3.5 8.5 3 3 6-7',
-  minus: 'M4 8h8',
-  plus: 'M4 8h8M8 4v8',
-  close: 'm4.5 4.5 7 7m0-7-7 7',
+  chevron: ['m4.5 6.5 3.5 3.5 3.5-3.5'],
+  check: ['m3.5 8.5 3 3 6-7'],
+  minus: ['M4 8h8'],
+  plus: ['M4 8h8M8 4v8'],
+  close: ['m4.5 4.5 7 7m0-7-7 7'],
+  info: ['M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2Z', 'M8 7.5v3.5M8 5.25h.01'],
+  success: ['M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2Z', 'm5.5 8.2 1.8 1.8 3.2-3.6'],
+  warning: [
+    'M7.15 2.75a1 1 0 0 1 1.7 0l5.1 8.85a1 1 0 0 1-.86 1.5H2.91a1 1 0 0 1-.86-1.5l5.1-8.85Z',
+    'M8 6.2v3M8 11.1h.01',
+  ],
+  danger: ['M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2Z', 'M8 5v3.5M8 10.9h.01'],
 } as const;
+
+export type MkIconName = keyof typeof ICONS;
 
 @Component({
   selector: 'mk-icon',
@@ -151,12 +160,14 @@ const ICONS = {
     aria-hidden="true"
     focusable="false"
   >
-    <path [attr.d]="path" />
+    @for (d of paths; track d) {
+      <path [attr.d]="d" />
+    }
   </svg>`,
 })
 export class MkIconComponent {
-  protected path: string = ICONS.check;
-  @Input({ required: true }) set name(value: keyof typeof ICONS) {
-    this.path = ICONS[value];
+  protected paths: readonly string[] = ICONS.check;
+  @Input({ required: true }) set name(value: MkIconName) {
+    this.paths = ICONS[value];
   }
 }

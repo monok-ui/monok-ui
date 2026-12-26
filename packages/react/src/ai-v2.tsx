@@ -55,7 +55,7 @@ export function ApprovalBanner({
     <div role="region" aria-label={`Approval for ${toolName}`} data-scope="approval-banner" data-part="root" data-status={status}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
         <strong style={{ fontSize: 13.5 }}>{title}</strong>
-        <Badge tone={status === 'approved' ? 'success' : status === 'rejected' ? 'solid' : 'accent'}>
+        <Badge tone={status === 'approved' ? 'success' : status === 'rejected' ? 'danger' : 'accent'}>
           {status === 'approved' ? '已批准' : status === 'rejected' ? '已拒绝' : toolName}
         </Badge>
       </div>

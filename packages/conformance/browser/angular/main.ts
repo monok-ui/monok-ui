@@ -4,18 +4,27 @@ import { NgComponentOutlet } from '@angular/common';
 import { bootstrapApplication } from '@angular/platform-browser';
 import '@monok-ui/angular/styles.css';
 import {
+  MkAlertComponent,
+  MkAvatarComponent,
+  MkBadgeComponent,
   MkButtonComponent,
+  MkCardComponent,
   MkCheckboxComponent,
   MkComboboxComponent,
   MkDialogComponent,
   MkDropdownMenuComponent,
+  MkEmptyStateComponent,
   MkInputComponent,
   MkNumberInputComponent,
   MkPopoverComponent,
+  MkProgressComponent,
   MkRadioGroupComponent,
   MkSelectComponent,
+  MkSeparatorComponent,
+  MkSkeletonComponent,
   MkSliderComponent,
   MkSlotDirective,
+  MkSpinnerComponent,
   MkSwitchComponent,
   MkTabsComponent,
   MkTextareaComponent,
@@ -331,11 +340,112 @@ class ToastScene extends Scene {
   }
 }
 
+@Component({
+  selector: 'scene-display',
+  imports: [
+    MkAlertComponent,
+    MkAvatarComponent,
+    MkBadgeComponent,
+    MkButtonComponent,
+    MkCardComponent,
+    MkEmptyStateComponent,
+    MkProgressComponent,
+    MkSeparatorComponent,
+    MkSkeletonComponent,
+    MkSlotDirective,
+    MkSpinnerComponent,
+  ],
+  template: `
+    <div style="display: flex; flex-direction: column; gap: 20px; max-width: 640px; padding: 24px">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+        <mk-badge tone="neutral">Neutral</mk-badge>
+        <mk-badge tone="accent">Accent</mk-badge>
+        <mk-badge tone="success">Success</mk-badge>
+        <mk-badge tone="warning">Warning</mk-badge>
+        <mk-badge tone="danger">Danger</mk-badge>
+      </div>
+
+      <mk-card title="Release notes" description="Version 0.2 highlights" [headingLevel]="2">
+        <ng-template mkSlot="actions">
+          <mk-button variant="surface" size="sm" (click)="add('edit')">Edit</mk-button>
+        </ng-template>
+        <p style="margin: 0">Display components share one DOM contract across React, Vue, and Angular.</p>
+        <ng-template mkSlot="footer">
+          <mk-button size="sm" (click)="add('publish')">Publish</mk-button>
+        </ng-template>
+      </mk-card>
+
+      <div style="display: flex; align-items: center; gap: 12px">
+        <mk-avatar name="Ada Lovelace" size="sm" />
+        <mk-avatar name="Grace Hopper" [src]="validAvatar" size="md" />
+        <mk-avatar name="Alan Turing" [src]="brokenAvatar" size="lg" />
+        <mk-spinner />
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <mk-alert tone="info" title="Heads up">Sync runs automatically every hour.</mk-alert>
+        <mk-alert tone="success" title="Saved">All changes are published.</mk-alert>
+        <mk-alert tone="warning" title="Check settings">Two webhooks need attention.</mk-alert>
+        <mk-alert tone="danger" title="Payment failed" closable (close)="add('closed')">
+          Update your billing details to continue.
+          <ng-template mkSlot="action">
+            <mk-button variant="surface" size="sm" (click)="add('retry')">Retry</mk-button>
+          </ng-template>
+        </mk-alert>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <mk-progress label="Upload" [value]="64" valueText="64%" />
+        <mk-progress label="Syncing" />
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 14px">
+        <mk-skeleton shape="circle" />
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 8px">
+          <mk-skeleton shape="text" [lines]="3" />
+        </div>
+        <mk-skeleton shape="rect" [width]="120" [height]="44" />
+      </div>
+
+      <mk-empty-state title="No projects" description="Create one to get started." [headingLevel]="3">
+        <ng-template mkSlot="icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <rect x="3" y="5" width="14" height="11" rx="2" />
+            <path d="M7 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M3 9h14" />
+          </svg>
+        </ng-template>
+        <ng-template mkSlot="action">
+          <mk-button size="sm" (click)="add('create')">New project</mk-button>
+        </ng-template>
+      </mk-empty-state>
+
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <mk-separator />
+        <mk-separator label="Or" />
+        <mk-separator [decorative]="false" />
+        <div style="display: flex; align-items: center; gap: 12px; block-size: 20px">
+          <span>Start</span>
+          <mk-separator orientation="vertical" [decorative]="false" />
+          <span>End</span>
+        </div>
+      </div>
+
+      ${LOG}
+    </div>
+  `,
+})
+class DisplayScene extends Scene {
+  readonly validAvatar =
+    'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="%230062D6"/><text x="32" y="40" font-family="sans-serif" font-size="24" fill="white" text-anchor="middle">GH</text></svg>';
+  readonly brokenAvatar = 'data:image/png;base64,invalid';
+}
+
 const scenes: Record<string, Type<Scene>> = {
   button: ButtonScene,
   input: InputScene,
   toggles: TogglesScene,
   fields: FieldsScene,
+  display: DisplayScene,
   select: SelectScene,
   combobox: ComboboxScene,
   menu: MenuScene,

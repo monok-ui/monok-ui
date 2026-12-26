@@ -28,7 +28,7 @@ describe('Wave 74: Separator WAI-ARIA', () => {
       React.createElement(
         React.Fragment,
         null,
-        React.createElement(Separator, { orientation: 'vertical' }),
+        React.createElement(Separator, { orientation: 'vertical', decorative: false }),
         React.createElement(Separator, { decorative: true }),
       ),
     );
@@ -38,7 +38,7 @@ describe('Wave 74: Separator WAI-ARIA', () => {
 
     const vueHtml = await renderToString(
       createSSRApp({
-        render: () => h(MkSeparator, { orientation: 'horizontal' }),
+        render: () => h(MkSeparator, { orientation: 'horizontal', decorative: false }),
       }),
     );
     expect(vueHtml).toContain('role="separator"');

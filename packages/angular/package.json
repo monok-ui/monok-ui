@@ -49,6 +49,10 @@
       "types": "./dist/fields.d.ts",
       "import": "./dist/fields.js"
     },
+    "./display": {
+      "types": "./dist/display.d.ts",
+      "import": "./dist/display.js"
+    },
     "./provider": {
       "types": "./dist/provider.d.ts",
       "import": "./dist/provider.js"

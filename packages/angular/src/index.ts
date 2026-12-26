@@ -2,6 +2,7 @@ export * from './machine-signal.js';
 export * from './i18n.js';
 export * from './provider.js';
 export * from './toast.js';
+export * from './display.js';
 export { MkSlotDirective, MkTriggerDirective, type MkSlotContext } from './internal/directives.js';
 export * from './components.js';
 export * from './primitives.js';

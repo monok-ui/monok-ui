@@ -120,29 +120,4 @@ export const MkLiveRegion = defineComponent({
   },
 });
 
-export const MkEmptyState = defineComponent({
-  name: 'MkEmptyState',
-  props: {
-    title: { type: String, required: true },
-    description: { type: String, default: '' },
-    headingOrder: { type: Number as PropType<2 | 3 | 4 | 5 | 6>, default: 3 },
-  },
-  setup(props, { slots }) {
-    return () =>
-      h(
-        'section',
-        {
-          'data-scope': 'empty-state',
-          'data-part': 'root',
-          role: 'status',
-          'aria-live': 'polite',
-        },
-        [
-          slots.icon ? h('div', { 'data-part': 'icon', 'aria-hidden': 'true' }, slots.icon()) : null,
-          h(`h${props.headingOrder}`, { 'data-part': 'title' }, props.title),
-          props.description ? h('p', { 'data-part': 'description' }, props.description) : null,
-          slots.actions ? h('div', { 'data-part': 'actions' }, slots.actions()) : null,
-        ]
-      );
-  },
-});
+export { MkEmptyState } from './display.js';

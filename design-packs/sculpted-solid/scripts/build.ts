@@ -39,6 +39,7 @@ const coreFiles = [
   'tabs.css',
   'toast.css',
   'value-controls.css',
+  'display-components.css',
 ];
 
 const componentFiles = [
