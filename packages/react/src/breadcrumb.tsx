@@ -6,6 +6,9 @@ import { useMonokI18n } from './i18n.js';
 import { ChevronRightIcon } from './internal/icons.js';
 import { mergePartProps, useMergedRef } from './internal/props.js';
 
+const useIsomorphicLayoutEffect =
+  typeof document !== 'undefined' ? React.useLayoutEffect : React.useEffect;
+
 export interface BreadcrumbItem {
   /** Text displayed for this step in the path. */
   label: string;
@@ -56,7 +59,7 @@ export const Breadcrumb = React.forwardRef<HTMLElement, BreadcrumbProps>(functio
     },
   });
 
-  React.useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (!expanded || pendingFocusIndex.current === null) return;
     const target = pendingFocusIndex.current;
     pendingFocusIndex.current = null;

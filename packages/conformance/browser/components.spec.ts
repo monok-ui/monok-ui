@@ -773,6 +773,7 @@ test.describe('Accordion', () => {
     await expect(first).toHaveAttribute('aria-expanded', 'false');
     await expect(second).toHaveAttribute('aria-expanded', 'true');
     await expect(log(page)).toContainText('multi:m1+m2|multi:m2');
+    await expect(page.getByRole('region', { name: 'Second multi' }).getByRole('link', { name: 'Read more' })).toBeVisible();
   });
 });
 
@@ -785,6 +786,8 @@ test.describe('Breadcrumb', () => {
     const home = nav.getByRole('link', { name: 'Home' });
     await expect(home).toHaveAttribute('href', '#home');
     await expect(home).toHaveAttribute('data-custom-link', 'true');
+    await home.click();
+    await expect(log(page)).toHaveText('home');
     const separators = nav.locator('[data-scope="breadcrumb"][data-part="separator"]');
     await expect(separators.first()).toHaveAttribute('aria-hidden', 'true');
 
@@ -832,6 +835,9 @@ test.describe('Pagination', () => {
     const linked = page.getByRole('navigation', { name: 'Linked pagination' });
     const page4 = linked.getByRole('link', { name: 'Page 4' });
     await expect(page4).toHaveAttribute('href', '#page-4');
+    // Ctrl or Command opens a new tab, so the page the user is on stays.
+    await page4.dispatchEvent('click', { bubbles: true, cancelable: true, ctrlKey: true });
+    await expect(linked.getByRole('link', { name: 'Page 3' })).toHaveAttribute('aria-current', 'page');
     await page4.click();
     await expect(page4).toHaveAttribute('aria-current', 'page');
     await expect(log(page)).toContainText('linked:4');
@@ -946,6 +952,14 @@ test.describe('Table', () => {
     expect(thTopAfter).toBeLessThan(containerTop + 8);
   });
 
+  test('offers checkboxes when the app only listens for the selection', async ({ page }) => {
+    await openScene(page, 'table');
+    const metrics = page.getByRole('region', { name: 'Metrics' });
+    await metrics.getByRole('checkbox', { name: 'Select row 1' }).click();
+    await expect(metrics.getByRole('checkbox', { name: 'Select row 1' })).toBeChecked();
+    await expect(log(page)).toContainText('metrics:');
+  });
+
   test('shows empty and loading states properly', async ({ page }) => {
     await openScene(page, 'table');
     const empty = page.getByRole('region', { name: 'Empty inventory' });
@@ -1053,6 +1067,7 @@ test.describe('ContextMenu', () => {
     await openScene(page, 'contextmenu');
     const link = page.getByRole('link', { name: 'report.pdf' });
     const menu = page.getByRole('menu', { name: 'Actions' });
+    await expect(link).toBeVisible();
     await page.mouse.click(200, 120, { button: 'right' });
     await expect(menu).toBeFocused();
     const first = (await menu.boundingBox())!;

@@ -4,6 +4,14 @@ All notable changes to **Monok UI** are recorded here chronologically.
 
 ## Unreleased (2026-12-26)
 
+### Accordion, Breadcrumb, Pagination, Stepper and Table for the web
+They work on React, Vue and Angular, and pass the acceptance suite in Chromium, Firefox and WebKit. With them, the common set for the web is complete.
+
+**Breaking changes**, because they replace the old components with the same names:
+- Accordion puts every title in a heading. Set its level with `headingLevel`. Vue emits only `update:modelValue`.
+- Breadcrumb takes `renderLink` for router links, and has no `separator`.
+- Pagination takes `aria-label` instead of `ariaLabel` in React. With `getHref` its pages and arrows are links.
+
 ### AlertDialog, Sheet, ContextMenu, HoverCard and CommandPalette for the web
 They work on React, Vue and Angular, share the overlay behavior of Dialog and Popover, and pass the acceptance suite in Chromium, Firefox and WebKit. Button has a new variant, `danger`.
 

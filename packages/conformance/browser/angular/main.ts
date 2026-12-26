@@ -522,11 +522,13 @@ class DisplayScene extends Scene {
         [value]="openMulti()"
         [items]="multiItems"
         (valueChange)="openMulti.set($event); add('multi:' + $event.join('+'))"
-      />
+      >
+        <ng-template mkSlot="m2"><a href="#more" style="color: inherit">Read more</a></ng-template>
+      </mk-accordion>
 
       <mk-breadcrumb [items]="breadcrumbItems" [maxItems]="3">
         <ng-template mkSlot="link" let-item="item" let-props="props">
-          <a [attr.href]="props.href" data-scope="breadcrumb" data-part="link" data-custom-link="true">{{ item.label }}</a>
+          <a [attr.href]="props.href" (click)="item.onClick?.($event)" data-scope="breadcrumb" data-part="link" data-custom-link="true">{{ item.label }}</a>
         </ng-template>
       </mk-breadcrumb>
 
@@ -565,10 +567,10 @@ class NavigationScene extends Scene {
   ];
   readonly multiItems = [
     { value: 'm1', title: 'First multi', content: 'First open content.' },
-    { value: 'm2', title: 'Second multi', content: 'Second open content.' },
+    { value: 'm2', title: 'Second multi' },
   ];
   readonly breadcrumbItems = [
-    { label: 'Home', href: '#home' },
+    { label: 'Home', href: '#home', onClick: () => this.add('home') },
     { label: 'Docs', href: '#docs' },
     { label: 'Components', href: '#components' },
     { label: 'Navigation', href: '#navigation' },
@@ -602,6 +604,7 @@ class NavigationScene extends Scene {
         [rows]="wideRows"
         [rowKey]="rowKey"
         style="max-inline-size: 320px; max-block-size: 180px"
+        (selectedKeysChange)="add('metrics:' + $event.length)"
       />
 
       <mk-table

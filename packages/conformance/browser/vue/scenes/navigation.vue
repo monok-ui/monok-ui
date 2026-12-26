@@ -14,10 +14,10 @@ const accordionItems = [
 ];
 const multiItems = [
   { value: 'm1', title: 'First multi', content: 'First open content.' },
-  { value: 'm2', title: 'Second multi', content: 'Second open content.' },
+  { value: 'm2', title: 'Second multi' },
 ];
 const breadcrumbItems = [
-  { label: 'Home', href: '#home' },
+  { label: 'Home', href: '#home', onClick: () => add('home') },
   { label: 'Docs', href: '#docs' },
   { label: 'Components', href: '#components' },
   { label: 'Navigation', href: '#navigation' },
@@ -44,7 +44,9 @@ const steps = [
       v-model="openMulti"
       :items="multiItems"
       @update:model-value="add(`multi:${$event.join('+')}`)"
-    />
+    >
+      <template #m2><a href="#more" style="color: inherit">Read more</a></template>
+    </MkAccordion>
 
     <MkBreadcrumb :items="breadcrumbItems" :max-items="3">
       <template #link="{ item, props }">

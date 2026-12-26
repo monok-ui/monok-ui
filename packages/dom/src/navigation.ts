@@ -307,14 +307,25 @@ export function connectPagination(
   view: PaginationView
 ): PaginationParts {
   const formatPage = (page: number) => formatNumber(page, view.locale);
+  /** A link that opens in a new tab or window leaves this page as it is. */
+  const follow = (event: PaginationEvent) => (click: MouseEvent) => {
+    if (view.getHref && (click.ctrlKey || click.metaKey || click.shiftKey || click.altKey)) return;
+    send(event);
+  };
   const stepButton = (
     name: 'prev' | 'next',
     label: string,
     enabled: boolean,
-    event: PaginationEvent
+    event: PaginationEvent,
+    target: number
   ): DomPartProps => ({
     attrs: {
-      type: 'button',
+      ...(view.getHref
+        ? // Without `href` a link leaves the tab order, so it says itself that it is one.
+          enabled
+          ? { href: view.getHref(target) }
+          : { role: 'link', tabindex: 0 }
+        : { type: 'button' }),
       'aria-label': label,
       // Stay focusable when reaching page 1 or the last page so focus is never dropped.
       'aria-disabled': enabled ? undefined : 'true',
@@ -323,7 +334,7 @@ export function connectPagination(
     },
     events: {
       // Let the machine guard page bounds so rapid clicks never hit a stale render snapshot.
-      click: () => send(event),
+      click: follow(event),
     },
   });
 
@@ -331,8 +342,8 @@ export function connectPagination(
     root: part('pagination', 'root', { 'aria-label': view.label }),
     list: part('pagination', 'list'),
     item: part('pagination', 'item'),
-    previous: stepButton('prev', view.previousLabel, snapshot.canPrev, { type: 'PREV' }),
-    next: stepButton('next', view.nextLabel, snapshot.canNext, { type: 'NEXT' }),
+    previous: stepButton('prev', view.previousLabel, snapshot.canPrev, { type: 'PREV' }, snapshot.page - 1),
+    next: stepButton('next', view.nextLabel, snapshot.canNext, { type: 'NEXT' }, snapshot.page + 1),
     ellipsis: part('pagination', 'ellipsis', { 'aria-hidden': 'true' }),
     formatPage,
     getPage(page) {
@@ -346,19 +357,9 @@ export function connectPagination(
         'data-part': 'page',
         'data-current': flag(current),
       };
-      if (href !== undefined) {
-        return {
-          attrs: { ...shared, href },
-          events: {
-            click: () => send({ type: 'SET_PAGE', page }),
-          },
-        };
-      }
       return {
-        attrs: { ...shared, type: 'button' },
-        events: {
-          click: () => send({ type: 'SET_PAGE', page }),
-        },
+        attrs: href === undefined ? { ...shared, type: 'button' } : { ...shared, href },
+        events: { click: follow({ type: 'SET_PAGE', page }) },
       };
     },
   };

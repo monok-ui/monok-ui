@@ -583,7 +583,7 @@ const scenes: Record<string, () => React.ReactElement> = {
     const [openMulti, setOpenMulti] = React.useState<string[]>(['m1']);
     const [page, setPage] = React.useState(3);
     const breadcrumbItems = [
-      { label: 'Home', href: '#home' },
+      { label: 'Home', href: '#home', onClick: () => add('home') },
       { label: 'Docs', href: '#docs' },
       { label: 'Components', href: '#components' },
       { label: 'Navigation', href: '#navigation' },
@@ -616,7 +616,7 @@ const scenes: Record<string, () => React.ReactElement> = {
           }}
           items={[
             { value: 'm1', title: 'First multi', content: 'First open content.' },
-            { value: 'm2', title: 'Second multi', content: 'Second open content.' },
+            { value: 'm2', title: 'Second multi', content: <a href="#more" style={{ color: 'inherit' }}>Read more</a> },
           ]}
         />
 
@@ -721,6 +721,7 @@ const scenes: Record<string, () => React.ReactElement> = {
           rows={wideRows}
           rowKey={(r) => r.id}
           style={{ maxInlineSize: 320, maxBlockSize: 180 }}
+          onSelectionChange={(keys) => add(`metrics:${keys.length}`)}
         />
 
         <Table

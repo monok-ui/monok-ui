@@ -63,6 +63,7 @@ const onSelect = (keys: string[]) => {
       :rows="wideRows"
       :row-key="rowKey"
       style="max-inline-size: 320px; max-block-size: 180px"
+      @update:selected-keys="add(`metrics:${$event.length}`)"
     />
 
     <MkTable

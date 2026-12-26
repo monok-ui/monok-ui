@@ -21,7 +21,8 @@ export type { HeadingLevel, StepperOrientation };
 export interface VueAccordionItem {
   value: string;
   title: string;
-  content: string;
+  /** Text of the section. For anything richer, use the slot named after `value`. */
+  content?: string;
   disabled?: boolean;
 }
 
@@ -43,8 +44,8 @@ export const MkAccordion = defineComponent({
     /** Heading level wrapping each section toggle button. */
     headingLevel: { type: Number as PropType<HeadingLevel>, default: 3 },
   },
-  emits: ['update:modelValue', 'change'],
-  setup(props, { attrs, emit }) {
+  emits: ['update:modelValue'],
+  setup(props, { attrs, emit, slots }) {
     const generatedId = useId();
     const baseId = computed(() => props.id ?? generatedId);
     const { snapshot, send, machine } = useMachine(createAccordionMachine, () => ({
@@ -53,10 +54,7 @@ export const MkAccordion = defineComponent({
       defaultValue: props.defaultValue,
       multiple: props.multiple,
       collapsible: props.collapsible,
-      onValueChange: (val: string[]) => {
-        emit('update:modelValue', val);
-        emit('change', val);
-      },
+      onValueChange: (value: string[]) => emit('update:modelValue', value),
     }));
 
     return () => {
@@ -81,7 +79,7 @@ export const MkAccordion = defineComponent({
                 h('span', toVueProps(parts.getIndicator(item)), [chevronIcon()]),
               ]),
             ]),
-            h('div', toVueProps(parts.getContent(item, index)), item.content),
+            h('div', toVueProps(parts.getContent(item, index)), slots[item.value]?.() ?? item.content),
           ])
         )
       );
@@ -196,7 +194,7 @@ export const MkPagination = defineComponent({
     pageSize: { type: Number, default: 10 },
     /** Number of neighboring pages shown on each side of the current page. */
     siblingCount: { type: Number, default: 1 },
-    /** Optional URL builder that renders page numbers as real links. */
+    /** Returns the URL of a page. All pages, and the arrows, are then real links. */
     getHref: { type: Function as PropType<(page: number) => string>, default: undefined },
     /** Accessible name for the navigation landmark. Defaults to the built-in label. */
     ariaLabel: { type: String, default: undefined },
@@ -224,10 +222,11 @@ export const MkPagination = defineComponent({
         getHref: props.getHref,
       });
       const { 'aria-label': _label, ...rest } = attrs;
+      const step = props.getHref ? 'a' : 'button';
 
       return h('nav', mergeProps(toVueProps(parts.root), rest), [
         h('ul', toVueProps(parts.list), [
-          h('li', toVueProps(parts.item), [h('button', toVueProps(parts.previous), [chevronLeftIcon()])]),
+          h('li', toVueProps(parts.item), [h(step, toVueProps(parts.previous), [chevronLeftIcon()])]),
           ...snapshot.value.tokens.map((token, index) =>
             h(
               'li',
@@ -235,13 +234,11 @@ export const MkPagination = defineComponent({
               [
                 token === 'ellipsis'
                   ? h('span', toVueProps(parts.ellipsis), '…')
-                  : props.getHref
-                    ? h('a', toVueProps(parts.getPage(token)), parts.formatPage(token))
-                    : h('button', toVueProps(parts.getPage(token)), parts.formatPage(token)),
+                  : h(step, toVueProps(parts.getPage(token)), parts.formatPage(token)),
               ]
             )
           ),
-          h('li', toVueProps(parts.item), [h('button', toVueProps(parts.next), [chevronRightIcon()])]),
+          h('li', toVueProps(parts.item), [h(step, toVueProps(parts.next), [chevronRightIcon()])]),
         ]),
       ]);
     };
@@ -264,7 +261,7 @@ export const MkStepper = defineComponent({
     steps: { type: Array as PropType<VueStepperStep[]>, required: true },
     /** Zero-based index of the active step. */
     current: { type: Number, required: true },
-    /** Makes completed steps clickable buttons when provided. */
+    /** Makes finished steps clickable. Listen with `@step-click`. */
     onStepClick: {
       type: Function as PropType<(index: number, step: VueStepperStep) => void>,
       default: undefined,
@@ -274,13 +271,11 @@ export const MkStepper = defineComponent({
     /** Accessible name for the list. Defaults to the built-in progress label. */
     ariaLabel: { type: String, default: undefined },
   },
-  emits: ['step-click'],
-  setup(props, { attrs, emit }) {
+  setup(props, { attrs }) {
     const translator = useTranslator();
 
     return () => {
       const { locale, messages } = translator();
-      const hasHandler = props.onStepClick !== undefined;
       const parts = connectStepper({
         steps: props.steps,
         current: props.current,
@@ -292,14 +287,7 @@ export const MkStepper = defineComponent({
           current: messages.stepCurrent,
           upcoming: messages.stepUpcoming,
         },
-        onStepClick: hasHandler
-          ? (index) => {
-              const step = props.steps[index];
-              if (!step) return;
-              props.onStepClick?.(index, step);
-              emit('step-click', index, step);
-            }
-          : undefined,
+        onStepClick: props.onStepClick && ((index) => props.onStepClick?.(index, props.steps[index]!)),
       });
       const { 'aria-label': _label, ...rest } = attrs;
 

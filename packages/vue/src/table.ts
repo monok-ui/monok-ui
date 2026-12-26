@@ -1,4 +1,4 @@
-import { computed, defineComponent, h, mergeProps, ref, useId, type PropType, type VNodeChild } from 'vue';
+import { computed, defineComponent, getCurrentInstance, h, mergeProps, ref, useId, type PropType, type VNodeChild } from 'vue';
 import type { SortState } from '@monok-ui/core';
 import {
   connectTable,
@@ -62,6 +62,7 @@ export const MkTable = defineComponent({
     const generatedId = useId();
     const tableId = computed(() => props.id ?? generatedId);
     const translator = useTranslator();
+    const instance = getCurrentInstance();
     const innerSort = ref<SortState>(props.defaultSort);
     const innerSelected = ref<string[]>(props.defaultSelectedKeys ?? []);
 
@@ -74,8 +75,8 @@ export const MkTable = defineComponent({
       const selectable =
         props.selectedKeys !== undefined ||
         props.defaultSelectedKeys !== undefined ||
-        attrs.onSelectionChange !== undefined ||
-        attrs['onUpdate:selectedKeys'] !== undefined;
+        // Listeners of declared events are not in `attrs`.
+        instance?.vnode.props?.['onUpdate:selectedKeys'] !== undefined;
       const currentSelected =
         props.selectedKeys !== undefined ? props.selectedKeys : innerSelected.value;
 

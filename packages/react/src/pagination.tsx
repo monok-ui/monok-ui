@@ -21,7 +21,7 @@ export interface PaginationProps extends Omit<React.HTMLAttributes<HTMLElement>,
   pageSize?: number;
   /** Number of neighboring pages shown on each side of the current page. */
   siblingCount?: number;
-  /** Optional URL builder that renders page numbers as real links. */
+  /** Returns the URL of a page. All pages, and the arrows, are then real links. */
   getHref?: (page: number) => string;
 }
 
@@ -59,6 +59,8 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(functio
     getHref,
   });
 
+  const Step = getHref ? 'a' : 'button';
+
   return (
     <nav
       {...mergePartProps(toReactProps(parts.root), rest)}
@@ -68,25 +70,23 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(functio
     >
       <ul {...toReactProps(parts.list)}>
         <li {...toReactProps(parts.item)}>
-          <button {...toReactProps(parts.previous)}>
+          <Step {...toReactProps(parts.previous)}>
             <ChevronLeftIcon />
-          </button>
+          </Step>
         </li>
         {snapshot.tokens.map((token, index) => (
           <li key={token === 'ellipsis' ? `ellipsis-${index}` : token} {...toReactProps(parts.item)}>
             {token === 'ellipsis' ? (
               <span {...toReactProps(parts.ellipsis)}>…</span>
-            ) : getHref ? (
-              <a {...toReactProps(parts.getPage(token))}>{parts.formatPage(token)}</a>
             ) : (
-              <button {...toReactProps(parts.getPage(token))}>{parts.formatPage(token)}</button>
+              <Step {...toReactProps(parts.getPage(token))}>{parts.formatPage(token)}</Step>
             )}
           </li>
         ))}
         <li {...toReactProps(parts.item)}>
-          <button {...toReactProps(parts.next)}>
+          <Step {...toReactProps(parts.next)}>
             <ChevronRightIcon />
-          </button>
+          </Step>
         </li>
       </ul>
     </nav>

@@ -46,14 +46,15 @@ export type { HeadingLevel, StepperOrientation };
 export interface MkAccordionItem {
   value: string;
   title: string;
-  content: string;
+  /** Text of the section. For anything richer, use `<ng-template mkSlot="value-of-the-section">`. */
+  content?: string;
   disabled?: boolean;
 }
 
 @Component({
   selector: 'mk-accordion',
   standalone: true,
-  imports: [MkAfterRenderDirective, MkIconComponent, MkPartDirective],
+  imports: [MkAfterRenderDirective, MkIconComponent, MkPartDirective, NgTemplateOutlet],
   host: { '[attr.id]': 'null' },
   template: `
     <ng-container [mkAfterRender]="afterRender" />
@@ -109,7 +110,13 @@ export interface MkAccordionItem {
             </h3>
           }
         }
-        <div [mkPart]="parts().getContent(item, i)">{{ item.content }}</div>
+        <div [mkPart]="parts().getContent(item, i)">
+          @if (slot(item.value); as slot) {
+            <ng-container [ngTemplateOutlet]="slot.template" [ngTemplateOutletContext]="{ item: item, close: noop }" />
+          } @else {
+            {{ item.content }}
+          }
+        </div>
       </div>
     }
   `,
@@ -133,6 +140,8 @@ export class MkAccordionComponent
   @Input({ transform: numberAttribute }) headingLevel: HeadingLevel = 3;
   @Output() readonly valueChange = new EventEmitter<string[]>();
 
+  @ContentChildren(MkSlotDirective) private slots?: QueryList<MkSlotDirective>;
+  protected readonly noop = () => {};
   private readonly binding = createPartBinding(this.host);
   private control?: ReturnType<typeof createAccordionControl>;
 
@@ -165,6 +174,10 @@ export class MkAccordionComponent
 
   protected override onRendered(): void {
     this.binding.update(this.parts().root);
+  }
+
+  protected slot(name: string): MkSlotDirective | undefined {
+    return this.slots?.find((slot) => slot.mkSlot === name);
   }
 
   toggle(value: string): void {
@@ -296,7 +309,11 @@ export class MkBreadcrumbComponent implements OnChanges {
     <nav [mkPart]="parts().root">
       <ul [mkPart]="parts().list">
         <li [mkPart]="parts().item">
-          <button [mkPart]="parts().previous"><mk-icon name="left" /></button>
+          @if (getHref) {
+            <a [mkPart]="parts().previous"><mk-icon name="left" /></a>
+          } @else {
+            <button [mkPart]="parts().previous"><mk-icon name="left" /></button>
+          }
         </li>
         @for (token of snapshot().tokens; track token === 'ellipsis' ? 'e-' + $index : token) {
           <li [mkPart]="parts().item">
@@ -310,7 +327,11 @@ export class MkBreadcrumbComponent implements OnChanges {
           </li>
         }
         <li [mkPart]="parts().item">
-          <button [mkPart]="parts().next"><mk-icon name="right" /></button>
+          @if (getHref) {
+            <a [mkPart]="parts().next"><mk-icon name="right" /></a>
+          } @else {
+            <button [mkPart]="parts().next"><mk-icon name="right" /></button>
+          }
         </li>
       </ul>
     </nav>
@@ -331,7 +352,7 @@ export class MkPaginationComponent extends MachineComponent<
   @Input({ transform: numberAttribute }) pageSize = 10;
   /** Number of neighboring pages shown on each side of the current page. */
   @Input({ transform: numberAttribute }) siblingCount = 1;
-  /** Optional URL builder that renders page numbers as real links. */
+  /** Returns the URL of a page. All pages, and the arrows, are then real links. */
   @Input() getHref?: (page: number) => string;
   /** Accessible name for the navigation landmark. Defaults to the built-in label. */
   @Input('aria-label') ariaLabel?: string;
@@ -430,12 +451,11 @@ export class MkStepperComponent implements OnChanges {
   @Input({ required: true }) steps: MkStepperStep[] = [];
   /** Zero-based index of the active step. */
   @Input({ required: true, transform: numberAttribute }) current = 0;
-  /** Makes completed steps clickable buttons when provided. */
-  @Input() onStepClick?: (index: number, step: MkStepperStep) => void;
   /** Layout direction for the step sequence. */
   @Input() orientation: StepperOrientation = 'horizontal';
   /** Accessible name for the list. Defaults to the built-in progress label. */
   @Input('aria-label') ariaLabel?: string;
+  /** Fires for a finished step. Without a listener, steps are not buttons. */
   @Output() readonly stepClick = new EventEmitter<{ index: number; step: MkStepperStep }>();
 
   private readonly i18n = inject(MONOK_I18N);
@@ -444,7 +464,6 @@ export class MkStepperComponent implements OnChanges {
   protected readonly parts = computed(() => {
     this.inputs();
     const { locale, messages } = this.i18n();
-    const interactive = Boolean(this.onStepClick) || this.stepClick.observed;
     return connectStepper({
       steps: this.steps,
       current: this.current,
@@ -456,11 +475,10 @@ export class MkStepperComponent implements OnChanges {
         current: messages.stepCurrent,
         upcoming: messages.stepUpcoming,
       },
-      onStepClick: interactive
+      onStepClick: this.stepClick.observed
         ? (index) => {
             const step = this.steps[index];
             if (!step) return;
-            this.onStepClick?.(index, step);
             this.stepClick.emit({ index, step });
           }
         : undefined,
