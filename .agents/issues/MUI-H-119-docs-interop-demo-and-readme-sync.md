@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: de47db0
 
 ## Summary
 Created standalone Light DOM interop demo `examples/interop/sticky-stepper-demo.html` showcasing `<mk-wc-sticky-header>` asymmetric scroll hysteresis and `<mk-wc-stepper-nav>` linear progression guard & disabled step skipping using Sculpted Solid tokens, zero `backdrop-filter`, logical CSS properties, `@media (forced-colors: active)`, preset/mode/RTL toggles, and `textContent`-only DOM updates.

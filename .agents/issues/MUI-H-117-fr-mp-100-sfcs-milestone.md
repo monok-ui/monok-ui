@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: de47db0
 
 ## Summary
 Added 2 pure zero-DOM ES2022 runtime modules (`packages/mp/src/sticky-header.ts` and `packages/mp/src/batch-select.ts`) and 4 Vue 3 `easycom` SFC templates under `packages/mp/sfc/` (`mk-sticky-header.vue`, `mk-stepper-nav.vue`, `mk-pricing-comparison-row.vue`, `mk-incident-timeline-row.vue`), crossing the **100+ easycom SFCs century milestone** (102 total) and **41 zero-DOM modules**. Exported both modules in `packages/mp/src/index.ts` and `packages/mp/package.json`, and added 8 unit tests in `packages/mp/src/mp.test.ts` (111 passed).

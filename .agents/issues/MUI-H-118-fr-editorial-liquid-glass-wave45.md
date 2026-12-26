@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: de47db0
 
 ## Summary
 Added `sticky-header.css` and `stepper-nav.css` to both `@monok-ui/design-editorial` (44 -> 46 component CSS files) and `@monok-ui/design-liquid-glass` (43 -> 45 component CSS files). Rebuilt `dist/` outputs and updated `package.json` subpath exports and `README.md` tables for both design packs.

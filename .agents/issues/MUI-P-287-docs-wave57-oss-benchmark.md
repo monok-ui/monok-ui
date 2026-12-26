@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: de47db0
 
 ## Summary
 Studied dependency-free storage key/size/TTL envelope validation, IEC/SI byte-size formatting, search-input debounce/cancellation state machines, and scheduled maintenance banners. Recorded in `docs/benchmarks/2026-12-26-oss-wave57-storage-byteformat.md`.

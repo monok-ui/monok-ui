@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: de47db0
 
 ## Summary
 Updated `website/index.html`, `website/app.js` (EN / ZH / AR localized specs, zero `innerHTML`/`outerHTML`), and `website/smoke-check.mjs` to reflect Wave 45 counts and artifacts:

@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: de47db0
 
 ## Summary
 Added zero-DOM ES2022 `byte-format.ts` (SI/IEC byte formatting with finite/negative clamping) and `debounce-query.ts` (injectable-clock search debounce & cancellation machine for command palettes and filters).

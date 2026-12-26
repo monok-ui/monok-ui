@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: de47db0
 
 ## Summary
 Added non-destructive Light DOM Web Components `<mk-wc-sticky-header>` (`packages/wc/src/sticky-header.ts`, `sticky-header-register.ts`) and `<mk-wc-stepper-nav>` (`packages/wc/src/stepper-nav.ts`, `stepper-nav-register.ts`), exported both with `/register` subpaths in `packages/wc/src/index.ts` and `packages/wc/package.json` while preserving `"sideEffects": ["**/*register.js", "**/*.css"]`, and added 8 unit tests in `packages/wc/src/wc.test.ts` (147 total).
