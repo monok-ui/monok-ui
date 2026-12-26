@@ -25,21 +25,20 @@
     color: var(--mk-solid-action-text);
   }
 
+  /* One recipe for every status: a tinted surface, a border in the status color and readable text. */
   [data-mk-design="solid"] [data-scope="badge"][data-part="root"][data-tone="success"] {
-    background: var(--mk-solid-success-background);
-    color: var(--mk-solid-success-foreground);
+    border-color: var(--mk-solid-success-accent);
+    background: var(--mk-solid-success-soft);
   }
 
   [data-mk-design="solid"] [data-scope="badge"][data-part="root"][data-tone="warning"] {
     border-color: var(--mk-solid-amber);
     background: var(--mk-solid-amber-soft);
-    color: var(--mk-solid-fg-primary);
   }
 
   [data-mk-design="solid"] [data-scope="badge"][data-part="root"][data-tone="danger"] {
     border-color: var(--mk-solid-danger);
-    background: var(--mk-solid-surface);
-    color: var(--mk-solid-danger);
+    background: color-mix(in srgb, var(--mk-solid-danger) 10%, var(--mk-solid-surface));
   }
 
   /* Card */
@@ -196,23 +195,13 @@
     padding-block: 13px;
     padding-inline: 16px 14px;
     overflow: hidden;
-    border: 1px solid var(--mk-solid-border);
+    border: 1px solid color-mix(in srgb, var(--mk-alert-tone) 45%, var(--mk-solid-surface));
     border-radius: var(--mk-solid-radius-inner);
-    background: var(--mk-solid-surface);
-    box-shadow: var(--mk-solid-shadow-card);
+    background: color-mix(in srgb, var(--mk-alert-tone) 7%, var(--mk-solid-surface));
     color: var(--mk-solid-fg-primary);
     font-family: var(--mk-solid-font-sans);
     font-size: var(--mk-solid-text-sm);
     line-height: 1.45;
-  }
-
-  [data-mk-design="solid"] [data-scope="alert"][data-part="root"]::before {
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: 0;
-    inline-size: 3px;
-    background: var(--mk-alert-tone);
-    content: "";
   }
 
   [data-mk-design="solid"] [data-scope="alert"][data-part="root"][data-tone="info"] {
@@ -220,7 +209,7 @@
   }
 
   [data-mk-design="solid"] [data-scope="alert"][data-part="root"][data-tone="success"] {
-    --mk-alert-tone: var(--mk-solid-success-background);
+    --mk-alert-tone: var(--mk-solid-success-accent);
   }
 
   [data-mk-design="solid"] [data-scope="alert"][data-part="root"][data-tone="warning"] {
