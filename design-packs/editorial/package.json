@@ -66,7 +66,9 @@
     "./csv-preview.css": "./dist/csv-preview.css",
     "./quota-ratio.css": "./dist/quota-ratio.css",
     "./duration-badge.css": "./dist/duration-badge.css",
-    "./version-badge.css": "./dist/version-badge.css"
+    "./version-badge.css": "./dist/version-badge.css",
+    "./json-path-pill.css": "./dist/json-path-pill.css",
+    "./external-link.css": "./dist/external-link.css"
   },
   "files": [
     "dist",

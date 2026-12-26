@@ -9,14 +9,21 @@ export function escapeJsonPointerToken(token: string): string {
   return token.replace(/~/g, '~0').replace(/\//g, '~1');
 }
 
+const INVALID_ESCAPE_RE = /~(?![01])/;
+
 export function unescapeJsonPointerToken(token: string): string {
+  if (INVALID_ESCAPE_RE.test(token)) {
+    throw new Error(`Invalid RFC 6901 escape sequence in JSON Pointer token: "${token}"`);
+  }
   return token.replace(/~1/g, '/').replace(/~0/g, '~');
 }
 
 export function parseJsonPointer(pointer: string): string[] | null {
   if (pointer === '') return [];
   if (!pointer.startsWith('/')) return null;
-  const tokens = pointer.slice(1).split('/').map(unescapeJsonPointerToken);
+  const rawTokens = pointer.slice(1).split('/');
+  if (rawTokens.some((t) => INVALID_ESCAPE_RE.test(t))) return null;
+  const tokens = rawTokens.map(unescapeJsonPointerToken);
   if (tokens.some((t) => FORBIDDEN_KEYS.has(t))) return null;
   return tokens;
 }

@@ -79,7 +79,8 @@ import {
   CompareSemver2,
   ParseRetryAfterSeconds,
   ParseJsonPointer,
-  EncodeBase64UrlUtf8
+  EncodeBase64UrlUtf8,
+  ParseCacheControlMaxAge
 } from '../interface.uts';
 
 export const triggerHaptic: TriggerHaptic = function (_style: MonokHapticStyle): boolean {
@@ -571,4 +572,23 @@ export const encodeBase64UrlUtf8: EncodeBase64UrlUtf8 = function (raw: string): 
     if (h2) out += alpha[v & 63]!;
   }
   return out;
+};
+
+export const parseCacheControlMaxAge: ParseCacheControlMaxAge = function (headerValue: string): number | null {
+  if (/[\r\n\0\x7f]/.test(headerValue)) return null;
+  for (let i = 0; i < headerValue.length; i += 1) {
+    const code = headerValue.charCodeAt(i);
+    if (code < 0x20 && code !== 0x09) return null;
+  }
+  const parts = headerValue.split(',').map((p) => p.trim().toLowerCase());
+  if (parts.includes('no-store')) return null;
+  for (const part of parts) {
+    if (part.startsWith('max-age=')) {
+      const raw = part.slice('max-age='.length);
+      if (!/^\d+$/.test(raw)) return null;
+      const n = Number(raw);
+      return Number.isSafeInteger(n) ? n : null;
+    }
+  }
+  return null;
 };

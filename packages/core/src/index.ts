@@ -134,3 +134,5 @@ export * from './machines/json-pointer.js';
 export * from './machines/external-link-rel.js';
 export * from './machines/base64-url.js';
 export * from './machines/csp-nonce.js';
+export * from './machines/input-group.js';
+export * from './machines/spinner.js';

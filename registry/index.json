@@ -210,6 +210,49 @@
       }
     },
     {
+      "id": "@community/api-endpoint-badge",
+      "name": "API Endpoint Badge",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok Community Example",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/api-endpoint-badge.manifest.json",
+      "ai": {
+        "summary": "40th independent community template milestone: zero-core-coupling HTTP method + endpoint path + tabular latency badge for API consoles and webhook diagnostics.",
+        "useWhen": [
+          "Displaying HTTP method, path, and response latency pills in developer dashboards"
+        ],
+        "avoidWhen": [
+          "Validating HTTP header values or Cache-Control directives (use MonokHttpHeaderService)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "community",
+        "records": []
+      }
+    },
+    {
       "id": "@community/api-key-row",
       "name": "API Key Row",
       "version": "0.1.0",
@@ -2859,6 +2902,67 @@
         ]
       },
       "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/input-group",
+      "name": "InputGroup",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/input-group.manifest.json",
+      "ai": {
+        "summary": "Zero-DOM InputGroup primitive and React/Vue/Angular adapters uniting prefix/suffix addons, focus-within state, disabled/readOnly/invalid propagation, and clear button eligibility.",
+        "useWhen": [
+          "Composing inputs with prefix icons, protocol labels, unit suffixes, or inline clear buttons"
+        ],
+        "avoidWhen": [
+          "Multi-character verification codes (use pin-input) or free-form tag chips (use tag-input)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "core-es2022",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
         {
           "id": "react-web",
           "target": {
@@ -9655,6 +9759,67 @@
           "id": "vue-web",
           "target": {
             "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/spinner",
+      "name": "Delayed Spinner",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "manifestPath": "manifests/spinner.manifest.json",
+      "ai": {
+        "summary": "Delayed loading indicator suppressing brief flashes on fast responses via a cancellable delayMs timer, polite role='status' live announcements, and reduced-motion static indicator mode.",
+        "useWhen": [
+          "Showing non-blocking loading feedback for async actions or panel refreshes"
+        ],
+        "avoidWhen": [
+          "Full-page layout placeholders with known geometry (use skeleton) or determinate progress (use progress)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "core-es2022",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
             "platform": "web"
           },
           "distribution": "package",

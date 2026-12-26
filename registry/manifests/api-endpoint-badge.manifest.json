@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1",
+  "id": "@community/api-endpoint-badge",
+  "name": "API Endpoint Badge",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok Community Example",
+  "repository": "https://github.com/monok-ui-community/api-endpoint-badge",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "40th independent community template milestone: zero-core-coupling HTTP method + endpoint path + tabular latency badge for API consoles and webhook diagnostics.",
+    "useWhen": [
+      "Displaying HTTP method, path, and response latency pills in developer dashboards"
+    ],
+    "avoidWhen": [
+      "Validating HTTP header values or Cache-Control directives (use MonokHttpHeaderService)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/api-endpoint-badge/react-web/ApiEndpointBadge.tsx",
+          "target": "src/components/monok/ApiEndpointBadge.tsx",
+          "sha256": "34f64d525ad2775cfb8867aa9f68c8b32918c1de1ded777573f461985d5b7070"
+        },
+        {
+          "source": "sources/api-endpoint-badge/react-web/api-endpoint-badge.css",
+          "target": "src/components/monok/api-endpoint-badge.css",
+          "sha256": "0776cceb0eeaa4035a84f109e2a0fb6d273f735841485e41057fa135d6d5f265"
+        }
+      ],
+      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
+      "features": ["zero-core-coupling", "api-endpoint-badge", "rtl-logical-css", "forced-colors-hcm"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/api-endpoint-badge/vue-web/ApiEndpointBadge.vue",
+          "target": "src/components/monok/ApiEndpointBadge.vue",
+          "sha256": "12984ab2fc7269cf819da55de06aa40495294c02bf9f2a910372877c1dcd14b9"
+        },
+        {
+          "source": "sources/api-endpoint-badge/react-web/api-endpoint-badge.css",
+          "target": "src/components/monok/api-endpoint-badge.css",
+          "sha256": "0776cceb0eeaa4035a84f109e2a0fb6d273f735841485e41057fa135d6d5f265"
+        }
+      ],
+      "peerDependencies": { "vue": "^3.5.0" },
+      "features": ["zero-core-coupling", "api-endpoint-badge", "rtl-logical-css", "forced-colors-hcm"]
+    }
+  ]
+}

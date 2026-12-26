@@ -1,0 +1,46 @@
+/* Sculpted Solid — Wave 69b: Delayed Spinner (60 CSS modules milestone, zero-blur, RTL logical CSS, forced-colors) */
+
+@keyframes mk-solid-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+[data-mk-design="solid"] [data-scope="spinner"][data-part="root"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mk-solid-fg-secondary, #5d6472);
+  font-family: var(--mk-solid-font-sans, sans-serif);
+  font-size: var(--mk-solid-text-sm, 12.5px);
+}
+
+[data-mk-design="solid"] [data-scope="spinner"][data-part="ring"] {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  border: 2px solid var(--mk-solid-well, #eceef2);
+  border-block-start-color: var(--mk-solid-action-background, #0062d6);
+  animation: mk-solid-spin 720ms linear infinite;
+}
+
+[data-mk-design="solid"] [data-scope="spinner"][data-part="root"][data-reduced-motion="true"] [data-part="ring"] {
+  animation: none;
+  border-color: var(--mk-solid-action-background, #0062d6);
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-mk-design="solid"] [data-scope="spinner"][data-part="ring"] {
+    animation: none;
+    border-color: var(--mk-solid-action-background, #0062d6);
+    opacity: 0.7;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-mk-design="solid"] [data-scope="spinner"][data-part="ring"] {
+    border-color: CanvasText;
+    border-block-start-color: Highlight;
+  }
+}

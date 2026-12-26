@@ -560,5 +560,9 @@ public final class MonokRnNativeModule: Module {
         Function("encodeBase64UrlUtf8") { (raw: String) -> String in
             return MonokBase64UrlService.encodeUtf8(raw)
         }
+
+        Function("parseCacheControlMaxAge") { (headerValue: String) -> Int? in
+            return MonokHttpHeaderService.parseCacheControlMaxAge(headerValue)
+        }
     }
 }

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/spinner",
+  "name": "Delayed Spinner",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "Delayed loading indicator suppressing brief flashes on fast responses via a cancellable delayMs timer, polite role='status' live announcements, and reduced-motion static indicator mode.",
+    "useWhen": [
+      "Showing non-blocking loading feedback for async actions or panel refreshes"
+    ],
+    "avoidWhen": [
+      "Full-page layout placeholders with known geometry (use skeleton) or determinate progress (use progress)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "core-es2022",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./spinner" },
+      "features": ["zero-dom", "cancellable-delay-timer", "polite-status", "reduced-motion"]
+    },
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0" },
+      "features": ["use-client", "delay-ms", "polite-status", "forced-colors-hcm"]
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0" },
+      "features": ["delay-ms", "polite-status", "reduced-motion"]
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0" },
+      "features": ["standalone-signals", "on-push", "delay-ms", "reduced-motion"]
+    }
+  ]
+}

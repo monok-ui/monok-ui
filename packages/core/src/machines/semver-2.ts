@@ -23,6 +23,7 @@ export function parseSemver2(raw: string): ParsedSemver2 | null {
   if (plusIdx >= 0 && plusIdx + 1 === cleaned.length) return null;
   const coreAndPre = plusIdx >= 0 ? cleaned.slice(0, plusIdx) : cleaned;
   const build = plusIdx >= 0 ? cleaned.slice(plusIdx + 1) : null;
+  if (build !== null && build.split('.').some((id) => id.length === 0)) return null;
 
   const dashIdx = coreAndPre.indexOf('-');
   if (dashIdx >= 0 && dashIdx + 1 === coreAndPre.length) return null;

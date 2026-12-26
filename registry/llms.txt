@@ -4,7 +4,7 @@
 > Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
 
 Generated: 2026-12-26T00:00:00.000Z
-Total Indexed Items: 219
+Total Indexed Items: 222
 
 ## AI Discovery & Installation
 
@@ -45,6 +45,14 @@ Total Indexed Items: 219
 - Avoid when: Standard linear scalar values (use @monok/solid-slider)
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/angle-slider.manifest.json`
+
+### @community/api-endpoint-badge (API Endpoint Badge v0.1.0)
+- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: 40th independent community template milestone: zero-core-coupling HTTP method + endpoint path + tabular latency badge for API consoles and webhook diagnostics.
+- Use when: Displaying HTTP method, path, and response latency pills in developer dashboards
+- Avoid when: Validating HTTP header values or Cache-Control directives (use MonokHttpHeaderService)
+- Targets: react/web (source, preview); vue/web (source, preview)
+- Manifest: `manifests/api-endpoint-badge.manifest.json`
 
 ### @community/api-key-row (API Key Row v0.1.0)
 - Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -493,6 +501,14 @@ Total Indexed Items: 219
 - Avoid when: Transient global app notifications (use @monok/solid-toast or @monok/undo-toast)
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/inline-notice.manifest.json`
+
+### @monok/input-group (InputGroup v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Zero-DOM InputGroup primitive and React/Vue/Angular adapters uniting prefix/suffix addons, focus-within state, disabled/readOnly/invalid propagation, and clear button eligibility.
+- Use when: Composing inputs with prefix icons, protocol labels, unit suffixes, or inline clear buttons
+- Avoid when: Multi-character verification codes (use pin-input) or free-form tag chips (use tag-input)
+- Targets: react/web (package, preview); react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/input-group.manifest.json`
 
 ### @community/invoice-line-item (Invoice Line Item v0.1.0)
 - Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -1549,6 +1565,14 @@ Total Indexed Items: 219
 - Avoid when: Canvas drawing or cryptographic DRM
 - Targets: react/web (package, preview); vue/web (package, preview)
 - Manifest: `manifests/solid-watermark.manifest.json`
+
+### @monok/spinner (Delayed Spinner v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Delayed loading indicator suppressing brief flashes on fast responses via a cancellable delayMs timer, polite role='status' live announcements, and reduced-motion static indicator mode.
+- Use when: Showing non-blocking loading feedback for async actions or panel refreshes
+- Avoid when: Full-page layout placeholders with known geometry (use skeleton) or determinate progress (use progress)
+- Targets: react/web (package, preview); react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/spinner.manifest.json`
 
 ### @monok/split-button (Split Button v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/split-button@1.0.0`

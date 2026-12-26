@@ -389,3 +389,5 @@ export type ParseRetryAfterSeconds = (raw: string, maxSeconds?: number) => numbe
 export type ParseJsonPointer = (pointer: string) => string[] | null;
 
 export type EncodeBase64UrlUtf8 = (raw: string) => string;
+
+export type ParseCacheControlMaxAge = (headerValue: string) => number | null;

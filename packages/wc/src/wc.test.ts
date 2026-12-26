@@ -21,6 +21,7 @@ import {
   MONOK_CSV_PREVIEW_TAG,
   MONOK_DIALOG_TAG,
   MONOK_DURATION_BADGE_TAG,
+  MONOK_EXTERNAL_LINK_TAG,
   MONOK_DISCLOSURE_GROUP_TAG,
   MONOK_EDITABLE_TAG,
   MONOK_EMPTY_STATE_TAG,
@@ -30,6 +31,7 @@ import {
   MONOK_GRID_LIST_TAG,
   MONOK_HISTORY_CONTROLS_TAG,
   MONOK_INLINE_CONFIRM_TAG,
+  MONOK_JSON_PATH_PILL_TAG,
   MONOK_JSON_TREE_TAG,
   MONOK_KBD_SHORTCUT_TAG,
   MONOK_LIVE_REGION_TAG,
@@ -102,26 +104,33 @@ import {
   computeMonokMeterStatus,
   computeMonokPageSlice,
   escapeMonokCsvCell,
+  escapeMonokJsonPointerToken,
   formatMonokDurationMs,
   formatMonokFileSize,
+  formatMonokJsonPointer,
   formatMonokMaskedValue,
   formatMonokPageSlice,
   formatMonokQueueStatus,
   formatMonokSemver2,
   formatMonokShortcutChord,
   formatMonokSlugPreview,
+  isBlockedMonokHref,
+  isExternalMonokUrl,
   maskMonokEmail,
   maskMonokLast4,
   maskMonokSecret,
   needsMonokCsvFormulaNeutralization,
+  parseMonokJsonPointer,
   parseMonokSemver2,
   registerMonokCsvPreview,
   registerMonokDurationBadge,
+  registerMonokExternalLink,
   registerMonokFieldset,
   registerMonokFileSize,
   registerMonokGridList,
   registerMonokHistoryControls,
   registerMonokInlineConfirm,
+  registerMonokJsonPathPill,
   registerMonokJsonTree,
   registerMonokKbdShortcut,
   registerMonokLiveRegion,
@@ -166,10 +175,12 @@ import {
   registerMonokTooltip,
   registerMonokVersionBadge,
   registerMonokWizard,
+  resolveMonokExternalLinkRel,
   sanitizeMonokFilename,
   serializeMonokCsvRow,
   serializeMonokCsvTable,
   slugifyMonok,
+  unescapeMonokJsonPointerToken,
   type MonokAccordionElement,
   type MonokActionBarActionDetail,
   type MonokActionBarClearDetail,
@@ -208,6 +219,7 @@ import {
   type MonokEditableElement,
   type MonokEmptyStateElement,
   type MonokErrorSummaryElement,
+  type MonokExternalLinkElement,
   type MonokFieldsetElement,
   type MonokFileSizeElement,
   type MonokGridListActivateDetail,
@@ -216,6 +228,7 @@ import {
   type MonokHistoryActionDetail,
   type MonokHistoryControlsElement,
   type MonokInlineConfirmDetail,
+  type MonokJsonPathPillElement,
   type MonokJsonTreeElement,
   type MonokJsonTreeExpandedChangeDetail,
   type MonokMarqueeElement,
@@ -7198,5 +7211,217 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     el.remove();
     el.setAttribute('version', '2.0.0');
     expect(el.textContent).toBe('1.2.3-alpha.1');
+  });
+
+  it('rejects trailing dash/plus and empty prerelease or build identifiers in parseMonokSemver2 (MUI-P-343)', () => {
+    registerMonokVersionBadge();
+    expect(parseMonokSemver2('1.2.3-')).toBeNull();
+    expect(parseMonokSemver2('1.2.3+')).toBeNull();
+    expect(parseMonokSemver2('1.2.3-+build')).toBeNull();
+    expect(parseMonokSemver2('V0.0.0-rc.1+')).toBeNull();
+    expect(parseMonokSemver2('1.2.3-alpha.')).toBeNull();
+    expect(parseMonokSemver2('1.2.3-alpha..1')).toBeNull();
+    expect(parseMonokSemver2('1.2.3+build.')).toBeNull();
+    expect(parseMonokSemver2('1.2.3+build..1')).toBeNull();
+    expect(parseMonokSemver2('1.2.3+.build')).toBeNull();
+    expect(compareMonokSemver2('1.2.3-', '1.2.3')).toBeNull();
+    expect(compareMonokSemver2('1.2.3+', '1.2.3')).toBeNull();
+
+    const el = document.createElement(MONOK_VERSION_BADGE_TAG) as MonokVersionBadgeElement;
+    el.setAttribute('version', '1.2.3-');
+    document.body.appendChild(el);
+    expect(el.getAttribute('data-valid')).toBe('false');
+    expect(el.getAttribute('data-prerelease')).toBe('false');
+    expect(el.getAttribute('aria-label')).toBe('Invalid version 1.2.3-');
+
+    el.setAttribute('version', '1.2.3+');
+    expect(el.getAttribute('data-valid')).toBe('false');
+    expect(el.hasAttribute('data-build')).toBe(false);
+    expect(el.getAttribute('aria-label')).toBe('Invalid version 1.2.3+');
+  });
+
+  it('parses, unescapes, and formats RFC 6901 JSON Pointers on mk-wc-json-path-pill', () => {
+    registerMonokJsonPathPill();
+    expect(escapeMonokJsonPointerToken('a/b~c')).toBe('a~1b~0c');
+    expect(unescapeMonokJsonPointerToken('a~1b~0c')).toBe('a/b~c');
+    expect(unescapeMonokJsonPointerToken('~01')).toBe('~1');
+    expect(unescapeMonokJsonPointerToken('a~2b')).toBeNull();
+    expect(unescapeMonokJsonPointerToken('trailing~')).toBeNull();
+
+    expect(parseMonokJsonPointer('')).toEqual([]);
+    expect(parseMonokJsonPointer('/users/0/a~1b/~01')).toEqual(['users', '0', 'a/b', '~1']);
+    expect(parseMonokJsonPointer('users/0')).toBeNull();
+    expect(parseMonokJsonPointer('/a~2b')).toBeNull();
+    expect(parseMonokJsonPointer('/a~')).toBeNull();
+    expect(parseMonokJsonPointer('/__proto__/polluted')).toBeNull();
+    expect(parseMonokJsonPointer('/constructor/name')).toBeNull();
+    expect(parseMonokJsonPointer('/prototype/x')).toBeNull();
+    expect(formatMonokJsonPointer('')).toBe('(root)');
+    expect(formatMonokJsonPointer('/users/0/a~1b', ' / ')).toBe('users / 0 / a/b');
+
+    const el = document.createElement(MONOK_JSON_PATH_PILL_TAG) as MonokJsonPathPillElement;
+    el.setAttribute('pointer', '/items/0/a~1b/~01');
+    document.body.appendChild(el);
+    expect(el.getAttribute('data-scope')).toBe('json-path-pill');
+    expect(el.getAttribute('data-valid')).toBe('true');
+    expect(el.getAttribute('data-root')).toBe('false');
+    expect(el.getAttribute('data-depth')).toBe('4');
+    expect(el.getAttribute('data-formatted')).toBe('items › 0 › a/b › ~1');
+    expect(el.textContent).toBe('items › 0 › a/b › ~1');
+
+    el.setAttribute('separator', ' / ');
+    expect(el.textContent).toBe('items / 0 / a/b / ~1');
+
+    el.setAttribute('pointer', '');
+    expect(el.getAttribute('data-valid')).toBe('true');
+    expect(el.getAttribute('data-root')).toBe('true');
+    expect(el.getAttribute('data-depth')).toBe('0');
+    expect(el.textContent).toBe('(root)');
+  });
+
+  it('rejects invalid tilde escapes and preserves framework-owned children on mk-wc-json-path-pill', () => {
+    registerMonokJsonPathPill();
+    const invalid = document.createElement(MONOK_JSON_PATH_PILL_TAG) as MonokJsonPathPillElement;
+    invalid.setAttribute('pointer', '/bad~2escape');
+    const icon = document.createElement('span');
+    icon.setAttribute('data-part', 'icon');
+    const label = document.createElement('span');
+    label.setAttribute('data-part', 'label');
+    invalid.append(icon, label);
+    document.body.appendChild(invalid);
+
+    expect(invalid.children[0]).toBe(icon);
+    expect(invalid.children[1]).toBe(label);
+    expect(invalid.isValid).toBe(false);
+    expect(invalid.getAttribute('data-valid')).toBe('false');
+    expect(invalid.getAttribute('aria-label')).toBe('Invalid JSON Pointer /bad~2escape');
+    expect(label.textContent).toBe('/bad~2escape');
+
+    const emptyHost = document.createElement(MONOK_JSON_PATH_PILL_TAG) as MonokJsonPathPillElement;
+    const custom = document.createElement('span');
+    custom.textContent = 'Custom path';
+    emptyHost.appendChild(custom);
+    document.body.appendChild(emptyHost);
+    expect(emptyHost.firstChild).toBe(custom);
+    expect(emptyHost.getAttribute('data-empty')).toBe('true');
+  });
+
+  it('guards disconnected attributeChangedCallback and registers idempotently on mk-wc-json-path-pill', () => {
+    expect(registerMonokJsonPathPill()).toBe(false);
+    const el = document.createElement(MONOK_JSON_PATH_PILL_TAG) as MonokJsonPathPillElement;
+    el.setAttribute('pointer', '/a/b');
+    expect(el.getAttribute('data-scope')).toBeNull();
+    expect(el.textContent).toBe('');
+
+    document.body.appendChild(el);
+    expect(el.getAttribute('data-scope')).toBe('json-path-pill');
+    expect(el.textContent).toBe('a › b');
+
+    el.remove();
+    el.setAttribute('pointer', '/x/y');
+    expect(el.textContent).toBe('a › b');
+  });
+
+  it('enhances anchor rel="noopener noreferrer", opt-out strip-referrer, and external detection on mk-wc-external-link', () => {
+    registerMonokExternalLink();
+    expect(resolveMonokExternalLinkRel({ target: '_blank' })).toBe('noopener noreferrer');
+    expect(resolveMonokExternalLinkRel({ target: '_blank', stripReferrer: false })).toBe('noopener');
+    expect(resolveMonokExternalLinkRel({ target: '_blank', existingRel: 'Author', ugc: true })).toBe(
+      'author noopener noreferrer ugc'
+    );
+    expect(isExternalMonokUrl('https://docs.example.com/guide', 'https://app.monok.dev')).toBe(true);
+    expect(isExternalMonokUrl('https://app.monok.dev/docs', 'https://app.monok.dev')).toBe(false);
+    expect(isExternalMonokUrl('/relative/path', 'https://app.monok.dev')).toBe(false);
+    expect(isExternalMonokUrl('#section', 'https://app.monok.dev')).toBe(false);
+    expect(isExternalMonokUrl('mailto:hi@example.com', 'https://app.monok.dev')).toBe(false);
+    expect(isExternalMonokUrl('javascript:alert(1)', 'https://app.monok.dev')).toBe(false);
+
+    const wrap = document.createElement(MONOK_EXTERNAL_LINK_TAG) as MonokExternalLinkElement;
+    wrap.setAttribute('base-origin', 'https://app.monok.dev');
+    wrap.setAttribute('target', '_blank');
+    const a = document.createElement('a');
+    a.setAttribute('data-part', 'anchor');
+    a.setAttribute('href', 'https://monok.dev/docs');
+    a.setAttribute('rel', 'author');
+    a.textContent = 'Docs';
+    const indicator = document.createElement('span');
+    indicator.setAttribute('data-part', 'indicator');
+    indicator.textContent = '↗';
+    wrap.append(a, indicator);
+    document.body.appendChild(wrap);
+
+    expect(wrap.children[0]).toBe(a);
+    expect(wrap.children[1]).toBe(indicator);
+    expect(wrap.isExternal).toBe(true);
+    expect(wrap.isBlocked).toBe(false);
+    expect(a.getAttribute('target')).toBe('_blank');
+    expect(a.getAttribute('rel')).toBe('author noopener noreferrer');
+    expect(indicator.hidden).toBe(false);
+
+    wrap.setAttribute('strip-referrer', 'false');
+    expect(a.getAttribute('rel')).toBe('author noopener');
+
+    wrap.setAttribute('ugc', '');
+    expect(a.getAttribute('rel')).toBe('author noopener ugc');
+
+    wrap.setAttribute('href', 'https://app.monok.dev/settings');
+    expect(wrap.isExternal).toBe(false);
+    expect(indicator.hidden).toBe(true);
+  });
+
+  it('blocks javascript:, data:, and vbscript: URLs cleanly and restores when updated to safe href on mk-wc-external-link', () => {
+    registerMonokExternalLink();
+    expect(isBlockedMonokHref('javascript:alert(1)')).toBe(true);
+    expect(isBlockedMonokHref('  java\tscript:alert(1)')).toBe(true);
+    expect(isBlockedMonokHref('DATA:text/html,<script>alert(1)</script>')).toBe(true);
+    expect(isBlockedMonokHref('vbscript:msgbox(1)')).toBe(true);
+    expect(isBlockedMonokHref('https://example.com')).toBe(false);
+
+    const wrap = document.createElement(MONOK_EXTERNAL_LINK_TAG) as MonokExternalLinkElement;
+    wrap.setAttribute('base-origin', 'https://app.monok.dev');
+    wrap.setAttribute('href', 'javascript:alert(1)');
+    const a = document.createElement('a');
+    a.setAttribute('data-part', 'anchor');
+    a.setAttribute('href', 'javascript:alert(1)');
+    a.textContent = 'Unsafe';
+    const indicator = document.createElement('span');
+    indicator.setAttribute('data-part', 'indicator');
+    wrap.append(a, indicator);
+    document.body.appendChild(wrap);
+
+    expect(wrap.isBlocked).toBe(true);
+    expect(wrap.getAttribute('data-valid')).toBe('false');
+    expect(a.hasAttribute('href')).toBe(false);
+    expect(a.getAttribute('aria-disabled')).toBe('true');
+    expect(a.getAttribute('tabindex')).toBe('-1');
+    expect(indicator.hidden).toBe(true);
+
+    const clickEvent = new MouseEvent('click', { bubbles: true, cancelable: true });
+    a.dispatchEvent(clickEvent);
+    expect(clickEvent.defaultPrevented).toBe(true);
+
+    wrap.setAttribute('href', 'https://example.org/safe');
+    expect(wrap.isBlocked).toBe(false);
+    expect(wrap.isExternal).toBe(true);
+    expect(a.getAttribute('href')).toBe('https://example.org/safe');
+    expect(a.hasAttribute('aria-disabled')).toBe(false);
+    expect(a.hasAttribute('tabindex')).toBe(false);
+    expect(indicator.hidden).toBe(false);
+  });
+
+  it('guards disconnected attributeChangedCallback and registers idempotently on mk-wc-external-link', () => {
+    expect(registerMonokExternalLink()).toBe(false);
+    const wrap = document.createElement(MONOK_EXTERNAL_LINK_TAG) as MonokExternalLinkElement;
+    wrap.setAttribute('href', 'https://example.com');
+    wrap.setAttribute('target', '_blank');
+    expect(wrap.getAttribute('data-scope')).toBeNull();
+
+    document.body.appendChild(wrap);
+    expect(wrap.getAttribute('data-scope')).toBe('external-link');
+    expect(wrap.getAttribute('data-external')).toBe('true');
+
+    wrap.remove();
+    wrap.setAttribute('href', 'javascript:alert(1)');
+    expect(wrap.getAttribute('data-blocked')).toBe('false');
   });
 });

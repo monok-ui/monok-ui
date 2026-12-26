@@ -437,5 +437,14 @@ fun main() {
     assertEq("b64-roundtrip", "Hello, 世界! 👋", MonokBase64UrlService.decodeUtf8(b64))
     assertEq("b64-invalid-len", null, MonokBase64UrlService.decodeUtf8("a"))
 
-    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=224")
+    // RFC 9110 HTTP Header & Cache-Control parser (#39)
+    assertEq("hh-name-ok", true, MonokHttpHeaderService.isValidHeaderName("X-Request-Id"))
+    assertEq("hh-name-space", false, MonokHttpHeaderService.isValidHeaderName("Bad Header"))
+    assertEq("hh-val-ok", true, MonokHttpHeaderService.isValidHeaderValue("application/json; charset=utf-8"))
+    assertEq("hh-val-crlf", false, MonokHttpHeaderService.isValidHeaderValue("ok\r\nX-Evil: 1"))
+    assertEq("hh-cc-300", 300, MonokHttpHeaderService.parseCacheControlMaxAge("public, max-age=300"))
+    assertEq("hh-cc-nostore", null, MonokHttpHeaderService.parseCacheControlMaxAge("private, no-store, max-age=60"))
+    assertEq("hh-cc-neg", null, MonokHttpHeaderService.parseCacheControlMaxAge("max-age=-5"))
+
+    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=231")
 }

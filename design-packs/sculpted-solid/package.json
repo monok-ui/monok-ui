@@ -79,6 +79,8 @@
     "./wave66.css": "./dist/wave66.css",
     "./wave67.css": "./dist/wave67.css",
     "./wave68.css": "./dist/wave68.css",
+    "./input-group.css": "./dist/input-group.css",
+    "./spinner.css": "./dist/spinner.css",
     "./a11y-webview.css": "./dist/a11y-webview.css",
     "./tokens.json": "./dist/tokens.native.json"
   },

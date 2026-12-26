@@ -753,6 +753,26 @@
       "types": "./dist/version-badge-register.d.ts",
       "import": "./dist/version-badge-register.js",
       "default": "./dist/version-badge-register.js"
+    },
+    "./json-path-pill": {
+      "types": "./dist/json-path-pill.d.ts",
+      "import": "./dist/json-path-pill.js",
+      "default": "./dist/json-path-pill.js"
+    },
+    "./json-path-pill/register": {
+      "types": "./dist/json-path-pill-register.d.ts",
+      "import": "./dist/json-path-pill-register.js",
+      "default": "./dist/json-path-pill-register.js"
+    },
+    "./external-link": {
+      "types": "./dist/external-link.d.ts",
+      "import": "./dist/external-link.js",
+      "default": "./dist/external-link.js"
+    },
+    "./external-link/register": {
+      "types": "./dist/external-link-register.d.ts",
+      "import": "./dist/external-link-register.js",
+      "default": "./dist/external-link-register.js"
     }
   },
   "files": [

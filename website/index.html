@@ -9,6 +9,8 @@
       content="100% MIT open-source, cross-platform component marketplace spanning Web, uni-app, and React Native. Zero backend DB — powered by static registry/index.json."
     />
     <link rel="stylesheet" href="../design-packs/sculpted-solid/dist/index.css" />
+    <link rel="stylesheet" href="../design-packs/editorial/dist/index.css" />
+    <link rel="stylesheet" href="../design-packs/liquid-glass/dist/index.css" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -287,6 +289,7 @@
               <a class="mk-gallery-link" href="../examples/interop/slug-pager-demo.html">SlugPreview &amp; PageSlice →</a>
               <a class="mk-gallery-link" href="../examples/interop/csv-ratio-demo.html">CsvPreview &amp; QuotaRatio →</a>
               <a class="mk-gallery-link" href="../examples/interop/duration-semver-demo.html">DurationBadge &amp; VersionBadge →</a>
+              <a class="mk-gallery-link" href="../examples/interop/json-pointer-link-demo.html">JsonPathPill &amp; ExternalLink →</a>
             </div>
           </nav>
           <p id="fallback-notice" class="mk-notice" role="status" hidden></p>
@@ -305,29 +308,47 @@
             <article class="mk-pack-card" data-pack-id="sculpted-solid">
               <div class="mk-pack-card-top">
                 <h3 class="mk-pack-card-name" id="pack-solid-name">Sculpted Solid</h3>
-                <span class="mk-pack-card-spec" id="pack-solid-spec">58 CSS · zero-blur</span>
+                <span class="mk-pack-card-spec" id="pack-solid-spec">60 CSS · zero-blur</span>
               </div>
               <p class="mk-pack-card-desc" id="pack-solid-desc">
-                Tactile zero-blur surfaces with inset top highlights and Crisp / Matte / Warm presets.
+                Tactile zero-blur surfaces with inset top highlights and Crisp / Matte / Warm color themes.
               </p>
+              <div class="mk-pack-preview" data-mk-design="solid" data-mk-preset="crisp" data-mk-mode="light" aria-label="Sculpted Solid live sample">
+                <div class="mk-pack-sample-box" data-scope="card" data-part="root">
+                  <span class="mk-pack-sample-title">Rounded · Tactile</span>
+                  <button type="button" data-scope="button" data-part="root" data-variant="primary" data-size="sm">Action</button>
+                </div>
+              </div>
             </article>
             <article class="mk-pack-card" data-pack-id="editorial">
               <div class="mk-pack-card-top">
                 <h3 class="mk-pack-card-name" id="pack-editorial-name">Editorial</h3>
-                <span class="mk-pack-card-spec" id="pack-editorial-spec">56 CSS · zero-blur</span>
+                <span class="mk-pack-card-spec" id="pack-editorial-spec">58 CSS · zero-blur</span>
               </div>
               <p class="mk-pack-card-desc" id="pack-editorial-desc">
                 Ink &amp; serif hairlines, zero corner radii, and calm editorial motion with zero blur.
               </p>
+              <div class="mk-pack-preview" data-mk-design="editorial" data-mk-mode="light" aria-label="Editorial live sample">
+                <div class="mk-pack-sample-box" data-scope="card" data-part="root">
+                  <span class="mk-pack-sample-title">0px · Serif Ink</span>
+                  <button type="button" data-scope="button" data-part="root" data-variant="primary" data-size="sm">Action</button>
+                </div>
+              </div>
             </article>
             <article class="mk-pack-card" data-pack-id="liquid-glass">
               <div class="mk-pack-card-top">
                 <h3 class="mk-pack-card-name" id="pack-glass-name">Liquid Glass</h3>
-                <span class="mk-pack-card-spec" id="pack-glass-spec">55 CSS · optical + fallbacks</span>
+                <span class="mk-pack-card-spec" id="pack-glass-spec">57 CSS · optical + fallbacks</span>
               </div>
               <p class="mk-pack-card-desc" id="pack-glass-desc">
                 Optional specular lens surfaces with reduced-transparency, no-supports, and forced-colors fallbacks.
               </p>
+              <div class="mk-pack-preview mk-pack-preview-glass" data-mk-design="glass" data-mk-mode="light" aria-label="Liquid Glass live sample">
+                <div class="mk-pack-sample-box" data-scope="card" data-part="root">
+                  <span class="mk-pack-sample-title">26px · Optical Lens</span>
+                  <button type="button" data-scope="button" data-part="root" data-variant="primary" data-size="sm">Action</button>
+                </div>
+              </div>
             </article>
           </div>
         </section>

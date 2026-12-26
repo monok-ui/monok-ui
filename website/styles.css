@@ -159,6 +159,35 @@ body.mk-modal-open {
   background: #c4341e;
 }
 
+.mk-pack-preview {
+  margin-block-start: 10px;
+  padding: 10px;
+  border-radius: 14px;
+  background: var(--mk-solid-canvas);
+  border: 1px solid var(--mk-solid-hairline);
+}
+
+.mk-pack-preview-glass {
+  background:
+    radial-gradient(circle at 20% 20%, #93c5fd 0%, transparent 55%),
+    radial-gradient(circle at 85% 80%, #c4b5fd 0%, transparent 55%),
+    #e2e8f0;
+}
+
+.mk-pack-sample-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-block: 10px;
+  padding-inline: 12px;
+}
+
+.mk-pack-sample-title {
+  font-size: 12px;
+  font-weight: 600;
+}
+
 [data-mk-design="solid"] .mk-toggle-group[data-scope="segmented"][data-part="root"] [data-part="item"]:focus-visible {
   outline: 2px solid var(--mk-solid-accent);
   outline-offset: 1px;

@@ -50,6 +50,7 @@ import monok.core.MonokSemverService
 import monok.core.MonokRetryAfterService
 import monok.core.MonokJsonPointerService
 import monok.core.MonokBase64UrlService
+import monok.core.MonokHttpHeaderService
 import monok.core.OrientationLock
 import monok.core.MonokShareService
 import monok.core.OpenUrlRequest
@@ -601,6 +602,10 @@ class MonokRnNativeModule : Module() {
 
         Function("encodeBase64UrlUtf8") { raw: String ->
             MonokBase64UrlService.encodeUtf8(raw)
+        }
+
+        Function("parseCacheControlMaxAge") { headerValue: String ->
+            MonokHttpHeaderService.parseCacheControlMaxAge(headerValue)
         }
     }
 }

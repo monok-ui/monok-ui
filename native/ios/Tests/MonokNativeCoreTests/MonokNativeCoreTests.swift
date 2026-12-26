@@ -747,4 +747,15 @@ final class MonokNativeCoreTests: XCTestCase {
         XCTAssertEqual(MonokBase64UrlService.decodeUtf8(encoded), "Hello, 世界! 👋")
         XCTAssertNil(MonokBase64UrlService.decodeUtf8("a"))
     }
+
+    func testHttpHeaderServiceRejectsCrlfAndParsesCacheControl() {
+        XCTAssertTrue(MonokHttpHeaderService.isValidHeaderName("X-Request-Id"))
+        XCTAssertFalse(MonokHttpHeaderService.isValidHeaderName("Bad Header"))
+        XCTAssertFalse(MonokHttpHeaderService.isValidHeaderName(""))
+        XCTAssertTrue(MonokHttpHeaderService.isValidHeaderValue("application/json; charset=utf-8"))
+        XCTAssertFalse(MonokHttpHeaderService.isValidHeaderValue("ok\r\nX-Evil: 1"))
+        XCTAssertEqual(MonokHttpHeaderService.parseCacheControlMaxAge("public, max-age=300"), 300)
+        XCTAssertNil(MonokHttpHeaderService.parseCacheControlMaxAge("private, no-store, max-age=60"))
+        XCTAssertNil(MonokHttpHeaderService.parseCacheControlMaxAge("max-age=-5"))
+    }
 }

@@ -86,7 +86,8 @@ import {
   CompareSemver2,
   ParseRetryAfterSeconds,
   ParseJsonPointer,
-  EncodeBase64UrlUtf8
+  EncodeBase64UrlUtf8,
+  ParseCacheControlMaxAge
 } from '../interface.uts';
 import {
   MonokHapticsService,
@@ -135,6 +136,7 @@ import {
   MonokRetryAfterService,
   MonokJsonPointerService,
   MonokBase64UrlService,
+  MonokHttpHeaderService,
   MonokThemePayload as SwiftThemePayload
 } from 'MonokNativeCore';
 
@@ -719,4 +721,8 @@ export const parseJsonPointer: ParseJsonPointer = function (pointer: string): st
 
 export const encodeBase64UrlUtf8: EncodeBase64UrlUtf8 = function (raw: string): string {
   return MonokBase64UrlService.encodeUtf8(raw);
+};
+
+export const parseCacheControlMaxAge: ParseCacheControlMaxAge = function (headerValue: string): number | null {
+  return MonokHttpHeaderService.parseCacheControlMaxAge(headerValue);
 };

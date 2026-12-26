@@ -28,6 +28,7 @@ import {
   openSafeExternalUrl,
   parseNativeRetryAfterSeconds,
   parseNativeJsonPointer,
+  parseNativeCacheControlMaxAge,
   parseSafeDeepLink,
   parseStrictIsoDate,
   presentNativeActionSheet,
@@ -915,5 +916,12 @@ describe('@monok-ui/rn-native', () => {
     const out = encodeNativeBase64UrlUtf8('Hello, 世界! 👋', null);
     expect(out).toBe('SGVsbG8sIOS4lueVjCEg8J-Riw');
     expect(out).not.toMatch(/[=+/]/);
+  });
+
+  it('validates HTTP headers and parses Cache-Control max-age identically to MonokHttpHeaderService (#39)', () => {
+    expect(parseNativeCacheControlMaxAge('public, max-age=300', null)).toBe(300);
+    expect(parseNativeCacheControlMaxAge('private, no-store, max-age=60', null)).toBeNull();
+    expect(parseNativeCacheControlMaxAge('max-age=60\r\nX-Evil: 1', null)).toBeNull();
+    expect(parseNativeCacheControlMaxAge('max-age=-5', null)).toBeNull();
   });
 });

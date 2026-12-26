@@ -410,6 +410,7 @@ export interface MonokRnNativeModuleInterface {
   parseRetryAfterSeconds?(raw: string, maxSeconds?: number): number | null;
   parseJsonPointer?(pointer: string): string[] | null;
   encodeBase64UrlUtf8?(raw: string): string;
+  parseCacheControlMaxAge?(headerValue: string): number | null;
   addListener?(
     eventName: 'onActionSheetEvent',
     listener: (event: ActionSheetEvent) => void
@@ -1901,4 +1902,36 @@ export function encodeNativeBase64UrlUtf8(
     if (h2) out += RN_B64U_ALPHA[v & 63]!;
   }
   return out;
+}
+
+/**
+ * Pure RFC 9110 safe HTTP header & Cache-Control `max-age` parser matching `MonokHttpHeaderService` (#39).
+ */
+export function parseNativeCacheControlMaxAge(
+  headerValue: string,
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): number | null {
+  if (isNativeServiceAvailable(bridge) && bridge?.parseCacheControlMaxAge) {
+    try {
+      return bridge.parseCacheControlMaxAge(headerValue);
+    } catch {
+      // Fall through to pure JS parser.
+    }
+  }
+  if (/[\r\n\0\x7f]/.test(headerValue)) return null;
+  for (let i = 0; i < headerValue.length; i += 1) {
+    const code = headerValue.charCodeAt(i);
+    if (code < 0x20 && code !== 0x09) return null;
+  }
+  const parts = headerValue.split(',').map((p) => p.trim().toLowerCase());
+  if (parts.includes('no-store')) return null;
+  for (const part of parts) {
+    if (part.startsWith('max-age=')) {
+      const raw = part.slice('max-age='.length);
+      if (!/^\d+$/.test(raw)) return null;
+      const n = Number(raw);
+      return Number.isSafeInteger(n) ? n : null;
+    }
+  }
+  return null;
 }

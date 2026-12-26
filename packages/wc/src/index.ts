@@ -498,3 +498,21 @@ export {
   registerMonokVersionBadge,
   type MonokParsedSemver2,
 } from './version-badge.js';
+export {
+  MONOK_JSON_PATH_PILL_TAG,
+  MonokJsonPathPillElement,
+  escapeMonokJsonPointerToken,
+  unescapeMonokJsonPointerToken,
+  parseMonokJsonPointer,
+  formatMonokJsonPointer,
+  registerMonokJsonPathPill,
+} from './json-path-pill.js';
+export {
+  MONOK_EXTERNAL_LINK_TAG,
+  MonokExternalLinkElement,
+  isBlockedMonokHref,
+  isExternalMonokUrl,
+  resolveMonokExternalLinkRel,
+  registerMonokExternalLink,
+  type MonokExternalLinkRelOptions,
+} from './external-link.js';

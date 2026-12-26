@@ -40,6 +40,8 @@ import {
   createMpWizardModel,
   createPickerModel,
   createSwipeCellModel,
+  decodeMpBase64UrlUtf8,
+  encodeMpBase64UrlUtf8,
   escapeMpCsvCell,
   evaluateMpPasswordStrength,
   calculateDayCount,
@@ -81,6 +83,7 @@ import {
   truncateMpMiddle,
   validateField,
   validateForm,
+  validateMpCspNonce,
 } from './index.js';
 
 describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
@@ -3664,24 +3667,24 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
       build: 'build.42',
       isPrerelease: true,
     });
-    expect(parseMpSemver2('V0.0.0-rc.1+')).toEqual({
-      major: 0,
-      minor: 0,
-      patch: 0,
-      core: '0.0.0',
-      prerelease: ['rc', '1'],
-      build: null,
-      isPrerelease: true,
-    });
   });
 
-  it('rejects malformed SemVer 2.0.0 strings in parseMpSemver2', () => {
+  it('rejects malformed SemVer 2.0.0 strings including trailing -/+ and empty identifiers (MUI-P-343)', () => {
     expect(parseMpSemver2('')).toBeNull();
     expect(parseMpSemver2('1.2')).toBeNull();
     expect(parseMpSemver2('1.2.3.4')).toBeNull();
     expect(parseMpSemver2('1.a.3')).toBeNull();
+    expect(parseMpSemver2('1.2.3-')).toBeNull();
+    expect(parseMpSemver2('1.2.3+')).toBeNull();
+    expect(parseMpSemver2('1.2.3-+build')).toBeNull();
+    expect(parseMpSemver2('V0.0.0-rc.1+')).toBeNull();
     expect(parseMpSemver2('1.2.3-alpha..1')).toBeNull();
     expect(parseMpSemver2('1.2.3-alpha.')).toBeNull();
+    expect(parseMpSemver2('1.2.3+build..1')).toBeNull();
+    expect(parseMpSemver2('1.2.3+build.')).toBeNull();
+    expect(parseMpSemver2('1.2.3+.build')).toBeNull();
+    expect(compareMpSemver2('1.2.3-', '1.2.3')).toBeNull();
+    expect(compareMpSemver2('1.2.3+', '1.2.3')).toBeNull();
   });
 
   it('compares SemVer 2.0.0 precedence per spec in compareMpSemver2', () => {
@@ -3701,5 +3704,96 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     expect(compareMpSemver2('v1.0.0-alpha.1+a', '1.0.0-alpha.1+b')).toBe(0);
     expect(compareMpSemver2('bad', '1.0.0')).toBeNull();
     expect(compareMpSemver2('1.0.0', 'bad')).toBeNull();
+  });
+
+  it('round-trips ASCII, CJK, and emoji UTF-8 strings using RFC 4648 URL-safe alphabet in base64-url', () => {
+    expect(encodeMpBase64UrlUtf8('')).toBe('');
+    expect(decodeMpBase64UrlUtf8('')).toBe('');
+    expect(encodeMpBase64UrlUtf8('f')).toBe('Zg');
+    expect(encodeMpBase64UrlUtf8('fo')).toBe('Zm8');
+    expect(encodeMpBase64UrlUtf8('foo')).toBe('Zm9v');
+    expect(encodeMpBase64UrlUtf8('subjects?_d=1')).toBe('c3ViamVjdHM_X2Q9MQ');
+    expect(encodeMpBase64UrlUtf8('subjects?_d=1')).not.toMatch(/[+/=]/);
+
+    const samples = ['hello world', '中文测试', 'Monok 🚀✨', 'a+b/c=d?e&f', 'café'];
+    for (const s of samples) {
+      const enc = encodeMpBase64UrlUtf8(s);
+      expect(enc).not.toMatch(/[+/=]/);
+      expect(decodeMpBase64UrlUtf8(enc)).toBe(s);
+    }
+    expect(decodeMpBase64UrlUtf8('Zm9v==')).toBe('foo');
+  });
+
+  it('rejects malformed or non-URL-safe Base64URL inputs in decodeMpBase64UrlUtf8', () => {
+    expect(decodeMpBase64UrlUtf8('a')).toBeNull();
+    expect(decodeMpBase64UrlUtf8('ab+c')).toBeNull();
+    expect(decodeMpBase64UrlUtf8('ab/c')).toBeNull();
+    expect(decodeMpBase64UrlUtf8('ab!c')).toBeNull();
+    expect(decodeMpBase64UrlUtf8('中文')).toBeNull();
+    expect(decodeMpBase64UrlUtf8('__8')).toBeNull();
+  });
+
+  it('validates 128-bit minimum entropy and Base64/Base64URL nonces in validateMpCspNonce', () => {
+    // 22 unpadded chars -> floor(22 * 3 / 4) = 16 bytes (128 bits)
+    expect(validateMpCspNonce('AAAAAAAAAAAAAAAAAAAAAA')).toEqual({
+      isValid: true,
+      rawByteLength: 16,
+      reason: null,
+    });
+    expect(validateMpCspNonce('  AbCdEfGhIjKlMnOpQrStUv==  ')).toEqual({
+      isValid: true,
+      rawByteLength: 16,
+      reason: null,
+    });
+    expect(validateMpCspNonce('AbCdEfGh-_+/0123456789AB')).toEqual({
+      isValid: true,
+      rawByteLength: 18,
+      reason: null,
+    });
+    expect(validateMpCspNonce('shortnonce==')).toEqual({
+      isValid: false,
+      rawByteLength: 7,
+      reason: 'insufficient_entropy',
+    });
+    expect(validateMpCspNonce('AAAAAAAAAAAAAAAAAAAAAA', 24)).toEqual({
+      isValid: false,
+      rawByteLength: 16,
+      reason: 'insufficient_entropy',
+    });
+  });
+
+  it('rejects empty, invalid-charset, and bad-length nonces and guards minRawBytes in validateMpCspNonce', () => {
+    expect(validateMpCspNonce('')).toEqual({
+      isValid: false,
+      rawByteLength: 0,
+      reason: 'empty',
+    });
+    expect(validateMpCspNonce('   ')).toEqual({
+      isValid: false,
+      rawByteLength: 0,
+      reason: 'empty',
+    });
+    expect(validateMpCspNonce(null)).toEqual({
+      isValid: false,
+      rawByteLength: 0,
+      reason: 'empty',
+    });
+    expect(validateMpCspNonce('not valid with spaces!')).toEqual({
+      isValid: false,
+      rawByteLength: 0,
+      reason: 'invalid_charset',
+    });
+    // length % 4 === 1 is impossible in Base64
+    expect(validateMpCspNonce('AAAAAAAAAAAAAAAAAAAAA')).toEqual({
+      isValid: false,
+      rawByteLength: 0,
+      reason: 'invalid_charset',
+    });
+    // Invalid minRawBytes falls back to 16
+    expect(validateMpCspNonce('AAAAAAAAAAAAAAAAAAAA', Number.NaN)).toEqual({
+      isValid: false,
+      rawByteLength: 15,
+      reason: 'insufficient_entropy',
+    });
   });
 });

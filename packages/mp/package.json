@@ -212,6 +212,14 @@
       "types": "./dist/semver-2.d.ts",
       "import": "./dist/semver-2.js"
     },
+    "./base64-url": {
+      "types": "./dist/base64-url.d.ts",
+      "import": "./dist/base64-url.js"
+    },
+    "./csp-nonce": {
+      "types": "./dist/csp-nonce.d.ts",
+      "import": "./dist/csp-nonce.js"
+    },
     "./sfc/*": "./sfc/*"
   },
   "scripts": {
