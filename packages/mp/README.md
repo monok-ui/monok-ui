@@ -1,6 +1,6 @@
 # `@monok-ui/mp`
 
-Official **uni-app & Mini-Program** platform connector for Monok UI: single page-level `OverlayHost`, WXSS-safe class helpers, **67** pure zero-DOM ES2022 headless state/utility modules (including `highlight-match`, `hsts-header`, `link-header`, `content-encoding`, `csp-policy`, `range-header`, `accept-language`, `safe-origin`, `etag`, `mime-type`, `button-group`, `http-header`, `input-group`, `spinner`, `base64-url`, `csp-nonce`, `duration-format`, `semver-2`, `csv-safe`, `ratio-clamp`, `slug-utils`, `chunk-pager`, `privacy-mask`, `step-queue`, `byte-format`, `text-truncate`, `sticky-header`, `batch-select`, `scroll-spy`, `action-bar`, `copy-feedback`, `steps-progress`, `segment-group`, `json-tree`, `marquee`, `color-area`, `disclosure-group`, `inline-confirm`, `split-button`, `countdown-button`, `stopwatch`, `shortcut-recorder`, `angle-slider`, `grid-list`, `navigation-rail`, `range-slider`, `search-field`, `color-swatch`, `callout`, `time-field`, `password-strength`, `relative-time`, `tag-input`, `pagination`, `wizard`, `selection`, `number-format`, and `date-range`), and **154** `easycom`-ready Vue 3 SFC templates.
+Official **uni-app & Mini-Program** platform connector for Monok UI: single page-level `OverlayHost`, WXSS-safe class helpers, **67** pure zero-DOM ES2022 headless state/utility modules (including `highlight-match`, `hsts-header`, `link-header`, `content-encoding`, `csp-policy`, `range-header`, `accept-language`, `safe-origin`, `etag`, `mime-type`, `button-group`, `http-header`, `input-group`, `spinner`, `base64-url`, `csp-nonce`, `duration-format`, `semver-2`, `csv-safe`, `ratio-clamp`, `slug-utils`, `chunk-pager`, `privacy-mask`, `step-queue`, `byte-format`, `text-truncate`, `sticky-header`, `batch-select`, `scroll-spy`, `action-bar`, `copy-feedback`, `steps-progress`, `segment-group`, `json-tree`, `marquee`, `color-area`, `disclosure-group`, `inline-confirm`, `split-button`, `countdown-button`, `stopwatch`, `shortcut-recorder`, `angle-slider`, `grid-list`, `navigation-rail`, `range-slider`, `search-field`, `color-swatch`, `callout`, `time-field`, `password-strength`, `relative-time`, `tag-input`, `pagination`, `wizard`, `selection`, `number-format`, and `date-range`), and **168** `easycom`-ready Vue 3 SFC templates.
 
 ## Subpath Exports (Pure Zero-DOM ES2022)
 
@@ -71,9 +71,9 @@ Official **uni-app & Mini-Program** platform connector for Monok UI: single page
 - `@monok-ui/mp/content-encoding` — `parseMpAcceptEncoding()`, `negotiateMpContentEncoding()` zero-DOM RFC 9110 §12.5.3 `Accept-Encoding` negotiator (`q=0` exclusions before `*`, duplicate `q=` rejection)
 - `@monok-ui/mp/highlight-match` — `splitMpHighlightSegments()` zero-DOM XSS-safe text-match highlighter with interval merging, zero RegExp injection, and Unicode-safe case folding
 - `@monok-ui/mp/hsts-header` — `parseMpHstsHeader()`, `isMpHstsPreloadEligible()` zero-DOM RFC 6797 HSTS strict parser & preload eligibility checker
-- `@monok-ui/mp/sfc/*` — **154** easycom Vue 3 SFC templates
+- `@monok-ui/mp/sfc/*` — **168** easycom Vue 3 SFC templates
 
-## Vue 3 Easycom SFC Templates (154 Total)
+## Vue 3 Easycom SFC Templates (168 Total)
 
 | Category | Templates under `packages/mp/sfc/` |
 | :--- | :--- |
