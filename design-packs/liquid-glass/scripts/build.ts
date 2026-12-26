@@ -141,7 +141,7 @@ function nativeTokens(tokens: ModeTokens) {
       ...colors,
       surface: colors.content,
       hover: colors.well,
-      controlBorder: colors.track,
+      controlBorder: colors.controlEdge,
       border: colors.hairline,
       danger: colors.dangerText,
       amber: colors.warningAccent,

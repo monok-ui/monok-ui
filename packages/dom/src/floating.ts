@@ -126,6 +126,8 @@ export function scrollItemIntoList(list: HTMLElement | null, item: HTMLElement |
   if (!list || !item) return;
   const listRect = list.getBoundingClientRect();
   const itemRect = item.getBoundingClientRect();
-  if (itemRect.top < listRect.top) list.scrollTop -= listRect.top - itemRect.top + 4;
-  else if (itemRect.bottom > listRect.bottom) list.scrollTop += itemRect.bottom - listRect.bottom + 4;
+  // While the list is still growing, what is measured is smaller than what is scrolled.
+  const scale = listRect.height / list.offsetHeight || 1;
+  if (itemRect.top < listRect.top) list.scrollTop -= (listRect.top - itemRect.top) / scale + 4;
+  else if (itemRect.bottom > listRect.bottom) list.scrollTop += (itemRect.bottom - listRect.bottom) / scale + 4;
 }

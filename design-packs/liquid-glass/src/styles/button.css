@@ -73,6 +73,10 @@
       box-shadow: none;
       color: var(--mk-glass-action-text);
     }
+    /* Plain glass can light up more, because its text is dark on light or has room to spare. */
+    &[data-part="root"]:is([data-variant="surface"], [data-variant="ghost"]) {
+      --mk-glass-glow: var(--mk-glass-glass-glow);
+    }
     &[data-part="root"][data-state="completed"] {
       background: var(--mk-glass-success-background);
       color: #fff;
@@ -96,7 +100,7 @@
       border-radius: inherit;
       background: radial-gradient(
         circle 90px,
-        var(--mk-glass-glass-glow),
+        var(--mk-glass-glow, var(--mk-glass-glass-glow-tinted)),
         transparent
       );
       opacity: 0;

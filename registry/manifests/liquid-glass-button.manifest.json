@@ -23,6 +23,7 @@
       "Dense form layouts over plain solid backgrounds (prefer @monok/solid-button)"
     ],
     "composition": [
+      "On the Web, import tokens.css and material.css of the same package too, or core.css alone",
       "Can share a screen with @monok/solid-sheet via isolated --mk-glass-* tokens"
     ]
   },

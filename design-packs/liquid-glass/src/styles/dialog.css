@@ -271,4 +271,9 @@
       }
     }
   }
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="glass"] [data-scope="dialog"][data-part="close-trigger"]:active {
+      scale: 1;
+    }
+  }
 }

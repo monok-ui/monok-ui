@@ -23,9 +23,9 @@ Glass is described by its shorter side `s`. It changes from small (a button) to 
 | Bend at the edge | `min(s / 2, 60)` inward | `min(0.65 s, 60)` inward |
 | Width of the bent band | `min(s / 4, 20)` | `min(0.36 s, 20)` |
 | Blur | 5, softer towards the middle of large glass | 0.75 |
-| Tone in light | luma to 0.52..1 (small) or 0.80..1 (large) | luma to 0.125..1.08 |
-| Tone in dark | luma to 0.11..0.45 (small) or 0.10..0.26 (large) | the same as light |
-| Chroma | 1.2 in light, 1.3 in dark | 1.06 |
+| Tone in light | luma to 0.52..1 (small) or 0.82..1 (large) | luma to 0.125..1.08 |
+| Tone in dark | luma to 0.11..0.42 (small) or 0.10..0.24 (large) | the same as light |
+| Chroma | 0.9 (small) or 0.4 (large) in light, 0.5 or 0.3 in dark | 1.06 |
 | Shadow | 8 down, radius 4 to 24, opacity 0.012 to 0.12 in light and 0.18 in dark | none |
 
 The bend is strongest at the edge and follows a quarter circle: `1 - sqrt((2 - t) t)`, where `t` goes from 0 at the edge to 1 at the end of the band.
@@ -34,7 +34,7 @@ The edge has a hairline from the left and right that darkens what is under it, a
 
 Clear glass is only for photos and video. Over bright content it needs 35% black behind it.
 
-**Where we differ:** iOS lets more of the page's light and dark through: 0.40..1.03 in light, and 0.125..0.6 (small) or 0.35 (large) in dark. It then turns the text, or the whole glass, light or dark to match. CSS cannot see the page, so our glass keeps to the tones on which the text has 4.5:1. Large glass is blurred by 16 for the same reason.
+**Where we differ:** iOS lets more of the page's light and dark through: 0.40..1.03 in light, and 0.125..0.6 (small) or 0.35 (large) in dark. It then turns the text, or the whole glass, light or dark to match. CSS cannot see the page, so our glass keeps to the tones on which the text has 4.5:1. Its colors are weaker too (iOS: 1.2 in light, 1.3 in dark), because green looks much lighter than its luma. Large glass is blurred by 16 for the same reason.
 
 ## Motion
 

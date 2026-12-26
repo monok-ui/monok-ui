@@ -31,7 +31,19 @@ test.describe('Button', () => {
     const busy = page.locator('button[aria-busy="true"]');
     await expect(busy).toBeFocused();
     expect((await busy.boundingBox())!.width).toBeCloseTo(before!.width, 0);
-    await expect(page.getByRole('button', { name: 'Saved' })).toBeVisible();
+    // "Saved" shows only briefly, so the page reads everything at once. White text needs the green
+    // behind it, whatever the variant. Designs paint it as a color or a gradient.
+    await page.waitForFunction(
+      () => {
+        const saved = document.querySelector('[data-scope="button"][data-state="completed"]');
+        if (!saved?.textContent?.includes('Saved')) return false;
+        const { backgroundColor, backgroundImage, color } = getComputedStyle(saved);
+        return color === 'rgb(255, 255, 255)' && (backgroundImage !== 'none' || backgroundColor !== 'rgba(0, 0, 0, 0)');
+      },
+      undefined,
+      // By time, because WebKit without a window draws few frames.
+      { polling: 50 }
+    );
     await expect(page.getByRole('button', { name: 'Save', exact: true })).toBeVisible();
   });
 });
@@ -382,6 +394,24 @@ test.describe('Select', () => {
     await expect(log(page)).toHaveText('banana');
   });
 
+  test('opens a long list at the chosen option', async ({ page }) => {
+    await page.setViewportSize({ width: 600, height: 250 });
+    await openScene(page, 'select');
+    const trigger = page.getByRole('combobox', { name: 'Fruit' });
+    await trigger.focus();
+    const last = page.getByRole('option', { name: 'Durian' });
+    await page.keyboard.press('ArrowDown');
+    await expect(last).toBeAttached();
+    await page.keyboard.press('End');
+    await expect(last).toHaveAttribute('data-highlighted', 'true');
+    await page.keyboard.press('Enter');
+    await expect(trigger).toHaveText('Durian');
+    await expect(last).toHaveCount(0);
+    await page.keyboard.press('ArrowDown');
+    await expect(last).toBeInViewport({ ratio: 0.9 });
+    expect(await page.getByRole('listbox').evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+  });
+
   test('works from the keyboard', async ({ page }) => {
     await openScene(page, 'select');
     const trigger = page.getByRole('combobox', { name: 'Fruit' });
@@ -647,8 +677,8 @@ test.describe('Tabs', () => {
 
 test.describe('Toast', () => {
   test('expires, pauses on hover, runs its action and follows promises', async ({ page }) => {
-    // This toast is so short that sliding in would take most of its time.
-    await page.emulateMedia({ reducedMotion: 'reduce' });
+    // This toast is so short that the spring would take most of its time.
+    if (design === 'glass') await page.emulateMedia({ reducedMotion: 'reduce' });
     await openScene(page, 'toast');
     await page.getByRole('button', { name: 'Short' }).click();
     const saved = page.getByText('Saved');
@@ -1222,13 +1252,13 @@ const openers: Record<string, string | null> = {
 
 /**
  * Axe does not see `backdrop-filter`. This paints glass with the tone that leaves its text the least
- * contrast: what its filter makes of black in light mode, and of white in dark mode.
+ * contrast: what its filter makes of black in light mode, and of white or cyan in dark mode.
  */
-const darkestAndLightestGlass = `
+const hardestGlass = `
   [data-mk-design="glass"] { --mk-glass-glass-face: rgb(133 133 133); }
-  [data-mk-design="glass"][data-mk-mode="dark"] { --mk-glass-glass-face: rgb(115 115 115); }
-  [data-mk-design="glass"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"]) { --mk-glass-glass-face: rgb(204 204 204); }
-  [data-mk-design="glass"][data-mk-mode="dark"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"]) { --mk-glass-glass-face: rgb(66 66 66); }
+  [data-mk-design="glass"][data-mk-mode="dark"] { --mk-glass-glass-face: rgb(107 107 107); }
+  [data-mk-design="glass"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"]) { --mk-glass-glass-face: rgb(209 209 209); }
+  [data-mk-design="glass"][data-mk-mode="dark"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"]) { --mk-glass-glass-face: rgb(0 70 70); }
 `;
 
 for (const [scene, opener] of Object.entries(openers)) {
@@ -1237,7 +1267,7 @@ for (const [scene, opener] of Object.entries(openers)) {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await openScene(page, scene, `&mode=${mode}`);
       if (opener) await page.locator(opener).first().click();
-      if (design === 'glass') await page.addStyleTag({ content: darkestAndLightestGlass });
+      if (design === 'glass') await page.addStyleTag({ content: hardestGlass });
       // Text that is still fading in has less contrast.
       await page.evaluate(() =>
         Promise.all(

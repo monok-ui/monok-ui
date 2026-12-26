@@ -230,7 +230,7 @@ export function liquidGlass({ renderBlur, BlurTarget }: LiquidGlassOptions = {})
           alignItems: 'center',
           justifyContent: 'center',
           borderWidth: on ? 0 : 1.5,
-          borderColor: colors.track,
+          borderColor: colors.controlEdge,
           borderRadius: 7,
           backgroundColor: on ? colors.actionBackground : colors.content,
           transform: [{ scale: pressed ? 1.12 : 1 }],

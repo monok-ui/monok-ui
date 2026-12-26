@@ -18,12 +18,12 @@
 
   /* Small glass: controls. */
   [data-mk-design="glass"] :is(
-      [data-scope="button"][data-part="root"][data-variant="surface"],
+      [data-scope="button"][data-part="root"][data-variant="surface"]:not([data-state="completed"]),
       [data-scope="tooltip"][data-part="content"]
     ) {
     background: var(--mk-glass-glass-face, transparent);
     box-shadow: var(--mk-glass-rim), var(--mk-glass-shadow-glass);
-    backdrop-filter: var(--mk-glass-blur-regular) var(--mk-glass-lens-control, var(--mk-glass-lens-button,)) var(--mk-glass-glass-regular);
+    backdrop-filter: var(--mk-glass-blur-regular) var(--mk-glass-lens-button,) var(--mk-glass-glass-regular);
   }
 
   /* Large glass: panels. */
@@ -41,6 +41,7 @@
     --mk-glass-fg-secondary: var(--mk-glass-glass-secondary);
     --mk-glass-fg-muted: var(--mk-glass-glass-secondary);
     --mk-glass-danger-text: var(--mk-glass-glass-danger);
+    --mk-glass-action-text: var(--mk-glass-glass-action);
     border: 0;
     background: var(--mk-glass-glass-face, transparent);
     box-shadow: var(--mk-glass-rim), var(--mk-glass-shadow-panel);
@@ -99,9 +100,11 @@
       --mk-glass-blur-large: none;
       --mk-glass-glass-large: ;
       --mk-glass-lens-button: ;
-      --mk-glass-lens-touch: ;
       --mk-glass-lens-panel: ;
       --mk-glass-lens-thumb: ;
+      --mk-glass-blur-clear: none;
+      --mk-glass-glass-clear: ;
+      --mk-glass-glass-edge: var(--mk-glass-glass-opaque-border);
     }
   }
   @media (prefers-contrast: more) {
@@ -112,12 +115,12 @@
       --mk-glass-blur-large: none;
       --mk-glass-glass-large: ;
       --mk-glass-lens-button: ;
-      --mk-glass-lens-touch: ;
       --mk-glass-lens-panel: ;
       --mk-glass-lens-thumb: ;
       --mk-glass-glass-edge: var(--mk-glass-fg-secondary);
       --mk-glass-hairline: var(--mk-glass-fg-secondary);
       --mk-glass-track: var(--mk-glass-fg-secondary);
+      --mk-glass-control-edge: var(--mk-glass-fg-secondary);
       --mk-glass-fg-secondary: var(--mk-glass-fg-primary);
       --mk-glass-fg-muted: var(--mk-glass-fg-primary);
     }
@@ -133,8 +136,20 @@
       --mk-glass-fg-muted: var(--mk-glass-fg-primary);
     }
   }
-  /* The system drops shadows, so edges become borders. */
+  /* The system drops shadows, so edges become borders and focus becomes an outline. */
   @media (forced-colors: active) {
+    [data-mk-design="glass"] :is(
+      [data-scope="input"][data-part="field"]:focus-within,
+      [data-scope="textarea"][data-part="control"]:focus,
+      [data-scope="number-input"][data-part="field"]:focus-within,
+      [data-scope="pin-input"][data-part="cell"][data-active="true"],
+      [data-scope="file-upload"][data-part="dropzone"]:focus-within,
+      [data-scope="select"][data-part="trigger"]:focus-visible,
+      [data-scope="date-picker"][data-part="trigger"]:focus-visible
+    ) {
+      outline: 3px solid Highlight;
+      outline-offset: 2px;
+    }
     [data-mk-design="glass"] :is([data-floating],
       [data-scope="dialog"][data-part="content"],
       [data-scope="command-palette"][data-part="content"],

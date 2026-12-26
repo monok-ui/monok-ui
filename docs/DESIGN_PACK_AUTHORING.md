@@ -197,7 +197,7 @@ Choose a surface strategy deliberately and enforce it uniformly across every com
 | Pack | Strategy | Component Modules | Required Media/Supports Blocks |
 | :--- | :--- | :---: | :--- |
 | [`@monok-ui/design-editorial`](../design-packs/editorial/README.md) | **Zero-blur** (ink, serif, `0px` radii, flat hairlines) | 14 | `@media (prefers-reduced-motion: reduce)` (when animated), `@media (forced-colors: active)`. **Zero `backdrop-filter` declarations anywhere.** |
-| [`@monok-ui/design-liquid-glass`](../design-packs/liquid-glass/README.md) | **Optical** (`backdrop-filter`: blur, refraction and tone, from the pack's `material.css`) | 86 | A pack with blur **must** ship all three fallbacks: `@supports not (backdrop-filter: blur(1px))`, `@media (prefers-reduced-transparency: reduce)` (`backdrop-filter: none`), and `@media (forced-colors: active)` (`backdrop-filter: none` + system colors). |
+| [`@monok-ui/design-liquid-glass`](../design-packs/liquid-glass/README.md) | **Optical** (`backdrop-filter`: blur, refraction and tone, from the pack's `material.css`) | 87 | A pack with blur **must** ship all three fallbacks: `@supports not (backdrop-filter: blur(1px))`, `@media (prefers-reduced-transparency: reduce)` (`backdrop-filter: none`), and `@media (forced-colors: active)` (`backdrop-filter: none` + system colors). |
 | `sculpted-solid` (default pack) | **Zero-blur tactile** (crisp solids, subtle elevation shadows) | Baseline pack | `@media (prefers-reduced-motion: reduce)` (when animated), `@media (forced-colors: active)`. |
 
 For optical packs, always define opaque fallback tokens in `tokens.json`:

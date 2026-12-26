@@ -49,6 +49,7 @@
   --mk-glass-fg-secondary: var(--mk-glass-glass-secondary);
   --mk-glass-fg-muted: var(--mk-glass-glass-secondary);
   --mk-glass-danger-text: var(--mk-glass-glass-danger);
+  --mk-glass-action-text: var(--mk-glass-glass-action);
   position: fixed;
   z-index: 61;
   box-sizing: border-box;

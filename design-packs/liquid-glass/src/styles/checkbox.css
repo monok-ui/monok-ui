@@ -21,7 +21,7 @@
       inline-size: 22px;
       block-size: 22px;
       padding: 0;
-      border: 1.5px solid var(--mk-glass-track);
+      border: 1.5px solid var(--mk-glass-control-edge);
       border-radius: 7px;
       background: var(--mk-glass-field);
       color: var(--mk-glass-action-foreground);
@@ -86,7 +86,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     [data-mk-design="glass"] [data-scope="checkbox"]:is([data-part="control"], [data-part="indicator"]) {
-      scale: 1;
+      scale: 1 !important;
       transition: opacity 100ms ease;
     }
   }
