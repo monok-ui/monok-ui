@@ -28,6 +28,15 @@ Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and active proposals in [.agen
 - **SSR & Hydration safety**: Zero top-level `window`/`document` reads, deterministic IDs only (never `Math.random()`), `'use client'` on React client entrypoints, and never mutate framework-owned child DOM nodes inside Light DOM Web Components.
 - **Contrast & visual polish**: Default official Design Pack (`Sculpted Solid`) uses zero-blur solid tonal layering, inset hairlines (avoid nested box-in-box clutter), subtle vertical sheen + top rim highlights, and >= 4.5:1 WCAG AA contrast for interactive label surfaces (`actionBackground` separate from decorative `accent`).
 
+## Working rules
+
+- Prefer existing code, platform APIs, or a mature library over writing your own. Check online that the library is maintained, MIT-compatible, and supports our platforms ([details](.agents/notes/implemented/process/2026-12-27-prefer-mature-libraries.md)). Design Packs are ours to build.
+- React Native may use native libraries, but its UI must match the other platforms.
+- Ask before changing a public API or adding tests other than component acceptance tests.
+- A component is ready on a platform only when its acceptance suite passes there. Say which checks were not run.
+- Run only the checks your change affects. CI runs the rest, except the iOS and Android app checks, which are run by hand.
+- A different agent or a fresh session reviews code before merge.
+
 ## Commands
 
 ```sh
@@ -35,6 +44,7 @@ pnpm install           # Install workspace dependencies
 pnpm run build         # Compile tokens, design packs, styles, and build all packages
 pnpm run typecheck     # Strict TypeScript check across all workspace packages
 pnpm test              # Run cross-framework conformance + registry/CLI/MCP tests
+pnpm run test:browser  # Run the component acceptance suite in a real browser
 pnpm run verify        # Run mechanical gates (agent-notes, md-links, package-boundaries, token-contrast)
 ```
 

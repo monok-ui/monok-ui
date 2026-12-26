@@ -14,7 +14,7 @@ Welcome! **Monok UI** is a 100% MIT-licensed, AI-native, open-source cross-platf
 2. Keep `@monok-ui/core` strictly zero-DOM (`lib: ["ES2022"]`) with memoized derived arrays inside `projectSnapshot`.
 3. Scope every Design Pack under `[data-mk-design="<design>"]` with `--mk-<design>-*` tokens; enforce WCAG 2.1 AA `>= 4.5:1` on interactive surfaces.
 4. Keep every marketplace manifest `license: "MIT"`, zero install scripts, safe relative paths, and accurate `package.name` / `package.subpath`.
-5. Run the full local verification suite before opening a PR:
+5. Before opening a PR, run the checks your change affects. CI runs all of these:
 
 ```sh
 pnpm run build
