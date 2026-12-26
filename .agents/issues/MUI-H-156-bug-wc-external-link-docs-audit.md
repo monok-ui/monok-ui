@@ -1,7 +1,7 @@
 # MUI-H-156: Audit `packages/wc/src/external-link.ts` vs `packages/core/src/machines/external-link-rel.ts`
 
 - **Status:** closed
-- **Commit:** pending-commit
+- **Commit:** 227c34e
 - **Type:** bug
 - **Owner:** helium-wave52
 - **Created:** 2026-12-26

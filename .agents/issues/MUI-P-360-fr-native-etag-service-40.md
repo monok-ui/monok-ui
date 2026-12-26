@@ -1,8 +1,8 @@
-# MUI-P-360: Native Module #40 Milestone (`MonokETagService` 鈥?RFC 9110 ETag & If-None-Match)
+# MUI-P-360: Native Module #40 Milestone (`MonokETagService` 閳?RFC 9110 ETag & If-None-Match)
 
 - **Status:** closed
 - **Closed:** 2026-12-26
-- **Commit:** pending-commit
+- **Commit:** 227c34e
 - **Type:** fr
 - **Owner:** parent
 - **Created:** 2026-12-26

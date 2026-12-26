@@ -1,8 +1,8 @@
-# MUI-P-358: Core Wave 70 Milestone (`button-group`, `http-header` 鈥?140 Subpaths)
+# MUI-P-358: Core Wave 70 Milestone (`button-group`, `http-header` 閳?140 Subpaths)
 
 - **Status:** closed
 - **Closed:** 2026-12-26
-- **Commit:** pending-commit
+- **Commit:** 227c34e
 - **Type:** fr
 - **Owner:** parent
 - **Created:** 2026-12-26

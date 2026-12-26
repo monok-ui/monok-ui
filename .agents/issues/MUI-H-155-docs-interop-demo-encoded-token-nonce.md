@@ -1,7 +1,7 @@
 # MUI-H-155: Interop Demo & Docs (`encoded-token-nonce-demo.html`, WC 78, MP 55/130)
 
 - **Status:** closed
-- **Commit:** pending-commit
+- **Commit:** 227c34e
 - **Type:** docs
 - **Owner:** helium-wave52
 - **Created:** 2026-12-26

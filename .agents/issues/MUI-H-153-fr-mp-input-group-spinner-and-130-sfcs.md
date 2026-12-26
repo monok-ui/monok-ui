@@ -1,7 +1,7 @@
-# MUI-H-153: MP Wave 52 (`input-group`, `spinner` — 55 Modules, 130 Easycom SFCs)
+# MUI-H-153: MP Wave 52 (`input-group`, `spinner` 鈥?55 Modules, 130 Easycom SFCs)
 
 - **Status:** closed
-- **Commit:** pending-commit
+- **Commit:** 227c34e
 - **Type:** fr
 - **Owner:** helium-wave52
 - **Created:** 2026-12-26

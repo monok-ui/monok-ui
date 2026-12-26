@@ -1,8 +1,8 @@
-# MUI-P-357: OSS Benchmark 鈥?Wave 70 (ButtonGroup, RFC 9110 HTTP Header & ETag, WCAG 2.2)
+# MUI-P-357: OSS Benchmark 閳?Wave 70 (ButtonGroup, RFC 9110 HTTP Header & ETag, WCAG 2.2)
 
 - **Status:** closed
 - **Closed:** 2026-12-26
-- **Commit:** pending-commit
+- **Commit:** 227c34e
 - **Type:** docs
 - **Owner:** parent
 - **Created:** 2026-12-26
