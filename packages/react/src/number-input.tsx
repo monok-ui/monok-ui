@@ -20,8 +20,11 @@ export interface NumberInputProps
   defaultValue?: number | null;
   /** Called with the number after a step, on Enter, and when the field loses focus. */
   onValueChange?: (value: number | null) => void;
+  /** Lowest number allowed. */
   min?: number;
+  /** Highest number allowed. */
   max?: number;
+  /** Size of one step. */
   step?: number;
   /** Character between the whole number and its decimals. */
   decimalSeparator?: string;

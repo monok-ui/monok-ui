@@ -8,10 +8,13 @@ import { isShown, mergePartProps, useFormReset, useMergedRef } from './internal/
 import { useMachine } from './use-machine.js';
 
 export interface RadioOption {
+  /** Identifies the option. */
   value: string;
+  /** Text next to the radio button. */
   label: React.ReactNode;
   /** Second line under the label. */
   description?: React.ReactNode;
+  /** Shows the option, but it cannot be selected. */
   disabled?: boolean;
 }
 
@@ -33,6 +36,7 @@ export interface RadioGroupProps
   error?: React.ReactNode;
   /** Column or row of options. */
   orientation?: 'vertical' | 'horizontal';
+  /** Blocks every option. */
   disabled?: boolean;
   /** Blocks form submission until an option is selected. Needs `name`. */
   required?: boolean;

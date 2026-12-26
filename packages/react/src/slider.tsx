@@ -20,8 +20,11 @@ export interface SliderProps
   onValueChange?: (value: number) => void;
   /** Called once when the user lets go. */
   onValueCommit?: (value: number) => void;
+  /** Lowest value. */
   min?: number;
+  /** Highest value. */
   max?: number;
+  /** Size of one step. */
   step?: number;
   /** Visible label, linked to the slider. */
   label?: React.ReactNode;
