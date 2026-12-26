@@ -66,7 +66,11 @@ importers:
         specifier: workspace:*
         version: link:../../packages/tokens
 
-  design-packs/liquid-glass: {}
+  design-packs/liquid-glass:
+    devDependencies:
+      esbuild:
+        specifier: ^0.28.2
+        version: 0.28.2
 
   design-packs/sculpted-solid:
     dependencies:
@@ -128,6 +132,9 @@ importers:
       '@monok-ui/design-editorial':
         specifier: workspace:*
         version: link:../../design-packs/editorial
+      '@monok-ui/design-liquid-glass':
+        specifier: workspace:*
+        version: link:../../design-packs/liquid-glass
       '@monok-ui/design-sculpted-solid':
         specifier: workspace:*
         version: link:../../design-packs/sculpted-solid

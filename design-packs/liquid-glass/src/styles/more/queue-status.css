@@ -1,0 +1,76 @@
+@layer monok.components {
+  [data-mk-design="glass"] [data-scope="queue-status"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-block: 4px;
+    padding-inline: 11px;
+    border-radius: var(--mk-glass-radius-pill);
+    border: 1px solid var(--mk-glass-border);
+    background:
+      linear-gradient(180deg, var(--mk-glass-specular-top) 0%, var(--mk-glass-specular-bottom) 46%, transparent 100%),
+      var(--mk-glass-surface);
+    backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    box-shadow: var(--mk-glass-shadow-thumb);
+    color: var(--mk-glass-fg-primary);
+    font-family: var(--mk-glass-font-sans);
+    font-size: var(--mk-glass-text-xs);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  [data-mk-design="glass"] [data-scope="queue-status"][data-part="root"][data-has-failures="true"] {
+    border-color: var(--mk-glass-danger-background);
+  }
+
+  [data-mk-design="glass"] [data-scope="queue-status"] [data-part="dot"] {
+    inline-size: 7px;
+    block-size: 7px;
+    border-radius: 9999px;
+    background: var(--mk-glass-success-accent);
+    flex-shrink: 0;
+  }
+
+  [data-mk-design="glass"] [data-scope="queue-status"][data-has-failures="true"] [data-part="dot"] {
+    background: var(--mk-glass-danger-background);
+  }
+
+  [data-mk-design="glass"] [data-scope="queue-status"] [data-part="label"] {
+    color: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    [data-mk-design="glass"] [data-scope="queue-status"][data-part="root"] {
+      background: var(--mk-glass-solid-fallback-bg);
+      border-color: var(--mk-glass-solid-fallback-border);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    [data-mk-design="glass"] [data-scope="queue-status"][data-part="root"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: var(--mk-glass-reduced-bg);
+      border-color: var(--mk-glass-reduced-border);
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="glass"] [data-scope="queue-status"][data-part="root"],
+    [data-mk-design="glass"] [data-scope="queue-status"][data-part="root"][data-has-failures="true"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: Canvas;
+      color: CanvasText;
+      border-color: ButtonText;
+      box-shadow: none;
+    }
+
+    [data-mk-design="glass"] [data-scope="queue-status"] [data-part="dot"] {
+      background: Highlight;
+    }
+  }
+}

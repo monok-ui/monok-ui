@@ -1,0 +1,64 @@
+@layer monok.components {
+  [data-mk-design="glass"] [data-scope="file-size"][data-part="root"] {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    padding-block: 2px;
+    padding-inline: 8px;
+    border-radius: var(--mk-glass-radius-pill);
+    border: 1px solid var(--mk-glass-border);
+    background:
+      linear-gradient(180deg, var(--mk-glass-specular-top) 0%, var(--mk-glass-specular-bottom) 48%, transparent 100%),
+      var(--mk-glass-surface);
+    backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    color: var(--mk-glass-fg-primary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: var(--mk-glass-text-sm);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  [data-mk-design="glass"] [data-scope="file-size"] [data-part="label"] {
+    font-family: var(--mk-glass-font-sans);
+    font-size: var(--mk-glass-text-xs);
+    color: var(--mk-glass-fg-secondary);
+  }
+
+  [data-mk-design="glass"] [data-scope="file-size"] [data-part="value"] {
+    font-variant-numeric: tabular-nums;
+    color: var(--mk-glass-fg-primary);
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    [data-mk-design="glass"] [data-scope="file-size"][data-part="root"] {
+      background: var(--mk-glass-solid-fallback-bg);
+      border-color: var(--mk-glass-solid-fallback-border);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    [data-mk-design="glass"] [data-scope="file-size"][data-part="root"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: var(--mk-glass-reduced-bg);
+      border-color: var(--mk-glass-reduced-border);
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="glass"] [data-scope="file-size"][data-part="root"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: Canvas;
+      color: CanvasText;
+      border-color: CanvasText;
+      box-shadow: none;
+    }
+
+    [data-mk-design="glass"] [data-scope="file-size"] [data-part="label"],
+    [data-mk-design="glass"] [data-scope="file-size"] [data-part="value"] {
+      color: CanvasText;
+    }
+  }
+}

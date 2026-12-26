@@ -1,0 +1,113 @@
+@layer monok.components {
+  [data-mk-design="glass"] [data-scope="meter"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mk-glass-space-2);
+    inline-size: 100%;
+    font-family: var(--mk-glass-font-sans);
+    color: var(--mk-glass-fg-primary);
+    text-align: start;
+  }
+
+  [data-mk-design="glass"] [data-scope="meter"] [data-part="header"] {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--mk-glass-space-3);
+  }
+
+  [data-mk-design="glass"] [data-scope="meter"] [data-part="label"] {
+    font-size: var(--mk-glass-text-sm);
+    font-weight: 600;
+    color: var(--mk-glass-fg-secondary);
+  }
+
+  [data-mk-design="glass"] [data-scope="meter"] [data-part="value"] {
+    font-size: var(--mk-glass-text-sm);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--mk-glass-fg-primary);
+  }
+
+  [data-mk-design="glass"] [data-scope="meter"] [data-part="track"] {
+    position: relative;
+    inline-size: 100%;
+    block-size: 12px;
+    padding: 2px;
+    overflow: hidden;
+    border-radius: var(--mk-glass-radius-pill);
+    border: 1px solid var(--mk-glass-border);
+    background:
+      linear-gradient(180deg, var(--mk-glass-specular-bottom) 0%, transparent 60%),
+      var(--mk-glass-well);
+    backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    box-shadow: inset 0 1px 2px var(--mk-glass-hairline);
+  }
+
+  [data-mk-design="glass"] [data-scope="meter"] [data-part="indicator"] {
+    block-size: 100%;
+    inline-size: var(--mk-meter-percent, 0%);
+    border-radius: var(--mk-glass-radius-pill);
+    background: linear-gradient(180deg, var(--mk-glass-action-top) 0%, var(--mk-glass-action-bottom) 100%);
+    box-shadow: inset 0 1px 0 var(--mk-glass-specular-top);
+    transition:
+      inline-size var(--mk-glass-dur-optical) var(--mk-glass-ease-optical),
+      background var(--mk-glass-dur-optical) var(--mk-glass-ease-optical);
+  }
+
+  [data-mk-design="glass"] [data-scope="meter"][data-status="optimum"] [data-part="indicator"],
+  [data-mk-design="glass"] [data-scope="meter"] [data-part="indicator"][data-status="optimum"] {
+    background: var(--mk-glass-success-background);
+  }
+
+  [data-mk-design="glass"] [data-scope="meter"][data-status="suboptimum"] [data-part="indicator"],
+  [data-mk-design="glass"] [data-scope="meter"] [data-part="indicator"][data-status="suboptimum"] {
+    background: var(--mk-glass-action-background);
+  }
+
+  [data-mk-design="glass"] [data-scope="meter"][data-status="even-less-good"] [data-part="indicator"],
+  [data-mk-design="glass"] [data-scope="meter"] [data-part="indicator"][data-status="even-less-good"] {
+    background: var(--mk-glass-danger-background);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="glass"] [data-scope="meter"] [data-part="indicator"] {
+      transition: none;
+    }
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    [data-mk-design="glass"] [data-scope="meter"] [data-part="track"] {
+      background: var(--mk-glass-solid-fallback-bg);
+      border-color: var(--mk-glass-solid-fallback-border);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    [data-mk-design="glass"] [data-scope="meter"] [data-part="track"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: var(--mk-glass-reduced-bg);
+      border-color: var(--mk-glass-reduced-border);
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="glass"] [data-scope="meter"] [data-part="track"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: Canvas;
+      border-color: ButtonText;
+      box-shadow: none;
+    }
+
+    [data-mk-design="glass"] [data-scope="meter"] [data-part="indicator"],
+    [data-mk-design="glass"] [data-scope="meter"][data-status="optimum"] [data-part="indicator"],
+    [data-mk-design="glass"] [data-scope="meter"][data-status="suboptimum"] [data-part="indicator"],
+    [data-mk-design="glass"] [data-scope="meter"][data-status="even-less-good"] [data-part="indicator"] {
+      background: Highlight;
+      box-shadow: none;
+    }
+  }
+}

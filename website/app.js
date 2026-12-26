@@ -68,7 +68,7 @@ const LOCALE_STRINGS = {
     packEditorialDesc:
       'Ink & serif hairlines, zero corner radii, and calm editorial motion with zero blur.',
     packGlassName: 'Liquid Glass',
-    packGlassSpec: '56 CSS · optical + fallbacks',
+    packGlassSpec: '86 CSS · optical + fallbacks',
     packGlassDesc:
       'Optional specular lens surfaces with reduced-transparency, no-supports, and forced-colors fallbacks.',
     detailPreviewTitle: 'Live Preview',
@@ -169,7 +169,7 @@ const LOCALE_STRINGS = {
     packEditorialSpec: '57 CSS · 零模糊',
     packEditorialDesc: '墨水与衬线细线排版、零圆角与克制动效，全程零模糊。',
     packGlassName: 'Liquid Glass',
-    packGlassSpec: '56 CSS · 光学 + 降级',
+    packGlassSpec: '86 CSS · 光学 + 降级',
     packGlassDesc: '可选高光透镜表面，内置降透明度、无 supports 与 forced-colors 完整降级。',
     detailPreviewTitle: '交互预览',
     detailPreviewHint: '可实时操作体验',
@@ -269,7 +269,7 @@ const LOCALE_STRINGS = {
     packEditorialSpec: '57 CSS · بدون تمويه',
     packEditorialDesc: 'خطوط تحريرية دقيقة وزوايا حادة وحركة هادئة بدون تمويه.',
     packGlassName: 'Liquid Glass',
-    packGlassSpec: '56 CSS · بصري + بدائل',
+    packGlassSpec: '86 CSS · بصري + بدائل',
     packGlassDesc: 'أسطح بصرية اختيارية مع بدائل كاملة لتقليل الشفافية والتباين العالي.',
     detailPreviewTitle: 'معاينة تفاعلية',
     detailPreviewHint: 'تجربة مباشرة',

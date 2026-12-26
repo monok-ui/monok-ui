@@ -1,0 +1,166 @@
+@layer monok.components {
+  [data-mk-design="glass"] [data-scope="stepper"] {
+    &[data-part="root"] {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      color: var(--mk-glass-fg-primary);
+      font-family: var(--mk-glass-font-sans);
+      list-style: none;
+
+      &[data-orientation="vertical"] {
+        flex-direction: column;
+        gap: 0;
+      }
+    }
+    &[data-part="item"] {
+      position: relative;
+      display: flex;
+      flex: 1 1 auto;
+      align-items: flex-start;
+      gap: 12px;
+      min-inline-size: 0;
+
+      &:last-child {
+        flex: 0 1 auto;
+      }
+      &[data-orientation="vertical"] {
+        flex: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+      }
+      &:is([data-state="current"], [data-state="complete"]) [data-part="label"] {
+        color: var(--mk-glass-fg-primary);
+      }
+    }
+    &[data-part="step"] {
+      display: inline-flex;
+      flex: none;
+      align-items: flex-start;
+      gap: 10px;
+      min-inline-size: 0;
+      padding: 4px;
+      border: 0;
+      border-radius: 18px;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: start;
+
+      &[data-interactive="true"] {
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: opacity 400ms ease;
+
+        &:active {
+          opacity: 0.5;
+          transition-duration: 0s;
+        }
+      }
+      &:focus-visible {
+        outline: 2px solid var(--mk-glass-accent);
+        outline-offset: 1px;
+      }
+    }
+    &[data-part="indicator"] {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      inline-size: 28px;
+      block-size: 28px;
+      border-radius: 50%;
+      background: var(--mk-glass-well-strong);
+      color: var(--mk-glass-fg-primary);
+      font: 600 14px/1 var(--mk-glass-font-sans);
+      font-variant-numeric: tabular-nums;
+
+      &:is([data-state="current"], [data-state="complete"]) {
+        background: var(--mk-glass-action-background);
+        color: var(--mk-glass-action-foreground);
+      }
+      &[data-state="current"] {
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--mk-glass-accent) 22%, transparent);
+      }
+    }
+    &[data-part="content"] {
+      display: flex;
+      flex-direction: column;
+      min-inline-size: 0;
+      padding-block-start: 4px;
+    }
+    &[data-part="label"] {
+      color: var(--mk-glass-fg-secondary);
+      font: 600 15px/20px var(--mk-glass-font-sans);
+    }
+    &[data-part="description"] {
+      color: var(--mk-glass-fg-secondary);
+      font: 400 13px/18px var(--mk-glass-font-sans);
+    }
+    &[data-part="status"] {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    &[data-part="connector"] {
+      flex: 1;
+      min-inline-size: 16px;
+      block-size: 2px;
+      margin-block-start: 17px;
+      border-radius: 1px;
+      background: var(--mk-glass-track);
+
+      &[data-state="complete"] {
+        background: var(--mk-glass-action-background);
+      }
+    }
+    &[data-part="item"][data-orientation="vertical"] [data-part="connector"] {
+      flex: none;
+      inline-size: 2px;
+      min-inline-size: 2px;
+      block-size: 20px;
+      margin-block: 2px;
+      margin-inline-start: 17px;
+    }
+  }
+  @media (max-width: 480px) {
+    [data-mk-design="glass"] [data-scope="stepper"][data-orientation="horizontal"] {
+      &[data-part="root"] {
+        flex-direction: column;
+        gap: 0;
+      }
+      &[data-part="item"] {
+        flex: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+      }
+      &[data-part="item"] [data-part="connector"] {
+        flex: none;
+        inline-size: 2px;
+        min-inline-size: 2px;
+        block-size: 20px;
+        margin-block: 2px;
+        margin-inline-start: 17px;
+      }
+    }
+  }
+  @media (forced-colors: active) {
+    [data-mk-design="glass"] [data-scope="stepper"] {
+      &[data-part="indicator"] {
+        border: 1px solid CanvasText;
+      }
+      &[data-part="connector"] {
+        background: CanvasText;
+      }
+    }
+  }
+}

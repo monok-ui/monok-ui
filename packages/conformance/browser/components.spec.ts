@@ -1,8 +1,11 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
+/** `MONOK_DESIGN=glass` runs the suite in the Liquid Glass design. */
+const design = process.env.MONOK_DESIGN ?? 'solid';
+
 async function openScene(page: Page, scene: string, query = ''): Promise<void> {
-  await page.goto(`?scene=${scene}${query}`);
+  await page.goto(`?scene=${scene}&design=${design}${query}`);
   await expect(page.locator('section')).toBeVisible();
 }
 
@@ -644,6 +647,8 @@ test.describe('Tabs', () => {
 
 test.describe('Toast', () => {
   test('expires, pauses on hover, runs its action and follows promises', async ({ page }) => {
+    // This toast is so short that sliding in would take most of its time.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await openScene(page, 'toast');
     await page.getByRole('button', { name: 'Short' }).click();
     const saved = page.getByText('Saved');
@@ -1029,7 +1034,8 @@ test.describe('Sheet', () => {
               return { left: box.left, right: clientWidth - box.right, top: box.top, bottom: clientHeight - box.bottom }[name];
             }, edge)
           )
-          .toBeCloseTo(0, 0);
+          // A glass sheet floats next to the edge.
+          .toBeCloseTo(design === 'glass' ? 8 : 0, 0);
         await page.keyboard.press('Escape');
         await expect(sheet).toHaveCount(0);
       }
@@ -1125,9 +1131,12 @@ test.describe('HoverCard', () => {
     const card = page.getByText('Wrote the first program.');
     await link.hover();
     await expect(card).toBeVisible();
-    await page.getByRole('link', { name: 'Read more' }).hover();
+    const more = page.getByRole('link', { name: 'Read more' });
+    await more.hover();
+    const place = await more.boundingBox();
     await page.waitForTimeout(300);
     await expect(card).toBeVisible();
+    expect(await more.boundingBox()).toEqual(place);
     await page.mouse.move(900, 600);
     await expect(card).toHaveCount(0);
     // Safari skips links on Tab, so the key only tells the browser that the keyboard is in use.
@@ -1211,12 +1220,33 @@ const openers: Record<string, string | null> = {
   contextmenu: null,
 };
 
+/**
+ * Axe does not see `backdrop-filter`. This paints glass with the tone that leaves its text the least
+ * contrast: what its filter makes of black in light mode, and of white in dark mode.
+ */
+const darkestAndLightestGlass = `
+  [data-mk-design="glass"] { --mk-glass-glass-face: rgb(133 133 133); }
+  [data-mk-design="glass"][data-mk-mode="dark"] { --mk-glass-glass-face: rgb(115 115 115); }
+  [data-mk-design="glass"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"]) { --mk-glass-glass-face: rgb(204 204 204); }
+  [data-mk-design="glass"][data-mk-mode="dark"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"]) { --mk-glass-glass-face: rgb(66 66 66); }
+`;
+
 for (const [scene, opener] of Object.entries(openers)) {
   for (const mode of ['light', 'dark']) {
     test(`axe finds no violations: ${scene}, ${mode}`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await openScene(page, scene, `&mode=${mode}`);
       if (opener) await page.locator(opener).first().click();
+      if (design === 'glass') await page.addStyleTag({ content: darkestAndLightestGlass });
+      // Text that is still fading in has less contrast.
+      await page.evaluate(() =>
+        Promise.all(
+          document
+            .getAnimations()
+            .filter((it) => it.effect?.getComputedTiming().endTime !== Infinity)
+            .map((it) => it.finished.catch(() => undefined))
+        )
+      );
       const { violations } = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
         .analyze();

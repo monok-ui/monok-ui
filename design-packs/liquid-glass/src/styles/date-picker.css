@@ -1,0 +1,167 @@
+@layer monok.components {
+  [data-mk-design="glass"] [data-scope="date-picker"] {
+    &[data-part="root"] {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-inline-size: min(180px, 100%);
+      font-family: var(--mk-glass-font-sans);
+
+      &[data-disabled="true"] {
+        opacity: 0.5;
+      }
+    }
+    &[data-part="trigger"] {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-sizing: border-box;
+      inline-size: 100%;
+      block-size: 40px;
+      padding-inline: 14px 12px;
+      border: 1px solid var(--mk-glass-field-edge);
+      border-radius: var(--mk-glass-radius-control);
+      outline: none;
+      background: var(--mk-glass-field);
+      color: var(--mk-glass-fg-primary);
+      font: 400 15px/20px var(--mk-glass-font-sans);
+      text-align: start;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: box-shadow 160ms ease, border-color 160ms ease;
+
+      &[data-placeholder] {
+        color: var(--mk-glass-fg-muted);
+      }
+      &:is(:focus-visible, [aria-expanded="true"], [data-state="open"]) {
+        border-color: var(--mk-glass-accent);
+        box-shadow: var(--mk-glass-focus);
+      }
+      &[data-invalid="true"] {
+        border-color: var(--mk-glass-danger-text);
+      }
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+    &[data-part="panel"] {
+      z-index: 60;
+      box-sizing: border-box;
+      padding: 14px;
+      border-radius: var(--mk-glass-radius-card);
+      outline: none;
+      font-family: var(--mk-glass-font-sans);
+    }
+    &[data-part="header"] {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-block-end: 6px;
+    }
+    &[data-part="title"] {
+      padding-inline-start: 8px;
+      font: 600 17px/22px var(--mk-glass-font-sans);
+    }
+    &:is([data-part="previous"], [data-part="next"]) {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      inline-size: 34px;
+      block-size: 34px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--mk-glass-fg-primary);
+      cursor: pointer;
+
+      &:dir(rtl) svg {
+        transform: scaleX(-1);
+      }
+      &:hover {
+        background: var(--mk-glass-well);
+      }
+      &[aria-disabled="true"] {
+        background: transparent;
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+    }
+    &[data-part="grid"] {
+      border-collapse: collapse;
+
+      & th {
+        inline-size: 38px;
+        block-size: 28px;
+        padding: 0;
+        color: var(--mk-glass-fg-secondary);
+        font: 600 12px/16px var(--mk-glass-font-sans);
+      }
+      & td {
+        padding: 0;
+      }
+    }
+    &[data-part="day"] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      inline-size: 38px;
+      block-size: 38px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: inherit;
+      font: 400 16px/20px var(--mk-glass-font-sans);
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+
+      &:hover {
+        background: var(--mk-glass-well);
+      }
+      &[data-outside="true"] {
+        color: var(--mk-glass-fg-muted);
+      }
+      &[data-today="true"] {
+        box-shadow: inset 0 0 0 1.5px var(--mk-glass-accent);
+        font-weight: 600;
+      }
+      &[data-selected="true"] {
+        background: var(--mk-glass-action-background);
+        box-shadow: none;
+        color: var(--mk-glass-action-foreground);
+        font-weight: 600;
+      }
+      &[aria-disabled="true"] {
+        background: transparent;
+        opacity: 0.4;
+        text-decoration: line-through;
+        cursor: not-allowed;
+      }
+    }
+    &:is([data-part="day"], [data-part="previous"], [data-part="next"]):focus-visible {
+      outline: 2px solid var(--mk-glass-accent);
+      outline-offset: 1px;
+    }
+  }
+  @media (pointer: coarse) {
+    [data-mk-design="glass"] [data-scope="date-picker"] {
+      &[data-part="trigger"] {
+        block-size: 44px;
+        font-size: 17px;
+      }
+      &[data-part="day"] {
+        inline-size: 42px;
+        block-size: 42px;
+        font-size: 18px;
+      }
+      &:is([data-part="previous"], [data-part="next"]) {
+        inline-size: 44px;
+        block-size: 44px;
+      }
+    }
+  }
+}

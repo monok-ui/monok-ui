@@ -293,10 +293,7 @@ export const MkHoverCard = defineComponent({
           ? h(Portal, null, () => [
               h(
                 'div',
-                mergeProps(toVueProps(parts.content), attrs, {
-                  ref: elementRef(content),
-                  style: FLOATING_STYLE,
-                }),
+                mergeProps(toVueProps(parts.content), attrs, { ref: elementRef(content) }),
                 slots.default?.()
               ),
             ])

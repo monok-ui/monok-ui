@@ -207,7 +207,7 @@ if (fs.existsSync(htmlPath)) {
   for (const [packId, label, spec] of [
     ['sculpted-solid', 'Sculpted Solid', '67 CSS · zero-blur'],
     ['editorial', 'Editorial', '57 CSS · zero-blur'],
-    ['liquid-glass', 'Liquid Glass', '56 CSS · optical + fallbacks'],
+    ['liquid-glass', 'Liquid Glass', '86 CSS · optical + fallbacks'],
   ]) {
     check(
       `pack compare card ${packId}`,
@@ -524,9 +524,9 @@ if (fs.existsSync(appJsPath)) {
       js.includes("packEditorialSpec: '57 CSS · zero-blur'") &&
       js.includes("packEditorialSpec: '57 CSS · 零模糊'") &&
       js.includes("packEditorialSpec: '57 CSS · بدون تمويه'") &&
-      js.includes("packGlassSpec: '56 CSS · optical + fallbacks'") &&
-      js.includes("packGlassSpec: '56 CSS · 光学 + 降级'") &&
-      js.includes("packGlassSpec: '56 CSS · بصري + بدائل'"),
+      js.includes("packGlassSpec: '86 CSS · optical + fallbacks'") &&
+      js.includes("packGlassSpec: '86 CSS · 光学 + 降级'") &&
+      js.includes("packGlassSpec: '86 CSS · بصري + بدائل'"),
     'Missing synced 82/72/71 design-pack spec strings in app.js',
   );
   check(
@@ -778,13 +778,13 @@ for (const interopFile of [
 for (const [packDir, expectedCount, allowHigher] of [
   ['sculpted-solid', 67, true],
   ['editorial', 57, false],
-  ['liquid-glass', 56, false],
+  ['liquid-glass', 86, false],
 ]) {
   const distPath = path.join(repoRoot, 'design-packs', packDir, 'dist');
   if (fs.existsSync(distPath)) {
     const cssFiles = fs
       .readdirSync(distPath)
-      .filter((name) => name.endsWith('.css') && name !== 'index.css' && name !== 'tokens.web.css');
+      .filter((name) => name.endsWith('.css') && !['index.css', 'core.css', 'material.css', 'tokens.web.css'].includes(name));
     check(
       `design-pack ${packDir} dist component count ${allowHigher ? '>=' : '=='} ${expectedCount}`,
       allowHigher ? cssFiles.length >= expectedCount : cssFiles.length === expectedCount,

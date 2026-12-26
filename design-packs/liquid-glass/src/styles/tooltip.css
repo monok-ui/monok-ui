@@ -1,0 +1,39 @@
+@layer monok.components {
+  [data-mk-design="glass"] [data-scope="tooltip"] {
+    &[data-part="trigger"] {
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--mk-glass-action-text);
+      font: inherit;
+      cursor: pointer;
+      transition: opacity 400ms ease;
+
+      &:active {
+        opacity: 0.4;
+        transition-duration: 0s;
+      }
+      &:focus-visible {
+        outline: 2px solid var(--mk-glass-accent);
+        outline-offset: 2px;
+      }
+    }
+    &[data-part="content"] {
+      position: absolute;
+      inset-block-end: calc(100% + 8px);
+      inset-inline-start: 50%;
+      z-index: 80;
+      box-sizing: border-box;
+      max-inline-size: min(280px, calc(100vw - 16px));
+      padding: 7px 13px;
+      border-radius: 17px;
+      color: var(--mk-glass-fg-primary);
+      font: 500 13px/18px var(--mk-glass-font-sans);
+  
+      &:not([data-floating]) {
+        transform: translateX(-50%);
+      }
+    }
+  }
+}

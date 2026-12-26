@@ -1,0 +1,110 @@
+@layer monok.components {
+  /* 63 by 28 with a thumb of 37 by 24. Held, the thumb lifts off the track and turns into clear glass. */
+  [data-mk-design="glass"] [data-scope="switch"] {
+    &[data-part="root"] {
+      position: relative;
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-family: var(--mk-glass-font-sans);
+
+      &[data-disabled="true"] {
+        opacity: 0.5;
+      }
+    }
+    &[data-part="track"] {
+      --mk-glass-unit: 0.857px;
+      position: relative;
+      display: block;
+      flex: none;
+      box-sizing: border-box;
+      inline-size: calc(63 * var(--mk-glass-unit));
+      block-size: calc(28 * var(--mk-glass-unit));
+      padding: 0;
+      border: 0;
+      border-radius: var(--mk-glass-radius-pill);
+      background: var(--mk-glass-track);
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 300ms ease;
+
+      &[data-state="checked"] {
+        background: var(--mk-glass-success-accent);
+      }
+      &:focus-visible {
+        outline: 2px solid var(--mk-glass-accent);
+        outline-offset: 2px;
+      }
+      &:disabled {
+        cursor: not-allowed;
+      }
+    }
+    &[data-part="thumb"] {
+      position: absolute;
+      inset-block-start: calc(2 * var(--mk-glass-unit));
+      inset-inline-start: calc(2 * var(--mk-glass-unit));
+      inline-size: calc(37 * var(--mk-glass-unit));
+      block-size: calc(24 * var(--mk-glass-unit));
+      border-radius: var(--mk-glass-radius-pill);
+      background: var(--mk-glass-knob);
+      box-shadow: var(--mk-glass-shadow-knob);
+      transition:
+        inset-inline-start 420ms var(--mk-glass-spring-glide),
+        scale var(--mk-glass-spring-drop-dur) var(--mk-glass-spring-drop),
+        background-color 300ms ease 120ms,
+        box-shadow 300ms ease 120ms;
+    }
+    &[data-part="track"][data-state="checked"] [data-part="thumb"] {
+      inset-inline-start: calc(24 * var(--mk-glass-unit));
+    }
+    &[data-part="track"]:is([data-pressed="true"], :active):enabled [data-part="thumb"] {
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow:
+        inset 0 1px 1px -0.25px var(--mk-glass-glass-light),
+        inset 0 -1px 1px -0.25px var(--mk-glass-glass-light),
+        inset 0 0 6px rgba(255, 255, 255, 0.45),
+        0 0 0 0.5px var(--mk-glass-glass-edge),
+        0 4px 12px rgba(0, 0, 0, 0.14);
+      scale: 1.568 1.597;
+      transition-duration: 420ms, var(--mk-glass-spring-lift-dur), 90ms, 90ms;
+      transition-timing-function: var(--mk-glass-spring-glide), var(--mk-glass-spring-lift), ease, ease;
+      transition-delay: 0s;
+      backdrop-filter: var(--mk-glass-blur-clear) var(--mk-glass-lens-thumb,) var(--mk-glass-glass-clear);
+    }
+    &[data-part="label"] {
+      color: var(--mk-glass-fg-primary);
+      font: 400 15px/24px var(--mk-glass-font-sans);
+      cursor: pointer;
+      user-select: none;
+    }
+  }
+  @media (pointer: coarse) {
+    [data-mk-design="glass"] [data-scope="switch"][data-part="track"] {
+      --mk-glass-unit: 1px;
+    }
+    [data-mk-design="glass"] [data-scope="switch"][data-part="label"] {
+      font-size: 17px;
+      line-height: 28px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="glass"] [data-scope="switch"][data-part="track"] [data-part="thumb"] {
+      scale: 1 !important;
+      transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    [data-mk-design="glass"] [data-scope="switch"][data-part="track"] {
+      border: 1px solid ButtonText;
+      background: Canvas;
+
+      &[data-state="checked"] {
+        background: Highlight;
+      }
+      & > [data-part="thumb"] {
+        background: ButtonText;
+      }
+    }
+  }
+}

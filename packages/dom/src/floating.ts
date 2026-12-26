@@ -51,6 +51,9 @@ function isAnchorVisible(anchor: HTMLElement, rect: DOMRect, width: number, heig
  * Keeps a fixed-position popup attached to its anchor: flips to the other side when space runs out,
  * shifts to stay on screen, limits its height, and follows scrolling and resizing.
  * Returns the function that stops it.
+ *
+ * It writes the position itself. An adapter that writes `FLOATING_STYLE` on every render would move
+ * the popup back to the corner of the screen.
  */
 export function bindFloating(options: FloatingOptions): () => void {
   const { anchor, floating, side, align, sideOffset, matchWidth = false, point } = options;
@@ -70,9 +73,10 @@ export function bindFloating(options: FloatingOptions): () => void {
     );
     if (matchWidth) floating.style.minWidth = `${Math.round(rect.width)}px`;
 
+    const size = { width: floating.offsetWidth, height: floating.offsetHeight };
     const position = computeFloatingPosition({
       anchor: { x: rect.left, y: rect.top, width: rect.width, height: rect.height },
-      floating: { width: floating.offsetWidth, height: floating.offsetHeight },
+      floating: size,
       viewport: { width, height },
       side,
       align,
@@ -82,6 +86,14 @@ export function bindFloating(options: FloatingOptions): () => void {
     });
     floating.style.left = `${Math.round(position.x)}px`;
     floating.style.top = `${Math.round(position.y)}px`;
+    // It grows from the middle of its anchor, or from the point where the user pressed.
+    const from = (center: number, start: number, length: number) =>
+      `${Math.round(Math.min(Math.max(center - start, 0), length))}px`;
+    floating.style.transformOrigin = `${from(rect.left + rect.width / 2, position.x, size.width)} ${from(
+      rect.top + rect.height / 2,
+      position.y,
+      size.height
+    )}`;
     floating.setAttribute('data-side', position.side);
     floating.toggleAttribute(
       'data-anchor-hidden',
@@ -89,6 +101,7 @@ export function bindFloating(options: FloatingOptions): () => void {
     );
   };
 
+  Object.assign(floating.style, FLOATING_STYLE);
   update();
   let frame = 0;
   const schedule = () => {

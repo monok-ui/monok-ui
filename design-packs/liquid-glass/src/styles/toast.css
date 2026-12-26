@@ -1,0 +1,135 @@
+@layer monok.components {
+  [data-mk-design="glass"] [data-scope="toast"] {
+    &[data-part="viewport"] {
+      position: fixed;
+      inset-inline-end: 16px;
+      inset-block-end: max(16px, env(safe-area-inset-bottom));
+      z-index: 90;
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 8px;
+      inline-size: min(360px, calc(100vw - 32px));
+      outline: none;
+      font-family: var(--mk-glass-font-sans);
+      pointer-events: none;
+
+      &[data-position^="top"] {
+        --mk-toast-from: -100%;
+        inset-block: max(16px, env(safe-area-inset-top)) auto;
+        flex-direction: column;
+      }
+      &[data-position$="center"] {
+        inset-inline: 0;
+        margin-inline: auto;
+      }
+    }
+    &[data-part="item"] {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 12px 12px 18px;
+      padding-inline: 18px 12px;
+      border-radius: var(--mk-glass-radius-card);
+      pointer-events: auto;
+      animation: mk-glass-toast-in var(--mk-glass-spring-open-dur) var(--mk-glass-spring-open);
+
+      &::before {
+        flex: none;
+        align-self: flex-start;
+        inline-size: 8px;
+        block-size: 8px;
+        margin-block-start: 6px;
+        border-radius: 50%;
+        background: var(--mk-toast-tone);
+        content: "";
+      }
+      &[data-tone="neutral"]::before {
+        display: none;
+      }
+      &[data-tone="success"] {
+        --mk-toast-tone: var(--mk-glass-success-accent);
+      }
+      &[data-tone="error"] {
+        --mk-toast-tone: var(--mk-glass-danger-text);
+      }
+      &[data-tone="warning"] {
+        --mk-toast-tone: var(--mk-glass-warning-accent);
+      }
+      &[data-tone="info"] {
+        --mk-toast-tone: var(--mk-glass-accent);
+      }
+    }
+    &[data-part="text"] {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-inline-size: 0;
+      font: 400 15px/20px var(--mk-glass-font-sans);
+
+      & > strong {
+        font-weight: 600;
+      }
+      & > span {
+        color: var(--mk-glass-fg-secondary);
+        font-size: 13px;
+        line-height: 18px;
+      }
+    }
+    &[data-part="action"] {
+      flex: none;
+      padding: 6px 13px;
+      border: 0;
+      border-radius: var(--mk-glass-radius-pill);
+      background: var(--mk-glass-well-strong);
+      color: var(--mk-glass-fg-primary);
+      font: 600 13px/18px var(--mk-glass-font-sans);
+      cursor: pointer;
+
+      &:focus-visible {
+        outline: 2px solid var(--mk-glass-accent);
+        outline-offset: 1px;
+      }
+    }
+    &[data-part="close-trigger"] {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      inline-size: 26px;
+      block-size: 26px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: var(--mk-glass-well);
+      color: var(--mk-glass-fg-secondary);
+      font-size: 13px;
+      cursor: pointer;
+      transition: scale var(--mk-glass-spring-release-dur) var(--mk-glass-spring-release);
+
+      &:hover {
+        background: var(--mk-glass-well-strong);
+        color: var(--mk-glass-fg-primary);
+      }
+      &:active {
+        scale: 1.1;
+      }
+      &:focus-visible {
+        outline: 2px solid var(--mk-glass-accent);
+        outline-offset: 1px;
+      }
+    }
+  }
+
+  @keyframes mk-glass-toast-in {
+    from {
+      opacity: 0;
+      translate: 0 var(--mk-toast-from, 100%);
+      scale: 0.85;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="glass"] [data-scope="toast"][data-part="item"] {
+      animation: mk-glass-fade 160ms ease-out;
+    }
+  }
+}

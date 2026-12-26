@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
 import '@monok-ui/react/styles.css';
+import '@monok-ui/design-liquid-glass/core.css';
 import {
   Accordion,
   Alert,
@@ -748,16 +749,17 @@ const scenes: Record<string, () => React.ReactElement> = {
 
 const params = new URLSearchParams(location.search);
 const Scene = scenes[params.get('scene') ?? 'button']!;
+const design = params.get('design') ?? 'solid';
 const dir = params.get('dir') === 'rtl' ? 'rtl' : undefined;
 if (dir) document.documentElement.dir = dir;
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <MonokProvider
-      design="solid"
-      preset={params.get('preset') ?? 'crisp'}
+      design={design}
+      preset={params.get('preset') ?? undefined}
       mode={(params.get('mode') as 'light' | 'dark') ?? 'light'}
-      style={{ background: 'var(--mk-solid-canvas)', color: 'var(--mk-solid-fg-primary)' }}
+      style={{ background: `var(--mk-${design}-canvas)`, color: `var(--mk-${design}-fg-primary)` }}
     >
       <section>
         <Scene />

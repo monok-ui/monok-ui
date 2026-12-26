@@ -219,7 +219,7 @@
 
       /* Scoped modal helper ensures [hidden] hides backdrop across all packs */
       [data-scope="dialog"][data-part="backdrop"][hidden],
-      [data-scope="alert-dialog"][data-part="backdrop"][hidden] {
+      [data-scope="dialog"][data-part="backdrop"][hidden] {
         display: none !important;
       }
     </style>
@@ -477,7 +477,7 @@
         </div>
 
         <div class="gal-row">
-          <button type="button" data-scope="button" data-part="root" data-variant="glass" data-open-dialog="glass-sheet-dialog">Open Sheet</button>
+          <button type="button" data-scope="button" data-part="root" data-variant="surface" data-open-dialog="glass-sheet-dialog">Open Sheet</button>
           <button type="button" data-scope="button" data-part="root" data-variant="danger" data-open-dialog="glass-alert-dialog">Alert Dialog</button>
           <button type="button" data-scope="button" data-part="root" data-variant="surface" data-toast-pack="glass" data-toast-tone="success">Toast</button>
         </div>
@@ -492,13 +492,13 @@
           </div>
         </div>
 
-        <div id="glass-alert-dialog" data-scope="alert-dialog" data-part="backdrop" hidden aria-hidden="true">
-          <div data-scope="alert-dialog" data-part="content" role="alertdialog" aria-modal="true" aria-labelledby="glass-alert-title" tabindex="-1">
-            <h3 id="glass-alert-title" data-scope="alert-dialog" data-part="title">Discard optical preset?</h3>
-            <p data-scope="alert-dialog" data-part="description">This action cannot be undone. Confirm to reset local gallery preferences.</p>
-            <div data-scope="alert-dialog" data-part="actions">
+        <div id="glass-alert-dialog" data-scope="dialog" data-part="backdrop" hidden aria-hidden="true">
+          <div data-scope="dialog" data-part="content" role="alertdialog" aria-modal="true" aria-labelledby="glass-alert-title" tabindex="-1">
+            <h3 id="glass-alert-title" data-scope="dialog" data-part="title">Discard optical preset?</h3>
+            <p data-scope="dialog" data-part="description">This action cannot be undone. Confirm to reset local gallery preferences.</p>
+            <div data-scope="dialog" data-part="footer">
               <button type="button" data-scope="button" data-part="root" data-variant="surface" data-close-dialog="glass-alert-dialog">Cancel</button>
-              <button type="button" data-scope="alert-dialog" data-part="confirm-trigger" data-close-dialog="glass-alert-dialog" data-toast-pack="glass" data-toast-tone="error">Confirm</button>
+              <button type="button" data-scope="dialog" data-part="confirm-trigger" data-close-dialog="glass-alert-dialog" data-toast-pack="glass" data-toast-tone="error">Confirm</button>
             </div>
           </div>
         </div>
@@ -654,14 +654,14 @@
         for (const btn of document.querySelectorAll('[data-close-dialog]')) {
           btn.addEventListener('click', () => closeDialog(document.getElementById(btn.getAttribute('data-close-dialog'))));
         }
-        for (const backdrop of document.querySelectorAll('[data-scope="dialog"][data-part="backdrop"], [data-scope="alert-dialog"][data-part="backdrop"]')) {
+        for (const backdrop of document.querySelectorAll('[data-scope="dialog"][data-part="backdrop"], [data-scope="dialog"][data-part="backdrop"]')) {
           backdrop.addEventListener('click', (e) => {
             if (e.target === backdrop) closeDialog(backdrop);
           });
         }
         document.addEventListener('keydown', (e) => {
           if (e.key !== 'Escape') return;
-          for (const backdrop of document.querySelectorAll('[data-scope="dialog"][data-part="backdrop"]:not([hidden]), [data-scope="alert-dialog"][data-part="backdrop"]:not([hidden])')) {
+          for (const backdrop of document.querySelectorAll('[data-scope="dialog"][data-part="backdrop"]:not([hidden]), [data-scope="dialog"][data-part="backdrop"]:not([hidden])')) {
             closeDialog(backdrop);
           }
         });

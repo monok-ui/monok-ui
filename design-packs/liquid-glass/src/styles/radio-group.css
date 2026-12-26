@@ -1,0 +1,99 @@
+@layer monok.components {
+  [data-mk-design="glass"] [data-scope="radio-group"] {
+    &[data-part="root"] {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: var(--mk-glass-font-sans);
+    }
+    &[data-part="list"] {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+
+      &[data-orientation="horizontal"] {
+        flex-flow: row wrap;
+        gap: 12px 22px;
+      }
+    }
+    &[data-part="item"] {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--mk-glass-fg-primary);
+      font: 400 15px/22px var(--mk-glass-font-sans);
+      cursor: pointer;
+      user-select: none;
+
+      &[data-disabled="true"] {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+    &[data-part="control"] {
+      position: relative;
+      display: inline-grid;
+      flex: none;
+      place-items: center;
+      box-sizing: border-box;
+      inline-size: 22px;
+      block-size: 22px;
+      margin: 0;
+      border: 1.5px solid var(--mk-glass-track);
+      border-radius: 50%;
+      outline: none;
+      background: var(--mk-glass-field);
+      appearance: none;
+      cursor: inherit;
+      transition:
+        border-color 160ms ease,
+        scale var(--mk-glass-spring-release-dur) var(--mk-glass-spring-release);
+
+      &::before {
+        inline-size: 8px;
+        block-size: 8px;
+        border-radius: 50%;
+        background: var(--mk-glass-action-foreground);
+        scale: 0;
+        transition: scale var(--mk-glass-spring-lift-dur) var(--mk-glass-spring-lift);
+        content: "";
+      }
+      &::after {
+        position: absolute;
+        inset: -6px;
+        content: "";
+      }
+      &:checked {
+        border-color: transparent;
+        background: var(--mk-glass-action-background) border-box;
+
+        &::before {
+          scale: 1;
+        }
+      }
+      &:active:enabled {
+        scale: 1.12;
+      }
+      &:focus-visible {
+        outline: 2px solid var(--mk-glass-accent);
+        outline-offset: 2px;
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="glass"] [data-scope="radio-group"][data-part="control"] {
+      &,
+      &::before {
+        transition: none;
+      }
+      &:active:enabled {
+        scale: 1;
+      }
+    }
+  }
+  @media (forced-colors: active) {
+    [data-mk-design="glass"] [data-scope="radio-group"][data-part="control"]:checked::before {
+      background: CanvasText;
+    }
+  }
+}

@@ -1,0 +1,191 @@
+@layer monok.components {
+  [data-mk-design="glass"] [data-scope="button"] {
+    &[data-part="root"] {
+      --mk-glass-lift: 1.045;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-sizing: border-box;
+      block-size: 36px;
+      padding-block: 0;
+      padding-inline: 16px;
+      border: 0;
+      border-radius: var(--mk-glass-radius-button);
+      background: linear-gradient(180deg, var(--mk-glass-action-top), var(--mk-glass-action-bottom));
+      box-shadow:
+        inset 0 1px 0.5px -0.25px rgba(255, 255, 255, 0.6),
+        inset 0 -1px 0.5px -0.25px rgba(255, 255, 255, 0.35),
+        0 0 0 0.5px color-mix(in srgb, var(--mk-glass-action-bottom) 60%, transparent),
+        var(--mk-glass-shadow-glass);
+      color: var(--mk-glass-action-foreground);
+      font: 500 15px/20px var(--mk-glass-font-sans);
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition:
+        scale var(--mk-glass-spring-release-dur) var(--mk-glass-spring-release),
+        opacity 200ms ease;
+    }
+    &[data-size="sm"] {
+      block-size: 30px;
+      padding-inline: 12px;
+      font-size: 13px;
+      line-height: 18px;
+    }
+    &[data-size="lg"] {
+      block-size: 44px;
+      padding-inline: 20px;
+      font-size: 17px;
+      line-height: 22px;
+    }
+    &[data-variant="ink"] {
+      background: linear-gradient(180deg, var(--mk-glass-ink-top), var(--mk-glass-ink-bottom));
+      box-shadow:
+        inset 0 1px 0.5px -0.25px rgba(255, 255, 255, 0.45),
+        inset 0 -1px 0.5px -0.25px rgba(255, 255, 255, 0.2),
+        0 0 0 0.5px var(--mk-glass-glass-edge),
+        var(--mk-glass-shadow-glass);
+      color: var(--mk-glass-ink-foreground);
+    }
+    &[data-variant="danger"] {
+      background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--mk-glass-danger-background) 96%, white),
+        var(--mk-glass-danger-background)
+      );
+      box-shadow:
+        inset 0 1px 0.5px -0.25px rgba(255, 255, 255, 0.6),
+        inset 0 -1px 0.5px -0.25px rgba(255, 255, 255, 0.35),
+        0 0 0 0.5px color-mix(in srgb, var(--mk-glass-danger-background) 60%, transparent),
+        var(--mk-glass-shadow-glass);
+      color: var(--mk-glass-danger-foreground);
+    }
+    &[data-variant="surface"] {
+      color: var(--mk-glass-fg-primary);
+    }
+    &[data-variant="ghost"] {
+      background: transparent;
+      box-shadow: none;
+      color: var(--mk-glass-action-text);
+    }
+    &[data-part="root"][data-state="completed"] {
+      background: var(--mk-glass-success-background);
+      color: #fff;
+    }
+    &[data-part="root"][data-state="pending"] {
+      cursor: progress;
+    }
+    &[data-part="root"][data-disabled="true"] {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    &[data-part="root"]:focus-visible {
+      outline: 2px solid var(--mk-glass-accent);
+      outline-offset: 2px;
+    }
+
+    /* The glass lights up while it is held. */
+    &[data-part="root"]::after {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        circle 90px,
+        var(--mk-glass-glass-glow),
+        transparent
+      );
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 500ms ease;
+      content: "";
+    }
+    &[data-part="root"]:active:not([data-disabled="true"], [aria-disabled="true"]) {
+      scale: var(--mk-glass-lift);
+      transition-duration: var(--mk-glass-spring-press-dur), 100ms;
+      transition-timing-function: var(--mk-glass-spring-press), ease;
+
+      &::after {
+        opacity: 1;
+        transition-duration: 100ms;
+      }
+      & > [data-part="label"] {
+        opacity: 0.6;
+        transition-duration: 100ms;
+      }
+    }
+
+    &[data-part="label"] {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 400ms ease;
+
+      &[data-concealed] {
+        opacity: 0;
+      }
+    }
+    &[data-part="spinner"] {
+      position: absolute;
+      inline-size: 18px;
+      block-size: 18px;
+      background: conic-gradient(color-mix(in srgb, currentColor 20%, transparent), currentColor);
+      mask:
+        radial-gradient(closest-side, transparent 48%, #000 50%),
+        repeating-conic-gradient(from -8deg, #000 0 16deg, transparent 17deg 44deg, #000 45deg);
+      mask-composite: intersect;
+      animation: mk-glass-spin 800ms steps(8) infinite;
+
+      &[data-inline] {
+        position: static;
+      }
+    }
+  }
+
+  /* Glass never lies on glass: in a panel, a plain button is a fill. */
+  [data-mk-design="glass"] [data-floating] [data-scope="button"][data-part="root"][data-variant="surface"],
+  [data-mk-design="glass"] [data-scope="dialog"][data-part="content"] [data-scope="button"][data-part="root"][data-variant="surface"],
+  [data-mk-design="glass"] [data-scope="toast"] [data-scope="button"][data-part="root"][data-variant="surface"] {
+    background: var(--mk-glass-well-strong);
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  @media (hover: hover) {
+    [data-mk-design="glass"] [data-scope="button"][data-part="root"] {
+      &[data-variant="ghost"]:hover:not([data-disabled="true"], [aria-disabled="true"]) {
+        background: var(--mk-glass-well);
+      }
+      &:not([data-variant="ghost"]):hover:not([data-disabled="true"], [aria-disabled="true"], :active)::after {
+        opacity: 0.35;
+      }
+    }
+  }
+  @media (pointer: coarse) {
+    [data-mk-design="glass"] [data-scope="button"][data-part="root"]:not([data-size]),
+    [data-mk-design="glass"] [data-scope="button"][data-part="root"][data-size="md"] {
+      block-size: 44px;
+      font-size: 17px;
+      line-height: 22px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="glass"] [data-scope="button"][data-part="root"] {
+      --mk-glass-lift: 1;
+      transition: opacity 200ms ease;
+    }
+    [data-mk-design="glass"] [data-scope="button"][data-part="spinner"] {
+      animation-duration: 2.4s;
+    }
+  }
+
+  @keyframes mk-glass-spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+}
