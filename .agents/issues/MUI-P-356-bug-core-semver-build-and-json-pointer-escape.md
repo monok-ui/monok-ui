@@ -2,7 +2,7 @@
 
 - **Status:** closed
 - **Closed:** 2026-12-26
-- **Commit:** pending-commit
+- **Commit:** fa84347
 - **Type:** bug
 - **Owner:** parent
 - **Created:** 2026-12-26

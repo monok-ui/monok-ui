@@ -1,8 +1,8 @@
-# MUI-P-349: OSS Benchmark 鈥?Wave 69 (InputGroup, Delayed Spinner, Design Pack Distinction)
+# MUI-P-349: OSS Benchmark 閳?Wave 69 (InputGroup, Delayed Spinner, Design Pack Distinction)
 
 - **Status:** closed
 - **Closed:** 2026-12-26
-- **Commit:** pending-commit
+- **Commit:** fa84347
 - **Type:** docs
 - **Owner:** parent
 - **Created:** 2026-12-26

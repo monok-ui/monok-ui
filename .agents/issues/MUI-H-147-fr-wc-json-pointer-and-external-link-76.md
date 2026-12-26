@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: fa84347
 
 ## Summary
 Added 2 non-destructive Light DOM Web Components to `packages/wc/` (`74 -> 76` elements), each with `/register` side-effect subpath export in `packages/wc/package.json` and exported from `packages/wc/src/index.ts`, plus unit tests in `packages/wc/src/wc.test.ts` (187 -> **194** passed):

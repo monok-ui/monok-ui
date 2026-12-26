@@ -1,8 +1,8 @@
-# MUI-P-352: Core Wave 69 (`input-group`, `spinner` 鈥?138 Subpaths)
+# MUI-P-352: Core Wave 69 (`input-group`, `spinner` 閳?138 Subpaths)
 
 - **Status:** closed
 - **Closed:** 2026-12-26
-- **Commit:** pending-commit
+- **Commit:** fa84347
 - **Type:** fr
 - **Owner:** parent
 - **Created:** 2026-12-26

@@ -1,8 +1,8 @@
-# MUI-P-354: Native Module #39 (`MonokHttpHeaderService` 鈥?RFC 9110 Safe HTTP Header & Cache-Control)
+# MUI-P-354: Native Module #39 (`MonokHttpHeaderService` 閳?RFC 9110 Safe HTTP Header & Cache-Control)
 
 - **Status:** closed
 - **Closed:** 2026-12-26
-- **Commit:** pending-commit
+- **Commit:** fa84347
 - **Type:** fr
 - **Owner:** parent
 - **Created:** 2026-12-26
