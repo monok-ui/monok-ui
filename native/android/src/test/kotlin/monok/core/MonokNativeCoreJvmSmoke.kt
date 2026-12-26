@@ -364,5 +364,21 @@ fun main() {
     assertEq("wcag-pick-dark-bg", "#FFFFFF", MonokContrastService.pickReadableInk("#10131A"))
     assertEq("wcag-pick-light-bg", "#10131A", MonokContrastService.pickReadableInk("#F4F6FA"))
 
-    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=170")
+    // Strict ISO date validator (#30 milestone)
+    assertEq("date-leap-ok", true, MonokDateFormatService.parseIsoDate("2024-02-29").isValid)
+    assertEq("date-nonleap-no", false, MonokDateFormatService.parseIsoDate("2026-02-29").isValid)
+    assertEq("date-rollover-no", false, MonokDateFormatService.parseIsoDate("2026-02-31").isValid)
+    assertEq("date-day-ok", 26, MonokDateFormatService.parseIsoDate("2026-12-26").day)
+    assertEq("date-bucket-today", MonokDayBucket.TODAY, MonokDateFormatService.classifyDayOffset(0))
+    assertEq("date-bucket-tmrw", MonokDayBucket.TOMORROW, MonokDateFormatService.classifyDayOffset(1))
+
+    // Privacy mask service (#31)
+    assertEq("mask-last4", "•••• 1234", MonokPrivacyMaskService.maskLast4("4242424242421234"))
+    assertEq("mask-short-last4", "••••", MonokPrivacyMaskService.maskLast4("1234"))
+    assertEq("mask-email", "a***@monok.ui", MonokPrivacyMaskService.maskEmail("alice@monok.ui"))
+    assertEq("mask-email-1", "*@monok.ui", MonokPrivacyMaskService.maskEmail("a@monok.ui"))
+    assertEq("mask-secret", "sk_••••1234", MonokPrivacyMaskService.maskSecret("sk_live_abcdefgh1234"))
+    assertEq("mask-short-secret", "•••••", MonokPrivacyMaskService.maskSecret("short"))
+
+    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=182")
 }

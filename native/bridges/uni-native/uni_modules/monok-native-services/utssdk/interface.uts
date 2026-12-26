@@ -363,3 +363,15 @@ export type ContrastReport = {
 };
 
 export type ComputeContrastRatio = (fgHex: string, bgHex: string) => ContrastReport | null;
+
+export type ParsedIsoDate = {
+  isValid: boolean;
+  year: number;
+  month: number;
+  day: number;
+  canonical: string | null;
+};
+
+export type ParseIsoDate = (raw: string) => ParsedIsoDate;
+
+export type MaskPrivacyValue = (kind: 'last4' | 'email' | 'secret', raw: string) => string;

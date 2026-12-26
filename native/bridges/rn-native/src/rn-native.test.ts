@@ -20,8 +20,10 @@ import {
   getNativeNetworkSnapshot,
   getNativePermissionStatus,
   isNativeServiceAvailable,
+  maskPrivacyValue,
   openSafeExternalUrl,
   parseSafeDeepLink,
+  parseStrictIsoDate,
   presentNativeActionSheet,
   presentNativeAlert,
   presentNativeDatePicker,
@@ -837,5 +839,19 @@ describe('@monok-ui/rn-native', () => {
     expect(getNativeContrastReport('#bad', '#FFFFFF', null)?.meetsAA).toBe(false);
     expect(getNativeContrastReport('not-a-color', '#FFFFFF', null)).toBeNull();
     expect(getNativeContrastReport('12345z', '#FFFFFF', null)).toBeNull();
+  });
+
+  it('validates strict Gregorian ISO dates without calendar rollover (#30 milestone)', () => {
+    expect(parseStrictIsoDate('2024-02-29', null)).toMatchObject({ isValid: true, day: 29, usedNative: false });
+    expect(parseStrictIsoDate('2026-02-29', null).isValid).toBe(false);
+    expect(parseStrictIsoDate('2026-02-31', null).isValid).toBe(false);
+    expect(parseStrictIsoDate('2026-12-26', null)).toMatchObject({ isValid: true, year: 2026, month: 12, day: 26 });
+  });
+
+  it('masks last4, email, and secret tokens consistently with MonokPrivacyMaskService', () => {
+    expect(maskPrivacyValue('last4', '4242424242421234', null)).toBe('•••• 1234');
+    expect(maskPrivacyValue('email', 'alice@monok.ui', null)).toBe('a***@monok.ui');
+    expect(maskPrivacyValue('secret', 'sk_live_abcdefgh1234', null)).toBe('sk_••••1234');
+    expect(maskPrivacyValue('secret', 'short', null)).toBe('•••••');
   });
 });

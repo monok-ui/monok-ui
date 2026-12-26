@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   buildMpDesignClasses,
+  computeMpQuotaPercent,
   computeMpScrollSpyActive,
   createCarouselModel,
   createCountdownModel,
@@ -44,6 +45,7 @@ import {
   formatCompactNumber,
   formatCountdownTime,
   formatCurrency,
+  formatMpBytes,
   formatMpRelativeTime,
   formatMpShortcutBinding,
   formatMpStopwatchMs,
@@ -61,6 +63,8 @@ import {
   pointerMpAngleFromCenter,
   resolveMpNavigationRailMode,
   resolveMpStickyElevation,
+  truncateMpEnd,
+  truncateMpMiddle,
   validateField,
   validateForm,
 } from './index.js';
@@ -3190,5 +3194,69 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     unsub();
     model.toggle('q');
     expect(seen).toEqual([1]);
+  });
+
+  it('formats IEC and SI byte sizes with boundary rounding in formatMpBytes', () => {
+    expect(formatMpBytes(0)).toBe('0 B');
+    expect(formatMpBytes(512)).toBe('512 B');
+    expect(formatMpBytes(1536)).toBe('1.5 KiB');
+    expect(formatMpBytes(1500, { standard: 'si' })).toBe('1.5 KB');
+    expect(formatMpBytes(1024 * 1024 * 2.345, { standard: 'iec', decimals: 2 })).toBe('2.35 MiB');
+    expect(formatMpBytes(1024 * 1024 - 1, { standard: 'iec', decimals: 1 })).toBe('1.0 MiB');
+    expect(formatMpBytes(1000 * 1000 - 1, { standard: 'si', decimals: 1 })).toBe('1.0 MB');
+  });
+
+  it('guards non-finite, negative, and extreme decimals in formatMpBytes', () => {
+    expect(formatMpBytes(-1)).toBe('—');
+    expect(formatMpBytes(Number.NaN)).toBe('—');
+    expect(formatMpBytes(Number.POSITIVE_INFINITY, { fallback: 'N/A' })).toBe('N/A');
+    expect(formatMpBytes(1024, { decimals: -5 })).toBe('1.0 KiB');
+    expect(formatMpBytes(2048, { decimals: 10 })).toBe('2.000000 KiB');
+  });
+
+  it('computes clamped storage quota percentages in computeMpQuotaPercent', () => {
+    expect(computeMpQuotaPercent(50, 200)).toBe(25);
+    expect(computeMpQuotaPercent(1, 3, 2)).toBe(33.33);
+    expect(computeMpQuotaPercent(250, 200)).toBe(100);
+    expect(computeMpQuotaPercent(-10, 100)).toBe(0);
+    expect(computeMpQuotaPercent(10, 0)).toBe(0);
+    expect(computeMpQuotaPercent(Number.NaN, 100)).toBe(0);
+    expect(computeMpQuotaPercent(10, Number.POSITIVE_INFINITY)).toBe(0);
+  });
+
+  it('handles zero-decimal rounding edge cases in computeMpQuotaPercent', () => {
+    expect(computeMpQuotaPercent(0, 1024)).toBe(0);
+    expect(computeMpQuotaPercent(75, 100, -1)).toBe(75);
+    expect(computeMpQuotaPercent(1, 3, 8)).toBe(33.3333);
+  });
+
+  it('truncates end strings safely without splitting Unicode surrogate pairs in truncateMpEnd', () => {
+    expect(truncateMpEnd('hello', 10)).toBe('hello');
+    expect(truncateMpEnd('hello world', 6)).toBe('hello…');
+    expect(truncateMpEnd('😀😁😂😃😄', 4)).toBe('😀😁😂…');
+    expect(truncateMpEnd('abcdef', 5, { ellipsis: '...' })).toBe('ab...');
+  });
+
+  it('handles empty and tiny limits cleanly in truncateMpEnd', () => {
+    expect(truncateMpEnd('', 5)).toBe('');
+    expect(truncateMpEnd('abc', 0)).toBe('');
+    expect(truncateMpEnd('abc', Number.NaN)).toBe('');
+    expect(truncateMpEnd('abcdef', 2, { ellipsis: '...' })).toBe('..');
+    expect(truncateMpEnd('abcdef', 1)).toBe('…');
+  });
+
+  it('truncates middle strings preserving extension and Unicode code points in truncateMpMiddle', () => {
+    expect(truncateMpMiddle('short.txt', 20)).toBe('short.txt');
+    expect(truncateMpMiddle('report-2026-final.tar.gz', 14, { keepEnd: 6 })).toBe('report-…tar.gz');
+    expect(truncateMpMiddle('😀😁😂😃😄😅😆', 5, { keepEnd: 2 })).toBe('😀😁…😅😆');
+    expect(truncateMpMiddle('abcdefghij', 6)).toBe('abc…ij');
+  });
+
+  it('guards empty, non-positive, and oversized keepEnd bounds in truncateMpMiddle', () => {
+    expect(truncateMpMiddle('', 10)).toBe('');
+    expect(truncateMpMiddle('abcdef', 0)).toBe('');
+    expect(truncateMpMiddle('abcdef', -3)).toBe('');
+    expect(truncateMpMiddle('abcdef', 4, { keepEnd: 0 })).toBe('abc…');
+    expect(truncateMpMiddle('abcdef', 5, { keepEnd: 99 })).toBe('a…def');
   });
 });

@@ -38,14 +38,15 @@ Every element in `@monok-ui/wc` is a **non-destructive Light DOM enhancer**:
 | `copy-steps-demo.html` | Standalone HTML + ES modules (zero `backdrop-filter`, `idle → copied | error` clipboard feedback with `aria-live="polite"`, linear/non-linear progressbar with logical `inlineSize` fill & `done|current|upcoming` states) | `mk-wc-copy-feedback`, `mk-wc-steps-progress` |
 | `scrollspy-actionbar-demo.html` | Standalone HTML + ES modules (zero `backdrop-filter`, scroll-spy `aria-current="location"` with short trailing bottom-snap & bulk-selection action bar auto-hide/clear) | `mk-wc-scroll-spy`, `mk-wc-action-bar` |
 | `sticky-stepper-demo.html` | Standalone HTML + ES modules (zero `backdrop-filter`, asymmetric scroll hysteresis `enter-px`/`exit-px` & linear-guarded stepper nav with disabled skipping) | `mk-wc-sticky-header`, `mk-wc-stepper-nav` |
+| `filesize-chord-demo.html` | Standalone HTML + ES modules (zero `backdrop-filter`, IEC/SI tabular byte formatting & non-destructive mac/other chord keycaps) | `mk-wc-file-size`, `mk-wc-shortcut-chord` |
 
-## All Available `@monok-ui/wc` Elements (64 Total)
+## All Available `@monok-ui/wc` Elements (66 Total)
 
 Every element ships a class export (`@monok-ui/wc/<name>`) and an auto-register side-effect module (`@monok-ui/wc/<name>/register`):
 
 - **Actions & Form Controls**: `mk-wc-button`, `mk-wc-split-button`, `mk-wc-countdown-button`, `mk-wc-inline-confirm`, `mk-wc-action-bar`, `mk-wc-switch`, `mk-wc-checkbox`, `mk-wc-segment-group`, `mk-wc-slider`, `mk-wc-range-slider`, `mk-wc-angle-slider`, `mk-wc-color-area`, `mk-wc-rating`, `mk-wc-number-input`, `mk-wc-password-input`, `mk-wc-password-strength`, `mk-wc-search-field`, `mk-wc-color-swatch-picker`, `mk-wc-shortcut-recorder`, `mk-wc-copy-button`, `mk-wc-copy-feedback`, `mk-wc-editable`, `mk-wc-fieldset`, `mk-wc-tag-input`, `mk-wc-time-field`, `mk-wc-history-controls`, `mk-wc-toolbar`, `mk-wc-reorder-list`, `mk-wc-read-more`
 - **Navigation & Multi-Step**: `mk-wc-tabs`, `mk-wc-accordion`, `mk-wc-disclosure-group`, `mk-wc-breadcrumbs`, `mk-wc-navigation-rail`, `mk-wc-sticky-header`, `mk-wc-scroll-spy`, `mk-wc-grid-list`, `mk-wc-carousel`, `mk-wc-marquee`, `mk-wc-wizard`, `mk-wc-stepper-nav`, `mk-wc-steps-bar`, `mk-wc-steps-progress`, `mk-wc-scroll-area`
-- **Display & Feedback**: `mk-wc-badge`, `mk-wc-tag`, `mk-wc-avatar-group`, `mk-wc-progress`, `mk-wc-meter`, `mk-wc-countdown`, `mk-wc-stopwatch`, `mk-wc-timeline`, `mk-wc-code-block`, `mk-wc-json-tree`, `mk-wc-notice-bar`, `mk-wc-callout`, `mk-wc-empty-state`, `mk-wc-live-region`, `mk-wc-error-summary`, `mk-wc-kbd-shortcut`, `mk-wc-metric-tile`
+- **Display & Feedback**: `mk-wc-badge`, `mk-wc-tag`, `mk-wc-avatar-group`, `mk-wc-progress`, `mk-wc-meter`, `mk-wc-countdown`, `mk-wc-stopwatch`, `mk-wc-file-size`, `mk-wc-timeline`, `mk-wc-code-block`, `mk-wc-json-tree`, `mk-wc-notice-bar`, `mk-wc-callout`, `mk-wc-empty-state`, `mk-wc-live-region`, `mk-wc-error-summary`, `mk-wc-kbd-shortcut`, `mk-wc-shortcut-chord`, `mk-wc-metric-tile`
 - **Overlays**: `mk-wc-dialog`, `mk-wc-alert-dialog`, `mk-wc-tooltip`
 
 See [`packages/wc/README.md`](../../packages/wc/README.md) for the complete subpath export table and usage snippets.
@@ -75,6 +76,7 @@ npx serve .
 # http://localhost:3000/examples/interop/copy-steps-demo.html
 # http://localhost:3000/examples/interop/scrollspy-actionbar-demo.html
 # http://localhost:3000/examples/interop/sticky-stepper-demo.html
+# http://localhost:3000/examples/interop/filesize-chord-demo.html
 ```
 
 > Direct `file://` URLs block ES module imports in browsers due to CORS; always serve over HTTP.

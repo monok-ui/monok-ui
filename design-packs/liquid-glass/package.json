@@ -55,7 +55,9 @@
     "./scroll-spy.css": "./dist/scroll-spy.css",
     "./action-bar.css": "./dist/action-bar.css",
     "./sticky-header.css": "./dist/sticky-header.css",
-    "./stepper-nav.css": "./dist/stepper-nav.css"
+    "./stepper-nav.css": "./dist/stepper-nav.css",
+    "./file-size.css": "./dist/file-size.css",
+    "./shortcut-chord.css": "./dist/shortcut-chord.css"
   },
   "files": [
     "dist",

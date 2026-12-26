@@ -513,5 +513,24 @@ public final class MonokRnNativeModule: Module {
                 "meetsAAA": report.meetsAAA
             ]
         }
+
+        Function("parseIsoDate") { (raw: String) -> [String: Any] in
+            let parsed = MonokDateFormatService.parseIsoDate(raw)
+            return [
+                "isValid": parsed.isValid,
+                "year": parsed.year,
+                "month": parsed.month,
+                "day": parsed.day,
+                "canonical": parsed.canonical as Any
+            ]
+        }
+
+        Function("maskPrivacyValue") { (kind: String, raw: String) -> String in
+            switch kind {
+            case "last4": return MonokPrivacyMaskService.maskLast4(raw)
+            case "email": return MonokPrivacyMaskService.maskEmail(raw)
+            default: return MonokPrivacyMaskService.maskSecret(raw)
+            }
+        }
     }
 }

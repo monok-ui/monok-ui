@@ -534,5 +534,24 @@ class MonokRnNativeModule : Module() {
                 "meetsAAA" to report.meetsAAA
             )
         }
+
+        Function("parseIsoDate") { raw: String ->
+            val parsed = MonokDateFormatService.parseIsoDate(raw)
+            mapOf(
+                "isValid" to parsed.isValid,
+                "year" to parsed.year,
+                "month" to parsed.month,
+                "day" to parsed.day,
+                "canonical" to parsed.canonical
+            )
+        }
+
+        Function("maskPrivacyValue") { kind: String, raw: String ->
+            when (kind) {
+                "last4" -> MonokPrivacyMaskService.maskLast4(raw)
+                "email" -> MonokPrivacyMaskService.maskEmail(raw)
+                else -> MonokPrivacyMaskService.maskSecret(raw)
+            }
+        }
     }
 }

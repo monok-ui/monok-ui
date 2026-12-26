@@ -37,7 +37,7 @@ Use `compare_design_packs` (MCP) to summarize all registered Design Packs, artif
 ### 2. Inspect full manifest & verification records
 Call `get_component_manifest({ id })` or run `monok inspect <id>`:
 - Check `maturity` and `verificationTier` (`official | curated | verified | community`).
-- Inspect independent verification records (including Tahoe Swift 6.3.3 / Xcode 26.6 Simulator `30/30` warning-free milestone and Kotlin `android-36 -Werror` `170/170` JVM records across all **29** shared `MonokNativeCore` modules incl. `DeepLinkParser`, `StorageEnvelope`, and `Contrast` on `@monok/native-services`).
+- Inspect independent verification records (including Tahoe Swift 6.3.3 / Xcode 26.6 Simulator `32/32` warning-free and Kotlin `android-36 -Werror` `182/182` JVM records across all **31** shared `MonokNativeCore` modules incl. `Contrast`, `DateFormat`, and `PrivacyMask` on `@monok/native-services`).
 - Confirm `license === "MIT"` and verify platform boundaries (arbitrary-children overlays remain platform-owned; WeChat MP uses one `<page-container>` `OverlayHost` per page).
 
 ### 3. Plan installation impact

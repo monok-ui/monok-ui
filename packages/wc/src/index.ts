@@ -414,3 +414,17 @@ export {
   registerMonokStepperNav,
   type MonokStepperNavChangeDetail,
 } from './stepper-nav.js';
+export {
+  MONOK_FILE_SIZE_TAG,
+  MonokFileSizeElement,
+  formatMonokFileSize,
+  registerMonokFileSize,
+  type MonokFileSizeStandard,
+} from './file-size.js';
+export {
+  MONOK_SHORTCUT_CHORD_TAG,
+  MonokShortcutChordElement,
+  formatMonokShortcutChord,
+  registerMonokShortcutChord,
+  type MonokShortcutChordPlatform,
+} from './shortcut-chord.js';

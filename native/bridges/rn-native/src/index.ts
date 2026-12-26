@@ -344,6 +344,14 @@ export interface ContrastReport {
   meetsAAA: boolean;
 }
 
+export interface ParsedIsoDate {
+  isValid: boolean;
+  year: number;
+  month: number;
+  day: number;
+  canonical: string | null;
+}
+
 export interface MonokRnNativeModuleInterface {
   isAvailable(): boolean;
   triggerHaptic(style: HapticStyle): boolean;
@@ -393,6 +401,8 @@ export interface MonokRnNativeModuleInterface {
     maxUtf8Bytes?: number
   ): StorageEnvelopeCheck;
   computeContrastRatio?(fgHex: string, bgHex: string): ContrastReport | null;
+  parseIsoDate?(raw: string): ParsedIsoDate;
+  maskPrivacyValue?(kind: 'last4' | 'email' | 'secret', raw: string): string;
   addListener?(
     eventName: 'onActionSheetEvent',
     listener: (event: ActionSheetEvent) => void
@@ -1578,4 +1588,65 @@ export function getNativeContrastReport(
     meetsAAA: ratio >= 7.0,
     usedNative: false,
   };
+}
+
+/**
+ * Strict Gregorian ISO-8601 `YYYY-MM-DD` validator matching `MonokDateFormatService` (#30).
+ */
+export function parseStrictIsoDate(
+  raw: string,
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): ParsedIsoDate & { usedNative: boolean } {
+  if (isNativeServiceAvailable(bridge) && bridge?.parseIsoDate) {
+    try {
+      return { ...bridge.parseIsoDate(raw), usedNative: true };
+    } catch {
+      // Fall through to pure JS validator.
+    }
+  }
+  const trimmed = raw.trim();
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
+  if (!match) return { isValid: false, year: 0, month: 0, day: 0, canonical: null, usedNative: false };
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const isLeap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+  const maxDay =
+    month === 2 ? (isLeap ? 29 : 28) : [4, 6, 9, 11].includes(month) ? 30 : month >= 1 && month <= 12 ? 31 : 0;
+  if (year < 1 || month < 1 || month > 12 || day < 1 || day > maxDay) {
+    return { isValid: false, year: 0, month: 0, day: 0, canonical: null, usedNative: false };
+  }
+  return { isValid: true, year, month, day, canonical: trimmed, usedNative: false };
+}
+
+/**
+ * Privacy masking helper matching Swift/Kotlin `MonokPrivacyMaskService` (#31).
+ */
+export function maskPrivacyValue(
+  kind: 'last4' | 'email' | 'secret',
+  raw: string,
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): string {
+  if (isNativeServiceAvailable(bridge) && bridge?.maskPrivacyValue) {
+    try {
+      return bridge.maskPrivacyValue(kind, raw);
+    } catch {
+      // Fall through to pure JS masking.
+    }
+  }
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  if (kind === 'last4') {
+    const chars = Array.from(trimmed);
+    return chars.length <= 4 ? '•'.repeat(chars.length) : `•••• ${chars.slice(-4).join('')}`;
+  }
+  if (kind === 'email') {
+    const at = trimmed.indexOf('@');
+    if (at <= 0 || at >= trimmed.length - 1) return '•'.repeat(Math.max(4, Array.from(trimmed).length));
+    const local = Array.from(trimmed.slice(0, at));
+    return `${local.length <= 1 ? '*' : `${local[0]}***`}@${trimmed.slice(at + 1)}`;
+  }
+  const chars = Array.from(trimmed);
+  if (chars.length <= 9) return '•'.repeat(Math.max(4, chars.length));
+  return `${chars.slice(0, 3).join('')}••••${chars.slice(-4).join('')}`;
 }

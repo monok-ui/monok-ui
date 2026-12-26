@@ -206,6 +206,14 @@
     "./wave58": {
       "types": "./dist/wave58.d.ts",
       "import": "./dist/wave58.js"
+    },
+    "./wave59": {
+      "types": "./dist/wave59.d.ts",
+      "import": "./dist/wave59.js"
+    },
+    "./wave60": {
+      "types": "./dist/wave60.d.ts",
+      "import": "./dist/wave60.js"
     }
   },
   "scripts": {

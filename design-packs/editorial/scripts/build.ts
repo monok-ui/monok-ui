@@ -4805,6 +4805,88 @@ const stepperNavCss = `@layer monok.components {
 }
 `;
 
+const fileSizeCss = `@layer monok.components {
+  [data-mk-design="editorial"] [data-scope="file-size"][data-part="root"] {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: var(--mk-editorial-text-sm);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+    color: var(--mk-editorial-fg-primary);
+    white-space: nowrap;
+  }
+
+  [data-mk-design="editorial"] [data-scope="file-size"] [data-part="label"] {
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: var(--mk-editorial-text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--mk-editorial-fg-muted);
+  }
+
+  [data-mk-design="editorial"] [data-scope="file-size"] [data-part="value"] {
+    font-variant-numeric: tabular-nums;
+    color: var(--mk-editorial-fg-primary);
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="editorial"] [data-scope="file-size"][data-part="root"],
+    [data-mk-design="editorial"] [data-scope="file-size"] [data-part="value"] {
+      color: CanvasText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="file-size"] [data-part="label"] {
+      color: GrayText;
+    }
+  }
+}
+`;
+
+const shortcutChordCss = `@layer monok.components {
+  [data-mk-design="editorial"] [data-scope="shortcut-chord"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding-block: 2px;
+    padding-inline: 7px;
+    border: 1px solid var(--mk-editorial-border-strong);
+    border-radius: var(--mk-editorial-radius-badge);
+    background: var(--mk-editorial-surface);
+    color: var(--mk-editorial-fg-primary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: var(--mk-editorial-text-xs);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  [data-mk-design="editorial"] [data-scope="shortcut-chord"] [data-part="label"] {
+    color: inherit;
+    font-family: inherit;
+  }
+
+  [data-mk-design="editorial"] [data-scope="shortcut-chord"] [data-part="icon"] {
+    color: var(--mk-editorial-fg-muted);
+    font-size: 11px;
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="editorial"] [data-scope="shortcut-chord"][data-part="root"] {
+      background: Canvas;
+      color: CanvasText;
+      border-color: ButtonText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="shortcut-chord"] [data-part="icon"] {
+      color: CanvasText;
+    }
+  }
+}
+`;
+
 const parts: Record<string, string> = {
   'button.css': buttonCss,
   'card.css': cardCss,
@@ -4852,6 +4934,8 @@ const parts: Record<string, string> = {
   'action-bar.css': actionBarCss,
   'sticky-header.css': stickyHeaderCss,
   'stepper-nav.css': stepperNavCss,
+  'file-size.css': fileSizeCss,
+  'shortcut-chord.css': shortcutChordCss,
 };
 
 fs.writeFileSync(path.join(distDir, 'tokens.web.css'), compiled.webCss, 'utf8');
@@ -4864,4 +4948,4 @@ fs.writeFileSync(
   ['@layer monok.tokens, monok.components;', compiled.webCss, ...Object.values(parts)].join('\n'),
   'utf8'
 );
-console.log('[design-editorial] Built scoped editorial tokens & 46 component stylesheets (zero-blur, RTL logical, forced-colors).');
+console.log('[design-editorial] Built scoped editorial tokens & 48 component stylesheets (zero-blur, RTL logical, forced-colors).');

@@ -474,6 +474,22 @@
     "./shortcut-match": {
       "types": "./dist/machines/shortcut-match.d.ts",
       "import": "./dist/machines/shortcut-match.js"
+    },
+    "./url-query": {
+      "types": "./dist/machines/url-query.d.ts",
+      "import": "./dist/machines/url-query.js"
+    },
+    "./retry-backoff": {
+      "types": "./dist/machines/retry-backoff.d.ts",
+      "import": "./dist/machines/retry-backoff.js"
+    },
+    "./privacy-mask": {
+      "types": "./dist/machines/privacy-mask.d.ts",
+      "import": "./dist/machines/privacy-mask.js"
+    },
+    "./step-queue": {
+      "types": "./dist/machines/step-queue.d.ts",
+      "import": "./dist/machines/step-queue.js"
     }
   },
   "scripts": {

@@ -1,0 +1,29 @@
+/* Sculpted Solid — Wave 59: QueryParamBadge & RetryCountdownPill (49 CSS modules, zero-blur, RTL logical CSS, forced-colors) */
+
+[data-mk-design="solid"] [data-scope="query-param"][data-part="root"],
+[data-mk-design="solid"] [data-scope="retry-pill"][data-part="root"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-block: 3px;
+  padding-inline: 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: var(--mk-solid-surface-subtle, #f4f6fa);
+  color: var(--mk-solid-fg-primary, #10131a);
+  box-shadow: inset 0 0 0 1px var(--mk-solid-border-hairline, rgba(16, 19, 26, 0.1));
+}
+
+[data-mk-design="solid"] [data-scope="query-param"] [data-part="key"] {
+  color: var(--mk-solid-fg-secondary, #555e70);
+}
+
+@media (forced-colors: active) {
+  [data-mk-design="solid"] [data-scope="query-param"][data-part="root"],
+  [data-mk-design="solid"] [data-scope="retry-pill"][data-part="root"] {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+}

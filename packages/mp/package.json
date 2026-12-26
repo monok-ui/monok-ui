@@ -172,6 +172,14 @@
       "types": "./dist/batch-select.d.ts",
       "import": "./dist/batch-select.js"
     },
+    "./byte-format": {
+      "types": "./dist/byte-format.d.ts",
+      "import": "./dist/byte-format.js"
+    },
+    "./text-truncate": {
+      "types": "./dist/text-truncate.d.ts",
+      "import": "./dist/text-truncate.js"
+    },
     "./sfc/*": "./sfc/*"
   },
   "scripts": {

@@ -653,6 +653,26 @@
       "types": "./dist/stepper-nav-register.d.ts",
       "import": "./dist/stepper-nav-register.js",
       "default": "./dist/stepper-nav-register.js"
+    },
+    "./file-size": {
+      "types": "./dist/file-size.d.ts",
+      "import": "./dist/file-size.js",
+      "default": "./dist/file-size.js"
+    },
+    "./file-size/register": {
+      "types": "./dist/file-size-register.d.ts",
+      "import": "./dist/file-size-register.js",
+      "default": "./dist/file-size-register.js"
+    },
+    "./shortcut-chord": {
+      "types": "./dist/shortcut-chord.d.ts",
+      "import": "./dist/shortcut-chord.js",
+      "default": "./dist/shortcut-chord.js"
+    },
+    "./shortcut-chord/register": {
+      "types": "./dist/shortcut-chord-register.d.ts",
+      "import": "./dist/shortcut-chord-register.js",
+      "default": "./dist/shortcut-chord-register.js"
     }
   },
   "files": [

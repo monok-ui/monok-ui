@@ -662,4 +662,26 @@ final class MonokNativeCoreTests: XCTestCase {
         XCTAssertEqual(MonokContrastService.pickReadableInk(bgHex: "#F4F6FA"), "#10131A")
         XCTAssertNil(MonokContrastService.relativeLuminance(hex: "not-a-color"))
     }
+
+    func testDateFormatServiceRejectsCalendarRolloverAndClassifiesDayOffsets() {
+        XCTAssertTrue(MonokDateFormatService.parseIsoDate("2024-02-29").isValid)
+        XCTAssertFalse(MonokDateFormatService.parseIsoDate("2026-02-29").isValid)
+        XCTAssertFalse(MonokDateFormatService.parseIsoDate("2026-02-31").isValid)
+        XCTAssertFalse(MonokDateFormatService.parseIsoDate("2026-13-01").isValid)
+        XCTAssertEqual(MonokDateFormatService.parseIsoDate("2026-12-26").day, 26)
+        XCTAssertEqual(MonokDateFormatService.classifyDayOffset(deltaDays: 0), .today)
+        XCTAssertEqual(MonokDateFormatService.classifyDayOffset(deltaDays: 1), .tomorrow)
+        XCTAssertEqual(MonokDateFormatService.classifyDayOffset(deltaDays: -1), .yesterday)
+        XCTAssertEqual(MonokDateFormatService.classifyDayOffset(deltaDays: -5), .past)
+        XCTAssertEqual(MonokDateFormatService.classifyDayOffset(deltaDays: 7), .future)
+    }
+
+    func testPrivacyMaskServiceRedactsCardsEmailsAndTokens() {
+        XCTAssertEqual(MonokPrivacyMaskService.maskLast4("4242424242421234"), "•••• 1234")
+        XCTAssertEqual(MonokPrivacyMaskService.maskLast4("1234"), "••••")
+        XCTAssertEqual(MonokPrivacyMaskService.maskEmail("alice@monok.ui"), "a***@monok.ui")
+        XCTAssertEqual(MonokPrivacyMaskService.maskEmail("a@monok.ui"), "*@monok.ui")
+        XCTAssertEqual(MonokPrivacyMaskService.maskSecret("sk_live_abcdefgh1234"), "sk_••••1234")
+        XCTAssertEqual(MonokPrivacyMaskService.maskSecret("short"), "•••••")
+    }
 }

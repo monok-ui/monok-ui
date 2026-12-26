@@ -538,3 +538,32 @@ export const computeContrastRatio: ComputeContrastRatio = function (
 ): ContrastReport | null {
   return null;
 };
+
+export const parseIsoDate: ParseIsoDate = function (raw: string): ParsedIsoDate {
+  const trimmed = raw.trim();
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
+  if (!m) return { isValid: false, year: 0, month: 0, day: 0, canonical: null };
+  const year = parseInt(m[1], 10);
+  const month = parseInt(m[2], 10);
+  const day = parseInt(m[3], 10);
+  const isLeap = (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
+  const maxDay = month == 2 ? (isLeap ? 29 : 28) : [4, 6, 9, 11].includes(month) ? 30 : month >= 1 && month <= 12 ? 31 : 0;
+  if (year < 1 || month < 1 || month > 12 || day < 1 || day > maxDay) {
+    return { isValid: false, year: 0, month: 0, day: 0, canonical: null };
+  }
+  return { isValid: true, year, month, day, canonical: trimmed };
+};
+
+export const maskPrivacyValue: MaskPrivacyValue = function (kind: 'last4' | 'email' | 'secret', raw: string): string {
+  const trimmed = raw.trim();
+  if (trimmed.length == 0) return '';
+  if (kind == 'last4') {
+    return trimmed.length <= 4 ? '•'.repeat(trimmed.length) : '•••• ' + trimmed.slice(-4);
+  }
+  if (kind == 'email') {
+    const at = trimmed.indexOf('@');
+    if (at <= 0 || at >= trimmed.length - 1) return '•'.repeat(Math.max(4, trimmed.length));
+    return (at <= 1 ? '*' : trimmed[0] + '***') + '@' + trimmed.slice(at + 1);
+  }
+  return trimmed.length <= 9 ? '•'.repeat(Math.max(4, trimmed.length)) : trimmed.slice(0, 3) + '••••' + trimmed.slice(-4);
+};

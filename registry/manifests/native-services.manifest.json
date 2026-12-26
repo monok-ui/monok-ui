@@ -8,7 +8,7 @@
   "author": "Monok UI Core Team",
   "repository": "https://github.com/monok-ui/monok-ui",
   "ai": {
-    "summary": "Shared Swift/Kotlin MonokNativeCore services (29 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, AppMeta version/build/channel/semver, Battery level/state/low-battery threshold, Crypto SHA-256/UUID/CSPRNG, DeviceInfo brand/model/OS/emulator/formFactor, Accessibility screenReader/reduceMotion/boldText/fontScale, Keyboard IME inset/animation tracker, read-only PermissionStatus normalizer, safe DeepLinkParser URI validator, StorageEnvelope key/size/TTL validator, and WCAG 2.1 ContrastService exact 0.04045) bridged 29/29 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 30/30 warning-free tests milestone, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 170/170 JVM assertions) cores are verified live on macOS Tahoe.",
+    "summary": "Shared Swift/Kotlin MonokNativeCore services (31 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, AppMeta version/build/channel/semver, Battery level/state/low-battery threshold, Crypto SHA-256/UUID/CSPRNG, DeviceInfo brand/model/OS/emulator/formFactor, Accessibility screenReader/reduceMotion/boldText/fontScale, Keyboard IME inset/animation tracker, read-only PermissionStatus normalizer, safe DeepLinkParser URI validator, StorageEnvelope key/size/TTL validator, WCAG 2.1 ContrastService exact 0.04045, strict Gregorian ISO DateFormatService, and PrivacyMaskService PII/secret redactor) bridged 31/31 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 32/32 warning-free tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 182/182 JVM assertions) cores are verified live on macOS Tahoe.",
     "useWhen": [
       "Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program",
       "Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees"
@@ -149,16 +149,24 @@
           "target": "native/ios/Sources/MonokNativeCore/MonokContrastService.swift"
         },
         {
+          "source": "native/ios/Sources/MonokNativeCore/MonokDateFormatService.swift",
+          "target": "native/ios/Sources/MonokNativeCore/MonokDateFormatService.swift"
+        },
+        {
+          "source": "native/ios/Sources/MonokNativeCore/MonokPrivacyMaskService.swift",
+          "target": "native/ios/Sources/MonokNativeCore/MonokPrivacyMaskService.swift"
+        },
+        {
           "source": "native/ios/Sources/MonokNativeCore/MonokThemePayload.swift",
           "target": "native/ios/Sources/MonokNativeCore/MonokThemePayload.swift"
         }
       ],
       "nativeCapabilities": {
-        "optional": ["haptics", "uikit-action-sheet", "uikit-alert", "native-toast-queue", "iso-date-picker", "media-preview", "wheel-picker", "share-sheet", "clipboard", "biometric", "safe-linking", "network-status", "keep-awake", "screen-orientation", "device-state", "screen-brightness", "locale", "screen-security", "app-meta", "battery", "crypto", "device-info", "accessibility", "keyboard-insets", "permission-status", "deep-link-parser", "storage-envelope", "contrast-wcag"],
+        "optional": ["haptics", "uikit-action-sheet", "uikit-alert", "native-toast-queue", "iso-date-picker", "media-preview", "wheel-picker", "share-sheet", "clipboard", "biometric", "safe-linking", "network-status", "keep-awake", "screen-orientation", "device-state", "screen-brightness", "locale", "screen-security", "app-meta", "battery", "crypto", "device-info", "accessibility", "keyboard-insets", "permission-status", "deep-link-parser", "storage-envelope", "contrast-wcag", "date-format-iso", "privacy-mask"],
         "requiresNativeRebuild": true,
-        "fallback": "Verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, arm64+x86_64 iPhoneSimulator26.5.sdk, 30/30 warning-free swift test milestone incl. ContrastService #29); physical device check still required for stable."
+        "fallback": "Verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, arm64+x86_64 iPhoneSimulator26.5.sdk, 32/32 warning-free swift test passing across 31/31 modules incl. PrivacyMaskService); physical device check still required for stable."
       },
-      "features": ["haptics-service", "data-driven-action-sheet", "alert-service", "toast-queue", "date-picker-contract", "share-service", "clipboard-service", "biometric-service", "linking-service", "network-service", "keep-awake-service", "orientation-service", "device-state-service", "brightness-service", "locale-service", "screen-security-service", "app-meta-service", "battery-service", "crypto-service", "device-info-service", "accessibility-service", "keyboard-service", "permission-status-service", "deep-link-parser-service", "storage-envelope-service", "contrast-service", "theme-payload", "tahoe-simulator-verified"]
+      "features": ["haptics-service", "data-driven-action-sheet", "alert-service", "toast-queue", "date-picker-contract", "share-service", "clipboard-service", "biometric-service", "linking-service", "network-service", "keep-awake-service", "orientation-service", "device-state-service", "brightness-service", "locale-service", "screen-security-service", "app-meta-service", "battery-service", "crypto-service", "device-info-service", "accessibility-service", "keyboard-service", "permission-status-service", "deep-link-parser-service", "storage-envelope-service", "contrast-service", "date-format-service", "privacy-mask-service", "theme-payload", "tahoe-simulator-verified"]
     },
     {
       "id": "kotlin-android-core",
@@ -287,16 +295,24 @@
           "target": "native/android/src/main/kotlin/monok/core/MonokContrastService.kt"
         },
         {
+          "source": "native/android/src/main/kotlin/monok/core/MonokDateFormatService.kt",
+          "target": "native/android/src/main/kotlin/monok/core/MonokDateFormatService.kt"
+        },
+        {
+          "source": "native/android/src/main/kotlin/monok/core/MonokPrivacyMaskService.kt",
+          "target": "native/android/src/main/kotlin/monok/core/MonokPrivacyMaskService.kt"
+        },
+        {
           "source": "native/android/src/main/kotlin/monok/core/MonokThemePayload.kt",
           "target": "native/android/src/main/kotlin/monok/core/MonokThemePayload.kt"
         }
       ],
       "nativeCapabilities": {
-        "optional": ["haptics", "android-action-sheet", "android-alert", "native-toast-queue", "android-date-picker", "media-preview", "wheel-picker", "share-sheet", "clipboard", "biometric", "safe-linking", "network-status", "keep-awake", "screen-orientation", "device-state", "screen-brightness", "locale", "screen-security", "app-meta", "battery", "crypto", "device-info", "accessibility", "keyboard-insets", "permission-status", "deep-link-parser", "storage-envelope", "contrast-wcag"],
+        "optional": ["haptics", "android-action-sheet", "android-alert", "native-toast-queue", "android-date-picker", "media-preview", "wheel-picker", "share-sheet", "clipboard", "biometric", "safe-linking", "network-status", "keep-awake", "screen-orientation", "device-state", "screen-brightness", "locale", "screen-security", "app-meta", "battery", "crypto", "device-info", "accessibility", "keyboard-insets", "permission-status", "deep-link-parser", "storage-envelope", "contrast-wcag", "date-format-iso", "privacy-mask"],
         "requiresNativeRebuild": true,
-        "fallback": "Compiled cleanly on macOS Tahoe with kotlinc + JDK 17 + Android SDK 36 (android.jar, -Werror 0 warnings, 170/170 JVM assertions incl. ContrastService #29 parity); runtime check still required for stable."
+        "fallback": "Compiled cleanly on macOS Tahoe with kotlinc + JDK 17 + Android SDK 36 (android.jar, -Werror 0 warnings, 182/182 JVM assertions across 31/31 modules incl. PrivacyMaskService); runtime check still required for stable."
       },
-      "features": ["haptics-service", "data-driven-action-sheet", "alert-service", "toast-queue", "date-picker-service", "share-service", "clipboard-service", "biometric-service", "linking-service", "network-service", "keep-awake-service", "orientation-service", "device-state-service", "brightness-service", "locale-service", "screen-security-service", "app-meta-service", "battery-service", "crypto-service", "device-info-service", "accessibility-service", "keyboard-service", "permission-status-service", "deep-link-parser-service", "storage-envelope-service", "contrast-service", "theme-payload", "android-sdk36-bytecode-verified"]
+      "features": ["haptics-service", "data-driven-action-sheet", "alert-service", "toast-queue", "date-picker-service", "share-service", "clipboard-service", "biometric-service", "linking-service", "network-service", "keep-awake-service", "orientation-service", "device-state-service", "brightness-service", "locale-service", "screen-security-service", "app-meta-service", "battery-service", "crypto-service", "device-info-service", "accessibility-service", "keyboard-service", "permission-status-service", "deep-link-parser-service", "storage-envelope-service", "contrast-service", "date-format-service", "privacy-mask-service", "theme-payload", "android-sdk36-bytecode-verified"]
     },
     {
       "id": "rn-expo-ios",
@@ -312,11 +328,11 @@
         "version": "^0.2.0"
       },
       "nativeCapabilities": {
-        "optional": ["haptics", "action-sheet", "alert", "date-picker", "share-sheet", "clipboard", "biometric", "safe-linking", "network-status", "keep-awake", "screen-orientation", "device-state", "screen-brightness", "locale", "screen-security", "app-meta", "battery", "crypto", "device-info", "accessibility", "keyboard-insets", "permission-status", "deep-link-parser", "storage-envelope", "contrast-wcag"],
+        "optional": ["haptics", "action-sheet", "alert", "date-picker", "share-sheet", "clipboard", "biometric", "safe-linking", "network-status", "keep-awake", "screen-orientation", "device-state", "screen-brightness", "locale", "screen-security", "app-meta", "battery", "crypto", "device-info", "accessibility", "keyboard-insets", "permission-status", "deep-link-parser", "storage-envelope", "contrast-wcag", "date-format-iso", "privacy-mask"],
         "requiresNativeRebuild": true,
-        "fallback": "Experimental — pending Tahoe Xcode live build; JS adapters (29/29 parity) degrade gracefully without throwing when absent."
+        "fallback": "Experimental — pending Tahoe Xcode live build; JS adapters (31/31 parity) degrade gracefully without throwing when absent."
       },
-      "features": ["expo-modules-bridge", "haptics-service", "data-driven-action-sheet", "alert-helper", "date-picker-helper", "share-helper", "clipboard-helper", "biometric-helper", "linking-helper", "network-helper", "keep-awake-helper", "orientation-helper", "device-state-helper", "brightness-helper", "locale-helper", "screen-security-helper", "app-meta-helper", "battery-helper", "crypto-helper", "device-info-helper", "accessibility-helper", "keyboard-helper", "permission-status-helper", "deep-link-parser-helper", "storage-envelope-helper", "contrast-helper"]
+      "features": ["expo-modules-bridge", "haptics-service", "data-driven-action-sheet", "alert-helper", "date-picker-helper", "share-helper", "clipboard-helper", "biometric-helper", "linking-helper", "network-helper", "keep-awake-helper", "orientation-helper", "device-state-helper", "brightness-helper", "locale-helper", "screen-security-helper", "app-meta-helper", "battery-helper", "crypto-helper", "device-info-helper", "accessibility-helper", "keyboard-helper", "permission-status-helper", "deep-link-parser-helper", "storage-envelope-helper", "contrast-helper", "date-format-helper", "privacy-mask-helper"]
     },
     {
       "id": "uni-uts-mp-weixin",

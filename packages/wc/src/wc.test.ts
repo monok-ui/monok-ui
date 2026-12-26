@@ -24,6 +24,7 @@ import {
   MONOK_EMPTY_STATE_TAG,
   MONOK_ERROR_SUMMARY_TAG,
   MONOK_FIELDSET_TAG,
+  MONOK_FILE_SIZE_TAG,
   MONOK_GRID_LIST_TAG,
   MONOK_HISTORY_CONTROLS_TAG,
   MONOK_INLINE_CONFIRM_TAG,
@@ -47,6 +48,7 @@ import {
   MONOK_SCROLL_SPY_TAG,
   MONOK_SEARCH_FIELD_TAG,
   MONOK_SEGMENT_GROUP_TAG,
+  MONOK_SHORTCUT_CHORD_TAG,
   MONOK_SHORTCUT_RECORDER_TAG,
   MONOK_SLIDER_TAG,
   MONOK_SPLIT_BUTTON_TAG,
@@ -87,7 +89,10 @@ import {
   registerMonokEditable,
   registerMonokEmptyState,
   registerMonokErrorSummary,
+  formatMonokFileSize,
+  formatMonokShortcutChord,
   registerMonokFieldset,
+  registerMonokFileSize,
   registerMonokGridList,
   registerMonokHistoryControls,
   registerMonokInlineConfirm,
@@ -111,6 +116,7 @@ import {
   registerMonokScrollSpy,
   registerMonokSearchField,
   registerMonokSegmentGroup,
+  registerMonokShortcutChord,
   registerMonokShortcutRecorder,
   registerMonokSlider,
   registerMonokSplitButton,
@@ -165,6 +171,7 @@ import {
   type MonokEmptyStateElement,
   type MonokErrorSummaryElement,
   type MonokFieldsetElement,
+  type MonokFileSizeElement,
   type MonokGridListActivateDetail,
   type MonokGridListElement,
   type MonokGridListSelectionChangeDetail,
@@ -198,6 +205,7 @@ import {
   type MonokReorderListElement,
   type MonokScrollAreaElement,
   type MonokScrollSpyActiveChangeDetail,
+  type MonokShortcutChordElement,
   type MonokScrollSpyElement,
   type MonokSearchClearDetail,
   type MonokSearchFieldElement,
@@ -6186,5 +6194,165 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     el.remove();
     el.setAttribute('current-index', '3');
     expect(el.getAttribute('data-current-index')).toBe('0');
+  });
+
+  it('formats IEC and SI byte counts with tabular numerals on mk-wc-file-size', () => {
+    registerMonokFileSize();
+    const el = document.createElement(MONOK_FILE_SIZE_TAG) as MonokFileSizeElement;
+    el.setAttribute('bytes', '1536');
+    document.body.appendChild(el);
+
+    expect(el.getAttribute('data-scope')).toBe('file-size');
+    expect(el.getAttribute('data-standard')).toBe('iec');
+    expect(el.style.fontVariantNumeric).toBe('tabular-nums');
+    expect(el.textContent).toBe('1.5 KiB');
+    expect(el.getAttribute('data-formatted')).toBe('1.5 KiB');
+
+    el.setAttribute('standard', 'si');
+    el.setAttribute('bytes', '1500');
+    el.setAttribute('decimals', '2');
+    expect(el.textContent).toBe('1.50 KB');
+    expect(el.formatted).toBe('1.50 KB');
+  });
+
+  it('guards non-finite and negative values and preserves host children when bytes is missing on mk-wc-file-size', () => {
+    registerMonokFileSize();
+    const el = document.createElement(MONOK_FILE_SIZE_TAG) as MonokFileSizeElement;
+    const fallback = document.createElement('span');
+    fallback.textContent = 'Unknown size';
+    el.appendChild(fallback);
+    document.body.appendChild(el);
+
+    // Missing bytes preserves host child node
+    expect(el.firstChild).toBe(fallback);
+    expect(fallback.textContent).toBe('Unknown size');
+    expect(el.hasAttribute('data-formatted')).toBe(false);
+
+    // Invalid/negative bytes ignored and do not wipe fallback child
+    el.setAttribute('bytes', '-100');
+    expect(el.bytes).toBeNull();
+    expect(el.firstChild).toBe(fallback);
+    el.setAttribute('bytes', 'NaN');
+    expect(el.bytes).toBeNull();
+    expect(el.firstChild).toBe(fallback);
+
+    // Helper returns empty string on invalid inputs and promotes boundary rounding
+    expect(formatMonokFileSize(-1)).toBe('');
+    expect(formatMonokFileSize(Number.POSITIVE_INFINITY)).toBe('');
+    expect(formatMonokFileSize(1024 * 1024 - 1, 'iec', 1)).toBe('1.0 MiB');
+  });
+
+  it('updates [data-part="value"] non-destructively and clamps decimals on mk-wc-file-size', () => {
+    registerMonokFileSize();
+    const el = document.createElement(MONOK_FILE_SIZE_TAG) as MonokFileSizeElement;
+    const label = document.createElement('span');
+    label.setAttribute('data-part', 'label');
+    label.textContent = 'Bundle: ';
+    const value = document.createElement('span');
+    value.setAttribute('data-part', 'value');
+    el.append(label, value);
+    el.setAttribute('bytes', '512');
+    el.setAttribute('decimals', '12');
+    document.body.appendChild(el);
+
+    expect(el.children[0]).toBe(label);
+    expect(el.children[1]).toBe(value);
+    expect(el.decimals).toBe(6);
+    expect(value.textContent).toBe('512 B');
+
+    el.setAttribute('bytes', '2097152');
+    el.setAttribute('decimals', '0');
+    expect(value.textContent).toBe('2 MiB');
+  });
+
+  it('guards disconnected attributeChangedCallback and registers idempotently on mk-wc-file-size', () => {
+    expect(registerMonokFileSize()).toBe(false);
+    const el = document.createElement(MONOK_FILE_SIZE_TAG) as MonokFileSizeElement;
+    el.setAttribute('bytes', '1024');
+    expect(el.getAttribute('data-scope')).toBeNull();
+    expect(el.textContent).toBe('');
+
+    document.body.appendChild(el);
+    expect(el.getAttribute('data-scope')).toBe('file-size');
+    expect(el.textContent).toBe('1.0 KiB');
+
+    el.remove();
+    el.setAttribute('bytes', '2048');
+    expect(el.textContent).toBe('1.0 KiB');
+  });
+
+  it('formats Mod+Shift+K for mac and other platforms on mk-wc-shortcut-chord', () => {
+    registerMonokShortcutChord();
+    const el = document.createElement(MONOK_SHORTCUT_CHORD_TAG) as MonokShortcutChordElement;
+    el.setAttribute('chord', 'Mod+Shift+K');
+    el.setAttribute('platform', 'mac');
+    document.body.appendChild(el);
+
+    expect(el.getAttribute('data-scope')).toBe('shortcut-chord');
+    expect(el.getAttribute('data-platform')).toBe('mac');
+    expect(el.textContent).toBe('⇧⌘K');
+    expect(el.formatted).toBe('⇧⌘K');
+
+    el.setAttribute('platform', 'other');
+    expect(el.textContent).toBe('Ctrl+Shift+K');
+    expect(el.getAttribute('data-formatted')).toBe('Ctrl+Shift+K');
+  });
+
+  it('updates [data-part="label"] non-destructively without replacing sibling icons on mk-wc-shortcut-chord', () => {
+    registerMonokShortcutChord();
+    const el = document.createElement(MONOK_SHORTCUT_CHORD_TAG) as MonokShortcutChordElement;
+    el.setAttribute('chord', 'Alt+Enter');
+    el.setAttribute('platform', 'mac');
+    const icon = document.createElement('span');
+    icon.setAttribute('data-part', 'icon');
+    icon.textContent = '⌨';
+    const label = document.createElement('span');
+    label.setAttribute('data-part', 'label');
+    el.append(icon, label);
+    document.body.appendChild(el);
+
+    expect(el.children[0]).toBe(icon);
+    expect(el.children[1]).toBe(label);
+    expect(label.textContent).toBe('⌥↵');
+
+    el.setAttribute('platform', 'other');
+    expect(label.textContent).toBe('Alt+Enter');
+    expect(el.children[0]).toBe(icon);
+  });
+
+  it('preserves existing host children when chord is empty or invalid and supports helper formatting on mk-wc-shortcut-chord', () => {
+    registerMonokShortcutChord();
+    const el = document.createElement(MONOK_SHORTCUT_CHORD_TAG) as MonokShortcutChordElement;
+    const preset = document.createElement('kbd');
+    preset.textContent = 'Custom';
+    el.appendChild(preset);
+    document.body.appendChild(el);
+
+    expect(el.firstChild).toBe(preset);
+    expect(el.hasAttribute('data-formatted')).toBe(false);
+
+    // Modifier-only chord produces empty string and does not overwrite host
+    el.setAttribute('chord', 'Shift+');
+    expect(el.formatted).toBe('');
+    expect(el.firstChild).toBe(preset);
+    expect(formatMonokShortcutChord('Ctrl+Alt+Delete', 'mac')).toBe('⌃⌥⌦');
+    expect(formatMonokShortcutChord('Mod+Space', 'other')).toBe('Ctrl+Space');
+  });
+
+  it('guards disconnected attributeChangedCallback and registers idempotently on mk-wc-shortcut-chord', () => {
+    expect(registerMonokShortcutChord()).toBe(false);
+    const el = document.createElement(MONOK_SHORTCUT_CHORD_TAG) as MonokShortcutChordElement;
+    el.setAttribute('chord', 'Mod+K');
+    el.setAttribute('platform', 'mac');
+    expect(el.getAttribute('data-scope')).toBeNull();
+    expect(el.textContent).toBe('');
+
+    document.body.appendChild(el);
+    expect(el.getAttribute('data-scope')).toBe('shortcut-chord');
+    expect(el.textContent).toBe('⌘K');
+
+    el.remove();
+    el.setAttribute('platform', 'other');
+    expect(el.textContent).toBe('⌘K');
   });
 });

@@ -639,3 +639,20 @@ export const computeContrastRatio: ComputeContrastRatio = function (
     meetsAAA: report!.meetsAAA
   };
 };
+
+export const parseIsoDate: ParseIsoDate = function (raw: string): ParsedIsoDate {
+  const parsed = MonokDateFormatService.parseIsoDate(raw);
+  return {
+    isValid: parsed.isValid,
+    year: parsed.year,
+    month: parsed.month,
+    day: parsed.day,
+    canonical: parsed.canonical
+  };
+};
+
+export const maskPrivacyValue: MaskPrivacyValue = function (kind: 'last4' | 'email' | 'secret', raw: string): string {
+  if (kind == 'last4') return MonokPrivacyMaskService.maskLast4(raw);
+  if (kind == 'email') return MonokPrivacyMaskService.maskEmail(raw);
+  return MonokPrivacyMaskService.maskSecret(raw);
+};
