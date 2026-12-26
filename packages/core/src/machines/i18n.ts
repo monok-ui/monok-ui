@@ -36,6 +36,8 @@ export interface MonokMessages {
   showOptions: string;
   dismiss: string;
   notifications: string;
+  increase: string;
+  decrease: string;
 }
 
 const RTL_LANG_PREFIXES = new Set(['ar', 'he', 'fa', 'ur', 'yi', 'dv', 'ps', 'ku']);
@@ -77,6 +79,8 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     showOptions: 'Show options',
     dismiss: 'Dismiss',
     notifications: 'Notifications',
+    increase: 'Increase',
+    decrease: 'Decrease',
   },
   'zh-CN': {
     close: '关闭',
@@ -113,6 +117,8 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     showOptions: '显示选项',
     dismiss: '关闭',
     notifications: '通知',
+    increase: '增加',
+    decrease: '减少',
   },
   ar: {
     close: 'إغلاق',
@@ -150,6 +156,8 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     showOptions: 'عرض الخيارات',
     dismiss: 'إغلاق',
     notifications: 'الإشعارات',
+    increase: 'زيادة',
+    decrease: 'إنقاص',
   },
 };
 

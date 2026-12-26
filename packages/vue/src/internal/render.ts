@@ -35,6 +35,7 @@ const icon = (path: string) =>
 export const chevronIcon = () => icon('m4.5 6.5 3.5 3.5 3.5-3.5');
 export const checkIcon = () => icon('m3.5 8.5 3 3 6-7');
 export const minusIcon = () => icon('M4 8h8');
+export const plusIcon = () => icon('M4 8h8M8 4v8');
 export const closeIcon = () => icon('m4.5 4.5 7 7m0-7-7 7');
 
 export function fieldLabel(parts: FieldParts, label: SlotContent): VNode | null {

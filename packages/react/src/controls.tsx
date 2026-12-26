@@ -1,77 +1,18 @@
 'use client';
 
-import React, { useId, useRef, type ReactNode } from 'react';
 import {
   createPinInputMachine,
-  createSliderMachine,
   type PinInputProps as CorePinInputProps,
-  type SliderProps as CoreSliderProps,
 } from '@monok-ui/core';
 import {
   connectPinInput,
-  connectSlider,
   isImeComposing,
   toReactProps,
 } from '@monok-ui/dom';
 import { useMachine } from './use-machine.js';
 
 export * from './toast.js';
-
-export interface SliderProps extends CoreSliderProps {
-  label?: ReactNode;
-  className?: string;
-}
-
-export function Slider({ label, className, ...coreProps }: SliderProps) {
-  const labelId = useId();
-  const trackRef = useRef<HTMLDivElement | null>(null);
-  const [snapshot, send] = useMachine(createSliderMachine, coreProps);
-  const parts = connectSlider(snapshot, send, label ? { labelId } : undefined);
-  const pct = `${Math.round(snapshot.ratio * 10000) / 100}%`;
-
-  const updateFromClientX = (clientX: number, commit = false) => {
-    const el = trackRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    if (rect.width <= 0) return;
-    const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
-    const value = snapshot.min + ratio * (snapshot.max - snapshot.min);
-    send({ type: 'SET', value, commit });
-  };
-
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-      {label ? (
-        <span id={labelId} style={{ fontSize: 12.5, fontWeight: 600 }}>
-          {label}
-        </span>
-      ) : null}
-      <div
-        {...toReactProps(parts.root)}
-        className={className}
-        onPointerDown={(e) => {
-          if (snapshot.disabled || snapshot.readOnly) return;
-          send({ type: 'DRAG_START' });
-          updateFromClientX(e.clientX, false);
-        }}
-        onPointerMove={(e) => {
-          if (!snapshot.dragging) return;
-          updateFromClientX(e.clientX, false);
-        }}
-        onPointerUp={(e) => {
-          if (!snapshot.dragging) return;
-          updateFromClientX(e.clientX, true);
-          send({ type: 'DRAG_END' });
-        }}
-      >
-        <div ref={trackRef} {...toReactProps(parts.track)}>
-          <div {...toReactProps(parts.range)} style={{ width: pct }} />
-          <div {...toReactProps(parts.thumb)} style={{ insetInlineStart: pct }} />
-        </div>
-      </div>
-    </div>
-  );
-}
+export * from './slider.js';
 
 export interface PinInputProps extends CorePinInputProps {
   className?: string;

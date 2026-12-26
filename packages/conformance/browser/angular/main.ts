@@ -10,11 +10,15 @@ import {
   MkDialogComponent,
   MkDropdownMenuComponent,
   MkInputComponent,
+  MkNumberInputComponent,
   MkPopoverComponent,
+  MkRadioGroupComponent,
   MkSelectComponent,
+  MkSliderComponent,
   MkSlotDirective,
   MkSwitchComponent,
   MkTabsComponent,
+  MkTextareaComponent,
   MkToasterComponent,
   MkTooltipDirective,
   MkTriggerDirective,
@@ -28,6 +32,12 @@ const FRUIT = ['Apple', 'Apricot', 'Banana', 'Cherry', 'Durian'].map((label) => 
   label,
   disabled: label === 'Cherry',
 }));
+
+const PLANS = [
+  { value: 'free', label: 'Free' },
+  { value: 'team', label: 'Team', description: 'Up to ten people' },
+  { value: 'big', label: 'Company', disabled: true },
+];
 
 class Scene {
   readonly fruit = FRUIT;
@@ -102,6 +112,31 @@ class InputScene extends Scene {
   `,
 })
 class TogglesScene extends Scene {}
+
+@Component({
+  selector: 'scene-fields',
+  imports: [MkButtonComponent, MkNumberInputComponent, MkRadioGroupComponent, MkSliderComponent, MkTextareaComponent],
+  template: `
+    <form (submit)="submit($event)">
+      <mk-textarea name="note" label="Note" description="For the kitchen" [maxLength]="60" defaultValue="Hi" />
+      <mk-textarea label="Reply" error="Write something" />
+      <mk-radio-group name="plan" label="Plan" required [items]="plans" (valueChange)="add($event)" />
+      <mk-radio-group label="Fixed" [items]="plans" value="free" (valueChange)="add('fixed:' + $event)" />
+      <mk-slider name="volume" label="Volume" showValue [step]="5" [defaultValue]="40" [formatValue]="percent" (valueCommit)="add('commit:' + $event)" />
+      <mk-number-input name="guests" label="Guests" [min]="1" [max]="12" [value]="guests()" (valueChange)="guests.set($event)" />
+      <mk-number-input name="price" label="Price" [step]="0.1" [defaultValue]="0.1" decimalSeparator="," />
+      <mk-button type="submit">Submit</mk-button>
+      <mk-button type="reset">Reset</mk-button>
+      ${LOG}
+      <output data-testid="guests">{{ guests() }}</output>
+    </form>
+  `,
+})
+class FieldsScene extends Scene {
+  readonly plans = PLANS;
+  readonly guests = signal<number | null>(2);
+  readonly percent = (value: number) => `${value}%`;
+}
 
 @Component({
   selector: 'scene-select',
@@ -300,6 +335,7 @@ const scenes: Record<string, Type<Scene>> = {
   button: ButtonScene,
   input: InputScene,
   toggles: TogglesScene,
+  fields: FieldsScene,
   select: SelectScene,
   combobox: ComboboxScene,
   menu: MenuScene,

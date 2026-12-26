@@ -12,6 +12,7 @@ import { useMachine } from './use-machine.js';
 
 export * from './checkbox.js';
 export * from './input.js';
+export * from './radio-group.js';
 
 export interface BoxProps {
   as?: 'div' | 'section' | 'article' | 'main' | 'aside' | 'header' | 'footer';

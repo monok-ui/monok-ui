@@ -33,6 +33,7 @@ export type NumberFieldEvent =
   | { type: 'STEP_BY'; steps: number }
   | { type: 'SET_INPUT'; raw: string }
   | { type: 'COMMIT' }
+  | { type: 'SYNC_EXTERNAL'; value: number | null }
   | { type: 'SET_MIN' }
   | { type: 'SET_MAX' };
 
@@ -140,6 +141,14 @@ export function createNumberFieldMachine(initialProps: NumberFieldProps = {}): N
       const step = resolveStep(props.step);
       const dec = props.decimalSeparator ?? '.';
       const current = props.value !== undefined ? props.value : state.value;
+
+      if (event.type === 'SYNC_EXTERNAL') {
+        const next =
+          event.value !== null && Number.isFinite(event.value)
+            ? clampValue(roundToPrecision(event.value, step), props.min, props.max)
+            : null;
+        return { value: next, draft: formatNumber(next, dec), isEditing: false };
+      }
 
       if (event.type === 'SET_INPUT') {
         if (disabled || readOnly) return state;

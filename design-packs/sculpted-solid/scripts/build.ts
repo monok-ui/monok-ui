@@ -25,7 +25,7 @@ fs.writeFileSync(path.join(distDir, 'tokens.mp.wxss'), compiled.mpWxss, 'utf8');
 fs.writeFileSync(path.join(distDir, 'tokens.native.json'), compiled.nativeJson, 'utf8');
 fs.writeFileSync(path.join(pkgDir, 'src', 'generated-tokens.ts'), compiled.rnTs, 'utf8');
 
-/** Styles behind the twelve listed components. Shipped alone as `core.css`. */
+/** Styles behind the listed components. Shipped alone as `core.css`. */
 const coreFiles = [
   'field.css',
   'button.css',
@@ -38,6 +38,7 @@ const coreFiles = [
   'dialog.css',
   'tabs.css',
   'toast.css',
+  'value-controls.css',
 ];
 
 const componentFiles = [

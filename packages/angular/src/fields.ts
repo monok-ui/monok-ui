@@ -1,0 +1,490 @@
+import { ApplicationRef, booleanAttribute, Component, computed, Directive, EventEmitter, forwardRef, inject, Input, numberAttribute, Output, ViewChild, type AfterViewInit, type ElementRef } from '@angular/core';
+import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from '@angular/forms';
+import {
+  createInputMachine,
+  createNumberFieldMachine,
+  createRadioGroupMachine,
+  createSliderMachine,
+  type InputEvent as InputMachineEvent,
+  type InputProps,
+  type InputSnapshot,
+  type NumberFieldEvent,
+  type NumberFieldProps,
+  type NumberFieldSnapshot,
+  type RadioGroupEvent,
+  type RadioGroupProps,
+  type RadioGroupSnapshot,
+  type SliderEvent,
+  type SliderProps,
+  type SliderSnapshot,
+} from '@monok-ui/core';
+import {
+  connectNumberInput,
+  connectRadioGroup,
+  connectSliderField,
+  connectTextarea,
+  fitTextarea,
+} from '@monok-ui/dom';
+import { injectMessages } from './i18n.js';
+import { MkAfterRenderDirective, MkIconComponent, MkPartDirective } from './internal/directives.js';
+import { FieldComponent } from './internal/host.js';
+
+/** Shared by fields that wrap one real form control. */
+@Directive()
+abstract class ValueFieldComponent<TSnapshot, TEvent, TProps, TValue>
+  extends FieldComponent<TSnapshot, TEvent, TProps, TValue>
+  implements ControlValueAccessor, AfterViewInit
+{
+  @Input({ transform: booleanAttribute }) disabled = false;
+
+  /** Goes back to the default value. */
+  protected abstract reset(): void;
+  /** Writes the current state into the real control, for when the browser changed it on its own. */
+  protected abstract writeElement(): void;
+  abstract writeValue(value: TValue | null): void;
+
+  /** With a value bound, the control shows what the parent decided, even if it kept the old one. */
+  protected keepControlled(): void {
+    setTimeout(() => this.writeElement());
+  }
+
+  ngAfterViewInit(): void {
+    this.watchReset(() => {
+      this.reset();
+      this.writeElement();
+    });
+  }
+
+  setDisabledState(disabled: boolean): void {
+    this.disabled = disabled;
+    this.refresh();
+  }
+}
+
+@Component({
+  selector: 'mk-textarea',
+  standalone: true,
+  imports: [MkAfterRenderDirective, MkPartDirective],
+  providers: [
+    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => MkTextareaComponent), multi: true },
+  ],
+  host: { '[attr.placeholder]': 'null', '[attr.required]': 'null', '[attr.rows]': 'null' },
+  template: `
+    <ng-container [mkAfterRender]="afterRender" />
+    @if (label) {
+      <label [mkPart]="parts().label">{{ label }}</label>
+    }
+    <textarea #area [mkPart]="parts().textarea" (input)="keepControlled()" (blur)="onTouched()"></textarea>
+    @if (error) {
+      <span [mkPart]="parts().error">{{ error }}</span>
+    }
+    @if (description) {
+      <span [mkPart]="parts().description">{{ description }}</span>
+    }
+    @if (maxLength !== undefined) {
+      <span [mkPart]="parts().count">{{ snapshot().value.length }} / {{ maxLength }}</span>
+    }
+  `,
+})
+export class MkTextareaComponent extends ValueFieldComponent<InputSnapshot, InputMachineEvent, InputProps, string> {
+  /** Text of the field. Use with `[(value)]`, or bind the component with Angular forms. */
+  @Input() value?: string;
+  /** Initial text when nothing is bound. */
+  @Input() defaultValue?: string;
+  /** Error text below the field. Also marks the field invalid. */
+  @Input() error?: string;
+  /** Marks the field invalid without an error message. */
+  @Input({ transform: booleanAttribute }) invalid = false;
+  @Input() placeholder?: string;
+  /** Lines to show at least. */
+  @Input({ transform: numberAttribute }) rows = 3;
+  /** Grows with its content. */
+  @Input({ transform: booleanAttribute }) autoResize = true;
+  /** Longest text allowed. Also shows how much of it is used. */
+  @Input({ transform: numberAttribute }) maxLength?: number;
+  @Input({ transform: booleanAttribute }) readOnly = false;
+  @Input({ transform: booleanAttribute }) required = false;
+  @Output() readonly valueChange = new EventEmitter<string>();
+
+  @ViewChild('area', { static: true }) private area?: ElementRef<HTMLTextAreaElement>;
+
+  protected readonly parts = computed(() =>
+    connectTextarea(this.controlId, this.snapshot(), this.send, {
+      ...this.fieldView(),
+      hasError: Boolean(this.error),
+      invalid: this.invalid,
+      required: this.required,
+      name: this.name,
+      placeholder: this.placeholder,
+      rows: this.rows,
+      maxLength: this.maxLength,
+      autoResize: this.autoResize,
+    })
+  );
+
+  /** The real text area. */
+  get element(): HTMLTextAreaElement {
+    return this.area!.nativeElement;
+  }
+
+  protected override createMachine = createInputMachine;
+
+  protected override readProps(): InputProps {
+    return {
+      value: this.value,
+      defaultValue: this.defaultValue,
+      disabled: this.disabled,
+      readOnly: this.readOnly,
+      required: this.required,
+      invalid: this.invalid || Boolean(this.error),
+      maxLength: this.maxLength,
+      onValueChange: (next) => {
+        this.onModelChange(next);
+        this.valueChange.emit(next);
+      },
+    };
+  }
+
+  protected override onRendered(): void {
+    this.applyRoot(this.parts().root);
+    if (this.autoResize) fitTextarea(this.element);
+  }
+
+  protected override reset(): void {
+    if (this.value === undefined) this.send({ type: 'SYNC_EXTERNAL', value: this.defaultValue ?? '' });
+  }
+
+  protected override writeElement(): void {
+    const { value } = this.bridge.snapshot();
+    if (this.element.value !== value) this.element.value = value;
+  }
+
+  writeValue(value: string | null): void {
+    this.send({ type: 'SYNC_EXTERNAL', value: value ?? '' });
+  }
+}
+
+export interface MkRadioOption {
+  value: string;
+  label: string;
+  /** Second line under the label. */
+  description?: string;
+  disabled?: boolean;
+}
+
+@Component({
+  selector: 'mk-radio-group',
+  standalone: true,
+  imports: [MkAfterRenderDirective, MkPartDirective],
+  providers: [
+    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => MkRadioGroupComponent), multi: true },
+  ],
+  template: `
+    <ng-container [mkAfterRender]="afterRender" />
+    @if (label) {
+      <label [mkPart]="parts().label">{{ label }}</label>
+    }
+    <div [mkPart]="parts().list" (change)="keepControlled()" (focusout)="onTouched()">
+      @for (row of rows(); track row.item.value) {
+        <label [mkPart]="row.parts.root">
+          <input [mkPart]="row.parts.input" />
+          <span [mkPart]="row.parts.text">
+            <span>{{ row.item.label }}</span>
+            @if (row.item.description) {
+              <span [mkPart]="row.parts.description">{{ row.item.description }}</span>
+            }
+          </span>
+        </label>
+      }
+    </div>
+    @if (error) {
+      <span [mkPart]="parts().error">{{ error }}</span>
+    }
+    @if (description) {
+      <span [mkPart]="parts().description">{{ description }}</span>
+    }
+  `,
+})
+export class MkRadioGroupComponent extends ValueFieldComponent<RadioGroupSnapshot, RadioGroupEvent, RadioGroupProps, string> {
+  /** Options in order. */
+  @Input({ required: true }) items: MkRadioOption[] = [];
+  /** Selected value. Use with `[(value)]`, or bind the component with Angular forms. */
+  @Input() value?: string;
+  /** Initially selected value when nothing is bound. */
+  @Input() defaultValue?: string;
+  /** Error text below the options. Also marks the group invalid. */
+  @Input() error?: string;
+  /** Column or row of options. */
+  @Input() orientation: 'vertical' | 'horizontal' = 'vertical';
+  /** Blocks form submission until an option is selected. Needs `name`. */
+  @Input({ transform: booleanAttribute }) required = false;
+  @Output() readonly valueChange = new EventEmitter<string>();
+
+  protected readonly parts = computed(() =>
+    connectRadioGroup(this.controlId, this.snapshot(), this.send, {
+      ...this.fieldView(),
+      hasError: Boolean(this.error),
+      required: this.required,
+      name: this.name,
+      orientation: this.orientation,
+    })
+  );
+
+  protected readonly rows = computed(() => {
+    const parts = this.parts();
+    return this.items.map((item) => ({
+      item,
+      parts: parts.getItem({ ...item, hasDescription: Boolean(item.description) }),
+    }));
+  });
+
+  protected override createMachine = createRadioGroupMachine;
+
+  protected override readProps(): RadioGroupProps {
+    return {
+      items: this.items,
+      value: this.value,
+      defaultValue: this.defaultValue,
+      disabled: this.disabled,
+      autoSelect: false,
+      onValueChange: (next) => {
+        this.onModelChange(next);
+        this.valueChange.emit(next);
+      },
+    };
+  }
+
+  protected override onRendered(): void {
+    this.applyRoot(this.parts().root);
+  }
+
+  protected override reset(): void {
+    if (this.value === undefined) this.send({ type: 'SYNC_EXTERNAL', value: this.defaultValue ?? null });
+  }
+
+  protected override writeElement(): void {
+    const { value } = this.bridge.snapshot();
+    this.host.querySelectorAll('input').forEach((input) => {
+      input.checked = input.value === value;
+    });
+  }
+
+  writeValue(value: string | null): void {
+    this.send({ type: 'SYNC_EXTERNAL', value: value || null });
+  }
+}
+
+@Component({
+  selector: 'mk-slider',
+  standalone: true,
+  imports: [MkAfterRenderDirective, MkPartDirective],
+  providers: [
+    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => MkSliderComponent), multi: true },
+  ],
+  template: `
+    <ng-container [mkAfterRender]="afterRender" />
+    @if (label || showValue) {
+      <div [mkPart]="parts().header">
+        @if (label) {
+          <label [mkPart]="parts().label">{{ label }}</label>
+        }
+        @if (showValue) {
+          <output [mkPart]="parts().value">{{ valueText() ?? snapshot().value }}</output>
+        }
+      </div>
+    }
+    <input
+      #range
+      [mkPart]="parts().input"
+      [style.--mk-slider-ratio]="parts().ratio"
+      (input)="keepControlled()"
+      (blur)="onTouched()"
+    />
+    @if (description) {
+      <span [mkPart]="parts().description">{{ description }}</span>
+    }
+  `,
+})
+export class MkSliderComponent extends ValueFieldComponent<SliderSnapshot, SliderEvent, SliderProps, number> {
+  /** Value. Use with `[(value)]`, or bind the component with Angular forms. */
+  @Input() value?: number;
+  /** Initial value when nothing is bound. Defaults to `min`. */
+  @Input() defaultValue?: number;
+  @Input({ transform: numberAttribute }) min = 0;
+  @Input({ transform: numberAttribute }) max = 100;
+  @Input({ transform: numberAttribute }) step = 1;
+  /** Shows the value next to the label. */
+  @Input({ transform: booleanAttribute }) showValue = false;
+  /** Text of the value, on screen and for screen readers. */
+  @Input() formatValue?: (value: number) => string;
+  /** Keeps the value visible but fixed. */
+  @Input({ transform: booleanAttribute }) readOnly = false;
+  @Output() readonly valueChange = new EventEmitter<number>();
+  /** Once, when the user lets go. */
+  @Output() readonly valueCommit = new EventEmitter<number>();
+
+  @ViewChild('range', { static: true }) private range?: ElementRef<HTMLInputElement>;
+
+  protected readonly valueText = computed(() => this.formatValue?.(this.snapshot().value));
+
+  protected readonly parts = computed(() =>
+    connectSliderField(this.controlId, this.snapshot(), this.send, {
+      ...this.fieldView(),
+      name: this.name,
+      valueText: this.valueText(),
+    })
+  );
+
+  /** The real range input. */
+  get element(): HTMLInputElement {
+    return this.range!.nativeElement;
+  }
+
+  protected override createMachine = createSliderMachine;
+
+  protected override readProps(): SliderProps {
+    return {
+      value: this.value,
+      defaultValue: this.defaultValue,
+      min: this.min,
+      max: this.max,
+      step: this.step,
+      disabled: this.disabled,
+      readOnly: this.readOnly,
+      onValueChange: (next) => {
+        this.onModelChange(next);
+        this.valueChange.emit(next);
+      },
+      onValueCommit: (next) => this.valueCommit.emit(next),
+    };
+  }
+
+  protected override onRendered(): void {
+    this.applyRoot(this.parts().root);
+  }
+
+  protected override reset(): void {
+    if (this.value === undefined) this.send({ type: 'SYNC_EXTERNAL', value: this.defaultValue ?? this.min });
+  }
+
+  protected override writeElement(): void {
+    this.element.value = String(this.bridge.snapshot().value);
+  }
+
+  writeValue(value: number | null): void {
+    this.send({ type: 'SYNC_EXTERNAL', value: value ?? this.min });
+  }
+}
+
+@Component({
+  selector: 'mk-number-input',
+  standalone: true,
+  imports: [MkAfterRenderDirective, MkIconComponent, MkPartDirective],
+  providers: [
+    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => MkNumberInputComponent), multi: true },
+  ],
+  host: { '[attr.placeholder]': 'null', '[attr.required]': 'null' },
+  template: `
+    <ng-container [mkAfterRender]="afterRender" />
+    @if (label) {
+      <label [mkPart]="parts().label">{{ label }}</label>
+    }
+    <div [mkPart]="parts().field" (keydown.enter)="renderNow()">
+      <button [mkPart]="parts().decrement"><mk-icon name="minus" /></button>
+      <input #field [mkPart]="parts().input" (blur)="onTouched()" />
+      <button [mkPart]="parts().increment"><mk-icon name="plus" /></button>
+    </div>
+    @if (parts().hiddenInput; as hidden) {
+      <input [mkPart]="hidden" />
+    }
+    @if (error) {
+      <span [mkPart]="parts().error">{{ error }}</span>
+    }
+    @if (description) {
+      <span [mkPart]="parts().description">{{ description }}</span>
+    }
+  `,
+})
+export class MkNumberInputComponent extends ValueFieldComponent<NumberFieldSnapshot, NumberFieldEvent, NumberFieldProps, number | null> {
+  /** Number, or `null` when empty. Use with `[(value)]`, or bind the component with Angular forms. */
+  @Input() value?: number | null;
+  /** Initial number when nothing is bound. */
+  @Input() defaultValue?: number | null;
+  @Input() min?: number;
+  @Input() max?: number;
+  @Input({ transform: numberAttribute }) step = 1;
+  /** Character between the whole number and its decimals. */
+  @Input() decimalSeparator?: string;
+  /** Error text below the field. Also marks the field invalid. */
+  @Input() error?: string;
+  /** Marks the field invalid without an error message. */
+  @Input({ transform: booleanAttribute }) invalid = false;
+  @Input() placeholder?: string;
+  @Input({ transform: booleanAttribute }) readOnly = false;
+  @Input({ transform: booleanAttribute }) required = false;
+  /** After a step, on Enter, and when the field loses focus. */
+  @Output() readonly valueChange = new EventEmitter<number | null>();
+
+  @ViewChild('field', { static: true }) private field?: ElementRef<HTMLInputElement>;
+  protected readonly messages = injectMessages();
+  private readonly app = inject(ApplicationRef);
+
+  /** Enter submits the form right after this event, and an app without zone.js renders later than that. */
+  protected renderNow(): void {
+    this.app.tick();
+  }
+
+  protected readonly parts = computed(() =>
+    connectNumberInput(this.controlId, this.snapshot(), this.send, {
+      ...this.fieldView(),
+      hasError: Boolean(this.error),
+      invalid: this.invalid,
+      required: this.required,
+      name: this.name,
+      placeholder: this.placeholder,
+      incrementLabel: this.messages().increase,
+      decrementLabel: this.messages().decrease,
+    })
+  );
+
+  /** The real input element. */
+  get element(): HTMLInputElement {
+    return this.field!.nativeElement;
+  }
+
+  protected override createMachine = createNumberFieldMachine;
+
+  protected override readProps(): NumberFieldProps {
+    return {
+      value: this.value,
+      defaultValue: this.defaultValue,
+      min: this.min,
+      max: this.max,
+      step: this.step,
+      decimalSeparator: this.decimalSeparator,
+      disabled: this.disabled,
+      readOnly: this.readOnly,
+      required: this.required,
+      onValueChange: (next) => {
+        this.onModelChange(next);
+        this.valueChange.emit(next);
+      },
+    };
+  }
+
+  protected override onRendered(): void {
+    this.applyRoot(this.parts().root);
+  }
+
+  protected override reset(): void {
+    if (this.value === undefined) this.send({ type: 'SYNC_EXTERNAL', value: this.defaultValue ?? null });
+  }
+
+  protected override writeElement(): void {
+    this.element.value = this.bridge.snapshot().inputValue;
+  }
+
+  writeValue(value: number | null): void {
+    this.send({ type: 'SYNC_EXTERNAL', value });
+  }
+}

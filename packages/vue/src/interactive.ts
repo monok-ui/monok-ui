@@ -2,7 +2,6 @@ import { defineComponent, h, type PropType } from 'vue';
 import {
   createCollapsibleMachine,
   createHoldToConfirmMachine,
-  createNumberInputMachine,
   createPaginationMachine,
   createProgressMachine,
   createRatingMachine,
@@ -10,44 +9,7 @@ import {
 import { useMachine } from './use-machine.js';
 
 export { MkSelect, type VueSelectItem } from './select.js';
-
-export const MkNumberInput = defineComponent({
-  name: 'MkNumberInput',
-  props: {
-    modelValue: { type: Number, default: undefined },
-    defaultValue: { type: Number, default: 0 },
-    min: { type: Number, default: undefined },
-    max: { type: Number, default: undefined },
-    step: { type: Number, default: 1 },
-    precision: { type: Number, default: undefined },
-    disabled: { type: Boolean, default: false },
-  },
-  emits: ['update:modelValue', 'change'],
-  setup(props, { emit }) {
-    const { snapshot, send } = useMachine(createNumberInputMachine, () => ({
-      value: props.modelValue,
-      defaultValue: props.defaultValue,
-      min: props.min,
-      max: props.max,
-      step: props.step,
-      precision: props.precision,
-      disabled: props.disabled,
-      onValueChange: (val: number) => {
-        emit('update:modelValue', val);
-        emit('change', val);
-      },
-    }));
-
-    return () => {
-      const snap = snapshot.value;
-      return h('div', { role: 'group', 'data-scope': 'stepper', 'data-part': 'root' }, [
-        h('button', { type: 'button', 'aria-label': 'Decrease', disabled: !snap.canDecrement, 'data-scope': 'stepper', 'data-part': 'btn', onClick: () => send({ type: 'DECREMENT' }) }, '−'),
-        h('span', { role: 'spinbutton', 'aria-valuenow': snap.value, 'data-scope': 'stepper', 'data-part': 'value' }, snap.formattedValue),
-        h('button', { type: 'button', 'aria-label': 'Increase', disabled: !snap.canIncrement, 'data-scope': 'stepper', 'data-part': 'btn', onClick: () => send({ type: 'INCREMENT' }) }, '+'),
-      ]);
-    };
-  },
-});
+export { MkNumberInput } from './fields.js';
 
 export const MkHoldToConfirm = defineComponent({
   name: 'MkHoldToConfirm',

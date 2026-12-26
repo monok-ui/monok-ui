@@ -1,69 +1,8 @@
 'use client';
 
-import React, { useMemo, useRef, useState, type ReactNode } from 'react';
+import React, { useMemo, useState, type ReactNode } from 'react';
 import { isImeComposing } from '@monok-ui/dom';
-
-export interface TextareaProps {
-  value?: string;
-  defaultValue?: string;
-  onValueChange?: (value: string) => void;
-  label?: ReactNode;
-  placeholder?: string;
-  maxLength?: number;
-  autoResize?: boolean;
-  disabled?: boolean;
-  rows?: number;
-  className?: string;
-}
-
-export function Textarea({
-  value,
-  defaultValue = '',
-  onValueChange,
-  label,
-  placeholder,
-  maxLength,
-  autoResize = true,
-  disabled = false,
-  rows = 3,
-  className,
-}: TextareaProps) {
-  const [internal, setInternal] = useState(defaultValue);
-  const elRef = useRef<HTMLTextAreaElement | null>(null);
-  const current = value !== undefined ? value : internal;
-
-  const handleChange = (nextRaw: string) => {
-    const next = maxLength !== undefined ? nextRaw.slice(0, maxLength) : nextRaw;
-    if (value === undefined) setInternal(next);
-    onValueChange?.(next);
-    if (autoResize && elRef.current) {
-      elRef.current.style.height = 'auto';
-      elRef.current.style.height = `${elRef.current.scrollHeight}px`;
-    }
-  };
-
-  return (
-    <div data-scope="textarea" data-part="root" className={className} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-      {label ? <label style={{ fontSize: 12.5, fontWeight: 600 }}>{label}</label> : null}
-      <textarea
-        ref={elRef}
-        rows={rows}
-        value={current}
-        placeholder={placeholder}
-        maxLength={maxLength}
-        disabled={disabled}
-        data-scope="textarea"
-        data-part="control"
-        onChange={(e) => handleChange(e.target.value)}
-      />
-      {maxLength !== undefined ? (
-        <span style={{ fontSize: 11.5, opacity: 0.65, textAlign: 'end', fontVariantNumeric: 'tabular-nums' }}>
-          {current.length} / {maxLength}
-        </span>
-      ) : null}
-    </div>
-  );
-}
+export * from './textarea.js';
 
 export function Tag({
   children,

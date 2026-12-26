@@ -45,6 +45,10 @@
       "types": "./dist/toast.d.ts",
       "import": "./dist/toast.js"
     },
+    "./fields": {
+      "types": "./dist/fields.d.ts",
+      "import": "./dist/fields.js"
+    },
     "./provider": {
       "types": "./dist/provider.d.ts",
       "import": "./dist/provider.js"

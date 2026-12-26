@@ -1,25 +1,19 @@
+export { MkNumberInputComponent, MkSliderComponent } from './fields.js';
 import {
   Component,
   EventEmitter,
   Input,
   Output,
-  forwardRef,
   type OnChanges,
   type OnDestroy,
   type OnInit,
 } from '@angular/core';
 import {
-  NG_VALUE_ACCESSOR,
-  type ControlValueAccessor,
-} from '@angular/forms';
-import {
   createAccordionMachine,
   createDialogMachine,
-  createNumberInputMachine,
   createProgressMachine,
   createRadioGroupMachine,
   createRatingMachine,
-  createSliderMachine,
   type AccordionEvent,
   type AccordionItemSpec,
   type AccordionProps,
@@ -27,9 +21,6 @@ import {
   type DialogEvent,
   type DialogProps,
   type DialogSnapshot,
-  type NumberInputEvent,
-  type NumberInputProps,
-  type NumberInputSnapshot,
   type ProgressEvent,
   type ProgressProps,
   type ProgressSnapshot,
@@ -40,9 +31,6 @@ import {
   type RatingEvent,
   type RatingProps,
   type RatingSnapshot,
-  type SliderEvent,
-  type SliderProps,
-  type SliderSnapshot,
 } from '@monok-ui/core';
 import {
   createMachineSignal,
@@ -116,172 +104,6 @@ export class MkAccordionComponent implements OnInit, OnChanges, OnDestroy {
 
   toggle(val: string): void {
     this.bridge.send({ type: 'TOGGLE', value: val });
-  }
-
-  ngOnDestroy(): void {
-    this._bridge?.destroy();
-  }
-}
-
-@Component({
-  selector: 'mk-slider',
-  standalone: true,
-  providers: [
-    {
-      provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => MkSliderComponent),
-      multi: true,
-    },
-  ],
-  template: `
-    <div data-scope="slider" data-part="root">
-      <div
-        role="slider"
-        tabindex="0"
-        [attr.aria-valuemin]="bridge.snapshot().min"
-        [attr.aria-valuemax]="bridge.snapshot().max"
-        [attr.aria-valuenow]="bridge.snapshot().value"
-        [attr.aria-disabled]="bridge.snapshot().disabled ? 'true' : null"
-        data-scope="slider"
-        data-part="thumb"
-        (keydown)="onKeyDown($event)"
-      >
-        {{ bridge.snapshot().value }}
-      </div>
-    </div>
-  `,
-})
-export class MkSliderComponent implements ControlValueAccessor, OnInit, OnChanges, OnDestroy {
-  @Input() value?: number;
-  @Input() defaultValue = 0;
-  @Input() min = 0;
-  @Input() max = 100;
-  @Input() step = 1;
-  @Input() disabled = false;
-  @Output() valueChange = new EventEmitter<number>();
-
-  private onChangeFn: (val: number) => void = () => {};
-  private onTouchedFn: () => void = () => {};
-  private _bridge: MachineSignalBridge<SliderSnapshot, SliderEvent, SliderProps> | null = null;
-
-  private buildProps(): SliderProps {
-    return {
-      value: this.value,
-      defaultValue: this.defaultValue,
-      min: this.min,
-      max: this.max,
-      step: this.step,
-      disabled: this.disabled,
-      onValueChange: (next) => {
-        this.onChangeFn(next);
-        this.valueChange.emit(next);
-      },
-    };
-  }
-
-  get bridge(): MachineSignalBridge<SliderSnapshot, SliderEvent, SliderProps> {
-    if (!this._bridge) {
-      this._bridge = createMachineSignal(createSliderMachine(this.buildProps()));
-    }
-    return this._bridge;
-  }
-
-  ngOnInit(): void {
-    void this.bridge;
-  }
-
-  ngOnChanges(): void {
-    this._bridge?.replaceProps(this.buildProps());
-  }
-
-  writeValue(val: number): void {
-    if (Number.isFinite(val)) {
-      this.bridge.send({ type: 'SET', value: val });
-    }
-  }
-
-  registerOnChange(fn: (val: number) => void): void {
-    this.onChangeFn = fn;
-  }
-
-  registerOnTouched(fn: () => void): void {
-    this.onTouchedFn = fn;
-  }
-
-  setDisabledState(isDisabled: boolean): void {
-    this.disabled = isDisabled;
-    this._bridge?.replaceProps(this.buildProps());
-  }
-
-  onKeyDown(event: KeyboardEvent): void {
-    if (event.key === 'ArrowRight' || event.key === 'ArrowUp') {
-      event.preventDefault();
-      this.bridge.send({ type: 'STEP', direction: 'inc', large: event.shiftKey });
-    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') {
-      event.preventDefault();
-      this.bridge.send({ type: 'STEP', direction: 'dec', large: event.shiftKey });
-    } else if (event.key === 'Home') {
-      event.preventDefault();
-      this.bridge.send({ type: 'SET_BOUND', bound: 'min' });
-    } else if (event.key === 'End') {
-      event.preventDefault();
-      this.bridge.send({ type: 'SET_BOUND', bound: 'max' });
-    }
-    this.onTouchedFn();
-  }
-
-  ngOnDestroy(): void {
-    this._bridge?.destroy();
-  }
-}
-
-@Component({
-  selector: 'mk-number-input',
-  standalone: true,
-  template: `
-    <div role="group" data-scope="stepper" data-part="root">
-      <button type="button" data-scope="stepper" data-part="btn" [disabled]="!bridge.snapshot().canDecrement" (click)="bridge.send({ type: 'DECREMENT' })">−</button>
-      <span role="spinbutton" data-scope="stepper" data-part="value" [attr.aria-valuenow]="bridge.snapshot().value">{{ bridge.snapshot().formattedValue }}</span>
-      <button type="button" data-scope="stepper" data-part="btn" [disabled]="!bridge.snapshot().canIncrement" (click)="bridge.send({ type: 'INCREMENT' })">+</button>
-    </div>
-  `,
-})
-export class MkNumberInputComponent implements OnInit, OnChanges, OnDestroy {
-  @Input() value?: number;
-  @Input() defaultValue = 0;
-  @Input() min?: number;
-  @Input() max?: number;
-  @Input() step = 1;
-  @Input() disabled = false;
-  @Output() valueChange = new EventEmitter<number>();
-
-  private _bridge: MachineSignalBridge<NumberInputSnapshot, NumberInputEvent, NumberInputProps> | null = null;
-
-  private buildProps(): NumberInputProps {
-    return {
-      value: this.value,
-      defaultValue: this.defaultValue,
-      min: this.min,
-      max: this.max,
-      step: this.step,
-      disabled: this.disabled,
-      onValueChange: (next) => this.valueChange.emit(next),
-    };
-  }
-
-  get bridge(): MachineSignalBridge<NumberInputSnapshot, NumberInputEvent, NumberInputProps> {
-    if (!this._bridge) {
-      this._bridge = createMachineSignal(createNumberInputMachine(this.buildProps()));
-    }
-    return this._bridge;
-  }
-
-  ngOnInit(): void {
-    void this.bridge;
-  }
-
-  ngOnChanges(): void {
-    this._bridge?.replaceProps(this.buildProps());
   }
 
   ngOnDestroy(): void {

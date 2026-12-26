@@ -13,6 +13,8 @@ export interface RadioGroupProps {
   defaultValue?: string;
   items: RadioItemSpec[];
   disabled?: boolean;
+  /** Selects the first enabled item when there is no value. Defaults to true. */
+  autoSelect?: boolean;
   loop?: boolean;
   onValueChange?: (value: string) => void;
 }
@@ -31,6 +33,7 @@ export interface RadioGroupSnapshot {
 export type RadioGroupEvent =
   | { type: 'SELECT'; value: string }
   | { type: 'NAVIGATE'; direction: 'next' | 'prev' | 'first' | 'last' }
+  | { type: 'SYNC_EXTERNAL'; value: string | null }
   | { type: 'FOCUS'; value: string }
   | { type: 'BLUR' };
 
@@ -40,7 +43,9 @@ export function createRadioGroupMachine(initialProps: RadioGroupProps): RadioGro
   const initialValue =
     initialProps.value ??
     initialProps.defaultValue ??
-    initialProps.items.find((i) => !i.disabled)?.value ??
+    (initialProps.autoSelect === false
+      ? null
+      : initialProps.items.find((i) => !i.disabled)?.value) ??
     null;
 
   const project = (internal: RadioGroupInternalState, props: RadioGroupProps): RadioGroupSnapshot => ({
@@ -76,6 +81,8 @@ export function createRadioGroupMachine(initialProps: RadioGroupProps): RadioGro
             ? { ...state, focusedValue: event.value }
             : { value: event.value, focusedValue: event.value };
         }
+        case 'SYNC_EXTERNAL':
+          return event.value === state.value ? state : { ...state, value: event.value };
         case 'FOCUS':
           return { ...state, focusedValue: event.value };
         case 'BLUR':

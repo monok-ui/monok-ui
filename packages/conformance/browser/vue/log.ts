@@ -6,6 +6,12 @@ export const FRUIT = ['Apple', 'Apricot', 'Banana', 'Cherry', 'Durian'].map((lab
   disabled: label === 'Cherry',
 }));
 
+export const PLANS = [
+  { value: 'free', label: 'Free' },
+  { value: 'team', label: 'Team', description: 'Up to ten people' },
+  { value: 'big', label: 'Company', disabled: true },
+];
+
 export function useLog() {
   const entries = ref<string[]>([]);
   return { log: computed(() => entries.value.join('|')), add: (entry: string) => entries.value.push(entry) };

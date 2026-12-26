@@ -117,12 +117,10 @@ describe('Batch 2A React controls & AI/Agent UI vertical', () => {
       root.render(React.createElement(Harness));
     });
 
-    const sliderThumb = container.querySelector('[role="slider"]') as HTMLElement;
-    expect(sliderThumb.getAttribute('aria-valuenow')).toBe('40');
-    await act(async () => {
-      sliderThumb.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
-    });
-    expect(sliderThumb.getAttribute('aria-valuenow')).toBe('41');
+    // Keys and dragging belong to the browser and are covered by the browser tests.
+    const slider = container.querySelector('input[type="range"]') as HTMLInputElement;
+    expect(slider.value).toBe('40');
+    expect(document.getElementById(slider.getAttribute('aria-labelledby')!)?.textContent).toBe('Spring Stiffness');
 
     const thinkingBtn = container.querySelector('[data-scope="tool-call"] button') as HTMLButtonElement;
     expect(thinkingBtn.getAttribute('aria-expanded')).toBe('false');
