@@ -113,7 +113,7 @@ export const Slider = React.forwardRef<HTMLInputElement, SliderProps>(function S
       {isShown(label) || showValue ? (
         <div {...toReactProps(parts.header)}>
           <FieldLabel parts={parts} label={label} />
-          {showValue ? <output {...toReactProps(parts.value)}>{text ?? snapshot.value}</output> : null}
+          {showValue ? <span {...toReactProps(parts.value)}>{text ?? snapshot.value}</span> : null}
         </div>
       ) : null}
       <input

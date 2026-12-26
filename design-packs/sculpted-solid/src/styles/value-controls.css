@@ -16,6 +16,13 @@
     opacity: 0.55;
   }
 
+  /* A slider or text area has no width of its own, and would shrink to its label. */
+  [data-mk-design="solid"] [data-scope="textarea"][data-part="root"],
+  [data-mk-design="solid"] [data-scope="slider"][data-part="field"],
+  [data-mk-design="solid"] [data-scope="number-input"][data-part="root"] {
+    min-width: min(180px, 100%);
+  }
+
   /* Textarea */
 
   [data-mk-design="solid"] [data-scope="textarea"][data-part="control"] {

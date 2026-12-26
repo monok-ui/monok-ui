@@ -4,6 +4,14 @@ All notable changes to **Monok UI** are recorded here chronologically.
 
 ## Unreleased (2026-12-26)
 
+### Textarea, RadioGroup, Slider and NumberInput for the web
+React, Vue and Angular share one browser layer for them, and the real form control does the work. They submit, validate and reset with the form.
+
+**Breaking changes**, because they replace the old components with the same names:
+- Slider and NumberInput render an `<input>` instead of a `role` on a `div` or `span`.
+- NumberInput reports `null` when it is empty, and takes `label` instead of `ariaLabel`.
+- Vue Slider emits `commit` when the user lets go. Angular Slider emits `valueCommit`.
+
 ### Components can be installed
 `monok add select` finds the framework of the app, installs the package and shows the import. The registry now ships inside `@monok-ui/registry-schema`, so the CLI and the MCP server work outside this repository. Nothing is on npm yet.
 

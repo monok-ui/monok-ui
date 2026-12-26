@@ -305,7 +305,7 @@ export class MkRadioGroupComponent extends ValueFieldComponent<RadioGroupSnapsho
           <label [mkPart]="parts().label">{{ label }}</label>
         }
         @if (showValue) {
-          <output [mkPart]="parts().value">{{ valueText() ?? snapshot().value }}</output>
+          <span [mkPart]="parts().value">{{ valueText() ?? snapshot().value }}</span>
         }
       </div>
     }

@@ -131,6 +131,23 @@ export interface RadioGroupParts extends FieldParts {
   getItem: (item: { value: string; disabled?: boolean; hasDescription?: boolean }) => RadioItemParts;
 }
 
+const RADIO_STEPS: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+
+/** Arrow keys go around the group in every browser. Safari stops when the last option is disabled. */
+function moveRadio(event: KeyboardEvent): void {
+  const list = event.currentTarget as HTMLElement;
+  let step = RADIO_STEPS[event.key];
+  if (!step || event.ctrlKey || event.metaKey || event.altKey) return;
+  const radios = [...list.querySelectorAll<HTMLInputElement>('input[type="radio"]:enabled')];
+  const index = radios.indexOf(event.target as HTMLInputElement);
+  if (index < 0) return;
+  event.preventDefault();
+  if (/Left|Right/.test(event.key) && getComputedStyle(list).direction === 'rtl') step = -step;
+  const next = radios[(index + step + radios.length) % radios.length]!;
+  next.focus();
+  next.click();
+}
+
 export function connectRadioGroup(
   id: string,
   snapshot: RadioGroupSnapshot,
@@ -144,11 +161,14 @@ export function connectRadioGroup(
     // The label names a group here, and `for` only works on a single control.
     label: { attrs: label },
     root: part('radio-group', 'root', { 'data-disabled': flag(snapshot.disabled) }),
-    list: part('radio-group', 'list', {
-      ...field.control,
-      role: 'radiogroup',
-      'data-orientation': view.orientation ?? 'vertical',
-    }),
+    list: {
+      ...part('radio-group', 'list', {
+        ...field.control,
+        role: 'radiogroup',
+        'data-orientation': view.orientation ?? 'vertical',
+      }),
+      events: { keydown: moveRadio },
+    },
     getItem(item) {
       const disabled = snapshot.disabled || Boolean(item.disabled);
       const inputId = `${id}-${item.value}`;
@@ -190,6 +210,10 @@ export interface SliderView extends FieldView {
 export interface SliderParts extends FieldParts {
   root: DomPartProps;
   header: DomPartProps;
+  /**
+   * Render it as a `<span>`. A form reset makes Safari replace the text inside an `<output>`, and
+   * screen readers would say the value twice.
+   */
   value: DomPartProps;
   input: DomPartProps;
   /** Filled part from 0 to 1. Set it on the input as `--mk-slider-ratio`. */
@@ -213,7 +237,7 @@ export function connectSliderField(
     ...field,
     root: part('slider', 'field', { 'data-disabled': flag(snapshot.disabled) }),
     header: part('slider', 'header'),
-    value: part('slider', 'value', { for: id }),
+    value: part('slider', 'value', { 'aria-hidden': 'true' }),
     ratio: snapshot.ratio,
     input: {
       attrs: {

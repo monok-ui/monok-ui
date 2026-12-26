@@ -138,7 +138,7 @@ test.describe('Slider', () => {
     await volume.focus();
     await page.keyboard.press('ArrowRight');
     await expect(volume).toHaveValue('45');
-    await expect(page.locator('output', { hasText: '45%' }).first()).toBeVisible();
+    await expect(page.getByText('45%')).toBeVisible();
     const box = (await volume.boundingBox())!;
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
     await page.mouse.down();
@@ -197,8 +197,11 @@ test('fields validate and reset with the form', async ({ page }) => {
   await expect(page.getByText('2 / 60')).toBeVisible();
   await expect(page.getByRole('radiogroup', { name: 'Plan' }).getByRole('radio', { checked: true })).toHaveCount(0);
   await expect(page.getByRole('slider', { name: 'Volume' })).toHaveValue('40');
-  await expect(page.locator('output', { hasText: '40%' }).first()).toBeVisible();
+  await expect(page.getByText('40%')).toBeVisible();
   await expect(page.getByRole('spinbutton', { name: 'Price' })).toHaveValue('0,1');
+  // Everything still follows the controls after a reset.
+  await page.getByRole('slider', { name: 'Volume' }).press('End');
+  await expect(page.getByText('100%')).toBeVisible();
 });
 
 test.describe('Select', () => {

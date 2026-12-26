@@ -300,7 +300,7 @@ export const MkSlider = defineComponent({
         isShown(texts.label) || props.showValue
           ? h('div', toVueProps(parts.header), [
               fieldLabel(parts, texts.label),
-              props.showValue ? h('output', toVueProps(parts.value), text ?? snapshot.value.value) : null,
+              props.showValue ? h('span', toVueProps(parts.value), text ?? snapshot.value.value) : null,
             ])
           : null,
         h('input', {
