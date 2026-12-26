@@ -18,7 +18,7 @@
       "id": "uni-mp-weixin",
       "target": { "framework": "uni-app", "platform": "mp-weixin-webview" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/mp", "version": "^0.3.0", "subpath": "." },
       "nativeCapabilities": {
         "requiresNativeRebuild": false,
@@ -60,7 +60,7 @@
       "id": "uni-h5",
       "target": { "framework": "uni-app", "platform": "h5" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/mp", "version": "^0.3.0", "subpath": "." },
       "features": ["overlay-host", "index-bar", "countdown", "swipe-cell", "carousel", "picker", "date-range", "number-format", "selection", "form-validation", "wizard", "pagination", "tag-input", "relative-time", "password-strength", "callout", "time-field", "search-field", "color-swatch", "navigation-rail", "range-slider", "angle-slider", "grid-list", "stopwatch", "shortcut-recorder", "split-button", "countdown-button", "disclosure-group", "inline-confirm", "marquee", "color-area", "segment-group", "json-tree", "copy-feedback", "steps-progress", "scroll-spy", "action-bar", "sticky-header", "batch-select", "byte-format", "text-truncate", "privacy-mask", "step-queue", "slug-utils", "chunk-pager", "csv-safe", "ratio-clamp", "duration-format", "semver-2", "122-easycom-sfcs"]
     }

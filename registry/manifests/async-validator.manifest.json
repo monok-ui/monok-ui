@@ -18,7 +18,7 @@
       "id": "core-rn",
       "target": { "framework": "react-native", "platform": "ios", "renderer": "fabric" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./async-validator" },
       "features": ["debounce", "abort-controller", "stale-response-guard", "zero-dom"]
     }

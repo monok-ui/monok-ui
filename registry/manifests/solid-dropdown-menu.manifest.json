@@ -38,16 +38,25 @@
       "package": {
         "name": "@monok-ui/react",
         "version": "^0.2.0",
-        "subpath": "./menus"
+        "subpath": "."
       },
-      "dependencies": {
-        "@monok-ui/core": "^0.2.0",
-        "@monok-ui/dom": "^0.2.0"
-      },
+      "usage": [
+        "import { DropdownMenu } from '@monok-ui/react';",
+        "import '@monok-ui/react/styles.css'; // once, in your entry file",
+        "// Wrap your app in <MonokProvider> once.",
+        "// Guide: https://monok-ui.github.io/components/dropdown-menu/"
+      ],
       "peerDependencies": {
-        "react": "^18.0.0 || ^19.0.0"
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
       },
-      "features": ["role-menu", "typeahead", "keyboard-navigation", "destructive-item", "outside-dismiss"]
+      "features": [
+        "role-menu",
+        "typeahead",
+        "keyboard-navigation",
+        "destructive-item",
+        "outside-dismiss"
+      ]
     },
     {
       "id": "vue-web",
@@ -60,16 +69,145 @@
       "package": {
         "name": "@monok-ui/vue",
         "version": "^0.2.0",
-        "subpath": "./menus"
+        "subpath": "."
+      },
+      "usage": [
+        "import { MkDropdownMenu } from '@monok-ui/vue';",
+        "import '@monok-ui/vue/styles.css'; // once, in your entry file",
+        "// Wrap your app in <MonokProvider> once.",
+        "// Guide: https://monok-ui.github.io/components/dropdown-menu/"
+      ],
+      "peerDependencies": {
+        "vue": ">=3.5.0"
+      },
+      "features": [
+        "role-menu",
+        "keyboard-navigation",
+        "destructive-item"
+      ]
+    },
+    {
+      "id": "angular-web",
+      "target": {
+        "framework": "angular",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/angular",
+        "version": "^0.2.0",
+        "subpath": "."
+      },
+      "usage": [
+        "import { MkDropdownMenuComponent, MkTriggerDirective } from '@monok-ui/angular';",
+        "// angular.json: add \"node_modules/@monok-ui/angular/dist/styles.css\" to \"styles\".",
+        "// Put monokProvider, from MonokProviderDirective, on an element around your app.",
+        "// Guide: https://monok-ui.github.io/components/dropdown-menu/"
+      ],
+      "peerDependencies": {
+        "@angular/common": ">=17.1.0",
+        "@angular/core": ">=17.1.0",
+        "@angular/forms": ">=17.1.0"
+      }
+    },
+    {
+      "id": "rn-ios",
+      "target": {
+        "framework": "react-native",
+        "platform": "ios"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/react-native",
+        "version": "^0.2.0",
+        "subpath": "."
+      },
+      "usage": [
+        "import { DropdownMenu } from '@monok-ui/react-native';",
+        "// Wrap your app in <MonokNativeProvider> once.",
+        "// Guide: https://monok-ui.github.io/components/dropdown-menu/"
+      ],
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-native": ">=0.73.0"
+      }
+    },
+    {
+      "id": "rn-android",
+      "target": {
+        "framework": "react-native",
+        "platform": "android"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/react-native",
+        "version": "^0.2.0",
+        "subpath": "."
+      },
+      "usage": [
+        "import { DropdownMenu } from '@monok-ui/react-native';",
+        "// Wrap your app in <MonokNativeProvider> once.",
+        "// Guide: https://monok-ui.github.io/components/dropdown-menu/"
+      ],
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-native": ">=0.73.0"
+      }
+    },
+    {
+      "id": "uni-h5",
+      "target": {
+        "framework": "uni-app",
+        "platform": "h5"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/mp",
+        "version": "^0.3.0",
+        "subpath": "./sfc/mk-dropdown-menu.vue"
       },
       "dependencies": {
-        "@monok-ui/core": "^0.2.0",
-        "@monok-ui/dom": "^0.2.0"
+        "@monok-ui/design-sculpted-solid": "^0.2.0"
       },
+      "usage": [
+        "<mk-dropdown-menu />",
+        "// pages.json: \"easycom\": { \"custom\": { \"^mk-(.*)\": \"@monok-ui/mp/sfc/mk-$1.vue\" } }",
+        "// App.vue, inside <style>: @import '@monok-ui/design-sculpted-solid/mp/core.wxss';",
+        "// Guide: https://monok-ui.github.io/components/dropdown-menu/"
+      ],
       "peerDependencies": {
-        "vue": "^3.5.0"
+        "vue": "^3.4.0"
+      }
+    },
+    {
+      "id": "uni-mp-weixin-webview",
+      "target": {
+        "framework": "uni-app",
+        "platform": "mp-weixin-webview"
       },
-      "features": ["role-menu", "keyboard-navigation", "destructive-item"]
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/mp",
+        "version": "^0.3.0",
+        "subpath": "./sfc/mk-dropdown-menu.vue"
+      },
+      "dependencies": {
+        "@monok-ui/design-sculpted-solid": "^0.2.0"
+      },
+      "usage": [
+        "<mk-dropdown-menu />",
+        "// pages.json: \"easycom\": { \"custom\": { \"^mk-(.*)\": \"@monok-ui/mp/sfc/mk-$1.vue\" } }",
+        "// App.vue, inside <style>: @import '@monok-ui/design-sculpted-solid/mp/core.wxss';",
+        "// Guide: https://monok-ui.github.io/components/dropdown-menu/"
+      ],
+      "peerDependencies": {
+        "vue": "^3.4.0"
+      }
     }
   ]
 }

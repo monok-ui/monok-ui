@@ -18,7 +18,7 @@
       "id": "tokens-compiler-web",
       "target": { "framework": "css", "platform": "web" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/tokens", "version": "^0.2.0", "subpath": "." },
       "features": ["web-css", "mp-wxss", "rn-ts", "native-json", "wcag-contrast", "token-diff"]
     }

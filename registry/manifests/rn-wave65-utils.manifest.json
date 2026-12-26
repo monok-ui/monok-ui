@@ -22,7 +22,7 @@
       "id": "rn-ios",
       "target": { "framework": "react-native", "platform": "ios" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/react-native", "version": "^0.2.0", "subpath": "./wave65" },
       "features": ["masked-value-rn", "duration-pill-rn", "semver-badge-rn"]
     }

@@ -35,7 +35,7 @@
         "platform": "web"
       },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": {
         "name": "@monok-ui/react",
         "version": "^0.2.0",
@@ -62,7 +62,7 @@
         "platform": "web"
       },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": {
         "name": "@monok-ui/vue",
         "version": "^0.2.0",
@@ -88,7 +88,7 @@
         "platform": "web"
       },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": {
         "name": "@monok-ui/angular",
         "version": "^0.2.0",
@@ -113,7 +113,7 @@
         "platform": "ios"
       },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": {
         "name": "@monok-ui/react-native",
         "version": "^0.2.0",

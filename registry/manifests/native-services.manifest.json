@@ -30,7 +30,7 @@
         "renderer": "uikit"
       },
       "distribution": "source",
-      "maturity": "preview",
+      "maturity": "experimental",
       "files": [
         {
           "source": "native/ios/Package.swift",
@@ -252,7 +252,7 @@
         "renderer": "android-view"
       },
       "distribution": "source",
-      "maturity": "preview",
+      "maturity": "experimental",
       "files": [
         {
           "source": "native/android/build.gradle.kts",

@@ -18,7 +18,7 @@
       "id": "selection-core-react",
       "target": { "framework": "react", "platform": "web" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./selection" },
       "features": ["shift-range", "indeterminate-select-all", "memoized-snapshot"]
     }

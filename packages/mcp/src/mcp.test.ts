@@ -151,6 +151,7 @@ describe('@monok-ui/mcp', () => {
     expect(ids).toContain('@monok/liquid-glass');
 
     const previewOnly = store.searchComponents({ maturity: 'preview' });
-    expect(previewOnly.total).toBeGreaterThan(20);
+    // Only what passed the acceptance suite. scripts/verify-registry-exports.ts keeps the list.
+    expect(previewOnly.total).toBe(12);
   });
 });

@@ -26,7 +26,7 @@
         "platform": "web"
       },
       "distribution": "source",
-      "maturity": "preview",
+      "maturity": "experimental",
       "files": [
         {
           "source": "sources/api-key-row/react-web/ApiKeyRow.tsx",
@@ -57,7 +57,7 @@
         "platform": "web"
       },
       "distribution": "source",
-      "maturity": "preview",
+      "maturity": "experimental",
       "files": [
         {
           "source": "sources/api-key-row/vue-web/ApiKeyRow.vue",

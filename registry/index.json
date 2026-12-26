@@ -28,7 +28,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -37,7 +37,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -46,7 +46,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -55,7 +55,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -89,7 +89,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -98,7 +98,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -107,7 +107,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -144,7 +144,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -153,7 +153,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -193,7 +193,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -202,7 +202,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -242,7 +242,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -251,7 +251,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -260,7 +260,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -294,7 +294,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -303,7 +303,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -338,7 +338,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -347,7 +347,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -381,7 +381,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -390,7 +390,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -424,7 +424,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -433,7 +433,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -442,7 +442,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -451,7 +451,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -489,7 +489,7 @@
             "renderer": "fabric"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -523,7 +523,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -532,7 +532,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -566,7 +566,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -575,7 +575,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -609,7 +609,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -618,7 +618,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -627,7 +627,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -636,7 +636,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -669,7 +669,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -703,7 +703,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -712,7 +712,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -751,7 +751,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -760,7 +760,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -769,7 +769,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -779,7 +779,7 @@
             "renderer": "fabric"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -813,7 +813,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -822,7 +822,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -831,7 +831,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -840,7 +840,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -874,7 +874,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -883,7 +883,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -892,7 +892,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -901,7 +901,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -940,7 +940,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -949,7 +949,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -958,7 +958,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -968,7 +968,7 @@
             "renderer": "fabric"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1006,7 +1006,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1015,7 +1015,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1049,7 +1049,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1058,7 +1058,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1092,7 +1092,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -1101,7 +1101,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1110,7 +1110,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -1119,7 +1119,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1153,7 +1153,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1162,7 +1162,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1196,7 +1196,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1205,7 +1205,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1239,7 +1239,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1248,7 +1248,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -1257,7 +1257,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1294,7 +1294,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1332,7 +1332,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1341,7 +1341,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -1350,7 +1350,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1388,7 +1388,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1397,7 +1397,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -1406,7 +1406,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1440,7 +1440,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -1449,7 +1449,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1458,7 +1458,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -1467,7 +1467,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1501,7 +1501,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1510,7 +1510,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -1519,7 +1519,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1553,7 +1553,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1562,7 +1562,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1600,7 +1600,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1609,7 +1609,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -1618,7 +1618,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1651,7 +1651,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1685,7 +1685,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1694,7 +1694,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1728,7 +1728,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -1737,7 +1737,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1746,7 +1746,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -1755,7 +1755,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1789,7 +1789,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1798,7 +1798,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1831,7 +1831,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1868,7 +1868,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1901,7 +1901,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1935,7 +1935,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1944,7 +1944,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1978,7 +1978,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1987,7 +1987,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2025,7 +2025,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -2034,7 +2034,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -2043,7 +2043,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2077,7 +2077,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -2086,7 +2086,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2120,7 +2120,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -2129,7 +2129,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2163,7 +2163,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -2172,7 +2172,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -2181,7 +2181,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -2190,7 +2190,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2224,7 +2224,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -2233,7 +2233,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -2242,7 +2242,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -2251,7 +2251,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2289,7 +2289,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -2298,7 +2298,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -2307,7 +2307,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2341,7 +2341,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -2350,7 +2350,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -2359,7 +2359,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -2368,7 +2368,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2411,7 +2411,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview",
+          "maturity": "experimental",
           "requiresNativeRebuild": false,
           "fallback": "Under prefers-reduced-motion: reduce, disables dual-layer roll-up transform and keeps crisp color contrast transition."
         }
@@ -2449,7 +2449,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2483,7 +2483,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -2492,7 +2492,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2526,7 +2526,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -2535,7 +2535,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2569,7 +2569,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -2578,7 +2578,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -2587,7 +2587,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -2596,7 +2596,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2630,7 +2630,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -2639,7 +2639,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2672,7 +2672,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2705,7 +2705,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2739,7 +2739,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -2748,7 +2748,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2782,7 +2782,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -2791,7 +2791,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -2800,7 +2800,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -2809,7 +2809,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2842,7 +2842,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2880,7 +2880,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -2889,7 +2889,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -2898,7 +2898,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2937,7 +2937,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -2989,7 +2989,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -3027,7 +3027,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -3036,7 +3036,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -3045,7 +3045,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -3078,7 +3078,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -3219,7 +3219,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -3228,7 +3228,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -3237,7 +3237,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -3271,7 +3271,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -3280,7 +3280,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -3289,7 +3289,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -3298,7 +3298,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -3331,7 +3331,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -3369,7 +3369,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-hotkeys-web",
@@ -3378,7 +3378,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-hotkeys-web",
@@ -3387,7 +3387,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -3421,7 +3421,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -3430,7 +3430,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -3439,7 +3439,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -3448,7 +3448,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -3482,7 +3482,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -3491,7 +3491,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -3500,7 +3500,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -3509,7 +3509,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -3543,7 +3543,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -3552,7 +3552,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -3561,7 +3561,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -3570,7 +3570,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -3610,7 +3610,7 @@
             "renderer": "fabric"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -3619,7 +3619,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -3628,7 +3628,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -3666,7 +3666,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -3675,7 +3675,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -3684,7 +3684,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -3693,7 +3693,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -3727,7 +3727,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -3736,7 +3736,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -3770,7 +3770,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -3779,7 +3779,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -3788,7 +3788,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -3797,7 +3797,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -3835,7 +3835,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -3844,7 +3844,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -3853,7 +3853,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -3887,7 +3887,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -3896,7 +3896,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -3905,7 +3905,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -3939,7 +3939,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -3948,7 +3948,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -3957,7 +3957,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -3966,7 +3966,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4000,7 +4000,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -4009,7 +4009,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4043,7 +4043,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -4052,7 +4052,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -4061,7 +4061,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -4070,7 +4070,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4104,7 +4104,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -4113,7 +4113,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -4122,7 +4122,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4156,7 +4156,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -4165,7 +4165,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -4174,7 +4174,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -4183,7 +4183,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4217,7 +4217,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -4226,7 +4226,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -4235,7 +4235,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -4244,7 +4244,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4335,7 +4335,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4369,7 +4369,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -4378,7 +4378,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -4387,7 +4387,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4425,7 +4425,7 @@
             "renderer": "fabric"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4459,7 +4459,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -4468,7 +4468,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4502,7 +4502,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -4511,7 +4511,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -4520,7 +4520,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4554,7 +4554,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -4563,7 +4563,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4601,7 +4601,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-hooks-web",
@@ -4610,7 +4610,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "viewport-core",
@@ -4620,7 +4620,7 @@
             "renderer": "fabric"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4654,7 +4654,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -4663,7 +4663,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4700,7 +4700,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4738,7 +4738,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -4747,7 +4747,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -4756,7 +4756,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4794,7 +4794,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -4803,7 +4803,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4839,7 +4839,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -4848,7 +4848,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -4857,7 +4857,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -4866,7 +4866,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4905,7 +4905,7 @@
             "renderer": "uikit"
           },
           "distribution": "source",
-          "maturity": "preview",
+          "maturity": "experimental",
           "requiresNativeRebuild": true,
           "fallback": "Verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, arm64+x86_64 iPhoneSimulator26.5.sdk, 51/51 warning-free swift test passing across 50/50 modules incl. HttpStatusService); physical device check still required for stable."
         },
@@ -4917,7 +4917,7 @@
             "renderer": "android-view"
           },
           "distribution": "source",
-          "maturity": "preview",
+          "maturity": "experimental",
           "requiresNativeRebuild": true,
           "fallback": "Compiled cleanly on macOS Tahoe with kotlinc + JDK 17 + Android SDK 36 (android.jar, -Werror 0 warnings, 307/307 JVM assertions across 50/50 modules incl. HttpStatusService); runtime check still required for stable."
         },
@@ -4984,7 +4984,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -4993,7 +4993,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -5002,7 +5002,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5040,7 +5040,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5049,7 +5049,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -5058,7 +5058,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5092,7 +5092,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -5101,7 +5101,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5110,7 +5110,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -5119,7 +5119,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5157,7 +5157,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5166,7 +5166,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -5176,7 +5176,7 @@
             "renderer": "fabric"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5210,7 +5210,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5219,7 +5219,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5256,7 +5256,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5290,7 +5290,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5299,7 +5299,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5334,7 +5334,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5343,7 +5343,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5377,7 +5377,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -5386,7 +5386,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5395,7 +5395,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -5404,7 +5404,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5442,7 +5442,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5451,7 +5451,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -5460,7 +5460,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -5470,7 +5470,7 @@
             "renderer": "fabric"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5504,7 +5504,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -5513,7 +5513,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5522,7 +5522,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -5531,7 +5531,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5565,7 +5565,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5574,7 +5574,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -5583,7 +5583,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-native-ios",
@@ -5592,7 +5592,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5626,7 +5626,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5635,7 +5635,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5672,7 +5672,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5706,7 +5706,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -5715,7 +5715,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5724,7 +5724,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -5733,7 +5733,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5771,7 +5771,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5780,7 +5780,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -5789,7 +5789,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5823,7 +5823,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5832,7 +5832,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5866,7 +5866,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -5875,7 +5875,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5884,7 +5884,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -5893,7 +5893,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5932,7 +5932,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5941,7 +5941,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -5950,7 +5950,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "pull-refresh-core-rn",
@@ -5960,7 +5960,7 @@
             "renderer": "fabric"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5999,7 +5999,7 @@
             "renderer": "fabric"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "core-avatar-rn",
@@ -6009,7 +6009,7 @@
             "renderer": "fabric"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6044,7 +6044,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -6053,7 +6053,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6087,7 +6087,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -6096,7 +6096,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6135,7 +6135,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -6144,7 +6144,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6178,7 +6178,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -6187,7 +6187,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -6196,7 +6196,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -6205,7 +6205,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6239,7 +6239,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -6248,7 +6248,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -6257,7 +6257,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -6266,7 +6266,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6300,7 +6300,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6334,7 +6334,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6368,7 +6368,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview",
+          "maturity": "experimental",
           "requiresNativeRebuild": false,
           "fallback": "Clamps to 0px when @monok-ui/rn-native is omitted."
         },
@@ -6379,7 +6379,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview",
+          "maturity": "experimental",
           "requiresNativeRebuild": false,
           "fallback": "Renders unavailable state with zero OS prompt side-effects when native module is omitted."
         }
@@ -6415,7 +6415,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6449,7 +6449,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -6458,7 +6458,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6492,7 +6492,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -6501,7 +6501,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -6510,7 +6510,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -6519,7 +6519,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6552,7 +6552,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6585,7 +6585,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6619,7 +6619,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -6628,7 +6628,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -6637,7 +6637,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -6646,7 +6646,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6680,7 +6680,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "solid-wxss",
@@ -6689,7 +6689,7 @@
             "platform": "mp-weixin-webview"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6730,7 +6730,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -6739,7 +6739,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -6748,7 +6748,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6782,7 +6782,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -6791,7 +6791,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6825,7 +6825,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -6834,7 +6834,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6868,7 +6868,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -6877,7 +6877,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -6886,7 +6886,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6923,7 +6923,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6957,7 +6957,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -6966,7 +6966,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -6975,7 +6975,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -6984,7 +6984,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -6993,7 +6993,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7027,7 +7027,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -7036,7 +7036,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -7045,7 +7045,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -7054,7 +7054,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7088,7 +7088,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -7097,7 +7097,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7138,7 +7138,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "core-contract-rn-ios",
@@ -7148,7 +7148,7 @@
             "renderer": "animated"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7181,7 +7181,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7215,7 +7215,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -7224,7 +7224,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7257,7 +7257,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7295,7 +7295,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -7304,7 +7304,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -7313,7 +7313,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7351,7 +7351,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -7360,7 +7360,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7394,7 +7394,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -7403,7 +7403,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -7412,7 +7412,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -7421,7 +7421,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7455,7 +7455,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -7464,7 +7464,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7497,7 +7497,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7540,7 +7540,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -7549,7 +7549,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -7570,7 +7570,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7608,7 +7608,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview",
+          "maturity": "experimental",
           "requiresNativeRebuild": false,
           "fallback": "Renders a sculpted bottom sheet dialog on Web matching MonokNativeCore's data-driven ActionSheet contract."
         },
@@ -7619,7 +7619,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -7628,7 +7628,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7668,7 +7668,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7705,7 +7705,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -7714,7 +7714,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7757,7 +7757,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -7766,7 +7766,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -7775,7 +7775,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7809,7 +7809,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -7818,7 +7818,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7855,7 +7855,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -7864,7 +7864,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -7873,7 +7873,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7907,7 +7907,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -7916,7 +7916,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -7925,7 +7925,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -7934,7 +7934,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7945,7 +7945,7 @@
     {
       "id": "@monok/solid-button",
       "name": "Sculpted Solid Button",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "kind": "component",
       "license": "MIT",
       "author": "Monok UI Core Team",
@@ -7978,7 +7978,7 @@
             "framework": "react",
             "platform": "web"
           },
-          "distribution": "source",
+          "distribution": "package",
           "maturity": "preview"
         },
         {
@@ -7987,20 +7987,44 @@
             "framework": "vue",
             "platform": "web"
           },
-          "distribution": "source",
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
           "maturity": "preview"
         },
         {
           "id": "rn-ios",
           "target": {
             "framework": "react-native",
-            "platform": "ios",
-            "renderer": "fabric"
+            "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "experimental",
-          "requiresNativeRebuild": false,
-          "fallback": "Renders full RN Pressable sculpted surface; skips Taptic feedback when @monok-ui/rn-native haptics is absent."
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-android",
+          "target": {
+            "framework": "react-native",
+            "platform": "android"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-h5",
+          "target": {
+            "framework": "uni-app",
+            "platform": "h5"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         },
         {
           "id": "uni-mp-weixin-webview",
@@ -8008,15 +8032,13 @@
             "framework": "uni-app",
             "platform": "mp-weixin-webview"
           },
-          "distribution": "uni-module",
-          "maturity": "experimental",
-          "requiresNativeRebuild": false,
-          "fallback": "Uses native hover-class tactile feedback with zero JS press lag on WeChat WebView."
+          "distribution": "package",
+          "maturity": "experimental"
         },
         {
-          "id": "angular-web",
+          "id": "wc-web",
           "target": {
-            "framework": "angular",
+            "framework": "wc",
             "platform": "web"
           },
           "distribution": "package",
@@ -8064,7 +8086,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -8073,7 +8095,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -8114,7 +8136,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -8123,7 +8145,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -8173,7 +8195,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -8182,7 +8204,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -8191,7 +8213,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -8200,7 +8222,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -8238,7 +8260,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -8247,7 +8269,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -8306,8 +8328,7 @@
           "id": "angular-web",
           "target": {
             "framework": "angular",
-            "platform": "web",
-            "renderer": "angular-standalone"
+            "platform": "web"
           },
           "distribution": "package",
           "maturity": "preview"
@@ -8316,13 +8337,46 @@
           "id": "rn-ios",
           "target": {
             "framework": "react-native",
-            "platform": "ios",
-            "renderer": "fabric"
+            "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "experimental",
-          "requiresNativeRebuild": false,
-          "fallback": "Skips selection haptic feedback silently when @monok-ui/rn-native is absent."
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-android",
+          "target": {
+            "framework": "react-native",
+            "platform": "android"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-h5",
+          "target": {
+            "framework": "uni-app",
+            "platform": "h5"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-mp-weixin-webview",
+          "target": {
+            "framework": "uni-app",
+            "platform": "mp-weixin-webview"
+          },
+          "distribution": "package",
+          "maturity": "experimental"
+        },
+        {
+          "id": "wc-web",
+          "target": {
+            "framework": "wc",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -8356,7 +8410,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -8365,7 +8419,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -8408,7 +8462,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -8417,7 +8471,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -8451,7 +8505,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -8485,7 +8539,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -8494,7 +8548,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -8547,6 +8601,51 @@
           },
           "distribution": "package",
           "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-android",
+          "target": {
+            "framework": "react-native",
+            "platform": "android"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-h5",
+          "target": {
+            "framework": "uni-app",
+            "platform": "h5"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-mp-weixin-webview",
+          "target": {
+            "framework": "uni-app",
+            "platform": "mp-weixin-webview"
+          },
+          "distribution": "package",
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -8590,7 +8689,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -8632,7 +8731,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -8666,7 +8765,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -8675,7 +8774,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -8716,7 +8815,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -8725,7 +8824,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -8734,7 +8833,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -8743,7 +8842,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -8781,7 +8880,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -8790,7 +8889,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -8828,7 +8927,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -8837,7 +8936,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -8871,12 +8970,118 @@
             "platform": "web"
           },
           "distribution": "package",
+          "maturity": "experimental"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "experimental"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/solid-dialog",
+      "name": "Sculpted Solid Dialog",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "behaviorContract": {
+        "id": "@monok/dialog",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/solid-dialog.manifest.json",
+      "ai": {
+        "summary": "Modal dialog with a title, a body and an action row. It keeps focus inside, locks the page behind it, and reports why it closed.",
+        "useWhen": [
+          "A short task or form that needs an answer before the user goes on",
+          "Confirming an action"
+        ],
+        "avoidWhen": [
+          "Small extra content next to a button (use @monok/solid-popover)",
+          "Messages that need no answer (use @monok/solid-toast)"
+        ],
+        "composition": [
+          "Open it with @monok/solid-button and put @monok/solid-input or @monok/solid-select in the body"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
           "maturity": "preview"
         },
         {
           "id": "vue-web",
           "target": {
             "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-android",
+          "target": {
+            "framework": "react-native",
+            "platform": "android"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-h5",
+          "target": {
+            "framework": "uni-app",
+            "platform": "h5"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-mp-weixin-webview",
+          "target": {
+            "framework": "uni-app",
+            "platform": "mp-weixin-webview"
+          },
+          "distribution": "package",
+          "maturity": "experimental"
+        },
+        {
+          "id": "wc-web",
+          "target": {
+            "framework": "wc",
             "platform": "web"
           },
           "distribution": "package",
@@ -8933,6 +9138,51 @@
           },
           "distribution": "package",
           "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-android",
+          "target": {
+            "framework": "react-native",
+            "platform": "android"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-h5",
+          "target": {
+            "framework": "uni-app",
+            "platform": "h5"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-mp-weixin-webview",
+          "target": {
+            "framework": "uni-app",
+            "platform": "mp-weixin-webview"
+          },
+          "distribution": "package",
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -8975,7 +9225,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -8984,7 +9234,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -8993,7 +9243,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -9040,7 +9290,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -9049,7 +9299,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -9058,7 +9308,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -9106,7 +9356,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -9115,7 +9365,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -9124,7 +9374,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -9158,7 +9408,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -9199,7 +9449,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -9236,7 +9486,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -9245,7 +9495,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -9279,7 +9529,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -9288,7 +9538,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -9332,7 +9582,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -9341,7 +9591,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -9394,7 +9644,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -9403,7 +9653,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -9462,8 +9712,7 @@
           "id": "angular-web",
           "target": {
             "framework": "angular",
-            "platform": "web",
-            "renderer": "angular-standalone"
+            "platform": "web"
           },
           "distribution": "package",
           "maturity": "preview"
@@ -9472,13 +9721,37 @@
           "id": "rn-ios",
           "target": {
             "framework": "react-native",
-            "platform": "ios",
-            "renderer": "fabric"
+            "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "experimental",
-          "requiresNativeRebuild": false,
-          "fallback": "Uses native RN TextInput inside sculpted recessed field container."
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-android",
+          "target": {
+            "framework": "react-native",
+            "platform": "android"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-h5",
+          "target": {
+            "framework": "uni-app",
+            "platform": "h5"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-mp-weixin-webview",
+          "target": {
+            "framework": "uni-app",
+            "platform": "mp-weixin-webview"
+          },
+          "distribution": "package",
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -9517,7 +9790,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -9558,7 +9831,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -9567,7 +9840,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -9576,7 +9849,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -9624,7 +9897,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -9633,7 +9906,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -9671,7 +9944,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -9680,7 +9953,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -9689,7 +9962,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -9698,7 +9971,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -9732,7 +10005,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -9741,7 +10014,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -9785,7 +10058,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -9794,7 +10067,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -9803,7 +10076,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -9812,7 +10085,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -9855,7 +10128,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -9864,7 +10137,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -9898,7 +10171,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -9907,7 +10180,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -9949,7 +10222,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -9958,7 +10231,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -10002,6 +10275,60 @@
           },
           "distribution": "package",
           "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-android",
+          "target": {
+            "framework": "react-native",
+            "platform": "android"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-h5",
+          "target": {
+            "framework": "uni-app",
+            "platform": "h5"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-mp-weixin-webview",
+          "target": {
+            "framework": "uni-app",
+            "platform": "mp-weixin-webview"
+          },
+          "distribution": "package",
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -10038,7 +10365,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -10047,7 +10374,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -10056,7 +10383,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -10065,7 +10392,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -10108,7 +10435,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -10117,7 +10444,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -10126,7 +10453,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -10135,7 +10462,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -10172,7 +10499,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -10215,7 +10542,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -10224,7 +10551,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -10233,7 +10560,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -10242,7 +10569,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -10279,7 +10606,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -10288,7 +10615,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -10297,7 +10624,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -10306,7 +10633,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -10347,7 +10674,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -10356,7 +10683,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -10393,7 +10720,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -10402,7 +10729,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -10465,6 +10792,42 @@
           },
           "distribution": "package",
           "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-android",
+          "target": {
+            "framework": "react-native",
+            "platform": "android"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-h5",
+          "target": {
+            "framework": "uni-app",
+            "platform": "h5"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-mp-weixin-webview",
+          "target": {
+            "framework": "uni-app",
+            "platform": "mp-weixin-webview"
+          },
+          "distribution": "package",
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -10508,7 +10871,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -10540,7 +10903,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -10578,7 +10941,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -10621,7 +10984,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -10630,7 +10993,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -10639,7 +11002,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -10677,7 +11040,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -10711,7 +11074,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -10720,7 +11083,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -10778,7 +11141,7 @@
     {
       "id": "@monok/solid-switch",
       "name": "Sculpted Solid Switch",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "kind": "component",
       "license": "MIT",
       "author": "Monok UI Core Team",
@@ -10822,16 +11185,40 @@
           "maturity": "preview"
         },
         {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
           "id": "rn-ios",
           "target": {
             "framework": "react-native",
-            "platform": "ios",
-            "renderer": "fabric"
+            "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "experimental",
-          "requiresNativeRebuild": false,
-          "fallback": "Renders spring-animated RN thumb and groove; degrades haptics silently when native service is not linked."
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-android",
+          "target": {
+            "framework": "react-native",
+            "platform": "android"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-h5",
+          "target": {
+            "framework": "uni-app",
+            "platform": "h5"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         },
         {
           "id": "uni-mp-weixin-webview",
@@ -10843,9 +11230,9 @@
           "maturity": "experimental"
         },
         {
-          "id": "angular-web",
+          "id": "wc-web",
           "target": {
-            "framework": "angular",
+            "framework": "wc",
             "platform": "web"
           },
           "distribution": "package",
@@ -10860,7 +11247,7 @@
     {
       "id": "@monok/solid-tabs",
       "name": "Sculpted Solid Tabs",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "kind": "component",
       "license": "MIT",
       "author": "Monok UI Core Team",
@@ -10911,6 +11298,51 @@
           },
           "distribution": "package",
           "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-android",
+          "target": {
+            "framework": "react-native",
+            "platform": "android"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-h5",
+          "target": {
+            "framework": "uni-app",
+            "platform": "h5"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-mp-weixin-webview",
+          "target": {
+            "framework": "uni-app",
+            "platform": "mp-weixin-webview"
+          },
+          "distribution": "package",
+          "maturity": "experimental"
+        },
+        {
+          "id": "wc-web",
+          "target": {
+            "framework": "wc",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -10947,7 +11379,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -10956,7 +11388,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -10965,7 +11397,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -10974,7 +11406,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11014,7 +11446,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11023,7 +11455,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11060,7 +11492,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11069,7 +11501,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11104,7 +11536,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11113,7 +11545,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -11122,7 +11554,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11175,6 +11607,51 @@
           },
           "distribution": "package",
           "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-android",
+          "target": {
+            "framework": "react-native",
+            "platform": "android"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-h5",
+          "target": {
+            "framework": "uni-app",
+            "platform": "h5"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-mp-weixin-webview",
+          "target": {
+            "framework": "uni-app",
+            "platform": "mp-weixin-webview"
+          },
+          "distribution": "package",
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11212,7 +11689,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11221,7 +11698,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11265,6 +11742,69 @@
           },
           "distribution": "package",
           "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-android",
+          "target": {
+            "framework": "react-native",
+            "platform": "android"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-h5",
+          "target": {
+            "framework": "uni-app",
+            "platform": "h5"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-mp-weixin-webview",
+          "target": {
+            "framework": "uni-app",
+            "platform": "mp-weixin-webview"
+          },
+          "distribution": "package",
+          "maturity": "experimental"
+        },
+        {
+          "id": "wc-web",
+          "target": {
+            "framework": "wc",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -11302,7 +11842,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11311,7 +11851,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11349,7 +11889,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11358,7 +11898,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11396,7 +11936,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11405,7 +11945,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -11414,7 +11954,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11452,7 +11992,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11461,7 +12001,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11495,7 +12035,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11504,7 +12044,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11538,7 +12078,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -11547,7 +12087,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11556,7 +12096,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -11565,7 +12105,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11603,7 +12143,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11612,7 +12152,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -11621,7 +12161,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11655,7 +12195,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11664,7 +12204,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11697,7 +12237,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11735,7 +12275,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11744,7 +12284,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -11753,7 +12293,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11787,7 +12327,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -11796,7 +12336,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11805,7 +12345,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -11814,7 +12354,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11848,7 +12388,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11857,7 +12397,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -11866,7 +12406,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11900,7 +12440,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -11909,7 +12449,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11918,7 +12458,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -11927,7 +12467,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11965,7 +12505,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11974,7 +12514,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -11983,7 +12523,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -11992,7 +12532,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12030,7 +12570,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -12039,7 +12579,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -12048,7 +12588,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12087,7 +12627,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -12096,7 +12636,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -12105,7 +12645,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "positioner-core-rn",
@@ -12115,7 +12655,7 @@
             "renderer": "fabric"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12153,7 +12693,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -12162,7 +12702,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12196,7 +12736,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -12205,7 +12745,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12239,7 +12779,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -12248,7 +12788,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -12257,7 +12797,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -12266,7 +12806,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12304,7 +12844,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -12313,7 +12853,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12350,7 +12890,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12389,7 +12929,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -12398,7 +12938,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -12407,7 +12947,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12444,7 +12984,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12482,7 +13022,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -12491,7 +13031,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -12500,7 +13040,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12534,7 +13074,7 @@
             "platform": "mp-weixin-webview"
           },
           "distribution": "package",
-          "maturity": "preview",
+          "maturity": "experimental",
           "requiresNativeRebuild": false,
           "fallback": "Uses single page-level <page-container> OverlayHost and hover-class touch feedback without DOM globals."
         },
@@ -12545,7 +13085,7 @@
             "platform": "h5"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12579,7 +13119,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -12588,7 +13128,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -12597,7 +13137,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12630,7 +13170,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12664,7 +13204,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -12673,7 +13213,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12707,7 +13247,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -12716,7 +13256,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -12725,7 +13265,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -12734,7 +13274,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12769,7 +13309,7 @@
             "renderer": "light-dom"
           },
           "distribution": "package",
-          "maturity": "preview",
+          "maturity": "experimental",
           "requiresNativeRebuild": false,
           "fallback": "Non-destructive Light DOM upgrade preserves server-rendered markup and works in SSR/hydration environments."
         }
@@ -12805,7 +13345,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -12814,7 +13354,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12848,7 +13388,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -12857,7 +13397,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12891,7 +13431,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -12900,7 +13440,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12934,7 +13474,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -12943,7 +13483,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12980,7 +13520,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "history-core",
@@ -12989,7 +13529,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "wizard-rn-ios",

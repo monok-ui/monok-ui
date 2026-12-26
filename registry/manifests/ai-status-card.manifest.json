@@ -31,7 +31,7 @@
         "platform": "web"
       },
       "distribution": "source",
-      "maturity": "preview",
+      "maturity": "experimental",
       "files": [
         {
           "source": "sources/ai-status-card/react-web/AiStatusCard.tsx",
@@ -61,7 +61,7 @@
         "platform": "web"
       },
       "distribution": "source",
-      "maturity": "preview",
+      "maturity": "experimental",
       "files": [
         {
           "source": "sources/ai-status-card/vue-web/AiStatusCard.vue",

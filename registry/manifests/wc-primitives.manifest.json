@@ -18,7 +18,7 @@
       "id": "wc-web",
       "target": { "framework": "wc", "platform": "web", "renderer": "light-dom" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/wc", "version": "^0.4.0", "subpath": "." },
       "nativeCapabilities": {
         "requiresNativeRebuild": false,

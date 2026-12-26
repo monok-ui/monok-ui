@@ -5,6 +5,7 @@ import type { CheckResult } from './verify-agent-notes.js';
 
 interface PkgJson {
   name?: string;
+  version?: string;
   exports?: Record<string, string | { import?: string; types?: string; default?: string }>;
 }
 
@@ -18,8 +19,48 @@ interface ManifestFile {
   id: string;
   implementations: Array<{
     id: string;
+    target: { framework: string; platform: string };
+    maturity: string;
     package?: ManifestPkgRef;
+    dependencies?: Record<string, string>;
   }>;
+}
+
+const ACCEPTED_EVERYWHERE = ['react/web', 'vue/web', 'angular/web', 'react-native/ios', 'react-native/android', 'uni-app/h5'];
+const ACCEPTED_WITH_HTML = [...ACCEPTED_EVERYWHERE, 'wc/web'];
+/** What the acceptance suite in packages/conformance covers. Only these may call themselves `preview`. */
+const ACCEPTED: Record<string, string[]> = {
+  '@monok/solid-button': ACCEPTED_WITH_HTML,
+  '@monok/solid-input': ACCEPTED_EVERYWHERE,
+  '@monok/solid-checkbox': ACCEPTED_WITH_HTML,
+  '@monok/solid-switch': ACCEPTED_WITH_HTML,
+  '@monok/solid-select': ACCEPTED_EVERYWHERE,
+  '@monok/solid-combobox': ACCEPTED_EVERYWHERE,
+  '@monok/solid-dropdown-menu': ACCEPTED_EVERYWHERE,
+  '@monok/solid-popover': ACCEPTED_EVERYWHERE,
+  '@monok/solid-tooltip': ACCEPTED_WITH_HTML,
+  '@monok/solid-dialog': ACCEPTED_WITH_HTML,
+  '@monok/solid-tabs': ACCEPTED_WITH_HTML,
+  '@monok/solid-toast': ACCEPTED_EVERYWHERE,
+};
+
+/** A range such as ^0.2.0 only covers 0.2.x, so it has to name the version this repository builds. */
+function coversVersion(range: string, version: string): boolean {
+  const [major, minor] = version.split('.');
+  return range.startsWith(major === '0' ? `^0.${minor}.` : `^${major}.`);
+}
+
+/** Finds the export for a subpath, including patterns such as "./sfc/*". */
+function findExport(exports: PkgJson['exports'], subpath: string) {
+  if (exports?.[subpath]) return exports[subpath];
+  for (const [pattern, target] of Object.entries(exports ?? {})) {
+    const [start, end] = pattern.split('*');
+    if (end === undefined || typeof target !== 'string') continue;
+    if (subpath.startsWith(start!) && subpath.endsWith(end)) {
+      return target.replace('*', subpath.slice(start!.length, subpath.length - end.length));
+    }
+  }
+  return undefined;
 }
 
 function collectWorkspacePackages(rootDir: string): Map<string, { dir: string; pkg: PkgJson }> {
@@ -61,7 +102,21 @@ export function runVerifyRegistryExports(rootDir: string = process.cwd()): Check
     const manifest = JSON.parse(fs.readFileSync(path.join(manifestsDir, file), 'utf8')) as ManifestFile;
 
     for (const impl of manifest.implementations) {
+      const target = `${impl.target.framework}/${impl.target.platform}`;
+      const accepted = ACCEPTED[manifest.id]?.includes(target) ?? false;
+      if (accepted !== (impl.maturity === 'preview')) {
+        const message = accepted ? 'passed the acceptance suite, so it is "preview"' : 'has not passed the acceptance suite, so it is "experimental"';
+        diagnostics.push({ file: relFile, message: `(${impl.id}) ${target} ${message}` });
+      }
+
       const ref = impl.package;
+      const wanted = { ...impl.dependencies, ...(ref ? { [ref.name]: ref.version } : undefined) };
+      for (const [name, range] of Object.entries(wanted)) {
+        const version = packages.get(name)?.pkg.version;
+        if (version && !coversVersion(range, version)) {
+          diagnostics.push({ file: relFile, message: `(${impl.id}) asks for ${name}@${range}, but this repository has ${version}` });
+        }
+      }
       if (!ref) continue;
       const found = packages.get(ref.name);
       if (!found) {
@@ -70,7 +125,7 @@ export function runVerifyRegistryExports(rootDir: string = process.cwd()): Check
       }
 
       const subpath = ref.subpath ?? '.';
-      const exp = found.pkg.exports?.[subpath];
+      const exp = findExport(found.pkg.exports, subpath);
       if (!exp) {
         diagnostics.push({ file: relFile, message: `(${impl.id}) package "${ref.name}" missing export "${subpath}"` });
         continue;

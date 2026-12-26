@@ -21,7 +21,7 @@
       "id": "core-es2022",
       "target": { "framework": "react", "platform": "web" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./csp-nonce" },
       "features": ["zero-dom", "csp-level-3", "128-bit-entropy-check"]
     }

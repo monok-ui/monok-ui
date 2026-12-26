@@ -32,7 +32,7 @@
         "platform": "web"
       },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": {
         "name": "@monok-ui/core",
         "version": "^0.2.0",
@@ -48,7 +48,7 @@
         "renderer": "animated"
       },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": {
         "name": "@monok-ui/core",
         "version": "^0.2.0",

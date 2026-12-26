@@ -19,28 +19,28 @@
       "id": "react-web",
       "target": { "framework": "react", "platform": "web" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave39" }
     },
     {
       "id": "vue-web",
       "target": { "framework": "vue", "platform": "web" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave39" }
     },
     {
       "id": "angular-web",
       "target": { "framework": "angular", "platform": "web" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "subpath": "./wave39" }
     },
     {
       "id": "rn-ios",
       "target": { "framework": "react-native", "platform": "ios" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/react-native", "version": "^0.2.0", "subpath": "./wave42" }
     }
   ]

@@ -22,7 +22,7 @@
       "id": "core-es2022",
       "target": { "framework": "react", "platform": "web" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./drawer-mode" },
       "features": ["zero-dom", "responsive-presentation", "modality-invariants", "reduced-motion"]
     },
@@ -30,7 +30,7 @@
       "id": "react-web",
       "target": { "framework": "react", "platform": "web" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/react", "version": "^0.2.0", "exportName": "ResponsiveOverlayFrame" },
       "features": ["ssr-safe", "controlled-open", "zero-backdrop-filter", "rtl-logical-css"]
     },
@@ -38,7 +38,7 @@
       "id": "vue-web",
       "target": { "framework": "vue", "platform": "web" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "exportName": "MkResponsiveOverlayFrame" },
       "features": ["ssr-safe", "controlled-open", "zero-backdrop-filter", "rtl-logical-css"]
     },
@@ -46,7 +46,7 @@
       "id": "angular-web",
       "target": { "framework": "angular", "platform": "web" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "exportName": "MkResponsiveOverlayFrameComponent" },
       "features": ["standalone", "on-push", "signals", "zero-backdrop-filter"]
     }
