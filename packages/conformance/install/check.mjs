@@ -234,6 +234,14 @@ bootstrapApplication(App);
     add: ['select'],
     from: 'uni-app',
     files: {
+      'src/App.vue': `<script lang="ts">
+export default {};
+</script>
+
+<style>
+@import '@monok-ui/design-sculpted-solid/mp/core.wxss';
+</style>
+`,
       'src/pages/index/index.vue': `<template>
   <mk-provider>
     <mk-select v-model="role" label="Role" :items="roles" />
