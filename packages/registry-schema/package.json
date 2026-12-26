@@ -6,16 +6,33 @@
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
-    }
+    },
+    "./registry/*": "./dist/registry/*"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && node ../../scripts/copy-registry.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.test.*"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monok-ui/monok-ui.git",
+    "directory": "packages/registry-schema"
+  },
+  "homepage": "https://monok-ui.github.io",
+  "bugs": "https://github.com/monok-ui/monok-ui/issues",
+  "publishConfig": {
+    "access": "public"
   }
 }

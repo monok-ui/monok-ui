@@ -22,7 +22,7 @@
       "id": "react-web",
       "target": { "framework": "react", "platform": "web" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave45" },
       "features": ["rtl-mirrored-arrows", "ime-safe", "logical-inline-styles", "finite-guards"]
     },
@@ -30,7 +30,7 @@
       "id": "vue-web",
       "target": { "framework": "vue", "platform": "web" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave45" },
       "features": ["rtl-mirrored-arrows", "ime-safe", "logical-inline-styles", "finite-guards"]
     },
@@ -38,7 +38,7 @@
       "id": "angular-web",
       "target": { "framework": "angular", "platform": "web" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "subpath": "./wave45" },
       "features": ["rtl-mirrored-arrows", "ime-safe", "logical-inline-styles", "standalone-component"]
     }

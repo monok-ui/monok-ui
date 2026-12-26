@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createInputGroupMachine, createSpinnerMachine, parseJsonPointer, parseSemver2 } from '@monok-ui/core';
+import { createInputGroupMachine, createSpinnerMachine } from '@monok-ui/core';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { InputGroup, Spinner } from '@monok-ui/react';
@@ -85,16 +85,5 @@ describe('Wave 69: InputGroup & delayed Spinner', () => {
     );
     expect(vueHtml).toContain('data-scope="input-group"');
     expect(vueHtml).toContain('role="status"');
-  });
-
-  it('MUI-P-356 regression: rejects empty SemVer build IDs and invalid RFC 6901 ~ escapes', () => {
-    expect(parseSemver2('1.2.3+build..1')).toBeNull();
-    expect(parseSemver2('1.2.3+build.')).toBeNull();
-    expect(parseSemver2('1.2.3+.build')).toBeNull();
-    expect(parseSemver2('1.2.3+build.1')?.build).toBe('build.1');
-
-    expect(parseJsonPointer('/a~2b')).toBeNull();
-    expect(parseJsonPointer('/trail~')).toBeNull();
-    expect(parseJsonPointer('/a~1b/~01')).toEqual(['a/b', '~1']);
   });
 });

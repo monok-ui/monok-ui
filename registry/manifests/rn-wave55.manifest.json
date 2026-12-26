@@ -22,7 +22,7 @@
       "id": "rn-ios-keyboard",
       "target": { "framework": "react-native", "platform": "ios" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/react-native", "version": "^0.2.0", "subpath": "./wave55" },
       "nativeCapabilities": {
         "optional": ["keyboard-insets"],
@@ -35,7 +35,7 @@
       "id": "rn-ios-permission",
       "target": { "framework": "react-native", "platform": "ios" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/react-native", "version": "^0.2.0", "subpath": "./wave55" },
       "nativeCapabilities": {
         "optional": ["permission-status"],

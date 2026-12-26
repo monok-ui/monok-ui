@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { formatDurationMs, resolveSafeRedirect } from '@monok-ui/core';
+import { formatDurationMs } from '@monok-ui/core';
 
 @Component({
   selector: 'mk-duration-badge',
@@ -26,20 +26,5 @@ export class MkDurationBadgeComponent {
 
   get ariaLabel(): string {
     return `${this.label} (${this.safeTotal} milliseconds)`;
-  }
-}
-
-@Component({
-  selector: 'mk-safe-redirect-link',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<a data-scope="safe-link" data-part="root" [attr.href]="safeHref"><ng-content /></a>`,
-})
-export class MkSafeRedirectLinkComponent {
-  @Input() to?: string | null;
-  @Input() fallback = '/';
-
-  get safeHref(): string {
-    return resolveSafeRedirect(this.to, this.fallback);
   }
 }

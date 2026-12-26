@@ -30,7 +30,7 @@
         "platform": "web"
       },
       "distribution": "source",
-      "maturity": "preview",
+      "maturity": "experimental",
       "files": [
         {
           "source": "sources/flight-card/react-web/FlightCard.tsx",

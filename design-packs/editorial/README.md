@@ -15,7 +15,7 @@ Zero-blur Editorial ink & serif Design Pack for Monok UI (`0.3.0`, MIT).
 
 | Export | Output File |
 | :--- | :--- |
-| `@monok-ui/design-editorial/index.css` | `./dist/index.css` (layers + tokens + all 72 components) |
+| `@monok-ui/design-editorial/index.css` | `./dist/index.css` (layers + tokens + all 57 components) |
 | `@monok-ui/design-editorial/tokens.css` | `./dist/tokens.web.css` |
 | `@monok-ui/design-editorial/tokens.json` | `./dist/tokens.native.json` |
 | `@monok-ui/design-editorial/button.css` | `./dist/button.css` |
@@ -68,28 +68,13 @@ Zero-blur Editorial ink & serif Design Pack for Monok UI (`0.3.0`, MIT).
 | `@monok-ui/design-editorial/shortcut-chord.css` | `./dist/shortcut-chord.css` |
 | `@monok-ui/design-editorial/masked-value.css` | `./dist/masked-value.css` |
 | `@monok-ui/design-editorial/queue-status.css` | `./dist/queue-status.css` |
-| `@monok-ui/design-editorial/slug-preview.css` | `./dist/slug-preview.css` |
 | `@monok-ui/design-editorial/page-slice.css` | `./dist/page-slice.css` |
-| `@monok-ui/design-editorial/csv-preview.css` | `./dist/csv-preview.css` |
 | `@monok-ui/design-editorial/quota-ratio.css` | `./dist/quota-ratio.css` |
 | `@monok-ui/design-editorial/duration-badge.css` | `./dist/duration-badge.css` |
-| `@monok-ui/design-editorial/version-badge.css` | `./dist/version-badge.css` |
-| `@monok-ui/design-editorial/json-path-pill.css` | `./dist/json-path-pill.css` |
 | `@monok-ui/design-editorial/external-link.css` | `./dist/external-link.css` |
-| `@monok-ui/design-editorial/encoded-token-pill.css` | `./dist/encoded-token-pill.css` |
-| `@monok-ui/design-editorial/csp-nonce-badge.css` | `./dist/csp-nonce-badge.css` |
 | `@monok-ui/design-editorial/input-group.css` | `./dist/input-group.css` |
 | `@monok-ui/design-editorial/spinner.css` | `./dist/spinner.css` |
 | `@monok-ui/design-editorial/button-group.css` | `./dist/button-group.css` |
-| `@monok-ui/design-editorial/http-cache-badge.css` | `./dist/http-cache-badge.css` |
-| `@monok-ui/design-editorial/etag-status-pill.css` | `./dist/etag-status-pill.css` |
-| `@monok-ui/design-editorial/mime-type-badge.css` | `./dist/mime-type-badge.css` |
-| `@monok-ui/design-editorial/accept-language-badge.css` | `./dist/accept-language-badge.css` |
-| `@monok-ui/design-editorial/origin-trust-badge.css` | `./dist/origin-trust-badge.css` |
-| `@monok-ui/design-editorial/csp-audit-badge.css` | `./dist/csp-audit-badge.css` |
-| `@monok-ui/design-editorial/range-header-badge.css` | `./dist/range-header-badge.css` |
-| `@monok-ui/design-editorial/link-rel-badge.css` | `./dist/link-rel-badge.css` |
-| `@monok-ui/design-editorial/encoding-badge.css` | `./dist/encoding-badge.css` |
 
 `package.json` sets `"sideEffects": ["**/*.css"]` so bundlers preserve CSS imports.
 

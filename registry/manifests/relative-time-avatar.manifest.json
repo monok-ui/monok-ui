@@ -18,7 +18,7 @@
       "id": "core-relative-time-rn",
       "target": { "framework": "react-native", "platform": "ios", "renderer": "fabric" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./relative-time" },
       "features": ["hermes-safe", "intl-fallback", "en-zh-ar", "zero-dom"]
     },
@@ -26,7 +26,7 @@
       "id": "core-avatar-rn",
       "target": { "framework": "react-native", "platform": "ios", "renderer": "fabric" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./avatar" },
       "features": ["unicode-safe", "cjk-initials", "deterministic-tone", "zero-dom"]
     }

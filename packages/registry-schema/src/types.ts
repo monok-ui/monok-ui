@@ -94,6 +94,8 @@ export interface ManifestImplementation {
   peerDependencies?: Record<string, string>;
   nativeCapabilities?: NativeCapabilitiesSpec;
   features?: string[];
+  /** Lines that show how to use it after an install, such as the import. */
+  usage?: string[];
 }
 
 export interface MonokManifest {

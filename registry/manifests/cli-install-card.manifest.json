@@ -25,7 +25,7 @@
         "platform": "web"
       },
       "distribution": "source",
-      "maturity": "preview",
+      "maturity": "experimental",
       "files": [
         {
           "source": "sources/cli-install-card/react-web/CliInstallCard.tsx",
@@ -55,7 +55,7 @@
         "platform": "web"
       },
       "distribution": "source",
-      "maturity": "preview",
+      "maturity": "experimental",
       "files": [
         {
           "source": "sources/cli-install-card/vue-web/CliInstallCard.vue",

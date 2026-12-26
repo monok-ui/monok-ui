@@ -78,39 +78,24 @@
     "./wave56.css": "./dist/wave56.css",
     "./wave57.css": "./dist/wave57.css",
     "./wave58.css": "./dist/wave58.css",
-    "./wave59.css": "./dist/wave59.css",
     "./wave60.css": "./dist/wave60.css",
     "./wave61.css": "./dist/wave61.css",
     "./wave62.css": "./dist/wave62.css",
     "./wave63.css": "./dist/wave63.css",
     "./wave64.css": "./dist/wave64.css",
-    "./wave65.css": "./dist/wave65.css",
-    "./wave66.css": "./dist/wave66.css",
     "./wave67.css": "./dist/wave67.css",
-    "./wave68.css": "./dist/wave68.css",
     "./input-group.css": "./dist/input-group.css",
     "./spinner.css": "./dist/spinner.css",
     "./button-group.css": "./dist/button-group.css",
-    "./http-header.css": "./dist/http-header.css",
-    "./mime-type.css": "./dist/mime-type.css",
     "./drawer-mode.css": "./dist/drawer-mode.css",
     "./number-field.css": "./dist/number-field.css",
-    "./accept-language.css": "./dist/accept-language.css",
     "./fieldset.css": "./dist/fieldset.css",
-    "./safe-origin.css": "./dist/safe-origin.css",
     "./separator.css": "./dist/separator.css",
-    "./csp-policy.css": "./dist/csp-policy.css",
     "./progress-label.css": "./dist/progress-label.css",
-    "./range-header.css": "./dist/range-header.css",
     "./kbd-chord.css": "./dist/kbd-chord.css",
-    "./link-header.css": "./dist/link-header.css",
     "./skeleton-a11y.css": "./dist/skeleton-a11y.css",
-    "./content-encoding.css": "./dist/content-encoding.css",
     "./highlight-match.css": "./dist/highlight-match.css",
-    "./hsts-header.css": "./dist/hsts-header.css",
-    "./vary-header.css": "./dist/vary-header.css",
     "./download-trigger.css": "./dist/download-trigger.css",
-    "./http-status.css": "./dist/http-status.css",
     "./aspect-crop.css": "./dist/aspect-crop.css",
     "./a11y-webview.css": "./dist/a11y-webview.css",
     "./tokens.json": "./dist/tokens.native.json"
@@ -125,5 +110,16 @@
   },
   "devDependencies": {
     "postcss": "^8.5.0"
+  },
+  "description": "Default zero-blur Sculpted Solid design pack for Monok UI with scoped --mk-solid-* tokens.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monok-ui/monok-ui.git",
+    "directory": "design-packs/sculpted-solid"
+  },
+  "homepage": "https://monok-ui.github.io",
+  "bugs": "https://github.com/monok-ui/monok-ui/issues",
+  "publishConfig": {
+    "access": "public"
   }
 }

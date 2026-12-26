@@ -1,28 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { computePageSlice, slugify } from '@monok-ui/core';
-
-export interface SlugPreviewBadgeProps {
-  source: string;
-  prefix?: string;
-  maxLength?: number;
-  className?: string;
-}
-
-export function SlugPreviewBadge({
-  source,
-  prefix = '/',
-  maxLength = 64,
-  className,
-}: SlugPreviewBadgeProps): React.ReactElement {
-  return (
-    <span data-scope="slug-preview" data-part="root" className={className}>
-      {prefix}
-      {slugify(source, maxLength)}
-    </span>
-  );
-}
+import { computePageSlice } from '@monok-ui/core';
 
 export interface PageSliceReadoutProps {
   total: number;

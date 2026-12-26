@@ -310,6 +310,9 @@ function validateImplementation(
   if (value['features'] !== undefined) {
     validateStringArray(value['features'], `${fieldPath}.features`, false, errors);
   }
+  if (value['usage'] !== undefined) {
+    validateStringArray(value['usage'], `${fieldPath}.usage`, false, errors);
+  }
 
   return errors.length === before;
 }

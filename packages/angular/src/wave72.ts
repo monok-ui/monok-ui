@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, Input, OnChanges, OnDestroy, OnInit } from '@angular/core';
 import {
   createNumberFieldMachine,
-  negotiateLanguage,
   type NumberFieldEvent,
   type NumberFieldProps,
   type NumberFieldSnapshot,
@@ -145,21 +144,5 @@ export class MkNumberFieldComponent implements OnInit, OnChanges, OnDestroy {
 
   ngOnDestroy(): void {
     this._bridge?.destroy();
-  }
-}
-
-@Component({
-  selector: 'mk-accept-language-badge',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<span data-scope="accept-language" data-part="root" [attr.data-matched]="matched ? 'true' : 'false'">{{ matched ?? 'No match' }}</span>`,
-})
-export class MkAcceptLanguageBadgeComponent {
-  @Input() header = '';
-  @Input() supported: readonly string[] = [];
-  @Input() fallback?: string;
-
-  get matched(): string | null {
-    return negotiateLanguage(this.header, this.supported, this.fallback);
   }
 }

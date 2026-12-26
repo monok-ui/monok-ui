@@ -1,20 +1,5 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { clampRatio, computeMeterStatus, serializeCsvRow } from '@monok-ui/core';
-
-@Component({
-  selector: 'mk-csv-export-preview',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<code data-scope="csv-preview" data-part="root">{{ line }}</code>`,
-})
-export class MkCsvExportPreviewComponent {
-  @Input() cells: ReadonlyArray<string | number | boolean | null | undefined> = [];
-  @Input() neutralizeFormulas = true;
-
-  get line(): string {
-    return serializeCsvRow(this.cells, { neutralizeFormulas: this.neutralizeFormulas });
-  }
-}
+import { clampRatio, computeMeterStatus } from '@monok-ui/core';
 
 @Component({
   selector: 'mk-quota-ratio-bar',

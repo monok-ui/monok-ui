@@ -1,5 +1,5 @@
-import { defineComponent, h, useId, type PropType } from 'vue';
-import { createFieldsetMachine, isAllowedOrigin } from '@monok-ui/core';
+import { defineComponent, h, useId } from 'vue';
+import { createFieldsetMachine } from '@monok-ui/core';
 import { useMachine } from './use-machine.js';
 
 export const MkFieldsetGroup = defineComponent({
@@ -65,28 +65,6 @@ export const MkFieldsetGroup = defineComponent({
             ? h('p', { id: `${legendId}-err`, 'data-scope': 'fieldset', 'data-part': 'error', role: 'alert' }, props.errorMessage)
             : null,
         ],
-      );
-    };
-  },
-});
-
-export const MkOriginTrustBadge = defineComponent({
-  name: 'MkOriginTrustBadge',
-  props: {
-    origin: { type: String, required: true },
-    allowlist: { type: Array as PropType<readonly string[]>, required: true },
-  },
-  setup(props) {
-    return () => {
-      const allowed = isAllowedOrigin(props.origin, props.allowlist);
-      return h(
-        'span',
-        {
-          'data-scope': 'safe-origin',
-          'data-part': 'root',
-          'data-allowed': allowed ? 'true' : 'false',
-        },
-        allowed ? 'Trusted origin' : 'Untrusted origin',
       );
     };
   },

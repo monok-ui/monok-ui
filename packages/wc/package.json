@@ -695,16 +695,6 @@
       "import": "./dist/queue-status-register.js",
       "default": "./dist/queue-status-register.js"
     },
-    "./slug-preview": {
-      "types": "./dist/slug-preview.d.ts",
-      "import": "./dist/slug-preview.js",
-      "default": "./dist/slug-preview.js"
-    },
-    "./slug-preview/register": {
-      "types": "./dist/slug-preview-register.d.ts",
-      "import": "./dist/slug-preview-register.js",
-      "default": "./dist/slug-preview-register.js"
-    },
     "./page-slice": {
       "types": "./dist/page-slice.d.ts",
       "import": "./dist/page-slice.js",
@@ -714,16 +704,6 @@
       "types": "./dist/page-slice-register.d.ts",
       "import": "./dist/page-slice-register.js",
       "default": "./dist/page-slice-register.js"
-    },
-    "./csv-preview": {
-      "types": "./dist/csv-preview.d.ts",
-      "import": "./dist/csv-preview.js",
-      "default": "./dist/csv-preview.js"
-    },
-    "./csv-preview/register": {
-      "types": "./dist/csv-preview-register.d.ts",
-      "import": "./dist/csv-preview-register.js",
-      "default": "./dist/csv-preview-register.js"
     },
     "./quota-ratio": {
       "types": "./dist/quota-ratio.d.ts",
@@ -745,26 +725,6 @@
       "import": "./dist/duration-badge-register.js",
       "default": "./dist/duration-badge-register.js"
     },
-    "./version-badge": {
-      "types": "./dist/version-badge.d.ts",
-      "import": "./dist/version-badge.js",
-      "default": "./dist/version-badge.js"
-    },
-    "./version-badge/register": {
-      "types": "./dist/version-badge-register.d.ts",
-      "import": "./dist/version-badge-register.js",
-      "default": "./dist/version-badge-register.js"
-    },
-    "./json-path-pill": {
-      "types": "./dist/json-path-pill.d.ts",
-      "import": "./dist/json-path-pill.js",
-      "default": "./dist/json-path-pill.js"
-    },
-    "./json-path-pill/register": {
-      "types": "./dist/json-path-pill-register.d.ts",
-      "import": "./dist/json-path-pill-register.js",
-      "default": "./dist/json-path-pill-register.js"
-    },
     "./external-link": {
       "types": "./dist/external-link.d.ts",
       "import": "./dist/external-link.js",
@@ -774,26 +734,6 @@
       "types": "./dist/external-link-register.d.ts",
       "import": "./dist/external-link-register.js",
       "default": "./dist/external-link-register.js"
-    },
-    "./encoded-token-pill": {
-      "types": "./dist/encoded-token-pill.d.ts",
-      "import": "./dist/encoded-token-pill.js",
-      "default": "./dist/encoded-token-pill.js"
-    },
-    "./encoded-token-pill/register": {
-      "types": "./dist/encoded-token-pill-register.d.ts",
-      "import": "./dist/encoded-token-pill-register.js",
-      "default": "./dist/encoded-token-pill-register.js"
-    },
-    "./csp-nonce-badge": {
-      "types": "./dist/csp-nonce-badge.d.ts",
-      "import": "./dist/csp-nonce-badge.js",
-      "default": "./dist/csp-nonce-badge.js"
-    },
-    "./csp-nonce-badge/register": {
-      "types": "./dist/csp-nonce-badge-register.d.ts",
-      "import": "./dist/csp-nonce-badge-register.js",
-      "default": "./dist/csp-nonce-badge-register.js"
     },
     "./input-group": {
       "types": "./dist/input-group.d.ts",
@@ -824,100 +764,11 @@
       "types": "./dist/button-group-register.d.ts",
       "import": "./dist/button-group-register.js",
       "default": "./dist/button-group-register.js"
-    },
-    "./http-cache-badge": {
-      "types": "./dist/http-cache-badge.d.ts",
-      "import": "./dist/http-cache-badge.js",
-      "default": "./dist/http-cache-badge.js"
-    },
-    "./http-cache-badge/register": {
-      "types": "./dist/http-cache-badge-register.d.ts",
-      "import": "./dist/http-cache-badge-register.js",
-      "default": "./dist/http-cache-badge-register.js"
-    },
-    "./etag-status-pill": {
-      "types": "./dist/etag-status-pill.d.ts",
-      "import": "./dist/etag-status-pill.js",
-      "default": "./dist/etag-status-pill.js"
-    },
-    "./etag-status-pill/register": {
-      "types": "./dist/etag-status-pill-register.d.ts",
-      "import": "./dist/etag-status-pill-register.js",
-      "default": "./dist/etag-status-pill-register.js"
-    },
-    "./mime-type-badge": {
-      "types": "./dist/mime-type-badge.d.ts",
-      "import": "./dist/mime-type-badge.js",
-      "default": "./dist/mime-type-badge.js"
-    },
-    "./mime-type-badge/register": {
-      "types": "./dist/mime-type-badge-register.d.ts",
-      "import": "./dist/mime-type-badge-register.js",
-      "default": "./dist/mime-type-badge-register.js"
-    },
-    "./accept-language-badge": {
-      "types": "./dist/accept-language-badge.d.ts",
-      "import": "./dist/accept-language-badge.js",
-      "default": "./dist/accept-language-badge.js"
-    },
-    "./accept-language-badge/register": {
-      "types": "./dist/accept-language-badge-register.d.ts",
-      "import": "./dist/accept-language-badge-register.js",
-      "default": "./dist/accept-language-badge-register.js"
-    },
-    "./origin-trust-badge": {
-      "types": "./dist/origin-trust-badge.d.ts",
-      "import": "./dist/origin-trust-badge.js",
-      "default": "./dist/origin-trust-badge.js"
-    },
-    "./origin-trust-badge/register": {
-      "types": "./dist/origin-trust-badge-register.d.ts",
-      "import": "./dist/origin-trust-badge-register.js",
-      "default": "./dist/origin-trust-badge-register.js"
-    },
-    "./csp-audit-badge": {
-      "types": "./dist/csp-audit-badge.d.ts",
-      "import": "./dist/csp-audit-badge.js",
-      "default": "./dist/csp-audit-badge.js"
-    },
-    "./csp-audit-badge/register": {
-      "types": "./dist/csp-audit-badge-register.d.ts",
-      "import": "./dist/csp-audit-badge-register.js",
-      "default": "./dist/csp-audit-badge-register.js"
-    },
-    "./range-header-badge": {
-      "types": "./dist/range-header-badge.d.ts",
-      "import": "./dist/range-header-badge.js",
-      "default": "./dist/range-header-badge.js"
-    },
-    "./range-header-badge/register": {
-      "types": "./dist/range-header-badge-register.d.ts",
-      "import": "./dist/range-header-badge-register.js",
-      "default": "./dist/range-header-badge-register.js"
-    },
-    "./link-rel-badge": {
-      "types": "./dist/link-rel-badge.d.ts",
-      "import": "./dist/link-rel-badge.js",
-      "default": "./dist/link-rel-badge.js"
-    },
-    "./link-rel-badge/register": {
-      "types": "./dist/link-rel-badge-register.d.ts",
-      "import": "./dist/link-rel-badge-register.js",
-      "default": "./dist/link-rel-badge-register.js"
-    },
-    "./encoding-badge": {
-      "types": "./dist/encoding-badge.d.ts",
-      "import": "./dist/encoding-badge.js",
-      "default": "./dist/encoding-badge.js"
-    },
-    "./encoding-badge/register": {
-      "types": "./dist/encoding-badge-register.d.ts",
-      "import": "./dist/encoding-badge-register.js",
-      "default": "./dist/encoding-badge-register.js"
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "!dist/**/*.test.*"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json && node ../../scripts/copy-component-css.mjs",
@@ -927,5 +778,15 @@
   "dependencies": {
     "@monok-ui/core": "workspace:*",
     "@monok-ui/dom": "workspace:*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monok-ui/monok-ui.git",
+    "directory": "packages/wc"
+  },
+  "homepage": "https://monok-ui.github.io",
+  "bugs": "https://github.com/monok-ui/monok-ui/issues",
+  "publishConfig": {
+    "access": "public"
   }
 }

@@ -14,7 +14,7 @@
       "Displaying HTTP method, path, and response latency pills in developer dashboards"
     ],
     "avoidWhen": [
-      "Validating HTTP header values or Cache-Control directives (use MonokHttpHeaderService)"
+      "Validating HTTP header values or Cache-Control directives (out of scope for Monok UI)"
     ]
   },
   "implementations": [
@@ -25,7 +25,7 @@
         "platform": "web"
       },
       "distribution": "source",
-      "maturity": "preview",
+      "maturity": "experimental",
       "files": [
         {
           "source": "sources/api-endpoint-badge/react-web/ApiEndpointBadge.tsx",
@@ -55,7 +55,7 @@
         "platform": "web"
       },
       "distribution": "source",
-      "maturity": "preview",
+      "maturity": "experimental",
       "files": [
         {
           "source": "sources/api-endpoint-badge/vue-web/ApiEndpointBadge.vue",

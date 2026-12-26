@@ -1,27 +1,5 @@
 import { defineComponent, h, type PropType } from 'vue';
-import { classifyHttpStatus, formatObjectPosition, type FocalPoint } from '@monok-ui/core';
-
-export const MkHttpStatusBadge = defineComponent({
-  name: 'MkHttpStatusBadge',
-  props: {
-    code: { type: Number, required: true },
-  },
-  setup(props) {
-    return () => {
-      const info = classifyHttpStatus(props.code);
-      return h(
-        'span',
-        {
-          'data-scope': 'http-status',
-          'data-part': 'root',
-          'data-class': info?.statusClass ?? 'invalid',
-          'data-retryable': info?.isRetryable ? 'true' : 'false',
-        },
-        info ? `${info.code} (${info.statusClass})` : 'Invalid status',
-      );
-    };
-  },
-});
+import { formatObjectPosition, type FocalPoint } from '@monok-ui/core';
 
 export const MkFocalFrame = defineComponent({
   name: 'MkFocalFrame',

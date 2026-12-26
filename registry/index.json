@@ -3,67 +3,6 @@
   "generatedAt": "2026-12-26T00:00:00.000Z",
   "items": [
     {
-      "id": "@monok/accept-language",
-      "name": "RFC 9110 Accept-Language Negotiator",
-      "version": "0.1.0",
-      "kind": "component",
-      "license": "MIT",
-      "author": "Monok UI Core Team",
-      "designPack": "@monok/sculpted-solid",
-      "manifestPath": "manifests/accept-language.manifest.json",
-      "ai": {
-        "summary": "Zero-DOM ES2022 RFC 9110 Section 12.5.4 Accept-Language parser and BCP-47 negotiator honoring q= weights, q=0 exclusions, wildcard *, and prefix fallback, mirrored by MonokAcceptLanguageService (#42).",
-        "useWhen": [
-          "Negotiating user-preferred locales from HTTP Accept-Language headers consistently across Web, Node, RN, and mini-programs"
-        ],
-        "avoidWhen": [
-          "Inspecting the device OS current locale and 24-hour clock flag (use MonokLocaleService #18)"
-        ]
-      },
-      "implementations": [
-        {
-          "id": "core-es2022",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "react-web",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "vue-web",
-          "target": {
-            "framework": "vue",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "angular-web",
-          "target": {
-            "framework": "angular",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        }
-      ],
-      "verification": {
-        "highestTier": "official",
-        "records": []
-      }
-    },
-    {
       "id": "@monok/action-bar",
       "name": "Selection Action Bar",
       "version": "0.1.0",
@@ -89,7 +28,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -98,7 +37,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -107,7 +46,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -144,7 +83,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -153,7 +92,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -193,7 +132,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -202,7 +141,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -242,7 +181,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -251,7 +190,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -260,7 +199,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -283,7 +222,7 @@
           "Displaying HTTP method, path, and response latency pills in developer dashboards"
         ],
         "avoidWhen": [
-          "Validating HTTP header values or Cache-Control directives (use MonokHttpHeaderService)"
+          "Validating HTTP header values or Cache-Control directives (out of scope for Monok UI)"
         ]
       },
       "implementations": [
@@ -294,7 +233,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -303,7 +242,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -338,7 +277,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -347,7 +286,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -381,7 +320,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -390,7 +329,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -424,7 +363,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -433,7 +372,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -442,7 +381,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -451,7 +390,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -489,7 +428,7 @@
             "renderer": "fabric"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -523,7 +462,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -532,7 +471,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -566,7 +505,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -575,72 +514,11 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
         "highestTier": "community",
-        "records": []
-      }
-    },
-    {
-      "id": "@monok/base64-url",
-      "name": "RFC 4648 Base64URL Token Pill",
-      "version": "0.1.0",
-      "kind": "component",
-      "license": "MIT",
-      "author": "Monok UI Core Team",
-      "designPack": "@monok/sculpted-solid",
-      "manifestPath": "manifests/base64-url.manifest.json",
-      "ai": {
-        "summary": "Pure zero-DOM ES2022 RFC 4648 Base64URL UTF-8 codec (zero Buffer/btoa/atob/TextEncoder globals, native parity with MonokBase64UrlService #38) paired with EncodedTokenPill and CspNonceBadge across React, Vue, and Angular.",
-        "useWhen": [
-          "Encoding URL-safe tokens, query payloads, or state parameters consistently across browsers, Node, Hermes, and WeChat Mini-Programs"
-        ],
-        "avoidWhen": [
-          "Cryptographic hashing or signing (use @monok/native-services MonokCryptoService)"
-        ]
-      },
-      "implementations": [
-        {
-          "id": "core-es2022",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "react-web",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "vue-web",
-          "target": {
-            "framework": "vue",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "angular-web",
-          "target": {
-            "framework": "angular",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        }
-      ],
-      "verification": {
-        "highestTier": "official",
         "records": []
       }
     },
@@ -669,7 +547,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -703,7 +581,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -712,7 +590,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -751,7 +629,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -760,7 +638,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -769,7 +647,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -779,7 +657,7 @@
             "renderer": "fabric"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -813,7 +691,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -822,7 +700,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -831,7 +709,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -840,7 +718,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -874,7 +752,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -883,7 +761,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -892,7 +770,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -901,7 +779,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -940,7 +818,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -949,7 +827,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -958,7 +836,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -968,7 +846,7 @@
             "renderer": "fabric"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1006,7 +884,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1015,7 +893,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1049,7 +927,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1058,7 +936,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1068,7 +946,7 @@
     },
     {
       "id": "@monok/chunk-pager",
-      "name": "Chunk Pager & Slug Preview Badge",
+      "name": "Chunk Pager",
       "version": "0.1.0",
       "kind": "component",
       "license": "MIT",
@@ -1076,9 +954,9 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/chunk-pager.manifest.json",
       "ai": {
-        "summary": "Zero-DOM deterministic page-slice range calculator paired with SlugPreviewBadge and PageSliceReadout components across React, Vue, and Angular.",
+        "summary": "Zero-DOM deterministic page-slice range calculator paired with PageSliceReadout components across React, Vue, and Angular.",
         "useWhen": [
-          "Displaying clamped '11–20 of 42' range readouts alongside paginated tables or live URL slug previews in publishing forms"
+          "Displaying clamped '11–20 of 42' range readouts alongside paginated tables"
         ],
         "avoidWhen": [
           "Full page-button navigation controls (use @monok/pagination)"
@@ -1092,7 +970,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -1101,7 +979,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1110,7 +988,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -1119,7 +997,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1153,7 +1031,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1162,7 +1040,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1196,7 +1074,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1205,7 +1083,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1239,7 +1117,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1248,7 +1126,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -1257,7 +1135,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1294,7 +1172,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1332,7 +1210,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1341,7 +1219,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -1350,7 +1228,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1388,7 +1266,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1397,7 +1275,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -1406,68 +1284,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
-        }
-      ],
-      "verification": {
-        "highestTier": "official",
-        "records": []
-      }
-    },
-    {
-      "id": "@monok/content-encoding",
-      "name": "RFC 9110 Accept-Encoding Negotiator",
-      "version": "0.1.0",
-      "kind": "component",
-      "license": "MIT",
-      "author": "Monok UI Core Team",
-      "designPack": "@monok/sculpted-solid",
-      "manifestPath": "manifests/content-encoding.manifest.json",
-      "ai": {
-        "summary": "Zero-DOM ES2022 RFC 9110 Section 12.5.3 Accept-Encoding negotiator supporting br/zstd/gzip/identity, q=0 exclusions, and CRLF guards, mirrored by MonokEncodingService (#47).",
-        "useWhen": [
-          "Negotiating HTTP payload compression formats consistently across Web, Node, RN, and mini-programs"
-        ],
-        "avoidWhen": [
-          "Negotiating user UI languages via Accept-Language (use @monok/accept-language)"
-        ]
-      },
-      "implementations": [
-        {
-          "id": "core-es2022",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "react-web",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "vue-web",
-          "target": {
-            "framework": "vue",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "angular-web",
-          "target": {
-            "framework": "angular",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1501,7 +1318,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1510,7 +1327,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -1519,7 +1336,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1553,7 +1370,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1562,7 +1379,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1600,7 +1417,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1609,7 +1426,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -1618,40 +1435,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
-        }
-      ],
-      "verification": {
-        "highestTier": "official",
-        "records": []
-      }
-    },
-    {
-      "id": "@monok/csp-nonce",
-      "name": "W3C CSP Level 3 Nonce Validator",
-      "version": "0.1.0",
-      "kind": "behavior-contract",
-      "license": "MIT",
-      "author": "Monok UI Core Team",
-      "manifestPath": "manifests/csp-nonce.manifest.json",
-      "ai": {
-        "summary": "Zero-DOM ES2022 W3C CSP Level 3 nonce validator checking Base64/Base64URL syntax and minimum 128-bit (16 raw bytes) pre-encoding length.",
-        "useWhen": [
-          "Auditing CSP script-src/style-src nonces in security diagnostics or developer settings"
-        ],
-        "avoidWhen": [
-          "Generating random nonces (always use a CSPRNG)"
-        ]
-      },
-      "implementations": [
-        {
-          "id": "core-es2022",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1674,7 +1458,7 @@
           "Summarizing CSP Level 3 directive enforcement and violation telemetry inside security dashboards"
         ],
         "avoidWhen": [
-          "Validating individual nonce entropy strings (use @monok/csp-nonce)"
+          "Validating individual nonce entropy strings (out of scope for Monok UI)"
         ]
       },
       "implementations": [
@@ -1685,7 +1469,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1694,72 +1478,11 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
         "highestTier": "community",
-        "records": []
-      }
-    },
-    {
-      "id": "@monok/csp-policy",
-      "name": "W3C CSP Level 3 Policy Auditor",
-      "version": "0.1.0",
-      "kind": "component",
-      "license": "MIT",
-      "author": "Monok UI Core Team",
-      "designPack": "@monok/sculpted-solid",
-      "manifestPath": "manifests/csp-policy.manifest.json",
-      "ai": {
-        "summary": "Zero-DOM ES2022 W3C CSP Level 3 directive parser and strict-safety auditor flagging unsafe-inline, unsafe-eval, wildcard *, data: script sources, duplicate directives, and missing default-src, mirrored by MonokCspPolicyService (#44).",
-        "useWhen": [
-          "Auditing Content-Security-Policy headers in security dashboards, CI gates, or Web/RN/mini-program diagnostic tools"
-        ],
-        "avoidWhen": [
-          "Validating an individual nonce token entropy (use @monok/csp-nonce)"
-        ]
-      },
-      "implementations": [
-        {
-          "id": "core-es2022",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "react-web",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "vue-web",
-          "target": {
-            "framework": "vue",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "angular-web",
-          "target": {
-            "framework": "angular",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        }
-      ],
-      "verification": {
-        "highestTier": "official",
         "records": []
       }
     },
@@ -1789,7 +1512,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1798,44 +1521,11 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
         "highestTier": "community",
-        "records": []
-      }
-    },
-    {
-      "id": "@monok/csv-safe",
-      "name": "OWASP Formula-Safe RFC 4180 CSV Serializer",
-      "version": "0.1.0",
-      "kind": "behavior-contract",
-      "license": "MIT",
-      "author": "Monok UI Core Team",
-      "manifestPath": "manifests/csv-safe.manifest.json",
-      "ai": {
-        "summary": "Zero-DOM ES2022 RFC 4180 CSV cell/row/table serializer with OWASP formula-injection neutralization (single-quote prefix before ASCII = + - @ \\t \\r \\n and full-width ＝ ＋ － ＠) matching Swift/Kotlin MonokCsvEscapeService (#33).",
-        "useWhen": [
-          "Exporting user-generated rows to CSV from data tables, audit logs, or billing views safely for Excel/Sheets/LibreOffice"
-        ],
-        "avoidWhen": [
-          "Binary XLSX/PDF workbook generation or charting exports"
-        ]
-      },
-      "implementations": [
-        {
-          "id": "core-es2022",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        }
-      ],
-      "verification": {
-        "highestTier": "official",
         "records": []
       }
     },
@@ -1868,7 +1558,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1901,7 +1591,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1935,7 +1625,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1944,7 +1634,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -1978,7 +1668,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -1987,7 +1677,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2025,7 +1715,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -2034,7 +1724,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -2043,7 +1733,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2077,7 +1767,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -2086,7 +1776,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2120,7 +1810,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -2129,7 +1819,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2163,7 +1853,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -2172,7 +1862,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -2181,7 +1871,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -2190,7 +1880,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2224,7 +1914,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -2233,7 +1923,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -2242,7 +1932,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -2251,7 +1941,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2289,7 +1979,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -2298,7 +1988,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -2307,7 +1997,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2325,7 +2015,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/duration-format.manifest.json",
       "ai": {
-        "summary": "Zero-DOM millisecond duration formatter paired with tabular-nums DurationBadge (with exact ms title/aria-label) and SafeRedirectLink across React, Vue, and Angular.",
+        "summary": "Zero-DOM millisecond duration formatter paired with tabular-nums DurationBadge (with exact ms title/aria-label) across React, Vue, and Angular.",
         "useWhen": [
           "Displaying CI build durations, request latencies, or task runtimes in monospace/tabular pills"
         ],
@@ -2341,7 +2031,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -2350,7 +2040,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -2359,7 +2049,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -2368,7 +2058,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2411,7 +2101,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview",
+          "maturity": "experimental",
           "requiresNativeRebuild": false,
           "fallback": "Under prefers-reduced-motion: reduce, disables dual-layer roll-up transform and keeps crisp color contrast transition."
         }
@@ -2449,7 +2139,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2483,7 +2173,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -2492,7 +2182,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2526,7 +2216,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -2535,72 +2225,11 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
         "highestTier": "community",
-        "records": []
-      }
-    },
-    {
-      "id": "@monok/env-key-validate",
-      "name": "POSIX Env-Key Validator",
-      "version": "0.1.0",
-      "kind": "component",
-      "license": "MIT",
-      "author": "Monok UI Core Team",
-      "designPack": "@monok/sculpted-solid",
-      "manifestPath": "manifests/env-key-validate.manifest.json",
-      "ai": {
-        "summary": "Zero-DOM POSIX environment-variable key validator flagging invalid syntax, oversized names, and high-impact runtime keys (PATH, LD_PRELOAD, NODE_OPTIONS) with React/Vue/Angular status badges.",
-        "useWhen": [
-          "Validating user-entered environment variable names inside CI/CD, deployment, or secrets forms"
-        ],
-        "avoidWhen": [
-          "Encrypting or storing secret values client-side"
-        ]
-      },
-      "implementations": [
-        {
-          "id": "core-es2022",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "react-web",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "vue-web",
-          "target": {
-            "framework": "vue",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "angular-web",
-          "target": {
-            "framework": "angular",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        }
-      ],
-      "verification": {
-        "highestTier": "official",
         "records": []
       }
     },
@@ -2630,7 +2259,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -2639,44 +2268,11 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
         "highestTier": "community",
-        "records": []
-      }
-    },
-    {
-      "id": "@monok/etag",
-      "name": "RFC 9110 ETag & If-None-Match",
-      "version": "0.1.0",
-      "kind": "behavior-contract",
-      "license": "MIT",
-      "author": "Monok UI Core Team",
-      "manifestPath": "manifests/etag.manifest.json",
-      "ai": {
-        "summary": "Zero-DOM ES2022 RFC 9110 ETag parser, weak-comparison helper, and If-None-Match wildcard/list matcher mirroring MonokETagService (#40).",
-        "useWhen": [
-          "Checking conditional GET cache validity with strong or weak ETags across Web, RN, and mini-programs"
-        ],
-        "avoidWhen": [
-          "Parsing Cache-Control max-age or Content-Disposition headers (use @monok/http-header)"
-        ]
-      },
-      "implementations": [
-        {
-          "id": "core-es2022",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        }
-      ],
-      "verification": {
-        "highestTier": "official",
         "records": []
       }
     },
@@ -2694,7 +2290,7 @@
           "Building accessible outbound Link or Button-as-anchor wrappers across React, Vue, and Angular"
         ],
         "avoidWhen": [
-          "Validating untrusted redirect URLs (use @monok/safe-redirect)"
+          "Validating untrusted redirect URLs (out of scope for Monok UI)"
         ]
       },
       "implementations": [
@@ -2705,7 +2301,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2739,7 +2335,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -2748,7 +2344,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2782,7 +2378,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -2791,7 +2387,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -2800,7 +2396,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -2809,7 +2405,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2842,7 +2438,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2880,7 +2476,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -2889,7 +2485,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -2898,7 +2494,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -2937,7 +2533,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -2989,7 +2585,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -3027,7 +2623,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -3036,7 +2632,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -3045,7 +2641,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -3078,7 +2674,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -3219,7 +2815,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -3228,7 +2824,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -3237,7 +2833,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -3271,7 +2867,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -3280,7 +2876,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -3289,7 +2885,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -3298,7 +2894,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -3331,7 +2927,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -3369,7 +2965,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-hotkeys-web",
@@ -3378,7 +2974,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-hotkeys-web",
@@ -3387,190 +2983,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
-        }
-      ],
-      "verification": {
-        "highestTier": "official",
-        "records": []
-      }
-    },
-    {
-      "id": "@monok/hsts-header",
-      "name": "RFC 6797 HSTS Policy Auditor",
-      "version": "0.1.0",
-      "kind": "component",
-      "license": "MIT",
-      "author": "Monok UI Core Team",
-      "designPack": "@monok/sculpted-solid",
-      "manifestPath": "manifests/hsts-header.manifest.json",
-      "ai": {
-        "summary": "Zero-DOM ES2022 RFC 6797 Strict-Transport-Security header parser and preload eligibility checker rejecting CRLF/NUL injection, duplicate directives, and invalid max-age values. Mirrored by MonokHstsService (#48).",
-        "useWhen": [
-          "Auditing Strict-Transport-Security response headers for max-age, includeSubDomains, and preload eligibility across Web, Node, RN, and mini-programs"
-        ],
-        "avoidWhen": [
-          "Auditing Content-Security-Policy directives (use @monok/csp-policy)"
-        ]
-      },
-      "implementations": [
-        {
-          "id": "core-es2022",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "react-web",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "vue-web",
-          "target": {
-            "framework": "vue",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "angular-web",
-          "target": {
-            "framework": "angular",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        }
-      ],
-      "verification": {
-        "highestTier": "official",
-        "records": []
-      }
-    },
-    {
-      "id": "@monok/http-header",
-      "name": "HTTP Header & Cache-Control Utilities",
-      "version": "0.1.0",
-      "kind": "component",
-      "license": "MIT",
-      "author": "Monok UI Core Team",
-      "designPack": "@monok/sculpted-solid",
-      "manifestPath": "manifests/http-header.manifest.json",
-      "ai": {
-        "summary": "Zero-DOM RFC 9110 HTTP header validator (CRLF injection guard, tchar names), Cache-Control max-age parser, safe Content-Disposition filename extractor, and HttpCacheBadge adapters.",
-        "useWhen": [
-          "Auditing HTTP response headers, download filenames, or caching telemetry in SaaS dashboards"
-        ],
-        "avoidWhen": [
-          "Matching HTTP ETag lists natively (use MonokETagService)"
-        ]
-      },
-      "implementations": [
-        {
-          "id": "core-es2022",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "react-web",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "vue-web",
-          "target": {
-            "framework": "vue",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "angular-web",
-          "target": {
-            "framework": "angular",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        }
-      ],
-      "verification": {
-        "highestTier": "official",
-        "records": []
-      }
-    },
-    {
-      "id": "@monok/http-status",
-      "name": "RFC 9110 HTTP Status Classifier",
-      "version": "0.1.0",
-      "kind": "component",
-      "license": "MIT",
-      "author": "Monok UI Core Team",
-      "designPack": "@monok/sculpted-solid",
-      "manifestPath": "manifests/http-status.manifest.json",
-      "ai": {
-        "summary": "Zero-DOM ES2022 RFC 9110 Section 15 HTTP status code classifier (1xx–5xx) with retryable-code detection (408/425/429/500/502/503/504). Mirrored by MonokHttpStatusService (#50).",
-        "useWhen": [
-          "Rendering network status badges or deciding automatic retry policies across Web, Node, RN, and mini-programs"
-        ],
-        "avoidWhen": [
-          "Parsing Retry-After delay headers (use @monok/retry-after)"
-        ]
-      },
-      "implementations": [
-        {
-          "id": "core-es2022",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "react-web",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "vue-web",
-          "target": {
-            "framework": "vue",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "angular-web",
-          "target": {
-            "framework": "angular",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -3610,7 +3023,7 @@
             "renderer": "fabric"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -3619,7 +3032,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -3628,7 +3041,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -3666,7 +3079,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -3675,7 +3088,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -3684,7 +3097,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -3693,7 +3106,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -3727,7 +3140,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -3736,7 +3149,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -3754,7 +3167,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/initials-avatar.manifest.json",
       "ai": {
-        "summary": "Zero-DOM Unicode code-point initials extractor and deterministic FNV-1a tone slot picker paired with InitialsChip and EnvKeyStatusBadge across React, Vue, and Angular.",
+        "summary": "Zero-DOM Unicode code-point initials extractor and deterministic FNV-1a tone slot picker paired with InitialsChip across React, Vue, and Angular.",
         "useWhen": [
           "Rendering deterministic SSR-safe fallback avatar chips when user profile images are absent"
         ],
@@ -3770,7 +3183,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -3779,7 +3192,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -3788,7 +3201,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -3797,7 +3210,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -3835,7 +3248,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -3844,7 +3257,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -3853,7 +3266,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -3887,7 +3300,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -3896,7 +3309,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -3905,7 +3318,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -3939,7 +3352,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -3948,7 +3361,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -3957,7 +3370,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -3966,7 +3379,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4000,7 +3413,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -4009,72 +3422,11 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
         "highestTier": "community",
-        "records": []
-      }
-    },
-    {
-      "id": "@monok/json-pointer",
-      "name": "RFC 6901 JSON Pointer Pill",
-      "version": "0.1.0",
-      "kind": "component",
-      "license": "MIT",
-      "author": "Monok UI Core Team",
-      "designPack": "@monok/sculpted-solid",
-      "manifestPath": "manifests/json-pointer.manifest.json",
-      "ai": {
-        "summary": "Zero-DOM RFC 6901 JSON Pointer parser/getter with prototype-pollution rejection (native parity with MonokJsonPointerService #37) paired with JsonPathPill and ExternalLink across React, Vue, and Angular.",
-        "useWhen": [
-          "Displaying escaped JSON schema/config paths or safely reading nested values from untrusted pointers"
-        ],
-        "avoidWhen": [
-          "Full JSONPath query expressions with wildcards or filters"
-        ]
-      },
-      "implementations": [
-        {
-          "id": "core-es2022",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "react-web",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "vue-web",
-          "target": {
-            "framework": "vue",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "angular-web",
-          "target": {
-            "framework": "angular",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        }
-      ],
-      "verification": {
-        "highestTier": "official",
         "records": []
       }
     },
@@ -4104,7 +3456,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -4113,7 +3465,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -4122,7 +3474,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4156,7 +3508,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -4165,7 +3517,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -4174,7 +3526,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -4183,68 +3535,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
-        }
-      ],
-      "verification": {
-        "highestTier": "official",
-        "records": []
-      }
-    },
-    {
-      "id": "@monok/link-header",
-      "name": "RFC 8288 Web Linking (Link:) Parser",
-      "version": "0.1.0",
-      "kind": "component",
-      "license": "MIT",
-      "author": "Monok UI Core Team",
-      "designPack": "@monok/sculpted-solid",
-      "manifestPath": "manifests/link-header.manifest.json",
-      "ai": {
-        "summary": "Zero-DOM ES2022 RFC 8288 HTTP Link: header parser with quote-aware comma splitting, unsafe-scheme filtering, and pagination rel helpers (next/prev/first/last), mirrored by MonokLinkHeaderService (#46).",
-        "useWhen": [
-          "Parsing REST API pagination Link headers across Web, Node, RN, and mini-programs"
-        ],
-        "avoidWhen": [
-          "Validating standalone single-byte Range headers (use @monok/range-header)"
-        ]
-      },
-      "implementations": [
-        {
-          "id": "core-es2022",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "react-web",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "vue-web",
-          "target": {
-            "framework": "vue",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "angular-web",
-          "target": {
-            "framework": "angular",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4335,7 +3626,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4369,7 +3660,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -4378,7 +3669,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -4387,7 +3678,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4425,7 +3716,7 @@
             "renderer": "fabric"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4459,7 +3750,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -4468,7 +3759,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4502,7 +3793,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -4511,7 +3802,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -4520,7 +3811,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4554,7 +3845,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -4563,7 +3854,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4601,7 +3892,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-hooks-web",
@@ -4610,7 +3901,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "viewport-core",
@@ -4620,7 +3911,7 @@
             "renderer": "fabric"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4654,7 +3945,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -4663,7 +3954,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4700,7 +3991,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4738,7 +4029,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -4747,7 +4038,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -4756,7 +4047,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4794,7 +4085,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -4803,7 +4094,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4811,67 +4102,6 @@
         "records": [
           "verifications/metric-tile.react-web.json"
         ]
-      }
-    },
-    {
-      "id": "@monok/mime-type",
-      "name": "RFC 9110 Media Type (MIME) Guard",
-      "version": "0.1.0",
-      "kind": "component",
-      "license": "MIT",
-      "author": "Monok UI Core Team",
-      "designPack": "@monok/sculpted-solid",
-      "manifestPath": "manifests/mime-type.manifest.json",
-      "ai": {
-        "summary": "Zero-DOM ES2022 RFC 9110 Section 8.3.1 Media Type parser, accept-pattern matcher, and active-content inline guard mirroring MonokMimeService (#41), with React, Vue, Angular, and Sculpted Solid badge adapters.",
-        "useWhen": [
-          "Displaying uploaded attachment MIME types and flagging active content (text/html, image/svg+xml, JS) as download-only"
-        ],
-        "avoidWhen": [
-          "Parsing Content-Disposition filenames or Cache-Control headers (use @monok/http-header)"
-        ]
-      },
-      "implementations": [
-        {
-          "id": "core-es2022",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "react-web",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "vue-web",
-          "target": {
-            "framework": "vue",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "angular-web",
-          "target": {
-            "framework": "angular",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        }
-      ],
-      "verification": {
-        "highestTier": "official",
-        "records": []
       }
     },
     {
@@ -4883,7 +4113,7 @@
       "author": "Monok UI Core Team",
       "manifestPath": "manifests/native-services.manifest.json",
       "ai": {
-        "summary": "Shared Swift/Kotlin MonokNativeCore services (50 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, AppMeta version/build/channel/semver, Battery level/state/low-battery threshold, Crypto SHA-256/UUID/CSPRNG, DeviceInfo brand/model/OS/emulator/formFactor, Accessibility screenReader/reduceMotion/boldText/fontScale, Keyboard IME inset/animation tracker, read-only PermissionStatus normalizer, safe DeepLinkParser URI validator, StorageEnvelope key/size/TTL validator, WCAG 2.1 ContrastService exact 0.04045, strict Gregorian ISO DateFormatService, PrivacyMaskService PII/secret redactor, SlugService URL slug/safe filename sanitizer, CsvEscapeService OWASP formula-safe RFC 4180 CSV serializer, DurationService humanized ms formatter, SemverService full SemVer 2.0.0 comparator, RetryAfterService RFC 9110 parser, JsonPointerService RFC 6901 prototype-pollution-safe parser, Base64UrlService RFC 4648 UTF-8 codec, HttpHeaderService RFC 9110 CRLF-safe header/Cache-Control parser, ETagService RFC 9110 weak/If-None-Match matcher, MimeService RFC 9110 active-content inline guard, AcceptLanguageService RFC 9110 q-value negotiator, OriginService W3C exact Origin triple matcher, CspPolicyService W3C CSP Level 3 directive auditor, RangeHeaderService RFC 9110 single byte-range parser, LinkHeaderService RFC 8288 quote-aware Link parser, EncodingService RFC 9110 Accept-Encoding negotiator, HstsService RFC 6797 Strict-Transport-Security preload auditor, VaryService RFC 9110 Vary header parser/merger, and HttpStatusService RFC 9110 status classifier) bridged 50/50 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 51/51 warning-free tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 307/307 JVM assertions) cores are verified live on macOS Tahoe.",
+        "summary": "Shared Swift/Kotlin MonokNativeCore services (29 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, AppMeta version/build/channel/semver, Battery level/state/low-battery threshold, DeviceInfo brand/model/OS/emulator/formFactor, Accessibility screenReader/reduceMotion/boldText/fontScale, Keyboard IME inset/animation tracker, read-only PermissionStatus normalizer, WCAG 2.1 ContrastService exact 0.04045, strict Gregorian ISO DateFormatService, PrivacyMaskService PII/secret redactor, and DurationService humanized ms formatter) bridged 29/29 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services).",
         "useWhen": [
           "Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program",
           "Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees"
@@ -4905,9 +4135,9 @@
             "renderer": "uikit"
           },
           "distribution": "source",
-          "maturity": "preview",
+          "maturity": "experimental",
           "requiresNativeRebuild": true,
-          "fallback": "Verified on macOS Tahoe (Swift 6.3.3, Xcode 26.6, arm64+x86_64 iPhoneSimulator26.5.sdk, 51/51 warning-free swift test passing across 50/50 modules incl. HttpStatusService); physical device check still required for stable."
+          "fallback": "Experimental — native Swift files were updated and must be re-verified on macOS Tahoe (Xcode / swift test)."
         },
         {
           "id": "kotlin-android-core",
@@ -4917,9 +4147,9 @@
             "renderer": "android-view"
           },
           "distribution": "source",
-          "maturity": "preview",
+          "maturity": "experimental",
           "requiresNativeRebuild": true,
-          "fallback": "Compiled cleanly on macOS Tahoe with kotlinc + JDK 17 + Android SDK 36 (android.jar, -Werror 0 warnings, 307/307 JVM assertions across 50/50 modules incl. HttpStatusService); runtime check still required for stable."
+          "fallback": "Experimental — native Kotlin files were updated and must be re-verified on macOS Tahoe (kotlinc / JVM smoke tests)."
         },
         {
           "id": "rn-expo-ios",
@@ -4931,7 +4161,7 @@
           "distribution": "package",
           "maturity": "experimental",
           "requiresNativeRebuild": true,
-          "fallback": "Experimental — pending Tahoe Xcode live build; JS adapters (50/50 parity) degrade gracefully without throwing when absent."
+          "fallback": "Experimental — pending Tahoe Xcode live build; JS adapters (29/29 parity) degrade gracefully without throwing when absent."
         },
         {
           "id": "uni-uts-mp-weixin",
@@ -4984,7 +4214,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -4993,7 +4223,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -5002,7 +4232,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5040,7 +4270,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5049,7 +4279,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -5058,7 +4288,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5092,7 +4322,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -5101,7 +4331,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5110,7 +4340,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -5119,7 +4349,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5157,7 +4387,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5166,7 +4396,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -5176,7 +4406,7 @@
             "renderer": "fabric"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5199,7 +4429,7 @@
           "Showing negotiated compression encoding and bandwidth savings inside network inspectors or asset cards"
         ],
         "avoidWhen": [
-          "Displaying Cache-Control TTL values (use @monok/http-header)"
+          "Displaying Cache-Control TTL values (use a general badge or metadata row)"
         ]
       },
       "implementations": [
@@ -5210,7 +4440,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5219,7 +4449,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5256,7 +4486,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5290,7 +4520,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5299,7 +4529,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5334,7 +4564,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5343,7 +4573,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5377,7 +4607,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -5386,7 +4616,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5395,7 +4625,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -5404,7 +4634,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5442,7 +4672,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5451,7 +4681,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -5460,7 +4690,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -5470,7 +4700,7 @@
             "renderer": "fabric"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5504,7 +4734,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -5513,7 +4743,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5522,7 +4752,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -5531,7 +4761,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5565,7 +4795,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5574,7 +4804,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -5583,7 +4813,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-native-ios",
@@ -5592,7 +4822,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5626,7 +4856,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5635,7 +4865,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5672,68 +4902,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
-        }
-      ],
-      "verification": {
-        "highestTier": "official",
-        "records": []
-      }
-    },
-    {
-      "id": "@monok/range-header",
-      "name": "RFC 9110 HTTP Byte-Range Parser",
-      "version": "0.1.0",
-      "kind": "component",
-      "license": "MIT",
-      "author": "Monok UI Core Team",
-      "designPack": "@monok/sculpted-solid",
-      "manifestPath": "manifests/range-header.manifest.json",
-      "ai": {
-        "summary": "Zero-DOM ES2022 RFC 9110 Section 14.1.2 single byte-range parser supporting explicit, open-ended, and suffix specs while rejecting inverted or out-of-bounds intervals, mirrored by MonokRangeHeaderService (#45).",
-        "useWhen": [
-          "Parsing or previewing HTTP Range / Content-Range headers for resumable downloads or media streaming across Web, RN, and mini-programs"
-        ],
-        "avoidWhen": [
-          "Validating HTTP Cache-Control max-age or Content-Disposition headers (use @monok/http-header)"
-        ]
-      },
-      "implementations": [
-        {
-          "id": "core-es2022",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "react-web",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "vue-web",
-          "target": {
-            "framework": "vue",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "angular-web",
-          "target": {
-            "framework": "angular",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5771,7 +4940,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5780,7 +4949,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -5789,7 +4958,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5823,7 +4992,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5832,7 +5001,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5850,9 +5019,9 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/ratio-clamp.manifest.json",
       "ai": {
-        "summary": "Zero-DOM finite-safe ratio clamping and WHATWG meter status classifier paired with CsvExportPreview and QuotaRatioBar components across React, Vue, and Angular.",
+        "summary": "Zero-DOM finite-safe ratio clamping and WHATWG meter status classifier paired with QuotaRatioBar components across React, Vue, and Angular.",
         "useWhen": [
-          "Rendering semantic optimum/suboptimum/even-less-good quota bars or safe CSV row previews in SaaS consoles"
+          "Rendering semantic optimum/suboptimum/even-less-good quota bars in SaaS consoles"
         ],
         "avoidWhen": [
           "Full data-visualization charts (out of scope for Monok UI)"
@@ -5866,7 +5035,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -5875,7 +5044,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5884,7 +5053,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -5893,7 +5062,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5932,7 +5101,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -5941,7 +5110,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -5950,7 +5119,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "pull-refresh-core-rn",
@@ -5960,7 +5129,7 @@
             "renderer": "fabric"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -5999,7 +5168,7 @@
             "renderer": "fabric"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "core-avatar-rn",
@@ -6009,7 +5178,7 @@
             "renderer": "fabric"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6044,7 +5213,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -6053,7 +5222,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6087,7 +5256,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -6096,7 +5265,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6135,7 +5304,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -6144,129 +5313,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
-        }
-      ],
-      "verification": {
-        "highestTier": "official",
-        "records": []
-      }
-    },
-    {
-      "id": "@monok/retry-after",
-      "name": "RFC 9110 Retry-After Banner",
-      "version": "0.1.0",
-      "kind": "component",
-      "license": "MIT",
-      "author": "Monok UI Core Team",
-      "designPack": "@monok/sculpted-solid",
-      "manifestPath": "manifests/retry-after.manifest.json",
-      "ai": {
-        "summary": "Zero-DOM RFC 9110 Retry-After parser (delta-seconds + HTTP-date with clock-skew clamping, native parity with MonokRetryAfterService #36) paired with RetryAfterBanner and ShellSnippetBlock across React, Vue, and Angular.",
-        "useWhen": [
-          "Displaying rate-limit backoff notices after HTTP 429 or 503 responses"
-        ],
-        "avoidWhen": [
-          "Static API quota gauges without throttling headers (use @community/api-rate-limit-card)"
-        ]
-      },
-      "implementations": [
-        {
-          "id": "core-es2022",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "react-web",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "vue-web",
-          "target": {
-            "framework": "vue",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "angular-web",
-          "target": {
-            "framework": "angular",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        }
-      ],
-      "verification": {
-        "highestTier": "official",
-        "records": []
-      }
-    },
-    {
-      "id": "@monok/retry-backoff",
-      "name": "Retry Backoff & QueryParam Badges",
-      "version": "0.1.0",
-      "kind": "component",
-      "license": "MIT",
-      "author": "Monok UI Core Team",
-      "designPack": "@monok/sculpted-solid",
-      "manifestPath": "manifests/retry-backoff.manifest.json",
-      "ai": {
-        "summary": "Zero-DOM capped exponential retry backoff calculator with deterministic jitter plus QueryParamBadge and RetryCountdownPill UI primitives.",
-        "useWhen": [
-          "Showing retry delays on offline banners, webhook replay queues, or toast error actions"
-        ],
-        "avoidWhen": [
-          "Continuous stopwatch or countdown timers (use @monok/unified-timer)"
-        ]
-      },
-      "implementations": [
-        {
-          "id": "core-es2022",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "react-web",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "vue-web",
-          "target": {
-            "framework": "vue",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "angular-web",
-          "target": {
-            "framework": "angular",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6300,7 +5347,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6334,7 +5381,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6368,7 +5415,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview",
+          "maturity": "experimental",
           "requiresNativeRebuild": false,
           "fallback": "Clamps to 0px when @monok-ui/rn-native is omitted."
         },
@@ -6379,7 +5426,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview",
+          "maturity": "experimental",
           "requiresNativeRebuild": false,
           "fallback": "Renders unavailable state with zero OS prompt side-effects when native module is omitted."
         }
@@ -6399,12 +5446,12 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/rn-wave65-utils.manifest.json",
       "ai": {
-        "summary": "React Native Wave 65 pure JS/TS utility primitives (MaskedValueTextRN, DurationPillRN, SemverBadgeRN) paired with native MonokPrivacyMaskService, MonokDurationService, and MonokSemverService.",
+        "summary": "React Native Wave 65 pure JS/TS utility primitives (MaskedValueTextRN, DurationPillRN) paired with native MonokPrivacyMaskService and MonokDurationService.",
         "useWhen": [
-          "Rendering redacted emails/cards/tokens, compact task durations, or SemVer badges on iOS and Android React Native screens"
+          "Rendering redacted emails/cards/tokens or compact task durations on iOS and Android React Native screens"
         ],
         "avoidWhen": [
-          "Web DOM rendering (use @monok-ui/react ./wave60, ./wave63, ./wave65)"
+          "Web DOM rendering (use @monok-ui/react ./wave60, ./wave63)"
         ]
       },
       "implementations": [
@@ -6415,7 +5462,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6449,7 +5496,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -6458,105 +5505,11 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
         "highestTier": "community",
-        "records": []
-      }
-    },
-    {
-      "id": "@monok/safe-origin",
-      "name": "W3C Safe Origin Triple Matcher",
-      "version": "0.1.0",
-      "kind": "component",
-      "license": "MIT",
-      "author": "Monok UI Core Team",
-      "designPack": "@monok/sculpted-solid",
-      "manifestPath": "manifests/safe-origin.manifest.json",
-      "ai": {
-        "summary": "Zero-DOM ES2022 W3C/WHATWG Origin triple parser and exact allowlist matcher normalizing default ports and casing while blocking prefix spoofs, credentials, paths, and opaque null origins, mirrored by MonokOriginService (#43).",
-        "useWhen": [
-          "Validating postMessage event.origin values or CORS allowlists across Web, Node, RN, and mini-programs"
-        ],
-        "avoidWhen": [
-          "Validating full redirect URLs with paths and query parameters (use @monok/safe-redirect)"
-        ]
-      },
-      "implementations": [
-        {
-          "id": "core-es2022",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "react-web",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "vue-web",
-          "target": {
-            "framework": "vue",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "angular-web",
-          "target": {
-            "framework": "angular",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        }
-      ],
-      "verification": {
-        "highestTier": "official",
-        "records": []
-      }
-    },
-    {
-      "id": "@monok/safe-redirect",
-      "name": "CWE-601 Safe Redirect Path Validator",
-      "version": "0.1.0",
-      "kind": "behavior-contract",
-      "license": "MIT",
-      "author": "Monok UI Core Team",
-      "manifestPath": "manifests/safe-redirect.manifest.json",
-      "ai": {
-        "summary": "Zero-DOM ES2022 relative redirect path validator blocking protocol-relative URLs (//evil.com), backslash tricks (/\\evil.com), control characters, and cross-origin smuggling via URL dummy-origin verification.",
-        "useWhen": [
-          "Validating untrusted ?next= or return-to paths before navigating after sign-in or form submission"
-        ],
-        "avoidWhen": [
-          "Allowlisting external https:// partner URLs (use @monok/native-services MonokLinkingService)"
-        ]
-      },
-      "implementations": [
-        {
-          "id": "core-es2022",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        }
-      ],
-      "verification": {
-        "highestTier": "official",
         "records": []
       }
     },
@@ -6585,7 +5538,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6619,7 +5572,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -6628,7 +5581,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -6637,7 +5590,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -6646,7 +5599,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6680,7 +5633,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "solid-wxss",
@@ -6689,7 +5642,7 @@
             "platform": "mp-weixin-webview"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6730,7 +5683,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -6739,7 +5692,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -6748,7 +5701,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6782,7 +5735,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -6791,7 +5744,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6825,7 +5778,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -6834,7 +5787,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6868,7 +5821,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -6877,7 +5830,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -6886,7 +5839,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -6923,77 +5876,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
-        }
-      ],
-      "verification": {
-        "highestTier": "official",
-        "records": []
-      }
-    },
-    {
-      "id": "@monok/semver-2",
-      "name": "SemVer 2.0.0 Badge & Update Banner",
-      "version": "0.1.0",
-      "kind": "component",
-      "license": "MIT",
-      "author": "Monok UI Core Team",
-      "designPack": "@monok/sculpted-solid",
-      "manifestPath": "manifests/semver-2.manifest.json",
-      "ai": {
-        "summary": "Zero-DOM SemVer 2.0.0 parser & prerelease comparator (parity with Swift/Kotlin MonokSemverService #35) paired with VersionBadge (dimmed +build metadata) and UpdateBanner across React, Vue, Angular, and React Native.",
-        "useWhen": [
-          "Displaying release tags, prerelease channels, upgrade/downgrade banners, or build metadata across Web and RN"
-        ],
-        "avoidWhen": [
-          "Simple static string pills without version semantics (use @monok/badge)"
-        ]
-      },
-      "implementations": [
-        {
-          "id": "core-es2022",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "react-web",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "vue-web",
-          "target": {
-            "framework": "vue",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "angular-web",
-          "target": {
-            "framework": "angular",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "rn-ios",
-          "target": {
-            "framework": "react-native",
-            "platform": "ios"
-          },
-          "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7027,7 +5910,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -7036,7 +5919,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -7045,7 +5928,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -7054,7 +5937,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7088,7 +5971,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -7097,7 +5980,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7138,7 +6021,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "core-contract-rn-ios",
@@ -7148,40 +6031,7 @@
             "renderer": "animated"
           },
           "distribution": "package",
-          "maturity": "preview"
-        }
-      ],
-      "verification": {
-        "highestTier": "official",
-        "records": []
-      }
-    },
-    {
-      "id": "@monok/shell-quote",
-      "name": "Shell-Safe Copy Snippet Quoter",
-      "version": "0.1.0",
-      "kind": "behavior-contract",
-      "license": "MIT",
-      "author": "Monok UI Core Team",
-      "manifestPath": "manifests/shell-quote.manifest.json",
-      "ai": {
-        "summary": "Zero-DOM ES2022 shell argument quoting for POSIX ('\\'') and PowerShell ('') copyable CLI/cURL snippets, stripping control characters and normalizing smart quotes.",
-        "useWhen": [
-          "Generating copyable bash/zsh or PowerShell commands from dynamic arguments or API payloads"
-        ],
-        "avoidWhen": [
-          "Executing arbitrary shell strings client-side"
-        ]
-      },
-      "implementations": [
-        {
-          "id": "core-es2022",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7215,7 +6065,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -7224,7 +6074,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7257,7 +6107,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7295,7 +6145,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -7304,7 +6154,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -7313,7 +6163,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7351,7 +6201,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -7360,7 +6210,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7394,7 +6244,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -7403,7 +6253,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -7412,7 +6262,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -7421,7 +6271,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7455,7 +6305,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -7464,44 +6314,11 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
         "highestTier": "community",
-        "records": []
-      }
-    },
-    {
-      "id": "@monok/slug-utils",
-      "name": "Slug & Safe Filename Utilities",
-      "version": "0.1.0",
-      "kind": "behavior-contract",
-      "license": "MIT",
-      "author": "Monok UI Core Team",
-      "manifestPath": "manifests/slug-utils.manifest.json",
-      "ai": {
-        "summary": "Zero-DOM ES2022 URL slugifier and cross-OS safe filename sanitizer (Windows reserved device names, illegal characters, trailing dots/spaces) matching native MonokSlugService.",
-        "useWhen": [
-          "Generating deterministic URL slugs from titles or sanitizing export filenames across Web, uni-app, and native apps"
-        ],
-        "avoidWhen": [
-          "Allowlisting external redirect URLs (use @monok/native-services MonokLinkingService / MonokDeepLinkParserService)"
-        ]
-      },
-      "implementations": [
-        {
-          "id": "core-es2022",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        }
-      ],
-      "verification": {
-        "highestTier": "official",
         "records": []
       }
     },
@@ -7540,7 +6357,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -7549,7 +6366,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -7570,7 +6387,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7608,7 +6425,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview",
+          "maturity": "experimental",
           "requiresNativeRebuild": false,
           "fallback": "Renders a sculpted bottom sheet dialog on Web matching MonokNativeCore's data-driven ActionSheet contract."
         },
@@ -7619,7 +6436,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -7628,7 +6445,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7668,7 +6485,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7705,7 +6522,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -7714,7 +6531,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7757,7 +6574,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -7766,7 +6583,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -7775,7 +6592,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7809,7 +6626,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -7818,7 +6635,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7855,7 +6672,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -7864,7 +6681,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -7873,7 +6690,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7907,7 +6724,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -7916,7 +6733,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -7925,7 +6742,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -7934,7 +6751,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -7945,7 +6762,7 @@
     {
       "id": "@monok/solid-button",
       "name": "Sculpted Solid Button",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "kind": "component",
       "license": "MIT",
       "author": "Monok UI Core Team",
@@ -7978,7 +6795,7 @@
             "framework": "react",
             "platform": "web"
           },
-          "distribution": "source",
+          "distribution": "package",
           "maturity": "preview"
         },
         {
@@ -7987,20 +6804,44 @@
             "framework": "vue",
             "platform": "web"
           },
-          "distribution": "source",
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
           "maturity": "preview"
         },
         {
           "id": "rn-ios",
           "target": {
             "framework": "react-native",
-            "platform": "ios",
-            "renderer": "fabric"
+            "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "experimental",
-          "requiresNativeRebuild": false,
-          "fallback": "Renders full RN Pressable sculpted surface; skips Taptic feedback when @monok-ui/rn-native haptics is absent."
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-android",
+          "target": {
+            "framework": "react-native",
+            "platform": "android"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-h5",
+          "target": {
+            "framework": "uni-app",
+            "platform": "h5"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         },
         {
           "id": "uni-mp-weixin-webview",
@@ -8008,15 +6849,13 @@
             "framework": "uni-app",
             "platform": "mp-weixin-webview"
           },
-          "distribution": "uni-module",
-          "maturity": "experimental",
-          "requiresNativeRebuild": false,
-          "fallback": "Uses native hover-class tactile feedback with zero JS press lag on WeChat WebView."
+          "distribution": "package",
+          "maturity": "experimental"
         },
         {
-          "id": "angular-web",
+          "id": "wc-web",
           "target": {
-            "framework": "angular",
+            "framework": "wc",
             "platform": "web"
           },
           "distribution": "package",
@@ -8064,7 +6903,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -8073,7 +6912,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -8114,7 +6953,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -8123,7 +6962,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -8173,7 +7012,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -8182,7 +7021,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -8191,7 +7030,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -8200,7 +7039,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -8238,7 +7077,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -8247,7 +7086,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -8306,8 +7145,7 @@
           "id": "angular-web",
           "target": {
             "framework": "angular",
-            "platform": "web",
-            "renderer": "angular-standalone"
+            "platform": "web"
           },
           "distribution": "package",
           "maturity": "preview"
@@ -8316,13 +7154,46 @@
           "id": "rn-ios",
           "target": {
             "framework": "react-native",
-            "platform": "ios",
-            "renderer": "fabric"
+            "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "experimental",
-          "requiresNativeRebuild": false,
-          "fallback": "Skips selection haptic feedback silently when @monok-ui/rn-native is absent."
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-android",
+          "target": {
+            "framework": "react-native",
+            "platform": "android"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-h5",
+          "target": {
+            "framework": "uni-app",
+            "platform": "h5"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-mp-weixin-webview",
+          "target": {
+            "framework": "uni-app",
+            "platform": "mp-weixin-webview"
+          },
+          "distribution": "package",
+          "maturity": "experimental"
+        },
+        {
+          "id": "wc-web",
+          "target": {
+            "framework": "wc",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -8356,7 +7227,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -8365,7 +7236,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -8408,7 +7279,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -8417,7 +7288,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -8451,7 +7322,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -8485,7 +7356,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -8494,7 +7365,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -8547,6 +7418,51 @@
           },
           "distribution": "package",
           "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-android",
+          "target": {
+            "framework": "react-native",
+            "platform": "android"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-h5",
+          "target": {
+            "framework": "uni-app",
+            "platform": "h5"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-mp-weixin-webview",
+          "target": {
+            "framework": "uni-app",
+            "platform": "mp-weixin-webview"
+          },
+          "distribution": "package",
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -8590,7 +7506,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -8632,7 +7548,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -8666,7 +7582,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -8675,7 +7591,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -8716,7 +7632,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -8725,7 +7641,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -8734,7 +7650,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -8743,7 +7659,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -8781,7 +7697,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -8790,7 +7706,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -8828,7 +7744,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -8837,7 +7753,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -8871,12 +7787,118 @@
             "platform": "web"
           },
           "distribution": "package",
+          "maturity": "experimental"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "experimental"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/solid-dialog",
+      "name": "Sculpted Solid Dialog",
+      "version": "0.2.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/sculpted-solid",
+      "behaviorContract": {
+        "id": "@monok/dialog",
+        "version": "1.0.0"
+      },
+      "manifestPath": "manifests/solid-dialog.manifest.json",
+      "ai": {
+        "summary": "Modal dialog with a title, a body and an action row. It keeps focus inside, locks the page behind it, and reports why it closed.",
+        "useWhen": [
+          "A short task or form that needs an answer before the user goes on",
+          "Confirming an action"
+        ],
+        "avoidWhen": [
+          "Small extra content next to a button (use @monok/solid-popover)",
+          "Messages that need no answer (use @monok/solid-toast)"
+        ],
+        "composition": [
+          "Open it with @monok/solid-button and put @monok/solid-input or @monok/solid-select in the body"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "package",
           "maturity": "preview"
         },
         {
           "id": "vue-web",
           "target": {
             "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-android",
+          "target": {
+            "framework": "react-native",
+            "platform": "android"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-h5",
+          "target": {
+            "framework": "uni-app",
+            "platform": "h5"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-mp-weixin-webview",
+          "target": {
+            "framework": "uni-app",
+            "platform": "mp-weixin-webview"
+          },
+          "distribution": "package",
+          "maturity": "experimental"
+        },
+        {
+          "id": "wc-web",
+          "target": {
+            "framework": "wc",
             "platform": "web"
           },
           "distribution": "package",
@@ -8933,6 +7955,51 @@
           },
           "distribution": "package",
           "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-android",
+          "target": {
+            "framework": "react-native",
+            "platform": "android"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-h5",
+          "target": {
+            "framework": "uni-app",
+            "platform": "h5"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-mp-weixin-webview",
+          "target": {
+            "framework": "uni-app",
+            "platform": "mp-weixin-webview"
+          },
+          "distribution": "package",
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -8975,7 +8042,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -8984,7 +8051,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -8993,7 +8060,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -9040,7 +8107,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -9049,7 +8116,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -9058,7 +8125,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -9106,7 +8173,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -9115,7 +8182,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -9124,7 +8191,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -9158,7 +8225,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -9199,7 +8266,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -9236,7 +8303,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -9245,7 +8312,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -9279,7 +8346,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -9288,7 +8355,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -9332,7 +8399,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -9341,7 +8408,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -9394,7 +8461,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -9403,7 +8470,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -9462,8 +8529,7 @@
           "id": "angular-web",
           "target": {
             "framework": "angular",
-            "platform": "web",
-            "renderer": "angular-standalone"
+            "platform": "web"
           },
           "distribution": "package",
           "maturity": "preview"
@@ -9472,13 +8538,37 @@
           "id": "rn-ios",
           "target": {
             "framework": "react-native",
-            "platform": "ios",
-            "renderer": "fabric"
+            "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "experimental",
-          "requiresNativeRebuild": false,
-          "fallback": "Uses native RN TextInput inside sculpted recessed field container."
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-android",
+          "target": {
+            "framework": "react-native",
+            "platform": "android"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-h5",
+          "target": {
+            "framework": "uni-app",
+            "platform": "h5"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-mp-weixin-webview",
+          "target": {
+            "framework": "uni-app",
+            "platform": "mp-weixin-webview"
+          },
+          "distribution": "package",
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -9517,7 +8607,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -9558,7 +8648,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -9567,7 +8657,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -9576,7 +8666,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -9624,7 +8714,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -9633,7 +8723,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -9671,7 +8761,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -9680,7 +8770,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -9689,7 +8779,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -9698,7 +8788,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -9732,7 +8822,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -9741,7 +8831,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -9785,7 +8875,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -9794,7 +8884,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -9803,7 +8893,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -9812,7 +8902,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -9855,7 +8945,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -9864,7 +8954,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -9898,7 +8988,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -9907,7 +8997,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -9949,7 +9039,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -9958,7 +9048,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -10002,6 +9092,60 @@
           },
           "distribution": "package",
           "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-android",
+          "target": {
+            "framework": "react-native",
+            "platform": "android"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-h5",
+          "target": {
+            "framework": "uni-app",
+            "platform": "h5"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-mp-weixin-webview",
+          "target": {
+            "framework": "uni-app",
+            "platform": "mp-weixin-webview"
+          },
+          "distribution": "package",
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -10038,7 +9182,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -10047,7 +9191,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -10056,7 +9200,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -10065,7 +9209,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -10108,7 +9252,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -10117,7 +9261,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -10126,7 +9270,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -10135,7 +9279,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -10172,7 +9316,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -10215,7 +9359,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -10224,7 +9368,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -10233,7 +9377,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -10242,7 +9386,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -10279,7 +9423,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -10288,7 +9432,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -10297,7 +9441,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -10306,7 +9450,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -10347,7 +9491,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -10356,7 +9500,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -10393,7 +9537,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -10402,7 +9546,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -10465,6 +9609,42 @@
           },
           "distribution": "package",
           "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-android",
+          "target": {
+            "framework": "react-native",
+            "platform": "android"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-h5",
+          "target": {
+            "framework": "uni-app",
+            "platform": "h5"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-mp-weixin-webview",
+          "target": {
+            "framework": "uni-app",
+            "platform": "mp-weixin-webview"
+          },
+          "distribution": "package",
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -10508,7 +9688,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -10540,7 +9720,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -10578,7 +9758,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -10621,7 +9801,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -10630,7 +9810,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -10639,7 +9819,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -10677,7 +9857,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -10711,7 +9891,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -10720,7 +9900,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -10778,7 +9958,7 @@
     {
       "id": "@monok/solid-switch",
       "name": "Sculpted Solid Switch",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "kind": "component",
       "license": "MIT",
       "author": "Monok UI Core Team",
@@ -10822,16 +10002,40 @@
           "maturity": "preview"
         },
         {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
           "id": "rn-ios",
           "target": {
             "framework": "react-native",
-            "platform": "ios",
-            "renderer": "fabric"
+            "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "experimental",
-          "requiresNativeRebuild": false,
-          "fallback": "Renders spring-animated RN thumb and groove; degrades haptics silently when native service is not linked."
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-android",
+          "target": {
+            "framework": "react-native",
+            "platform": "android"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-h5",
+          "target": {
+            "framework": "uni-app",
+            "platform": "h5"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         },
         {
           "id": "uni-mp-weixin-webview",
@@ -10843,9 +10047,9 @@
           "maturity": "experimental"
         },
         {
-          "id": "angular-web",
+          "id": "wc-web",
           "target": {
-            "framework": "angular",
+            "framework": "wc",
             "platform": "web"
           },
           "distribution": "package",
@@ -10860,7 +10064,7 @@
     {
       "id": "@monok/solid-tabs",
       "name": "Sculpted Solid Tabs",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "kind": "component",
       "license": "MIT",
       "author": "Monok UI Core Team",
@@ -10911,6 +10115,51 @@
           },
           "distribution": "package",
           "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-android",
+          "target": {
+            "framework": "react-native",
+            "platform": "android"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-h5",
+          "target": {
+            "framework": "uni-app",
+            "platform": "h5"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-mp-weixin-webview",
+          "target": {
+            "framework": "uni-app",
+            "platform": "mp-weixin-webview"
+          },
+          "distribution": "package",
+          "maturity": "experimental"
+        },
+        {
+          "id": "wc-web",
+          "target": {
+            "framework": "wc",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -10947,7 +10196,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -10956,7 +10205,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -10965,7 +10214,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -10974,7 +10223,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11014,7 +10263,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11023,7 +10272,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11060,7 +10309,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11069,7 +10318,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11104,7 +10353,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11113,7 +10362,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -11122,7 +10371,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11175,6 +10424,51 @@
           },
           "distribution": "package",
           "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-android",
+          "target": {
+            "framework": "react-native",
+            "platform": "android"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-h5",
+          "target": {
+            "framework": "uni-app",
+            "platform": "h5"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-mp-weixin-webview",
+          "target": {
+            "framework": "uni-app",
+            "platform": "mp-weixin-webview"
+          },
+          "distribution": "package",
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11212,7 +10506,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11221,7 +10515,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11265,6 +10559,69 @@
           },
           "distribution": "package",
           "maturity": "preview"
+        },
+        {
+          "id": "vue-web",
+          "target": {
+            "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-ios",
+          "target": {
+            "framework": "react-native",
+            "platform": "ios"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "rn-android",
+          "target": {
+            "framework": "react-native",
+            "platform": "android"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-h5",
+          "target": {
+            "framework": "uni-app",
+            "platform": "h5"
+          },
+          "distribution": "package",
+          "maturity": "preview"
+        },
+        {
+          "id": "uni-mp-weixin-webview",
+          "target": {
+            "framework": "uni-app",
+            "platform": "mp-weixin-webview"
+          },
+          "distribution": "package",
+          "maturity": "experimental"
+        },
+        {
+          "id": "wc-web",
+          "target": {
+            "framework": "wc",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "preview"
         }
       ],
       "verification": {
@@ -11302,7 +10659,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11311,7 +10668,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11349,7 +10706,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11358,7 +10715,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11396,7 +10753,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11405,7 +10762,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -11414,7 +10771,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11452,7 +10809,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11461,7 +10818,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11495,7 +10852,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11504,7 +10861,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11538,7 +10895,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -11547,7 +10904,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11556,7 +10913,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -11565,7 +10922,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11603,7 +10960,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11612,7 +10969,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -11621,7 +10978,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11655,7 +11012,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11664,7 +11021,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11697,7 +11054,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11735,7 +11092,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11744,7 +11101,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -11753,7 +11110,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11771,7 +11128,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/stepper-nav.manifest.json",
       "ai": {
-        "summary": "Zero-blur discrete step navigation bar with optional linear progression guard, disabled-step skipping, and DeepLinkPreviewBadge companion.",
+        "summary": "Zero-blur discrete step navigation bar with optional linear progression guard and disabled-step skipping.",
         "useWhen": [
           "Rendering horizontal onboarding or checkout step indicators with aria-current=step"
         ],
@@ -11787,7 +11144,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -11796,7 +11153,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11805,7 +11162,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -11814,7 +11171,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11848,7 +11205,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11857,7 +11214,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -11866,7 +11223,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11900,7 +11257,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -11909,7 +11266,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11918,7 +11275,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -11927,7 +11284,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -11965,7 +11322,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -11974,7 +11331,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -11983,7 +11340,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "rn-ios",
@@ -11992,7 +11349,7 @@
             "platform": "ios"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12030,7 +11387,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -12039,7 +11396,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -12048,7 +11405,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12087,7 +11444,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -12096,7 +11453,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -12105,7 +11462,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "positioner-core-rn",
@@ -12115,7 +11472,7 @@
             "renderer": "fabric"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12153,7 +11510,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -12162,7 +11519,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12196,7 +11553,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -12205,7 +11562,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12239,7 +11596,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "react-web",
@@ -12248,7 +11605,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -12257,7 +11614,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -12266,7 +11623,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12304,7 +11661,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -12313,7 +11670,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12350,7 +11707,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12389,7 +11746,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -12398,7 +11755,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -12407,7 +11764,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12444,7 +11801,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12482,7 +11839,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -12491,7 +11848,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -12500,7 +11857,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12518,7 +11875,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/uni-app-sfc.manifest.json",
       "ai": {
-        "summary": "Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength, Callout, TimeField, SearchField, ColorSwatch, NavigationRail, RangeSlider, AngleSlider, GridList, Stopwatch, ShortcutRecorder, SplitButton, CountdownButton, DisclosureGroup, InlineConfirm, Marquee, ColorArea, SegmentGroup, JsonTree, CopyFeedback, StepsProgress, ScrollSpy, ActionBar, StickyHeader, BatchSelect, ByteFormat, TextTruncate, PrivacyMask, StepQueue, SlugUtils, ChunkPager, CsvSafe, RatioClamp, DurationFormat, Semver2 models (51 modules milestone!), and 122 easycom Vue 3 SFC templates.",
+        "summary": "Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength, Callout, TimeField, SearchField, ColorSwatch, NavigationRail, RangeSlider, AngleSlider, GridList, Stopwatch, ShortcutRecorder, SplitButton, CountdownButton, DisclosureGroup, InlineConfirm, Marquee, ColorArea, SegmentGroup, JsonTree, CopyFeedback, StepsProgress, ScrollSpy, ActionBar, StickyHeader, BatchSelect, ByteFormat, TextTruncate, PrivacyMask, StepQueue, ChunkPager, RatioClamp, DurationFormat models, and easycom Vue 3 SFC templates.",
         "useWhen": [
           "Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals"
         ],
@@ -12534,7 +11891,7 @@
             "platform": "mp-weixin-webview"
           },
           "distribution": "package",
-          "maturity": "preview",
+          "maturity": "experimental",
           "requiresNativeRebuild": false,
           "fallback": "Uses single page-level <page-container> OverlayHost and hover-class touch feedback without DOM globals."
         },
@@ -12545,7 +11902,7 @@
             "platform": "h5"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12579,7 +11936,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -12588,7 +11945,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "angular-web",
@@ -12597,40 +11954,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
-        }
-      ],
-      "verification": {
-        "highestTier": "official",
-        "records": []
-      }
-    },
-    {
-      "id": "@monok/url-query",
-      "name": "Safe URL Query Helpers",
-      "version": "0.1.0",
-      "kind": "behavior-contract",
-      "license": "MIT",
-      "author": "Monok UI Core Team",
-      "manifestPath": "manifests/url-query.manifest.json",
-      "ai": {
-        "summary": "Zero-DOM deterministic URL query parser, safe merger (blocks __proto__/constructor/prototype keys), and canonically sorted serializer.",
-        "useWhen": [
-          "Syncing marketplace/table filters to shareable query strings without prototype-pollution risks"
-        ],
-        "avoidWhen": [
-          "Client-side router history orchestration"
-        ]
-      },
-      "implementations": [
-        {
-          "id": "core-es2022",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12664,7 +11988,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -12673,72 +11997,11 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
         "highestTier": "community",
-        "records": []
-      }
-    },
-    {
-      "id": "@monok/vary-header",
-      "name": "RFC 9110 Vary Header Parser",
-      "version": "0.1.0",
-      "kind": "component",
-      "license": "MIT",
-      "author": "Monok UI Core Team",
-      "designPack": "@monok/sculpted-solid",
-      "manifestPath": "manifests/vary-header.manifest.json",
-      "ai": {
-        "summary": "Zero-DOM ES2022 RFC 9110 Section 12.5.5 Vary response header parser, deduplicator, and merger with wildcard detection and CRLF/token guards. Mirrored by MonokVaryService (#49).",
-        "useWhen": [
-          "Auditing and merging HTTP Vary cache keys across CDN configs, API gateways, and diagnostics UIs"
-        ],
-        "avoidWhen": [
-          "Parsing Cache-Control directives (use @monok/http-header)"
-        ]
-      },
-      "implementations": [
-        {
-          "id": "core-es2022",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "react-web",
-          "target": {
-            "framework": "react",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "vue-web",
-          "target": {
-            "framework": "vue",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        },
-        {
-          "id": "angular-web",
-          "target": {
-            "framework": "angular",
-            "platform": "web"
-          },
-          "distribution": "package",
-          "maturity": "preview"
-        }
-      ],
-      "verification": {
-        "highestTier": "official",
         "records": []
       }
     },
@@ -12752,7 +12015,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/wc-primitives.manifest.json",
       "ai": {
-        "summary": "74 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength, callout, time-field, search-field, color-swatch-picker, navigation-rail, range-slider, angle-slider, grid-list, stopwatch, shortcut-recorder, split-button, countdown-button, disclosure-group, inline-confirm, marquee, color-area, segment-group, json-tree, copy-feedback, steps-progress, scroll-spy, action-bar, sticky-header, stepper-nav, file-size, shortcut-chord, masked-value, queue-status, slug-preview, page-slice, csv-preview, quota-ratio, duration-badge, version-badge) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.",
+        "summary": "Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength, callout, time-field, search-field, color-swatch-picker, navigation-rail, range-slider, angle-slider, grid-list, stopwatch, shortcut-recorder, split-button, countdown-button, disclosure-group, inline-confirm, marquee, color-area, segment-group, json-tree, copy-feedback, steps-progress, scroll-spy, action-bar, sticky-header, stepper-nav, file-size, shortcut-chord, masked-value, queue-status, page-slice, quota-ratio, duration-badge) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.",
         "useWhen": [
           "Integrating Sculpted Solid primitives into Svelte 5, SolidJS, Astro, Angular, or plain HTML without wrapper overhead"
         ],
@@ -12769,7 +12032,7 @@
             "renderer": "light-dom"
           },
           "distribution": "package",
-          "maturity": "preview",
+          "maturity": "experimental",
           "requiresNativeRebuild": false,
           "fallback": "Non-destructive Light DOM upgrade preserves server-rendered markup and works in SSR/hydration environments."
         }
@@ -12805,7 +12068,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -12814,7 +12077,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12848,7 +12111,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -12857,7 +12120,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12880,7 +12143,7 @@
           "Rendering outbound webhook retry diagnostics and delivery audit history"
         ],
         "avoidWhen": [
-          "Computing retry backoff math (use @monok/retry-backoff)"
+          "Computing retry backoff math (out of scope for Monok UI)"
         ]
       },
       "implementations": [
@@ -12891,7 +12154,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -12900,7 +12163,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12934,7 +12197,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "vue-web",
@@ -12943,7 +12206,7 @@
             "platform": "web"
           },
           "distribution": "source",
-          "maturity": "preview"
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -12980,7 +12243,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "history-core",
@@ -12989,7 +12252,7 @@
             "platform": "web"
           },
           "distribution": "package",
-          "maturity": "preview"
+          "maturity": "experimental"
         },
         {
           "id": "wizard-rn-ios",

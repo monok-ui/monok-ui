@@ -18,7 +18,7 @@
       "id": "glass-css",
       "target": { "framework": "css", "platform": "web" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/design-liquid-glass", "version": "^0.3.0", "subpath": "./index.css" },
       "features": ["optical-lens", "reduced-transparency-fallback", "supports-fallback", "rtl-logical-css", "forced-colors-hcm", "wcag-aa", "dock", "pill", "card", "tabs", "alert-dialog", "toast", "carousel", "avatar-group", "editable", "error-summary"]
     }

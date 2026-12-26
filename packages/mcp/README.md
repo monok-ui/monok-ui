@@ -4,7 +4,7 @@ Read-only JSON-RPC 2.0 stdio MCP server (`monok-mcp`) and `llms.txt` generator f
 
 ## Binary & Configuration
 
-- Package: `@monok-ui/mcp` (`0.1.0`, MIT)
+- Package: `@monok-ui/mcp` (`0.1.0`, MIT; not published on npm yet)
 - Binary: `monok-mcp` → `./dist/server.js`
 - Protocol version: `2024-11-05`
 - Supported JSON-RPC methods: `initialize`, `notifications/initialized`, `ping`, `tools/list`, `tools/call`
@@ -16,7 +16,8 @@ Read-only JSON-RPC 2.0 stdio MCP server (`monok-mcp`) and `llms.txt` generator f
 
 1. `--registry <dir>` CLI flag
 2. `MONOK_REGISTRY_DIR` environment variable
-3. Default: `<repo-root>/registry` (three directories up from `dist/server.js`)
+3. The repository's `registry` folder (three directories up from `dist/server.js`, when `index.json` exists there)
+4. The copy shipped inside `@monok-ui/registry-schema`, so the server works outside this repository
 
 ### Example MCP Client Config
 
@@ -37,9 +38,9 @@ All tools are defined in `MCP_TOOL_DEFINITIONS` (`src/tools.ts`) with `additiona
 
 | Tool | Required Args | Optional Args | Purpose |
 | :--- | :--- | :--- | :--- |
-| `search_components` | — | `query`, `framework`, `platform`, `design`, `maturity`, `verifiedOnly` | Searches `registry/index.json` by free text (`id`, `name`, `designPack`, `behaviorContract.id`, `summary`, `useWhen`, `avoidWhen`, `composition`), framework, platform, design pack slug, maturity (`experimental`/`preview`/`stable`/`deprecated`), or non-community verification tier. |
+| `search_components` | — | `query`, `framework`, `platform`, `design`, `maturity`, `verifiedOnly` | Searches `registry/index.json` by free text (`id`, `name`, `designPack`, `behaviorContract.id`, `summary`, `useWhen`, `avoidWhen`, `composition`), framework, platform, design pack slug, maturity (`experimental`/`preview`/`stable`/`deprecated`), or non-community verification tier. `preview` means the target passed the acceptance suite in `packages/conformance`. |
 | `get_component_manifest` | `id` | `version` | Returns the validated `monok.manifest.json`, `verificationTier`, and associated `VerificationRecord[]` from disk. |
-| `plan_install` | `id`, `framework`, `platform` | `renderer`, `capabilities` | Previews exact `files`, `packageRef`, `dependencies`, `peerDependencies`, `requiresNativeRebuild`, missing required/optional native capabilities, graded `fallback`, and the ready-to-run `monok add` command (or `supportedAlternatives` when unsupported). |
+| `plan_install` | `id`, `framework`, `platform` | `renderer`, `capabilities` | Previews exact `files`, `packageRef`, `dependencies`, `peerDependencies`, `requiresNativeRebuild`, missing required/optional native capabilities, graded `fallback`, and a `monok add` command (which passes `--framework` and `--platform`, though those flags are optional on the CLI) or `supportedAlternatives` when unsupported. |
 | `validate_manifest` | `manifest` | — | Validates a candidate `monok.manifest.json` object against `@monok-ui/registry-schema`, returning `{ valid, errors }`. |
 | `compare_design_packs` | — | — | Summarizes and compares all registered Monok UI Design Packs with artifact counts and covered frameworks. |
 

@@ -1,19 +1,5 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { compileJsonPointer, resolveExternalLinkRel } from '@monok-ui/core';
-
-@Component({
-  selector: 'mk-json-path-pill',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<code data-scope="json-path" data-part="root">{{ pointer }}</code>`,
-})
-export class MkJsonPathPillComponent {
-  @Input() tokens: ReadonlyArray<string> = [];
-
-  get pointer(): string {
-    return compileJsonPointer(this.tokens) || '(root)';
-  }
-}
+import { resolveExternalLinkRel } from '@monok-ui/core';
 
 @Component({
   selector: 'mk-external-link',

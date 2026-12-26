@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { parseHstsHeader, splitHighlightSegments, type HighlightSegment } from '@monok-ui/core';
+import { splitHighlightSegments, type HighlightSegment } from '@monok-ui/core';
 
 @Component({
   selector: 'mk-highlight-text',
@@ -28,36 +28,5 @@ export class MkHighlightTextComponent {
       caseSensitive: this.caseSensitive,
       wholeWord: this.wholeWord,
     });
-  }
-}
-
-@Component({
-  selector: 'mk-hsts-status-badge',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<span data-scope="hsts-header" data-part="root" [attr.data-status]="status" [attr.data-preload]="preloadEligible ? 'true' : 'false'">{{ label }}</span>`,
-})
-export class MkHstsStatusBadgeComponent {
-  @Input() header = '';
-
-  get policy() {
-    return parseHstsHeader(this.header);
-  }
-
-  get preloadEligible(): boolean {
-    return this.policy?.preloadEligible === true;
-  }
-
-  get status(): string {
-    const p = this.policy;
-    if (!p) return 'invalid';
-    if (p.preloadEligible) return 'preload';
-    return p.maxAge > 0 ? 'active' : 'disabled';
-  }
-
-  get label(): string {
-    const p = this.policy;
-    if (!p) return 'Invalid HSTS';
-    return p.preloadEligible ? `HSTS Preload (${p.maxAge}s)` : `HSTS (${p.maxAge}s)`;
   }
 }

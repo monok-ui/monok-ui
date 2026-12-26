@@ -3,30 +3,9 @@
 import * as React from 'react';
 import {
   createDrawerModeMachine,
-  parseMimeType,
   type OverlayModality,
 } from '@monok-ui/core';
 import { useMachine } from './use-machine.js';
-
-export interface MimeTypeBadgeProps {
-  mime: string;
-  className?: string;
-}
-
-export function MimeTypeBadge({ mime, className }: MimeTypeBadgeProps): React.ReactElement {
-  const parsed = parseMimeType(mime);
-  const label = parsed ? (parsed.isSafeInline ? parsed.essence : `${parsed.essence} (download only)`) : 'Invalid MIME';
-  return (
-    <span
-      data-scope="mime-type"
-      data-part="root"
-      data-safe-inline={parsed?.isSafeInline ? 'true' : 'false'}
-      className={className}
-    >
-      {label}
-    </span>
-  );
-}
 
 export interface ResponsiveOverlayFrameProps {
   open: boolean;

@@ -25,7 +25,7 @@
       "id": "react-web",
       "target": { "framework": "react", "platform": "web" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave15" },
       "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
       "features": ["configurable-heading-order", "role-status", "rtl-logical-css", "forced-colors-hcm"]
@@ -34,7 +34,7 @@
       "id": "vue-web",
       "target": { "framework": "vue", "platform": "web" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave15" },
       "peerDependencies": { "vue": "^3.5.0" },
       "features": ["configurable-heading-order", "role-status"]
@@ -43,7 +43,7 @@
       "id": "angular-web",
       "target": { "framework": "angular", "platform": "web" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "subpath": "." },
       "peerDependencies": { "@angular/core": ">=17.0.0" },
       "features": ["standalone-component", "role-status"]

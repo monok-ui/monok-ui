@@ -9,12 +9,12 @@
   "repository": "https://github.com/monok-ui/monok-ui",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "React Native Wave 65 pure JS/TS utility primitives (MaskedValueTextRN, DurationPillRN, SemverBadgeRN) paired with native MonokPrivacyMaskService, MonokDurationService, and MonokSemverService.",
+    "summary": "React Native Wave 65 pure JS/TS utility primitives (MaskedValueTextRN, DurationPillRN) paired with native MonokPrivacyMaskService and MonokDurationService.",
     "useWhen": [
-      "Rendering redacted emails/cards/tokens, compact task durations, or SemVer badges on iOS and Android React Native screens"
+      "Rendering redacted emails/cards/tokens or compact task durations on iOS and Android React Native screens"
     ],
     "avoidWhen": [
-      "Web DOM rendering (use @monok-ui/react ./wave60, ./wave63, ./wave65)"
+      "Web DOM rendering (use @monok-ui/react ./wave60, ./wave63)"
     ]
   },
   "implementations": [
@@ -22,9 +22,9 @@
       "id": "rn-ios",
       "target": { "framework": "react-native", "platform": "ios" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/react-native", "version": "^0.2.0", "subpath": "./wave65" },
-      "features": ["masked-value-rn", "duration-pill-rn", "semver-badge-rn"]
+      "features": ["masked-value-rn", "duration-pill-rn"]
     }
   ]
 }

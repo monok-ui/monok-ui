@@ -1,28 +1,6 @@
 import { defineComponent, h, type PropType } from 'vue';
-import { createDrawerModeMachine, parseMimeType, type OverlayModality } from '@monok-ui/core';
+import { createDrawerModeMachine, type OverlayModality } from '@monok-ui/core';
 import { useMachine } from './use-machine.js';
-
-export const MkMimeTypeBadge = defineComponent({
-  name: 'MkMimeTypeBadge',
-  props: {
-    mime: { type: String, required: true },
-  },
-  setup(props) {
-    return () => {
-      const parsed = parseMimeType(props.mime);
-      const label = parsed ? (parsed.isSafeInline ? parsed.essence : `${parsed.essence} (download only)`) : 'Invalid MIME';
-      return h(
-        'span',
-        {
-          'data-scope': 'mime-type',
-          'data-part': 'root',
-          'data-safe-inline': parsed?.isSafeInline ? 'true' : 'false',
-        },
-        label,
-      );
-    };
-  },
-});
 
 export const MkResponsiveOverlayFrame = defineComponent({
   name: 'MkResponsiveOverlayFrame',

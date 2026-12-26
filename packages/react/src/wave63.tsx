@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { formatDurationMs, resolveSafeRedirect } from '@monok-ui/core';
+import { formatDurationMs } from '@monok-ui/core';
 
 export interface DurationBadgeProps {
   ms: number;
@@ -27,23 +27,5 @@ export function DurationBadge({
     >
       {formatDurationMs(ms, { maxUnits, compact })}
     </span>
-  );
-}
-
-export interface SafeRedirectLinkProps extends Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> {
-  to: string | null | undefined;
-  fallback?: string;
-}
-
-export function SafeRedirectLink({
-  to,
-  fallback = '/',
-  children,
-  ...rest
-}: SafeRedirectLinkProps): React.ReactElement {
-  return (
-    <a data-scope="safe-link" data-part="root" href={resolveSafeRedirect(to, fallback)} {...rest}>
-      {children}
-    </a>
   );
 }

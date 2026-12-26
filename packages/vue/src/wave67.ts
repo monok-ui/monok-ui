@@ -1,16 +1,5 @@
-import { defineComponent, h, type PropType } from 'vue';
-import { compileJsonPointer, resolveExternalLinkRel } from '@monok-ui/core';
-
-export const MkJsonPathPill = defineComponent({
-  name: 'MkJsonPathPill',
-  props: {
-    tokens: { type: Array as PropType<ReadonlyArray<string>>, required: true },
-  },
-  setup(props) {
-    return () =>
-      h('code', { 'data-scope': 'json-path', 'data-part': 'root' }, compileJsonPointer(props.tokens) || '(root)');
-  },
-});
+import { defineComponent, h } from 'vue';
+import { resolveExternalLinkRel } from '@monok-ui/core';
 
 export const MkExternalLink = defineComponent({
   name: 'MkExternalLink',

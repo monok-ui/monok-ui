@@ -16,6 +16,7 @@ import {
   searchRegistry,
   validateManifestFile,
 } from './index.js';
+import { detectFramework, getInstallCommand } from './project.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..', '..', '..');
@@ -86,7 +87,7 @@ describe('@monok-ui/cli', () => {
     const projectDir = makeTempDir('monok-cli-proj-');
 
     // Dry run writes nothing
-    const dry = addComponent('@monok/solid-button', {
+    const dry = addComponent('@community/metric-tile', {
       framework: 'react',
       platform: 'web',
       dryRun: true,
@@ -98,7 +99,7 @@ describe('@monok-ui/cli', () => {
     expect(fs.existsSync(path.join(projectDir, 'monok.lock'))).toBe(false);
 
     // Real add copies files, verifies SHA-256, writes monok.lock
-    const installed = addComponent('@monok/solid-button', {
+    const installed = addComponent('@community/metric-tile', {
       framework: 'react',
       platform: 'web',
       yes: true,
@@ -107,8 +108,8 @@ describe('@monok-ui/cli', () => {
     });
     expect(installed.dryRun).toBe(false);
     expect(installed.writtenFiles).toEqual([
-      'src/components/monok/SolidButton.tsx',
-      'src/components/monok/solid-button.css',
+      'src/components/monok/MetricTile.tsx',
+      'src/components/monok/metric-tile.css',
     ]);
     expect(fs.existsSync(path.join(projectDir, 'monok.lock'))).toBe(true);
 
@@ -117,14 +118,14 @@ describe('@monok-ui/cli', () => {
     expect(cleanStatus.hasModifications).toBe(false);
     expect(cleanStatus.files.every((f) => f.state === 'clean')).toBe(true);
 
-    // Simulate user editing SolidButton.tsx locally
-    const btnPath = path.join(projectDir, 'src/components/monok/SolidButton.tsx');
-    fs.appendFileSync(btnPath, '\n// local user customization\n', 'utf8');
+    // Simulate user editing MetricTile.tsx locally
+    const tilePath = path.join(projectDir, 'src/components/monok/MetricTile.tsx');
+    fs.appendFileSync(tilePath, '\n// local user customization\n', 'utf8');
 
     const dirtyStatus = getProjectStatus({ cwd: projectDir });
     expect(dirtyStatus.hasModifications).toBe(true);
-    expect(dirtyStatus.files.find((f) => f.file.endsWith('SolidButton.tsx'))?.state).toBe('modified');
-    expect(dirtyStatus.files.find((f) => f.file.endsWith('solid-button.css'))?.state).toBe('clean');
+    expect(dirtyStatus.files.find((f) => f.file.endsWith('MetricTile.tsx'))?.state).toBe('modified');
+    expect(dirtyStatus.files.find((f) => f.file.endsWith('metric-tile.css'))?.state).toBe('clean');
 
     const diff = diffProject({ cwd: projectDir });
     expect(diff.changedFiles).toHaveLength(1);
@@ -280,5 +281,75 @@ describe('@monok-ui/cli', () => {
       'src/components/monok/ActivityFeedItem.tsx',
       'src/components/monok/activity-feed-item.css',
     ]);
+  });
+
+  describe('components that live in a package', () => {
+    function makeApp(dependencies: Record<string, string>, lockfile = 'package-lock.json'): string {
+      const dir = makeTempDir('monok-cli-app-');
+      fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ dependencies }));
+      fs.writeFileSync(path.join(dir, lockfile), '');
+      fs.mkdirSync(path.join(dir, 'node_modules'));
+      return dir;
+    }
+
+    it('installs the package for the framework of the app and shows the import', () => {
+      const cwd = makeApp({ vue: '^3.5.0' }, 'pnpm-lock.yaml');
+      const commands: string[][] = [];
+      const res = addComponent('select', { cwd, registryDir, runInstall: (command) => commands.push(command) });
+      expect(commands).toEqual([['pnpm', 'add', '--ignore-scripts', '@monok-ui/vue@^0.2.0']]);
+      expect(res.plan.usage[0]).toBe("import { MkSelect } from '@monok-ui/vue';");
+      expect(res.missingPeers).toEqual({});
+      expect(fs.existsSync(res.lockfilePath)).toBe(true);
+    });
+
+    it('leaves the app alone when the install fails or is not wanted', () => {
+      const cwd = makeApp({ react: '^19.0.0' });
+      const fail = () => {
+        throw new Error('no network');
+      };
+      expect(() => addComponent('select', { cwd, registryDir, runInstall: fail })).toThrow('no network');
+      expect(() => addComponent('nonsense', { cwd, registryDir, runInstall: fail })).toThrow(/monok search nonsense/);
+      expect(addComponent('select', { cwd, registryDir, dryRun: true, runInstall: fail }).dryRun).toBe(true);
+      expect(fs.existsSync(path.join(cwd, 'monok.lock'))).toBe(false);
+
+      const manual = addComponent('select', { cwd, registryDir, install: false, runInstall: fail });
+      expect(manual.installCommand?.join(' ')).toBe('npm install --ignore-scripts @monok-ui/react@^0.2.0');
+      expect(manual.missingPeers).toEqual({ 'react-dom': '>=18.0.0' });
+    });
+
+    it('refuses to be the first install of an app, because install scripts are off', () => {
+      const cwd = makeApp({ react: '^19.0.0' });
+      fs.rmSync(path.join(cwd, 'node_modules'), { recursive: true });
+      expect(() => addComponent('select', { cwd, registryDir, runInstall: () => {} })).toThrow(/dependencies of your app first/);
+    });
+
+    it('does not overwrite edited files without --yes', () => {
+      const cwd = makeApp({ react: '^19.0.0' });
+      const file = path.join(cwd, 'src/components/monok/MetricTile.tsx');
+      addComponent('metric-tile', { cwd, registryDir });
+      fs.writeFileSync(file, 'my version');
+      expect(() => addComponent('metric-tile', { cwd, registryDir })).toThrow(/--yes/);
+      expect(fs.readFileSync(file, 'utf8')).toBe('my version');
+      addComponent('metric-tile', { cwd, registryDir, yes: true });
+      expect(fs.readFileSync(file, 'utf8')).not.toBe('my version');
+    });
+
+    it('tells frameworks apart that build on each other', () => {
+      expect(detectFramework(makeApp({ react: '*', 'react-native': '*' }))).toBe('react-native');
+      expect(detectFramework(makeApp({ vue: '*', '@dcloudio/uni-app': '*' }))).toBe('uni-app');
+      expect(detectFramework(makeApp({}))).toBeUndefined();
+    });
+
+    it('builds a safe command for every registry entry and rejects anything else', () => {
+      const cwd = makeApp({});
+      for (const item of searchRegistry({ registryDir }).items) {
+        for (const { target } of item.implementations) {
+          const { packages } = planAdd(item.id, { ...target, cwd, registryDir });
+          expect(() => getInstallCommand(cwd, packages), item.id).not.toThrow();
+        }
+      }
+      expect(() => getInstallCommand(cwd, { 'a & calc': '^1.0.0' })).toThrow(/Refusing/);
+      expect(() => getInstallCommand(cwd, { a: '1.0.0 --registry=http://evil' })).toThrow(/Refusing/);
+    });
   });
 });

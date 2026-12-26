@@ -25,7 +25,7 @@
         "platform": "web"
       },
       "distribution": "source",
-      "maturity": "preview",
+      "maturity": "experimental",
       "files": [
         {
           "source": "sources/ci-build-row/react-web/CiBuildRow.tsx",
@@ -55,7 +55,7 @@
         "platform": "web"
       },
       "distribution": "source",
-      "maturity": "preview",
+      "maturity": "experimental",
       "files": [
         {
           "source": "sources/ci-build-row/vue-web/CiBuildRow.vue",

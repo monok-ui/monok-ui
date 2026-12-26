@@ -2,9 +2,9 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { createScrollLockManager, createStepperNavMachine } from '@monok-ui/core';
-import { DeepLinkPreviewBadge, StepperNavBar } from '@monok-ui/react';
+import { StepperNavBar } from '@monok-ui/react';
 
-describe('Wave 56: ScrollLock Leases, StepperNav & DeepLinkPreviewBadge (MUI-P-284 / MUI-P-285)', () => {
+describe('Wave 56: ScrollLock Leases & StepperNav (MUI-P-284 / MUI-P-285)', () => {
   it('prevents nested overlays from prematurely unlocking document scroll', () => {
     const transitions: boolean[] = [];
     const lock = createScrollLockManager((locked) => transitions.push(locked));
@@ -53,15 +53,5 @@ describe('Wave 56: ScrollLock Leases, StepperNav & DeepLinkPreviewBadge (MUI-P-2
       })
     );
     expect(html).toContain('aria-current="step"');
-
-    const blocked = renderToStaticMarkup(
-      React.createElement(DeepLinkPreviewBadge, {
-        scheme: 'javascript',
-        path: '/',
-        isValid: false,
-        rejectionReason: 'blocked_scheme',
-      })
-    );
-    expect(blocked).toContain('Blocked (blocked_scheme)');
   });
 });

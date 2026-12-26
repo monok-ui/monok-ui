@@ -270,10 +270,6 @@ export type BatterySnapshot = {
 
 export type GetBatterySnapshot = () => BatterySnapshot;
 
-export type CryptoSha256Hex = (input: string) => string | null;
-export type CryptoRandomUuid = () => string | null;
-export type CryptoRandomHexBytes = (count: number) => string | null;
-
 export type DeviceFormFactor = 'phone' | 'tablet' | 'desktop' | 'tv' | 'unknown';
 
 export type DeviceInfoSnapshot = {
@@ -330,31 +326,6 @@ export type PermissionStatusSnapshot = {
 
 export type GetPermissionStatus = (capability: PermissionCapability) => PermissionStatusSnapshot;
 
-export type ParsedDeepLink = {
-  isValid: boolean;
-  scheme: string;
-  host: string;
-  path: string;
-  rejectionReason: string | null;
-};
-
-export type ParseDeepLink = (rawUrl: string, allowedSchemes?: string[]) => ParsedDeepLink;
-
-export type StorageEnvelopeCheck = {
-  isValid: boolean;
-  key: string;
-  byteLength: number;
-  isExpired: boolean;
-  rejectionReason: string | null;
-};
-
-export type ValidateStorageEnvelope = (
-  key: string,
-  payload: string,
-  expiresAtEpochMs?: number,
-  maxUtf8Bytes?: number
-) => StorageEnvelopeCheck;
-
 export type ContrastReport = {
   ratio: number;
   meetsAA: boolean;
@@ -376,47 +347,4 @@ export type ParseIsoDate = (raw: string) => ParsedIsoDate;
 
 export type MaskPrivacyValue = (kind: 'last4' | 'email' | 'secret', raw: string) => string;
 
-export type SanitizeFilename = (raw: string, fallback?: string) => string;
-
-export type EscapeCsvCell = (raw: string, neutralizeFormulas?: boolean) => string;
-
 export type FormatDurationMs = (valueMs: number, maxUnits?: number, compact?: boolean) => string;
-
-export type CompareSemver2 = (lhs: string, rhs: string) => number | null;
-
-export type ParseRetryAfterSeconds = (raw: string, maxSeconds?: number) => number | null;
-
-export type ParseJsonPointer = (pointer: string) => string[] | null;
-
-export type EncodeBase64UrlUtf8 = (raw: string) => string;
-
-export type ParseCacheControlMaxAge = (headerValue: string) => number | null;
-
-export type MatchesIfNoneMatch = (header: string, currentETag: string) => boolean;
-
-export type IsSafeInlineMime = (raw: string) => boolean;
-
-export type NegotiateLanguage = (header: string, supported: string[], fallback?: string) => string | null;
-
-export type IsAllowedOrigin = (candidate: string, allowlist: string[]) => boolean;
-
-export type IsStrictSafeCsp = (header: string) => boolean;
-
-export type ByteRangeResult = {
-  start: number;
-  end: number;
-  length: number;
-  contentRange: string;
-};
-
-export type ParseByteRange = (header: string, totalLength: number) => ByteRangeResult | null;
-
-export type GetNextLinkUrl = (header: string) => string | null;
-
-export type NegotiateEncoding = (header: string, supported: string[]) => string | null;
-
-export type IsHstsPreloadEligible = (header: string) => boolean;
-
-export type MergeVaryHeaders = (first: string, second: string) => string | null;
-
-export type IsRetryableHttpStatus = (code: number) => boolean;

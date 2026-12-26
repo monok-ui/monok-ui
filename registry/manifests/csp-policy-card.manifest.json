@@ -14,7 +14,7 @@
       "Summarizing CSP Level 3 directive enforcement and violation telemetry inside security dashboards"
     ],
     "avoidWhen": [
-      "Validating individual nonce entropy strings (use @monok/csp-nonce)"
+      "Validating individual nonce entropy strings (out of scope for Monok UI)"
     ]
   },
   "implementations": [
@@ -25,7 +25,7 @@
         "platform": "web"
       },
       "distribution": "source",
-      "maturity": "preview",
+      "maturity": "experimental",
       "files": [
         {
           "source": "sources/csp-policy-card/react-web/CspPolicyCard.tsx",
@@ -55,7 +55,7 @@
         "platform": "web"
       },
       "distribution": "source",
-      "maturity": "preview",
+      "maturity": "experimental",
       "files": [
         {
           "source": "sources/csp-policy-card/vue-web/CspPolicyCard.vue",

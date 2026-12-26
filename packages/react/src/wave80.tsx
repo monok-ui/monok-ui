@@ -1,31 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { classifyHttpStatus, formatObjectPosition, type FocalPoint } from '@monok-ui/core';
-
-export interface HttpStatusBadgeProps {
-  code: number;
-  className?: string;
-}
-
-export function HttpStatusBadge({
-  code,
-  className,
-}: HttpStatusBadgeProps): React.ReactElement {
-  const info = classifyHttpStatus(code);
-  const statusClass = info?.statusClass ?? 'invalid';
-  return (
-    <span
-      data-scope="http-status"
-      data-part="root"
-      data-class={statusClass}
-      data-retryable={info?.isRetryable ? 'true' : 'false'}
-      className={className}
-    >
-      {info ? `${info.code} (${info.statusClass})` : 'Invalid status'}
-    </span>
-  );
-}
+import { formatObjectPosition, type FocalPoint } from '@monok-ui/core';
 
 export interface FocalFrameProps {
   focal?: FocalPoint;

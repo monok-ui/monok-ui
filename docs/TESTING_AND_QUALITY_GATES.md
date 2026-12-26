@@ -18,7 +18,7 @@ pnpm run verify
 | **`verify-md-links`** | [`scripts/verify-md-links.ts`](../scripts/verify-md-links.ts) | All relative Markdown links in `README.md`, `AGENTS.md`, `CLAUDE.md`, `docs/**`, `.agents/**`, and `skills/**` resolve to existing files on disk (skipping fenced code blocks, inline code, and external URLs). | `pnpm exec tsx scripts/verify-md-links.ts` |
 | **`verify-package-boundaries`** | [`scripts/verify-package-boundaries.ts`](../scripts/verify-package-boundaries.ts) | `packages/core/tsconfig.json` `compilerOptions.lib` is strictly `["ES2022"]`; zero `window`/`document`/`HTMLElement` globals or forbidden framework/design-pack imports in `@monok-ui/core`; zero closed design-language/preset unions in `core`/`tokens`; packages exporting CSS, WXSS, or WC `/register` entrypoints never set `"sideEffects": false`. | `pnpm exec tsx scripts/verify-package-boundaries.ts` |
 | **`verify-token-contrast`** | [`scripts/verify-token-contrast.ts`](../scripts/verify-token-contrast.ts) | Normal-text color pairs across Design Pack token files meet WCAG AA contrast ratio (`>= 4.5:1`) using relative luminance math. | `pnpm exec tsx scripts/verify-token-contrast.ts` |
-| **`verify-registry-exports`** | [`scripts/verify-registry-exports.ts`](../scripts/verify-registry-exports.ts) | Every `implementations[].package` reference in `registry/manifests/*.manifest.json` resolves to a known workspace package, declares the referenced subpath in `exports`, and has a built artifact on disk. | `pnpm exec tsx scripts/verify-registry-exports.ts` |
+| **`verify-registry-exports`** | [`scripts/verify-registry-exports.ts`](../scripts/verify-registry-exports.ts) | Enforces three rules across `registry/manifests/*.manifest.json`: (1) `maturity: "preview"` matches the `ACCEPTED` list in its source (passed `packages/conformance` on that platform; everything else is `"experimental"`), (2) manifest version ranges match the versions in this repository, and (3) every `implementations[].package` reference resolves to a known workspace package, declares the referenced subpath in `exports`, and has a built artifact on disk. | `pnpm exec tsx scripts/verify-registry-exports.ts` |
 | **`verify-manifest-hashes`** | [`scripts/verify-manifest-hashes.ts`](../scripts/verify-manifest-hashes.ts) | Every `files[].source` entry in `registry/manifests/*.manifest.json` resolves on disk and every declared `sha256` digest matches exact file contents. | `pnpm exec tsx scripts/verify-manifest-hashes.ts` |
 | **`verify-adapter-invariants`** | [`scripts/verify-adapter-invariants.ts`](../scripts/verify-adapter-invariants.ts) | React `.tsx` modules declare `'use client';`, `Enter`/`Escape` handlers invoke `isImeComposing`, core machine projections (including called `build*`/`filter*`/`compute*`/`derive*` helpers) memoize arrays via `cachedKey`/`last*Key`, and Web adapter inline styles avoid physical left/right properties. | `pnpm exec tsx scripts/verify-adapter-invariants.ts` |
 
@@ -28,7 +28,7 @@ Monorepo test scripts defined in `package.json`:
 
 | Scope | Command | Packages Covered |
 | :--- | :--- | :--- |
-| **Conformance** | `pnpm run test:conformance` | `@monok-ui/conformance` (behavior contracts, keyboard/focus/IME invariants, Wave 15 parity) |
+| **Conformance** | `pnpm run test:conformance` | `@monok-ui/conformance` (behavior contracts, keyboard/focus/IME invariants, cross-platform acceptance parity) |
 | **Marketplace** | `pnpm run test:marketplace` | `@monok-ui/registry-schema`, `@monok-ui/cli`, `@monok-ui/mcp` |
 | **Platforms** | `pnpm run test:platforms` | `@monok-ui/wc` (`happy-dom`), `@monok-ui/mp` (zero-DOM ES2022), `@monok-ui/rn-native` |
 | **Full Matrix** | `pnpm test` | Runs `test:conformance`, `test:marketplace`, and `test:platforms` sequentially |
@@ -73,7 +73,7 @@ swift test
 xcodebuild -scheme MonokNativeCore -destination 'generic/platform=iOS Simulator' build
 ```
 
-- `swift test` covers unit tests for `MonokNativeCore` (**13/13** passing across all 12 modules, incl. `Share`, `Clipboard`, `Biometric`, and `Linking`).
+- `swift test` covers unit tests for `MonokNativeCore` (30/30 passing, recorded in `registry/verifications/native-services.swift-ios.json`).
 - `xcodebuild` verifies universal `arm64 + x86_64` simulator compilation.
 
 ### Android (Pure Kotlin JVM Smoke Check)
@@ -86,14 +86,16 @@ java -cp "$OUT:$KOTLIN_STDLIB:$ANDROID_SDK/platforms/android-36/android.jar" mon
 ```
 
 - Compiles with `-Werror` against `android-36/android.jar`.
-- `monok.core.MonokNativeCoreJvmSmokeKt` runs pure JVM assertions (**57/57** verified on Tahoe JDK 17 across all 12 modules, incl. `Share`, `Clipboard`, `Biometric`, and `Linking` parity).
+- `monok.core.MonokNativeCoreJvmSmokeKt` runs pure JVM assertions (173/173 on Tahoe JDK 17, recorded in `registry/verifications/native-services.kotlin-android.json`).
 
 ### Pending Graduation Evidence
 
-Items required before promoting targets from `preview` to `stable`:
+Only the twelve accepted components on their accepted platforms are `preview` today (`Button`, `Input`, `Checkbox`, `Switch`, `Select`, `Combobox`, `DropdownMenu`, `Popover`, `Tooltip`, `Dialog`, `Tabs`, `Toast`, plus `wc/web` for `Button`, `Checkbox`, `Switch`, `Tooltip`, `Dialog`, and `Tabs`). Everything else is `experimental`, including `@monok/native-services` and the WeChat builds of the uni-app components (`uni-app/mp-weixin-webview`, because nobody has run them in WeChat).
+
+Items required before promoting `preview` targets to `stable` (or `experimental` targets to `preview` where noted):
 
 - Physical iPhone/iPad Taptic Engine, popover anchoring, VoiceOver, and RTL checks.
 - Full Android Gradle build with `@monok-ui/rn-native` and physical/emulator `HapticFeedbackConstants` + TalkBack checks.
-- HBuilderX UTS compilation (`utssdk/app-ios/index.uts`, `utssdk/app-android/index.uts`) and WeChat DevTools `<page-container>` + WXSS audit.
+- HBuilderX UTS compilation (`utssdk/app-ios/index.uts`, `utssdk/app-android/index.uts`) and WeChat DevTools `<page-container>` + WXSS audit (required before `uni-app/mp-weixin-webview` can leave `experimental`).
 
 See [Migration & Integration](./MIGRATION_AND_INTEGRATION.md) for framework-specific setup, RTL, forced-colors, and mobile WebView guidance.

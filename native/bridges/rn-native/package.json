@@ -14,6 +14,7 @@
   },
   "files": [
     "dist",
+    "!dist/**/*.test.*",
     "ios",
     "android",
     "expo-module.config.json"
@@ -22,5 +23,15 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run src/rn-native.test.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monok-ui/monok-ui.git",
+    "directory": "native/bridges/rn-native"
+  },
+  "homepage": "https://monok-ui.github.io",
+  "bugs": "https://github.com/monok-ui/monok-ui/issues",
+  "publishConfig": {
+    "access": "public"
   }
 }

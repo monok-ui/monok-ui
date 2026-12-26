@@ -28,7 +28,7 @@
         "platform": "web"
       },
       "distribution": "source",
-      "maturity": "preview",
+      "maturity": "experimental",
       "files": [
         {
           "source": "sources/activity-feed-item/react-web/ActivityFeedItem.tsx",
@@ -58,7 +58,7 @@
         "platform": "web"
       },
       "distribution": "source",
-      "maturity": "preview",
+      "maturity": "experimental",
       "files": [
         {
           "source": "sources/activity-feed-item/vue-web/ActivityFeedItem.vue",

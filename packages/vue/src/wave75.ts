@@ -1,5 +1,5 @@
 import { defineComponent, h, type PropType } from 'vue';
-import { parseByteRangeHeader, resolveProgressLabel } from '@monok-ui/core';
+import { resolveProgressLabel } from '@monok-ui/core';
 
 export const MkProgressStatusBar = defineComponent({
   name: 'MkProgressStatusBar',
@@ -49,24 +49,6 @@ export const MkProgressStatusBar = defineComponent({
             ],
           ),
         ],
-      );
-    };
-  },
-});
-
-export const MkRangeHeaderBadge = defineComponent({
-  name: 'MkRangeHeaderBadge',
-  props: {
-    header: { type: String, required: true },
-    totalLength: { type: Number, required: true },
-  },
-  setup(props) {
-    return () => {
-      const resolved = parseByteRangeHeader(props.header, props.totalLength);
-      return h(
-        'span',
-        { 'data-scope': 'range-header', 'data-part': 'root', 'data-valid': resolved ? 'true' : 'false' },
-        resolved ? resolved.contentRange : '416 Range Not Satisfiable',
       );
     };
   },

@@ -25,7 +25,7 @@
         "platform": "web"
       },
       "distribution": "source",
-      "maturity": "preview",
+      "maturity": "experimental",
       "files": [
         {
           "source": "sources/quota-banner/react-web/QuotaBanner.tsx",
@@ -55,7 +55,7 @@
         "platform": "web"
       },
       "distribution": "source",
-      "maturity": "preview",
+      "maturity": "experimental",
       "files": [
         {
           "source": "sources/quota-banner/vue-web/QuotaBanner.vue",

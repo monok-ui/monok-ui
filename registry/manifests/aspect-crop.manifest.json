@@ -22,7 +22,7 @@
       "id": "core-es2022",
       "target": { "framework": "react", "platform": "web" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./aspect-crop" },
       "features": ["zero-dom", "focal-clamp", "responsive-media"]
     },
@@ -30,7 +30,7 @@
       "id": "react-web",
       "target": { "framework": "react", "platform": "web" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/react", "version": "^0.2.0", "exportName": "FocalFrame" },
       "features": ["ssr-safe", "zero-backdrop-filter", "rtl-logical-css"]
     },
@@ -38,7 +38,7 @@
       "id": "vue-web",
       "target": { "framework": "vue", "platform": "web" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "exportName": "MkFocalFrame" },
       "features": ["ssr-safe", "zero-backdrop-filter", "rtl-logical-css"]
     },
@@ -46,7 +46,7 @@
       "id": "angular-web",
       "target": { "framework": "angular", "platform": "web" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "exportName": "MkFocalFrameComponent" },
       "features": ["standalone", "on-push", "zero-backdrop-filter"]
     }

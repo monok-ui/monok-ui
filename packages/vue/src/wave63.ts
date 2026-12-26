@@ -1,5 +1,5 @@
 import { defineComponent, h } from 'vue';
-import { formatDurationMs, resolveSafeRedirect } from '@monok-ui/core';
+import { formatDurationMs } from '@monok-ui/core';
 
 export const MkDurationBadge = defineComponent({
   name: 'MkDurationBadge',
@@ -23,21 +23,5 @@ export const MkDurationBadge = defineComponent({
         text
       );
     };
-  },
-});
-
-export const MkSafeRedirectLink = defineComponent({
-  name: 'MkSafeRedirectLink',
-  props: {
-    to: { type: String, default: undefined },
-    fallback: { type: String, default: '/' },
-  },
-  setup(props, { slots }) {
-    return () =>
-      h(
-        'a',
-        { 'data-scope': 'safe-link', 'data-part': 'root', href: resolveSafeRedirect(props.to, props.fallback) },
-        slots.default?.()
-      );
   },
 });

@@ -3,7 +3,6 @@
 import * as React from 'react';
 import {
   formatKbdChord,
-  getPaginationLinks,
   type KbdPlatform,
 } from '@monok-ui/core';
 
@@ -29,30 +28,5 @@ export function KbdHint({
     >
       {formatted.displayText}
     </kbd>
-  );
-}
-
-export interface LinkRelBadgeProps {
-  header: string;
-  rel?: 'next' | 'prev' | 'first' | 'last';
-  className?: string;
-}
-
-export function LinkRelBadge({
-  header,
-  rel = 'next',
-  className,
-}: LinkRelBadgeProps): React.ReactElement {
-  const target = getPaginationLinks(header)[rel];
-  return (
-    <span
-      data-scope="link-header"
-      data-part="root"
-      data-rel={rel}
-      data-present={target ? 'true' : 'false'}
-      className={className}
-    >
-      {target ? `${rel}: ${target}` : `${rel}: none`}
-    </span>
   );
 }

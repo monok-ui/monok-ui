@@ -1,18 +1,5 @@
 import { defineComponent, h } from 'vue';
-import { computePageSlice, slugify } from '@monok-ui/core';
-
-export const MkSlugPreviewBadge = defineComponent({
-  name: 'MkSlugPreviewBadge',
-  props: {
-    source: { type: String, required: true },
-    prefix: { type: String, default: '/' },
-    maxLength: { type: Number, default: 64 },
-  },
-  setup(props) {
-    return () =>
-      h('span', { 'data-scope': 'slug-preview', 'data-part': 'root' }, `${props.prefix}${slugify(props.source, props.maxLength)}`);
-  },
-});
+import { computePageSlice } from '@monok-ui/core';
 
 export const MkPageSliceReadout = defineComponent({
   name: 'MkPageSliceReadout',

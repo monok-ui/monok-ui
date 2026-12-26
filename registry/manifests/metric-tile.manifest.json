@@ -29,7 +29,7 @@
         "platform": "web"
       },
       "distribution": "source",
-      "maturity": "preview",
+      "maturity": "experimental",
       "files": [
         {
           "source": "sources/metric-tile/react-web/MetricTile.tsx",
@@ -59,7 +59,7 @@
         "platform": "web"
       },
       "distribution": "source",
-      "maturity": "preview",
+      "maturity": "experimental",
       "files": [
         {
           "source": "sources/metric-tile/vue-web/MetricTile.vue",

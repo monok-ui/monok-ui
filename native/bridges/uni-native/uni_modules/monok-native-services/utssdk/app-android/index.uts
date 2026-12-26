@@ -59,9 +59,6 @@ import {
   BatteryChargeState,
   BatterySnapshot,
   GetBatterySnapshot,
-  CryptoSha256Hex,
-  CryptoRandomUuid,
-  CryptoRandomHexBytes,
   DeviceFormFactor,
   DeviceInfoSnapshot,
   GetDeviceInfoSnapshot,
@@ -73,35 +70,12 @@ import {
   PermissionState,
   PermissionStatusSnapshot,
   GetPermissionStatus,
-  ParsedDeepLink,
-  ParseDeepLink,
-  StorageEnvelopeCheck,
-  ValidateStorageEnvelope,
   ContrastReport,
   ComputeContrastRatio,
   ParsedIsoDate,
   ParseIsoDate,
   MaskPrivacyValue,
-  SanitizeFilename,
-  EscapeCsvCell,
   FormatDurationMs,
-  CompareSemver2,
-  ParseRetryAfterSeconds,
-  ParseJsonPointer,
-  EncodeBase64UrlUtf8,
-  ParseCacheControlMaxAge,
-  MatchesIfNoneMatch,
-  IsSafeInlineMime,
-  NegotiateLanguage,
-  IsAllowedOrigin,
-  IsStrictSafeCsp,
-  ByteRangeResult,
-  ParseByteRange,
-  GetNextLinkUrl,
-  NegotiateEncoding,
-  IsHstsPreloadEligible,
-  MergeVaryHeaders,
-  IsRetryableHttpStatus
 } from '../interface.uts';
 import MonokHapticsService from 'monok.core.MonokHapticsService';
 import MonokHapticStyleKt from 'monok.core.MonokHapticStyle';
@@ -133,33 +107,15 @@ import MonokLocaleService from 'monok.core.MonokLocaleService';
 import MonokScreenSecurityService from 'monok.core.MonokScreenSecurityService';
 import MonokAppMetaService from 'monok.core.MonokAppMetaService';
 import MonokBatteryService from 'monok.core.MonokBatteryService';
-import MonokCryptoService from 'monok.core.MonokCryptoService';
 import MonokDeviceInfoService from 'monok.core.MonokDeviceInfoService';
 import MonokAccessibilityService from 'monok.core.MonokAccessibilityService';
 import MonokKeyboardService from 'monok.core.MonokKeyboardService';
 import MonokPermissionCapabilityKt from 'monok.core.MonokPermissionCapability';
 import MonokPermissionStatusService from 'monok.core.MonokPermissionStatusService';
-import MonokDeepLinkParserService from 'monok.core.MonokDeepLinkParserService';
-import MonokStorageEnvelopeService from 'monok.core.MonokStorageEnvelopeService';
 import MonokContrastService from 'monok.core.MonokContrastService';
 import MonokDateFormatService from 'monok.core.MonokDateFormatService';
 import MonokPrivacyMaskService from 'monok.core.MonokPrivacyMaskService';
-import MonokSlugService from 'monok.core.MonokSlugService';
-import MonokCsvEscapeService from 'monok.core.MonokCsvEscapeService';
 import MonokDurationService from 'monok.core.MonokDurationService';
-import MonokSemverService from 'monok.core.MonokSemverService';
-import MonokRetryAfterService from 'monok.core.MonokRetryAfterService';
-import MonokJsonPointerService from 'monok.core.MonokJsonPointerService';
-import MonokBase64UrlService from 'monok.core.MonokBase64UrlService';
-import MonokHttpHeaderService from 'monok.core.MonokHttpHeaderService';
-import MonokETagService from 'monok.core.MonokETagService';
-import MonokMimeService from 'monok.core.MonokMimeService';
-import MonokAcceptLanguageService from 'monok.core.MonokAcceptLanguageService';
-import MonokOriginService from 'monok.core.MonokOriginService';
-import MonokCspPolicyService from 'monok.core.MonokCspPolicyService';
-import MonokRangeHeaderService from 'monok.core.MonokRangeHeaderService';
-import MonokLinkHeaderService from 'monok.core.MonokLinkHeaderService';
-import MonokEncodingService from 'monok.core.MonokEncodingService';
 import MonokThemePayloadKt from 'monok.core.MonokThemePayload';
 
 function mapDismissReason(reason: ActionSheetDismissReasonKt): ActionSheetDismissReason {
@@ -579,18 +535,6 @@ export const getBatterySnapshot: GetBatterySnapshot = function (): BatterySnapsh
   };
 };
 
-export const cryptoSha256Hex: CryptoSha256Hex = function (input: string): string | null {
-  return MonokCryptoService.sha256Hex(input);
-};
-
-export const cryptoRandomUuid: CryptoRandomUuid = function (): string | null {
-  return MonokCryptoService.randomUuid();
-};
-
-export const cryptoRandomHexBytes: CryptoRandomHexBytes = function (count: number): string | null {
-  return MonokCryptoService.randomHexBytes(count.toInt());
-};
-
 export const getDeviceInfoSnapshot: GetDeviceInfoSnapshot = function (): DeviceInfoSnapshot {
   const activity = UTSAndroid.getUniActivity();
   const snap = MonokDeviceInfoService.currentSnapshot(activity);
@@ -665,42 +609,6 @@ export const getPermissionStatus: GetPermissionStatus = function (capability: Pe
   };
 };
 
-export const parseDeepLink: ParseDeepLink = function (
-  rawUrl: string,
-  allowedSchemes: string[] = ['monok', 'https']
-): ParsedDeepLink {
-  const parsed = MonokDeepLinkParserService.parse(rawUrl, allowedSchemes);
-  return {
-    isValid: parsed.isValid,
-    scheme: parsed.scheme,
-    host: parsed.host,
-    path: parsed.path,
-    rejectionReason: parsed.rejectionReason
-  };
-};
-
-export const validateStorageEnvelope: ValidateStorageEnvelope = function (
-  key: string,
-  payload: string,
-  expiresAtEpochMs?: number,
-  maxUtf8Bytes: number = 65536
-): StorageEnvelopeCheck {
-  const check = MonokStorageEnvelopeService.validate(
-    key,
-    payload,
-    expiresAtEpochMs ?? null,
-    System.currentTimeMillis().toDouble(),
-    maxUtf8Bytes.toInt()
-  );
-  return {
-    isValid: check.isValid,
-    key: check.key,
-    byteLength: check.byteLength,
-    isExpired: check.isExpired,
-    rejectionReason: check.rejectionReason
-  };
-};
-
 export const computeContrastRatio: ComputeContrastRatio = function (
   fgHex: string,
   bgHex: string
@@ -732,85 +640,6 @@ export const maskPrivacyValue: MaskPrivacyValue = function (kind: 'last4' | 'ema
   return MonokPrivacyMaskService.maskSecret(raw);
 };
 
-export const sanitizeFilename: SanitizeFilename = function (raw: string, fallback: string = 'export'): string {
-  return MonokSlugService.sanitizeFilename(raw, fallback);
-};
-
-export const escapeCsvCell: EscapeCsvCell = function (raw: string, neutralizeFormulas: boolean = true): string {
-  return MonokCsvEscapeService.escapeCell(raw, neutralizeFormulas);
-};
-
 export const formatDurationMs: FormatDurationMs = function (valueMs: number, maxUnits: number = 2, compact: boolean = true): string {
   return MonokDurationService.formatMs(valueMs, maxUnits.toInt(), compact);
-};
-
-export const compareSemver2: CompareSemver2 = function (lhs: string, rhs: string): number | null {
-  return MonokSemverService.compare(lhs, rhs);
-};
-
-export const parseRetryAfterSeconds: ParseRetryAfterSeconds = function (raw: string, maxSeconds: number = 86400): number | null {
-  return MonokRetryAfterService.parseDeltaSeconds(raw, maxSeconds.toInt());
-};
-
-export const parseJsonPointer: ParseJsonPointer = function (pointer: string): string[] | null {
-  return MonokJsonPointerService.parse(pointer);
-};
-
-export const encodeBase64UrlUtf8: EncodeBase64UrlUtf8 = function (raw: string): string {
-  return MonokBase64UrlService.encodeUtf8(raw);
-};
-
-export const parseCacheControlMaxAge: ParseCacheControlMaxAge = function (headerValue: string): number | null {
-  return MonokHttpHeaderService.parseCacheControlMaxAge(headerValue);
-};
-
-export const matchesIfNoneMatch: MatchesIfNoneMatch = function (header: string, currentETag: string): boolean {
-  return MonokETagService.matchesIfNoneMatch(header, currentETag);
-};
-
-export const isSafeInlineMime: IsSafeInlineMime = function (raw: string): boolean {
-  return MonokMimeService.isSafeInline(raw);
-};
-
-export const negotiateLanguage: NegotiateLanguage = function (header: string, supported: string[], fallback?: string): string | null {
-  return MonokAcceptLanguageService.negotiate(header, supported, fallback);
-};
-
-export const isAllowedOrigin: IsAllowedOrigin = function (candidate: string, allowlist: string[]): boolean {
-  return MonokOriginService.isAllowed(candidate, allowlist);
-};
-
-export const isStrictSafeCsp: IsStrictSafeCsp = function (header: string): boolean {
-  return MonokCspPolicyService.isStrictSafe(header);
-};
-
-export const parseByteRange: ParseByteRange = function (header: string, totalLength: number): ByteRangeResult | null {
-  const r = MonokRangeHeaderService.parse(header, totalLength.toLong());
-  if (r == null) return null;
-  return {
-    start: r.start.toDouble(),
-    end: r.end.toDouble(),
-    length: r.length.toDouble(),
-    contentRange: r.contentRange
-  };
-};
-
-export const getNextLinkUrl: GetNextLinkUrl = function (header: string): string | null {
-  return MonokLinkHeaderService.nextPageUrl(header);
-};
-
-export const negotiateEncoding: NegotiateEncoding = function (header: string, supported: string[]): string | null {
-  return MonokEncodingService.negotiate(header, supported);
-};
-
-export const isHstsPreloadEligible: IsHstsPreloadEligible = function (header: string): boolean {
-  return MonokHstsService.isPreloadEligible(header);
-};
-
-export const mergeVaryHeaders: MergeVaryHeaders = function (first: string, second: string): string | null {
-  return MonokVaryService.merge(first, second);
-};
-
-export const isRetryableHttpStatus: IsRetryableHttpStatus = function (code: number): boolean {
-  return MonokHttpStatusService.isRetryable(code);
 };

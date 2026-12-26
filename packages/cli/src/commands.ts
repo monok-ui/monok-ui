@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import {
   isSafeRelativePath,
@@ -17,6 +18,13 @@ import {
   type VerificationRecord,
   type VerificationTier,
 } from '@monok-ui/registry-schema';
+import {
+  detectFramework,
+  getInstallCommand,
+  hasInstalledPackages,
+  readAppDependencies,
+  runInstall,
+} from './project.js';
 
 export function sha256Buffer(data: Buffer): string {
   return crypto.createHash('sha256').update(data).digest('hex');
@@ -36,7 +44,17 @@ export function resolveDefaultRegistryDir(cwd: string = process.cwd()): string {
       return dir;
     }
   }
-  return candidates[0]!;
+  // Outside this repository, use the copy that ships with the package.
+  return path.dirname(createRequire(import.meta.url).resolve('@monok-ui/registry-schema/registry/index.json'));
+}
+
+/** Turns a short name such as "select" into a registry id. */
+export function resolveArtifactId(registryDir: string, name: string): string {
+  if (name.startsWith('@')) return name;
+  const ids = new Set(loadRegistryIndex(registryDir).items.map((item) => item.id));
+  const id = [`@monok/solid-${name}`, `@monok/${name}`, `@community/${name}`].find((candidate) => ids.has(candidate));
+  if (!id) throw new Error(`Nothing is called "${name}". Try: monok search ${name}`);
+  return id;
 }
 
 export function loadRegistryIndex(registryDir: string): RegistryIndex {
@@ -60,8 +78,7 @@ export function loadManifestFromRegistry(
   const index = loadRegistryIndex(registryDir);
   const item = index.items.find((entry) => entry.id === id);
   if (!item) {
-    const available = index.items.map((i) => i.id).join(', ');
-    throw new Error(`Artifact "${id}" not found in registry. Available: ${available}`);
+    throw new Error(`Artifact "${id}" not found in registry. Try: monok search <word>`);
   }
   const manifestPath = resolveContainedPath(registryDir, item.manifestPath, 'manifestPath');
   if (!fs.existsSync(manifestPath)) {
@@ -351,7 +368,10 @@ export function inspectComponent(
   options: { registryDir?: string } = {}
 ): InspectCommandResult {
   const registryDir = options.registryDir ?? resolveDefaultRegistryDir();
-  const { manifest, highestTier, verifications } = loadManifestFromRegistry(registryDir, id);
+  const { manifest, highestTier, verifications } = loadManifestFromRegistry(
+    registryDir,
+    resolveArtifactId(registryDir, id)
+  );
 
   const lines: string[] = [
     `${manifest.name} (${manifest.id}@${manifest.version})`,
@@ -385,8 +405,10 @@ export function inspectComponent(
 }
 
 export interface PlanAddOptions {
-  framework: TargetFramework;
-  platform: TargetPlatform;
+  /** Read from monok.json or package.json when left out. */
+  framework?: TargetFramework;
+  /** The first platform the component supports when left out. */
+  platform?: TargetPlatform;
   renderer?: string;
   registryDir?: string;
   cwd?: string;
@@ -404,6 +426,9 @@ export interface InstallImpactPlan {
   packageRef?: { name: string; version: string; subpath?: string };
   dependencies: Record<string, string>;
   peerDependencies: Record<string, string>;
+  /** Packages that `add` installs. */
+  packages: Record<string, string>;
+  usage: string[];
   requiresNativeRebuild: boolean;
   nativeCapabilities: {
     required: string[];
@@ -413,15 +438,22 @@ export interface InstallImpactPlan {
   formatted: string;
 }
 
-export function planAdd(id: string, options: PlanAddOptions): InstallImpactPlan {
+export function planAdd(name: string, options: PlanAddOptions = {}): InstallImpactPlan {
   const registryDir = options.registryDir ?? resolveDefaultRegistryDir(options.cwd);
   const cwd = path.resolve(options.cwd ?? process.cwd());
+  const id = resolveArtifactId(registryDir, name);
   const { manifest, highestTier } = loadManifestFromRegistry(registryDir, id);
+  const framework = options.framework ?? detectFramework(cwd);
+  if (!framework) {
+    throw new Error(
+      'Cannot tell which framework this app uses. Add --framework react, vue, angular, react-native, uni-app or wc.'
+    );
+  }
 
   const matches = manifest.implementations.filter(
     (impl) =>
-      impl.target.framework === options.framework &&
-      impl.target.platform === options.platform &&
+      impl.target.framework === framework &&
+      (options.platform === undefined || impl.target.platform === options.platform) &&
       (options.renderer === undefined || impl.target.renderer === options.renderer)
   );
 
@@ -434,7 +466,7 @@ export function planAdd(id: string, options: PlanAddOptions): InstallImpactPlan 
       )
       .join(', ');
     throw new Error(
-      `No implementation of "${id}" supports target ${options.framework}/${options.platform}${options.renderer ? ` (${options.renderer})` : ''}. Supported targets: ${alternatives}`
+      `No implementation of "${id}" supports target ${framework}${options.platform ? `/${options.platform}` : ''}${options.renderer ? ` (${options.renderer})` : ''}. Supported targets: ${alternatives}`
     );
   }
 
@@ -454,6 +486,11 @@ export function planAdd(id: string, options: PlanAddOptions): InstallImpactPlan 
 
   const dependencies = implementation.dependencies ?? {};
   const peerDependencies = implementation.peerDependencies ?? {};
+  const packageRef = implementation.package;
+  const packages = { ...(packageRef ? { [packageRef.name]: packageRef.version } : undefined), ...dependencies };
+  const usage =
+    implementation.usage ??
+    (packageRef ? [`import { ... } from '${path.posix.join(packageRef.name, packageRef.subpath ?? '.')}';`] : []);
 
   const lines: string[] = [
     `Install Plan: ${manifest.id}@${manifest.version} (${implementation.id})`,
@@ -504,6 +541,8 @@ export function planAdd(id: string, options: PlanAddOptions): InstallImpactPlan 
     packageRef: implementation.package,
     dependencies,
     peerDependencies,
+    packages,
+    usage,
     requiresNativeRebuild,
     nativeCapabilities,
     formatted: lines.join('\n'),
@@ -512,7 +551,12 @@ export function planAdd(id: string, options: PlanAddOptions): InstallImpactPlan 
 
 export interface AddComponentOptions extends PlanAddOptions {
   dryRun?: boolean;
+  /** Overwrites files that were changed in the app. */
   yes?: boolean;
+  /** Set to false to leave the packages to the caller. */
+  install?: boolean;
+  /** Runs the package manager. Tests replace it. */
+  runInstall?: (command: string[], cwd: string) => void;
 }
 
 export interface AddComponentResult {
@@ -520,6 +564,10 @@ export interface AddComponentResult {
   dryRun: boolean;
   writtenFiles: string[];
   lockfilePath: string;
+  /** Undefined when there is nothing to install. */
+  installCommand?: string[];
+  /** Peer dependencies the app does not have yet. */
+  missingPeers: Record<string, string>;
 }
 
 function readLockfileOrEmpty(cwd: string): MonokLockfile {
@@ -536,11 +584,17 @@ function readLockfileOrEmpty(cwd: string): MonokLockfile {
   return valid.value;
 }
 
-export function addComponent(id: string, options: AddComponentOptions): AddComponentResult {
+export function addComponent(name: string, options: AddComponentOptions = {}): AddComponentResult {
   const cwd = path.resolve(options.cwd ?? process.cwd());
   const registryDir = options.registryDir ?? resolveDefaultRegistryDir(cwd);
-  const plan = planAdd(id, { ...options, cwd, registryDir });
+  const plan = planAdd(name, { ...options, cwd, registryDir });
   const lockfilePath = path.join(cwd, 'monok.lock');
+  const installCommand =
+    Object.keys(plan.packages).length > 0 ? getInstallCommand(cwd, plan.packages) : undefined;
+  const appDependencies = readAppDependencies(cwd);
+  const missingPeers = Object.fromEntries(
+    Object.entries(plan.peerDependencies).filter(([peer]) => !(peer in (appDependencies ?? {})))
+  );
 
   if (options.dryRun) {
     return {
@@ -548,33 +602,48 @@ export function addComponent(id: string, options: AddComponentOptions): AddCompo
       dryRun: true,
       writtenFiles: [],
       lockfilePath,
+      installCommand,
+      missingPeers,
     };
+  }
+
+  // Check everything first, so that a problem leaves the app as it was.
+  const pending: Array<{ target: string; absolute: string; contents: Buffer }> = [];
+  for (const file of plan.files) {
+    const srcAbs = resolveContainedPath(registryDir, file.source, 'source');
+    const absolute = resolveContainedPath(cwd, file.target, 'target');
+    if (!fs.existsSync(srcAbs)) {
+      throw new Error(`Registry source file missing: "${srcAbs}".`);
+    }
+    const contents = fs.readFileSync(srcAbs);
+    const actualHash = sha256Buffer(contents);
+    if (file.sha256 && file.sha256 !== actualHash) {
+      throw new Error(`SHA-256 mismatch for "${file.source}": expected ${file.sha256}, computed ${actualHash}.`);
+    }
+    if (!options.yes && fs.existsSync(absolute) && !fs.readFileSync(absolute).equals(contents)) {
+      throw new Error(`"${file.target}" already exists with other content. Add --yes to overwrite it.`);
+    }
+    pending.push({ target: file.target, absolute, contents });
+  }
+
+  if (installCommand && options.install !== false) {
+    if (!appDependencies) {
+      throw new Error(`No package.json in "${cwd}". Run this in the folder of your app.`);
+    }
+    // Install scripts stay off, so a first install of the whole app must not happen here.
+    if (Object.keys(appDependencies).length > 0 && !hasInstalledPackages(cwd)) {
+      throw new Error('Install the dependencies of your app first, then run this again.');
+    }
+    (options.runInstall ?? runInstall)(installCommand, cwd);
   }
 
   const fileRecords: Record<string, { sha256: string }> = {};
   const writtenFiles: string[] = [];
-
-  if (plan.implementation.distribution === 'source' || plan.implementation.distribution === 'uni-module') {
-    for (const file of plan.files) {
-      const srcAbs = resolveContainedPath(registryDir, file.source, 'source');
-      const dstAbs = resolveContainedPath(cwd, file.target, 'target');
-
-      if (!fs.existsSync(srcAbs)) {
-        throw new Error(`Registry source file missing: "${srcAbs}".`);
-      }
-      const contents = fs.readFileSync(srcAbs);
-      const actualHash = sha256Buffer(contents);
-      if (file.sha256 && file.sha256 !== actualHash) {
-        throw new Error(
-          `SHA-256 mismatch for "${file.source}": expected ${file.sha256}, computed ${actualHash}.`
-        );
-      }
-
-      fs.mkdirSync(path.dirname(dstAbs), { recursive: true });
-      fs.writeFileSync(dstAbs, contents);
-      fileRecords[file.target] = { sha256: actualHash };
-      writtenFiles.push(file.target);
-    }
+  for (const { target, absolute, contents } of pending) {
+    fs.mkdirSync(path.dirname(absolute), { recursive: true });
+    fs.writeFileSync(absolute, contents);
+    fileRecords[target] = { sha256: sha256Buffer(contents) };
+    writtenFiles.push(target);
   }
 
   const integritySeed =
@@ -612,6 +681,8 @@ export function addComponent(id: string, options: AddComponentOptions): AddCompo
     dryRun: false,
     writtenFiles,
     lockfilePath,
+    installCommand,
+    missingPeers,
   };
 }
 

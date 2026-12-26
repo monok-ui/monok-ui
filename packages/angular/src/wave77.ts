@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { negotiateContentEncoding, resolveSkeletonA11y } from '@monok-ui/core';
+import { resolveSkeletonA11y } from '@monok-ui/core';
 
 @Component({
   selector: 'mk-skeleton-block',
@@ -23,20 +23,5 @@ export class MkSkeletonBlockComponent {
 
   get a11y() {
     return resolveSkeletonA11y({ decorative: this.decorative, label: this.label });
-  }
-}
-
-@Component({
-  selector: 'mk-encoding-badge',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<span data-scope="content-encoding" data-part="root" [attr.data-encoding]="chosen ?? 'none'">{{ chosen ?? '406 Not Acceptable' }}</span>`,
-})
-export class MkEncodingBadgeComponent {
-  @Input() acceptEncoding = '';
-  @Input() supported: readonly string[] = ['br', 'gzip', 'identity'];
-
-  get chosen(): string | null {
-    return negotiateContentEncoding(this.acceptEncoding, this.supported);
   }
 }

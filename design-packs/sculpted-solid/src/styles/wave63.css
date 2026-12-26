@@ -1,4 +1,4 @@
-/* Sculpted Solid — Wave 63: DurationBadge & SafeRedirectLink (53 CSS modules, zero-blur, RTL logical CSS, forced-colors) */
+/* Sculpted Solid — Wave 63: DurationBadge (zero-blur, RTL logical CSS, forced-colors) */
 
 [data-mk-design="solid"] [data-scope="duration-badge"][data-part="root"] {
   display: inline-flex;
@@ -13,12 +13,6 @@
   font-variant-numeric: tabular-nums;
   background: var(--mk-solid-surface-subtle, #f4f6fa);
   color: var(--mk-solid-fg-secondary, #555e70);
-}
-
-[data-mk-design="solid"] [data-scope="safe-link"][data-part="root"] {
-  color: var(--mk-solid-accent, #005ec4);
-  text-decoration: underline;
-  text-underline-offset: 2px;
 }
 
 @media (forced-colors: active) {

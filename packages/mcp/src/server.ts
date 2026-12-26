@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import readline from 'node:readline';
 import { fileURLToPath } from 'node:url';
@@ -208,13 +210,13 @@ function resolveRegistryDirFromArgs(): string {
     return path.resolve(process.env['MONOK_REGISTRY_DIR']);
   }
   const currentDir = path.dirname(fileURLToPath(import.meta.url));
-  return path.resolve(currentDir, '..', '..', '..', 'registry');
+  const inRepository = path.resolve(currentDir, '..', '..', '..', 'registry');
+  if (fs.existsSync(path.join(inRepository, 'index.json'))) return inRepository;
+  return path.dirname(createRequire(import.meta.url).resolve('@monok-ui/registry-schema/registry/index.json'));
 }
 
-const isDirectExecution =
-  typeof process.argv[1] === 'string' &&
-  (process.argv[1].endsWith('server.js') || process.argv[1].endsWith('server.ts'));
-
-if (isDirectExecution) {
+/** npm links `monok-mcp` to this file on macOS and Linux, so compare real paths instead of names. */
+const entry = process.argv[1];
+if (entry && fs.existsSync(entry) && fs.realpathSync.native(entry) === fs.realpathSync.native(fileURLToPath(import.meta.url))) {
   startStdioServer({ registryDir: resolveRegistryDirFromArgs() });
 }

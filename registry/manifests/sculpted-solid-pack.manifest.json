@@ -18,7 +18,7 @@
       "id": "solid-css",
       "target": { "framework": "css", "platform": "web" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/design-sculpted-solid", "version": "^0.2.0", "subpath": "./index.css" },
       "features": ["official-flagship", "zero-blur", "crisp-matte-warm", "rtl-logical-css", "forced-colors-hcm", "mobile-webview", "wcag-aa"]
     },
@@ -26,7 +26,7 @@
       "id": "solid-wxss",
       "target": { "framework": "uni-app", "platform": "mp-weixin-webview" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/design-sculpted-solid", "version": "^0.2.0", "subpath": "./mp/index.wxss" },
       "features": ["zero-blur", "px-preserved", "wxss-safe"]
     }

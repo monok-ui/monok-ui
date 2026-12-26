@@ -269,10 +269,6 @@
       "types": "./dist/wave58.d.ts",
       "import": "./dist/wave58.js"
     },
-    "./wave59": {
-      "types": "./dist/wave59.d.ts",
-      "import": "./dist/wave59.js"
-    },
     "./wave60": {
       "types": "./dist/wave60.d.ts",
       "import": "./dist/wave60.js"
@@ -293,21 +289,9 @@
       "types": "./dist/wave64.d.ts",
       "import": "./dist/wave64.js"
     },
-    "./wave65": {
-      "types": "./dist/wave65.d.ts",
-      "import": "./dist/wave65.js"
-    },
-    "./wave66": {
-      "types": "./dist/wave66.d.ts",
-      "import": "./dist/wave66.js"
-    },
     "./wave67": {
       "types": "./dist/wave67.d.ts",
       "import": "./dist/wave67.js"
-    },
-    "./wave68": {
-      "types": "./dist/wave68.d.ts",
-      "import": "./dist/wave68.js"
     }
   },
   "scripts": {
@@ -324,5 +308,15 @@
     "react": ">=18.0.0",
     "react-dom": ">=18.0.0"
   },
-  "description": "Accessible React components for Monok UI"
+  "description": "Accessible React components for Monok UI",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monok-ui/monok-ui.git",
+    "directory": "packages/react"
+  },
+  "homepage": "https://monok-ui.github.io",
+  "bugs": "https://github.com/monok-ui/monok-ui/issues",
+  "publishConfig": {
+    "access": "public"
+  }
 }

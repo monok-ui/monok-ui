@@ -13,7 +13,8 @@
     "build:android": "node android/build.mjs",
     "test:android": "node android/check.mjs",
     "build:ios": "bash ios/build.sh",
-    "test:ios": "bash ios/check.sh"
+    "test:ios": "bash ios/check.sh",
+    "test:install": "node install/check.mjs"
   },
   "dependencies": {
     "@monok-ui/angular": "workspace:*",
@@ -32,8 +33,9 @@
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
     "@vitejs/plugin-vue": "^6.1.2",
-    "vite": "^6.0.0",
     "react-native-web": "^0.22.0",
+    "verdaccio": "^6.11.5",
+    "vite": "^6.0.0",
     "vue-tsc": "^3.0.0"
   }
 }

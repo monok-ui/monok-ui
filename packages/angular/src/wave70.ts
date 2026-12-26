@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, Input, OnChanges, OnDestroy, OnInit } from '@angular/core';
 import {
   createButtonGroupMachine,
-  parseCacheControlMaxAge,
   type ButtonGroupEvent,
   type ButtonGroupOrientation,
   type ButtonGroupProps,
@@ -65,28 +64,5 @@ export class MkButtonGroupComponent implements OnInit, OnChanges, OnDestroy {
 
   ngOnDestroy(): void {
     this._bridge?.destroy();
-  }
-}
-
-@Component({
-  selector: 'mk-http-cache-badge',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<span data-scope="http-cache" data-part="root" [attr.data-cacheable]="isCacheableStr">{{ label }}</span>`,
-})
-export class MkHttpCacheBadgeComponent {
-  @Input() cacheControl = '';
-
-  get maxAge(): number | null {
-    return parseCacheControlMaxAge(this.cacheControl);
-  }
-
-  get isCacheableStr(): string {
-    return this.maxAge !== null ? 'true' : 'false';
-  }
-
-  get label(): string {
-    const secs = this.maxAge;
-    return secs !== null ? `Cache ${secs}s` : 'No cache';
   }
 }

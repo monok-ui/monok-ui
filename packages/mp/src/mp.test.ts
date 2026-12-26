@@ -1,6 +1,6 @@
-import { describe, expect, it, vi } from 'vitest';
 import {
-  auditMpCspPolicy,
+ describe, expect, it, vi } from 'vitest';
+import {
   buildMpDesignClasses,
   computeMpPageSlice,
   computeMpQuotaPercent,
@@ -44,15 +44,11 @@ import {
   createMpWizardModel,
   createPickerModel,
   createSwipeCellModel,
-  decodeMpBase64UrlUtf8,
-  encodeMpBase64UrlUtf8,
-  escapeMpCsvCell,
   evaluateMpPasswordStrength,
   calculateDayCount,
   clampIsoDate,
   clampMpRatio,
   clampStepValue,
-  compareMpSemver2,
   computeMpMeterStatus,
   formatCompactNumber,
   formatCountdownTime,
@@ -64,52 +60,26 @@ import {
   formatMpStopwatchMs,
   getCarouselIndicators,
   getMpButtonProps,
-  getMpPaginationLinks,
   getMpCalloutSemantics,
   getMpContrastRatioHex,
   getMpRelativeLuminance,
   getMpSwitchProps,
   getMpTargetCapabilities,
   isValidIsoDate,
-  isMpAllowedOrigin,
-  isMpHstsPreloadEligible,
-  isValidMpHttpHeaderName,
-  isValidMpHttpHeaderValue,
   maskMpEmail,
   maskMpLast4,
   maskMpSecret,
-  matchesMpETagWeak,
-  matchesMpIfNoneMatch,
-  matchesMpMimePattern,
-  negotiateMpContentEncoding,
-  negotiateMpLanguage,
   normalizeMpHexColor,
   normalizeMpShortcutBinding,
-  parseMpAcceptEncoding,
-  parseMpAcceptLanguage,
-  parseMpByteRangeHeader,
-  parseMpCacheControlMaxAge,
-  parseMpContentDispositionFilename,
-  parseMpCspPolicy,
-  parseMpETag,
-  parseMpHstsHeader,
-  parseMpLinkHeader,
-  parseMpMimeType,
-  parseMpSafeOrigin,
-  parseMpSemver2,
   pickMpReadableCheckColor,
   pointerMpAngleFromCenter,
   resolveMpNavigationRailMode,
   resolveMpStickyElevation,
-  sanitizeMpFilename,
-  serializeMpCsvRow,
-  slugifyMp,
   splitMpHighlightSegments,
   truncateMpEnd,
   truncateMpMiddle,
   validateField,
   validateForm,
-  validateMpCspNonce,
 } from './index.js';
 
 describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
@@ -3461,37 +3431,6 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     expect(seen).toEqual(['two']);
   });
 
-  it('lowercases, collapses separators, and trims hyphens in slugifyMp', () => {
-    expect(slugifyMp('  Hello, Monok UI! v2.0  ')).toBe('hello-monok-ui-v2-0');
-    expect(slugifyMp('___A & B / C___')).toBe('a-b-c');
-    expect(slugifyMp('!!!')).toBe('');
-    expect(slugifyMp('')).toBe('');
-  });
-
-  it('enforces maxLength and clamps invalid caps in slugifyMp', () => {
-    expect(slugifyMp('alpha-beta-gamma', 11)).toBe('alpha-beta');
-    expect(slugifyMp('alpha-beta-gamma', 10)).toBe('alpha-beta');
-    expect(slugifyMp('abcdef', 0)).toBe('a');
-    expect(slugifyMp('abcdef', -5)).toBe('a');
-    expect(slugifyMp('hello world', Number.NaN)).toBe('hello-world');
-  });
-
-  it('strips illegal/control chars and trailing dots/spaces in sanitizeMpFilename', () => {
-    expect(sanitizeMpFilename('  my/file:name*?"<>|.md..  ')).toBe('myfilename.md');
-    expect(sanitizeMpFilename('bad\u0000name\u001f\u007f.txt')).toBe('badname.txt');
-    expect(sanitizeMpFilename('   ', 'report')).toBe('report');
-    expect(sanitizeMpFilename('...   ')).toBe('export');
-  });
-
-  it('prefixes Windows reserved names and caps length at 120 chars in sanitizeMpFilename', () => {
-    expect(sanitizeMpFilename('CON')).toBe('_CON');
-    expect(sanitizeMpFilename('nul.tar.gz')).toBe('_nul.tar.gz');
-    expect(sanitizeMpFilename('Com9.log')).toBe('_Com9.log');
-    expect(sanitizeMpFilename('lpt1')).toBe('_lpt1');
-    expect(sanitizeMpFilename('console.log')).toBe('console.log');
-    expect(sanitizeMpFilename('a'.repeat(150)).length).toBe(120);
-  });
-
   it('computes middle page indices and 1-based range bounds in computeMpPageSlice', () => {
     expect(computeMpPageSlice({ total: 42, page: 2, pageSize: 10 })).toEqual({
       page: 2,
@@ -3545,42 +3484,6 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     });
     expect(computeMpPageSlice({ total: 25, page: 1, pageSize: Number.NaN }).pageSize).toBe(10);
     expect(computeMpPageSlice({ total: 25, page: 1, pageSize: -4 }).pageSize).toBe(10);
-  });
-
-  it('neutralizes OWASP ASCII formula leads with single-quote prefix and RFC 4180 quotes in escapeMpCsvCell', () => {
-    expect(escapeMpCsvCell('=SUM(A1:A2)')).toBe('"\'=SUM(A1:A2)"');
-    expect(escapeMpCsvCell('+1+1')).toBe('"\'+1+1"');
-    expect(escapeMpCsvCell('-cmd')).toBe('"\'-cmd"');
-    expect(escapeMpCsvCell('@user')).toBe('"\'@user"');
-    expect(escapeMpCsvCell('\tlead')).toBe('"\'\tlead"');
-    expect(escapeMpCsvCell('\rlead')).toBe('"\'\rlead"');
-    expect(escapeMpCsvCell('\nlead')).toBe('"\'\nlead"');
-  });
-
-  it('neutralizes full-width formula leads and escapes RFC 4180 quotes, commas, and newlines in escapeMpCsvCell', () => {
-    expect(escapeMpCsvCell('＝1+1')).toBe('"\'＝1+1"');
-    expect(escapeMpCsvCell('＋cmd')).toBe('"\'＋cmd"');
-    expect(escapeMpCsvCell('－1')).toBe('"\'－1"');
-    expect(escapeMpCsvCell('＠foo')).toBe('"\'＠foo"');
-    expect(escapeMpCsvCell('hello, "world"\nline2')).toBe('"hello, ""world""\nline2"');
-  });
-
-  it('handles nullish/primitive cells and neutralizeFormulas: false in escapeMpCsvCell', () => {
-    expect(escapeMpCsvCell(null)).toBe('');
-    expect(escapeMpCsvCell(undefined)).toBe('');
-    expect(escapeMpCsvCell(42)).toBe('42');
-    expect(escapeMpCsvCell(true)).toBe('true');
-    expect(escapeMpCsvCell('=1+1', { neutralizeFormulas: false })).toBe('=1+1');
-    expect(escapeMpCsvCell('=1,"2"', { neutralizeFormulas: false })).toBe('"=1,""2"""');
-  });
-
-  it('serializes mixed CSV rows cleanly in serializeMpCsvRow', () => {
-    expect(serializeMpCsvRow(['name', '=HYPERLINK("x")', 'a,b', null, 7])).toBe(
-      'name,"\'=HYPERLINK(""x"")","a,b",,7'
-    );
-    expect(
-      serializeMpCsvRow(['=1+1', 'plain'], { neutralizeFormulas: false })
-    ).toBe('=1+1,plain');
   });
 
   it('clamps finite values and calculates ratio and rounded percent in clampMpRatio', () => {
@@ -3672,155 +3575,6 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     expect(formatMpDurationMs(-90_500.9)).toBe('1m 30s');
     expect(formatMpDurationMs(-0.4)).toBe('0ms');
     expect(formatMpDurationMs(1_999.9)).toBe('1s 999ms');
-  });
-
-  it('parses valid SemVer 2.0.0 strings with optional v-prefix, prerelease, and build in parseMpSemver2', () => {
-    expect(parseMpSemver2('1.2.3')).toEqual({
-      major: 1,
-      minor: 2,
-      patch: 3,
-      core: '1.2.3',
-      prerelease: [],
-      build: null,
-      isPrerelease: false,
-    });
-    expect(parseMpSemver2('  v2.0.1-alpha.1+build.42  ')).toEqual({
-      major: 2,
-      minor: 0,
-      patch: 1,
-      core: '2.0.1',
-      prerelease: ['alpha', '1'],
-      build: 'build.42',
-      isPrerelease: true,
-    });
-  });
-
-  it('rejects malformed SemVer 2.0.0 strings including trailing -/+ and empty identifiers (MUI-P-343)', () => {
-    expect(parseMpSemver2('')).toBeNull();
-    expect(parseMpSemver2('1.2')).toBeNull();
-    expect(parseMpSemver2('1.2.3.4')).toBeNull();
-    expect(parseMpSemver2('1.a.3')).toBeNull();
-    expect(parseMpSemver2('1.2.3-')).toBeNull();
-    expect(parseMpSemver2('1.2.3+')).toBeNull();
-    expect(parseMpSemver2('1.2.3-+build')).toBeNull();
-    expect(parseMpSemver2('V0.0.0-rc.1+')).toBeNull();
-    expect(parseMpSemver2('1.2.3-alpha..1')).toBeNull();
-    expect(parseMpSemver2('1.2.3-alpha.')).toBeNull();
-    expect(parseMpSemver2('1.2.3+build..1')).toBeNull();
-    expect(parseMpSemver2('1.2.3+build.')).toBeNull();
-    expect(parseMpSemver2('1.2.3+.build')).toBeNull();
-    expect(compareMpSemver2('1.2.3-', '1.2.3')).toBeNull();
-    expect(compareMpSemver2('1.2.3+', '1.2.3')).toBeNull();
-  });
-
-  it('compares SemVer 2.0.0 precedence per spec in compareMpSemver2', () => {
-    expect(compareMpSemver2('1.0.0', '2.0.0')).toBe(-1);
-    expect(compareMpSemver2('2.1.0', '2.0.9')).toBe(1);
-    expect(compareMpSemver2('1.0.0-alpha', '1.0.0')).toBe(-1);
-    expect(compareMpSemver2('1.0.0-alpha', '1.0.0-alpha.1')).toBe(-1);
-    expect(compareMpSemver2('1.0.0-alpha.1', '1.0.0-alpha.beta')).toBe(-1);
-    expect(compareMpSemver2('1.0.0-beta', '1.0.0-beta.2')).toBe(-1);
-    expect(compareMpSemver2('1.0.0-beta.2', '1.0.0-beta.11')).toBe(-1);
-    expect(compareMpSemver2('1.0.0-beta.11', '1.0.0-rc.1')).toBe(-1);
-    expect(compareMpSemver2('1.0.0-rc.1', '1.0.0')).toBe(-1);
-  });
-
-  it('ignores build metadata and returns null for invalid operands in compareMpSemver2', () => {
-    expect(compareMpSemver2('1.0.0+20130313', '1.0.0+exp.sha.5114f85')).toBe(0);
-    expect(compareMpSemver2('v1.0.0-alpha.1+a', '1.0.0-alpha.1+b')).toBe(0);
-    expect(compareMpSemver2('bad', '1.0.0')).toBeNull();
-    expect(compareMpSemver2('1.0.0', 'bad')).toBeNull();
-  });
-
-  it('round-trips ASCII, CJK, and emoji UTF-8 strings using RFC 4648 URL-safe alphabet in base64-url', () => {
-    expect(encodeMpBase64UrlUtf8('')).toBe('');
-    expect(decodeMpBase64UrlUtf8('')).toBe('');
-    expect(encodeMpBase64UrlUtf8('f')).toBe('Zg');
-    expect(encodeMpBase64UrlUtf8('fo')).toBe('Zm8');
-    expect(encodeMpBase64UrlUtf8('foo')).toBe('Zm9v');
-    expect(encodeMpBase64UrlUtf8('subjects?_d=1')).toBe('c3ViamVjdHM_X2Q9MQ');
-    expect(encodeMpBase64UrlUtf8('subjects?_d=1')).not.toMatch(/[+/=]/);
-
-    const samples = ['hello world', '中文测试', 'Monok 🚀✨', 'a+b/c=d?e&f', 'café'];
-    for (const s of samples) {
-      const enc = encodeMpBase64UrlUtf8(s);
-      expect(enc).not.toMatch(/[+/=]/);
-      expect(decodeMpBase64UrlUtf8(enc)).toBe(s);
-    }
-    expect(decodeMpBase64UrlUtf8('Zm9v==')).toBe('foo');
-  });
-
-  it('rejects malformed or non-URL-safe Base64URL inputs in decodeMpBase64UrlUtf8', () => {
-    expect(decodeMpBase64UrlUtf8('a')).toBeNull();
-    expect(decodeMpBase64UrlUtf8('ab+c')).toBeNull();
-    expect(decodeMpBase64UrlUtf8('ab/c')).toBeNull();
-    expect(decodeMpBase64UrlUtf8('ab!c')).toBeNull();
-    expect(decodeMpBase64UrlUtf8('中文')).toBeNull();
-    expect(decodeMpBase64UrlUtf8('__8')).toBeNull();
-  });
-
-  it('validates 128-bit minimum entropy and Base64/Base64URL nonces in validateMpCspNonce', () => {
-    // 22 unpadded chars -> floor(22 * 3 / 4) = 16 bytes (128 bits)
-    expect(validateMpCspNonce('AAAAAAAAAAAAAAAAAAAAAA')).toEqual({
-      isValid: true,
-      rawByteLength: 16,
-      reason: null,
-    });
-    expect(validateMpCspNonce('  AbCdEfGhIjKlMnOpQrStUv==  ')).toEqual({
-      isValid: true,
-      rawByteLength: 16,
-      reason: null,
-    });
-    expect(validateMpCspNonce('AbCdEfGh-_+/0123456789AB')).toEqual({
-      isValid: true,
-      rawByteLength: 18,
-      reason: null,
-    });
-    expect(validateMpCspNonce('shortnonce==')).toEqual({
-      isValid: false,
-      rawByteLength: 7,
-      reason: 'insufficient_entropy',
-    });
-    expect(validateMpCspNonce('AAAAAAAAAAAAAAAAAAAAAA', 24)).toEqual({
-      isValid: false,
-      rawByteLength: 16,
-      reason: 'insufficient_entropy',
-    });
-  });
-
-  it('rejects empty, invalid-charset, and bad-length nonces and guards minRawBytes in validateMpCspNonce', () => {
-    expect(validateMpCspNonce('')).toEqual({
-      isValid: false,
-      rawByteLength: 0,
-      reason: 'empty',
-    });
-    expect(validateMpCspNonce('   ')).toEqual({
-      isValid: false,
-      rawByteLength: 0,
-      reason: 'empty',
-    });
-    expect(validateMpCspNonce(null)).toEqual({
-      isValid: false,
-      rawByteLength: 0,
-      reason: 'empty',
-    });
-    expect(validateMpCspNonce('not valid with spaces!')).toEqual({
-      isValid: false,
-      rawByteLength: 0,
-      reason: 'invalid_charset',
-    });
-    // length % 4 === 1 is impossible in Base64
-    expect(validateMpCspNonce('AAAAAAAAAAAAAAAAAAAAA')).toEqual({
-      isValid: false,
-      rawByteLength: 0,
-      reason: 'invalid_charset',
-    });
-    // Invalid minRawBytes falls back to 16
-    expect(validateMpCspNonce('AAAAAAAAAAAAAAAAAAAA', Number.NaN)).toEqual({
-      isValid: false,
-      rawByteLength: 15,
-      reason: 'insufficient_entropy',
-    });
   });
 
   it('tracks focus, controlled/uncontrolled value, flags, and clear eligibility in createMpInputGroupModel', () => {
@@ -3992,48 +3746,6 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     expect(seen).toEqual([1, 2, 0, 2, 0, 2, 0, 1, 0, 1, 0, 2]);
   });
 
-  it('validates RFC 9110 header names/values and enforces Cache-Control & Content-Disposition edge cases (MUI-H-162) in http-header', () => {
-    expect(isValidMpHttpHeaderName('X-Request-Id')).toBe(true);
-    expect(isValidMpHttpHeaderName('Cache-Control')).toBe(true);
-    expect(isValidMpHttpHeaderName('')).toBe(false);
-    expect(isValidMpHttpHeaderName('Bad Name')).toBe(false);
-    expect(isValidMpHttpHeaderName('Bad:Name')).toBe(false);
-
-    expect(isValidMpHttpHeaderValue('public, max-age=3600')).toBe(true);
-    expect(isValidMpHttpHeaderValue('a\tb')).toBe(true);
-    expect(isValidMpHttpHeaderValue('bad\r\nX-Injected: 1')).toBe(false);
-    expect(isValidMpHttpHeaderValue('bad\0null')).toBe(false);
-    expect(isValidMpHttpHeaderValue('bad\x7fdel')).toBe(false);
-    expect(isValidMpHttpHeaderValue('bad\x0bvt')).toBe(false);
-
-    expect(parseMpCacheControlMaxAge('public, max-age=3600')).toBe(3600);
-    expect(parseMpCacheControlMaxAge('max-age=0')).toBe(0);
-    // Edge case (MUI-H-162): no-store MUST win even when max-age precedes it
-    expect(parseMpCacheControlMaxAge('max-age=3600, no-store')).toBeNull();
-    expect(parseMpCacheControlMaxAge('public, max-age=60, private, NO-STORE')).toBeNull();
-    expect(parseMpCacheControlMaxAge('max-age=abc')).toBeNull();
-    expect(parseMpCacheControlMaxAge('max-age=-10')).toBeNull();
-    expect(parseMpCacheControlMaxAge('max-age=60\r\nX-Bad: 1')).toBeNull();
-
-    // Content-Disposition extraction & security guards
-    expect(parseMpContentDispositionFilename('attachment; filename="report.pdf"')).toBe('report.pdf');
-    expect(parseMpContentDispositionFilename('attachment; filename=notes.txt')).toBe('notes.txt');
-    expect(
-      parseMpContentDispositionFilename("attachment; filename*=UTF-8''hello%20world%20%E4%B8%AD.pdf")
-    ).toBe('hello world 中.pdf');
-    // Edge case (MUI-H-162): malformed %ZZ percent-encoding MUST return null (no silent fallback)
-    expect(
-      parseMpContentDispositionFilename("attachment; filename*=UTF-8''bad%ZZname.pdf; filename=\"fallback.pdf\"")
-    ).toBeNull();
-    expect(parseMpContentDispositionFilename("attachment; filename*=UTF-8''")).toBeNull();
-    // Decoded CRLF / null injection rejected
-    expect(parseMpContentDispositionFilename("attachment; filename*=UTF-8''a%0d%0ab.txt")).toBeNull();
-    // Directory traversal stripped
-    expect(parseMpContentDispositionFilename('attachment; filename="../../etc/passwd"')).toBe('passwd');
-    expect(parseMpContentDispositionFilename('attachment; filename=".."')).toBeNull();
-    expect(parseMpContentDispositionFilename('attachment; filename="."')).toBeNull();
-  });
-
   it('does not mutate or emit on reset() in controlled mode (MUI-H-168) in button-group', () => {
     const snapshots: number[] = [];
     const group = createMpButtonGroupModel({
@@ -4046,297 +3758,6 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     expect(group.reset()).toBe(false);
     expect(group.getSnapshot().activeIndex).toBe(2);
     expect(snapshots).toEqual([]);
-  });
-
-  it('parses RFC 9110 ETags and performs weak If-None-Match matching in etag', () => {
-    expect(parseMpETag('"abc123"')).toEqual({ opaqueTag: 'abc123', isWeak: false });
-    expect(parseMpETag('  W/"abc123"  ')).toEqual({ opaqueTag: 'abc123', isWeak: true });
-    expect(parseMpETag('""')).toEqual({ opaqueTag: '', isWeak: false });
-    expect(parseMpETag('abc123')).toBeNull();
-    expect(parseMpETag('w/"abc123"')).toBeNull();
-    expect(parseMpETag('"bad\\slash"')).toBeNull();
-    expect(parseMpETag('"bad space"')).toBeNull();
-    expect(parseMpETag('"bad\x7f"')).toBeNull();
-    expect(parseMpETag('')).toBeNull();
-
-    expect(matchesMpETagWeak('"v1"', 'W/"v1"')).toBe(true);
-    expect(matchesMpETagWeak('W/"v1"', 'W/"v1"')).toBe(true);
-    expect(matchesMpETagWeak('"v1"', '"v2"')).toBe(false);
-    expect(matchesMpETagWeak('invalid', '"v1"')).toBe(false);
-
-    expect(matchesMpIfNoneMatch('*', '"anything"')).toBe(true);
-    expect(matchesMpIfNoneMatch('"v1", W/"v2", "v3"', '"v2"')).toBe(true);
-    expect(matchesMpIfNoneMatch('"v1", "v3"', '"v2"')).toBe(false);
-    expect(matchesMpIfNoneMatch('"v1"', 'bad-etag')).toBe(false);
-  });
-
-  it('parses RFC 9110 MIME types, marks active-content unsafe inline, and matches wildcard patterns in mime-type', () => {
-    expect(parseMpMimeType('application/json; charset="UTF-8"')).toEqual({
-      type: 'application',
-      subtype: 'json',
-      essence: 'application/json',
-      charset: 'utf-8',
-      isSafeInline: true,
-    });
-    expect(parseMpMimeType('IMAGE/PNG')).toEqual({
-      type: 'image',
-      subtype: 'png',
-      essence: 'image/png',
-      charset: null,
-      isSafeInline: true,
-    });
-    expect(parseMpMimeType('image/svg+xml')?.isSafeInline).toBe(false);
-    expect(parseMpMimeType('text/html; charset=utf-8')?.isSafeInline).toBe(false);
-    expect(parseMpMimeType('application/javascript')?.isSafeInline).toBe(false);
-    expect(parseMpMimeType('application/xhtml+xml')?.isSafeInline).toBe(false);
-    expect(parseMpMimeType('invalid')).toBeNull();
-    expect(parseMpMimeType('a/b/c')).toBeNull();
-    expect(parseMpMimeType(null)).toBeNull();
-    expect(parseMpMimeType(undefined)).toBeNull();
-
-    expect(matchesMpMimePattern('image/png', '*/*')).toBe(true);
-    expect(matchesMpMimePattern('image/png', 'image/*')).toBe(true);
-    expect(matchesMpMimePattern('image/png', 'text/*')).toBe(false);
-    expect(matchesMpMimePattern('application/json; charset=utf-8', 'APPLICATION/JSON')).toBe(true);
-    expect(matchesMpMimePattern('bad-mime', '*/*')).toBe(false);
-    expect(matchesMpMimePattern('image/png', '')).toBe(false);
-    // MUI-H-174 edge fixes: legacy ECMAScript, charset control chars, parameterized wildcards
-    expect(parseMpMimeType('text/ecmascript')?.isSafeInline).toBe(false);
-    expect(parseMpMimeType('application/ecmascript')?.isSafeInline).toBe(false);
-    expect(parseMpMimeType('text/plain; charset="utf-8\r\nX-Inject: 1"')?.charset).toBeNull();
-    expect(matchesMpMimePattern('image/png', 'image/*; q=0.8')).toBe(true);
-  });
-
-  it('parses RFC 9110 Accept-Language headers with q=0 exclusions before wildcard in accept-language', () => {
-    expect(parseMpAcceptLanguage('en-US, fr;q=0.8, de;q=0')).toEqual([
-      { tag: 'en-us', quality: 1 },
-      { tag: 'fr', quality: 0.8 },
-      { tag: 'de', quality: 0 },
-    ]);
-    expect(parseMpAcceptLanguage('en;q=1.5, ja;q=0.5')).toEqual([{ tag: 'ja', quality: 0.5 }]);
-    expect(parseMpAcceptLanguage(null)).toEqual([]);
-
-    expect(negotiateMpLanguage('fr-CA, en;q=0.8', ['en', 'fr', 'de'])).toBe('fr');
-    // q=0 exclusion blocks candidate before wildcard `*`
-    expect(negotiateMpLanguage('*, de;q=0', ['de', 'ja'])).toBe('ja');
-    expect(negotiateMpLanguage('*, en;q=0', ['en', 'en-US'], 'zh-CN')).toBe('zh-CN');
-    expect(negotiateMpLanguage('en-US;q=1, en;q=0', ['en', 'en-US'])).toBe('en-US');
-    expect(negotiateMpLanguage('*, *;q=0', ['en'], 'en')).toBe('en');
-  });
-
-  it('normalizes default ports and blocks prefix spoofing in safe-origin', () => {
-    expect(parseMpSafeOrigin('HTTPS://Example.COM:443')).toEqual({
-      scheme: 'https',
-      host: 'example.com',
-      port: null,
-      canonical: 'https://example.com',
-    });
-    expect(parseMpSafeOrigin('http://localhost:80')).toEqual({
-      scheme: 'http',
-      host: 'localhost',
-      port: null,
-      canonical: 'http://localhost',
-    });
-    expect(parseMpSafeOrigin('https://api.example.com:8443')?.canonical).toBe(
-      'https://api.example.com:8443'
-    );
-    expect(parseMpSafeOrigin('null')).toBeNull();
-    expect(parseMpSafeOrigin('https://user:pass@example.com')).toBeNull();
-    expect(parseMpSafeOrigin('https://example.com/path')).toBeNull();
-    expect(parseMpSafeOrigin('https://example.com?a=1')).toBeNull();
-    expect(parseMpSafeOrigin('https://example.com#hash')).toBeNull();
-    expect(parseMpSafeOrigin('ftp://example.com')).toBeNull();
-    expect(parseMpSafeOrigin('https://example.com:99999')).toBeNull();
-
-    const allowlist = ['https://example.com:443', 'http://localhost:3000'];
-    expect(isMpAllowedOrigin('https://example.com', allowlist)).toBe(true);
-    expect(isMpAllowedOrigin('http://example.com', allowlist)).toBe(false);
-    expect(isMpAllowedOrigin('https://example.com.evil.test', allowlist)).toBe(false);
-    expect(isMpAllowedOrigin('http://localhost:3000', allowlist)).toBe(true);
-    expect(isMpAllowedOrigin('http://localhost:3001', allowlist)).toBe(false);
-  });
-
-  it('hardens duplicate q=, ancestor q=0 exclusions, and header-order ties in accept-language (MUI-H-180)', () => {
-    expect(parseMpAcceptLanguage('fr;q=0.9;q=0.1, en;q=0.5')).toEqual([
-      { tag: 'en', quality: 0.5 },
-    ]);
-    expect(negotiateMpLanguage('*, zh-Hant;q=0', ['zh-Hant-TW', 'fr'])).toBe('fr');
-    expect(negotiateMpLanguage('*, zh-Hant;q=0, zh-Hant-TW;q=0.8', ['zh-Hant-TW'])).toBe(
-      'zh-Hant-TW'
-    );
-    expect(negotiateMpLanguage('en-US;q=0.7, fr-FR;q=0.7', ['fr-FR', 'en-US'])).toBe('en-US');
-  });
-
-  it('parses and audits W3C CSP Level 3 policies with first-wins duplicates in csp-policy', () => {
-    const strict = "default-src 'self'; script-src 'self' 'nonce-abc'; object-src 'none'";
-    expect(parseMpCspPolicy(strict)).toEqual([
-      { name: 'default-src', values: ["'self'"] },
-      { name: 'script-src', values: ["'self'", "'nonce-abc'"] },
-      { name: 'object-src', values: ["'none'"] },
-    ]);
-    expect(auditMpCspPolicy(strict).isStrictSafe).toBe(true);
-    expect(auditMpCspPolicy(strict).findings).toEqual([]);
-
-    // First-wins duplicate directive handling
-    const dup = "default-src 'self'; script-src 'none'; script-src 'unsafe-inline'";
-    expect(parseMpCspPolicy(dup)).toEqual([
-      { name: 'default-src', values: ["'self'"] },
-      { name: 'script-src', values: ["'none'"] },
-    ]);
-    const dupAudit = auditMpCspPolicy(dup);
-    expect(dupAudit.isStrictSafe).toBe(false);
-    expect(dupAudit.findings).toEqual([{ code: 'duplicate-directive', directive: 'script-src' }]);
-
-    // Flags unsafe-inline, unsafe-eval, wildcard *, data:, and missing default-src
-    const unsafe = "script-src 'unsafe-inline' 'unsafe-eval' * data:";
-    const unsafeCodes = auditMpCspPolicy(unsafe).findings.map((f) => f.code);
-    expect(unsafeCodes).toContain('missing-default-src');
-    expect(unsafeCodes).toContain('unsafe-inline-script');
-    expect(unsafeCodes).toContain('unsafe-eval-script');
-    expect(unsafeCodes).toContain('wildcard-script');
-    expect(unsafeCodes).toContain('data-script');
-
-    // Rejects CRLF/NUL/DEL header injection
-    expect(parseMpCspPolicy("default-src 'self'\r\nX-Inject: 1")).toEqual([]);
-    expect(auditMpCspPolicy("default-src 'self'\x00").isStrictSafe).toBe(false);
-  });
-
-  it('parses RFC 9110 byte ranges and rejects inverted/overflow/non-bytes inputs in range-header', () => {
-    expect(parseMpByteRangeHeader('bytes=0-99', 1000)).toEqual({
-      start: 0,
-      end: 99,
-      length: 100,
-      contentRange: 'bytes 0-99/1000',
-    });
-    expect(parseMpByteRangeHeader('bytes=500-', 1000)).toEqual({
-      start: 500,
-      end: 999,
-      length: 500,
-      contentRange: 'bytes 500-999/1000',
-    });
-    expect(parseMpByteRangeHeader('bytes=-200', 1000)).toEqual({
-      start: 800,
-      end: 999,
-      length: 200,
-      contentRange: 'bytes 800-999/1000',
-    });
-    // End clamps to totalLength - 1; suffix larger than totalLength clamps start to 0
-    expect(parseMpByteRangeHeader('bytes=900-5000', 1000)).toEqual({
-      start: 900,
-      end: 999,
-      length: 100,
-      contentRange: 'bytes 900-999/1000',
-    });
-    expect(parseMpByteRangeHeader('bytes=-5000', 1000)).toEqual({
-      start: 0,
-      end: 999,
-      length: 1000,
-      contentRange: 'bytes 0-999/1000',
-    });
-
-    // Rejections
-    expect(parseMpByteRangeHeader('items=0-10', 1000)).toBeNull();
-    expect(parseMpByteRangeHeader('bytes=200-100', 1000)).toBeNull();
-    expect(parseMpByteRangeHeader('bytes=1000-1200', 1000)).toBeNull();
-    expect(parseMpByteRangeHeader('bytes=-', 1000)).toBeNull();
-    expect(parseMpByteRangeHeader('bytes=-0', 1000)).toBeNull();
-    expect(parseMpByteRangeHeader('bytes=0-99', 0)).toBeNull();
-    expect(parseMpByteRangeHeader('bytes=0-99999999999999999999', 1000)).toBeNull();
-    expect(parseMpByteRangeHeader('bytes=0-1, 2-3', 1000)).toBeNull();
-    expect(parseMpByteRangeHeader(null, 1000)).toBeNull();
-  });
-
-  it('hardens C0 control rejection and script-src-elem/attr auditing in csp-policy & range-header (MUI-H-186)', () => {
-    // Reject C0 controls beyond CRLF/NUL/DEL
-    expect(parseMpCspPolicy("default-src 'self'\x0b")).toEqual([]);
-    expect(auditMpCspPolicy("default-src 'self'\x0c").isStrictSafe).toBe(false);
-    expect(parseMpByteRangeHeader('bytes=0-10\r\n', 1000)).toBeNull();
-    expect(parseMpByteRangeHeader('\x00bytes=0-10', 1000)).toBeNull();
-
-    // Detect script-src-elem & script-src-attr bypasses
-    const elemBypass = "default-src 'none'; script-src 'none'; script-src-elem 'unsafe-inline'";
-    expect(auditMpCspPolicy(elemBypass).isStrictSafe).toBe(false);
-    expect(auditMpCspPolicy(elemBypass).findings).toEqual([
-      { code: 'unsafe-inline-script', directive: 'script-src-elem' },
-    ]);
-    const attrBypass = "default-src 'none'; script-src-attr 'unsafe-eval'";
-    expect(auditMpCspPolicy(attrBypass).findings).toEqual([
-      { code: 'unsafe-eval-script', directive: 'script-src-attr' },
-    ]);
-  });
-
-  it('parses RFC 8288 Link headers with quote awareness and scheme/control guards in link-header', () => {
-    const header =
-      '<https://api.example.com/items?page=2>; rel="next preload"; title="Next, page", ' +
-      '<https://api.example.com/items?page=1>; rel="prev"; title="Back \\"1\\"", ' +
-      '<https://api.example.com/items?page=1>; rel="first", ' +
-      '<https://api.example.com/items?page=9>; rel="last"';
-
-    expect(parseMpLinkHeader(header)).toEqual([
-      { url: 'https://api.example.com/items?page=2', rel: 'next', title: 'Next, page' },
-      { url: 'https://api.example.com/items?page=2', rel: 'preload', title: 'Next, page' },
-      { url: 'https://api.example.com/items?page=1', rel: 'prev', title: 'Back "1"' },
-      { url: 'https://api.example.com/items?page=1', rel: 'first', title: null },
-      { url: 'https://api.example.com/items?page=9', rel: 'last', title: null },
-    ]);
-
-    expect(getMpPaginationLinks(header)).toEqual({
-      next: 'https://api.example.com/items?page=2',
-      prev: 'https://api.example.com/items?page=1',
-      first: 'https://api.example.com/items?page=1',
-      last: 'https://api.example.com/items?page=9',
-    });
-
-    // Reject dangerous schemes including tab/space obfuscation & keep first rel on duplicates
-    expect(parseMpLinkHeader('<javascript:alert(1)>; rel="next"')).toEqual([]);
-    expect(parseMpLinkHeader('<java\tscript:alert(1)>; rel="next"')).toEqual([]);
-    expect(parseMpLinkHeader('<data:text/html,hi>; rel="next"')).toEqual([]);
-    expect(parseMpLinkHeader('<vbscript:msgbox(1)>; rel="next"')).toEqual([]);
-    expect(parseMpLinkHeader('<https://example.com/a>; rel="next"; rel="evil"')).toEqual([
-      { url: 'https://example.com/a', rel: 'next', title: null },
-    ]);
-    // Reject CRLF/NUL/DEL/unclosed quotes
-    expect(parseMpLinkHeader('<https://example.com>; rel="next"\r\nX-Inject: 1')).toEqual([]);
-    expect(parseMpLinkHeader('<https://example.com>; rel="next"\x00')).toEqual([]);
-    expect(parseMpLinkHeader('<https://example.com>; rel="unterminated')).toEqual([]);
-  });
-
-  it('negotiates RFC 9110 Accept-Encoding with q=0 exclusions, duplicate q= rejection, and tieBreak clarity', () => {
-    expect(parseMpAcceptEncoding('br;q=1.0, gzip;q=0.8, *;q=0')).toEqual([
-      { coding: 'br', quality: 1 },
-      { coding: 'gzip', quality: 0.8 },
-      { coding: '*', quality: 0 },
-    ]);
-    // Duplicate q= parameter is rejected
-    expect(parseMpAcceptEncoding('gzip;q=0.9;q=0.1, br;q=0.5')).toEqual([
-      { coding: 'br', quality: 0.5 },
-    ]);
-    // Explicit q=0 overrides wildcard * and duplicate positive entries conservatively
-    expect(negotiateMpContentEncoding('*, br;q=0', ['br', 'gzip'])).toBe('gzip');
-    expect(negotiateMpContentEncoding('gzip;q=0, gzip;q=1, br;q=0.5', ['gzip', 'br'])).toBe('br');
-    // Server order (default) vs client order tie-breaking
-    expect(negotiateMpContentEncoding('gzip, br', ['br', 'gzip'])).toBe('br');
-    expect(negotiateMpContentEncoding('gzip, br', ['br', 'gzip'], { tieBreak: 'client' })).toBe(
-      'gzip'
-    );
-    // Empty header only returns identity if supported includes identity
-    expect(negotiateMpContentEncoding('', ['br', 'gzip'])).toBeNull();
-    expect(negotiateMpContentEncoding('', ['br', 'gzip', 'identity'])).toBe('identity');
-    // Reject CRLF/NUL/DEL/C0 controls
-    expect(negotiateMpContentEncoding('gzip\r\nX-Inject: 1', ['gzip'])).toBeNull();
-    expect(negotiateMpContentEncoding('gzip\x00', ['gzip'])).toBeNull();
-  });
-
-  it('hardens angle-bracket delimiters, quoted-pair escapes, and malformed-only encoding headers (MUI-H-192)', () => {
-    // RFC 8288 allows , and ; inside <...> URI references
-    expect(parseMpLinkHeader('<https://api.example.com/a,b;c=1>; rel="next"')).toEqual([
-      { url: 'https://api.example.com/a,b;c=1', rel: 'next', title: null },
-    ]);
-    // Nested angle brackets inside URI rejected
-    expect(parseMpLinkHeader('<https://a><https://b>; rel="next"')).toEqual([]);
-    // Non-empty malformed-only Accept-Encoding must NOT silently fall back to identity
-    expect(negotiateMpContentEncoding('identity;q=0;q=0', ['br', 'gzip', 'identity'])).toBeNull();
-    expect(negotiateMpContentEncoding('gzip;q=999', ['br', 'gzip', 'identity'])).toBeNull();
   });
 
   it('splits XSS-safe highlight segments with interval merging, zero RegExp injection, and Unicode safety', () => {
@@ -4378,41 +3799,4 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     ]);
   });
 
-  it('strictly parses RFC 6797 HSTS headers and preload eligibility in hsts-header', () => {
-    expect(parseMpHstsHeader('max-age=31536000; includeSubDomains; preload')).toEqual({
-      maxAge: 31536000,
-      includeSubDomains: true,
-      preload: true,
-      preloadEligible: true,
-    });
-    expect(isMpHstsPreloadEligible('max-age="63072000"; includeSubDomains; preload')).toBe(true);
-    expect(isMpHstsPreloadEligible('max-age=31535999; includeSubDomains; preload')).toBe(false);
-    expect(isMpHstsPreloadEligible('max-age=31536000; includeSubDomains')).toBe(false);
-
-    // Quote-aware semicolon splitting prevents spoofed includeSubDomains
-    expect(parseMpHstsHeader('max-age=31536000; ext="a;includeSubDomains"; preload')).toEqual({
-      maxAge: 31536000,
-      includeSubDomains: false,
-      preload: true,
-      preloadEligible: false,
-    });
-    // HTAB allowed per RFC 9110 §5.5
-    expect(parseMpHstsHeader('max-age=31536000;\tincludeSubDomains')).toEqual({
-      maxAge: 31536000,
-      includeSubDomains: true,
-      preload: false,
-      preloadEligible: false,
-    });
-
-    // Strict rejections
-    expect(parseMpHstsHeader('includeSubDomains; preload')).toBeNull();
-    expect(parseMpHstsHeader('max-age=100; max-age=200')).toBeNull();
-    expect(parseMpHstsHeader('max-age=100; includeSubDomains=true')).toBeNull();
-    expect(parseMpHstsHeader('max-age=100; preload=1')).toBeNull();
-    expect(parseMpHstsHeader('max-age=100; bad token')).toBeNull();
-    expect(parseMpHstsHeader('max-age=100\r\nX-Inject: 1')).toBeNull();
-    expect(parseMpHstsHeader('max-age=100\x00')).toBeNull();
-    expect(parseMpHstsHeader('max-age=99999999999999999999')).toBeNull();
-    expect(parseMpHstsHeader('max-age=100; ext="unterminated')).toBeNull();
-  });
 });

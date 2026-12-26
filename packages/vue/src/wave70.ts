@@ -1,5 +1,5 @@
 import { defineComponent, h, type PropType } from 'vue';
-import { createButtonGroupMachine, parseCacheControlMaxAge, type ButtonGroupOrientation } from '@monok-ui/core';
+import { createButtonGroupMachine, type ButtonGroupOrientation } from '@monok-ui/core';
 import { useMachine } from './use-machine.js';
 
 export const MkButtonGroup = defineComponent({
@@ -46,28 +46,6 @@ export const MkButtonGroup = defineComponent({
           'aria-disabled': s.disabled || undefined,
         },
         slots.default?.(),
-      );
-    };
-  },
-});
-
-export const MkHttpCacheBadge = defineComponent({
-  name: 'MkHttpCacheBadge',
-  props: {
-    cacheControl: { type: String, required: true },
-  },
-  setup(props) {
-    return () => {
-      const maxAge = parseCacheControlMaxAge(props.cacheControl);
-      const cacheable = maxAge !== null;
-      return h(
-        'span',
-        {
-          'data-scope': 'http-cache',
-          'data-part': 'root',
-          'data-cacheable': cacheable ? 'true' : 'false',
-        },
-        cacheable ? `Cache ${maxAge}s` : 'No cache',
       );
     };
   },

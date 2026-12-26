@@ -1,31 +1,23 @@
 {
   "schemaVersion": "1",
   "artifactId": "@monok/solid-button",
-  "version": "0.1.0",
-  "integrity": "sha256-4cc088583cd0521eeaa6f43745d729ec0fd3de8cf16b3bdaa43549f5de3e9164",
+  "version": "0.2.0",
+  "integrity": "sha256-6f09441e01cc77ec6b38b7e4ccf11b948fbef3e5eff0c0eb1a4c11fd32dbcc30",
   "target": {
     "framework": "react",
     "platform": "web"
   },
-  "environment": "node-22-happy-dom-vitest",
+  "environment": "github-actions-chromium-firefox-webkit",
   "tier": "official",
   "verifiedAt": "2026-12-26T00:00:00.000Z",
   "checks": {
-    "manifest-schema": {
+    "acceptance-suite": {
       "status": "pass",
-      "detail": "Validated against @monok-ui/registry-schema v1"
-    },
-    "behavior-contract": {
-      "status": "pass",
-      "detail": "@monok/button@1.0.0 keyboard & disabled semantics"
-    },
-    "wcag-contrast": {
-      "status": "pass",
-      "detail": "actionBackground/actionForeground >= 4.5:1 AA"
+      "detail": "packages/conformance/browser against the built package"
     },
     "supply-chain": {
       "status": "pass",
-      "detail": "MIT license, zero install scripts, SHA-256 verified"
+      "detail": "MIT license, install scripts stay off"
     }
   }
 }

@@ -23,7 +23,7 @@
       "id": "react-web",
       "target": { "framework": "react", "platform": "web" },
       "distribution": "source",
-      "maturity": "preview",
+      "maturity": "experimental",
       "files": [
         {
           "source": "sources/pricing-tier/react-web/PricingTier.tsx",
@@ -43,7 +43,7 @@
       "id": "vue-web",
       "target": { "framework": "vue", "platform": "web" },
       "distribution": "source",
-      "maturity": "preview",
+      "maturity": "experimental",
       "files": [
         {
           "source": "sources/pricing-tier/vue-web/PricingTier.vue",

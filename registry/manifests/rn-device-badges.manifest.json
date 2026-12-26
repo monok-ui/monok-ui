@@ -22,7 +22,7 @@
       "id": "react-native-ios",
       "target": { "framework": "react-native", "platform": "ios" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/react-native", "version": "^0.2.0", "subpath": "./wave48" },
       "features": ["battery-banner", "app-version-badge", "graceful-fallback"]
     }

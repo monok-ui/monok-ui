@@ -18,7 +18,7 @@ Optional optical Liquid Glass Design Pack for Monok UI with specular inner highl
 
 | Export | Output File |
 | :--- | :--- |
-| `@monok-ui/design-liquid-glass/index.css` | `./dist/index.css` (layers + tokens + all 71 components) |
+| `@monok-ui/design-liquid-glass/index.css` | `./dist/index.css` (layers + tokens + all 56 components) |
 | `@monok-ui/design-liquid-glass/tokens.css` | `./dist/tokens.web.css` |
 | `@monok-ui/design-liquid-glass/tokens.json` | `./dist/tokens.native.json` |
 | `@monok-ui/design-liquid-glass/button.css` | `./dist/button.css` |
@@ -70,28 +70,13 @@ Optional optical Liquid Glass Design Pack for Monok UI with specular inner highl
 | `@monok-ui/design-liquid-glass/shortcut-chord.css` | `./dist/shortcut-chord.css` |
 | `@monok-ui/design-liquid-glass/masked-value.css` | `./dist/masked-value.css` |
 | `@monok-ui/design-liquid-glass/queue-status.css` | `./dist/queue-status.css` |
-| `@monok-ui/design-liquid-glass/slug-preview.css` | `./dist/slug-preview.css` |
 | `@monok-ui/design-liquid-glass/page-slice.css` | `./dist/page-slice.css` |
-| `@monok-ui/design-liquid-glass/csv-preview.css` | `./dist/csv-preview.css` |
 | `@monok-ui/design-liquid-glass/quota-ratio.css` | `./dist/quota-ratio.css` |
 | `@monok-ui/design-liquid-glass/duration-badge.css` | `./dist/duration-badge.css` |
-| `@monok-ui/design-liquid-glass/version-badge.css` | `./dist/version-badge.css` |
-| `@monok-ui/design-liquid-glass/json-path-pill.css` | `./dist/json-path-pill.css` |
 | `@monok-ui/design-liquid-glass/external-link.css` | `./dist/external-link.css` |
-| `@monok-ui/design-liquid-glass/encoded-token-pill.css` | `./dist/encoded-token-pill.css` |
-| `@monok-ui/design-liquid-glass/csp-nonce-badge.css` | `./dist/csp-nonce-badge.css` |
 | `@monok-ui/design-liquid-glass/input-group.css` | `./dist/input-group.css` |
 | `@monok-ui/design-liquid-glass/spinner.css` | `./dist/spinner.css` |
 | `@monok-ui/design-liquid-glass/button-group.css` | `./dist/button-group.css` |
-| `@monok-ui/design-liquid-glass/http-cache-badge.css` | `./dist/http-cache-badge.css` |
-| `@monok-ui/design-liquid-glass/etag-status-pill.css` | `./dist/etag-status-pill.css` |
-| `@monok-ui/design-liquid-glass/mime-type-badge.css` | `./dist/mime-type-badge.css` |
-| `@monok-ui/design-liquid-glass/accept-language-badge.css` | `./dist/accept-language-badge.css` |
-| `@monok-ui/design-liquid-glass/origin-trust-badge.css` | `./dist/origin-trust-badge.css` |
-| `@monok-ui/design-liquid-glass/csp-audit-badge.css` | `./dist/csp-audit-badge.css` |
-| `@monok-ui/design-liquid-glass/range-header-badge.css` | `./dist/range-header-badge.css` |
-| `@monok-ui/design-liquid-glass/link-rel-badge.css` | `./dist/link-rel-badge.css` |
-| `@monok-ui/design-liquid-glass/encoding-badge.css` | `./dist/encoding-badge.css` |
 
 `package.json` sets `"sideEffects": ["**/*.css"]` so bundlers preserve CSS imports.
 

@@ -1,19 +1,5 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { classifyHttpStatus, formatObjectPosition, type FocalPoint } from '@monok-ui/core';
-
-@Component({
-  selector: 'mk-http-status-badge',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<span data-scope="http-status" data-part="root" [attr.data-class]="info?.statusClass ?? 'invalid'" [attr.data-retryable]="info?.isRetryable ? 'true' : 'false'">{{ info ? (info.code + ' (' + info.statusClass + ')') : 'Invalid status' }}</span>`,
-})
-export class MkHttpStatusBadgeComponent {
-  @Input() code = 200;
-
-  get info() {
-    return classifyHttpStatus(this.code);
-  }
-}
+import { formatObjectPosition, type FocalPoint } from '@monok-ui/core';
 
 @Component({
   selector: 'mk-focal-frame',

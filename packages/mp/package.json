@@ -188,17 +188,9 @@
       "types": "./dist/step-queue.d.ts",
       "import": "./dist/step-queue.js"
     },
-    "./slug-utils": {
-      "types": "./dist/slug-utils.d.ts",
-      "import": "./dist/slug-utils.js"
-    },
     "./chunk-pager": {
       "types": "./dist/chunk-pager.d.ts",
       "import": "./dist/chunk-pager.js"
-    },
-    "./csv-safe": {
-      "types": "./dist/csv-safe.d.ts",
-      "import": "./dist/csv-safe.js"
     },
     "./ratio-clamp": {
       "types": "./dist/ratio-clamp.d.ts",
@@ -207,18 +199,6 @@
     "./duration-format": {
       "types": "./dist/duration-format.d.ts",
       "import": "./dist/duration-format.js"
-    },
-    "./semver-2": {
-      "types": "./dist/semver-2.d.ts",
-      "import": "./dist/semver-2.js"
-    },
-    "./base64-url": {
-      "types": "./dist/base64-url.d.ts",
-      "import": "./dist/base64-url.js"
-    },
-    "./csp-nonce": {
-      "types": "./dist/csp-nonce.d.ts",
-      "import": "./dist/csp-nonce.js"
     },
     "./input-group": {
       "types": "./dist/input-group.d.ts",
@@ -232,49 +212,9 @@
       "types": "./dist/button-group.d.ts",
       "import": "./dist/button-group.js"
     },
-    "./http-header": {
-      "types": "./dist/http-header.d.ts",
-      "import": "./dist/http-header.js"
-    },
-    "./etag": {
-      "types": "./dist/etag.d.ts",
-      "import": "./dist/etag.js"
-    },
-    "./mime-type": {
-      "types": "./dist/mime-type.d.ts",
-      "import": "./dist/mime-type.js"
-    },
-    "./accept-language": {
-      "types": "./dist/accept-language.d.ts",
-      "import": "./dist/accept-language.js"
-    },
-    "./safe-origin": {
-      "types": "./dist/safe-origin.d.ts",
-      "import": "./dist/safe-origin.js"
-    },
-    "./csp-policy": {
-      "types": "./dist/csp-policy.d.ts",
-      "import": "./dist/csp-policy.js"
-    },
-    "./range-header": {
-      "types": "./dist/range-header.d.ts",
-      "import": "./dist/range-header.js"
-    },
-    "./link-header": {
-      "types": "./dist/link-header.d.ts",
-      "import": "./dist/link-header.js"
-    },
-    "./content-encoding": {
-      "types": "./dist/content-encoding.d.ts",
-      "import": "./dist/content-encoding.js"
-    },
     "./highlight-match": {
       "types": "./dist/highlight-match.d.ts",
       "import": "./dist/highlight-match.js"
-    },
-    "./hsts-header": {
-      "types": "./dist/hsts-header.d.ts",
-      "import": "./dist/hsts-header.js"
     },
     "./sfc/*": "./sfc/*"
   },
@@ -285,5 +225,20 @@
   },
   "dependencies": {
     "@monok-ui/core": "workspace:*"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monok-ui/monok-ui.git",
+    "directory": "packages/mp"
+  },
+  "homepage": "https://monok-ui.github.io",
+  "bugs": "https://github.com/monok-ui/monok-ui/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.test.*",
+    "sfc"
+  ]
 }

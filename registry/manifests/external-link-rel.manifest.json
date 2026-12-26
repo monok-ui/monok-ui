@@ -13,7 +13,7 @@
       "Building accessible outbound Link or Button-as-anchor wrappers across React, Vue, and Angular"
     ],
     "avoidWhen": [
-      "Validating untrusted redirect URLs (use @monok/safe-redirect)"
+      "Validating untrusted redirect URLs (out of scope for Monok UI)"
     ]
   },
   "implementations": [
@@ -21,7 +21,7 @@
       "id": "core-es2022",
       "target": { "framework": "react", "platform": "web" },
       "distribution": "package",
-      "maturity": "preview",
+      "maturity": "experimental",
       "package": { "name": "@monok-ui/core", "version": "^0.2.0", "subpath": "./external-link-rel" },
       "features": ["zero-dom", "noopener-safe", "selective-noreferrer"]
     }
