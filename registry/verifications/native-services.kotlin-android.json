@@ -10,15 +10,15 @@
   },
   "environment": "macos-tahoe-26.7.2-temurin-17-kotlinc-android-sdk-36",
   "tier": "verified",
-  "verifiedAt": "2026-12-26T00:00:00.000Z",
+  "verifiedAt": "2026-12-27T00:00:00.000Z",
   "checks": {
     "kotlin-compile-werror": {
       "status": "pass",
-      "detail": "kotlinc -jvm-target 17 -Werror against android-36/android.jar (38 shared modules, 0 warnings)"
+      "detail": "kotlinc -jvm-target 17 -Werror against android-36/android.jar, 0 warnings"
     },
     "kotlin-jvm-runtime": {
       "status": "pass",
-      "detail": "224/224 standalone JVM assertions passed on macOS Tahoe JDK 17 (incl. Base64UrlService #38 parity)"
+      "detail": "173/173 standalone JVM assertions passed on macOS Tahoe JDK 17"
     },
     "android-runtime": {
       "status": "skip",

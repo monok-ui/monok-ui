@@ -73,7 +73,7 @@ swift test
 xcodebuild -scheme MonokNativeCore -destination 'generic/platform=iOS Simulator' build
 ```
 
-- `swift test` covers unit tests for `MonokNativeCore` (39/39 passing warning-free on Swift 6 across 38 shared modules, recorded in `registry/verifications/native-services.swift-ios.json`).
+- `swift test` covers unit tests for `MonokNativeCore` (30/30 passing, recorded in `registry/verifications/native-services.swift-ios.json`).
 - `xcodebuild` verifies universal `arm64 + x86_64` simulator compilation.
 
 ### Android (Pure Kotlin JVM Smoke Check)
@@ -86,7 +86,7 @@ java -cp "$OUT:$KOTLIN_STDLIB:$ANDROID_SDK/platforms/android-36/android.jar" mon
 ```
 
 - Compiles with `-Werror` against `android-36/android.jar`.
-- `monok.core.MonokNativeCoreJvmSmokeKt` runs pure JVM assertions (224/224 verified on Tahoe JDK 17 across 38 shared modules, recorded in `registry/verifications/native-services.kotlin-android.json`).
+- `monok.core.MonokNativeCoreJvmSmokeKt` runs pure JVM assertions (173/173 on Tahoe JDK 17, recorded in `registry/verifications/native-services.kotlin-android.json`).
 
 ### Pending Graduation Evidence
 

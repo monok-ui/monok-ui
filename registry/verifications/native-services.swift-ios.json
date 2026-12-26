@@ -10,15 +10,15 @@
   },
   "environment": "macos-tahoe-26.7.2-swift-6.3.3-xcode-26.6-iphonesimulator-26.5",
   "tier": "verified",
-  "verifiedAt": "2026-12-26T00:00:00.000Z",
+  "verifiedAt": "2026-12-27T00:00:00.000Z",
   "checks": {
     "swift-test": {
       "status": "pass",
-      "detail": "39/39 XCTest unit tests passed in 0.017s on macOS Tahoe (warning-free Swift 6, 38/38 modules incl. Base64UrlService)"
+      "detail": "30/30 XCTest unit tests passed on macOS Tahoe with Swift 6.3.3"
     },
     "ios-simulator-build": {
       "status": "pass",
-      "detail": "xcodebuild arm64+x86_64 generic/platform=iOS Simulator BUILD SUCCEEDED"
+      "detail": "xcodebuild generic/platform=iOS Simulator BUILD SUCCEEDED, with concurrency warnings in the brightness, keep-awake and screen security services"
     },
     "physical-device": {
       "status": "skip",
