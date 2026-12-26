@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: 069fb26
 
 ## Summary
 Added non-destructive Light DOM Web Components `<mk-wc-segment-group>` (`packages/wc/src/segment-group.ts`, `segment-group-register.ts`) and `<mk-wc-json-tree>` (`packages/wc/src/json-tree.ts`, `json-tree-register.ts`), exported both with `/register` subpaths in `packages/wc/src/index.ts` and `packages/wc/package.json` while preserving `"sideEffects": ["**/*register.js", "**/*.css"]`, and added 8 unit tests in `packages/wc/src/wc.test.ts` (123 total).

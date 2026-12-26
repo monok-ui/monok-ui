@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: 069fb26
 
 ## Summary
 Added `segment-group.css` and `json-tree.css` to both `design-packs/editorial` (38 -> 40 component stylesheets milestone) and `design-packs/liquid-glass` (37 -> 39 component stylesheets), exported subpaths in both `package.json` manifests, rebuilt `dist/`, and synced both pack `README.md` files.

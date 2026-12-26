@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 069fb26
 
 ## Summary
 Studied iOS `UIAccessibility` (`isReduceMotionEnabled`, `isVoiceOverRunning`, `isBoldTextEnabled`, `preferredContentSizeCategory`), Android `AccessibilityManager` + `ANIMATOR_DURATION_SCALE` + `Configuration.fontScale`, React Aria `FocusScope` stack semantics, and Linear/Notion floating multi-selection `ActionBar`. Recorded decisions in `docs/benchmarks/2026-12-26-oss-wave52-a11y-focus-actionbar.md`.
