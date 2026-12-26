@@ -34,6 +34,7 @@ export type SliderEvent =
   | { type: 'SET'; value: number; commit?: boolean }
   | { type: 'STEP'; direction: 'inc' | 'dec'; large?: boolean }
   | { type: 'SET_BOUND'; bound: 'min' | 'max' }
+  | { type: 'SYNC_EXTERNAL'; value: number }
   | { type: 'DRAG_START' }
   | { type: 'DRAG_END' }
   | { type: 'FOCUS' }
@@ -99,6 +100,8 @@ export function createSliderMachine(initialProps: SliderProps = {}): SliderMachi
     reduce(state, event, props, effects) {
       const snap = project(state, props);
       switch (event.type) {
+        case 'SYNC_EXTERNAL':
+          return { ...state, value: clampAndStep(event.value, snap.min, snap.max, snap.step) };
         case 'FOCUS':
           return snap.disabled || state.focused ? state : { ...state, focused: true };
         case 'BLUR':

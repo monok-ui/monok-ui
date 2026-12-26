@@ -1,33 +1,6 @@
 import { defineComponent, h, type PropType } from 'vue';
 import { MkBadge } from './primitives.js';
-
-export const MkTextarea = defineComponent({
-  name: 'MkTextarea',
-  props: {
-    modelValue: { type: String, default: '' },
-    placeholder: { type: String, default: undefined },
-    maxLength: { type: Number, default: undefined },
-    rows: { type: Number, default: 3 },
-  },
-  emits: ['update:modelValue'],
-  setup(props, { emit }) {
-    return () =>
-      h('div', { 'data-scope': 'textarea', 'data-part': 'root' }, [
-        h('textarea', {
-          rows: props.rows,
-          value: props.modelValue,
-          placeholder: props.placeholder,
-          maxlength: props.maxLength,
-          'data-scope': 'textarea',
-          'data-part': 'control',
-          onInput: (e: Event) => {
-            const target = e.target as HTMLTextAreaElement | null;
-            if (target) emit('update:modelValue', target.value);
-          },
-        }),
-      ]);
-  },
-});
+export { MkRadioGroup, MkTextarea, type VueRadioOption } from './fields.js';
 
 export const MkTag = defineComponent({
   name: 'MkTag',

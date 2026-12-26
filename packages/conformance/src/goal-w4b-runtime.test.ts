@@ -91,7 +91,7 @@ afterEach(() => {
 
 describe('MUI-P-020: Angular Wave 4 Signals runtime behavior', () => {
   it('supports Slider CVA writeValue/keyboard/disabled without emitting on writeValue', () => {
-    const slider = new MkSliderComponent();
+    const slider = createAngular(MkSliderComponent);
     slider.min = 0;
     slider.max = 100;
     slider.step = 5;
@@ -101,12 +101,12 @@ describe('MUI-P-020: Angular Wave 4 Signals runtime behavior', () => {
 
     slider.writeValue(25);
     expect(slider.bridge.snapshot().value).toBe(25);
-    slider.onKeyDown(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
+    slider.bridge.send({ type: 'STEP', direction: 'inc' });
     expect(slider.bridge.snapshot().value).toBe(30);
     expect(onChange).toHaveBeenLastCalledWith(30);
 
     slider.setDisabledState(true);
-    slider.onKeyDown(new KeyboardEvent('keydown', { key: 'End' }));
+    slider.bridge.send({ type: 'SET_BOUND', bound: 'max' });
     expect(slider.bridge.snapshot().value).toBe(30);
     slider.ngOnDestroy();
   });
@@ -126,7 +126,7 @@ describe('MUI-P-020: Angular Wave 4 Signals runtime behavior', () => {
     expect(sel.bridge.snapshot().value).toBe('g');
     sel.ngOnDestroy();
 
-    const num = new MkNumberInputComponent();
+    const num = createAngular(MkNumberInputComponent);
     num.defaultValue = 2;
     num.max = 3;
     num.ngOnInit();

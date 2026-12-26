@@ -9,10 +9,10 @@ import { getOverlayManager, type OverlayDismissReason } from './overlay-manager.
 const PROPERTIES = new Set(['value', 'checked']);
 
 function write(element: HTMLElement, name: string, value: unknown): void {
-  if (PROPERTIES.has(name) && element.tagName === 'INPUT') {
+  if (PROPERTIES.has(name) && /^(INPUT|TEXTAREA)$/.test(element.tagName)) {
     const input = element as HTMLInputElement;
     if (name === 'checked') input.checked = value === true;
-    else if (input.type === 'checkbox') input.setAttribute('value', String(value ?? 'on'));
+    else if (input.type === 'checkbox' || input.type === 'radio') input.setAttribute('value', String(value ?? 'on'));
     else if (input.value !== String(value ?? '')) input.value = String(value ?? '');
   } else if (value === undefined || value === null || value === false) {
     element.removeAttribute(name);

@@ -142,7 +142,7 @@ describe('Batch 6A React & Vue full parity', () => {
             }),
             h(MkNumberInput, {
               modelValue: qty.value,
-              'onUpdate:modelValue': (v: number) => { qty.value = v; },
+              'onUpdate:modelValue': (v: number | null) => { qty.value = v ?? 0; },
               min: 0,
               max: 10,
             }),

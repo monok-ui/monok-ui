@@ -145,7 +145,7 @@ describe('Batch 4A React, Vue & RN parity', () => {
     await act(async () => {
       incBtn.click();
     });
-    expect(container.querySelector('[role="spinbutton"]')?.textContent).toBe('3');
+    expect((container.querySelector('[role="spinbutton"]') as HTMLInputElement).value).toBe('3');
 
     const holdBtn = container.querySelector('[data-scope="hold-confirm"]') as HTMLButtonElement;
     await act(async () => {

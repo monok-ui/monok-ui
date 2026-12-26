@@ -76,6 +76,134 @@ test.describe('Checkbox and Switch', () => {
   });
 });
 
+test.describe('Textarea', () => {
+  test('grows with its text, counts it, and links its texts', async ({ page }) => {
+    await openScene(page, 'fields');
+    const note = page.getByRole('textbox', { name: 'Note' });
+    await expect(note).toHaveAccessibleDescription('For the kitchen 2 / 60');
+    const height = async () => (await note.boundingBox())!.height;
+    // Three lines of 21px and the padding, even with a single word in it.
+    await expect.poll(height).toBeGreaterThan(75);
+    const before = await height();
+    await note.fill('one\ntwo\nthree\nfour\nfive\nsix');
+    await expect(page.getByText('27 / 60')).toBeVisible();
+    expect(await height()).toBeGreaterThan(before + 30);
+    const reply = page.getByRole('textbox', { name: 'Reply' });
+    await expect(reply).toHaveAttribute('aria-invalid', 'true');
+    await expect(reply).toHaveAccessibleDescription('Write something');
+  });
+
+  test('fits its text again when it gets narrower', async ({ page }) => {
+    await openScene(page, 'fields');
+    const note = page.getByRole('textbox', { name: 'Note' });
+    const height = async () => (await note.boundingBox())!.height;
+    await note.fill('word word word word word word word word word word word word');
+    const wide = await height();
+    await page.setViewportSize({ width: 130, height: 700 });
+    await expect.poll(height).toBeGreaterThan(wide + 20);
+  });
+});
+
+test.describe('RadioGroup', () => {
+  test('selects by row and by arrow key, and skips disabled options', async ({ page }) => {
+    await openScene(page, 'fields');
+    const plan = page.getByRole('radiogroup', { name: 'Plan' });
+    await expect(plan.getByRole('radio', { checked: true })).toHaveCount(0);
+    await plan.getByText('Free').click();
+    await expect(plan.getByRole('radio', { name: 'Free' })).toBeChecked();
+    await plan.getByRole('radio', { name: 'Free' }).focus();
+    await page.keyboard.press('ArrowDown');
+    await expect(plan.getByRole('radio', { name: 'Team' })).toBeChecked();
+    await expect(plan.getByRole('radio', { name: 'Team' })).toHaveAccessibleDescription('Up to ten people');
+    await page.keyboard.press('ArrowDown');
+    await expect(plan.getByRole('radio', { name: 'Free' })).toBeChecked();
+    await expect(log(page)).toHaveText('free|team|free');
+  });
+
+  test('stays on the value the app keeps', async ({ page }) => {
+    await openScene(page, 'fields');
+    const fixed = page.getByRole('radiogroup', { name: 'Fixed' });
+    await fixed.getByText('Team').click();
+    await expect(log(page)).toHaveText('fixed:team');
+    await expect(fixed.getByRole('radio', { name: 'Free' })).toBeChecked();
+    await expect(fixed.getByRole('radio', { name: 'Team' })).not.toBeChecked();
+  });
+});
+
+test.describe('Slider', () => {
+  test('moves by key and by press, and reports the end of a change', async ({ page }) => {
+    await openScene(page, 'fields');
+    const volume = page.getByRole('slider', { name: 'Volume' });
+    await expect(volume).toHaveAttribute('aria-valuetext', '40%');
+    await volume.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(volume).toHaveValue('45');
+    await expect(page.getByText('45%')).toBeVisible();
+    const box = (await volume.boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width - 2, box.y + box.height / 2, { steps: 5 });
+    await expect(volume).toHaveValue('100');
+    await expect(log(page)).not.toContainText('commit:100');
+    await page.mouse.up();
+    await expect(log(page)).toContainText('commit:100');
+  });
+});
+
+test.describe('NumberInput', () => {
+  test('steps, stops at its limits, and corrects what was typed', async ({ page }) => {
+    await openScene(page, 'fields');
+    const guests = page.getByRole('spinbutton', { name: 'Guests' });
+    const group = guests.locator('..');
+    await group.getByRole('button', { name: 'Increase' }).click();
+    await expect(guests).toHaveValue('3');
+    await expect(page.getByTestId('guests')).toHaveText('3');
+    await guests.fill('99');
+    await expect(page.getByTestId('guests')).toHaveText('3');
+    await guests.blur();
+    await expect(guests).toHaveValue('12');
+    await expect(group.getByRole('button', { name: 'Increase' })).toBeDisabled();
+    await guests.fill('abc');
+    await guests.blur();
+    await expect(guests).toHaveValue('12');
+    await guests.press('Home');
+    await expect(page.getByTestId('guests')).toHaveText('1');
+  });
+
+  test('has no rounding errors and submits a plain number', async ({ page }) => {
+    await openScene(page, 'fields');
+    const price = page.getByRole('spinbutton', { name: 'Price' });
+    await expect(price).toHaveValue('0,1');
+    await price.press('ArrowUp');
+    await price.press('ArrowUp');
+    await expect(price).toHaveValue('0,3');
+    await page.getByText('Team').first().click();
+    await price.fill('2,5');
+    await price.press('Enter');
+    await expect(log(page)).toHaveText('team|note=Hi&plan=team&volume=40&guests=2&price=2.5');
+  });
+});
+
+test('fields validate and reset with the form', async ({ page }) => {
+  await openScene(page, 'fields');
+  await page.getByRole('button', { name: 'Submit' }).click();
+  await expect(log(page)).toHaveText('');
+  await page.getByText('Team').first().click();
+  await page.getByRole('textbox', { name: 'Note' }).fill('changed');
+  await page.getByRole('slider', { name: 'Volume' }).press('End');
+  await page.getByRole('spinbutton', { name: 'Price' }).press('ArrowUp');
+  await page.getByRole('button', { name: 'Reset' }).click();
+  await expect(page.getByRole('textbox', { name: 'Note' })).toHaveValue('Hi');
+  await expect(page.getByText('2 / 60')).toBeVisible();
+  await expect(page.getByRole('radiogroup', { name: 'Plan' }).getByRole('radio', { checked: true })).toHaveCount(0);
+  await expect(page.getByRole('slider', { name: 'Volume' })).toHaveValue('40');
+  await expect(page.getByText('40%')).toBeVisible();
+  await expect(page.getByRole('spinbutton', { name: 'Price' })).toHaveValue('0,1');
+  // Everything still follows the controls after a reset.
+  await page.getByRole('slider', { name: 'Volume' }).press('End');
+  await expect(page.getByText('100%')).toBeVisible();
+});
+
 test.describe('Select', () => {
   test('picks with the mouse and closes on an outside press', async ({ page }) => {
     await openScene(page, 'select');
@@ -364,6 +492,7 @@ const openers: Record<string, string | null> = {
   button: null,
   input: null,
   toggles: null,
+  fields: null,
   tabs: null,
   select: '[role="combobox"]',
   combobox: '[role="combobox"]',

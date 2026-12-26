@@ -9,10 +9,14 @@ import {
   DropdownMenu,
   Input,
   MonokProvider,
+  NumberInput,
   Popover,
+  RadioGroup,
   Select,
+  Slider,
   Switch,
   Tabs,
+  Textarea,
   Toaster,
   Tooltip,
   toast,
@@ -23,6 +27,12 @@ const FRUIT = ['Apple', 'Apricot', 'Banana', 'Cherry', 'Durian'].map((label) => 
   label,
   disabled: label === 'Cherry',
 }));
+
+const PLANS = [
+  { value: 'free', label: 'Free' },
+  { value: 'team', label: 'Team', description: 'Up to ten people' },
+  { value: 'big', label: 'Company', disabled: true },
+];
 
 function useLog(): [string[], (entry: string) => void] {
   const [entries, setEntries] = React.useState<string[]>([]);
@@ -104,6 +114,38 @@ const scenes: Record<string, () => React.ReactElement> = {
         <Button type="submit">Submit</Button>
         <Button type="reset">Reset</Button>
         <Log entries={log} />
+      </form>
+    );
+  },
+  fields() {
+    const [log, add] = useLog();
+    const [guests, setGuests] = React.useState<number | null>(2);
+    return (
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          add(new URLSearchParams(new FormData(event.currentTarget) as never).toString());
+        }}
+      >
+        <Textarea name="note" label="Note" description="For the kitchen" maxLength={60} defaultValue="Hi" />
+        <Textarea label="Reply" error="Write something" />
+        <RadioGroup name="plan" label="Plan" required items={PLANS} onValueChange={(value) => add(value)} />
+        <RadioGroup label="Fixed" items={PLANS} value="free" onValueChange={(value) => add(`fixed:${value}`)} />
+        <Slider
+          name="volume"
+          label="Volume"
+          showValue
+          step={5}
+          defaultValue={40}
+          formatValue={(value) => `${value}%`}
+          onValueCommit={(value) => add(`commit:${value}`)}
+        />
+        <NumberInput name="guests" label="Guests" min={1} max={12} value={guests} onValueChange={setGuests} />
+        <NumberInput name="price" label="Price" step={0.1} defaultValue={0.1} decimalSeparator="," />
+        <Button type="submit">Submit</Button>
+        <Button type="reset">Reset</Button>
+        <Log entries={log} />
+        <output data-testid="guests">{guests}</output>
       </form>
     );
   },
