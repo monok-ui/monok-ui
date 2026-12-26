@@ -1,7 +1,7 @@
 # MUI-H-188: Add `<mk-wc-link-rel-badge>` & `<mk-wc-encoding-badge>` (`88 -> 90` Elements)
 
 - **Status:** closed
-- **Commit:** pending-commit
+- **Commit:** 1e87c0b
 - **Type:** fr
 - **Owner:** helium-wave58
 - **Created:** 2026-12-26

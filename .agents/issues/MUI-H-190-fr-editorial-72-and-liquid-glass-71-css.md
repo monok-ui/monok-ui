@@ -1,7 +1,7 @@
 # MUI-H-190: Add `link-rel-badge.css` & `encoding-badge.css` to Editorial (`70 -> 72`) & Liquid Glass (`69 -> 71`)
 
 - **Status:** closed
-- **Commit:** pending-commit
+- **Commit:** 1e87c0b
 - **Type:** fr
 - **Owner:** helium-wave58
 - **Created:** 2026-12-26

@@ -3,7 +3,7 @@
 - **Type:** bug
 - **Status:** closed
 - **Owner:** Parent
-- **Commit:** pending-commit
+- **Commit:** 1e87c0b
 
 ## Fixes
 - `packages/core/src/machines/highlight-match.ts`: map folded UTF-16 offsets back to original `text` indices (fixes `'İ'` U+0130 offset drift) and inspect full Unicode code points for `wholeWord` boundaries.

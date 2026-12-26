@@ -3,7 +3,7 @@
 - **Type:** fr
 - **Status:** closed
 - **Owner:** Parent
-- **Commit:** pending-commit
+- **Commit:** 1e87c0b
 
 ## Standards / Inspiration
 - RFC 9110 §12.5.5 `Vary:` response header parser, merger, and wildcard `*` detector

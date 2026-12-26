@@ -1,7 +1,7 @@
 # MUI-H-191: Interop Demo (`link-encoding-demo.html`) & README Milestone Updates
 
 - **Status:** closed
-- **Commit:** pending-commit
+- **Commit:** 1e87c0b
 - **Type:** docs
 - **Owner:** helium-wave58
 - **Created:** 2026-12-26

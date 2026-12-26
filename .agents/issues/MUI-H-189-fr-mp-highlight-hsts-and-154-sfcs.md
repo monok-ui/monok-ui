@@ -1,7 +1,7 @@
 # MUI-H-189: Add `@monok-ui/mp` `highlight-match`, `hsts-header`, & 4 Easycom SFCs (`65 -> 67` Modules, `150 -> 154` SFCs)
 
 - **Status:** closed
-- **Commit:** pending-commit
+- **Commit:** 1e87c0b
 - **Type:** fr
 - **Owner:** helium-wave58
 - **Created:** 2026-12-26

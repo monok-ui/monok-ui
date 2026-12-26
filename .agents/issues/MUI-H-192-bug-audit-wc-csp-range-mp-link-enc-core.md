@@ -1,7 +1,7 @@
 # MUI-H-192: Edge Audit for `wc/csp-audit-badge`, `wc/range-header-badge`, `mp/link-header`, `mp/content-encoding`, & Read-Only `core`
 
 - **Status:** closed
-- **Commit:** pending-commit
+- **Commit:** 1e87c0b
 - **Type:** bug
 - **Owner:** helium-wave58
 - **Created:** 2026-12-26
