@@ -564,5 +564,9 @@ public final class MonokRnNativeModule: Module {
         Function("parseCacheControlMaxAge") { (headerValue: String) -> Int? in
             return MonokHttpHeaderService.parseCacheControlMaxAge(headerValue)
         }
+
+        Function("matchesIfNoneMatch") { (header: String, currentETag: String) -> Bool in
+            return MonokETagService.matchesIfNoneMatch(header: header, currentETag: currentETag)
+        }
     }
 }

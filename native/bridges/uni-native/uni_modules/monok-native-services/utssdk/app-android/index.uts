@@ -89,7 +89,8 @@ import {
   ParseRetryAfterSeconds,
   ParseJsonPointer,
   EncodeBase64UrlUtf8,
-  ParseCacheControlMaxAge
+  ParseCacheControlMaxAge,
+  MatchesIfNoneMatch
 } from '../interface.uts';
 import MonokHapticsService from 'monok.core.MonokHapticsService';
 import MonokHapticStyleKt from 'monok.core.MonokHapticStyle';
@@ -140,6 +141,7 @@ import MonokRetryAfterService from 'monok.core.MonokRetryAfterService';
 import MonokJsonPointerService from 'monok.core.MonokJsonPointerService';
 import MonokBase64UrlService from 'monok.core.MonokBase64UrlService';
 import MonokHttpHeaderService from 'monok.core.MonokHttpHeaderService';
+import MonokETagService from 'monok.core.MonokETagService';
 import MonokThemePayloadKt from 'monok.core.MonokThemePayload';
 
 function mapDismissReason(reason: ActionSheetDismissReasonKt): ActionSheetDismissReason {
@@ -742,4 +744,8 @@ export const encodeBase64UrlUtf8: EncodeBase64UrlUtf8 = function (raw: string): 
 
 export const parseCacheControlMaxAge: ParseCacheControlMaxAge = function (headerValue: string): number | null {
   return MonokHttpHeaderService.parseCacheControlMaxAge(headerValue);
+};
+
+export const matchesIfNoneMatch: MatchesIfNoneMatch = function (header: string, currentETag: string): boolean {
+  return MonokETagService.matchesIfNoneMatch(header, currentETag);
 };

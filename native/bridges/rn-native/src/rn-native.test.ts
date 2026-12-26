@@ -29,6 +29,7 @@ import {
   parseNativeRetryAfterSeconds,
   parseNativeJsonPointer,
   parseNativeCacheControlMaxAge,
+  matchesNativeIfNoneMatch,
   parseSafeDeepLink,
   parseStrictIsoDate,
   presentNativeActionSheet,
@@ -923,5 +924,12 @@ describe('@monok-ui/rn-native', () => {
     expect(parseNativeCacheControlMaxAge('private, no-store, max-age=60', null)).toBeNull();
     expect(parseNativeCacheControlMaxAge('max-age=60\r\nX-Evil: 1', null)).toBeNull();
     expect(parseNativeCacheControlMaxAge('max-age=-5', null)).toBeNull();
+  });
+
+  it('matches RFC 9110 ETags and If-None-Match headers identically to MonokETagService (#40)', () => {
+    expect(matchesNativeIfNoneMatch('"x", W/"v1"', '"v1"', null)).toBe(true);
+    expect(matchesNativeIfNoneMatch('*', '"v1"', null)).toBe(true);
+    expect(matchesNativeIfNoneMatch('"x", "y"', '"v1"', null)).toBe(false);
+    expect(matchesNativeIfNoneMatch('w/"v1"', '"v1"', null)).toBe(false);
   });
 });

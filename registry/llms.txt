@@ -4,7 +4,7 @@
 > Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
 
 Generated: 2026-12-26T00:00:00.000Z
-Total Indexed Items: 222
+Total Indexed Items: 226
 
 ## AI Discovery & Installation
 
@@ -125,6 +125,14 @@ Total Indexed Items: 222
 - Avoid when: Step-by-step wizard progress (use Wizard) or tab switching (use Tabs)
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios:fabric (package, preview)
 - Manifest: `manifests/breadcrumbs-fieldset.manifest.json`
+
+### @monok/button-group (ButtonGroup v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Zero-DOM ButtonGroup enforcing WCAG 2.2 SC 2.5.8 target size (>=24px), required aria-label on role='group', attached border-collapsing RTL seams, and roving focus index.
+- Use when: Clustering related actions or segmented toolbar buttons with attached borders
+- Avoid when: Single-value mutually exclusive selection (use segment-group or radio-group)
+- Targets: react/web (package, preview); react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/button-group.manifest.json`
 
 ### @monok/byte-format (Byte Format & Storage Quota Summary v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -350,6 +358,14 @@ Total Indexed Items: 222
 - Targets: react/web (source, preview); vue/web (source, preview)
 - Manifest: `manifests/env-var-row.manifest.json`
 
+### @monok/etag (RFC 9110 ETag & If-None-Match v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Zero-DOM ES2022 RFC 9110 ETag parser, weak-comparison helper, and If-None-Match wildcard/list matcher mirroring MonokETagService (#40).
+- Use when: Checking conditional GET cache validity with strong or weak ETags across Web, RN, and mini-programs
+- Avoid when: Parsing Cache-Control max-age or Content-Disposition headers (use @monok/http-header)
+- Targets: react/web (package, preview)
+- Manifest: `manifests/etag.manifest.json`
+
 ### @monok/external-link-rel (Smart External Link Rel Resolver v0.1.0)
 - Tier: `official` | License: `MIT`
 - Summary: Zero-DOM ES2022 anchor rel resolver adding noopener on target=_blank while making noreferrer/ugc opt-in so trusted outbound analytics stay intact.
@@ -453,6 +469,14 @@ Total Indexed Items: 222
 - Avoid when: Touch-only mobile Mini-Programs without hardware keyboards
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/hotkeys.manifest.json`
+
+### @monok/http-header (HTTP Header & Cache-Control Utilities v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Zero-DOM RFC 9110 HTTP header validator (CRLF injection guard, tchar names), Cache-Control max-age parser, safe Content-Disposition filename extractor, and HttpCacheBadge adapters.
+- Use when: Auditing HTTP response headers, download filenames, or caching telemetry in SaaS dashboards
+- Avoid when: Matching HTTP ETag lists natively (use MonokETagService)
+- Targets: react/web (package, preview); react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/http-header.manifest.json`
 
 ### @monok/i18n-provider (Monok I18n & RTL Direction Provider v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/i18n@1.0.0`
@@ -1773,6 +1797,14 @@ Total Indexed Items: 222
 - Avoid when: Individual delivery attempt logs (use @community/webhook-delivery-row) or signing secrets (use @community/webhook-secret-card)
 - Targets: react/web (source, preview); vue/web (source, preview)
 - Manifest: `manifests/webhook-endpoint-card.manifest.json`
+
+### @community/webhook-retry-timeline (Webhook Retry Timeline v0.1.0)
+- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: 41st independent community template: zero-core-coupling webhook retry timeline listing attempt numbers, HTTP status codes, backoff delays, and timestamps.
+- Use when: Rendering outbound webhook retry diagnostics and delivery audit history
+- Avoid when: Computing retry backoff math (use @monok/retry-backoff)
+- Targets: react/web (source, preview); vue/web (source, preview)
+- Manifest: `manifests/webhook-retry-timeline.manifest.json`
 
 ### @community/webhook-secret-card (Webhook Secret Card v0.1.0)
 - Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`

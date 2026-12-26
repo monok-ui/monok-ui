@@ -411,6 +411,7 @@ export interface MonokRnNativeModuleInterface {
   parseJsonPointer?(pointer: string): string[] | null;
   encodeBase64UrlUtf8?(raw: string): string;
   parseCacheControlMaxAge?(headerValue: string): number | null;
+  matchesIfNoneMatch?(header: string, currentETag: string): boolean;
   addListener?(
     eventName: 'onActionSheetEvent',
     listener: (event: ActionSheetEvent) => void
@@ -1934,4 +1935,39 @@ export function parseNativeCacheControlMaxAge(
     }
   }
   return null;
+}
+
+function parseRnETag(raw: string): string | null {
+  let s = raw.trim();
+  if (!s) return null;
+  if (s.startsWith('W/')) s = s.slice(2);
+  if (s.length < 2 || !s.startsWith('"') || !s.endsWith('"')) return null;
+  const inner = s.slice(1, -1);
+  for (let i = 0; i < inner.length; i += 1) {
+    const code = inner.charCodeAt(i);
+    if (code === 0x22 || code === 0x5c || code < 0x21 || code === 0x7f) return null;
+  }
+  return inner;
+}
+
+/**
+ * Pure RFC 9110 `If-None-Match` weak matcher matching `MonokETagService` (#40 milestone).
+ */
+export function matchesNativeIfNoneMatch(
+  header: string,
+  currentETag: string,
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+): boolean {
+  if (isNativeServiceAvailable(bridge) && bridge?.matchesIfNoneMatch) {
+    try {
+      return bridge.matchesIfNoneMatch(header, currentETag);
+    } catch {
+      // Fall through to pure JS matcher.
+    }
+  }
+  const h = header.trim();
+  if (h === '*') return true;
+  const current = parseRnETag(currentETag);
+  if (current === null) return false;
+  return h.split(',').some((part) => parseRnETag(part) === current);
 }

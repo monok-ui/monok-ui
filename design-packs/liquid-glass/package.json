@@ -67,7 +67,9 @@
     "./duration-badge.css": "./dist/duration-badge.css",
     "./version-badge.css": "./dist/version-badge.css",
     "./json-path-pill.css": "./dist/json-path-pill.css",
-    "./external-link.css": "./dist/external-link.css"
+    "./external-link.css": "./dist/external-link.css",
+    "./encoded-token-pill.css": "./dist/encoded-token-pill.css",
+    "./csp-nonce-badge.css": "./dist/csp-nonce-badge.css"
   },
   "files": [
     "dist",

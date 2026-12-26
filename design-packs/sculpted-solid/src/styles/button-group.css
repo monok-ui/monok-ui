@@ -1,0 +1,59 @@
+/* Sculpted Solid — Wave 70a: ButtonGroup (61 CSS modules, zero-blur, WCAG 2.2 >=24px, RTL logical CSS) */
+
+[data-mk-design="solid"] [data-scope="button-group"][data-part="root"] {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 6px;
+}
+
+[data-mk-design="solid"] [data-scope="button-group"][data-part="root"][data-orientation="vertical"] {
+  flex-direction: column;
+}
+
+[data-mk-design="solid"] [data-scope="button-group"][data-part="root"][data-attached="true"] {
+  gap: 0;
+}
+
+[data-mk-design="solid"] [data-scope="button-group"][data-part="root"][data-attached="true"] > button {
+  min-block-size: 32px;
+  min-inline-size: 32px;
+  border-radius: 0;
+}
+
+[data-mk-design="solid"] [data-scope="button-group"][data-part="root"][data-orientation="horizontal"][data-attached="true"] > button:first-child {
+  border-start-start-radius: var(--mk-solid-radius-control, 12px);
+  border-end-start-radius: var(--mk-solid-radius-control, 12px);
+}
+
+[data-mk-design="solid"] [data-scope="button-group"][data-part="root"][data-orientation="horizontal"][data-attached="true"] > button:last-child {
+  border-start-end-radius: var(--mk-solid-radius-control, 12px);
+  border-end-end-radius: var(--mk-solid-radius-control, 12px);
+}
+
+[data-mk-design="solid"] [data-scope="button-group"][data-part="root"][data-orientation="horizontal"][data-attached="true"] > button + button {
+  margin-inline-start: -1px;
+}
+
+[data-mk-design="solid"] [data-scope="button-group"][data-part="root"][data-orientation="vertical"][data-attached="true"] > button:first-child {
+  border-start-start-radius: var(--mk-solid-radius-control, 12px);
+  border-start-end-radius: var(--mk-solid-radius-control, 12px);
+}
+
+[data-mk-design="solid"] [data-scope="button-group"][data-part="root"][data-orientation="vertical"][data-attached="true"] > button:last-child {
+  border-end-start-radius: var(--mk-solid-radius-control, 12px);
+  border-end-end-radius: var(--mk-solid-radius-control, 12px);
+}
+
+[data-mk-design="solid"] [data-scope="button-group"][data-part="root"][data-orientation="vertical"][data-attached="true"] > button + button {
+  margin-block-start: -1px;
+}
+
+[data-mk-design="solid"] [data-scope="button-group"][data-part="root"][data-disabled="true"] {
+  opacity: 0.56;
+}
+
+@media (forced-colors: active) {
+  [data-mk-design="solid"] [data-scope="button-group"][data-part="root"] > button {
+    border: 1px solid ButtonText;
+  }
+}

@@ -562,6 +562,18 @@
     "./spinner": {
       "types": "./dist/machines/spinner.d.ts",
       "import": "./dist/machines/spinner.js"
+    },
+    "./button-group": {
+      "types": "./dist/machines/button-group.d.ts",
+      "import": "./dist/machines/button-group.js"
+    },
+    "./http-header": {
+      "types": "./dist/machines/http-header.d.ts",
+      "import": "./dist/machines/http-header.js"
+    },
+    "./etag": {
+      "types": "./dist/machines/etag.d.ts",
+      "import": "./dist/machines/etag.js"
     }
   },
   "scripts": {

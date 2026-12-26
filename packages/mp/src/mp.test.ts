@@ -19,6 +19,7 @@ import {
   createMpDisclosureGroupModel,
   createMpGridListModel,
   createMpInlineConfirmModel,
+  createMpInputGroupModel,
   createMpJsonTreeModel,
   createMpMarqueeModel,
   createMpNavigationRailModel,
@@ -30,6 +31,7 @@ import {
   createMpSegmentGroupModel,
   createMpSelectionModel,
   createMpShortcutRecorderModel,
+  createMpSpinnerModel,
   createMpSplitButtonModel,
   createMpStepQueueModel,
   createMpStepsProgressModel,
@@ -3795,5 +3797,123 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
       rawByteLength: 15,
       reason: 'insufficient_entropy',
     });
+  });
+
+  it('tracks focus, controlled/uncontrolled value, flags, and clear eligibility in createMpInputGroupModel', () => {
+    const changes: string[] = [];
+    const clears: number[] = [];
+    const model = createMpInputGroupModel({
+      defaultValue: 'hello',
+      clearable: true,
+      hasPrefix: true,
+      hasSuffix: false,
+      onValueChange: (val) => changes.push(val),
+      onClear: () => clears.push(clears.length + 1),
+    });
+
+    expect(model.getSnapshot()).toEqual({
+      value: 'hello',
+      focused: false,
+      disabled: false,
+      readOnly: false,
+      invalid: false,
+      filled: true,
+      showClear: true,
+      hasPrefix: true,
+      hasSuffix: false,
+    });
+
+    expect(model.focus()).toBe(true);
+    expect(model.getSnapshot().focused).toBe(true);
+    expect(model.setValue('world')).toBe(true);
+    expect(model.getSnapshot().value).toBe('world');
+    expect(changes).toEqual(['world']);
+
+    // ReadOnly hides clear and blocks mutations
+    expect(model.setFlags({ readOnly: true, invalid: true })).toBe(true);
+    expect(model.getSnapshot().showClear).toBe(false);
+    expect(model.getSnapshot().invalid).toBe(true);
+    expect(model.setValue('nope')).toBe(false);
+    expect(model.clear()).toBe(false);
+
+    // Disabled clears focus and blocks focus/mutations
+    expect(model.setFlags({ readOnly: false, disabled: true })).toBe(true);
+    expect(model.getSnapshot().focused).toBe(false);
+    expect(model.focus()).toBe(false);
+
+    expect(model.setFlags({ disabled: false })).toBe(true);
+    expect(model.clear()).toBe(true);
+    expect(model.getSnapshot().value).toBe('');
+    expect(model.getSnapshot().filled).toBe(false);
+    expect(model.getSnapshot().showClear).toBe(false);
+    expect(clears).toEqual([1]);
+    expect(changes).toEqual(['world', '']);
+
+    // Controlled value delegates updates without mutating internal snapshot
+    const ctrlChanges: string[] = [];
+    const ctrl = createMpInputGroupModel({
+      value: 'locked',
+      clearable: true,
+      onValueChange: (val) => ctrlChanges.push(val),
+    });
+    expect(ctrl.setValue('next')).toBe(true);
+    expect(ctrl.getSnapshot().value).toBe('locked');
+    expect(ctrl.clear()).toBe(true);
+    expect(ctrl.getSnapshot().value).toBe('locked');
+    expect(ctrlChanges).toEqual(['next', '']);
+  });
+
+  it('guards delayed phase transitions with monotonic opSeq and deterministic advance in createMpSpinnerModel', () => {
+    const spinner = createMpSpinnerModel({ loading: false, delayMs: 250, label: '  Saving  ' });
+    expect(spinner.getSnapshot()).toEqual({
+      loading: false,
+      phase: 'idle',
+      visible: false,
+      label: 'Saving',
+      reducedMotion: false,
+      role: undefined,
+      ariaLive: undefined,
+      opSeq: 0,
+      remainingDelayMs: 0,
+    });
+
+    const seq1 = spinner.setLoading(true);
+    expect(spinner.getSnapshot().phase).toBe('waiting');
+    expect(spinner.getSnapshot().visible).toBe(false);
+    expect(spinner.getSnapshot().role).toBeUndefined();
+    expect(spinner.getSnapshot().remainingDelayMs).toBe(250);
+
+    // Cancel before delay finishes -> stale timer opSeq must be ignored
+    const cancelSeq = spinner.setLoading(false);
+    expect(cancelSeq).toBeGreaterThan(seq1);
+    expect(spinner.fireDelayTimer(seq1)).toBe(false);
+    expect(spinner.getSnapshot().phase).toBe('idle');
+
+    // Start new delayed load and advance deterministically
+    const seq2 = spinner.setLoading(true);
+    expect(spinner.advance(Number.NaN)).toBe(false);
+    expect(spinner.advance(-50)).toBe(false);
+    expect(spinner.advance(100)).toBe(false);
+    expect(spinner.getSnapshot().remainingDelayMs).toBe(150);
+    expect(spinner.fireDelayTimer(seq1)).toBe(false);
+    expect(spinner.advance(150)).toBe(true);
+    expect(spinner.getSnapshot()).toMatchObject({
+      loading: true,
+      phase: 'visible',
+      visible: true,
+      role: 'status',
+      ariaLive: 'polite',
+      opSeq: seq2,
+      remainingDelayMs: 0,
+    });
+
+    // Zero delay shows immediately; non-finite delay falls back to 0
+    spinner.reset();
+    spinner.setLoading(true, Number.NaN);
+    expect(spinner.getSnapshot().phase).toBe('visible');
+    expect(spinner.setLabel('   ')).toBe(true);
+    expect(spinner.getSnapshot().label).toBe('Loading');
+    expect(spinner.setReducedMotion(true)).toBe(true);
+    expect(spinner.getSnapshot().reducedMotion).toBe(true);
   });
 });

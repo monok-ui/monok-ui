@@ -50,3 +50,5 @@ export * from './duration-format.js';
 export * from './semver-2.js';
 export * from './base64-url.js';
 export * from './csp-nonce.js';
+export * from './input-group.js';
+export * from './spinner.js';

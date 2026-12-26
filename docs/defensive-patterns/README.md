@@ -114,3 +114,10 @@ Hard-won cross-platform invariants and failure modes for Monok UI. Read before m
 - **Bridge import audits (`MUI-P-317`)**: Whenever adding a new `Monok*Service` module, verify top-level imports match usage in `MonokRnNativeModule.kt`, `utssdk/app-ios/index.uts`, and `utssdk/app-android/index.uts`.
 - **React Native test helper name**: Use `setRnPrimitives(...)` (not `registerRnPrimitives`) from `@monok-ui/react-native` and restore `setRnPrimitives(null)` after SSR tests.
 - **V8 `Date.parse('-5')` trap (`retry-after.ts`)**: Node/V8 parses `'-5'` as May 1, 2001 instead of `NaN`. Always reject `/^[+-]?\d+(?:\.\d+)?$/` before falling through from RFC 9110 `delta-seconds` to `Date.parse(...)`.
+
+## 14. Wave 69–70 Hard-Won Gotchas (Segmented Scope, SemVer Build IDs & RFC 6901 Escapes)
+
+- **Segmented button selector contract (`website/index.html`)**: Design Pack CSS targets `[data-mk-design="solid"] [data-scope="segmented"][data-part="item"]`, requiring `data-scope="segmented"` on every child `<button>` — omitting it reverts toggles to native browser buttons inside a rounded groove.
+- **SemVer 2.0.0 empty build identifiers (`MUI-P-356` / `MUI-P-362`)**: Checking only trailing `+` misses `1.2.3+build..1`, `1.2.3+build.`, and `1.2.3+.build`. Always reject `build.split('.').some((id) => id.length === 0)` across Core, Swift, Kotlin, WC, MP, RN, and UTS.
+- **RFC 6901 strict `~` escapes (`json-pointer.ts`)**: Unescaped `~` or sequences other than `~0`/`~1` (e.g., `~2`, trailing `~`) must be rejected with `/~(?![01])/` before unescaping.
+- **Design Pack vs Color Theme taxonomy**: `Sculpted Solid`'s `crisp`, `matte`, and `warm` share identical spacing, typography, elevation formulas, and motion curves — present them clearly as **color themes** under `Sculpted Solid`, distinct from structural Design Packs (`Sculpted Solid`, `Editorial`, `Liquid Glass`).

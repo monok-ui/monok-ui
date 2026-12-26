@@ -205,9 +205,9 @@ if (fs.existsSync(htmlPath)) {
     'Missing #pack-compare-strip',
   );
   for (const [packId, label, spec] of [
-    ['sculpted-solid', 'Sculpted Solid', '60 CSS · zero-blur'],
-    ['editorial', 'Editorial', '58 CSS · zero-blur'],
-    ['liquid-glass', 'Liquid Glass', '57 CSS · optical + fallbacks'],
+    ['sculpted-solid', 'Sculpted Solid', '62 CSS · zero-blur'],
+    ['editorial', 'Editorial', '60 CSS · zero-blur'],
+    ['liquid-glass', 'Liquid Glass', '59 CSS · optical + fallbacks'],
   ]) {
     check(
       `pack compare card ${packId}`,
@@ -424,17 +424,17 @@ if (fs.existsSync(appJsPath)) {
     'Missing localized sort strings or safe textContent updates',
   );
   check(
-    'pack compare live specs synced to 60 / 58 / 57 in app.js',
-    js.includes("packSolidSpec: '60 CSS · zero-blur'") &&
-      js.includes("packSolidSpec: '60 CSS · 零模糊'") &&
-      js.includes("packSolidSpec: '60 CSS · بدون تمويه'") &&
-      js.includes("packEditorialSpec: '58 CSS · zero-blur'") &&
-      js.includes("packEditorialSpec: '58 CSS · 零模糊'") &&
-      js.includes("packEditorialSpec: '58 CSS · بدون تمويه'") &&
-      js.includes("packGlassSpec: '57 CSS · optical + fallbacks'") &&
-      js.includes("packGlassSpec: '57 CSS · 光学 + 降级'") &&
-      js.includes("packGlassSpec: '57 CSS · بصري + بدائل'"),
-    'Missing synced 60/58/57 design-pack spec strings in app.js',
+    'pack compare live specs synced to 62 / 60 / 59 in app.js',
+    js.includes("packSolidSpec: '62 CSS · zero-blur'") &&
+      js.includes("packSolidSpec: '62 CSS · 零模糊'") &&
+      js.includes("packSolidSpec: '62 CSS · بدون تمويه'") &&
+      js.includes("packEditorialSpec: '60 CSS · zero-blur'") &&
+      js.includes("packEditorialSpec: '60 CSS · 零模糊'") &&
+      js.includes("packEditorialSpec: '60 CSS · بدون تمويه'") &&
+      js.includes("packGlassSpec: '59 CSS · optical + fallbacks'") &&
+      js.includes("packGlassSpec: '59 CSS · 光学 + 降级'") &&
+      js.includes("packGlassSpec: '59 CSS · بصري + بدائل'"),
+    'Missing synced 62/60/59 design-pack spec strings in app.js',
   );
   check(
     'detail modal accessible Tab/Shift+Tab focus trap and focus restore in app.js',
@@ -683,9 +683,9 @@ for (const interopFile of [
 
 // 5f. Verify design pack dist component counts match compare strip
 for (const [packDir, expectedCount, allowHigher] of [
-  ['sculpted-solid', 60, true],
-  ['editorial', 58, false],
-  ['liquid-glass', 57, false],
+  ['sculpted-solid', 62, true],
+  ['editorial', 60, false],
+  ['liquid-glass', 59, false],
 ]) {
   const distPath = path.join(repoRoot, 'design-packs', packDir, 'dist');
   if (fs.existsSync(distPath)) {
@@ -966,13 +966,13 @@ if (fs.existsSync(mpSrcDir)) {
       );
     }
   }
-  check('mp src module count == 53', mpSrcFiles.length === 53, `Found ${mpSrcFiles.length}`);
+  check('mp src module count == 55', mpSrcFiles.length === 55, `Found ${mpSrcFiles.length}`);
 }
 
 const mpSfcDir = path.join(repoRoot, 'packages', 'mp', 'sfc');
 if (fs.existsSync(mpSfcDir)) {
   const sfcCount = fs.readdirSync(mpSfcDir).filter((f) => f.endsWith('.vue')).length;
-  check('mp easycom SFC count == 126', sfcCount === 126, `Found ${sfcCount}`);
+  check('mp easycom SFC count == 130', sfcCount === 130, `Found ${sfcCount}`);
 }
 
 const wcSrcDir = path.join(repoRoot, 'packages', 'wc', 'src');
@@ -980,7 +980,7 @@ if (fs.existsSync(wcSrcDir)) {
   const wcRegisterCount = fs
     .readdirSync(wcSrcDir)
     .filter((f) => f.endsWith('-register.ts')).length;
-  check('wc Light DOM element count == 76', wcRegisterCount === 76, `Found ${wcRegisterCount}`);
+  check('wc Light DOM element count == 78', wcRegisterCount === 78, `Found ${wcRegisterCount}`);
 }
 
 // 6. Validate ../registry/index.json and manifest references

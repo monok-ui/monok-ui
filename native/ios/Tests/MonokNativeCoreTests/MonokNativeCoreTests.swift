@@ -720,6 +720,9 @@ final class MonokNativeCoreTests: XCTestCase {
         XCTAssertNil(MonokSemverService.compare("bad", "1.0.0"))
         XCTAssertNil(MonokSemverService.parse("1.2.3-"))
         XCTAssertNil(MonokSemverService.parse("1.2.3+"))
+        XCTAssertNil(MonokSemverService.parse("1.2.3+build..1"))
+        XCTAssertNil(MonokSemverService.parse("1.2.3+build."))
+        XCTAssertNil(MonokSemverService.parse("1.2.3+.build"))
     }
 
     func testRetryAfterServiceParsesAndClampsDeltaSeconds() {
@@ -757,5 +760,16 @@ final class MonokNativeCoreTests: XCTestCase {
         XCTAssertEqual(MonokHttpHeaderService.parseCacheControlMaxAge("public, max-age=300"), 300)
         XCTAssertNil(MonokHttpHeaderService.parseCacheControlMaxAge("private, no-store, max-age=60"))
         XCTAssertNil(MonokHttpHeaderService.parseCacheControlMaxAge("max-age=-5"))
+    }
+
+    func testETagServiceParsesWeakAndMatchesIfNoneMatch() {
+        XCTAssertEqual(MonokETagService.parse("W/\"abc123\""), MonokParsedETag(opaqueTag: "abc123", isWeak: true))
+        XCTAssertEqual(MonokETagService.parse("\"abc123\""), MonokParsedETag(opaqueTag: "abc123", isWeak: false))
+        XCTAssertNil(MonokETagService.parse("w/\"abc\""))
+        XCTAssertNil(MonokETagService.parse("abc"))
+        XCTAssertTrue(MonokETagService.matchesWeak("W/\"v1\"", "\"v1\""))
+        XCTAssertTrue(MonokETagService.matchesIfNoneMatch(header: "\"x\", W/\"v1\"", currentETag: "\"v1\""))
+        XCTAssertTrue(MonokETagService.matchesIfNoneMatch(header: "*", currentETag: "\"v1\""))
+        XCTAssertFalse(MonokETagService.matchesIfNoneMatch(header: "\"x\", \"y\"", currentETag: "\"v1\""))
     }
 }

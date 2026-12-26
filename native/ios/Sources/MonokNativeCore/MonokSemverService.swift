@@ -32,6 +32,9 @@ public final class MonokSemverService: Sendable {
         if buildSplit.count > 1 && buildSplit[1].isEmpty { return nil }
         let coreAndPre = String(buildSplit[0])
         let build = buildSplit.count > 1 ? String(buildSplit[1]) : nil
+        if let b = build, b.split(separator: ".", omittingEmptySubsequences: false).contains(where: { $0.isEmpty }) {
+            return nil
+        }
 
         let preSplit = coreAndPre.split(separator: "-", maxSplits: 1, omittingEmptySubsequences: false)
         if preSplit.count > 1 && preSplit[1].isEmpty { return nil }

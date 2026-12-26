@@ -24,6 +24,7 @@ object MonokSemverService {
         if (plusIdx >= 0 && plusIdx + 1 == s.length) return null
         val coreAndPre = if (plusIdx >= 0) s.substring(0, plusIdx) else s
         val build = if (plusIdx >= 0) s.substring(plusIdx + 1) else null
+        if (build != null && build.split('.').any { it.isEmpty() }) return null
 
         val dashIdx = coreAndPre.indexOf('-')
         if (dashIdx >= 0 && dashIdx + 1 == coreAndPre.length) return null

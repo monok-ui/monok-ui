@@ -51,6 +51,7 @@ import monok.core.MonokRetryAfterService
 import monok.core.MonokJsonPointerService
 import monok.core.MonokBase64UrlService
 import monok.core.MonokHttpHeaderService
+import monok.core.MonokETagService
 import monok.core.OrientationLock
 import monok.core.MonokShareService
 import monok.core.OpenUrlRequest
@@ -606,6 +607,10 @@ class MonokRnNativeModule : Module() {
 
         Function("parseCacheControlMaxAge") { headerValue: String ->
             MonokHttpHeaderService.parseCacheControlMaxAge(headerValue)
+        }
+
+        Function("matchesIfNoneMatch") { header: String, currentETag: String ->
+            MonokETagService.matchesIfNoneMatch(header, currentETag)
         }
     }
 }

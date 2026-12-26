@@ -81,6 +81,8 @@ import {
   ParseRetryAfterSeconds,
   ParseJsonPointer,
   EncodeBase64UrlUtf8,
+  ParseCacheControlMaxAge,
+  MatchesIfNoneMatch,
   ParseCacheControlMaxAge
 } from '../interface.uts';
 
@@ -714,6 +716,45 @@ export const encodeBase64UrlUtf8: EncodeBase64UrlUtf8 = function (raw: string): 
     if (h2) out += alpha[v & 63];
   }
   return out;
+};
+
+export const parseCacheControlMaxAge: ParseCacheControlMaxAge = function (headerValue: string): number | null {
+  if (/[\r\n\0\x7f]/.test(headerValue)) return null;
+  for (let i = 0; i < headerValue.length; i++) {
+    const code = headerValue.charCodeAt(i);
+    if (code < 0x20 && code !== 0x09) return null;
+  }
+  const parts = headerValue.split(',').map((p) => p.trim().toLowerCase());
+  if (parts.indexOf('no-store') >= 0) return null;
+  for (const part of parts) {
+    if (part.startsWith('max-age=')) {
+      const raw = part.slice(8);
+      if (!/^\d+$/.test(raw)) return null;
+      const n = Number(raw);
+      return Number.isSafeInteger(n) ? n : null;
+    }
+  }
+  return null;
+};
+
+export const matchesIfNoneMatch: MatchesIfNoneMatch = function (header: string, currentETag: string): boolean {
+  const parse = (raw: string): string | null => {
+    let s = raw.trim();
+    if (!s) return null;
+    if (s.startsWith('W/')) s = s.slice(2);
+    if (s.length < 2 || !s.startsWith('"') || !s.endsWith('"')) return null;
+    const inner = s.slice(1, -1);
+    for (let i = 0; i < inner.length; i++) {
+      const code = inner.charCodeAt(i);
+      if (code === 0x22 || code === 0x5c || code < 0x21 || code === 0x7f) return null;
+    }
+    return inner;
+  };
+  const h = header.trim();
+  if (h === '*') return true;
+  const current = parse(currentETag);
+  if (current === null) return false;
+  return h.split(',').some((part) => parse(part) === current);
 };
 
 export const parseCacheControlMaxAge: ParseCacheControlMaxAge = function (headerValue: string): number | null {

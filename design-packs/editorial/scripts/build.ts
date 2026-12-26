@@ -5454,6 +5454,132 @@ const externalLinkCss = `@layer monok.components {
 }
 `;
 
+const encodedTokenPillCss = `@layer monok.components {
+  [data-mk-design="editorial"] [data-scope="encoded-token-pill"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-inline-size: 100%;
+    padding-block: 3px;
+    padding-inline: 9px;
+    border: 1px solid var(--mk-editorial-border);
+    border-radius: var(--mk-editorial-radius-badge);
+    background: var(--mk-editorial-surface);
+    color: var(--mk-editorial-fg-primary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: var(--mk-editorial-text-xs);
+    line-height: 1.4;
+    white-space: nowrap;
+    transition: border-color var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet);
+  }
+
+  [data-mk-design="editorial"] [data-scope="encoded-token-pill"][data-mode="decode"] {
+    border-color: var(--mk-editorial-accent);
+    background: var(--mk-editorial-accent-soft);
+  }
+
+  [data-mk-design="editorial"] [data-scope="encoded-token-pill"][data-valid="false"],
+  [data-mk-design="editorial"] [data-scope="encoded-token-pill"][data-empty="true"] {
+    border-style: dashed;
+    background: var(--mk-editorial-well);
+    color: var(--mk-editorial-fg-muted);
+  }
+
+  [data-mk-design="editorial"] [data-scope="encoded-token-pill"] [data-part="key"] {
+    color: var(--mk-editorial-fg-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  [data-mk-design="editorial"] [data-scope="encoded-token-pill"] [data-part="value"] {
+    color: inherit;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="editorial"] [data-scope="encoded-token-pill"][data-part="root"] {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="editorial"] [data-scope="encoded-token-pill"][data-part="root"],
+    [data-mk-design="editorial"] [data-scope="encoded-token-pill"][data-mode="decode"],
+    [data-mk-design="editorial"] [data-scope="encoded-token-pill"][data-valid="false"],
+    [data-mk-design="editorial"] [data-scope="encoded-token-pill"][data-empty="true"] {
+      background: Canvas;
+      color: CanvasText;
+      border-color: ButtonText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="encoded-token-pill"] [data-part="key"] {
+      color: CanvasText;
+    }
+  }
+}
+`;
+
+const cspNonceBadgeCss = `@layer monok.components {
+  [data-mk-design="editorial"] [data-scope="csp-nonce-badge"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding-block: 3px;
+    padding-inline: 9px;
+    border: 1px solid var(--mk-editorial-border);
+    border-radius: var(--mk-editorial-radius-badge);
+    background: var(--mk-editorial-surface);
+    color: var(--mk-editorial-fg-primary);
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: var(--mk-editorial-text-xs);
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+    transition: border-color var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet);
+  }
+
+  [data-mk-design="editorial"] [data-scope="csp-nonce-badge"][data-valid="true"] {
+    border-color: var(--mk-editorial-success-background);
+    background: var(--mk-editorial-success-soft);
+    color: var(--mk-editorial-success-text);
+  }
+
+  [data-mk-design="editorial"] [data-scope="csp-nonce-badge"][data-valid="false"] {
+    border-color: var(--mk-editorial-danger-background);
+    background: var(--mk-editorial-danger-soft);
+    color: var(--mk-editorial-danger-text);
+  }
+
+  [data-mk-design="editorial"] [data-scope="csp-nonce-badge"] [data-part="entropy"] {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    padding-inline-start: 6px;
+    border-inline-start: 1px solid var(--mk-editorial-hairline);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="editorial"] [data-scope="csp-nonce-badge"][data-part="root"] {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="editorial"] [data-scope="csp-nonce-badge"][data-part="root"],
+    [data-mk-design="editorial"] [data-scope="csp-nonce-badge"][data-valid="true"],
+    [data-mk-design="editorial"] [data-scope="csp-nonce-badge"][data-valid="false"] {
+      background: Canvas;
+      color: CanvasText;
+      border-color: ButtonText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="csp-nonce-badge"] [data-part="entropy"] {
+      border-inline-start-color: ButtonText;
+    }
+  }
+}
+`;
+
 const parts: Record<string, string> = {
   'button.css': buttonCss,
   'card.css': cardCss,
@@ -5513,6 +5639,8 @@ const parts: Record<string, string> = {
   'version-badge.css': versionBadgeCss,
   'json-path-pill.css': jsonPathPillCss,
   'external-link.css': externalLinkCss,
+  'encoded-token-pill.css': encodedTokenPillCss,
+  'csp-nonce-badge.css': cspNonceBadgeCss,
 };
 
 fs.writeFileSync(path.join(distDir, 'tokens.web.css'), compiled.webCss, 'utf8');
@@ -5525,4 +5653,4 @@ fs.writeFileSync(
   ['@layer monok.tokens, monok.components;', compiled.webCss, ...Object.values(parts)].join('\n'),
   'utf8'
 );
-console.log('[design-editorial] Built scoped editorial tokens & 58 component stylesheets (zero-blur, RTL logical, forced-colors).');
+console.log('[design-editorial] Built scoped editorial tokens & 60 component stylesheets (zero-blur, RTL logical, forced-colors).');

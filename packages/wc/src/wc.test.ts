@@ -18,9 +18,11 @@ import {
   MONOK_COPY_FEEDBACK_TAG,
   MONOK_COUNTDOWN_BUTTON_TAG,
   MONOK_COUNTDOWN_TAG,
+  MONOK_CSP_NONCE_BADGE_TAG,
   MONOK_CSV_PREVIEW_TAG,
   MONOK_DIALOG_TAG,
   MONOK_DURATION_BADGE_TAG,
+  MONOK_ENCODED_TOKEN_PILL_TAG,
   MONOK_EXTERNAL_LINK_TAG,
   MONOK_DISCLOSURE_GROUP_TAG,
   MONOK_EDITABLE_TAG,
@@ -103,6 +105,8 @@ import {
   compareMonokSemver2,
   computeMonokMeterStatus,
   computeMonokPageSlice,
+  decodeMonokBase64UrlUtf8,
+  encodeMonokBase64UrlUtf8,
   escapeMonokCsvCell,
   escapeMonokJsonPointerToken,
   formatMonokDurationMs,
@@ -123,7 +127,9 @@ import {
   parseMonokJsonPointer,
   parseMonokSemver2,
   registerMonokCsvPreview,
+  registerMonokCspNonceBadge,
   registerMonokDurationBadge,
+  registerMonokEncodedTokenPill,
   registerMonokExternalLink,
   registerMonokFieldset,
   registerMonokFileSize,
@@ -181,6 +187,7 @@ import {
   serializeMonokCsvTable,
   slugifyMonok,
   unescapeMonokJsonPointerToken,
+  validateMonokCspNonce,
   type MonokAccordionElement,
   type MonokActionBarActionDetail,
   type MonokActionBarClearDetail,
@@ -209,6 +216,7 @@ import {
   type MonokCountdownButtonElement,
   type MonokCountdownButtonSendDetail,
   type MonokCountdownElement,
+  type MonokCspNonceBadgeElement,
   type MonokCsvPreviewElement,
   type MonokDialogElement,
   type MonokDisclosureGroupChangeDetail,
@@ -218,6 +226,7 @@ import {
   type MonokEditableCommitDetail,
   type MonokEditableElement,
   type MonokEmptyStateElement,
+  type MonokEncodedTokenPillElement,
   type MonokErrorSummaryElement,
   type MonokExternalLinkElement,
   type MonokFieldsetElement,
@@ -7423,5 +7432,192 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     wrap.remove();
     wrap.setAttribute('href', 'javascript:alert(1)');
     expect(wrap.getAttribute('data-blocked')).toBe('false');
+  });
+
+  it('blocks uppercase JAVASCRIPT:, CRLF/whitespace-padded schemes, and merges host+anchor rel in resolvedRel getter on mk-wc-external-link', () => {
+    registerMonokExternalLink();
+    expect(isBlockedMonokHref('JAVASCRIPT:alert(1)')).toBe(true);
+    expect(isBlockedMonokHref('   javascript:alert(1)')).toBe(true);
+    expect(isBlockedMonokHref('\r\n\t java\nscript:alert(1)')).toBe(true);
+    expect(isBlockedMonokHref('\u0000VbScRiPt:msgbox(1)')).toBe(true);
+    expect(isBlockedMonokHref('  DATA:text/html,hi')).toBe(true);
+    // Intentional default difference vs core external-link-rel.ts: WC defaults noreferrer ON for _blank
+    expect(resolveMonokExternalLinkRel({ target: '_blank' })).toBe('noopener noreferrer');
+    expect(resolveMonokExternalLinkRel({ target: '_blank', stripReferrer: false })).toBe('noopener');
+
+    const wrap = document.createElement(MONOK_EXTERNAL_LINK_TAG) as MonokExternalLinkElement;
+    wrap.setAttribute('target', '_blank');
+    wrap.setAttribute('rel', 'ugc');
+    const a = document.createElement('a');
+    a.setAttribute('data-part', 'anchor');
+    a.setAttribute('href', 'https://example.org');
+    a.setAttribute('rel', 'author');
+    wrap.appendChild(a);
+    // Getter must merge anchor + host rel even before connectedCallback
+    expect(wrap.resolvedRel).toBe('author ugc noopener noreferrer');
+
+    document.body.appendChild(wrap);
+    expect(a.getAttribute('rel')).toBe('author ugc noopener noreferrer');
+    expect(wrap.resolvedRel).toBe('author ugc noopener noreferrer');
+
+    // Dynamic anchor update with padded uppercase JAVASCRIPT: must be stripped & blocked
+    wrap.setAttribute('href', '   JAVASCRIPT:void(0)');
+    expect(wrap.isBlocked).toBe(true);
+    expect(a.hasAttribute('href')).toBe(false);
+  });
+
+  it('encodes and decodes RFC 4648 Base64URL UTF-8 without Buffer and preserves children on mk-wc-encoded-token-pill', () => {
+    registerMonokEncodedTokenPill();
+    expect(encodeMonokBase64UrlUtf8('')).toBe('');
+    expect(decodeMonokBase64UrlUtf8('')).toBe('');
+    expect(encodeMonokBase64UrlUtf8('subjects?_d=1')).toBe('c3ViamVjdHM_X2Q9MQ');
+    expect(encodeMonokBase64UrlUtf8('Monok 🚀 中文')).not.toMatch(/[+/=]/);
+    expect(decodeMonokBase64UrlUtf8(encodeMonokBase64UrlUtf8('Monok 🚀 中文'))).toBe('Monok 🚀 中文');
+    expect(decodeMonokBase64UrlUtf8('a')).toBeNull();
+    expect(decodeMonokBase64UrlUtf8('ab+c')).toBeNull();
+    expect(decodeMonokBase64UrlUtf8('ab/c')).toBeNull();
+
+    const pill = document.createElement(
+      MONOK_ENCODED_TOKEN_PILL_TAG
+    ) as MonokEncodedTokenPillElement;
+    pill.setAttribute('label', 'token');
+    pill.setAttribute('value', 'subjects?_d=1');
+    const keyEl = document.createElement('span');
+    keyEl.setAttribute('data-part', 'key');
+    const valEl = document.createElement('span');
+    valEl.setAttribute('data-part', 'value');
+    pill.append(keyEl, valEl);
+    document.body.appendChild(pill);
+
+    expect(pill.children[0]).toBe(keyEl);
+    expect(pill.children[1]).toBe(valEl);
+    expect(keyEl.textContent).toBe('token');
+    expect(valEl.textContent).toBe('c3ViamVjdHM_X2Q9MQ');
+    expect(pill.getAttribute('data-scope')).toBe('encoded-token-pill');
+    expect(pill.getAttribute('data-mode')).toBe('encode');
+    expect(pill.getAttribute('data-valid')).toBe('true');
+    expect(pill.output).toBe('c3ViamVjdHM_X2Q9MQ');
+    expect(pill.getAttribute('aria-label')).toBe('token: Encoded token c3ViamVjdHM_X2Q9MQ');
+
+    pill.setAttribute('mode', 'decode');
+    pill.setAttribute('value', 'c3ViamVjdHM_X2Q9MQ');
+    expect(pill.isValid).toBe(true);
+    expect(valEl.textContent).toBe('subjects?_d=1');
+
+    pill.setAttribute('value', 'bad+token!');
+    expect(pill.isValid).toBe(false);
+    expect(pill.output).toBeNull();
+    expect(pill.getAttribute('data-valid')).toBe('false');
+    expect(pill.hasAttribute('data-output')).toBe(false);
+    expect(valEl.textContent).toBe('Invalid Base64URL');
+
+    // Preserves hand-authored host content when value attribute is absent
+    const empty = document.createElement(
+      MONOK_ENCODED_TOKEN_PILL_TAG
+    ) as MonokEncodedTokenPillElement;
+    const custom = document.createElement('span');
+    custom.textContent = 'Custom token';
+    empty.appendChild(custom);
+    document.body.appendChild(empty);
+    expect(empty.firstChild).toBe(custom);
+    expect(empty.getAttribute('data-empty')).toBe('true');
+  });
+
+  it('guards disconnected attributeChangedCallback and registers idempotently on mk-wc-encoded-token-pill', () => {
+    expect(registerMonokEncodedTokenPill()).toBe(false);
+    const el = document.createElement(
+      MONOK_ENCODED_TOKEN_PILL_TAG
+    ) as MonokEncodedTokenPillElement;
+    el.setAttribute('value', 'hello');
+    expect(el.getAttribute('data-scope')).toBeNull();
+    expect(el.textContent).toBe('');
+
+    document.body.appendChild(el);
+    expect(el.getAttribute('data-scope')).toBe('encoded-token-pill');
+    expect(el.textContent).toBe('aGVsbG8');
+
+    el.remove();
+    el.setAttribute('value', 'world');
+    expect(el.textContent).toBe('aGVsbG8');
+  });
+
+  it('validates 128-bit W3C CSP Level 3 nonces and preserves children on mk-wc-csp-nonce-badge', () => {
+    registerMonokCspNonceBadge();
+    expect(validateMonokCspNonce('AAAAAAAAAAAAAAAAAAAAAA')).toEqual({
+      isValid: true,
+      rawByteLength: 16,
+      reason: null,
+    });
+    expect(validateMonokCspNonce('shortnonce==')).toEqual({
+      isValid: false,
+      rawByteLength: 7,
+      reason: 'insufficient_entropy',
+    });
+    expect(validateMonokCspNonce('bad space!')).toEqual({
+      isValid: false,
+      rawByteLength: 0,
+      reason: 'invalid_charset',
+    });
+    expect(validateMonokCspNonce('')).toEqual({
+      isValid: false,
+      rawByteLength: 0,
+      reason: 'empty',
+    });
+    expect(validateMonokCspNonce('AAAAAAAAAAAAAAAAAAAAA')).toEqual({
+      isValid: false,
+      rawByteLength: 0,
+      reason: 'invalid_charset',
+    });
+
+    const badge = document.createElement(MONOK_CSP_NONCE_BADGE_TAG) as MonokCspNonceBadgeElement;
+    badge.setAttribute('nonce', 'AbCdEfGhIjKlMnOpQrStUv==');
+    const statusEl = document.createElement('span');
+    statusEl.setAttribute('data-part', 'status');
+    const entropyEl = document.createElement('span');
+    entropyEl.setAttribute('data-part', 'entropy');
+    badge.append(statusEl, entropyEl);
+    document.body.appendChild(badge);
+
+    expect(badge.children[0]).toBe(statusEl);
+    expect(badge.children[1]).toBe(entropyEl);
+    expect(badge.isValid).toBe(true);
+    expect(badge.getAttribute('role')).toBe('status');
+    expect(badge.getAttribute('data-valid')).toBe('true');
+    expect(badge.getAttribute('data-bytes')).toBe('16');
+    expect(badge.getAttribute('data-bits')).toBe('128');
+    expect(badge.hasAttribute('data-reason')).toBe(false);
+    expect(statusEl.textContent).toBe('Valid CSP nonce');
+    expect(entropyEl.textContent).toBe('128b');
+
+    badge.setAttribute('min-raw-bytes', '24');
+    expect(badge.isValid).toBe(false);
+    expect(badge.getAttribute('data-reason')).toBe('insufficient_entropy');
+    expect(statusEl.textContent).toBe('Low entropy');
+
+    badge.setAttribute('min-raw-bytes', 'not-a-number');
+    expect(badge.minRawBytes).toBe(16);
+    expect(badge.isValid).toBe(true);
+
+    badge.setAttribute('nonce', '   ');
+    expect(badge.getAttribute('data-reason')).toBe('empty');
+    expect(statusEl.textContent).toBe('Missing nonce');
+    expect(entropyEl.textContent).toBe('0b');
+  });
+
+  it('guards disconnected attributeChangedCallback and registers idempotently on mk-wc-csp-nonce-badge', () => {
+    expect(registerMonokCspNonceBadge()).toBe(false);
+    const el = document.createElement(MONOK_CSP_NONCE_BADGE_TAG) as MonokCspNonceBadgeElement;
+    el.setAttribute('nonce', 'AAAAAAAAAAAAAAAAAAAAAA');
+    expect(el.getAttribute('data-scope')).toBeNull();
+    expect(el.textContent).toBe('');
+
+    document.body.appendChild(el);
+    expect(el.getAttribute('data-scope')).toBe('csp-nonce-badge');
+    expect(el.getAttribute('data-valid')).toBe('true');
+    expect(el.textContent).toBe('Valid CSP nonce · 128b');
+
+    el.remove();
+    el.setAttribute('nonce', 'bad!');
+    expect(el.getAttribute('data-valid')).toBe('true');
   });
 });

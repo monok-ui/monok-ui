@@ -220,6 +220,14 @@
       "types": "./dist/csp-nonce.d.ts",
       "import": "./dist/csp-nonce.js"
     },
+    "./input-group": {
+      "types": "./dist/input-group.d.ts",
+      "import": "./dist/input-group.js"
+    },
+    "./spinner": {
+      "types": "./dist/spinner.d.ts",
+      "import": "./dist/spinner.js"
+    },
     "./sfc/*": "./sfc/*"
   },
   "scripts": {

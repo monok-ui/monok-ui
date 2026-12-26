@@ -135,7 +135,14 @@ export class MonokExternalLinkElement extends SafeHTMLElement {
   get resolvedRel(): string | undefined {
     const anchor = this.getAnchor();
     const target = this.getEffectiveTarget(anchor);
-    const existingRel = this.getAttribute('rel') ?? anchor?.getAttribute('rel') ?? undefined;
+    const parts: string[] = [];
+    if (anchor) {
+      const anchorRel = this.capturedAnchorRel ? this.originalAnchorRel : anchor.getAttribute('rel');
+      if (anchorRel) parts.push(anchorRel);
+    }
+    const hostRel = this.getAttribute('rel');
+    if (hostRel) parts.push(hostRel);
+    const existingRel = parts.length > 0 ? parts.join(' ') : undefined;
     return resolveMonokExternalLinkRel({
       target,
       existingRel,

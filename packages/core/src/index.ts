@@ -136,3 +136,6 @@ export * from './machines/base64-url.js';
 export * from './machines/csp-nonce.js';
 export * from './machines/input-group.js';
 export * from './machines/spinner.js';
+export * from './machines/button-group.js';
+export * from './machines/http-header.js';
+export * from './machines/etag.js';

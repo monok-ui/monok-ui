@@ -1,0 +1,26 @@
+/* Sculpted Solid — Wave 70b: HttpCacheBadge (62 CSS modules, zero-blur, RTL logical CSS, forced-colors) */
+
+[data-mk-design="solid"] [data-scope="http-cache"][data-part="root"] {
+  display: inline-flex;
+  align-items: center;
+  padding-block: 2px;
+  padding-inline: 8px;
+  border-radius: 9999px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: var(--mk-solid-well, #eceef2);
+  color: var(--mk-solid-fg-secondary, #5d6472);
+}
+
+[data-mk-design="solid"] [data-scope="http-cache"][data-part="root"][data-cacheable="true"] {
+  background: var(--mk-solid-success-soft, #e9f9ef);
+  color: var(--mk-solid-success-background, #14803c);
+}
+
+@media (forced-colors: active) {
+  [data-mk-design="solid"] [data-scope="http-cache"][data-part="root"] {
+    border: 1px solid CanvasText;
+  }
+}

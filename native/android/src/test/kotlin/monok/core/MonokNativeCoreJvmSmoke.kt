@@ -413,6 +413,9 @@ fun main() {
     assertEq("sv-invalid", null, MonokSemverService.compare("bad", "1.0.0"))
     assertEq("sv-trail-dash", null, MonokSemverService.parse("1.2.3-"))
     assertEq("sv-trail-plus", null, MonokSemverService.parse("1.2.3+"))
+    assertEq("sv-build-empty-mid", null, MonokSemverService.parse("1.2.3+build..1"))
+    assertEq("sv-build-empty-end", null, MonokSemverService.parse("1.2.3+build."))
+    assertEq("sv-build-empty-start", null, MonokSemverService.parse("1.2.3+.build"))
 
     // RFC 9110 Retry-After delta-seconds parser (#36)
     assertEq("ra-120", 120, MonokRetryAfterService.parseDeltaSeconds("120"))
@@ -446,5 +449,14 @@ fun main() {
     assertEq("hh-cc-nostore", null, MonokHttpHeaderService.parseCacheControlMaxAge("private, no-store, max-age=60"))
     assertEq("hh-cc-neg", null, MonokHttpHeaderService.parseCacheControlMaxAge("max-age=-5"))
 
-    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=231")
+    // RFC 9110 ETag & If-None-Match matcher (#40 milestone)
+    assertEq("et-weak", MonokParsedETag("abc123", true), MonokETagService.parse("W/\"abc123\""))
+    assertEq("et-strong", MonokParsedETag("abc123", false), MonokETagService.parse("\"abc123\""))
+    assertEq("et-lower-w", null, MonokETagService.parse("w/\"abc\""))
+    assertEq("et-match-weak", true, MonokETagService.matchesWeak("W/\"v1\"", "\"v1\""))
+    assertEq("et-inm-hit", true, MonokETagService.matchesIfNoneMatch("\"x\", W/\"v1\"", "\"v1\""))
+    assertEq("et-inm-star", true, MonokETagService.matchesIfNoneMatch("*", "\"v1\""))
+    assertEq("et-inm-miss", false, MonokETagService.matchesIfNoneMatch("\"x\", \"y\"", "\"v1\""))
+
+    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=241")
 }

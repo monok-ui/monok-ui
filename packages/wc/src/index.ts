@@ -516,3 +516,18 @@ export {
   registerMonokExternalLink,
   type MonokExternalLinkRelOptions,
 } from './external-link.js';
+export {
+  MONOK_ENCODED_TOKEN_PILL_TAG,
+  MonokEncodedTokenPillElement,
+  encodeMonokBase64UrlUtf8,
+  decodeMonokBase64UrlUtf8,
+  registerMonokEncodedTokenPill,
+  type MonokEncodedTokenMode,
+} from './encoded-token-pill.js';
+export {
+  MONOK_CSP_NONCE_BADGE_TAG,
+  MonokCspNonceBadgeElement,
+  validateMonokCspNonce,
+  registerMonokCspNonceBadge,
+  type MonokCspNonceCheck,
+} from './csp-nonce-badge.js';

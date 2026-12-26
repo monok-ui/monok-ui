@@ -773,6 +773,26 @@
       "types": "./dist/external-link-register.d.ts",
       "import": "./dist/external-link-register.js",
       "default": "./dist/external-link-register.js"
+    },
+    "./encoded-token-pill": {
+      "types": "./dist/encoded-token-pill.d.ts",
+      "import": "./dist/encoded-token-pill.js",
+      "default": "./dist/encoded-token-pill.js"
+    },
+    "./encoded-token-pill/register": {
+      "types": "./dist/encoded-token-pill-register.d.ts",
+      "import": "./dist/encoded-token-pill-register.js",
+      "default": "./dist/encoded-token-pill-register.js"
+    },
+    "./csp-nonce-badge": {
+      "types": "./dist/csp-nonce-badge.d.ts",
+      "import": "./dist/csp-nonce-badge.js",
+      "default": "./dist/csp-nonce-badge.js"
+    },
+    "./csp-nonce-badge/register": {
+      "types": "./dist/csp-nonce-badge-register.d.ts",
+      "import": "./dist/csp-nonce-badge-register.js",
+      "default": "./dist/csp-nonce-badge-register.js"
     }
   },
   "files": [
