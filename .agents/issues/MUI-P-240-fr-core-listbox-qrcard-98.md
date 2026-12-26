@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 78dcf7d
 
 ## Summary
 Added zero-DOM ES2022 `createListboxMachine` (`listbox.ts`: single/multi, Shift range, Ctrl/Cmd+A, disabled-skipping arrows, typeahead, memoized projections) and `createQrCardMachine` (`qr-card.ts`: payload validation, expiry/refresh lifecycle, brightness-boost flag).

@@ -5,7 +5,7 @@
 - **Owner**: parent
 - **Created**: 2026-12-26
 - **Closed**: 2026-12-26
-- **Commit**: pending-commit
+- **Commit**: 78dcf7d
 
 ## Summary
 Added zero-DOM ES2022 `createMarqueeMachine` (`marquee.ts`) and `createColorAreaMachine` (`color-area.ts`) using canonical `createStoreMachine`, `Number.isFinite` guards, reduced-motion pause handling, and RTL-aware 2D coordinate stepping.

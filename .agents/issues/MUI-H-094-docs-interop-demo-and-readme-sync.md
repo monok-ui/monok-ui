@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: 78dcf7d
 
 ## Summary
 Added `examples/interop/disclosure-inlineconfirm-demo.html` demonstrating `<mk-wc-disclosure-group>` and `<mk-wc-inline-confirm>` styled with `../../design-packs/sculpted-solid/dist/index.css` (zero `backdrop-filter`, logical CSS only, preset/mode/RTL toggles, `forced-colors: active`, and `textContent`-only DOM updates).

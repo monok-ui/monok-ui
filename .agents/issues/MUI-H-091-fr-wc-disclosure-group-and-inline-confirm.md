@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: 78dcf7d
 
 ## Summary
 Added non-destructive Light DOM Web Components `<mk-wc-disclosure-group>` (`packages/wc/src/disclosure-group.ts`, `disclosure-group-register.ts`) and `<mk-wc-inline-confirm>` (`packages/wc/src/inline-confirm.ts`, `inline-confirm-register.ts`), exported both with `/register` subpaths in `packages/wc/src/index.ts` and `packages/wc/package.json` while preserving `"sideEffects": ["**/*register.js", "**/*.css"]`, and added 8 unit tests in `packages/wc/src/wc.test.ts` (107 total).

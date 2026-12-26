@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: 78dcf7d
 
 ## Summary
 Added `disclosure-group.css` and `inline-confirm.css` to both `design-packs/editorial` (34 -> 36 component stylesheets) and `design-packs/liquid-glass` (33 -> 35 component stylesheets), exported subpaths in both `package.json` manifests, rebuilt `dist/`, and synced both pack `README.md` files.
