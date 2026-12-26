@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1",
+  "id": "@community/usage-quota-bar",
+  "name": "Usage Quota Bar",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok Community Example",
+  "repository": "https://github.com/monok-ui-community/usage-quota-bar",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "14th independent community template: non-chart scalar quota progress bar (storage, API requests, seats) with warning/danger thresholds, billing cycle note, upgrade trigger, and forced-colors mode.",
+    "useWhen": [
+      "Showing single scalar plan limits or resource consumption inside billing/settings views"
+    ],
+    "avoidWhen": [
+      "Multi-series time-series analytics or charting (out of scope for Monok UI)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/usage-quota-bar/react-web/UsageQuotaBar.tsx",
+          "target": "src/components/monok/UsageQuotaBar.tsx",
+          "sha256": "0541b0a55693d9f97334547de072f4730a3aa11b8ea591f5cfedd15f0e15c409"
+        },
+        {
+          "source": "sources/usage-quota-bar/react-web/usage-quota-bar.css",
+          "target": "src/components/monok/usage-quota-bar.css",
+          "sha256": "2d1ac875d7c529efde92807f44017eb1526c0ca8d2d1d3ce84318b9753a144e7"
+        }
+      ],
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "scalar-quota",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/usage-quota-bar/vue-web/UsageQuotaBar.vue",
+          "target": "src/components/monok/UsageQuotaBar.vue",
+          "sha256": "b4f773abe13c41c614789b3a955033390f3896035d0d5ce3415bb58d117c7c61"
+        },
+        {
+          "source": "sources/usage-quota-bar/react-web/usage-quota-bar.css",
+          "target": "src/components/monok/usage-quota-bar.css",
+          "sha256": "2d1ac875d7c529efde92807f44017eb1526c0ca8d2d1d3ce84318b9753a144e7"
+        }
+      ],
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "scalar-quota",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
+    }
+  ]
+}

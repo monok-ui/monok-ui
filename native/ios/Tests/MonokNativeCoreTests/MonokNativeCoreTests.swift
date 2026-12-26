@@ -404,4 +404,35 @@ final class MonokNativeCoreTests: XCTestCase {
         XCTAssertTrue(serious.shouldThrottleMotion)
         XCTAssertTrue(serious.shouldDisableOpticalBlur)
     }
+
+    func testBrightnessServiceClampsAndPreservesOriginalBaselineAcrossBoosts() {
+        final class BrightnessBox: @unchecked Sendable {
+            private let lock = NSLock()
+            var value: Double = 0.35
+            var writes: [Double] = []
+            func read() -> Double { lock.lock(); defer { lock.unlock() }; return value }
+            func write(_ next: Double) { lock.lock(); value = next; writes.append(next); lock.unlock() }
+        }
+        let box = BrightnessBox()
+        let svc = MonokBrightnessService(readSystemLevel: { box.read() }, writeSystemLevel: { box.write($0) })
+
+        XCTAssertNil(MonokBrightnessService.clampLevel(Double.nan))
+        XCTAssertEqual(MonokBrightnessService.clampLevel(1.8), 1.0)
+        XCTAssertEqual(MonokBrightnessService.clampLevel(-0.4), 0.0)
+
+        let boost1 = svc.saveAndSet(level: 1.0)
+        XCTAssertTrue(boost1.isOverridden)
+        XCTAssertEqual(boost1.savedLevel, 0.35)
+        XCTAssertEqual(boost1.currentLevel, 1.0)
+
+        // Repeated saveAndSet keeps original baseline 0.35!
+        let boost2 = svc.saveAndSet(level: 0.8)
+        XCTAssertEqual(boost2.savedLevel, 0.35)
+        XCTAssertEqual(boost2.currentLevel, 0.8)
+
+        let restored = svc.restore()
+        XCTAssertFalse(restored.isOverridden)
+        XCTAssertEqual(restored.currentLevel, 0.35)
+        XCTAssertEqual(box.writes, [1.0, 0.8, 0.35])
+    }
 }

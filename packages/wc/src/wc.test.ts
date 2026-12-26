@@ -37,8 +37,10 @@ import {
   MONOK_REORDER_LIST_TAG,
   MONOK_SCROLL_AREA_TAG,
   MONOK_SEARCH_FIELD_TAG,
+  MONOK_SHORTCUT_RECORDER_TAG,
   MONOK_SLIDER_TAG,
   MONOK_STEPS_BAR_TAG,
+  MONOK_STOPWATCH_TAG,
   MONOK_SWITCH_TAG,
   MONOK_TABS_TAG,
   MONOK_TAG_INPUT_TAG,
@@ -85,8 +87,10 @@ import {
   registerMonokReorderList,
   registerMonokScrollArea,
   registerMonokSearchField,
+  registerMonokShortcutRecorder,
   registerMonokSlider,
   registerMonokStepsBar,
+  registerMonokStopwatch,
   registerMonokSwitch,
   registerMonokTabs,
   registerMonokTag,
@@ -150,8 +154,14 @@ import {
   type MonokSearchClearDetail,
   type MonokSearchFieldElement,
   type MonokSearchSubmitDetail,
+  type MonokShortcutChangeDetail,
+  type MonokShortcutConflictDetail,
+  type MonokShortcutRecorderElement,
   type MonokSliderElement,
   type MonokStepsBarElement,
+  type MonokStopwatchChangeDetail,
+  type MonokStopwatchElement,
+  type MonokStopwatchLap,
   type MonokSwitchElement,
   type MonokTabsElement,
   type MonokTagElement,
@@ -217,6 +227,8 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     registerMonokRangeSlider();
     registerMonokAngleSlider();
     registerMonokGridList();
+    registerMonokStopwatch();
+    registerMonokShortcutRecorder();
     document.body.innerHTML = '';
   });
 
@@ -3899,5 +3911,310 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
     expect(grid.selectedIds).toEqual(['doc-2']);
     expect(r1.getAttribute('aria-selected')).toBe('false');
     expect(r2.getAttribute('aria-selected')).toBe('true');
+  });
+
+  it('guards disconnected attributeChangedCallback and registers Wave 38 WC elements idempotently', () => {
+    const sw = document.createElement(MONOK_STOPWATCH_TAG) as MonokStopwatchElement;
+    sw.setAttribute('elapsed-ms', '1500');
+    sw.setAttribute('label', 'Session timer');
+    expect(sw.hasAttribute('data-scope')).toBe(false);
+    expect(sw.hasAttribute('data-formatted')).toBe(false);
+
+    const rec = document.createElement(MONOK_SHORTCUT_RECORDER_TAG) as MonokShortcutRecorderElement;
+    rec.setAttribute('binding', 'Mod+K');
+    rec.setAttribute('platform', 'mac');
+    rec.setAttribute('reserved', 'Ctrl+P');
+    expect(rec.hasAttribute('data-scope')).toBe(false);
+    expect(rec.hasAttribute('data-binding')).toBe(false);
+
+    expect(registerMonokStopwatch()).toBe(false);
+    expect(registerMonokShortcutRecorder()).toBe(false);
+  });
+
+  it('formats MM:SS.cc, emits mk-lap deltas and mk-change, and preserves DOM nodes on mk-wc-stopwatch', () => {
+    vi.useFakeTimers();
+    try {
+      const sw = document.createElement(MONOK_STOPWATCH_TAG) as MonokStopwatchElement;
+      sw.setAttribute('interval-ms', '50');
+      const display = document.createElement('div');
+      display.setAttribute('data-part', 'display');
+      const toggleBtn = document.createElement('button');
+      toggleBtn.type = 'button';
+      toggleBtn.setAttribute('data-part', 'toggle');
+      const lapBtn = document.createElement('button');
+      lapBtn.type = 'button';
+      lapBtn.setAttribute('data-part', 'lap');
+      const resetBtn = document.createElement('button');
+      resetBtn.type = 'button';
+      resetBtn.setAttribute('data-part', 'reset');
+      const lapsList = document.createElement('ol');
+      lapsList.setAttribute('data-part', 'laps');
+      const hostNote = document.createElement('li');
+      hostNote.textContent = 'Host header row';
+      lapsList.appendChild(hostNote);
+
+      sw.append(display, toggleBtn, lapBtn, resetBtn, lapsList);
+      document.body.appendChild(sw);
+
+      expect(sw.firstChild).toBe(display);
+      expect(display.textContent).toBe('00:00.00');
+      expect(display.getAttribute('role')).toBe('timer');
+      expect(toggleBtn.textContent).toBe('Start');
+
+      const laps: MonokStopwatchLap[] = [];
+      const changes: MonokStopwatchChangeDetail[] = [];
+      sw.addEventListener('mk-lap', (ev) => {
+        laps.push((ev as CustomEvent<MonokStopwatchLap>).detail);
+      });
+      sw.addEventListener('mk-change', (ev) => {
+        changes.push((ev as CustomEvent<MonokStopwatchChangeDetail>).detail);
+      });
+
+      toggleBtn.click();
+      expect(sw.running).toBe(true);
+      expect(toggleBtn.textContent).toBe('Pause');
+      expect(toggleBtn.getAttribute('aria-pressed')).toBe('true');
+
+      vi.advanceTimersByTime(1250);
+      expect(sw.elapsedMs).toBe(1250);
+      expect(display.textContent).toBe('00:01.25');
+
+      lapBtn.click();
+      vi.advanceTimersByTime(61000);
+      lapBtn.click();
+
+      expect(sw.formatted).toBe('01:02.25');
+      expect(laps).toEqual([
+        { index: 1, totalMs: 1250, deltaMs: 1250 },
+        { index: 2, totalMs: 62250, deltaMs: 61000 },
+      ]);
+      expect(lapsList.querySelectorAll('[data-mk-generated="true"]').length).toBe(2);
+
+      // Pause freezes elapsed time
+      sw.toggle();
+      expect(sw.running).toBe(false);
+      vi.advanceTimersByTime(500);
+      expect(sw.elapsedMs).toBe(62250);
+
+      // Reset clears elapsed & generated lap rows while keeping host-owned rows intact
+      resetBtn.click();
+      expect(sw.elapsedMs).toBe(0);
+      expect(display.textContent).toBe('00:00.00');
+      expect(lapsList.contains(hostNote)).toBe(true);
+      expect(lapsList.querySelectorAll('[data-mk-generated="true"]').length).toBe(0);
+      expect(changes.length).toBeGreaterThanOrEqual(4);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('cleans up active interval on disconnectedCallback and respects disabled on mk-wc-stopwatch', () => {
+    vi.useFakeTimers();
+    try {
+      const sw = document.createElement(MONOK_STOPWATCH_TAG) as MonokStopwatchElement;
+      sw.setAttribute('interval-ms', '25');
+      document.body.appendChild(sw);
+
+      expect(sw.start()).toBe(true);
+      vi.advanceTimersByTime(100);
+      expect(sw.elapsedMs).toBe(100);
+
+      // Disconnecting clears timer so no further ticks accumulate
+      sw.remove();
+      expect(sw.running).toBe(false);
+      vi.advanceTimersByTime(500);
+      expect(sw.elapsedMs).toBe(100);
+
+      // Reconnect with disabled blocks start and lap
+      sw.setAttribute('disabled', '');
+      document.body.appendChild(sw);
+      expect(sw.start()).toBe(false);
+      expect(sw.lap()).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('ignores non-finite elapsed-ms and supports programmatic start/pause/lap/reset on mk-wc-stopwatch', () => {
+    const sw = document.createElement(MONOK_STOPWATCH_TAG) as MonokStopwatchElement;
+    document.body.appendChild(sw);
+
+    sw.setAttribute('elapsed-ms', 'not-a-number');
+    expect(sw.elapsedMs).toBe(0);
+
+    sw.elapsedMs = 90540;
+    expect(sw.formatted).toBe('01:30.54');
+
+    const first = sw.lap();
+    expect(first).toEqual({ index: 1, totalMs: 90540, deltaMs: 90540 });
+    expect(sw.laps).toHaveLength(1);
+
+    sw.reset();
+    expect(sw.elapsedMs).toBe(0);
+    expect(sw.laps).toHaveLength(0);
+    expect(sw.formatted).toBe('00:00.00');
+  });
+
+  it('records chords, formats mac/other labels, and emits mk-change on mk-wc-shortcut-recorder', () => {
+    const rec = document.createElement(MONOK_SHORTCUT_RECORDER_TAG) as MonokShortcutRecorderElement;
+    rec.setAttribute('platform', 'mac');
+    rec.setAttribute('placeholder', 'Click to record');
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.setAttribute('data-part', 'trigger');
+    const conflict = document.createElement('span');
+    conflict.setAttribute('data-part', 'conflict');
+    rec.append(trigger, conflict);
+    document.body.appendChild(rec);
+
+    expect(rec.firstChild).toBe(trigger);
+    expect(trigger.textContent).toBe('Click to record');
+    expect(conflict.hidden).toBe(true);
+
+    const changes: MonokShortcutChangeDetail[] = [];
+    rec.addEventListener('mk-change', (ev) => {
+      changes.push((ev as CustomEvent<MonokShortcutChangeDetail>).detail);
+    });
+
+    // Click trigger enters recording mode
+    trigger.click();
+    expect(rec.recording).toBe(true);
+    expect(trigger.getAttribute('aria-pressed')).toBe('true');
+
+    // Bare modifiers must be ignored
+    trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Shift', shiftKey: true, bubbles: true, cancelable: true }));
+    trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Meta', metaKey: true, bubbles: true, cancelable: true }));
+    expect(rec.recording).toBe(true);
+    expect(rec.binding).toBe('');
+
+    // Capture Cmd+Shift+K on mac -> Meta+Shift+K / ⇧⌘K
+    trigger.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'k', metaKey: true, shiftKey: true, bubbles: true, cancelable: true })
+    );
+    expect(rec.recording).toBe(false);
+    expect(rec.binding).toBe('Meta+Shift+K');
+    expect(rec.displayLabel).toBe('⇧⌘K');
+    expect(trigger.textContent).toBe('⇧⌘K');
+    expect(changes).toEqual([{ binding: 'Meta+Shift+K', displayLabel: '⇧⌘K' }]);
+
+    // Switching platform updates displayed format
+    rec.setAttribute('platform', 'other');
+    expect(rec.displayLabel).toBe('Meta+Shift+K');
+  });
+
+  it('guards IME composition (isComposing and keyCode 229) on mk-wc-shortcut-recorder', () => {
+    const rec = document.createElement(MONOK_SHORTCUT_RECORDER_TAG) as MonokShortcutRecorderElement;
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.setAttribute('data-part', 'trigger');
+    rec.appendChild(trigger);
+    document.body.appendChild(rec);
+
+    const changes: MonokShortcutChangeDetail[] = [];
+    rec.addEventListener('mk-change', (ev) => {
+      changes.push((ev as CustomEvent<MonokShortcutChangeDetail>).detail);
+    });
+
+    trigger.click();
+    trigger.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, isComposing: true, bubbles: true, cancelable: true })
+    );
+    trigger.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, keyCode: 229, bubbles: true, cancelable: true })
+    );
+    expect(rec.recording).toBe(true);
+    expect(rec.binding).toBe('');
+    expect(changes).toEqual([]);
+  });
+
+  it('cancels on bare Escape and clears on bare Backspace/Delete on mk-wc-shortcut-recorder', () => {
+    const rec = document.createElement(MONOK_SHORTCUT_RECORDER_TAG) as MonokShortcutRecorderElement;
+    rec.setAttribute('binding', 'Ctrl+S');
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.setAttribute('data-part', 'trigger');
+    rec.appendChild(trigger);
+    document.body.appendChild(rec);
+
+    const changes: MonokShortcutChangeDetail[] = [];
+    rec.addEventListener('mk-change', (ev) => {
+      changes.push((ev as CustomEvent<MonokShortcutChangeDetail>).detail);
+    });
+
+    // Bare Escape cancels without clearing
+    trigger.click();
+    expect(rec.recording).toBe(true);
+    trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    expect(rec.recording).toBe(false);
+    expect(rec.binding).toBe('Ctrl+S');
+
+    // Bare Backspace clears binding and emits mk-change
+    trigger.click();
+    trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Backspace', bubbles: true, cancelable: true }));
+    expect(rec.recording).toBe(false);
+    expect(rec.binding).toBe('');
+    expect(changes).toEqual([{ binding: '', displayLabel: '' }]);
+
+    // Set again and clear with bare Delete
+    rec.setAttribute('binding', 'Alt+D');
+    trigger.click();
+    trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Delete', bubbles: true, cancelable: true }));
+    expect(rec.binding).toBe('');
+    expect(changes).toEqual([
+      { binding: '', displayLabel: '' },
+      { binding: '', displayLabel: '' },
+    ]);
+  });
+
+  it('detects reserved shortcut conflicts (including Mod expansion) and emits mk-conflict on mk-wc-shortcut-recorder', () => {
+    const rec = document.createElement(MONOK_SHORTCUT_RECORDER_TAG) as MonokShortcutRecorderElement;
+    rec.setAttribute('platform', 'other');
+    rec.setAttribute('binding', 'Alt+J');
+    rec.setAttribute('reserved', 'Mod+K, Ctrl+Shift+P');
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.setAttribute('data-part', 'trigger');
+    const conflict = document.createElement('span');
+    conflict.setAttribute('data-part', 'conflict');
+    rec.append(trigger, conflict);
+    document.body.appendChild(rec);
+
+    const conflicts: MonokShortcutConflictDetail[] = [];
+    const changes: MonokShortcutChangeDetail[] = [];
+    rec.addEventListener('mk-conflict', (ev) => {
+      conflicts.push((ev as CustomEvent<MonokShortcutConflictDetail>).detail);
+    });
+    rec.addEventListener('mk-change', (ev) => {
+      changes.push((ev as CustomEvent<MonokShortcutChangeDetail>).detail);
+    });
+
+    // Ctrl+K collides with Mod+K on platform="other"
+    trigger.click();
+    trigger.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true, cancelable: true })
+    );
+    expect(rec.getAttribute('data-conflict')).toBe('true');
+    expect(conflict.hidden).toBe(false);
+    expect(conflict.textContent).toContain('Ctrl+K');
+    expect(rec.binding).toBe('Alt+J');
+    expect(conflicts).toEqual([
+      { binding: 'Ctrl+K', displayLabel: 'Ctrl+K', reserved: 'Mod+K' },
+    ]);
+    expect(changes).toEqual([]);
+
+    // Non-conflicting chord clears warning and commits
+    trigger.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'm', ctrlKey: true, altKey: true, bubbles: true, cancelable: true })
+    );
+    expect(rec.getAttribute('data-conflict')).toBe('false');
+    expect(conflict.hidden).toBe(true);
+    expect(rec.binding).toBe('Ctrl+Alt+M');
+    expect(changes).toEqual([{ binding: 'Ctrl+Alt+M', displayLabel: 'Ctrl+Alt+M' }]);
+
+    // Disabled blocks recording
+    rec.setAttribute('disabled', '');
+    trigger.click();
+    expect(rec.recording).toBe(false);
+    expect(trigger.disabled).toBe(true);
   });
 });

@@ -303,3 +303,21 @@ export {
   type MonokGridListSelectionChangeDetail,
   type MonokGridListActivateDetail,
 } from './grid-list.js';
+export {
+  MONOK_STOPWATCH_TAG,
+  MonokStopwatchElement,
+  formatMonokStopwatchMs,
+  registerMonokStopwatch,
+  type MonokStopwatchLap,
+  type MonokStopwatchChangeDetail,
+} from './stopwatch.js';
+export {
+  MONOK_SHORTCUT_RECORDER_TAG,
+  MonokShortcutRecorderElement,
+  normalizeMonokShortcutBinding,
+  formatMonokShortcutDisplay,
+  registerMonokShortcutRecorder,
+  type MonokShortcutPlatform,
+  type MonokShortcutChangeDetail,
+  type MonokShortcutConflictDetail,
+} from './shortcut-recorder.js';

@@ -1,0 +1,75 @@
+.mk-cm-flag {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-block: 14px;
+  padding-inline: 16px;
+  border-radius: var(--mk-solid-radius-card, 14px);
+  background: var(--mk-solid-surface, #ffffff);
+  color: var(--mk-solid-fg-primary, #10131a);
+  box-shadow: inset 0 0 0 1px var(--mk-solid-border-hairline, rgba(16, 19, 26, 0.1));
+}
+
+.mk-cm-flag-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-inline-size: 0;
+}
+
+.mk-cm-flag-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.mk-cm-flag-key {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.mk-cm-flag-pill {
+  padding-block: 2px;
+  padding-inline: 7px;
+  border-radius: 999px;
+  background: var(--mk-solid-surface-subtle, #f4f6fa);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--mk-solid-fg-secondary, #555e70);
+}
+
+.mk-cm-flag-desc {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--mk-solid-fg-secondary, #555e70);
+}
+
+.mk-cm-flag-switch {
+  min-inline-size: 52px;
+  padding-block: 6px;
+  padding-inline: 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--mk-solid-surface-subtle, #e9edf5);
+  color: var(--mk-solid-fg-primary, #10131a);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mk-cm-flag-switch[data-checked="true"] {
+  background: var(--mk-solid-action-bg, #005ec4);
+  color: var(--mk-solid-action-fg, #ffffff);
+}
+
+@media (forced-colors: active) {
+  .mk-cm-flag,
+  .mk-cm-flag-pill,
+  .mk-cm-flag-switch {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+}

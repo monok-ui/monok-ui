@@ -35,7 +35,11 @@ import {
   UnlockOrientation,
   GetOrientationSnapshot,
   DevicePowerThermalSnapshot,
-  GetDevicePowerThermalSnapshot
+  GetDevicePowerThermalSnapshot,
+  BrightnessSnapshot,
+  SetBrightness,
+  RestoreBrightness,
+  GetBrightnessSnapshot
 } from '../interface.uts';
 
 export const triggerHaptic: TriggerHaptic = function (_style: MonokHapticStyle): boolean {
@@ -175,4 +179,16 @@ export const getDevicePowerThermalSnapshot: GetDevicePowerThermalSnapshot = func
     shouldThrottleMotion: false,
     shouldDisableOpticalBlur: false
   };
+};
+
+export const setBrightness: SetBrightness = function (_level: number): BrightnessSnapshot {
+  return { currentLevel: null, savedLevel: null, isOverridden: false };
+};
+
+export const restoreBrightness: RestoreBrightness = function (): BrightnessSnapshot {
+  return { currentLevel: null, savedLevel: null, isOverridden: false };
+};
+
+export const getBrightnessSnapshot: GetBrightnessSnapshot = function (): BrightnessSnapshot {
+  return { currentLevel: null, savedLevel: null, isOverridden: false };
 };

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/undo-toast",
+  "name": "Undo Toast",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "behaviorContract": { "id": "@monok/undo-toast", "version": "1.0.0" },
+  "ai": {
+    "summary": "Gmail/Linear-inspired undoable destructive-action toast with deferred commit deadline, explicit undo cancellation, and injectable clock.",
+    "useWhen": ["Allowing users to cancel archive/delete operations within a short grace window"],
+    "avoidWhen": ["General informational toast queues without deferred commit semantics (use @monok/solid-toast)"]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave42" }
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave42" }
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "subpath": "./wave42" }
+    }
+  ]
+}

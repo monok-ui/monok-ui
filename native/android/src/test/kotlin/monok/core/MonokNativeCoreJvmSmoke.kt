@@ -213,5 +213,25 @@ fun main() {
     val severeState = classifyDevicePowerThermal(isLowPowerMode = false, thermalLevel = DeviceThermalLevel.SERIOUS)
     assertEq("dev-severe-blur", true, severeState.shouldDisableOpticalBlur)
 
-    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=88")
+    // 16. BrightnessService clamping & baseline restore parity with iOS
+    assertEq("bright-nan", null, BrightnessOverrideManager.clampLevel(Float.NaN))
+    assertEq("bright-clamp-hi", 1f, BrightnessOverrideManager.clampLevel(1.5f))
+    assertEq("bright-clamp-lo", 0f, BrightnessOverrideManager.clampLevel(-0.2f))
+    var brightnessCleared = false
+    val brightnessWrites = mutableListOf<Float>()
+    val brightMgr = BrightnessOverrideManager(
+        readCurrent = { 0.4f },
+        applyLevel = { lvl -> brightnessWrites.add(lvl) },
+        clearOverride = { brightnessCleared = true }
+    )
+    val b1 = brightMgr.saveAndSet(1f)
+    assertEq("bright-b1-saved", 0.4f, b1.savedLevel)
+    val b2 = brightMgr.saveAndSet(0.75f)
+    assertEq("bright-b2-baseline", 0.4f, b2.savedLevel)
+    val bRestored = brightMgr.restore()
+    assertEq("bright-restored", false, bRestored.isOverridden)
+    assertEq("bright-cleared-flag", true, brightnessCleared)
+    assertEq("bright-writes", listOf(1f, 0.75f), brightnessWrites)
+
+    println("KOTLIN_JVM_RUNTIME_TESTS_PASSED=95")
 }

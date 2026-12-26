@@ -90,6 +90,14 @@
     "./wave40": {
       "types": "./dist/wave40.d.ts",
       "import": "./dist/wave40.js"
+    },
+    "./wave41": {
+      "types": "./dist/wave41.d.ts",
+      "import": "./dist/wave41.js"
+    },
+    "./wave42": {
+      "types": "./dist/wave42.d.ts",
+      "import": "./dist/wave42.js"
     }
   },
   "scripts": {

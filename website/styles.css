@@ -1197,6 +1197,51 @@ body.mk-modal-open {
   margin-top: 6px;
 }
 
+.mk-modal-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  margin-inline-start: auto;
+}
+
+.mk-modal-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding-block: 0;
+  padding-inline: 11px;
+  border-radius: var(--mk-solid-radius-pill);
+  border: 1px solid var(--mk-solid-border);
+  background: var(--mk-solid-surface);
+  color: var(--mk-solid-fg-primary);
+  font-family: var(--mk-solid-font-sans);
+  font-size: var(--mk-solid-text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy),
+    border-color var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy),
+    color var(--mk-solid-dur-snappy) var(--mk-solid-ease-snappy);
+}
+
+.mk-modal-nav-btn:hover:not(:disabled) {
+  background: var(--mk-solid-hover);
+  border-color: var(--mk-solid-accent);
+}
+
+.mk-modal-nav-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.mk-modal-nav-btn:focus-visible {
+  outline: 2px solid var(--mk-solid-accent);
+  outline-offset: 2px;
+}
+
 .mk-close-btn {
   flex-shrink: 0;
   display: inline-flex;
@@ -1538,6 +1583,7 @@ body.mk-modal-open {
 
   .mk-pill,
   .mk-copy-link-btn,
+  .mk-modal-nav-btn,
   .mk-close-btn,
   .mk-reset-btn,
   .mk-header-link,
@@ -1560,6 +1606,7 @@ body.mk-modal-open {
   .mk-gallery-link:focus-visible,
   .mk-pill:focus-visible,
   .mk-copy-link-btn:focus-visible,
+  .mk-modal-nav-btn:focus-visible,
   .mk-close-btn:focus-visible,
   .mk-reset-btn:focus-visible,
   .mk-header-link:focus-visible,

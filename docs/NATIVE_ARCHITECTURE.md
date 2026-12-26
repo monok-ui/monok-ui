@@ -21,6 +21,7 @@
 | **Ref-Counted KeepAwake** (`isIdleTimerDisabled` / `FLAG_KEEP_SCREEN_ON`, tag leases) | ✅ Shared (`MonokKeepAwakeService`) | Expo Module bridge (`createNativeKeepAwakeService`) | App: UTS bridge · MP: `uni.setKeepScreenOn` |
 | **Screen Orientation Lock** (`UIInterfaceOrientationMask` / `ActivityInfo.SCREEN_ORIENTATION_*`) | ✅ Shared (`MonokOrientationService`) | Expo Module bridge (`createNativeOrientationService`) | App: UTS bridge (graceful `preferenceOnly` fallback) |
 | **Power & Thermal Telemetry** (`ProcessInfo` / API 29 `PowerManager` graded blur fallback) | ✅ Shared (`MonokDeviceStateService`) | Expo Module bridge (`getNativeDevicePowerThermalSnapshot`) | App: UTS bridge (`getDevicePowerThermalSnapshot`) |
+| **Screen Brightness Boost/Restore** (`UIScreen.brightness` / `BRIGHTNESS_OVERRIDE_NONE`) | ✅ Shared (`MonokBrightnessService`) | Expo Module bridge (`createNativeBrightnessService`) | App: UTS bridge · MP: `uni.setScreenBrightness` |
 | **Simple Text Native Toast** | ✅ Shared | Expo Module bridge | App: UTS bridge · MP: `uni.showToast` |
 | **Arbitrary-Children `<Sheet>` / `<Dialog>`** | ❌ (not over JSON bridge) | RN tree + Gesture Handler + Reanimated UI thread | App-Vue: WebView container · MP: single page `OverlayHost` (`<page-container>` + `<root-portal>`) |
 | **Inline Native Views** (`ContextMenu` anchor, `SquircleView`) | ❌ (layout engines incompatible) | Deferred RN-only Fabric views | Vue + CSS / MP native tags |
@@ -57,10 +58,10 @@ native/
 ## 4. macOS Tahoe Local Verification Workflow
 
 - **First two native milestones (P2)**: Validate **`Haptics`** and **data-driven `NativeActionSheet`** end-to-end across Swift/Kotlin shared source → Expo Dev Client (`apps/rn-playground`) + uni-app UTS (`apps/uni-playground`) before expanding to `DatePicker`.
-- **Live Tahoe Verification Status (2026-12-26, Wave 40)**:
+- **Live Tahoe Verification Status (2026-12-26, Wave 42)**:
   - Host: macOS Tahoe `26.7.2` (`x86_64`), `Swift 6.3.3`, `Xcode 26.6`, `iPhoneSimulator26.5.sdk`, Temurin JDK `17.0.21.1`, `kotlinc` + `android-36/android.jar` (persistent checkouts at `~/Projects/monok-ui-native` and `~/Projects/monok-ui-native-android`).
-  - **16 shared `MonokNativeCore` modules** (zero RN/UTS/AndroidX imports): `ThemePayload`, `Haptics`, `ActionSheet`, `Alert`, `Toast`, `DatePicker` (`.date`/`.time`/`.datetime`), `WheelPicker`, `MediaPreview`, `Share`, `Clipboard`, `Biometric`, `Linking`, `Network`, `KeepAwake`, `Orientation`, and **`DeviceState`** (`ProcessInfo` / API 29 `PowerManager` thermal & low-power telemetry returning `shouldThrottleMotion` and `shouldDisableOpticalBlur`).
-  - **Verified iOS**: `swift test` passed **17/17** unit tests (0.007s, warning-free Swift 6); `xcodebuild -scheme MonokNativeCore -destination 'generic/platform=iOS Simulator' build` succeeded (`** BUILD SUCCEEDED **`).
-  - **Verified Android**: `kotlinc -jvm-target 17 -Werror -cp android-36/android.jar` passed with zero warnings; standalone JDK 17 JVM suite passed **88/88** assertions (`KOTLIN_JVM_RUNTIME_TESTS_PASSED=88`, incl. `DeviceStateService` parity).
-  - **Verified Bridges**: `@monok-ui/rn-native` exposes **16/16** core modules (**12/12** Vitest tests); `monok-native-services` UTS plugin mirrors **16/16** core modules across `app-ios`, `app-android`, `mp-weixin`, and `web`.
+  - **17 shared `MonokNativeCore` modules** (zero RN/UTS/AndroidX imports): `ThemePayload`, `Haptics`, `ActionSheet`, `Alert`, `Toast`, `DatePicker` (`.date`/`.time`/`.datetime`), `WheelPicker`, `MediaPreview`, `Share`, `Clipboard`, `Biometric`, `Linking`, `Network`, `KeepAwake`, `Orientation`, `DeviceState`, and **`Brightness`** (clamped `0.0..1.0` override with original-baseline restoration for boarding passes / QR codes).
+  - **Verified iOS**: `swift test` passed **18/18** unit tests (0.008s, warning-free Swift 6); `xcodebuild -scheme MonokNativeCore -destination 'generic/platform=iOS Simulator' build` succeeded (`** BUILD SUCCEEDED **`).
+  - **Verified Android**: `kotlinc -jvm-target 17 -Werror -cp android-36/android.jar` passed with zero warnings; standalone JDK 17 JVM suite passed **95/95** assertions (`KOTLIN_JVM_RUNTIME_TESTS_PASSED=95`, incl. `BrightnessOverrideManager` parity).
+  - **Verified Bridges**: `@monok-ui/rn-native` exposes **17/17** core modules (**13/13** Vitest tests); `monok-native-services` UTS plugin mirrors **17/17** core modules across `app-ios`, `app-android`, `mp-weixin` (`uni.setScreenBrightness`), and `web`.
   - **Pending before `stable`**: Physical iPhone/iPad & Android API 26–36 runtime validation (Tahoe lacks nested virtualization `kern.hv_support = 0`), full Expo/Gradle linking, and HBuilderX UTS build.

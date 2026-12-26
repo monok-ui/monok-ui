@@ -108,6 +108,14 @@
       "types": "./dist/grid-list.d.ts",
       "import": "./dist/grid-list.js"
     },
+    "./stopwatch": {
+      "types": "./dist/stopwatch.d.ts",
+      "import": "./dist/stopwatch.js"
+    },
+    "./shortcut-recorder": {
+      "types": "./dist/shortcut-recorder.d.ts",
+      "import": "./dist/shortcut-recorder.js"
+    },
     "./sfc/*": "./sfc/*"
   },
   "scripts": {

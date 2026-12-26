@@ -4,7 +4,7 @@
 > Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
 
 Generated: 2026-12-26T00:00:00.000Z
-Total Indexed Items: 138
+Total Indexed Items: 145
 
 ## AI Discovery & Installation
 
@@ -94,6 +94,14 @@ Total Indexed Items: 138
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/color-swatch-picker.manifest.json`
 
+### @monok/countdown-button (Countdown Button v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/countdown-button@1.0.0`
+- Summary: Verification/OTP resend button with automatic cooldown disablement, attempt counting, and injectable monotonic clock.
+- Use when: Rate-limiting SMS OTP resends, verification emails, or retry triggers
+- Avoid when: Standalone elapsed lap timers (use @monok/stopwatch)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/countdown-button.manifest.json`
+
 ### @monok/date-range (UTC DateRange Presets Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/date-range@1.0.0`
 - Summary: Timezone-deterministic UTC ISO-8601 preset resolver (@monok-ui/core ./date-range) supporting today, last7d, last30d, and thisMonth.
@@ -141,6 +149,14 @@ Total Indexed Items: 138
 - Avoid when: Single developer API tokens needing prefix/suffix previews and rotate flows (use @community/api-key-row)
 - Targets: react/web (source, preview); vue/web (source, preview)
 - Manifest: `manifests/env-var-row.manifest.json`
+
+### @community/feature-flag-row (Feature Flag Row v0.1.0)
+- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: 15th independent community template: zero-blur feature flag toggle row with environment badge, rollout percentage pill, accessible switch, and forced-colors mode.
+- Use when: Managing feature toggles, progressive rollouts, and environment kill-switches
+- Avoid when: Generic unlabeled binary toggles (use @monok/solid-switch)
+- Targets: react/web (source, preview); vue/web (source, preview)
+- Manifest: `manifests/feature-flag-row.manifest.json`
 
 ### @monok/filter-builder (Filter Builder v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/filter-builder@1.0.0`
@@ -214,6 +230,14 @@ Total Indexed Items: 138
 - Targets: react-native/ios:fabric (package, preview); react/web (package, preview); vue/web (package, preview)
 - Manifest: `manifests/i18n-provider.manifest.json`
 
+### @monok/idle-timer (Idle Timer v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/idle-timer@1.0.0`
+- Summary: Accessible session inactivity warning banner with active -> warning -> idle phases, injectable clock, pause/resume, and activity reset.
+- Use when: Warning signed-in users before automatic session timeout with a clear one-click Stay signed in recovery
+- Avoid when: General task count-down timers without idle-reset semantics (use @monok/solid-countdown)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview)
+- Manifest: `manifests/idle-timer.manifest.json`
+
 ### @monok/liquid-glass-button (Liquid Glass Button v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/liquid-glass` | Contract: `@monok/button@1.0.0`
 - Summary: Optical refraction and specular lens button intentionally restricted to Web and React Native iOS, demonstrating Monok's sparse target matrix and graded visual fallback.
@@ -272,7 +296,7 @@ Total Indexed Items: 138
 
 ### @monok/native-services (Monok Native Core Services v0.2.0)
 - Tier: `verified` | License: `MIT`
-- Summary: Shared Swift/Kotlin MonokNativeCore services (16 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, and Device Power/Thermal Fallback) bridged 16/16 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 17/17 warning-free tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 88/88 JVM assertions) cores are verified live on macOS Tahoe.
+- Summary: Shared Swift/Kotlin MonokNativeCore services (17 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, and Screen Brightness Boost/Restore) bridged 17/17 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services). Both Swift iOS (Swift 6.3.3, Xcode 26.6, 18/18 warning-free tests, arm64+x86_64 Simulator) and Kotlin Android (kotlinc + JDK 17 + android-36/android.jar, -Werror 0 warnings, 95/95 JVM assertions) cores are verified live on macOS Tahoe.
 - Use when: Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program; Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees
 - Avoid when: Rendering arbitrary custom child trees inside sheets or dialogs (use platform-owned @monok/solid-sheet or @monok/glass-sheet); Assuming production readiness before completing live Tahoe Xcode / Android SDK native build verification
 - Targets: swift/ios:uikit (source, preview, native-rebuild); kotlin/android:android-view (source, preview, native-rebuild); react-native/ios:expo-modules (package, experimental, native-rebuild); uni-app/mp-weixin-webview:uts (uni-module, experimental)
@@ -1022,12 +1046,28 @@ Total Indexed Items: 138
 - Targets: react/web (package, preview); vue/web (package, preview)
 - Manifest: `manifests/solid-watermark.manifest.json`
 
+### @monok/split-button (Split Button v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/split-button@1.0.0`
+- Summary: WAI-ARIA SplitButton combining a default primary action with a secondary dropdown menu trigger, ArrowDown/Escape keyboard handling, and disabled guards.
+- Use when: Offering one high-frequency default action alongside secondary variants (e.g. Save / Save as draft)
+- Avoid when: Single ungrouped action buttons (use @monok/solid-button)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/split-button.manifest.json`
+
+### @community/status-incident-card (Status Incident Card v0.1.0)
+- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: 13th independent community template: zero-blur service-status incident card with severity pill, affected services list, update timeline, subscribe CTA, and forced-colors mode.
+- Use when: Displaying live outages, maintenance notices, or incident updates on status pages
+- Avoid when: Single transient toast alerts or in-app inbox notifications (use @monok/solid-toast or @monok/notification-inbox)
+- Targets: react/web (source, preview); vue/web (source, preview)
+- Manifest: `manifests/status-incident-card.manifest.json`
+
 ### @monok/stopwatch (Stopwatch v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/stopwatch@1.0.0`
 - Summary: Accessible count-up stopwatch with injectable monotonic clock, start/pause/reset controls, and immutable lap split deltas.
 - Use when: Timing workouts, focus sessions, task durations, or live events with lap splits
 - Avoid when: Counting down to zero (use @monok/solid-countdown)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview)
 - Manifest: `manifests/stopwatch.manifest.json`
 
 ### @monok/buffered-streaming-text (BufferedStreamingText v0.2.0)
@@ -1086,17 +1126,33 @@ Total Indexed Items: 138
 - Targets: react/web (package, preview)
 - Manifest: `manifests/transfer.manifest.json`
 
+### @monok/undo-toast (Undo Toast v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/undo-toast@1.0.0`
+- Summary: Gmail/Linear-inspired undoable destructive-action toast with deferred commit deadline, explicit undo cancellation, and injectable clock.
+- Use when: Allowing users to cancel archive/delete operations within a short grace window
+- Avoid when: General informational toast queues without deferred commit semantics (use @monok/solid-toast)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/undo-toast.manifest.json`
+
 ### @monok/uni-app-sfc (uni-app Easycom SFCs & Zero-DOM Models v0.3.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength, Callout, TimeField, SearchField, ColorSwatch, NavigationRail, RangeSlider, AngleSlider, GridList models, and 70 easycom Vue 3 SFC templates.
+- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength, Callout, TimeField, SearchField, ColorSwatch, NavigationRail, RangeSlider, AngleSlider, GridList, Stopwatch, ShortcutRecorder models, and 74 easycom Vue 3 SFC templates.
 - Use when: Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals
 - Avoid when: Browser-only React/Vue apps (use @monok-ui/react or @monok-ui/vue)
 - Targets: uni-app/mp-weixin-webview (package, preview); uni-app/h5 (package, preview)
 - Manifest: `manifests/uni-app-sfc.manifest.json`
 
+### @community/usage-quota-bar (Usage Quota Bar v0.1.0)
+- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: 14th independent community template: non-chart scalar quota progress bar (storage, API requests, seats) with warning/danger thresholds, billing cycle note, upgrade trigger, and forced-colors mode.
+- Use when: Showing single scalar plan limits or resource consumption inside billing/settings views
+- Avoid when: Multi-series time-series analytics or charting (out of scope for Monok UI)
+- Targets: react/web (source, preview); vue/web (source, preview)
+- Manifest: `manifests/usage-quota-bar.manifest.json`
+
 ### @monok/wc-primitives (Tier-2 Light DOM Web Components v0.4.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: 48 Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength, callout, time-field, search-field, color-swatch-picker, navigation-rail, range-slider, angle-slider, grid-list) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
+- Summary: 50 Tier-2 non-destructive Light DOM Web Components milestone (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength, callout, time-field, search-field, color-swatch-picker, navigation-rail, range-slider, angle-slider, grid-list, stopwatch, shortcut-recorder) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
 - Use when: Integrating Sculpted Solid primitives into Svelte 5, SolidJS, Astro, Angular, or plain HTML without wrapper overhead
 - Avoid when: React or Vue applications where Tier-1 packages (@monok-ui/react, @monok-ui/vue) provide tighter ergonomics
 - Targets: wc/web:light-dom (package, preview)

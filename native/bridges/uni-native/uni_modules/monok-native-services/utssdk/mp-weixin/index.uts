@@ -35,7 +35,11 @@ import {
   UnlockOrientation,
   GetOrientationSnapshot,
   DevicePowerThermalSnapshot,
-  GetDevicePowerThermalSnapshot
+  GetDevicePowerThermalSnapshot,
+  BrightnessSnapshot,
+  SetBrightness,
+  RestoreBrightness,
+  GetBrightnessSnapshot
 } from '../interface.uts';
 
 export const triggerHaptic: TriggerHaptic = function (style: MonokHapticStyle): boolean {
@@ -247,5 +251,40 @@ export const getDevicePowerThermalSnapshot: GetDevicePowerThermalSnapshot = func
     thermalLevel: 'nominal',
     shouldThrottleMotion: false,
     shouldDisableOpticalBlur: false
+  };
+};
+
+let mpSavedBrightness: number | null = null;
+let mpCurrentBrightness: number | null = null;
+
+export const setBrightness: SetBrightness = function (level: number): BrightnessSnapshot {
+  const clamped = Math.min(1, Math.max(0, level));
+  if (mpSavedBrightness == null) mpSavedBrightness = 0.5;
+  mpCurrentBrightness = clamped;
+  try {
+    uni.setScreenBrightness({ value: clamped });
+  } catch (_err) {
+    // Non-fatal in unsupported mini-program environments.
+  }
+  return { currentLevel: mpCurrentBrightness, savedLevel: mpSavedBrightness, isOverridden: true };
+};
+
+export const restoreBrightness: RestoreBrightness = function (): BrightnessSnapshot {
+  const restoreVal = mpSavedBrightness ?? 0.5;
+  mpSavedBrightness = null;
+  mpCurrentBrightness = restoreVal;
+  try {
+    uni.setScreenBrightness({ value: restoreVal });
+  } catch (_err) {
+    // Non-fatal.
+  }
+  return { currentLevel: restoreVal, savedLevel: null, isOverridden: false };
+};
+
+export const getBrightnessSnapshot: GetBrightnessSnapshot = function (): BrightnessSnapshot {
+  return {
+    currentLevel: mpCurrentBrightness,
+    savedLevel: mpSavedBrightness,
+    isOverridden: mpSavedBrightness != null
   };
 };

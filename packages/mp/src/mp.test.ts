@@ -15,6 +15,8 @@ import {
   createMpRangeSliderModel,
   createMpSearchFieldModel,
   createMpSelectionModel,
+  createMpShortcutRecorderModel,
+  createMpStopwatchModel,
   createMpTagInputModel,
   createMpTimeFieldModel,
   createMpWizardModel,
@@ -28,6 +30,8 @@ import {
   formatCountdownTime,
   formatCurrency,
   formatMpRelativeTime,
+  formatMpShortcutBinding,
+  formatMpStopwatchMs,
   getCarouselIndicators,
   getMpButtonProps,
   getMpCalloutSemantics,
@@ -37,6 +41,7 @@ import {
   getMpTargetCapabilities,
   isValidIsoDate,
   normalizeMpHexColor,
+  normalizeMpShortcutBinding,
   pickMpReadableCheckColor,
   pointerMpAngleFromCenter,
   resolveMpNavigationRailMode,
@@ -1723,5 +1728,186 @@ describe('@monok-ui/mp OverlayHost & WXSS helpers', () => {
     unsubGrid();
     grid.focusItem('1');
     expect(gridSeen).toEqual(['2']);
+  });
+
+  it('formats MM:SS.cc and clamps negative/non-finite inputs in formatMpStopwatchMs', () => {
+    expect(formatMpStopwatchMs(0)).toBe('00:00.00');
+    expect(formatMpStopwatchMs(1250)).toBe('00:01.25');
+    expect(formatMpStopwatchMs(62259)).toBe('01:02.25');
+    expect(formatMpStopwatchMs(600000)).toBe('10:00.00');
+    expect(formatMpStopwatchMs(-500)).toBe('00:00.00');
+    expect(formatMpStopwatchMs(Number.NaN)).toBe('00:00.00');
+    expect(formatMpStopwatchMs(Number.POSITIVE_INFINITY)).toBe('00:00.00');
+  });
+
+  it('steps deterministically, tracks lap deltas, enforces maxLaps, and resets in createMpStopwatchModel', () => {
+    const laps: Array<{ index: number; totalMs: number; deltaMs: number }> = [];
+    const model = createMpStopwatchModel({
+      maxLaps: 2,
+      onLap: (entry) => laps.push({ index: entry.index, totalMs: entry.totalMs, deltaMs: entry.deltaMs }),
+    });
+
+    // Stepping while paused or with non-finite/non-positive deltas is ignored
+    expect(model.step(1000)).toBe(false);
+    expect(model.pause()).toBe(false);
+    expect(model.start()).toBe(true);
+    expect(model.start()).toBe(false);
+    expect(model.step(Number.NaN)).toBe(false);
+    expect(model.step(0)).toBe(false);
+    expect(model.step(-100)).toBe(false);
+
+    expect(model.step(1250)).toBe(true);
+    expect(model.getSnapshot().formatted).toBe('00:01.25');
+    const l1 = model.lap();
+    expect(l1).toEqual({
+      index: 1,
+      totalMs: 1250,
+      deltaMs: 1250,
+      formattedTotal: '00:01.25',
+      formattedDelta: '00:01.25',
+    });
+
+    model.step(2000);
+    const l2 = model.lap();
+    expect(l2.deltaMs).toBe(2000);
+
+    model.step(500);
+    const l3 = model.lap();
+    expect(l3.index).toBe(3);
+    expect(l3.totalMs).toBe(3750);
+    expect(l3.deltaMs).toBe(500);
+    // maxLaps=2 keeps only the latest two laps
+    expect(model.getSnapshot().laps.map((l) => l.index)).toEqual([2, 3]);
+    expect(model.getSnapshot().lastDeltaMs).toBe(500);
+    expect(laps).toHaveLength(3);
+
+    expect(model.toggle()).toBe(false);
+    expect(model.step(500)).toBe(false);
+    expect(model.getSnapshot().elapsedMs).toBe(3750);
+
+    model.reset();
+    expect(model.getSnapshot()).toEqual({
+      elapsedMs: 0,
+      formatted: '00:00.00',
+      running: false,
+      laps: [],
+      lastDeltaMs: 0,
+    });
+  });
+
+  it('supports initialElapsedMs and subscriber cleanup in createMpStopwatchModel', () => {
+    const seen: string[] = [];
+    const model = createMpStopwatchModel({ initialElapsedMs: 61500 });
+    expect(model.getSnapshot().formatted).toBe('01:01.50');
+
+    const unsub = model.subscribe((snap) => seen.push(snap.formatted));
+    model.start();
+    model.step(500);
+    unsub();
+    model.step(1000);
+    expect(seen).toEqual(['01:01.50', '01:02.00']);
+  });
+
+  it('normalizes and formats shortcuts across mac and other platforms', () => {
+    expect(normalizeMpShortcutBinding('commandorcontrol + shift + k')).toBe('Mod+Shift+K');
+    expect(normalizeMpShortcutBinding('ctrl+option+esc')).toBe('Ctrl+Alt+Escape');
+    expect(normalizeMpShortcutBinding('Shift')).toBe('');
+    expect(normalizeMpShortcutBinding('   ')).toBe('');
+
+    expect(formatMpShortcutBinding('Mod+Shift+K', 'mac')).toBe('⇧⌘K');
+    expect(formatMpShortcutBinding('Ctrl+Alt+Enter', 'mac')).toBe('⌃⌥↵');
+    expect(formatMpShortcutBinding('Mod+Shift+K', 'other')).toBe('Ctrl+Shift+K');
+    expect(formatMpShortcutBinding('Alt+Space', 'other')).toBe('Alt+Space');
+  });
+
+  it('guards IME composition and bare modifiers in createMpShortcutRecorderModel', () => {
+    const onChange = vi.fn();
+    const rec = createMpShortcutRecorderModel({ platform: 'mac', onChange });
+
+    expect(rec.recordKey({ key: 'k', metaKey: true })).toBe('ignored');
+    expect(rec.startRecording()).toBe(true);
+    expect(rec.recordKey({ key: 'k', metaKey: true, isComposing: true })).toBe('ignored');
+    expect(rec.recordKey({ key: 'k', metaKey: true, keyCode: 229 })).toBe('ignored');
+    expect(rec.recordKey({ key: 'Shift', shiftKey: true })).toBe('ignored');
+    expect(rec.recordKey({ key: 'Meta', metaKey: true })).toBe('ignored');
+    expect(rec.getSnapshot().recording).toBe(true);
+    expect(rec.getSnapshot().binding).toBe('');
+    expect(onChange).not.toHaveBeenCalled();
+
+    expect(rec.recordKey({ key: 'k', metaKey: true, shiftKey: true })).toBe('recorded');
+    expect(rec.getSnapshot()).toMatchObject({
+      binding: 'Meta+Shift+K',
+      displayLabel: '⇧⌘K',
+      recording: false,
+      conflict: null,
+    });
+    expect(onChange).toHaveBeenCalledWith('Meta+Shift+K', '⇧⌘K');
+  });
+
+  it('cancels on bare Escape and clears on bare Backspace/Delete in createMpShortcutRecorderModel', () => {
+    const onChange = vi.fn();
+    const rec = createMpShortcutRecorderModel({ defaultBinding: 'Ctrl+S', onChange });
+
+    rec.startRecording();
+    expect(rec.recordKey({ key: 'Escape' })).toBe('canceled');
+    expect(rec.getSnapshot().recording).toBe(false);
+    expect(rec.getSnapshot().binding).toBe('Ctrl+S');
+    expect(onChange).not.toHaveBeenCalled();
+
+    rec.startRecording();
+    expect(rec.recordKey({ key: 'Backspace' })).toBe('cleared');
+    expect(rec.getSnapshot().binding).toBe('');
+    expect(onChange).toHaveBeenCalledWith('', '');
+
+    rec.setBinding('Alt+D');
+    rec.startRecording();
+    expect(rec.recordKey({ key: 'Delete' })).toBe('cleared');
+    expect(rec.getSnapshot().binding).toBe('');
+    expect(onChange).toHaveBeenCalledTimes(2);
+  });
+
+  it('detects platform-aware reserved conflicts including Mod expansion in createMpShortcutRecorderModel', () => {
+    const conflicts: Array<{ binding: string; reserved: string; displayLabel: string }> = [];
+    const rec = createMpShortcutRecorderModel({
+      platform: 'other',
+      defaultBinding: 'Alt+J',
+      reserved: ['Mod+K', 'Ctrl+Shift+P'],
+      onConflict: (binding, reserved, displayLabel) => conflicts.push({ binding, reserved, displayLabel }),
+    });
+
+    rec.startRecording();
+    expect(rec.recordKey({ key: 'k', ctrlKey: true })).toBe('conflict');
+    expect(rec.getSnapshot()).toMatchObject({
+      binding: 'Alt+J',
+      conflict: 'Mod+K',
+      conflictLabel: 'Ctrl+K',
+      recording: true,
+    });
+    expect(conflicts).toEqual([{ binding: 'Ctrl+K', reserved: 'Mod+K', displayLabel: 'Ctrl+K' }]);
+
+    // Switching platform to mac clears Ctrl+K vs Mod+K collision for stored/next checks
+    expect(rec.setPlatform('mac')).toBe(true);
+    expect(rec.recordKey({ key: 'k', metaKey: true })).toBe('conflict');
+    expect(conflicts[1]).toEqual({ binding: 'Meta+K', reserved: 'Mod+K', displayLabel: '⌘K' });
+
+    // Non-conflicting chord records cleanly and clears conflict
+    expect(rec.recordKey({ key: 'm', metaKey: true, altKey: true })).toBe('recorded');
+    expect(rec.getSnapshot().conflict).toBeNull();
+    expect(rec.getSnapshot().binding).toBe('Meta+Alt+M');
+    expect(rec.getSnapshot().displayLabel).toBe('⌥⌘M');
+  });
+
+  it('respects disabled guard and unsubscribes cleanly in createMpShortcutRecorderModel', () => {
+    const seen: string[] = [];
+    const rec = createMpShortcutRecorderModel({ disabled: true });
+    const unsub = rec.subscribe((s) => seen.push(s.binding));
+
+    expect(rec.startRecording()).toBe(false);
+    expect(rec.recordKey({ key: 'k', ctrlKey: true })).toBe('ignored');
+    expect(rec.setDisabled(false)).toBe(true);
+    rec.setBinding('Ctrl+B');
+    unsub();
+    rec.setBinding('Ctrl+I');
+    expect(seen).toEqual(['', 'Ctrl+B']);
   });
 });

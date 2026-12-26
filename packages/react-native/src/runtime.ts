@@ -90,7 +90,10 @@ export class FallbackAnimatedValue implements RnAnimatedValueLike {
 }
 
 function makeStableFallbackHost(tag: string): ComponentType<any> {
-  const Component: ComponentType<any> = function MonokRnFallbackHost({ children, ...rest }: any) {
+  const Component: ComponentType<any> = function MonokRnFallbackHost({
+    children,
+    ...rest
+  }: { children?: React.ReactNode } & Record<string, unknown>) {
     return React.createElement(tag, rest, children);
   };
   Component.displayName = `MonokFallback(${tag})`;

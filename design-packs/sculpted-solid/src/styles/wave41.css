@@ -1,0 +1,72 @@
+/* Sculpted Solid — Wave 41: IdleBanner & SplitButton (zero-blur, RTL logical CSS, forced-colors) */
+
+[data-mk-design="solid"] [data-scope="idle-banner"][data-part="root"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding-block: 10px;
+  padding-inline: 14px;
+  border-radius: var(--mk-solid-radius-card, 12px);
+  background: var(--mk-solid-surface, #ffffff);
+  color: var(--mk-solid-fg-primary, #10131a);
+  box-shadow: inset 0 0 0 1px var(--mk-solid-border-hairline, rgba(16, 19, 26, 0.14));
+}
+
+[data-mk-design="solid"] [data-scope="split-button"][data-part="root"] {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: 10px;
+  overflow: visible;
+}
+
+[data-mk-design="solid"] [data-scope="split-button"] [data-part="primary"] {
+  padding-block: 8px;
+  padding-inline: 14px;
+  border: 0;
+  border-start-start-radius: 10px;
+  border-end-start-radius: 10px;
+  background: var(--mk-solid-action-bg, #005ec4);
+  color: var(--mk-solid-action-fg, #ffffff);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+[data-mk-design="solid"] [data-scope="split-button"] [data-part="toggle"] {
+  padding-block: 8px;
+  padding-inline: 10px;
+  border: 0;
+  border-inline-start: 1px solid rgba(255, 255, 255, 0.25);
+  border-start-end-radius: 10px;
+  border-end-end-radius: 10px;
+  background: var(--mk-solid-action-bg, #005ec4);
+  color: var(--mk-solid-action-fg, #ffffff);
+  cursor: pointer;
+}
+
+[data-mk-design="solid"] [data-scope="split-button"] [data-part="menu"] {
+  position: absolute;
+  inset-block-start: calc(100% + 6px);
+  inset-inline-end: 0;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  min-inline-size: 160px;
+  border-radius: 12px;
+  background: var(--mk-solid-surface, #ffffff);
+  box-shadow:
+    inset 0 0 0 1px var(--mk-solid-border-hairline, rgba(16, 19, 26, 0.12)),
+    0 12px 28px -8px rgba(16, 19, 26, 0.2);
+}
+
+@media (forced-colors: active) {
+  [data-mk-design="solid"] [data-scope="idle-banner"][data-part="root"],
+  [data-mk-design="solid"] [data-scope="split-button"] [data-part="primary"],
+  [data-mk-design="solid"] [data-scope="split-button"] [data-part="toggle"],
+  [data-mk-design="solid"] [data-scope="split-button"] [data-part="menu"] {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+}

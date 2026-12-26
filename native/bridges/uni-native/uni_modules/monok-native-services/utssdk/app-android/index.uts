@@ -41,7 +41,11 @@ import {
   GetOrientationSnapshot,
   DeviceThermalLevel,
   DevicePowerThermalSnapshot,
-  GetDevicePowerThermalSnapshot
+  GetDevicePowerThermalSnapshot,
+  BrightnessSnapshot,
+  SetBrightness,
+  RestoreBrightness,
+  GetBrightnessSnapshot
 } from '../interface.uts';
 import MonokHapticsService from 'monok.core.MonokHapticsService';
 import MonokHapticStyleKt from 'monok.core.MonokHapticStyle';
@@ -68,6 +72,7 @@ import MonokKeepAwakeService from 'monok.core.MonokKeepAwakeService';
 import MonokOrientationService from 'monok.core.MonokOrientationService';
 import OrientationLockKt from 'monok.core.OrientationLock';
 import MonokDeviceStateService from 'monok.core.MonokDeviceStateService';
+import MonokBrightnessService from 'monok.core.MonokBrightnessService';
 import MonokThemePayloadKt from 'monok.core.MonokThemePayload';
 
 function mapDismissReason(reason: ActionSheetDismissReasonKt): ActionSheetDismissReason {
@@ -378,5 +383,34 @@ export const getDevicePowerThermalSnapshot: GetDevicePowerThermalSnapshot = func
     thermalLevel: level,
     shouldThrottleMotion: snap.shouldThrottleMotion,
     shouldDisableOpticalBlur: snap.shouldDisableOpticalBlur
+  };
+};
+
+export const setBrightness: SetBrightness = function (level: number): BrightnessSnapshot {
+  const activity = UTSAndroid.getUniActivity();
+  const snap = MonokBrightnessService.saveAndSet(activity, level.toFloat());
+  return {
+    currentLevel: snap.currentLevel?.toDouble() ?? null,
+    savedLevel: snap.savedLevel?.toDouble() ?? null,
+    isOverridden: snap.isOverridden
+  };
+};
+
+export const restoreBrightness: RestoreBrightness = function (): BrightnessSnapshot {
+  const activity = UTSAndroid.getUniActivity();
+  const snap = MonokBrightnessService.restore(activity);
+  return {
+    currentLevel: snap.currentLevel?.toDouble() ?? null,
+    savedLevel: snap.savedLevel?.toDouble() ?? null,
+    isOverridden: snap.isOverridden
+  };
+};
+
+export const getBrightnessSnapshot: GetBrightnessSnapshot = function (): BrightnessSnapshot {
+  const snap = MonokBrightnessService.snapshot();
+  return {
+    currentLevel: snap.currentLevel?.toDouble() ?? null,
+    savedLevel: snap.savedLevel?.toDouble() ?? null,
+    isOverridden: snap.isOverridden
   };
 };

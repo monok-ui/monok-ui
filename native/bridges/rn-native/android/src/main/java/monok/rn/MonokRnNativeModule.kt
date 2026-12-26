@@ -20,6 +20,7 @@ import monok.core.MonokMediaPreviewService
 import monok.core.BiometricAuthRequest
 import monok.core.ClipboardWriteRequest
 import monok.core.MonokBiometricService
+import monok.core.MonokBrightnessService
 import monok.core.MonokClipboardService
 import monok.core.MonokDeviceStateService
 import monok.core.MonokKeepAwakeService
@@ -347,6 +348,33 @@ class MonokRnNativeModule : Module() {
                 "thermalLevel" to snap.thermalLevel.wireName,
                 "shouldThrottleMotion" to snap.shouldThrottleMotion,
                 "shouldDisableOpticalBlur" to snap.shouldDisableOpticalBlur
+            )
+        }
+
+        Function("setBrightness") { level: Double ->
+            val snap = MonokBrightnessService.saveAndSet(appContext.currentActivity, level.toFloat())
+            mapOf(
+                "currentLevel" to snap.currentLevel?.toDouble(),
+                "savedLevel" to snap.savedLevel?.toDouble(),
+                "isOverridden" to snap.isOverridden
+            )
+        }
+
+        Function("restoreBrightness") {
+            val snap = MonokBrightnessService.restore(appContext.currentActivity)
+            mapOf(
+                "currentLevel" to snap.currentLevel?.toDouble(),
+                "savedLevel" to snap.savedLevel?.toDouble(),
+                "isOverridden" to snap.isOverridden
+            )
+        }
+
+        Function("getBrightnessSnapshot") {
+            val snap = MonokBrightnessService.snapshot()
+            mapOf(
+                "currentLevel" to snap.currentLevel?.toDouble(),
+                "savedLevel" to snap.savedLevel?.toDouble(),
+                "isOverridden" to snap.isOverridden
             )
         }
     }

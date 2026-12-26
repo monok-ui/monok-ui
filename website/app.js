@@ -45,6 +45,10 @@ const LOCALE_STRINGS = {
     copyAiContextDone: 'Copied',
     copyAiContextToast: 'AI context snippet copied to clipboard',
     copyAiContextError: 'Could not copy AI context snippet',
+    detailPrev: 'Prev',
+    detailNext: 'Next',
+    detailPrevAria: 'Previous component',
+    detailNextAria: 'Next component',
     copyLink: 'Copy link',
     copyLinkDone: 'Copied',
     copyLinkToast: 'Filter link copied to clipboard',
@@ -56,15 +60,15 @@ const LOCALE_STRINGS = {
     packCompareTitle: 'Design Packs',
     packCompareSub: 'Isolated CSS token layers — mix safely on one page',
     packSolidName: 'Sculpted Solid',
-    packSolidSpec: '31 CSS · zero-blur',
+    packSolidSpec: '33 CSS · zero-blur',
     packSolidDesc:
       'Tactile zero-blur surfaces with inset top highlights and Crisp / Matte / Warm presets.',
     packEditorialName: 'Editorial',
-    packEditorialSpec: '30 CSS · zero-blur',
+    packEditorialSpec: '32 CSS · zero-blur',
     packEditorialDesc:
       'Ink & serif hairlines, zero corner radii, and calm editorial motion with zero blur.',
     packGlassName: 'Liquid Glass',
-    packGlassSpec: '29 CSS · optical + fallbacks',
+    packGlassSpec: '31 CSS · optical + fallbacks',
     packGlassDesc:
       'Optional specular lens surfaces with reduced-transparency, no-supports, and forced-colors fallbacks.',
     trustMitLabel: 'MIT',
@@ -117,6 +121,10 @@ const LOCALE_STRINGS = {
     copyAiContextDone: '已复制',
     copyAiContextToast: '已复制 AI 上下文片段到剪贴板',
     copyAiContextError: '无法复制 AI 上下文片段',
+    detailPrev: '上一个',
+    detailNext: '下一个',
+    detailPrevAria: '上一个组件',
+    detailNextAria: '下一个组件',
     copyLink: '复制链接',
     copyLinkDone: '已复制',
     copyLinkToast: '已复制当前筛选链接',
@@ -128,13 +136,13 @@ const LOCALE_STRINGS = {
     packCompareTitle: '设计包对比',
     packCompareSub: '严格隔离的 CSS Token 层，可在同一页面安全混用',
     packSolidName: 'Sculpted Solid',
-    packSolidSpec: '31 CSS · 零模糊',
+    packSolidSpec: '33 CSS · 零模糊',
     packSolidDesc: '零模糊实体立体表面，内置 Crisp / Matte / Warm 三套预设。',
     packEditorialName: 'Editorial',
-    packEditorialSpec: '30 CSS · 零模糊',
+    packEditorialSpec: '32 CSS · 零模糊',
     packEditorialDesc: '墨水与衬线细线排版、零圆角与克制动效，全程零模糊。',
     packGlassName: 'Liquid Glass',
-    packGlassSpec: '29 CSS · 光学 + 降级',
+    packGlassSpec: '31 CSS · 光学 + 降级',
     packGlassDesc: '可选高光透镜表面，内置降透明度、无 supports 与 forced-colors 完整降级。',
     trustMitLabel: 'MIT',
     trustMitDetail: '100% 开源许可',
@@ -186,6 +194,10 @@ const LOCALE_STRINGS = {
     copyAiContextDone: 'تم النسخ',
     copyAiContextToast: 'تم نسخ سياق AI إلى الحافظة',
     copyAiContextError: 'تعذر نسخ سياق AI',
+    detailPrev: 'السابق',
+    detailNext: 'التالي',
+    detailPrevAria: 'المكوّن السابق',
+    detailNextAria: 'المكوّن التالي',
     copyLink: 'نسخ الرابط',
     copyLinkDone: 'تم النسخ',
     copyLinkToast: 'تم نسخ رابط التصفية إلى الحافظة',
@@ -197,13 +209,13 @@ const LOCALE_STRINGS = {
     packCompareTitle: 'مقارنة حزم التصميم',
     packCompareSub: 'طبقات CSS معزولة بالكامل يمكن مزجها بأمان في صفحة واحدة',
     packSolidName: 'Sculpted Solid',
-    packSolidSpec: '31 CSS · بدون تمويه',
+    packSolidSpec: '33 CSS · بدون تمويه',
     packSolidDesc: 'أسطح ملموسة بدون تمويه مع إعدادات Crisp وMatte وWarm.',
     packEditorialName: 'Editorial',
-    packEditorialSpec: '30 CSS · بدون تمويه',
+    packEditorialSpec: '32 CSS · بدون تمويه',
     packEditorialDesc: 'خطوط تحريرية دقيقة وزوايا حادة وحركة هادئة بدون تمويه.',
     packGlassName: 'Liquid Glass',
-    packGlassSpec: '29 CSS · بصري + بدائل',
+    packGlassSpec: '31 CSS · بصري + بدائل',
     packGlassDesc: 'أسطح بصرية اختيارية مع بدائل كاملة لتقليل الشفافية والتباين العالي.',
     trustMitLabel: 'MIT',
     trustMitDetail: 'مفتوح المصدر 100%',
@@ -600,10 +612,31 @@ function applyDirection(dir, persist = true) {
     btn.setAttribute('aria-checked', String(checked));
     btn.setAttribute('data-state', checked ? 'checked' : 'unchecked');
   }
+  syncDetailNavButtons();
 }
 
 function getLocaleStrings() {
   return LOCALE_STRINGS[state.locale] || LOCALE_STRINGS.en;
+}
+
+function syncDetailNavButtons() {
+  const prevBtn = document.getElementById('detail-prev-btn');
+  const nextBtn = document.getElementById('detail-next-btn');
+  const strings = getLocaleStrings();
+  const isRtl = document.documentElement.dir === 'rtl';
+  const list = getFilteredItems();
+  const canCycle = list.length > 1;
+
+  if (prevBtn) {
+    prevBtn.textContent = isRtl ? `→ ${strings.detailPrev}` : `← ${strings.detailPrev}`;
+    prevBtn.setAttribute('aria-label', strings.detailPrevAria);
+    prevBtn.disabled = !canCycle;
+  }
+  if (nextBtn) {
+    nextBtn.textContent = isRtl ? `${strings.detailNext} ←` : `${strings.detailNext} →`;
+    nextBtn.setAttribute('aria-label', strings.detailNextAria);
+    nextBtn.disabled = !canCycle;
+  }
 }
 
 function setTextById(id, text) {
@@ -660,6 +693,7 @@ function applyLocale(locale, options = {}) {
   setTextById('empty-title', strings.emptyTitle);
   setTextById('empty-desc', strings.emptyDesc);
   setTextById('copy-ai-context-btn', strings.copyAiContext);
+  syncDetailNavButtons();
   setTextById('copy-filter-link-btn', strings.copyLink);
   setTextById('export-filtered-json-btn', strings.exportJson);
   setTextById('pack-compare-title', strings.packCompareTitle);
@@ -1106,7 +1140,7 @@ function closeModalBackdrop(backdrop) {
   }
 }
 
-function openDetailModal(item) {
+function openDetailModal(item, options = {}) {
   const backdrop = document.getElementById('detail-modal');
   const badgesEl = document.getElementById('detail-badges');
   const titleEl = document.getElementById('detail-title');
@@ -1121,6 +1155,7 @@ function openDetailModal(item) {
     return;
   }
 
+  const wasOpen = !backdrop.hidden;
   state.activeItem = item;
   const tier = getItemTier(item);
 
@@ -1231,7 +1266,24 @@ function openDetailModal(item) {
     copyAiBtn.textContent = getLocaleStrings().copyAiContext;
     copyAiBtn.removeAttribute('data-state');
   }
-  openModalBackdrop(backdrop);
+  syncDetailNavButtons();
+  if (!wasOpen && options.focusModal !== false) {
+    openModalBackdrop(backdrop);
+  }
+}
+
+function navigateDetailModal(delta) {
+  const backdrop = document.getElementById('detail-modal');
+  if (!backdrop || backdrop.hidden || !state.activeItem) return;
+  const list = getFilteredItems();
+  if (list.length <= 1) return;
+  const currentIdx = list.findIndex((entry) => entry.id === state.activeItem.id);
+  const startIdx = currentIdx >= 0 ? currentIdx : 0;
+  const nextIdx = (startIdx + delta + list.length) % list.length;
+  const nextItem = list[nextIdx];
+  if (nextItem) {
+    openDetailModal(nextItem, { focusModal: false });
+  }
 }
 
 async function copyTextToClipboard(text) {
@@ -1579,6 +1631,8 @@ function bindEvents() {
   // Detail modal triggers
   const detailModal = document.getElementById('detail-modal');
   document.getElementById('detail-close-btn')?.addEventListener('click', () => closeModalBackdrop(detailModal));
+  document.getElementById('detail-prev-btn')?.addEventListener('click', () => navigateDetailModal(-1));
+  document.getElementById('detail-next-btn')?.addEventListener('click', () => navigateDetailModal(1));
   document.getElementById('copy-cli-btn')?.addEventListener('click', copyCliCommand);
   document.getElementById('copy-ai-context-btn')?.addEventListener('click', copyAiContext);
 
@@ -1620,6 +1674,22 @@ function bindEvents() {
         searchInput.focus();
         searchInput.select();
       }
+      return;
+    }
+
+    if (
+      detailModal &&
+      !detailModal.hidden &&
+      !event.ctrlKey &&
+      !event.metaKey &&
+      !event.altKey &&
+      (event.key === 'ArrowLeft' || event.key === 'ArrowRight')
+    ) {
+      if (isEditable) return;
+      event.preventDefault();
+      const isRtl = document.documentElement.dir === 'rtl';
+      const step = event.key === 'ArrowRight' ? (isRtl ? -1 : 1) : isRtl ? 1 : -1;
+      navigateDetailModal(step);
       return;
     }
 

@@ -354,6 +354,22 @@
     "./filter-builder": {
       "types": "./dist/machines/filter-builder.d.ts",
       "import": "./dist/machines/filter-builder.js"
+    },
+    "./idle-timer": {
+      "types": "./dist/machines/idle-timer.d.ts",
+      "import": "./dist/machines/idle-timer.js"
+    },
+    "./split-button": {
+      "types": "./dist/machines/split-button.d.ts",
+      "import": "./dist/machines/split-button.js"
+    },
+    "./undo-toast": {
+      "types": "./dist/machines/undo-toast.d.ts",
+      "import": "./dist/machines/undo-toast.js"
+    },
+    "./countdown-button": {
+      "types": "./dist/machines/countdown-button.d.ts",
+      "import": "./dist/machines/countdown-button.js"
     }
   },
   "scripts": {

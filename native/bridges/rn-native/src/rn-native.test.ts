@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   createHapticsService,
   createNativeBiometricService,
+  createNativeBrightnessService,
   createNativeClipboardService,
   createNativeKeepAwakeService,
   createNativeOrientationService,
@@ -495,5 +496,36 @@ describe('@monok-ui/rn-native', () => {
       shouldDisableOpticalBlur: true,
       usedNative: true,
     });
+  });
+
+  it('clamps brightness overrides and restores original baseline safely', () => {
+    const fallback = createNativeBrightnessService(null);
+    expect(fallback.setLevel(Number.NaN).isOverridden).toBe(false);
+    expect(fallback.setLevel(1).usedNative).toBe(false);
+
+    let saved: number | null = null;
+    let current = 0.4;
+    const bridge: MonokRnNativeModuleInterface = {
+      isAvailable: () => true,
+      triggerHaptic: () => true,
+      presentActionSheet: async () => true,
+      dismissActionSheet: () => {},
+      setBrightness: (lvl) => {
+        if (saved === null) saved = current;
+        current = lvl;
+        return { currentLevel: current, savedLevel: saved, isOverridden: true };
+      },
+      restoreBrightness: () => {
+        current = saved ?? current;
+        saved = null;
+        return { currentLevel: current, savedLevel: null, isOverridden: false };
+      },
+      getBrightnessSnapshot: () => ({ currentLevel: current, savedLevel: saved, isOverridden: saved !== null }),
+    };
+
+    const svc = createNativeBrightnessService(bridge);
+    expect(svc.setLevel(1.5)).toEqual({ currentLevel: 1, savedLevel: 0.4, isOverridden: true, usedNative: true });
+    expect(svc.setLevel(0.75)).toEqual({ currentLevel: 0.75, savedLevel: 0.4, isOverridden: true, usedNative: true });
+    expect(svc.restore()).toEqual({ currentLevel: 0.4, savedLevel: null, isOverridden: false, usedNative: true });
   });
 });

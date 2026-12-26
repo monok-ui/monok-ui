@@ -208,3 +208,13 @@ export type DevicePowerThermalSnapshot = {
 };
 
 export type GetDevicePowerThermalSnapshot = () => DevicePowerThermalSnapshot;
+
+export type BrightnessSnapshot = {
+  currentLevel: number | null;
+  savedLevel: number | null;
+  isOverridden: boolean;
+};
+
+export type SetBrightness = (level: number) => BrightnessSnapshot;
+export type RestoreBrightness = () => BrightnessSnapshot;
+export type GetBrightnessSnapshot = () => BrightnessSnapshot;

@@ -226,6 +226,12 @@ export interface DevicePowerThermalSnapshot {
   shouldDisableOpticalBlur: boolean;
 }
 
+export interface BrightnessSnapshot {
+  currentLevel: number | null;
+  savedLevel: number | null;
+  isOverridden: boolean;
+}
+
 export interface MonokRnNativeModuleInterface {
   isAvailable(): boolean;
   triggerHaptic(style: HapticStyle): boolean;
@@ -250,6 +256,9 @@ export interface MonokRnNativeModuleInterface {
   unlockOrientation?(): OrientationSnapshot;
   getOrientationSnapshot?(): OrientationSnapshot;
   getDevicePowerThermalSnapshot?(): DevicePowerThermalSnapshot;
+  setBrightness?(level: number): BrightnessSnapshot;
+  restoreBrightness?(): BrightnessSnapshot;
+  getBrightnessSnapshot?(): BrightnessSnapshot;
   addListener?(
     eventName: 'onActionSheetEvent',
     listener: (event: ActionSheetEvent) => void
@@ -954,4 +963,45 @@ export function getNativeDevicePowerThermalSnapshot(
       usedNative: false,
     };
   }
+}
+
+/**
+ * Clamped `0.0..1.0` screen-brightness override helper wrapping `MonokBrightnessService`
+ * with original-baseline restoration (ideal for boarding passes / QR codes).
+ */
+export function createNativeBrightnessService(
+  bridge: MonokRnNativeModuleInterface | null = registeredBridge
+) {
+  const available = isNativeServiceAvailable(bridge);
+  const emptySnap = { currentLevel: null, savedLevel: null, isOverridden: false, usedNative: false };
+
+  return {
+    available,
+    setLevel(raw: number): BrightnessSnapshot & { usedNative: boolean } {
+      if (!Number.isFinite(raw)) return emptySnap;
+      const clamped = Math.min(1, Math.max(0, raw));
+      if (!available || !bridge?.setBrightness) return emptySnap;
+      try {
+        return { ...bridge.setBrightness(clamped), usedNative: true };
+      } catch {
+        return emptySnap;
+      }
+    },
+    restore(): BrightnessSnapshot & { usedNative: boolean } {
+      if (!available || !bridge?.restoreBrightness) return emptySnap;
+      try {
+        return { ...bridge.restoreBrightness(), usedNative: true };
+      } catch {
+        return emptySnap;
+      }
+    },
+    snapshot(): BrightnessSnapshot & { usedNative: boolean } {
+      if (!available || !bridge?.getBrightnessSnapshot) return emptySnap;
+      try {
+        return { ...bridge.getBrightnessSnapshot(), usedNative: true };
+      } catch {
+        return emptySnap;
+      }
+    },
+  };
 }

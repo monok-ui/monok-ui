@@ -39,7 +39,9 @@
     "./navigation-rail.css": "./dist/navigation-rail.css",
     "./range-slider.css": "./dist/range-slider.css",
     "./angle-slider.css": "./dist/angle-slider.css",
-    "./grid-list.css": "./dist/grid-list.css"
+    "./grid-list.css": "./dist/grid-list.css",
+    "./stopwatch.css": "./dist/stopwatch.css",
+    "./shortcut-recorder.css": "./dist/shortcut-recorder.css"
   },
   "files": [
     "dist",

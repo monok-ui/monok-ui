@@ -10,3 +10,4 @@ export * from './wave20.js';
 export * from './wave25.js';
 export * from './wave30.js';
 export * from './wave37.js';
+export * from './wave42.js';

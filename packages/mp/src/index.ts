@@ -22,3 +22,5 @@ export * from './navigation-rail.js';
 export * from './range-slider.js';
 export * from './angle-slider.js';
 export * from './grid-list.js';
+export * from './stopwatch.js';
+export * from './shortcut-recorder.js';

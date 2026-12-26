@@ -328,5 +328,32 @@ public final class MonokRnNativeModule: Module {
                 "shouldDisableOpticalBlur": snap.shouldDisableOpticalBlur
             ]
         }
+
+        Function("setBrightness") { (level: Double) -> [String: Any] in
+            let snap = MonokBrightnessService.shared.saveAndSet(level: level)
+            return [
+                "currentLevel": snap.currentLevel as Any,
+                "savedLevel": snap.savedLevel as Any,
+                "isOverridden": snap.isOverridden
+            ]
+        }
+
+        Function("restoreBrightness") { () -> [String: Any] in
+            let snap = MonokBrightnessService.shared.restore()
+            return [
+                "currentLevel": snap.currentLevel as Any,
+                "savedLevel": snap.savedLevel as Any,
+                "isOverridden": snap.isOverridden
+            ]
+        }
+
+        Function("getBrightnessSnapshot") { () -> [String: Any] in
+            let snap = MonokBrightnessService.shared.snapshot()
+            return [
+                "currentLevel": snap.currentLevel as Any,
+                "savedLevel": snap.savedLevel as Any,
+                "isOverridden": snap.isOverridden
+            ]
+        }
     }
 }

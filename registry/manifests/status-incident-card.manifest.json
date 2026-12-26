@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1",
+  "id": "@community/status-incident-card",
+  "name": "Status Incident Card",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok Community Example",
+  "repository": "https://github.com/monok-ui-community/status-incident-card",
+  "designPack": "@monok/sculpted-solid",
+  "ai": {
+    "summary": "13th independent community template: zero-blur service-status incident card with severity pill, affected services list, update timeline, subscribe CTA, and forced-colors mode.",
+    "useWhen": [
+      "Displaying live outages, maintenance notices, or incident updates on status pages"
+    ],
+    "avoidWhen": [
+      "Single transient toast alerts or in-app inbox notifications (use @monok/solid-toast or @monok/notification-inbox)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/status-incident-card/react-web/StatusIncidentCard.tsx",
+          "target": "src/components/monok/StatusIncidentCard.tsx",
+          "sha256": "5e1b09746197bf31d1010384826df91d666fd2b863ae130ad6415b12de9a65c6"
+        },
+        {
+          "source": "sources/status-incident-card/react-web/status-incident-card.css",
+          "target": "src/components/monok/status-incident-card.css",
+          "sha256": "716e87d4f918637dc18ad5ef32b5c70778f4cffdb90a11b3d0dfd501db5b577f"
+        }
+      ],
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "status-severity",
+        "timeline-updates",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "source",
+      "maturity": "preview",
+      "files": [
+        {
+          "source": "sources/status-incident-card/vue-web/StatusIncidentCard.vue",
+          "target": "src/components/monok/StatusIncidentCard.vue",
+          "sha256": "34b8545b28138570e62132194e52590b2d544a33e04664dbf9ed95f0716ac847"
+        },
+        {
+          "source": "sources/status-incident-card/react-web/status-incident-card.css",
+          "target": "src/components/monok/status-incident-card.css",
+          "sha256": "716e87d4f918637dc18ad5ef32b5c70778f4cffdb90a11b3d0dfd501db5b577f"
+        }
+      ],
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": [
+        "zero-core-coupling",
+        "status-severity",
+        "timeline-updates",
+        "rtl-logical-css",
+        "forced-colors-hcm"
+      ]
+    }
+  ]
+}

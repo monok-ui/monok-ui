@@ -493,6 +493,26 @@
       "types": "./dist/grid-list-register.d.ts",
       "import": "./dist/grid-list-register.js",
       "default": "./dist/grid-list-register.js"
+    },
+    "./stopwatch": {
+      "types": "./dist/stopwatch.d.ts",
+      "import": "./dist/stopwatch.js",
+      "default": "./dist/stopwatch.js"
+    },
+    "./stopwatch/register": {
+      "types": "./dist/stopwatch-register.d.ts",
+      "import": "./dist/stopwatch-register.js",
+      "default": "./dist/stopwatch-register.js"
+    },
+    "./shortcut-recorder": {
+      "types": "./dist/shortcut-recorder.d.ts",
+      "import": "./dist/shortcut-recorder.js",
+      "default": "./dist/shortcut-recorder.js"
+    },
+    "./shortcut-recorder/register": {
+      "types": "./dist/shortcut-recorder-register.d.ts",
+      "import": "./dist/shortcut-recorder-register.js",
+      "default": "./dist/shortcut-recorder-register.js"
     }
   },
   "files": [

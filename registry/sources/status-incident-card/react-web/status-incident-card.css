@@ -1,0 +1,99 @@
+.mk-cm-incident {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-block: 16px;
+  padding-inline: 18px;
+  border-radius: var(--mk-solid-radius-card, 14px);
+  background: var(--mk-solid-surface, #ffffff);
+  color: var(--mk-solid-fg-primary, #10131a);
+  box-shadow: inset 0 0 0 1px var(--mk-solid-border-hairline, rgba(16, 19, 26, 0.1));
+}
+
+.mk-cm-incident-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mk-cm-incident-badge {
+  display: inline-block;
+  padding-block: 2px;
+  padding-inline: 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--mk-solid-surface-subtle, #f4f6fa);
+  margin-block-end: 6px;
+}
+
+.mk-cm-incident-badge[data-severity="outage"] {
+  color: var(--mk-solid-danger, #b91c1c);
+}
+
+.mk-cm-incident-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.mk-cm-incident-btn {
+  padding-block: 6px;
+  padding-inline: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--mk-solid-surface-subtle, #f4f6fa);
+  color: var(--mk-solid-fg-primary, #10131a);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mk-cm-incident-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mk-cm-incident-chip {
+  padding-block: 3px;
+  padding-inline: 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  background: var(--mk-solid-surface-subtle, #f4f6fa);
+}
+
+.mk-cm-incident-updates {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mk-cm-incident-time {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--mk-solid-fg-secondary, #555e70);
+}
+
+.mk-cm-incident-msg {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+@media (forced-colors: active) {
+  .mk-cm-incident,
+  .mk-cm-incident-badge,
+  .mk-cm-incident-chip,
+  .mk-cm-incident-btn {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+}

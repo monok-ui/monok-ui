@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/split-button",
+  "name": "Split Button",
+  "version": "0.2.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "behaviorContract": { "id": "@monok/split-button", "version": "1.0.0" },
+  "ai": {
+    "summary": "WAI-ARIA SplitButton combining a default primary action with a secondary dropdown menu trigger, ArrowDown/Escape keyboard handling, and disabled guards.",
+    "useWhen": ["Offering one high-frequency default action alongside secondary variants (e.g. Save / Save as draft)"],
+    "avoidWhen": ["Single ungrouped action buttons (use @monok/solid-button)"]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": { "framework": "react", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave41" }
+    },
+    {
+      "id": "vue-web",
+      "target": { "framework": "vue", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave41" }
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "subpath": "./wave41" }
+    }
+  ]
+}

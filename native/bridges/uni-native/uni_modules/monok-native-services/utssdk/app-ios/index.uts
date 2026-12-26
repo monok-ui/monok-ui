@@ -39,7 +39,11 @@ import {
   GetOrientationSnapshot,
   DeviceThermalLevel,
   DevicePowerThermalSnapshot,
-  GetDevicePowerThermalSnapshot
+  GetDevicePowerThermalSnapshot,
+  BrightnessSnapshot,
+  SetBrightness,
+  RestoreBrightness,
+  GetBrightnessSnapshot
 } from '../interface.uts';
 import {
   MonokHapticsService,
@@ -66,6 +70,7 @@ import {
   MonokOrientationService,
   OrientationLock as SwiftOrientationLock,
   MonokDeviceStateService,
+  MonokBrightnessService,
   MonokThemePayload as SwiftThemePayload
 } from 'MonokNativeCore';
 
@@ -375,5 +380,32 @@ export const getDevicePowerThermalSnapshot: GetDevicePowerThermalSnapshot = func
     thermalLevel: level,
     shouldThrottleMotion: snap.shouldThrottleMotion,
     shouldDisableOpticalBlur: snap.shouldDisableOpticalBlur
+  };
+};
+
+export const setBrightness: SetBrightness = function (level: number): BrightnessSnapshot {
+  const snap = MonokBrightnessService.shared.saveAndSet(level: level);
+  return {
+    currentLevel: snap.currentLevel,
+    savedLevel: snap.savedLevel,
+    isOverridden: snap.isOverridden
+  };
+};
+
+export const restoreBrightness: RestoreBrightness = function (): BrightnessSnapshot {
+  const snap = MonokBrightnessService.shared.restore();
+  return {
+    currentLevel: snap.currentLevel,
+    savedLevel: snap.savedLevel,
+    isOverridden: snap.isOverridden
+  };
+};
+
+export const getBrightnessSnapshot: GetBrightnessSnapshot = function (): BrightnessSnapshot {
+  const snap = MonokBrightnessService.shared.snapshot();
+  return {
+    currentLevel: snap.currentLevel,
+    savedLevel: snap.savedLevel,
+    isOverridden: snap.isOverridden
   };
 };

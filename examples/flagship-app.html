@@ -548,6 +548,40 @@
           </div>
         </div>
       </section>
+      <!-- Wave 36-43 Interactive Showcase -->
+      <section class="span-12" data-scope="card" data-part="root">
+        <p class="section-eyebrow">Wave 36–43 · AngleSlider · Stopwatch · FilterBuilder · CountdownButton</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; align-items: start;">
+          <div data-scope="angle-slider" data-part="root" id="flagship-angle" style="--mk-angle: 45deg;">
+            <div data-part="label">Compass Bearing</div>
+            <div data-part="control">
+              <div role="slider" tabindex="0" id="flagship-angle-thumb" data-part="thumb" aria-label="Compass bearing" aria-valuemin="0" aria-valuemax="360" aria-valuenow="45"></div>
+            </div>
+            <output data-part="value" id="flagship-angle-val">45°</output>
+            <input type="range" id="flagship-angle-range" min="0" max="360" step="5" value="45" aria-label="Adjust bearing" />
+          </div>
+
+          <div data-scope="stopwatch" data-part="root" data-running="false" id="flagship-sw">
+            <output data-part="display" id="flagship-sw-display">00:00.00</output>
+            <div data-part="controls">
+              <button type="button" id="flagship-sw-toggle" data-scope="button" data-part="root" data-size="sm">Start</button>
+              <button type="button" id="flagship-sw-reset" data-scope="button" data-part="root" data-variant="surface" data-size="sm">Reset</button>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div data-scope="filter-builder" data-part="root" id="flagship-filters">
+              <div data-part="chips" id="flagship-filter-chips">
+                <span data-part="chip"><span>framework</span><span>eq</span><strong>react</strong></span>
+                <span data-part="chip"><span>maturity</span><span>neq</span><strong>deprecated</strong></span>
+              </div>
+            </div>
+            <div>
+              <button type="button" id="flagship-cooldown-btn" data-scope="countdown-button" data-part="root">Resend code</button>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -975,6 +1009,68 @@
       ringArc.setAttribute('stroke-dashoffset', offset.toFixed(2));
       ringSvg.setAttribute('aria-valuenow', String(val));
       ringLabel.textContent = val + '%';
+    });
+
+    // Wave 36-43 AngleSlider, Stopwatch & CountdownButton
+    const fsAngle = document.getElementById('flagship-angle');
+    const fsAngleThumb = document.getElementById('flagship-angle-thumb');
+    const fsAngleVal = document.getElementById('flagship-angle-val');
+    const fsAngleRange = document.getElementById('flagship-angle-range');
+    fsAngleRange.addEventListener('input', () => {
+      const deg = Number(fsAngleRange.value);
+      fsAngle.style.setProperty('--mk-angle', deg + 'deg');
+      fsAngleThumb.setAttribute('aria-valuenow', String(deg));
+      fsAngleVal.textContent = deg + '°';
+    });
+
+    const fsSwDisplay = document.getElementById('flagship-sw-display');
+    const fsSwToggle = document.getElementById('flagship-sw-toggle');
+    const fsSwReset = document.getElementById('flagship-sw-reset');
+    let swRunning = false, swAccum = 0, swStart = 0, swTimer = null;
+    const renderSw = (ms) => {
+      const m = Math.floor(ms / 60000);
+      const s = Math.floor((ms % 60000) / 1000);
+      const c = Math.floor((ms % 1000) / 10);
+      fsSwDisplay.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0') + '.' + String(c).padStart(2, '0');
+    };
+    fsSwToggle.addEventListener('click', () => {
+      if (swRunning) {
+        swAccum += Date.now() - swStart;
+        swRunning = false;
+        clearInterval(swTimer);
+        fsSwToggle.textContent = 'Start';
+      } else {
+        swStart = Date.now();
+        swRunning = true;
+        fsSwToggle.textContent = 'Pause';
+        swTimer = setInterval(() => renderSw(swAccum + (Date.now() - swStart)), 50);
+      }
+    });
+    fsSwReset.addEventListener('click', () => {
+      swRunning = false;
+      swAccum = 0;
+      clearInterval(swTimer);
+      fsSwToggle.textContent = 'Start';
+      renderSw(0);
+    });
+
+    const fsCooldownBtn = document.getElementById('flagship-cooldown-btn');
+    let cdTimer = null;
+    fsCooldownBtn.addEventListener('click', () => {
+      if (fsCooldownBtn.disabled) return;
+      let left = 10;
+      fsCooldownBtn.disabled = true;
+      fsCooldownBtn.textContent = 'Retry in ' + left + 's';
+      cdTimer = setInterval(() => {
+        left -= 1;
+        if (left <= 0) {
+          clearInterval(cdTimer);
+          fsCooldownBtn.disabled = false;
+          fsCooldownBtn.textContent = 'Resend code';
+        } else {
+          fsCooldownBtn.textContent = 'Retry in ' + left + 's';
+        }
+      }, 1000);
     });
   </script>
 </body>
