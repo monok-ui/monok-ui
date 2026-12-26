@@ -5,7 +5,7 @@
 - **Owner:** parent
 - **Created:** 2026-12-26
 - **Closed:** 2026-12-26
-- **Commit:** pending-commit
+- **Commit:** d9aa8e8
 
 ## Scope
 Add zero-DOM pure ES2022 `base64-url.ts` (zero `Buffer`/`btoa`/`atob`/`TextEncoder` globals!) and `csp-nonce.ts` (`validateCspNonce` verifying Base64/Base64URL charset and `>= 128` raw entropy bits).

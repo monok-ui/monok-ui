@@ -5,7 +5,7 @@
 - **Owner:** parent
 - **Created:** 2026-12-26
 - **Closed:** 2026-12-26
-- **Commit:** pending-commit
+- **Commit:** d9aa8e8
 
 ## Scope
 Add zero-core-coupling React + Vue + CSS community template `@community/cli-install-card` (#37) with live POSIX/PowerShell command formatting and SHA-256 hashes, plus `retry-after` and `shell-quote` manifests (`210 → 213` MIT manifests).

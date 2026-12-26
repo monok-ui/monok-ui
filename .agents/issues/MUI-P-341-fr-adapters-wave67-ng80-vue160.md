@@ -5,7 +5,7 @@
 - **Owner:** parent
 - **Created:** 2026-12-26
 - **Closed:** 2026-12-26
-- **Commit:** pending-commit
+- **Commit:** d9aa8e8
 
 ## Scope
 Add `design-packs/sculpted-solid/src/styles/wave67.css` (**57 CSS modules**), React/Vue/Angular `./wave67` (`JsonPathPill`, `ExternalLink`; smashing **`angular/web: 80`** / `98` standalone and **`vue/web: 160`**), and `packages/conformance/src/goal-w67-pointer-link.test.ts`.

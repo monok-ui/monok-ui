@@ -5,7 +5,7 @@
 - **Owner:** parent
 - **Created:** 2026-12-26
 - **Closed:** 2026-12-26
-- **Commit:** pending-commit
+- **Commit:** d9aa8e8
 
 ## Scope
 Caught during Helium Wave 50 (`MUI-H-142`): `parseSemver2('1.2.3-')` returned a valid stable version instead of `null` because `preStr ? preStr.split('.') : []` ignored an empty prerelease suffix after `-`. Similarly reject empty build suffix after `+`.

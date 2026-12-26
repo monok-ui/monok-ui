@@ -5,7 +5,7 @@
 - **Owner:** parent
 - **Created:** 2026-12-26
 - **Closed:** 2026-12-26
-- **Commit:** pending-commit
+- **Commit:** d9aa8e8
 
 ## Scope
 Add pure Swift/Kotlin `MonokBase64UrlService` (#38) implementing UTF-8 RFC 4648 Section 5 Base64URL encoding/decoding (no `=`, `+` -> `-`, `/` -> `_`). Bridge `38/38` into `@monok-ui/rn-native` and all 5 UTS files, verify live on macOS Tahoe.

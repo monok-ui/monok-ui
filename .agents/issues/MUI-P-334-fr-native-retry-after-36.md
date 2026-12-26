@@ -5,7 +5,7 @@
 - **Owner:** parent
 - **Created:** 2026-12-26
 - **Closed:** 2026-12-26
-- **Commit:** pending-commit
+- **Commit:** d9aa8e8
 
 ## Scope
 Add pure Swift/Kotlin `MonokRetryAfterService` (#36) parsing RFC 9110 `delta-seconds` integers and clamping safely (`0 .. maxSeconds`). Bridge `36/36` into `@monok-ui/rn-native` and all 5 UTS files, verify live on macOS Tahoe.

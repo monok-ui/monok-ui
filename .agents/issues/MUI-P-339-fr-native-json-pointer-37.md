@@ -5,7 +5,7 @@
 - **Owner:** parent
 - **Created:** 2026-12-26
 - **Closed:** 2026-12-26
-- **Commit:** pending-commit
+- **Commit:** d9aa8e8
 
 ## Scope
 Add pure Swift/Kotlin `MonokJsonPointerService` (#37) implementing RFC 6901 escape/unescape (`~0` / `~1`) and forbidden key checks (`__proto__`, `constructor`, `prototype`). Bridge `37/37` into `@monok-ui/rn-native` and all 5 UTS files, verify live on macOS Tahoe.

@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: d9aa8e8
 
 ## Summary
 Added non-destructive Light DOM Web Components `<mk-wc-duration-badge>` (`packages/wc/src/duration-badge.ts`, `duration-badge-register.ts`) and `<mk-wc-version-badge>` (`packages/wc/src/version-badge.ts`, `version-badge-register.ts`), exported both with `/register` subpaths in `packages/wc/src/index.ts` and `packages/wc/package.json` while preserving `"sideEffects": ["**/*register.js", "**/*.css"]`, and added 8 unit tests in `packages/wc/src/wc.test.ts` (179 -> **187** total).

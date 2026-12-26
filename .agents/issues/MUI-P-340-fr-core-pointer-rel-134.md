@@ -5,7 +5,7 @@
 - **Owner:** parent
 - **Created:** 2026-12-26
 - **Closed:** 2026-12-26
-- **Commit:** pending-commit
+- **Commit:** d9aa8e8
 
 ## Scope
 Add zero-DOM ES2022 `json-pointer.ts` (RFC 6901 parser/getter with prototype-pollution rejection) and `external-link-rel.ts` (conditional `noopener` + opt-in `noreferrer`/`ugc` token merger).

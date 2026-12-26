@@ -5,7 +5,7 @@
 - Owner: helium
 - Created: 2026-12-26
 - Closed: 2026-12-26
-- Commit: pending-commit
+- Commit: d9aa8e8
 
 ## Summary
 Added 2 pure zero-DOM ES2022 runtime modules (`packages/mp/src/duration-format.ts` and `packages/mp/src/semver-2.ts`) and 4 Vue 3 `easycom` SFC templates under `packages/mp/sfc/` (`mk-duration-badge.vue`, `mk-version-badge.vue`, `mk-secret-rotation-row.vue`, `mk-domain-verify-card.vue`), bringing totals to **51 zero-DOM modules** (50+ milestone) and **122 easycom SFCs**. Exported both modules in `packages/mp/src/index.ts` and `packages/mp/package.json`, and added 8 unit tests in `packages/mp/src/mp.test.ts` (143 -> **151** total, 150+ milestone).
