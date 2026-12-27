@@ -1,82 +1,57 @@
 <template>
   <view
-    :class="rootClass"
-    :role="clickable ? 'button' : undefined"
-    :hover-class="clickable && !disabled ? 'mk-pressed' : 'none'"
-    :hover-start-time="0"
-    :hover-stay-time="90"
-    @tap="handleTap"
+    :class="part('card', 'root', { interactive, disabled })"
+    :hover-class="interactive && !disabled ? 'mk-pressed' : 'none'"
+    :role="interactive ? 'button' : undefined"
+    @tap="onTap"
   >
-    <view v-if="$slots.header || title || subtitle || $slots.extra" :class="`mk-${designId}-card__header`">
+    <view v-if="title || description || $slots.header || $slots.extra" :class="part('card', 'header')">
       <slot name="header">
-        <view :class="`mk-${designId}-card__headings`">
-          <text v-if="title" :class="`mk-${designId}-card__title`">{{ title }}</text>
-          <text v-if="subtitle" :class="`mk-${designId}-card__subtitle`">{{ subtitle }}</text>
+        <view :class="part('card', 'headings')">
+          <view v-if="title" :class="part('card', 'title')">{{ title }}</view>
+          <view v-if="description" :class="part('card', 'description')">{{ description }}</view>
         </view>
-        <view v-if="$slots.extra" :class="`mk-${designId}-card__extra`">
+        <view v-if="$slots.extra" :class="part('card', 'extra')">
           <slot name="extra" />
         </view>
       </slot>
     </view>
-
-    <view :class="`mk-${designId}-card__body`">
-      <slot>
-        <text v-if="description" :class="`mk-${designId}-card__description`">{{ description }}</text>
-      </slot>
+    <view :class="part('card', 'body')">
+      <slot />
     </view>
-
-    <view v-if="$slots.footer" :class="`mk-${designId}-card__footer`">
+    <view v-if="$slots.footer" :class="part('card', 'footer')">
       <slot name="footer" />
     </view>
   </view>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { usePart } from './internal/shared';
 
-export type MkCardElevation = 'flat' | 'raised' | 'floating';
+const part = usePart();
 
 export interface MkCardProps {
-  /** Surface card container SFC template for uni-app easycom. */
-  designId?: string;
+  /** Heading inside the card header. */
   title?: string;
-  subtitle?: string;
+  /** Supporting line under the title. */
   description?: string;
-  elevation?: MkCardElevation;
-  bordered?: boolean;
-  clickable?: boolean;
+  /** Makes the whole card tappable. */
+  interactive?: boolean;
+  /** Disables tapping an interactive card. */
   disabled?: boolean;
 }
 
 const props = withDefaults(defineProps<MkCardProps>(), {
-  designId: 'solid',
-  title: '',
-  subtitle: '',
-  description: '',
-  elevation: 'raised',
-  bordered: true,
-  clickable: false,
+  title: undefined,
+  description: undefined,
+  interactive: false,
   disabled: false,
 });
 
-const emit = defineEmits<{
-  (e: 'click', event: unknown): void;
-}>();
+const emit = defineEmits<{ (e: 'press'): void }>();
 
-const rootClass = computed(() =>
-  [
-    `mk-${props.designId}-card__root`,
-    `mk-elevation-${props.elevation}`,
-    props.bordered ? 'mk-card-bordered' : '',
-    props.clickable ? 'mk-card-clickable' : '',
-    props.disabled ? 'mk-state-disabled' : '',
-  ]
-    .filter(Boolean)
-    .join(' ')
-);
-
-function handleTap(event: unknown) {
-  if (props.disabled || !props.clickable) return;
-  emit('click', event);
+function onTap() {
+  if (!props.interactive || props.disabled) return;
+  emit('press');
 }
 </script>
