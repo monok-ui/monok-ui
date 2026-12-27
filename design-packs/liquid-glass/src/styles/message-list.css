@@ -21,7 +21,7 @@
       align-items: flex-end;
       gap: 8px;
       margin-block-start: 8px;
-      max-inline-size: 100%;
+      max-inline-size: 70%;
 
       &:first-child {
         margin-block-start: 0;
@@ -62,7 +62,7 @@
     &[data-part="body"] {
       display: flex;
       flex-direction: column;
-      max-inline-size: 70%;
+      max-inline-size: 100%;
       min-inline-size: 0;
     }
 
@@ -83,6 +83,7 @@
 
     &[data-part="bubble"] {
       position: relative;
+      isolation: isolate;
       max-inline-size: 100%;
       padding-block: 7px;
       padding-inline: 13px;
@@ -110,41 +111,30 @@
       }
     }
 
-    &[data-part="root"][data-group-last="true"][data-from="me"] [data-part="bubble"] {
-      border-end-end-radius: 6px;
-
-      &::after {
-        content: "";
-        position: absolute;
-        inset-block-end: 0;
-        inset-inline-end: -5px;
-        inline-size: 10px;
-        block-size: 12px;
-        background: var(--mk-glass-action-background);
-        clip-path: path("M0 0 Q2 9 10 12 L0 12 Z");
-      }
+    /* The tail is a curl under the last bubble: a piece of its color, cut round by one of the page's. */
+    &[data-part="root"][data-group-last="true"] [data-part="bubble"]::after {
+      position: absolute;
+      inset-block-end: 0;
+      z-index: -1;
+      inline-size: 18px;
+      block-size: 16px;
+      background: inherit;
+      border-end-start-radius: 14px;
+      mask: radial-gradient(ellipse 9px 15px at 100% 0, transparent 97%, #000) no-repeat;
+      content: "";
     }
-
-    &[data-part="root"][data-group-last="true"][data-from="other"] [data-part="bubble"] {
-      border-end-start-radius: 6px;
-
-      &::after {
-        content: "";
-        position: absolute;
-        inset-block-end: 0;
-        inset-inline-start: -5px;
-        inline-size: 10px;
-        block-size: 12px;
-        background: var(--mk-glass-bubble);
-        clip-path: path("M10 0 Q8 9 0 12 L10 12 Z");
-      }
+    &[data-part="root"][data-group-last="true"][data-from="me"] [data-part="bubble"]::after {
+      inset-inline-end: -6px;
     }
-
+    &[data-part="root"][data-group-last="true"][data-from="other"] [data-part="bubble"]::after {
+      inset-inline-start: -6px;
+      scale: -1 1;
+    }
     &[data-part="root"][data-group-last="true"][data-from="me"] [data-part="bubble"]:dir(rtl)::after {
-      clip-path: path("M10 0 Q8 9 0 12 L10 12 Z");
+      scale: -1 1;
     }
     &[data-part="root"][data-group-last="true"][data-from="other"] [data-part="bubble"]:dir(rtl)::after {
-      clip-path: path("M0 0 Q2 9 10 12 L0 12 Z");
+      scale: 1;
     }
 
     &[data-part="meta"] {

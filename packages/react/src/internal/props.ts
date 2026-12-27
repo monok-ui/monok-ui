@@ -62,3 +62,7 @@ export function useFormReset(ref: React.RefObject<HTMLElement | null>, onReset: 
   });
   React.useEffect(() => onFormReset(ref.current, () => latest.current()), [ref]);
 }
+
+/** A layout effect that does not warn while rendering on a server. */
+export const useIsomorphicLayoutEffect =
+  typeof document !== 'undefined' ? React.useLayoutEffect : React.useEffect;

@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { createPageControlController, toReactProps } from '@monok-ui/dom';
 import { useMonokI18n } from './i18n.js';
-import { mergePartProps, useMergedRef } from './internal/props.js';
+import { mergePartProps, useIsomorphicLayoutEffect, useMergedRef } from './internal/props.js';
 
 export interface PageControlProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children'> {
   /** Total number of pages represented by the dots. */
@@ -52,7 +52,7 @@ export const PageControl = React.forwardRef<HTMLDivElement, PageControlProps>(fu
     []
   );
 
-  React.useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     controller.setElement(rootRef.current);
   });
 

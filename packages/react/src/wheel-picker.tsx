@@ -13,7 +13,7 @@ import {
   type WheelValue,
 } from '@monok-ui/dom';
 import { useMonokI18n } from './i18n.js';
-import { mergePartProps } from './internal/props.js';
+import { mergePartProps, useIsomorphicLayoutEffect } from './internal/props.js';
 
 export type { WheelColumn, WheelItem, WheelValue };
 
@@ -124,7 +124,7 @@ export const WheelPicker = React.forwardRef<HTMLDivElement, WheelPickerProps>(fu
     typeaheadRef.current
   );
 
-  React.useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     for (const col of columns) {
       controllers.current.get(col.id)?.syncIndex(parts.getActiveIndex(col));
     }

@@ -4,7 +4,7 @@ import * as React from 'react';
 import { createNotificationControl, toReactProps } from '@monok-ui/dom';
 import { useMonokI18n } from './i18n.js';
 import { Portal } from './internal/portal.js';
-import { isShown, mergePartProps, useMergedRef } from './internal/props.js';
+import { isShown, mergePartProps, useIsomorphicLayoutEffect, useMergedRef } from './internal/props.js';
 
 export interface NotificationProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title' | 'children'> {
@@ -70,7 +70,7 @@ export const Notification = React.forwardRef<HTMLDivElement, NotificationProps>(
       []
     );
 
-    React.useLayoutEffect(() => {
+    useIsomorphicLayoutEffect(() => {
       control.setElement(rootRef.current);
       control.sync(isOpen, durationMs);
     }, [control, isOpen, durationMs]);

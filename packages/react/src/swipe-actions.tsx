@@ -8,7 +8,7 @@ import {
   type SwipeActionsOpen,
   type SwipeActionsSide,
 } from '@monok-ui/dom';
-import { isShown, mergePartProps, useMergedRef } from './internal/props.js';
+import { isShown, mergePartProps, useIsomorphicLayoutEffect, useMergedRef } from './internal/props.js';
 
 export type { SwipeActionsOpen, SwipeActionsSide };
 
@@ -76,7 +76,7 @@ export const SwipeActions = React.forwardRef<HTMLDivElement, SwipeActionsProps>(
     const view = { leading, trailing, open: currentOpen, fullSwipe };
     const parts = control.connect(view);
 
-    React.useLayoutEffect(() => {
+    useIsomorphicLayoutEffect(() => {
       control.setElements({
         root: rootRef.current,
         content: contentRef.current,

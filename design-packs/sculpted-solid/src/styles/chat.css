@@ -21,7 +21,7 @@
     align-items: flex-end;
     gap: 8px;
     margin-block-start: 8px;
-    max-inline-size: 100%;
+    max-inline-size: 70%;
   }
 
   [data-mk-design="solid"] [data-scope="message"][data-part="root"]:first-child {
@@ -67,7 +67,7 @@
   [data-mk-design="solid"] [data-scope="message"][data-part="body"] {
     display: flex;
     flex-direction: column;
-    max-inline-size: 70%;
+    max-inline-size: 100%;
     min-inline-size: 0;
   }
 

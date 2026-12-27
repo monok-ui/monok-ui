@@ -161,4 +161,13 @@
       outline: 2px solid Highlight;
     }
   }
+
+  /* A lifted row leaves the card, so the card stops clipping and its own ends get the round corners. */
+  [data-mk-design="glass"] [data-scope="reorder-list"][data-part="list"][data-pointer-dragging] {
+    background: var(--mk-glass-content);
+    border-radius: var(--mk-glass-radius-card);
+  }
+  [data-mk-design="glass"] [data-scope="reorder-list"][data-part="list"][data-pointer-dragging] > [data-part="item"]:not([data-lifting]) {
+    background: transparent;
+  }
 }
