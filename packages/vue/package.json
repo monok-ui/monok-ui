@@ -293,6 +293,18 @@
     "./feedback": {
       "types": "./dist/feedback.d.ts",
       "import": "./dist/feedback.js"
+    },
+    "./wheel": {
+      "types": "./dist/wheel.d.ts",
+      "import": "./dist/wheel.js"
+    },
+    "./chat": {
+      "types": "./dist/chat.d.ts",
+      "import": "./dist/chat.js"
+    },
+    "./lists": {
+      "types": "./dist/lists.d.ts",
+      "import": "./dist/lists.js"
     }
   },
   "scripts": {

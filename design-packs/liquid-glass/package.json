@@ -120,7 +120,11 @@
     "./action-sheet.css": "./dist/action-sheet.css",
     "./page-control.css": "./dist/page-control.css",
     "./pull-to-refresh.css": "./dist/pull-to-refresh.css",
-    "./notification.css": "./dist/notification.css"
+    "./notification.css": "./dist/notification.css",
+    "./color-well.css": "./dist/color-well.css",
+    "./message-bar.css": "./dist/message-bar.css",
+    "./message-list.css": "./dist/message-list.css",
+    "./wheel-picker.css": "./dist/wheel-picker.css"
   },
   "files": [
     "dist",

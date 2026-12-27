@@ -16,6 +16,7 @@ import {
   Card,
   Checkbox,
   Chip,
+  ColorWell,
   Combobox,
   CommandPalette,
   ContextMenu,
@@ -28,6 +29,9 @@ import {
   Input,
   List,
   ListItem,
+  Message,
+  MessageBar,
+  MessageList,
   MonokProvider,
   NavigationBar,
   Notification,
@@ -39,6 +43,7 @@ import {
   Progress,
   PullToRefresh,
   RadioGroup,
+  ReorderList,
   ScrollEdge,
   SearchField,
   Select,
@@ -60,6 +65,8 @@ import {
   ToggleGroup,
   Toolbar,
   Tooltip,
+  WheelDatePicker,
+  WheelPicker,
   type DropdownMenuEntry,
   type SwipeActionsOpen,
   type TableColumn,
@@ -1016,6 +1023,187 @@ const scenes: Record<string, () => React.ReactElement> = {
           durationMs={1200}
         />
 
+        <Log entries={log} />
+      </div>
+    );
+  },
+  wheel() {
+    const [log, add] = useLog();
+    const [controlled, setControlled] = React.useState({ n: '2' });
+    const columns = React.useMemo(
+      () => [
+        {
+          id: 'amount',
+          label: 'Amount',
+          suffix: 'kg',
+          items: Array.from({ length: 10 }, (_, idx) => {
+            const v = String(idx + 1);
+            return { value: v, label: v, disabled: v === '3' };
+          }),
+        },
+        {
+          id: 'fruit',
+          label: 'Fruit',
+          items: [
+            { value: 'apple', label: 'Apple' },
+            { value: 'apricot', label: 'Apricot' },
+            { value: 'banana', label: 'Banana' },
+            { value: 'cherry', label: 'Cherry', disabled: true },
+            { value: 'date', label: 'Date' },
+            { value: 'elderberry', label: 'Elderberry' },
+          ],
+        },
+      ],
+      []
+    );
+    const numCols = React.useMemo(
+      () => [
+        {
+          id: 'n',
+          label: 'Level',
+          items: Array.from({ length: 10 }, (_, idx) => ({ value: String(idx + 1), label: String(idx + 1) })),
+        },
+      ],
+      []
+    );
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 20, maxWidth: 420, padding: 16 }}>
+        <WheelPicker
+          aria-label="Grocery wheel"
+          columns={columns}
+          defaultValue={{ amount: '1', fruit: 'apple' }}
+          onValueChange={(next) => add(`w:${next.amount}-${next.fruit}`)}
+        />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <WheelPicker
+            aria-label="Controlled wheel"
+            columns={numCols}
+            value={controlled}
+            onValueChange={(next) => {
+              setControlled({ n: next.n ?? '1' });
+              add(`cw:${next.n}`);
+            }}
+          />
+          <Button variant="surface" onClick={() => setControlled({ n: '8' })}>Set to 8</Button>
+        </div>
+        <WheelDatePicker
+          aria-label="Event date"
+          mode="date"
+          locale="en-US"
+          defaultValue="2026-01-31"
+          min="2026-01-01"
+          max="2026-12-31"
+          onValueChange={(next) => add(`d:${next}`)}
+        />
+        <WheelDatePicker
+          aria-label="Event time 24h"
+          mode="time"
+          locale="de-DE"
+          minuteStep={15}
+          defaultValue="14:30"
+          onValueChange={(next) => add(`t:${next}`)}
+        />
+        <WheelDatePicker
+          aria-label="Event time 12h"
+          mode="time"
+          locale="en-US"
+          minuteStep={15}
+          defaultValue="14:30"
+          onValueChange={(next) => add(`t12:${next}`)}
+        />
+        <Log entries={log} />
+      </div>
+    );
+  },
+  chat() {
+    const [log, add] = useLog();
+    const [typing, setTyping] = React.useState(false);
+    const [draft, setDraft] = React.useState('');
+    const [extra, setExtra] = React.useState<string[]>([]);
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 420, padding: 16 }}>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <Button
+            variant="surface"
+            size="sm"
+            onClick={() => setExtra((prev) => [...prev, `Extra message ${prev.length + 1}`])}
+          >
+            Add message
+          </Button>
+          <Button variant="surface" size="sm" onClick={() => setTyping((prev) => !prev)}>
+            Toggle typing
+          </Button>
+        </div>
+        <MessageList aria-label="Team chat" typing={typing} style={{ height: 220, border: '1px solid var(--mk-glass-hairline, var(--mk-solid-border))', borderRadius: 18 }}>
+          <Message from="other" author="Ada" avatar="A">Hello there</Message>
+          <Message from="other" author="Ada" avatar="A" time="09:40">Want to review the notes?</Message>
+          <Message from="me">Yes, sending them now.</Message>
+          <Message from="me" time="09:41" status="Read">Just pushed the update.</Message>
+          {Array.from({ length: 6 }, (_, idx) => (
+            <Message key={`seed-${idx}`} from={idx % 2 === 0 ? 'other' : 'me'} author={idx % 2 === 0 ? 'Ada' : undefined}>
+              Message line {idx + 1}
+            </Message>
+          ))}
+          {extra.map((text, idx) => (
+            <Message key={`extra-${idx}`} from="other" author="Ada">{text}</Message>
+          ))}
+        </MessageList>
+        <MessageBar
+          placeholder="Write a message"
+          leading={<Button variant="ghost" size="sm" aria-label="Attach">+</Button>}
+          onSend={(text) => add(`send:${text}`)}
+        />
+        <MessageBar
+          placeholder="Controlled message"
+          value={draft}
+          onValueChange={setDraft}
+          onSend={(text) => {
+            add(`csend:${text}`);
+            setDraft('');
+          }}
+        />
+        <Log entries={log} />
+      </div>
+    );
+  },
+  lists() {
+    const [log, add] = useLog();
+    const [controlledColor, setControlledColor] = React.useState('#34C759');
+    const items = React.useMemo(
+      () => [
+        { id: 'alpha', label: 'Alpha', description: 'First item' },
+        { id: 'beta', label: 'Beta', description: 'Second item' },
+        { id: 'gamma', label: 'Gamma', description: 'Third item' },
+        { id: 'delta', label: 'Delta', description: 'Fourth item' },
+      ],
+      []
+    );
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 20, maxWidth: 420, padding: 16 }}>
+        <ReorderList
+          aria-label="Priority tasks"
+          items={items}
+          onReorder={(ids) => add(`order:${ids.join(',')}`)}
+        />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+          <ColorWell
+            label="Accent color"
+            defaultValue="#007AFF"
+            onValueChange={(hex) => add(`col:${hex}`)}
+          />
+          <ColorWell
+            label="Border color"
+            value={controlledColor}
+            onValueChange={(hex) => {
+              setControlledColor(hex);
+              add(`ccol:${hex}`);
+            }}
+          />
+          <Button variant="surface" size="sm" onClick={() => setControlledColor('#FF3B30')}>
+            Set red
+          </Button>
+          <ColorWell label="Locked color" defaultValue="#8E8E93" disabled />
+        </div>
         <Log entries={log} />
       </div>
     );

@@ -452,6 +452,30 @@
     "./notification": {
       "types": "./dist/notification.d.ts",
       "import": "./dist/notification.js"
+    },
+    "./wheel-picker": {
+      "types": "./dist/wheel-picker.d.ts",
+      "import": "./dist/wheel-picker.js"
+    },
+    "./wheel-date-picker": {
+      "types": "./dist/wheel-date-picker.d.ts",
+      "import": "./dist/wheel-date-picker.js"
+    },
+    "./message-list": {
+      "types": "./dist/message-list.d.ts",
+      "import": "./dist/message-list.js"
+    },
+    "./message-bar": {
+      "types": "./dist/message-bar.d.ts",
+      "import": "./dist/message-bar.js"
+    },
+    "./reorder-list": {
+      "types": "./dist/reorder-list.d.ts",
+      "import": "./dist/reorder-list.js"
+    },
+    "./color-well": {
+      "types": "./dist/color-well.d.ts",
+      "import": "./dist/color-well.js"
     }
   },
   "scripts": {

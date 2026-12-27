@@ -18,6 +18,7 @@ import {
   MkCardComponent,
   MkCheckboxComponent,
   MkChipComponent,
+  MkColorWellComponent,
   MkComboboxComponent,
   MkCommandPaletteComponent,
   MkContextMenuComponent,
@@ -30,6 +31,9 @@ import {
   MkInputComponent,
   MkListComponent,
   MkListItemComponent,
+  MkMessageBarComponent,
+  MkMessageComponent,
+  MkMessageListComponent,
   MkNavigationBarComponent,
   MkNotificationComponent,
   MkNumberInputComponent,
@@ -40,6 +44,7 @@ import {
   MkProgressComponent,
   MkPullToRefreshComponent,
   MkRadioGroupComponent,
+  MkReorderListComponent,
   MkScrollEdgeComponent,
   MkSearchFieldComponent,
   MkSelectComponent,
@@ -62,6 +67,8 @@ import {
   MkToolbarComponent,
   MkTooltipDirective,
   MkTriggerDirective,
+  MkWheelDatePickerComponent,
+  MkWheelPickerComponent,
   MonokProviderDirective,
   toast,
   type ActionSheetItemRef,
@@ -1057,6 +1064,175 @@ class FeedbackScene extends Scene {
   };
 }
 
+@Component({
+  selector: 'scene-wheel',
+  imports: [MkButtonComponent, MkWheelDatePickerComponent, MkWheelPickerComponent],
+  template: `
+    <div style="display: flex; flex-direction: column; gap: 20px; max-width: 420px; padding: 16px">
+      <mk-wheel-picker
+        aria-label="Grocery wheel"
+        [columns]="columns"
+        [defaultValue]="{ amount: '1', fruit: 'apple' }"
+        (valueChange)="add('w:' + $event['amount'] + '-' + $event['fruit'])"
+      />
+      <div style="display: flex; align-items: center; gap: 12px">
+        <mk-wheel-picker
+          aria-label="Controlled wheel"
+          [columns]="numCols"
+          [value]="controlled()"
+          (valueChange)="setControlled($event)"
+        />
+        <mk-button variant="surface" (click)="controlled.set({ n: '8' })">Set to 8</mk-button>
+      </div>
+      <mk-wheel-date-picker
+        aria-label="Event date"
+        mode="date"
+        locale="en-US"
+        defaultValue="2026-01-31"
+        min="2026-01-01"
+        max="2026-12-31"
+        (valueChange)="add('d:' + $event)"
+      />
+      <mk-wheel-date-picker
+        aria-label="Event time 24h"
+        mode="time"
+        locale="de-DE"
+        [minuteStep]="15"
+        defaultValue="14:30"
+        (valueChange)="add('t:' + $event)"
+      />
+      <mk-wheel-date-picker
+        aria-label="Event time 12h"
+        mode="time"
+        locale="en-US"
+        [minuteStep]="15"
+        defaultValue="14:30"
+        (valueChange)="add('t12:' + $event)"
+      />
+      ${LOG}
+    </div>
+  `,
+})
+class WheelScene extends Scene {
+  readonly controlled = signal<Record<string, string>>({ n: '2' });
+  readonly columns = [
+    {
+      id: 'amount',
+      label: 'Amount',
+      suffix: 'kg',
+      items: Array.from({ length: 10 }, (_, idx) => {
+        const v = String(idx + 1);
+        return { value: v, label: v, disabled: v === '3' };
+      }),
+    },
+    {
+      id: 'fruit',
+      label: 'Fruit',
+      items: [
+        { value: 'apple', label: 'Apple' },
+        { value: 'apricot', label: 'Apricot' },
+        { value: 'banana', label: 'Banana' },
+        { value: 'cherry', label: 'Cherry', disabled: true },
+        { value: 'date', label: 'Date' },
+        { value: 'elderberry', label: 'Elderberry' },
+      ],
+    },
+  ];
+  readonly numCols = [
+    {
+      id: 'n',
+      label: 'Level',
+      items: Array.from({ length: 10 }, (_, idx) => ({ value: String(idx + 1), label: String(idx + 1) })),
+    },
+  ];
+  setControlled(next: Record<string, string>): void {
+    this.controlled.set({ n: next['n'] ?? '1' });
+    this.add(`cw:${next['n']}`);
+  }
+}
+
+@Component({
+  selector: 'scene-chat',
+  imports: [MkButtonComponent, MkMessageBarComponent, MkMessageComponent, MkMessageListComponent, MkSlotDirective],
+  template: `
+    <div style="display: flex; flex-direction: column; gap: 12px; max-width: 420px; padding: 16px">
+      <div style="display: flex; gap: 8px">
+        <mk-button variant="surface" size="sm" (click)="addMsg()">Add message</mk-button>
+        <mk-button variant="surface" size="sm" (click)="typing.set(!typing())">Toggle typing</mk-button>
+      </div>
+      <mk-message-list
+        aria-label="Team chat"
+        [typing]="typing()"
+        style="display: block; height: 220px; border: 1px solid var(--mk-glass-hairline, var(--mk-solid-border)); border-radius: 18px"
+      >
+        <mk-message from="other" author="Ada" avatar="A">Hello there</mk-message>
+        <mk-message from="other" author="Ada" avatar="A" time="09:40">Want to review the notes?</mk-message>
+        <mk-message from="me">Yes, sending them now.</mk-message>
+        <mk-message from="me" time="09:41" status="Read">Just pushed the update.</mk-message>
+        @for (idx of seeds; track idx) {
+          <mk-message [from]="idx % 2 === 0 ? 'other' : 'me'" [author]="idx % 2 === 0 ? 'Ada' : undefined">
+            Message line {{ idx + 1 }}
+          </mk-message>
+        }
+        @for (text of extra(); track text) {
+          <mk-message from="other" author="Ada">{{ text }}</mk-message>
+        }
+      </mk-message-list>
+      <mk-message-bar placeholder="Write a message" (send)="add('send:' + $event)">
+        <ng-template mkSlot="leading">
+          <mk-button variant="ghost" size="sm" aria-label="Attach">+</mk-button>
+        </ng-template>
+      </mk-message-bar>
+      <mk-message-bar
+        placeholder="Controlled message"
+        [value]="draft()"
+        (valueChange)="draft.set($event)"
+        (send)="add('csend:' + $event); draft.set('')"
+      />
+      ${LOG}
+    </div>
+  `,
+})
+class ChatScene extends Scene {
+  readonly typing = signal(false);
+  readonly draft = signal('');
+  readonly extra = signal<string[]>([]);
+  readonly seeds = Array.from({ length: 6 }, (_, idx) => idx);
+  addMsg(): void {
+    this.extra.update((list) => [...list, `Extra message ${list.length + 1}`]);
+  }
+}
+
+@Component({
+  selector: 'scene-lists',
+  imports: [MkButtonComponent, MkColorWellComponent, MkReorderListComponent],
+  template: `
+    <div style="display: flex; flex-direction: column; gap: 20px; max-width: 420px; padding: 16px">
+      <mk-reorder-list aria-label="Priority tasks" [items]="items" (reorder)="add('order:' + $event.join(','))" />
+      <div style="display: flex; align-items: center; gap: 16px">
+        <mk-color-well label="Accent color" defaultValue="#007AFF" (valueChange)="add('col:' + $event)" />
+        <mk-color-well label="Border color" [value]="controlledColor()" (valueChange)="setColor($event)" />
+        <mk-button variant="surface" size="sm" (click)="controlledColor.set('#FF3B30')">Set red</mk-button>
+        <mk-color-well label="Locked color" defaultValue="#8E8E93" disabled />
+      </div>
+      ${LOG}
+    </div>
+  `,
+})
+class ListsScene extends Scene {
+  readonly controlledColor = signal('#34C759');
+  readonly items = [
+    { id: 'alpha', label: 'Alpha', description: 'First item' },
+    { id: 'beta', label: 'Beta', description: 'Second item' },
+    { id: 'gamma', label: 'Gamma', description: 'Third item' },
+    { id: 'delta', label: 'Delta', description: 'Fourth item' },
+  ];
+  setColor(hex: string): void {
+    this.controlledColor.set(hex);
+    this.add(`ccol:${hex}`);
+  }
+}
+
 const scenes: Record<string, Type<Scene>> = {
   button: ButtonScene,
   input: InputScene,
@@ -1084,6 +1260,9 @@ const scenes: Record<string, Type<Scene>> = {
   sidebar: SidebarScene,
   actions: ActionsScene,
   feedback: FeedbackScene,
+  wheel: WheelScene,
+  chat: ChatScene,
+  lists: ListsScene,
 };
 const params = new URLSearchParams(location.search);
 const design = params.get('design') ?? 'solid';

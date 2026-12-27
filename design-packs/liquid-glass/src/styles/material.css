@@ -31,7 +31,8 @@
   /* Small glass with quiet or colored text on it. That needs the calmer tone of a panel. */
   [data-mk-design="glass"] :is(
       [data-scope="tab-bar"]:is([data-part="bar"], [data-part="action"]),
-      [data-scope="search-field"]:is([data-part="field"], [data-part="cancel"])
+      [data-scope="search-field"]:is([data-part="field"], [data-part="cancel"]),
+      [data-scope="message-bar"][data-part="field"]
     ) {
     background: var(--mk-glass-glass-face, transparent);
     box-shadow: var(--mk-glass-rim), var(--mk-glass-shadow-glass);
@@ -160,7 +161,8 @@
       [data-scope="pin-input"][data-part="cell"][data-active="true"],
       [data-scope="file-upload"][data-part="dropzone"]:focus-within,
       [data-scope="select"][data-part="trigger"]:focus-visible,
-      [data-scope="date-picker"][data-part="trigger"]:focus-visible
+      [data-scope="date-picker"][data-part="trigger"]:focus-visible,
+      [data-scope="message-bar"][data-part="field"]:focus-within
     ) {
       outline: 3px solid Highlight;
       outline-offset: 2px;
