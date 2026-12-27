@@ -1093,7 +1093,7 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--mk-glass-content);
+  background: var(--mk-glass-knob);
   box-shadow: var(--mk-glass-shadow-knob);
   transform: translate(-50%, -50%);
 }
@@ -1166,7 +1166,7 @@
   font-weight: 500;
 }
 [data-scope="toggle-group"][data-part="item"][data-state="on"] {
-  background: var(--mk-glass-content);
+  background: var(--mk-glass-segment);
   box-shadow: var(--mk-glass-shadow-knob);
 }
 [data-scope="number-input"][data-part="field"] {
@@ -1367,4 +1367,27 @@
   border-top: 2px solid currentColor;
   border-right: 2px solid currentColor;
   transform: rotate(45deg);
+}
+/* A scroll view and a text area add their padding to their width, unlike on the web. */
+[data-scope="sidebar"][data-part="content"],
+[data-scope="sidebar"][data-part="item"] {
+  box-sizing: border-box;
+  width: 100%;
+}
+[data-scope="textarea"][data-part="root"] {
+  min-width: 240px;
+}
+[data-scope="message"][data-part="body"] {
+  max-width: 100%;
+}
+[data-scope="tip"][data-part="panel"] {
+  padding: 16px;
+}
+[data-scope="tip"][data-part="action"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+[data-scope="swipe-actions"][data-part="action"] {
+  padding: 0 4px;
 }

@@ -1426,3 +1426,26 @@
   border-right: 2px solid currentColor;
   transform: rotate(45deg);
 }
+/* A scroll view and a text area add their padding to their width, unlike on the web. */
+[data-scope="sidebar"][data-part="content"],
+[data-scope="sidebar"][data-part="item"] {
+  box-sizing: border-box;
+  width: 100%;
+}
+[data-scope="textarea"][data-part="root"] {
+  min-width: 240px;
+}
+[data-scope="message"][data-part="body"] {
+  max-width: 100%;
+}
+[data-scope="tip"][data-part="panel"] {
+  padding: 16px;
+}
+[data-scope="tip"][data-part="action"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+[data-scope="swipe-actions"][data-part="action"] {
+  padding: 0 4px;
+}

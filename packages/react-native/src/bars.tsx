@@ -771,6 +771,8 @@ export function SearchField({
           onChangeText={(next: string) => send({ type: 'CHANGE', value: next })}
           onSubmitEditing={() => onSubmit?.(snapshot.value)}
           style={{
+            // In a browser the glass would otherwise cover it.
+            position: 'relative',
             flex: 1,
             height: '100%',
             padding: 0,

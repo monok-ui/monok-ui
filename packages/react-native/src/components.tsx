@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
+import React, { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   createAsyncActionMachine,
   createDialogMachine,
@@ -266,6 +266,14 @@ export function computeRubberBandOffset(deltaY: number): number {
  *   (ZERO per-frame React `setState` or Portal re-renders!)
  * - Sends ONLY discrete lifecycle events (`REQUEST_CLOSE { reason: 'gesture' }`) to Core FSM
  */
+/** Starts a movement once its view exists. A view that goes away, even for a moment, stops its movement. */
+function OnMount({ run }: { run: () => void }) {
+  const latest = useRef(run);
+  latest.current = run;
+  useEffect(() => latest.current(), []);
+  return null;
+}
+
 export function Sheet({
   title,
   description,
@@ -467,17 +475,19 @@ export function Sheet({
     return () => setSheetActive(portalId, false);
   }, [portalId, snapshot.open, setSheetActive, motion, tokens.motion.sheet]);
 
+  const slideSpring = tokens.motion.open && !reduceMotion && Animated?.spring ? tokens.motion.sheet?.rn : undefined;
   // Slides in once each time it opens, not when the theme changes while it is open.
   const wasOpen = useRef(false);
   useEffect(() => {
     const opens = snapshot.open && !wasOpen.current;
     wasOpen.current = snapshot.open;
     if (!opens || !dragTranslateY) return;
-    const spring = tokens.motion.open && !reduceMotion ? tokens.motion.sheet?.rn : undefined;
-    const slides = Boolean(spring && Animated?.spring);
-    dragTranslateY.setValue(slides ? 700 : 0);
-    if (slides) Animated!.spring!(dragTranslateY, { toValue: 0, ...spring, useNativeDriver: Platform.OS !== 'web' }).start();
-  }, [snapshot.open, dragTranslateY, Animated, Platform.OS, tokens.motion, reduceMotion]);
+    dragTranslateY.setValue(slideSpring ? 700 : 0);
+  }, [snapshot.open, dragTranslateY, slideSpring]);
+  const slideIn = useCallback(() => {
+    if (!slideSpring || !dragTranslateY) return;
+    Animated!.spring!(dragTranslateY, { toValue: 0, ...slideSpring, useNativeDriver: Platform.OS !== 'web' }).start();
+  }, [Animated, Platform.OS, dragTranslateY, slideSpring]);
 
   // Intercept Android hardware back button while Sheet is open
   useEffect(() => {
@@ -539,6 +549,7 @@ export function Sheet({
             transform: [{ translateY: dragTranslateY ?? 0 }],
           }}
         >
+          {snapshot.open ? <OnMount run={slideIn} /> : null}
           {/* Native code moves the panel, and it cannot change a height in the same view. */}
           <AnimatedView
             style={{
@@ -606,6 +617,7 @@ export function Sheet({
     portalId,
     sheetStyles,
     dragTranslateY,
+    slideIn,
     sheetHeight,
     hasDetents,
     detents,

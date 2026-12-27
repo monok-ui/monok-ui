@@ -14,6 +14,15 @@ Liquid Glass follows the finger with `enableGlassMotion()` from `@monok-ui/desig
 - SearchField takes `value` and `onValueChange`, and keeps no recent searches.
 - ActionSheet is a dialog with a `trigger`, and its items have `onSelect`.
 
+### iOS components for React Native and uni-app
+The components above also exist for React Native and uni-app, in both designs, with the same names and props. uni-app has no ScrollEdge and no EditMenu. Both platforms are `experimental`.
+
+New on React Native: Textarea, RadioGroup, Slider, PinInput, ToggleGroup, DatePicker, FileUpload, Avatar, Alert, Spinner, Separator, AlertDialog, ContextMenu, CommandPalette, Pagination, Stepper and Table. A Sheet has heights with `detents`, and a Dialog can fill the screen with `size="full"`. Pass `insets` to `MonokNativeProvider` to keep bars and sheets clear of the notch and the home bar.
+
+**Breaking changes**, because they replace the old components with the same names:
+- React Native: `Breadcrumbs` is now `Breadcrumb`. `Progress` takes `value` instead of `defaultValue`. ActionSheet, NumberInput, SegmentedControl, Skeleton, EmptyState, Tag and Accordion take the same props as on the web.
+- uni-app: Toolbar, SearchField, Chip, Fab, Sheet and ActionSheet take the same props as on the web.
+
 ### Liquid Glass for React Native and uni-app
 `<MonokNativeProvider design={liquidGlass()}>` gives React Native components the glass design. Panels are opaque until the app adds a blur library. Edges and shadows need React Native 0.76 with the New Architecture. `<mk-provider design="glass">` does the same for uni-app, with `@monok-ui/design-liquid-glass/mp/core.wxss`. Both are `experimental`.
 

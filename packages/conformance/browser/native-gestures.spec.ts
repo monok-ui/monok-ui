@@ -120,6 +120,7 @@ test('Sheet supports detents and closes on drag past threshold', async ({ page }
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 + distance, { steps: 10 });
     await page.mouse.up();
   };
+  await expect(handle).toBeInViewport();
   await dragBy(-220);
   await expect(log(page)).toContainText('detent:1');
   await dragBy(480);

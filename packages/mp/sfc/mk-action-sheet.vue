@@ -9,8 +9,8 @@
     @dismiss="close('backdrop')"
   >
     <view v-if="title || description" :class="part('action-sheet', 'header')">
-      <view v-if="title" :class="part('dialog', 'title')">{{ title }}</view>
-      <view v-if="description" :class="part('dialog', 'description')">{{ description }}</view>
+      <view v-if="title" :class="part('dialog', 'title')" style="padding: 0">{{ title }}</view>
+      <view v-if="description" :class="part('dialog', 'description')" style="margin-bottom: 0">{{ description }}</view>
     </view>
     <view :class="part('action-sheet', 'list')" role="menu" :aria-label="title || theme.messages.actions">
       <view
