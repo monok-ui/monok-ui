@@ -573,6 +573,14 @@
     "./toast-api": {
       "types": "./dist/primitives/toast-api.d.ts",
       "import": "./dist/primitives/toast-api.js"
+    },
+    "./wheel": {
+      "types": "./dist/machines/wheel.d.ts",
+      "import": "./dist/machines/wheel.js"
+    },
+    "./touch": {
+      "types": "./dist/machines/touch.d.ts",
+      "import": "./dist/machines/touch.js"
     }
   },
   "scripts": {

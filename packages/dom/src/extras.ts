@@ -5,6 +5,14 @@
 import type { FloatingSide } from '@monok-ui/core';
 import { bindFloating } from './floating.js';
 import { isImeComposing, type DomPartProps } from './normalize.js';
+import { LIST_INDEX_ITEM_HEIGHT, type ListIndexItem } from '@monok-ui/core';
+
+export {
+  LIST_INDEX_ITEM_HEIGHT,
+  buildListIndexEntries,
+  type ListIndexItem,
+  type ListIndexDisplayEntry,
+} from '@monok-ui/core';
 
 const part = (scope: string, name: string, attrs: DomPartProps['attrs'] = {}): DomPartProps => ({
   attrs: { ...attrs, 'data-scope': scope, 'data-part': name },
@@ -590,47 +598,6 @@ export function bindEditMenuPosition(bar: HTMLElement, root: HTMLElement, fallba
 }
 
 /* ListIndex */
-
-export const LIST_INDEX_ITEM_HEIGHT = 14;
-
-export interface ListIndexItem {
-  id: string;
-  label: string;
-}
-
-export type ListIndexDisplayEntry =
-  | { kind: 'item'; item: ListIndexItem; index: number }
-  | { kind: 'dot'; key: string };
-
-/**
- * When every letter fits at `itemHeight`, shows all of them.
- * Otherwise shows every second one (or fewer in very short containers) with a dot between.
- */
-export function buildListIndexEntries(
-  items: readonly ListIndexItem[],
-  height: number,
-  itemHeight = LIST_INDEX_ITEM_HEIGHT
-): ListIndexDisplayEntry[] {
-  const total = items.length;
-  if (total === 0) return [];
-  const maxSlots = Math.max(1, Math.floor(height / itemHeight));
-  if (height <= 0 || total <= maxSlots) {
-    return items.map((item, index) => ({ kind: 'item', item, index }));
-  }
-  const maxShown = Math.max(2, Math.floor((maxSlots + 1) / 2));
-  const step = Math.max(2, Math.ceil((total - 1) / Math.max(1, maxShown - 1)));
-  const entries: ListIndexDisplayEntry[] = [];
-  for (let i = 0; i < total; i += step) {
-    if (entries.length > 0) entries.push({ kind: 'dot', key: `dot-${i}` });
-    entries.push({ kind: 'item', item: items[i]!, index: i });
-  }
-  const last = entries[entries.length - 1];
-  if (last?.kind === 'item' && last.index !== total - 1) {
-    entries.push({ kind: 'dot', key: `dot-end` });
-    entries.push({ kind: 'item', item: items[total - 1]!, index: total - 1 });
-  }
-  return entries;
-}
 
 export function listIndexFromClientY(
   clientY: number,

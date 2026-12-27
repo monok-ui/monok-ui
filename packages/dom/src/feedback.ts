@@ -4,6 +4,21 @@
  */
 import { createPullRefreshMachine, type PullRefreshSnapshot } from '@monok-ui/core';
 import { isImeComposing, type DomPartProps } from './normalize.js';
+import { computePageControlDots, PTR_TRIGGER_DISTANCE, PTR_MAX_PULL, applyPullResistance, NOTIFICATION_FLICK_MS, NOTIFICATION_FLICK_PX, applyNotificationResistance, type PageControlDotInfo } from '@monok-ui/core';
+
+export {
+  PAGE_CONTROL_MAX_DOTS,
+  computePageControlDots,
+  PTR_TRIGGER_DISTANCE,
+  PTR_RESISTANCE_POWER,
+  PTR_MAX_PULL,
+  applyPullResistance,
+  NOTIFICATION_RESISTANCE_POWER,
+  NOTIFICATION_FLICK_MS,
+  NOTIFICATION_FLICK_PX,
+  applyNotificationResistance,
+  type PageControlDotInfo,
+} from '@monok-ui/core';
 
 const part = (scope: string, name: string, attrs: DomPartProps['attrs'] = {}): DomPartProps => ({
   attrs: { ...attrs, 'data-scope': scope, 'data-part': name },
@@ -13,8 +28,6 @@ const clamp = (value: number, min: number, max: number) => Math.min(max, Math.ma
 
 /* PageControl */
 
-export const PAGE_CONTROL_MAX_DOTS = 9;
-
 export interface PageControlView {
   count: number;
   page: number;
@@ -23,47 +36,11 @@ export interface PageControlView {
   onPageChange: (next: number) => void;
 }
 
-export interface PageControlDotInfo {
-  index: number;
-  active: boolean;
-  edge?: 'small' | 'tiny';
-}
-
 export interface PageControlParts {
   root: DomPartProps;
   track: DomPartProps;
   dots: PageControlDotInfo[];
   getDot: (info: PageControlDotInfo) => DomPartProps;
-}
-
-export function computePageControlDots(count: number, activePage: number): PageControlDotInfo[] {
-  const safeCount = Math.max(0, Math.floor(Number.isFinite(count) ? count : 0));
-  if (safeCount === 0) return [];
-  const active = clamp(Math.floor(activePage), 0, safeCount - 1);
-
-  if (safeCount <= PAGE_CONTROL_MAX_DOTS) {
-    return Array.from({ length: safeCount }, (_, index) => ({
-      index,
-      active: index === active,
-    }));
-  }
-
-  const half = Math.floor(PAGE_CONTROL_MAX_DOTS / 2);
-  let start = active - half;
-  if (start < 0) start = 0;
-  if (start + PAGE_CONTROL_MAX_DOTS > safeCount) start = safeCount - PAGE_CONTROL_MAX_DOTS;
-  const end = start + PAGE_CONTROL_MAX_DOTS - 1;
-
-  const dots: PageControlDotInfo[] = [];
-  for (let i = start; i <= end; i += 1) {
-    let edge: 'small' | 'tiny' | undefined;
-    if (start > 0 && i === start) edge = 'tiny';
-    else if (start > 0 && i === start + 1) edge = 'small';
-    else if (end < safeCount - 1 && i === end) edge = 'tiny';
-    else if (end < safeCount - 1 && i === end - 1) edge = 'small';
-    dots.push({ index: i, active: i === active, edge });
-  }
-  return dots;
 }
 
 export function createPageControlController(config: {
@@ -214,15 +191,6 @@ export function createPageControlController(config: {
 }
 
 /* PullToRefresh */
-
-export const PTR_TRIGGER_DISTANCE = 44;
-export const PTR_RESISTANCE_POWER = 0.85;
-export const PTR_MAX_PULL = 120;
-
-export function applyPullResistance(rawDiff: number): number {
-  if (!Number.isFinite(rawDiff) || rawDiff <= 0) return 0;
-  return Math.min(PTR_MAX_PULL, Math.pow(rawDiff, PTR_RESISTANCE_POWER));
-}
 
 export interface PullToRefreshParts {
   root: DomPartProps;
@@ -480,14 +448,6 @@ export function createPullToRefreshControl(config: {
 }
 
 /* Notification */
-
-export const NOTIFICATION_RESISTANCE_POWER = 0.8;
-export const NOTIFICATION_FLICK_MS = 300;
-export const NOTIFICATION_FLICK_PX = 10;
-
-export function applyNotificationResistance(dy: number): number {
-  return dy > 0 ? Math.pow(dy, NOTIFICATION_RESISTANCE_POWER) : dy;
-}
 
 export interface NotificationView {
   open: boolean;

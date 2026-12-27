@@ -4,6 +4,12 @@
  */
 import type { ReorderEvent, ReorderItemSnapshot, ReorderSnapshot } from '@monok-ui/core';
 import { isImeComposing, type DomPartProps } from './normalize.js';
+import { normalizeHexColor } from '@monok-ui/core';
+
+export {
+  DEFAULT_COLOR_SWATCHES,
+  normalizeHexColor,
+} from '@monok-ui/core';
 
 const part = (scope: string, name: string, attrs: DomPartProps['attrs'] = {}): DomPartProps => ({
   attrs: { ...attrs, 'data-scope': scope, 'data-part': name },
@@ -341,36 +347,6 @@ export function attachReorderDrag(listEl: HTMLElement, options: ReorderDragOptio
 }
 
 /* ColorWell */
-
-export const DEFAULT_COLOR_SWATCHES: readonly string[] = [
-  '#FF3B30',
-  '#FF9500',
-  '#FFD60A',
-  '#34C759',
-  '#32ADE6',
-  '#007AFF',
-  '#5856D6',
-  '#AF52DE',
-  '#FF2D55',
-  '#8E8E93',
-];
-
-const HEX6_RE = /^#([0-9a-fA-F]{6})$/;
-const HEX3_RE = /^#([0-9a-fA-F]{3})$/;
-
-/** Normalizes `#rgb` or `#rrggbb` to uppercase `#RRGGBB`. */
-export function normalizeHexColor(input: string | undefined, fallback = '#007AFF'): string {
-  if (!input) return fallback;
-  const trimmed = input.trim();
-  const six = HEX6_RE.exec(trimmed);
-  if (six) return `#${six[1]!.toUpperCase()}`;
-  const three = HEX3_RE.exec(trimmed);
-  if (three) {
-    const [r, g, b] = three[1]!.split('');
-    return `#${r}${r}${g}${g}${b}${b}`.toUpperCase();
-  }
-  return fallback;
-}
 
 export interface ColorWellView {
   value: string;

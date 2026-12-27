@@ -137,4 +137,6 @@ export * from './machines/skeleton-a11y.js';
 export * from './machines/highlight-match.js';
 export * from './machines/download-trigger.js';
 export * from './machines/aspect-crop.js';
+export * from './machines/wheel.js';
+export * from './machines/touch.js';
 export * from './primitives/toast-api.js';

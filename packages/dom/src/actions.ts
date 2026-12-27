@@ -3,6 +3,19 @@
  * (Chip, SwipeActions, ActionSheet). Pure and SSR-safe: no top-level `window`/`document` reads.
  */
 import { isImeComposing, type DomPartProps } from './normalize.js';
+import { SWIPE_ACTION_SIZE, SWIPE_ACTION_GAP, SWIPE_ACTION_PADDING, SWIPE_FULL_RATIO, SWIPE_VELOCITY_OPEN, SWIPE_VELOCITY_CLOSE, SWIPE_RESISTANCE_POWER, swipeSideWidth } from '@monok-ui/core';
+
+export {
+  SWIPE_ACTION_SIZE,
+  SWIPE_ACTION_GAP,
+  SWIPE_ACTION_PADDING,
+  SWIPE_FULL_RATIO,
+  SWIPE_VELOCITY_OPEN,
+  SWIPE_VELOCITY_CLOSE,
+  SWIPE_RESISTANCE_POWER,
+  swipeSideWidth,
+  applySwipeResistance,
+} from '@monok-ui/core';
 
 const part = (scope: string, name: string, attrs: DomPartProps['attrs'] = {}): DomPartProps => ({
   attrs: { ...attrs, 'data-scope': scope, 'data-part': name },
@@ -114,14 +127,6 @@ export interface SwipeActionRef {
   onAction: () => void;
 }
 
-export const SWIPE_ACTION_SIZE = 50;
-export const SWIPE_ACTION_GAP = 12;
-export const SWIPE_ACTION_PADDING = 12;
-export const SWIPE_FULL_RATIO = 0.65;
-export const SWIPE_VELOCITY_OPEN = 300;
-export const SWIPE_VELOCITY_CLOSE = 250;
-export const SWIPE_RESISTANCE_POWER = 0.8;
-
 const openByList = new WeakMap<Element, () => void>();
 
 function listScopeFor(el: HTMLElement): Element {
@@ -129,18 +134,6 @@ function listScopeFor(el: HTMLElement): Element {
     el.closest('[data-swipe-list], [role="list"], ul, ol') ??
     el.ownerDocument.documentElement
   );
-}
-
-function defaultSideWidth(count: number): number {
-  if (count <= 0) return 0;
-  return count * SWIPE_ACTION_SIZE + (count - 1) * SWIPE_ACTION_GAP + SWIPE_ACTION_PADDING * 2;
-}
-
-/** Past the actions' width, extra pull yields with power 0.8. */
-export function applySwipeResistance(raw: number, maxWidth: number): number {
-  if (raw > maxWidth) return maxWidth + Math.pow(raw - maxWidth, SWIPE_RESISTANCE_POWER);
-  if (raw < -maxWidth) return -maxWidth - Math.pow(-raw - maxWidth, SWIPE_RESISTANCE_POWER);
-  return raw;
 }
 
 export interface SwipeActionsView {
@@ -187,7 +180,7 @@ export function createSwipeActionsControl(config: {
     const items = side === 'leading' ? view.leading : view.trailing;
     if (items.length === 0) return 0;
     const el = side === 'leading' ? leadingEl : trailingEl;
-    return el && el.offsetWidth > 0 ? el.offsetWidth : defaultSideWidth(items.length);
+    return el && el.offsetWidth > 0 ? el.offsetWidth : swipeSideWidth(items.length);
   };
 
   const applyButtonScales = (side: SwipeActionsSide, revealed: number, fullArmed: boolean) => {
