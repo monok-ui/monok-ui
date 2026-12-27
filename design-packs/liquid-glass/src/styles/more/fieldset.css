@@ -1,99 +1,69 @@
 @layer monok.components {
-  [data-mk-design="glass"] [data-scope="fieldset"][data-part="root"] {
-    display: flex;
-    flex-direction: column;
-    gap: var(--mk-glass-space-2);
-    font-family: var(--mk-glass-font-sans);
-    color: var(--mk-glass-fg-primary);
-  }
+  /* Content section group: plain card surface with subtle hairline, zero blur. */
+  [data-mk-design="glass"] [data-scope="fieldset"] {
+    &[data-part="root"] {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-sizing: border-box;
+      min-inline-size: 0;
+      margin: 0;
+      padding: 16px;
+      border: 0;
+      border-radius: var(--mk-glass-radius-card);
+      background: var(--mk-glass-content);
+      color: var(--mk-glass-fg-primary);
+      font: 400 15px/20px var(--mk-glass-font-sans);
 
-  [data-mk-design="glass"] [data-scope="fieldset"] fieldset,
-  [data-mk-design="glass"] [data-scope="fieldset"][data-part="control"] {
-    margin: 0;
-    padding-block: var(--mk-glass-space-4);
-    padding-inline: var(--mk-glass-space-5);
-    border-radius: var(--mk-glass-radius-card);
-    border: 1px solid var(--mk-glass-border);
-    background:
-      linear-gradient(180deg, var(--mk-glass-tint) 0%, transparent 48%),
-      var(--mk-glass-surface);
-    backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
-    -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
-    box-shadow: var(--mk-glass-shadow-lens);
-    color: var(--mk-glass-fg-primary);
-    display: flex;
-    flex-direction: column;
-    gap: var(--mk-glass-space-3);
-    min-inline-size: 0;
-  }
-
-  [data-mk-design="glass"] [data-scope="fieldset"] legend,
-  [data-mk-design="glass"] [data-scope="fieldset"] [data-part="legend"] {
-    padding-inline: 8px;
-    font-size: var(--mk-glass-text-md);
-    font-weight: 700;
-    letter-spacing: -0.015em;
-    color: var(--mk-glass-fg-primary);
-  }
-
-  [data-mk-design="glass"] [data-scope="fieldset"] [data-part="description"] {
-    margin: 0;
-    font-size: var(--mk-glass-text-sm);
-    line-height: 1.5;
-    color: var(--mk-glass-fg-secondary);
-  }
-
-  [data-mk-design="glass"] [data-scope="fieldset"] [data-part="error"] {
-    margin: 0;
-    font-size: var(--mk-glass-text-xs);
-    color: var(--mk-glass-danger-background);
-  }
-
-  [data-mk-design="glass"] [data-scope="fieldset"][data-disabled="true"],
-  [data-mk-design="glass"] [data-scope="fieldset"] fieldset:disabled {
-    opacity: 0.48;
-  }
-
-  @supports not (backdrop-filter: blur(1px)) {
-    [data-mk-design="glass"] [data-scope="fieldset"] fieldset,
-    [data-mk-design="glass"] [data-scope="fieldset"][data-part="control"] {
-      background: var(--mk-glass-solid-fallback-bg);
-      border-color: var(--mk-glass-solid-fallback-border);
+      &:is([data-disabled="true"], :disabled) {
+        opacity: 0.45;
+      }
+      &[data-invalid="true"] {
+        box-shadow: inset 0 0 0 1px var(--mk-glass-danger-text);
+      }
+    }
+    & :is(legend, [data-part="legend"]) {
+      padding-inline: 0;
+      color: var(--mk-glass-fg-primary);
+      font: 600 15px/20px var(--mk-glass-font-sans);
+    }
+    & [data-part="description"] {
+      margin: 0;
+      color: var(--mk-glass-fg-secondary);
+      font: 400 13px/18px var(--mk-glass-font-sans);
+    }
+    & [data-part="content"] {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-inline-size: 0;
+    }
+    & [data-part="error"] {
+      margin: 0;
+      color: var(--mk-glass-danger-text);
+      font: 400 13px/18px var(--mk-glass-font-sans);
     }
   }
 
-  @media (prefers-reduced-transparency: reduce) {
-    [data-mk-design="glass"] [data-scope="fieldset"] fieldset,
-    [data-mk-design="glass"] [data-scope="fieldset"][data-part="control"] {
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      background: var(--mk-glass-reduced-bg);
-      border-color: var(--mk-glass-reduced-border);
+  @media (prefers-contrast: more) {
+    [data-mk-design="glass"] [data-scope="fieldset"][data-part="root"] {
+      border: 1px solid var(--mk-glass-hairline);
     }
   }
-
   @media (forced-colors: active) {
-    [data-mk-design="glass"] [data-scope="fieldset"] fieldset,
-    [data-mk-design="glass"] [data-scope="fieldset"][data-part="control"] {
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      background: Canvas;
-      color: CanvasText;
-      border-color: ButtonText;
-      box-shadow: none;
-    }
+    [data-mk-design="glass"] [data-scope="fieldset"] {
+      &[data-part="root"] {
+        border: 1px solid CanvasText;
+        background: Canvas;
+        color: CanvasText;
+        box-shadow: none;
 
-    [data-mk-design="glass"] [data-scope="fieldset"] legend,
-    [data-mk-design="glass"] [data-scope="fieldset"] [data-part="legend"],
-    [data-mk-design="glass"] [data-scope="fieldset"] [data-part="description"] {
-      color: CanvasText;
-    }
-
-    [data-mk-design="glass"] [data-scope="fieldset"][data-disabled="true"],
-    [data-mk-design="glass"] [data-scope="fieldset"] fieldset:disabled {
-      opacity: 1;
-      color: GrayText;
-      border-color: GrayText;
+        &:is([data-disabled="true"], :disabled) {
+          opacity: 1;
+          border-color: GrayText;
+          color: GrayText;
+        }
+      }
     }
   }
 }

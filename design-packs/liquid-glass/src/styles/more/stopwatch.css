@@ -1,154 +1,121 @@
 @layer monok.components {
-  [data-mk-design="glass"] [data-scope="stopwatch"][data-part="root"] {
-    display: inline-flex;
-    flex-direction: column;
-    gap: var(--mk-glass-space-3);
-    padding-block: var(--mk-glass-space-4);
-    padding-inline: var(--mk-glass-space-4);
-    border-radius: var(--mk-glass-radius-card);
-    border: 1px solid var(--mk-glass-border);
-    background:
-      linear-gradient(180deg, var(--mk-glass-specular-top) 0%, var(--mk-glass-specular-bottom) 44%, transparent 100%),
-      var(--mk-glass-surface);
-    backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
-    -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
-    box-shadow: var(--mk-glass-shadow-lens);
-    font-family: var(--mk-glass-font-sans);
-    color: var(--mk-glass-fg-primary);
-  }
+  /* Content widget: plain card surface, tabular readout, fill buttons. */
+  [data-mk-design="glass"] [data-scope="stopwatch"] {
+    &[data-part="root"] {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 12px;
+      box-sizing: border-box;
+      padding: 16px;
+      border-radius: var(--mk-glass-radius-card);
+      background: var(--mk-glass-content);
+      color: var(--mk-glass-fg-primary);
+      font-family: var(--mk-glass-font-sans);
 
-  [data-mk-design="glass"] [data-scope="stopwatch"][data-part="root"][data-disabled="true"] {
-    opacity: 0.45;
-  }
+      &[data-disabled="true"] {
+        opacity: 0.45;
+      }
+    }
+    & [data-part="display"] {
+      color: var(--mk-glass-fg-primary);
+      font: 700 22px/28px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    & [data-part="controls"] {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    & :is([data-part="toggle"], [data-part="lap"], [data-part="reset"]) {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      block-size: 32px;
+      padding-inline: 14px;
+      border: 0;
+      border-radius: var(--mk-glass-radius-button);
+      background: var(--mk-glass-well-strong);
+      color: var(--mk-glass-fg-primary);
+      font: 500 13px/18px var(--mk-glass-font-sans);
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: background-color 200ms ease, opacity 200ms ease;
 
-  [data-mk-design="glass"] [data-scope="stopwatch"] [data-part="display"] {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: var(--mk-glass-text-xl);
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    color: var(--mk-glass-fg-primary);
-  }
-
-  [data-mk-design="glass"] [data-scope="stopwatch"] [data-part="controls"] {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--mk-glass-space-2);
-  }
-
-  [data-mk-design="glass"] [data-scope="stopwatch"] [data-part="toggle"],
-  [data-mk-design="glass"] [data-scope="stopwatch"] [data-part="lap"],
-  [data-mk-design="glass"] [data-scope="stopwatch"] [data-part="reset"] {
-    padding-block: 6px;
-    padding-inline: 14px;
-    border-radius: var(--mk-glass-radius-pill);
-    border: 1px solid var(--mk-glass-border);
-    background: var(--mk-glass-surface-strong);
-    color: var(--mk-glass-fg-primary);
-    font-family: var(--mk-glass-font-sans);
-    font-size: var(--mk-glass-text-xs);
-    font-weight: 600;
-    box-shadow: var(--mk-glass-shadow-thumb);
-    cursor: pointer;
-    transition:
-      background var(--mk-glass-dur-optical) var(--mk-glass-ease-optical),
-      border-color var(--mk-glass-dur-optical) var(--mk-glass-ease-optical),
-      box-shadow var(--mk-glass-dur-optical) var(--mk-glass-ease-optical);
-  }
-
-  [data-mk-design="glass"] [data-scope="stopwatch"] [data-part="toggle"][aria-pressed="true"] {
-    background: linear-gradient(180deg, var(--mk-glass-action-top) 0%, var(--mk-glass-action-bottom) 100%);
-    color: var(--mk-glass-action-foreground);
-    border-color: var(--mk-glass-specular-top);
-    box-shadow: var(--mk-glass-shadow-button);
-  }
-
-  [data-mk-design="glass"] [data-scope="stopwatch"] [data-part="toggle"]:hover:not(:disabled),
-  [data-mk-design="glass"] [data-scope="stopwatch"] [data-part="lap"]:hover:not(:disabled),
-  [data-mk-design="glass"] [data-scope="stopwatch"] [data-part="reset"]:hover:not(:disabled) {
-    background: var(--mk-glass-tint);
-  }
-
-  [data-mk-design="glass"] [data-scope="stopwatch"] [data-part="toggle"]:focus-visible,
-  [data-mk-design="glass"] [data-scope="stopwatch"] [data-part="lap"]:focus-visible,
-  [data-mk-design="glass"] [data-scope="stopwatch"] [data-part="reset"]:focus-visible {
-    outline: 2px solid var(--mk-glass-accent);
-    outline-offset: 2px;
-  }
-
-  [data-mk-design="glass"] [data-scope="stopwatch"] [data-part="laps"] {
-    margin: 0;
-    padding-block-start: var(--mk-glass-space-2);
-    padding-inline-start: 0;
-    list-style: none;
-    border-block-start: 1px solid var(--mk-glass-hairline);
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: var(--mk-glass-text-xs);
-    font-variant-numeric: tabular-nums;
-    color: var(--mk-glass-fg-secondary);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    [data-mk-design="glass"] [data-scope="stopwatch"] [data-part="toggle"],
-    [data-mk-design="glass"] [data-scope="stopwatch"] [data-part="lap"],
-    [data-mk-design="glass"] [data-scope="stopwatch"] [data-part="reset"] {
-      transition: none;
+      &:hover:not(:disabled) {
+        background: var(--mk-glass-row-active);
+      }
+      &:active:not(:disabled) {
+        opacity: 0.7;
+      }
+      &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+      &:focus-visible {
+        outline: 2px solid var(--mk-glass-accent);
+        outline-offset: 2px;
+      }
+    }
+    &[data-running="true"] [data-part="toggle"],
+    & [data-part="toggle"][aria-pressed="true"] {
+      background: var(--mk-glass-action-background);
+      color: var(--mk-glass-action-foreground);
+    }
+    & [data-part="laps"] {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin: 0;
+      padding-block-start: 8px;
+      padding-inline-start: 0;
+      border-block-start: 1px solid var(--mk-glass-hairline);
+      color: var(--mk-glass-fg-secondary);
+      font: 400 12px/18px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      list-style: none;
+    }
+    & [data-part="lap-item"] {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
     }
   }
 
-  @supports not (backdrop-filter: blur(1px)) {
+  @media (pointer: coarse) {
+    [data-mk-design="glass"] [data-scope="stopwatch"] :is([data-part="toggle"], [data-part="lap"], [data-part="reset"]) {
+      block-size: 44px;
+      font-size: 15px;
+    }
+  }
+  @media (prefers-contrast: more) {
     [data-mk-design="glass"] [data-scope="stopwatch"][data-part="root"] {
-      background: var(--mk-glass-solid-fallback-bg);
-      border-color: var(--mk-glass-solid-fallback-border);
+      border: 1px solid var(--mk-glass-hairline);
     }
   }
-
-  @media (prefers-reduced-transparency: reduce) {
-    [data-mk-design="glass"] [data-scope="stopwatch"][data-part="root"] {
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      background: var(--mk-glass-reduced-bg);
-      border-color: var(--mk-glass-reduced-border);
-    }
-  }
-
   @media (forced-colors: active) {
-    [data-mk-design="glass"] [data-scope="stopwatch"][data-part="root"] {
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      background: Canvas;
-      color: CanvasText;
-      border-color: ButtonText;
-      box-shadow: none;
-    }
-
-    [data-mk-design="glass"] [data-scope="stopwatch"] [data-part="toggle"],
-    [data-mk-design="glass"] [data-scope="stopwatch"] [data-part="lap"],
-    [data-mk-design="glass"] [data-scope="stopwatch"] [data-part="reset"] {
-      background: Canvas;
-      color: ButtonText;
-      border-color: ButtonText;
-      box-shadow: none;
-    }
-
-    [data-mk-design="glass"] [data-scope="stopwatch"] [data-part="toggle"][aria-pressed="true"] {
-      background: Highlight;
-      color: HighlightText;
-      border-color: Highlight;
-    }
-
-    [data-mk-design="glass"] [data-scope="stopwatch"] [data-part="toggle"]:focus-visible,
-    [data-mk-design="glass"] [data-scope="stopwatch"] [data-part="lap"]:focus-visible,
-    [data-mk-design="glass"] [data-scope="stopwatch"] [data-part="reset"]:focus-visible {
-      outline: 2px solid Highlight;
-      outline-offset: 2px;
-    }
-
-    [data-mk-design="glass"] [data-scope="stopwatch"][data-part="root"][data-disabled="true"] {
-      opacity: 1;
-      color: GrayText;
+    [data-mk-design="glass"] [data-scope="stopwatch"] {
+      &[data-part="root"] {
+        border: 1px solid CanvasText;
+      }
+      & :is([data-part="toggle"], [data-part="lap"], [data-part="reset"]) {
+        border: 1px solid ButtonText;
+        background: ButtonFace;
+        color: ButtonText;
+      }
+      &[data-running="true"] [data-part="toggle"],
+      & [data-part="toggle"][aria-pressed="true"] {
+        border-color: Highlight;
+        background: Highlight;
+        color: HighlightText;
+        forced-color-adjust: none;
+      }
+      &[data-part="root"][data-disabled="true"] {
+        opacity: 1;
+        color: GrayText;
+      }
     }
   }
 }

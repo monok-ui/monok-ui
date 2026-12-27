@@ -1,101 +1,97 @@
 @layer monok.components {
-  [data-mk-design="glass"] [data-scope="color-area"][data-part="root"] {
-    position: relative;
-    inline-size: 200px;
-    block-size: 160px;
-    border-radius: var(--mk-glass-radius-card);
-    border: 1px solid var(--mk-glass-border);
-    background:
-      linear-gradient(180deg, var(--mk-glass-specular-top) 0%, var(--mk-glass-specular-bottom) 44%, transparent 100%),
-      var(--mk-glass-well);
-    backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
-    -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
-    box-shadow: var(--mk-glass-shadow-lens);
-    touch-action: none;
-    user-select: none;
+  /* Content control: plain rounded area with crisp saturation/brightness field and solid knob thumb. */
+  [data-mk-design="glass"] [data-scope="color-area"] {
+    &[data-part="root"] {
+      position: relative;
+      inline-size: 200px;
+      block-size: 160px;
+      border-radius: var(--mk-glass-radius-card);
+      background:
+        linear-gradient(to top, #000, transparent),
+        linear-gradient(to right, #fff, var(--mk-glass-accent));
+      box-shadow: inset 0 0 0 1px var(--mk-glass-hairline);
+      touch-action: none;
+      user-select: none;
+
+      &:dir(rtl) {
+        background:
+          linear-gradient(to top, #000, transparent),
+          linear-gradient(to left, #fff, var(--mk-glass-accent));
+      }
+      &[data-disabled="true"] {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+    }
+    & [data-part="thumb"] {
+      position: absolute;
+      box-sizing: border-box;
+      inline-size: 22px;
+      block-size: 22px;
+      translate: -50% 50%;
+      border: 2.5px solid var(--mk-glass-knob);
+      border-radius: 50%;
+      background: transparent;
+      box-shadow: 0 0 0 0.5px var(--mk-glass-glass-edge), var(--mk-glass-shadow-knob);
+      cursor: grab;
+      touch-action: none;
+      transition:
+        scale var(--mk-glass-spring-drop-dur) var(--mk-glass-spring-drop),
+        box-shadow 200ms ease;
+
+      &:dir(rtl) {
+        translate: 50% 50%;
+      }
+      &:active {
+        scale: 1.25;
+        cursor: grabbing;
+        transition-duration: var(--mk-glass-spring-lift-dur), 90ms;
+        transition-timing-function: var(--mk-glass-spring-lift), ease;
+      }
+      &:focus-visible {
+        outline: 2px solid var(--mk-glass-accent);
+        outline-offset: 2px;
+      }
+    }
   }
 
-  [data-mk-design="glass"] [data-scope="color-area"][data-part="root"][data-disabled="true"] {
-    opacity: 0.45;
-    cursor: not-allowed;
+  @media (pointer: coarse) {
+    [data-mk-design="glass"] [data-scope="color-area"] [data-part="thumb"] {
+      inline-size: 28px;
+      block-size: 28px;
+    }
   }
-
-  [data-mk-design="glass"] [data-scope="color-area"] [data-part="thumb"] {
-    position: absolute;
-    inline-size: 18px;
-    block-size: 18px;
-    border-radius: var(--mk-glass-radius-pill);
-    border: 2px solid var(--mk-glass-specular-top);
-    background: var(--mk-glass-surface-strong);
-    box-shadow: var(--mk-glass-shadow-thumb);
-    transform: translate(-50%, 50%);
-    cursor: grab;
-    touch-action: none;
-    transition:
-      box-shadow var(--mk-glass-dur-optical) var(--mk-glass-ease-optical),
-      border-color var(--mk-glass-dur-optical) var(--mk-glass-ease-optical);
-  }
-
-  [dir="rtl"] [data-mk-design="glass"] [data-scope="color-area"] [data-part="thumb"],
-  [data-mk-design="glass"][dir="rtl"] [data-scope="color-area"] [data-part="thumb"],
-  [data-mk-design="glass"] [data-scope="color-area"][dir="rtl"] [data-part="thumb"] {
-    transform: translate(50%, 50%);
-  }
-
-  [data-mk-design="glass"] [data-scope="color-area"] [data-part="thumb"]:active {
-    cursor: grabbing;
-  }
-
-  [data-mk-design="glass"] [data-scope="color-area"] [data-part="thumb"]:focus-visible {
-    outline: 2px solid var(--mk-glass-accent);
-    outline-offset: 2px;
-  }
-
   @media (prefers-reduced-motion: reduce) {
     [data-mk-design="glass"] [data-scope="color-area"] [data-part="thumb"] {
       transition: none;
+
+      &:active {
+        scale: 1;
+      }
     }
   }
-
-  @supports not (backdrop-filter: blur(1px)) {
-    [data-mk-design="glass"] [data-scope="color-area"][data-part="root"] {
-      background: var(--mk-glass-solid-fallback-bg);
-      border-color: var(--mk-glass-solid-fallback-border);
-    }
-  }
-
-  @media (prefers-reduced-transparency: reduce) {
-    [data-mk-design="glass"] [data-scope="color-area"][data-part="root"] {
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      background: var(--mk-glass-reduced-bg);
-      border-color: var(--mk-glass-reduced-border);
-    }
-  }
-
   @media (forced-colors: active) {
-    [data-mk-design="glass"] [data-scope="color-area"][data-part="root"] {
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      background: Canvas;
-      border-color: CanvasText;
-      box-shadow: none;
-    }
+    [data-mk-design="glass"] [data-scope="color-area"] {
+      &[data-part="root"] {
+        border: 1px solid CanvasText;
+        background: Canvas;
+        box-shadow: none;
 
-    [data-mk-design="glass"] [data-scope="color-area"][data-part="root"][data-disabled="true"] {
-      opacity: 1;
-      border-color: GrayText;
-    }
+        &[data-disabled="true"] {
+          opacity: 1;
+          border-color: GrayText;
+        }
+      }
+      & [data-part="thumb"] {
+        border-color: Highlight;
+        background: ButtonFace;
+        box-shadow: none;
 
-    [data-mk-design="glass"] [data-scope="color-area"] [data-part="thumb"] {
-      background: ButtonFace;
-      border-color: Highlight;
-      box-shadow: none;
-    }
-
-    [data-mk-design="glass"] [data-scope="color-area"] [data-part="thumb"]:focus-visible {
-      outline: 2px solid Highlight;
-      outline-offset: 2px;
+        &:focus-visible {
+          outline: 2px solid Highlight;
+          outline-offset: 2px;
+        }
+      }
     }
   }
 }
