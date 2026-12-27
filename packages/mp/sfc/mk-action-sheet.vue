@@ -1,115 +1,108 @@
 <template>
-  <mk-sheet
-    :design-id="designId"
-    :overlay-id="overlayId"
-    :open="open"
-    :host="host"
-    :allow-interactive-dismiss="allowInteractiveDismiss"
-    @request-close="handleRequestClose"
-    @update:open="(val) => emit('update:open', val)"
-    @did-dismiss="(id) => emit('did-dismiss', id)"
+  <view v-if="$slots.trigger" style="display: inline-block" @tap="setOpen(true)">
+    <slot name="trigger" />
+  </view>
+  <mk-popup
+    :open="isOpen"
+    placement="sheet"
+    :label="title || theme.messages.actions"
+    @dismiss="close('backdrop')"
   >
-    <view :class="`mk-${designId}-action-sheet__header`" v-if="title || message">
-      <text v-if="title" :class="`mk-${designId}-action-sheet__title`">{{ title }}</text>
-      <text v-if="message" :class="`mk-${designId}-action-sheet__message`">{{ message }}</text>
+    <view v-if="title || description" :class="part('action-sheet', 'header')">
+      <view v-if="title" :class="part('dialog', 'title')">{{ title }}</view>
+      <view v-if="description" :class="part('dialog', 'description')">{{ description }}</view>
     </view>
-
-    <view :class="`mk-${designId}-action-sheet__list`">
-      <button
-        v-for="item in actionItems"
+    <view :class="part('action-sheet', 'list')" role="menu" :aria-label="title || theme.messages.actions">
+      <view
+        v-for="item in items"
         :key="item.id"
-        :class="getItemClass(item)"
-        :disabled="Boolean(item.disabled)"
+        :class="part('action-sheet', 'item', { destructive: item.destructive, disabled: item.disabled })"
         :hover-class="item.disabled ? 'none' : 'mk-pressed'"
-        :hover-start-time="0"
-        :hover-stay-time="90"
-        @tap="handleSelect(item)"
+        role="menuitem"
+        :aria-disabled="Boolean(item.disabled)"
+        @tap="onSelect(item)"
       >
         {{ item.label }}
-      </button>
+      </view>
+      <view
+        :class="part('action-sheet', 'cancel')"
+        hover-class="mk-pressed"
+        role="button"
+        @tap="close('close-trigger')"
+      >
+        {{ cancelLabel || theme.messages.cancel }}
+      </view>
     </view>
-
-    <button
-      v-if="cancelItem"
-      :class="`mk-${designId}-action-sheet__cancel`"
-      hover-class="mk-pressed"
-      :hover-start-time="0"
-      :hover-stay-time="90"
-      @tap="handleCancel"
-    >
-      {{ cancelItem.label }}
-    </button>
-  </mk-sheet>
+  </mk-popup>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
-import type { MpOverlayDismissReason, createMpOverlayHost } from '@monok-ui/mp/overlay-host';
-import MkSheet from './mk-sheet.vue';
+import { computed, ref } from 'vue';
+import { usePart, useTheme } from './internal/shared';
+import MkPopup from './mk-popup.vue';
+
+const part = usePart();
+const theme = useTheme();
 
 export interface MkActionSheetItem {
+  /** Action identifier. */
   id: string;
+  /** Visible action label. */
   label: string;
-  style?: 'default' | 'destructive' | 'cancel';
+  /** Styles the action as destructive. */
+  destructive?: boolean;
+  /** Disables selecting this action. */
   disabled?: boolean;
+  /** Runs when this action is selected. */
+  onSelect?: () => void;
 }
 
 export interface MkActionSheetProps {
-  designId?: string;
-  overlayId?: string;
-  open: boolean;
+  /** Optional heading shown at the top of the panel. */
   title?: string;
-  message?: string;
-  items: MkActionSheetItem[];
-  host?: ReturnType<typeof createMpOverlayHost>;
-  allowInteractiveDismiss?: boolean;
+  /** Optional supporting text shown under the title. */
+  description?: string;
+  /** Actions rendered as pill rows in the panel. */
+  items: readonly MkActionSheetItem[];
+  /** Label for the final cancel button. Defaults to the built-in cancel text. */
+  cancelLabel?: string;
+  /** Controlled open state. Use with `v-model:open`. */
+  open?: boolean;
+  /** Opens the action sheet on first render. */
+  defaultOpen?: boolean;
 }
 
 const props = withDefaults(defineProps<MkActionSheetProps>(), {
-  designId: 'solid',
-  overlayId: 'mk-action-sheet',
-  title: '',
-  message: '',
-  host: undefined,
-  allowInteractiveDismiss: true,
+  title: undefined,
+  description: undefined,
+  cancelLabel: undefined,
+  open: undefined,
+  defaultOpen: false,
 });
 
 const emit = defineEmits<{
-  (e: 'select', itemId: string): void;
-  (e: 'cancel'): void;
-  (e: 'request-close', payload: { reason: MpOverlayDismissReason; presentationId: number }): void;
-  (e: 'update:open', value: boolean): void;
-  (e: 'did-dismiss', presentationId: number): void;
+  (e: 'select', id: string): void;
+  (e: 'update:open', open: boolean): void;
+  (e: 'open-change', open: boolean, reason?: string): void;
 }>();
 
-const actionItems = computed(() => props.items.filter((item) => item.style !== 'cancel'));
-const cancelItem = computed(() => props.items.find((item) => item.style === 'cancel') ?? null);
+const ownOpen = ref(props.defaultOpen);
+const isOpen = computed(() => (props.open !== undefined ? props.open : ownOpen.value));
 
-function getItemClass(item: MkActionSheetItem): string {
-  return [
-    `mk-${props.designId}-action-sheet__item`,
-    item.style === 'destructive' ? 'mk-tone-destructive' : '',
-    item.disabled ? 'mk-disabled' : '',
-  ]
-    .filter(Boolean)
-    .join(' ');
+function setOpen(next: boolean, reason?: string) {
+  if (props.open === undefined) ownOpen.value = next;
+  emit('update:open', next);
+  emit('open-change', next, reason);
 }
 
-function handleSelect(item: MkActionSheetItem) {
+function close(reason?: string) {
+  setOpen(false, reason);
+}
+
+function onSelect(item: MkActionSheetItem) {
   if (item.disabled) return;
+  item.onSelect?.();
   emit('select', item.id);
-  emit('update:open', false);
-}
-
-function handleCancel() {
-  emit('cancel');
-  emit('update:open', false);
-}
-
-function handleRequestClose(payload: { reason: MpOverlayDismissReason; presentationId: number }) {
-  emit('request-close', payload);
-  if (payload.reason === 'backdrop' || payload.reason === 'hardware-back') {
-    emit('cancel');
-  }
+  close('action');
 }
 </script>
