@@ -78,6 +78,22 @@
     "./wave65": {
       "types": "./dist/wave65.d.ts",
       "import": "./dist/wave65.js"
+    },
+    "./bars": {
+      "types": "./dist/bars.d.ts",
+      "import": "./dist/bars.js"
+    },
+    "./lists": {
+      "types": "./dist/lists.d.ts",
+      "import": "./dist/lists.js"
+    },
+    "./actions": {
+      "types": "./dist/actions.d.ts",
+      "import": "./dist/actions.js"
+    },
+    "./feedback": {
+      "types": "./dist/feedback.d.ts",
+      "import": "./dist/feedback.js"
     }
   },
   "scripts": {

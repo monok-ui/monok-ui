@@ -67,3 +67,85 @@ export function CrossIcon({ color, size = 14 }: IconProps) {
     </Frame>
   );
 }
+
+export function ChevronLeftIcon({ color, size = 16 }: IconProps) {
+  const { View } = getRnPrimitives();
+  const side = size * 0.52;
+  return (
+    <Frame size={size}>
+      <View
+        style={{
+          width: side,
+          height: side,
+          marginLeft: side * 0.35,
+          borderLeftWidth: 2,
+          borderBottomWidth: 2,
+          borderColor: color,
+          transform: [{ rotate: '45deg' }],
+        }}
+      />
+    </Frame>
+  );
+}
+
+export function ChevronRightIcon({ color, size = 14 }: IconProps) {
+  const { View } = getRnPrimitives();
+  const side = size * 0.52;
+  return (
+    <Frame size={size}>
+      <View
+        style={{
+          width: side,
+          height: side,
+          marginRight: side * 0.35,
+          borderRightWidth: 2,
+          borderTopWidth: 2,
+          borderColor: color,
+          transform: [{ rotate: '45deg' }],
+        }}
+      />
+    </Frame>
+  );
+}
+
+export function SearchIcon({ color, size = 16 }: IconProps) {
+  const { View } = getRnPrimitives();
+  const ring = size * 0.68;
+  return (
+    <Frame size={size}>
+      <View
+        style={{
+          position: 'absolute',
+          top: size * 0.06,
+          left: size * 0.06,
+          width: ring,
+          height: ring,
+          borderRadius: ring / 2,
+          borderWidth: 2,
+          borderColor: color,
+        }}
+      />
+      <View
+        style={{
+          position: 'absolute',
+          bottom: size * 0.14,
+          right: size * 0.08,
+          width: size * 0.34,
+          height: 2,
+          borderRadius: 1,
+          backgroundColor: color,
+          transform: [{ rotate: '45deg' }],
+        }}
+      />
+    </Frame>
+  );
+}
+
+export function PlusIcon({ color, size = 16 }: IconProps) {
+  return (
+    <Frame size={size}>
+      <Bar color={color} width={size * 0.78} />
+      <Bar color={color} width={size * 0.78} rotate="90deg" />
+    </Frame>
+  );
+}

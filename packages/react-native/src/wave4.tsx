@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useMemo, type ReactNode } from 'react';
+import React, { useEffect, useMemo, type ReactNode } from 'react';
 import {
   createCountdownMachine,
   createNumberInputMachine,
@@ -9,7 +9,6 @@ import {
   type ProgressProps as CoreProgressProps,
   type RatingProps as CoreRatingProps,
 } from '@monok-ui/core';
-import { Panel, usePopupStyles } from './internal/popup.js';
 import { useMonokNative, useRnMachine } from './provider.js';
 import { getRnPrimitives } from './runtime.js';
 
@@ -269,138 +268,10 @@ export function CountDown({ intervalMs = 1000, ...coreProps }: CoreCountdownProp
   );
 }
 
-export interface NativeActionSheetItem {
-  id: string;
-  label: string;
-  destructive?: boolean;
-  disabled?: boolean;
-}
-
-export interface NativeActionSheetDriver {
-  present(request: {
-    presentationId: string;
-    title?: string;
-    message?: string;
-    items: NativeActionSheetItem[];
-    cancelLabel: string;
-  }): boolean;
-}
-
-/**
- * Unified React Native ActionSheet:
- * - Delegates to an optional `nativePresenter` (e.g. `@monok-ui/rn-native`) when provided & available
- * - Degrades cleanly to a Sculpted Solid JS bottom-sheet mounted in `<PortalHost>` otherwise
- */
-export function ActionSheet({
-  open,
-  title,
-  message,
-  items,
-  cancelLabel = '取消',
-  nativePresenter,
-  onSelect,
-  onOpenChange,
-}: {
-  open: boolean;
-  title?: string;
-  message?: string;
-  items: NativeActionSheetItem[];
-  cancelLabel?: string;
-  nativePresenter?: NativeActionSheetDriver;
-  onSelect: (id: string) => void;
-  onOpenChange: (open: boolean) => void;
-}) {
-  const { View, Pressable, Text } = getRnPrimitives();
-  const { tokens, haptics, mountPortal, unmountPortal, nativeDesign } = useMonokNative();
-  const portalId = useId();
-  const popup = usePopupStyles();
-  const sheetStyles = useMemo(() => nativeDesign.sheet(tokens), [nativeDesign, tokens]);
-
-  useEffect(() => {
-    if (!open) {
-      unmountPortal(portalId);
-      return;
-    }
-
-    if (nativePresenter) {
-      const handled = nativePresenter.present({
-        presentationId: portalId,
-        title,
-        message,
-        items,
-        cancelLabel,
-      });
-      if (handled) {
-        unmountPortal(portalId);
-        return;
-      }
-    }
-
-    mountPortal(
-      portalId,
-      <View data-scope="action-sheet" data-part="backdrop" style={sheetStyles.backdropStyle}>
-        <Pressable
-          style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
-          onPress={() => onOpenChange(false)}
-        />
-        <Panel enterFrom={1} data-part="content" style={sheetStyles.contentStyle}>
-          {title ? <Text style={sheetStyles.titleStyle}>{title}</Text> : null}
-          {message ? <Text style={sheetStyles.descriptionStyle}>{message}</Text> : null}
-          {items.map((item) => (
-            <Pressable
-              key={item.id}
-              disabled={item.disabled}
-              onPress={() => {
-                haptics?.selection?.();
-                onSelect(item.id);
-                onOpenChange(false);
-              }}
-              style={{ paddingVertical: 14, borderTopWidth: 1, borderTopColor: tokens.colors.hairline }}
-            >
-              <Text
-                style={{
-                  fontSize: 15,
-                  textAlign: 'center',
-                  color: item.destructive ? popup.danger.color : tokens.colors.fgPrimary,
-                }}
-              >
-                {item.label}
-              </Text>
-            </Pressable>
-          ))}
-          <Pressable
-            onPress={() => onOpenChange(false)}
-            style={{ paddingVertical: 14, marginTop: 6 }}
-          >
-            <Text style={{ fontSize: 15, fontWeight: '700', textAlign: 'center', color: popup.secondary.color }}>
-              {cancelLabel}
-            </Text>
-          </Pressable>
-        </Panel>
-      </View>
-    );
-
-    return () => unmountPortal(portalId);
-  }, [
-    open,
-    portalId,
-    nativePresenter,
-    title,
-    message,
-    items,
-    cancelLabel,
-    sheetStyles,
-    popup,
-    tokens.colors,
-    haptics,
-    mountPortal,
-    unmountPortal,
-    onSelect,
-    onOpenChange,
-    View,
-    Pressable,
-    Text,
-  ]);
-
-  return null;
-}
+export {
+  ActionSheet,
+  type ActionSheetItem,
+  type ActionSheetProps,
+  type NativeActionSheetDriver,
+  type NativeActionSheetItem,
+} from './actions.js';
