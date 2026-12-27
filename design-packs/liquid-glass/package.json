@@ -110,7 +110,13 @@
     "./time-field.css": "./dist/time-field.css",
     "./toolbar.css": "./dist/toolbar.css",
     "./sheet.css": "./dist/dialog.css",
-    "./alert-dialog.css": "./dist/alert-dialog.css"
+    "./alert-dialog.css": "./dist/alert-dialog.css",
+    "./chip.css": "./dist/chip.css",
+    "./swipe-actions.css": "./dist/swipe-actions.css",
+    "./action-sheet.css": "./dist/action-sheet.css",
+    "./page-control.css": "./dist/page-control.css",
+    "./pull-to-refresh.css": "./dist/pull-to-refresh.css",
+    "./notification.css": "./dist/notification.css"
   },
   "files": [
     "dist",

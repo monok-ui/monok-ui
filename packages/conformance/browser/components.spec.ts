@@ -1237,6 +1237,8 @@ const openers: Record<string, string | null> = {
   display: null,
   navigation: null,
   table: null,
+  actions: null,
+  feedback: null,
   tabs: null,
   select: '[role="combobox"]',
   combobox: '[role="combobox"]',
@@ -1257,8 +1259,8 @@ const openers: Record<string, string | null> = {
 const hardestGlass = `
   [data-mk-design="glass"] { --mk-glass-glass-face: rgb(133 133 133); }
   [data-mk-design="glass"][data-mk-mode="dark"] { --mk-glass-glass-face: rgb(107 107 107); }
-  [data-mk-design="glass"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"]) { --mk-glass-glass-face: rgb(209 209 209); }
-  [data-mk-design="glass"][data-mk-mode="dark"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"]) { --mk-glass-glass-face: rgb(0 70 70); }
+  [data-mk-design="glass"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"], [data-scope="notification"][data-part="root"]) { --mk-glass-glass-face: rgb(209 209 209); }
+  [data-mk-design="glass"][data-mk-mode="dark"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"], [data-scope="notification"][data-part="root"]) { --mk-glass-glass-face: rgb(0 70 70); }
 `;
 
 for (const [scene, opener] of Object.entries(openers)) {
@@ -1284,3 +1286,256 @@ for (const [scene, opener] of Object.entries(openers)) {
     });
   }
 }
+
+async function dispatchPointerSwipe(
+  page: Page,
+  target: import('@playwright/test').Locator,
+  points: Array<{ dx: number; dy: number; dt?: number }>
+): Promise<void> {
+  const box = (await target.boundingBox())!;
+  const cx = box.x + box.width / 2;
+  const cy = box.y + box.height / 2;
+  await target.evaluate(
+    (el, { cx, cy, points }) => {
+      const fire = (type: string, x: number, y: number, pointerId = 7) => {
+        el.dispatchEvent(
+          new PointerEvent(type, {
+            bubbles: true,
+            cancelable: true,
+            pointerId,
+            pointerType: 'touch',
+            isPrimary: true,
+            button: 0,
+            buttons: type === 'pointerup' ? 0 : 1,
+            clientX: x,
+            clientY: y,
+          })
+        );
+      };
+      fire('pointerdown', cx, cy);
+      for (const p of points) {
+        fire('pointermove', cx + p.dx, cy + p.dy);
+      }
+      const last = points[points.length - 1] ?? { dx: 0, dy: 0 };
+      fire('pointerup', cx + last.dx, cy + last.dy);
+    },
+    { cx, cy, points }
+  );
+}
+
+test.describe('Chip', () => {
+  test('toggles, removes with click and Backspace/Delete, and ignores disabled', async ({ page }) => {
+    await openScene(page, 'actions');
+
+    const designChip = page.getByRole('button', { name: 'Design' });
+    await expect(designChip).toHaveAttribute('aria-pressed', 'true');
+    await designChip.click();
+    await expect(designChip).toHaveAttribute('aria-pressed', 'false');
+
+    await page.getByRole('button', { name: 'Remove Filter' }).click();
+    await expect(log(page)).toContainText('remove:Filter');
+
+    const filterChip = page.getByRole('button', { name: 'Filter', exact: true });
+    await filterChip.focus();
+    await page.keyboard.press('Backspace');
+    await expect(log(page)).toContainText('design:false|remove:Filter|remove:Filter');
+
+    const removable = page.locator('[data-scope="chip"][data-part="root"]').filter({ hasText: 'Removable' });
+    await removable.focus();
+    await page.keyboard.press('Delete');
+    await expect(log(page)).toContainText('remove:Removable');
+
+    const disabledBtn = page.getByRole('button', { name: 'Disabled', exact: true });
+    await expect(disabledBtn).toBeDisabled();
+    await expect(page.getByRole('button', { name: 'Remove Disabled' })).toBeDisabled();
+  });
+});
+
+test.describe('SwipeActions', () => {
+  test('opens on swipe past half width, respects axis lock, full swipe, mutual exclusion, and keyboard focus', async ({ page }) => {
+    await openScene(page, 'actions');
+    const row1 = page.getByTestId('swipe-row-1');
+    const row2 = page.getByTestId('swipe-row-2');
+    const row1Content = row1.locator('[data-scope="swipe-actions"][data-part="content"]');
+    const row2Content = row2.locator('[data-scope="swipe-actions"][data-part="content"]');
+
+    // Vertical swipe stays locked to page scrolling.
+    await dispatchPointerSwipe(page, row1Content, [
+      { dx: 4, dy: 20 },
+      { dx: 6, dy: 80 },
+    ]);
+    await expect(row1).not.toHaveAttribute('data-open');
+
+    // Horizontal swipe past half trailing width (2 buttons = 136px -> half = 68px) opens trailing.
+    await dispatchPointerSwipe(page, row1Content, [
+      { dx: -20, dy: 0 },
+      { dx: -95, dy: 0 },
+    ]);
+    await expect(row1).toHaveAttribute('data-open', 'trailing');
+
+    // Opening row 2 closes row 1 (mutual exclusion inside list).
+    await dispatchPointerSwipe(page, row2Content, [
+      { dx: 20, dy: 0 },
+      { dx: 60, dy: 0 },
+    ]);
+    await expect(row2).toHaveAttribute('data-open', 'leading');
+    await expect(row1).not.toHaveAttribute('data-open');
+
+    // Clicking outside closes row 2.
+    await page.mouse.click(5, 5);
+    await expect(row2).not.toHaveAttribute('data-open');
+
+    // Full swipe past 65% runs outermost trailing action (Delete).
+    const width = (await row1.boundingBox())!.width;
+    await dispatchPointerSwipe(page, row1Content, [
+      { dx: -30, dy: 0 },
+      { dx: -(width * 0.72), dy: 0 },
+    ]);
+    await expect(log(page)).toContainText('action:delete');
+
+    // Keyboard: focusing an action button opens the row, Escape closes it.
+    const pinBtn = row1.getByRole('button', { name: 'Pin' });
+    await pinBtn.focus();
+    await expect(row1).toHaveAttribute('data-open', 'leading');
+    await page.keyboard.press('Escape');
+    await expect(row1).not.toHaveAttribute('data-open');
+  });
+
+  test('reverses swipe direction in RTL', async ({ page }) => {
+    await openScene(page, 'actions', '&dir=rtl');
+    const row1 = page.getByTestId('swipe-row-1');
+    const row1Content = row1.locator('[data-scope="swipe-actions"][data-part="content"]');
+    // In RTL, leading is on the right edge, so swiping left reveals leading.
+    await dispatchPointerSwipe(page, row1Content, [
+      { dx: -20, dy: 0 },
+      { dx: -60, dy: 0 },
+    ]);
+    await expect(row1).toHaveAttribute('data-open', 'leading');
+  });
+});
+
+test.describe('ActionSheet', () => {
+  test('opens from trigger, selects action, skips disabled, closes with Cancel, Escape, and backdrop', async ({ page }) => {
+    await openScene(page, 'actions');
+    const trigger = page.getByRole('button', { name: 'Open choices' });
+    await trigger.click();
+
+    const dialog = page.getByRole('dialog', { name: 'Photo options' });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole('button', { name: 'Unavailable' })).toBeDisabled();
+    await expect(dialog.getByRole('button', { name: 'Delete photo' })).toHaveAttribute('data-destructive', 'true');
+
+    await dialog.getByRole('button', { name: 'Share' }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(log(page)).toContainText('sheet:share');
+
+    // Cancel closes.
+    await trigger.click();
+    await page.getByRole('dialog', { name: 'Photo options' }).getByRole('button', { name: 'Cancel' }).click();
+    await expect(dialog).toHaveCount(0);
+
+    // Escape closes.
+    await trigger.click();
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+
+    // Backdrop press closes.
+    await trigger.click();
+    await expect(dialog).toBeVisible();
+    await page.mouse.click(10, 10);
+    await expect(dialog).toHaveCount(0);
+  });
+});
+
+test.describe('PageControl', () => {
+  test('supports slider semantics, arrow keys, Home/End, tap halves, dot shrinking, and RTL', async ({ page }) => {
+    await openScene(page, 'feedback');
+    const pc = page.getByRole('slider', { name: 'Onboarding pages' });
+    await expect(pc).toHaveAttribute('aria-valuetext', 'Page 2 of 5');
+
+    await pc.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(pc).toHaveAttribute('aria-valuetext', 'Page 3 of 5');
+    await page.keyboard.press('Home');
+    await expect(pc).toHaveAttribute('aria-valuetext', 'Page 1 of 5');
+    await page.keyboard.press('End');
+    await expect(pc).toHaveAttribute('aria-valuetext', 'Page 5 of 5');
+
+    // Tap left half goes back one page.
+    const box = (await pc.boundingBox())!;
+    await page.mouse.click(box.x + box.width * 0.2, box.y + box.height / 2);
+    await expect(pc).toHaveAttribute('aria-valuetext', 'Page 4 of 5');
+
+    // Long row caps visible dots at 9 and shrinks ends.
+    const gallery = page.getByRole('slider', { name: 'Gallery pages' });
+    await expect(gallery.locator('[data-part="dot"]')).toHaveCount(9);
+    await expect(gallery.locator('[data-part="dot"][data-edge="tiny"]')).toHaveCount(2);
+
+    // RTL flips arrow keys.
+    await openScene(page, 'feedback', '&dir=rtl');
+    const rtlPc = page.getByRole('slider', { name: 'Onboarding pages' });
+    await rtlPc.focus();
+    await page.keyboard.press('ArrowLeft');
+    await expect(rtlPc).toHaveAttribute('aria-valuetext', 'Page 3 of 5');
+  });
+});
+
+test.describe('PullToRefresh', () => {
+  test('triggers via keyboard refresh button and pointer pull past threshold', async ({ page }) => {
+    await openScene(page, 'feedback');
+    const area = page.getByTestId('ptr-area');
+    const refreshBtn = area.getByRole('button', { name: 'Refresh' });
+
+    await refreshBtn.focus();
+    await expect(refreshBtn).toBeVisible();
+    await page.keyboard.press('Enter');
+    await expect(area.getByRole('status')).toHaveText('Loading...');
+    await expect(log(page)).toContainText('refresh:1');
+
+    // Pull down ~110px (110^0.85 ≈ 54 > 44 threshold).
+    await dispatchPointerSwipe(page, area, [
+      { dx: 0, dy: 20 },
+      { dx: 0, dy: 110 },
+    ]);
+    await expect(log(page)).toContainText('refresh:2');
+  });
+});
+
+test.describe('Notification', () => {
+  test('renders non-modal status banner, triggers onPress, auto-dismisses, pauses on hover, and swipes up', async ({ page }) => {
+    await openScene(page, 'feedback');
+    const showBtn = page.getByRole('button', { name: 'Show banner' });
+    await showBtn.focus();
+    await page.keyboard.press('Enter');
+
+    const banner = page.getByRole('status').filter({ hasText: 'New message' });
+    await expect(banner).toBeVisible();
+    // Must not steal focus.
+    await expect(showBtn).toBeFocused();
+
+    // Pressable banner acts as a button.
+    await banner.getByRole('button', { name: /New message/ }).click();
+    await expect(log(page)).toContainText('notif:press');
+
+    // Swipe up past half height dismisses.
+    await dispatchPointerSwipe(page, banner, [
+      { dx: 0, dy: -15 },
+      { dx: 0, dy: -70 },
+    ]);
+    await expect(banner).toHaveCount(0);
+
+    // Timed banner pauses while hovered and dismisses after leaving.
+    await page.getByRole('button', { name: 'Show timed' }).click();
+    const timed = page.getByRole('status').filter({ hasText: 'Timed update' });
+    await expect(timed).toBeVisible();
+    await timed.evaluate((el) =>
+      Promise.all(el.getAnimations().map((a) => a.finished.catch(() => undefined)))
+    );
+    await timed.hover();
+    await page.waitForTimeout(1000);
+    await expect(timed).toBeVisible();
+    await page.mouse.move(10, 600);
+    await expect(timed).toHaveCount(0);
+  });
+});

@@ -11,6 +11,7 @@ export interface MonokMessages {
   copy: string;
   copied: string;
   loading: string;
+  refresh: string;
   empty: string;
   search: string;
   resetFilters: string;
@@ -77,6 +78,7 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     copy: 'Copy',
     copied: 'Copied',
     loading: 'Loading...',
+    refresh: 'Refresh',
     empty: 'No items found',
     search: 'Search',
     resetFilters: 'Reset filters',
@@ -140,6 +142,7 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     copy: '复制',
     copied: '已复制',
     loading: '加载中...',
+    refresh: '刷新',
     empty: '暂无内容',
     search: '搜索',
     resetFilters: '重置筛选',
@@ -202,6 +205,7 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     copy: 'نسخ',
     copied: 'تم النسخ',
     loading: 'جارٍ التحميل...',
+    refresh: 'تحديث',
     empty: 'لا توجد عناصر',
     search: 'بحث',
     resetFilters: 'إعادة ضبط المرشحات',

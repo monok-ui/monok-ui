@@ -36,7 +36,8 @@
       [data-scope="date-picker"][data-part="panel"],
       [data-scope="dialog"][data-part="content"],
       [data-scope="command-palette"][data-part="content"],
-      [data-scope="toast"][data-part="item"]
+      [data-scope="toast"][data-part="item"],
+      [data-scope="notification"][data-part="root"]
     ) {
     --mk-glass-fg-secondary: var(--mk-glass-glass-secondary);
     --mk-glass-fg-muted: var(--mk-glass-glass-secondary);
@@ -130,7 +131,8 @@
       [data-floating],
       [data-scope="dialog"][data-part="content"],
       [data-scope="command-palette"][data-part="content"],
-      [data-scope="toast"][data-part="item"]
+      [data-scope="toast"][data-part="item"],
+      [data-scope="notification"][data-part="root"]
     ) {
       --mk-glass-fg-secondary: var(--mk-glass-fg-primary);
       --mk-glass-fg-muted: var(--mk-glass-fg-primary);
@@ -154,6 +156,7 @@
       [data-scope="dialog"][data-part="content"],
       [data-scope="command-palette"][data-part="content"],
       [data-scope="toast"][data-part="item"],
+      [data-scope="notification"][data-part="root"],
       [data-scope="button"][data-part="root"]:not([data-variant="ghost"])
     ) {
       border: 1px solid CanvasText;

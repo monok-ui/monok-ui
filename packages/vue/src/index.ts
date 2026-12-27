@@ -2,6 +2,8 @@ export * from './use-machine.js';
 export * from './display.js';
 export * from './navigation.js';
 export * from './table.js';
+export * from './actions.js';
+export * from './feedback.js';
 export * from './components.js';
 export * from './primitives.js';
 export * from './controls.js';

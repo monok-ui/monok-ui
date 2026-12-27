@@ -172,6 +172,30 @@
       "types": "./dist/table.d.ts",
       "import": "./dist/table.js"
     },
+    "./chip": {
+      "types": "./dist/chip.d.ts",
+      "import": "./dist/chip.js"
+    },
+    "./swipe-actions": {
+      "types": "./dist/swipe-actions.d.ts",
+      "import": "./dist/swipe-actions.js"
+    },
+    "./action-sheet": {
+      "types": "./dist/action-sheet.d.ts",
+      "import": "./dist/action-sheet.js"
+    },
+    "./page-control": {
+      "types": "./dist/page-control.d.ts",
+      "import": "./dist/page-control.js"
+    },
+    "./pull-to-refresh": {
+      "types": "./dist/pull-to-refresh.d.ts",
+      "import": "./dist/pull-to-refresh.js"
+    },
+    "./notification": {
+      "types": "./dist/notification.d.ts",
+      "import": "./dist/notification.js"
+    },
     "./provider": {
       "types": "./dist/provider.d.ts",
       "import": "./dist/provider.js"

@@ -5,6 +5,8 @@ export * from './toast.js';
 export * from './display.js';
 export * from './navigation.js';
 export * from './table.js';
+export * from './actions.js';
+export * from './feedback.js';
 export { MkSlotDirective, MkTriggerDirective, type MkSlotContext } from './internal/directives.js';
 export * from './components.js';
 export * from './primitives.js';

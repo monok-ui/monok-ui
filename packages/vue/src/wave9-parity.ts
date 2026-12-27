@@ -176,31 +176,6 @@ export const MkTicketCard = defineComponent({
   },
 });
 
-export const MkActionSheet = defineComponent({
-  name: 'MkActionSheet',
-  props: {
-    open: { type: Boolean, default: false },
-    title: { type: String, default: undefined },
-    items: { type: Array as PropType<Array<{ id: string; label: string; destructive?: boolean; disabled?: boolean }>>, required: true },
-    cancelLabel: { type: String, default: '取消' },
-  },
-  emits: ['select', 'update:open'],
-  setup(props, { emit }) {
-    return () =>
-      props.open
-        ? h('div', { 'data-scope': 'dialog', 'data-part': 'backdrop', 'data-presentation': 'sheet' }, [
-            h('div', { role: 'dialog', 'aria-modal': 'true', 'data-scope': 'dialog', 'data-part': 'content', 'data-presentation': 'sheet' }, [
-              props.title ? h('strong', props.title) : null,
-              ...props.items.map((item) =>
-                h('button', { key: item.id, type: 'button', disabled: item.disabled, 'data-scope': 'action-sheet', 'data-part': 'item', 'data-destructive': item.destructive ? 'true' : undefined, onClick: () => { emit('select', item.id); emit('update:open', false); } }, item.label)
-              ),
-              h('button', { type: 'button', 'data-scope': 'action-sheet', 'data-part': 'item', onClick: () => emit('update:open', false) }, props.cancelLabel),
-            ]),
-          ])
-        : null;
-  },
-});
-
 export const MkVirtualList = defineComponent({
   name: 'MkVirtualList',
   props: {

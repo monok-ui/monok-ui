@@ -16,5 +16,7 @@ export * from './picker-controls.js';
 export * from './display.js';
 export * from './navigation.js';
 export * from './table.js';
+export * from './actions.js';
+export * from './feedback.js';
 export * from './toaster.js';
 export * from './bindings.js';
