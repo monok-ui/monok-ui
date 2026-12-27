@@ -534,6 +534,175 @@ test.describe('DropdownMenu', () => {
     await page.mouse.click(900, 600);
     await expect(page.getByRole('menu')).toHaveCount(0);
   });
+
+  test('opens submenus in place with the pointer, keeps width and focus, and resets on close', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openScene(page, 'menu');
+    const trigger = page.getByRole('button', { name: 'More options' });
+    await trigger.click();
+    const menu = page.getByRole('menu', { name: 'More options' });
+    await expect(menu).toBeVisible();
+    const rootWidth = (await menu.boundingBox())!.width;
+
+    // Watch for focus ever leaving the menu panel while switching levels.
+    await menu.evaluate((el) => {
+      (window as unknown as { __leftMenu: boolean }).__leftMenu = false;
+      el.addEventListener('focusout', (event) => {
+        if (!el.contains(event.relatedTarget as Node | null)) {
+          (window as unknown as { __leftMenu: boolean }).__leftMenu = true;
+        }
+      });
+    });
+
+    const share = page.getByRole('menuitem', { name: 'Share' });
+    await expect(share).toHaveAttribute('aria-haspopup', 'menu');
+    await expect(share).toHaveAttribute('aria-expanded', 'false');
+    await expect(share.locator('[data-part="chevron"] svg')).toHaveCount(1);
+
+    // Disabled submenu ignores clicks and stays on the root level.
+    const restricted = page.getByRole('menuitem', { name: 'Restricted' });
+    await expect(restricted).toHaveAttribute('aria-disabled', 'true');
+    await restricted.click({ force: true });
+    await expect(page.getByRole('menu', { name: 'More options' })).toBeVisible();
+
+    await share.click();
+    const sub = page.getByRole('menu', { name: 'Share' });
+    await expect(sub).toBeVisible();
+    await expect(sub).toBeFocused();
+    // With reduced motion, no height animation starts on level change.
+    expect(
+      await sub.evaluate((el) => el.getAnimations().some((a) => a.effect?.getComputedTiming().duration === 400))
+    ).toBe(false);
+    expect((await sub.boundingBox())!.width).toBeCloseTo(rootWidth, 0);
+    // Opened with a pointer: no item is highlighted.
+    await expect(sub.locator('[data-part="item"][data-highlighted="true"]')).toHaveCount(0);
+    const title = sub.locator('[data-part="submenu-title"]');
+    await expect(title).toHaveText('Share');
+    await expect(title).toHaveCSS('font-weight', '600');
+    await expect(title.locator('[data-part="chevron"] svg')).toHaveCount(1);
+    await expect(sub.getByRole('separator')).toHaveCount(1);
+
+    // Clicking the title row goes back with the highlight on Share.
+    await title.click();
+    await expect(page.getByRole('menu', { name: 'More options' })).toBeVisible();
+    await expect(page.getByRole('menuitem', { name: 'Share' })).toHaveAttribute('data-highlighted', 'true');
+    await expect(page.getByRole('menuitem', { name: 'Share' })).toBeFocused();
+
+    // Open two levels deep, pick a leaf item, and verify reopening starts at root.
+    await page.getByRole('menuitem', { name: 'Share' }).click();
+    await page.getByRole('menuitem', { name: 'Export' }).click();
+    const deep = page.getByRole('menu', { name: 'Export' });
+    await expect(deep).toBeVisible();
+    expect(await page.evaluate(() => (window as unknown as { __leftMenu: boolean }).__leftMenu)).toBe(false);
+    await deep.getByRole('menuitem', { name: 'CSV' }).click();
+    await expect(page.getByRole('menu')).toHaveCount(0);
+    await expect(log(page)).toHaveText('csv');
+
+    await trigger.click();
+    await expect(page.getByRole('menu', { name: 'More options' })).toBeVisible();
+    await expect(page.getByRole('menuitem', { name: 'Rename' })).toBeVisible();
+  });
+
+  test('navigates nested submenus with keyboard, typeahead, and per-level Escape', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openScene(page, 'menu');
+    const trigger = page.getByRole('button', { name: 'More options' });
+    await trigger.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('menuitem', { name: 'Rename' })).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await expect(page.getByRole('menuitem', { name: 'Share' })).toBeFocused();
+
+    // Open with ArrowRight: first action is highlighted.
+    await page.keyboard.press('ArrowRight');
+    await expect(page.getByRole('menu', { name: 'Share' })).toBeVisible();
+    await expect(page.getByRole('menuitem', { name: 'Copy link' })).toBeFocused();
+
+    // Typeahead matches only items of the shown level.
+    await page.keyboard.type('ex');
+    await expect(page.getByRole('menuitem', { name: 'Export' })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('menu', { name: 'Export' })).toBeVisible();
+    await expect(page.getByRole('menuitem', { name: 'PDF' })).toBeFocused();
+
+    // Escape goes back one level at a time with highlight on the row it came from.
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('menu', { name: 'Share' })).toBeVisible();
+    await expect(page.getByRole('menuitem', { name: 'Export' })).toBeFocused();
+
+    // Re-enter with Space, go back with ArrowLeft.
+    await page.keyboard.press('Space');
+    await expect(page.getByRole('menu', { name: 'Export' })).toBeVisible();
+    await page.keyboard.press('ArrowLeft');
+    await expect(page.getByRole('menu', { name: 'Share' })).toBeVisible();
+    await expect(page.getByRole('menuitem', { name: 'Export' })).toBeFocused();
+
+    // Escape again returns to root, then closes menu and restores focus to trigger.
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('menu', { name: 'More options' })).toBeVisible();
+    await expect(page.getByRole('menuitem', { name: 'Share' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('menu')).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+  });
+
+  test('reverses submenu arrow keys in RTL', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openScene(page, 'menu', '&dir=rtl');
+    const trigger = page.getByRole('button', { name: 'More options' });
+    await trigger.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('menuitem', { name: 'Rename' })).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await expect(page.getByRole('menuitem', { name: 'Share' })).toBeFocused();
+
+    await page.keyboard.press('ArrowLeft');
+    await expect(page.getByRole('menu', { name: 'Share' })).toBeVisible();
+    await expect(page.getByRole('menuitem', { name: 'Copy link' })).toBeFocused();
+
+    await page.keyboard.press('ArrowRight');
+    await expect(page.getByRole('menu', { name: 'More options' })).toBeVisible();
+    await expect(page.getByRole('menuitem', { name: 'Share' })).toBeFocused();
+  });
+
+  test('animates submenu height and clears trigger styles after closing from a submenu', async ({ page }) => {
+    await openScene(page, 'menu');
+    const trigger = page.getByRole('button', { name: 'More options' });
+    await trigger.click();
+    const menu = page.getByRole('menu', { name: 'More options' });
+    await expect(menu).toBeVisible();
+    const share = page.getByRole('menuitem', { name: 'Share' });
+    await share.click();
+    await expect(page.getByRole('menu', { name: 'Share' })).toBeVisible();
+    // Wait until any opening morph or height animation settles, then select from the deeper level.
+    await page.getByRole('menuitem', { name: 'Export' }).click();
+    const deep = page.getByRole('menu', { name: 'Export' });
+    await expect(deep).toBeVisible();
+    // Height transition runs with a 400ms duration when motion is allowed.
+    const animated = await deep.evaluate((el) =>
+      el.getAnimations().some((a) => a.effect?.getComputedTiming().duration === 400)
+    );
+    expect(animated).toBe(true);
+    await deep.getByRole('menuitem', { name: 'PDF' }).click();
+    await expect(page.getByRole('menu')).toHaveCount(0);
+    await expect(trigger).toHaveCSS('opacity', '1');
+    await expect(log(page)).toHaveText('pdf');
+  });
+
+  test('passes axe checks with a submenu open in light and dark mode', async ({ page }) => {
+    for (const mode of ['light', 'dark']) {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await openScene(page, 'menu', `&mode=${mode}`);
+      await page.getByRole('button', { name: 'More options' }).click();
+      await page.getByRole('menuitem', { name: 'Share' }).click();
+      await expect(page.getByRole('menu', { name: 'Share' })).toBeVisible();
+      if (design === 'glass') await page.addStyleTag({ content: hardestGlass });
+      const { violations } = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
+    }
+  });
 });
 
 test.describe('Popover', () => {
@@ -1151,6 +1320,42 @@ test.describe('ContextMenu', () => {
     await link.dispatchEvent('click', { bubbles: true, cancelable: true });
     expect(new URL(page.url()).hash).toBe('');
     await expect(menu).toBeVisible();
+  });
+
+  test('opens submenus in place and returns focus per level', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openScene(page, 'contextmenu');
+    const area = page.getByTestId('submenu-area');
+    const folder = area.getByRole('button', { name: 'folder.zip' });
+    const menu = page.getByRole('menu', { name: 'File options' });
+
+    const box = (await area.boundingBox())!;
+    await page.mouse.click(box.x + 80, box.y + 40, { button: 'right' });
+    await expect(menu).toBeFocused();
+    await page.getByRole('menuitem', { name: 'Share' }).click();
+    const sub = page.getByRole('menu', { name: 'Share' });
+    await expect(sub).toBeVisible();
+    await expect(sub).toBeFocused();
+    await expect(sub.locator('[data-part="item"][data-highlighted="true"]')).toHaveCount(0);
+    await sub.locator('[data-part="submenu-title"]').click();
+    await expect(menu).toBeVisible();
+    await expect(page.getByRole('menuitem', { name: 'Share' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('menu')).toHaveCount(0);
+
+    await folder.focus();
+    await page.keyboard.press('Shift+F10');
+    await expect(page.getByRole('menuitem', { name: 'Rename' })).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowRight');
+    await expect(page.getByRole('menu', { name: 'Share' })).toBeVisible();
+    await expect(page.getByRole('menuitem', { name: 'Copy link' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeVisible();
+    await expect(page.getByRole('menuitem', { name: 'Share' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('menu')).toHaveCount(0);
+    await expect(folder).toBeFocused();
   });
 });
 

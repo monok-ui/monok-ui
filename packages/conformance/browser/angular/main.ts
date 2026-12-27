@@ -116,6 +116,31 @@ const FILE_MENU: MkMenuEntry[] = [
   { id: 'remove', label: 'Remove', destructive: true },
 ];
 
+const SUBMENU_ITEMS: MkMenuEntry[] = [
+  { id: 'rename', label: 'Rename' },
+  {
+    type: 'submenu',
+    id: 'share',
+    label: 'Share',
+    items: [
+      { id: 'copy-link', label: 'Copy link' },
+      { id: 'email', label: 'Email' },
+      {
+        type: 'submenu',
+        id: 'export',
+        label: 'Export',
+        items: [
+          { id: 'pdf', label: 'PDF' },
+          { id: 'csv', label: 'CSV' },
+        ],
+      },
+    ],
+  },
+  { type: 'submenu', id: 'restricted', label: 'Restricted', disabled: true, items: [{ id: 'nope', label: 'Nope' }] },
+  { type: 'separator' },
+  { id: 'archive-all', label: 'Archive' },
+];
+
 class Scene {
   readonly fruit = FRUIT;
   readonly entries = signal<string[]>([]);
@@ -285,6 +310,9 @@ class ComboboxScene extends Scene {}
         <mk-button mkTrigger>Actions</mk-button>
       </mk-dropdown-menu>
       <button type="button">After</button>
+      <mk-dropdown-menu [items]="submenuItems" (select)="add($event.id)">
+        <mk-button mkTrigger>More options</mk-button>
+      </mk-dropdown-menu>
       ${LOG}
     </div>
   `,
@@ -297,6 +325,7 @@ class MenuScene extends Scene {
     { type: 'separator' },
     { id: 'delete', label: 'Delete', destructive: true, onSelect: () => this.add('own') },
   ];
+  submenuItems: MkMenuEntry[] = SUBMENU_ITEMS;
 }
 
 @Component({
@@ -771,6 +800,11 @@ class SheetScene extends Scene {
           <a href="#opened" style="color: inherit">report.pdf</a>
         </div>
       </mk-context-menu>
+      <mk-context-menu [items]="submenuItems" label="File options" (itemSelect)="add($event.id)">
+        <div data-testid="submenu-area" style="width: 400px; height: 120px; margin-top: 16px; padding: 20px; border: 1px solid">
+          <button type="button">folder.zip</button>
+        </div>
+      </mk-context-menu>
       <button type="button">After</button>
       ${LOG}
     </div>
@@ -778,6 +812,7 @@ class SheetScene extends Scene {
 })
 class ContextMenuScene extends Scene {
   readonly menu = FILE_MENU;
+  readonly submenuItems = SUBMENU_ITEMS;
 }
 
 @Component({

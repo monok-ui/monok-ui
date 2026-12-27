@@ -35,6 +35,31 @@ export const FILE_MENU: VueMenuEntry[] = [
   { id: 'remove', label: 'Remove', destructive: true },
 ];
 
+export const SUBMENU_ITEMS: VueMenuEntry[] = [
+  { id: 'rename', label: 'Rename' },
+  {
+    type: 'submenu',
+    id: 'share',
+    label: 'Share',
+    items: [
+      { id: 'copy-link', label: 'Copy link' },
+      { id: 'email', label: 'Email' },
+      {
+        type: 'submenu',
+        id: 'export',
+        label: 'Export',
+        items: [
+          { id: 'pdf', label: 'PDF' },
+          { id: 'csv', label: 'CSV' },
+        ],
+      },
+    ],
+  },
+  { type: 'submenu', id: 'restricted', label: 'Restricted', disabled: true, items: [{ id: 'nope', label: 'Nope' }] },
+  { type: 'separator' },
+  { id: 'archive-all', label: 'Archive' },
+];
+
 export function useLog() {
   const entries = ref<string[]>([]);
   return { log: computed(() => entries.value.join('|')), add: (entry: string) => entries.value.push(entry) };

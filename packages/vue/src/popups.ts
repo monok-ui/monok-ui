@@ -1,4 +1,4 @@
-import { computed, defineComponent, h, mergeProps, useId, watch, type PropType, type SlotsType, type VNode, type VNodeChild } from 'vue';
+import { computed, defineComponent, h, mergeProps, ref, useId, watch, type PropType, type SlotsType, type VNode, type VNodeChild } from 'vue';
 import {
   createDialogMachine,
   createMenuMachine,
@@ -14,7 +14,10 @@ import {
   connectTooltip,
   createDialogControl,
   createMenuControl,
+  menuLevelActions,
+  resolveMenuLevel,
   toVueProps,
+  type MenuLevel,
 } from '@monok-ui/dom';
 import { useMessages } from './i18n.js';
 import {
@@ -29,7 +32,7 @@ import {
   useFloating,
   useOverlayLayer,
 } from './internal/overlay.js';
-import { closeIcon, isShown, slotOr } from './internal/render.js';
+import { chevronIcon, chevronRightIcon, closeIcon, isShown, slotOr } from './internal/render.js';
 import { useMachine } from './use-machine.js';
 
 export interface VueMenuItem extends MenuItemSpec {
@@ -40,18 +43,29 @@ export interface VueMenuItem extends MenuItemSpec {
   onSelect?: () => void;
 }
 
-export type VueMenuEntry = VueMenuItem | { type: 'separator' } | { type: 'label'; label: string };
+export interface VueMenuSubmenu extends MenuItemSpec {
+  type: 'submenu';
+  /** Entries shown in place when the submenu opens. */
+  items: VueMenuEntry[];
+}
 
-export const isAction = (entry: VueMenuEntry): entry is VueMenuItem =>
+export type VueMenuEntry =
+  | VueMenuItem
+  | VueMenuSubmenu
+  | { type: 'separator' }
+  | { type: 'label'; label: string };
+
+export const isAction = (entry: VueMenuEntry): entry is VueMenuItem | VueMenuSubmenu =>
   entry.type !== 'separator' && entry.type !== 'label';
 
 /** The rows of a menu, the same for the dropdown menu and the context menu. */
 export function menuRows(
   items: VueMenuEntry[],
   parts: ReturnType<ReturnType<typeof createMenuControl>['connect']>,
-  icon?: (scope: { item: VueMenuItem }) => VNodeChild
+  icon?: (scope: { item: VueMenuItem | VueMenuSubmenu }) => VNodeChild,
+  level?: MenuLevel<VueMenuEntry>
 ): VNode[] {
-  return items.map((entry, index) => {
+  const rows = items.map((entry, index) => {
     if (entry.type === 'separator') {
       return h('div', { key: `separator-${index}`, ...toVueProps(parts.separator) });
     }
@@ -61,18 +75,29 @@ export function menuRows(
     return h('div', { key: entry.id, ...toVueProps(parts.getItem(entry)) }, [
       icon?.({ item: entry }),
       h('span', { 'data-scope': 'field', 'data-part': 'text' }, entry.label),
-      entry.shortcut
-        ? h('span', { 'data-scope': 'menu', 'data-part': 'shortcut' }, entry.shortcut)
-        : null,
+      entry.type === 'submenu'
+        ? h('span', toVueProps(parts.chevron), [chevronRightIcon()])
+        : entry.shortcut
+          ? h('span', { 'data-scope': 'menu', 'data-part': 'shortcut' }, entry.shortcut)
+          : null,
     ]);
   });
+  if (!level?.title) return rows;
+  return [
+    h('div', { key: `submenu-title-${level.depth}-${level.parentId}`, ...toVueProps(parts.submenuTitle) }, [
+      h('span', { 'data-scope': 'field', 'data-part': 'text' }, level.title),
+      h('span', toVueProps(parts.chevron), [chevronIcon()]),
+    ]),
+    h('div', { key: `submenu-sep-${level.depth}-${level.parentId}`, ...toVueProps(parts.separator) }),
+    ...rows,
+  ];
 }
 
 export const MkDropdownMenu = defineComponent({
   name: 'MkDropdownMenu',
   inheritAttrs: false,
   props: {
-    /** Actions, separators and section labels. */
+    /** Actions, submenus, separators and section labels. */
     items: { type: Array as PropType<VueMenuEntry[]>, required: true },
     /** Trigger text when the `trigger` slot is empty. */
     label: { type: String, default: 'Actions' },
@@ -87,22 +112,34 @@ export const MkDropdownMenu = defineComponent({
     sideOffset: { type: Number, default: 6 },
   },
   emits: ['select', 'update:open'],
-  slots: Object as SlotsType<{ trigger: void; icon: { item: VueMenuItem } }>,
+  slots: Object as SlotsType<{ trigger: void; icon: { item: VueMenuItem | VueMenuSubmenu } }>,
   setup(props, { attrs, emit, slots }) {
     const id = useId();
     const trigger = createElementSlot();
     const menu = createElementSlot();
+    const path = ref<string[]>([]);
+    const level = computed(() => resolveMenuLevel(props.items, path.value));
     const { snapshot, send } = useMachine(createMenuMachine, () => ({
-      items: props.items.filter(isAction),
+      items: menuLevelActions(level.value.items),
       open: props.open,
       defaultOpen: props.defaultOpen,
-      onOpenChange: (open: boolean) => emit('update:open', open),
+      onOpenChange: (open: boolean) => {
+        if (!open) path.value = [];
+        emit('update:open', open);
+      },
       onSelect: (item: MenuItemSpec) => {
         (item as VueMenuItem).onSelect?.();
         emit('select', item);
       },
     }));
-    const control = createMenuControl({ id, send, getTrigger: () => trigger.value });
+    const control = createMenuControl({
+      id,
+      send,
+      getTrigger: () => trigger.value,
+      onPathChange: (next) => {
+        path.value = next;
+      },
+    });
 
     useFloating({
       anchor: trigger,
@@ -115,16 +152,25 @@ export const MkDropdownMenu = defineComponent({
       open: () => snapshot.value.open,
       content: menu,
       anchor: trigger,
-      onRequestClose: () => send({ type: 'CLOSE' }),
+      onRequestClose: (reason) => {
+        if (reason === 'escape' && control.handleEscape()) return;
+        send({ type: 'CLOSE' });
+      },
     });
     watch(
-      () => [snapshot.value.open, snapshot.value.highlightedId, menu.value],
+      () => snapshot.value.open,
+      (open) => {
+        if (!open && path.value.length > 0) path.value = [];
+      }
+    );
+    watch(
+      () => [snapshot.value.open, snapshot.value.highlightedId, menu.value, level.value.depth, level.value.parentId],
       () => control.focusHighlighted(snapshot.value, menu.value),
       { flush: 'post' }
     );
 
     return () => {
-      const parts = control.connect(snapshot.value);
+      const parts = control.connect(snapshot.value, { level: level.value, path: path.value });
       const triggerNodes = slots.trigger?.() ?? [h('span', props.label)];
       return [
         renderTrigger(triggerNodes, 'menu', toVueProps(parts.trigger), trigger),
@@ -133,7 +179,7 @@ export const MkDropdownMenu = defineComponent({
               h(
                 'div',
                 mergeProps(toVueProps(parts.content), attrs, { ref: elementRef(menu), style: {} }),
-                menuRows(props.items, parts, slots.icon)
+                menuRows(level.value.items, parts, slots.icon, level.value)
               ),
             ])
           : null,

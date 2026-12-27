@@ -32,6 +32,8 @@ import {
   createMenuControl,
   createPartBinding,
   finishDialogPhase,
+  menuLevelActions,
+  resolveMenuLevel,
   resolveTriggerElement,
   type DomPartProps,
   type PartBinding,
@@ -41,6 +43,7 @@ import {
 import { injectMessages } from './i18n.js';
 import { MkAfterRenderDirective, MkIconComponent, MkPartDirective, MkPopupDirective, MkPortalDirective, MkSlotDirective, MkTriggerDirective, type MkSlotContext } from './internal/directives.js';
 import { MachineComponent } from './internal/host.js';
+import { signal } from '@angular/core';
 
 /** What menus, popovers and dialogs have in common: a trigger, slots and an open state. */
 @Directive()
@@ -84,14 +87,31 @@ export interface MkMenuItem extends MenuItemSpec {
   onSelect?: () => void;
 }
 
-export type MkMenuEntry = MkMenuItem | { type: 'separator' } | { type: 'label'; label: string };
+export interface MkMenuSubmenu extends MenuItemSpec {
+  type: 'submenu';
+  /** Entries shown in place when the submenu opens. */
+  items: MkMenuEntry[];
+}
 
-export const isAction = (entry: MkMenuEntry): entry is MkMenuItem =>
+export type MkMenuEntry =
+  | MkMenuItem
+  | MkMenuSubmenu
+  | { type: 'separator' }
+  | { type: 'label'; label: string };
+
+export const isAction = (entry: MkMenuEntry): entry is MkMenuItem | MkMenuSubmenu =>
   entry.type !== 'separator' && entry.type !== 'label';
 
 /** The rows of a menu, the same for the dropdown menu and the context menu. */
 export const MENU_ROWS = `
-  @for (entry of items; track $index) {
+  @if (level().title; as title) {
+    <div [mkPart]="parts().submenuTitle">
+      <span data-scope="field" data-part="text">{{ title }}</span>
+      <span [mkPart]="parts().chevron"><mk-icon name="chevron" /></span>
+    </div>
+    <div [mkPart]="parts().separator"></div>
+  }
+  @for (entry of level().items; track $index) {
     @if (entry.type === 'separator') {
       <div [mkPart]="parts().separator"></div>
     } @else if (entry.type === 'label') {
@@ -102,7 +122,9 @@ export const MENU_ROWS = `
           <ng-container [ngTemplateOutlet]="slot.template" [ngTemplateOutletContext]="itemContext(entry)" />
         }
         <span data-scope="field" data-part="text">{{ entry.label }}</span>
-        @if (entry.shortcut) {
+        @if (entry.type === 'submenu') {
+          <span [mkPart]="parts().chevron"><mk-icon name="right" /></span>
+        } @else if (entry.shortcut) {
           <span data-scope="menu" data-part="shortcut">{{ entry.shortcut }}</span>
         }
       </div>
@@ -113,7 +135,7 @@ export const MENU_ROWS = `
 @Component({
   selector: 'mk-dropdown-menu',
   standalone: true,
-  imports: [MkAfterRenderDirective, MkPartDirective, MkPopupDirective, MkPortalDirective, NgTemplateOutlet],
+  imports: [MkAfterRenderDirective, MkIconComponent, MkPartDirective, MkPopupDirective, MkPortalDirective, NgTemplateOutlet],
   host: { style: 'display: contents' },
   template: `
     <ng-container [mkAfterRender]="afterRender" />
@@ -126,7 +148,7 @@ export const MENU_ROWS = `
   `,
 })
 export class MkDropdownMenuComponent extends TriggeredComponent<MenuSnapshot, MenuEvent, MenuProps> {
-  /** Actions, separators and section labels. */
+  /** Actions, submenus, separators and section labels. */
   @Input() items: MkMenuEntry[] = [];
   /** Preferred side. Flips when there is no room. */
   @Input() side: FloatingSide = 'bottom';
@@ -137,18 +159,29 @@ export class MkDropdownMenuComponent extends TriggeredComponent<MenuSnapshot, Me
   @Output() readonly select = new EventEmitter<MkMenuItem>();
 
   @ViewChild('menu') private menu?: ElementRef<HTMLElement>;
+  private readonly path = signal<string[]>([]);
   private focused: unknown[] = [];
   private readonly control = createMenuControl({
     id: this.uid,
     send: this.send,
     getTrigger: () => this.trigger?.element ?? null,
     getSnapshot: () => this.bridge.snapshot(),
+    onPathChange: (next) => {
+      this.path.set(next);
+      this.refresh();
+    },
   });
 
   protected readonly scope = 'menu';
-  protected readonly parts = computed(() => this.control.connect(this.snapshot()));
+  protected readonly level = computed(() => {
+    this.inputs();
+    return resolveMenuLevel(this.items, this.path());
+  });
+  protected readonly parts = computed(() =>
+    this.control.connect(this.snapshot(), { level: this.level(), path: this.path() })
+  );
   protected readonly itemParts = computed(
-    () => new Map(this.items.filter(isAction).map((item) => [item, this.parts().getItem(item)]))
+    () => new Map(this.level().items.filter(isAction).map((item) => [item, this.parts().getItem(item)]))
   );
   protected readonly popup = (): PopupOptions => ({
     id: this.uid,
@@ -156,22 +189,36 @@ export class MkDropdownMenuComponent extends TriggeredComponent<MenuSnapshot, Me
     open: this.bridge.snapshot().open,
     anchor: this.trigger?.element,
     placement: { side: this.side, align: this.align, sideOffset: this.sideOffset },
-    onRequestClose: () => this.close(),
+    onRequestClose: (reason) => {
+      if (reason === 'escape' && this.control.handleEscape()) return;
+      this.close();
+    },
   });
 
   protected override createMachine = createMenuMachine;
 
   protected override readProps(): MenuProps {
     return {
-      items: this.items.filter(isAction),
+      items: menuLevelActions(resolveMenuLevel(this.items, this.path()).items),
       open: this.open,
       defaultOpen: this.defaultOpen,
-      onOpenChange: (open) => this.openChange.emit(open),
+      onOpenChange: (open) => {
+        if (!open && this.path().length > 0) {
+          this.path.set([]);
+          this.refresh();
+        }
+        this.openChange.emit(open);
+      },
       onSelect: (item) => {
         (item as MkMenuItem).onSelect?.();
         this.select.emit(item as MkMenuItem);
       },
     };
+  }
+
+  override ngOnChanges(): void {
+    if (this.open === false && this.path().length > 0) this.path.set([]);
+    super.ngOnChanges();
   }
 
   protected override triggerPart(): DomPartProps {
@@ -185,8 +232,14 @@ export class MkDropdownMenuComponent extends TriggeredComponent<MenuSnapshot, Me
   protected override onRendered(): void {
     super.onRendered();
     const { open, highlightedId } = this.bridge.snapshot();
-    if (open === this.focused[0] && highlightedId === this.focused[1]) return;
-    this.focused = [open, highlightedId];
+    if (!open && this.path().length > 0) {
+      this.path.set([]);
+      this.refresh();
+    }
+    const { depth, parentId } = this.level();
+    const next = [open, highlightedId, depth, parentId];
+    if (next.every((value, index) => value === this.focused[index])) return;
+    this.focused = next;
     this.control.focusHighlighted(this.bridge.snapshot(), this.menu?.nativeElement ?? null);
   }
 }

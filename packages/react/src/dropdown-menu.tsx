@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { createMenuMachine } from '@monok-ui/core';
-import { createMenuControl, toReactProps } from '@monok-ui/dom';
+import { createMenuControl, menuLevelActions, resolveMenuLevel, toReactProps } from '@monok-ui/dom';
 import {
   FLOATING_STYLE,
   useFloating,
@@ -11,7 +11,6 @@ import {
   type FloatingSide,
 } from './internal/floating.js';
 import {
-  isAction,
   MenuEntries,
   type DropdownMenuEntry,
   type DropdownMenuItem,
@@ -25,12 +24,16 @@ export type {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
+  DropdownMenuSubmenu,
 } from './internal/menu-entries.js';
+
+const useIsomorphicLayoutEffect =
+  typeof document !== 'undefined' ? React.useLayoutEffect : React.useEffect;
 
 export interface DropdownMenuProps {
   /** The button that opens the menu. Text gets wrapped in a button. */
   trigger: React.ReactNode;
-  /** Actions, separators and section labels. */
+  /** Actions, submenus, separators and section labels. */
   items: DropdownMenuEntry[];
   /** Called with the chosen item, after its own `onSelect`. */
   onSelect?: (item: DropdownMenuItem) => void;
@@ -68,12 +71,17 @@ export const DropdownMenu = React.forwardRef<HTMLDivElement, DropdownMenuProps>(
   const menuId = React.useId();
   const triggerRef = React.useRef<HTMLElement | null>(null);
   const menuRef = React.useRef<HTMLDivElement | null>(null);
-  const actions = React.useMemo(() => items.filter(isAction), [items]);
+  const [path, setPath] = React.useState<string[]>([]);
+  const level = React.useMemo(() => resolveMenuLevel(items, path), [items, path]);
+  const actions = React.useMemo(() => menuLevelActions(level.items), [level.items]);
   const [snapshot, send] = useMachine(createMenuMachine, {
     items: actions,
     open,
     defaultOpen,
-    onOpenChange,
+    onOpenChange: (next) => {
+      if (!next) setPath([]);
+      onOpenChange?.(next);
+    },
     onSelect: (item) => {
       const action = item as DropdownMenuItem;
       action.onSelect?.();
@@ -81,10 +89,16 @@ export const DropdownMenu = React.forwardRef<HTMLDivElement, DropdownMenuProps>(
     },
   });
   const control = React.useMemo(
-    () => createMenuControl({ id: menuId, send, getTrigger: () => triggerRef.current }),
+    () =>
+      createMenuControl({
+        id: menuId,
+        send,
+        getTrigger: () => triggerRef.current,
+        onPathChange: setPath,
+      }),
     [menuId, send]
   );
-  const parts = control.connect(snapshot);
+  const parts = control.connect(snapshot, { level, path });
 
   React.useImperativeHandle(ref, () => menuRef.current as HTMLDivElement, [snapshot.present]);
   useFloating({
@@ -101,11 +115,17 @@ export const DropdownMenu = React.forwardRef<HTMLDivElement, DropdownMenuProps>(
     open: snapshot.open,
     contentRef: menuRef,
     anchorRef: triggerRef,
-    onRequestClose: () => send({ type: 'CLOSE' }),
+    onRequestClose: (reason) => {
+      if (reason === 'escape' && control.handleEscape()) return;
+      send({ type: 'CLOSE' });
+    },
   });
   React.useEffect(() => {
+    if (!snapshot.open && path.length > 0) setPath([]);
+  }, [snapshot.open, path.length]);
+  useIsomorphicLayoutEffect(() => {
     control.focusHighlighted(snapshot, menuRef.current);
-  }, [control, snapshot.open, snapshot.highlightedId]);
+  }, [control, snapshot.open, snapshot.highlightedId, level.depth, level.parentId]);
 
   return (
     <>
@@ -118,7 +138,7 @@ export const DropdownMenu = React.forwardRef<HTMLDivElement, DropdownMenuProps>(
             className={className}
             style={FLOATING_STYLE}
           >
-            <MenuEntries items={items} parts={parts} />
+            <MenuEntries items={level.items} parts={parts} level={level} />
           </div>
         </Portal>
       ) : null}
