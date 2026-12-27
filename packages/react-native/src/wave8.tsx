@@ -38,40 +38,6 @@ export function Carousel({ slides, loop = true }: { slides: ReactNode[]; loop?: 
   );
 }
 
-export function Tag({
-  label,
-  removable = false,
-  onRemove,
-}: {
-  label: string;
-  removable?: boolean;
-  onRemove?: () => void;
-}) {
-  const { View, Pressable, Text } = getRnPrimitives();
-  const { tokens } = useMonokNative();
-  return (
-    <View
-      data-scope="tag"
-      style={{
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 6,
-        paddingVertical: 4,
-        paddingHorizontal: 10,
-        borderRadius: 9999,
-        backgroundColor: tokens.colors.well,
-      }}
-    >
-      <Text style={{ fontSize: 12, fontWeight: '600', color: tokens.colors.fgPrimary }}>{label}</Text>
-      {removable ? (
-        <Pressable onPress={onRemove}>
-          <Text style={{ fontSize: 12, color: tokens.colors.fgSecondary }}>×</Text>
-        </Pressable>
-      ) : null}
-    </View>
-  );
-}
-
 export function Timeline({
   items,
 }: {
@@ -159,42 +125,6 @@ export function AvatarGroup({
         </View>
       ) : null}
     </View>
-  );
-}
-
-export function EmptyState({
-  title,
-  description,
-  action,
-}: {
-  title: string;
-  description?: string;
-  action?: ReactNode;
-}) {
-  const { View, Text } = getRnPrimitives();
-  const { tokens, nativeDesign } = useMonokNative();
-  return (
-    <View
-      data-scope="empty-state"
-      style={{ ...nativeDesign.card(tokens, 'flat'), alignItems: 'center', padding: 24, gap: 6 }}
-    >
-      <Text style={{ fontSize: 15, fontWeight: '700', color: tokens.colors.fgPrimary }}>{title}</Text>
-      {description ? (
-        <Text style={{ fontSize: 12.5, color: tokens.colors.fgSecondary, textAlign: 'center' }}>{description}</Text>
-      ) : null}
-      {action}
-    </View>
-  );
-}
-
-export function Skeleton({ height = 16, width = '100%' }: { height?: number; width?: number | string }) {
-  const { View } = getRnPrimitives();
-  const { tokens } = useMonokNative();
-  return (
-    <View
-      data-scope="skeleton"
-      style={{ height, width, borderRadius: 8, backgroundColor: tokens.colors.well }}
-    />
   );
 }
 
