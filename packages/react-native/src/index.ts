@@ -27,3 +27,7 @@ export * from './bars.js';
 export * from './lists.js';
 export * from './actions.js';
 export * from './feedback.js';
+export * from './wheel.js';
+export * from './chat.js';
+export * from './reorder.js';
+export * from './extras.js';
