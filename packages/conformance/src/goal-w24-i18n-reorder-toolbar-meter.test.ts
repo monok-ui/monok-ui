@@ -151,10 +151,11 @@ describe('Wave 24: i18n/RTL, WHATWG Meter, WCAG 2.5.7 Reorder & APG Toolbar', ()
             React.createElement(Meter, { value: 80, min: 0, max: 100, low: 20, high: 70, optimum: 95, label: 'Battery' }),
             React.createElement(Toolbar, {
               items: [
-                { id: 'left', label: 'L' },
-                { id: 'right', label: 'R' },
+                [
+                  { id: 'left', label: 'L' },
+                  { id: 'right', label: 'R' },
+                ],
               ],
-              toggleMode: 'single',
             }),
             React.createElement(ReorderableList, {
               items: [
@@ -187,7 +188,7 @@ describe('Wave 24: i18n/RTL, WHATWG Meter, WCAG 2.5.7 Reorder & APG Toolbar', ()
         render() {
           return h('div', [
             h(MkMeter, { value: 40, min: 0, max: 100, low: 30, high: 70, optimum: 50, label: 'Disk' }),
-            h(MkToolbar, { items: [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }] }),
+            h(MkToolbar, { items: [[{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }]] }),
             h(MkReorderableList, { items: [{ id: 'x', label: 'X' }, { id: 'y', label: 'Y' }] }),
           ]);
         },

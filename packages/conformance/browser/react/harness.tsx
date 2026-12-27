@@ -8,6 +8,7 @@ import {
   Alert,
   AlertDialog,
   Avatar,
+  BackButton,
   Badge,
   Breadcrumb,
   Button,
@@ -23,26 +24,34 @@ import {
   EmptyState,
   HoverCard,
   Input,
+  List,
+  ListItem,
   MonokProvider,
+  NavigationBar,
   NumberInput,
   Pagination,
   PinInput,
   Popover,
   Progress,
   RadioGroup,
+  ScrollEdge,
+  SearchField,
   Select,
   Separator,
   Sheet,
+  Sidebar,
   Skeleton,
   Slider,
   Spinner,
   Stepper,
   Switch,
+  TabBar,
   Table,
   Tabs,
   Textarea,
   Toaster,
   ToggleGroup,
+  Toolbar,
   Tooltip,
   toast,
   type TableColumn,
@@ -82,6 +91,9 @@ const FILE_MENU: DropdownMenuEntry[] = [
   { type: 'separator' },
   { id: 'remove', label: 'Remove', destructive: true },
 ];
+
+/** Undoes what the test page does to buttons of its own. */
+const PLAIN = { background: 'none', color: 'inherit' };
 
 function useLog(): [string[], (entry: string) => void] {
   const [entries, setEntries] = React.useState<string[]>([]);
@@ -744,6 +756,99 @@ const scenes: Record<string, () => React.ReactElement> = {
 
         <Log entries={log} />
       </div>
+    );
+  },
+  bars() {
+    const [log, add] = useLog();
+    const [tab, setTab] = React.useState('home');
+    const [query, setQuery] = React.useState('');
+    return (
+      <div data-testid="scroller" style={{ blockSize: 460, inlineSize: 390, maxInlineSize: '100%', overflow: 'auto', margin: 'auto' }}>
+        <NavigationBar
+          title="Library"
+          subtitle="12 albums"
+          largeTitle
+          headingLevel={2}
+          leading={<BackButton label="Home" onClick={() => add('back')} />}
+          trailing={<button style={PLAIN} onClick={() => add('add')}>Add</button>}
+          below={<SearchField cancelable value={query} onValueChange={setQuery} onSubmit={(text) => add(`find:${text}`)} onCancel={() => add('cancel')} />}
+        />
+        <List header="Recent" footer="From the last month">
+          <ListItem title="Wi-Fi" icon={<EmptyIcon />} value="Office" onPress={() => add('wifi')} chevron />
+          <ListItem title="Airplane mode" icon={<EmptyIcon />} action={<Switch aria-label="Airplane mode" />} />
+          <ListItem title="Manual" description="Opens in the browser" href="#manual" />
+          <ListItem title="Off" disabled onPress={() => add('never')} />
+          <ListItem title="Reset" destructive onPress={() => add('reset')} />
+        </List>
+        {Array.from({ length: 8 }, (_, index) => (
+          <p key={index}>Row {index + 1}</p>
+        ))}
+        <div style={{ position: 'sticky', insetBlockEnd: 12, zIndex: 20, display: 'grid', gap: 12 }}>
+          <Toolbar
+            aria-label="Editing"
+            items={[
+              [
+                { id: 'undo', label: 'Undo', icon: <EmptyIcon /> },
+                { id: 'redo', label: 'Redo', icon: <EmptyIcon />, disabled: true },
+                { id: 'bold', label: 'Bold', icon: <EmptyIcon />, pressed: true },
+              ],
+              'spacer',
+              [{ id: 'done', label: 'Done' }],
+            ]}
+            onSelect={add}
+          />
+          <TabBar
+            aria-label="Main"
+            value={tab}
+            onValueChange={(next) => {
+              setTab(next);
+              add(next);
+            }}
+            onReselect={(value) => add(`again:${value}`)}
+            items={[
+              { value: 'home', label: 'Home', icon: <EmptyIcon /> },
+              { value: 'new', label: 'New', icon: <EmptyIcon />, badge: 3 },
+              { value: 'radio', label: 'Radio', icon: <EmptyIcon /> },
+              { value: 'off', label: 'Off', icon: <EmptyIcon />, disabled: true },
+            ]}
+            action={
+              <button aria-label="Search all" style={PLAIN} onClick={() => add('search')}>
+                <EmptyIcon />
+              </button>
+            }
+          />
+        </div>
+        <ScrollEdge side="bottom" size={90} />
+        <Log entries={log} />
+      </div>
+    );
+  },
+  sidebar() {
+    const [log, add] = useLog();
+    const [open, setOpen] = React.useState(true);
+    return (
+      <Sidebar
+        label="Sections"
+        style={{ '--mk-sidebar-height': '480px' } as React.CSSProperties}
+        open={open}
+        onOpenChange={setOpen}
+        defaultValue="all"
+        onValueChange={add}
+        header={<SearchField aria-label="Find a section" />}
+        footer={<Button variant="ghost">Settings</Button>}
+        groups={[
+          { items: [{ value: 'all', label: 'All notes', badge: 24, icon: <EmptyIcon /> }, { value: 'shared', label: 'Shared', icon: <EmptyIcon /> }] },
+          { label: 'Folders', collapsible: true, items: [{ value: 'work', label: 'Work' }, { value: 'old', label: 'Old', disabled: true }, { value: 'home', label: 'Home' }] },
+          { label: 'Tags', collapsible: true, defaultCollapsed: true, items: [{ value: 'red', label: 'Red' }] },
+        ]}
+      >
+        <div style={{ padding: 16 }}>
+          <Button variant="surface" onClick={() => setOpen(!open)}>
+            Toggle sidebar
+          </Button>
+          <Log entries={log} />
+        </div>
+      </Sidebar>
     );
   },
 };

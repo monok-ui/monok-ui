@@ -1,0 +1,162 @@
+@layer monok.components {
+  /* Rows are content, so they lie on a plain surface. */
+  [data-mk-design="glass"] [data-scope="list"] {
+    &[data-part="root"] {
+      min-inline-size: 0;
+      color: var(--mk-glass-fg-primary);
+      font: 400 15px/20px var(--mk-glass-font-sans);
+    }
+    &:is([data-part="header"], [data-part="footer"]) {
+      padding-inline: 16px;
+      color: var(--mk-glass-fg-secondary);
+      font: 400 13px/18px var(--mk-glass-font-sans);
+    }
+    &[data-part="header"] {
+      padding-block-end: 6px;
+    }
+    &[data-part="footer"] {
+      padding-block-start: 6px;
+    }
+    &[data-part="rows"] {
+      margin: 0;
+      padding: 0;
+      background: var(--mk-glass-content);
+      list-style: none;
+    }
+    &[data-part="root"][data-inset] > [data-part="rows"] {
+      overflow: hidden;
+      border-radius: var(--mk-glass-radius-card);
+    }
+    &[data-part="item"] {
+      position: relative;
+      display: flex;
+      align-items: center;
+
+      /* From the text to the end, as the rows of a list are one thing. */
+      &:not(:last-child)::after {
+        position: absolute;
+        inset: auto 0 0 var(--mk-list-divider, 16px);
+        block-size: 1px;
+        background: var(--mk-glass-hairline);
+        pointer-events: none;
+        content: "";
+      }
+      &:dir(rtl):not(:last-child)::after {
+        inset-inline: var(--mk-list-divider, 16px) 0;
+      }
+      &:has(> [data-part="row"] > [data-part="icon"]) {
+        --mk-list-divider: 56px;
+      }
+    }
+    &[data-part="row"] {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      gap: 12px;
+      box-sizing: border-box;
+      min-inline-size: 0;
+      min-block-size: 44px;
+      padding: 10px 16px;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: start;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 300ms ease;
+
+      &[data-pressable] {
+        cursor: pointer;
+
+        &:active:not([data-disabled="true"]) {
+          background: var(--mk-glass-row-active);
+          transition-duration: 0s;
+        }
+      }
+      &[aria-current="true"] {
+        background: var(--mk-glass-well);
+      }
+      &[data-destructive="true"] {
+        color: var(--mk-glass-danger-text);
+      }
+      &[data-disabled="true"] {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      &:focus-visible {
+        outline: 2px solid var(--mk-glass-accent);
+        outline-offset: -3px;
+        border-radius: 12px;
+      }
+    }
+    &[data-part="icon"] {
+      display: grid;
+      flex: none;
+      place-items: center;
+      inline-size: 28px;
+      block-size: 28px;
+    }
+    &[data-part="text"] {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
+    }
+    &:is([data-part="description"], [data-part="value"]) {
+      color: var(--mk-glass-fg-secondary);
+    }
+    &[data-part="description"] {
+      font-size: 13px;
+      line-height: 18px;
+    }
+    &[data-part="value"] {
+      flex: none;
+      max-inline-size: 50%;
+    }
+    &[data-part="chevron"] {
+      display: grid;
+      flex: none;
+      margin-inline: -4px;
+      color: var(--mk-glass-fg-muted);
+
+      &:dir(rtl) {
+        scale: -1 1;
+      }
+    }
+    &[data-part="action"] {
+      display: flex;
+      flex: none;
+      align-items: center;
+      padding-inline-end: 16px;
+    }
+  }
+  @media (hover: hover) {
+    [data-mk-design="glass"] [data-scope="list"][data-part="row"][data-pressable]:hover:not(:active, [data-disabled="true"]) {
+      background: var(--mk-glass-well);
+    }
+  }
+  @media (pointer: coarse) {
+    [data-mk-design="glass"] [data-scope="list"][data-part="root"] {
+      font-size: 17px;
+      line-height: 22px;
+    }
+    [data-mk-design="glass"] [data-scope="list"][data-part="row"] {
+      min-block-size: 52px;
+    }
+    [data-mk-design="glass"] [data-scope="list"][data-part="description"] {
+      font-size: 15px;
+      line-height: 20px;
+    }
+  }
+  @media (forced-colors: active) {
+    [data-mk-design="glass"] [data-scope="list"][data-part="rows"] {
+      border: 1px solid CanvasText;
+    }
+    [data-mk-design="glass"] [data-scope="list"][data-part="row"][aria-current="true"] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+}

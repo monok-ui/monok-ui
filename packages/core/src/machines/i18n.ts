@@ -62,6 +62,7 @@ export interface MonokMessages {
   actions: string;
   commands: string;
   commandPlaceholder: string;
+  back: string;
 }
 
 const RTL_LANG_PREFIXES = new Set(['ar', 'he', 'fa', 'ur', 'yi', 'dv', 'ps', 'ku']);
@@ -129,6 +130,7 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     actions: 'Actions',
     commands: 'Commands',
     commandPlaceholder: 'Type a command or search',
+    back: 'Back',
   },
   'zh-CN': {
     close: '关闭',
@@ -191,6 +193,7 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     actions: '操作',
     commands: '命令',
     commandPlaceholder: '输入命令或搜索',
+    back: '返回',
   },
   ar: {
     close: 'إغلاق',
@@ -254,6 +257,7 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     actions: 'الإجراءات',
     commands: 'الأوامر',
     commandPlaceholder: 'اكتب أمرًا أو ابحث',
+    back: 'رجوع',
   },
 };
 

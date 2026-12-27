@@ -10,8 +10,8 @@ import {
 import {
   ColorSwatchPicker,
   NavigationRail,
-  SearchField,
 } from '@monok-ui/react/wave33';
+import { SearchField } from '@monok-ui/react/search-field';
 
 describe('Wave 33: SearchField, ColorSwatchPicker, NavigationRail', () => {
   it('search-field handles IME guard, Escape clear, and deduplicated recent queries', () => {

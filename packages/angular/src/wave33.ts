@@ -9,89 +9,11 @@ import {
 import {
   createColorSwatchPickerMachine,
   createNavigationRailMachine,
-  createSearchFieldMachine,
   type ColorSwatchItem,
   type NavigationLayoutMode,
   type NavigationRailItem,
 } from '@monok-ui/core';
 import { isImeComposing } from '@monok-ui/dom';
-
-@Component({
-  selector: 'mk-search-field',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <div
-      data-scope="search-field"
-      data-part="root"
-      [attr.data-has-value]="snapshot.hasValue ? 'true' : null"
-      [attr.data-disabled]="snapshot.disabled ? 'true' : null"
-    >
-      <input
-        type="search"
-        data-part="input"
-        [value]="snapshot.value"
-        [placeholder]="placeholder"
-        [attr.aria-label]="ariaLabel"
-        [disabled]="snapshot.disabled"
-        [readOnly]="snapshot.readOnly"
-        (input)="onInput($event)"
-        (keydown)="onKeydown($event)"
-      />
-      @if (snapshot.showClear) {
-        <button type="button" data-part="clear" [attr.aria-label]="clearLabel" (click)="clear()">×</button>
-      }
-    </div>
-  `,
-})
-export class MkSearchFieldComponent implements OnDestroy {
-  @Input() placeholder = 'Search…';
-  @Input() ariaLabel = 'Search';
-  @Input() clearLabel = 'Clear search';
-  @Input() set disabled(v: boolean) {
-    this.machine.patchProps({ disabled: v });
-  }
-  @Input() set readOnly(v: boolean) {
-    this.machine.patchProps({ readOnly: v });
-  }
-  @Output() valueChange = new EventEmitter<string>();
-  @Output() submitQuery = new EventEmitter<string>();
-  @Output() cleared = new EventEmitter<void>();
-
-  private readonly machine = createSearchFieldMachine({
-    onValueChange: (val) => this.valueChange.emit(val),
-    onSubmit: (val) => this.submitQuery.emit(val),
-    onClear: () => this.cleared.emit(),
-  });
-
-  get snapshot() {
-    return this.machine.getSnapshot();
-  }
-
-  onInput(event: Event): void {
-    const val = (event.target as HTMLInputElement).value;
-    this.machine.send({ type: 'CHANGE', value: val });
-  }
-
-  onKeydown(event: KeyboardEvent): void {
-    if (isImeComposing(event)) return;
-    if (event.key === 'Escape' && this.snapshot.hasValue) {
-      event.preventDefault();
-      this.machine.send({ type: 'KEY', key: 'Escape', isComposing: false });
-    } else if (event.key === 'Enter') {
-      event.preventDefault();
-      this.machine.send({ type: 'KEY', key: 'Enter', isComposing: false });
-    }
-  }
-
-  clear(): void {
-    this.machine.send({ type: 'CLEAR' });
-  }
-
-  ngOnDestroy(): void {
-    this.machine.destroy();
-  }
-}
 
 @Component({
   selector: 'mk-color-swatch-picker',

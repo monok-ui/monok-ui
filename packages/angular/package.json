@@ -69,6 +69,14 @@
       "types": "./dist/table.d.ts",
       "import": "./dist/table.js"
     },
+    "./bars": {
+      "types": "./dist/bars.d.ts",
+      "import": "./dist/bars.js"
+    },
+    "./surfaces": {
+      "types": "./dist/surfaces.d.ts",
+      "import": "./dist/surfaces.js"
+    },
     "./provider": {
       "types": "./dist/provider.d.ts",
       "import": "./dist/provider.js"

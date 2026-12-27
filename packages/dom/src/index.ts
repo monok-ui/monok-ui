@@ -17,4 +17,6 @@ export * from './display.js';
 export * from './navigation.js';
 export * from './table.js';
 export * from './toaster.js';
+export * from './bars.js';
+export * from './surfaces.js';
 export * from './bindings.js';

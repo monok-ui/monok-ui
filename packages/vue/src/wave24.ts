@@ -1,12 +1,14 @@
-import { computed, defineComponent, h, type PropType } from 'vue';
+import {
+  computed,
+  defineComponent,
+  h,
+  type PropType,
+} from 'vue';
 import {
   computeMeterState,
   createReorderMachine,
-  createToolbarMachine,
   type ReorderItemSpec,
   type ReorderMoveDetails,
-  type ToolbarOrientation,
-  type ToolbarToggleMode,
 } from '@monok-ui/core';
 import { isImeComposing } from '@monok-ui/dom';
 import { useMonokI18n } from './i18n.js';
@@ -74,92 +76,6 @@ export const MkMeter = defineComponent({
             ]
           ),
         ]
-      );
-    };
-  },
-});
-
-export interface VueToolbarItem {
-  id: string;
-  label: string;
-  disabled?: boolean;
-}
-
-export const MkToolbar = defineComponent({
-  name: 'MkToolbar',
-  props: {
-    items: { type: Array as PropType<VueToolbarItem[]>, required: true },
-    orientation: { type: String as PropType<ToolbarOrientation>, default: 'horizontal' },
-    direction: { type: String as PropType<'ltr' | 'rtl'>, default: undefined },
-    loop: { type: Boolean, default: true },
-    toggleMode: { type: String as PropType<ToolbarToggleMode>, default: 'none' },
-    defaultPressedIds: { type: Array as PropType<string[]>, default: undefined },
-    ariaLabel: { type: String, default: undefined },
-  },
-  emits: ['action', 'pressedChange'],
-  setup(props, { emit }) {
-    const i18n = useMonokI18n();
-    const { snapshot, send } = useMachine(createToolbarMachine, () => ({
-      items: props.items,
-      orientation: props.orientation,
-      direction: props.direction ?? i18n.direction,
-      loop: props.loop,
-      toggleMode: props.toggleMode,
-      defaultPressedIds: props.defaultPressedIds,
-      onPressedChange: (ids: string[]) => emit('pressedChange', ids),
-    }));
-
-    return () => {
-      const labelMap = new Map(props.items.map((item) => [item.id, item.label]));
-      return h(
-        'div',
-        {
-          role: 'toolbar',
-          'data-scope': 'toolbar',
-          'data-part': 'root',
-          'data-orientation': snapshot.value.orientation,
-          dir: snapshot.value.direction,
-          'aria-orientation': snapshot.value.orientation,
-          'aria-label': props.ariaLabel ?? i18n.t('toolbarLabel'),
-          style: {
-            display: 'inline-flex',
-            flexDirection: snapshot.value.orientation === 'vertical' ? 'column' : 'row',
-            gap: '6px',
-          },
-        },
-        snapshot.value.items.map((item) =>
-          h(
-            'button',
-            {
-              key: item.id,
-              type: 'button',
-              'data-part': 'item',
-              disabled: item.disabled,
-              tabindex: item.tabIndex,
-              'aria-pressed': props.toggleMode !== 'none' ? item.pressed : undefined,
-              onFocus: () => send({ type: 'FOCUS', id: item.id }),
-              onClick: () => {
-                if (props.toggleMode !== 'none') send({ type: 'TOGGLE', id: item.id });
-                emit('action', item.id);
-              },
-              onKeydown: (e: KeyboardEvent) => {
-                if (isImeComposing(e)) return;
-                if (
-                  e.key === 'ArrowRight' ||
-                  e.key === 'ArrowLeft' ||
-                  e.key === 'ArrowUp' ||
-                  e.key === 'ArrowDown' ||
-                  e.key === 'Home' ||
-                  e.key === 'End'
-                ) {
-                  e.preventDefault();
-                  send({ type: 'KEY', key: e.key });
-                }
-              },
-            },
-            labelMap.get(item.id) ?? item.id
-          )
-        )
       );
     };
   },

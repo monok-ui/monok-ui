@@ -5,7 +5,13 @@ export type SlotContent = VNodeChild | undefined;
 
 export function isShown(content: SlotContent): boolean {
   if (content === undefined || content === null || content === '' || content === false) return false;
-  return !Array.isArray(content) || content.some((node) => isShown(node as SlotContent));
+  if (Array.isArray(content)) return content.some((node) => isShown(node as SlotContent));
+  // What a `v-if` leaves behind when it is false.
+  if (typeof content === 'object' && 'type' in content) {
+    if (content.type === Comment) return false;
+    if (content.type === Fragment) return isShown(content.children as SlotContent);
+  }
+  return true;
 }
 
 /** Slot content when the slot has any, otherwise the prop of the same name. */

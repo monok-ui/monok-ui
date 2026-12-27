@@ -44,6 +44,8 @@ const coreFiles = [
   'navigation.css',
   'table.css',
   'overlay-components.css',
+  'bars.css',
+  'surfaces.css',
 ];
 
 const componentFiles = [

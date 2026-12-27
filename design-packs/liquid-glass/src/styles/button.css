@@ -162,6 +162,7 @@
   /* Glass never lies on glass: in a panel, a plain button is a fill. */
   [data-mk-design="glass"] [data-floating] [data-scope="button"][data-part="root"][data-variant="surface"],
   [data-mk-design="glass"] [data-scope="dialog"][data-part="content"] [data-scope="button"][data-part="root"][data-variant="surface"],
+  [data-mk-design="glass"] [data-scope="sidebar"][data-part="panel"] [data-scope="button"][data-part="root"][data-variant="surface"],
   [data-mk-design="glass"] [data-scope="toast"] [data-scope="button"][data-part="root"][data-variant="surface"] {
     background: var(--mk-glass-well-strong);
     box-shadow: none;

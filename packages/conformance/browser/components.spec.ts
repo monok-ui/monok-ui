@@ -1228,7 +1228,183 @@ test.describe('CommandPalette', () => {
   });
 });
 
+test.describe('Bars', () => {
+  test('the navigation bar names the page once and shrinks its title while scrolling', async ({ page }) => {
+    await openScene(page, 'bars');
+    await expect(page.getByRole('heading', { name: 'Library' })).toHaveCount(1);
+    const small = page.locator('[data-scope="navigation-bar"][data-part="title"]');
+    await expect(small).toHaveCSS('opacity', '0');
+    await page.getByTestId('scroller').evaluate((element) => (element.scrollTop = 120));
+    await expect(small).toHaveCSS('opacity', '1');
+    await expect(page.getByRole('button', { name: 'Home' }).first()).toBeInViewport();
+    await page.getByRole('button', { name: 'Home' }).first().click();
+    await page.getByRole('button', { name: 'Add' }).click();
+    await expect(log(page)).toHaveText('back|add');
+  });
+
+  test('the toolbar moves with arrow keys and skips what is off', async ({ page }) => {
+    await openScene(page, 'bars');
+    const bar = page.getByRole('toolbar', { name: 'Editing' });
+    await expect(bar.getByRole('button', { name: 'Redo' })).toBeDisabled();
+    await expect(bar.getByRole('button', { name: 'Bold' })).toHaveAttribute('aria-pressed', 'true');
+    await bar.getByRole('button', { name: 'Undo' }).focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(bar.getByRole('button', { name: 'Bold' })).toBeFocused();
+    await page.keyboard.press('End');
+    await expect(bar.getByRole('button', { name: 'Done' })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(log(page)).toHaveText('done');
+  });
+
+  test('the toolbar mirrors its arrow keys from right to left', async ({ page }) => {
+    await openScene(page, 'bars', '&dir=rtl');
+    const bar = page.getByRole('toolbar', { name: 'Editing' });
+    await bar.getByRole('button', { name: 'Undo' }).focus();
+    await page.keyboard.press('ArrowLeft');
+    await expect(bar.getByRole('button', { name: 'Bold' })).toBeFocused();
+  });
+
+  test('the tab bar chooses, reports a second press and has a button of its own', async ({ page }) => {
+    await openScene(page, 'bars');
+    const bar = page.getByRole('navigation', { name: 'Main' });
+    const tab = (name: string) => bar.getByRole('button', { name });
+    await expect(tab('Home')).toHaveAttribute('aria-current', 'page');
+    await tab('New').click();
+    await expect(tab('New')).toHaveAttribute('aria-current', 'page');
+    await expect(tab('Home')).not.toHaveAttribute('aria-current', 'page');
+    await tab('New').click();
+    await expect(tab('Off')).toBeDisabled();
+    await bar.getByRole('button', { name: 'Search all' }).click();
+    await expect(log(page)).toHaveText('new|again:new|search');
+  });
+
+  test('the search field submits, clears and cancels', async ({ page }) => {
+    await openScene(page, 'bars');
+    const field = page.getByRole('searchbox', { name: 'Search' });
+    await expect(page.getByRole('button', { name: 'Cancel' })).toHaveCount(0);
+    await field.fill('jazz');
+    await field.press('Enter');
+    await field.press('Escape');
+    await expect(field).toHaveValue('');
+    await expect(field).toBeFocused();
+    await field.fill('rock');
+    await page.getByRole('button', { name: 'Clear' }).click();
+    await expect(field).toHaveValue('');
+    await expect(field).toBeFocused();
+    await field.fill('pop');
+    await page.getByRole('button', { name: 'Cancel' }).click();
+    await expect(field).toHaveValue('');
+    await expect(field).not.toBeFocused();
+    await expect(page.getByRole('button', { name: 'Cancel' })).toHaveCount(0);
+    await expect(log(page)).toHaveText('find:jazz|cancel');
+  });
+});
+
+test.describe('List', () => {
+  test('rows are a named list of links, buttons and controls', async ({ page }) => {
+    await openScene(page, 'bars');
+    const list = page.getByRole('list', { name: 'Recent' });
+    await expect(list.getByRole('listitem')).toHaveCount(5);
+    await list.getByRole('button', { name: /^Wi-Fi/ }).click();
+    await expect(list.getByRole('link', { name: /Manual/ })).toHaveAttribute('href', '#manual');
+    await expect(list.getByRole('button', { name: 'Off', exact: true })).toBeDisabled();
+    const airplane = list.getByRole('switch', { name: 'Airplane mode' });
+    await airplane.click();
+    await expect(airplane).toBeChecked();
+    await expect(log(page)).toHaveText('wifi');
+  });
+});
+
+test.describe('Sidebar', () => {
+  test('chooses, folds groups and moves with arrow keys', async ({ page }) => {
+    await openScene(page, 'sidebar');
+    const bar = page.getByRole('navigation', { name: 'Sections' });
+    const row = (name: string | RegExp) => bar.getByRole('button', { name, exact: true });
+    await expect(row(/^All notes/)).toHaveAttribute('aria-current', 'page');
+    await expect(row('Red')).toHaveCount(0);
+    await row('Tags').click();
+    await expect(row('Red')).toBeVisible();
+    await row('Work').focus();
+    await page.keyboard.press('ArrowDown');
+    await expect(row('Home')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(row('Home')).toHaveAttribute('aria-current', 'page');
+    await expect(log(page)).toHaveText('home');
+    await page.getByRole('button', { name: 'Toggle sidebar' }).click();
+    await expect(bar).toBeHidden();
+  });
+
+  test('lies over the page on a small screen, and closes on Escape, outside and on a choice', async ({ page }) => {
+    await page.setViewportSize({ width: 500, height: 600 });
+    await openScene(page, 'sidebar');
+    const bar = page.getByRole('navigation', { name: 'Sections' });
+    const toggle = page.getByRole('button', { name: 'Toggle sidebar' });
+    await expect(bar).toBeHidden();
+    await toggle.click();
+    await expect(bar).toBeInViewport();
+    await page.keyboard.press('Escape');
+    await expect(bar).toBeHidden();
+    await toggle.click();
+    await page.mouse.click(480, 300);
+    await expect(bar).toBeHidden();
+    await toggle.click();
+    await bar.getByRole('button', { name: 'Shared' }).click();
+    await expect(bar).toBeHidden();
+    await expect(log(page)).toHaveText('shared');
+  });
+});
+
+/** Only Liquid Glass moves with the finger. */
+test.describe('Glass motion', () => {
+  test.skip(design !== 'glass');
+  const middle = async (locator: ReturnType<Page['locator']>) => {
+    const box = (await locator.boundingBox())!;
+    return [box.x + box.width / 2, box.y + box.height / 2] as const;
+  };
+
+  test('a switch turns when its thumb is dragged, and only once', async ({ page }) => {
+    await openScene(page, 'toggles');
+    const alerts = page.getByRole('switch', { name: 'Alerts' });
+    await alerts.scrollIntoViewIfNeeded();
+    const [x, y] = await middle(alerts);
+    await page.mouse.move(x + 10, y);
+    await page.mouse.down();
+    await page.mouse.move(x, y, { steps: 3 });
+    await page.mouse.move(x - 30, y, { steps: 5 });
+    await expect(alerts).not.toBeChecked();
+    await page.mouse.up();
+    await expect(alerts).not.toHaveAttribute('data-mk-driven');
+    await expect(alerts).not.toBeChecked();
+    await page.mouse.click(x, y);
+    await expect(alerts).toBeChecked();
+  });
+
+  test('tabs are chosen by dragging the selection', async ({ page }) => {
+    await openScene(page, 'tabs');
+    const tabs = page.getByRole('tablist', { name: 'Account' }).getByRole('tab');
+    const [from, y] = await middle(tabs.first());
+    const [to] = await middle(tabs.last());
+    await page.mouse.move(from, y);
+    await page.mouse.down();
+    await page.mouse.move(to, y, { steps: 8 });
+    await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
+    await page.mouse.up();
+    await expect(tabs.last()).toHaveAttribute('aria-selected', 'true');
+  });
+
+  test('a menu leaves nothing behind when it goes back into its button', async ({ page }) => {
+    await openScene(page, 'menu');
+    const button = page.getByRole('button', { name: 'Actions' });
+    await button.click();
+    await page.getByRole('menuitem', { name: 'Edit' }).click();
+    await expect(page.locator('[data-scope="menu"][data-part="content"]')).toHaveCount(0);
+    await expect(button).toHaveCSS('opacity', '1');
+    await expect(log(page)).toHaveText('edit');
+  });
+});
 const openers: Record<string, string | null> = {
+  bars: null,
+  sidebar: null,
   button: null,
   input: null,
   toggles: null,
@@ -1257,8 +1433,8 @@ const openers: Record<string, string | null> = {
 const hardestGlass = `
   [data-mk-design="glass"] { --mk-glass-glass-face: rgb(133 133 133); }
   [data-mk-design="glass"][data-mk-mode="dark"] { --mk-glass-glass-face: rgb(107 107 107); }
-  [data-mk-design="glass"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"]) { --mk-glass-glass-face: rgb(209 209 209); }
-  [data-mk-design="glass"][data-mk-mode="dark"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"]) { --mk-glass-glass-face: rgb(0 70 70); }
+  [data-mk-design="glass"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"], [data-scope="sidebar"][data-part="panel"], [data-scope="tab-bar"], [data-scope="search-field"]) { --mk-glass-glass-face: rgb(209 209 209); }
+  [data-mk-design="glass"][data-mk-mode="dark"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"], [data-scope="sidebar"][data-part="panel"], [data-scope="tab-bar"], [data-scope="search-field"]) { --mk-glass-glass-face: rgb(0 70 70); }
 `;
 
 for (const [scene, opener] of Object.entries(openers)) {

@@ -37,6 +37,7 @@ const REACT_ATTR_MAP: Record<string, string> = {
   autocomplete: 'autoComplete',
   autocapitalize: 'autoCapitalize',
   spellcheck: 'spellCheck',
+  enterkeyhint: 'enterKeyHint',
   colspan: 'colSpan',
 };
 

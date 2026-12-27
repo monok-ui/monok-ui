@@ -10,6 +10,7 @@ import {
   MkAlertComponent,
   MkAlertDialogComponent,
   MkAvatarComponent,
+  MkBackButtonComponent,
   MkBadgeComponent,
   MkBreadcrumbComponent,
   MkButtonComponent,
@@ -25,32 +26,43 @@ import {
   MkEmptyStateComponent,
   MkHoverCardComponent,
   MkInputComponent,
+  MkListComponent,
+  MkListItemComponent,
+  MkNavigationBarComponent,
   MkNumberInputComponent,
   MkPaginationComponent,
   MkPinInputComponent,
   MkPopoverComponent,
   MkProgressComponent,
   MkRadioGroupComponent,
+  MkScrollEdgeComponent,
+  MkSearchFieldComponent,
   MkSelectComponent,
   MkSeparatorComponent,
   MkSheetComponent,
+  MkSidebarComponent,
   MkSkeletonComponent,
   MkSliderComponent,
   MkSlotDirective,
   MkSpinnerComponent,
   MkStepperComponent,
   MkSwitchComponent,
+  MkTabBarComponent,
   MkTableComponent,
   MkTabsComponent,
   MkTextareaComponent,
   MkToasterComponent,
   MkToggleGroupComponent,
+  MkToolbarComponent,
   MkTooltipDirective,
   MkTriggerDirective,
   MonokProviderDirective,
   toast,
   type MkMenuEntry,
+  type MkSidebarGroup,
+  type MkTabBarItem,
   type MkTableColumn,
+  type MkToolbarEntry,
   type SortState,
 } from '@monok-ui/angular';
 
@@ -784,6 +796,95 @@ class CommandScene extends Scene {
   readonly commands = COMMANDS;
 }
 
+@Component({
+  selector: 'scene-bars',
+  imports: [
+    MkBackButtonComponent, MkListComponent, MkListItemComponent, MkNavigationBarComponent, MkScrollEdgeComponent,
+    MkSearchFieldComponent, MkSlotDirective, MkSwitchComponent, MkTabBarComponent, MkToolbarComponent,
+  ],
+  template: `
+    <div data-testid="scroller" style="block-size: 460px; inline-size: 390px; max-inline-size: 100%; overflow: auto; margin: auto">
+      <mk-navigation-bar title="Library" subtitle="12 albums" largeTitle [headingLevel]="2">
+        <ng-template mkSlot="leading"><mk-back-button label="Home" (click)="add('back')" /></ng-template>
+        <ng-template mkSlot="trailing"><button style="background: none; color: inherit" (click)="add('add')">Add</button></ng-template>
+        <ng-template mkSlot="below">
+          <mk-search-field cancelable [value]="query()" (valueChange)="query.set($event)" (submitted)="add('find:' + $event)" (cancelled)="add('cancel')" />
+        </ng-template>
+      </mk-navigation-bar>
+      <mk-list header="Recent" footer="From the last month">
+        <li mk-list-item title="Wi-Fi" value="Office" pressable [chevron]="true" (press)="add('wifi')">
+          <ng-template mkSlot="icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="14" height="11" rx="2" /><path d="M7 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M3 9h14" /></svg></ng-template>
+        </li>
+        <li mk-list-item title="Airplane mode">
+          <ng-template mkSlot="icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="14" height="11" rx="2" /><path d="M7 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M3 9h14" /></svg></ng-template>
+          <ng-template mkSlot="action"><mk-switch aria-label="Airplane mode" /></ng-template>
+        </li>
+        <li mk-list-item title="Manual" description="Opens in the browser" href="#manual"></li>
+        <li mk-list-item title="Off" disabled pressable (press)="add('never')"></li>
+        <li mk-list-item title="Reset" destructive pressable (press)="add('reset')"></li>
+      </mk-list>
+      @for (row of rows; track row) {
+        <p>Row {{ row }}</p>
+      }
+      <div style="position: sticky; inset-block-end: 12px; z-index: 20; display: grid; gap: 12px">
+        <mk-toolbar aria-label="Editing" [items]="tools" (select)="add($event)">
+          <ng-template mkSlot="icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="14" height="11" rx="2" /><path d="M7 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M3 9h14" /></svg></ng-template>
+        </mk-toolbar>
+        <mk-tab-bar aria-label="Main" [items]="tabs" [value]="tab()" (valueChange)="tab.set($event); add($event)" (reselect)="add('again:' + $event)">
+          <ng-template mkSlot="icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="14" height="11" rx="2" /><path d="M7 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M3 9h14" /></svg></ng-template>
+          <ng-template mkSlot="action"><button aria-label="Search all" style="background: none; color: inherit" (click)="add('search')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="14" height="11" rx="2" /><path d="M7 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M3 9h14" /></svg></button></ng-template>
+        </mk-tab-bar>
+      </div>
+      <mk-scroll-edge side="bottom" [size]="90" />
+      ${LOG}
+    </div>
+  `,
+})
+class BarsScene extends Scene {
+  readonly rows = [1, 2, 3, 4, 5, 6, 7, 8];
+  readonly tab = signal('home');
+  readonly query = signal('');
+  readonly tools: MkToolbarEntry[] = [
+    [
+      { id: 'undo', label: 'Undo', icon: true },
+      { id: 'redo', label: 'Redo', icon: true, disabled: true },
+      { id: 'bold', label: 'Bold', icon: true, pressed: true },
+    ],
+    'spacer',
+    [{ id: 'done', label: 'Done' }],
+  ];
+  readonly tabs: MkTabBarItem[] = [
+    { value: 'home', label: 'Home', icon: true },
+    { value: 'new', label: 'New', icon: true, badge: 3 },
+    { value: 'radio', label: 'Radio', icon: true },
+    { value: 'off', label: 'Off', icon: true, disabled: true },
+  ];
+}
+
+@Component({
+  selector: 'scene-sidebar',
+  imports: [MkButtonComponent, MkSearchFieldComponent, MkSidebarComponent, MkSlotDirective],
+  template: `
+    <mk-sidebar label="Sections" style="--mk-sidebar-height: 480px" defaultValue="all" [groups]="groups" [(open)]="open" (valueChange)="add($event)">
+      <ng-template mkSlot="header"><mk-search-field aria-label="Find a section" /></ng-template>
+      <ng-template mkSlot="footer"><mk-button variant="ghost">Settings</mk-button></ng-template>
+      <ng-template mkSlot="icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="14" height="11" rx="2" /><path d="M7 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M3 9h14" /></svg></ng-template>
+      <div style="padding: 16px">
+        <mk-button variant="surface" (click)="open = !open">Toggle sidebar</mk-button>
+        ${LOG}
+      </div>
+    </mk-sidebar>
+  `,
+})
+class SidebarScene extends Scene {
+  open = true;
+  readonly groups: MkSidebarGroup[] = [
+    { items: [{ value: 'all', label: 'All notes', badge: 24, icon: true }, { value: 'shared', label: 'Shared', icon: true }] },
+    { label: 'Folders', collapsible: true, items: [{ value: 'work', label: 'Work' }, { value: 'old', label: 'Old', disabled: true }, { value: 'home', label: 'Home' }] },
+    { label: 'Tags', collapsible: true, defaultCollapsed: true, items: [{ value: 'red', label: 'Red' }] },
+  ];
+}
+
 const scenes: Record<string, Type<Scene>> = {
   button: ButtonScene,
   input: InputScene,
@@ -807,6 +908,8 @@ const scenes: Record<string, Type<Scene>> = {
   contextmenu: ContextMenuScene,
   hovercard: HoverCardScene,
   command: CommandScene,
+  bars: BarsScene,
+  sidebar: SidebarScene,
 };
 const params = new URLSearchParams(location.search);
 const design = params.get('design') ?? 'solid';
