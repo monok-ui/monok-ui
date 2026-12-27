@@ -1,138 +1,109 @@
 @layer monok.components {
-  [data-mk-design="glass"] [data-scope="editable"][data-part="root"] {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--mk-glass-space-2);
-    max-inline-size: 100%;
-    font-family: var(--mk-glass-font-sans);
-    color: var(--mk-glass-fg-primary);
-  }
+  /* Content field: plain well hover and field input matching input.css. */
+  [data-mk-design="glass"] [data-scope="editable"] {
+    &[data-part="root"] {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-inline-size: 100%;
+      color: var(--mk-glass-fg-primary);
+      font: 400 15px/20px var(--mk-glass-font-sans);
 
-  [data-mk-design="glass"] [data-scope="editable"] [data-part="preview"] {
-    border: 1px solid transparent;
-    border-radius: var(--mk-glass-radius-control);
-    background: transparent;
-    color: var(--mk-glass-fg-primary);
-    font-family: inherit;
-    font-size: inherit;
-    font-weight: inherit;
-    text-align: start;
-    padding-block: 5px;
-    padding-inline: 10px;
-    cursor: pointer;
-    touch-action: manipulation;
-    -webkit-tap-highlight-color: transparent;
-    transition:
-      background var(--mk-glass-dur-optical) var(--mk-glass-ease-optical),
-      border-color var(--mk-glass-dur-optical) var(--mk-glass-ease-optical),
-      box-shadow var(--mk-glass-dur-optical) var(--mk-glass-ease-optical);
-  }
+      &[data-disabled="true"] {
+        opacity: 0.45;
+      }
+      &:is([data-disabled="true"], [data-readonly="true"]) [data-part="preview"] {
+        cursor: not-allowed;
+      }
+    }
+    & [data-part="preview"] {
+      box-sizing: border-box;
+      min-block-size: 36px;
+      padding-block: 6px;
+      padding-inline: 10px;
+      border: 1px solid transparent;
+      border-radius: var(--mk-glass-radius-control);
+      background: transparent;
+      color: var(--mk-glass-fg-primary);
+      font: inherit;
+      text-align: start;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 200ms ease;
 
-  [data-mk-design="glass"] [data-scope="editable"] [data-part="preview"][hidden],
-  [data-mk-design="glass"] [data-scope="editable"] [data-part="input"][hidden] {
-    display: none;
-  }
+      &[hidden] {
+        display: none;
+      }
+      &[data-empty="true"] {
+        color: var(--mk-glass-fg-muted);
+      }
+      &:active:not(:disabled, [aria-disabled="true"]) {
+        background: var(--mk-glass-row-active);
+      }
+      &:focus-visible {
+        outline: 2px solid var(--mk-glass-accent);
+        outline-offset: 2px;
+      }
+    }
+    & [data-part="input"] {
+      box-sizing: border-box;
+      min-inline-size: 0;
+      min-block-size: 36px;
+      padding-block: 6px;
+      padding-inline: 10px;
+      border: 1px solid var(--mk-glass-accent);
+      border-radius: var(--mk-glass-radius-control);
+      outline: none;
+      background: var(--mk-glass-field, var(--mk-glass-content));
+      box-shadow: var(--mk-glass-focus);
+      color: var(--mk-glass-fg-primary);
+      font: inherit;
+      text-align: start;
 
-  [data-mk-design="glass"] [data-scope="editable"] [data-part="preview"]:hover:not(:disabled):not([aria-disabled="true"]) {
-    background:
-      linear-gradient(180deg, var(--mk-glass-specular-top) 0%, var(--mk-glass-specular-bottom) 100%),
-      var(--mk-glass-surface);
-    border-color: var(--mk-glass-border);
-    backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
-    -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
-    box-shadow: var(--mk-glass-shadow-thumb);
-  }
-
-  [data-mk-design="glass"] [data-scope="editable"] [data-part="preview"][data-empty="true"] {
-    color: var(--mk-glass-fg-muted);
-  }
-
-  [data-mk-design="glass"] [data-scope="editable"] [data-part="preview"]:focus-visible {
-    outline: 2px solid var(--mk-glass-accent);
-    outline-offset: 2px;
-  }
-
-  [data-mk-design="glass"] [data-scope="editable"] [data-part="input"] {
-    min-inline-size: 0;
-    border: 1px solid var(--mk-glass-accent);
-    border-radius: var(--mk-glass-radius-control);
-    background:
-      linear-gradient(180deg, var(--mk-glass-tint) 0%, transparent 60%),
-      var(--mk-glass-surface-strong);
-    color: var(--mk-glass-fg-primary);
-    backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
-    -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
-    box-shadow: var(--mk-glass-shadow-lens);
-    font-family: inherit;
-    font-size: inherit;
-    text-align: start;
-    padding-block: 5px;
-    padding-inline: 10px;
-    outline: none;
-  }
-
-  [data-mk-design="glass"] [data-scope="editable"] [data-part="input"]:focus-visible {
-    outline: 2px solid var(--mk-glass-accent);
-    outline-offset: 2px;
-  }
-
-  [data-mk-design="glass"] [data-scope="editable"][data-part="root"][data-disabled="true"] {
-    opacity: 0.48;
-  }
-
-  [data-mk-design="glass"] [data-scope="editable"][data-part="root"][data-disabled="true"] [data-part="preview"],
-  [data-mk-design="glass"] [data-scope="editable"][data-part="root"][data-readonly="true"] [data-part="preview"] {
-    cursor: not-allowed;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    [data-mk-design="glass"] [data-scope="editable"] [data-part="preview"] {
-      transition: none;
+      &[hidden] {
+        display: none;
+      }
+      &:focus-visible {
+        border-color: var(--mk-glass-accent);
+        box-shadow: var(--mk-glass-focus);
+      }
     }
   }
 
-  @supports not (backdrop-filter: blur(1px)) {
-    [data-mk-design="glass"] [data-scope="editable"] [data-part="preview"]:hover:not(:disabled):not([aria-disabled="true"]),
-    [data-mk-design="glass"] [data-scope="editable"] [data-part="input"] {
-      background: var(--mk-glass-solid-fallback-bg);
-      border-color: var(--mk-glass-solid-fallback-border);
+  @media (hover: hover) {
+    [data-mk-design="glass"] [data-scope="editable"] [data-part="preview"]:hover:not(:disabled, [aria-disabled="true"], :active) {
+      background: var(--mk-glass-well);
     }
   }
-
-  @media (prefers-reduced-transparency: reduce) {
-    [data-mk-design="glass"] [data-scope="editable"] [data-part="preview"]:hover:not(:disabled):not([aria-disabled="true"]),
-    [data-mk-design="glass"] [data-scope="editable"] [data-part="input"] {
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      background: var(--mk-glass-reduced-bg);
-      border-color: var(--mk-glass-reduced-border);
+  @media (pointer: coarse) {
+    [data-mk-design="glass"] [data-scope="editable"] :is([data-part="preview"], [data-part="input"]) {
+      min-block-size: 44px;
+      font-size: 17px;
+      line-height: 22px;
     }
   }
-
   @media (forced-colors: active) {
-    [data-mk-design="glass"] [data-scope="editable"] [data-part="preview"],
-    [data-mk-design="glass"] [data-scope="editable"] [data-part="preview"]:hover:not(:disabled):not([aria-disabled="true"]),
-    [data-mk-design="glass"] [data-scope="editable"] [data-part="input"] {
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      background: Canvas;
-      color: CanvasText;
-      border-color: ButtonText;
-      box-shadow: none;
-    }
-
-    [data-mk-design="glass"] [data-scope="editable"] [data-part="preview"][data-empty="true"] {
-      color: GrayText;
-    }
-
-    [data-mk-design="glass"] [data-scope="editable"] [data-part="preview"]:focus-visible,
-    [data-mk-design="glass"] [data-scope="editable"] [data-part="input"]:focus-visible {
-      outline: 2px solid Highlight;
-    }
-
-    [data-mk-design="glass"] [data-scope="editable"][data-part="root"][data-disabled="true"] {
-      opacity: 1;
-      color: GrayText;
+    [data-mk-design="glass"] [data-scope="editable"] {
+      & [data-part="preview"],
+      & [data-part="input"] {
+        border: 1px solid CanvasText;
+        background: Canvas;
+        color: CanvasText;
+        box-shadow: none;
+      }
+      & [data-part="preview"][data-empty="true"] {
+        color: GrayText;
+      }
+      & [data-part="preview"]:focus-visible,
+      & [data-part="input"]:focus-visible {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+      }
+      &[data-part="root"][data-disabled="true"] {
+        opacity: 1;
+        color: GrayText;
+      }
     }
   }
 }

@@ -1,108 +1,98 @@
 @layer monok.components {
-  [data-mk-design="glass"] [data-scope="color-swatch-picker"][data-part="root"] {
-    display: inline-grid;
-    grid-template-columns: repeat(var(--mk-swatch-columns, 4), max-content);
-    gap: var(--mk-glass-space-2);
-    padding-block: 10px;
-    padding-inline: 12px;
-    border-radius: var(--mk-glass-radius-inner);
-    border: 1px solid var(--mk-glass-border);
-    background:
-      linear-gradient(180deg, var(--mk-glass-specular-top) 0%, var(--mk-glass-specular-bottom) 42%, transparent 100%),
-      var(--mk-glass-surface);
-    backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
-    -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
-    box-shadow: var(--mk-glass-shadow-lens);
+  /* Content control: plain card container with clean circular swatches. */
+  [data-mk-design="glass"] [data-scope="color-swatch-picker"] {
+    &[data-part="root"] {
+      display: inline-grid;
+      grid-template-columns: repeat(var(--mk-swatch-columns, 4), max-content);
+      gap: 10px;
+      box-sizing: border-box;
+      padding: 12px;
+      border-radius: var(--mk-glass-radius-inner);
+      background: var(--mk-glass-content);
+    }
+    & [data-part="swatch"] {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      inline-size: 32px;
+      block-size: 32px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 1px var(--mk-glass-glass-edge);
+      font: 700 13px/1 var(--mk-glass-font-sans);
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition:
+        scale var(--mk-glass-spring-release-dur) var(--mk-glass-spring-release),
+        box-shadow 160ms ease;
+
+      &:active:not(:disabled, [aria-disabled="true"]) {
+        scale: 0.92;
+        transition-duration: var(--mk-glass-spring-press-dur), 100ms;
+      }
+      &[data-selected="true"] {
+        box-shadow:
+          0 0 0 2px var(--mk-glass-content),
+          0 0 0 4px var(--mk-glass-accent);
+      }
+      &:focus-visible {
+        outline: 2px solid var(--mk-glass-accent);
+        outline-offset: 3px;
+      }
+      &:disabled,
+      &[aria-disabled="true"] {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+    }
   }
 
-  [data-mk-design="glass"] [data-scope="color-swatch-picker"] [data-part="swatch"] {
-    appearance: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    inline-size: 32px;
-    block-size: 32px;
-    padding: 0;
-    border-radius: var(--mk-glass-radius-pill);
-    border: 2px solid var(--mk-glass-specular-top);
-    box-shadow: var(--mk-glass-shadow-thumb);
-    font-family: var(--mk-glass-font-sans);
-    font-size: var(--mk-glass-text-sm);
-    font-weight: 700;
-    cursor: pointer;
-    touch-action: manipulation;
-    transition:
-      transform var(--mk-glass-dur-optical) var(--mk-glass-ease-optical),
-      box-shadow var(--mk-glass-dur-optical) var(--mk-glass-ease-optical);
+  @media (pointer: coarse) {
+    [data-mk-design="glass"] [data-scope="color-swatch-picker"] [data-part="swatch"] {
+      inline-size: 40px;
+      block-size: 40px;
+    }
   }
-
-  [data-mk-design="glass"] [data-scope="color-swatch-picker"] [data-part="swatch"][data-selected="true"] {
-    box-shadow: 0 0 0 2px var(--mk-glass-surface-strong), 0 0 0 4px var(--mk-glass-accent);
+  @media (prefers-contrast: more) {
+    [data-mk-design="glass"] [data-scope="color-swatch-picker"][data-part="root"] {
+      border: 1px solid var(--mk-glass-hairline);
+    }
   }
-
-  [data-mk-design="glass"] [data-scope="color-swatch-picker"] [data-part="swatch"]:focus-visible {
-    outline: 2px solid var(--mk-glass-accent);
-    outline-offset: 2px;
-  }
-
-  [data-mk-design="glass"] [data-scope="color-swatch-picker"] [data-part="swatch"]:disabled,
-  [data-mk-design="glass"] [data-scope="color-swatch-picker"] [data-part="swatch"][aria-disabled="true"] {
-    opacity: 0.4;
-    cursor: not-allowed;
-  }
-
   @media (prefers-reduced-motion: reduce) {
     [data-mk-design="glass"] [data-scope="color-swatch-picker"] [data-part="swatch"] {
       transition: none;
+
+      &:active:not(:disabled, [aria-disabled="true"]) {
+        scale: 1;
+      }
     }
   }
-
-  @supports not (backdrop-filter: blur(1px)) {
-    [data-mk-design="glass"] [data-scope="color-swatch-picker"][data-part="root"] {
-      background: var(--mk-glass-solid-fallback-bg);
-      border-color: var(--mk-glass-solid-fallback-border);
-    }
-  }
-
-  @media (prefers-reduced-transparency: reduce) {
-    [data-mk-design="glass"] [data-scope="color-swatch-picker"][data-part="root"] {
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      background: var(--mk-glass-reduced-bg);
-      border-color: var(--mk-glass-reduced-border);
-    }
-  }
-
   @media (forced-colors: active) {
-    [data-mk-design="glass"] [data-scope="color-swatch-picker"][data-part="root"] {
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      background: Canvas;
-      border-color: ButtonText;
-      box-shadow: none;
-    }
+    [data-mk-design="glass"] [data-scope="color-swatch-picker"] {
+      &[data-part="root"] {
+        border: 1px solid CanvasText;
+        background: Canvas;
+      }
+      & [data-part="swatch"] {
+        forced-color-adjust: none;
+        border: 2px solid CanvasText;
+        box-shadow: none;
 
-    [data-mk-design="glass"] [data-scope="color-swatch-picker"] [data-part="swatch"] {
-      forced-color-adjust: none;
-      border: 2px solid CanvasText;
-      box-shadow: none;
-    }
-
-    [data-mk-design="glass"] [data-scope="color-swatch-picker"] [data-part="swatch"][data-selected="true"] {
-      border-color: Highlight;
-      outline: 2px solid Highlight;
-      outline-offset: 2px;
-    }
-
-    [data-mk-design="glass"] [data-scope="color-swatch-picker"] [data-part="swatch"]:focus-visible {
-      outline: 2px solid Highlight;
-      outline-offset: 3px;
-    }
-
-    [data-mk-design="glass"] [data-scope="color-swatch-picker"] [data-part="swatch"]:disabled,
-    [data-mk-design="glass"] [data-scope="color-swatch-picker"] [data-part="swatch"][aria-disabled="true"] {
-      opacity: 1;
-      border-color: GrayText;
+        &[data-selected="true"] {
+          border-color: Highlight;
+          outline: 2px solid Highlight;
+          outline-offset: 2px;
+        }
+        &:disabled,
+        &[aria-disabled="true"] {
+          opacity: 1;
+          border-color: GrayText;
+        }
+      }
     }
   }
 }

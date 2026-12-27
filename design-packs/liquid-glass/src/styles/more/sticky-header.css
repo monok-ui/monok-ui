@@ -1,4 +1,5 @@
 @layer monok.components {
+  /* Plain sticky header shell (zero blur by component contract); elevates with hairline and panel shadow. */
   [data-mk-design="glass"] [data-scope="sticky-header"][data-part="root"] {
     position: sticky;
     inset-block-start: 0;
@@ -6,29 +7,22 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--mk-glass-space-3);
+    gap: 12px;
+    box-sizing: border-box;
     padding-block: 12px;
-    padding-inline: var(--mk-glass-space-5);
-    border-block-end: 1px solid var(--mk-glass-border);
-    background:
-      linear-gradient(180deg, var(--mk-glass-specular-top) 0%, var(--mk-glass-specular-bottom) 42%, transparent 100%),
-      var(--mk-glass-surface);
-    backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
-    -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    padding-inline: 16px;
+    border-block-end: 1px solid transparent;
+    background: var(--mk-glass-canvas);
     color: var(--mk-glass-fg-primary);
-    font-family: var(--mk-glass-font-sans);
-    transition:
-      background var(--mk-glass-dur-optical) var(--mk-glass-ease-optical),
-      border-color var(--mk-glass-dur-optical) var(--mk-glass-ease-optical),
-      box-shadow var(--mk-glass-dur-optical) var(--mk-glass-ease-optical);
-  }
+    font: 400 15px/20px var(--mk-glass-font-sans);
+    transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
 
-  [data-mk-design="glass"] [data-scope="sticky-header"][data-part="root"][data-elevated="true"],
-  [data-mk-design="glass"] [data-scope="sticky-header"][data-part="root"][data-state="elevated"] {
-    background:
-      linear-gradient(180deg, var(--mk-glass-specular-top) 0%, var(--mk-glass-specular-bottom) 44%, transparent 100%),
-      var(--mk-glass-surface-strong);
-    box-shadow: var(--mk-glass-shadow-lens);
+    &[data-elevated="true"],
+    &[data-state="elevated"] {
+      border-block-end-color: var(--mk-glass-hairline);
+      background: var(--mk-glass-content);
+      box-shadow: var(--mk-glass-shadow-glass);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -36,42 +30,16 @@
       transition: none;
     }
   }
-
-  @supports not (backdrop-filter: blur(1px)) {
-    [data-mk-design="glass"] [data-scope="sticky-header"][data-part="root"],
-    [data-mk-design="glass"] [data-scope="sticky-header"][data-part="root"][data-elevated="true"],
-    [data-mk-design="glass"] [data-scope="sticky-header"][data-part="root"][data-state="elevated"] {
-      background: var(--mk-glass-solid-fallback-bg);
-      border-block-end-color: var(--mk-glass-solid-fallback-border);
-    }
-  }
-
-  @media (prefers-reduced-transparency: reduce) {
-    [data-mk-design="glass"] [data-scope="sticky-header"][data-part="root"],
-    [data-mk-design="glass"] [data-scope="sticky-header"][data-part="root"][data-elevated="true"],
-    [data-mk-design="glass"] [data-scope="sticky-header"][data-part="root"][data-state="elevated"] {
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      background: var(--mk-glass-reduced-bg);
-      border-block-end-color: var(--mk-glass-reduced-border);
-    }
-  }
-
   @media (forced-colors: active) {
-    [data-mk-design="glass"] [data-scope="sticky-header"][data-part="root"],
-    [data-mk-design="glass"] [data-scope="sticky-header"][data-part="root"][data-elevated="true"],
-    [data-mk-design="glass"] [data-scope="sticky-header"][data-part="root"][data-state="elevated"] {
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
+    [data-mk-design="glass"] [data-scope="sticky-header"][data-part="root"] {
+      border-block-end-color: CanvasText;
       background: Canvas;
       color: CanvasText;
-      border-block-end-color: CanvasText;
       box-shadow: none;
-    }
 
-    [data-mk-design="glass"] [data-scope="sticky-header"][data-part="root"][data-elevated="true"],
-    [data-mk-design="glass"] [data-scope="sticky-header"][data-part="root"][data-state="elevated"] {
-      border-block-end: 2px solid Highlight;
+      &:is([data-elevated="true"], [data-state="elevated"]) {
+        border-block-end: 2px solid Highlight;
+      }
     }
   }
 }
