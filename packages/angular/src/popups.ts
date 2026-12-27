@@ -267,7 +267,7 @@ export const DIALOG_START = `
     <ng-content select="[mkTrigger]" />
     @if (snapshot().present) {
       <div mkPortal [mkPart]="parts().backdrop">
-        <div #content [mkPart]="parts().content" [mkPopup]="popup" [attr.data-size]="size" [attr.aria-label]="ariaLabel">
+        <div #content [mkPart]="parts().content" [mkPopup]="popup" [attr.data-size]="size" [attr.aria-label]="ariaLabel" [attr.data-action-sheet]="isActionSheet ? 'true' : null">
           @if (title) {
             <h2 [mkPart]="parts().title">{{ title }}</h2>
           }
@@ -332,6 +332,8 @@ export class MkDialogComponent extends TriggeredComponent<DialogSnapshot, Dialog
   protected readonly messages = injectMessages();
   /** Set by the sheet and the alert dialog. */
   protected readonly view: { side?: () => SheetSide; role?: 'alertdialog' } = {};
+  /** Set by the action sheet. */
+  protected readonly isActionSheet: boolean = false;
   private readonly control = createDialogControl({ id: this.uid, send: this.send });
   @ViewChild('content') private content?: ElementRef<HTMLElement>;
   private finished = 0;

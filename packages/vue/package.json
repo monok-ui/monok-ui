@@ -285,6 +285,14 @@
     "./wave67": {
       "types": "./dist/wave67.d.ts",
       "import": "./dist/wave67.js"
+    },
+    "./actions": {
+      "types": "./dist/actions.d.ts",
+      "import": "./dist/actions.js"
+    },
+    "./feedback": {
+      "types": "./dist/feedback.d.ts",
+      "import": "./dist/feedback.js"
     }
   },
   "scripts": {

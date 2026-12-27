@@ -5,6 +5,7 @@ import '@monok-ui/design-liquid-glass/core.css';
 import { enableGlassMotion } from '@monok-ui/design-liquid-glass/motion';
 import {
   Accordion,
+  ActionSheet,
   Alert,
   AlertDialog,
   Avatar,
@@ -14,25 +15,29 @@ import {
   Button,
   Card,
   Checkbox,
+  Chip,
   Combobox,
   CommandPalette,
   ContextMenu,
   DatePicker,
   Dialog,
   DropdownMenu,
-  FileUpload,
   EmptyState,
+  FileUpload,
   HoverCard,
   Input,
   List,
   ListItem,
   MonokProvider,
   NavigationBar,
+  Notification,
   NumberInput,
+  PageControl,
   Pagination,
   PinInput,
   Popover,
   Progress,
+  PullToRefresh,
   RadioGroup,
   ScrollEdge,
   SearchField,
@@ -44,18 +49,20 @@ import {
   Slider,
   Spinner,
   Stepper,
+  SwipeActions,
   Switch,
   TabBar,
   Table,
   Tabs,
   Textarea,
+  toast,
   Toaster,
   ToggleGroup,
   Toolbar,
   Tooltip,
-  toast,
-  type TableColumn,
   type DropdownMenuEntry,
+  type SwipeActionsOpen,
+  type TableColumn,
 } from '@monok-ui/react';
 
 const FRUIT = ['Apple', 'Apricot', 'Banana', 'Cherry', 'Durian'].map((label) => ({
@@ -849,6 +856,168 @@ const scenes: Record<string, () => React.ReactElement> = {
           <Log entries={log} />
         </div>
       </Sidebar>
+    );
+  },
+  actions() {
+    const [log, add] = useLog();
+    const [designSelected, setDesignSelected] = React.useState(true);
+    const [filterSelected, setFilterSelected] = React.useState(false);
+    const [row2Open, setRow2Open] = React.useState<SwipeActionsOpen>(null);
+    const dotIcon = (
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+        <circle cx="8" cy="8" r="5" />
+      </svg>
+    );
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 24, maxWidth: 480, padding: 16 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+          <Chip>Static</Chip>
+          <Chip
+            selected={designSelected}
+            onSelectedChange={(next) => {
+              setDesignSelected(next);
+              add(`design:${next}`);
+            }}
+          >
+            Design
+          </Chip>
+          <Chip
+            icon={dotIcon}
+            selected={filterSelected}
+            onSelectedChange={(next) => {
+              setFilterSelected(next);
+              add(`filter:${next}`);
+            }}
+            onRemove={() => add('remove:Filter')}
+          >
+            Filter
+          </Chip>
+          <Chip onRemove={() => add('remove:Removable')}>Removable</Chip>
+          <Chip disabled onSelectedChange={() => add('never')} onRemove={() => add('never')}>
+            Disabled
+          </Chip>
+        </div>
+
+        <div role="list" style={{ display: 'flex', flexDirection: 'column', borderRadius: 16, overflow: 'hidden' }}>
+          <div role="listitem">
+            <SwipeActions
+              data-testid="swipe-row-1"
+              leading={[{ id: 'pin', label: 'Pin', onAction: () => add('action:pin') }]}
+              trailing={[
+                { id: 'archive', label: 'Archive', onAction: () => add('action:archive') },
+                { id: 'delete', label: 'Delete', destructive: true, onAction: () => add('action:delete') },
+              ]}
+              onOpenChange={(next) => add(`row1:${next ?? 'closed'}`)}
+            >
+              <div style={{ padding: '18px 16px' }}>First swipe row</div>
+            </SwipeActions>
+          </div>
+          <div role="listitem">
+            <SwipeActions
+              data-testid="swipe-row-2"
+              open={row2Open}
+              leading={[{ id: 'read', label: 'Read', onAction: () => add('action:read') }]}
+              trailing={[{ id: 'mute', label: 'Mute', onAction: () => add('action:mute') }]}
+              onOpenChange={(next) => {
+                setRow2Open(next);
+                add(`row2:${next ?? 'closed'}`);
+              }}
+            >
+              <div style={{ padding: '18px 16px' }}>Second swipe row</div>
+            </SwipeActions>
+          </div>
+        </div>
+
+        <ActionSheet
+          trigger={<Button>Open choices</Button>}
+          title="Photo options"
+          description="Choose what to do with this photo."
+          items={[
+            { id: 'share', label: 'Share' },
+            { id: 'disabled', label: 'Unavailable', disabled: true },
+            { id: 'delete', label: 'Delete photo', destructive: true },
+          ]}
+          onSelect={(id) => add(`sheet:${id}`)}
+          onOpenChange={(open, reason) => add(`sheetOpen:${open}:${reason ?? ''}`)}
+        />
+
+        <Log entries={log} />
+      </div>
+    );
+  },
+  feedback() {
+    const [log, add] = useLog();
+    const [galleryPage, setGalleryPage] = React.useState(5);
+    const [refreshCount, setRefreshCount] = React.useState(0);
+    const [bannerOpen, setBannerOpen] = React.useState(false);
+    const [timedOpen, setTimedOpen] = React.useState(false);
+    const msgIcon = (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      </svg>
+    );
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 24, maxWidth: 480, padding: 16 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 12 }}>
+          <PageControl
+            aria-label="Onboarding pages"
+            count={5}
+            defaultPage={1}
+            onPageChange={(next) => add(`pc:${next}`)}
+          />
+          <PageControl
+            aria-label="Gallery pages"
+            count={12}
+            page={galleryPage}
+            onPageChange={(next) => {
+              setGalleryPage(next);
+              add(`gallery:${next}`);
+            }}
+          />
+        </div>
+
+        <PullToRefresh
+          data-testid="ptr-area"
+          style={{ height: 200, borderRadius: 16, border: '1px solid rgba(128,128,128,0.25)' }}
+          onRefresh={async () => {
+            await new Promise((resolve) => setTimeout(resolve, 250));
+            setRefreshCount((n) => {
+              add(`refresh:${n + 1}`);
+              return n + 1;
+            });
+          }}
+        >
+          <div style={{ height: 360, padding: 16 }}>
+            <p style={{ margin: 0 }}>Pull down to refresh ({refreshCount})</p>
+          </div>
+        </PullToRefresh>
+
+        <div style={{ display: 'flex', gap: 8 }}>
+          <Button onClick={() => setBannerOpen(true)}>Show banner</Button>
+          <Button variant="surface" onClick={() => setTimedOpen(true)}>Show timed</Button>
+        </div>
+
+        <Notification
+          open={bannerOpen}
+          onOpenChange={setBannerOpen}
+          icon={msgIcon}
+          title="New message"
+          description="Dinner at 7?"
+          time="Now"
+          durationMs={0}
+          onPress={() => add('notif:press')}
+        />
+
+        <Notification
+          open={timedOpen}
+          onOpenChange={setTimedOpen}
+          title="Timed update"
+          description="Closes automatically."
+          durationMs={1200}
+        />
+
+        <Log entries={log} />
+      </div>
     );
   },
 };

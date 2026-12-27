@@ -137,12 +137,12 @@ describe('MUI-P-010: Consumer Mobile FloatingDock, TicketCard & unified ActionSh
     expect(dockTrips.getAttribute('aria-current')).toBe('page');
     expect(container.querySelector('[data-scope="ticket-card"][data-part="perforation"]')).not.toBeNull();
 
-    const firstAction = container.querySelector('[data-scope="action-sheet"][data-part="item"]') as HTMLButtonElement;
+    const firstAction = document.body.querySelector('[data-scope="action-sheet"][data-part="item"]') as HTMLButtonElement;
     await act(async () => {
       firstAction.click();
     });
     expect(onAction).toHaveBeenCalledWith('wallet');
-    expect(container.querySelector('[data-scope="action-sheet"]')).toBeNull();
+    expect(document.body.querySelector('[data-scope="action-sheet"]')).toBeNull();
 
     await act(async () => {
       root.unmount();

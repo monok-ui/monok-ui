@@ -7,6 +7,7 @@ import '@monok-ui/design-liquid-glass/core.css';
 import { enableGlassMotion } from '@monok-ui/design-liquid-glass/motion';
 import {
   MkAccordionComponent,
+  MkActionSheetComponent,
   MkAlertComponent,
   MkAlertDialogComponent,
   MkAvatarComponent,
@@ -16,24 +17,28 @@ import {
   MkButtonComponent,
   MkCardComponent,
   MkCheckboxComponent,
+  MkChipComponent,
   MkComboboxComponent,
   MkCommandPaletteComponent,
   MkContextMenuComponent,
   MkDatePickerComponent,
   MkDialogComponent,
   MkDropdownMenuComponent,
-  MkFileUploadComponent,
   MkEmptyStateComponent,
+  MkFileUploadComponent,
   MkHoverCardComponent,
   MkInputComponent,
   MkListComponent,
   MkListItemComponent,
   MkNavigationBarComponent,
+  MkNotificationComponent,
   MkNumberInputComponent,
+  MkPageControlComponent,
   MkPaginationComponent,
   MkPinInputComponent,
   MkPopoverComponent,
   MkProgressComponent,
+  MkPullToRefreshComponent,
   MkRadioGroupComponent,
   MkScrollEdgeComponent,
   MkSearchFieldComponent,
@@ -46,6 +51,7 @@ import {
   MkSlotDirective,
   MkSpinnerComponent,
   MkStepperComponent,
+  MkSwipeActionsComponent,
   MkSwitchComponent,
   MkTabBarComponent,
   MkTableComponent,
@@ -58,12 +64,15 @@ import {
   MkTriggerDirective,
   MonokProviderDirective,
   toast,
+  type ActionSheetItemRef,
   type MkMenuEntry,
   type MkSidebarGroup,
   type MkTabBarItem,
   type MkTableColumn,
   type MkToolbarEntry,
   type SortState,
+  type SwipeActionRef,
+  type SwipeActionsOpen,
 } from '@monok-ui/angular';
 
 const FRUIT = ['Apple', 'Apricot', 'Banana', 'Cherry', 'Durian'].map((label) => ({
@@ -885,6 +894,169 @@ class SidebarScene extends Scene {
   ];
 }
 
+@Component({
+  selector: 'scene-actions',
+  imports: [MkActionSheetComponent, MkButtonComponent, MkChipComponent, MkSlotDirective, MkSwipeActionsComponent, MkTriggerDirective],
+  template: `
+    <div style="display: flex; flex-direction: column; gap: 24px; max-width: 480px; padding: 16px">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+        <mk-chip>Static</mk-chip>
+        <mk-chip
+          [selected]="designSelected()"
+          (selectedChange)="designSelected.set($event); add('design:' + $event)"
+        >
+          Design
+        </mk-chip>
+        <mk-chip
+          [selected]="filterSelected()"
+          (selectedChange)="filterSelected.set($event); add('filter:' + $event)"
+          (remove)="add('remove:Filter')"
+        >
+          <ng-template mkSlot="icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <circle cx="8" cy="8" r="5" />
+            </svg>
+          </ng-template>
+          Filter
+        </mk-chip>
+        <mk-chip (remove)="add('remove:Removable')">Removable</mk-chip>
+        <mk-chip disabled (selectedChange)="add('never')" (remove)="add('never')">Disabled</mk-chip>
+      </div>
+
+      <div role="list" style="display: flex; flex-direction: column; border-radius: 16px; overflow: hidden">
+        <div role="listitem">
+          <mk-swipe-actions
+            data-testid="swipe-row-1"
+            [leading]="leading1"
+            [trailing]="trailing1"
+            (openChange)="add('row1:' + ($event ?? 'closed'))"
+          >
+            <div style="padding: 18px 16px">First swipe row</div>
+          </mk-swipe-actions>
+        </div>
+        <div role="listitem">
+          <mk-swipe-actions
+            data-testid="swipe-row-2"
+            [open]="row2Open()"
+            [leading]="leading2"
+            [trailing]="trailing2"
+            (openChange)="row2Open.set($event); add('row2:' + ($event ?? 'closed'))"
+          >
+            <div style="padding: 18px 16px">Second swipe row</div>
+          </mk-swipe-actions>
+        </div>
+      </div>
+
+      <mk-action-sheet
+        title="Photo options"
+        description="Choose what to do with this photo."
+        [items]="sheetItems"
+        (itemSelect)="add('sheet:' + $event)"
+        (openChange)="onSheetOpen($event)"
+        (closed)="add('sheetOpen:false:' + $event)"
+      >
+        <mk-button mkTrigger>Open choices</mk-button>
+      </mk-action-sheet>
+
+      ${LOG}
+    </div>
+  `,
+})
+class ActionsScene extends Scene {
+  readonly designSelected = signal(true);
+  readonly filterSelected = signal(false);
+  readonly row2Open = signal<SwipeActionsOpen>(null);
+  readonly leading1: SwipeActionRef[] = [{ id: 'pin', label: 'Pin', onAction: () => this.add('action:pin') }];
+  readonly trailing1: SwipeActionRef[] = [
+    { id: 'archive', label: 'Archive', onAction: () => this.add('action:archive') },
+    { id: 'delete', label: 'Delete', destructive: true, onAction: () => this.add('action:delete') },
+  ];
+  readonly leading2: SwipeActionRef[] = [{ id: 'read', label: 'Read', onAction: () => this.add('action:read') }];
+  readonly trailing2: SwipeActionRef[] = [{ id: 'mute', label: 'Mute', onAction: () => this.add('action:mute') }];
+  readonly sheetItems: ActionSheetItemRef[] = [
+    { id: 'share', label: 'Share' },
+    { id: 'disabled', label: 'Unavailable', disabled: true },
+    { id: 'delete', label: 'Delete photo', destructive: true },
+  ];
+  onSheetOpen(open: boolean): void {
+    if (open) this.add('sheetOpen:true:');
+  }
+}
+
+@Component({
+  selector: 'scene-feedback',
+  imports: [MkButtonComponent, MkNotificationComponent, MkPageControlComponent, MkPullToRefreshComponent, MkSlotDirective],
+  template: `
+    <div style="display: flex; flex-direction: column; gap: 24px; max-width: 480px; padding: 16px">
+      <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px">
+        <mk-page-control
+          aria-label="Onboarding pages"
+          [count]="5"
+          [defaultPage]="1"
+          (pageChange)="add('pc:' + $event)"
+        />
+        <mk-page-control
+          aria-label="Gallery pages"
+          [count]="12"
+          [page]="galleryPage()"
+          (pageChange)="galleryPage.set($event); add('gallery:' + $event)"
+        />
+      </div>
+
+      <mk-pull-to-refresh
+        data-testid="ptr-area"
+        [onRefresh]="handleRefresh"
+        style="height: 200px; border-radius: 16px; border: 1px solid rgba(128,128,128,0.25)"
+      >
+        <div style="height: 360px; padding: 16px">
+          <p style="margin: 0">Pull down to refresh ({{ refreshCount() }})</p>
+        </div>
+      </mk-pull-to-refresh>
+
+      <div style="display: flex; gap: 8px">
+        <mk-button (click)="bannerOpen.set(true)">Show banner</mk-button>
+        <mk-button variant="surface" (click)="timedOpen.set(true)">Show timed</mk-button>
+      </div>
+
+      <mk-notification
+        [(open)]="bannerOpen"
+        title="New message"
+        description="Dinner at 7?"
+        time="Now"
+        [durationMs]="0"
+        (press)="add('notif:press')"
+      >
+        <ng-template mkSlot="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+        </ng-template>
+      </mk-notification>
+
+      <mk-notification
+        [(open)]="timedOpen"
+        title="Timed update"
+        description="Closes automatically."
+        [durationMs]="1200"
+      />
+
+      ${LOG}
+    </div>
+  `,
+})
+class FeedbackScene extends Scene {
+  readonly galleryPage = signal(5);
+  readonly refreshCount = signal(0);
+  readonly bannerOpen = signal(false);
+  readonly timedOpen = signal(false);
+  readonly handleRefresh = async () => {
+    await new Promise((resolve) => setTimeout(resolve, 250));
+    const next = this.refreshCount() + 1;
+    this.refreshCount.set(next);
+    this.add(`refresh:${next}`);
+  };
+}
+
 const scenes: Record<string, Type<Scene>> = {
   button: ButtonScene,
   input: InputScene,
@@ -910,6 +1082,8 @@ const scenes: Record<string, Type<Scene>> = {
   command: CommandScene,
   bars: BarsScene,
   sidebar: SidebarScene,
+  actions: ActionsScene,
+  feedback: FeedbackScene,
 };
 const params = new URLSearchParams(location.search);
 const design = params.get('design') ?? 'solid';
