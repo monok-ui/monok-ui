@@ -738,6 +738,7 @@ test.describe('Accordion', () => {
     const shippingHeading = page.getByRole('heading', { level: 2, name: 'Shipping' });
     const shippingBtn = shippingHeading.getByRole('button', { name: 'Shipping' });
     await expect(shippingBtn).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#faq').getByRole('button', { name: 'Shipping' })).toHaveAttribute('aria-controls', 'faq-panel-0');
     const region = page.getByRole('region', { name: 'Shipping' });
     await expect(region).toBeVisible();
     await expect(region).toContainText('Orders ship within two days.');
@@ -950,6 +951,18 @@ test.describe('Table', () => {
     const thTopAfter = (await th.boundingBox())!.y;
     expect(thTopAfter).toBeGreaterThanOrEqual(containerTop - 1);
     expect(thTopAfter).toBeLessThan(containerTop + 8);
+  });
+
+  test('keeps its name and id without a caption, and the selection with its row while sorting', async ({ page }) => {
+    await openScene(page, 'table');
+    const table = page.getByRole('region', { name: 'By position' });
+    await expect(table).toHaveAttribute('id', 'by-position');
+    const notebook = table.getByRole('row', { name: /Notebook/ }).getByRole('checkbox');
+    await expect(notebook).toBeChecked();
+    await table.getByRole('button', { name: 'Quantity' }).click();
+    await expect(table.locator('tbody tr').last()).toContainText('Notebook');
+    await expect(notebook).toBeChecked();
+    await expect(table.getByRole('row', { name: /Eraser/ }).getByRole('checkbox')).not.toBeChecked();
   });
 
   test('offers checkboxes when the app only listens for the selection', async ({ page }) => {

@@ -132,17 +132,14 @@ export function connectTable<T>(id: string, view: TableView<T>): TableParts<T> {
     .filter((col): col is TableColumnSpec<T> & { accessor: NonNullable<TableColumnSpec<T>['accessor']> } =>
       Boolean(col.sortable && col.accessor)
     )
-    .map((col) => ({ id: col.id, accessor: col.accessor }));
+    .map((col) => ({ id: col.id, accessor: (entry: { row: T }) => col.accessor(entry.row) }));
 
-  const sortedRaw = view.sort.columnId && view.sort.direction
-    ? sortAndPaginateRows(view.rows, sortableCols, view.sort).rows
-    : [...view.rows];
-
-  const sortedRows = sortedRaw.map((row, index) => ({
-    row,
-    key: view.rowKey(row, index),
-    index,
-  }));
+  // Keys come before sorting, so a key made from the index stays with its row.
+  const keyed = view.rows.map((row, index) => ({ row, key: view.rowKey(row, index) }));
+  const sorted = view.sort.columnId && view.sort.direction
+    ? sortAndPaginateRows(keyed, sortableCols, view.sort).rows
+    : keyed;
+  const sortedRows = sorted.map((entry, index) => ({ ...entry, index }));
 
   const rowKeys = sortedRows.map((entry) => entry.key);
   const selection = computeTableSelection(rowKeys, view.selectedKeys);

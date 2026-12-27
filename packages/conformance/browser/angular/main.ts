@@ -38,6 +38,7 @@ import {
   MkSpinnerComponent,
   MkStepperComponent,
   MkSwitchComponent,
+  MkPartDirective,
   MkTableComponent,
   MkTabsComponent,
   MkTextareaComponent,
@@ -507,10 +508,11 @@ class DisplayScene extends Scene {
 
 @Component({
   selector: 'scene-navigation',
-  imports: [MkAccordionComponent, MkBreadcrumbComponent, MkPaginationComponent, MkSlotDirective, MkStepperComponent],
+  imports: [MkAccordionComponent, MkBreadcrumbComponent, MkPaginationComponent, MkPartDirective, MkSlotDirective, MkStepperComponent],
   template: `
     <div style="display: flex; flex-direction: column; gap: 24px; max-width: 640px; padding: 16px">
       <mk-accordion
+        id="faq"
         [headingLevel]="2"
         [defaultValue]="['one']"
         [items]="accordionItems"
@@ -528,7 +530,7 @@ class DisplayScene extends Scene {
 
       <mk-breadcrumb [items]="breadcrumbItems" [maxItems]="3">
         <ng-template mkSlot="link" let-item="item" let-props="props">
-          <a [attr.href]="props.href" (click)="item.onClick?.($event)" data-scope="breadcrumb" data-part="link" data-custom-link="true">{{ item.label }}</a>
+          <a [mkPart]="props" data-custom-link="true">{{ item.label }}</a>
         </ng-template>
       </mk-breadcrumb>
 
@@ -623,6 +625,15 @@ class NavigationScene extends Scene {
         loading
       />
 
+      <mk-table
+        id="by-position"
+        aria-label="By position"
+        [columns]="columns"
+        [rows]="items"
+        [rowKey]="position"
+        [defaultSelectedKeys]="['0']"
+      />
+
       ${LOG}
     </div>
   `,
@@ -655,6 +666,7 @@ class TableScene extends Scene {
     { id: 'uptime', header: 'Uptime', accessor: (r) => r.uptime, align: 'end' },
   ];
   readonly rowKey = (r: { id: string }) => r.id;
+  readonly position = (_: unknown, index: number) => String(index);
   onSort(next: SortState): void {
     this.add(`sort:${next.columnId ?? 'none'}:${next.direction ?? 'none'}`);
   }

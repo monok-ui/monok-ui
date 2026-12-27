@@ -597,6 +597,7 @@ const scenes: Record<string, () => React.ReactElement> = {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 24, maxWidth: 640, padding: 16 }}>
         <Accordion
+          id="faq"
           headingLevel={2}
           defaultValue={['one']}
           onValueChange={(next) => add(`acc:${next.join('+')}`)}
@@ -738,6 +739,15 @@ const scenes: Record<string, () => React.ReactElement> = {
           rows={[]}
           rowKey={(r) => r.id}
           loading
+        />
+
+        <Table
+          id="by-position"
+          aria-label="By position"
+          columns={columns}
+          rows={items}
+          rowKey={(_, index) => String(index)}
+          defaultSelectedKeys={['0']}
         />
 
         <Log entries={log} />
