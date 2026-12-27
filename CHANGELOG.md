@@ -34,8 +34,8 @@ They work on React, Vue and Angular, and pass the acceptance suite in Chromium, 
 
 **Breaking changes**, because they replace the old components with the same names:
 - Accordion puts every title in a heading. Set its level with `headingLevel`. Vue emits only `update:modelValue`.
-- Breadcrumb takes `renderLink` for router links, and has no `separator`.
-- Pagination takes `aria-label` instead of `ariaLabel` in React. With `getHref` its pages and arrows are links.
+- Breadcrumb takes `renderLink` for router links, and has no `separator`. The `label` of an item is text only.
+- Pagination takes `aria-label` instead of `ariaLabel` in React. With `getHref` its pages and arrows are links. An arrow that leads nowhere has `aria-disabled` instead of `disabled`, so it keeps the focus.
 
 ### AlertDialog, Sheet, ContextMenu, HoverCard and CommandPalette for the web
 They work on React, Vue and Angular, share the overlay behavior of Dialog and Popover, and pass the acceptance suite in Chromium, Firefox and WebKit. Button has a new variant, `danger`.

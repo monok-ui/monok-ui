@@ -13,7 +13,7 @@ export * from './wheel.js';
 export * from './chat.js';
 export * from './lists.js';
 export * from './extras.js';
-export { MkSlotDirective, MkTriggerDirective, type MkSlotContext } from './internal/directives.js';
+export { MkPartDirective, MkSlotDirective, MkTriggerDirective, type MkSlotContext } from './internal/directives.js';
 export * from './components.js';
 export * from './primitives.js';
 export * from './wave4.js';

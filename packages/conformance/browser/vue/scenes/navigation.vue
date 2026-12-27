@@ -33,6 +33,7 @@ const steps = [
 <template>
   <div style="display: flex; flex-direction: column; gap: 24px; max-width: 640px; padding: 16px">
     <MkAccordion
+      id="faq"
       :heading-level="2"
       :default-value="['one']"
       :items="accordionItems"

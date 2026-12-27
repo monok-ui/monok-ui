@@ -81,7 +81,7 @@ export interface MkSlotContext {
   close: () => void;
   /** The option, menu item, breadcrumb item, or table row being rendered. */
   item: any;
-  /** Attributes and events to bind onto a custom element, such as a router link. */
+  /** Attributes and events for a custom element, such as a router link: `<a [mkPart]="props">`. */
   props?: any;
   /** Row object for custom table cell templates. */
   row?: any;

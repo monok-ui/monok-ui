@@ -50,6 +50,7 @@ let tableSequence = 0;
 @Component({
   selector: 'mk-table',
   standalone: true,
+  host: { '[attr.id]': 'id ?? null' },
   imports: [
     MkAfterRenderDirective,
     MkCheckboxComponent,
@@ -159,6 +160,8 @@ export class MkTableComponent<T = any> implements OnChanges, OnDestroy {
   @Input({ required: true }) rowKey: (row: T, index: number) => string = (_row, index) => String(index);
   /** Accessible title rendered as the table caption and scroll container name. */
   @Input() caption?: string;
+  /** Accessible name of the table when it has no caption. */
+  @Input('aria-label') ariaLabel?: string;
   /** Controlled sorting state. */
   @Input() sort?: SortState;
   /** Initial sorting state when uncontrolled. */
@@ -218,7 +221,7 @@ export class MkTableComponent<T = any> implements OnChanges, OnDestroy {
       selectable: this.selectable(),
       selectedKeys: this.currentSelected,
       hasCaption: Boolean(this.caption),
-      scrollRegionLabel: messages.tableScrollRegion,
+      scrollRegionLabel: this.ariaLabel ?? messages.tableScrollRegion,
       selectAllLabel: messages.selectAll,
       selectRowLabel: (row) => t('selectRow', { row }),
       loading: this.loading,

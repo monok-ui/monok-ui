@@ -82,6 +82,15 @@ const onSelect = (keys: string[]) => {
       loading
     />
 
+    <MkTable
+      id="by-position"
+      aria-label="By position"
+      :columns="columns"
+      :rows="items"
+      :row-key="(_, index) => String(index)"
+      :default-selected-keys="['0']"
+    />
+
     <output data-testid="log">{{ log }}</output>
   </div>
 </template>

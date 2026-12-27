@@ -55,7 +55,7 @@ export interface MkAccordionItem {
   selector: 'mk-accordion',
   standalone: true,
   imports: [MkAfterRenderDirective, MkIconComponent, MkPartDirective, NgTemplateOutlet],
-  host: { '[attr.id]': 'null' },
+  host: { '[attr.id]': 'id ?? null' },
   template: `
     <ng-container [mkAfterRender]="afterRender" />
     @for (item of items; track item.value; let i = $index) {
@@ -143,17 +143,15 @@ export class MkAccordionComponent
   @ContentChildren(MkSlotDirective) private slots?: QueryList<MkSlotDirective>;
   protected readonly noop = () => {};
   private readonly binding = createPartBinding(this.host);
-  private control?: ReturnType<typeof createAccordionControl>;
 
   protected readonly parts = computed(() => {
     this.inputs();
-    const baseId = this.id ?? this.uid;
-    this.control ??= createAccordionControl({
-      id: baseId,
+    const control = createAccordionControl({
+      id: this.id ?? this.uid,
       send: this.send,
       getSnapshot: () => this.bridge.snapshot(),
     });
-    return this.control.connect(this.snapshot(), {
+    return control.connect(this.snapshot(), {
       items: this.items.map(({ value, disabled }) => ({ value, disabled })),
       headingLevel: this.headingLevel,
     });
@@ -222,7 +220,7 @@ export interface MkBreadcrumbItem {
                   @if (linkSlot(); as tpl) {
                     <ng-container
                       [ngTemplateOutlet]="tpl"
-                      [ngTemplateOutletContext]="{ item: item, props: linkPart(item).attrs, close: noop }"
+                      [ngTemplateOutletContext]="{ item: item, props: linkPart(item), close: noop }"
                     />
                   } @else {
                     <a [mkPart]="linkPart(item)">{{ info.entry.label }}</a>
