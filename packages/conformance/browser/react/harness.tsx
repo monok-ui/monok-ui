@@ -2,6 +2,7 @@ import * as React from 'react';
 import { createRoot } from 'react-dom/client';
 import '@monok-ui/react/styles.css';
 import '@monok-ui/design-liquid-glass/core.css';
+import { enableGlassMotion } from '@monok-ui/design-liquid-glass/motion';
 import {
   Accordion,
   Alert,
@@ -750,6 +751,7 @@ const scenes: Record<string, () => React.ReactElement> = {
 const params = new URLSearchParams(location.search);
 const Scene = scenes[params.get('scene') ?? 'button']!;
 const design = params.get('design') ?? 'solid';
+if (design === 'glass') enableGlassMotion();
 const dir = params.get('dir') === 'rtl' ? 'rtl' : undefined;
 if (dir) document.documentElement.dir = dir;
 

@@ -46,12 +46,12 @@
     }
     /* Browsers drop a whole rule when they do not know one of its selectors, so these stay apart. */
     &[data-part="control"]::-webkit-slider-runnable-track {
-      block-size: 6px;
+      block-size: var(--mk-slider-size, 6px);
       border-radius: 999px;
       background: var(--mk-slider-track);
     }
     &[data-part="control"]::-moz-range-track {
-      block-size: 6px;
+      block-size: var(--mk-slider-size, 6px);
       border-radius: 999px;
       background: var(--mk-slider-track);
     }
@@ -59,7 +59,7 @@
       box-sizing: border-box;
       inline-size: var(--mk-slider-thumb);
       block-size: calc(var(--mk-slider-thumb) * 0.65);
-      margin-block-start: calc(3px - var(--mk-slider-thumb) * 0.325);
+      margin-block-start: calc(var(--mk-slider-size, 6px) / 2 - var(--mk-slider-thumb) * 0.325);
       border: 0;
       border-radius: 999px;
       background: var(--mk-glass-knob);

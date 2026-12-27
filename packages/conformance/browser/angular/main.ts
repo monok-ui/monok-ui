@@ -4,6 +4,7 @@ import { NgComponentOutlet } from '@angular/common';
 import { bootstrapApplication } from '@angular/platform-browser';
 import '@monok-ui/angular/styles.css';
 import '@monok-ui/design-liquid-glass/core.css';
+import { enableGlassMotion } from '@monok-ui/design-liquid-glass/motion';
 import {
   MkAccordionComponent,
   MkAlertComponent,
@@ -809,6 +810,7 @@ const scenes: Record<string, Type<Scene>> = {
 };
 const params = new URLSearchParams(location.search);
 const design = params.get('design') ?? 'solid';
+if (design === 'glass') enableGlassMotion();
 if (params.get('dir') === 'rtl') document.documentElement.dir = 'rtl';
 
 @Component({

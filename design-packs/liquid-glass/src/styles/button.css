@@ -99,7 +99,7 @@
       inset: 0;
       border-radius: inherit;
       background: radial-gradient(
-        circle 90px,
+        circle var(--mk-glow-size, 90px) at var(--mk-glow-x, 50%) var(--mk-glow-y, 50%),
         var(--mk-glass-glow, var(--mk-glass-glass-glow-tinted)),
         transparent
       );
@@ -123,6 +123,15 @@
       }
     }
 
+    /* `motion` moves it, and says how much it lights up and where. */
+    &[data-part="root"][data-mk-driven] {
+      transition: opacity 200ms ease;
+
+      &::after {
+        opacity: var(--mk-glow, 0);
+        transition: none;
+      }
+    }
     &[data-part="label"] {
       display: inline-flex;
       align-items: center;

@@ -13,6 +13,10 @@
       "types": "./dist/rn.d.ts",
       "import": "./dist/rn.js"
     },
+    "./motion": {
+      "types": "./dist/motion/index.d.ts",
+      "import": "./dist/motion/index.js"
+    },
     "./index.css": "./dist/index.css",
     "./core.css": "./dist/core.css",
     "./mp/core.wxss": "./dist/mp/core.wxss",
@@ -110,7 +114,8 @@
   },
   "files": [
     "dist",
-    "tokens.json"
+    "tokens.json",
+    "LICENSE-THIRD-PARTY"
   ],
   "scripts": {
     "build": "tsx scripts/build.ts && tsc -p tsconfig.json",
