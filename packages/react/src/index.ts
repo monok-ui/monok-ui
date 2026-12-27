@@ -9,6 +9,8 @@ export * from './saas.js';
 export * from './interactive.js';
 export * from './overlays.js';
 export * from './batch6.js';
+export * from './stepper.js';
+export * from './table.js';
 export * from './menus.js';
 export * from './forms-and-data.js';
 export * from './ai-v2.js';

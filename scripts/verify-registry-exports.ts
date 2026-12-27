@@ -65,6 +65,11 @@ const ACCEPTED: Record<string, string[]> = {
   '@monok/solid-context-menu': ACCEPTED_ON_WEB,
   '@monok/solid-hover-card': ACCEPTED_ON_WEB,
   '@monok/solid-command-palette': ACCEPTED_ON_WEB,
+  '@monok/solid-accordion': ACCEPTED_ON_WEB,
+  '@monok/solid-breadcrumb': ACCEPTED_ON_WEB,
+  '@monok/solid-pagination': ACCEPTED_ON_WEB,
+  '@monok/solid-stepper': ACCEPTED_ON_WEB,
+  '@monok/solid-table': ACCEPTED_ON_WEB,
 };
 
 /** A range such as ^0.2.0 only covers 0.2.x, so it has to name the version this repository builds. */

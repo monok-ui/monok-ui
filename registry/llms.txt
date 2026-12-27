@@ -4,7 +4,7 @@
 > Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
 
 Generated: 2026-12-26T00:00:00.000Z
-Total Indexed Items: 239
+Total Indexed Items: 242
 
 ## AI Discovery & Installation
 
@@ -1048,10 +1048,10 @@ Total Indexed Items: 239
 
 ### @monok/solid-accordion (Sculpted Solid Accordion v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/accordion@1.0.0`
-- Summary: Inset-hairline collapsible disclosure stack built on @monok-ui/core AccordionMachine with single/multiple expansion modes, keyboard navigation, and rotating chevron indicator.
-- Use when: FAQs, progressive-disclosure settings sections, and compact inspector panels; Keeping dense mobile or desktop screens calm until a user requests deeper details
-- Avoid when: Switching between peer views that share the same visual stage (use @monok/solid-tabs); AI reasoning traces with duration badges (prefer ThinkingAccordion from @monok/solid-ai-suite)
-- Targets: react/web (package, experimental); vue/web (package, experimental); react-native/ios:fabric (package, experimental); angular/web (package, experimental)
+- Summary: Sections that open and close under their headings, one at a time or several at once.
+- Use when: Long pages where people need only one or two of the sections, such as answers to common questions
+- Avoid when: Content everyone has to read; Switching between views in the same place (use @monok/solid-tabs)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios:fabric (package, experimental)
 - Manifest: `manifests/solid-accordion.manifest.json`
 
 ### @monok/solid-action-sheet (Sculpted Solid Action Sheet v0.2.0)
@@ -1133,6 +1133,14 @@ Total Indexed Items: 239
 - Avoid when: Inline card notices (use @monok/solid-notice-bar)
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental)
 - Manifest: `manifests/solid-banner.manifest.json`
+
+### @monok/solid-breadcrumb (Sculpted Solid Breadcrumb v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Path of links from the start of the site to the current page, with the middle folded away when it is long.
+- Use when: Sites and apps with pages inside pages
+- Avoid when: Steps of a task (use @monok/solid-stepper)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-breadcrumb.manifest.json`
 
 ### @monok/solid-button (Sculpted Solid Button v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/button@1.0.0`
@@ -1432,10 +1440,10 @@ Total Indexed Items: 239
 
 ### @monok/solid-pagination (Sculpted Solid Pagination v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/pagination@1.0.0`
-- Summary: Page navigation bar backed by @monok-ui/core createPaginationMachine with automatic ellipsis token generation, sibling count windowing, prev/next boundary guards, and aria-current page indication.
-- Use when: Navigating multi-page tables, search results, catalogs, or activity logs with known total item counts; Interfaces needing deterministic page clamping and shareable page state
-- Avoid when: Switching between distinct content sections or views (use @monok/solid-tabs); Linear multi-step wizard progress (use Steps or @monok/solid-progress)
-- Targets: react/web (package, experimental); vue/web (package, experimental)
+- Summary: Page numbers with previous and next, as buttons or as real links.
+- Use when: Splitting a long list or a table into pages
+- Avoid when: Short lists that fit on one page
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-pagination.manifest.json`
 
 ### @monok/solid-password-input (Sculpted Solid Password Input v0.2.0)
@@ -1582,6 +1590,14 @@ Total Indexed Items: 239
 - Targets: react/web (package, experimental); vue/web (package, experimental)
 - Manifest: `manifests/solid-statistic.manifest.json`
 
+### @monok/solid-stepper (Sculpted Solid Stepper v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Progress through the steps of a longer task: which are done, which is current and which are still to come.
+- Use when: Checkout, onboarding and other tasks that are split into steps
+- Avoid when: Progress in percent (use @monok/solid-progress)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-stepper.manifest.json`
+
 ### @monok/solid-swipe-row (Sculpted Solid Swipe Row Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/swipe-row@1.0.0`
 - Summary: Core discrete state machine contract (@monok-ui/core ./swipe-row) for consumer-mobile swipe-to-reveal rows. Keeps continuous drag physics on the UI thread (Reanimated / Animated) while Core stores only discrete closed, revealed-left, and revealed-right states.
@@ -1597,6 +1613,14 @@ Total Indexed Items: 239
 - Avoid when: Multi-option selections or form agreements requiring an explicit submit step (use Checkbox or Radio)
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental); wc/web (package, preview)
 - Manifest: `manifests/solid-switch.manifest.json`
+
+### @monok/solid-table (Sculpted Solid Table v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Rows and columns with sorting, selection, and states for loading and no rows.
+- Use when: Comparing items by the same properties
+- Avoid when: A list with one property per item; Thousands of rows at once, because it has no virtual scrolling
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-table.manifest.json`
 
 ### @monok/solid-tabs (Sculpted Solid Tabs v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/tabs@1.0.0`

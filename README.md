@@ -10,13 +10,13 @@
 
 ## Component status
 
-Twelve components are ready to try: Button, Input, Checkbox, Switch, Select, Combobox, DropdownMenu, Popover, Tooltip, Dialog, Tabs and Toast. Twenty-two more are ready for React, Vue and Angular: Textarea, RadioGroup, Slider, NumberInput, PinInput, ToggleGroup, DatePicker, FileUpload, Badge, Card, Avatar, Alert, Progress, Spinner, Skeleton, EmptyState, Separator, AlertDialog, Sheet, ContextMenu, HoverCard and CommandPalette. Each one runs on the shared state machines in `core`. Browser behavior lives once in `dom`.
+Twelve components are ready to try: Button, Input, Checkbox, Switch, Select, Combobox, DropdownMenu, Popover, Tooltip, Dialog, Tabs and Toast. Twenty-seven more are ready for React, Vue and Angular: Textarea, RadioGroup, Slider, NumberInput, PinInput, ToggleGroup, DatePicker, FileUpload, Badge, Card, Avatar, Alert, Progress, Spinner, Skeleton, EmptyState, Separator, AlertDialog, Sheet, ContextMenu, HoverCard, CommandPalette, Accordion, Breadcrumb, Pagination, Stepper and Table. Each one runs on the shared state machines in `core`. Browser behavior lives once in `dom`.
 
 | Platform | Package | Components | Acceptance tests |
 | --- | --- | --- | --- |
-| React | `@monok-ui/react` | 34 | Chromium, Firefox, WebKit |
-| Vue | `@monok-ui/vue` | 34 | The same suite as React |
-| Angular | `@monok-ui/angular` | 34 | The same suite as React |
+| React | `@monok-ui/react` | 39 | Chromium, Firefox, WebKit |
+| Vue | `@monok-ui/vue` | 39 | The same suite as React |
+| Angular | `@monok-ui/angular` | 39 | The same suite as React |
 | React Native | `@monok-ui/react-native` | 12 | iPhone simulator and Android emulator (both run by hand), Chromium through react-native-web |
 | uni-app | `@monok-ui/mp` | 12 | H5 build on a phone screen. The WeChat build is compiled only |
 | Plain HTML | `@monok-ui/wc` | 6 | Chromium, Firefox, WebKit |

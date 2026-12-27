@@ -103,6 +103,24 @@ export const DangerIcon = () => (
   </Icon>
 );
 
+export const SortIcon = () => (
+  <Icon>
+    <path d="m5.5 6.5 2.5-2.5 2.5 2.5M5.5 9.5 8 12l2.5-2.5" />
+  </Icon>
+);
+
+export const SortAscIcon = () => (
+  <Icon>
+    <path d="m5 9.5 3-3 3 3" />
+  </Icon>
+);
+
+export const SortDescIcon = () => (
+  <Icon>
+    <path d="m5 6.5 3 3 3-3" />
+  </Icon>
+);
+
 export const SearchIcon = () => (
   <Icon>
     <path d="M7 11.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm3.25-1.25L13.5 13.5" />

@@ -27,9 +27,9 @@ function compareSortValues(
   b: string | number | boolean | null | undefined,
   direction: 'asc' | 'desc'
 ): number {
-  const aNull = a === null || a === undefined;
-  const bNull = b === null || b === undefined;
-  // Nulls always sort last regardless of sort direction
+  const aNull = a === null || a === undefined || (typeof a === 'number' && Number.isNaN(a));
+  const bNull = b === null || b === undefined || (typeof b === 'number' && Number.isNaN(b));
+  // Nulls and NaN always sort last regardless of sort direction
   if (aNull && bNull) return 0;
   if (aNull) return 1;
   if (bNull) return -1;

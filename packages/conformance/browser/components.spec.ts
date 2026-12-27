@@ -732,6 +732,258 @@ test.describe('Display components', () => {
   });
 });
 
+test.describe('Accordion', () => {
+  test('renders headings, regions, and moves focus between enabled triggers', async ({ page }) => {
+    await openScene(page, 'navigation');
+    const shippingHeading = page.getByRole('heading', { level: 2, name: 'Shipping' });
+    const shippingBtn = shippingHeading.getByRole('button', { name: 'Shipping' });
+    await expect(shippingBtn).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#faq').getByRole('button', { name: 'Shipping' })).toHaveAttribute('aria-controls', 'faq-panel-0');
+    const region = page.getByRole('region', { name: 'Shipping' });
+    await expect(region).toBeVisible();
+    await expect(region).toContainText('Orders ship within two days.');
+
+    const returnsBtn = page.getByRole('button', { name: 'Returns' });
+    await expect(returnsBtn).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.getByText('Returns are free for 30 days.')).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Unavailable' })).toBeDisabled();
+
+    await shippingBtn.focus();
+    await page.keyboard.press('ArrowDown');
+    await expect(returnsBtn).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(returnsBtn).toHaveAttribute('aria-expanded', 'true');
+    await expect(shippingBtn).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.getByText('Returns are free for 30 days.')).toBeVisible();
+    await page.keyboard.press('Home');
+    await expect(shippingBtn).toBeFocused();
+    await page.keyboard.press('End');
+    await expect(returnsBtn).toBeFocused();
+  });
+
+  test('supports controlled multiple expanded sections', async ({ page }) => {
+    await openScene(page, 'navigation');
+    const first = page.getByRole('button', { name: 'First multi' });
+    const second = page.getByRole('button', { name: 'Second multi' });
+    await expect(first).toHaveAttribute('aria-expanded', 'true');
+    await expect(second).toHaveAttribute('aria-expanded', 'false');
+    await second.click();
+    await expect(first).toHaveAttribute('aria-expanded', 'true');
+    await expect(second).toHaveAttribute('aria-expanded', 'true');
+    await first.click();
+    await expect(first).toHaveAttribute('aria-expanded', 'false');
+    await expect(second).toHaveAttribute('aria-expanded', 'true');
+    await expect(log(page)).toContainText('multi:m1+m2|multi:m2');
+    await expect(page.getByRole('region', { name: 'Second multi' }).getByRole('link', { name: 'Read more' })).toBeVisible();
+  });
+});
+
+test.describe('Breadcrumb', () => {
+  test('expands hidden items in place, moves focus, and uses custom links', async ({ page }) => {
+    await openScene(page, 'navigation');
+    const nav = page.getByRole('navigation', { name: 'Breadcrumb' });
+    await expect(nav.locator('ol')).toHaveCount(1);
+    await expect(nav.locator('[aria-current="page"]')).toHaveText('Breadcrumb');
+    const home = nav.getByRole('link', { name: 'Home' });
+    await expect(home).toHaveAttribute('href', '#home');
+    await expect(home).toHaveAttribute('data-custom-link', 'true');
+    await home.click();
+    await expect(log(page)).toHaveText('home');
+    const separators = nav.locator('[data-scope="breadcrumb"][data-part="separator"]');
+    await expect(separators.first()).toHaveAttribute('aria-hidden', 'true');
+
+    const expand = nav.getByRole('button', { name: 'Show 3 more items' });
+    await expand.click();
+    await expect(expand).toHaveCount(0);
+    await expect(nav.getByRole('link', { name: 'Docs' })).toBeFocused();
+    await expect(nav.getByRole('link', { name: 'Components' })).toBeVisible();
+    await expect(nav.getByRole('link', { name: 'Navigation' })).toBeVisible();
+  });
+
+  test('mirrors separators in right-to-left layout', async ({ page }) => {
+    await openScene(page, 'navigation', '&dir=rtl');
+    const svg = page.locator('[data-scope="breadcrumb"][data-part="separator"] svg').first();
+    const transform = await svg.evaluate((el) => getComputedStyle(el).transform);
+    expect(transform).toContain('-1');
+  });
+});
+
+test.describe('Pagination', () => {
+  test('keeps focus when reaching boundaries and supports real links', async ({ page }) => {
+    await openScene(page, 'navigation');
+    const nav = page.getByRole('navigation', { name: 'Pagination', exact: true });
+    await expect(nav.getByRole('button', { name: 'Page 2' })).toHaveAttribute('aria-current', 'page');
+
+    const prev = nav.getByRole('button', { name: 'Previous page' });
+    await prev.focus();
+    await page.keyboard.press('Enter');
+    await expect(nav.getByRole('button', { name: 'Page 1', exact: true })).toHaveAttribute('aria-current', 'page');
+    await expect(prev).toBeFocused();
+    await expect(prev).toHaveAttribute('aria-disabled', 'true');
+    await expect(prev).not.toHaveAttribute('disabled');
+
+    await nav.getByRole('button', { name: 'Page 12', exact: true }).click();
+    await nav.getByRole('button', { name: 'Page 11', exact: true }).click();
+    await expect(nav.getByRole('button', { name: 'Page 11', exact: true })).toHaveAttribute('aria-current', 'page');
+    const next = nav.getByRole('button', { name: 'Next page' });
+    await next.focus();
+    await page.keyboard.press('Enter');
+    await expect(nav.getByRole('button', { name: 'Page 12', exact: true })).toHaveAttribute('aria-current', 'page');
+    await expect(next).toBeFocused();
+    await expect(next).toHaveAttribute('aria-disabled', 'true');
+    await expect(next).not.toHaveAttribute('disabled');
+
+    const linked = page.getByRole('navigation', { name: 'Linked pagination' });
+    const page4 = linked.getByRole('link', { name: 'Page 4' });
+    await expect(page4).toHaveAttribute('href', '#page-4');
+    // Ctrl or Command opens a new tab, so the page the user is on stays.
+    await page4.dispatchEvent('click', { bubbles: true, cancelable: true, ctrlKey: true });
+    await expect(linked.getByRole('link', { name: 'Page 3' })).toHaveAttribute('aria-current', 'page');
+    await page4.click();
+    await expect(page4).toHaveAttribute('aria-current', 'page');
+    await expect(log(page)).toContainText('linked:4');
+  });
+
+  test('mirrors navigation arrows in RTL and fits a 320px container', async ({ page }) => {
+    await openScene(page, 'navigation', '&dir=rtl');
+    const prevSvg = page.locator('[data-scope="pagination"][data-part="prev"] svg').first();
+    expect(await prevSvg.evaluate((el) => getComputedStyle(el).transform)).toContain('-1');
+
+    await page.setViewportSize({ width: 320, height: 700 });
+    await openScene(page, 'navigation');
+    const nav = page.getByRole('navigation', { name: 'Pagination', exact: true });
+    await nav.getByRole('button', { name: 'Page 5' }).click();
+    const overflow = await nav.evaluate((el) => el.scrollWidth > el.clientWidth + 1);
+    expect(overflow).toBe(false);
+  });
+});
+
+test.describe('Stepper', () => {
+  test('exposes current step, hidden status text, clickable completed steps, and vertical layout', async ({ page }) => {
+    await openScene(page, 'navigation');
+    const horizontal = page.locator('ol[data-scope="stepper"][data-orientation="horizontal"]');
+    await expect(horizontal.locator('li[aria-current="step"]')).toContainText('Billing');
+    await expect(horizontal.locator('li').nth(0)).toContainText('Completed');
+    await expect(horizontal.locator('li').nth(1)).toContainText('Current');
+    await expect(horizontal.locator('li').nth(2)).toContainText('Upcoming');
+
+    const accountBtn = horizontal.getByRole('button', { name: /Account/ });
+    await accountBtn.click();
+    await expect(log(page)).toHaveText('step:0:account');
+    await expect(horizontal.getByRole('button', { name: /Billing/ })).toHaveCount(0);
+    await expect(horizontal.getByRole('button', { name: /Review/ })).toHaveCount(0);
+
+    const vertical = page.getByRole('list', { name: 'Vertical progress' });
+    await expect(vertical).toHaveAttribute('data-orientation', 'vertical');
+    await expect(vertical.locator('li[aria-current="step"]')).toContainText('Review');
+    await expect(vertical.getByRole('button')).toHaveCount(0);
+  });
+});
+
+test.describe('Table', () => {
+  test('sorts text and numbers with aria-sort only on sortable headers', async ({ page }) => {
+    await openScene(page, 'table');
+    const inventory = page.getByRole('region', { name: 'Inventory', exact: true });
+    const table = inventory.getByRole('table', { name: 'Inventory', exact: true });
+    await expect(table.locator('caption')).toHaveText('Inventory');
+
+    const itemTh = table.locator('th', { hasText: 'Item' });
+    const qtyTh = table.locator('th', { hasText: 'Quantity' });
+    const statusTh = table.locator('th', { hasText: 'Status' });
+    await expect(itemTh).toHaveAttribute('scope', 'col');
+    await expect(itemTh).toHaveAttribute('aria-sort', 'none');
+    await expect(qtyTh).toHaveAttribute('aria-sort', 'none');
+    await expect(statusTh).not.toHaveAttribute('aria-sort');
+
+    const qtyBtn = qtyTh.getByRole('button', { name: 'Quantity' });
+    await qtyBtn.click();
+    await expect(qtyTh).toHaveAttribute('aria-sort', 'ascending');
+    await expect(table.locator('tbody tr').first()).toContainText('Eraser');
+    await expect(table.locator('tbody tr').nth(1)).toContainText('Pencil');
+    await expect(table.locator('tbody tr').nth(2)).toContainText('Notebook');
+
+    await qtyBtn.click();
+    await expect(qtyTh).toHaveAttribute('aria-sort', 'descending');
+    await expect(table.locator('tbody tr').first()).toContainText('Notebook');
+
+    await qtyBtn.click();
+    await expect(qtyTh).toHaveAttribute('aria-sort', 'none');
+
+    await itemTh.getByRole('button', { name: 'Item' }).click();
+    await expect(itemTh).toHaveAttribute('aria-sort', 'ascending');
+    await expect(table.locator('tbody tr').first()).toContainText('Eraser');
+  });
+
+  test('manages select-all mixed state and individual row checkboxes', async ({ page }) => {
+    await openScene(page, 'table');
+    const inventory = page.getByRole('region', { name: 'Inventory', exact: true });
+    const selectAll = inventory.getByRole('checkbox', { name: 'Select all' });
+    await expect(selectAll).toHaveAttribute('aria-checked', 'mixed');
+
+    await selectAll.click();
+    await expect(selectAll).toHaveAttribute('aria-checked', 'true');
+    await expect(inventory.getByRole('checkbox', { name: 'Select row 2' })).toBeChecked();
+    await expect(inventory.getByRole('checkbox', { name: 'Select row 3' })).toBeChecked();
+
+    await selectAll.click();
+    await expect(selectAll).toHaveAttribute('aria-checked', 'false');
+    await expect(inventory.getByRole('checkbox', { name: 'Select row 1' })).not.toBeChecked();
+
+    await inventory.getByRole('checkbox', { name: 'Select row 2' }).click();
+    await expect(selectAll).toHaveAttribute('aria-checked', 'mixed');
+  });
+
+  test('scrolls horizontally in a named focusable container and keeps sticky headers visible', async ({ page }) => {
+    await openScene(page, 'table');
+    const metrics = page.getByRole('region', { name: 'Metrics' });
+    await expect(metrics).toHaveAttribute('tabindex', '0');
+    const overflowX = await metrics.evaluate((el) => el.scrollWidth > el.clientWidth);
+    expect(overflowX).toBe(true);
+
+    const overflowY = await metrics.evaluate((el) => el.scrollHeight > el.clientHeight);
+    expect(overflowY).toBe(true);
+
+    const th = metrics.locator('thead th').first();
+    const containerTop = (await metrics.boundingBox())!.y;
+    await metrics.evaluate((el) => {
+      el.scrollTop = 120;
+    });
+    const thTopAfter = (await th.boundingBox())!.y;
+    expect(thTopAfter).toBeGreaterThanOrEqual(containerTop - 1);
+    expect(thTopAfter).toBeLessThan(containerTop + 8);
+  });
+
+  test('keeps its name and id without a caption, and the selection with its row while sorting', async ({ page }) => {
+    await openScene(page, 'table');
+    const table = page.getByRole('region', { name: 'By position' });
+    await expect(table).toHaveAttribute('id', 'by-position');
+    const notebook = table.getByRole('row', { name: /Notebook/ }).getByRole('checkbox');
+    await expect(notebook).toBeChecked();
+    await table.getByRole('button', { name: 'Quantity' }).click();
+    await expect(table.locator('tbody tr').last()).toContainText('Notebook');
+    await expect(notebook).toBeChecked();
+    await expect(table.getByRole('row', { name: /Eraser/ }).getByRole('checkbox')).not.toBeChecked();
+  });
+
+  test('offers checkboxes when the app only listens for the selection', async ({ page }) => {
+    await openScene(page, 'table');
+    const metrics = page.getByRole('region', { name: 'Metrics' });
+    await metrics.getByRole('checkbox', { name: 'Select row 1' }).click();
+    await expect(metrics.getByRole('checkbox', { name: 'Select row 1' })).toBeChecked();
+    await expect(log(page)).toContainText('metrics:');
+  });
+
+  test('shows empty and loading states properly', async ({ page }) => {
+    await openScene(page, 'table');
+    const empty = page.getByRole('region', { name: 'Empty inventory' });
+    await expect(empty.getByText('Nothing in stock')).toBeVisible();
+
+    const loading = page.getByRole('region', { name: 'Loading inventory' });
+    await expect(loading.getByRole('table')).toHaveAttribute('aria-busy', 'true');
+    await expect(loading.getByRole('status', { name: 'Loading...' })).toBeVisible();
+  });
+});
+
 test.describe('AlertDialog', () => {
   test('starts on the safe answer and stays open until the action worked', async ({ page }) => {
     await openScene(page, 'alertdialog');
@@ -828,6 +1080,7 @@ test.describe('ContextMenu', () => {
     await openScene(page, 'contextmenu');
     const link = page.getByRole('link', { name: 'report.pdf' });
     const menu = page.getByRole('menu', { name: 'Actions' });
+    await expect(link).toBeVisible();
     await page.mouse.click(200, 120, { button: 'right' });
     await expect(menu).toBeFocused();
     const first = (await menu.boundingBox())!;
@@ -956,6 +1209,8 @@ const openers: Record<string, string | null> = {
   fields: null,
   pickers: '[data-scope="date-picker"][data-part="trigger"]',
   display: null,
+  navigation: null,
+  table: null,
   tabs: null,
   select: '[role="combobox"]',
   combobox: '[role="combobox"]',

@@ -112,7 +112,7 @@ describe('MUI-P-020: Angular Wave 4 Signals runtime behavior', () => {
   });
 
   it('operates Accordion, Select, NumberInput, SegmentedControl, AlertDialog, Progress & Rating', () => {
-    const acc = new MkAccordionComponent();
+    const acc = createAngular(MkAccordionComponent);
     acc.items = [{ value: 'a', title: 'A', content: 'CA' }, { value: 'b', title: 'B', content: 'CB' }];
     acc.ngOnInit();
     acc.toggle('a');

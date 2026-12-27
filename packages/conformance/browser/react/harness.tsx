@@ -2,10 +2,12 @@ import * as React from 'react';
 import { createRoot } from 'react-dom/client';
 import '@monok-ui/react/styles.css';
 import {
+  Accordion,
   Alert,
   AlertDialog,
   Avatar,
   Badge,
+  Breadcrumb,
   Button,
   Card,
   Checkbox,
@@ -21,6 +23,7 @@ import {
   Input,
   MonokProvider,
   NumberInput,
+  Pagination,
   PinInput,
   Popover,
   Progress,
@@ -31,13 +34,16 @@ import {
   Skeleton,
   Slider,
   Spinner,
+  Stepper,
   Switch,
+  Table,
   Tabs,
   Textarea,
   Toaster,
   ToggleGroup,
   Tooltip,
   toast,
+  type TableColumn,
   type DropdownMenuEntry,
 } from '@monok-ui/react';
 
@@ -572,10 +578,188 @@ const scenes: Record<string, () => React.ReactElement> = {
       </div>
     );
   },
+  navigation() {
+    const [log, add] = useLog();
+    const [openMulti, setOpenMulti] = React.useState<string[]>(['m1']);
+    const [page, setPage] = React.useState(3);
+    const breadcrumbItems = [
+      { label: 'Home', href: '#home', onClick: () => add('home') },
+      { label: 'Docs', href: '#docs' },
+      { label: 'Components', href: '#components' },
+      { label: 'Navigation', href: '#navigation' },
+      { label: 'Breadcrumb' },
+    ];
+    const steps = [
+      { id: 'account', label: 'Account', description: 'Basic details' },
+      { id: 'billing', label: 'Billing', description: 'Payment method' },
+      { id: 'review', label: 'Review', description: 'Confirm order' },
+    ];
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 24, maxWidth: 640, padding: 16 }}>
+        <Accordion
+          id="faq"
+          headingLevel={2}
+          defaultValue={['one']}
+          onValueChange={(next) => add(`acc:${next.join('+')}`)}
+          items={[
+            { value: 'one', title: 'Shipping', content: 'Orders ship within two days.' },
+            { value: 'two', title: 'Unavailable', content: 'Hidden disabled section.', disabled: true },
+            { value: 'three', title: 'Returns', content: 'Returns are free for 30 days.' },
+          ]}
+        />
+
+        <Accordion
+          multiple
+          value={openMulti}
+          onValueChange={(next) => {
+            setOpenMulti(next);
+            add(`multi:${next.join('+')}`);
+          }}
+          items={[
+            { value: 'm1', title: 'First multi', content: 'First open content.' },
+            { value: 'm2', title: 'Second multi', content: <a href="#more" style={{ color: 'inherit' }}>Read more</a> },
+          ]}
+        />
+
+        <Breadcrumb
+          items={breadcrumbItems}
+          maxItems={3}
+          renderLink={(item, props) => (
+            <a {...props} data-custom-link="true">
+              {item.label}
+            </a>
+          )}
+        />
+
+        <Pagination
+          totalItems={120}
+          pageSize={10}
+          defaultPage={2}
+          onPageChange={(next) => add(`page:${next}`)}
+        />
+
+        <Pagination
+          aria-label="Linked pagination"
+          totalItems={50}
+          pageSize={10}
+          page={page}
+          onPageChange={(next) => {
+            setPage(next);
+            add(`linked:${next}`);
+          }}
+          getHref={(num) => `#page-${num}`}
+        />
+
+        <Stepper
+          steps={steps}
+          current={1}
+          onStepClick={(index, step) => add(`step:${index}:${step.id}`)}
+        />
+
+        <Stepper
+          aria-label="Vertical progress"
+          orientation="vertical"
+          steps={steps}
+          current={2}
+        />
+
+        <Log entries={log} />
+      </div>
+    );
+  },
+  table() {
+    interface ItemRow {
+      id: string;
+      name: string;
+      qty: number;
+      status: string;
+    }
+    const [log, add] = useLog();
+    const [selected, setSelected] = React.useState<string[]>(['r1']);
+    const items: ItemRow[] = [
+      { id: 'r1', name: 'Notebook', qty: 100, status: 'In stock' },
+      { id: 'r2', name: 'Pencil', qty: 12, status: 'Low' },
+      { id: 'r3', name: 'Eraser', qty: 5, status: 'In stock' },
+    ];
+    const columns: TableColumn<ItemRow>[] = [
+      { id: 'name', header: 'Item', accessor: (r) => r.name, sortable: true },
+      { id: 'qty', header: 'Quantity', accessor: (r) => r.qty, sortable: true, align: 'end' },
+      { id: 'status', header: 'Status', accessor: (r) => r.status },
+    ];
+    const wideRows = Array.from({ length: 8 }, (_, idx) => ({
+      id: `m-${idx}`,
+      service: `Service ${idx + 1}`,
+      region: 'us-east-1',
+      requests: (idx + 1) * 1250,
+      latency: `${20 + idx * 5} ms`,
+      uptime: '99.98%',
+    }));
+    const wideColumns: TableColumn<(typeof wideRows)[number]>[] = [
+      { id: 'service', header: 'Service', accessor: (r) => r.service },
+      { id: 'region', header: 'Region', accessor: (r) => r.region },
+      { id: 'requests', header: 'Requests', accessor: (r) => r.requests, align: 'end' },
+      { id: 'latency', header: 'Latency', accessor: (r) => r.latency, align: 'end' },
+      { id: 'uptime', header: 'Uptime', accessor: (r) => r.uptime, align: 'end' },
+    ];
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 24, maxWidth: 640, padding: 16 }}>
+        <Table
+          caption="Inventory"
+          columns={columns}
+          rows={items}
+          rowKey={(r) => r.id}
+          selectedKeys={selected}
+          onSelectionChange={(keys) => {
+            setSelected(keys);
+            add(`sel:${keys.join(',')}`);
+          }}
+          onSortChange={(next) => add(`sort:${next.columnId ?? 'none'}:${next.direction ?? 'none'}`)}
+        />
+
+        <Table
+          caption="Metrics"
+          columns={wideColumns}
+          rows={wideRows}
+          rowKey={(r) => r.id}
+          style={{ maxInlineSize: 320, maxBlockSize: 180 }}
+          onSelectionChange={(keys) => add(`metrics:${keys.length}`)}
+        />
+
+        <Table
+          caption="Empty inventory"
+          columns={columns}
+          rows={[]}
+          rowKey={(r) => r.id}
+          empty="Nothing in stock"
+        />
+
+        <Table
+          caption="Loading inventory"
+          columns={columns}
+          rows={[]}
+          rowKey={(r) => r.id}
+          loading
+        />
+
+        <Table
+          id="by-position"
+          aria-label="By position"
+          columns={columns}
+          rows={items}
+          rowKey={(_, index) => String(index)}
+          defaultSelectedKeys={['0']}
+        />
+
+        <Log entries={log} />
+      </div>
+    );
+  },
 };
 
 const params = new URLSearchParams(location.search);
 const Scene = scenes[params.get('scene') ?? 'button']!;
+const dir = params.get('dir') === 'rtl' ? 'rtl' : undefined;
+if (dir) document.documentElement.dir = dir;
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

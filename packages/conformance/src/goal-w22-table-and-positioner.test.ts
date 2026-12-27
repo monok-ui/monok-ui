@@ -36,6 +36,15 @@ describe('Wave 22: table-sort pipeline, floating positioner & SortableDataTable'
     expect(nextSortState({ columnId: null, direction: null }, 'score')).toEqual({ columnId: 'score', direction: 'asc' });
     expect(nextSortState({ columnId: 'score', direction: 'asc' }, 'score')).toEqual({ columnId: 'score', direction: 'desc' });
     expect(nextSortState({ columnId: 'score', direction: 'desc' }, 'score')).toEqual({ columnId: null, direction: null });
+
+    const withNaN = [
+      { id: '1', score: 20 },
+      { id: '2', score: Number.NaN },
+      { id: '3', score: 5 },
+    ];
+    const nanCols = [{ id: 'score', accessor: (r: typeof withNaN[number]) => r.score }];
+    expect(sortAndPaginateRows(withNaN, nanCols, { columnId: 'score', direction: 'asc' }).rows.map((r) => r.id)).toEqual(['3', '1', '2']);
+    expect(sortAndPaginateRows(withNaN, nanCols, { columnId: 'score', direction: 'desc' }).rows.map((r) => r.id)).toEqual(['1', '3', '2']);
   });
 
   it('computeFloatingPosition flips on overflow, clamps viewport padding, and mirrors RTL start/end', () => {

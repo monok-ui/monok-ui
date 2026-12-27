@@ -1,13 +1,6 @@
 'use client';
 
-import React, { useEffect, useId, useMemo, useRef, type CSSProperties, type ReactNode } from 'react';
-import {
-  createAccordionMachine,
-  type AccordionItemSpec,
-  type AccordionProps as CoreAccordionProps,
-} from '@monok-ui/core';
-import { connectAccordion, toReactProps } from '@monok-ui/dom';
-import { useMachine } from './use-machine.js';
+import React, { type CSSProperties, type ReactNode } from 'react';
 
 export * from './checkbox.js';
 export * from './input.js';
@@ -15,6 +8,7 @@ export * from './radio-group.js';
 export * from './date-picker.js';
 export * from './badge.js';
 export * from './card.js';
+export * from './accordion.js';
 
 export interface BoxProps {
   as?: 'div' | 'section' | 'article' | 'main' | 'aside' | 'header' | 'footer';
@@ -146,85 +140,5 @@ export function Text({
     >
       {children}
     </Tag>
-  );
-}
-
-export interface AccordionOption extends AccordionItemSpec {
-  title: ReactNode;
-  content: ReactNode;
-}
-
-export interface AccordionProps extends Omit<CoreAccordionProps, 'items'> {
-  items: AccordionOption[];
-  className?: string;
-}
-
-export function Accordion({ items, className, ...coreProps }: AccordionProps) {
-  const baseId = useId();
-  const triggerRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
-  const keyboardNavRef = useRef(false);
-  const itemSpecs = useMemo(
-    () => items.map(({ value, disabled }) => ({ value, disabled })),
-    [items]
-  );
-  const [snapshot, send] = useMachine(createAccordionMachine, {
-    ...coreProps,
-    items: itemSpecs,
-  });
-  const parts = connectAccordion(snapshot, send, baseId);
-
-  useEffect(() => {
-    if (!keyboardNavRef.current || !snapshot.focusedValue) return;
-    keyboardNavRef.current = false;
-    triggerRefs.current.get(snapshot.focusedValue)?.focus();
-  }, [snapshot.focusedValue]);
-
-  return (
-    <div {...toReactProps(parts.root)} className={className}>
-      {items.map((item) => {
-        const triggerProps = toReactProps(
-          parts.getTriggerProps({ value: item.value, disabled: item.disabled })
-        );
-        const origKeyDown = triggerProps.onKeyDown as
-          | ((event: React.KeyboardEvent<HTMLButtonElement>) => void)
-          | undefined;
-        const origClick = triggerProps.onClick as
-          | ((event: React.MouseEvent<HTMLButtonElement>) => void)
-          | undefined;
-
-        return (
-          <div key={item.value} {...toReactProps(parts.getItemProps(item.value, item.disabled))}>
-            <button
-              {...triggerProps}
-              ref={(el) => {
-                if (el) triggerRefs.current.set(item.value, el);
-                else triggerRefs.current.delete(item.value);
-              }}
-              onClick={(event) => {
-                keyboardNavRef.current = false;
-                origClick?.(event);
-              }}
-              onKeyDown={(event) => {
-                if (
-                  event.key === 'ArrowUp' ||
-                  event.key === 'ArrowDown' ||
-                  event.key === 'Home' ||
-                  event.key === 'End'
-                ) {
-                  keyboardNavRef.current = true;
-                }
-                origKeyDown?.(event);
-              }}
-            >
-              <span>{item.title}</span>
-              <span data-part="chevron" aria-hidden="true">
-                ⌄
-              </span>
-            </button>
-            <div {...toReactProps(parts.getContentProps(item.value))}>{item.content}</div>
-          </div>
-        );
-      })}
-    </div>
   );
 }
