@@ -34,7 +34,13 @@ export function Panel({
   const { backgroundColor, borderRadius, boxShadow } = style;
   const { renderBlur } = nativeDesign;
   const face: NativeStyle = { ...entrance, ...style };
-  if (renderBlur) face.backgroundColor = 'transparent';
+  // The shadow stays outside, where nothing cuts it off. The light along the edge goes over the blur.
+  const shadows = String(boxShadow ?? '').split(/,(?![^(]*\))/).map((it) => it.trim()).filter(Boolean);
+  const isLight = (it: string) => it.startsWith('inset');
+  if (renderBlur) {
+    face.backgroundColor = 'transparent';
+    if (boxShadow) face.boxShadow = shadows.filter((it) => !isLight(it)).join(', ') || undefined;
+  }
   // Until it is placed, the caller keeps it invisible.
   if (ready !== false && entrance) face.opacity = entrance.opacity;
   const under = reduceTransparency ? tokens.colors.surface : undefined;
@@ -43,7 +49,7 @@ export function Panel({
       {renderBlur ? (
         <View pointerEvents="none" style={{ ...FILL, borderRadius, overflow: 'hidden', backgroundColor: under }}>
           {reduceTransparency ? null : renderBlur({ target: blurTargetRef, mode })}
-          <View style={{ ...FILL, borderRadius, backgroundColor, boxShadow }} />
+          <View style={{ ...FILL, borderRadius, backgroundColor, boxShadow: shadows.filter(isLight).join(', ') || undefined }} />
         </View>
       ) : null}
       {children}

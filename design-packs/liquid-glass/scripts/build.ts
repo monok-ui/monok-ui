@@ -194,11 +194,12 @@ const miniProgram = ['material', 'field', 'button', 'input', 'checkbox', 'switch
 
 /** `a:is(b, c)` as `ab, ac`, because mini-programs cannot be relied on to know `:is()`. */
 function expandIs(css: string): string {
-  const rule = /([^{}();,]*):is\(([^()]*)\)([^{}(),]*)(?=[,{])/;
+  // An option may hold one more pair of brackets, as in `:is(a:not(b), c)`.
+  const rule = /([^{}();,]*):is\(((?:[^()]|\([^()]*\))*)\)([^{}(),]*(?:\([^()]*\)[^{}(),]*)*)(?=[,{])/;
   let out = css;
   for (let match = rule.exec(out); match; match = rule.exec(out)) {
     const [all, before, options, after] = match as unknown as [string, string, string, string];
-    out = out.replace(all, () => options.split(',').map((it) => `${before}${it.trim()}${after}`).join(','));
+    out = out.replace(all, () => options.split(/,(?![^()]*\))/).map((it) => `${before}${it.trim()}${after}`).join(','));
   }
   return out;
 }

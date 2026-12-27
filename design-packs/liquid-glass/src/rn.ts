@@ -101,7 +101,7 @@ export function liquidGlass({ renderBlur, BlurTarget }: LiquidGlassOptions = {})
             primary: [colors.actionBackground, colors.actionForeground],
             ink: [colors.inkBottom, colors.inkForeground],
             danger: [colors.dangerBackground, colors.dangerForeground],
-            surface: [TONE[modeOf(tokens)].control, colors.fgPrimary],
+            surface: [renderBlur ? TONE[modeOf(tokens)].control : colors.glassOpaque, colors.fgPrimary],
             ghost: ['transparent', colors.actionText],
           }[variant];
       return {

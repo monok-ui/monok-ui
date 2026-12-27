@@ -186,3 +186,13 @@ for (const [scene, opener] of Object.entries(openers)) {
     });
   }
 }
+
+test('Liquid Glass is opaque without a blur library', async ({ page }) => {
+  test.skip(design !== 'glass', 'only Liquid Glass blurs');
+  await openScene(page, 'controls', '&blur=none');
+  const face = await page.getByRole('button', { name: 'Save' }).evaluate((button) => {
+    const faces = [button, ...button.querySelectorAll('*')].map((it) => getComputedStyle(it).backgroundColor);
+    return faces.find((color) => color !== 'rgba(0, 0, 0, 0)');
+  });
+  expect(face).toMatch(/^rgb\(/);
+});

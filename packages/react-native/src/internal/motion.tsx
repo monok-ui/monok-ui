@@ -42,6 +42,7 @@ export function useSpringStyle(style: NativeStyle, spring: Spring | undefined): 
       else moveTo(known.value, to, spring!);
     }
   });
+  useEffect(() => () => values.forEach(({ value }) => value.stopAnimation?.()), [values]);
   if (!moves) return style;
   return { ...style, transform: steps.map(([name]) => ({ [name]: values.get(name)!.value })) };
 }
@@ -57,10 +58,18 @@ export function useEntrance(from: number, ready = true): NativeStyle | undefined
   }
   useEffect(() => {
     if (!ready || !values.current || !spring) return;
+    if (reduceMotion) values.current.scale.setValue(1);
     // The fade ends well before the growth does.
     moveTo(values.current.opacity, 1, { ...spring, stiffness: spring.stiffness * 3, damping: spring.damping * 2.4 });
-    moveTo(values.current.scale, 1, spring);
-  }, [ready, spring]);
+    if (!reduceMotion) moveTo(values.current.scale, 1, spring);
+  }, [ready, spring, reduceMotion]);
+  useEffect(
+    () => () => {
+      values.current?.opacity.stopAnimation?.();
+      values.current?.scale.stopAnimation?.();
+    },
+    []
+  );
   return values.current ? { opacity: values.current.opacity, transform: [{ scale: values.current.scale }] } : undefined;
 }
 

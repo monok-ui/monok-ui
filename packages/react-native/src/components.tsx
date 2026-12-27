@@ -259,7 +259,7 @@ export function Sheet({
   children,
   ...coreProps
 }: NativeSheetProps) {
-  const { View, Pressable, Text, Animated, PanResponder, BackHandler } = getRnPrimitives();
+  const { View, Pressable, Text, Animated, PanResponder, BackHandler, Platform } = getRnPrimitives();
   const { tokens, haptics, motion, mountPortal, unmountPortal, setSheetActive, nativeDesign, reduceMotion } = useMonokNative();
   const portalId = useId();
 
@@ -285,7 +285,7 @@ export function Sheet({
           Animated.spring(dragTranslateY, {
             toValue: 0,
             ...sheetSpring,
-            useNativeDriver: true,
+            useNativeDriver: Platform.OS !== 'web',
           }).start();
         } else {
           dragTranslateY.setValue(0);
@@ -346,7 +346,7 @@ export function Sheet({
     const spring = tokens.motion.open && !reduceMotion ? tokens.motion.sheet?.rn : undefined;
     const slides = Boolean(spring && Animated?.spring);
     dragTranslateY.setValue(slides ? 700 : 0);
-    if (slides) Animated!.spring!(dragTranslateY, { toValue: 0, ...spring, useNativeDriver: true }).start();
+    if (slides) Animated!.spring!(dragTranslateY, { toValue: 0, ...spring, useNativeDriver: Platform.OS !== 'web' }).start();
   }, [snapshot.open, dragTranslateY, Animated, tokens.motion, reduceMotion]);
 
   // Intercept Android hardware back button while Sheet is open

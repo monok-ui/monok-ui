@@ -155,3 +155,11 @@ test('Toast expires, runs its action, and speaks the chosen language', async ({ 
   await page.getByRole('button', { name: 'Undo' }).tap();
   await expect(log(page)).toHaveText('undo');
 });
+
+test('Liquid Glass reaches the surface button', async ({ page }) => {
+  test.skip(design !== 'glass', 'only Liquid Glass blurs');
+  await openScene(page, 'controls');
+  const button = page.locator('.mk-glass-button__root.mk-variant-surface').first();
+  await expect(button).toHaveCSS('backdrop-filter', /blur/);
+  await expect(button).not.toHaveCSS('box-shadow', 'none');
+});

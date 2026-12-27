@@ -3,7 +3,7 @@ import postcss, { type AtRule, type Container } from 'postcss';
 /** Browser-only conditions. Mini-programs have no pointer hover, forced colors or contrast setting. */
 const DROPPED_MEDIA = /forced-colors|prefers-contrast|hover\s*:|prefers-reduced-transparency/;
 /** Parts of a selector that mini-program components cannot match. */
-const UNSUPPORTED = /[[\]*]|:has\(|:hover|:focus|:is\(|:where\(|::-webkit-|::placeholder/;
+const UNSUPPORTED = /[[\]*]|:has\(|:hover|:focus|:is\(|:where\(|:dir\(|::-webkit-|::placeholder|(?:^|[\s>+~])[a-z]/i;
 
 const word = (value: string) => value.replace(/[^\w-]/g, '-');
 
@@ -20,6 +20,11 @@ function toClasses(selector: string, design: string): string | null {
     .replace(/\[data-([\w-]+)="([^"]+)"\]/g, (_, name: string, value: string) => `.mk-${name}-${word(value)}`)
     .replace(/\[data-([\w-]+)\]/g, '.mk-$1')
     .replace(/:disabled/g, '.mk-disabled')
+    .replace(/:enabled/g, ':not(.mk-disabled)')
+    // A list inside `:not()` is as new as `:is()`.
+    .replace(/:not\(([^()]*,[^()]*)\)/g, (_, list: string) =>
+      [...new Set(list.split(',').map((it) => `:not(${it.trim()})`))].join('')
+    )
     .trim();
   return UNSUPPORTED.test(converted) ? null : converted;
 }
