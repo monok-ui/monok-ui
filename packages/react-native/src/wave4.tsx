@@ -1,50 +1,13 @@
 import React, { useEffect, useId, useMemo, type ReactNode } from 'react';
 import {
   createCountdownMachine,
-  createNumberInputMachine,
-  createProgressMachine,
   createRatingMachine,
   type CountdownProps as CoreCountdownProps,
-  type NumberInputProps as CoreNumberInputProps,
-  type ProgressProps as CoreProgressProps,
   type RatingProps as CoreRatingProps,
 } from '@monok-ui/core';
 import { Panel, usePopupStyles } from './internal/popup.js';
 import { useMonokNative, useRnMachine } from './provider.js';
 import { getRnPrimitives } from './runtime.js';
-
-export function Progress({ ...coreProps }: CoreProgressProps) {
-  const { View } = getRnPrimitives();
-  const { tokens } = useMonokNative();
-  const [snapshot] = useRnMachine(createProgressMachine, coreProps);
-  const pct = `${snapshot.percent ?? 0}%`;
-
-  return (
-    <View
-      role="progressbar"
-      accessibilityRole="progressbar"
-      accessibilityValue={{ min: snapshot.min, max: snapshot.max, now: snapshot.indeterminate ? undefined : snapshot.value }}
-      data-scope="progress"
-      style={{
-        height: 8,
-        width: '100%',
-        borderRadius: 9999,
-        overflow: 'hidden',
-        backgroundColor: tokens.colors.well,
-      }}
-    >
-      <View
-        data-part="indicator"
-        style={{
-          height: '100%',
-          width: pct,
-          borderRadius: 9999,
-          backgroundColor: tokens.colors.actionBackground,
-        }}
-      />
-    </View>
-  );
-}
 
 export function Rating({ ...coreProps }: CoreRatingProps) {
   const { View, Pressable, Text } = getRnPrimitives();
@@ -77,64 +40,6 @@ export function Rating({ ...coreProps }: CoreRatingProps) {
           </Pressable>
         );
       })}
-    </View>
-  );
-}
-
-export function NumberInput({ ...coreProps }: CoreNumberInputProps) {
-  const { View, Pressable, Text } = getRnPrimitives();
-  const { tokens, haptics } = useMonokNative();
-  const [snapshot, send] = useRnMachine(createNumberInputMachine, coreProps);
-
-  return (
-    <View
-      data-scope="stepper"
-      style={{
-        flexDirection: 'row',
-        alignItems: 'center',
-        borderRadius: 9999,
-        backgroundColor: tokens.colors.well,
-        padding: 3,
-        gap: 8,
-      }}
-    >
-      <Pressable
-        disabled={!snapshot.canDecrement}
-        onPress={() => {
-          haptics?.selection?.();
-          send({ type: 'DECREMENT' });
-        }}
-        style={{
-          width: 30,
-          height: 30,
-          borderRadius: 9999,
-          alignItems: 'center',
-          justifyContent: 'center',
-          backgroundColor: tokens.colors.surface,
-        }}
-      >
-        <Text style={{ fontSize: 16, fontWeight: '700', color: tokens.colors.fgPrimary }}>−</Text>
-      </Pressable>
-      <Text style={{ fontSize: 14, fontWeight: '700', minWidth: 28, textAlign: 'center', color: tokens.colors.fgPrimary }}>
-        {snapshot.formattedValue}
-      </Text>
-      <Pressable
-        disabled={!snapshot.canIncrement}
-        onPress={() => {
-          haptics?.selection?.();
-          send({ type: 'INCREMENT' });
-        }}
-        style={{
-          width: 30,
-          height: 30,
-          borderRadius: 9999,
-          alignItems: 'center',
-          justifyContent: 'center',
-          backgroundColor: tokens.colors.surface,
-        }}
-      >
-        <Text style={{ fontSize: 16, fontWeight: '700', color: tokens.colors.fgPrimary }}>+</Text>
-      </Pressable>
     </View>
   );
 }

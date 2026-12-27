@@ -1,9 +1,6 @@
 import React from 'react';
 import {
-  computeBreadcrumbItems,
   computeMeterState,
-  type BreadcrumbCollapseOptions,
-  type BreadcrumbItemSpec,
   type MeterInput,
 } from '@monok-ui/core';
 import { useMonokNative } from './provider.js';
@@ -56,55 +53,6 @@ export function Meter({ value, min, max, low, high, optimum, label }: RnMeterPro
           }}
         />
       </View>
-    </View>
-  );
-}
-
-export interface RnBreadcrumbsProps extends BreadcrumbCollapseOptions {
-  items: readonly BreadcrumbItemSpec[];
-  separator?: string;
-  onNavigate?: (item: BreadcrumbItemSpec) => void;
-}
-
-export function Breadcrumbs({
-  items,
-  maxItems,
-  itemsBeforeCollapse,
-  itemsAfterCollapse,
-  ellipsisLabel,
-  separator = '/',
-  onNavigate,
-}: RnBreadcrumbsProps): React.ReactElement {
-  const { View, Pressable, Text } = getRnPrimitives();
-  const { tokens } = useMonokNative();
-  const entries = computeBreadcrumbItems(items, {
-    maxItems,
-    itemsBeforeCollapse,
-    itemsAfterCollapse,
-    ellipsisLabel,
-  });
-
-  return (
-    <View
-      data-scope="breadcrumbs"
-      style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6 }}
-    >
-      {entries.map((entry, idx) => (
-        <View key={entry.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-          {idx > 0 ? <Text style={{ color: tokens.colors.fgSecondary }}>{separator}</Text> : null}
-          {entry.kind === 'ellipsis' ? (
-            <Text style={{ color: tokens.colors.fgSecondary }}>{entry.label}</Text>
-          ) : entry.isCurrent ? (
-            <Text style={{ fontWeight: '600', color: tokens.colors.fgPrimary }}>{entry.label}</Text>
-          ) : (
-            <Pressable
-              onPress={() => onNavigate?.({ id: entry.id, label: entry.label, href: entry.href })}
-            >
-              <Text style={{ color: tokens.colors.actionBackground }}>{entry.label}</Text>
-            </Pressable>
-          )}
-        </View>
-      ))}
     </View>
   );
 }

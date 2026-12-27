@@ -100,6 +100,7 @@ export interface RnPrimitives {
   View: ComponentType<any>;
   Text: ComponentType<any>;
   TextInput?: ComponentType<any>;
+  Image?: ComponentType<any>;
   Pressable: ComponentType<any>;
   ScrollView?: ComponentType<any>;
   Keyboard?: RnKeyboard;
@@ -192,6 +193,7 @@ function tryLoadRealReactNative(): RnPrimitives | null {
           View: rn.View,
           Text: rn.Text,
           TextInput: rn.TextInput,
+          Image: rn.Image,
           Pressable: rn.Pressable,
           ScrollView: rn.ScrollView,
           Keyboard: rn.Keyboard,

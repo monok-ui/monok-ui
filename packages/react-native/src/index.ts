@@ -19,3 +19,7 @@ export * from './wave65.js';
 export * from './popups.js';
 export * from './choices.js';
 export * from './toast.js';
+export * from './forms.js';
+export * from './display.js';
+export * from './data.js';
+export * from './commands.js';
