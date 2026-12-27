@@ -37,7 +37,9 @@
       [data-scope="button"][data-part="root"][data-variant="surface"]:not([data-state="completed"]),
       [data-scope="tooltip"][data-part="content"],
       [data-scope="toolbar"][data-part="group"],
-      [data-scope="navigation-bar"][data-part="group"]
+      [data-scope="navigation-bar"][data-part="group"],
+      [data-scope="fab"][data-part="item-icon"],
+      [data-scope="fab"][data-part="item-label"]
     ) {
     background: var(--mk-glass-glass-face, transparent);
     box-shadow: var(--mk-glass-rim), var(--mk-glass-shadow-glass);
@@ -71,7 +73,9 @@
       [data-scope="toast"][data-part="item"],
       [data-scope="sidebar"][data-part="panel"],
       [data-scope="notification"][data-part="root"],
-      [data-scope="split-button"] [data-part="menu"]
+      [data-scope="split-button"] [data-part="menu"],
+      [data-scope="tip"][data-part="panel"]:not([data-inline]),
+      [data-scope="edit-menu"][data-part="bar"]
     ) {
     --mk-glass-fg-secondary: var(--mk-glass-glass-secondary);
     --mk-glass-fg-muted: var(--mk-glass-glass-secondary);

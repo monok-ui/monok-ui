@@ -23,6 +23,8 @@ const pressed = [
   part('tab-bar', 'bar'),
   part('tab-bar', 'action'),
   part('search-field', 'cancel'),
+  part('fab', 'trigger'),
+  part('fab', 'item-icon'),
   '[data-mk-press]',
 ].join();
 
@@ -66,7 +68,12 @@ function onPointerDown(event: PointerEvent): void {
 
 function onExpanded(records: MutationRecord[]): void {
   for (const { target } of records) {
-    if (!(target instanceof HTMLElement) || target.getAttribute('aria-haspopup') !== 'menu' || !inGlass(target)) continue;
+    if (
+      !(target instanceof HTMLElement) ||
+      target.getAttribute('aria-haspopup') !== 'menu' ||
+      target.getAttribute('data-scope') === 'fab' ||
+      !inGlass(target)
+    ) continue;
     if (target.getAttribute('aria-expanded') !== 'true') closeMenu(target);
     else {
       const menu = target.ownerDocument.getElementById(target.getAttribute('aria-controls') ?? '');

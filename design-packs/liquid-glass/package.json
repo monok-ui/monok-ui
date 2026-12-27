@@ -124,7 +124,11 @@
     "./color-well.css": "./dist/color-well.css",
     "./message-bar.css": "./dist/message-bar.css",
     "./message-list.css": "./dist/message-list.css",
-    "./wheel-picker.css": "./dist/wheel-picker.css"
+    "./wheel-picker.css": "./dist/wheel-picker.css",
+    "./fab.css": "./dist/fab.css",
+    "./tip.css": "./dist/tip.css",
+    "./edit-menu.css": "./dist/edit-menu.css",
+    "./list-index.css": "./dist/list-index.css"
   },
   "files": [
     "dist",

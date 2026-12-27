@@ -82,6 +82,9 @@ export interface MonokMessages {
   chooseColor: string;
   customColor: string;
   reorderGrip: string;
+  moreActions: string;
+  editActions: string;
+  indexLabel: string;
 }
 
 const RTL_LANG_PREFIXES = new Set(['ar', 'he', 'fa', 'ur', 'yi', 'dv', 'ps', 'ku']);
@@ -169,6 +172,9 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     chooseColor: 'Choose color',
     customColor: 'Custom color',
     reorderGrip: 'Drag to reorder {label}',
+    moreActions: 'More actions',
+    editActions: 'Edit actions',
+    indexLabel: 'Index',
   },
   'zh-CN': {
     close: '关闭',
@@ -251,6 +257,9 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     chooseColor: '选择颜色',
     customColor: '自定义颜色',
     reorderGrip: '拖动以重新排序 {label}',
+    moreActions: '更多操作',
+    editActions: '编辑操作',
+    indexLabel: '索引',
   },
   ar: {
     close: 'إغلاق',
@@ -334,6 +343,9 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     chooseColor: 'اختر لونًا',
     customColor: 'لون مخصص',
     reorderGrip: 'اسحب لإعادة ترتيب {label}',
+    moreActions: 'المزيد من الإجراءات',
+    editActions: 'إجراءات التحرير',
+    indexLabel: 'فهرس',
   },
 };
 

@@ -305,6 +305,10 @@
     "./lists": {
       "types": "./dist/lists.d.ts",
       "import": "./dist/lists.js"
+    },
+    "./extras": {
+      "types": "./dist/extras.d.ts",
+      "import": "./dist/extras.js"
     }
   },
   "scripts": {

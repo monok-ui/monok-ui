@@ -25,11 +25,14 @@ import {
   MkDatePickerComponent,
   MkDialogComponent,
   MkDropdownMenuComponent,
+  MkEditMenuComponent,
   MkEmptyStateComponent,
+  MkFabComponent,
   MkFileUploadComponent,
   MkHoverCardComponent,
   MkInputComponent,
   MkListComponent,
+  MkListIndexComponent,
   MkListItemComponent,
   MkMessageBarComponent,
   MkMessageComponent,
@@ -62,6 +65,7 @@ import {
   MkTableComponent,
   MkTabsComponent,
   MkTextareaComponent,
+  MkTipComponent,
   MkToasterComponent,
   MkToggleGroupComponent,
   MkToolbarComponent,
@@ -72,7 +76,11 @@ import {
   MonokProviderDirective,
   toast,
   type ActionSheetItemRef,
+  type MkEditMenuItem,
+  type MkFabItem,
+  type MkListIndexItem,
   type MkMenuEntry,
+  type MkTipAction,
   type MkSidebarGroup,
   type MkTabBarItem,
   type MkTableColumn,
@@ -1274,6 +1282,128 @@ class ListsScene extends Scene {
   }
 }
 
+@Component({
+  selector: 'scene-extras',
+  imports: [MkButtonComponent, MkEditMenuComponent, MkFabComponent, MkListIndexComponent, MkSlotDirective, MkTipComponent, MkTriggerDirective],
+  template: `
+    <div style="display: flex; flex-direction: column; gap: 24px; max-width: 480px; padding: 16px; padding-bottom: 110px">
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+        <mk-fab label="Compose" (press)="add('fab:compose')" />
+        <mk-fab label="New note" extended (press)="add('fab:extended')" />
+        <mk-fab
+          label="Quick actions"
+          position="bottom-end"
+          [items]="fabItems"
+          [open]="fabOpen()"
+          (openChange)="fabOpen.set($event); add('fabOpen:' + $event)"
+        >
+          <ng-template mkSlot="item-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <circle cx="10" cy="10" r="6" />
+            </svg>
+          </ng-template>
+        </mk-fab>
+        <mk-button variant="surface" (click)="fabOpen.set(!fabOpen())">Toggle FAB</mk-button>
+        <mk-button variant="surface" (click)="add('page:clicked')">Page button</mk-button>
+      </div>
+
+      <div style="display: flex; gap: 16px; align-items: center">
+        <mk-tip
+          side="bottom"
+          title="Floating tip"
+          description="Points at the button above without blocking the page."
+          [actions]="tipActions"
+          [open]="tipOpen()"
+          (openChange)="tipOpen.set($event); add('tipOpen:' + $event)"
+        >
+          <mk-button mkTrigger variant="surface">Show tip</mk-button>
+          <ng-template mkSlot="icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="16" cy="16" r="12" />
+              <path d="M16 14v8M16 10h.01" />
+            </svg>
+          </ng-template>
+        </mk-tip>
+      </div>
+
+      <mk-tip
+        inline
+        title="Sync enabled"
+        description="Your notes stay up to date across every device."
+        [actions]="inlineActions"
+      >
+        <ng-template mkSlot="icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="16" cy="16" r="12" />
+            <path d="M16 14v8M16 10h.01" />
+          </svg>
+        </ng-template>
+      </mk-tip>
+
+      <div data-testid="edit-scroller" tabindex="0" role="region" aria-label="Document" style="max-height: 160px; overflow: auto; padding: 12px; border-radius: 16px; border: 1px solid rgba(128,128,128,0.25)">
+        <mk-edit-menu [items]="editItems">
+          <p data-testid="selectable-text" style="margin: 64px 0; line-height: 1.6">
+            Select part of this sentence to show the edit menu bar above the text.
+          </p>
+          <p style="margin: 0 0 120px">Extra scrollable content below.</p>
+        </mk-edit-menu>
+      </div>
+
+      <div style="display: flex; gap: 32px; align-items: flex-start; padding-inline-start: 48px">
+        <div>
+          <p style="margin: 0 0 8px">Selected: <strong data-testid="index-value">{{ activeLetter() }}</strong></p>
+          <div style="display: flex; gap: 40px; align-items: flex-start">
+            <mk-list-index
+              aria-label="Contacts index"
+              [items]="letters"
+              [activeId]="activeLetter()"
+              style="display: block; height: 380px"
+              (select)="activeLetter.set($event); add('idx:' + $event)"
+            />
+            <mk-list-index
+              aria-label="Compact index"
+              [items]="letters"
+              style="display: block; height: 200px"
+              (select)="add('cidx:' + $event)"
+            />
+          </div>
+        </div>
+      </div>
+
+      ${LOG}
+    </div>
+  `,
+})
+class ExtrasScene extends Scene {
+  readonly fabOpen = signal(false);
+  readonly tipOpen = signal(false);
+  readonly activeLetter = signal('A');
+  readonly letters: MkListIndexItem[] = Array.from({ length: 26 }, (_, i) => {
+    const ch = String.fromCharCode(65 + i);
+    return { id: ch, label: ch };
+  });
+  readonly fabItems: MkFabItem[] = [
+    { id: 'photo', label: 'Photo', icon: true, onSelect: () => this.add('fab:photo') },
+    { id: 'note', label: 'Note', icon: true, onSelect: () => this.add('fab:note') },
+    { id: 'file', label: 'File', icon: true, onSelect: () => this.add('fab:file') },
+  ];
+  readonly editItems: MkEditMenuItem[] = [
+    { id: 'cut', label: 'Cut', onSelect: () => this.add('edit:cut') },
+    { id: 'copy', label: 'Copy', onSelect: () => this.add('edit:copy') },
+    { id: 'paste', label: 'Paste', onSelect: () => this.add('edit:paste') },
+    { id: 'highlight', label: 'Highlight', onSelect: () => this.add('edit:highlight') },
+    { id: 'translate', label: 'Translate', onSelect: () => this.add('edit:translate') },
+    { id: 'delete', label: 'Delete', destructive: true, onSelect: () => this.add('edit:delete') },
+  ];
+  readonly tipActions: MkTipAction[] = [
+    { id: 'got-it', label: 'Got it', onSelect: () => { this.tipOpen.set(false); this.add('tip:got-it'); } },
+  ];
+  readonly inlineActions: MkTipAction[] = [
+    { id: 'settings', label: 'Settings', onSelect: () => this.add('tip:settings') },
+    { id: 'done', label: 'Done', onSelect: () => this.add('tip:done') },
+  ];
+}
+
 const scenes: Record<string, Type<Scene>> = {
   button: ButtonScene,
   input: InputScene,
@@ -1304,6 +1434,7 @@ const scenes: Record<string, Type<Scene>> = {
   wheel: WheelScene,
   chat: ChatScene,
   lists: ListsScene,
+  extras: ExtrasScene,
 };
 const params = new URLSearchParams(location.search);
 const design = params.get('design') ?? 'solid';

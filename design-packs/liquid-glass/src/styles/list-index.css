@@ -1,0 +1,96 @@
+@layer monok.components {
+  [data-mk-design="glass"] [data-scope="list-index"] {
+    &[data-part="root"] {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      box-sizing: border-box;
+      inline-size: 24px;
+      min-block-size: 64px;
+      padding-block: 4px;
+      border-radius: var(--mk-glass-radius-pill);
+      color: var(--mk-glass-action-text);
+      font-family: var(--mk-glass-font-sans);
+      cursor: pointer;
+      touch-action: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+
+      &:focus-visible {
+        outline: 2px solid var(--mk-glass-accent);
+        outline-offset: 2px;
+      }
+      &[data-scrubbing] > [data-part="bubble"] {
+        opacity: 1;
+        scale: 1;
+      }
+    }
+    &[data-part="letter"] {
+      display: grid;
+      flex: none;
+      place-items: center;
+      inline-size: 16px;
+      block-size: 14px;
+      font: 600 11px/14px var(--mk-glass-font-sans);
+      color: var(--mk-glass-action-text);
+      border-radius: 50%;
+
+      &[data-active] {
+        font-weight: 700;
+      }
+    }
+    &[data-part="dot"] {
+      flex: none;
+      inline-size: 4px;
+      block-size: 4px;
+      border-radius: 50%;
+      background: var(--mk-glass-action-text);
+      opacity: 0.6;
+    }
+    &[data-part="bubble"] {
+      position: absolute;
+      inset-block-start: var(--mk-list-index-y, 50%);
+      inset-inline-end: calc(100% + 12px);
+      z-index: 40;
+      display: grid;
+      place-items: center;
+      inline-size: 56px;
+      block-size: 56px;
+      border-radius: 50%;
+      border-start-end-radius: 12px;
+      background: var(--mk-glass-action-background);
+      box-shadow: var(--mk-glass-rim), var(--mk-glass-shadow-panel);
+      color: var(--mk-glass-action-foreground);
+      font: 600 22px/28px var(--mk-glass-font-sans);
+      opacity: 0;
+      scale: 0.6;
+      translate: 0 -50%;
+      pointer-events: none;
+      transition: opacity 140ms ease, scale 160ms var(--mk-glass-spring-open);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="glass"] [data-scope="list-index"][data-part="bubble"] {
+      transition: opacity 120ms ease;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="glass"] [data-scope="list-index"] {
+      &[data-part="letter"] {
+        color: LinkText;
+      }
+      &[data-part="dot"] {
+        background: LinkText;
+      }
+      &[data-part="bubble"] {
+        border: 1px solid CanvasText;
+        background: Highlight;
+        color: HighlightText;
+      }
+    }
+  }
+}

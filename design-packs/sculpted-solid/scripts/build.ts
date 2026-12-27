@@ -51,6 +51,7 @@ const coreFiles = [
   'overlay-components.css',
   'bars.css',
   'surfaces.css',
+  'extras.css',
 ];
 
 const componentFiles = [

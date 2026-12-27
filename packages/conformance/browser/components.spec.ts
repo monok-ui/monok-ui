@@ -1830,6 +1830,7 @@ const openers: Record<string, string | null> = {
   wheel: null,
   chat: null,
   lists: '[data-scope="color-well"][data-part="trigger"]',
+  extras: null,
   tabs: null,
   select: '[role="combobox"]',
   combobox: '[role="combobox"]',
@@ -1852,8 +1853,8 @@ const hardestGlass = `
   [data-mk-design="glass"][data-mk-mode="dark"] { --mk-glass-glass-face: rgb(107 107 107); }
   [data-mk-design="glass"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"], [data-scope="sidebar"][data-part="panel"], [data-scope="tab-bar"], [data-scope="search-field"]) { --mk-glass-glass-face: rgb(209 209 209); }
   [data-mk-design="glass"][data-mk-mode="dark"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"], [data-scope="sidebar"][data-part="panel"], [data-scope="tab-bar"], [data-scope="search-field"]) { --mk-glass-glass-face: rgb(0 70 70); }
-  [data-mk-design="glass"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"], [data-scope="notification"][data-part="root"]) { --mk-glass-glass-face: rgb(209 209 209); }
-  [data-mk-design="glass"][data-mk-mode="dark"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"], [data-scope="notification"][data-part="root"]) { --mk-glass-glass-face: rgb(0 70 70); }
+  [data-mk-design="glass"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"], [data-scope="notification"][data-part="root"], [data-scope="tip"][data-part="panel"]:not([data-inline]), [data-scope="edit-menu"][data-part="bar"]) { --mk-glass-glass-face: rgb(209 209 209); }
+  [data-mk-design="glass"][data-mk-mode="dark"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"], [data-scope="notification"][data-part="root"], [data-scope="tip"][data-part="panel"]:not([data-inline]), [data-scope="edit-menu"][data-part="bar"]) { --mk-glass-glass-face: rgb(0 70 70); }
 `;
 
 for (const [scene, opener] of Object.entries(openers)) {
@@ -1879,6 +1880,221 @@ for (const [scene, opener] of Object.entries(openers)) {
     });
   }
 }
+
+test.describe('Extras', () => {
+  test('Fab opens menu items, supports arrows, Escape, outside press, extended and controlled', async ({ page }) => {
+    await openScene(page, 'extras');
+    await page.getByRole('button', { name: 'Compose' }).click();
+    await page.getByRole('button', { name: 'New note' }).click();
+    await expect(log(page)).toHaveText('fab:compose|fab:extended');
+
+    const trigger = page.getByRole('button', { name: 'Quick actions' });
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    const box = (await trigger.boundingBox())!;
+    expect(Math.round(box.height)).toBe(56);
+    expect(Math.round(box.width)).toBe(56);
+
+    await trigger.click();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    const menu = page.getByRole('menu', { name: 'Quick actions' });
+    await expect(menu.getByRole('menuitem')).toHaveCount(3);
+    const iconSize = await menu.locator('[data-part="item-icon"]').first().evaluate((el) => ({
+      width: (el as HTMLElement).offsetWidth,
+      height: (el as HTMLElement).offsetHeight,
+    }));
+    expect(iconSize.height).toBe(44);
+    expect(iconSize.width).toBe(44);
+
+    // Icon rotates 45deg while open.
+    await expect(trigger.locator('[data-part="icon"]')).toHaveCSS('rotate', '45deg');
+
+    // Keyboard arrow navigation & selection.
+    await trigger.focus();
+    await page.keyboard.press('ArrowUp');
+    await expect(menu.getByRole('menuitem', { name: 'Photo' })).toBeFocused();
+    await page.keyboard.press('ArrowUp');
+    await expect(menu.getByRole('menuitem', { name: 'Note' })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(menu).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+    await expect(log(page)).toContainText('fab:note');
+
+    // Escape closes.
+    await trigger.focus();
+    await page.keyboard.press('ArrowUp');
+    await expect(menu).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(menu).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+
+    // Outside press closes.
+    await trigger.click();
+    await expect(menu).toBeVisible();
+    await page.getByRole('button', { name: 'Page button' }).click();
+    await expect(menu).toHaveCount(0);
+    await expect(log(page)).toContainText('page:clicked');
+
+    // Controlled toggle works.
+    await page.getByRole('button', { name: 'Toggle FAB' }).click();
+    await expect(menu).toBeVisible();
+  });
+
+  test('Tip shows seamless arrowed glass, does not take focus or block page, and renders inline card', async ({ page }) => {
+    await openScene(page, 'extras');
+    // Inline card is visible without an arrow.
+    const inlineTip = page.getByRole('region', { name: 'Sync enabled' });
+    await expect(inlineTip).toBeVisible();
+    await expect(inlineTip.locator('svg[data-part="frame"]')).toHaveCount(0);
+    await inlineTip.getByRole('button', { name: 'Settings' }).click();
+    await expect(log(page)).toContainText('tip:settings');
+
+    // Floating tip opens without stealing focus and uses a single-element SVG mask arrow.
+    const showBtn = page.getByRole('button', { name: 'Show tip' });
+    await showBtn.focus();
+    await page.keyboard.press('Enter');
+    const floatingTip = page.getByRole('region', { name: 'Floating tip' });
+    await expect(floatingTip).toBeVisible();
+    await expect(showBtn).toBeFocused();
+    const mask = await floatingTip.evaluate((el) => {
+      const s = getComputedStyle(el);
+      return s.maskImage || (s as unknown as { webkitMaskImage?: string }).webkitMaskImage || '';
+    });
+    expect(mask).toContain('data:image/svg+xml');
+
+    // Close button is 44px hit area with 26px visual circle.
+    const closeBox = (await floatingTip.getByRole('button', { name: 'Close' }).boundingBox())!;
+    expect(Math.round(closeBox.width)).toBe(44);
+    expect(Math.round(closeBox.height)).toBe(44);
+    const circleBox = (await floatingTip.locator('[data-part="close-circle"]').boundingBox())!;
+    expect(Math.round(circleBox.width)).toBe(26);
+
+    // Does not block page interactions.
+    await page.getByRole('button', { name: 'Page button' }).click();
+    await expect(log(page)).toContainText('page:clicked');
+    await expect(floatingTip).toBeVisible();
+
+    // Closes via close button.
+    await floatingTip.getByRole('button', { name: 'Close' }).click();
+    await expect(floatingTip).toHaveCount(0);
+
+    // Reopens and closes on Escape.
+    await showBtn.click();
+    await expect(floatingTip).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(floatingTip).toHaveCount(0);
+  });
+
+  test('EditMenu appears over selection, overflows behind chevron menu, keeps selection, and supports Alt+F10/Escape', async ({ page }) => {
+    await openScene(page, 'extras');
+    const para = page.getByTestId('selectable-text');
+    await para.scrollIntoViewIfNeeded();
+
+    await para.evaluate((el) => {
+      const range = document.createRange();
+      range.setStart(el.firstChild!, 0);
+      range.setEnd(el.firstChild!, 18);
+      const sel = window.getSelection()!;
+      sel.removeAllRanges();
+      sel.addRange(range);
+      el.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, cancelable: true }));
+    });
+
+    const bar = page.getByRole('toolbar', { name: 'Edit actions' });
+    await expect(bar).toBeVisible();
+    const barSize = await bar.evaluate((el) => ({
+      width: el.offsetWidth,
+      height: el.offsetHeight,
+    }));
+    expect(barSize.height).toBe(44);
+    expect(barSize.width).toBeLessThanOrEqual(356);
+
+    // Overflow moves behind the chevron menu button.
+    const more = bar.getByRole('button', { name: 'More actions' });
+    await expect(more).toBeVisible();
+
+    // Pressing the bar keeps the selection alive.
+    await bar.dispatchEvent('pointerdown', { bubbles: true, cancelable: true });
+    const selectedText = await page.evaluate(() => window.getSelection()?.toString() ?? '');
+    expect(selectedText.length).toBeGreaterThan(0);
+
+    // Follows scrolling.
+    const yBefore = (await bar.boundingBox())!.y;
+    await page.getByTestId('edit-scroller').evaluate((el) => (el.scrollTop += 40));
+    await expect.poll(async () => Math.abs((await bar.boundingBox())!.y - yBefore)).toBeGreaterThan(10);
+
+    // Alt+F10 moves focus into the toolbar, Escape closes and returns focus.
+    await page.keyboard.press('Alt+F10');
+    await expect(bar.getByRole('button', { name: 'Cut' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(bar).toHaveCount(0);
+
+    // Reopen and use overflow chevron menu (re-select because WebKit clears selection when focus enters the toolbar).
+    await para.evaluate((el) => {
+      const range = document.createRange();
+      range.setStart(el.firstChild!, 0);
+      range.setEnd(el.firstChild!, 18);
+      const sel = window.getSelection()!;
+      sel.removeAllRanges();
+      sel.addRange(range);
+      el.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, cancelable: true }));
+    });
+    await expect(bar).toBeVisible();
+    await bar.getByRole('button', { name: 'More actions' }).click();
+    const overflowMenu = page.getByRole('menu');
+    await expect(overflowMenu).toBeVisible();
+    await overflowMenu.getByRole('menuitem', { name: 'Delete' }).click();
+    await expect(log(page)).toContainText('edit:delete');
+  });
+
+  test('ListIndex skips with dots when short, scrubs with bubble, and works as keyboard slider', async ({ page }) => {
+    await openScene(page, 'extras');
+    const rail = page.getByRole('slider', { name: 'Contacts index' });
+    await expect(rail).toHaveAttribute('aria-valuetext', 'A');
+    const box = (await rail.boundingBox())!;
+    expect(Math.round(box.width)).toBe(24);
+
+    // Compact rail omits items and shows dots between.
+    const compact = page.getByRole('slider', { name: 'Compact index' });
+    await expect.poll(() => compact.locator('[data-part="dot"]').count()).toBeGreaterThan(0);
+
+    // Keyboard slider navigation.
+    await rail.focus();
+    await page.keyboard.press('ArrowDown');
+    await expect(rail).toHaveAttribute('aria-valuetext', 'B');
+    await page.keyboard.press('End');
+    await expect(rail).toHaveAttribute('aria-valuetext', 'Z');
+    await page.keyboard.press('Home');
+    await expect(rail).toHaveAttribute('aria-valuetext', 'A');
+
+    // Pointer press & drag shows 56px bubble and selects immediately.
+    const railBox = (await rail.boundingBox())!;
+    await rail.evaluate((el, y) => {
+      el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, pointerId: 9, pointerType: 'touch', isPrimary: true, button: 0, clientY: y }));
+    }, railBox.y + railBox.height / 2);
+    const bubble = rail.locator('[data-part="bubble"]');
+    const bubbleSize = await bubble.evaluate((el) => ({
+      width: (el as HTMLElement).offsetWidth,
+      height: (el as HTMLElement).offsetHeight,
+    }));
+    expect(bubbleSize.width).toBe(56);
+    expect(bubbleSize.height).toBe(56);
+    await expect(rail).toHaveAttribute('data-scrubbing', '');
+    await expect(page.getByTestId('index-value')).not.toHaveText('A');
+    await rail.evaluate((el) => {
+      el.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, cancelable: true, pointerId: 9, pointerType: 'touch', isPrimary: true }));
+    });
+    await expect(rail).not.toHaveAttribute('data-scrubbing');
+  });
+
+  test('ListIndex mirrors bubble in RTL', async ({ page }) => {
+    await openScene(page, 'extras', '&dir=rtl');
+    const rail = page.getByRole('slider', { name: 'Contacts index' });
+    const railBox = (await rail.boundingBox())!;
+    const bubbleBox = (await rail.locator('[data-part="bubble"]').boundingBox())!;
+    // In RTL, inline-end is physical left, so the bubble sits to the right of the rail.
+    expect(bubbleBox.x).toBeGreaterThan(railBox.x);
+  });
+});
 
 async function dispatchPointerSwipe(
   page: Page,

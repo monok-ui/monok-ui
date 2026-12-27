@@ -476,6 +476,22 @@
     "./color-well": {
       "types": "./dist/color-well.d.ts",
       "import": "./dist/color-well.js"
+    },
+    "./fab": {
+      "types": "./dist/fab.d.ts",
+      "import": "./dist/fab.js"
+    },
+    "./tip": {
+      "types": "./dist/tip.d.ts",
+      "import": "./dist/tip.js"
+    },
+    "./edit-menu": {
+      "types": "./dist/edit-menu.d.ts",
+      "import": "./dist/edit-menu.js"
+    },
+    "./list-index": {
+      "types": "./dist/list-index.d.ts",
+      "import": "./dist/list-index.js"
     }
   },
   "scripts": {
