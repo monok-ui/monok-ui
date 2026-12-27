@@ -28,7 +28,9 @@ import {
   createMenuControl,
   createPartBinding,
   groupCommands,
+  menuLevelActions,
   reportUnhandledError,
+  resolveMenuLevel,
   withoutNativeMenu,
   type DomPartProps,
   type FloatingPoint,
@@ -180,7 +182,7 @@ export class MkAlertDialogComponent extends MkDialogComponent {
 @Component({
   selector: 'mk-context-menu',
   standalone: true,
-  imports: [MkAfterRenderDirective, MkPartDirective, MkPopupDirective, MkPortalDirective, NgTemplateOutlet],
+  imports: [MkAfterRenderDirective, MkIconComponent, MkPartDirective, MkPopupDirective, MkPortalDirective, NgTemplateOutlet],
   host: { style: 'display: block' },
   template: `
     <ng-container [mkAfterRender]="afterRender" />
@@ -193,7 +195,7 @@ export class MkAlertDialogComponent extends MkDialogComponent {
   `,
 })
 export class MkContextMenuComponent extends MachineComponent<MenuSnapshot, MenuEvent, MenuProps> {
-  /** Actions, separators and section labels. */
+  /** Actions, submenus, separators and section labels. */
   @Input() items: MkMenuEntry[] = [];
   /** Name of the menu for screen readers. Defaults to the built-in word for actions. */
   @Input() label?: string;
@@ -207,6 +209,7 @@ export class MkContextMenuComponent extends MachineComponent<MenuSnapshot, MenuE
   @ContentChildren(MkSlotDirective) private slots?: QueryList<MkSlotDirective>;
   private readonly messages = injectMessages();
   private readonly point = signal<FloatingPoint>({ x: 0, y: 0 });
+  private readonly path = signal<string[]>([]);
   private readonly area = createContextMenuArea({
     send: this.send,
     onPoint: (point) => this.point.set(point),
@@ -217,15 +220,27 @@ export class MkContextMenuComponent extends MachineComponent<MenuSnapshot, MenuE
     send: this.send,
     getTrigger: () => null,
     getSnapshot: () => this.bridge.snapshot(),
+    onPathChange: (next) => {
+      this.path.set(next);
+      this.refresh();
+    },
   });
   private focused: unknown[] = [];
 
+  protected readonly level = computed(() => {
+    this.inputs();
+    return resolveMenuLevel(this.items, this.path());
+  });
   protected readonly parts = computed(() =>
-    this.control.connect(this.snapshot(), { label: this.label ?? this.messages().actions })
+    this.control.connect(this.snapshot(), {
+      label: this.label ?? this.messages().actions,
+      level: this.level(),
+      path: this.path(),
+    })
   );
   protected readonly menuPart = computed(() => withoutNativeMenu(this.parts().content));
   protected readonly itemParts = computed(
-    () => new Map(this.items.filter(isAction).map((item) => [item, this.parts().getItem(item)]))
+    () => new Map(this.level().items.filter(isAction).map((item) => [item, this.parts().getItem(item)]))
   );
   protected readonly popup = (): PopupOptions => ({
     id: this.uid,
@@ -233,15 +248,24 @@ export class MkContextMenuComponent extends MachineComponent<MenuSnapshot, MenuE
     open: this.bridge.snapshot().open,
     anchor: this.host,
     placement: { side: 'bottom', align: 'start', sideOffset: 2, point: this.point() },
-    onRequestClose: () => this.send({ type: 'CLOSE' }),
+    onRequestClose: (reason) => {
+      if (reason === 'escape' && this.control.handleEscape()) return;
+      this.send({ type: 'CLOSE' });
+    },
   });
 
   protected override createMachine = createMenuMachine;
 
   protected override readProps(): MenuProps {
     return {
-      items: this.items.filter(isAction),
-      onOpenChange: (open) => this.openChange.emit(open),
+      items: menuLevelActions(resolveMenuLevel(this.items, this.path()).items),
+      onOpenChange: (open) => {
+        if (!open && this.path().length > 0) {
+          this.path.set([]);
+          this.refresh();
+        }
+        this.openChange.emit(open);
+      },
       onSelect: (item) => {
         (item as MkMenuItem).onSelect?.();
         this.itemSelect.emit(item as MkMenuItem);
@@ -260,7 +284,12 @@ export class MkContextMenuComponent extends MachineComponent<MenuSnapshot, MenuE
   protected override onRendered(): void {
     this.areaBinding.update(this.area.connect({ disabled: this.disabled }));
     const { open, highlightedId } = this.bridge.snapshot();
-    const next = [open, highlightedId, this.point()];
+    if (!open && this.path().length > 0) {
+      this.path.set([]);
+      this.refresh();
+    }
+    const { depth, parentId } = this.level();
+    const next = [open, highlightedId, this.point(), depth, parentId];
     if (next.every((value, index) => value === this.focused[index])) return;
     this.focused = next;
     this.control.focusHighlighted(this.bridge.snapshot(), this.menu?.nativeElement ?? null);

@@ -106,6 +106,31 @@ const FILE_MENU: DropdownMenuEntry[] = [
   { id: 'remove', label: 'Remove', destructive: true },
 ];
 
+const SUBMENU_ITEMS: DropdownMenuEntry[] = [
+  { id: 'rename', label: 'Rename' },
+  {
+    type: 'submenu',
+    id: 'share',
+    label: 'Share',
+    items: [
+      { id: 'copy-link', label: 'Copy link' },
+      { id: 'email', label: 'Email' },
+      {
+        type: 'submenu',
+        id: 'export',
+        label: 'Export',
+        items: [
+          { id: 'pdf', label: 'PDF' },
+          { id: 'csv', label: 'CSV' },
+        ],
+      },
+    ],
+  },
+  { type: 'submenu', id: 'restricted', label: 'Restricted', disabled: true, items: [{ id: 'nope', label: 'Nope' }] },
+  { type: 'separator' },
+  { id: 'archive-all', label: 'Archive' },
+];
+
 /** Undoes what the test page does to buttons of its own. */
 const PLAIN = { background: 'none', color: 'inherit' };
 
@@ -328,6 +353,11 @@ const scenes: Record<string, () => React.ReactElement> = {
           ]}
         />
         <button type="button">After</button>
+        <DropdownMenu
+          trigger={<Button>More options</Button>}
+          onSelect={(item) => add(item.id)}
+          items={SUBMENU_ITEMS}
+        />
         <Log entries={log} />
       </div>
     );
@@ -399,6 +429,11 @@ const scenes: Record<string, () => React.ReactElement> = {
         <ContextMenu items={FILE_MENU} onSelect={(item) => add(item.id)}>
           <div style={{ width: 400, height: 200, padding: 20, border: '1px solid' }}>
             <a href="#opened" style={{ color: 'inherit' }}>report.pdf</a>
+          </div>
+        </ContextMenu>
+        <ContextMenu items={SUBMENU_ITEMS} label="File options" onSelect={(item) => add(item.id)}>
+          <div data-testid="submenu-area" style={{ width: 400, height: 120, marginTop: 16, padding: 20, border: '1px solid' }}>
+            <button type="button">folder.zip</button>
           </div>
         </ContextMenu>
         <button type="button">After</button>
