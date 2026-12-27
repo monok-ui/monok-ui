@@ -274,6 +274,9 @@ export const DIALOG_START = `
           @if (description) {
             <p [mkPart]="parts().description">{{ description }}</p>
           }
+          @if (grabber(); as grabber) {
+            <div [mkPart]="grabber"></div>
+          }
           @if (slot('content'); as slot) {
             <ng-container [ngTemplateOutlet]="slot.template" [ngTemplateOutletContext]="slotContext" />
           }
@@ -311,8 +314,8 @@ export class MkDialogComponent extends TriggeredComponent<DialogSnapshot, Dialog
   @Input() title?: string;
   /** One or two sentences under the title. */
   @Input() description?: string;
-  /** Maximum width: 400, 520 or 720 pixels. */
-  @Input() size: 'sm' | 'md' | 'lg' = 'sm';
+  /** Maximum width: 400, 520 or 720 pixels. `full` covers the screen. */
+  @Input() size: 'sm' | 'md' | 'lg' | 'full' = 'sm';
   /** `sheet` attaches the panel to the bottom edge. */
   @Input() presentation: DialogPresentation = 'dialog';
   /** Shows the close button in the corner. */
@@ -334,8 +337,12 @@ export class MkDialogComponent extends TriggeredComponent<DialogSnapshot, Dialog
   protected readonly view: { side?: () => SheetSide; role?: 'alertdialog' } = {};
   /** Set by the action sheet. */
   protected readonly isActionSheet: boolean = false;
+  /** Set by a sheet that can be dragged. */
+  protected grabber(): DomPartProps | null {
+    return null;
+  }
   private readonly control = createDialogControl({ id: this.uid, send: this.send });
-  @ViewChild('content') private content?: ElementRef<HTMLElement>;
+  @ViewChild('content') protected content?: ElementRef<HTMLElement>;
   private finished = 0;
 
   protected readonly scope = 'dialog';

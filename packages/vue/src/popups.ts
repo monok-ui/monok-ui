@@ -288,8 +288,8 @@ export const dialogProps = {
   title: { type: String, default: undefined },
   /** One or two sentences under the title. */
   description: { type: String, default: undefined },
-  /** Maximum width: 400, 520 or 720 pixels. */
-  size: { type: String as PropType<'sm' | 'md' | 'lg'>, default: 'sm' },
+  /** Maximum width: 400, 520 or 720 pixels. `full` covers the screen. */
+  size: { type: String as PropType<'sm' | 'md' | 'lg' | 'full'>, default: 'sm' },
   /** `sheet` attaches the panel to the bottom edge. */
   presentation: { type: String as PropType<DialogPresentation>, default: 'dialog' },
   /** Shows the close button in the corner. */
@@ -319,7 +319,8 @@ export const MkDialog = defineComponent({
   name: 'MkDialog',
   inheritAttrs: false,
   props: dialogProps,
-  emits: ['update:open', 'openChange'],
+  /** `panel` tells the sheet that its element is there. */
+  emits: ['update:open', 'openChange', 'panel'],
   slots: dialogSlots,
   setup(props, { attrs, emit, slots }) {
     const generatedId = useId();
@@ -377,6 +378,7 @@ export const MkDialog = defineComponent({
                   mergeProps(toVueProps(parts.content), attrs, {
                     'data-size': props.size,
                     ref: elementRef(content),
+                    onVnodeMounted: () => content.value && emit('panel', content.value),
                   }),
                   [
                     isShown(title) ? h('h2', toVueProps(parts.title), [title]) : null,

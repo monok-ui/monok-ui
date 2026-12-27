@@ -365,6 +365,34 @@ export function createPullToRefreshControl(config: {
     }
   };
 
+  /**
+   * A touch belongs to the browser as soon as it scrolls. Only this listener can keep it, and only
+   * when the finger goes down from the very top.
+   */
+  let touch: { x: number; y: number; ours: boolean | null } | null = null;
+  const onTouchStart = (event: TouchEvent) => {
+    const at = event.touches[0];
+    const usable = !disabled && event.touches.length === 1 && getScrollTop() <= 0 && !machine.getSnapshot().refreshing;
+    touch = usable && at ? { x: at.clientX, y: at.clientY, ours: null } : null;
+  };
+  const onTouchMove = (event: TouchEvent) => {
+    const at = event.touches[0];
+    if (!touch || !at) return;
+    const [dx, dy] = [at.clientX - touch.x, at.clientY - touch.y];
+    if (touch.ours === null && dx === 0 && dy === 0) return;
+    touch.ours ??= dy > 0 && dy > Math.abs(dx);
+    if (touch.ours && event.cancelable) event.preventDefault();
+  };
+  let touched: HTMLElement | null = null;
+  const listen = (el: HTMLElement | null) => {
+    if (el === touched) return;
+    touched?.removeEventListener('touchstart', onTouchStart);
+    touched?.removeEventListener('touchmove', onTouchMove);
+    touched = el;
+    el?.addEventListener('touchstart', onTouchStart, { passive: true });
+    el?.addEventListener('touchmove', onTouchMove, { passive: false });
+  };
+
   return {
     getSnapshot: () => machine.getSnapshot(),
     setDisabled(next: boolean) {
@@ -379,12 +407,14 @@ export function createPullToRefreshControl(config: {
       rootEl = elements.root;
       contentEl = elements.content;
       indicatorEl = elements.indicator;
+      listen(rootEl);
       syncInlineStyles(machine.getSnapshot(), false);
     },
     triggerRefresh: triggerByButton,
     activate() {
       if (!unmounted && !machine.isDestroyed()) return;
       unmounted = false;
+      listen(rootEl);
       if (machine.isDestroyed()) {
         machine.revive({
           thresholdPx: PTR_TRIGGER_DISTANCE,
@@ -400,6 +430,7 @@ export function createPullToRefreshControl(config: {
     },
     destroy() {
       unmounted = true;
+      listen(null);
       refreshSeq += 1;
       unsubscribe();
       machine.destroy();

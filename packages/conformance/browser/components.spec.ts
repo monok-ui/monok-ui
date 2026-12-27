@@ -1802,6 +1802,60 @@ test.describe('SwipeActions', () => {
   });
 });
 
+test.describe('Sheet with heights', () => {
+  test('is dragged to another height, and down until it closes', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openScene(page, 'sheet');
+    await page.getByRole('button', { name: 'Open places' }).click();
+    const sheet = page.getByRole('dialog', { name: 'Places' });
+    const height = () => sheet.evaluate((element) => Math.round(element.getBoundingClientRect().height));
+    await expect.poll(height).toBe(280);
+    const drag = async (by: number) => {
+      const box = (await sheet.boundingBox())!;
+      const [x, y] = [box.x + box.width / 2, box.y + 10];
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x, y + by, { steps: 10 });
+      // It rests, so that the distance decides and not the speed.
+      await page.waitForTimeout(120);
+      await page.mouse.up();
+    };
+    await drag(-230);
+    await expect.poll(height).toBe(560);
+    await drag(60);
+    await expect.poll(height).toBe(560);
+    await drag(260);
+    await expect.poll(height).toBe(280);
+    await drag(200);
+    await expect(sheet).toHaveCount(0);
+    await expect(log(page)).toHaveText('places:true|detent:1|detent:0|places:false');
+  });
+
+  test('changes its height with the keyboard', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openScene(page, 'sheet');
+    await page.getByRole('button', { name: 'Open places' }).click();
+    const grabber = page.getByRole('slider', { name: 'Height of the panel' });
+    await grabber.focus();
+    await expect(grabber).toHaveAttribute('aria-valuenow', '1');
+    await page.keyboard.press('ArrowUp');
+    await expect(grabber).toHaveAttribute('aria-valuenow', '2');
+    await page.keyboard.press('ArrowUp');
+    await page.keyboard.press('Home');
+    await expect(grabber).toHaveAttribute('aria-valuenow', '1');
+    await expect(log(page)).toHaveText('places:true|detent:1|detent:0');
+  });
+
+  test('a full dialog covers the screen', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openScene(page, 'sheet');
+    await page.getByRole('button', { name: 'Open full' }).click();
+    const box = (await page.getByRole('dialog', { name: 'Whole screen' }).boundingBox())!;
+    expect([box.x, box.y, box.height]).toEqual([0, 0, 700]);
+    expect(box.width).toBeGreaterThanOrEqual(985);
+  });
+});
+
 test.describe('ActionSheet', () => {
   test('opens from trigger, selects action, skips disabled, closes with Cancel, Escape, and backdrop', async ({ page }) => {
     await openScene(page, 'actions');

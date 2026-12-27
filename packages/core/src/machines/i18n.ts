@@ -64,6 +64,7 @@ export interface MonokMessages {
   commands: string;
   commandPlaceholder: string;
   back: string;
+  sheetHeight: string;
   send: string;
   messagePlaceholder: string;
   messagesLabel: string;
@@ -150,6 +151,7 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     commands: 'Commands',
     commandPlaceholder: 'Type a command or search',
     back: 'Back',
+    sheetHeight: 'Height of the panel',
     send: 'Send',
     messagePlaceholder: 'Message',
     messagesLabel: 'Messages',
@@ -231,6 +233,7 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     commands: '命令',
     commandPlaceholder: '输入命令或搜索',
     back: '返回',
+    sheetHeight: '面板高度',
     send: '发送',
     messagePlaceholder: '信息',
     messagesLabel: '消息',
@@ -313,6 +316,7 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     commands: 'الأوامر',
     commandPlaceholder: 'اكتب أمرًا أو ابحث',
     back: 'رجوع',
+    sheetHeight: 'ارتفاع اللوحة',
     send: 'إرسال',
     messagePlaceholder: 'رسالة',
     messagesLabel: 'الرسائل',

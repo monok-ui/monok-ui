@@ -20,7 +20,9 @@ import {
 } from '@monok-ui/core';
 import {
   bindHotkeys,
+  bindSheetDrag,
   connectHoverCard,
+  connectSheetGrabber,
   createCommandPaletteControl,
   createContextMenuArea,
   createMenuControl,
@@ -31,6 +33,8 @@ import {
   type DomPartProps,
   type FloatingPoint,
   type PopupOptions,
+  type SheetDrag,
+  type SheetDragOptions,
   type SheetSide,
 } from '@monok-ui/dom';
 import { MkButtonComponent } from './button.js';
@@ -56,10 +60,56 @@ export type { SheetSide };
 export class MkSheetComponent extends MkDialogComponent {
   /** Edge of the screen it slides in from. `start` and `end` follow the reading direction. */
   @Input() side: SheetSide = 'end';
+  /** Lets a sheet at the bottom be dragged down to close it. On by default with `detents`. */
+  @Input() draggable?: boolean;
+  /** Heights a sheet at the bottom can be dragged to, from low to high: parts of the screen up to 1, or pixels. */
+  @Input() detents: readonly number[] = [];
+  /** Height, as a position in `detents`. Use with `[(detent)]`. */
+  @Input() detent?: number;
+  /** Height it opens with. */
+  @Input({ transform: numberAttribute }) defaultDetent = 0;
+  @Output() readonly detentChange = new EventEmitter<number>();
 
   override presentation = 'sheet' as const;
   override presenceMode = 'animated' as const;
   protected override readonly view = { side: () => this.side };
+  private readonly own = signal<number | undefined>(undefined);
+  private drag: { panel: HTMLElement; bound: SheetDrag } | null = null;
+
+  private readonly index = () =>
+    Math.min(this.detent ?? this.own() ?? this.defaultDetent, Math.max(0, this.detents.length - 1));
+
+  protected override grabber(): DomPartProps | null {
+    if (!(this.draggable ?? this.detents.length > 0) || this.side !== 'bottom') return null;
+    return connectSheetGrabber({ label: this.messages().sheetHeight, index: this.index(), count: this.detents.length });
+  }
+
+  protected override onRendered(): void {
+    super.onRendered();
+    const panel = this.grabber() ? this.content?.nativeElement : undefined;
+    if (this.drag && this.drag.panel !== panel) {
+      this.drag.bound.destroy();
+      this.drag = null;
+    }
+    if (!panel) return;
+    const options: SheetDragOptions = {
+      detents: this.detents,
+      index: this.index(),
+      dismissible: this.closeOnBackdrop,
+      onIndexChange: (index) => {
+        this.own.set(index);
+        this.detentChange.emit(index);
+      },
+      onDismiss: () => this.close(),
+    };
+    if (this.drag) this.drag.bound.update(options);
+    else this.drag = { panel, bound: bindSheetDrag(panel, options) };
+  }
+
+  override ngOnDestroy(): void {
+    this.drag?.bound.destroy();
+    super.ngOnDestroy();
+  }
 }
 
 /** A question that has to be answered before anything else. */

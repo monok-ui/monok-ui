@@ -730,7 +730,7 @@ class AlertDialogScene extends Scene {
 
 @Component({
   selector: 'scene-sheet',
-  imports: [MkButtonComponent, MkInputComponent, MkSheetComponent, MkSlotDirective, MkTriggerDirective],
+  imports: [MkButtonComponent, MkDialogComponent, MkInputComponent, MkSheetComponent, MkSlotDirective, MkTriggerDirective],
   template: `
     <div style="height: 1600px">
       @for (side of sides; track side) {
@@ -753,12 +753,18 @@ class AlertDialogScene extends Scene {
           </ng-template>
         </mk-sheet>
       }
+      <mk-sheet side="bottom" title="Places" [detents]="heights" (detentChange)="add('detent:' + $event)" (openChange)="add('places:' + $event)">
+        <mk-button mkTrigger>Open places</mk-button>
+        Nearby
+      </mk-sheet>
+      <mk-dialog size="full" title="Whole screen"><mk-button mkTrigger>Open full</mk-button></mk-dialog>
       ${LOG}
     </div>
   `,
 })
 class SheetScene extends Scene {
   readonly sides = ['start', 'end', 'top', 'bottom'] as const;
+  readonly heights = [0.4, 0.8];
 }
 
 @Component({

@@ -9,7 +9,9 @@ import {
 } from '@monok-ui/core';
 import {
   bindHotkeys,
+  bindSheetDrag,
   connectHoverCard,
+  connectSheetGrabber,
   createCommandPaletteControl,
   createContextMenuArea,
   createMenuControl,
@@ -47,12 +49,49 @@ export const MkSheet = defineComponent({
     ...sheetProps,
     /** Edge of the screen it slides in from. `start` and `end` follow the reading direction. */
     side: { type: String as PropType<SheetSide>, default: 'end' },
+    /** Lets a sheet at the bottom be dragged down to close it. On by default with `detents`. */
+    draggable: { type: Boolean, default: undefined },
+    /** Heights a sheet at the bottom can be dragged to, from low to high: parts of the screen up to 1, or pixels. */
+    detents: { type: Array as PropType<readonly number[]>, default: () => [] },
+    /** Height, as a position in `detents`. Use with `v-model:detent`. */
+    detent: { type: Number, default: undefined },
+    /** Height it opens with. */
+    defaultDetent: { type: Number, default: 0 },
   },
-  emits: ['update:open', 'openChange'],
+  emits: ['update:open', 'openChange', 'update:detent'],
   slots: dialogSlots,
   setup(props, { attrs, emit, slots }) {
+    const messages = useMessages();
+    const own = ref(props.defaultDetent);
+    const panel = shallowRef<HTMLElement | null>(null);
+    let close = () => {};
+    const drags = computed(() => (props.draggable ?? props.detents.length > 0) && props.side === 'bottom');
+    const index = computed(() => Math.min(props.detent ?? own.value, Math.max(0, props.detents.length - 1)));
+    const options = computed(() => ({
+      detents: props.detents,
+      index: index.value,
+      dismissible: props.closeOnBackdrop,
+      onIndexChange: (next: number) => {
+        own.value = next;
+        emit('update:detent', next);
+      },
+      onDismiss: () => close(),
+    }));
+    watch(
+      [panel, drags] as const,
+      ([element, on], _before, onCleanup) => {
+        if (!element || !on) return;
+        const drag = bindSheetDrag(element, options.value);
+        const stop = watch(options, (next) => drag.update(next), { flush: 'post' });
+        onCleanup(() => {
+          stop();
+          drag.destroy();
+        });
+      },
+      { flush: 'post' }
+    );
     return () => {
-      const { side, ...rest } = props;
+      const { side, draggable: _draggable, detents, detent: _detent, defaultDetent: _defaultDetent, ...rest } = props;
       return h(
         MkDialog,
         {
@@ -63,8 +102,16 @@ export const MkSheet = defineComponent({
           'data-side': side,
           'onUpdate:open': (open: boolean) => emit('update:open', open),
           onOpenChange: (open: boolean, reason?: DialogDismissReason) => emit('openChange', open, reason),
+          onPanel: (element: HTMLElement) => (panel.value = element),
         },
-        slots
+        {
+          ...slots,
+          default: (scope: { close: () => void }) => {
+            close = scope.close;
+            const grabber = connectSheetGrabber({ label: messages().sheetHeight, index: index.value, count: detents.length });
+            return [drags.value ? h('div', toVueProps(grabber)) : null, slots.default?.(scope)];
+          },
+        }
       );
     };
   },

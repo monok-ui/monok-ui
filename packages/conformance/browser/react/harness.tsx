@@ -377,6 +377,17 @@ const scenes: Record<string, () => React.ReactElement> = {
             {side === 'end' ? <div style={{ height: 1200 }}>Long content</div> : null}
           </Sheet>
         ))}
+        <Sheet
+          side="bottom"
+          title="Places"
+          detents={[0.4, 0.8]}
+          trigger={<Button>Open places</Button>}
+          onDetentChange={(index) => add(`detent:${index}`)}
+          onOpenChange={(open) => add(`places:${open}`)}
+        >
+          Nearby
+        </Sheet>
+        <Dialog size="full" title="Whole screen" trigger={<Button>Open full</Button>} />
         <Log entries={log} />
       </div>
     );

@@ -36,8 +36,8 @@ export interface DialogProps
   defaultOpen?: boolean;
   /** Called when the dialog opens or closes, with the reason for closing. */
   onOpenChange?: (open: boolean, reason?: DialogDismissReason) => void;
-  /** Maximum width: 400, 520 or 720 pixels. */
-  size?: 'sm' | 'md' | 'lg';
+  /** Maximum width: 400, 520 or 720 pixels. `full` covers the screen. */
+  size?: 'sm' | 'md' | 'lg' | 'full';
   /** `sheet` attaches the panel to the bottom edge. */
   presentation?: DialogPresentation;
   /** Shows the close button in the corner. */
