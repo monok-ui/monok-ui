@@ -48,7 +48,7 @@ export interface RnAnimatedLike {
       mass?: number;
       useNativeDriver?: boolean;
     }
-  ) => { start: (cb?: () => void) => void };
+  ) => { start: (cb?: (result?: { finished: boolean }) => void) => void };
 }
 
 export interface RnPanGestureState {

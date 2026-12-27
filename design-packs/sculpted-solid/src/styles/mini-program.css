@@ -621,6 +621,12 @@
   position: absolute;
   top: 6px;
   right: 8px;
+  left: auto;
+  width: auto;
+  height: auto;
+  margin: 0;
+  clip-path: none;
+  translate: none;
   z-index: 3;
   display: flex;
   align-items: center;

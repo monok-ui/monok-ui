@@ -14,6 +14,20 @@ export function usePopupStyles() {
   return useMemo(() => nativeDesign.popup(tokens), [nativeDesign, tokens]);
 }
 
+/** The shadow stays on the outer view, where nothing cuts it off. The light along the edge goes over the blur. */
+function splitShadow(boxShadow: unknown): { light?: string; shadow?: string } {
+  const all = String(boxShadow ?? '').split(/,(?![^(]*\))/).map((it) => it.trim()).filter(Boolean);
+  const join = (light: boolean) => all.filter((it) => it.startsWith('inset') === light).join(', ') || undefined;
+  return { light: join(true), shadow: join(false) };
+}
+
+/** Clears what `Backing` draws from the style of the outer view. */
+function overBacking(style: NativeStyle): NativeStyle {
+  const face: NativeStyle = { ...style, backgroundColor: 'transparent' };
+  if (style.boxShadow) face.boxShadow = splitShadow(style.boxShadow).shadow;
+  return face;
+}
+
 /** The blur under a floating part, with the color and the edge of the design over it. */
 function Backing({ style }: { style: NativeStyle }) {
   const { View } = getRnPrimitives();
@@ -29,7 +43,7 @@ function Backing({ style }: { style: NativeStyle }) {
       style={{ ...FILL, borderRadius, overflow: 'hidden', backgroundColor: blurs ? undefined : tokens.colors.surface }}
     >
       {blurs ? nativeDesign.renderBlur({ target: blurTargetRef, mode }) : null}
-      <View style={{ ...FILL, borderRadius, backgroundColor, boxShadow }} />
+      <View style={{ ...FILL, borderRadius, backgroundColor, boxShadow: splitShadow(boxShadow).light }} />
     </View>
   );
 }
@@ -40,7 +54,7 @@ export function Bar({ style, children, ...rest }: { style?: NativeStyle; childre
   const AnimatedView = getAnimatedView();
   const face: NativeStyle = { borderRadius: 9999, ...(nativeDesign.bar ?? ((it) => nativeDesign.popup(it).panel))(tokens), ...style };
   return (
-    <AnimatedView collapsable={false} {...rest} style={nativeDesign.renderBlur ? { ...face, backgroundColor: 'transparent' } : face}>
+    <AnimatedView collapsable={false} {...rest} style={nativeDesign.renderBlur ? overBacking(face) : face}>
       <Backing style={face} />
       {children}
     </AnimatedView>
@@ -83,8 +97,7 @@ export function Panel({
   const { nativeDesign } = useMonokNative();
   const AnimatedView = getAnimatedView();
   const entrance = useEntrance(enterFrom, ready);
-  const face: NativeStyle = { ...entrance, ...style };
-  if (nativeDesign.renderBlur) face.backgroundColor = 'transparent';
+  const face: NativeStyle = { ...entrance, ...(nativeDesign.renderBlur ? overBacking(style) : style) };
   // Until it is placed, the caller keeps it invisible.
   if (ready !== false && entrance) face.opacity = entrance.opacity;
   return (

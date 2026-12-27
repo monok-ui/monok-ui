@@ -121,7 +121,8 @@ test('PullToRefresh refreshes via button', async ({ page }) => {
 test('Notification opens, presses, and dismisses', async ({ page }) => {
   await openScene(page, 'notification');
   await page.getByRole('button', { name: 'Show notification' }).tap();
-  await expect(page.getByText('Build passed')).toBeVisible();
+  await page.getByText('Build passed').tap();
+  await expect(log(page)).toHaveText('notif-press');
   await page.getByRole('button', { name: 'Close' }).tap();
   await expect(page.getByText('Build passed')).toHaveCount(0);
 });

@@ -47,9 +47,9 @@ export interface MkChipProps {
   interactive?: boolean;
   /** Shows a remove button beside the label. */
   removable?: boolean;
-  /** Callback run with the next selected state on tap. */
+  /** Runs with the next selected state on tap. Also as `@selected-change`. */
   onSelectedChange?: (selected: boolean) => void;
-  /** Callback run when the remove button is tapped. */
+  /** Runs when the remove button is tapped, and shows that button. Also as `@remove`. */
   onRemove?: () => void;
   /** Disables toggling and removing the chip. */
   disabled?: boolean;
@@ -67,8 +67,6 @@ const props = withDefaults(defineProps<MkChipProps>(), {
 
 const emit = defineEmits<{
   (e: 'update:selected', selected: boolean): void;
-  (e: 'selected-change', selected: boolean): void;
-  (e: 'remove'): void;
 }>();
 
 const isInteractive = computed(() => props.interactive ?? Boolean(props.onSelectedChange));
@@ -99,12 +97,10 @@ const onToggle = () => {
   const next = !props.selected;
   props.onSelectedChange?.(next);
   emit('update:selected', next);
-  emit('selected-change', next);
 };
 
 const onRemoveClick = () => {
   if (!isRemovable.value || props.disabled) return;
   props.onRemove?.();
-  emit('remove');
 };
 </script>

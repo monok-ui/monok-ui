@@ -111,12 +111,12 @@ test('Pagination, Stepper, Table, Breadcrumb and Accordion work', async ({ page 
   await expect(log(page)).toContainText('acc:two');
 });
 
-test('scenes pass axe in light mode', async ({ page }) => {
-  for (const scene of ['forms-text', 'forms-choice', 'forms-slider', 'forms-date', 'forms-upload', 'display', 'commands', 'data']) {
+for (const scene of ['forms-text', 'forms-choice', 'forms-slider', 'forms-date', 'forms-upload', 'display', 'commands', 'data']) {
+  test(`axe light mode: ${scene}`, async ({ page }) => {
     await openScene(page, scene, '&mode=light');
-    const result = await new AxeBuilder({ page })
+    const { violations } = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
-    expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.html.slice(0, 120)).join(' ; ')}`), `axe violations in ${scene}`).toEqual([]);
-  }
-});
+    expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.html.slice(0, 120)).join(' ; ')}`)).toEqual([]);
+  });
+}

@@ -202,30 +202,25 @@ const miniProgram = [
   'dialog',
   'tabs',
   'toast',
-  // Bars and lists
   'bars',
   'tab-bar',
   'search-field',
   'list',
   'sidebar',
   'chip',
-  // Touch
   'swipe-actions',
   'action-sheet',
   'page-control',
   'pull-to-refresh',
   'notification',
-  // Wheels and chat
   'wheel-picker',
   'message-list',
   'message-bar',
-  // Rest
   'reorder-list',
   'color-well',
   'fab',
   'tip',
   'list-index',
-  // Block 5
   'slider',
   'radio-group',
   'textarea',
@@ -246,16 +241,12 @@ const miniProgram = [
 
 /** `a:is(b, c)` as `ab, ac`, because mini-programs cannot be relied on to know `:is()`. */
 function expandIs(css: string): string {
-  const rule = /([^{}();,]*):is\(([^()]*)\)([^{}(),]*)(?=[,{])/;
+  // An option may hold one more pair of brackets, as in `:is(a:not(b), c)`.
+  const rule = /([^{}();,]*):is\(((?:[^()]|\([^()]*\))*)\)([^{}(),]*(?:\([^()]*\)[^{}(),]*)*)(?=[,{])/;
   let out = css;
-  for (let pass = 0; pass < 4; pass += 1) {
-    let changed = false;
-    for (let match = rule.exec(out); match; match = rule.exec(out)) {
-      const [all, before, options, after] = match as unknown as [string, string, string, string];
-      out = out.replace(all, () => options.split(',').map((it) => `${before}${it.trim()}${after}`).join(','));
-      changed = true;
-    }
-    if (!changed) break;
+  for (let match = rule.exec(out); match; match = rule.exec(out)) {
+    const [all, before, options, after] = match as unknown as [string, string, string, string];
+    out = out.replace(all, () => options.split(/,(?![^()]*\))/).map((it) => `${before}${it.trim()}${after}`).join(','));
   }
   return out;
 }

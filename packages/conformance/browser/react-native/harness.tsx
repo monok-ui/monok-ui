@@ -180,7 +180,7 @@ const glass = liquidGlass({
     <View style={{ position: 'absolute', inset: 0, backdropFilter: 'blur(16px) saturate(1.8)' } as object} />
   ),
 });
-const design = params.get('design') === 'glass' ? glass : undefined;
+const design = params.get('design') !== 'glass' ? undefined : params.get('blur') === 'none' ? liquidGlass() : glass;
 const Scene = scenes[params.get('scene') ?? 'controls']!;
 
 createRoot(document.getElementById('root')!).render(

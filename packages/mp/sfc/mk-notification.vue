@@ -131,7 +131,6 @@ const props = withDefaults(defineProps<MkNotificationProps>(), {
 
 const emit = defineEmits<{
   (e: 'update:open', open: boolean): void;
-  (e: 'press'): void;
 }>();
 
 const ownOpen = ref(props.defaultOpen);
@@ -270,6 +269,5 @@ function onTap() {
     return;
   }
   props.onPress?.();
-  emit('press');
 }
 </script>

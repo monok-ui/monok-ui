@@ -14,7 +14,10 @@ export function getAnimatedView() {
 
 function moveTo(value: RnAnimatedValueLike, toValue: number, spring: Spring, done?: () => void): void {
   const { Animated, Platform } = getRnPrimitives();
-  Animated?.spring?.(value, { toValue, ...spring, useNativeDriver: Platform.OS !== 'web' }).start(done);
+  Animated?.spring?.(value, { toValue, ...spring, useNativeDriver: Platform.OS !== 'web' }).start(
+    // A spring that is stopped halfway has not arrived.
+    done && ((result) => result?.finished !== false && done())
+  );
 }
 
 /** Moves the `transform` of a style with a spring when it changes. Without a spring it jumps. */
@@ -42,6 +45,7 @@ export function useSpringStyle(style: NativeStyle, spring: Spring | undefined): 
       else moveTo(known.value, to, spring!);
     }
   });
+  useEffect(() => () => values.forEach(({ value }) => value.stopAnimation?.()), [values]);
   if (!moves) return style;
   return { ...style, transform: steps.map(([name]) => ({ [name]: values.get(name)!.value })) };
 }
@@ -57,10 +61,18 @@ export function useEntrance(from: number, ready = true): NativeStyle | undefined
   }
   useEffect(() => {
     if (!ready || !values.current || !spring) return;
+    if (reduceMotion) values.current.scale.setValue(1);
     // The fade ends well before the growth does.
     moveTo(values.current.opacity, 1, { ...spring, stiffness: spring.stiffness * 3, damping: spring.damping * 2.4 });
-    moveTo(values.current.scale, 1, spring);
-  }, [ready, spring]);
+    if (!reduceMotion) moveTo(values.current.scale, 1, spring);
+  }, [ready, spring, reduceMotion]);
+  useEffect(
+    () => () => {
+      values.current?.opacity.stopAnimation?.();
+      values.current?.scale.stopAnimation?.();
+    },
+    []
+  );
   return values.current ? { opacity: values.current.opacity, transform: [{ scale: values.current.scale }] } : undefined;
 }
 
@@ -106,7 +118,7 @@ export function usePosition(initial: number): Position {
   const spring = tokens.motion.bouncy?.rn;
   const latest = useRef({ spring, reduceMotion });
   latest.current = { spring, reduceMotion };
-  return useMemo(() => {
+  const position = useMemo((): Position => {
     const { Animated } = getRnPrimitives();
     const value = Animated ? new Animated.Value(initial) : undefined;
     let last = initial;
@@ -129,6 +141,8 @@ export function usePosition(initial: number): Position {
       },
     };
   }, []);
+  useEffect(() => () => position.hold(() => undefined), [position]);
+  return position;
 }
 
 export interface PanHandlers {

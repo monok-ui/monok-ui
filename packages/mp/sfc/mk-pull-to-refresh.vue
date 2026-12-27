@@ -56,8 +56,6 @@ const props = withDefaults(defineProps<MkPullToRefreshProps>(), {
   height: '320px',
 });
 
-const emit = defineEmits<{ (e: 'refresh'): void }>();
-
 let seq = 0;
 let alive = true;
 let scrollTop = 0;
@@ -68,7 +66,6 @@ const pulling = ref(false);
 
 const runRefresh = async () => {
   const current = ++seq;
-  emit('refresh');
   try {
     await props.onRefresh();
   } finally {
