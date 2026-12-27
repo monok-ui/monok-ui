@@ -1,4 +1,4 @@
-import React, { cloneElement, isValidElement, useId, useRef, type ReactElement, type ReactNode } from 'react';
+import React, { cloneElement, isValidElement, useId, useMemo, useRef, useState, type ReactElement, type ReactNode } from 'react';
 import {
   createDialogMachine,
   createMenuMachine,
@@ -10,7 +10,8 @@ import {
   type MenuItemSpec,
 } from '@monok-ui/core';
 import { hiddenFromReaders } from './internal/accessibility.js';
-import { CrossIcon } from './internal/icons.js';
+import { ChevronLeftIcon, ChevronRightIcon, CrossIcon } from './internal/icons.js';
+import { useLook } from './internal/look.js';
 import { getAnimatedView, useEntrance } from './internal/motion.js';
 import { AnchoredPopup, FILL, Panel, Portal, useBackButton, useModal, usePopupStyles } from './internal/popup.js';
 import { useMonokNative, useRnMachine } from './provider.js';
@@ -69,18 +70,45 @@ export interface NativeMenuItem extends MenuItemSpec {
   onSelect?: () => void;
 }
 
+export interface NativeMenuSubmenu {
+  type: 'submenu';
+  /** Identifies the submenu. */
+  id: string;
+  /** Label of the row that opens the submenu. */
+  label: string;
+  /** Optional leading icon. */
+  icon?: ReactNode;
+  /** Disables opening the submenu. */
+  disabled?: boolean;
+  /** Entries shown when this submenu is opened. */
+  items: NativeMenuEntry[];
+}
+
 export type NativeMenuEntry =
   | NativeMenuItem
+  | NativeMenuSubmenu
   | { type: 'separator' }
   | { type: 'label'; label: string };
 
 const isAction = (entry: NativeMenuEntry): entry is NativeMenuItem =>
-  entry.type !== 'separator' && entry.type !== 'label';
+  entry.type !== 'separator' && entry.type !== 'label' && entry.type !== 'submenu';
+
+function resolveLevel(root: NativeMenuEntry[], path: string[]): { items: NativeMenuEntry[]; parentLabel?: string } {
+  let items = root;
+  let parentLabel: string | undefined;
+  for (const id of path) {
+    const match = items.find((entry): entry is NativeMenuSubmenu => entry.type === 'submenu' && entry.id === id);
+    if (!match) break;
+    parentLabel = match.label;
+    items = match.items;
+  }
+  return { items, parentLabel };
+}
 
 export interface NativeDropdownMenuProps extends OpenProps, PlacementProps {
   /** The button that opens the menu. */
   trigger: ReactNode;
-  /** Actions, separators and section labels. */
+  /** Actions, submenus, separators and section labels. */
   items: NativeMenuEntry[];
   /** Called with the chosen item, after its own `onSelect`. */
   onSelect?: (item: NativeMenuItem) => void;
@@ -96,19 +124,33 @@ export function DropdownMenu({
 }: NativeDropdownMenuProps) {
   const { View, Pressable, Text } = getRnPrimitives();
   const { haptics, messages } = useMonokNative();
+  const look = useLook();
   const styles = usePopupStyles();
   const anchorRef = useRef<RnMeasurable | null>(null);
+  const [path, setPath] = useState<string[]>([]);
+  const level = useMemo(() => resolveLevel(items, path), [items, path]);
+  const actions = useMemo(() => level.items.filter(isAction), [level.items]);
   const [snapshot, send] = useRnMachine(createMenuMachine, {
     ...openProps,
-    items: items.filter(isAction),
+    items: actions,
+    onOpenChange: (next) => {
+      if (!next) setPath([]);
+      openProps.onOpenChange?.(next);
+    },
     onSelect: (item) => {
       const action = item as NativeMenuItem;
       action.onSelect?.();
       onSelect?.(action);
     },
   });
-  const close = () => send({ type: 'CLOSE' });
-  useBackButton(snapshot.open, close);
+  const close = () => {
+    setPath([]);
+    send({ type: 'CLOSE' });
+  };
+  useBackButton(snapshot.open, () => {
+    if (path.length > 0) setPath((prev) => prev.slice(0, -1));
+    else close();
+  });
 
   return (
     <>
@@ -129,40 +171,92 @@ export function DropdownMenu({
           enterFrom={0.4}
           panelProps={{ role: 'menu', style: { padding: 5, minWidth: 200 } }}
         >
-          {() =>
-            items.map((entry, index) => {
-              if (entry.type === 'separator') return <View key={index} style={styles.separator} />;
-              if (entry.type === 'label') {
+          {() => (
+            <>
+              {path.length > 0 ? (
+                <>
+                  <Pressable
+                    role="menuitem"
+                    aria-label={messages.back}
+                    accessibilityLabel={messages.back}
+                    onPress={() => {
+                      haptics?.selection?.();
+                      setPath((prev) => prev.slice(0, -1));
+                    }}
+                    style={({ pressed }: { pressed: boolean }) => ({
+                      ...styles.row,
+                      ...(pressed ? styles.rowActive : undefined),
+                      minHeight: 44,
+                    })}
+                  >
+                    <ChevronLeftIcon color={look.colors.secondary} size={13} />
+                    <Text style={{ ...styles.rowText, fontWeight: '600' }}>
+                      {level.parentLabel ?? messages.back}
+                    </Text>
+                  </Pressable>
+                  <View style={styles.separator} />
+                </>
+              ) : null}
+              {level.items.map((entry, index) => {
+                if (entry.type === 'separator') return <View key={index} style={styles.separator} />;
+                if (entry.type === 'label') {
+                  return (
+                    <Text key={index} style={{ ...styles.secondary, paddingHorizontal: 12, paddingTop: 8 }}>
+                      {entry.label}
+                    </Text>
+                  );
+                }
+                if (entry.type === 'submenu') {
+                  return (
+                    <Pressable
+                      key={entry.id}
+                      role="menuitem"
+                      aria-haspopup="menu"
+                      aria-disabled={entry.disabled || undefined}
+                      disabled={entry.disabled}
+                      onPress={() => {
+                        haptics?.selection?.();
+                        setPath((prev) => [...prev, entry.id]);
+                      }}
+                      style={({ pressed }: { pressed: boolean }) => ({
+                        ...styles.row,
+                        ...(pressed ? styles.rowActive : undefined),
+                        minHeight: 44,
+                        opacity: entry.disabled ? 0.45 : 1,
+                      })}
+                    >
+                      {entry.icon}
+                      <Text style={{ ...styles.rowText, flex: 1 }}>{entry.label}</Text>
+                      <ChevronRightIcon color={look.colors.secondary} size={13} />
+                    </Pressable>
+                  );
+                }
                 return (
-                  <Text key={index} style={{ ...styles.secondary, paddingHorizontal: 12, paddingTop: 8 }}>
-                    {entry.label}
-                  </Text>
+                  <Pressable
+                    key={entry.id}
+                    role="menuitem"
+                    aria-disabled={entry.disabled || undefined}
+                    disabled={entry.disabled}
+                    onPress={() => {
+                      haptics?.selection?.();
+                      send({ type: 'SELECT', id: entry.id });
+                    }}
+                    style={({ pressed }: { pressed: boolean }) => ({
+                      ...styles.row,
+                      ...(pressed ? styles.rowActive : undefined),
+                      minHeight: 44,
+                      opacity: entry.disabled ? 0.45 : 1,
+                    })}
+                  >
+                    {entry.icon}
+                    <Text style={{ ...styles.rowText, ...(entry.destructive ? styles.danger : undefined) }}>
+                      {entry.label}
+                    </Text>
+                  </Pressable>
                 );
-              }
-              return (
-                <Pressable
-                  key={entry.id}
-                  role="menuitem"
-                  aria-disabled={entry.disabled || undefined}
-                  disabled={entry.disabled}
-                  onPress={() => {
-                    haptics?.selection?.();
-                    send({ type: 'SELECT', id: entry.id });
-                  }}
-                  style={({ pressed }: { pressed: boolean }) => ({
-                    ...styles.row,
-                    ...(pressed ? styles.rowActive : undefined),
-                    opacity: entry.disabled ? 0.45 : 1,
-                  })}
-                >
-                  {entry.icon}
-                  <Text style={{ ...styles.rowText, ...(entry.destructive ? styles.danger : undefined) }}>
-                    {entry.label}
-                  </Text>
-                </Pressable>
-              );
-            })
-          }
+              })}
+            </>
+          )}
         </AnchoredPopup>
       ) : null}
     </>
@@ -293,6 +387,8 @@ export interface NativeDialogProps {
   children?: SlotContent;
   /** Action row at the bottom. A function receives `close`. */
   footer?: SlotContent;
+  /** Maximum width: 400, 520 or 720 pixels. `full` covers the screen. */
+  size?: 'sm' | 'md' | 'lg' | 'full';
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean, reason?: DialogDismissReason) => void;
@@ -308,18 +404,22 @@ export function Dialog({
   description,
   children,
   footer,
+  size = 'sm',
   closeButton = true,
   closeOnBackdrop = true,
   ...openProps
 }: NativeDialogProps) {
   const { View, Pressable, Text, ScrollView } = getRnPrimitives();
-  const { tokens, messages } = useMonokNative();
+  const { tokens, messages, insets } = useMonokNative();
+  const look = useLook();
   const styles = usePopupStyles();
   const [snapshot, send] = useRnMachine(createDialogMachine, { ...openProps, closeOnBackdrop });
   const close = () => send({ type: 'REQUEST_CLOSE', reason: 'close-trigger' });
   useBackButton(snapshot.open, () => send({ type: 'REQUEST_CLOSE', reason: 'back-button' }));
   const covered = useModal(useId(), snapshot.present);
   const Body = ScrollView ?? View;
+  const isFull = size === 'full';
+  const maxWidth = size === 'lg' ? 720 : size === 'md' ? 520 : 440;
 
   return (
     <>
@@ -327,28 +427,47 @@ export function Dialog({
       {snapshot.present ? (
         <Portal>
           <View
-            style={{ ...FILL, justifyContent: 'center', alignItems: 'center', padding: 20 }}
+            style={{ ...FILL, justifyContent: 'center', alignItems: 'center', padding: isFull ? 0 : 20 }}
             data-scope="dialog"
             {...hiddenFromReaders(covered)}
           >
-            <Backdrop color={tokens.colors.backdrop} />
-            <Pressable
-              style={FILL}
-              focusable={false}
-              tabIndex={-1}
-              role="button"
-              aria-label={messages.close}
-              onPress={() => send({ type: 'REQUEST_CLOSE', reason: 'backdrop' })}
-            />
+            {!isFull ? <Backdrop color={tokens.colors.backdrop} /> : null}
+            {!isFull ? (
+              <Pressable
+                style={FILL}
+                focusable={false}
+                tabIndex={-1}
+                role="button"
+                aria-label={messages.close}
+                onPress={() => send({ type: 'REQUEST_CLOSE', reason: 'backdrop' })}
+              />
+            ) : null}
             <Panel
-              enterFrom={1.12}
+              enterFrom={isFull ? 1 : 1.12}
               role="dialog"
               aria-modal
               accessibilityViewIsModal
               aria-label={title}
-              style={{ ...styles.dialog, maxWidth: 440, maxHeight: '100%' }}
+              data-size={size}
+              style={
+                isFull
+                  ? {
+                      ...styles.dialog,
+                      width: '100%',
+                      height: '100%',
+                      maxWidth: undefined,
+                      maxHeight: undefined,
+                      borderRadius: 0,
+                      backgroundColor: look.colors.canvas,
+                      paddingTop: insets.top + 20,
+                      paddingBottom: insets.bottom + 20,
+                      paddingHorizontal: 20,
+                      boxShadow: 'none',
+                    }
+                  : { ...styles.dialog, maxWidth, maxHeight: '100%' }
+              }
             >
-              <Text role="heading" style={{ ...styles.dialogTitle, paddingRight: closeButton ? 36 : 0 }}>
+              <Text role="heading" style={{ ...styles.dialogTitle, paddingEnd: closeButton ? 44 : 0 }}>
                 {title}
               </Text>
               {description ? (
@@ -358,7 +477,7 @@ export function Dialog({
               ) : null}
               {children ? (
                 <Body
-                  style={{ flexGrow: 0, marginTop: 16 }}
+                  style={{ flexGrow: isFull ? 1 : 0, marginTop: 16 }}
                   {...(ScrollView
                     ? { contentContainerStyle: { gap: 16 }, keyboardShouldPersistTaps: 'handled' }
                     : undefined)}
@@ -379,7 +498,12 @@ export function Dialog({
                   aria-label={messages.close}
                   hitSlop={8}
                   onPress={close}
-                  style={{ ...styles.close, position: 'absolute', top: 14, right: 14 }}
+                  style={{
+                    ...styles.close,
+                    position: 'absolute',
+                    top: isFull ? insets.top + 14 : 14,
+                    end: 14,
+                  }}
                 >
                   <CrossIcon color={tokens.colors.fgSecondary} />
                 </Pressable>
