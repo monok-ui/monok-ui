@@ -103,6 +103,7 @@ export interface RnPrimitives {
   Image?: ComponentType<any>;
   Pressable: ComponentType<any>;
   ScrollView?: ComponentType<any>;
+  RefreshControl?: ComponentType<any>;
   Keyboard?: RnKeyboard;
   AccessibilityInfo?: RnAccessibilityInfo;
   Animated?: RnAnimatedLike;
@@ -196,6 +197,7 @@ function tryLoadRealReactNative(): RnPrimitives | null {
           Image: rn.Image,
           Pressable: rn.Pressable,
           ScrollView: rn.ScrollView,
+          RefreshControl: rn.RefreshControl,
           Keyboard: rn.Keyboard,
           AccessibilityInfo: rn.AccessibilityInfo,
           Animated: rn.Animated,

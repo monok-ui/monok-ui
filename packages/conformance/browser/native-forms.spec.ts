@@ -40,7 +40,7 @@ test('Slider updates value on track tap and drag', async ({ page }) => {
   await expect(log(page)).not.toContainText('commit:');
   await expect(slider).not.toHaveAttribute('aria-valuenow', '30');
   await page.mouse.up();
-  await expect(log(page)).toContainText('commit:');
+  await expect(log(page)).toHaveText(/^commit:\d+$/);
 });
 
 test('DatePicker opens calendar, picks a day, and closes', async ({ page }) => {

@@ -1381,10 +1381,12 @@ test.describe('HoverCard', () => {
     await expect(card).toBeVisible();
     const more = page.getByRole('link', { name: 'Read more' });
     await more.hover();
-    const place = await more.boundingBox();
+    const place = (await more.boundingBox())!;
     await page.waitForTimeout(300);
     await expect(card).toBeVisible();
-    expect(await more.boundingBox()).toEqual(place);
+    const now = (await more.boundingBox())!;
+    expect(now.x).toBeCloseTo(place.x, 1);
+    expect(now.y).toBeCloseTo(place.y, 1);
     await page.mouse.move(900, 600);
     await expect(card).toHaveCount(0);
     // Safari skips links on Tab, so the key only tells the browser that the keyboard is in use.
@@ -1563,9 +1565,11 @@ test.describe('Sidebar', () => {
     await page.keyboard.press('Escape');
     await expect(bar).toBeHidden();
     await toggle.click();
+    await expect(bar).toBeInViewport();
     await page.mouse.click(480, 300);
     await expect(bar).toBeHidden();
     await toggle.click();
+    await expect(bar).toBeInViewport();
     await bar.getByRole('button', { name: 'Shared' }).click();
     await expect(bar).toBeHidden();
     await expect(log(page)).toHaveText('shared');

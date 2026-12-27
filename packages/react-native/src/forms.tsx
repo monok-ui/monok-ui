@@ -463,7 +463,6 @@ export function Slider({
       dragStartPx.current = snapshot.ratio * usable;
       setHeld(true);
       haptics?.impactLight?.();
-      send({ type: 'DRAG_START' });
     },
     onMove: (distance) => {
       if (locked) return;
@@ -477,7 +476,6 @@ export function Slider({
       if (locked) return;
       const nextRatio = Math.min(1, Math.max(0, (dragStartPx.current + distance) / usable));
       send({ type: 'SET', value: ratioToValue(nextRatio), commit: true });
-      send({ type: 'DRAG_END' });
     },
   });
 

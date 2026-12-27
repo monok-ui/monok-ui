@@ -193,7 +193,7 @@ export interface PullToRefreshProps {
 }
 
 export function PullToRefresh({ onRefresh, disabled = false, children, style }: PullToRefreshProps) {
-  const { View, ScrollView, Platform } = getRnPrimitives();
+  const { View, ScrollView, RefreshControl, Platform } = getRnPrimitives();
   const { messages, haptics } = useMonokNative();
   const { colors } = useLook();
   const AnimatedView = getAnimatedView();
@@ -278,6 +278,12 @@ export function PullToRefresh({ onRefresh, disabled = false, children, style }: 
         : 0;
 
   const Scroller = ScrollView ?? View;
+  // Android gives a quick pull to its own scroll view before the drag above can take it. The system's
+  // control catches those. Its spinner stays out of sight, because ours is shown.
+  const quickPull =
+    Platform.OS === 'android' && RefreshControl ? (
+      <RefreshControl refreshing={false} enabled={!disabled} progressViewOffset={-400} onRefresh={trigger} />
+    ) : undefined;
 
   return (
     <View
@@ -311,6 +317,7 @@ export function PullToRefresh({ onRefresh, disabled = false, children, style }: 
         <Scroller
           tabIndex={0}
           scrollEventThrottle={16}
+          refreshControl={quickPull}
           onScroll={(event: { nativeEvent?: { contentOffset?: { y?: number } } }) => {
             const y = event?.nativeEvent?.contentOffset?.y ?? 0;
             scrollTopRef.current = y;
