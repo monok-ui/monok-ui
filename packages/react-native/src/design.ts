@@ -50,6 +50,10 @@ export interface NativeDesign {
     active: boolean
   ): { listStyle: NativeStyle; triggerStyle: NativeStyle; triggerTextStyle: NativeStyle };
   card(tokens: DesignPackModeTokens, elevation?: 'default' | 'flat' | 'floating'): NativeStyle;
+  /** Bars and round buttons that float over the page. Without it they look like a popup panel. */
+  bar?(tokens: DesignPackModeTokens): NativeStyle;
+  /** Whether the app moves back while a sheet is open. On by default. */
+  sheetPushesApp?: boolean;
   badge(
     tokens: DesignPackModeTokens,
     tone?: NativeBadgeTone

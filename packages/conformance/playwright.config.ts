@@ -5,7 +5,7 @@ const suites = {
   react: 'components.spec.ts',
   vue: 'components.spec.ts',
   angular: 'components.spec.ts',
-  'react-native': 'native.spec.ts',
+  'react-native': /native[\w-]*\.spec\.ts/,
   wc: 'elements.spec.ts',
 };
 /** Set `MONOK_TEST_PORT` to run the suite in two checkouts at once. It takes this port and the next. */

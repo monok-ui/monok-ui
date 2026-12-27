@@ -32,6 +32,7 @@ export interface RnBackHandler {
 export interface RnAnimatedValueLike {
   setValue(value: number): void;
   getValue?: () => number;
+  interpolate?: (config: { inputRange: number[]; outputRange: Array<number | string>; extrapolate?: 'clamp' | 'extend' }) => unknown;
   stopAnimation?: (done?: (value: number) => void) => void;
 }
 
@@ -53,14 +54,23 @@ export interface RnAnimatedLike {
 export interface RnPanGestureState {
   dx: number;
   dy: number;
+  /** Speed in pixels per millisecond. */
+  vx?: number;
   vy?: number;
+  /** Where the finger went down, and where it is. */
+  x0?: number;
+  y0?: number;
+  moveX?: number;
+  moveY?: number;
 }
 
 export interface RnPanResponderLike {
   create(config: {
     onStartShouldSetPanResponder?: () => boolean;
     onMoveShouldSetPanResponder?: (_ev: unknown, gesture: RnPanGestureState) => boolean;
-    onPanResponderGrant?: () => void;
+    onMoveShouldSetPanResponderCapture?: (_ev: unknown, gesture: RnPanGestureState) => boolean;
+    onPanResponderTerminationRequest?: () => boolean;
+    onPanResponderGrant?: (_ev: unknown, gesture: RnPanGestureState) => void;
     onPanResponderMove?: (_ev: unknown, gesture: RnPanGestureState) => void;
     onPanResponderRelease?: (_ev: unknown, gesture: RnPanGestureState) => void;
     onPanResponderTerminate?: (_ev: unknown, gesture: RnPanGestureState) => void;

@@ -1,8 +1,9 @@
-import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { computeFloatingPosition, type FloatingAlign, type FloatingSide } from '@monok-ui/core';
 import type { NativeStyle } from '../design.js';
 import { useMonokNative } from '../provider.js';
 import { getRnPrimitives, type RnMeasurable } from '../runtime.js';
+import { hiddenFromReaders } from './accessibility.js';
 import { getAnimatedView, useEntrance } from './motion.js';
 
 const FILL = { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 } as const;
@@ -11,6 +12,58 @@ const PADDING = 8;
 export function usePopupStyles() {
   const { tokens, nativeDesign } = useMonokNative();
   return useMemo(() => nativeDesign.popup(tokens), [nativeDesign, tokens]);
+}
+
+/** The blur under a floating part, with the color and the edge of the design over it. */
+function Backing({ style }: { style: NativeStyle }) {
+  const { View } = getRnPrimitives();
+  const { nativeDesign, mode, tokens, reduceTransparency, blurTargetRef } = useMonokNative();
+  // A blur cannot read the view it is in, so only what lies above the app has one.
+  const aboveApp = useContext(AboveApp);
+  const { backgroundColor, borderRadius, boxShadow } = style;
+  if (!nativeDesign.renderBlur) return null;
+  const blurs = aboveApp && !reduceTransparency;
+  return (
+    <View
+      pointerEvents="none"
+      style={{ ...FILL, borderRadius, overflow: 'hidden', backgroundColor: blurs ? undefined : tokens.colors.surface }}
+    >
+      {blurs ? nativeDesign.renderBlur({ target: blurTargetRef, mode }) : null}
+      <View style={{ ...FILL, borderRadius, backgroundColor, boxShadow }} />
+    </View>
+  );
+}
+
+/** A bar or a round button of the design's floating material. It appears at once and stays. */
+export function Bar({ style, children, ...rest }: { style?: NativeStyle; children?: ReactNode } & Record<string, unknown>) {
+  const { nativeDesign, tokens } = useMonokNative();
+  const AnimatedView = getAnimatedView();
+  const face: NativeStyle = { borderRadius: 9999, ...(nativeDesign.bar ?? ((it) => nativeDesign.popup(it).panel))(tokens), ...style };
+  return (
+    <AnimatedView collapsable={false} {...rest} style={nativeDesign.renderBlur ? { ...face, backgroundColor: 'transparent' } : face}>
+      <Backing style={face} />
+      {children}
+    </AnimatedView>
+  );
+}
+
+/** Keeps bars at an edge of the screen, above the app and behind every dialog. */
+export function EdgeLayer({ edge, children }: { edge: 'top' | 'bottom'; children: ReactNode }) {
+  const { View } = getRnPrimitives();
+  const { modals, insets } = useMonokNative();
+  const covered = useSyncExternalStore(modals.subscribe, modals.getTopModal, modals.getTopModal) !== undefined;
+  return (
+    <Portal>
+      <View
+        pointerEvents="box-none"
+        {...hiddenFromReaders(covered)}
+        aria-hidden={covered || undefined}
+        style={{ position: 'absolute', left: 0, right: 0, [edge]: insets[edge] + (edge === 'top' ? 8 : 16), paddingHorizontal: 16 }}
+      >
+        {children}
+      </View>
+    </Portal>
+  );
 }
 
 /** A floating panel. In designs that blur, its color lies over the blur and under its content. */
@@ -27,36 +80,29 @@ export function Panel({
   ready?: boolean;
   children?: ReactNode;
 } & Record<string, unknown>) {
-  const { View } = getRnPrimitives();
-  const { nativeDesign, mode, tokens, reduceTransparency, blurTargetRef } = useMonokNative();
+  const { nativeDesign } = useMonokNative();
   const AnimatedView = getAnimatedView();
   const entrance = useEntrance(enterFrom, ready);
-  const { backgroundColor, borderRadius, boxShadow } = style;
-  const { renderBlur } = nativeDesign;
   const face: NativeStyle = { ...entrance, ...style };
-  if (renderBlur) face.backgroundColor = 'transparent';
+  if (nativeDesign.renderBlur) face.backgroundColor = 'transparent';
   // Until it is placed, the caller keeps it invisible.
   if (ready !== false && entrance) face.opacity = entrance.opacity;
-  const under = reduceTransparency ? tokens.colors.surface : undefined;
   return (
     <AnimatedView collapsable={false} {...rest} style={face}>
-      {renderBlur ? (
-        <View pointerEvents="none" style={{ ...FILL, borderRadius, overflow: 'hidden', backgroundColor: under }}>
-          {reduceTransparency ? null : renderBlur({ target: blurTargetRef, mode })}
-          <View style={{ ...FILL, borderRadius, backgroundColor, boxShadow }} />
-        </View>
-      ) : null}
+      <Backing style={style} />
       {children}
     </AnimatedView>
   );
 }
+
+const AboveApp = createContext(false);
 
 /** Shows its children in the provider's layer above the app. */
 export function Portal({ children }: { children: ReactNode }) {
   const id = useId();
   const { mountPortal, unmountPortal } = useMonokNative();
   useLayoutEffect(() => {
-    mountPortal(id, children);
+    mountPortal(id, <AboveApp.Provider value>{children}</AboveApp.Provider>);
   });
   useLayoutEffect(() => () => unmountPortal(id), [id, unmountPortal]);
   return null;
@@ -172,7 +218,7 @@ export function AnchoredPopup({
     const below = viewport.height - anchor.y - anchor.height;
     maxHeight = Math.max(96, Math.min(360, Math.max(above, below) - sideOffset - PADDING));
     const widths = {
-      minWidth: matchWidth ? anchor.width : undefined,
+      ...(matchWidth ? { minWidth: anchor.width } : undefined),
       maxWidth: viewport.width - PADDING * 2,
     };
     placement = { ...placement, ...widths };

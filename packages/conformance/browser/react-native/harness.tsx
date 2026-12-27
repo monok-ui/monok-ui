@@ -19,6 +19,10 @@ import {
   Tooltip,
   toast,
 } from '@monok-ui/react-native';
+import { barScenes } from './bars';
+import { formScenes } from './forms';
+import { gestureScenes } from './gestures';
+import { FRUIT, Log, useLog } from './shared';
 
 const { View, Text, ScrollView } = RN;
 
@@ -36,19 +40,6 @@ setRnPrimitives({
     },
   },
 } as never);
-
-const FRUIT = ['Apple', 'Apricot', 'Banana', 'Cherry', 'Durian'].map((label) => ({
-  value: label.toLowerCase(),
-  label,
-  disabled: label === 'Cherry',
-}));
-
-function useLog(): [string, (entry: string) => void] {
-  const [entries, setEntries] = React.useState<string[]>([]);
-  return [entries.join('|'), (entry) => setEntries((all) => [...all, entry])];
-}
-
-const Log = ({ children }: { children: string }) => <Text testID="log">{children}</Text>;
 
 const scenes: Record<string, () => React.ReactElement> = {
   controls() {
@@ -177,6 +168,9 @@ const scenes: Record<string, () => React.ReactElement> = {
       </>
     );
   },
+  ...barScenes,
+  ...gestureScenes,
+  ...formScenes,
 };
 
 const params = new URLSearchParams(location.search);

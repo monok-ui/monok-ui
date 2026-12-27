@@ -1,8 +1,8 @@
-import React, { useEffect, useRef, type ReactNode } from 'react';
+import React, { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import type { SpringSpec } from '@monok-ui/tokens';
 import type { NativeStyle } from '../design.js';
 import { useMonokNative } from '../provider.js';
-import { getRnPrimitives, type RnAnimatedValueLike } from '../runtime.js';
+import { getRnPrimitives, type RnAnimatedValueLike, type RnPanGestureState } from '../runtime.js';
 
 type Spring = SpringSpec['rn'];
 
@@ -12,9 +12,9 @@ export function getAnimatedView() {
   return Animated?.View ?? View;
 }
 
-function moveTo(value: RnAnimatedValueLike, toValue: number, spring: Spring): void {
+function moveTo(value: RnAnimatedValueLike, toValue: number, spring: Spring, done?: () => void): void {
   const { Animated, Platform } = getRnPrimitives();
-  Animated?.spring?.(value, { toValue, ...spring, useNativeDriver: Platform.OS !== 'web' }).start();
+  Animated?.spring?.(value, { toValue, ...spring, useNativeDriver: Platform.OS !== 'web' }).start(done);
 }
 
 /** Moves the `transform` of a style with a spring when it changes. Without a spring it jumps. */
@@ -87,4 +87,85 @@ export function SpringPressable({
       <AnimatedView style={face}>{children}</AnimatedView>
     </Pressable>
   );
+}
+
+export interface Position {
+  /** Goes into a `transform` or `opacity`. */
+  value: RnAnimatedValueLike | number;
+  /** Puts it there at once, as while a finger drags it. */
+  set: (to: number) => void;
+  /** Lets go of it. `done` runs when it has arrived. */
+  settle: (to: number, done?: () => void) => void;
+  /** Stops it and tells where it is. */
+  hold: (done: (at: number) => void) => void;
+}
+
+/** A number that follows the finger and then springs into place, without rendering again. */
+export function usePosition(initial: number): Position {
+  const { tokens, reduceMotion } = useMonokNative();
+  const spring = tokens.motion.bouncy?.rn;
+  const latest = useRef({ spring, reduceMotion });
+  latest.current = { spring, reduceMotion };
+  return useMemo(() => {
+    const { Animated } = getRnPrimitives();
+    const value = Animated ? new Animated.Value(initial) : undefined;
+    let last = initial;
+    return {
+      value: value ?? initial,
+      set(to) {
+        last = to;
+        value?.setValue(to);
+      },
+      settle(to, done) {
+        last = to;
+        const { spring, reduceMotion } = latest.current;
+        if (value && spring && Animated?.spring && !reduceMotion) return moveTo(value, to, spring, done);
+        value?.setValue(to);
+        done?.();
+      },
+      hold(done) {
+        if (value?.stopAnimation) value.stopAnimation(done);
+        else done(last);
+      },
+    };
+  }, []);
+}
+
+export interface PanHandlers {
+  /** The drag starts once the finger has moved this way. */
+  axis: 'x' | 'y';
+  /** Leave out to take every drag along the axis. */
+  shouldStart?: (gesture: RnPanGestureState) => boolean;
+  onStart?: () => void;
+  /** Distance from where the finger went down. */
+  onMove: (distance: number, gesture: RnPanGestureState) => void;
+  /** Speed is in pixels per second. */
+  onEnd: (distance: number, speed: number) => void;
+}
+
+/** Follows a drag along one axis. A drag the other way stays with the scroll view around it. */
+export function usePan(handlers: PanHandlers): Record<string, unknown> {
+  const latest = useRef(handlers);
+  latest.current = handlers;
+  return useMemo(() => {
+    const { PanResponder } = getRnPrimitives();
+    if (!PanResponder) return {};
+    const along = (it: RnPanGestureState) => (latest.current.axis === 'x' ? it.dx : it.dy);
+    const across = (it: RnPanGestureState) => (latest.current.axis === 'x' ? it.dy : it.dx);
+    const starts = (_event: unknown, it: RnPanGestureState) =>
+      Math.abs(along(it)) > 6 &&
+      Math.abs(along(it)) > Math.abs(across(it)) &&
+      (latest.current.shouldStart?.(it) ?? true);
+    const end = (_event: unknown, it: RnPanGestureState) =>
+      latest.current.onEnd(along(it), ((latest.current.axis === 'x' ? it.vx : it.vy) ?? 0) * 1000);
+    return PanResponder.create({
+      onMoveShouldSetPanResponder: starts,
+      onMoveShouldSetPanResponderCapture: starts,
+      onPanResponderTerminationRequest: () => false,
+      onPanResponderGrant: () => latest.current.onStart?.(),
+      onPanResponderMove: (_event, it) => latest.current.onMove(along(it), it),
+      onPanResponderRelease: end,
+      onPanResponderTerminate: end,
+    }).panHandlers;
+  }, []);
 }
