@@ -4,6 +4,16 @@ All notable changes to **Monok UI** are recorded here chronologically.
 
 ## Unreleased (2026-12-26)
 
+### iOS components for the web
+New on React, Vue and Angular, in both designs: NavigationBar with BackButton, TabBar, List, Sidebar, ScrollEdge, Chip, SwipeActions, PageControl, PullToRefresh, Notification, WheelPicker, WheelDatePicker, MessageList with Message, MessageBar, ReorderList and ColorWell.
+
+Liquid Glass follows the finger with `enableGlassMotion()` from `@monok-ui/design-liquid-glass/motion`. Its colors are now neutral throughout, and settled.
+
+**Breaking changes**, because they replace the old components with the same names:
+- Toolbar takes groups of buttons, `items={[[…], 'spacer', […]]}`, and calls `onSelect` instead of `onAction`. It has no `toggleMode` and no `orientation`.
+- SearchField takes `value` and `onValueChange`, and keeps no recent searches.
+- ActionSheet is a dialog with a `trigger`, and its items have `onSelect`.
+
 ### Liquid Glass for React Native and uni-app
 `<MonokNativeProvider design={liquidGlass()}>` gives React Native components the glass design. Panels are opaque until the app adds a blur library. `<mk-provider design="glass">` does the same for uni-app, with `@monok-ui/design-liquid-glass/mp/core.wxss`. Both are `experimental`.
 

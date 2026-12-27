@@ -30,6 +30,16 @@ Without a framework, put the scope on any element. Presets are `frost` (default)
 <section data-mk-design="glass" data-mk-preset="frost" data-mk-mode="light">…</section>
 ```
 
+### Motion that follows the finger
+
+```ts
+import { enableGlassMotion } from '@monok-ui/design-liquid-glass/motion';
+
+enableGlassMotion(); // once, in the browser
+```
+
+It works with every framework, because it listens to the page. Without it everything still works, with the motion of the stylesheets. It returns a function that turns it off. To make your own glass give under a finger, put `data-mk-press` on it.
+
 ### React Native
 
 ```tsx
@@ -92,6 +102,7 @@ Glass needs something behind it. On a plain page it looks white or black, as on 
 | :--- | :--- |
 | `core.css` | Tokens and the 38 stylesheets of the listed components |
 | `index.css` | `core.css` and 49 stylesheets for components that are not listed yet |
+| `motion` | `enableGlassMotion()` |
 | `rn` | `liquidGlass()` for React Native |
 | `mp/core.wxss` | The twelve uni-app components that follow `mk-provider`, such as `mk-button` and `mk-select` |
 | `tokens.css`, `tokens.json` | Tokens for the web, and for everything else |

@@ -368,8 +368,8 @@
     position: absolute;
     inset-inline: 0;
     block-size: var(--mk-edge-size);
-    -webkit-backdrop-filter: blur(var(--mk-edge-blur));
-    backdrop-filter: blur(var(--mk-edge-blur));
+    background: var(--mk-solid-canvas);
+    opacity: 0.6;
     -webkit-mask:
       linear-gradient(
         var(--mk-edge-away),
@@ -392,12 +392,5 @@
   }
   [data-mk-design=solid] [data-scope=scroll-edge][data-part=root][data-side=bottom] > [data-part=layer] {
     inset-block-end: 0;
-  }
-  @media (prefers-reduced-transparency: reduce) {
-    [data-mk-design=solid] [data-scope=scroll-edge][data-part=layer] {
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-      background: var(--mk-solid-canvas);
-    }
   }
 }

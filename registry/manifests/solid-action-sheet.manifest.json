@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui/monok-ui",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "Unified data-driven ActionSheet Web fallback aligned with MonokNativeCore's ActionSheetRequest schema (title, message, items, destructive flag, cancel label).",
+    "summary": "A choice from the bottom of the screen, or a question with its answers.",
     "useWhen": [
       "Presenting mobile-style bottom action menus on Web while targeting native OS UIAlertController/AlertDialog on RN and uni-app App via @monok/native-services"
     ],
@@ -29,11 +29,11 @@
         "platform": "web"
       },
       "distribution": "package",
-      "maturity": "experimental",
+      "maturity": "preview",
       "package": {
         "name": "@monok-ui/react",
         "version": "^0.2.0",
-        "subpath": "./consumer-mobile"
+        "subpath": "."
       },
       "dependencies": {
         "@monok-ui/dom": "^0.2.0"
@@ -53,6 +53,11 @@
         "destructive-styling",
         "escape-dismiss",
         "native-parity-contract"
+      ],
+      "usage": [
+        "import { ActionSheet } from '@monok-ui/react';",
+        "import '@monok-ui/react/styles.css'; // once, in your entry file",
+        "// Wrap your app in <MonokProvider> once."
       ]
     },
     {
@@ -62,11 +67,11 @@
         "platform": "web"
       },
       "distribution": "package",
-      "maturity": "experimental",
+      "maturity": "preview",
       "package": {
         "name": "@monok-ui/vue",
         "version": "^0.2.0",
-        "subpath": "./wave9-parity"
+        "subpath": "."
       },
       "dependencies": {
         "@monok-ui/core": "^0.2.0"
@@ -77,6 +82,35 @@
       "features": [
         "vue-3-parity",
         "shared-core-contract"
+      ],
+      "usage": [
+        "import { MkActionSheet } from '@monok-ui/vue';",
+        "import '@monok-ui/vue/styles.css'; // once, in your entry file",
+        "// Wrap your app in <MonokProvider> once."
+      ]
+    },
+    {
+      "id": "angular-web",
+      "target": {
+        "framework": "angular",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/angular",
+        "version": "^0.2.0",
+        "subpath": "."
+      },
+      "peerDependencies": {
+        "@angular/common": ">=17.1.0",
+        "@angular/core": ">=17.1.0",
+        "@angular/forms": ">=17.1.0"
+      },
+      "usage": [
+        "import { MkActionSheetComponent } from '@monok-ui/angular';",
+        "// angular.json: add \"node_modules/@monok-ui/angular/dist/styles.css\" to \"styles\".",
+        "// Put monokProvider, from MonokProviderDirective, on an element around your app."
       ]
     },
     {
