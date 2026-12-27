@@ -55,7 +55,9 @@ test('SearchField enters text, clears, and cancels', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Cancel' })).toBeVisible();
   await page.getByRole('button', { name: 'Clear' }).tap();
   await expect(input).toHaveValue('');
+  await input.fill('solid');
   await page.getByRole('button', { name: 'Cancel' }).tap();
+  await expect(input).toHaveValue('');
   await expect(log(page)).toHaveText('cancel');
 });
 
@@ -78,7 +80,8 @@ test('Sidebar opens, selects an item, and closes', async ({ page }) => {
 test('Chip toggles selection and removes', async ({ page }) => {
   await openScene(page, 'chip');
   await expectNoSpill(page);
-  await page.getByRole('button', { name: 'Filter' }).tap();
+  await page.getByRole('button', { name: 'Filter', exact: true }).tap();
+  await expect(page.getByRole('button', { name: 'Filter', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Remove Filter' }).tap();
   await expect(log(page)).toHaveText('removed');
 });
@@ -123,20 +126,24 @@ test('Notification opens, presses, and dismisses', async ({ page }) => {
   await expect(page.getByText('Build passed')).toHaveCount(0);
 });
 
-test('WheelPicker and WheelDatePicker render without spill', async ({ page }) => {
-  await openScene(page, 'wheel-picker');
-  await expectNoSpill(page);
-  await openScene(page, 'wheel-date-picker');
-  await expectNoSpill(page);
-  await expect(page.getByText('2026-06-15')).toBeVisible();
-});
+for (const [scene, group] of [
+  ['wheel-picker', 'Drink'],
+  ['wheel-date-picker', 'Date picker'],
+] as const) {
+  test(`${scene} shows its columns`, async ({ page }) => {
+    await openScene(page, scene);
+    await expectNoSpill(page);
+    await expect(page.getByRole('group', { name: group })).toBeVisible();
+  });
+}
 
 test('MessageList and MessageBar send a message', async ({ page }) => {
   await openScene(page, 'chat');
   await expectNoSpill(page);
   await page.locator('textarea').fill('Hello world');
   await page.getByRole('button', { name: 'Send' }).tap();
-  await expect(page.getByText('Hello world')).toBeVisible();
+  await expect(page.getByRole('log').getByText('Hello world')).toBeVisible();
+  await expect(page.locator('textarea')).toHaveValue('');
 });
 
 test('ReorderList moves items by tap', async ({ page }) => {
