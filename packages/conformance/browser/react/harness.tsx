@@ -23,11 +23,14 @@ import {
   DatePicker,
   Dialog,
   DropdownMenu,
+  EditMenu,
   EmptyState,
+  Fab,
   FileUpload,
   HoverCard,
   Input,
   List,
+  ListIndex,
   ListItem,
   Message,
   MessageBar,
@@ -60,6 +63,7 @@ import {
   Table,
   Tabs,
   Textarea,
+  Tip,
   toast,
   Toaster,
   ToggleGroup,
@@ -1204,6 +1208,125 @@ const scenes: Record<string, () => React.ReactElement> = {
           </Button>
           <ColorWell label="Locked color" defaultValue="#8E8E93" disabled />
         </div>
+        <Log entries={log} />
+      </div>
+    );
+  },
+  extras() {
+    const [log, add] = useLog();
+    const [fabOpen, setFabOpen] = React.useState(false);
+    const [tipOpen, setTipOpen] = React.useState(false);
+    const [activeLetter, setActiveLetter] = React.useState('A');
+    const letters = React.useMemo(
+      () => Array.from({ length: 26 }, (_, i) => {
+        const ch = String.fromCharCode(65 + i);
+        return { id: ch, label: ch };
+      }),
+      []
+    );
+    const dotIcon = (
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+        <circle cx="10" cy="10" r="6" />
+      </svg>
+    );
+    const tipIcon = (
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <circle cx="16" cy="16" r="12" />
+        <path d="M16 14v8M16 10h.01" />
+      </svg>
+    );
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 24, maxWidth: 480, padding: 16, paddingBottom: 110 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center' }}>
+          <Fab label="Compose" onPress={() => add('fab:compose')} />
+          <Fab label="New note" extended onPress={() => add('fab:extended')} />
+          <Fab
+            label="Quick actions"
+            open={fabOpen}
+            onOpenChange={(next) => {
+              setFabOpen(next);
+              add(`fabOpen:${next}`);
+            }}
+            position="bottom-end"
+            items={[
+              { id: 'photo', label: 'Photo', icon: dotIcon, onSelect: () => add('fab:photo') },
+              { id: 'note', label: 'Note', icon: dotIcon, onSelect: () => add('fab:note') },
+              { id: 'file', label: 'File', icon: dotIcon, onSelect: () => add('fab:file') },
+            ]}
+          />
+          <Button variant="surface" onClick={() => setFabOpen((v) => !v)}>Toggle FAB</Button>
+          <Button variant="surface" onClick={() => add('page:clicked')}>Page button</Button>
+        </div>
+
+        <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+          <Tip
+            open={tipOpen}
+            onOpenChange={(next) => {
+              setTipOpen(next);
+              add(`tipOpen:${next}`);
+            }}
+            side="bottom"
+            icon={tipIcon}
+            title="Floating tip"
+            description="Points at the button above without blocking the page."
+            actions={[{ id: 'got-it', label: 'Got it', onSelect: () => { setTipOpen(false); add('tip:got-it'); } }]}
+            target={<Button variant="surface">Show tip</Button>}
+          />
+        </div>
+
+        <Tip
+          inline
+          icon={tipIcon}
+          title="Sync enabled"
+          description="Your notes stay up to date across every device."
+          actions={[
+            { id: 'settings', label: 'Settings', onSelect: () => add('tip:settings') },
+            { id: 'done', label: 'Done', onSelect: () => add('tip:done') },
+          ]}
+        />
+
+        <div data-testid="edit-scroller" tabIndex={0} role="region" aria-label="Document" style={{ maxHeight: 160, overflow: 'auto', padding: 12, borderRadius: 16, border: '1px solid rgba(128,128,128,0.25)' }}>
+          <EditMenu
+            items={[
+              { id: 'cut', label: 'Cut', onSelect: () => add('edit:cut') },
+              { id: 'copy', label: 'Copy', onSelect: () => add('edit:copy') },
+              { id: 'paste', label: 'Paste', onSelect: () => add('edit:paste') },
+              { id: 'highlight', label: 'Highlight', onSelect: () => add('edit:highlight') },
+              { id: 'translate', label: 'Translate', onSelect: () => add('edit:translate') },
+              { id: 'delete', label: 'Delete', destructive: true, onSelect: () => add('edit:delete') },
+            ]}
+          >
+            <p data-testid="selectable-text" style={{ margin: '64px 0', lineHeight: 1.6 }}>
+              Select part of this sentence to show the edit menu bar above the text.
+            </p>
+            <p style={{ margin: '0 0 120px' }}>Extra scrollable content below.</p>
+          </EditMenu>
+        </div>
+
+        <div style={{ display: 'flex', gap: 32, alignItems: 'flex-start', paddingInlineStart: 48 }}>
+          <div>
+            <p style={{ margin: '0 0 8px' }}>Selected: <strong data-testid="index-value">{activeLetter}</strong></p>
+            <div style={{ display: 'flex', gap: 40, alignItems: 'flex-start' }}>
+              <ListIndex
+                aria-label="Contacts index"
+                items={letters}
+                activeId={activeLetter}
+                onSelect={(id) => {
+                  setActiveLetter(id);
+                  add(`idx:${id}`);
+                }}
+                style={{ height: 380 }}
+              />
+              <ListIndex
+                aria-label="Compact index"
+                items={letters}
+                onSelect={(id) => add(`cidx:${id}`)}
+                style={{ height: 200 }}
+              />
+            </div>
+          </div>
+        </div>
+
         <Log entries={log} />
       </div>
     );

@@ -66,7 +66,8 @@ describe('MUI-P-036 / MUI-P-039: TreeView roving DOM focus & Fab Escape close', 
           MonokProvider,
           null,
           React.createElement(Fab, {
-            actions: [{ id: 'new', label: 'New', onSelect: () => {} }],
+            label: 'Quick actions',
+            items: [{ id: 'new', label: 'New', icon: '+', onSelect: () => {} }],
           })
         )
       );

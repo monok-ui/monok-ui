@@ -24,4 +24,5 @@ export * from './lists.js';
 export * from './toaster.js';
 export * from './bars.js';
 export * from './surfaces.js';
+export * from './extras.js';
 export * from './bindings.js';

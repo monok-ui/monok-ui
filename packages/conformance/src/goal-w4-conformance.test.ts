@@ -183,7 +183,10 @@ describe('MUI-P-016: React & Vue Wave 4 components', () => {
           React.createElement(FileUpload, { accept: ['.json'] }),
           React.createElement(CopyButton, { value: 'monok add @monok/solid-button' }),
           React.createElement(Watermark, { text: 'Monok UI' }, React.createElement('div', null, 'Body')),
-          React.createElement(Fab, { actions: [{ id: 'new', label: 'New', onSelect: () => {} }] }),
+          React.createElement(Fab, {
+            label: 'Quick actions',
+            items: [{ id: 'new', label: 'New', icon: '+', onSelect: () => {} }],
+          }),
           React.createElement(Timeline, { items: [{ id: 't1', title: 'Wave 4', timestamp: '06:00' }] }),
           React.createElement(FormField, {
             label: 'Package ID',
