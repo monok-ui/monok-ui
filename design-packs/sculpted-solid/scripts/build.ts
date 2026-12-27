@@ -43,6 +43,9 @@ const coreFiles = [
   'display-components.css',
   'navigation.css',
   'table.css',
+  'wheel.css',
+  'chat.css',
+  'lists.css',
   'overlay-components.css',
 ];
 

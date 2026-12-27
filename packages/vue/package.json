@@ -65,6 +65,18 @@
       "types": "./dist/table.d.ts",
       "import": "./dist/table.js"
     },
+    "./wheel": {
+      "types": "./dist/wheel.d.ts",
+      "import": "./dist/wheel.js"
+    },
+    "./chat": {
+      "types": "./dist/chat.d.ts",
+      "import": "./dist/chat.js"
+    },
+    "./lists": {
+      "types": "./dist/lists.d.ts",
+      "import": "./dist/lists.js"
+    },
     "./provider": {
       "types": "./dist/provider.d.ts",
       "import": "./dist/provider.js"

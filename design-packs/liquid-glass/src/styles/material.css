@@ -19,7 +19,8 @@
   /* Small glass: controls. */
   [data-mk-design="glass"] :is(
       [data-scope="button"][data-part="root"][data-variant="surface"]:not([data-state="completed"]),
-      [data-scope="tooltip"][data-part="content"]
+      [data-scope="tooltip"][data-part="content"],
+      [data-scope="message-bar"][data-part="field"]
     ) {
     background: var(--mk-glass-glass-face, transparent);
     box-shadow: var(--mk-glass-rim), var(--mk-glass-shadow-glass);
@@ -145,7 +146,8 @@
       [data-scope="pin-input"][data-part="cell"][data-active="true"],
       [data-scope="file-upload"][data-part="dropzone"]:focus-within,
       [data-scope="select"][data-part="trigger"]:focus-visible,
-      [data-scope="date-picker"][data-part="trigger"]:focus-visible
+      [data-scope="date-picker"][data-part="trigger"]:focus-visible,
+      [data-scope="message-bar"][data-part="field"]:focus-within
     ) {
       outline: 3px solid Highlight;
       outline-offset: 2px;

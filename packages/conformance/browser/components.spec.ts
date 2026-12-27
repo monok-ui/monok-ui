@@ -1228,6 +1228,213 @@ test.describe('CommandPalette', () => {
   });
 });
 
+test.describe('WheelPicker and WheelDatePicker', () => {
+  test('supports keyboard navigation, skips disabled items, typeahead, and external controlled value', async ({ page }) => {
+    await openScene(page, 'wheel');
+    const grocery = page.getByRole('group', { name: 'Grocery wheel' });
+    const amount = grocery.getByRole('listbox', { name: 'Amount' });
+    const fruit = grocery.getByRole('listbox', { name: 'Fruit' });
+
+    await amount.focus();
+    await page.keyboard.press('ArrowDown');
+    await expect(amount.getByRole('option', { selected: true })).toHaveText('2');
+    // Item 3 is disabled, so ArrowDown skips straight to 4.
+    await page.keyboard.press('ArrowDown');
+    await expect(amount.getByRole('option', { selected: true })).toHaveText('4');
+    await page.keyboard.press('PageDown');
+    await expect(amount.getByRole('option', { selected: true })).toHaveText('9');
+    await page.keyboard.press('End');
+    await expect(amount.getByRole('option', { selected: true })).toHaveText('10');
+    await page.keyboard.press('Home');
+    await expect(amount.getByRole('option', { selected: true })).toHaveText('1');
+
+    // Typeahead skips disabled Cherry and lands on Date.
+    await fruit.focus();
+    await page.keyboard.type('ba');
+    await expect(fruit.getByRole('option', { selected: true })).toHaveText('Banana');
+    await page.keyboard.press('ArrowDown');
+    await expect(fruit.getByRole('option', { selected: true })).toHaveText('Date');
+
+    // External controlled change scrolls the column to 8.
+    const controlled = page.getByRole('group', { name: 'Controlled wheel' }).getByRole('listbox', { name: 'Level' });
+    await page.getByRole('button', { name: 'Set to 8' }).click();
+    await expect(controlled.getByRole('option', { selected: true })).toHaveText('8');
+    await expect.poll(() => controlled.evaluate((el) => Math.round(el.scrollTop / 36))).toBe(7);
+
+    // Date picker clamps Jan 31 to Feb 28 when month changes.
+    const datePicker = page.getByRole('group', { name: 'Event date' });
+    const monthList = datePicker.getByRole('listbox', { name: 'Month' });
+    const dayList = datePicker.getByRole('listbox', { name: 'Day' });
+    await monthList.focus();
+    await page.keyboard.press('ArrowDown');
+    await expect(dayList.getByRole('option', { selected: true })).toHaveText('28');
+    await expect(log(page)).toContainText('d:2026-02-28');
+
+    // 24h vs 12h columns follow locale.
+    const time24 = page.getByRole('group', { name: 'Event time 24h' });
+    await expect(time24.getByRole('listbox')).toHaveCount(2);
+    const time12 = page.getByRole('group', { name: 'Event time 12h' });
+    await expect(time12.getByRole('listbox')).toHaveCount(3);
+  });
+
+  test('snaps off disabled item when scrolled onto it', async ({ page }) => {
+    await openScene(page, 'wheel');
+    const amount = page.getByRole('group', { name: 'Grocery wheel' }).getByRole('listbox', { name: 'Amount' });
+    await amount.evaluate((el) => {
+      el.scrollTop = 2 * 36;
+      el.dispatchEvent(new Event('scroll'));
+    });
+    await expect(amount.getByRole('option', { selected: true })).not.toHaveText('3');
+  });
+});
+
+test.describe('MessageList, Message and MessageBar', () => {
+  test('groups bubbles, shows typing text alternative, and pins scroll only when at end', async ({ page }) => {
+    await openScene(page, 'chat');
+    const list = page.getByRole('log', { name: 'Team chat' });
+    await expect(list).toBeVisible();
+
+    const messages = list.locator('[data-scope="message"][data-part="root"]');
+    await expect(messages.nth(0)).toHaveAttribute('data-from', 'other');
+    await expect(messages.nth(0)).not.toHaveAttribute('data-group-last', 'true');
+    await expect(messages.nth(1)).toHaveAttribute('data-group-last', 'true');
+    await expect(messages.nth(2)).toHaveAttribute('data-from', 'me');
+    await expect(messages.nth(3)).toHaveAttribute('data-group-last', 'true');
+    await expect(messages.nth(3)).toContainText('Read');
+
+    // Consecutive gap 2px vs different sender gap 8px.
+    const gapSame = await messages.nth(1).evaluate((el) => getComputedStyle(el).marginTop);
+    const gapOther = await messages.nth(2).evaluate((el) => getComputedStyle(el).marginTop);
+    expect(gapSame).toBe('2px');
+    expect(gapOther).toBe('8px');
+
+    // Typing bubble has text alternative.
+    await page.getByRole('button', { name: 'Toggle typing' }).click();
+    await expect(list.locator('[data-part="typing-text"]')).toHaveText('Typing');
+
+    // Adding a message while at the bottom keeps scrolled to the end.
+    await page.getByRole('button', { name: 'Add message' }).click();
+    await expect.poll(() =>
+      list.evaluate((el) => el.scrollHeight - el.scrollTop - el.clientHeight)
+    ).toBeLessThanOrEqual(24);
+
+    // Scrolling up keeps position when a new message arrives.
+    await list.evaluate((el) => {
+      el.scrollTop = 0;
+      el.dispatchEvent(new Event('scroll'));
+    });
+    await page.waitForTimeout(50);
+    await page.getByRole('button', { name: 'Add message' }).click();
+    await page.waitForTimeout(50);
+    expect(await list.evaluate((el) => el.scrollTop)).toBeLessThanOrEqual(24);
+  });
+
+  test('MessageBar grows, shows send button with text, skips IME Enter, sends and refocuses', async ({ page }) => {
+    await openScene(page, 'chat');
+    const input = page.getByRole('textbox', { name: 'Write a message' });
+    const sendBtn = page.getByRole('button', { name: 'Send' }).first();
+
+    await expect(sendBtn).toBeHidden();
+    await input.fill('Hello');
+    await expect(sendBtn).toBeVisible();
+
+    // Shift+Enter inserts newline instead of sending.
+    await input.press('Shift+Enter');
+    await expect(log(page)).toHaveText('');
+
+    // IME composing Enter does not send.
+    await input.dispatchEvent('compositionstart');
+    await input.dispatchEvent('keydown', { key: 'Enter', isComposing: true, bubbles: true, cancelable: true });
+    await input.dispatchEvent('compositionend');
+    await expect(log(page)).toHaveText('');
+
+    // Regular Enter sends, clears uncontrolled input, and keeps focus.
+    await input.press('Enter');
+    await expect(log(page)).toContainText('send:Hello');
+    await expect(input).toHaveValue('');
+    await expect(input).toBeFocused();
+    await expect(sendBtn).toBeHidden();
+
+    // Controlled MessageBar works too.
+    const controlled = page.getByRole('textbox', { name: 'Controlled message' });
+    await controlled.fill('Hi team');
+    await controlled.press('Enter');
+    await expect(log(page)).toContainText('csend:Hi team');
+    await expect(controlled).toHaveValue('');
+  });
+});
+
+test.describe('ReorderList and ColorWell', () => {
+  test('ReorderList supports keyboard lift/move/drop/cancel and pointer drag', async ({ page }) => {
+    await openScene(page, 'lists');
+    const list = page.getByRole('list', { name: 'Priority tasks' });
+    const firstGrip = list.getByRole('button', { name: 'Drag to reorder Alpha' });
+
+    // Keyboard reorder: pick up, move down, drop.
+    await firstGrip.focus();
+    await page.keyboard.press('Space');
+    await expect(firstGrip).toHaveAttribute('aria-pressed', 'true');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Space');
+    await expect(log(page)).toContainText('order:beta,alpha,gamma,delta');
+
+    // Keyboard cancel restores original position.
+    await firstGrip.focus();
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Escape');
+    await expect(list.locator('[data-part="item"]').nth(1)).toHaveAttribute('data-id', 'alpha');
+
+    // Pointer drag from grip moves beta below gamma.
+    const betaGrip = list.getByRole('button', { name: 'Drag to reorder Beta' });
+    const betaBox = (await betaGrip.boundingBox())!;
+    const gammaBox = (await list.locator('[data-part="item"][data-id="gamma"]').boundingBox())!;
+    await page.mouse.move(betaBox.x + betaBox.width / 2, betaBox.y + betaBox.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(betaBox.x + betaBox.width / 2, gammaBox.y + gammaBox.height / 2 + 8, { steps: 6 });
+    await page.mouse.up();
+    await expect(list.locator('[data-part="item"]').nth(2)).toHaveAttribute('data-id', 'beta');
+  });
+
+  test('ColorWell opens popover, supports 2D arrow keys in LTR/RTL, custom input, and controlled value', async ({ page }) => {
+    await openScene(page, 'lists');
+    const trigger = page.getByRole('button', { name: /Accent color/ });
+    await trigger.click();
+    const grid = page.getByRole('radiogroup', { name: 'Accent color' });
+    await expect(grid).toBeVisible();
+
+    const firstSwatch = grid.getByRole('radio').nth(0);
+    await firstSwatch.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(grid.getByRole('radio').nth(1)).toHaveAttribute('aria-checked', 'true');
+    await page.keyboard.press('ArrowDown');
+    await expect(grid.getByRole('radio').nth(6)).toHaveAttribute('aria-checked', 'true');
+    await page.keyboard.press('ArrowLeft');
+    await expect(grid.getByRole('radio').nth(5)).toHaveAttribute('aria-checked', 'true');
+
+    // Native custom color input updates value.
+    const customInput = page.locator('[data-scope="color-well"][data-part="custom-input"]');
+    await customInput.fill('#123456');
+    await expect(log(page)).toContainText('col:#123456');
+    await page.keyboard.press('Escape');
+
+    // Controlled ColorWell responds to external state.
+    await page.getByRole('button', { name: 'Set red' }).click();
+    await expect(page.getByRole('button', { name: /Border color: #FF3B30/ })).toBeVisible();
+
+    // Disabled ColorWell does not open.
+    await expect(page.getByRole('button', { name: /Locked color/ })).toBeDisabled();
+
+    // RTL flips left/right arrows.
+    await openScene(page, 'lists', '&dir=rtl');
+    await page.getByRole('button', { name: /Accent color/ }).click();
+    const rtlGrid = page.getByRole('radiogroup', { name: 'Accent color' });
+    await rtlGrid.getByRole('radio').nth(0).focus();
+    await page.keyboard.press('ArrowLeft');
+    await expect(rtlGrid.getByRole('radio').nth(1)).toHaveAttribute('aria-checked', 'true');
+  });
+});
+
 const openers: Record<string, string | null> = {
   button: null,
   input: null,
@@ -1237,6 +1444,9 @@ const openers: Record<string, string | null> = {
   display: null,
   navigation: null,
   table: null,
+  wheel: null,
+  chat: null,
+  lists: '[data-scope="color-well"][data-part="trigger"]',
   tabs: null,
   select: '[role="combobox"]',
   combobox: '[role="combobox"]',
