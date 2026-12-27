@@ -48,7 +48,7 @@ export default defineConfig({
       ? [
           {
             name: 'uni-app',
-            testMatch: 'uni-app.spec.ts',
+            testMatch: /uni-app[\w-]*\.spec\.ts/,
             use: { ...devices['iPhone 13'], defaultBrowserType: 'chromium' as const, baseURL: uniOrigin },
           },
         ]

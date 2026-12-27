@@ -157,8 +157,18 @@ const writeWxss = (name: string, files: string[]) => {
     'utf8'
   );
 };
+/** Separate list for mini-programs so web `core.css` stays unchanged. */
+const miniProgramFiles = [
+  ...coreFiles,
+  'slider.css',
+  'pin-input.css',
+  'accordion.css',
+  'spinner.css',
+  'display.css',
+  'mini-program.css',
+];
 writeWxss('index.wxss', componentFiles.filter((file) => file !== 'a11y-webview.css'));
-writeWxss('core.wxss', [...coreFiles, 'mini-program.css']);
+writeWxss('core.wxss', miniProgramFiles);
 
 console.log(
   `[design-sculpted-solid] Built tokens (web/mp/rn/native.json) + ${componentFiles.length} component CSS files + WXSS.`

@@ -52,6 +52,7 @@
         <mk-button @press="short">Short</mk-button>
         <mk-button @press="archive">With action</mk-button>
       </block>
+      <mobile-scenes v-else-if="!knownScenes.has(scene)" :scene="scene" :add="add" />
       <view data-testid="log">{{ entries.join('|') }}</view>
     </view>
     <mk-toaster />
@@ -62,6 +63,9 @@
 import { ref } from 'vue';
 import { onLoad } from '@dcloudio/uni-app';
 import { toast } from '@monok-ui/mp/sfc/toast';
+import MobileScenes from '../../scenes/mobile.vue';
+
+const knownScenes = new Set(['controls', 'select', 'combobox', 'menu', 'popover', 'tooltip', 'dialog', 'tabs', 'toast']);
 
 const scene = ref('');
 const design = ref<'solid' | 'glass'>('solid');
