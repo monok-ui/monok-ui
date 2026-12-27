@@ -438,14 +438,16 @@ export function Slider({
 
   const usable = Math.max(1, trackWidth - THUMB_WIDTH);
   const position = usePosition(snapshot.ratio * usable);
-  const fillScale = usePosition(snapshot.ratio);
+  // The fill ends under the middle of the thumb.
+  const fillAt = (px: number) => (px + THUMB_WIDTH / 2) / trackWidth;
+  const fillScale = usePosition(fillAt(snapshot.ratio * usable));
   const dragStartPx = useRef(0);
   const locked = snapshot.disabled || snapshot.readOnly;
 
   useEffect(() => {
     if (!held) {
       position.settle(snapshot.ratio * usable);
-      fillScale.settle(snapshot.ratio);
+      fillScale.settle(fillAt(snapshot.ratio * usable));
     }
   }, [snapshot.ratio, usable, held, position, fillScale]);
 
@@ -467,7 +469,8 @@ export function Slider({
       if (locked) return;
       const nextPx = Math.min(usable, Math.max(0, dragStartPx.current + distance));
       position.set(nextPx);
-      fillScale.set(nextPx / usable);
+      fillScale.set(fillAt(nextPx));
+      send({ type: 'SET', value: ratioToValue(nextPx / usable) });
     },
     onEnd: (distance) => {
       setHeld(false);

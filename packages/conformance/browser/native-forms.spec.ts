@@ -37,6 +37,8 @@ test('Slider updates value on track tap and drag', async ({ page }) => {
   await page.mouse.move(box.x + box.width * 0.3, box.y + box.height / 2);
   await page.mouse.down();
   await page.mouse.move(box.x + box.width * 0.75, box.y + box.height / 2, { steps: 6 });
+  await expect(log(page)).not.toContainText('commit:');
+  await expect(slider).not.toHaveAttribute('aria-valuenow', '30');
   await page.mouse.up();
   await expect(log(page)).toContainText('commit:');
 });
@@ -116,19 +118,5 @@ test('scenes pass axe in light mode', async ({ page }) => {
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       .analyze();
     expect(result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.html.slice(0, 120)).join(' ; ')}`), `axe violations in ${scene}`).toEqual([]);
-  }
-});
-
-test('capture mobile screenshots in glass light mode', async ({ page }) => {
-  test.skip(design !== 'glass', 'only capture in glass mode');
-  await page.setViewportSize({ width: 390, height: 844 });
-  for (const scene of ['forms-text', 'forms-choice', 'forms-slider', 'forms-date', 'forms-upload', 'display', 'commands', 'data']) {
-    await openScene(page, scene, '&mode=light');
-    if (scene === 'forms-date') {
-      await page.getByRole('combobox', { name: 'Start date' }).click();
-      await expect(page.getByRole('dialog', { name: 'Date picker' })).toBeVisible();
-      await page.waitForTimeout(400);
-    }
-    await page.screenshot({ path: `D:/Temp/pw-out-c/shots/${scene}.png`, fullPage: true });
   }
 });

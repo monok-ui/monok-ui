@@ -153,18 +153,17 @@ export function Alert({
         paddingEnd: 12,
         borderRadius: look.radii.inner,
         backgroundColor: look.colors.content,
-        borderWidth: 1,
-        borderColor: look.colors.hairline,
-        borderStartWidth: 3,
-        borderStartColor: accent,
+        overflow: 'hidden',
       }}
     >
+      <View
+        pointerEvents="none"
+        style={{ position: 'absolute', top: 0, bottom: 0, start: 0, end: 0, backgroundColor: accent, opacity: 0.12 }}
+      />
       <View
         style={{
           width: 24,
           height: 24,
-          borderRadius: look.radii.pill,
-          backgroundColor: look.colors.well,
           alignItems: 'center',
           justifyContent: 'center',
           marginTop: 1,
