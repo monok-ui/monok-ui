@@ -37,7 +37,7 @@
       position: relative;
       display: flex;
       align-items: center;
-      flex: 1 1 0;
+      flex: 1 1 auto;
       min-inline-size: 0;
       block-size: 100%;
       transform-style: preserve-3d;
@@ -74,7 +74,7 @@
       align-items: center;
       justify-content: center;
       block-size: var(--mk-wheel-item-height);
-      padding-inline: 8px;
+      padding-inline: 6px;
       scroll-snap-align: center;
       perspective: 1200px;
       transform-style: preserve-3d;

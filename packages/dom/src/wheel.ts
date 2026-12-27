@@ -623,7 +623,8 @@ export function buildWheelDatePickerModel(options: {
 
   const numFmt = new Intl.NumberFormat(locale, { useGrouping: false });
   const twoDigitFmt = new Intl.NumberFormat(locale, { useGrouping: false, minimumIntegerDigits: 2 });
-  const monthFmt = new Intl.DateTimeFormat(locale, { month: 'long', timeZone: 'UTC' });
+  // Next to the time there is no room for long names on a phone.
+  const monthFmt = new Intl.DateTimeFormat(locale, { month: mode === 'datetime' ? 'short' : 'long', timeZone: 'UTC' });
   const timeInfo = detectTimeFormat(locale);
   const columns: WheelColumn[] = [];
   const wheelValue: WheelValue = {};

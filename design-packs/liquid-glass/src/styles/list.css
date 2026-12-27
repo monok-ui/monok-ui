@@ -132,6 +132,10 @@
       padding-inline-end: 16px;
     }
   }
+  /* On a panel of glass, rows lie on a fill. */
+  [data-mk-design="glass"] :is([data-floating], [data-scope="dialog"][data-part="content"]) [data-scope="list"][data-part="rows"] {
+    background: var(--mk-glass-well);
+  }
   @media (hover: hover) {
     [data-mk-design="glass"] [data-scope="list"][data-part="row"][data-pressable]:hover:not(:active, [data-disabled="true"]) {
       background: var(--mk-glass-well);

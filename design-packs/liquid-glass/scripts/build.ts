@@ -182,7 +182,7 @@ for (const file of listCss(stylesDir)) {
 /** Styles for components that are not listed yet. */
 const more: string[] = [];
 for (const file of listCss(path.join(stylesDir, 'more'))) {
-  const css = fs.readFileSync(path.join(stylesDir, 'more', file), 'utf8');
+  const css = await readStyle(path.join('more', file));
   write(file, css);
   more.push(css);
 }

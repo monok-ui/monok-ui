@@ -15,6 +15,22 @@
   [data-mk-design="glass"][data-mk-mode="dark"] {
     color-scheme: dark;
   }
+  /* Some older components name the variables of Sculpted Solid in their own markup. */
+  [data-mk-design="glass"] {
+    --mk-solid-accent: var(--mk-glass-accent);
+    --mk-solid-action-background: var(--mk-glass-action-background);
+    --mk-solid-danger: var(--mk-glass-danger-text);
+    --mk-solid-hairline: var(--mk-glass-track);
+    --mk-solid-ink-bottom: var(--mk-glass-ink-bottom);
+    --mk-solid-ink-foreground: var(--mk-glass-ink-foreground);
+    --mk-solid-radius-card: var(--mk-glass-radius-card);
+    --mk-solid-radius-inner: var(--mk-glass-radius-inner);
+    --mk-solid-success: var(--mk-glass-success-accent);
+    --mk-solid-surface: var(--mk-glass-content);
+    --mk-solid-surface-muted: var(--mk-glass-track);
+    --mk-solid-warning: var(--mk-glass-warning-accent);
+    --mk-solid-well: var(--mk-glass-well);
+  }
 
   /* Small glass: controls. */
   [data-mk-design="glass"] :is(
