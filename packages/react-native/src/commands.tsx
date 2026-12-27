@@ -3,7 +3,6 @@ import {
   computeFloatingPosition,
   createCommandPaletteMachine,
   createDialogMachine,
-  createMenuMachine,
   type CommandItemSpec,
   type DialogDismissReason,
 } from '@monok-ui/core';
@@ -11,6 +10,7 @@ import { Button } from './components.js';
 import { hiddenFromReaders } from './internal/accessibility.js';
 import { CrossIcon, SearchIcon } from './internal/icons.js';
 import { useLook } from './internal/look.js';
+import { useMenu } from './internal/menu.js';
 import { getAnimatedView, useEntrance } from './internal/motion.js';
 import { FILL, Panel, Portal, useBackButton, useModal, usePopupStyles } from './internal/popup.js';
 import type { NativeMenuEntry, NativeMenuItem } from './popups.js';
@@ -165,9 +165,6 @@ export function AlertDialog({
   );
 }
 
-const isAction = (entry: NativeMenuEntry): entry is NativeMenuItem =>
-  entry.type !== 'separator' && entry.type !== 'label';
-
 export interface NativeContextMenuProps {
   /** Actions, separators and section labels. */
   items: NativeMenuEntry[];
@@ -192,24 +189,13 @@ export function ContextMenu({
   label,
   disabled,
 }: NativeContextMenuProps) {
-  const { View, Pressable, Text } = getRnPrimitives();
+  const { View, Pressable } = getRnPrimitives();
   const { messages, haptics, layerRef } = useMonokNative();
   const styles = usePopupStyles();
   const [point, setPoint] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [layer, setLayer] = useState<{ x: number; y: number; width: number; height: number } | null>(null);
   const [size, setSize] = useState<{ width: number; height: number } | null>(null);
-  const actions = useMemo(() => items.filter(isAction), [items]);
-  const [snapshot, send] = useRnMachine(createMenuMachine, {
-    items: actions,
-    onOpenChange,
-    onSelect: (item) => {
-      const action = item as NativeMenuItem;
-      action.onSelect?.();
-      onSelect?.(action);
-    },
-  });
-  const close = () => send({ type: 'CLOSE' });
-  useBackButton(snapshot.open, close);
+  const menu = useMenu({ items, onSelect, onOpenChange });
 
   const openAt = (pageX: number, pageY: number) => {
     if (disabled) return;
@@ -219,7 +205,7 @@ export function ContextMenu({
       setPoint({ x: pageX - x, y: pageY - y });
     });
     if (!layerRef.current?.measureInWindow) setPoint({ x: pageX, y: pageY });
-    send({ type: 'OPEN' });
+    menu.show();
   };
 
   let placement: Record<string, unknown> = { left: point.x, top: point.y, opacity: 0 };
@@ -251,7 +237,7 @@ export function ContextMenu({
       >
         {children}
       </Pressable>
-      {snapshot.present ? (
+      {menu.present ? (
         <Portal>
           <View style={FILL} pointerEvents="box-none">
             <Pressable
@@ -260,7 +246,7 @@ export function ContextMenu({
               tabIndex={-1}
               role="button"
               aria-label={messages.close}
-              onPress={close}
+              onPress={menu.close}
             />
             <Panel
               role="menu"
@@ -275,38 +261,7 @@ export function ContextMenu({
               }}
               style={{ ...styles.panel, position: 'absolute', padding: 5, minWidth: 200, ...placement }}
             >
-              {items.map((entry, idx) => {
-                if (entry.type === 'separator') return <View key={idx} style={styles.separator} />;
-                if (entry.type === 'label') {
-                  return (
-                    <Text key={idx} style={{ ...styles.secondary, paddingHorizontal: 12, paddingTop: 8 }}>
-                      {entry.label}
-                    </Text>
-                  );
-                }
-                return (
-                  <Pressable
-                    key={entry.id}
-                    role="menuitem"
-                    aria-disabled={entry.disabled || undefined}
-                    disabled={entry.disabled}
-                    onPress={() => {
-                      haptics?.selection?.();
-                      send({ type: 'SELECT', id: entry.id });
-                    }}
-                    style={({ pressed }: { pressed: boolean }) => ({
-                      ...styles.row,
-                      ...(pressed ? styles.rowActive : undefined),
-                      opacity: entry.disabled ? 0.45 : 1,
-                    })}
-                  >
-                    {entry.icon}
-                    <Text style={{ ...styles.rowText, ...(entry.destructive ? styles.danger : undefined) }}>
-                      {entry.label}
-                    </Text>
-                  </Pressable>
-                );
-              })}
+              {menu.content}
             </Panel>
           </View>
         </Portal>

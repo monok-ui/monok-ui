@@ -280,6 +280,7 @@ export function Sheet({
 }: NativeSheetProps) {
   const { View, Pressable, Text, Animated, PanResponder, BackHandler, Platform } = getRnPrimitives();
   const { tokens, haptics, motion, messages, insets, mountPortal, unmountPortal, setSheetActive, nativeDesign, reduceMotion } = useMonokNative();
+  const AnimatedView = getAnimatedView();
   const portalId = useId();
   const [ownDetent, setOwnDetent] = useState(defaultDetent);
   const [containerHeight, setContainerHeight] = useState(700);
@@ -497,7 +498,8 @@ export function Sheet({
       return;
     }
 
-    const basePaddingBottom = Number(sheetStyles.contentStyle.paddingBottom ?? 24);
+    const { padding = 0, paddingTop = padding, paddingBottom = padding } = sheetStyles.contentStyle;
+    const basePaddingBottom = Number(paddingBottom);
     const stepDetent = (delta: -1 | 1) => {
       if (!hasDetents) return;
       const next = Math.min(detents.length - 1, Math.max(0, activeDetent + delta));
@@ -532,55 +534,65 @@ export function Sheet({
           accessibilityViewIsModal
           style={{
             ...sheetStyles.contentStyle,
-            paddingBottom: basePaddingBottom + insets.bottom,
-            ...(hasDetents
-              ? {
-                  height: sheetHeight ?? normalizeSnapHeight(detents[activeDetent]!, containerHeight),
-                  maxHeight: Math.max(120, containerHeight - 24),
-                }
-              : undefined),
+            padding: 0,
+            paddingTop: 0,
             transform: [{ translateY: dragTranslateY ?? 0 }],
           }}
         >
-          {draggable ? (
-            <View
-              data-part="grabber"
-              {...(panResponder?.panHandlers ?? {})}
-              accessibilityRole={hasDetents && detents.length > 1 ? 'adjustable' : undefined}
-              aria-label={hasDetents && detents.length > 1 ? messages.sheetHeight : undefined}
-              aria-valuemin={hasDetents && detents.length > 1 ? 0 : undefined}
-              aria-valuemax={hasDetents && detents.length > 1 ? detents.length - 1 : undefined}
-              aria-valuenow={hasDetents && detents.length > 1 ? activeDetent : undefined}
-              accessibilityValue={
-                hasDetents && detents.length > 1
-                  ? { min: 0, max: detents.length - 1, now: activeDetent }
-                  : undefined
-              }
-              accessibilityActions={
-                hasDetents && detents.length > 1
-                  ? [{ name: 'increment' }, { name: 'decrement' }]
-                  : undefined
-              }
-              onAccessibilityAction={(event: { nativeEvent: { actionName: string } }) => {
-                if (event.nativeEvent.actionName === 'increment') stepDetent(1);
-                else if (event.nativeEvent.actionName === 'decrement') stepDetent(-1);
-              }}
-              style={{ alignItems: 'center', paddingVertical: 8, minHeight: 28, cursor: 'grab', userSelect: 'none' }}
-            >
-              <View style={sheetStyles.grabberStyle} />
-            </View>
-          ) : null}
-          {title ? (
-            <Text data-part="title" style={sheetStyles.titleStyle}>
-              {title}
-            </Text>
-          ) : null}
-          {description ? (
-            <Text data-part="description" style={sheetStyles.descriptionStyle}>
-              {description}
-            </Text>
-          ) : null}
-          {children}
+          {/* Native code moves the panel, and it cannot change a height in the same view. */}
+          <AnimatedView
+            style={{
+              padding,
+              paddingTop,
+              paddingBottom: basePaddingBottom + insets.bottom,
+              ...(hasDetents
+                ? {
+                    height: sheetHeight ?? normalizeSnapHeight(detents[activeDetent]!, containerHeight),
+                    maxHeight: Math.max(120, containerHeight - 24),
+                  }
+                : undefined),
+            }}
+          >
+            {draggable ? (
+              <View
+                data-part="grabber"
+                {...(panResponder?.panHandlers ?? {})}
+                accessibilityRole={hasDetents && detents.length > 1 ? 'adjustable' : undefined}
+                aria-label={hasDetents && detents.length > 1 ? messages.sheetHeight : undefined}
+                aria-valuemin={hasDetents && detents.length > 1 ? 0 : undefined}
+                aria-valuemax={hasDetents && detents.length > 1 ? detents.length - 1 : undefined}
+                aria-valuenow={hasDetents && detents.length > 1 ? activeDetent : undefined}
+                accessibilityValue={
+                  hasDetents && detents.length > 1
+                    ? { min: 0, max: detents.length - 1, now: activeDetent }
+                    : undefined
+                }
+                accessibilityActions={
+                  hasDetents && detents.length > 1
+                    ? [{ name: 'increment' }, { name: 'decrement' }]
+                    : undefined
+                }
+                onAccessibilityAction={(event: { nativeEvent: { actionName: string } }) => {
+                  if (event.nativeEvent.actionName === 'increment') stepDetent(1);
+                  else if (event.nativeEvent.actionName === 'decrement') stepDetent(-1);
+                }}
+                style={{ alignItems: 'center', paddingVertical: 8, minHeight: 28, cursor: 'grab', userSelect: 'none' }}
+              >
+                <View style={sheetStyles.grabberStyle} />
+              </View>
+            ) : null}
+            {title ? (
+              <Text data-part="title" style={sheetStyles.titleStyle}>
+                {title}
+              </Text>
+            ) : null}
+            {description ? (
+              <Text data-part="description" style={sheetStyles.descriptionStyle}>
+                {description}
+              </Text>
+            ) : null}
+            {children}
+          </AnimatedView>
         </Panel>
       </View>
     );

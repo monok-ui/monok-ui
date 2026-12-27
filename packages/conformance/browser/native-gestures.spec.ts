@@ -111,19 +111,18 @@ test('Sheet supports detents and closes on drag past threshold', async ({ page }
   await openScene(page, 'sheet');
   await page.getByRole('button', { name: 'Open sheet' }).click();
   await expect(page.getByText('Filter options')).toBeVisible();
-  await page.waitForTimeout(450);
   const handle = page.getByRole('slider', { name: 'Height of the panel' });
-  const box = (await handle.boundingBox())!;
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-  await page.mouse.down();
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 - 220, { steps: 10 });
-  await page.mouse.up();
+  /** Hovering waits until the panel stands still. */
+  const dragBy = async (distance: number) => {
+    await handle.hover();
+    const box = (await handle.boundingBox())!;
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 + distance, { steps: 10 });
+    await page.mouse.up();
+  };
+  await dragBy(-220);
   await expect(log(page)).toContainText('detent:1');
-  const box2 = (await handle.boundingBox())!;
-  await page.mouse.move(box2.x + box2.width / 2, box2.y + box2.height / 2);
-  await page.mouse.down();
-  await page.mouse.move(box2.x + box2.width / 2, box2.y + box2.height / 2 + 480, { steps: 10 });
-  await page.mouse.up();
+  await dragBy(480);
   await expect(log(page)).toContainText('false:gesture');
 });
 

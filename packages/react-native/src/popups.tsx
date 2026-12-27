@@ -12,6 +12,7 @@ import {
 import { hiddenFromReaders } from './internal/accessibility.js';
 import { ChevronLeftIcon, ChevronRightIcon, CrossIcon } from './internal/icons.js';
 import { useLook } from './internal/look.js';
+import { useMenu } from './internal/menu.js';
 import { getAnimatedView, useEntrance } from './internal/motion.js';
 import { AnchoredPopup, FILL, Panel, Portal, useBackButton, useModal, usePopupStyles } from './internal/popup.js';
 import { useMonokNative, useRnMachine } from './provider.js';
@@ -90,21 +91,6 @@ export type NativeMenuEntry =
   | { type: 'separator' }
   | { type: 'label'; label: string };
 
-const isAction = (entry: NativeMenuEntry): entry is NativeMenuItem =>
-  entry.type !== 'separator' && entry.type !== 'label' && entry.type !== 'submenu';
-
-function resolveLevel(root: NativeMenuEntry[], path: string[]): { items: NativeMenuEntry[]; parentLabel?: string } {
-  let items = root;
-  let parentLabel: string | undefined;
-  for (const id of path) {
-    const match = items.find((entry): entry is NativeMenuSubmenu => entry.type === 'submenu' && entry.id === id);
-    if (!match) break;
-    parentLabel = match.label;
-    items = match.items;
-  }
-  return { items, parentLabel };
-}
-
 export interface NativeDropdownMenuProps extends OpenProps, PlacementProps {
   /** The button that opens the menu. */
   trigger: ReactNode;
@@ -122,141 +108,30 @@ export function DropdownMenu({
   align = 'start',
   ...openProps
 }: NativeDropdownMenuProps) {
-  const { View, Pressable, Text } = getRnPrimitives();
-  const { haptics, messages } = useMonokNative();
-  const look = useLook();
-  const styles = usePopupStyles();
+  const { messages } = useMonokNative();
   const anchorRef = useRef<RnMeasurable | null>(null);
-  const [path, setPath] = useState<string[]>([]);
-  const level = useMemo(() => resolveLevel(items, path), [items, path]);
-  const actions = useMemo(() => level.items.filter(isAction), [level.items]);
-  const [snapshot, send] = useRnMachine(createMenuMachine, {
-    ...openProps,
-    items: actions,
-    onOpenChange: (next) => {
-      if (!next) setPath([]);
-      openProps.onOpenChange?.(next);
-    },
-    onSelect: (item) => {
-      const action = item as NativeMenuItem;
-      action.onSelect?.();
-      onSelect?.(action);
-    },
-  });
-  const close = () => {
-    setPath([]);
-    send({ type: 'CLOSE' });
-  };
-  useBackButton(snapshot.open, () => {
-    if (path.length > 0) setPath((prev) => prev.slice(0, -1));
-    else close();
-  });
+  const menu = useMenu({ items, onSelect, ...openProps });
 
   return (
     <>
       <Trigger
         anchorRef={anchorRef}
         element={trigger}
-        expanded={snapshot.open}
-        onPress={() => send({ type: 'TOGGLE' })}
+        expanded={menu.open}
+        onPress={menu.toggle}
       />
-      {snapshot.present ? (
+      {menu.present ? (
         <AnchoredPopup
           anchorRef={anchorRef}
           side={side}
           align={align}
           sideOffset={6}
-          onDismiss={close}
+          onDismiss={menu.close}
           dismissLabel={messages.close}
           enterFrom={0.4}
           panelProps={{ role: 'menu', style: { padding: 5, minWidth: 200 } }}
         >
-          {() => (
-            <>
-              {path.length > 0 ? (
-                <>
-                  <Pressable
-                    role="menuitem"
-                    aria-label={messages.back}
-                    accessibilityLabel={messages.back}
-                    onPress={() => {
-                      haptics?.selection?.();
-                      setPath((prev) => prev.slice(0, -1));
-                    }}
-                    style={({ pressed }: { pressed: boolean }) => ({
-                      ...styles.row,
-                      ...(pressed ? styles.rowActive : undefined),
-                      minHeight: 44,
-                    })}
-                  >
-                    <ChevronLeftIcon color={look.colors.secondary} size={13} />
-                    <Text style={{ ...styles.rowText, fontWeight: '600' }}>
-                      {level.parentLabel ?? messages.back}
-                    </Text>
-                  </Pressable>
-                  <View style={styles.separator} />
-                </>
-              ) : null}
-              {level.items.map((entry, index) => {
-                if (entry.type === 'separator') return <View key={index} style={styles.separator} />;
-                if (entry.type === 'label') {
-                  return (
-                    <Text key={index} style={{ ...styles.secondary, paddingHorizontal: 12, paddingTop: 8 }}>
-                      {entry.label}
-                    </Text>
-                  );
-                }
-                if (entry.type === 'submenu') {
-                  return (
-                    <Pressable
-                      key={entry.id}
-                      role="menuitem"
-                      aria-haspopup="menu"
-                      aria-disabled={entry.disabled || undefined}
-                      disabled={entry.disabled}
-                      onPress={() => {
-                        haptics?.selection?.();
-                        setPath((prev) => [...prev, entry.id]);
-                      }}
-                      style={({ pressed }: { pressed: boolean }) => ({
-                        ...styles.row,
-                        ...(pressed ? styles.rowActive : undefined),
-                        minHeight: 44,
-                        opacity: entry.disabled ? 0.45 : 1,
-                      })}
-                    >
-                      {entry.icon}
-                      <Text style={{ ...styles.rowText, flex: 1 }}>{entry.label}</Text>
-                      <ChevronRightIcon color={look.colors.secondary} size={13} />
-                    </Pressable>
-                  );
-                }
-                return (
-                  <Pressable
-                    key={entry.id}
-                    role="menuitem"
-                    aria-disabled={entry.disabled || undefined}
-                    disabled={entry.disabled}
-                    onPress={() => {
-                      haptics?.selection?.();
-                      send({ type: 'SELECT', id: entry.id });
-                    }}
-                    style={({ pressed }: { pressed: boolean }) => ({
-                      ...styles.row,
-                      ...(pressed ? styles.rowActive : undefined),
-                      minHeight: 44,
-                      opacity: entry.disabled ? 0.45 : 1,
-                    })}
-                  >
-                    {entry.icon}
-                    <Text style={{ ...styles.rowText, ...(entry.destructive ? styles.danger : undefined) }}>
-                      {entry.label}
-                    </Text>
-                  </Pressable>
-                );
-              })}
-            </>
-          )}
+          {() => menu.content}
         </AnchoredPopup>
       ) : null}
     </>
