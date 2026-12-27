@@ -1,70 +1,109 @@
 <template>
-  <view
-    :class="rootClass"
-    role="button"
-    :aria-label="ariaLabel || label || 'Action'"
-    :aria-disabled="String(disabled)"
-    :hover-class="disabled ? 'none' : 'mk-pressed'"
-    :hover-start-time="0"
-    :hover-stay-time="90"
-    @tap="handleTap"
-  >
-    <slot name="icon">
-      <text v-if="icon" :class="`mk-${designId}-fab__icon`">{{ icon }}</text>
-    </slot>
-    <text v-if="label" :class="`mk-${designId}-fab__label`">{{ label }}</text>
+  <view :class="rootClass">
+    <view v-if="isOpen && hasItems" :class="part('fab', 'menu')" role="menu" :aria-label="label">
+      <view
+        v-for="(item, index) in items"
+        :key="item.id"
+        :class="part('fab', 'item')"
+        hover-class="mk-pressed"
+        role="menuitem"
+        @tap.stop="onItemTap(item)"
+      >
+        <text :class="part('fab', 'item-label')">{{ item.label }}</text>
+        <view v-if="$slots['item-icon']" :class="part('fab', 'item-icon')" aria-hidden="true">
+          <slot name="item-icon" :item="item" :index="index" />
+        </view>
+      </view>
+    </view>
+    <view
+      :class="part('fab', 'trigger', { open: isOpen && hasItems, extended })"
+      hover-class="mk-pressed"
+      role="button"
+      :aria-label="extended ? undefined : label"
+      :aria-expanded="hasItems ? isOpen : undefined"
+      @tap="onTriggerTap"
+    >
+      <view :class="part('fab', 'icon', { rotated: isOpen && hasItems })" aria-hidden="true">
+        <slot name="icon">
+          <view :class="part('fab', 'plus')" />
+        </slot>
+      </view>
+      <text v-if="extended" :class="part('fab', 'label')">{{ label }}</text>
+    </view>
   </view>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
+import { usePart } from './internal/shared';
 
-export type MkFabPlacement = 'bottom-right' | 'bottom-left' | 'bottom-center';
-export type MkFabSize = 'sm' | 'md' | 'lg';
-export type MkFabVariant = 'primary' | 'ink' | 'surface';
+const part = usePart();
+
+export type MkFabPosition = 'bottom-end' | 'bottom-start' | 'bottom-center' | null;
+
+export interface MkFabItem {
+  /** Action identifier. */
+  id: string;
+  /** Label shown beside the secondary button. */
+  label: string;
+  /** Callback run when this action is selected. */
+  onSelect?: () => void;
+}
 
 export interface MkFabProps {
-  /** Floating action button SFC template for uni-app easycom. */
-  designId?: string;
-  icon?: string;
-  label?: string;
-  ariaLabel?: string;
-  placement?: MkFabPlacement;
-  size?: MkFabSize;
-  variant?: MkFabVariant;
-  disabled?: boolean;
+  /** Accessible name of the button; also shown beside the icon when `extended`. */
+  label: string;
+  /** Shows the label beside the icon in a pill button. */
+  extended?: boolean;
+  /** Smaller buttons opened above the FAB on tap. */
+  items?: readonly MkFabItem[];
+  /** Pins the button to the bottom of the viewport, or leaves it in flow when unset. */
+  position?: MkFabPosition;
+  /** Controlled open state. Use with `v-model:open`. */
+  open?: boolean;
+  /** Initial open state when uncontrolled. */
+  defaultOpen?: boolean;
 }
 
 const props = withDefaults(defineProps<MkFabProps>(), {
-  designId: 'solid',
-  icon: '+',
-  label: '',
-  ariaLabel: '',
-  placement: 'bottom-right',
-  size: 'md',
-  variant: 'primary',
-  disabled: false,
+  extended: false,
+  items: undefined,
+  position: null,
+  open: undefined,
+  defaultOpen: false,
 });
 
 const emit = defineEmits<{
-  (e: 'click', event: unknown): void;
+  (e: 'press'): void;
+  (e: 'select', id: string): void;
+  (e: 'update:open', open: boolean): void;
 }>();
 
+const ownOpen = ref(props.defaultOpen);
+const hasItems = computed(() => Boolean(props.items && props.items.length > 0));
+const isOpen = computed(() => hasItems.value && (props.open ?? ownOpen.value));
+
 const rootClass = computed(() =>
-  [
-    `mk-${props.designId}-fab__root`,
-    `mk-placement-${props.placement}`,
-    `mk-size-${props.size}`,
-    `mk-variant-${props.variant}`,
-    props.label ? 'mk-fab-extended' : '',
-    props.disabled ? 'mk-state-disabled' : '',
-  ]
-    .filter(Boolean)
-    .join(' ')
+  part('fab', 'root', {
+    position: props.position ?? undefined,
+    open: isOpen.value,
+    extended: props.extended,
+  })
 );
 
-function handleTap(event: unknown) {
-  if (props.disabled) return;
-  emit('click', event);
+function setOpen(next: boolean) {
+  if (props.open === undefined) ownOpen.value = next;
+  emit('update:open', next);
+}
+
+function onTriggerTap() {
+  if (hasItems.value) setOpen(!isOpen.value);
+  else emit('press');
+}
+
+function onItemTap(item: MkFabItem) {
+  item.onSelect?.();
+  emit('select', item.id);
+  setOpen(false);
 }
 </script>

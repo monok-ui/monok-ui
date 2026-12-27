@@ -1,137 +1,82 @@
 <template>
-  <view :class="rootClass" role="group">
+  <view
+    :class="part('stepper', 'root', { orientation })"
+    role="list"
+    :aria-label="label || theme.messages.stepperLabel"
+  >
     <view
-      :class="minusClass"
-      role="button"
-      aria-label="Decrease value"
-      :aria-disabled="String(isMinusDisabled)"
-      :hover-class="isMinusDisabled ? 'none' : 'mk-pressed'"
-      :hover-start-time="0"
-      :hover-stay-time="90"
-      @tap="stepBy(-1)"
+      v-for="(item, index) in steps"
+      :key="item.value"
+      :class="part('stepper', 'item', { state: stepState(index), orientation })"
+      role="listitem"
     >
-      <text>−</text>
-    </view>
-
-    <input
-      :class="`mk-${designId}-stepper__input`"
-      :value="String(clampedValue)"
-      :type="integer ? 'number' : 'digit'"
-      :disabled="disabled || readOnly"
-      role="spinbutton"
-      :aria-valuenow="String(clampedValue)"
-      :aria-valuemin="String(min)"
-      :aria-valuemax="String(max)"
-      @blur="handleInput"
-      @confirm="handleInput"
-    />
-
-    <view
-      :class="plusClass"
-      role="button"
-      aria-label="Increase value"
-      :aria-disabled="String(isPlusDisabled)"
-      :hover-class="isPlusDisabled ? 'none' : 'mk-pressed'"
-      :hover-start-time="0"
-      :hover-stay-time="90"
-      @tap="stepBy(1)"
-    >
-      <text>+</text>
+      <view
+        :class="part('stepper', 'step', { interactive: interactive && !item.disabled })"
+        :role="interactive ? 'button' : undefined"
+        :aria-current="index === current ? 'step' : undefined"
+        @tap="onSelect(item, index)"
+      >
+        <view :class="part('stepper', 'indicator', { state: stepState(index) })">
+          <view v-if="stepState(index) === 'complete'" :class="part('stepper', 'check')" aria-hidden="true" />
+          <text v-else>{{ index + 1 }}</text>
+        </view>
+        <view :class="part('stepper', 'content')">
+          <text :class="part('stepper', 'label')">{{ item.label }}</text>
+          <text v-if="item.description" :class="part('stepper', 'description')">{{ item.description }}</text>
+        </view>
+      </view>
+      <view
+        v-if="index < steps.length - 1"
+        :class="part('stepper', 'connector', { state: index < current ? 'complete' : 'upcoming' })"
+        aria-hidden="true"
+      />
     </view>
   </view>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { usePart, useTheme } from './internal/shared';
+
+const part = usePart();
+const theme = useTheme();
+
+export interface MkStepperItem {
+  /** Step identifier. */
+  value: string;
+  /** Step title. */
+  label: string;
+  /** Optional subtitle below the title. */
+  description?: string;
+  /** Disables tapping this step when interactive. */
+  disabled?: boolean;
+}
 
 export interface MkStepperProps {
-  /** Mini-program quantity stepper SFC template for uni-app easycom. */
-  designId?: string;
-  modelValue: number;
-  min?: number;
-  max?: number;
-  step?: number;
-  integer?: boolean;
-  disabled?: boolean;
-  readOnly?: boolean;
+  /** Ordered step definitions. */
+  steps: readonly MkStepperItem[];
+  /** Zero-based index of the active step. */
+  current: number;
+  /** Layout direction. */
+  orientation?: 'horizontal' | 'vertical';
+  /** Allows tapping steps to jump directly. */
+  interactive?: boolean;
+  /** Accessible name for the step list. */
+  label?: string;
 }
 
 const props = withDefaults(defineProps<MkStepperProps>(), {
-  designId: 'solid',
-  min: 0,
-  max: 999,
-  step: 1,
-  integer: true,
-  disabled: false,
-  readOnly: false,
+  orientation: 'horizontal',
+  interactive: false,
+  label: undefined,
 });
 
-const emit = defineEmits<{
-  (e: 'update:modelValue', value: number): void;
-  (e: 'change', value: number): void;
-  (e: 'overlimit', direction: 'minus' | 'plus'): void;
-}>();
+const emit = defineEmits<{ (e: 'select', index: number, value: string): void }>();
 
-function normalize(raw: number): number {
-  const safeMin = Math.min(props.min, props.max);
-  const safeMax = Math.max(props.min, props.max);
-  const safeVal = Number.isFinite(raw) ? raw : safeMin;
-  const rounded = props.integer ? Math.round(safeVal) : Number(safeVal.toFixed(4));
-  return Math.max(safeMin, Math.min(safeMax, rounded));
-}
+const stepState = (index: number) =>
+  index < props.current ? 'complete' : index === props.current ? 'current' : 'upcoming';
 
-const clampedValue = computed(() => normalize(props.modelValue));
-const isMinusDisabled = computed(() => props.disabled || props.readOnly || clampedValue.value <= props.min);
-const isPlusDisabled = computed(() => props.disabled || props.readOnly || clampedValue.value >= props.max);
-
-const rootClass = computed(() =>
-  [
-    `mk-${props.designId}-stepper__root`,
-    props.disabled ? 'mk-state-disabled' : '',
-    props.readOnly ? 'mk-state-readonly' : '',
-  ]
-    .filter(Boolean)
-    .join(' ')
-);
-
-const minusClass = computed(() =>
-  [`mk-${props.designId}-stepper__btn`, isMinusDisabled.value ? 'mk-btn-disabled' : '']
-    .filter(Boolean)
-    .join(' ')
-);
-
-const plusClass = computed(() =>
-  [`mk-${props.designId}-stepper__btn`, isPlusDisabled.value ? 'mk-btn-disabled' : '']
-    .filter(Boolean)
-    .join(' ')
-);
-
-function commit(next: number) {
-  const value = normalize(next);
-  if (value === clampedValue.value) return;
-  emit('update:modelValue', value);
-  emit('change', value);
-}
-
-function stepBy(direction: -1 | 1) {
-  if (props.disabled || props.readOnly) return;
-  if (direction === -1 && isMinusDisabled.value) {
-    emit('overlimit', 'minus');
-    return;
-  }
-  if (direction === 1 && isPlusDisabled.value) {
-    emit('overlimit', 'plus');
-    return;
-  }
-  const safeStep = props.step > 0 ? props.step : 1;
-  commit(clampedValue.value + direction * safeStep);
-}
-
-function handleInput(event: { detail?: { value?: string }; target?: { value?: string } }) {
-  if (props.disabled || props.readOnly) return;
-  const raw = event.detail?.value ?? event.target?.value ?? '';
-  const parsed = Number(raw);
-  if (!Number.isFinite(parsed)) return;
-  commit(parsed);
+function onSelect(item: MkStepperItem, index: number) {
+  if (!props.interactive || item.disabled) return;
+  emit('select', index, item.value);
 }
 </script>

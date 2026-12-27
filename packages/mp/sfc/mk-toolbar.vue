@@ -2,113 +2,89 @@
   <view
     :class="rootClass"
     role="toolbar"
-    :aria-label="label || 'Toolbar'"
-    :aria-orientation="orientation"
-    :data-orientation="orientation"
-    :data-toggle-mode="toggleMode"
+    :aria-label="ariaLabel || theme.messages.toolbarLabel"
   >
-    <slot>
-      <view
-        v-for="item in items"
-        :key="item.id"
-        :class="itemClass(item)"
-        role="button"
-        :aria-disabled="String(Boolean(item.disabled))"
-        :aria-pressed="toggleMode === 'none' ? undefined : String(isPressed(item.id))"
-        :hover-class="item.disabled ? 'none' : 'mk-pressed'"
-        :hover-start-time="0"
-        :hover-stay-time="90"
-        @tap="handleItemTap(item)"
-      >
-        <text :class="`mk-${designId}-toolbar__label`">{{ item.label }}</text>
+    <block v-for="(entry, index) in items" :key="index">
+      <view v-if="entry === 'spacer'" :class="part('toolbar', 'spacer')" aria-hidden="true" />
+      <view v-else-if="Array.isArray(entry)" :class="part('toolbar', 'group')" role="group">
+        <view
+          v-for="item in entry"
+          :key="item.id"
+          :class="itemClass(item)"
+          :hover-class="item.disabled ? 'none' : 'mk-pressed'"
+          :hover-start-time="0"
+          :hover-stay-time="90"
+          role="button"
+          :aria-disabled="Boolean(item.disabled)"
+          :aria-pressed="item.pressed === undefined ? undefined : item.pressed"
+          :aria-label="item.label"
+          @tap="onSelect(item)"
+        >
+          <view v-if="$slots.icon" :class="part('toolbar', 'icon')" aria-hidden="true">
+            <slot name="icon" :item="item" />
+          </view>
+          <text v-if="!$slots.icon">{{ item.label }}</text>
+        </view>
       </view>
-    </slot>
+      <slot v-else-if="entry.slot === 'extra'" name="extra" />
+    </block>
   </view>
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed } from 'vue';
+import { usePart, useTheme } from './internal/shared';
 
-export type MkToolbarOrientation = 'horizontal' | 'vertical';
-export type MkToolbarToggleMode = 'none' | 'single' | 'multiple';
+const part = usePart();
+const theme = useTheme();
 
 export interface MkToolbarItem {
+  /** Identifies the button. */
   id: string;
+  /** Text of the button, or its accessible name when the `icon` slot gives it an icon. */
   label: string;
+  /** Route path for link items. */
+  href?: string;
+  /** Disables interaction on the button. */
   disabled?: boolean;
+  /** Marks a button that is switched on. */
+  pressed?: boolean;
+  /** Runs when this button is selected. */
+  onSelect?: () => void;
 }
 
+/** Buttons that share one piece of glass, `'spacer'` for the room between, or `{ slot: 'extra' }`. */
+export type MkToolbarEntry = readonly MkToolbarItem[] | 'spacer' | { slot: string };
+
 export interface MkToolbarProps {
-  /** Toolbar SFC template supporting action, single-toggle, and multi-toggle modes for uni-app easycom. */
-  designId?: string;
-  items?: MkToolbarItem[];
-  label?: string;
-  orientation?: MkToolbarOrientation;
-  toggleMode?: MkToolbarToggleMode;
-  modelValue?: string[];
+  /** What is in the bar, in order. */
+  items: readonly MkToolbarEntry[];
+  /** Fixes the bar to an edge of the screen. */
+  placement?: 'top' | 'bottom';
+  /** Accessible name for the toolbar. */
+  ariaLabel?: string;
 }
 
 const props = withDefaults(defineProps<MkToolbarProps>(), {
-  designId: 'solid',
-  items: () => [],
-  label: '',
-  orientation: 'horizontal',
-  toggleMode: 'none',
-  modelValue: () => [],
+  placement: undefined,
+  ariaLabel: undefined,
 });
 
-const emit = defineEmits<{
-  (e: 'update:modelValue', value: string[]): void;
-  (e: 'itempress', item: MkToolbarItem): void;
-  (e: 'change', payload: { pressed: string[]; toggled: string }): void;
-}>();
-
-const localPressed = ref<string[]>([...props.modelValue]);
-
-watch(
-  () => props.modelValue,
-  (next) => {
-    localPressed.value = [...next];
-  }
-);
+const emit = defineEmits<{ (e: 'select', id: string): void }>();
 
 const rootClass = computed(() =>
-  [
-    `mk-${props.designId}-toolbar__root`,
-    `mk-orientation-${props.orientation}`,
-  ].join(' ')
+  part('toolbar', 'root', { placement: props.placement })
 );
 
-function isPressed(id: string): boolean {
-  return localPressed.value.includes(id);
-}
+const itemClass = (item: MkToolbarItem) =>
+  part('toolbar', 'item', {
+    disabled: item.disabled,
+    pressed: item.pressed === true,
+  });
 
-function itemClass(item: MkToolbarItem): string {
-  return [
-    `mk-${props.designId}-toolbar__item`,
-    isPressed(item.id) && props.toggleMode !== 'none' ? 'mk-state-on' : '',
-    item.disabled ? 'mk-state-disabled' : '',
-  ]
-    .filter(Boolean)
-    .join(' ');
-}
-
-function handleItemTap(item: MkToolbarItem): void {
+const onSelect = (item: MkToolbarItem) => {
   if (item.disabled) return;
-  emit('itempress', item);
-  if (props.toggleMode === 'none') return;
-
-  let next: string[];
-  if (props.toggleMode === 'single') {
-    next = isPressed(item.id) ? [] : [item.id];
-  } else {
-    next = isPressed(item.id)
-      ? localPressed.value.filter((id) => id !== item.id)
-      : [...localPressed.value, item.id];
-  }
-
-  localPressed.value = next;
-  emit('update:modelValue', next);
-  emit('change', { pressed: next, toggled: item.id });
-}
+  item.onSelect?.();
+  emit('select', item.id);
+};
 </script>

@@ -190,16 +190,83 @@ write('core.css', [order, tokens, ...core].join('\n'));
 write('index.css', [order, tokens, ...core, ...more].join('\n'));
 
 /** Stylesheets that the uni-app components use. */
-const miniProgram = ['material', 'field', 'button', 'input', 'checkbox', 'switch', 'select', 'menu', 'dialog', 'tabs', 'toast'];
+const miniProgram = [
+  'material',
+  'field',
+  'button',
+  'input',
+  'checkbox',
+  'switch',
+  'select',
+  'menu',
+  'dialog',
+  'tabs',
+  'toast',
+  // Bars and lists
+  'bars',
+  'tab-bar',
+  'search-field',
+  'list',
+  'sidebar',
+  'chip',
+  // Touch
+  'swipe-actions',
+  'action-sheet',
+  'page-control',
+  'pull-to-refresh',
+  'notification',
+  // Wheels and chat
+  'wheel-picker',
+  'message-list',
+  'message-bar',
+  // Rest
+  'reorder-list',
+  'color-well',
+  'fab',
+  'tip',
+  'list-index',
+  // Block 5
+  'slider',
+  'radio-group',
+  'textarea',
+  'pin-input',
+  'toggle-group',
+  'number-input',
+  'progress',
+  'skeleton',
+  'spinner',
+  'avatar',
+  'alert',
+  'badge',
+  'card',
+  'accordion',
+  'stepper',
+  'pagination',
+];
 
 /** `a:is(b, c)` as `ab, ac`, because mini-programs cannot be relied on to know `:is()`. */
 function expandIs(css: string): string {
   const rule = /([^{}();,]*):is\(([^()]*)\)([^{}(),]*)(?=[,{])/;
   let out = css;
-  for (let match = rule.exec(out); match; match = rule.exec(out)) {
-    const [all, before, options, after] = match as unknown as [string, string, string, string];
-    out = out.replace(all, () => options.split(',').map((it) => `${before}${it.trim()}${after}`).join(','));
+  for (let pass = 0; pass < 4; pass += 1) {
+    let changed = false;
+    for (let match = rule.exec(out); match; match = rule.exec(out)) {
+      const [all, before, options, after] = match as unknown as [string, string, string, string];
+      out = out.replace(all, () => options.split(',').map((it) => `${before}${it.trim()}${after}`).join(','));
+      changed = true;
+    }
+    if (!changed) break;
   }
+  return out;
+}
+
+function stripColorMix(css: string): string {
+  let out = css
+    .replace(/color-mix\(in srgb, currentColor \d+%, transparent\)/g, 'transparent')
+    .replace(/color-mix\(in srgb, (var\([\w-]+\)) \d+%, (?:white|transparent|var\([\w-]+\))\)/g, '$1')
+    .replace(/color-mix\(in srgb, (var\([\w-]+\)) \d+%, #[0-9a-fA-F]+\)/g, '$1');
+  // Remove any remaining declaration containing color-mix().
+  out = out.replace(/[^{};]*color-mix\([^;{}]*\)\s*;?/g, '');
   return out;
 }
 
@@ -219,16 +286,15 @@ function miniProgramCss(): string {
   ];
   const styles = sources.map((source) =>
     toWxss(
-      expandIs(source)
-        // A page cannot bend what is behind an element.
-        .replace(/var\(--mk-glass-lens-control, var\(--mk-glass-lens-button,\)\)|var\(--mk-glass-lens-\w+,\)/g, '')
-        // Older phones do not know `color-mix()`, and would drop the whole declaration.
-        .replace(/color-mix\(in srgb, currentColor 20%, transparent\)/g, 'transparent')
-        .replace(/color-mix\(in srgb, (var\([\w-]+\)) \d+%, (?:white|transparent)\)/g, '$1')
-        .replace(/\[([\w-]+)=([\w-]+)\]/g, '[$1="$2"]')
-        .replace(/\[data-mk-design="glass"\]\[data-mk-mode="dark"\](?=\s*[,{])/g, `${scopeClass}.mk-mode-dark`)
-        .replace(/\[data-mk-design="glass"\](?=\s*[,{])/g, scopeClass)
-        .replace(/\[data-mk-design="glass"\]\s+/g, ''),
+      stripColorMix(
+        expandIs(source)
+          // A page cannot bend what is behind an element.
+          .replace(/var\(--mk-glass-lens-control, var\(--mk-glass-lens-button,\)\)|var\(--mk-glass-lens-\w+,\)/g, '')
+          .replace(/\[([\w-]+)=([\w-]+)\]/g, '[$1="$2"]')
+          .replace(/\[data-mk-design="glass"\]\[data-mk-mode="dark"\](?=\s*[,{])/g, `${scopeClass}.mk-mode-dark`)
+          .replace(/\[data-mk-design="glass"\](?=\s*[,{])/g, scopeClass)
+          .replace(/\[data-mk-design="glass"\]\s+/g, '')
+      ),
       pack.designId
     )
   );

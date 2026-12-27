@@ -1,16 +1,18 @@
 <template>
-  <view v-if="loading" :class="rootClass" role="status" aria-busy="true" :aria-label="label">
-    <view v-if="avatar" :class="`mk-${designId}-skeleton__avatar`" aria-hidden="true" />
-
-    <view :class="`mk-${designId}-skeleton__body`">
-      <view v-if="title" :class="`mk-${designId}-skeleton__title`" aria-hidden="true" />
+  <view
+    v-if="loading"
+    :class="part('skeleton', 'root', { animated, round })"
+    role="status"
+    aria-busy="true"
+    :aria-label="label || theme.messages.loading"
+  >
+    <view v-if="avatar" :class="part('skeleton', 'avatar')" aria-hidden="true" />
+    <view :class="part('skeleton', 'body')">
+      <view v-if="title" :class="part('skeleton', 'title')" aria-hidden="true" />
       <view
         v-for="rowIndex in normalizedRows"
         :key="rowIndex"
-        :class="[
-          `mk-${designId}-skeleton__row`,
-          rowIndex === normalizedRows && normalizedRows > 1 ? 'mk-skeleton-row-short' : '',
-        ]"
+        :class="part('skeleton', 'line', { short: rowIndex === normalizedRows && normalizedRows > 1 })"
         aria-hidden="true"
       />
     </view>
@@ -20,39 +22,37 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
+import { usePart, useTheme } from './internal/shared';
+
+const part = usePart();
+const theme = useTheme();
 
 export interface MkSkeletonProps {
-  /** Loading placeholder skeleton SFC template for uni-app easycom. */
-  designId?: string;
+  /** Shows the skeleton placeholder when true, or the default slot when false. */
   loading?: boolean;
+  /** Number of placeholder text lines. */
   rows?: number;
+  /** Shows a thicker title line above the rows. */
   title?: boolean;
+  /** Shows a circular avatar placeholder on the left. */
   avatar?: boolean;
+  /** Animates the shimmer pulse. */
   animated?: boolean;
+  /** Rounds all corners into pills. */
   round?: boolean;
+  /** Accessible status label. */
   label?: string;
 }
 
 const props = withDefaults(defineProps<MkSkeletonProps>(), {
-  designId: 'solid',
   loading: true,
   rows: 3,
   title: true,
   avatar: false,
   animated: true,
   round: false,
-  label: 'Loading',
+  label: undefined,
 });
 
 const normalizedRows = computed(() => Math.max(0, Math.trunc(props.rows)));
-
-const rootClass = computed(() =>
-  [
-    `mk-${props.designId}-skeleton__root`,
-    props.animated ? 'mk-skeleton-animated' : '',
-    props.round ? 'mk-skeleton-round' : '',
-  ]
-    .filter(Boolean)
-    .join(' ')
-);
 </script>
