@@ -5,7 +5,7 @@ All notable changes to **Monok UI** are recorded here chronologically.
 ## Unreleased (2026-12-26)
 
 ### iOS components for the web
-New on React, Vue and Angular, in both designs: NavigationBar with BackButton, TabBar, List, Sidebar, ScrollEdge, Chip, SwipeActions, PageControl, PullToRefresh, Notification, WheelPicker, WheelDatePicker, MessageList with Message, MessageBar, ReorderList and ColorWell.
+New on React, Vue and Angular, in both designs: NavigationBar with BackButton, TabBar, List, Sidebar, ScrollEdge, Chip, SwipeActions, PageControl, PullToRefresh, Notification, WheelPicker, WheelDatePicker, MessageList with Message, MessageBar, ReorderList, ColorWell, Fab, Tip, EditMenu and ListIndex. Menus have submenus: `{ type: 'submenu', id, label, items }`.
 
 Liquid Glass follows the finger with `enableGlassMotion()` from `@monok-ui/design-liquid-glass/motion`. Its colors are now neutral throughout, and settled.
 

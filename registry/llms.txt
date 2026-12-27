@@ -4,7 +4,7 @@
 > Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
 
 Generated: 2026-12-26T00:00:00.000Z
-Total Indexed Items: 259
+Total Indexed Items: 262
 
 ## AI Discovery & Installation
 
@@ -1318,6 +1318,14 @@ Total Indexed Items: 259
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental)
 - Manifest: `manifests/solid-dropdown-menu.manifest.json`
 
+### @monok/solid-edit-menu (Sculpted Solid EditMenu v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Bar of actions above selected text. What does not fit moves into a menu.
+- Use when: Actions on selected text, such as copy or highlight
+- Avoid when: Actions on a whole item. Use a context menu
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-edit-menu.manifest.json`
+
 ### @monok/solid-editable (Sculpted Solid Editable v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/editable@1.0.0`
 - Summary: Accessible inline-edit text control with CJK IME-safe Enter commit, Escape revert, configurable blur policy, and automatic focus restore back to the preview trigger.
@@ -1342,12 +1350,12 @@ Total Indexed Items: 259
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/solid-error-summary.manifest.json`
 
-### @monok/solid-fab (Sculpted Solid Floating Action Button v0.2.0)
+### @monok/solid-fab (Sculpted Solid Fab v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Expandable floating action button revealing a vertical stack of quick menu actions.
-- Use when: Primary mobile/workspace creation actions such as New Issue, Upload, or Quick Note
-- Avoid when: Navigation across top-level tabs (use @monok/solid-floating-dock)
-- Targets: react/web (package, experimental)
+- Summary: Floating action button that can show its label, or open more actions above it.
+- Use when: The one main action of a screen, always in reach
+- Avoid when: Several equal actions. Use a toolbar
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-fab.manifest.json`
 
 ### @monok/solid-file-upload (Sculpted Solid File Upload v0.2.0)
@@ -1397,6 +1405,14 @@ Total Indexed Items: 259
 - Avoid when: Fixed-length verification codes or OTP digits (use @monok/solid-pin-input); Multi-line AI chat prompts with inline submit toolbars (use @monok/solid-ai-suite PromptComposer)
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental)
 - Manifest: `manifests/solid-input.manifest.json`
+
+### @monok/solid-list-index (Sculpted Solid ListIndex v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Letters at the edge of a long list that jump to a section when a finger slides over them.
+- Use when: Long sorted lists, such as contacts
+- Avoid when: Filtering a list. Use a search field
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-list-index.manifest.json`
 
 ### @monok/solid-list (Sculpted Solid List v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -1773,6 +1789,14 @@ Total Indexed Items: 259
 - Avoid when: Interactive multi-step wizard navigation (use Steps); Agent reasoning traces (use ChainOfThought in @monok/solid-ai-v2)
 - Targets: react/web (package, experimental); vue/web (package, experimental); react-native/ios (package, experimental)
 - Manifest: `manifests/solid-timeline.manifest.json`
+
+### @monok/solid-tip (Sculpted Solid Tip v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Short hint that points at an element or sits in the page, with an optional icon and actions.
+- Use when: Introducing a new or hidden feature once
+- Avoid when: Text on hover. Use a tooltip
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-tip.manifest.json`
 
 ### @monok/solid-toast (Sculpted Solid Toast v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/toast-queue@1.0.0`

@@ -36,10 +36,11 @@
         padding-bottom: calc(16px + 13px);
       }
       &[data-side="right"] {
-        padding-left: calc(16px + 13px);
+        /* The arrow is on a side of the screen, whatever the language. */
+        padding: 16px 16px 16px calc(16px + 13px);
       }
       &[data-side="left"] {
-        padding-right: calc(16px + 13px);
+        padding: 16px calc(16px + 13px) 16px 16px;
 
         & > [data-part="close"] {
           inset-inline-end: auto;
