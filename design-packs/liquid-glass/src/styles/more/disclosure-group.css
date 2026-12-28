@@ -1,126 +1,118 @@
 @layer monok.components {
-  [data-mk-design="glass"] [data-scope="disclosure-group"][data-part="root"] {
-    display: flex;
-    flex-direction: column;
-    border-radius: var(--mk-glass-radius-card);
-    border: 1px solid var(--mk-glass-border);
-    background:
-      linear-gradient(180deg, var(--mk-glass-tint) 0%, transparent 48%),
-      var(--mk-glass-surface);
-    backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
-    -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
-    box-shadow: var(--mk-glass-shadow-lens);
-    color: var(--mk-glass-fg-primary);
-    font-family: var(--mk-glass-font-sans);
-    overflow: hidden;
+  /* Content rows on a plain card surface with inset hairlines, matching list.css. */
+  [data-mk-design="glass"] [data-scope="disclosure-group"] {
+    &[data-part="root"] {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: var(--mk-glass-radius-card);
+      background: var(--mk-glass-content);
+      color: var(--mk-glass-fg-primary);
+      font: 400 15px/20px var(--mk-glass-font-sans);
+
+      &[data-disabled="true"] {
+        opacity: 0.45;
+      }
+    }
+    & [data-part="item"] {
+      position: relative;
+
+      &:not(:last-child)::after {
+        position: absolute;
+        inset: auto 0 0 16px;
+        block-size: 1px;
+        background: var(--mk-glass-hairline);
+        pointer-events: none;
+        content: "";
+      }
+      &:dir(rtl):not(:last-child)::after {
+        inset-inline: 16px 0;
+      }
+    }
+    & [data-part="heading"] {
+      margin: 0;
+    }
+    & [data-part="trigger"] {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-sizing: border-box;
+      inline-size: 100%;
+      min-block-size: 48px;
+      padding-block: 12px;
+      padding-inline: 16px;
+      border: 0;
+      background: transparent;
+      color: var(--mk-glass-fg-primary);
+      font: 600 15px/20px var(--mk-glass-font-sans);
+      text-align: start;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 300ms ease;
+
+      &:active:not(:disabled, [aria-disabled="true"]) {
+        background: var(--mk-glass-row-active);
+        transition-duration: 0s;
+      }
+      &:disabled,
+      &[aria-disabled="true"] {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      &:focus-visible {
+        outline: 2px solid var(--mk-glass-accent);
+        outline-offset: -3px;
+        border-radius: 12px;
+      }
+    }
+    & [data-part="panel"] {
+      padding-block: 0 14px;
+      padding-inline: 16px;
+      color: var(--mk-glass-fg-secondary);
+      font: 400 15px/20px var(--mk-glass-font-sans);
+
+      &[hidden] {
+        display: none;
+      }
+    }
   }
 
-  [data-mk-design="glass"] [data-scope="disclosure-group"][data-part="root"][data-disabled="true"] {
-    opacity: 0.52;
+  @media (hover: hover) {
+    [data-mk-design="glass"] [data-scope="disclosure-group"] [data-part="trigger"]:hover:not(:disabled, [aria-disabled="true"], :active) {
+      background: var(--mk-glass-well);
+    }
   }
-
-  [data-mk-design="glass"] [data-scope="disclosure-group"] [data-part="item"] + [data-part="item"] {
-    border-block-start: 1px solid var(--mk-glass-hairline);
-  }
-
-  [data-mk-design="glass"] [data-scope="disclosure-group"] [data-part="trigger"] {
-    inline-size: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding-block: 13px;
-    padding-inline: 16px;
-    border: 0;
-    background: transparent;
-    color: var(--mk-glass-fg-primary);
-    font-family: var(--mk-glass-font-sans);
-    font-size: var(--mk-glass-text-md);
-    font-weight: 600;
-    text-align: start;
-    cursor: pointer;
-    touch-action: manipulation;
-    transition:
-      background var(--mk-glass-dur-optical) var(--mk-glass-ease-optical),
-      color var(--mk-glass-dur-optical) var(--mk-glass-ease-optical);
-  }
-
-  [data-mk-design="glass"] [data-scope="disclosure-group"] [data-part="trigger"]:hover:not(:disabled):not([aria-disabled="true"]) {
-    background: var(--mk-glass-tint);
-  }
-
-  [data-mk-design="glass"] [data-scope="disclosure-group"] [data-part="trigger"]:disabled,
-  [data-mk-design="glass"] [data-scope="disclosure-group"] [data-part="trigger"][aria-disabled="true"] {
-    opacity: 0.48;
-    cursor: not-allowed;
-  }
-
-  [data-mk-design="glass"] [data-scope="disclosure-group"] [data-part="trigger"]:focus-visible {
-    outline: 2px solid var(--mk-glass-accent);
-    outline-offset: -2px;
-  }
-
-  [data-mk-design="glass"] [data-scope="disclosure-group"] [data-part="panel"] {
-    padding-block: 0 14px;
-    padding-inline: 16px;
-    color: var(--mk-glass-fg-secondary);
-    font-size: var(--mk-glass-text-sm);
-    line-height: 1.55;
-  }
-
-  [data-mk-design="glass"] [data-scope="disclosure-group"] [data-part="panel"][hidden] {
-    display: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
+  @media (pointer: coarse) {
     [data-mk-design="glass"] [data-scope="disclosure-group"] [data-part="trigger"] {
-      transition: none;
+      min-block-size: 52px;
+      font-size: 17px;
+      line-height: 22px;
     }
   }
-
-  @supports not (backdrop-filter: blur(1px)) {
+  @media (prefers-contrast: more) {
     [data-mk-design="glass"] [data-scope="disclosure-group"][data-part="root"] {
-      background: var(--mk-glass-solid-fallback-bg);
-      border-color: var(--mk-glass-solid-fallback-border);
+      border: 1px solid var(--mk-glass-hairline);
     }
   }
-
-  @media (prefers-reduced-transparency: reduce) {
-    [data-mk-design="glass"] [data-scope="disclosure-group"][data-part="root"] {
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      background: var(--mk-glass-reduced-bg);
-      border-color: var(--mk-glass-reduced-border);
-    }
-  }
-
   @media (forced-colors: active) {
-    [data-mk-design="glass"] [data-scope="disclosure-group"][data-part="root"] {
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      background: Canvas;
-      color: CanvasText;
-      border-color: ButtonText;
-      box-shadow: none;
-    }
+    [data-mk-design="glass"] [data-scope="disclosure-group"] {
+      &[data-part="root"] {
+        border: 1px solid CanvasText;
+      }
+      & [data-part="trigger"] {
+        color: ButtonText;
 
-    [data-mk-design="glass"] [data-scope="disclosure-group"] [data-part="item"] + [data-part="item"] {
-      border-block-start-color: ButtonText;
-    }
-
-    [data-mk-design="glass"] [data-scope="disclosure-group"] [data-part="trigger"] {
-      color: ButtonText;
-    }
-
-    [data-mk-design="glass"] [data-scope="disclosure-group"] [data-part="trigger"]:disabled,
-    [data-mk-design="glass"] [data-scope="disclosure-group"] [data-part="trigger"][aria-disabled="true"] {
-      opacity: 1;
-      color: GrayText;
-    }
-
-    [data-mk-design="glass"] [data-scope="disclosure-group"] [data-part="trigger"]:focus-visible {
-      outline: 2px solid Highlight;
-      outline-offset: -2px;
+        &:is(:disabled, [aria-disabled="true"]) {
+          opacity: 1;
+          color: GrayText;
+        }
+        &:focus-visible {
+          outline: 2px solid Highlight;
+          outline-offset: -2px;
+        }
+      }
     }
   }
 }

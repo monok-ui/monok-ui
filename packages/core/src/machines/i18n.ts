@@ -11,6 +11,7 @@ export interface MonokMessages {
   copy: string;
   copied: string;
   loading: string;
+  refresh: string;
   empty: string;
   search: string;
   resetFilters: string;
@@ -62,6 +63,28 @@ export interface MonokMessages {
   actions: string;
   commands: string;
   commandPlaceholder: string;
+  back: string;
+  sheetHeight: string;
+  send: string;
+  messagePlaceholder: string;
+  messagesLabel: string;
+  typingIndicator: string;
+  year: string;
+  month: string;
+  day: string;
+  hour: string;
+  minute: string;
+  dayPeriod: string;
+  dateTimePicker: string;
+  datePicker: string;
+  timePicker: string;
+  wheelPicker: string;
+  chooseColor: string;
+  customColor: string;
+  reorderGrip: string;
+  moreActions: string;
+  editActions: string;
+  indexLabel: string;
 }
 
 const RTL_LANG_PREFIXES = new Set(['ar', 'he', 'fa', 'ur', 'yi', 'dv', 'ps', 'ku']);
@@ -77,6 +100,7 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     copy: 'Copy',
     copied: 'Copied',
     loading: 'Loading...',
+    refresh: 'Refresh',
     empty: 'No items found',
     search: 'Search',
     resetFilters: 'Reset filters',
@@ -129,6 +153,28 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     actions: 'Actions',
     commands: 'Commands',
     commandPlaceholder: 'Type a command or search',
+    back: 'Back',
+    sheetHeight: 'Height of the panel',
+    send: 'Send',
+    messagePlaceholder: 'Message',
+    messagesLabel: 'Messages',
+    typingIndicator: 'Typing',
+    year: 'Year',
+    month: 'Month',
+    day: 'Day',
+    hour: 'Hour',
+    minute: 'Minute',
+    dayPeriod: 'AM/PM',
+    dateTimePicker: 'Date and time picker',
+    datePicker: 'Date picker',
+    timePicker: 'Time picker',
+    wheelPicker: 'Picker',
+    chooseColor: 'Choose color',
+    customColor: 'Custom color',
+    reorderGrip: 'Drag to reorder {label}',
+    moreActions: 'More actions',
+    editActions: 'Edit actions',
+    indexLabel: 'Index',
   },
   'zh-CN': {
     close: '关闭',
@@ -140,6 +186,7 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     copy: '复制',
     copied: '已复制',
     loading: '加载中...',
+    refresh: '刷新',
     empty: '暂无内容',
     search: '搜索',
     resetFilters: '重置筛选',
@@ -191,6 +238,28 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     actions: '操作',
     commands: '命令',
     commandPlaceholder: '输入命令或搜索',
+    back: '返回',
+    sheetHeight: '面板高度',
+    send: '发送',
+    messagePlaceholder: '信息',
+    messagesLabel: '消息',
+    typingIndicator: '正在输入',
+    year: '年',
+    month: '月',
+    day: '日',
+    hour: '时',
+    minute: '分',
+    dayPeriod: '上午/下午',
+    dateTimePicker: '日期和时间选择器',
+    datePicker: '日期选择器',
+    timePicker: '时间选择器',
+    wheelPicker: '选择器',
+    chooseColor: '选择颜色',
+    customColor: '自定义颜色',
+    reorderGrip: '拖动以重新排序 {label}',
+    moreActions: '更多操作',
+    editActions: '编辑操作',
+    indexLabel: '索引',
   },
   ar: {
     close: 'إغلاق',
@@ -202,6 +271,7 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     copy: 'نسخ',
     copied: 'تم النسخ',
     loading: 'جارٍ التحميل...',
+    refresh: 'تحديث',
     empty: 'لا توجد عناصر',
     search: 'بحث',
     resetFilters: 'إعادة ضبط المرشحات',
@@ -254,6 +324,28 @@ export const MONOK_MESSAGES: Readonly<Record<MonokLocale, Readonly<MonokMessages
     actions: 'الإجراءات',
     commands: 'الأوامر',
     commandPlaceholder: 'اكتب أمرًا أو ابحث',
+    back: 'رجوع',
+    sheetHeight: 'ارتفاع اللوحة',
+    send: 'إرسال',
+    messagePlaceholder: 'رسالة',
+    messagesLabel: 'الرسائل',
+    typingIndicator: 'يكتب الآن',
+    year: 'السنة',
+    month: 'الشهر',
+    day: 'اليوم',
+    hour: 'الساعة',
+    minute: 'الدقيقة',
+    dayPeriod: 'ص/م',
+    dateTimePicker: 'منتقي التاريخ والوقت',
+    datePicker: 'منتقي التاريخ',
+    timePicker: 'منتقي الوقت',
+    wheelPicker: 'منتقي',
+    chooseColor: 'اختر لونًا',
+    customColor: 'لون مخصص',
+    reorderGrip: 'اسحب لإعادة ترتيب {label}',
+    moreActions: 'المزيد من الإجراءات',
+    editActions: 'إجراءات التحرير',
+    indexLabel: 'فهرس',
   },
 };
 

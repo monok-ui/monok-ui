@@ -296,4 +296,60 @@
       animation: none;
     }
   }
+
+  /* A sheet with a grabber is dragged. `--mk-sheet-drag` is how far it is pulled down. */
+  [data-mk-design="solid"] [data-scope="dialog"][data-part="grabber"] {
+    position: absolute;
+    inset: 0 0 auto;
+    display: grid;
+    place-items: center;
+    block-size: 20px;
+    outline: none;
+    cursor: grab;
+    touch-action: none;
+  }
+  [data-mk-design="solid"] [data-scope="dialog"][data-part="grabber"]::before {
+    inline-size: 36px;
+    block-size: 5px;
+    border-radius: 999px;
+    background: var(--mk-solid-fg-muted);
+    opacity: 0.6;
+    content: "";
+  }
+  [data-mk-design="solid"] [data-scope="dialog"][data-part="grabber"]:focus-visible::before {
+    outline: 2px solid var(--mk-solid-accent);
+    outline-offset: 3px;
+  }
+  [data-mk-design="solid"] [data-scope="dialog"][data-part="content"]:has(> [data-part="grabber"]) > [data-part="title"] {
+    touch-action: none;
+  }
+  [data-mk-design="solid"] [data-scope="dialog"][data-part="content"][data-side="bottom"]:has(> [data-part="grabber"]) {
+    translate: 0 var(--mk-sheet-drag, 0px);
+    transition: block-size 400ms var(--mk-solid-ease-sheet), translate 400ms var(--mk-solid-ease-sheet);
+  }
+  [data-mk-design="solid"] [data-scope="dialog"][data-part="content"][data-side="bottom"][data-detents] {
+    block-size: var(--mk-sheet-height);
+    max-block-size: calc(100dvh - 24px);
+  }
+  [data-mk-design="solid"] [data-scope="dialog"][data-part="content"][data-side="bottom"][data-dragging] {
+    transition: none;
+    user-select: none;
+  }
+
+  /* Covers the screen. */
+  [data-mk-design="solid"] [data-scope="dialog"][data-part="content"][data-size="full"] {
+    inline-size: 100vw;
+    max-inline-size: none;
+    block-size: 100dvh;
+    max-block-size: none;
+    margin: -20px;
+    border-radius: 0;
+    background: var(--mk-solid-canvas);
+    box-shadow: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="solid"] [data-scope="dialog"][data-part="content"][data-side="bottom"]:has(> [data-part="grabber"]) {
+      transition: none;
+    }
+  }
 }

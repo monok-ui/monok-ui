@@ -4,13 +4,9 @@ import * as React from 'react';
 import {
   computeMeterState,
   createReorderMachine,
-  createToolbarMachine,
   type MeterInput,
   type ReorderItemSpec,
   type ReorderMoveDetails,
-  type ToolbarItemSpec,
-  type ToolbarOrientation,
-  type ToolbarToggleMode,
 } from '@monok-ui/core';
 import { isImeComposing } from '@monok-ui/dom';
 import { useMonokI18n } from './i18n.js';
@@ -90,123 +86,6 @@ export function Meter({
           }}
         />
       </div>
-    </div>
-  );
-}
-
-export interface ToolbarActionItem extends ToolbarItemSpec {
-  label: string;
-}
-
-export interface ToolbarProps {
-  items: readonly ToolbarActionItem[];
-  orientation?: ToolbarOrientation;
-  direction?: 'ltr' | 'rtl';
-  loop?: boolean;
-  toggleMode?: ToolbarToggleMode;
-  defaultPressedIds?: readonly string[];
-  ariaLabel?: string;
-  className?: string;
-  onAction?: (id: string) => void;
-  onPressedChange?: (pressedIds: string[]) => void;
-}
-
-/**
- * WAI-ARIA APG single-tab-stop Toolbar / ToggleGroup with roving tabindex
- * and RTL-aware horizontal arrow key mirroring.
- */
-export function Toolbar({
-  items,
-  orientation = 'horizontal',
-  direction,
-  loop = true,
-  toggleMode = 'none',
-  defaultPressedIds,
-  ariaLabel,
-  className,
-  onAction,
-  onPressedChange,
-}: ToolbarProps): React.ReactElement {
-  const i18n = useMonokI18n();
-  const resolvedDirection = direction ?? i18n.direction;
-  const labelMap = React.useMemo(
-    () => new Map(items.map((item) => [item.id, item.label])),
-    [items]
-  );
-
-  const [snapshot, send] = useMachine(createToolbarMachine, {
-    items,
-    orientation,
-    direction: resolvedDirection,
-    loop,
-    toggleMode,
-    defaultPressedIds,
-    onPressedChange,
-  });
-
-  const btnRefs = React.useRef(new Map<string, HTMLButtonElement | null>());
-  const navigatedRef = React.useRef(false);
-
-  React.useEffect(() => {
-    if (!navigatedRef.current || !snapshot.focusedId) return;
-    navigatedRef.current = false;
-    btnRefs.current.get(snapshot.focusedId)?.focus();
-  }, [snapshot.focusedId]);
-
-  return (
-    <div
-      role="toolbar"
-      data-scope="toolbar"
-      data-part="root"
-      data-orientation={snapshot.orientation}
-      dir={snapshot.direction}
-      aria-orientation={snapshot.orientation}
-      aria-label={ariaLabel ?? i18n.t('toolbarLabel')}
-      className={className}
-      style={{
-        display: 'inline-flex',
-        flexDirection: snapshot.orientation === 'vertical' ? 'column' : 'row',
-        gap: 6,
-      }}
-    >
-      {snapshot.items.map((item) => (
-        <button
-          key={item.id}
-          ref={(el) => {
-            btnRefs.current.set(item.id, el);
-          }}
-          type="button"
-          data-part="item"
-          data-pressed={toggleMode !== 'none' && item.pressed ? 'true' : undefined}
-          disabled={item.disabled}
-          tabIndex={item.tabIndex}
-          aria-pressed={toggleMode !== 'none' ? item.pressed : undefined}
-          onFocus={() => send({ type: 'FOCUS', id: item.id })}
-          onClick={() => {
-            if (toggleMode !== 'none') {
-              send({ type: 'TOGGLE', id: item.id });
-            }
-            onAction?.(item.id);
-          }}
-          onKeyDown={(e) => {
-            if (isImeComposing(e.nativeEvent)) return;
-            if (
-              e.key === 'ArrowRight' ||
-              e.key === 'ArrowLeft' ||
-              e.key === 'ArrowUp' ||
-              e.key === 'ArrowDown' ||
-              e.key === 'Home' ||
-              e.key === 'End'
-            ) {
-              e.preventDefault();
-              navigatedRef.current = true;
-              send({ type: 'KEY', key: e.key });
-            }
-          }}
-        >
-          {labelMap.get(item.id) ?? item.id}
-        </button>
-      ))}
     </div>
   );
 }

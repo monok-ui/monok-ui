@@ -99,7 +99,7 @@
       inset: 0;
       border-radius: inherit;
       background: radial-gradient(
-        circle 90px,
+        circle var(--mk-glow-size, 90px) at var(--mk-glow-x, 50%) var(--mk-glow-y, 50%),
         var(--mk-glass-glow, var(--mk-glass-glass-glow-tinted)),
         transparent
       );
@@ -123,6 +123,15 @@
       }
     }
 
+    /* `motion` moves it, and says how much it lights up and where. */
+    &[data-part="root"][data-mk-driven] {
+      transition: opacity 200ms ease;
+
+      &::after {
+        opacity: var(--mk-glow, 0);
+        transition: none;
+      }
+    }
     &[data-part="label"] {
       display: inline-flex;
       align-items: center;
@@ -153,6 +162,7 @@
   /* Glass never lies on glass: in a panel, a plain button is a fill. */
   [data-mk-design="glass"] [data-floating] [data-scope="button"][data-part="root"][data-variant="surface"],
   [data-mk-design="glass"] [data-scope="dialog"][data-part="content"] [data-scope="button"][data-part="root"][data-variant="surface"],
+  [data-mk-design="glass"] [data-scope="sidebar"][data-part="panel"] [data-scope="button"][data-part="root"][data-variant="surface"],
   [data-mk-design="glass"] [data-scope="toast"] [data-scope="button"][data-part="root"][data-variant="surface"] {
     background: var(--mk-glass-well-strong);
     box-shadow: none;

@@ -473,6 +473,16 @@ export function getSolidPopupRnStyles(tokens: DesignPackModeTokens) {
   } satisfies Record<string, RnStyleRecord>;
 }
 
+/** Bars and buttons that float over the page. */
+export function getSolidBarRnStyles(tokens: DesignPackModeTokens): RnStyleRecord {
+  return {
+    backgroundColor: tokens.colors.surface,
+    borderWidth: 1,
+    borderColor: tokens.colors.border,
+    ...pickShadow(tokens.elevations.floating),
+  };
+}
+
 /** Sculpted Solid for `<MonokNativeProvider design>`. */
 export const solidNativeDesign = {
   id: 'solid',
@@ -483,6 +493,7 @@ export const solidNativeDesign = {
   sheet: getSolidSheetRnStyles,
   tabs: getSolidTabsRnStyles,
   card: getSolidCardRnStyles,
+  bar: getSolidBarRnStyles,
   badge: getSolidBadgeRnStyles,
   checkbox: getSolidCheckboxRnStyles,
   input: getSolidInputRnStyles,

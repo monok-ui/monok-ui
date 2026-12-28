@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-navigation-bar",
+  "name": "Sculpted Solid Navigation Bar",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/sculpted-solid",
+  "version": "0.2.0",
+  "ai": {
+    "summary": "The top of a page: its title, a way back and a few actions. A large title moves into the bar on scroll.",
+    "useWhen": [
+      "Every page of an app that has pages below others"
+    ],
+    "avoidWhen": [
+      "A page that has the header of a website"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/react",
+        "version": "^0.2.0",
+        "subpath": "."
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
+      },
+      "usage": [
+        "import { NavigationBar } from '@monok-ui/react';",
+        "import '@monok-ui/react/styles.css'; // once, in your entry file",
+        "// Wrap your app in <MonokProvider> once."
+      ]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/vue",
+        "version": "^0.2.0",
+        "subpath": "."
+      },
+      "peerDependencies": {
+        "vue": ">=3.5.0"
+      },
+      "usage": [
+        "import { MkNavigationBar } from '@monok-ui/vue';",
+        "import '@monok-ui/vue/styles.css'; // once, in your entry file",
+        "// Wrap your app in <MonokProvider> once."
+      ]
+    },
+    {
+      "id": "angular-web",
+      "target": {
+        "framework": "angular",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/angular",
+        "version": "^0.2.0",
+        "subpath": "."
+      },
+      "peerDependencies": {
+        "@angular/common": ">=17.1.0",
+        "@angular/core": ">=17.1.0",
+        "@angular/forms": ">=17.1.0"
+      },
+      "usage": [
+        "import { MkNavigationBarComponent } from '@monok-ui/angular';",
+        "// angular.json: add \"node_modules/@monok-ui/angular/dist/styles.css\" to \"styles\".",
+        "// Put monokProvider, from MonokProviderDirective, on an element around your app."
+      ]
+    }
+  ]
+}

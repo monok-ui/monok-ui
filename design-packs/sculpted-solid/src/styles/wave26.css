@@ -37,50 +37,6 @@
     transition: inline-size 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* --- Toolbar / ToggleGroup --- */
-  [data-mk-design="solid"] [data-scope="toolbar"][data-part="root"] {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding-block: 4px;
-    padding-inline: 4px;
-    border-radius: var(--mk-solid-radius-inner);
-    background: var(--mk-solid-well);
-    box-shadow: inset 0 0 0 1px var(--mk-solid-border-hairline);
-  }
-
-  [data-mk-design="solid"] [data-scope="toolbar"][data-orientation="vertical"] {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  [data-mk-design="solid"] [data-scope="toolbar"] [data-part="item"] {
-    min-block-size: 32px;
-    padding-block: 6px;
-    padding-inline: 10px;
-    border: 0;
-    border-radius: calc(var(--mk-solid-radius-inner) - 2px);
-    background: transparent;
-    color: var(--mk-solid-fg-primary);
-    font-family: var(--mk-solid-font-sans);
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    touch-action: manipulation;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  [data-mk-design="solid"] [data-scope="toolbar"] [data-part="item"][data-pressed="true"],
-  [data-mk-design="solid"] [data-scope="toolbar"] [data-part="item"][aria-pressed="true"] {
-    background: var(--mk-solid-surface);
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), inset 0 0 0 1px var(--mk-solid-border-hairline);
-  }
-
-  [data-mk-design="solid"] [data-scope="toolbar"] [data-part="item"]:focus-visible {
-    outline: 2px solid var(--mk-solid-accent);
-    outline-offset: 2px;
-  }
-
   /* --- ReorderableList (WCAG 2.5.7) --- */
   [data-mk-design="solid"] [data-scope="reorder-list"] [data-part="item"] {
     display: flex;
@@ -263,7 +219,6 @@
 
   @media (prefers-contrast: more) {
     [data-mk-design="solid"] [data-scope="fieldset"][data-part="root"],
-    [data-mk-design="solid"] [data-scope="toolbar"][data-part="root"],
     [data-mk-design="solid"] [data-scope="reorder-list"] [data-part="item"],
     [data-mk-design="solid"] [data-scope="tag-input"][data-part="root"],
     [data-mk-design="solid"] [data-scope="metric-tile"][data-part="root"] {
@@ -274,7 +229,6 @@
 
   @media (forced-colors: active) {
     [data-mk-design="solid"] [data-scope="fieldset"][data-part="root"],
-    [data-mk-design="solid"] [data-scope="toolbar"][data-part="root"],
     [data-mk-design="solid"] [data-scope="reorder-list"] [data-part="item"],
     [data-mk-design="solid"] [data-scope="tag-input"][data-part="root"],
     [data-mk-design="solid"] [data-scope="metric-tile"][data-part="root"],
@@ -286,8 +240,7 @@
     }
 
     [data-mk-design="solid"] [data-scope="meter"] [data-part="indicator"],
-    [data-mk-design="solid"] [data-scope="wizard"] [data-part="step"][data-status="active"],
-    [data-mk-design="solid"] [data-scope="toolbar"] [data-part="item"][aria-pressed="true"] {
+    [data-mk-design="solid"] [data-scope="wizard"] [data-part="step"][data-status="active"] {
       background: Highlight;
       color: HighlightText;
     }

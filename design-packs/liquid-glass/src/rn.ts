@@ -29,8 +29,8 @@ const text = (fontSize: number, lineHeight: number, color: string | undefined, f
 
 /** The tone over a blur. Text on it has 4.5:1 contrast, whatever is behind. */
 const TONE: Record<ColorMode, { panel: string; control: string }> = {
-  light: { panel: 'rgba(252, 252, 254, 0.92)', control: 'rgba(255, 255, 255, 0.72)' },
-  dark: { panel: 'rgba(24, 24, 27, 0.9)', control: 'rgba(58, 58, 62, 0.72)' },
+  light: { panel: 'rgba(255, 255, 255, 0.82)', control: 'rgba(255, 255, 255, 0.52)' },
+  dark: { panel: 'rgba(30, 30, 30, 0.86)', control: 'rgba(41, 41, 41, 0.69)' },
 };
 const modeOf = (tokens: DesignPackModeTokens): ColorMode => (tokens.colors.fgPrimary === '#FFFFFF' ? 'dark' : 'light');
 
@@ -192,6 +192,12 @@ export function liquidGlass({ renderBlur, BlurTarget }: LiquidGlassOptions = {})
     }),
 
     card,
+
+    bar: (tokens: DesignPackModeTokens): NativeStyle => ({
+      backgroundColor: renderBlur ? TONE[modeOf(tokens)].control : tokens.colors.glassOpaque,
+      ...glassEdge(tokens, 'glass'),
+    }),
+    sheetPushesApp: false,
 
     badge(tokens: DesignPackModeTokens, tone: 'neutral' | 'accent' | 'success' | 'solid' | 'ink' = 'neutral') {
       const { colors } = tokens;

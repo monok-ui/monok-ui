@@ -2,50 +2,78 @@ import * as React from 'react';
 import { createRoot } from 'react-dom/client';
 import '@monok-ui/react/styles.css';
 import '@monok-ui/design-liquid-glass/core.css';
+import { enableGlassMotion } from '@monok-ui/design-liquid-glass/motion';
 import {
   Accordion,
+  ActionSheet,
   Alert,
   AlertDialog,
   Avatar,
+  BackButton,
   Badge,
   Breadcrumb,
   Button,
   Card,
   Checkbox,
+  Chip,
+  ColorWell,
   Combobox,
   CommandPalette,
   ContextMenu,
   DatePicker,
   Dialog,
   DropdownMenu,
-  FileUpload,
+  EditMenu,
   EmptyState,
+  Fab,
+  FileUpload,
   HoverCard,
   Input,
+  List,
+  ListIndex,
+  ListItem,
+  Message,
+  MessageBar,
+  MessageList,
   MonokProvider,
+  NavigationBar,
+  Notification,
   NumberInput,
+  PageControl,
   Pagination,
   PinInput,
   Popover,
   Progress,
+  PullToRefresh,
   RadioGroup,
+  ReorderList,
+  ScrollEdge,
+  SearchField,
   Select,
   Separator,
   Sheet,
+  Sidebar,
   Skeleton,
   Slider,
   Spinner,
   Stepper,
+  SwipeActions,
   Switch,
+  TabBar,
   Table,
   Tabs,
   Textarea,
+  Tip,
+  toast,
   Toaster,
   ToggleGroup,
+  Toolbar,
   Tooltip,
-  toast,
-  type TableColumn,
+  WheelDatePicker,
+  WheelPicker,
   type DropdownMenuEntry,
+  type SwipeActionsOpen,
+  type TableColumn,
 } from '@monok-ui/react';
 
 const FRUIT = ['Apple', 'Apricot', 'Banana', 'Cherry', 'Durian'].map((label) => ({
@@ -81,6 +109,34 @@ const FILE_MENU: DropdownMenuEntry[] = [
   { type: 'separator' },
   { id: 'remove', label: 'Remove', destructive: true },
 ];
+
+const SUBMENU_ITEMS: DropdownMenuEntry[] = [
+  { id: 'rename', label: 'Rename' },
+  {
+    type: 'submenu',
+    id: 'share',
+    label: 'Share',
+    items: [
+      { id: 'copy-link', label: 'Copy link' },
+      { id: 'email', label: 'Email' },
+      {
+        type: 'submenu',
+        id: 'export',
+        label: 'Export',
+        items: [
+          { id: 'pdf', label: 'PDF' },
+          { id: 'csv', label: 'CSV' },
+        ],
+      },
+    ],
+  },
+  { type: 'submenu', id: 'restricted', label: 'Restricted', disabled: true, items: [{ id: 'nope', label: 'Nope' }] },
+  { type: 'separator' },
+  { id: 'archive-all', label: 'Archive' },
+];
+
+/** Undoes what the test page does to buttons of its own. */
+const PLAIN = { background: 'none', color: 'inherit' };
 
 function useLog(): [string[], (entry: string) => void] {
   const [entries, setEntries] = React.useState<string[]>([]);
@@ -301,6 +357,11 @@ const scenes: Record<string, () => React.ReactElement> = {
           ]}
         />
         <button type="button">After</button>
+        <DropdownMenu
+          trigger={<Button>More options</Button>}
+          onSelect={(item) => add(item.id)}
+          items={SUBMENU_ITEMS}
+        />
         <Log entries={log} />
       </div>
     );
@@ -350,6 +411,17 @@ const scenes: Record<string, () => React.ReactElement> = {
             {side === 'end' ? <div style={{ height: 1200 }}>Long content</div> : null}
           </Sheet>
         ))}
+        <Sheet
+          side="bottom"
+          title="Places"
+          detents={[0.4, 0.8]}
+          trigger={<Button>Open places</Button>}
+          onDetentChange={(index) => add(`detent:${index}`)}
+          onOpenChange={(open) => add(`places:${open}`)}
+        >
+          Nearby
+        </Sheet>
+        <Dialog size="full" title="Whole screen" trigger={<Button>Open full</Button>} />
         <Log entries={log} />
       </div>
     );
@@ -361,6 +433,11 @@ const scenes: Record<string, () => React.ReactElement> = {
         <ContextMenu items={FILE_MENU} onSelect={(item) => add(item.id)}>
           <div style={{ width: 400, height: 200, padding: 20, border: '1px solid' }}>
             <a href="#opened" style={{ color: 'inherit' }}>report.pdf</a>
+          </div>
+        </ContextMenu>
+        <ContextMenu items={SUBMENU_ITEMS} label="File options" onSelect={(item) => add(item.id)}>
+          <div data-testid="submenu-area" style={{ width: 400, height: 120, marginTop: 16, padding: 20, border: '1px solid' }}>
+            <button type="button">folder.zip</button>
           </div>
         </ContextMenu>
         <button type="button">After</button>
@@ -755,11 +832,567 @@ const scenes: Record<string, () => React.ReactElement> = {
       </div>
     );
   },
+  bars() {
+    const [log, add] = useLog();
+    const [tab, setTab] = React.useState('home');
+    const [query, setQuery] = React.useState('');
+    return (
+      <div data-testid="scroller" style={{ blockSize: 460, inlineSize: 390, maxInlineSize: '100%', overflow: 'auto', margin: 'auto' }}>
+        <NavigationBar
+          title="Library"
+          subtitle="12 albums"
+          largeTitle
+          headingLevel={2}
+          leading={<BackButton label="Home" onClick={() => add('back')} />}
+          trailing={<button style={PLAIN} onClick={() => add('add')}>Add</button>}
+          below={<SearchField cancelable value={query} onValueChange={setQuery} onSubmit={(text) => add(`find:${text}`)} onCancel={() => add('cancel')} />}
+        />
+        <List header="Recent" footer="From the last month">
+          <ListItem title="Wi-Fi" icon={<EmptyIcon />} value="Office" onPress={() => add('wifi')} chevron />
+          <ListItem title="Airplane mode" icon={<EmptyIcon />} action={<Switch aria-label="Airplane mode" />} />
+          <ListItem title="Manual" description="Opens in the browser" href="#manual" />
+          <ListItem title="Off" disabled onPress={() => add('never')} />
+          <ListItem title="Reset" destructive onPress={() => add('reset')} />
+        </List>
+        {Array.from({ length: 8 }, (_, index) => (
+          <p key={index}>Row {index + 1}</p>
+        ))}
+        <div style={{ position: 'sticky', insetBlockEnd: 12, zIndex: 20, display: 'grid', gap: 12 }}>
+          <Toolbar
+            aria-label="Editing"
+            items={[
+              [
+                { id: 'undo', label: 'Undo', icon: <EmptyIcon /> },
+                { id: 'redo', label: 'Redo', icon: <EmptyIcon />, disabled: true },
+                { id: 'bold', label: 'Bold', icon: <EmptyIcon />, pressed: true },
+              ],
+              'spacer',
+              [{ id: 'done', label: 'Done' }],
+            ]}
+            onSelect={add}
+          />
+          <TabBar
+            aria-label="Main"
+            value={tab}
+            onValueChange={(next) => {
+              setTab(next);
+              add(next);
+            }}
+            onReselect={(value) => add(`again:${value}`)}
+            items={[
+              { value: 'home', label: 'Home', icon: <EmptyIcon /> },
+              { value: 'new', label: 'New', icon: <EmptyIcon />, badge: 3 },
+              { value: 'radio', label: 'Radio', icon: <EmptyIcon /> },
+              { value: 'off', label: 'Off', icon: <EmptyIcon />, disabled: true },
+            ]}
+            action={
+              <button aria-label="Search all" style={PLAIN} onClick={() => add('search')}>
+                <EmptyIcon />
+              </button>
+            }
+          />
+        </div>
+        <ScrollEdge side="bottom" size={90} />
+        <Log entries={log} />
+      </div>
+    );
+  },
+  sidebar() {
+    const [log, add] = useLog();
+    const [open, setOpen] = React.useState(true);
+    return (
+      <Sidebar
+        label="Sections"
+        style={{ '--mk-sidebar-height': '480px' } as React.CSSProperties}
+        open={open}
+        onOpenChange={setOpen}
+        defaultValue="all"
+        onValueChange={add}
+        header={<SearchField aria-label="Find a section" />}
+        footer={<Button variant="ghost">Settings</Button>}
+        groups={[
+          { items: [{ value: 'all', label: 'All notes', badge: 24, icon: <EmptyIcon /> }, { value: 'shared', label: 'Shared', icon: <EmptyIcon /> }] },
+          { label: 'Folders', collapsible: true, items: [{ value: 'work', label: 'Work' }, { value: 'old', label: 'Old', disabled: true }, { value: 'home', label: 'Home' }] },
+          { label: 'Tags', collapsible: true, defaultCollapsed: true, items: [{ value: 'red', label: 'Red' }] },
+        ]}
+      >
+        <div style={{ padding: 16 }}>
+          <Button variant="surface" onClick={() => setOpen(!open)}>
+            Toggle sidebar
+          </Button>
+          <Log entries={log} />
+        </div>
+      </Sidebar>
+    );
+  },
+  actions() {
+    const [log, add] = useLog();
+    const [designSelected, setDesignSelected] = React.useState(true);
+    const [filterSelected, setFilterSelected] = React.useState(false);
+    const [row2Open, setRow2Open] = React.useState<SwipeActionsOpen>(null);
+    const dotIcon = (
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+        <circle cx="8" cy="8" r="5" />
+      </svg>
+    );
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 24, maxWidth: 480, padding: 16 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+          <Chip>Static</Chip>
+          <Chip
+            selected={designSelected}
+            onSelectedChange={(next) => {
+              setDesignSelected(next);
+              add(`design:${next}`);
+            }}
+          >
+            Design
+          </Chip>
+          <Chip
+            icon={dotIcon}
+            selected={filterSelected}
+            onSelectedChange={(next) => {
+              setFilterSelected(next);
+              add(`filter:${next}`);
+            }}
+            onRemove={() => add('remove:Filter')}
+          >
+            Filter
+          </Chip>
+          <Chip onRemove={() => add('remove:Removable')}>Removable</Chip>
+          <Chip disabled onSelectedChange={() => add('never')} onRemove={() => add('never')}>
+            Disabled
+          </Chip>
+        </div>
+
+        <div role="list" style={{ display: 'flex', flexDirection: 'column', borderRadius: 16, overflow: 'hidden' }}>
+          <div role="listitem">
+            <SwipeActions
+              data-testid="swipe-row-1"
+              leading={[{ id: 'pin', label: 'Pin', onAction: () => add('action:pin') }]}
+              trailing={[
+                { id: 'archive', label: 'Archive', onAction: () => add('action:archive') },
+                { id: 'delete', label: 'Delete', destructive: true, onAction: () => add('action:delete') },
+              ]}
+              onOpenChange={(next) => add(`row1:${next ?? 'closed'}`)}
+            >
+              <div style={{ padding: '18px 16px' }}>First swipe row</div>
+            </SwipeActions>
+          </div>
+          <div role="listitem">
+            <SwipeActions
+              data-testid="swipe-row-2"
+              open={row2Open}
+              leading={[{ id: 'read', label: 'Read', onAction: () => add('action:read') }]}
+              trailing={[{ id: 'mute', label: 'Mute', onAction: () => add('action:mute') }]}
+              onOpenChange={(next) => {
+                setRow2Open(next);
+                add(`row2:${next ?? 'closed'}`);
+              }}
+            >
+              <div style={{ padding: '18px 16px' }}>Second swipe row</div>
+            </SwipeActions>
+          </div>
+        </div>
+
+        <ActionSheet
+          trigger={<Button>Open choices</Button>}
+          title="Photo options"
+          description="Choose what to do with this photo."
+          items={[
+            { id: 'share', label: 'Share' },
+            { id: 'disabled', label: 'Unavailable', disabled: true },
+            { id: 'delete', label: 'Delete photo', destructive: true },
+          ]}
+          onSelect={(id) => add(`sheet:${id}`)}
+          onOpenChange={(open, reason) => add(`sheetOpen:${open}:${reason ?? ''}`)}
+        />
+
+        <Log entries={log} />
+      </div>
+    );
+  },
+  feedback() {
+    const [log, add] = useLog();
+    const [galleryPage, setGalleryPage] = React.useState(5);
+    const [refreshCount, setRefreshCount] = React.useState(0);
+    const [bannerOpen, setBannerOpen] = React.useState(false);
+    const [timedOpen, setTimedOpen] = React.useState(false);
+    const msgIcon = (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      </svg>
+    );
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 24, maxWidth: 480, padding: 16 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 12 }}>
+          <PageControl
+            aria-label="Onboarding pages"
+            count={5}
+            defaultPage={1}
+            onPageChange={(next) => add(`pc:${next}`)}
+          />
+          <PageControl
+            aria-label="Gallery pages"
+            count={12}
+            page={galleryPage}
+            onPageChange={(next) => {
+              setGalleryPage(next);
+              add(`gallery:${next}`);
+            }}
+          />
+        </div>
+
+        <PullToRefresh
+          data-testid="ptr-area"
+          style={{ height: 200, borderRadius: 16, border: '1px solid rgba(128,128,128,0.25)' }}
+          onRefresh={async () => {
+            await new Promise((resolve) => setTimeout(resolve, 250));
+            setRefreshCount((n) => {
+              add(`refresh:${n + 1}`);
+              return n + 1;
+            });
+          }}
+        >
+          <div style={{ height: 360, padding: 16 }}>
+            <p style={{ margin: 0 }}>Pull down to refresh ({refreshCount})</p>
+          </div>
+        </PullToRefresh>
+
+        <div style={{ display: 'flex', gap: 8 }}>
+          <Button onClick={() => setBannerOpen(true)}>Show banner</Button>
+          <Button variant="surface" onClick={() => setTimedOpen(true)}>Show timed</Button>
+        </div>
+
+        <Notification
+          open={bannerOpen}
+          onOpenChange={setBannerOpen}
+          icon={msgIcon}
+          title="New message"
+          description="Dinner at 7?"
+          time="Now"
+          durationMs={0}
+          onPress={() => add('notif:press')}
+        />
+
+        <Notification
+          open={timedOpen}
+          onOpenChange={setTimedOpen}
+          title="Timed update"
+          description="Closes automatically."
+          durationMs={1200}
+        />
+
+        <Log entries={log} />
+      </div>
+    );
+  },
+  wheel() {
+    const [log, add] = useLog();
+    const [controlled, setControlled] = React.useState({ n: '2' });
+    const columns = React.useMemo(
+      () => [
+        {
+          id: 'amount',
+          label: 'Amount',
+          suffix: 'kg',
+          items: Array.from({ length: 10 }, (_, idx) => {
+            const v = String(idx + 1);
+            return { value: v, label: v, disabled: v === '3' };
+          }),
+        },
+        {
+          id: 'fruit',
+          label: 'Fruit',
+          items: [
+            { value: 'apple', label: 'Apple' },
+            { value: 'apricot', label: 'Apricot' },
+            { value: 'banana', label: 'Banana' },
+            { value: 'cherry', label: 'Cherry', disabled: true },
+            { value: 'date', label: 'Date' },
+            { value: 'elderberry', label: 'Elderberry' },
+          ],
+        },
+      ],
+      []
+    );
+    const numCols = React.useMemo(
+      () => [
+        {
+          id: 'n',
+          label: 'Level',
+          items: Array.from({ length: 10 }, (_, idx) => ({ value: String(idx + 1), label: String(idx + 1) })),
+        },
+      ],
+      []
+    );
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 20, maxWidth: 420, padding: 16 }}>
+        <WheelPicker
+          aria-label="Grocery wheel"
+          columns={columns}
+          defaultValue={{ amount: '1', fruit: 'apple' }}
+          onValueChange={(next) => add(`w:${next.amount}-${next.fruit}`)}
+        />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <WheelPicker
+            aria-label="Controlled wheel"
+            columns={numCols}
+            value={controlled}
+            onValueChange={(next) => {
+              setControlled({ n: next.n ?? '1' });
+              add(`cw:${next.n}`);
+            }}
+          />
+          <Button variant="surface" onClick={() => setControlled({ n: '8' })}>Set to 8</Button>
+        </div>
+        <WheelDatePicker
+          aria-label="Event date"
+          mode="date"
+          locale="en-US"
+          defaultValue="2026-01-31"
+          min="2026-01-01"
+          max="2026-12-31"
+          onValueChange={(next) => add(`d:${next}`)}
+        />
+        <WheelDatePicker
+          aria-label="Event time 24h"
+          mode="time"
+          locale="de-DE"
+          minuteStep={15}
+          defaultValue="14:30"
+          onValueChange={(next) => add(`t:${next}`)}
+        />
+        <WheelDatePicker
+          aria-label="Event time 12h"
+          mode="time"
+          locale="en-US"
+          minuteStep={15}
+          defaultValue="14:30"
+          onValueChange={(next) => add(`t12:${next}`)}
+        />
+        <Log entries={log} />
+      </div>
+    );
+  },
+  chat() {
+    const [log, add] = useLog();
+    const [typing, setTyping] = React.useState(false);
+    const [draft, setDraft] = React.useState('');
+    const [extra, setExtra] = React.useState<string[]>([]);
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 420, padding: 16 }}>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <Button
+            variant="surface"
+            size="sm"
+            onClick={() => setExtra((prev) => [...prev, `Extra message ${prev.length + 1}`])}
+          >
+            Add message
+          </Button>
+          <Button variant="surface" size="sm" onClick={() => setTyping((prev) => !prev)}>
+            Toggle typing
+          </Button>
+        </div>
+        <MessageList aria-label="Team chat" typing={typing} style={{ height: 220, border: '1px solid var(--mk-glass-hairline, var(--mk-solid-border))', borderRadius: 18 }}>
+          <Message from="other" author="Ada" avatar="A">Hello there</Message>
+          <Message from="other" author="Ada" avatar="A" time="09:40">Want to review the notes?</Message>
+          <Message from="me">Yes, sending them now.</Message>
+          <Message from="me" time="09:41" status="Read">Just pushed the update.</Message>
+          {Array.from({ length: 6 }, (_, idx) => (
+            <Message key={`seed-${idx}`} from={idx % 2 === 0 ? 'other' : 'me'} author={idx % 2 === 0 ? 'Ada' : undefined}>
+              Message line {idx + 1}
+            </Message>
+          ))}
+          {extra.map((text, idx) => (
+            <Message key={`extra-${idx}`} from="other" author="Ada">{text}</Message>
+          ))}
+        </MessageList>
+        <MessageBar
+          placeholder="Write a message"
+          leading={<Button variant="ghost" size="sm" aria-label="Attach">+</Button>}
+          onSend={(text) => add(`send:${text}`)}
+        />
+        <MessageBar
+          placeholder="Controlled message"
+          value={draft}
+          onValueChange={setDraft}
+          onSend={(text) => {
+            add(`csend:${text}`);
+            setDraft('');
+          }}
+        />
+        <Log entries={log} />
+      </div>
+    );
+  },
+  lists() {
+    const [log, add] = useLog();
+    const [controlledColor, setControlledColor] = React.useState('#34C759');
+    const items = React.useMemo(
+      () => [
+        { id: 'alpha', label: 'Alpha', description: 'First item' },
+        { id: 'beta', label: 'Beta', description: 'Second item' },
+        { id: 'gamma', label: 'Gamma', description: 'Third item' },
+        { id: 'delta', label: 'Delta', description: 'Fourth item' },
+      ],
+      []
+    );
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 20, maxWidth: 420, padding: 16 }}>
+        <ReorderList
+          aria-label="Priority tasks"
+          items={items}
+          onReorder={(ids) => add(`order:${ids.join(',')}`)}
+        />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+          <ColorWell
+            label="Accent color"
+            defaultValue="#007AFF"
+            onValueChange={(hex) => add(`col:${hex}`)}
+          />
+          <ColorWell
+            label="Border color"
+            value={controlledColor}
+            onValueChange={(hex) => {
+              setControlledColor(hex);
+              add(`ccol:${hex}`);
+            }}
+          />
+          <Button variant="surface" size="sm" onClick={() => setControlledColor('#FF3B30')}>
+            Set red
+          </Button>
+          <ColorWell label="Locked color" defaultValue="#8E8E93" disabled />
+        </div>
+        <Log entries={log} />
+      </div>
+    );
+  },
+  extras() {
+    const [log, add] = useLog();
+    const [fabOpen, setFabOpen] = React.useState(false);
+    const [tipOpen, setTipOpen] = React.useState(false);
+    const [activeLetter, setActiveLetter] = React.useState('A');
+    const letters = React.useMemo(
+      () => Array.from({ length: 26 }, (_, i) => {
+        const ch = String.fromCharCode(65 + i);
+        return { id: ch, label: ch };
+      }),
+      []
+    );
+    const dotIcon = (
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+        <circle cx="10" cy="10" r="6" />
+      </svg>
+    );
+    const tipIcon = (
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <circle cx="16" cy="16" r="12" />
+        <path d="M16 14v8M16 10h.01" />
+      </svg>
+    );
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 24, maxWidth: 480, padding: 16, paddingBottom: 110 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center' }}>
+          <Fab label="Compose" onPress={() => add('fab:compose')} />
+          <Fab label="New note" extended onPress={() => add('fab:extended')} />
+          <Fab
+            label="Quick actions"
+            open={fabOpen}
+            onOpenChange={(next) => {
+              setFabOpen(next);
+              add(`fabOpen:${next}`);
+            }}
+            position="bottom-end"
+            items={[
+              { id: 'photo', label: 'Photo', icon: dotIcon, onSelect: () => add('fab:photo') },
+              { id: 'note', label: 'Note', icon: dotIcon, onSelect: () => add('fab:note') },
+              { id: 'file', label: 'File', icon: dotIcon, onSelect: () => add('fab:file') },
+            ]}
+          />
+          <Button variant="surface" onClick={() => setFabOpen((v) => !v)}>Toggle FAB</Button>
+          <Button variant="surface" onClick={() => add('page:clicked')}>Page button</Button>
+        </div>
+
+        <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+          <Tip
+            open={tipOpen}
+            onOpenChange={(next) => {
+              setTipOpen(next);
+              add(`tipOpen:${next}`);
+            }}
+            side="bottom"
+            icon={tipIcon}
+            title="Floating tip"
+            description="Points at the button above without blocking the page."
+            actions={[{ id: 'got-it', label: 'Got it', onSelect: () => { setTipOpen(false); add('tip:got-it'); } }]}
+            target={<Button variant="surface">Show tip</Button>}
+          />
+        </div>
+
+        <Tip
+          inline
+          icon={tipIcon}
+          title="Sync enabled"
+          description="Your notes stay up to date across every device."
+          actions={[
+            { id: 'settings', label: 'Settings', onSelect: () => add('tip:settings') },
+            { id: 'done', label: 'Done', onSelect: () => add('tip:done') },
+          ]}
+        />
+
+        <div data-testid="edit-scroller" tabIndex={0} role="region" aria-label="Document" style={{ maxHeight: 160, overflow: 'auto', padding: 12, borderRadius: 16, border: '1px solid rgba(128,128,128,0.25)' }}>
+          <EditMenu
+            items={[
+              { id: 'cut', label: 'Cut', onSelect: () => add('edit:cut') },
+              { id: 'copy', label: 'Copy', onSelect: () => add('edit:copy') },
+              { id: 'paste', label: 'Paste', onSelect: () => add('edit:paste') },
+              { id: 'highlight', label: 'Highlight', onSelect: () => add('edit:highlight') },
+              { id: 'translate', label: 'Translate', onSelect: () => add('edit:translate') },
+              { id: 'delete', label: 'Delete', destructive: true, onSelect: () => add('edit:delete') },
+            ]}
+          >
+            <p data-testid="selectable-text" style={{ margin: '64px 0', lineHeight: 1.6 }}>
+              Select part of this sentence to show the edit menu bar above the text.
+            </p>
+            <p style={{ margin: '0 0 120px' }}>Extra scrollable content below.</p>
+          </EditMenu>
+        </div>
+
+        <div style={{ display: 'flex', gap: 32, alignItems: 'flex-start', paddingInlineStart: 48 }}>
+          <div>
+            <p style={{ margin: '0 0 8px' }}>Selected: <strong data-testid="index-value">{activeLetter}</strong></p>
+            <div style={{ display: 'flex', gap: 40, alignItems: 'flex-start' }}>
+              <ListIndex
+                aria-label="Contacts index"
+                items={letters}
+                activeId={activeLetter}
+                onSelect={(id) => {
+                  setActiveLetter(id);
+                  add(`idx:${id}`);
+                }}
+                style={{ height: 380 }}
+              />
+              <ListIndex
+                aria-label="Compact index"
+                items={letters}
+                onSelect={(id) => add(`cidx:${id}`)}
+                style={{ height: 200 }}
+              />
+            </div>
+          </div>
+        </div>
+
+        <Log entries={log} />
+      </div>
+    );
+  },
 };
 
 const params = new URLSearchParams(location.search);
 const Scene = scenes[params.get('scene') ?? 'button']!;
 const design = params.get('design') ?? 'solid';
+if (design === 'glass') enableGlassMotion();
 const dir = params.get('dir') === 'rtl' ? 'rtl' : undefined;
 if (dir) document.documentElement.dir = dir;
 

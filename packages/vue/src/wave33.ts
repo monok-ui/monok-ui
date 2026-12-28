@@ -1,91 +1,13 @@
-import { defineComponent, h, ref, type PropType } from 'vue';
+import { defineComponent, h, type PropType } from 'vue';
 import {
   createColorSwatchPickerMachine,
   createNavigationRailMachine,
-  createSearchFieldMachine,
   type ColorSwatchItem,
   type NavigationLayoutMode,
   type NavigationRailItem,
 } from '@monok-ui/core';
 import { isImeComposing } from '@monok-ui/dom';
 import { useMachine } from './use-machine.js';
-
-export const MkSearchField = defineComponent({
-  name: 'MkSearchField',
-  props: {
-    defaultValue: { type: String, default: '' },
-    placeholder: { type: String, default: 'Search…' },
-    ariaLabel: { type: String, default: 'Search' },
-    clearLabel: { type: String, default: 'Clear search' },
-    disabled: { type: Boolean, default: false },
-    readOnly: { type: Boolean, default: false },
-    maxRecent: { type: Number, default: 5 },
-  },
-  emits: ['valueChange', 'submit', 'clear'],
-  setup(props, { emit }) {
-    const inputEl = ref<HTMLInputElement | null>(null);
-    const { snapshot, send } = useMachine(createSearchFieldMachine, () => ({
-      defaultValue: props.defaultValue,
-      disabled: props.disabled,
-      readOnly: props.readOnly,
-      maxRecent: props.maxRecent,
-      onValueChange: (val: string) => emit('valueChange', val),
-      onSubmit: (val: string) => emit('submit', val),
-      onClear: () => emit('clear'),
-    }));
-
-    return () =>
-      h(
-        'div',
-        {
-          'data-scope': 'search-field',
-          'data-part': 'root',
-          'data-has-value': snapshot.value.hasValue ? 'true' : undefined,
-          'data-disabled': snapshot.value.disabled ? 'true' : undefined,
-          style: { display: 'inline-flex', alignItems: 'center', gap: '6px' },
-        },
-        [
-          h('input', {
-            ref: inputEl,
-            type: 'search',
-            value: snapshot.value.value,
-            placeholder: props.placeholder,
-            'aria-label': props.ariaLabel,
-            disabled: snapshot.value.disabled,
-            readonly: snapshot.value.readOnly,
-            'data-part': 'input',
-            onInput: (e: Event) =>
-              send({ type: 'CHANGE', value: (e.target as HTMLInputElement).value }),
-            onKeydown: (e: KeyboardEvent) => {
-              if (isImeComposing(e)) return;
-              if (e.key === 'Escape' && snapshot.value.hasValue) {
-                e.preventDefault();
-                send({ type: 'KEY', key: 'Escape', isComposing: false });
-              } else if (e.key === 'Enter') {
-                e.preventDefault();
-                send({ type: 'KEY', key: 'Enter', isComposing: false });
-              }
-            },
-          }),
-          snapshot.value.showClear
-            ? h(
-                'button',
-                {
-                  type: 'button',
-                  'data-part': 'clear',
-                  'aria-label': props.clearLabel,
-                  onClick: () => {
-                    send({ type: 'CLEAR' });
-                    inputEl.value?.focus();
-                  },
-                },
-                '×'
-              )
-            : null,
-        ]
-      );
-  },
-});
 
 export const MkColorSwatchPicker = defineComponent({
   name: 'MkColorSwatchPicker',

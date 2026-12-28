@@ -1,10 +1,7 @@
-import React, { useMemo, type ReactNode } from 'react';
+import React, { type ReactNode } from 'react';
 import {
   createHoldToConfirmMachine,
-  createRadioGroupMachine,
   type HoldToConfirmProps as CoreHoldProps,
-  type RadioGroupProps as CoreRadioGroupProps,
-  type RadioItemSpec,
 } from '@monok-ui/core';
 import { useMonokNative, useRnMachine } from './provider.js';
 import { getRnPrimitives } from './runtime.js';
@@ -37,64 +34,6 @@ export function LivePill({ label, active = true }: { label: string; active?: boo
       <Text style={{ fontSize: 12.5, fontWeight: '600', color: tokens.colors.inkForeground }}>
         {label}
       </Text>
-    </View>
-  );
-}
-
-export function SegmentedControl({
-  items,
-  ...coreProps
-}: Omit<CoreRadioGroupProps, 'items'> & { items: Array<RadioItemSpec & { label: string }> }) {
-  const { View, Pressable, Text } = getRnPrimitives();
-  const { tokens, haptics } = useMonokNative();
-  const itemSpecs = useMemo(() => items.map(({ value, disabled }) => ({ value, disabled })), [items]);
-  const [snapshot, send] = useRnMachine(createRadioGroupMachine, { ...coreProps, items: itemSpecs });
-
-  return (
-    <View
-      role="radiogroup"
-      accessibilityRole="radiogroup"
-      data-scope="segmented"
-      style={{
-        flexDirection: 'row',
-        padding: 3,
-        gap: 2,
-        borderRadius: 9999,
-        backgroundColor: tokens.colors.well,
-      }}
-    >
-      {items.map((item) => {
-        const checked = snapshot.value === item.value;
-        return (
-          <Pressable
-            key={item.value}
-            role="radio"
-            accessibilityRole="radio"
-            accessibilityState={{ checked, disabled: Boolean(item.disabled) }}
-            disabled={snapshot.disabled || item.disabled}
-            onPress={() => {
-              haptics?.selection?.();
-              send({ type: 'SELECT', value: item.value });
-            }}
-            style={{
-              paddingVertical: 6,
-              paddingHorizontal: 13,
-              borderRadius: 9999,
-              backgroundColor: checked ? tokens.colors.surface : 'transparent',
-            }}
-          >
-            <Text
-              style={{
-                fontSize: 12.5,
-                fontWeight: '600',
-                color: checked ? tokens.colors.fgPrimary : tokens.colors.fgSecondary,
-              }}
-            >
-              {item.label}
-            </Text>
-          </Pressable>
-        );
-      })}
     </View>
   );
 }

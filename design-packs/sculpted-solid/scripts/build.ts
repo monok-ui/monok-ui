@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { withoutDir } from './direction.js';
 import { toWxss } from './wxss.js';
 import {
   compileAppEnvironmentCss,
@@ -43,7 +44,15 @@ const coreFiles = [
   'display-components.css',
   'navigation.css',
   'table.css',
+  'actions.css',
+  'feedback.css',
+  'wheel.css',
+  'chat.css',
+  'lists.css',
   'overlay-components.css',
+  'bars.css',
+  'surfaces.css',
+  'extras.css',
 ];
 
 const componentFiles = [
@@ -112,7 +121,7 @@ const componentFiles = [
 const componentCssChunks: string[] = [];
 
 for (const file of componentFiles) {
-  const css = fs.readFileSync(path.join(stylesDir, file), 'utf8');
+  const css = withoutDir(fs.readFileSync(path.join(stylesDir, file), 'utf8'));
   fs.writeFileSync(path.join(distDir, file), css, 'utf8');
   componentCssChunks.push(css);
 }
@@ -133,7 +142,7 @@ const coreCss = [
   '/* Monok UI: Sculpted Solid tokens and the twelve listed components */',
   '@layer monok.tokens, monok.components;',
   compiled.webCss,
-  ...coreFiles.map((file) => fs.readFileSync(path.join(stylesDir, file), 'utf8')),
+  ...coreFiles.map((file) => withoutDir(fs.readFileSync(path.join(stylesDir, file), 'utf8'))),
 ].join('\n');
 fs.writeFileSync(path.join(distDir, 'core.css'), coreCss, 'utf8');
 
@@ -149,8 +158,18 @@ const writeWxss = (name: string, files: string[]) => {
     'utf8'
   );
 };
+/** Separate list for mini-programs so web `core.css` stays unchanged. */
+const miniProgramFiles = [
+  ...coreFiles,
+  'slider.css',
+  'pin-input.css',
+  'accordion.css',
+  'spinner.css',
+  'display.css',
+  'mini-program.css',
+];
 writeWxss('index.wxss', componentFiles.filter((file) => file !== 'a11y-webview.css'));
-writeWxss('core.wxss', [...coreFiles, 'mini-program.css']);
+writeWxss('core.wxss', miniProgramFiles);
 
 console.log(
   `[design-sculpted-solid] Built tokens (web/mp/rn/native.json) + ${componentFiles.length} component CSS files + WXSS.`

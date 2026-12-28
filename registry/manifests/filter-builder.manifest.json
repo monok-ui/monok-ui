@@ -12,7 +12,7 @@
   "ai": {
     "summary": "Composable structured filter pills builder with field/operator/value rules, single-step undo removal, and URL-safe queryString serialization.",
     "useWhen": ["Building multi-facet filter bars for tables, logs, issues, or marketplace listings"],
-    "avoidWhen": ["Simple single keyword text input (use @monok/search-field)"]
+    "avoidWhen": ["Simple single keyword text input (use @monok/solid-search-field)"]
   },
   "implementations": [
     {

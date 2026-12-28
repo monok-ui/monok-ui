@@ -20,17 +20,23 @@ import {
 } from '@monok-ui/core';
 import {
   bindHotkeys,
+  bindSheetDrag,
   connectHoverCard,
+  connectSheetGrabber,
   createCommandPaletteControl,
   createContextMenuArea,
   createMenuControl,
   createPartBinding,
   groupCommands,
+  menuLevelActions,
   reportUnhandledError,
+  resolveMenuLevel,
   withoutNativeMenu,
   type DomPartProps,
   type FloatingPoint,
   type PopupOptions,
+  type SheetDrag,
+  type SheetDragOptions,
   type SheetSide,
 } from '@monok-ui/dom';
 import { MkButtonComponent } from './button.js';
@@ -56,10 +62,56 @@ export type { SheetSide };
 export class MkSheetComponent extends MkDialogComponent {
   /** Edge of the screen it slides in from. `start` and `end` follow the reading direction. */
   @Input() side: SheetSide = 'end';
+  /** Lets a sheet at the bottom be dragged down to close it. On by default with `detents`. */
+  @Input() draggable?: boolean;
+  /** Heights a sheet at the bottom can be dragged to, from low to high: parts of the screen up to 1, or pixels. */
+  @Input() detents: readonly number[] = [];
+  /** Height, as a position in `detents`. Use with `[(detent)]`. */
+  @Input() detent?: number;
+  /** Height it opens with. */
+  @Input({ transform: numberAttribute }) defaultDetent = 0;
+  @Output() readonly detentChange = new EventEmitter<number>();
 
   override presentation = 'sheet' as const;
   override presenceMode = 'animated' as const;
   protected override readonly view = { side: () => this.side };
+  private readonly own = signal<number | undefined>(undefined);
+  private drag: { panel: HTMLElement; bound: SheetDrag } | null = null;
+
+  private readonly index = () =>
+    Math.min(this.detent ?? this.own() ?? this.defaultDetent, Math.max(0, this.detents.length - 1));
+
+  protected override grabber(): DomPartProps | null {
+    if (!(this.draggable ?? this.detents.length > 0) || this.side !== 'bottom') return null;
+    return connectSheetGrabber({ label: this.messages().sheetHeight, index: this.index(), count: this.detents.length });
+  }
+
+  protected override onRendered(): void {
+    super.onRendered();
+    const panel = this.grabber() ? this.content?.nativeElement : undefined;
+    if (this.drag && this.drag.panel !== panel) {
+      this.drag.bound.destroy();
+      this.drag = null;
+    }
+    if (!panel) return;
+    const options: SheetDragOptions = {
+      detents: this.detents,
+      index: this.index(),
+      dismissible: this.closeOnBackdrop,
+      onIndexChange: (index) => {
+        this.own.set(index);
+        this.detentChange.emit(index);
+      },
+      onDismiss: () => this.close(),
+    };
+    if (this.drag) this.drag.bound.update(options);
+    else this.drag = { panel, bound: bindSheetDrag(panel, options) };
+  }
+
+  override ngOnDestroy(): void {
+    this.drag?.bound.destroy();
+    super.ngOnDestroy();
+  }
 }
 
 /** A question that has to be answered before anything else. */
@@ -130,7 +182,7 @@ export class MkAlertDialogComponent extends MkDialogComponent {
 @Component({
   selector: 'mk-context-menu',
   standalone: true,
-  imports: [MkAfterRenderDirective, MkPartDirective, MkPopupDirective, MkPortalDirective, NgTemplateOutlet],
+  imports: [MkAfterRenderDirective, MkIconComponent, MkPartDirective, MkPopupDirective, MkPortalDirective, NgTemplateOutlet],
   host: { style: 'display: block' },
   template: `
     <ng-container [mkAfterRender]="afterRender" />
@@ -143,7 +195,7 @@ export class MkAlertDialogComponent extends MkDialogComponent {
   `,
 })
 export class MkContextMenuComponent extends MachineComponent<MenuSnapshot, MenuEvent, MenuProps> {
-  /** Actions, separators and section labels. */
+  /** Actions, submenus, separators and section labels. */
   @Input() items: MkMenuEntry[] = [];
   /** Name of the menu for screen readers. Defaults to the built-in word for actions. */
   @Input() label?: string;
@@ -157,6 +209,7 @@ export class MkContextMenuComponent extends MachineComponent<MenuSnapshot, MenuE
   @ContentChildren(MkSlotDirective) private slots?: QueryList<MkSlotDirective>;
   private readonly messages = injectMessages();
   private readonly point = signal<FloatingPoint>({ x: 0, y: 0 });
+  private readonly path = signal<string[]>([]);
   private readonly area = createContextMenuArea({
     send: this.send,
     onPoint: (point) => this.point.set(point),
@@ -167,15 +220,27 @@ export class MkContextMenuComponent extends MachineComponent<MenuSnapshot, MenuE
     send: this.send,
     getTrigger: () => null,
     getSnapshot: () => this.bridge.snapshot(),
+    onPathChange: (next) => {
+      this.path.set(next);
+      this.refresh();
+    },
   });
   private focused: unknown[] = [];
 
+  protected readonly level = computed(() => {
+    this.inputs();
+    return resolveMenuLevel(this.items, this.path());
+  });
   protected readonly parts = computed(() =>
-    this.control.connect(this.snapshot(), { label: this.label ?? this.messages().actions })
+    this.control.connect(this.snapshot(), {
+      label: this.label ?? this.messages().actions,
+      level: this.level(),
+      path: this.path(),
+    })
   );
   protected readonly menuPart = computed(() => withoutNativeMenu(this.parts().content));
   protected readonly itemParts = computed(
-    () => new Map(this.items.filter(isAction).map((item) => [item, this.parts().getItem(item)]))
+    () => new Map(this.level().items.filter(isAction).map((item) => [item, this.parts().getItem(item)]))
   );
   protected readonly popup = (): PopupOptions => ({
     id: this.uid,
@@ -183,15 +248,24 @@ export class MkContextMenuComponent extends MachineComponent<MenuSnapshot, MenuE
     open: this.bridge.snapshot().open,
     anchor: this.host,
     placement: { side: 'bottom', align: 'start', sideOffset: 2, point: this.point() },
-    onRequestClose: () => this.send({ type: 'CLOSE' }),
+    onRequestClose: (reason) => {
+      if (reason === 'escape' && this.control.handleEscape()) return;
+      this.send({ type: 'CLOSE' });
+    },
   });
 
   protected override createMachine = createMenuMachine;
 
   protected override readProps(): MenuProps {
     return {
-      items: this.items.filter(isAction),
-      onOpenChange: (open) => this.openChange.emit(open),
+      items: menuLevelActions(resolveMenuLevel(this.items, this.path()).items),
+      onOpenChange: (open) => {
+        if (!open && this.path().length > 0) {
+          this.path.set([]);
+          this.refresh();
+        }
+        this.openChange.emit(open);
+      },
       onSelect: (item) => {
         (item as MkMenuItem).onSelect?.();
         this.itemSelect.emit(item as MkMenuItem);
@@ -210,7 +284,12 @@ export class MkContextMenuComponent extends MachineComponent<MenuSnapshot, MenuE
   protected override onRendered(): void {
     this.areaBinding.update(this.area.connect({ disabled: this.disabled }));
     const { open, highlightedId } = this.bridge.snapshot();
-    const next = [open, highlightedId, this.point()];
+    if (!open && this.path().length > 0) {
+      this.path.set([]);
+      this.refresh();
+    }
+    const { depth, parentId } = this.level();
+    const next = [open, highlightedId, this.point(), depth, parentId];
     if (next.every((value, index) => value === this.focused[index])) return;
     this.focused = next;
     this.control.focusHighlighted(this.bridge.snapshot(), this.menu?.nativeElement ?? null);

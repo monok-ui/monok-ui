@@ -70,7 +70,28 @@
       transition-duration: 420ms, var(--mk-glass-spring-lift-dur), 90ms, 90ms;
       transition-timing-function: var(--mk-glass-spring-glide), var(--mk-glass-spring-lift), ease, ease;
       transition-delay: 0s;
-      backdrop-filter: var(--mk-glass-blur-clear) var(--mk-glass-lens-thumb,) var(--mk-glass-glass-clear);
+      backdrop-filter: var(--mk-glass-lens-thumb,) var(--mk-glass-glass-clear);
+    }
+    /* `motion` moves the thumb. */
+    &[data-part="thumb"][data-mk-driven] {
+      transform-origin: center;
+      transition: background-color 200ms ease, box-shadow 200ms ease;
+    }
+    &[data-part="track"][data-mk-driven]:not([data-mk-lifted]) [data-part="thumb"] {
+      background: var(--mk-glass-knob);
+      box-shadow: var(--mk-glass-shadow-knob);
+      backdrop-filter: none;
+    }
+    &[data-part="track"][data-mk-lifted] [data-part="thumb"] {
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow:
+        inset 0 1px 1px -0.25px var(--mk-glass-glass-light),
+        inset 0 -1px 1px -0.25px var(--mk-glass-glass-light),
+        inset 0 0 6px rgba(255, 255, 255, 0.45),
+        0 0 0 0.5px var(--mk-glass-glass-edge),
+        0 4px 12px rgba(0, 0, 0, 0.14);
+      transition-duration: 90ms;
+      backdrop-filter: var(--mk-glass-lens-thumb,) var(--mk-glass-glass-clear);
     }
     &[data-part="label"] {
       color: var(--mk-glass-fg-primary);

@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { transform } from 'esbuild';
+import { withoutDir } from '../../sculpted-solid/scripts/direction.js';
 import { toWxss } from '../../sculpted-solid/scripts/wxss.js';
 import { type Lens, lensFilter } from './lens.js';
 
@@ -112,15 +113,6 @@ function tokensCss(): string {
 const listCss = (dir: string) =>
   fs.readdirSync(dir).filter((file) => file.endsWith('.css')).sort();
 
-/**
- * `:dir(rtl)` came to Chrome in version 120. This says the same with attributes: the nearest `dir`
- * decides, down to an `rtl` inside an `ltr` inside an `rtl`. `:where()` keeps it from outranking the
- * rules for the system settings that follow.
- */
-const inside = (path: string) => `${path} *:not(${path} [dir=ltr], ${path} [dir=ltr] *)`;
-const RTL = `:where([dir=rtl], ${inside('[dir=rtl]')}, ${inside('[dir=rtl] [dir=ltr] [dir=rtl]')})`;
-const withoutDir = (css: string) => css.replaceAll(':dir(rtl)', RTL);
-
 /** The sources are nested. What is shipped is flat, for browsers that cannot nest. */
 async function readStyle(file: string): Promise<string> {
   const source = fs.readFileSync(path.join(stylesDir, file), 'utf8');
@@ -198,7 +190,7 @@ for (const file of listCss(stylesDir)) {
 /** Styles for components that are not listed yet. */
 const more: string[] = [];
 for (const file of listCss(path.join(stylesDir, 'more'))) {
-  const css = fs.readFileSync(path.join(stylesDir, 'more', file), 'utf8');
+  const css = await readStyle(path.join('more', file));
   write(file, css);
   more.push(css);
 }
@@ -206,7 +198,54 @@ write('core.css', [order, tokens, ...core].join('\n'));
 write('index.css', [order, tokens, ...core, ...more].join('\n'));
 
 /** Stylesheets that the uni-app components use. */
-const miniProgram = ['material', 'field', 'button', 'input', 'checkbox', 'switch', 'select', 'menu', 'dialog', 'tabs', 'toast'];
+const miniProgram = [
+  'material',
+  'field',
+  'button',
+  'input',
+  'checkbox',
+  'switch',
+  'select',
+  'menu',
+  'dialog',
+  'tabs',
+  'toast',
+  'bars',
+  'tab-bar',
+  'search-field',
+  'list',
+  'sidebar',
+  'chip',
+  'swipe-actions',
+  'action-sheet',
+  'page-control',
+  'pull-to-refresh',
+  'notification',
+  'wheel-picker',
+  'message-list',
+  'message-bar',
+  'reorder-list',
+  'color-well',
+  'fab',
+  'tip',
+  'list-index',
+  'slider',
+  'radio-group',
+  'textarea',
+  'pin-input',
+  'toggle-group',
+  'number-input',
+  'progress',
+  'skeleton',
+  'spinner',
+  'avatar',
+  'alert',
+  'badge',
+  'card',
+  'accordion',
+  'stepper',
+  'pagination',
+];
 
 /** `a:is(b, c)` as `ab, ac`, because mini-programs cannot be relied on to know `:is()`. */
 function expandIs(css: string): string {
@@ -217,6 +256,16 @@ function expandIs(css: string): string {
     const [all, before, options, after] = match as unknown as [string, string, string, string];
     out = out.replace(all, () => options.split(/,(?![^()]*\))/).map((it) => `${before}${it.trim()}${after}`).join(','));
   }
+  return out;
+}
+
+function stripColorMix(css: string): string {
+  let out = css
+    .replace(/color-mix\(in srgb, currentColor \d+%, transparent\)/g, 'transparent')
+    .replace(/color-mix\(in srgb, (var\([\w-]+\)) \d+%, (?:white|transparent|var\([\w-]+\))\)/g, '$1')
+    .replace(/color-mix\(in srgb, (var\([\w-]+\)) \d+%, #[0-9a-fA-F]+\)/g, '$1');
+  // Remove any remaining declaration containing color-mix().
+  out = out.replace(/[^{};]*color-mix\([^;{}]*\)\s*;?/g, '');
   return out;
 }
 
@@ -236,16 +285,15 @@ function miniProgramCss(): string {
   ];
   const styles = sources.map((source) =>
     toWxss(
-      expandIs(source)
-        // A page cannot bend what is behind an element.
-        .replace(/var\(--mk-glass-lens-control, var\(--mk-glass-lens-button,\)\)|var\(--mk-glass-lens-\w+,\)/g, '')
-        // Older phones do not know `color-mix()`, and would drop the whole declaration.
-        .replace(/color-mix\(in srgb, currentColor 20%, transparent\)/g, 'transparent')
-        .replace(/color-mix\(in srgb, (var\([\w-]+\)) \d+%, (?:white|transparent)\)/g, '$1')
-        .replace(/\[([\w-]+)=([\w-]+)\]/g, '[$1="$2"]')
-        .replace(/\[data-mk-design="glass"\]\[data-mk-mode="dark"\](?=\s*[,{])/g, `${scopeClass}.mk-mode-dark`)
-        .replace(/\[data-mk-design="glass"\](?=\s*[,{])/g, scopeClass)
-        .replace(/\[data-mk-design="glass"\]\s+/g, ''),
+      stripColorMix(
+        expandIs(source)
+          // A page cannot bend what is behind an element.
+          .replace(/var\(--mk-glass-lens-control, var\(--mk-glass-lens-button,\)\)|var\(--mk-glass-lens-\w+,\)/g, '')
+          .replace(/\[([\w-]+)=([\w-]+)\]/g, '[$1="$2"]')
+          .replace(/\[data-mk-design="glass"\]\[data-mk-mode="dark"\](?=\s*[,{])/g, `${scopeClass}.mk-mode-dark`)
+          .replace(/\[data-mk-design="glass"\](?=\s*[,{])/g, scopeClass)
+          .replace(/\[data-mk-design="glass"\]\s+/g, '')
+      ),
       pack.designId
     )
   );

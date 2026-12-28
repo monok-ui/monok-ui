@@ -52,6 +52,9 @@ export function toWxss(css: string, design = 'solid'): string {
     if (selectors.length === 0) rule.remove();
     else rule.selectors = selectors;
   });
+  sheet.walkDecls((decl) => {
+    if (decl.value.includes('color-mix(')) decl.remove();
+  });
   sheet.walkComments((comment) => comment.remove());
   const prune = (container: Container) => {
     container.each((node) => {

@@ -213,7 +213,7 @@ describe('MUI-P-020: React Native Wave 4 ActionSheet & widgets', () => {
             onSelect,
             onOpenChange: () => {},
           }),
-          React.createElement(Progress, { defaultValue: 60 }),
+          React.createElement(Progress, { value: 60 }),
           React.createElement(Rating, { defaultValue: 3 }),
           React.createElement(NumberInput, { defaultValue: 5 }),
           React.createElement(Price, { value: 99.5, currency: '$' }),

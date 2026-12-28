@@ -5,7 +5,7 @@ import {
   createCountdownMachine,
   type CountdownProps as CoreCountdownProps,
 } from '@monok-ui/core';
-import { copyTextToClipboard, isImeComposing } from '@monok-ui/dom';
+import { copyTextToClipboard } from '@monok-ui/dom';
 import { useMachine } from './use-machine.js';
 export * from './file-upload.js';
 export * from './hover-card.js';
@@ -259,65 +259,6 @@ export function Watermark({
         data-part="overlay"
         style={{ backgroundImage: bg, backgroundRepeat: 'repeat' }}
       />
-    </div>
-  );
-}
-
-export function Fab({
-  actions,
-  ariaLabel = 'Quick actions',
-  className,
-}: {
-  actions: Array<{ id: string; label: ReactNode; onSelect: () => void }>;
-  ariaLabel?: string;
-  className?: string;
-}) {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <div
-      data-scope="fab"
-      data-part="root"
-      className={className}
-      onKeyDown={(e) => {
-        if (isImeComposing(e.nativeEvent)) return;
-        if (e.key === 'Escape' && open) {
-          e.preventDefault();
-          setOpen(false);
-        }
-      }}
-    >
-      <button
-        type="button"
-        aria-label={ariaLabel}
-        aria-expanded={open}
-        data-scope="fab"
-        data-part="trigger"
-        onClick={() => setOpen((v) => !v)}
-      >
-        {open ? '×' : '+'}
-      </button>
-      {open ? (
-        <div role="menu" style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'flex-end' }}>
-          {actions.map((action) => (
-            <button
-              key={action.id}
-              type="button"
-              role="menuitem"
-              data-scope="button"
-              data-part="root"
-              data-variant="surface"
-              data-size="sm"
-              onClick={() => {
-                action.onSelect();
-                setOpen(false);
-              }}
-            >
-              {action.label}
-            </button>
-          ))}
-        </div>
-      ) : null}
     </div>
   );
 }

@@ -4,7 +4,7 @@
 > Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
 
 Generated: 2026-12-26T00:00:00.000Z
-Total Indexed Items: 242
+Total Indexed Items: 262
 
 ## AI Discovery & Installation
 
@@ -426,7 +426,7 @@ Total Indexed Items: 242
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/filter-builder@1.0.0`
 - Summary: Composable structured filter pills builder with field/operator/value rules, single-step undo removal, and URL-safe queryString serialization.
 - Use when: Building multi-facet filter bars for tables, logs, issues, or marketplace listings
-- Avoid when: Simple single keyword text input (use @monok/search-field)
+- Avoid when: Simple single keyword text input (use @monok/solid-search-field)
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/filter-builder.manifest.json`
 
@@ -934,14 +934,6 @@ Total Indexed Items: 242
 - Targets: css/web (package, experimental); uni-app/mp-weixin-webview (package, experimental)
 - Manifest: `manifests/sculpted-solid-pack.manifest.json`
 
-### @monok/search-field (SearchField v0.2.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/search-field@1.0.0`
-- Summary: React Aria-inspired accessible SearchField with native type="search", Escape clear, IME-safe Enter submit, and deduplicated recent query history.
-- Use when: Building header search inputs, marketplace filters, or documentation lookup boxes with Escape-to-clear
-- Avoid when: Multi-action keyboard command palettes (use @monok/solid-command-palette)
-- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/search-field.manifest.json`
-
 ### @community/search-snippet-card (Search Snippet Card v0.1.0)
 - Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Zero-blur search result snippet card with XSS-safe inline match highlighting, RTL logical CSS, and forced-colors mode.
@@ -1056,10 +1048,10 @@ Total Indexed Items: 242
 
 ### @monok/solid-action-sheet (Sculpted Solid Action Sheet v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Unified data-driven ActionSheet Web fallback aligned with MonokNativeCore's ActionSheetRequest schema (title, message, items, destructive flag, cancel label).
+- Summary: A choice from the bottom of the screen, or a question with its answers.
 - Use when: Presenting mobile-style bottom action menus on Web while targeting native OS UIAlertController/AlertDialog on RN and uni-app App via @monok/native-services
 - Avoid when: Desktop anchored contextual menus next to a trigger button (use @monok/solid-dropdown-menu); Arbitrary custom forms or children (use @monok/solid-sheet)
-- Targets: react/web (package, experimental); vue/web (package, experimental); react-native/ios (package, experimental)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, experimental)
 - Manifest: `manifests/solid-action-sheet.manifest.json`
 
 ### @monok/solid-ai-suite (Sculpted Solid AI Suite v0.2.0)
@@ -1190,6 +1182,14 @@ Total Indexed Items: 242
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental); wc/web (package, preview)
 - Manifest: `manifests/solid-checkbox.manifest.json`
 
+### @monok/solid-chip (Sculpted Solid Chip v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: A small pill for a filter, a tag or a chosen contact. It can be switched on, or removed.
+- Use when: Filters above a list; Things the user has picked
+- Avoid when: Status text. Use a badge
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-chip.manifest.json`
+
 ### @monok/solid-code-block (Sculpted Solid Code Block v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Plain monospace copyable snippet container with header label and clipboard button (zero rich-text WYSIWYG editor bloat).
@@ -1221,6 +1221,14 @@ Total Indexed Items: 242
 - Avoid when: Multi-tone status tags (use Badge)
 - Targets: react/web (package, experimental); vue/web (package, experimental)
 - Manifest: `manifests/solid-color-swatch.manifest.json`
+
+### @monok/solid-color-well (Sculpted Solid Color Well v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: A round swatch that opens a choice of colors, and the color picker of the system.
+- Use when: One color as part of a form
+- Avoid when: A full color editor
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-color-well.manifest.json`
 
 ### @monok/solid-combobox (Sculpted Solid Combobox v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/combobox@1.0.0`
@@ -1310,6 +1318,14 @@ Total Indexed Items: 242
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental)
 - Manifest: `manifests/solid-dropdown-menu.manifest.json`
 
+### @monok/solid-edit-menu (Sculpted Solid EditMenu v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Bar of actions above selected text. What does not fit moves into a menu.
+- Use when: Actions on selected text, such as copy or highlight
+- Avoid when: Actions on a whole item. Use a context menu
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-edit-menu.manifest.json`
+
 ### @monok/solid-editable (Sculpted Solid Editable v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/editable@1.0.0`
 - Summary: Accessible inline-edit text control with CJK IME-safe Enter commit, Escape revert, configurable blur policy, and automatic focus restore back to the preview trigger.
@@ -1334,12 +1350,12 @@ Total Indexed Items: 242
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/solid-error-summary.manifest.json`
 
-### @monok/solid-fab (Sculpted Solid Floating Action Button v0.2.0)
+### @monok/solid-fab (Sculpted Solid Fab v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Expandable floating action button revealing a vertical stack of quick menu actions.
-- Use when: Primary mobile/workspace creation actions such as New Issue, Upload, or Quick Note
-- Avoid when: Navigation across top-level tabs (use @monok/solid-floating-dock)
-- Targets: react/web (package, experimental)
+- Summary: Floating action button that can show its label, or open more actions above it.
+- Use when: The one main action of a screen, always in reach
+- Avoid when: Several equal actions. Use a toolbar
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-fab.manifest.json`
 
 ### @monok/solid-file-upload (Sculpted Solid File Upload v0.2.0)
@@ -1390,6 +1406,22 @@ Total Indexed Items: 242
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental)
 - Manifest: `manifests/solid-input.manifest.json`
 
+### @monok/solid-list-index (Sculpted Solid ListIndex v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Letters at the edge of a long list that jump to a section when a finger slides over them.
+- Use when: Long sorted lists, such as contacts
+- Avoid when: Filtering a list. Use a search field
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-list-index.manifest.json`
+
+### @monok/solid-list (Sculpted Solid List v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Rows on a card with icons, values, links and controls, as in the settings of a phone.
+- Use when: Settings, menus of pages, and short lists of things
+- Avoid when: Comparing items by several properties. Use a table
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-list.manifest.json`
+
 ### @monok/solid-live-pill (Sculpted Solid Live Pill v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Consumer-mobile capsule status pill with an active/inactive indicator dot for live sessions, streaming replies, sync indicators, and real-time departures.
@@ -1414,6 +1446,30 @@ Total Indexed Items: 242
 - Targets: react/web (package, experimental); vue/web (package, experimental)
 - Manifest: `manifests/solid-mention-input.manifest.json`
 
+### @monok/solid-message-bar (Sculpted Solid Message Bar v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: The field under a chat. It grows with its text and shows a send button.
+- Use when: Writing in a chat
+- Avoid when: Longer texts. Use a textarea
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-message-bar.manifest.json`
+
+### @monok/solid-message-list (Sculpted Solid Message List v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: A chat in bubbles that groups messages by sender and stays at the newest one.
+- Use when: Chats between people, or with an assistant
+- Avoid when: Comments under an article. Use a list
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-message-list.manifest.json`
+
+### @monok/solid-navigation-bar (Sculpted Solid Navigation Bar v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: The top of a page: its title, a way back and a few actions. A large title moves into the bar on scroll.
+- Use when: Every page of an app that has pages below others
+- Avoid when: A page that has the header of a website
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-navigation-bar.manifest.json`
+
 ### @monok/solid-notice-bar (Sculpted Solid Notice Bar v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: TDesign Mobile inspired dismissible inline announcement strip supporting info and warning semantic tones.
@@ -1421,6 +1477,14 @@ Total Indexed Items: 242
 - Avoid when: Transient action confirmations (use @monok/solid-toast); Blocking destructive confirmation (use @monok/solid-alert-dialog)
 - Targets: react/web (package, experimental); vue/web (package, experimental); react-native/ios (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/solid-notice-bar.manifest.json`
+
+### @monok/solid-notification (Sculpted Solid Notification v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: A banner from the top with an icon, a title, a text and the time. It can be pressed or swiped away.
+- Use when: News from elsewhere in the app, such as a message
+- Avoid when: The result of what the user just did. Use a toast
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-notification.manifest.json`
 
 ### @monok/solid-number-flow (Sculpted Solid Number Flow v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -1437,6 +1501,14 @@ Total Indexed Items: 242
 - Avoid when: Approximate values (use @monok/solid-slider); Digits that are not a number, such as phone numbers or codes (use @monok/solid-input)
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, experimental)
 - Manifest: `manifests/solid-number-input.manifest.json`
+
+### @monok/solid-page-control (Sculpted Solid Page Control v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Dots that show which of a few swiped pages is on screen.
+- Use when: Two to about ten pages side by side
+- Avoid when: Pages of a long list. Use a pagination
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-page-control.manifest.json`
 
 ### @monok/solid-pagination (Sculpted Solid Pagination v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/pagination@1.0.0`
@@ -1486,6 +1558,14 @@ Total Indexed Items: 242
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, experimental)
 - Manifest: `manifests/solid-progress.manifest.json`
 
+### @monok/solid-pull-to-refresh (Sculpted Solid Pull to Refresh v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Loads a scrolling area again when it is pulled down at the top.
+- Use when: Feeds and inboxes on a phone
+- Avoid when: Content that never changes
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-pull-to-refresh.manifest.json`
+
 ### @monok/solid-radio-card (Sculpted Solid Radio Card Group v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Selectable card-based radiogroup (role='radiogroup' / role='radio') for choosing between descriptive plans, design packs, or delivery options.
@@ -1510,6 +1590,14 @@ Total Indexed Items: 242
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental)
 - Manifest: `manifests/solid-rating.manifest.json`
 
+### @monok/solid-reorder-list (Sculpted Solid Reorder List v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Rows that are put into another order by dragging or with the keyboard.
+- Use when: A short list whose order the user decides
+- Avoid when: Long lists. Offer sorting
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-reorder-list.manifest.json`
+
 ### @monok/solid-result (Sculpted Solid Result v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Structured status feedback card (success, error, info, empty) with icon disc, title, description, and action slot.
@@ -1526,6 +1614,14 @@ Total Indexed Items: 242
 - Targets: react/web (package, experimental); vue/web (package, experimental)
 - Manifest: `manifests/solid-scroll-area.manifest.json`
 
+### @monok/solid-scroll-edge (Sculpted Solid Scroll Edge v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Softens what scrolls under a floating bar, more and more towards the edge.
+- Use when: A bar that floats over a scrolling page
+- Avoid when: Bars with a background of their own
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-scroll-edge.manifest.json`
+
 ### @monok/solid-search-bar (Sculpted Solid Search Bar v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Clearable search field with shortcut hint badge, Escape-to-clear behavior, and IME-composition-safe Enter submission.
@@ -1533,6 +1629,14 @@ Total Indexed Items: 242
 - Avoid when: Full command-execution overlays triggered globally via Cmd/Ctrl+K (use @monok/solid-command-palette)
 - Targets: react/web (package, experimental); vue/web (package, experimental)
 - Manifest: `manifests/solid-search-bar.manifest.json`
+
+### @monok/solid-search-field (Sculpted Solid Search Field v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: A search field with a clear button, and Cancel while it is in use.
+- Use when: Searching a page or a list
+- Avoid when: Choosing from known options. Use a combobox
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-search-field.manifest.json`
 
 ### @monok/solid-select (Sculpted Solid Select v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/select@1.0.0`
@@ -1549,6 +1653,14 @@ Total Indexed Items: 242
 - Avoid when: A short question (use @monok/solid-alert-dialog)
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios:reanimated (package, experimental); uni-app/mp-weixin-webview (package, experimental)
 - Manifest: `manifests/solid-sheet.manifest.json`
+
+### @monok/solid-sidebar (Sculpted Solid Sidebar v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Places of an app in groups that fold, beside the page. On a small screen it lies over the page.
+- Use when: Apps with many places, on tablets and computers
+- Avoid when: Three to five places on a phone. Use a tab bar
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-sidebar.manifest.json`
 
 ### @monok/solid-signature-pad (Sculpted Solid Signature Pad v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/signature@1.0.0`
@@ -1598,6 +1710,14 @@ Total Indexed Items: 242
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-stepper.manifest.json`
 
+### @monok/solid-swipe-actions (Sculpted Solid Swipe Actions v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Actions beside a row that show when it is swiped, or reached with the keyboard.
+- Use when: Quick actions on the rows of a list, such as delete or pin
+- Avoid when: Actions that nobody would look for. Offer them in a menu too
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-swipe-actions.manifest.json`
+
 ### @monok/solid-swipe-row (Sculpted Solid Swipe Row Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/swipe-row@1.0.0`
 - Summary: Core discrete state machine contract (@monok-ui/core ./swipe-row) for consumer-mobile swipe-to-reveal rows. Keeps continuous drag physics on the UI thread (Reanimated / Animated) while Core stores only discrete closed, revealed-left, and revealed-right states.
@@ -1613,6 +1733,14 @@ Total Indexed Items: 242
 - Avoid when: Multi-option selections or form agreements requiring an explicit submit step (use Checkbox or Radio)
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental); wc/web (package, preview)
 - Manifest: `manifests/solid-switch.manifest.json`
+
+### @monok/solid-tab-bar (Sculpted Solid Tab Bar v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Three to five main places of an app, with icons, counts and a button of its own beside it.
+- Use when: The main pages of an app on a phone
+- Avoid when: Switching between views on one page. Use tabs; More than five places. Use a sidebar
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-tab-bar.manifest.json`
 
 ### @monok/solid-table (Sculpted Solid Table v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -1662,6 +1790,14 @@ Total Indexed Items: 242
 - Targets: react/web (package, experimental); vue/web (package, experimental); react-native/ios (package, experimental)
 - Manifest: `manifests/solid-timeline.manifest.json`
 
+### @monok/solid-tip (Sculpted Solid Tip v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Short hint that points at an element or sits in the page, with an optional icon and actions.
+- Use when: Introducing a new or hidden feature once
+- Avoid when: Text on hover. Use a tooltip
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-tip.manifest.json`
+
 ### @monok/solid-toast (Sculpted Solid Toast v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/toast-queue@1.0.0`
 - Summary: Non-blocking floating toast queue and viewport backed by @monok-ui/core ToastQueueMachine with info, success, and error tones, auto-dismiss timers, and manual close controls.
@@ -1677,6 +1813,14 @@ Total Indexed Items: 242
 - Avoid when: A choice inside a form (use @monok/solid-radio-group or @monok/solid-checkbox)
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-toggle-group.manifest.json`
+
+### @monok/solid-toolbar (Sculpted Solid Toolbar v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Buttons in groups that float over the page, with room between the groups.
+- Use when: Actions on what is on screen, such as undo or share
+- Avoid when: Moving between the main pages. Use a tab bar
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-toolbar.manifest.json`
 
 ### @monok/solid-tooltip (Sculpted Solid Tooltip v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/tooltip@1.0.0`
@@ -1725,6 +1869,22 @@ Total Indexed Items: 242
 - Avoid when: Canvas drawing or cryptographic DRM
 - Targets: react/web (package, experimental); vue/web (package, experimental)
 - Manifest: `manifests/solid-watermark.manifest.json`
+
+### @monok/solid-wheel-date-picker (Sculpted Solid Wheel Date Picker v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: A date, a time or both on wheels, in the order and the words of the user's language.
+- Use when: A date far away, such as a birthday; A time of day
+- Avoid when: A date near today. Use a date picker with a calendar
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-wheel-date-picker.manifest.json`
+
+### @monok/solid-wheel-picker (Sculpted Solid Wheel Picker v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Columns that turn like a wheel, for values such as a weight or a unit.
+- Use when: A few short, ordered sets of values on a phone
+- Avoid when: Long or unordered lists. Use a select
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-wheel-picker.manifest.json`
 
 ### @monok/spinner (Delayed Spinner v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -1854,10 +2014,10 @@ Total Indexed Items: 242
 - Targets: css/web (package, experimental)
 - Manifest: `manifests/tokens-compiler.manifest.json`
 
-### @monok/toolbar-and-meter (Toolbar (ToggleGroup) & Scalar Meter v0.2.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/toolbar@1.0.0`
-- Summary: WAI-ARIA APG roving-tabindex Toolbar/ToggleGroup with RTL horizontal arrow mirroring (@monok-ui/core ./toolbar) and WHATWG HTML <meter> optimum/low/high scalar gauge computation (./meter) across React, Vue, and Angular.
-- Use when: Single-tab-stop action toolbars and single/multi pressed toggle button groups with RTL support; Bounded scalar measurements (storage quota, battery, signal quality, password strength)
+### @monok/toolbar-and-meter (Scalar Meter v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/meter@1.0.0`
+- Summary: A bounded value, such as storage or battery, with low, high and best ranges. For buttons in a bar, use @monok/solid-toolbar.
+- Use when: Bounded scalar measurements (storage quota, battery, signal quality, password strength)
 - Avoid when: Loading progress tasks (use Progress) or charting/data-visualization dashboards
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/toolbar-and-meter.manifest.json`

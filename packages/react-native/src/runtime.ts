@@ -32,6 +32,7 @@ export interface RnBackHandler {
 export interface RnAnimatedValueLike {
   setValue(value: number): void;
   getValue?: () => number;
+  interpolate?: (config: { inputRange: number[]; outputRange: Array<number | string>; extrapolate?: 'clamp' | 'extend' }) => unknown;
   stopAnimation?: (done?: (value: number) => void) => void;
 }
 
@@ -47,20 +48,29 @@ export interface RnAnimatedLike {
       mass?: number;
       useNativeDriver?: boolean;
     }
-  ) => { start: (cb?: () => void) => void };
+  ) => { start: (cb?: (result?: { finished: boolean }) => void) => void };
 }
 
 export interface RnPanGestureState {
   dx: number;
   dy: number;
+  /** Speed in pixels per millisecond. */
+  vx?: number;
   vy?: number;
+  /** Where the finger went down, and where it is. */
+  x0?: number;
+  y0?: number;
+  moveX?: number;
+  moveY?: number;
 }
 
 export interface RnPanResponderLike {
   create(config: {
     onStartShouldSetPanResponder?: () => boolean;
     onMoveShouldSetPanResponder?: (_ev: unknown, gesture: RnPanGestureState) => boolean;
-    onPanResponderGrant?: () => void;
+    onMoveShouldSetPanResponderCapture?: (_ev: unknown, gesture: RnPanGestureState) => boolean;
+    onPanResponderTerminationRequest?: () => boolean;
+    onPanResponderGrant?: (_ev: unknown, gesture: RnPanGestureState) => void;
     onPanResponderMove?: (_ev: unknown, gesture: RnPanGestureState) => void;
     onPanResponderRelease?: (_ev: unknown, gesture: RnPanGestureState) => void;
     onPanResponderTerminate?: (_ev: unknown, gesture: RnPanGestureState) => void;
@@ -90,14 +100,23 @@ export interface RnPrimitives {
   View: ComponentType<any>;
   Text: ComponentType<any>;
   TextInput?: ComponentType<any>;
+  Image?: ComponentType<any>;
   Pressable: ComponentType<any>;
   ScrollView?: ComponentType<any>;
+  RefreshControl?: ComponentType<any>;
   Keyboard?: RnKeyboard;
   AccessibilityInfo?: RnAccessibilityInfo;
   Animated?: RnAnimatedLike;
   PanResponder?: RnPanResponderLike;
   BackHandler: RnBackHandler;
   Platform: { OS: 'ios' | 'android' | 'web' };
+  I18nManager?: { isRTL?: boolean; getConstants?: () => { isRTL: boolean } };
+}
+
+/** 1 from left to right, -1 from right to left. `start` and `end` follow it, transforms and drags do not. */
+export function getDirection(): 1 | -1 {
+  const { I18nManager } = getRnPrimitives();
+  return (I18nManager?.getConstants?.().isRTL ?? I18nManager?.isRTL) ? -1 : 1;
 }
 
 export class FallbackAnimatedValue implements RnAnimatedValueLike {
@@ -182,12 +201,15 @@ function tryLoadRealReactNative(): RnPrimitives | null {
           View: rn.View,
           Text: rn.Text,
           TextInput: rn.TextInput,
+          Image: rn.Image,
           Pressable: rn.Pressable,
           ScrollView: rn.ScrollView,
+          RefreshControl: rn.RefreshControl,
           Keyboard: rn.Keyboard,
           AccessibilityInfo: rn.AccessibilityInfo,
           Animated: rn.Animated,
           PanResponder: rn.PanResponder,
+          I18nManager: rn.I18nManager,
           BackHandler: rn.BackHandler ?? FALLBACK_PRIMITIVES.BackHandler,
           Platform: rn.Platform ?? FALLBACK_PRIMITIVES.Platform,
         };

@@ -37,6 +37,7 @@ const REACT_ATTR_MAP: Record<string, string> = {
   autocomplete: 'autoComplete',
   autocapitalize: 'autoCapitalize',
   spellcheck: 'spellCheck',
+  enterkeyhint: 'enterKeyHint',
   colspan: 'colSpan',
 };
 
@@ -64,6 +65,9 @@ const REACT_EVENT_MAP: Record<string, string> = {
   dragover: 'onDragOver',
   dragleave: 'onDragLeave',
   drop: 'onDrop',
+  scroll: 'onScroll',
+  compositionstart: 'onCompositionStart',
+  compositionend: 'onCompositionEnd',
 };
 
 const VUE_EVENT_MAP: Record<string, string> = {
@@ -86,6 +90,9 @@ const VUE_EVENT_MAP: Record<string, string> = {
   input: 'onInput',
   change: 'onChange',
   paste: 'onPaste',
+  scroll: 'onScroll',
+  compositionstart: 'onCompositionstart',
+  compositionend: 'onCompositionend',
 };
 
 /**

@@ -5,6 +5,8 @@ import { createMenuMachine } from '@monok-ui/core';
 import {
   createContextMenuArea,
   createMenuControl,
+  menuLevelActions,
+  resolveMenuLevel,
   toReactProps,
   withoutNativeMenu,
   type FloatingPoint,
@@ -12,7 +14,6 @@ import {
 import { useMonokI18n } from './i18n.js';
 import { FLOATING_STYLE, useFloating, useOverlayLayer } from './internal/floating.js';
 import {
-  isAction,
   MenuEntries,
   type DropdownMenuEntry,
   type DropdownMenuItem,
@@ -21,8 +22,11 @@ import { Portal } from './internal/portal.js';
 import { mergePartProps, useMergedRef } from './internal/props.js';
 import { useMachine } from './use-machine.js';
 
+const useIsomorphicLayoutEffect =
+  typeof document !== 'undefined' ? React.useLayoutEffect : React.useEffect;
+
 export interface ContextMenuProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onSelect'> {
-  /** Actions, separators and section labels. */
+  /** Actions, submenus, separators and section labels. */
   items: DropdownMenuEntry[];
   /** The area that opens the menu. */
   children?: React.ReactNode;
@@ -46,10 +50,15 @@ export const ContextMenu = React.forwardRef<HTMLDivElement, ContextMenuProps>(fu
   const mergedRef = useMergedRef(ref, areaRef);
   const { messages } = useMonokI18n();
   const [point, setPoint] = React.useState<FloatingPoint>({ x: 0, y: 0 });
-  const actions = React.useMemo(() => items.filter(isAction), [items]);
+  const [path, setPath] = React.useState<string[]>([]);
+  const level = React.useMemo(() => resolveMenuLevel(items, path), [items, path]);
+  const actions = React.useMemo(() => menuLevelActions(level.items), [level.items]);
   const [snapshot, send] = useMachine(createMenuMachine, {
     items: actions,
-    onOpenChange,
+    onOpenChange: (next) => {
+      if (!next) setPath([]);
+      onOpenChange?.(next);
+    },
     onSelect: (item) => {
       const action = item as DropdownMenuItem;
       action.onSelect?.();
@@ -58,10 +67,16 @@ export const ContextMenu = React.forwardRef<HTMLDivElement, ContextMenuProps>(fu
   });
   const area = React.useMemo(() => createContextMenuArea({ send, onPoint: setPoint }), [send]);
   const control = React.useMemo(
-    () => createMenuControl({ id: menuId, send, getTrigger: () => null }),
+    () =>
+      createMenuControl({
+        id: menuId,
+        send,
+        getTrigger: () => null,
+        onPathChange: setPath,
+      }),
     [menuId, send]
   );
-  const parts = control.connect(snapshot, { label: label ?? messages.actions });
+  const parts = control.connect(snapshot, { label: label ?? messages.actions, level, path });
 
   React.useEffect(() => () => area.destroy(), [area]);
   useFloating({
@@ -78,12 +93,18 @@ export const ContextMenu = React.forwardRef<HTMLDivElement, ContextMenuProps>(fu
     kind: 'menu',
     open: snapshot.open,
     contentRef: menuRef,
-    onRequestClose: () => send({ type: 'CLOSE' }),
+    onRequestClose: (reason) => {
+      if (reason === 'escape' && control.handleEscape()) return;
+      send({ type: 'CLOSE' });
+    },
   });
   React.useEffect(() => {
+    if (!snapshot.open && path.length > 0) setPath([]);
+  }, [snapshot.open, path.length]);
+  useIsomorphicLayoutEffect(() => {
     control.focusHighlighted(snapshot, menuRef.current);
     // `point` is new each time the menu opens, also when it moves from one place to the next.
-  }, [control, snapshot.open, snapshot.highlightedId, point]);
+  }, [control, snapshot.open, snapshot.highlightedId, point, level.depth, level.parentId]);
 
   return (
     <>
@@ -93,7 +114,7 @@ export const ContextMenu = React.forwardRef<HTMLDivElement, ContextMenuProps>(fu
       {snapshot.present ? (
         <Portal>
           <div {...toReactProps(withoutNativeMenu(parts.content))} ref={menuRef} style={FLOATING_STYLE}>
-            <MenuEntries items={items} parts={parts} />
+            <MenuEntries items={level.items} parts={parts} level={level} />
           </div>
         </Portal>
       ) : null}

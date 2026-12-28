@@ -126,28 +126,6 @@
     color: var(--mk-solid-fg-primary);
   }
 
-  /* Fab (expandable action button stack) */
-  [data-mk-design="solid"] [data-scope="fab"][data-part="root"] {
-    position: relative;
-    display: inline-flex;
-    flex-direction: column-reverse;
-    align-items: flex-end;
-    gap: 10px;
-  }
-
-  [data-mk-design="solid"] [data-scope="fab"][data-part="trigger"] {
-    width: 48px;
-    height: 48px;
-    border-radius: 9999px;
-    border: 0;
-    cursor: pointer;
-    font-size: 20px;
-    font-weight: 700;
-    background: var(--mk-solid-ink-bottom, var(--mk-solid-action-background));
-    color: var(--mk-solid-ink-foreground, var(--mk-solid-action-foreground));
-    box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.34);
-  }
-
   /* Timeline */
   [data-mk-design="solid"] [data-scope="timeline"][data-part="root"] {
     list-style: none;

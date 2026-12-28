@@ -102,6 +102,47 @@
       anchor-name: --mk-glass-tab;
     }
   }
+  /* `motion` moves the selection. Held, it lifts off and turns into clear glass. */
+  [data-mk-design="glass"] [data-scope="tabs"][data-part="list"][data-mk-driven] {
+    &::before {
+      position: absolute;
+      inset: 0 auto auto 0;
+      z-index: -1;
+      inline-size: var(--mk-selection-width);
+      block-size: var(--mk-selection-height);
+      translate: var(--mk-selection-x) var(--mk-selection-y);
+      border-radius: 999px;
+      background: var(--mk-glass-segment);
+      box-shadow: 0 1px 10px rgba(0, 0, 0, 0.1);
+      transition: background-color 200ms ease, box-shadow 200ms ease;
+      content: "";
+    }
+    & > [data-part="trigger"] {
+      background: transparent;
+      box-shadow: none;
+    }
+    &[data-mk-lifted] {
+      overflow: visible;
+
+      & > [data-part="trigger"] {
+        opacity: 1;
+      }
+
+      &::before {
+        z-index: 1;
+        background: rgba(255, 255, 255, 0.1);
+        box-shadow:
+          inset 0 1px 1px -0.25px var(--mk-glass-glass-light),
+          inset 0 -1px 1px -0.25px var(--mk-glass-glass-light),
+          inset 0 0 6px rgba(255, 255, 255, 0.35),
+          0 0 0 0.5px var(--mk-glass-glass-edge),
+          0 4px 12px rgba(0, 0, 0, 0.12);
+        pointer-events: none;
+        transition-duration: 90ms;
+        backdrop-filter: var(--mk-glass-lens-thumb,) var(--mk-glass-glass-clear);
+      }
+    }
+  }
   @media (pointer: coarse) {
     [data-mk-design="glass"] [data-scope="tabs"][data-part="trigger"] {
       min-block-size: 36px;

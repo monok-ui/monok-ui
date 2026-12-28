@@ -1,96 +1,79 @@
 @layer monok.components {
-  [data-mk-design="glass"] [data-scope="scroll-spy"][data-part="root"] {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: var(--mk-glass-space-2);
-    border-radius: var(--mk-glass-radius-card);
-    border: 1px solid var(--mk-glass-border);
-    background: var(--mk-glass-surface);
-    backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
-    -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
-    box-shadow: var(--mk-glass-shadow-lens);
-    font-family: var(--mk-glass-font-sans);
+  /* Plain navigation list with hairline-free active fill, matching sidebar.css rows. */
+  [data-mk-design="glass"] [data-scope="scroll-spy"] {
+    &[data-part="root"] {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      box-sizing: border-box;
+      padding: 8px;
+      border-radius: var(--mk-glass-radius-card);
+      background: var(--mk-glass-content);
+      font-family: var(--mk-glass-font-sans);
+    }
+    & [data-part="link"] {
+      display: inline-flex;
+      align-items: center;
+      box-sizing: border-box;
+      min-block-size: 32px;
+      padding-block: 6px;
+      padding-inline: 12px;
+      border-radius: 14px;
+      color: var(--mk-glass-fg-secondary);
+      font: 400 13px/18px var(--mk-glass-font-sans);
+      text-decoration: none;
+      touch-action: manipulation;
+      transition: background-color 200ms ease, color 200ms ease;
+
+      &:active {
+        background: var(--mk-glass-row-active);
+        transition-duration: 0s;
+      }
+      &[aria-current="location"],
+      &[data-active="true"] {
+        background: var(--mk-glass-well-strong);
+        color: var(--mk-glass-fg-primary);
+        font-weight: 600;
+      }
+      &:focus-visible {
+        outline: 2px solid var(--mk-glass-accent);
+        outline-offset: -2px;
+      }
+    }
   }
 
-  [data-mk-design="glass"] [data-scope="scroll-spy"] [data-part="link"] {
-    display: inline-flex;
-    align-items: center;
-    padding-block: 6px;
-    padding-inline: 12px;
-    border-radius: var(--mk-glass-radius-pill);
-    color: var(--mk-glass-fg-secondary);
-    text-decoration: none;
-    font-size: var(--mk-glass-text-xs);
-    font-weight: 500;
-    transition:
-      background var(--mk-glass-dur-optical) var(--mk-glass-ease-optical),
-      color var(--mk-glass-dur-optical) var(--mk-glass-ease-optical);
+  @media (hover: hover) {
+    [data-mk-design="glass"] [data-scope="scroll-spy"] [data-part="link"]:hover:not(:active, [aria-current="location"], [data-active="true"]) {
+      background: var(--mk-glass-well);
+      color: var(--mk-glass-fg-primary);
+    }
   }
-
-  [data-mk-design="glass"] [data-scope="scroll-spy"] [data-part="link"]:hover {
-    color: var(--mk-glass-fg-primary);
-    background: var(--mk-glass-tint);
-  }
-
-  [data-mk-design="glass"] [data-scope="scroll-spy"] [data-part="link"][aria-current="location"],
-  [data-mk-design="glass"] [data-scope="scroll-spy"] [data-part="link"][data-active="true"] {
-    color: var(--mk-glass-fg-primary);
-    background: var(--mk-glass-surface-strong);
-    box-shadow: var(--mk-glass-shadow-thumb);
-    font-weight: 600;
-  }
-
-  [data-mk-design="glass"] [data-scope="scroll-spy"] [data-part="link"]:focus-visible {
-    outline: 2px solid var(--mk-glass-accent);
-    outline-offset: 2px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
+  @media (pointer: coarse) {
     [data-mk-design="glass"] [data-scope="scroll-spy"] [data-part="link"] {
-      transition: none;
+      min-block-size: 44px;
+      font-size: 15px;
+      line-height: 20px;
     }
   }
-
-  @supports not (backdrop-filter: blur(1px)) {
+  @media (prefers-contrast: more) {
     [data-mk-design="glass"] [data-scope="scroll-spy"][data-part="root"] {
-      background: var(--mk-glass-solid-fallback-bg);
-      border-color: var(--mk-glass-solid-fallback-border);
+      border: 1px solid var(--mk-glass-hairline);
     }
   }
-
-  @media (prefers-reduced-transparency: reduce) {
-    [data-mk-design="glass"] [data-scope="scroll-spy"][data-part="root"] {
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      background: var(--mk-glass-reduced-bg);
-      border-color: var(--mk-glass-reduced-border);
-    }
-  }
-
   @media (forced-colors: active) {
-    [data-mk-design="glass"] [data-scope="scroll-spy"][data-part="root"] {
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      background: Canvas;
-      border-color: CanvasText;
-      box-shadow: none;
-    }
+    [data-mk-design="glass"] [data-scope="scroll-spy"] {
+      &[data-part="root"] {
+        border: 1px solid CanvasText;
+      }
+      & [data-part="link"] {
+        color: LinkText;
 
-    [data-mk-design="glass"] [data-scope="scroll-spy"] [data-part="link"] {
-      color: LinkText;
-    }
-
-    [data-mk-design="glass"] [data-scope="scroll-spy"] [data-part="link"][aria-current="location"],
-    [data-mk-design="glass"] [data-scope="scroll-spy"] [data-part="link"][data-active="true"] {
-      background: Highlight;
-      color: HighlightText;
-      box-shadow: none;
-    }
-
-    [data-mk-design="glass"] [data-scope="scroll-spy"] [data-part="link"]:focus-visible {
-      outline: 2px solid Highlight;
-      outline-offset: 2px;
+        &:is([aria-current="location"], [data-active="true"]) {
+          background: Highlight;
+          color: HighlightText;
+          forced-color-adjust: none;
+        }
+      }
     }
   }
 }

@@ -13,6 +13,10 @@
       "types": "./dist/rn.d.ts",
       "import": "./dist/rn.js"
     },
+    "./motion": {
+      "types": "./dist/motion/index.d.ts",
+      "import": "./dist/motion/index.js"
+    },
     "./index.css": "./dist/index.css",
     "./core.css": "./dist/core.css",
     "./mp/core.wxss": "./dist/mp/core.wxss",
@@ -57,6 +61,12 @@
     "./toast.css": "./dist/toast.css",
     "./toggle-group.css": "./dist/toggle-group.css",
     "./tooltip.css": "./dist/tooltip.css",
+    "./bars.css": "./dist/bars.css",
+    "./tab-bar.css": "./dist/tab-bar.css",
+    "./search-field.css": "./dist/search-field.css",
+    "./list.css": "./dist/list.css",
+    "./sidebar.css": "./dist/sidebar.css",
+    "./scroll-edge.css": "./dist/scroll-edge.css",
     "./action-bar.css": "./dist/action-bar.css",
     "./angle-slider.css": "./dist/angle-slider.css",
     "./avatar-group.css": "./dist/avatar-group.css",
@@ -93,7 +103,6 @@
     "./read-more.css": "./dist/read-more.css",
     "./reorder-list.css": "./dist/reorder-list.css",
     "./scroll-spy.css": "./dist/scroll-spy.css",
-    "./search-field.css": "./dist/search-field.css",
     "./segment-group.css": "./dist/segment-group.css",
     "./shortcut-chord.css": "./dist/shortcut-chord.css",
     "./shortcut-recorder.css": "./dist/shortcut-recorder.css",
@@ -104,13 +113,27 @@
     "./stopwatch.css": "./dist/stopwatch.css",
     "./tag-input.css": "./dist/tag-input.css",
     "./time-field.css": "./dist/time-field.css",
-    "./toolbar.css": "./dist/toolbar.css",
     "./sheet.css": "./dist/dialog.css",
-    "./alert-dialog.css": "./dist/alert-dialog.css"
+    "./alert-dialog.css": "./dist/alert-dialog.css",
+    "./chip.css": "./dist/chip.css",
+    "./swipe-actions.css": "./dist/swipe-actions.css",
+    "./action-sheet.css": "./dist/action-sheet.css",
+    "./page-control.css": "./dist/page-control.css",
+    "./pull-to-refresh.css": "./dist/pull-to-refresh.css",
+    "./notification.css": "./dist/notification.css",
+    "./color-well.css": "./dist/color-well.css",
+    "./message-bar.css": "./dist/message-bar.css",
+    "./message-list.css": "./dist/message-list.css",
+    "./wheel-picker.css": "./dist/wheel-picker.css",
+    "./fab.css": "./dist/fab.css",
+    "./tip.css": "./dist/tip.css",
+    "./edit-menu.css": "./dist/edit-menu.css",
+    "./list-index.css": "./dist/list-index.css"
   },
   "files": [
     "dist",
-    "tokens.json"
+    "tokens.json",
+    "LICENSE-THIRD-PARTY"
   ],
   "scripts": {
     "build": "tsx scripts/build.ts && tsc -p tsconfig.json",

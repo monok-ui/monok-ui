@@ -1,10 +1,7 @@
 import React, { useMemo, type ReactNode } from 'react';
 import {
-  createAccordionMachine,
   createCheckboxMachine,
   createInputMachine,
-  type AccordionItemSpec,
-  type AccordionProps as CoreAccordionProps,
   type CheckboxProps as CoreCheckboxProps,
 } from '@monok-ui/core';
 import {
@@ -275,54 +272,6 @@ export function Input({
         </Text>
       ) : null}
       {description ? <Text style={styles.descriptionStyle}>{description}</Text> : null}
-    </View>
-  );
-}
-
-export interface NativeAccordionOption extends AccordionItemSpec {
-  title: string;
-  content: ReactNode;
-}
-
-export interface NativeAccordionProps extends Omit<CoreAccordionProps, 'items'> {
-  items: NativeAccordionOption[];
-}
-
-export function Accordion({ items, ...coreProps }: NativeAccordionProps) {
-  const { View, Pressable, Text } = getRnPrimitives();
-  const { tokens, haptics, nativeDesign } = useMonokNative();
-  const itemSpecs = useMemo(() => items.map(({ value, disabled }) => ({ value, disabled })), [items]);
-  const [snapshot, send] = useRnMachine(createAccordionMachine, { ...coreProps, items: itemSpecs });
-
-  return (
-    <View data-scope="accordion" data-part="root" style={nativeDesign.card(tokens, 'default')}>
-      {items.map((item) => {
-        const open = snapshot.value.includes(item.value);
-        return (
-          <View key={item.value} data-part="item" data-state={open ? 'open' : 'closed'}>
-            <Pressable
-              role="button"
-              accessibilityRole="button"
-              accessibilityState={{ expanded: open, disabled: Boolean(item.disabled) }}
-              disabled={item.disabled}
-              onPress={() => {
-                haptics?.selection?.();
-                send({ type: 'TOGGLE', value: item.value });
-              }}
-              data-part="trigger"
-              style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 12 }}
-            >
-              <Text style={{ fontSize: 14, fontWeight: '600', color: tokens.colors.fgPrimary }}>
-                {item.title}
-              </Text>
-              <Text style={{ fontSize: 12, color: tokens.colors.fgMuted }}>
-                {open ? '⌃' : '⌄'}
-              </Text>
-            </Pressable>
-            {open ? <View data-part="content">{item.content}</View> : null}
-          </View>
-        );
-      })}
     </View>
   );
 }

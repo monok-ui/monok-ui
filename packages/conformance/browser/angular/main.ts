@@ -4,54 +4,91 @@ import { NgComponentOutlet } from '@angular/common';
 import { bootstrapApplication } from '@angular/platform-browser';
 import '@monok-ui/angular/styles.css';
 import '@monok-ui/design-liquid-glass/core.css';
+import { enableGlassMotion } from '@monok-ui/design-liquid-glass/motion';
 import {
   MkAccordionComponent,
+  MkActionSheetComponent,
   MkAlertComponent,
   MkAlertDialogComponent,
   MkAvatarComponent,
+  MkBackButtonComponent,
   MkBadgeComponent,
   MkBreadcrumbComponent,
   MkButtonComponent,
   MkCardComponent,
   MkCheckboxComponent,
+  MkChipComponent,
+  MkColorWellComponent,
   MkComboboxComponent,
   MkCommandPaletteComponent,
   MkContextMenuComponent,
   MkDatePickerComponent,
   MkDialogComponent,
   MkDropdownMenuComponent,
-  MkFileUploadComponent,
+  MkEditMenuComponent,
   MkEmptyStateComponent,
+  MkFabComponent,
+  MkFileUploadComponent,
   MkHoverCardComponent,
   MkInputComponent,
+  MkListComponent,
+  MkListIndexComponent,
+  MkListItemComponent,
+  MkMessageBarComponent,
+  MkMessageComponent,
+  MkMessageListComponent,
+  MkNavigationBarComponent,
+  MkNotificationComponent,
   MkNumberInputComponent,
+  MkPageControlComponent,
   MkPaginationComponent,
   MkPinInputComponent,
   MkPopoverComponent,
   MkProgressComponent,
+  MkPullToRefreshComponent,
   MkRadioGroupComponent,
+  MkReorderListComponent,
+  MkScrollEdgeComponent,
+  MkSearchFieldComponent,
   MkSelectComponent,
   MkSeparatorComponent,
   MkSheetComponent,
+  MkSidebarComponent,
   MkSkeletonComponent,
   MkSliderComponent,
   MkSlotDirective,
   MkSpinnerComponent,
   MkStepperComponent,
+  MkSwipeActionsComponent,
   MkSwitchComponent,
+  MkTabBarComponent,
   MkPartDirective,
   MkTableComponent,
   MkTabsComponent,
   MkTextareaComponent,
+  MkTipComponent,
   MkToasterComponent,
   MkToggleGroupComponent,
+  MkToolbarComponent,
   MkTooltipDirective,
   MkTriggerDirective,
+  MkWheelDatePickerComponent,
+  MkWheelPickerComponent,
   MonokProviderDirective,
   toast,
+  type ActionSheetItemRef,
+  type MkEditMenuItem,
+  type MkFabItem,
+  type MkListIndexItem,
   type MkMenuEntry,
+  type MkTipAction,
+  type MkSidebarGroup,
+  type MkTabBarItem,
   type MkTableColumn,
+  type MkToolbarEntry,
   type SortState,
+  type SwipeActionRef,
+  type SwipeActionsOpen,
 } from '@monok-ui/angular';
 
 const FRUIT = ['Apple', 'Apricot', 'Banana', 'Cherry', 'Durian'].map((label) => ({
@@ -86,6 +123,31 @@ const FILE_MENU: MkMenuEntry[] = [
   { id: 'share', label: 'Share', disabled: true },
   { type: 'separator' },
   { id: 'remove', label: 'Remove', destructive: true },
+];
+
+const SUBMENU_ITEMS: MkMenuEntry[] = [
+  { id: 'rename', label: 'Rename' },
+  {
+    type: 'submenu',
+    id: 'share',
+    label: 'Share',
+    items: [
+      { id: 'copy-link', label: 'Copy link' },
+      { id: 'email', label: 'Email' },
+      {
+        type: 'submenu',
+        id: 'export',
+        label: 'Export',
+        items: [
+          { id: 'pdf', label: 'PDF' },
+          { id: 'csv', label: 'CSV' },
+        ],
+      },
+    ],
+  },
+  { type: 'submenu', id: 'restricted', label: 'Restricted', disabled: true, items: [{ id: 'nope', label: 'Nope' }] },
+  { type: 'separator' },
+  { id: 'archive-all', label: 'Archive' },
 ];
 
 class Scene {
@@ -257,6 +319,9 @@ class ComboboxScene extends Scene {}
         <mk-button mkTrigger>Actions</mk-button>
       </mk-dropdown-menu>
       <button type="button">After</button>
+      <mk-dropdown-menu [items]="submenuItems" (select)="add($event.id)">
+        <mk-button mkTrigger>More options</mk-button>
+      </mk-dropdown-menu>
       ${LOG}
     </div>
   `,
@@ -269,6 +334,7 @@ class MenuScene extends Scene {
     { type: 'separator' },
     { id: 'delete', label: 'Delete', destructive: true, onSelect: () => this.add('own') },
   ];
+  submenuItems: MkMenuEntry[] = SUBMENU_ITEMS;
 }
 
 @Component({
@@ -713,7 +779,7 @@ class AlertDialogScene extends Scene {
 
 @Component({
   selector: 'scene-sheet',
-  imports: [MkButtonComponent, MkInputComponent, MkSheetComponent, MkSlotDirective, MkTriggerDirective],
+  imports: [MkButtonComponent, MkDialogComponent, MkInputComponent, MkSheetComponent, MkSlotDirective, MkTriggerDirective],
   template: `
     <div style="height: 1600px">
       @for (side of sides; track side) {
@@ -736,12 +802,18 @@ class AlertDialogScene extends Scene {
           </ng-template>
         </mk-sheet>
       }
+      <mk-sheet side="bottom" title="Places" [detents]="heights" (detentChange)="add('detent:' + $event)" (openChange)="add('places:' + $event)">
+        <mk-button mkTrigger>Open places</mk-button>
+        Nearby
+      </mk-sheet>
+      <mk-dialog size="full" title="Whole screen"><mk-button mkTrigger>Open full</mk-button></mk-dialog>
       ${LOG}
     </div>
   `,
 })
 class SheetScene extends Scene {
   readonly sides = ['start', 'end', 'top', 'bottom'] as const;
+  readonly heights = [0.4, 0.8];
 }
 
 @Component({
@@ -754,6 +826,11 @@ class SheetScene extends Scene {
           <a href="#opened" style="color: inherit">report.pdf</a>
         </div>
       </mk-context-menu>
+      <mk-context-menu [items]="submenuItems" label="File options" (itemSelect)="add($event.id)">
+        <div data-testid="submenu-area" style="width: 400px; height: 120px; margin-top: 16px; padding: 20px; border: 1px solid">
+          <button type="button">folder.zip</button>
+        </div>
+      </mk-context-menu>
       <button type="button">After</button>
       ${LOG}
     </div>
@@ -761,6 +838,7 @@ class SheetScene extends Scene {
 })
 class ContextMenuScene extends Scene {
   readonly menu = FILE_MENU;
+  readonly submenuItems = SUBMENU_ITEMS;
 }
 
 @Component({
@@ -795,6 +873,549 @@ class CommandScene extends Scene {
   readonly commands = COMMANDS;
 }
 
+@Component({
+  selector: 'scene-bars',
+  imports: [
+    MkBackButtonComponent, MkListComponent, MkListItemComponent, MkNavigationBarComponent, MkScrollEdgeComponent,
+    MkSearchFieldComponent, MkSlotDirective, MkSwitchComponent, MkTabBarComponent, MkToolbarComponent,
+  ],
+  template: `
+    <div data-testid="scroller" style="block-size: 460px; inline-size: 390px; max-inline-size: 100%; overflow: auto; margin: auto">
+      <mk-navigation-bar title="Library" subtitle="12 albums" largeTitle [headingLevel]="2">
+        <ng-template mkSlot="leading"><mk-back-button label="Home" (click)="add('back')" /></ng-template>
+        <ng-template mkSlot="trailing"><button style="background: none; color: inherit" (click)="add('add')">Add</button></ng-template>
+        <ng-template mkSlot="below">
+          <mk-search-field cancelable [value]="query()" (valueChange)="query.set($event)" (submitted)="add('find:' + $event)" (cancelled)="add('cancel')" />
+        </ng-template>
+      </mk-navigation-bar>
+      <mk-list header="Recent" footer="From the last month">
+        <li mk-list-item title="Wi-Fi" value="Office" pressable [chevron]="true" (press)="add('wifi')">
+          <ng-template mkSlot="icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="14" height="11" rx="2" /><path d="M7 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M3 9h14" /></svg></ng-template>
+        </li>
+        <li mk-list-item title="Airplane mode">
+          <ng-template mkSlot="icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="14" height="11" rx="2" /><path d="M7 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M3 9h14" /></svg></ng-template>
+          <ng-template mkSlot="action"><mk-switch aria-label="Airplane mode" /></ng-template>
+        </li>
+        <li mk-list-item title="Manual" description="Opens in the browser" href="#manual"></li>
+        <li mk-list-item title="Off" disabled pressable (press)="add('never')"></li>
+        <li mk-list-item title="Reset" destructive pressable (press)="add('reset')"></li>
+      </mk-list>
+      @for (row of rows; track row) {
+        <p>Row {{ row }}</p>
+      }
+      <div style="position: sticky; inset-block-end: 12px; z-index: 20; display: grid; gap: 12px">
+        <mk-toolbar aria-label="Editing" [items]="tools" (select)="add($event)">
+          <ng-template mkSlot="icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="14" height="11" rx="2" /><path d="M7 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M3 9h14" /></svg></ng-template>
+        </mk-toolbar>
+        <mk-tab-bar aria-label="Main" [items]="tabs" [value]="tab()" (valueChange)="tab.set($event); add($event)" (reselect)="add('again:' + $event)">
+          <ng-template mkSlot="icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="14" height="11" rx="2" /><path d="M7 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M3 9h14" /></svg></ng-template>
+          <ng-template mkSlot="action"><button aria-label="Search all" style="background: none; color: inherit" (click)="add('search')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="14" height="11" rx="2" /><path d="M7 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M3 9h14" /></svg></button></ng-template>
+        </mk-tab-bar>
+      </div>
+      <mk-scroll-edge side="bottom" [size]="90" />
+      ${LOG}
+    </div>
+  `,
+})
+class BarsScene extends Scene {
+  readonly rows = [1, 2, 3, 4, 5, 6, 7, 8];
+  readonly tab = signal('home');
+  readonly query = signal('');
+  readonly tools: MkToolbarEntry[] = [
+    [
+      { id: 'undo', label: 'Undo', icon: true },
+      { id: 'redo', label: 'Redo', icon: true, disabled: true },
+      { id: 'bold', label: 'Bold', icon: true, pressed: true },
+    ],
+    'spacer',
+    [{ id: 'done', label: 'Done' }],
+  ];
+  readonly tabs: MkTabBarItem[] = [
+    { value: 'home', label: 'Home', icon: true },
+    { value: 'new', label: 'New', icon: true, badge: 3 },
+    { value: 'radio', label: 'Radio', icon: true },
+    { value: 'off', label: 'Off', icon: true, disabled: true },
+  ];
+}
+
+@Component({
+  selector: 'scene-sidebar',
+  imports: [MkButtonComponent, MkSearchFieldComponent, MkSidebarComponent, MkSlotDirective],
+  template: `
+    <mk-sidebar label="Sections" style="--mk-sidebar-height: 480px" defaultValue="all" [groups]="groups" [(open)]="open" (valueChange)="add($event)">
+      <ng-template mkSlot="header"><mk-search-field aria-label="Find a section" /></ng-template>
+      <ng-template mkSlot="footer"><mk-button variant="ghost">Settings</mk-button></ng-template>
+      <ng-template mkSlot="icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="14" height="11" rx="2" /><path d="M7 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M3 9h14" /></svg></ng-template>
+      <div style="padding: 16px">
+        <mk-button variant="surface" (click)="open = !open">Toggle sidebar</mk-button>
+        ${LOG}
+      </div>
+    </mk-sidebar>
+  `,
+})
+class SidebarScene extends Scene {
+  open = true;
+  readonly groups: MkSidebarGroup[] = [
+    { items: [{ value: 'all', label: 'All notes', badge: 24, icon: true }, { value: 'shared', label: 'Shared', icon: true }] },
+    { label: 'Folders', collapsible: true, items: [{ value: 'work', label: 'Work' }, { value: 'old', label: 'Old', disabled: true }, { value: 'home', label: 'Home' }] },
+    { label: 'Tags', collapsible: true, defaultCollapsed: true, items: [{ value: 'red', label: 'Red' }] },
+  ];
+}
+
+@Component({
+  selector: 'scene-actions',
+  imports: [MkActionSheetComponent, MkButtonComponent, MkChipComponent, MkSlotDirective, MkSwipeActionsComponent, MkTriggerDirective],
+  template: `
+    <div style="display: flex; flex-direction: column; gap: 24px; max-width: 480px; padding: 16px">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+        <mk-chip>Static</mk-chip>
+        <mk-chip
+          [selected]="designSelected()"
+          (selectedChange)="designSelected.set($event); add('design:' + $event)"
+        >
+          Design
+        </mk-chip>
+        <mk-chip
+          [selected]="filterSelected()"
+          (selectedChange)="filterSelected.set($event); add('filter:' + $event)"
+          (remove)="add('remove:Filter')"
+        >
+          <ng-template mkSlot="icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <circle cx="8" cy="8" r="5" />
+            </svg>
+          </ng-template>
+          Filter
+        </mk-chip>
+        <mk-chip (remove)="add('remove:Removable')">Removable</mk-chip>
+        <mk-chip disabled (selectedChange)="add('never')" (remove)="add('never')">Disabled</mk-chip>
+      </div>
+
+      <div role="list" style="display: flex; flex-direction: column; border-radius: 16px; overflow: hidden">
+        <div role="listitem">
+          <mk-swipe-actions
+            data-testid="swipe-row-1"
+            [leading]="leading1"
+            [trailing]="trailing1"
+            (openChange)="add('row1:' + ($event ?? 'closed'))"
+          >
+            <div style="padding: 18px 16px">First swipe row</div>
+          </mk-swipe-actions>
+        </div>
+        <div role="listitem">
+          <mk-swipe-actions
+            data-testid="swipe-row-2"
+            [open]="row2Open()"
+            [leading]="leading2"
+            [trailing]="trailing2"
+            (openChange)="row2Open.set($event); add('row2:' + ($event ?? 'closed'))"
+          >
+            <div style="padding: 18px 16px">Second swipe row</div>
+          </mk-swipe-actions>
+        </div>
+      </div>
+
+      <mk-action-sheet
+        title="Photo options"
+        description="Choose what to do with this photo."
+        [items]="sheetItems"
+        (itemSelect)="add('sheet:' + $event)"
+        (openChange)="onSheetOpen($event)"
+        (closed)="add('sheetOpen:false:' + $event)"
+      >
+        <mk-button mkTrigger>Open choices</mk-button>
+      </mk-action-sheet>
+
+      ${LOG}
+    </div>
+  `,
+})
+class ActionsScene extends Scene {
+  readonly designSelected = signal(true);
+  readonly filterSelected = signal(false);
+  readonly row2Open = signal<SwipeActionsOpen>(null);
+  readonly leading1: SwipeActionRef[] = [{ id: 'pin', label: 'Pin', onAction: () => this.add('action:pin') }];
+  readonly trailing1: SwipeActionRef[] = [
+    { id: 'archive', label: 'Archive', onAction: () => this.add('action:archive') },
+    { id: 'delete', label: 'Delete', destructive: true, onAction: () => this.add('action:delete') },
+  ];
+  readonly leading2: SwipeActionRef[] = [{ id: 'read', label: 'Read', onAction: () => this.add('action:read') }];
+  readonly trailing2: SwipeActionRef[] = [{ id: 'mute', label: 'Mute', onAction: () => this.add('action:mute') }];
+  readonly sheetItems: ActionSheetItemRef[] = [
+    { id: 'share', label: 'Share' },
+    { id: 'disabled', label: 'Unavailable', disabled: true },
+    { id: 'delete', label: 'Delete photo', destructive: true },
+  ];
+  onSheetOpen(open: boolean): void {
+    if (open) this.add('sheetOpen:true:');
+  }
+}
+
+@Component({
+  selector: 'scene-feedback',
+  imports: [MkButtonComponent, MkNotificationComponent, MkPageControlComponent, MkPullToRefreshComponent, MkSlotDirective],
+  template: `
+    <div style="display: flex; flex-direction: column; gap: 24px; max-width: 480px; padding: 16px">
+      <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px">
+        <mk-page-control
+          aria-label="Onboarding pages"
+          [count]="5"
+          [defaultPage]="1"
+          (pageChange)="add('pc:' + $event)"
+        />
+        <mk-page-control
+          aria-label="Gallery pages"
+          [count]="12"
+          [page]="galleryPage()"
+          (pageChange)="galleryPage.set($event); add('gallery:' + $event)"
+        />
+      </div>
+
+      <mk-pull-to-refresh
+        data-testid="ptr-area"
+        [onRefresh]="handleRefresh"
+        style="height: 200px; border-radius: 16px; border: 1px solid rgba(128,128,128,0.25)"
+      >
+        <div style="height: 360px; padding: 16px">
+          <p style="margin: 0">Pull down to refresh ({{ refreshCount() }})</p>
+        </div>
+      </mk-pull-to-refresh>
+
+      <div style="display: flex; gap: 8px">
+        <mk-button (click)="bannerOpen.set(true)">Show banner</mk-button>
+        <mk-button variant="surface" (click)="timedOpen.set(true)">Show timed</mk-button>
+      </div>
+
+      <mk-notification
+        [(open)]="bannerOpen"
+        title="New message"
+        description="Dinner at 7?"
+        time="Now"
+        [durationMs]="0"
+        (press)="add('notif:press')"
+      >
+        <ng-template mkSlot="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+        </ng-template>
+      </mk-notification>
+
+      <mk-notification
+        [(open)]="timedOpen"
+        title="Timed update"
+        description="Closes automatically."
+        [durationMs]="1200"
+      />
+
+      ${LOG}
+    </div>
+  `,
+})
+class FeedbackScene extends Scene {
+  readonly galleryPage = signal(5);
+  readonly refreshCount = signal(0);
+  readonly bannerOpen = signal(false);
+  readonly timedOpen = signal(false);
+  readonly handleRefresh = async () => {
+    await new Promise((resolve) => setTimeout(resolve, 250));
+    const next = this.refreshCount() + 1;
+    this.refreshCount.set(next);
+    this.add(`refresh:${next}`);
+  };
+}
+
+@Component({
+  selector: 'scene-wheel',
+  imports: [MkButtonComponent, MkWheelDatePickerComponent, MkWheelPickerComponent],
+  template: `
+    <div style="display: flex; flex-direction: column; gap: 20px; max-width: 420px; padding: 16px">
+      <mk-wheel-picker
+        aria-label="Grocery wheel"
+        [columns]="columns"
+        [defaultValue]="{ amount: '1', fruit: 'apple' }"
+        (valueChange)="add('w:' + $event['amount'] + '-' + $event['fruit'])"
+      />
+      <div style="display: flex; align-items: center; gap: 12px">
+        <mk-wheel-picker
+          aria-label="Controlled wheel"
+          [columns]="numCols"
+          [value]="controlled()"
+          (valueChange)="setControlled($event)"
+        />
+        <mk-button variant="surface" (click)="controlled.set({ n: '8' })">Set to 8</mk-button>
+      </div>
+      <mk-wheel-date-picker
+        aria-label="Event date"
+        mode="date"
+        locale="en-US"
+        defaultValue="2026-01-31"
+        min="2026-01-01"
+        max="2026-12-31"
+        (valueChange)="add('d:' + $event)"
+      />
+      <mk-wheel-date-picker
+        aria-label="Event time 24h"
+        mode="time"
+        locale="de-DE"
+        [minuteStep]="15"
+        defaultValue="14:30"
+        (valueChange)="add('t:' + $event)"
+      />
+      <mk-wheel-date-picker
+        aria-label="Event time 12h"
+        mode="time"
+        locale="en-US"
+        [minuteStep]="15"
+        defaultValue="14:30"
+        (valueChange)="add('t12:' + $event)"
+      />
+      ${LOG}
+    </div>
+  `,
+})
+class WheelScene extends Scene {
+  readonly controlled = signal<Record<string, string>>({ n: '2' });
+  readonly columns = [
+    {
+      id: 'amount',
+      label: 'Amount',
+      suffix: 'kg',
+      items: Array.from({ length: 10 }, (_, idx) => {
+        const v = String(idx + 1);
+        return { value: v, label: v, disabled: v === '3' };
+      }),
+    },
+    {
+      id: 'fruit',
+      label: 'Fruit',
+      items: [
+        { value: 'apple', label: 'Apple' },
+        { value: 'apricot', label: 'Apricot' },
+        { value: 'banana', label: 'Banana' },
+        { value: 'cherry', label: 'Cherry', disabled: true },
+        { value: 'date', label: 'Date' },
+        { value: 'elderberry', label: 'Elderberry' },
+      ],
+    },
+  ];
+  readonly numCols = [
+    {
+      id: 'n',
+      label: 'Level',
+      items: Array.from({ length: 10 }, (_, idx) => ({ value: String(idx + 1), label: String(idx + 1) })),
+    },
+  ];
+  setControlled(next: Record<string, string>): void {
+    this.controlled.set({ n: next['n'] ?? '1' });
+    this.add(`cw:${next['n']}`);
+  }
+}
+
+@Component({
+  selector: 'scene-chat',
+  imports: [MkButtonComponent, MkMessageBarComponent, MkMessageComponent, MkMessageListComponent, MkSlotDirective],
+  template: `
+    <div style="display: flex; flex-direction: column; gap: 12px; max-width: 420px; padding: 16px">
+      <div style="display: flex; gap: 8px">
+        <mk-button variant="surface" size="sm" (click)="addMsg()">Add message</mk-button>
+        <mk-button variant="surface" size="sm" (click)="typing.set(!typing())">Toggle typing</mk-button>
+      </div>
+      <mk-message-list
+        aria-label="Team chat"
+        [typing]="typing()"
+        style="display: block; height: 220px; border: 1px solid var(--mk-glass-hairline, var(--mk-solid-border)); border-radius: 18px"
+      >
+        <mk-message from="other" author="Ada" avatar="A">Hello there</mk-message>
+        <mk-message from="other" author="Ada" avatar="A" time="09:40">Want to review the notes?</mk-message>
+        <mk-message from="me">Yes, sending them now.</mk-message>
+        <mk-message from="me" time="09:41" status="Read">Just pushed the update.</mk-message>
+        @for (idx of seeds; track idx) {
+          <mk-message [from]="idx % 2 === 0 ? 'other' : 'me'" [author]="idx % 2 === 0 ? 'Ada' : undefined">
+            Message line {{ idx + 1 }}
+          </mk-message>
+        }
+        @for (text of extra(); track text) {
+          <mk-message from="other" author="Ada">{{ text }}</mk-message>
+        }
+      </mk-message-list>
+      <mk-message-bar placeholder="Write a message" (send)="add('send:' + $event)">
+        <ng-template mkSlot="leading">
+          <mk-button variant="ghost" size="sm" aria-label="Attach">+</mk-button>
+        </ng-template>
+      </mk-message-bar>
+      <mk-message-bar
+        placeholder="Controlled message"
+        [value]="draft()"
+        (valueChange)="draft.set($event)"
+        (send)="add('csend:' + $event); draft.set('')"
+      />
+      ${LOG}
+    </div>
+  `,
+})
+class ChatScene extends Scene {
+  readonly typing = signal(false);
+  readonly draft = signal('');
+  readonly extra = signal<string[]>([]);
+  readonly seeds = Array.from({ length: 6 }, (_, idx) => idx);
+  addMsg(): void {
+    this.extra.update((list) => [...list, `Extra message ${list.length + 1}`]);
+  }
+}
+
+@Component({
+  selector: 'scene-lists',
+  imports: [MkButtonComponent, MkColorWellComponent, MkReorderListComponent],
+  template: `
+    <div style="display: flex; flex-direction: column; gap: 20px; max-width: 420px; padding: 16px">
+      <mk-reorder-list aria-label="Priority tasks" [items]="items" (reorder)="add('order:' + $event.join(','))" />
+      <div style="display: flex; align-items: center; gap: 16px">
+        <mk-color-well label="Accent color" defaultValue="#007AFF" (valueChange)="add('col:' + $event)" />
+        <mk-color-well label="Border color" [value]="controlledColor()" (valueChange)="setColor($event)" />
+        <mk-button variant="surface" size="sm" (click)="controlledColor.set('#FF3B30')">Set red</mk-button>
+        <mk-color-well label="Locked color" defaultValue="#8E8E93" disabled />
+      </div>
+      ${LOG}
+    </div>
+  `,
+})
+class ListsScene extends Scene {
+  readonly controlledColor = signal('#34C759');
+  readonly items = [
+    { id: 'alpha', label: 'Alpha', description: 'First item' },
+    { id: 'beta', label: 'Beta', description: 'Second item' },
+    { id: 'gamma', label: 'Gamma', description: 'Third item' },
+    { id: 'delta', label: 'Delta', description: 'Fourth item' },
+  ];
+  setColor(hex: string): void {
+    this.controlledColor.set(hex);
+    this.add(`ccol:${hex}`);
+  }
+}
+
+@Component({
+  selector: 'scene-extras',
+  imports: [MkButtonComponent, MkEditMenuComponent, MkFabComponent, MkListIndexComponent, MkSlotDirective, MkTipComponent, MkTriggerDirective],
+  template: `
+    <div style="display: flex; flex-direction: column; gap: 24px; max-width: 480px; padding: 16px; padding-bottom: 110px">
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+        <mk-fab label="Compose" (press)="add('fab:compose')" />
+        <mk-fab label="New note" extended (press)="add('fab:extended')" />
+        <mk-fab
+          label="Quick actions"
+          position="bottom-end"
+          [items]="fabItems"
+          [open]="fabOpen()"
+          (openChange)="fabOpen.set($event); add('fabOpen:' + $event)"
+        >
+          <ng-template mkSlot="item-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <circle cx="10" cy="10" r="6" />
+            </svg>
+          </ng-template>
+        </mk-fab>
+        <mk-button variant="surface" (click)="fabOpen.set(!fabOpen())">Toggle FAB</mk-button>
+        <mk-button variant="surface" (click)="add('page:clicked')">Page button</mk-button>
+      </div>
+
+      <div style="display: flex; gap: 16px; align-items: center">
+        <mk-tip
+          side="bottom"
+          title="Floating tip"
+          description="Points at the button above without blocking the page."
+          [actions]="tipActions"
+          [open]="tipOpen()"
+          (openChange)="tipOpen.set($event); add('tipOpen:' + $event)"
+        >
+          <mk-button mkTrigger variant="surface">Show tip</mk-button>
+          <ng-template mkSlot="icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="16" cy="16" r="12" />
+              <path d="M16 14v8M16 10h.01" />
+            </svg>
+          </ng-template>
+        </mk-tip>
+      </div>
+
+      <mk-tip
+        inline
+        title="Sync enabled"
+        description="Your notes stay up to date across every device."
+        [actions]="inlineActions"
+      >
+        <ng-template mkSlot="icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="16" cy="16" r="12" />
+            <path d="M16 14v8M16 10h.01" />
+          </svg>
+        </ng-template>
+      </mk-tip>
+
+      <div data-testid="edit-scroller" tabindex="0" role="region" aria-label="Document" style="max-height: 160px; overflow: auto; padding: 12px; border-radius: 16px; border: 1px solid rgba(128,128,128,0.25)">
+        <mk-edit-menu [items]="editItems">
+          <p data-testid="selectable-text" style="margin: 64px 0; line-height: 1.6">
+            Select part of this sentence to show the edit menu bar above the text.
+          </p>
+          <p style="margin: 0 0 120px">Extra scrollable content below.</p>
+        </mk-edit-menu>
+      </div>
+
+      <div style="display: flex; gap: 32px; align-items: flex-start; padding-inline-start: 48px">
+        <div>
+          <p style="margin: 0 0 8px">Selected: <strong data-testid="index-value">{{ activeLetter() }}</strong></p>
+          <div style="display: flex; gap: 40px; align-items: flex-start">
+            <mk-list-index
+              aria-label="Contacts index"
+              [items]="letters"
+              [activeId]="activeLetter()"
+              style="display: block; height: 380px"
+              (select)="activeLetter.set($event); add('idx:' + $event)"
+            />
+            <mk-list-index
+              aria-label="Compact index"
+              [items]="letters"
+              style="display: block; height: 200px"
+              (select)="add('cidx:' + $event)"
+            />
+          </div>
+        </div>
+      </div>
+
+      ${LOG}
+    </div>
+  `,
+})
+class ExtrasScene extends Scene {
+  readonly fabOpen = signal(false);
+  readonly tipOpen = signal(false);
+  readonly activeLetter = signal('A');
+  readonly letters: MkListIndexItem[] = Array.from({ length: 26 }, (_, i) => {
+    const ch = String.fromCharCode(65 + i);
+    return { id: ch, label: ch };
+  });
+  readonly fabItems: MkFabItem[] = [
+    { id: 'photo', label: 'Photo', icon: true, onSelect: () => this.add('fab:photo') },
+    { id: 'note', label: 'Note', icon: true, onSelect: () => this.add('fab:note') },
+    { id: 'file', label: 'File', icon: true, onSelect: () => this.add('fab:file') },
+  ];
+  readonly editItems: MkEditMenuItem[] = [
+    { id: 'cut', label: 'Cut', onSelect: () => this.add('edit:cut') },
+    { id: 'copy', label: 'Copy', onSelect: () => this.add('edit:copy') },
+    { id: 'paste', label: 'Paste', onSelect: () => this.add('edit:paste') },
+    { id: 'highlight', label: 'Highlight', onSelect: () => this.add('edit:highlight') },
+    { id: 'translate', label: 'Translate', onSelect: () => this.add('edit:translate') },
+    { id: 'delete', label: 'Delete', destructive: true, onSelect: () => this.add('edit:delete') },
+  ];
+  readonly tipActions: MkTipAction[] = [
+    { id: 'got-it', label: 'Got it', onSelect: () => { this.tipOpen.set(false); this.add('tip:got-it'); } },
+  ];
+  readonly inlineActions: MkTipAction[] = [
+    { id: 'settings', label: 'Settings', onSelect: () => this.add('tip:settings') },
+    { id: 'done', label: 'Done', onSelect: () => this.add('tip:done') },
+  ];
+}
+
 const scenes: Record<string, Type<Scene>> = {
   button: ButtonScene,
   input: InputScene,
@@ -818,9 +1439,18 @@ const scenes: Record<string, Type<Scene>> = {
   contextmenu: ContextMenuScene,
   hovercard: HoverCardScene,
   command: CommandScene,
+  bars: BarsScene,
+  sidebar: SidebarScene,
+  actions: ActionsScene,
+  feedback: FeedbackScene,
+  wheel: WheelScene,
+  chat: ChatScene,
+  lists: ListsScene,
+  extras: ExtrasScene,
 };
 const params = new URLSearchParams(location.search);
 const design = params.get('design') ?? 'solid';
+if (design === 'glass') enableGlassMotion();
 if (params.get('dir') === 'rtl') document.documentElement.dir = 'rtl';
 
 @Component({

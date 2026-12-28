@@ -129,6 +129,8 @@ export interface MonokNativeContextValue {
   reduceMotion: boolean;
   /** The system asks for opaque panels. */
   reduceTransparency: boolean;
+  /** Room that the notch and the home bar take. */
+  insets: NativeInsets;
   /** The app behind the popups, for designs that blur it. */
   blurTargetRef: React.RefObject<unknown>;
   hasActiveSheet: boolean;
@@ -139,6 +141,12 @@ export interface MonokNativeContextValue {
 
 const MonokNativeContext = createContext<MonokNativeContextValue | null>(null);
 
+export interface NativeInsets {
+  top: number;
+  bottom: number;
+}
+const NO_INSETS: NativeInsets = { top: 0, bottom: 0 };
+
 export interface MonokNativeProviderProps {
   /** Styles of a Design Pack, such as `liquidGlass()`. Sculpted Solid by default. */
   design?: string | NativeDesign;
@@ -147,6 +155,8 @@ export interface MonokNativeProviderProps {
   mode?: ColorMode;
   haptics?: HapticsDriver;
   motion?: MotionDriver;
+  /** Room for the notch and the home bar, such as the result of `useSafeAreaInsets()`. Bars and sheets stay clear of it. */
+  insets?: NativeInsets;
   /** BCP-47 locale for built-in text. English, Simplified Chinese and Arabic are included. */
   locale?: string;
   /** Overrides for individual built-in messages. */
@@ -166,6 +176,7 @@ export function MonokNativeProvider({
   mode = 'light',
   haptics,
   motion = defaultMotionDriver,
+  insets: { top, bottom } = NO_INSETS,
   locale = 'en-US',
   messages: overrides,
   children,
@@ -176,6 +187,7 @@ export function MonokNativeProvider({
   const blurTargetRef = useRef<unknown>(null);
   const reduceMotion = useSystemSetting('reduceMotionChanged', 'isReduceMotionEnabled');
   const reduceTransparency = useSystemSetting('reduceTransparencyChanged', 'isReduceTransparencyEnabled');
+  const insets = useMemo(() => ({ top, bottom }), [top, bottom]);
   const messages = useMemo(() => createTranslator(locale, overrides).messages, [locale, overrides]);
   const [activeSheets, setActiveSheets] = useState<Set<string>>(() => new Set());
 
@@ -214,16 +226,17 @@ export function MonokNativeProvider({
       motion,
       reduceMotion,
       reduceTransparency,
+      insets,
       blurTargetRef,
       hasActiveSheet,
       mountPortal,
       unmountPortal,
       setSheetActive,
     }),
-    [designId, nativeDesign, preset, mode, tokens, messages, store, haptics, motion, reduceMotion, reduceTransparency, hasActiveSheet, mountPortal, unmountPortal, setSheetActive]
+    [designId, nativeDesign, preset, mode, tokens, messages, store, haptics, motion, reduceMotion, reduceTransparency, insets, hasActiveSheet, mountPortal, unmountPortal, setSheetActive]
   );
 
-  const rootSurfaceStyle = hasActiveSheet
+  const rootSurfaceStyle = hasActiveSheet && nativeDesign.sheetPushesApp !== false
     ? {
         flex: 1,
         backgroundColor: tokens.colors.canvas,
@@ -296,6 +309,7 @@ export function useMonokNative(): MonokNativeContextValue {
       motion: defaultMotionDriver,
       reduceMotion: false,
       reduceTransparency: false,
+      insets: NO_INSETS,
       blurTargetRef: NO_TARGET,
       hasActiveSheet: false,
       mountPortal: () => {

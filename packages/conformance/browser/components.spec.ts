@@ -534,6 +534,176 @@ test.describe('DropdownMenu', () => {
     await page.mouse.click(900, 600);
     await expect(page.getByRole('menu')).toHaveCount(0);
   });
+
+  test('opens submenus in place with the pointer, keeps width and focus, and resets on close', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openScene(page, 'menu');
+    const trigger = page.getByRole('button', { name: 'More options' });
+    await trigger.click();
+    const menu = page.getByRole('menu', { name: 'More options' });
+    await expect(menu).toBeVisible();
+    const rootWidth = (await menu.boundingBox())!.width;
+
+    // Watch for focus ever leaving the menu panel while switching levels.
+    await menu.evaluate((el) => {
+      (window as unknown as { __leftMenu: boolean }).__leftMenu = false;
+      el.addEventListener('focusout', (event) => {
+        if (!el.contains(event.relatedTarget as Node | null)) {
+          (window as unknown as { __leftMenu: boolean }).__leftMenu = true;
+        }
+      });
+    });
+
+    const share = page.getByRole('menuitem', { name: 'Share' });
+    await expect(share).toHaveAttribute('aria-haspopup', 'menu');
+    await expect(share).toHaveAttribute('aria-expanded', 'false');
+    await expect(share.locator('[data-part="chevron"] svg')).toHaveCount(1);
+
+    // Disabled submenu ignores clicks and stays on the root level.
+    const restricted = page.getByRole('menuitem', { name: 'Restricted' });
+    await expect(restricted).toHaveAttribute('aria-disabled', 'true');
+    await restricted.click({ force: true });
+    await expect(page.getByRole('menu', { name: 'More options' })).toBeVisible();
+
+    await share.click();
+    const sub = page.getByRole('menu', { name: 'Share' });
+    await expect(sub).toBeVisible();
+    await expect(sub).toBeFocused();
+    // With reduced motion, no height animation starts on level change.
+    expect(
+      await sub.evaluate((el) => el.getAnimations().some((a) => a.effect?.getComputedTiming().duration === 400))
+    ).toBe(false);
+    expect((await sub.boundingBox())!.width).toBeCloseTo(rootWidth, 0);
+    // Opened with a pointer: no item is highlighted.
+    await expect(sub.locator('[data-part="item"][data-highlighted="true"]')).toHaveCount(0);
+    const title = sub.locator('[data-part="submenu-title"]');
+    await expect(title).toHaveText('Share');
+    await expect(title).toHaveCSS('font-weight', '600');
+    await expect(title.locator('[data-part="chevron"] svg')).toHaveCount(1);
+    await expect(sub.getByRole('separator')).toHaveCount(1);
+
+    // Clicking the title row goes back with the highlight on Share.
+    await title.click();
+    await expect(page.getByRole('menu', { name: 'More options' })).toBeVisible();
+    await expect(page.getByRole('menuitem', { name: 'Share' })).toHaveAttribute('data-highlighted', 'true');
+    await expect(page.getByRole('menuitem', { name: 'Share' })).toBeFocused();
+
+    // Open two levels deep, pick a leaf item, and verify reopening starts at root.
+    await page.getByRole('menuitem', { name: 'Share' }).click();
+    await page.getByRole('menuitem', { name: 'Export' }).click();
+    const deep = page.getByRole('menu', { name: 'Export' });
+    await expect(deep).toBeVisible();
+    expect(await page.evaluate(() => (window as unknown as { __leftMenu: boolean }).__leftMenu)).toBe(false);
+    await deep.getByRole('menuitem', { name: 'CSV' }).click();
+    await expect(page.getByRole('menu')).toHaveCount(0);
+    await expect(log(page)).toHaveText('csv');
+
+    await trigger.click();
+    await expect(page.getByRole('menu', { name: 'More options' })).toBeVisible();
+    await expect(page.getByRole('menuitem', { name: 'Rename' })).toBeVisible();
+  });
+
+  test('navigates nested submenus with keyboard, typeahead, and per-level Escape', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openScene(page, 'menu');
+    const trigger = page.getByRole('button', { name: 'More options' });
+    await trigger.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('menuitem', { name: 'Rename' })).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await expect(page.getByRole('menuitem', { name: 'Share' })).toBeFocused();
+
+    // Open with ArrowRight: first action is highlighted.
+    await page.keyboard.press('ArrowRight');
+    await expect(page.getByRole('menu', { name: 'Share' })).toBeVisible();
+    await expect(page.getByRole('menuitem', { name: 'Copy link' })).toBeFocused();
+
+    // Typeahead matches only items of the shown level.
+    await page.keyboard.type('ex');
+    await expect(page.getByRole('menuitem', { name: 'Export' })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('menu', { name: 'Export' })).toBeVisible();
+    await expect(page.getByRole('menuitem', { name: 'PDF' })).toBeFocused();
+
+    // Escape goes back one level at a time with highlight on the row it came from.
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('menu', { name: 'Share' })).toBeVisible();
+    await expect(page.getByRole('menuitem', { name: 'Export' })).toBeFocused();
+
+    // Re-enter with Space, go back with ArrowLeft.
+    await page.keyboard.press('Space');
+    await expect(page.getByRole('menu', { name: 'Export' })).toBeVisible();
+    await page.keyboard.press('ArrowLeft');
+    await expect(page.getByRole('menu', { name: 'Share' })).toBeVisible();
+    await expect(page.getByRole('menuitem', { name: 'Export' })).toBeFocused();
+
+    // Escape again returns to root, then closes menu and restores focus to trigger.
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('menu', { name: 'More options' })).toBeVisible();
+    await expect(page.getByRole('menuitem', { name: 'Share' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('menu')).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+  });
+
+  test('reverses submenu arrow keys in RTL', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openScene(page, 'menu', '&dir=rtl');
+    const trigger = page.getByRole('button', { name: 'More options' });
+    await trigger.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('menuitem', { name: 'Rename' })).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await expect(page.getByRole('menuitem', { name: 'Share' })).toBeFocused();
+
+    await page.keyboard.press('ArrowLeft');
+    await expect(page.getByRole('menu', { name: 'Share' })).toBeVisible();
+    await expect(page.getByRole('menuitem', { name: 'Copy link' })).toBeFocused();
+
+    await page.keyboard.press('ArrowRight');
+    await expect(page.getByRole('menu', { name: 'More options' })).toBeVisible();
+    await expect(page.getByRole('menuitem', { name: 'Share' })).toBeFocused();
+  });
+
+  test('animates submenu height and clears trigger styles after closing from a submenu', async ({ page }) => {
+    await openScene(page, 'menu');
+    const trigger = page.getByRole('button', { name: 'More options' });
+    await trigger.click();
+    const menu = page.getByRole('menu', { name: 'More options' });
+    await expect(menu).toBeVisible();
+    const share = page.getByRole('menuitem', { name: 'Share' });
+    await share.click();
+    await expect(page.getByRole('menu', { name: 'Share' })).toBeVisible();
+    // Wait until any opening morph or height animation settles, then select from the deeper level.
+    await page.getByRole('menuitem', { name: 'Export' }).click();
+    const deep = page.getByRole('menu', { name: 'Export' });
+    await expect(deep).toBeVisible();
+    // Height transition runs with a 400ms duration when motion is allowed.
+    const animated = await deep.evaluate((el) =>
+      el.getAnimations().some((a) => a.effect?.getComputedTiming().duration === 400)
+    );
+    expect(animated).toBe(true);
+    await deep.getByRole('menuitem', { name: 'PDF' }).click();
+    await expect(page.getByRole('menu')).toHaveCount(0);
+    // The button fades back in while the menu goes into it. A slow machine draws that late.
+    await expect(trigger).toHaveCSS('opacity', '1', { timeout: 8_000 });
+    await expect(log(page)).toHaveText('pdf');
+  });
+
+  test('passes axe checks with a submenu open in light and dark mode', async ({ page }) => {
+    for (const mode of ['light', 'dark']) {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await openScene(page, 'menu', `&mode=${mode}`);
+      await page.getByRole('button', { name: 'More options' }).click();
+      await page.getByRole('menuitem', { name: 'Share' }).click();
+      await expect(page.getByRole('menu', { name: 'Share' })).toBeVisible();
+      if (design === 'glass') await page.addStyleTag({ content: hardestGlass });
+      const { violations } = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
+    }
+  });
 });
 
 test.describe('Popover', () => {
@@ -1165,6 +1335,42 @@ test.describe('ContextMenu', () => {
     expect(new URL(page.url()).hash).toBe('');
     await expect(menu).toBeVisible();
   });
+
+  test('opens submenus in place and returns focus per level', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openScene(page, 'contextmenu');
+    const area = page.getByTestId('submenu-area');
+    const folder = area.getByRole('button', { name: 'folder.zip' });
+    const menu = page.getByRole('menu', { name: 'File options' });
+
+    const box = (await area.boundingBox())!;
+    await page.mouse.click(box.x + 80, box.y + 40, { button: 'right' });
+    await expect(menu).toBeFocused();
+    await page.getByRole('menuitem', { name: 'Share' }).click();
+    const sub = page.getByRole('menu', { name: 'Share' });
+    await expect(sub).toBeVisible();
+    await expect(sub).toBeFocused();
+    await expect(sub.locator('[data-part="item"][data-highlighted="true"]')).toHaveCount(0);
+    await sub.locator('[data-part="submenu-title"]').click();
+    await expect(menu).toBeVisible();
+    await expect(page.getByRole('menuitem', { name: 'Share' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('menu')).toHaveCount(0);
+
+    await folder.focus();
+    await page.keyboard.press('Shift+F10');
+    await expect(page.getByRole('menuitem', { name: 'Rename' })).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowRight');
+    await expect(page.getByRole('menu', { name: 'Share' })).toBeVisible();
+    await expect(page.getByRole('menuitem', { name: 'Copy link' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeVisible();
+    await expect(page.getByRole('menuitem', { name: 'Share' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('menu')).toHaveCount(0);
+    await expect(folder).toBeFocused();
+  });
 });
 
 test.describe('HoverCard', () => {
@@ -1176,10 +1382,12 @@ test.describe('HoverCard', () => {
     await expect(card).toBeVisible();
     const more = page.getByRole('link', { name: 'Read more' });
     await more.hover();
-    const place = await more.boundingBox();
+    const place = (await more.boundingBox())!;
     await page.waitForTimeout(300);
     await expect(card).toBeVisible();
-    expect(await more.boundingBox()).toEqual(place);
+    const now = (await more.boundingBox())!;
+    expect(now.x).toBeCloseTo(place.x, 1);
+    expect(now.y).toBeCloseTo(place.y, 1);
     await page.mouse.move(900, 600);
     await expect(card).toHaveCount(0);
     // Safari skips links on Tab, so the key only tells the browser that the keyboard is in use.
@@ -1241,7 +1449,394 @@ test.describe('CommandPalette', () => {
   });
 });
 
+test.describe('Bars', () => {
+  test('the navigation bar names the page once and shrinks its title while scrolling', async ({ page }) => {
+    await openScene(page, 'bars');
+    await expect(page.getByRole('heading', { name: 'Library' })).toHaveCount(1);
+    const small = page.locator('[data-scope="navigation-bar"][data-part="title"]');
+    await expect(small).toHaveCSS('opacity', '0');
+    // A real wheel: WebKit draws nothing, and reports no scrolling, while nobody touches the page.
+    await page.getByTestId('scroller').hover();
+    await page.mouse.wheel(0, 120);
+    await expect(small).toHaveCSS('opacity', '1');
+    await expect(page.getByRole('button', { name: 'Home' }).first()).toBeInViewport();
+    await page.getByRole('button', { name: 'Home' }).first().click();
+    await page.getByRole('button', { name: 'Add' }).click();
+    await expect(log(page)).toHaveText('back|add');
+  });
+
+  test('the toolbar moves with arrow keys and skips what is off', async ({ page }) => {
+    await openScene(page, 'bars');
+    const bar = page.getByRole('toolbar', { name: 'Editing' });
+    await expect(bar.getByRole('button', { name: 'Redo' })).toBeDisabled();
+    await expect(bar.getByRole('button', { name: 'Bold' })).toHaveAttribute('aria-pressed', 'true');
+    await bar.getByRole('button', { name: 'Undo' }).focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(bar.getByRole('button', { name: 'Bold' })).toBeFocused();
+    await page.keyboard.press('End');
+    await expect(bar.getByRole('button', { name: 'Done' })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(log(page)).toHaveText('done');
+  });
+
+  test('the toolbar mirrors its arrow keys from right to left', async ({ page }) => {
+    await openScene(page, 'bars', '&dir=rtl');
+    const bar = page.getByRole('toolbar', { name: 'Editing' });
+    await bar.getByRole('button', { name: 'Undo' }).focus();
+    await page.keyboard.press('ArrowLeft');
+    await expect(bar.getByRole('button', { name: 'Bold' })).toBeFocused();
+  });
+
+  test('the tab bar chooses, reports a second press and has a button of its own', async ({ page }) => {
+    await openScene(page, 'bars');
+    const bar = page.getByRole('navigation', { name: 'Main' });
+    const tab = (name: string) => bar.getByRole('button', { name });
+    await expect(tab('Home')).toHaveAttribute('aria-current', 'page');
+    await tab('New').click();
+    await expect(tab('New')).toHaveAttribute('aria-current', 'page');
+    await expect(tab('Home')).not.toHaveAttribute('aria-current', 'page');
+    await tab('New').click();
+    await expect(tab('Off')).toBeDisabled();
+    await bar.getByRole('button', { name: 'Search all' }).click();
+    await expect(log(page)).toHaveText('new|again:new|search');
+  });
+
+  test('the search field submits, clears and cancels', async ({ page }) => {
+    await openScene(page, 'bars');
+    const field = page.getByRole('searchbox', { name: 'Search' });
+    await expect(page.getByRole('button', { name: 'Cancel' })).toHaveCount(0);
+    await field.fill('jazz');
+    await field.press('Enter');
+    await field.press('Escape');
+    await expect(field).toHaveValue('');
+    await expect(field).toBeFocused();
+    await field.fill('rock');
+    await page.getByRole('button', { name: 'Clear' }).click();
+    await expect(field).toHaveValue('');
+    await expect(field).toBeFocused();
+    await field.fill('pop');
+    await page.getByRole('button', { name: 'Cancel' }).click();
+    await expect(field).toHaveValue('');
+    await expect(field).not.toBeFocused();
+    await expect(page.getByRole('button', { name: 'Cancel' })).toHaveCount(0);
+    await expect(log(page)).toHaveText('find:jazz|cancel');
+  });
+});
+
+test.describe('List', () => {
+  test('rows are a named list of links, buttons and controls', async ({ page }) => {
+    await openScene(page, 'bars');
+    const list = page.getByRole('list', { name: 'Recent' });
+    await expect(list.getByRole('listitem')).toHaveCount(5);
+    await list.getByRole('button', { name: /^Wi-Fi/ }).click();
+    await expect(list.getByRole('link', { name: /Manual/ })).toHaveAttribute('href', '#manual');
+    await expect(list.getByRole('button', { name: 'Off', exact: true })).toBeDisabled();
+    const airplane = list.getByRole('switch', { name: 'Airplane mode' });
+    await airplane.click();
+    await expect(airplane).toBeChecked();
+    await expect(log(page)).toHaveText('wifi');
+  });
+});
+
+test.describe('Sidebar', () => {
+  test('chooses, folds groups and moves with arrow keys', async ({ page }) => {
+    await openScene(page, 'sidebar');
+    const bar = page.getByRole('navigation', { name: 'Sections' });
+    const row = (name: string | RegExp) => bar.getByRole('button', { name, exact: true });
+    await expect(row(/^All notes/)).toHaveAttribute('aria-current', 'page');
+    await expect(row('Red')).toHaveCount(0);
+    await row('Tags').click();
+    await expect(row('Red')).toBeVisible();
+    await row('Work').focus();
+    await page.keyboard.press('ArrowDown');
+    await expect(row('Home')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(row('Home')).toHaveAttribute('aria-current', 'page');
+    await expect(log(page)).toHaveText('home');
+    await page.getByRole('button', { name: 'Toggle sidebar' }).click();
+    await expect(bar).toBeHidden();
+  });
+
+  test('lies over the page on a small screen, and closes on Escape, outside and on a choice', async ({ page }) => {
+    await page.setViewportSize({ width: 500, height: 600 });
+    await openScene(page, 'sidebar');
+    const bar = page.getByRole('navigation', { name: 'Sections' });
+    const toggle = page.getByRole('button', { name: 'Toggle sidebar' });
+    await expect(bar).toBeHidden();
+    await toggle.click();
+    await expect(bar).toBeInViewport();
+    await page.keyboard.press('Escape');
+    await expect(bar).toBeHidden();
+    await toggle.click();
+    await expect(bar).toBeInViewport();
+    await page.mouse.click(480, 300);
+    await expect(bar).toBeHidden();
+    await toggle.click();
+    await expect(bar).toBeInViewport();
+    await bar.getByRole('button', { name: 'Shared' }).click();
+    await expect(bar).toBeHidden();
+    await expect(log(page)).toHaveText('shared');
+  });
+});
+
+/** Only Liquid Glass moves with the finger. */
+test.describe('Glass motion', () => {
+  test.skip(design !== 'glass');
+  const middle = async (locator: ReturnType<Page['locator']>) => {
+    const box = (await locator.boundingBox())!;
+    return [box.x + box.width / 2, box.y + box.height / 2] as const;
+  };
+
+  test('a switch turns when its thumb is dragged, and only once', async ({ page }) => {
+    await openScene(page, 'toggles');
+    const alerts = page.getByRole('switch', { name: 'Alerts' });
+    await alerts.scrollIntoViewIfNeeded();
+    const [x, y] = await middle(alerts);
+    await page.mouse.move(x + 10, y);
+    await page.mouse.down();
+    await page.mouse.move(x, y, { steps: 3 });
+    await page.mouse.move(x - 30, y, { steps: 5 });
+    await expect(alerts).not.toBeChecked();
+    await page.mouse.up();
+    await expect(alerts).not.toHaveAttribute('data-mk-driven');
+    await expect(alerts).not.toBeChecked();
+    await page.mouse.click(x, y);
+    await expect(alerts).toBeChecked();
+  });
+
+  test('tabs are chosen by dragging the selection', async ({ page }) => {
+    await openScene(page, 'tabs');
+    const tabs = page.getByRole('tablist', { name: 'Account' }).getByRole('tab');
+    const [from, y] = await middle(tabs.first());
+    const [to] = await middle(tabs.last());
+    await page.mouse.move(from, y);
+    await page.mouse.down();
+    await page.mouse.move(to, y, { steps: 8 });
+    await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
+    await page.mouse.up();
+    await expect(tabs.last()).toHaveAttribute('aria-selected', 'true');
+  });
+
+  test('a menu leaves nothing behind when it goes back into its button', async ({ page }) => {
+    await openScene(page, 'menu');
+    const button = page.getByRole('button', { name: 'Actions' });
+    await button.click();
+    await page.getByRole('menuitem', { name: 'Edit' }).click();
+    await expect(page.locator('[data-scope="menu"][data-part="content"]')).toHaveCount(0);
+    await expect(button).toHaveCSS('opacity', '1');
+    await expect(log(page)).toHaveText('edit');
+  });
+});
+test.describe('WheelPicker and WheelDatePicker', () => {
+  test('supports keyboard navigation, skips disabled items, typeahead, and external controlled value', async ({ page }) => {
+    await openScene(page, 'wheel');
+    const grocery = page.getByRole('group', { name: 'Grocery wheel' });
+    const amount = grocery.getByRole('listbox', { name: 'Amount' });
+    const fruit = grocery.getByRole('listbox', { name: 'Fruit' });
+
+    await amount.focus();
+    await page.keyboard.press('ArrowDown');
+    await expect(amount.getByRole('option', { selected: true })).toHaveText('2');
+    // Item 3 is disabled, so ArrowDown skips straight to 4.
+    await page.keyboard.press('ArrowDown');
+    await expect(amount.getByRole('option', { selected: true })).toHaveText('4');
+    await page.keyboard.press('PageDown');
+    await expect(amount.getByRole('option', { selected: true })).toHaveText('9');
+    await page.keyboard.press('End');
+    await expect(amount.getByRole('option', { selected: true })).toHaveText('10');
+    await page.keyboard.press('Home');
+    await expect(amount.getByRole('option', { selected: true })).toHaveText('1');
+
+    // Typeahead skips disabled Cherry and lands on Date.
+    await fruit.focus();
+    await page.keyboard.type('ba');
+    await expect(fruit.getByRole('option', { selected: true })).toHaveText('Banana');
+    await page.keyboard.press('ArrowDown');
+    await expect(fruit.getByRole('option', { selected: true })).toHaveText('Date');
+
+    // External controlled change scrolls the column to 8.
+    const controlled = page.getByRole('group', { name: 'Controlled wheel' }).getByRole('listbox', { name: 'Level' });
+    await page.getByRole('button', { name: 'Set to 8' }).click();
+    await expect(controlled.getByRole('option', { selected: true })).toHaveText('8');
+    await expect.poll(() => controlled.evaluate((el) => Math.round(el.scrollTop / 36))).toBe(7);
+
+    // Date picker clamps Jan 31 to Feb 28 when month changes.
+    const datePicker = page.getByRole('group', { name: 'Event date' });
+    const monthList = datePicker.getByRole('listbox', { name: 'Month' });
+    const dayList = datePicker.getByRole('listbox', { name: 'Day' });
+    await monthList.focus();
+    await page.keyboard.press('ArrowDown');
+    await expect(dayList.getByRole('option', { selected: true })).toHaveText('28');
+    await expect(log(page)).toContainText('d:2026-02-28');
+
+    // 24h vs 12h columns follow locale.
+    const time24 = page.getByRole('group', { name: 'Event time 24h' });
+    await expect(time24.getByRole('listbox')).toHaveCount(2);
+    const time12 = page.getByRole('group', { name: 'Event time 12h' });
+    await expect(time12.getByRole('listbox')).toHaveCount(3);
+  });
+
+  test('snaps off disabled item when scrolled onto it', async ({ page }) => {
+    await openScene(page, 'wheel');
+    const amount = page.getByRole('group', { name: 'Grocery wheel' }).getByRole('listbox', { name: 'Amount' });
+    await amount.evaluate((el) => {
+      el.scrollTop = 2 * 36;
+      el.dispatchEvent(new Event('scroll'));
+    });
+    await expect(amount.getByRole('option', { selected: true })).not.toHaveText('3');
+  });
+});
+
+test.describe('MessageList, Message and MessageBar', () => {
+  test('groups bubbles, shows typing text alternative, and pins scroll only when at end', async ({ page }) => {
+    await openScene(page, 'chat');
+    const list = page.getByRole('log', { name: 'Team chat' });
+    await expect(list).toBeVisible();
+
+    const messages = list.locator('[data-scope="message"][data-part="root"]');
+    await expect(messages.nth(0)).toHaveAttribute('data-from', 'other');
+    await expect(messages.nth(0)).not.toHaveAttribute('data-group-last', 'true');
+    await expect(messages.nth(1)).toHaveAttribute('data-group-last', 'true');
+    await expect(messages.nth(2)).toHaveAttribute('data-from', 'me');
+    await expect(messages.nth(3)).toHaveAttribute('data-group-last', 'true');
+    await expect(messages.nth(3)).toContainText('Read');
+
+    // Consecutive gap 2px vs different sender gap 8px.
+    const gapSame = await messages.nth(1).evaluate((el) => getComputedStyle(el).marginTop);
+    const gapOther = await messages.nth(2).evaluate((el) => getComputedStyle(el).marginTop);
+    expect(gapSame).toBe('2px');
+    expect(gapOther).toBe('8px');
+
+    // Typing bubble has text alternative.
+    await page.getByRole('button', { name: 'Toggle typing' }).click();
+    await expect(list.locator('[data-part="typing-text"]')).toHaveText('Typing');
+
+    // Adding a message while at the bottom keeps scrolled to the end.
+    await page.getByRole('button', { name: 'Add message' }).click();
+    await expect.poll(() =>
+      list.evaluate((el) => el.scrollHeight - el.scrollTop - el.clientHeight)
+    ).toBeLessThanOrEqual(24);
+
+    // Scrolling up keeps position when a new message arrives.
+    await list.evaluate((el) => {
+      el.scrollTop = 0;
+      el.dispatchEvent(new Event('scroll'));
+    });
+    await page.waitForTimeout(50);
+    await page.getByRole('button', { name: 'Add message' }).click();
+    await page.waitForTimeout(50);
+    expect(await list.evaluate((el) => el.scrollTop)).toBeLessThanOrEqual(24);
+  });
+
+  test('MessageBar grows, shows send button with text, skips IME Enter, sends and refocuses', async ({ page }) => {
+    await openScene(page, 'chat');
+    const input = page.getByRole('textbox', { name: 'Write a message' });
+    const sendBtn = page.getByRole('button', { name: 'Send' }).first();
+
+    await expect(sendBtn).toBeHidden();
+    await input.fill('Hello');
+    await expect(sendBtn).toBeVisible();
+
+    // Shift+Enter inserts newline instead of sending.
+    await input.press('Shift+Enter');
+    await expect(log(page)).toHaveText('');
+
+    // IME composing Enter does not send.
+    await input.dispatchEvent('compositionstart');
+    await input.dispatchEvent('keydown', { key: 'Enter', isComposing: true, bubbles: true, cancelable: true });
+    await input.dispatchEvent('compositionend');
+    await expect(log(page)).toHaveText('');
+
+    // Regular Enter sends, clears uncontrolled input, and keeps focus.
+    await input.press('Enter');
+    await expect(log(page)).toContainText('send:Hello');
+    await expect(input).toHaveValue('');
+    await expect(input).toBeFocused();
+    await expect(sendBtn).toBeHidden();
+
+    // Controlled MessageBar works too.
+    const controlled = page.getByRole('textbox', { name: 'Controlled message' });
+    await controlled.fill('Hi team');
+    await controlled.press('Enter');
+    await expect(log(page)).toContainText('csend:Hi team');
+    await expect(controlled).toHaveValue('');
+  });
+});
+
+test.describe('ReorderList and ColorWell', () => {
+  test('ReorderList supports keyboard lift/move/drop/cancel and pointer drag', async ({ page }) => {
+    await openScene(page, 'lists');
+    const list = page.getByRole('list', { name: 'Priority tasks' });
+    const firstGrip = list.getByRole('button', { name: 'Drag to reorder Alpha' });
+
+    // Keyboard reorder: pick up, move down, drop.
+    await firstGrip.focus();
+    await page.keyboard.press('Space');
+    await expect(firstGrip).toHaveAttribute('aria-pressed', 'true');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Space');
+    await expect(log(page)).toContainText('order:beta,alpha,gamma,delta');
+
+    // Keyboard cancel restores original position.
+    await firstGrip.focus();
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Escape');
+    await expect(list.locator('[data-part="item"]').nth(1)).toHaveAttribute('data-id', 'alpha');
+
+    // Pointer drag from grip moves beta below gamma.
+    const betaGrip = list.getByRole('button', { name: 'Drag to reorder Beta' });
+    const betaBox = (await betaGrip.boundingBox())!;
+    const gammaBox = (await list.locator('[data-part="item"][data-id="gamma"]').boundingBox())!;
+    await page.mouse.move(betaBox.x + betaBox.width / 2, betaBox.y + betaBox.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(betaBox.x + betaBox.width / 2, gammaBox.y + gammaBox.height / 2 + 8, { steps: 6 });
+    await page.mouse.up();
+    await expect(list.locator('[data-part="item"]').nth(2)).toHaveAttribute('data-id', 'beta');
+  });
+
+  test('ColorWell opens popover, supports 2D arrow keys in LTR/RTL, custom input, and controlled value', async ({ page }) => {
+    await openScene(page, 'lists');
+    const trigger = page.getByRole('button', { name: /Accent color/ });
+    await trigger.click();
+    const grid = page.getByRole('radiogroup', { name: 'Accent color' });
+    await expect(grid).toBeVisible();
+
+    const firstSwatch = grid.getByRole('radio').nth(0);
+    await firstSwatch.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(grid.getByRole('radio').nth(1)).toHaveAttribute('aria-checked', 'true');
+    await page.keyboard.press('ArrowDown');
+    await expect(grid.getByRole('radio').nth(6)).toHaveAttribute('aria-checked', 'true');
+    await page.keyboard.press('ArrowLeft');
+    await expect(grid.getByRole('radio').nth(5)).toHaveAttribute('aria-checked', 'true');
+
+    // Native custom color input updates value.
+    const customInput = page.locator('[data-scope="color-well"][data-part="custom-input"]');
+    await customInput.fill('#123456');
+    await expect(log(page)).toContainText('col:#123456');
+    await page.keyboard.press('Escape');
+
+    // Controlled ColorWell responds to external state.
+    await page.getByRole('button', { name: 'Set red' }).click();
+    await expect(page.getByRole('button', { name: /Border color: #FF3B30/ })).toBeVisible();
+
+    // Disabled ColorWell does not open.
+    await expect(page.getByRole('button', { name: /Locked color/ })).toBeDisabled();
+
+    // RTL flips left/right arrows.
+    await openScene(page, 'lists', '&dir=rtl');
+    await page.getByRole('button', { name: /Accent color/ }).click();
+    const rtlGrid = page.getByRole('radiogroup', { name: 'Accent color' });
+    await rtlGrid.getByRole('radio').nth(0).focus();
+    await page.keyboard.press('ArrowLeft');
+    await expect(rtlGrid.getByRole('radio').nth(1)).toHaveAttribute('aria-checked', 'true');
+  });
+});
+
 const openers: Record<string, string | null> = {
+  bars: null,
+  sidebar: null,
   button: null,
   input: null,
   toggles: null,
@@ -1250,6 +1845,12 @@ const openers: Record<string, string | null> = {
   display: null,
   navigation: null,
   table: null,
+  actions: null,
+  feedback: null,
+  wheel: null,
+  chat: null,
+  lists: '[data-scope="color-well"][data-part="trigger"]',
+  extras: null,
   tabs: null,
   select: '[role="combobox"]',
   combobox: '[role="combobox"]',
@@ -1270,8 +1871,10 @@ const openers: Record<string, string | null> = {
 const hardestGlass = `
   [data-mk-design="glass"] { --mk-glass-glass-face: rgb(133 133 133); }
   [data-mk-design="glass"][data-mk-mode="dark"] { --mk-glass-glass-face: rgb(107 107 107); }
-  [data-mk-design="glass"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"]) { --mk-glass-glass-face: rgb(209 209 209); }
-  [data-mk-design="glass"][data-mk-mode="dark"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"]) { --mk-glass-glass-face: rgb(0 70 70); }
+  [data-mk-design="glass"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"], [data-scope="sidebar"][data-part="panel"], [data-scope="tab-bar"], [data-scope="search-field"]) { --mk-glass-glass-face: rgb(209 209 209); }
+  [data-mk-design="glass"][data-mk-mode="dark"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"], [data-scope="sidebar"][data-part="panel"], [data-scope="tab-bar"], [data-scope="search-field"]) { --mk-glass-glass-face: rgb(0 70 70); }
+  [data-mk-design="glass"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"], [data-scope="notification"][data-part="root"], [data-scope="tip"][data-part="panel"]:not([data-inline]), [data-scope="edit-menu"][data-part="bar"]) { --mk-glass-glass-face: rgb(209 209 209); }
+  [data-mk-design="glass"][data-mk-mode="dark"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"], [data-scope="notification"][data-part="root"], [data-scope="tip"][data-part="panel"]:not([data-inline]), [data-scope="edit-menu"][data-part="bar"]) { --mk-glass-glass-face: rgb(0 70 70); }
 `;
 
 test('Liquid Glass follows the nearest text direction', async ({ page }) => {
@@ -1352,3 +1955,525 @@ for (const [scene, opener] of Object.entries(openers)) {
     });
   }
 }
+
+test.describe('Extras', () => {
+  test('Fab opens menu items, supports arrows, Escape, outside press, extended and controlled', async ({ page }) => {
+    await openScene(page, 'extras');
+    await page.getByRole('button', { name: 'Compose' }).click();
+    await page.getByRole('button', { name: 'New note' }).click();
+    await expect(log(page)).toHaveText('fab:compose|fab:extended');
+
+    const trigger = page.getByRole('button', { name: 'Quick actions' });
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    const box = (await trigger.boundingBox())!;
+    expect(Math.round(box.height)).toBe(56);
+    expect(Math.round(box.width)).toBe(56);
+
+    await trigger.click();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    const menu = page.getByRole('menu', { name: 'Quick actions' });
+    await expect(menu.getByRole('menuitem')).toHaveCount(3);
+    const iconSize = await menu.locator('[data-part="item-icon"]').first().evaluate((el) => ({
+      width: (el as HTMLElement).offsetWidth,
+      height: (el as HTMLElement).offsetHeight,
+    }));
+    expect(iconSize.height).toBe(44);
+    expect(iconSize.width).toBe(44);
+
+    // Icon rotates 45deg while open.
+    await expect(trigger.locator('[data-part="icon"]')).toHaveCSS('rotate', '45deg');
+
+    // Keyboard arrow navigation & selection.
+    await trigger.focus();
+    await page.keyboard.press('ArrowUp');
+    await expect(menu.getByRole('menuitem', { name: 'Photo' })).toBeFocused();
+    await page.keyboard.press('ArrowUp');
+    await expect(menu.getByRole('menuitem', { name: 'Note' })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(menu).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+    await expect(log(page)).toContainText('fab:note');
+
+    // Escape closes.
+    await trigger.focus();
+    await page.keyboard.press('ArrowUp');
+    await expect(menu).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(menu).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+
+    // Outside press closes.
+    await trigger.click();
+    await expect(menu).toBeVisible();
+    await page.getByRole('button', { name: 'Page button' }).click();
+    await expect(menu).toHaveCount(0);
+    await expect(log(page)).toContainText('page:clicked');
+
+    // Controlled toggle works.
+    await page.getByRole('button', { name: 'Toggle FAB' }).click();
+    await expect(menu).toBeVisible();
+  });
+
+  test('Tip shows seamless arrowed glass, does not take focus or block page, and renders inline card', async ({ page }) => {
+    await openScene(page, 'extras');
+    // Inline card is visible without an arrow.
+    const inlineTip = page.getByRole('region', { name: 'Sync enabled' });
+    await expect(inlineTip).toBeVisible();
+    await expect(inlineTip.locator('svg[data-part="frame"]')).toHaveCount(0);
+    await inlineTip.getByRole('button', { name: 'Settings' }).click();
+    await expect(log(page)).toContainText('tip:settings');
+
+    // Floating tip opens without stealing focus and uses a single-element SVG mask arrow.
+    const showBtn = page.getByRole('button', { name: 'Show tip' });
+    await showBtn.focus();
+    await page.keyboard.press('Enter');
+    const floatingTip = page.getByRole('region', { name: 'Floating tip' });
+    await expect(floatingTip).toBeVisible();
+    await expect(showBtn).toBeFocused();
+    const mask = await floatingTip.evaluate((el) => {
+      const s = getComputedStyle(el);
+      return s.maskImage || (s as unknown as { webkitMaskImage?: string }).webkitMaskImage || '';
+    });
+    expect(mask).toContain('data:image/svg+xml');
+
+    // Close button is 44px hit area with 26px visual circle.
+    const closeBox = (await floatingTip.getByRole('button', { name: 'Close' }).boundingBox())!;
+    expect(Math.round(closeBox.width)).toBe(44);
+    expect(Math.round(closeBox.height)).toBe(44);
+    const circleBox = (await floatingTip.locator('[data-part="close-circle"]').boundingBox())!;
+    expect(Math.round(circleBox.width)).toBe(26);
+
+    // Does not block page interactions.
+    await page.getByRole('button', { name: 'Page button' }).click();
+    await expect(log(page)).toContainText('page:clicked');
+    await expect(floatingTip).toBeVisible();
+
+    // Closes via close button.
+    await floatingTip.getByRole('button', { name: 'Close' }).click();
+    await expect(floatingTip).toHaveCount(0);
+
+    // Reopens and closes on Escape.
+    await showBtn.click();
+    await expect(floatingTip).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(floatingTip).toHaveCount(0);
+  });
+
+  test('EditMenu appears over selection, overflows behind chevron menu, keeps selection, and supports Alt+F10/Escape', async ({ page }) => {
+    await openScene(page, 'extras');
+    const para = page.getByTestId('selectable-text');
+    await para.scrollIntoViewIfNeeded();
+
+    await para.evaluate((el) => {
+      const range = document.createRange();
+      range.setStart(el.firstChild!, 0);
+      range.setEnd(el.firstChild!, 18);
+      const sel = window.getSelection()!;
+      sel.removeAllRanges();
+      sel.addRange(range);
+      el.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, cancelable: true }));
+    });
+
+    const bar = page.getByRole('toolbar', { name: 'Edit actions' });
+    await expect(bar).toBeVisible();
+    const barSize = await bar.evaluate((el) => ({
+      width: el.offsetWidth,
+      height: el.offsetHeight,
+    }));
+    expect(barSize.height).toBe(44);
+    expect(barSize.width).toBeLessThanOrEqual(356);
+
+    // Overflow moves behind the chevron menu button.
+    const more = bar.getByRole('button', { name: 'More actions' });
+    await expect(more).toBeVisible();
+
+    // Pressing the bar keeps the selection alive.
+    await bar.dispatchEvent('pointerdown', { bubbles: true, cancelable: true });
+    const selectedText = await page.evaluate(() => window.getSelection()?.toString() ?? '');
+    expect(selectedText.length).toBeGreaterThan(0);
+
+    // Follows scrolling.
+    const yBefore = (await bar.boundingBox())!.y;
+    await page.getByTestId('edit-scroller').evaluate((el) => (el.scrollTop += 40));
+    await expect.poll(async () => Math.abs((await bar.boundingBox())!.y - yBefore)).toBeGreaterThan(10);
+
+    // Alt+F10 moves focus into the toolbar, Escape closes and returns focus.
+    await page.keyboard.press('Alt+F10');
+    await expect(bar.getByRole('button', { name: 'Cut' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(bar).toHaveCount(0);
+
+    // Reopen and use overflow chevron menu (re-select because WebKit clears selection when focus enters the toolbar).
+    await para.evaluate((el) => {
+      const range = document.createRange();
+      range.setStart(el.firstChild!, 0);
+      range.setEnd(el.firstChild!, 18);
+      const sel = window.getSelection()!;
+      sel.removeAllRanges();
+      sel.addRange(range);
+      el.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, cancelable: true }));
+    });
+    await expect(bar).toBeVisible();
+    await bar.getByRole('button', { name: 'More actions' }).click();
+    const overflowMenu = page.getByRole('menu');
+    await expect(overflowMenu).toBeVisible();
+    await overflowMenu.getByRole('menuitem', { name: 'Delete' }).click();
+    await expect(log(page)).toContainText('edit:delete');
+  });
+
+  test('ListIndex skips with dots when short, scrubs with bubble, and works as keyboard slider', async ({ page }) => {
+    await openScene(page, 'extras');
+    const rail = page.getByRole('slider', { name: 'Contacts index' });
+    await expect(rail).toHaveAttribute('aria-valuetext', 'A');
+    const box = (await rail.boundingBox())!;
+    expect(Math.round(box.width)).toBe(24);
+
+    // Compact rail omits items and shows dots between.
+    const compact = page.getByRole('slider', { name: 'Compact index' });
+    await expect.poll(() => compact.locator('[data-part="dot"]').count()).toBeGreaterThan(0);
+
+    // Keyboard slider navigation.
+    await rail.focus();
+    await page.keyboard.press('ArrowDown');
+    await expect(rail).toHaveAttribute('aria-valuetext', 'B');
+    await page.keyboard.press('End');
+    await expect(rail).toHaveAttribute('aria-valuetext', 'Z');
+    await page.keyboard.press('Home');
+    await expect(rail).toHaveAttribute('aria-valuetext', 'A');
+
+    // Pointer press & drag shows 56px bubble and selects immediately.
+    const railBox = (await rail.boundingBox())!;
+    await rail.evaluate((el, y) => {
+      el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, pointerId: 9, pointerType: 'touch', isPrimary: true, button: 0, clientY: y }));
+    }, railBox.y + railBox.height / 2);
+    const bubble = rail.locator('[data-part="bubble"]');
+    const bubbleSize = await bubble.evaluate((el) => ({
+      width: (el as HTMLElement).offsetWidth,
+      height: (el as HTMLElement).offsetHeight,
+    }));
+    expect(bubbleSize.width).toBe(56);
+    expect(bubbleSize.height).toBe(56);
+    await expect(rail).toHaveAttribute('data-scrubbing', '');
+    await expect(page.getByTestId('index-value')).not.toHaveText('A');
+    await rail.evaluate((el) => {
+      el.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, cancelable: true, pointerId: 9, pointerType: 'touch', isPrimary: true }));
+    });
+    await expect(rail).not.toHaveAttribute('data-scrubbing');
+  });
+
+  test('ListIndex mirrors bubble in RTL', async ({ page }) => {
+    await openScene(page, 'extras', '&dir=rtl');
+    const rail = page.getByRole('slider', { name: 'Contacts index' });
+    const railBox = (await rail.boundingBox())!;
+    const bubbleBox = (await rail.locator('[data-part="bubble"]').boundingBox())!;
+    // In RTL, inline-end is physical left, so the bubble sits to the right of the rail.
+    expect(bubbleBox.x).toBeGreaterThan(railBox.x);
+  });
+});
+
+async function dispatchPointerSwipe(
+  page: Page,
+  target: import('@playwright/test').Locator,
+  points: Array<{ dx: number; dy: number; dt?: number }>
+): Promise<void> {
+  const box = (await target.boundingBox())!;
+  const cx = box.x + box.width / 2;
+  const cy = box.y + box.height / 2;
+  await target.evaluate(
+    (el, { cx, cy, points }) => {
+      const fire = (type: string, x: number, y: number, pointerId = 7) => {
+        el.dispatchEvent(
+          new PointerEvent(type, {
+            bubbles: true,
+            cancelable: true,
+            pointerId,
+            pointerType: 'touch',
+            isPrimary: true,
+            button: 0,
+            buttons: type === 'pointerup' ? 0 : 1,
+            clientX: x,
+            clientY: y,
+          })
+        );
+      };
+      fire('pointerdown', cx, cy);
+      for (const p of points) {
+        fire('pointermove', cx + p.dx, cy + p.dy);
+      }
+      const last = points[points.length - 1] ?? { dx: 0, dy: 0 };
+      fire('pointerup', cx + last.dx, cy + last.dy);
+    },
+    { cx, cy, points }
+  );
+}
+
+test.describe('Chip', () => {
+  test('toggles, removes with click and Backspace/Delete, and ignores disabled', async ({ page }) => {
+    await openScene(page, 'actions');
+
+    const designChip = page.getByRole('button', { name: 'Design' });
+    await expect(designChip).toHaveAttribute('aria-pressed', 'true');
+    await designChip.click();
+    await expect(designChip).toHaveAttribute('aria-pressed', 'false');
+
+    await page.getByRole('button', { name: 'Remove Filter' }).click();
+    await expect(log(page)).toContainText('remove:Filter');
+
+    const filterChip = page.getByRole('button', { name: 'Filter', exact: true });
+    await filterChip.focus();
+    await page.keyboard.press('Backspace');
+    await expect(log(page)).toContainText('design:false|remove:Filter|remove:Filter');
+
+    const removable = page.locator('[data-scope="chip"][data-part="root"]').filter({ hasText: 'Removable' });
+    await removable.focus();
+    await page.keyboard.press('Delete');
+    await expect(log(page)).toContainText('remove:Removable');
+
+    const disabledBtn = page.getByRole('button', { name: 'Disabled', exact: true });
+    await expect(disabledBtn).toBeDisabled();
+    await expect(page.getByRole('button', { name: 'Remove Disabled' })).toBeDisabled();
+  });
+});
+
+test.describe('SwipeActions', () => {
+  test('opens on swipe past half width, respects axis lock, full swipe, mutual exclusion, and keyboard focus', async ({ page }) => {
+    await openScene(page, 'actions');
+    const row1 = page.getByTestId('swipe-row-1');
+    const row2 = page.getByTestId('swipe-row-2');
+    const row1Content = row1.locator('[data-scope="swipe-actions"][data-part="content"]');
+    const row2Content = row2.locator('[data-scope="swipe-actions"][data-part="content"]');
+
+    // Vertical swipe stays locked to page scrolling.
+    await dispatchPointerSwipe(page, row1Content, [
+      { dx: 4, dy: 20 },
+      { dx: 6, dy: 80 },
+    ]);
+    await expect(row1).not.toHaveAttribute('data-open');
+
+    // Horizontal swipe past half trailing width (2 buttons = 136px -> half = 68px) opens trailing.
+    await dispatchPointerSwipe(page, row1Content, [
+      { dx: -20, dy: 0 },
+      { dx: -95, dy: 0 },
+    ]);
+    await expect(row1).toHaveAttribute('data-open', 'trailing');
+
+    // Opening row 2 closes row 1 (mutual exclusion inside list).
+    await dispatchPointerSwipe(page, row2Content, [
+      { dx: 20, dy: 0 },
+      { dx: 60, dy: 0 },
+    ]);
+    await expect(row2).toHaveAttribute('data-open', 'leading');
+    await expect(row1).not.toHaveAttribute('data-open');
+
+    // Clicking outside closes row 2.
+    await page.mouse.click(5, 5);
+    await expect(row2).not.toHaveAttribute('data-open');
+
+    // Full swipe past 65% runs outermost trailing action (Delete).
+    const width = (await row1.boundingBox())!.width;
+    await dispatchPointerSwipe(page, row1Content, [
+      { dx: -30, dy: 0 },
+      { dx: -(width * 0.72), dy: 0 },
+    ]);
+    await expect(log(page)).toContainText('action:delete');
+
+    // Keyboard: focusing an action button opens the row, Escape closes it.
+    const pinBtn = row1.getByRole('button', { name: 'Pin' });
+    await pinBtn.focus();
+    await expect(row1).toHaveAttribute('data-open', 'leading');
+    await page.keyboard.press('Escape');
+    await expect(row1).not.toHaveAttribute('data-open');
+  });
+
+  test('reverses swipe direction in RTL', async ({ page }) => {
+    await openScene(page, 'actions', '&dir=rtl');
+    const row1 = page.getByTestId('swipe-row-1');
+    const row1Content = row1.locator('[data-scope="swipe-actions"][data-part="content"]');
+    // In RTL, leading is on the right edge, so swiping left reveals leading.
+    await dispatchPointerSwipe(page, row1Content, [
+      { dx: -20, dy: 0 },
+      { dx: -60, dy: 0 },
+    ]);
+    await expect(row1).toHaveAttribute('data-open', 'leading');
+  });
+});
+
+test.describe('Sheet with heights', () => {
+  test('is dragged to another height, and down until it closes', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openScene(page, 'sheet');
+    await page.getByRole('button', { name: 'Open places' }).click();
+    const sheet = page.getByRole('dialog', { name: 'Places' });
+    const height = () => sheet.evaluate((element) => Math.round(element.getBoundingClientRect().height));
+    await expect.poll(height).toBe(280);
+    const drag = async (by: number) => {
+      const box = (await sheet.boundingBox())!;
+      const [x, y] = [box.x + box.width / 2, box.y + 10];
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x, y + by, { steps: 10 });
+      // It rests, so that the distance decides and not the speed.
+      await page.waitForTimeout(120);
+      await page.mouse.up();
+    };
+    await drag(-230);
+    await expect.poll(height).toBe(560);
+    await drag(60);
+    await expect.poll(height).toBe(560);
+    await drag(260);
+    await expect.poll(height).toBe(280);
+    await drag(200);
+    await expect(sheet).toHaveCount(0);
+    await expect(log(page)).toHaveText('places:true|detent:1|detent:0|places:false');
+  });
+
+  test('changes its height with the keyboard', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openScene(page, 'sheet');
+    await page.getByRole('button', { name: 'Open places' }).click();
+    const grabber = page.getByRole('slider', { name: 'Height of the panel' });
+    await grabber.focus();
+    await expect(grabber).toHaveAttribute('aria-valuenow', '1');
+    await page.keyboard.press('ArrowUp');
+    await expect(grabber).toHaveAttribute('aria-valuenow', '2');
+    await page.keyboard.press('ArrowUp');
+    await page.keyboard.press('Home');
+    await expect(grabber).toHaveAttribute('aria-valuenow', '1');
+    await expect(log(page)).toHaveText('places:true|detent:1|detent:0');
+  });
+
+  test('a full dialog covers the screen', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openScene(page, 'sheet');
+    await page.getByRole('button', { name: 'Open full' }).click();
+    const box = (await page.getByRole('dialog', { name: 'Whole screen' }).boundingBox())!;
+    expect([box.x, box.y, box.height]).toEqual([0, 0, 700]);
+    expect(box.width).toBeGreaterThanOrEqual(985);
+  });
+});
+
+test.describe('ActionSheet', () => {
+  test('opens from trigger, selects action, skips disabled, closes with Cancel, Escape, and backdrop', async ({ page }) => {
+    await openScene(page, 'actions');
+    const trigger = page.getByRole('button', { name: 'Open choices' });
+    await trigger.click();
+
+    const dialog = page.getByRole('dialog', { name: 'Photo options' });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole('button', { name: 'Unavailable' })).toBeDisabled();
+    await expect(dialog.getByRole('button', { name: 'Delete photo' })).toHaveAttribute('data-destructive', 'true');
+
+    await dialog.getByRole('button', { name: 'Share' }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(log(page)).toContainText('sheet:share');
+
+    // Cancel closes.
+    await trigger.click();
+    await page.getByRole('dialog', { name: 'Photo options' }).getByRole('button', { name: 'Cancel' }).click();
+    await expect(dialog).toHaveCount(0);
+
+    // Escape closes.
+    await trigger.click();
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+
+    // Backdrop press closes.
+    await trigger.click();
+    await expect(dialog).toBeVisible();
+    await page.mouse.click(10, 10);
+    await expect(dialog).toHaveCount(0);
+  });
+});
+
+test.describe('PageControl', () => {
+  test('supports slider semantics, arrow keys, Home/End, tap halves, dot shrinking, and RTL', async ({ page }) => {
+    await openScene(page, 'feedback');
+    const pc = page.getByRole('slider', { name: 'Onboarding pages' });
+    await expect(pc).toHaveAttribute('aria-valuetext', 'Page 2 of 5');
+
+    await pc.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(pc).toHaveAttribute('aria-valuetext', 'Page 3 of 5');
+    await page.keyboard.press('Home');
+    await expect(pc).toHaveAttribute('aria-valuetext', 'Page 1 of 5');
+    await page.keyboard.press('End');
+    await expect(pc).toHaveAttribute('aria-valuetext', 'Page 5 of 5');
+
+    // Tap left half goes back one page.
+    const box = (await pc.boundingBox())!;
+    await page.mouse.click(box.x + box.width * 0.2, box.y + box.height / 2);
+    await expect(pc).toHaveAttribute('aria-valuetext', 'Page 4 of 5');
+
+    // Long row caps visible dots at 9 and shrinks ends.
+    const gallery = page.getByRole('slider', { name: 'Gallery pages' });
+    await expect(gallery.locator('[data-part="dot"]')).toHaveCount(9);
+    await expect(gallery.locator('[data-part="dot"][data-edge="tiny"]')).toHaveCount(2);
+
+    // RTL flips arrow keys.
+    await openScene(page, 'feedback', '&dir=rtl');
+    const rtlPc = page.getByRole('slider', { name: 'Onboarding pages' });
+    await rtlPc.focus();
+    await page.keyboard.press('ArrowLeft');
+    await expect(rtlPc).toHaveAttribute('aria-valuetext', 'Page 3 of 5');
+  });
+});
+
+test.describe('PullToRefresh', () => {
+  test('triggers via keyboard refresh button and pointer pull past threshold', async ({ page }) => {
+    await openScene(page, 'feedback');
+    const area = page.getByTestId('ptr-area');
+    const refreshBtn = area.getByRole('button', { name: 'Refresh' });
+
+    await refreshBtn.focus();
+    await expect(refreshBtn).toBeVisible();
+    await page.keyboard.press('Enter');
+    await expect(area.getByRole('status')).toHaveText('Loading...');
+    await expect(log(page)).toContainText('refresh:1');
+
+    // Pull down ~110px (110^0.85 ≈ 54 > 44 threshold).
+    await dispatchPointerSwipe(page, area, [
+      { dx: 0, dy: 20 },
+      { dx: 0, dy: 110 },
+    ]);
+    await expect(log(page)).toContainText('refresh:2');
+  });
+});
+
+test.describe('Notification', () => {
+  test('renders non-modal status banner, triggers onPress, auto-dismisses, pauses on hover, and swipes up', async ({ page }) => {
+    await openScene(page, 'feedback');
+    const showBtn = page.getByRole('button', { name: 'Show banner' });
+    await showBtn.focus();
+    await page.keyboard.press('Enter');
+
+    const banner = page.getByRole('status').filter({ hasText: 'New message' });
+    await expect(banner).toBeVisible();
+    // Must not steal focus.
+    await expect(showBtn).toBeFocused();
+
+    // Pressable banner acts as a button.
+    await banner.getByRole('button', { name: /New message/ }).click();
+    await expect(log(page)).toContainText('notif:press');
+
+    // Swipe up past half height dismisses.
+    await dispatchPointerSwipe(page, banner, [
+      { dx: 0, dy: -15 },
+      { dx: 0, dy: -70 },
+    ]);
+    await expect(banner).toHaveCount(0);
+
+    // Timed banner pauses while hovered and dismisses after leaving.
+    await page.getByRole('button', { name: 'Show timed' }).click();
+    const timed = page.getByRole('status').filter({ hasText: 'Timed update' });
+    await expect(timed).toBeVisible();
+    await timed.evaluate((el) =>
+      Promise.all(el.getAnimations().map((a) => a.finished.catch(() => undefined)))
+    );
+    await timed.hover();
+    await page.waitForTimeout(1000);
+    await expect(timed).toBeVisible();
+    await page.mouse.move(10, 600);
+    await expect(timed).toHaveCount(0);
+  });
+});

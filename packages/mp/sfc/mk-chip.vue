@@ -1,68 +1,106 @@
 <template>
-  <view
-    :class="rootClass"
-    role="button"
-    :aria-pressed="selected ? 'true' : 'false'"
-    :aria-disabled="disabled ? 'true' : undefined"
-    :hover-class="!disabled ? 'mk-pressed' : 'none'"
-    :hover-start-time="0"
-    :hover-stay-time="90"
-    @tap="handleTap"
-  >
-    <text v-if="prefix" :class="`mk-${designId}-chip__prefix`">{{ prefix }}</text>
-    <slot>
-      <text :class="`mk-${designId}-chip__label`">{{ label }}</text>
-    </slot>
+  <view :class="rootClass">
+    <view
+      :class="triggerClass"
+      :hover-class="isInteractive && !disabled ? 'mk-pressed' : 'none'"
+      :hover-start-time="0"
+      :hover-stay-time="90"
+      :role="isInteractive ? 'button' : undefined"
+      :aria-pressed="isInteractive ? selected : undefined"
+      :aria-disabled="isInteractive && disabled ? true : undefined"
+      @tap="onToggle"
+    >
+      <view v-if="$slots.icon" :class="part('chip', 'icon')" aria-hidden="true">
+        <slot name="icon" />
+      </view>
+      <text :class="part('chip', 'label')">
+        <slot>{{ label }}</slot>
+      </text>
+    </view>
+    <view
+      v-if="isRemovable"
+      :class="part('chip', 'remove', { disabled })"
+      role="button"
+      :aria-label="removeAriaLabel"
+      :aria-disabled="disabled ? true : undefined"
+      @tap.stop="onRemoveClick"
+    >
+      <view :class="part('chip', 'remove-mark')" aria-hidden="true" />
+    </view>
   </view>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue';
+import { formatMessage } from '@monok-ui/core/i18n';
+import { usePart, useTheme } from './internal/shared';
 
-export type MkChipVariant = 'surface' | 'soft' | 'outline';
-export type MkChipSize = 'sm' | 'md';
+const part = usePart();
+const theme = useTheme();
 
 export interface MkChipProps {
-  /** Selectable filter/action chip SFC template for uni-app easycom. */
-  designId?: string;
+  /** Optional label text when not using the default slot. */
   label?: string;
-  prefix?: string;
+  /** Whether the chip is currently selected. */
   selected?: boolean;
+  /** Enables toggle button mode (`aria-pressed`). */
+  interactive?: boolean;
+  /** Shows a remove button beside the label. */
+  removable?: boolean;
+  /** Runs with the next selected state on tap. Also as `@selected-change`. */
+  onSelectedChange?: (selected: boolean) => void;
+  /** Runs when the remove button is tapped, and shows that button. Also as `@remove`. */
+  onRemove?: () => void;
+  /** Disables toggling and removing the chip. */
   disabled?: boolean;
-  variant?: MkChipVariant;
-  size?: MkChipSize;
 }
 
 const props = withDefaults(defineProps<MkChipProps>(), {
-  designId: 'solid',
-  label: '',
-  prefix: '',
+  label: undefined,
   selected: false,
+  interactive: undefined,
+  removable: undefined,
+  onSelectedChange: undefined,
+  onRemove: undefined,
   disabled: false,
-  variant: 'surface',
-  size: 'md',
 });
 
 const emit = defineEmits<{
-  (e: 'update:selected', next: boolean): void;
-  (e: 'click', event: unknown): void;
+  (e: 'update:selected', selected: boolean): void;
 }>();
 
-const rootClass = computed(() =>
-  [
-    `mk-${props.designId}-chip__root`,
-    `mk-variant-${props.variant}`,
-    `mk-size-${props.size}`,
-    props.selected ? 'mk-chip-selected' : '',
-    props.disabled ? 'mk-state-disabled' : '',
-  ]
-    .filter(Boolean)
-    .join(' ')
+const isInteractive = computed(() => props.interactive ?? Boolean(props.onSelectedChange));
+const isRemovable = computed(() => props.removable ?? Boolean(props.onRemove));
+
+const removeAriaLabel = computed(() =>
+  formatMessage(theme.value.messages.removeItem, { label: props.label ?? '' }).trim()
 );
 
-function handleTap(event: unknown) {
-  if (props.disabled) return;
-  emit('update:selected', !props.selected);
-  emit('click', event);
-}
+const rootClass = computed(() =>
+  part('chip', 'root', {
+    selected: props.selected,
+    disabled: props.disabled,
+    interactive: isInteractive.value,
+    removable: isRemovable.value,
+  })
+);
+
+const triggerClass = computed(() =>
+  part('chip', 'trigger', {
+    selected: props.selected,
+    disabled: props.disabled,
+  })
+);
+
+const onToggle = () => {
+  if (!isInteractive.value || props.disabled) return;
+  const next = !props.selected;
+  props.onSelectedChange?.(next);
+  emit('update:selected', next);
+};
+
+const onRemoveClick = () => {
+  if (!isRemovable.value || props.disabled) return;
+  props.onRemove?.();
+};
 </script>

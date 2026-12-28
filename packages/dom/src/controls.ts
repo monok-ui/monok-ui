@@ -418,6 +418,61 @@ export function createComboboxControl(config: {
 
 /* Dropdown menu */
 
+export interface MenuSubmenuEntrySpec<TEntry = unknown> extends MenuItemSpec {
+  type: 'submenu';
+  items: TEntry[];
+}
+
+export interface MenuLevel<TEntry> {
+  /** Entries of the level currently shown. */
+  items: TEntry[];
+  /** Label of the open submenu, or `undefined` on the first level. */
+  title: string | undefined;
+  /** Id of the submenu row that opened this level, or `undefined` on the first level. */
+  parentId: string | undefined;
+  /** Number of open submenu levels (0 on the first level). */
+  depth: number;
+}
+
+const isSubmenuEntry = (entry: unknown): entry is MenuSubmenuEntrySpec =>
+  typeof entry === 'object' &&
+  entry !== null &&
+  (entry as { type?: unknown }).type === 'submenu' &&
+  Array.isArray((entry as { items?: unknown }).items);
+
+const isActionEntry = (entry: unknown): entry is MenuItemSpec => {
+  if (typeof entry !== 'object' || entry === null) return false;
+  const type = (entry as { type?: unknown }).type;
+  return type !== 'separator' && type !== 'label';
+};
+
+/** Walks `path` of submenu ids and returns the entries, title, and depth of the shown level. */
+export function resolveMenuLevel<TEntry>(
+  root: readonly TEntry[],
+  path: readonly string[]
+): MenuLevel<TEntry> {
+  let items = root as TEntry[];
+  let title: string | undefined;
+  let parentId: string | undefined;
+  let depth = 0;
+  for (const id of path) {
+    const next = items.find(
+      (entry): entry is TEntry & MenuSubmenuEntrySpec<TEntry> => isSubmenuEntry(entry) && entry.id === id
+    );
+    if (!next) break;
+    items = next.items;
+    title = next.label;
+    parentId = next.id;
+    depth += 1;
+  }
+  return { items, title, parentId, depth };
+}
+
+/** Filters a level's entries down to actionable items and submenus for the menu machine. */
+export function menuLevelActions<TEntry>(entries: readonly TEntry[]): MenuItemSpec[] {
+  return entries.filter((entry): entry is TEntry & MenuItemSpec => isActionEntry(entry));
+}
+
 const MENU_DIRECTIONS: Record<string, 'next' | 'prev' | 'first' | 'last' | undefined> = {
   ArrowDown: 'next',
   ArrowUp: 'prev',
@@ -425,50 +480,244 @@ const MENU_DIRECTIONS: Record<string, 'next' | 'prev' | 'first' | 'last' | undef
   End: 'last',
 };
 
+const SUBMENU_HEIGHT_MS = 400;
+const SUBMENU_FALLBACK_EASING = 'cubic-bezier(0.22, 1, 0.36, 1)';
+
+const pathKey = (path: readonly string[]) => path.join('\0');
+
 export function createMenuControl(config: {
   id: string;
   send: (event: MenuEvent) => void;
   getTrigger: () => HTMLElement | null;
   /** See `createSelectControl`. */
   getSnapshot?: () => MenuSnapshot;
+  /** Called when a submenu opens or closes. */
+  onPathChange?: (path: string[]) => void;
 }) {
-  const { id, send, getTrigger, getSnapshot } = config;
+  const { id, send, getTrigger, getSnapshot, onPathChange } = config;
   const triggerId = `${id}-trigger`;
   const typeahead = createTypeahead();
+
+  let currentPath: readonly string[] = [];
+  let currentLevel: MenuLevel<unknown> | undefined;
+  let activeMenu: HTMLElement | null = null;
+  let lockedWidth: number | null = null;
+  let suppressHighlight = false;
+  let pendingPathKey: string | null = null;
+  let pendingHighlight: string | null = null;
+  let pendingHeight: number | null = null;
+  let heightAnim: Animation | null = null;
+
+  const stopHeightAnim = (menu: HTMLElement | null) => {
+    if (heightAnim) {
+      const prev = heightAnim;
+      heightAnim = null;
+      prev.cancel();
+    }
+    if (menu) menu.style.overflow = '';
+  };
+
+  const resetPanel = (menu: HTMLElement | null) => {
+    stopHeightAnim(menu);
+    if (menu && lockedWidth !== null) menu.style.inlineSize = '';
+    lockedWidth = null;
+    suppressHighlight = false;
+    pendingPathKey = null;
+    pendingHighlight = null;
+    pendingHeight = null;
+  };
+
+  const prepareTransition = (menu: HTMLElement | null, nextPath: string[]) => {
+    if (menu) {
+      const fromHeight = menu.getBoundingClientRect().height || menu.offsetHeight;
+      stopHeightAnim(menu);
+      if (lockedWidth === null) {
+        lockedWidth = menu.offsetWidth;
+        if (lockedWidth > 0) menu.style.inlineSize = `${lockedWidth}px`;
+      }
+      // Keep focus inside the menu container while the old level's rows unmount.
+      menu.focus({ preventScroll: true });
+      pendingHeight = fromHeight;
+    }
+    pendingPathKey = pathKey(nextPath);
+    typeahead.reset();
+  };
+
+  const animateHeight = (menu: HTMLElement, fromHeight: number) => {
+    const win = menu.ownerDocument.defaultView;
+    const reduced = win?.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const toHeight = menu.offsetHeight;
+    if (reduced || Math.abs(toHeight - fromHeight) <= 1 || typeof menu.animate !== 'function') return;
+    const styles = win ? win.getComputedStyle(menu) : null;
+    const easing =
+      styles?.getPropertyValue('--mk-glass-spring-glide').trim() ||
+      styles?.getPropertyValue('--mk-solid-ease-sheet').trim() ||
+      SUBMENU_FALLBACK_EASING;
+    menu.style.overflow = 'hidden';
+    const anim = menu.animate([{ height: `${fromHeight}px` }, { height: `${toHeight}px` }], {
+      duration: SUBMENU_HEIGHT_MS,
+      easing,
+    });
+    heightAnim = anim;
+    const finish = () => {
+      if (heightAnim !== anim) return;
+      heightAnim = null;
+      menu.style.overflow = '';
+    };
+    anim.finished.then(finish, finish);
+  };
+
+  const findEnabledAction = (itemId: string | null): MenuItemSpec | undefined => {
+    if (!itemId || !currentLevel) return undefined;
+    const found = currentLevel.items.find(
+      (entry): entry is MenuItemSpec => isActionEntry(entry) && entry.id === itemId && !entry.disabled
+    );
+    return found;
+  };
+
+  const effectiveHighlightedId = (snapshot: MenuSnapshot): string | null => {
+    if (suppressHighlight || !snapshot.highlightedId) return null;
+    if (!currentLevel) return snapshot.highlightedId;
+    return findEnabledAction(snapshot.highlightedId) ? snapshot.highlightedId : null;
+  };
+
+  const enter = (submenu: MenuSubmenuEntrySpec, viaKeyboard: boolean, menuEl: HTMLElement | null) => {
+    if (!onPathChange) return;
+    const nextPath = [...currentPath, submenu.id];
+    prepareTransition(menuEl, nextPath);
+    if (viaKeyboard) {
+      const first = submenu.items.find(
+        (entry): entry is MenuItemSpec => isActionEntry(entry) && !entry.disabled
+      );
+      pendingHighlight = first?.id ?? null;
+      suppressHighlight = !first;
+    } else {
+      pendingHighlight = null;
+      suppressHighlight = true;
+    }
+    onPathChange(nextPath);
+  };
+
+  const back = (menuEl: HTMLElement | null) => {
+    if (currentPath.length === 0 || !onPathChange) return;
+    const parentId = currentPath[currentPath.length - 1]!;
+    const nextPath = currentPath.slice(0, -1);
+    prepareTransition(menuEl, nextPath);
+    suppressHighlight = false;
+    pendingHighlight = parentId;
+    onPathChange(nextPath);
+  };
 
   const onMenuKeyDown = (event: KeyboardEvent, snapshot: MenuSnapshot) => {
     if (isImeComposing(event)) return;
     const { key } = event;
+    const menuEl = event.currentTarget as HTMLElement;
     const direction = MENU_DIRECTIONS[key];
     if (key.length > 1) typeahead.reset();
-    if (direction) {
+
+    if (key === 'Escape') {
+      if (currentPath.length > 0) {
+        event.preventDefault();
+        event.stopPropagation();
+        back(menuEl);
+      }
+      return;
+    }
+
+    const rtl = menuEl.ownerDocument.defaultView?.getComputedStyle(menuEl).direction === 'rtl';
+    const forwardKey = rtl ? 'ArrowLeft' : 'ArrowRight';
+    const backKey = rtl ? 'ArrowRight' : 'ArrowLeft';
+
+    if (key === forwardKey) {
+      const target = findEnabledAction(effectiveHighlightedId(snapshot));
+      if (target && isSubmenuEntry(target)) {
+        event.preventDefault();
+        enter(target, true, menuEl);
+      }
+    } else if (key === backKey) {
+      if (currentPath.length > 0) {
+        event.preventDefault();
+        back(menuEl);
+      }
+    } else if (direction) {
       event.preventDefault();
-      send({ type: 'NAVIGATE', direction });
+      if (suppressHighlight) {
+        suppressHighlight = false;
+        send({ type: 'NAVIGATE', direction: direction === 'prev' || direction === 'last' ? 'last' : 'first' });
+      } else {
+        send({ type: 'NAVIGATE', direction });
+      }
     } else if (key === 'Enter' || (key === ' ' && !typeahead.isTyping())) {
       event.preventDefault();
-      if (snapshot.highlightedId) send({ type: 'SELECT' });
+      if (event.target instanceof Element && event.target.getAttribute('data-part') === 'submenu-title') {
+        back(menuEl);
+        return;
+      }
+      const targetId = effectiveHighlightedId(snapshot);
+      if (!targetId) return;
+      const target = findEnabledAction(targetId);
+      if (target && isSubmenuEntry(target)) enter(target, true, menuEl);
+      else send({ type: 'SELECT' });
     } else if (key === 'Tab') {
       // Hand focus back first so Tab continues from the trigger.
       getTrigger()?.focus();
       send({ type: 'CLOSE' });
     } else if (isCharacter(event)) {
       event.preventDefault();
+      suppressHighlight = false;
       send({ type: 'TYPEAHEAD', char: typeahead.push(key) });
     }
   };
 
   return {
     triggerId,
+    /** Goes back one submenu level if one is open; returns whether it handled Escape. */
+    handleEscape(): boolean {
+      if (currentPath.length === 0) return false;
+      back(activeMenu);
+      return true;
+    },
     /** Call after rendering while open. Moves focus to the highlighted item, or to the menu itself. */
     focusHighlighted(snapshot: MenuSnapshot, menu: HTMLElement | null) {
-      if (!snapshot.open || !menu) return;
-      const item = snapshot.highlightedId
-        ? menu.ownerDocument.getElementById(`${id}-item-${snapshot.highlightedId}`)
+      activeMenu = menu;
+      if (!snapshot.open) {
+        resetPanel(menu);
+        return;
+      }
+      if (!menu) return;
+
+      if (pendingPathKey !== null && pathKey(currentPath) === pendingPathKey) {
+        pendingPathKey = null;
+        if (pendingHeight !== null) {
+          const fromHeight = pendingHeight;
+          pendingHeight = null;
+          animateHeight(menu, fromHeight);
+        }
+        if (pendingHighlight !== null) {
+          const targetId = pendingHighlight;
+          pendingHighlight = null;
+          if (snapshot.highlightedId !== targetId) {
+            send({ type: 'HIGHLIGHT', id: targetId });
+            return;
+          }
+        }
+      }
+
+      const activeId = effectiveHighlightedId(snapshot);
+      const item = activeId
+        ? menu.ownerDocument.getElementById(`${id}-item-${activeId}`)
         : null;
       (item ?? menu).focus({ preventScroll: !item });
     },
     /** `label` names a menu that has no button to take its name from. */
-    connect(snapshot: MenuSnapshot, view: { label?: string } = {}) {
+    connect(snapshot: MenuSnapshot, view: { label?: string; level?: MenuLevel<unknown>; path?: readonly string[] } = {}) {
+      currentLevel = view.level;
+      currentPath = view.path ?? [];
+      if (!snapshot.open && (lockedWidth !== null || pendingPathKey !== null || suppressHighlight)) {
+        resetPanel(activeMenu);
+      }
+      const submenuTitle = view.level?.title;
+      const activeId = effectiveHighlightedId(snapshot);
       return {
         trigger: {
           attrs: {
@@ -497,8 +746,8 @@ export function createMenuControl(config: {
             id,
             role: 'menu',
             tabindex: -1,
-            'aria-label': view.label,
-            'aria-labelledby': view.label ? undefined : getTrigger()?.id || triggerId,
+            'aria-label': submenuTitle ?? view.label,
+            'aria-labelledby': submenuTitle || view.label ? undefined : getTrigger()?.id || triggerId,
             'data-scope': 'menu',
             'data-part': 'content',
             'data-floating': '',
@@ -507,26 +756,55 @@ export function createMenuControl(config: {
             keydown: (event: KeyboardEvent) => onMenuKeyDown(event, getSnapshot?.() ?? snapshot),
           },
         } satisfies DomPartProps,
+        submenuTitle: {
+          attrs: {
+            role: 'menuitem',
+            tabindex: -1,
+            'data-scope': 'menu',
+            'data-part': 'submenu-title',
+          },
+          events: {
+            click: (event: MouseEvent) => {
+              const menuEl = (event.currentTarget as HTMLElement).closest<HTMLElement>('[role="menu"]') ?? activeMenu;
+              back(menuEl);
+            },
+          },
+        } satisfies DomPartProps,
+        chevron: { attrs: { ...part('menu', 'chevron').attrs, 'aria-hidden': 'true' } } satisfies DomPartProps,
         separator: { attrs: { ...part('menu', 'separator').attrs, role: 'separator' } },
         label: { attrs: { ...part('menu', 'label').attrs, role: 'presentation' } },
         getItem(item: MenuItemSpec): DomPartProps {
+          const submenu = isSubmenuEntry(item);
           return {
             attrs: {
               id: `${id}-item-${item.id}`,
               role: 'menuitem',
               tabindex: -1,
+              'aria-haspopup': submenu ? 'menu' : undefined,
+              'aria-expanded': submenu ? 'false' : undefined,
               'aria-disabled': flag(item.disabled),
               'data-scope': 'menu',
               'data-part': 'item',
-              'data-highlighted': flag(snapshot.highlightedId === item.id),
+              'data-submenu': flag(submenu),
+              'data-highlighted': flag(activeId === item.id),
               'data-disabled': flag(item.disabled),
               'data-destructive': flag(item.destructive),
             },
             events: {
               pointermove: () => {
+                if (item.disabled) return;
+                suppressHighlight = false;
                 if (snapshot.highlightedId !== item.id) send({ type: 'HIGHLIGHT', id: item.id });
               },
-              click: () => send({ type: 'SELECT', id: item.id }),
+              click: (event: MouseEvent) => {
+                if (item.disabled) return;
+                if (submenu) {
+                  const menuEl = (event.currentTarget as HTMLElement).closest<HTMLElement>('[role="menu"]') ?? activeMenu;
+                  enter(item, false, menuEl);
+                } else {
+                  send({ type: 'SELECT', id: item.id });
+                }
+              },
             },
           };
         },

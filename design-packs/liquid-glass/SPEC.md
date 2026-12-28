@@ -53,7 +53,15 @@ Clear glass is only for photos and video. Over bright content it needs 35% black
 - A menu grows out of its button. Other popups are nearly full size at once, because people point at them or type while they open.
 - With reduced motion, things only fade.
 
-**Left out, because CSS cannot follow the finger:** pulled glass that leans and stretches towards the finger, a light under the finger, a switch and a segmented control that can be dragged, and a button whose own glass turns into the menu.
+CSS cannot follow a finger. `enableGlassMotion()` from `./motion` does that part on the web:
+
+- Pulled glass leans and stretches towards the finger, and lights up under it. A mouse gets half as much as a finger.
+- A switch turns once its thumb is pulled 25. A selection is dragged from item to item and is let go over one.
+- A slider pulled past an end gets longer, moves along and gets thinner, by at most 12.
+- A menu grows out of its button's own shape and goes back into it.
+- Past its limits, everything gives by `12 (1 - 1 / (0.55 d / 12 + 1))`.
+
+**Where we differ:** pieces of glass that come close do not melt together, because `backdrop-filter` draws each on its own.
 
 ## Sizes
 
@@ -65,6 +73,12 @@ Clear glass is only for photos and video. Over bright content it needs 35% black
 | Segmented control | 40 high, inset 2 | 36 |
 | Menu | 250 wide, rows 42, padding 10, text 17, radius 32 | 200, 34, 6, 15, 22 |
 | Dialog | up to 400 wide, radius 32. An alert is up to 320 | the same |
+| Navigation bar, toolbar | 44 high, icons 22, large title 34/41 | 36, 20, the same |
+| Tab bar | 62 high, icons 28, labels 10 | 48, 22, 10 |
+| Search field | 44 high, text 17 | 36, 15 |
+| Swipe action | 50, 12 apart | the same |
+| Wheel | rows 40, 216 high, 24 degrees a row | rows 36 |
+| Message | radius 18, 7 x 13 inside, at most 70% wide | the same |
 | List row | 52 high, card radius 26 | 48 |
 
 ## Type
@@ -72,6 +86,8 @@ Clear glass is only for photos and video. Over bright content it needs 35% black
 Body 17/22, Callout 16/21, Subhead 15/20, Footnote 13/18, Caption 12/16. Headline is Body in semibold. Titles are 20/25, 22/28, 28/34 and 34/41. The font is the system's: Apple's own may not be shipped.
 
 ## Color
+
+The colors are settled. New components use them as they are.
 
 System blue `#0088FF` (dark `#0091FF`), green `#34C759` (`#30D158`), red `#FF383C` (`#FF4245`), orange `#FF8D28` (`#FF9230`).
 
@@ -81,7 +97,7 @@ System blue `#0088FF` (dark `#0091FF`), green `#34C759` (`#30D158`), red `#FF383
 
 - `prefers-reduced-transparency`: opaque surfaces with a border.
 - `prefers-contrast: more`: opaque surfaces, darker borders and text.
-- `prefers-reduced-motion`: no growth, no lean, no morph.
+- `prefers-reduced-motion`: no growth, no lean, no morph, no dragging of selections.
 - `forced-colors`: system colors.
 - No `backdrop-filter`: opaque surfaces.
 

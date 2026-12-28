@@ -4,110 +4,11 @@ import * as React from 'react';
 import {
   createColorSwatchPickerMachine,
   createNavigationRailMachine,
-  createSearchFieldMachine,
   type ColorSwatchPickerProps,
   type NavigationRailProps,
-  type SearchFieldProps,
 } from '@monok-ui/core';
 import { isImeComposing } from '@monok-ui/dom';
 import { useMachine } from './use-machine.js';
-
-export interface SearchFieldComponentProps extends SearchFieldProps {
-  id?: string;
-  placeholder?: string;
-  ariaLabel?: string;
-  clearLabel?: string;
-  className?: string;
-}
-
-/**
- * Accessible React Aria-inspired `SearchField` (`type="search"`, Escape clear, IME-safe Enter submit).
- */
-export function SearchField({
-  id,
-  placeholder = 'Search…',
-  ariaLabel = 'Search',
-  clearLabel = 'Clear search',
-  className,
-  ...machineProps
-}: SearchFieldComponentProps): React.ReactElement {
-  const [snapshot, send] = useMachine(createSearchFieldMachine, machineProps);
-  const inputRef = React.useRef<HTMLInputElement | null>(null);
-
-  return (
-    <div
-      data-scope="search-field"
-      data-part="root"
-      data-has-value={snapshot.hasValue ? 'true' : undefined}
-      data-disabled={snapshot.disabled ? 'true' : undefined}
-      className={className}
-      style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: 6,
-        paddingBlock: 6,
-        paddingInline: 10,
-      }}
-    >
-      <input
-        ref={inputRef}
-        id={id}
-        type="search"
-        value={snapshot.value}
-        placeholder={placeholder}
-        aria-label={ariaLabel}
-        disabled={snapshot.disabled}
-        readOnly={snapshot.readOnly}
-        data-part="input"
-        onChange={(e) => send({ type: 'CHANGE', value: e.target.value })}
-        onKeyDown={(e) => {
-          const composing = isImeComposing(e.nativeEvent);
-          if (composing) return;
-          if (e.key === 'Escape') {
-            if (snapshot.hasValue) {
-              e.preventDefault();
-              send({ type: 'KEY', key: 'Escape', isComposing: false });
-            }
-            return;
-          }
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            send({ type: 'KEY', key: 'Enter', isComposing: false });
-          }
-        }}
-        style={{
-          border: 'none',
-          background: 'transparent',
-          color: 'inherit',
-          outline: 'none',
-          minInlineSize: 120,
-          flex: 1,
-        }}
-      />
-      {snapshot.showClear ? (
-        <button
-          type="button"
-          data-part="clear"
-          aria-label={clearLabel}
-          onClick={() => {
-            send({ type: 'CLEAR' });
-            inputRef.current?.focus();
-          }}
-          style={{
-            border: 'none',
-            background: 'transparent',
-            color: 'inherit',
-            cursor: 'pointer',
-            paddingBlock: 2,
-            paddingInline: 6,
-          }}
-        >
-          ×
-        </button>
-      ) : null}
-    </div>
-  );
-}
 
 export interface ColorSwatchPickerComponentProps extends ColorSwatchPickerProps {
   ariaLabel?: string;

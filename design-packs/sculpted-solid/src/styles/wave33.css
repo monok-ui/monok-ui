@@ -1,54 +1,5 @@
 /* Wave 33 — Sculpted Solid zero-blur SearchField, ColorSwatchPicker, NavigationRail (logical CSS, HCM, prefers-contrast). */
 
-[data-scope="search-field"][data-part="root"] {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-inline-size: 200px;
-  padding-block: 6px;
-  padding-inline: 12px;
-  border-radius: var(--mk-solid-radius-pill, 999px);
-  background: var(--mk-solid-well, rgba(15, 23, 42, 0.05));
-  border: 1px solid var(--mk-solid-hairline, rgba(15, 23, 42, 0.1));
-  color: var(--mk-solid-fg, #111318);
-  transition: border-color 140ms ease, box-shadow 140ms ease;
-}
-
-[data-scope="search-field"][data-part="root"]:focus-within {
-  border-color: var(--mk-solid-accent, #0062d6);
-  box-shadow: 0 0 0 3px var(--mk-solid-accent-soft, rgba(0, 98, 214, 0.16));
-}
-
-[data-scope="search-field"] [data-part="input"] {
-  flex: 1 1 auto;
-  min-inline-size: 0;
-  border: none;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  outline: none;
-}
-
-[data-scope="search-field"] [data-part="clear"] {
-  appearance: none;
-  border: none;
-  background: transparent;
-  color: var(--mk-solid-fg-muted, #5d6472);
-  border-radius: 999px;
-  inline-size: 24px;
-  block-size: 24px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
-[data-scope="search-field"] [data-part="clear"]:focus-visible {
-  outline: 2px solid var(--mk-solid-accent, #0062d6);
-  outline-offset: 1px;
-}
-
 [data-scope="color-swatch-picker"][data-part="root"] {
   display: grid;
   gap: 8px;
@@ -154,14 +105,12 @@
 }
 
 @media (prefers-contrast: more) {
-  [data-scope="search-field"][data-part="root"],
   [data-scope="navigation-rail"][data-part="root"] {
     border-color: currentColor;
   }
 }
 
 @media (forced-colors: active) {
-  [data-scope="search-field"][data-part="root"],
   [data-scope="navigation-rail"][data-part="root"] {
     background: Canvas;
     color: CanvasText;

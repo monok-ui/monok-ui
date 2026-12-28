@@ -9,11 +9,15 @@ import {
 } from '@monok-ui/core';
 import {
   bindHotkeys,
+  bindSheetDrag,
   connectHoverCard,
+  connectSheetGrabber,
   createCommandPaletteControl,
   createContextMenuArea,
   createMenuControl,
   groupCommands,
+  menuLevelActions,
+  resolveMenuLevel,
   toVueProps,
   withoutNativeMenu,
   type FloatingPoint,
@@ -33,7 +37,7 @@ import {
   useOverlayLayer,
 } from './internal/overlay.js';
 import { searchIcon, slotOr } from './internal/render.js';
-import { dialogProps, dialogSlots, isAction, menuRows, MkDialog, type VueMenuEntry, type VueMenuItem } from './popups.js';
+import { dialogProps, dialogSlots, menuRows, MkDialog, type VueMenuEntry, type VueMenuItem, type VueMenuSubmenu } from './popups.js';
 import { useMachine } from './use-machine.js';
 
 export type { SheetSide };
@@ -47,12 +51,49 @@ export const MkSheet = defineComponent({
     ...sheetProps,
     /** Edge of the screen it slides in from. `start` and `end` follow the reading direction. */
     side: { type: String as PropType<SheetSide>, default: 'end' },
+    /** Lets a sheet at the bottom be dragged down to close it. On by default with `detents`. */
+    draggable: { type: Boolean, default: undefined },
+    /** Heights a sheet at the bottom can be dragged to, from low to high: parts of the screen up to 1, or pixels. */
+    detents: { type: Array as PropType<readonly number[]>, default: () => [] },
+    /** Height, as a position in `detents`. Use with `v-model:detent`. */
+    detent: { type: Number, default: undefined },
+    /** Height it opens with. */
+    defaultDetent: { type: Number, default: 0 },
   },
-  emits: ['update:open', 'openChange'],
+  emits: ['update:open', 'openChange', 'update:detent'],
   slots: dialogSlots,
   setup(props, { attrs, emit, slots }) {
+    const messages = useMessages();
+    const own = ref(props.defaultDetent);
+    const panel = shallowRef<HTMLElement | null>(null);
+    let close = () => {};
+    const drags = computed(() => (props.draggable ?? props.detents.length > 0) && props.side === 'bottom');
+    const index = computed(() => Math.min(props.detent ?? own.value, Math.max(0, props.detents.length - 1)));
+    const options = computed(() => ({
+      detents: props.detents,
+      index: index.value,
+      dismissible: props.closeOnBackdrop,
+      onIndexChange: (next: number) => {
+        own.value = next;
+        emit('update:detent', next);
+      },
+      onDismiss: () => close(),
+    }));
+    watch(
+      [panel, drags] as const,
+      ([element, on], _before, onCleanup) => {
+        if (!element || !on) return;
+        const drag = bindSheetDrag(element, options.value);
+        const stop = watch(options, (next) => drag.update(next), { flush: 'post' });
+        onCleanup(() => {
+          stop();
+          drag.destroy();
+        });
+      },
+      { flush: 'post' }
+    );
     return () => {
-      const { side, ...rest } = props;
+      const { side, draggable: _draggable, detents, detent: _detent, defaultDetent: _defaultDetent, ...rest } = props;
       return h(
         MkDialog,
         {
@@ -63,8 +104,16 @@ export const MkSheet = defineComponent({
           'data-side': side,
           'onUpdate:open': (open: boolean) => emit('update:open', open),
           onOpenChange: (open: boolean, reason?: DialogDismissReason) => emit('openChange', open, reason),
+          onPanel: (element: HTMLElement) => (panel.value = element),
         },
-        slots
+        {
+          ...slots,
+          default: (scope: { close: () => void }) => {
+            close = scope.close;
+            const grabber = connectSheetGrabber({ label: messages().sheetHeight, index: index.value, count: detents.length });
+            return [drags.value ? h('div', toVueProps(grabber)) : null, slots.default?.(scope)];
+          },
+        }
       );
     };
   },
@@ -158,7 +207,7 @@ export const MkContextMenu = defineComponent({
   name: 'MkContextMenu',
   inheritAttrs: false,
   props: {
-    /** Actions, separators and section labels. */
+    /** Actions, submenus, separators and section labels. */
     items: { type: Array as PropType<VueMenuEntry[]>, required: true },
     /** Name of the menu for screen readers. Defaults to the built-in word for actions. */
     label: { type: String, default: undefined },
@@ -166,22 +215,34 @@ export const MkContextMenu = defineComponent({
     disabled: { type: Boolean, default: false },
   },
   emits: ['select', 'openChange'],
-  slots: Object as SlotsType<{ default: void; icon: { item: VueMenuItem } }>,
+  slots: Object as SlotsType<{ default: void; icon: { item: VueMenuItem | VueMenuSubmenu } }>,
   setup(props, { attrs, emit, slots }) {
     const id = useId();
     const area = createElementSlot();
     const menu = createElementSlot();
     const point = shallowRef<FloatingPoint>({ x: 0, y: 0 });
+    const path = ref<string[]>([]);
+    const level = computed(() => resolveMenuLevel(props.items, path.value));
     const messages = useMessages();
     const { snapshot, send } = useMachine(createMenuMachine, () => ({
-      items: props.items.filter(isAction),
-      onOpenChange: (open: boolean) => emit('openChange', open),
+      items: menuLevelActions(level.value.items),
+      onOpenChange: (open: boolean) => {
+        if (!open) path.value = [];
+        emit('openChange', open);
+      },
       onSelect: (item: MenuItemSpec) => {
         (item as VueMenuItem).onSelect?.();
         emit('select', item);
       },
     }));
-    const control = createMenuControl({ id, send, getTrigger: () => null });
+    const control = createMenuControl({
+      id,
+      send,
+      getTrigger: () => null,
+      onPathChange: (next) => {
+        path.value = next;
+      },
+    });
     const opener = createContextMenuArea({
       send,
       onPoint: (next) => {
@@ -200,17 +261,30 @@ export const MkContextMenu = defineComponent({
       kind: 'menu',
       open: () => snapshot.value.open,
       content: menu,
-      onRequestClose: () => send({ type: 'CLOSE' }),
+      onRequestClose: (reason) => {
+        if (reason === 'escape' && control.handleEscape()) return;
+        send({ type: 'CLOSE' });
+      },
     });
     watch(
+      () => snapshot.value.open,
+      (open) => {
+        if (!open && path.value.length > 0) path.value = [];
+      }
+    );
+    watch(
       // `point` is new each time the menu opens, also when it moves from one place to the next.
-      () => [snapshot.value.open, snapshot.value.highlightedId, menu.value, point.value],
+      () => [snapshot.value.open, snapshot.value.highlightedId, menu.value, point.value, level.value.depth, level.value.parentId],
       () => control.focusHighlighted(snapshot.value, menu.value),
       { flush: 'post' }
     );
 
     return () => {
-      const parts = control.connect(snapshot.value, { label: props.label ?? messages().actions });
+      const parts = control.connect(snapshot.value, {
+        label: props.label ?? messages().actions,
+        level: level.value,
+        path: path.value,
+      });
       return [
         h(
           'div',
@@ -228,7 +302,7 @@ export const MkContextMenu = defineComponent({
                   ref: elementRef(menu),
                   style: FLOATING_STYLE,
                 },
-                menuRows(props.items, parts, slots.icon)
+                menuRows(level.value.items, parts, slots.icon, level.value)
               ),
             ])
           : null,
