@@ -6,7 +6,6 @@ import {
   type RadioGroupProps as CoreRadioGroupProps,
   type RadioItemSpec,
 } from '@monok-ui/core';
-import { getSolidBadgeRnStyles, getSolidCardRnStyles } from '@monok-ui/styles/rn';
 import { useMonokNative, useRnMachine } from './provider.js';
 import { getRnPrimitives } from './runtime.js';
 
@@ -110,15 +109,15 @@ export function ToolCallCard({
   detail?: string;
 }) {
   const { View, Text } = getRnPrimitives();
-  const { tokens } = useMonokNative();
-  const badge = getSolidBadgeRnStyles(
+  const { tokens, nativeDesign } = useMonokNative();
+  const badge = nativeDesign.badge(
     tokens,
     status === 'success' ? 'success' : status === 'running' ? 'accent' : 'solid'
   );
   const statusLabel = status === 'success' ? '已完成' : status === 'running' ? '执行中' : '失败';
 
   return (
-    <View data-scope="tool-call" data-state={status} style={getSolidCardRnStyles(tokens, 'flat')}>
+    <View data-scope="tool-call" data-state={status} style={nativeDesign.card(tokens, 'flat')}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
         <Text style={{ fontSize: 13, fontWeight: '600', color: tokens.colors.fgPrimary }}>
           {toolName}

@@ -1,8 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
 
 /** The uni-app components in a real uni-app build for H5, on a phone-sized touch screen. */
+const design = process.env.MONOK_DESIGN ?? 'solid';
+
 async function openScene(page: Page, scene: string, query = ''): Promise<void> {
-  await page.goto(`/#/pages/index/index?scene=${scene}${query}`);
+  await page.goto(`/#/pages/index/index?scene=${scene}&design=${design}${query}`);
   await expect(page.getByTestId('scene')).toBeVisible();
 }
 
@@ -11,16 +13,16 @@ const option = (page: Page, name: string) => page.getByRole('option', { name });
 
 /** Nothing may stick out of the screen or out of the panel around it. */
 async function expectNoSpill(page: Page): Promise<void> {
-  const spills = await page.evaluate(() => {
+  const spills = await page.evaluate((design) => {
     const found: string[] = [];
-    for (const element of document.querySelectorAll('[class*="mk-solid-"]')) {
+    for (const element of document.querySelectorAll(`[class*="mk-${design}-"]`)) {
       const box = element.getBoundingClientRect();
-      const panel = element.closest('.mk-solid-popup__panel')?.getBoundingClientRect();
+      const panel = element.closest(`.mk-${design}-popup__panel`)?.getBoundingClientRect();
       const right = panel ? panel.right : innerWidth;
       if (box.width > 0 && box.right > right + 1) found.push(element.className);
     }
     return found;
-  });
+  }, design);
   expect(spills).toEqual([]);
 }
 
@@ -44,6 +46,8 @@ test('buttons, toggles and fields work', async ({ page }) => {
 });
 
 test('Select opens a sheet, picks, and closes on the mask', async ({ page }) => {
+  // A forced tap does not wait for the sheet to slide in.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await openScene(page, 'select');
   const trigger = page.getByRole('combobox', { name: 'Fruit' });
   await trigger.tap();
@@ -150,4 +154,12 @@ test('Toast expires, runs its action, and speaks the chosen language', async ({ 
   await expect(page.getByRole('button', { name: '关闭' })).toBeVisible();
   await page.getByRole('button', { name: 'Undo' }).tap();
   await expect(log(page)).toHaveText('undo');
+});
+
+test('Liquid Glass reaches the surface button', async ({ page }) => {
+  test.skip(design !== 'glass', 'only Liquid Glass blurs');
+  await openScene(page, 'controls');
+  const button = page.locator('.mk-glass-button__root.mk-variant-surface').first();
+  await expect(button).toHaveCSS('backdrop-filter', /blur/);
+  await expect(button).not.toHaveCSS('box-shadow', 'none');
 });

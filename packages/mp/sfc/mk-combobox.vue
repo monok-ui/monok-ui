@@ -21,7 +21,7 @@
         :value="snapshot.inputValue"
         :focus="snapshot.open"
         :placeholder="theme.messages.comboboxPlaceholder"
-        placeholder-class="mk-solid-input__placeholder"
+        :placeholder-class="part('input', 'placeholder')"
         confirm-type="search"
         :aria-label="theme.messages.search"
         @input="onInput"
@@ -43,10 +43,12 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { createComboboxMachine } from '@monok-ui/core/combobox';
-import { part, useMachine, useTheme } from './internal/shared';
+import { useMachine, usePart, useTheme } from './internal/shared';
 import MkField from './mk-field.vue';
 import MkOptions, { type MkOption } from './mk-options.vue';
 import MkPopup from './mk-popup.vue';
+
+const part = usePart();
 
 export interface MkComboboxProps {
   items: MkOption[];

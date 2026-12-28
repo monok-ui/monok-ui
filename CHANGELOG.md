@@ -4,6 +4,11 @@ All notable changes to **Monok UI** are recorded here chronologically.
 
 ## Unreleased (2026-12-26)
 
+### Liquid Glass for React Native and uni-app
+`<MonokNativeProvider design={liquidGlass()}>` gives React Native components the glass design. Panels are opaque until the app adds a blur library. Edges and shadows need React Native 0.76 with the New Architecture. `<mk-provider design="glass">` does the same for uni-app, with `@monok-ui/design-liquid-glass/mp/core.wxss`. Both are `experimental`.
+
+Check, minus and close icons in React Native are now drawn, because their characters look different on iOS and Android.
+
 ### Liquid Glass for all listed web components
 The Design Pack follows iOS 27: glass for what floats, plain surfaces for content, spring motion, and refraction in Chromium. Import `@monok-ui/design-liquid-glass/core.css` and set `design="glass"`. It is `experimental` until it has been compared with a device.
 

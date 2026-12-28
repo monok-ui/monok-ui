@@ -9,8 +9,10 @@ import { provideTheme, themeClasses } from './internal/shared';
 
 /** Applies a preset, color mode and language to everything inside it, including popups. */
 export interface MkProviderProps {
-  /** Color theme. */
-  preset?: 'crisp' | 'matte' | 'warm';
+  /** Design Pack. Import its stylesheet too: `solid` or `glass`. */
+  design?: 'solid' | 'glass';
+  /** Color theme. `crisp`, `matte` and `warm` in solid, `frost` and `obsidian` in glass. */
+  preset?: 'crisp' | 'matte' | 'warm' | 'frost' | 'obsidian';
   mode?: 'light' | 'dark';
   /** BCP-47 locale for built-in text. English, Simplified Chinese and Arabic are included. */
   locale?: string;
@@ -19,14 +21,16 @@ export interface MkProviderProps {
 }
 
 const props = withDefaults(defineProps<MkProviderProps>(), {
-  preset: 'crisp',
+  design: 'solid',
+  preset: undefined,
   mode: 'light',
   locale: 'en-US',
   messages: undefined,
 });
 
 const theme = computed(() => ({
-  classes: themeClasses(props.preset, props.mode),
+  design: props.design,
+  classes: themeClasses(props.design, props.preset ?? (props.design === 'glass' ? 'frost' : 'crisp'), props.mode),
   messages: createTranslator(props.locale, props.messages).messages,
 }));
 provideTheme(theme);

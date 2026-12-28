@@ -8,7 +8,9 @@
 </template>
 
 <script setup lang="ts">
-import { part } from './internal/shared';
+import { usePart } from './internal/shared';
+
+const part = usePart();
 
 /** Building block of every field: label, error and help text. */
 defineProps<{ label?: string; description?: string; error?: string }>();

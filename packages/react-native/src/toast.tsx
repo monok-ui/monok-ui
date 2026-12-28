@@ -1,6 +1,7 @@
 import React, { useEffect, useSyncExternalStore } from 'react';
 import { createToastApi, EMPTY_TOAST_SNAPSHOT, type ToastTone } from '@monok-ui/core';
-import { Portal, usePopupStyles } from './internal/popup.js';
+import { CrossIcon } from './internal/icons.js';
+import { Panel, Portal, usePopupStyles } from './internal/popup.js';
 import { useMonokNative } from './provider.js';
 import { getRnPrimitives } from './runtime.js';
 
@@ -58,8 +59,9 @@ export function Toaster({
           const action = getToastAction(item.id);
           const dot = dots[item.tone];
           return (
-            <View
+            <Panel
               key={item.id}
+              enterFrom={0.85}
               role={item.tone === 'error' ? 'alert' : undefined}
               style={{ ...styles.panel, ...styles.toast, width: '100%', maxWidth: 420 }}
             >
@@ -86,13 +88,13 @@ export function Toaster({
               <Pressable
                 role="button"
                 aria-label={messages.dismiss}
-                hitSlop={6}
+                hitSlop={8}
                 onPress={() => dismiss(item.id)}
-                style={{ width: 36, height: 36, alignItems: 'center', justifyContent: 'center' }}
+                style={styles.toastClose}
               >
-                <Text style={{ fontSize: 18, color: colors.fgSecondary }}>×</Text>
+                <CrossIcon size={12} color={colors.fgSecondary} />
               </Pressable>
-            </View>
+            </Panel>
           );
         })}
       </View>

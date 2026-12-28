@@ -1,6 +1,5 @@
 import React, { type ReactNode } from 'react';
 import { createCarouselMachine } from '@monok-ui/core';
-import { getSolidCardRnStyles } from '@monok-ui/styles/rn';
 import { useMonokNative, useRnMachine } from './provider.js';
 import { getRnPrimitives } from './runtime.js';
 
@@ -173,11 +172,11 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   const { View, Text } = getRnPrimitives();
-  const { tokens } = useMonokNative();
+  const { tokens, nativeDesign } = useMonokNative();
   return (
     <View
       data-scope="empty-state"
-      style={{ ...getSolidCardRnStyles(tokens, 'flat'), alignItems: 'center', padding: 24, gap: 6 }}
+      style={{ ...nativeDesign.card(tokens, 'flat'), alignItems: 'center', padding: 24, gap: 6 }}
     >
       <Text style={{ fontSize: 15, fontWeight: '700', color: tokens.colors.fgPrimary }}>{title}</Text>
       {description ? (

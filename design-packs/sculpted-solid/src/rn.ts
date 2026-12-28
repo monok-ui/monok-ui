@@ -460,6 +460,8 @@ export function getSolidPopupRnStyles(tokens: DesignPackModeTokens) {
       ...pickShadow(elevations.floating),
     },
     dialogTitle: { fontSize: 18, fontWeight: '700', color: colors.fgPrimary },
+    close: { width: 32, height: 32, alignItems: 'center', justifyContent: 'center' },
+    toastClose: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
     toast: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -470,3 +472,19 @@ export function getSolidPopupRnStyles(tokens: DesignPackModeTokens) {
     },
   } satisfies Record<string, RnStyleRecord>;
 }
+
+/** Sculpted Solid for `<MonokNativeProvider design>`. */
+export const solidNativeDesign = {
+  id: 'solid',
+  defaultPreset: designPackTokens.defaultPreset,
+  resolveTokens: resolveDesignPackTokens,
+  button: getSolidButtonRnStyles,
+  switch: getSolidSwitchRnStyles,
+  sheet: getSolidSheetRnStyles,
+  tabs: getSolidTabsRnStyles,
+  card: getSolidCardRnStyles,
+  badge: getSolidBadgeRnStyles,
+  checkbox: getSolidCheckboxRnStyles,
+  input: getSolidInputRnStyles,
+  popup: getSolidPopupRnStyles,
+};

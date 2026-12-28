@@ -24,7 +24,7 @@ React Native adapter binding `@monok-ui/core` state machines and `@monok-ui/toke
 ## Runtime & Provider
 
 - **Runtime (`./runtime`)**: `getRnPrimitives()` resolves primitives in order: (1) explicit `setRnPrimitives(...)` injection for tests/custom renderers, (2) real `react-native` in Metro/Expo/RN apps, or (3) pre-allocated stable singleton fallbacks for Node/SSR tests (never allocated per render). Exports `HapticsDriver`, `MotionDriver`, `RnBackHandler`, `RnAnimatedValueLike`, `RnAnimatedLike`, `RnPanGestureState`, `RnPanResponderLike`, and `RnPrimitives`.
-- **Provider (`./provider`)**: `MonokNativeProvider` supplies context (`MonokNativeContextValue`) for theming, optional haptics, and motion drivers. `useRnMachine` connects any `@monok-ui/core` machine to React Native state cleanly.
+- **Provider (`./provider`)**: `MonokNativeProvider` supplies context (`MonokNativeContextValue`) for theming, optional haptics, and motion drivers. `design` takes a Design Pack, such as `liquidGlass()` from `@monok-ui/design-liquid-glass/rn`. `useRnMachine` connects any `@monok-ui/core` machine to React Native state cleanly.
 
 ## Wave 4 & Wave 8 Exports (root `.`)
 

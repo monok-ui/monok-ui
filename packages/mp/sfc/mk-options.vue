@@ -20,7 +20,9 @@
 </template>
 
 <script setup lang="ts">
-import { part } from './internal/shared';
+import { usePart } from './internal/shared';
+
+const part = usePart();
 
 export interface MkOption {
   value: string;

@@ -24,7 +24,9 @@
 <script setup lang="ts">
 import { computed, watch } from 'vue';
 import { createAsyncActionMachine } from '@monok-ui/core/button';
-import { part, useMachine } from './internal/shared';
+import { useMachine, usePart } from './internal/shared';
+
+const part = usePart();
 
 export interface MkButtonProps {
   /** Visual weight. Use one `primary` per page. */

@@ -20,7 +20,9 @@
 <script setup lang="ts">
 import type { PropType } from 'vue';
 import { createCheckboxMachine } from '@monok-ui/core/checkbox';
-import { part, useMachine } from './internal/shared';
+import { useMachine, usePart } from './internal/shared';
+
+const part = usePart();
 
 const props = defineProps({
   /** State. Use with `v-model`. */

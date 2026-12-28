@@ -9,7 +9,7 @@ import {
   type ProgressProps as CoreProgressProps,
   type RatingProps as CoreRatingProps,
 } from '@monok-ui/core';
-import { getSolidCardRnStyles, getSolidSheetRnStyles } from '@monok-ui/styles/rn';
+import { Panel, usePopupStyles } from './internal/popup.js';
 import { useMonokNative, useRnMachine } from './provider.js';
 import { getRnPrimitives } from './runtime.js';
 
@@ -184,13 +184,13 @@ export function Result({
   extra?: ReactNode;
 }) {
   const { View, Text } = getRnPrimitives();
-  const { tokens } = useMonokNative();
+  const { tokens, nativeDesign } = useMonokNative();
   const glyph = status === 'success' ? '✓' : status === 'error' ? '!' : status === 'empty' ? '∅' : 'i';
   return (
     <View
       data-scope="result"
       data-status={status}
-      style={{ ...getSolidCardRnStyles(tokens, 'default'), alignItems: 'center', padding: 28, gap: 8 }}
+      style={{ ...nativeDesign.card(tokens, 'default'), alignItems: 'center', padding: 28, gap: 8 }}
     >
       <View
         style={{
@@ -311,9 +311,10 @@ export function ActionSheet({
   onOpenChange: (open: boolean) => void;
 }) {
   const { View, Pressable, Text } = getRnPrimitives();
-  const { tokens, haptics, mountPortal, unmountPortal } = useMonokNative();
+  const { tokens, haptics, mountPortal, unmountPortal, nativeDesign } = useMonokNative();
   const portalId = useId();
-  const sheetStyles = useMemo(() => getSolidSheetRnStyles(tokens), [tokens]);
+  const popup = usePopupStyles();
+  const sheetStyles = useMemo(() => nativeDesign.sheet(tokens), [nativeDesign, tokens]);
 
   useEffect(() => {
     if (!open) {
@@ -342,7 +343,7 @@ export function ActionSheet({
           style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
           onPress={() => onOpenChange(false)}
         />
-        <View data-part="content" style={sheetStyles.contentStyle}>
+        <Panel enterFrom={1} data-part="content" style={sheetStyles.contentStyle}>
           {title ? <Text style={sheetStyles.titleStyle}>{title}</Text> : null}
           {message ? <Text style={sheetStyles.descriptionStyle}>{message}</Text> : null}
           {items.map((item) => (
@@ -360,7 +361,7 @@ export function ActionSheet({
                 style={{
                   fontSize: 15,
                   textAlign: 'center',
-                  color: item.destructive ? '#C4341E' : tokens.colors.fgPrimary,
+                  color: item.destructive ? popup.danger.color : tokens.colors.fgPrimary,
                 }}
               >
                 {item.label}
@@ -371,11 +372,11 @@ export function ActionSheet({
             onPress={() => onOpenChange(false)}
             style={{ paddingVertical: 14, marginTop: 6 }}
           >
-            <Text style={{ fontSize: 15, fontWeight: '700', textAlign: 'center', color: tokens.colors.fgSecondary }}>
+            <Text style={{ fontSize: 15, fontWeight: '700', textAlign: 'center', color: popup.secondary.color }}>
               {cancelLabel}
             </Text>
           </Pressable>
-        </View>
+        </Panel>
       </View>
     );
 
@@ -389,6 +390,7 @@ export function ActionSheet({
     items,
     cancelLabel,
     sheetStyles,
+    popup,
     tokens.colors,
     haptics,
     mountPortal,

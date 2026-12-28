@@ -9,7 +9,7 @@
         :type="type"
         :password="password"
         :placeholder="placeholder"
-        placeholder-class="mk-solid-input__placeholder"
+        :placeholder-class="part('input', 'placeholder')"
         :disabled="disabled"
         :maxlength="maxLength"
         :name="name"
@@ -29,8 +29,10 @@
 
 <script setup lang="ts">
 import { createInputMachine } from '@monok-ui/core/input';
-import { part, useMachine, useTheme } from './internal/shared';
+import { useMachine, usePart, useTheme } from './internal/shared';
 import MkField from './mk-field.vue';
+
+const part = usePart();
 
 export interface MkInputProps {
   /** Text of the field. Use with `v-model`. */

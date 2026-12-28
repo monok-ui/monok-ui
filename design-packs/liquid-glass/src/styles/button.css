@@ -170,8 +170,7 @@
     }
   }
   @media (pointer: coarse) {
-    [data-mk-design="glass"] [data-scope="button"][data-part="root"]:not([data-size]),
-    [data-mk-design="glass"] [data-scope="button"][data-part="root"][data-size="md"] {
+    [data-mk-design="glass"] [data-scope="button"][data-part="root"]:not([data-size="sm"]):not([data-size="lg"]) {
       block-size: 44px;
       font-size: 17px;
       line-height: 22px;

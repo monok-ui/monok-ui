@@ -85,11 +85,13 @@ System blue `#0088FF` (dark `#0091FF`), green `#34C759` (`#30D158`), red `#FF383
 - `forced-colors`: system colors.
 - No `backdrop-filter`: opaque surfaces.
 
+Mini-programs only know reduced motion and a missing `backdrop-filter`.
+
 ## What each platform can do
 
 | Platform | Refraction |
 | --- | --- |
 | Chromium | Real, of the live page |
 | Safari and Firefox | Blur, tone, edge light and motion, without the bend |
-| React Native | To be tested. It has to look the same on iOS and Android |
-| Mini-programs | No bend: a page cannot read what is behind an element |
+| React Native | Blur, tone, edge light and motion, without the bend. Blur needs a library that the app chooses. Panels lie 92% (light) or 90% (dark) opaque over it, because the tone of the page cannot be mapped there |
+| Mini-programs | Blur, tone, edge light and motion. A page cannot read what is behind an element |

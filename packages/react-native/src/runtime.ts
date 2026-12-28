@@ -32,6 +32,7 @@ export interface RnBackHandler {
 export interface RnAnimatedValueLike {
   setValue(value: number): void;
   getValue?: () => number;
+  stopAnimation?: (done?: (value: number) => void) => void;
 }
 
 export interface RnAnimatedLike {
@@ -59,6 +60,7 @@ export interface RnPanResponderLike {
   create(config: {
     onStartShouldSetPanResponder?: () => boolean;
     onMoveShouldSetPanResponder?: (_ev: unknown, gesture: RnPanGestureState) => boolean;
+    onPanResponderGrant?: () => void;
     onPanResponderMove?: (_ev: unknown, gesture: RnPanGestureState) => void;
     onPanResponderRelease?: (_ev: unknown, gesture: RnPanGestureState) => void;
     onPanResponderTerminate?: (_ev: unknown, gesture: RnPanGestureState) => void;
@@ -77,6 +79,13 @@ export interface RnKeyboard {
   dismiss?: () => void;
 }
 
+/** System settings that change how things look and move. */
+export interface RnAccessibilityInfo {
+  isReduceMotionEnabled?: () => Promise<boolean>;
+  isReduceTransparencyEnabled?: () => Promise<boolean>;
+  addEventListener?: (event: string, handler: (on: boolean) => void) => { remove: () => void } | undefined;
+}
+
 export interface RnPrimitives {
   View: ComponentType<any>;
   Text: ComponentType<any>;
@@ -84,6 +93,7 @@ export interface RnPrimitives {
   Pressable: ComponentType<any>;
   ScrollView?: ComponentType<any>;
   Keyboard?: RnKeyboard;
+  AccessibilityInfo?: RnAccessibilityInfo;
   Animated?: RnAnimatedLike;
   PanResponder?: RnPanResponderLike;
   BackHandler: RnBackHandler;
@@ -175,6 +185,7 @@ function tryLoadRealReactNative(): RnPrimitives | null {
           Pressable: rn.Pressable,
           ScrollView: rn.ScrollView,
           Keyboard: rn.Keyboard,
+          AccessibilityInfo: rn.AccessibilityInfo,
           Animated: rn.Animated,
           PanResponder: rn.PanResponder,
           BackHandler: rn.BackHandler ?? FALLBACK_PRIMITIVES.BackHandler,

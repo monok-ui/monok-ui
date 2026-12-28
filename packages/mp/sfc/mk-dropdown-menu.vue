@@ -27,8 +27,10 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { createMenuMachine } from '@monok-ui/core/menu';
-import { part, useMachine, useTheme } from './internal/shared';
+import { useMachine, usePart, useTheme } from './internal/shared';
 import MkPopup from './mk-popup.vue';
+
+const part = usePart();
 
 export interface MkMenuEntry {
   /** Leave out for an action. */

@@ -24,8 +24,10 @@
 
 <script setup lang="ts">
 import { createDialogMachine } from '@monok-ui/core/dialog';
-import { part, useMachine, useTheme } from './internal/shared';
+import { useMachine, usePart, useTheme } from './internal/shared';
 import MkPopup from './mk-popup.vue';
+
+const part = usePart();
 
 export interface MkDialogProps {
   /** Open state. Use with `v-model:open`. */

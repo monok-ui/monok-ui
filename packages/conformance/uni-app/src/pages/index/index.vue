@@ -1,6 +1,6 @@
 <template>
-  <mk-provider :mode="mode" :locale="locale">
-    <view data-testid="scene" class="scene">
+  <mk-provider :design="design" :mode="mode" :locale="locale">
+    <view data-testid="scene" :class="['scene', 'scene-' + design]">
       <block v-if="scene === 'controls'">
         <mk-button @press="add('press')">Send</mk-button>
         <mk-button variant="surface" :action="save" done-label="Saved">Save</mk-button>
@@ -64,6 +64,7 @@ import { onLoad } from '@dcloudio/uni-app';
 import { toast } from '@monok-ui/mp/sfc/toast';
 
 const scene = ref('');
+const design = ref<'solid' | 'glass'>('solid');
 const mode = ref<'light' | 'dark'>('light');
 const locale = ref('en-US');
 const entries = ref<string[]>([]);
@@ -97,6 +98,7 @@ const archive = () => {
 
 onLoad((query) => {
   scene.value = query?.scene ?? 'controls';
+  design.value = query?.design === 'glass' ? 'glass' : 'solid';
   mode.value = query?.mode === 'dark' ? 'dark' : 'light';
   locale.value = query?.locale ?? 'en-US';
 });
@@ -113,6 +115,10 @@ onLoad((query) => {
   padding: 24px;
   background: var(--mk-solid-canvas);
   color: var(--mk-solid-fg-primary);
+}
+.scene-glass {
+  background: var(--mk-glass-canvas);
+  color: var(--mk-glass-fg-primary);
 }
 .scene > .mk-field,
 .scene > mk-select,
