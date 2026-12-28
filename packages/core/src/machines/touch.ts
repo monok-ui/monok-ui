@@ -111,7 +111,9 @@ export function normalizeHexColor(input: string | undefined, fallback = '#007AFF
 export const LIST_INDEX_ITEM_HEIGHT = 14;
 
 export interface ListIndexItem {
+  /** Identifies the section. */
   id: string;
+  /** Letter that is shown. */
   label: string;
 }
 

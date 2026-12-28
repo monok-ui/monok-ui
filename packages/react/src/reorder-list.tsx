@@ -8,10 +8,15 @@ import { isShown, mergePartProps } from './internal/props.js';
 import { useMachine } from './use-machine.js';
 
 export interface ReorderListItem {
+  /** Identifies the row. */
   id: string;
+  /** Main text of the row. */
   label: string;
+  /** Smaller text under the label. */
   description?: string;
+  /** Icon at the start. */
   icon?: React.ReactNode;
+  /** Shows the row, but it cannot be moved. */
   disabled?: boolean;
 }
 

@@ -68,7 +68,7 @@ const isOpen = computed(() => props.open ?? ownOpen.value);
 const pending = ref(false);
 
 function change(open: boolean, reason?: string) {
-  ownOpen.value = open;
+  if (props.open === undefined) ownOpen.value = open;
   emit('update:open', open);
   emit('open-change', open, reason);
 }

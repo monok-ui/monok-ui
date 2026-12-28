@@ -76,7 +76,14 @@ type Rect = { left: number; top: number; width: number; height: number };
 /** Counts up each time the panel has to be placed anew, so that an older measurement is ignored. */
 let placing = 0;
 
-function place(turn = (placing += 1), attempt = 0): void {
+/** Places the panel once it is rendered, unless it closes or changes before that. */
+function schedule(): void {
+  const turn = (placing += 1);
+  void nextTick(() => place(turn));
+}
+
+function place(turn: number, attempt = 0): void {
+  if (turn !== placing || !props.open) return;
   uni
     .createSelectorQuery()
     .in(instance?.proxy)
@@ -88,7 +95,7 @@ function place(turn = (placing += 1), attempt = 0): void {
       const [anchor, content] = result;
       if (turn !== placing || !props.open || !anchor) return;
       if (!content || content.width === 0) {
-        if (attempt < 5) setTimeout(() => turn === placing && place(turn, attempt + 1), 30);
+        if (attempt < 5) setTimeout(() => place(turn, attempt + 1), 30);
         return;
       }
       const { windowWidth, windowHeight } = uni.getSystemInfoSync();
@@ -112,9 +119,9 @@ watch(
   () => props.open,
   (open) => {
     position.value = null;
+    if (open) return schedule();
     placing += 1;
-    if (open) void nextTick(() => place());
-    else touched = null;
+    touched = null;
   },
   { immediate: true }
 );
@@ -122,7 +129,7 @@ watch(
 watch(
   () => props.contentKey,
   () => {
-    if (props.open) void nextTick(() => place());
+    if (props.open) schedule();
   }
 );
 onBeforeUnmount(() => {

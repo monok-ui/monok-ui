@@ -121,9 +121,13 @@ export type SwipeActionsSide = 'leading' | 'trailing';
 export type SwipeActionsOpen = SwipeActionsSide | null;
 
 export interface SwipeActionRef {
+  /** Identifies the action. */
   id: string;
+  /** Text of the action, or its name when it has an icon. */
   label: string;
+  /** Colors the action as a warning. */
   destructive?: boolean;
+  /** Called when the action is chosen, or when a full swipe runs it. */
   onAction: () => void;
 }
 
@@ -578,10 +582,15 @@ export function createSwipeActionsControl(config: {
 /* ActionSheet */
 
 export interface ActionSheetItemRef {
+  /** Identifies the action. */
   id: string;
+  /** Text of the action. */
   label: string;
+  /** Colors the action as a warning. */
   destructive?: boolean;
+  /** Shows the action, but it cannot be chosen. */
   disabled?: boolean;
+  /** Called when the action is chosen. */
   onSelect?: () => void;
 }
 
