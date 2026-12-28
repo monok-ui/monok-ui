@@ -204,7 +204,7 @@
           z-index: -1;
           background: var(--mk-glass-glass-face, transparent);
           mask: linear-gradient(to top, #000 60%, transparent);
-          backdrop-filter: blur(12px);
+          backdrop-filter: var(--mk-glass-blur-regular);
           content: "";
         }
       }

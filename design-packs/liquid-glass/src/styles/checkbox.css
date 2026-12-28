@@ -80,7 +80,7 @@
       cursor: not-allowed;
     }
   }
-  [data-mk-design="glass"] [data-part="native-input"]:focus + :is([data-scope="checkbox"][data-part="control"], [data-scope="switch"][data-part="track"]) {
+  [data-mk-design="glass"] [data-part="native-input"]:focus + [data-scope="checkbox"][data-part="control"] {
     outline: 2px solid var(--mk-glass-accent);
     outline-offset: 2px;
   }

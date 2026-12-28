@@ -66,6 +66,7 @@
       }
       &:active:enabled {
         background: var(--mk-glass-well-strong);
+        color: var(--mk-glass-fg-primary);
         transition-duration: 0s;
       }
       &:disabled {
