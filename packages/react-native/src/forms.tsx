@@ -30,7 +30,7 @@ import { useLook } from './internal/look.js';
 import { getAnimatedView, usePan, usePosition, useSpringStyle } from './internal/motion.js';
 import { AnchoredPopup, useBackButton, usePopupStyles } from './internal/popup.js';
 import { useMonokNative, useRnMachine } from './provider.js';
-import { getRnPrimitives, type RnMeasurable } from './runtime.js';
+import { getDirection, getRnPrimitives, type RnMeasurable } from './runtime.js';
 
 function FieldMessages({ error, description }: { error?: ReactNode; description?: ReactNode }) {
   const { Text } = getRnPrimitives();
@@ -535,7 +535,8 @@ export function Slider({
           onPress={(e: { nativeEvent?: { locationX?: number } }) => {
             const x = e.nativeEvent?.locationX;
             if (typeof x !== 'number' || locked) return;
-            const nextRatio = Math.min(1, Math.max(0, (x - THUMB_WIDTH / 2) / usable));
+            const fromStart = getDirection() < 0 ? trackWidth - x : x;
+            const nextRatio = Math.min(1, Math.max(0, (fromStart - THUMB_WIDTH / 2) / usable));
             haptics?.selection?.();
             send({ type: 'SET', value: ratioToValue(nextRatio), commit: true });
           }}
@@ -560,7 +561,7 @@ export function Slider({
                 end: 0,
                 borderRadius: look.radii.pill,
                 backgroundColor: look.colors.accent,
-                transformOrigin: 'left center',
+                transformOrigin: getDirection() < 0 ? 'right center' : 'left center',
                 transform: [{ scaleX: fillScale.value }],
               }}
             />
@@ -573,7 +574,7 @@ export function Slider({
               start: 0,
               width: THUMB_WIDTH,
               height: THUMB_HEIGHT,
-              transform: [{ translateX: position.value }],
+              transform: [{ translateX: position.along }],
             }}
           >
             <AnimatedView

@@ -110,6 +110,13 @@ export interface RnPrimitives {
   PanResponder?: RnPanResponderLike;
   BackHandler: RnBackHandler;
   Platform: { OS: 'ios' | 'android' | 'web' };
+  I18nManager?: { isRTL?: boolean; getConstants?: () => { isRTL: boolean } };
+}
+
+/** 1 from left to right, -1 from right to left. `start` and `end` follow it, transforms and drags do not. */
+export function getDirection(): 1 | -1 {
+  const { I18nManager } = getRnPrimitives();
+  return (I18nManager?.getConstants?.().isRTL ?? I18nManager?.isRTL) ? -1 : 1;
 }
 
 export class FallbackAnimatedValue implements RnAnimatedValueLike {
@@ -202,6 +209,7 @@ function tryLoadRealReactNative(): RnPrimitives | null {
           AccessibilityInfo: rn.AccessibilityInfo,
           Animated: rn.Animated,
           PanResponder: rn.PanResponder,
+          I18nManager: rn.I18nManager,
           BackHandler: rn.BackHandler ?? FALLBACK_PRIMITIVES.BackHandler,
           Platform: rn.Platform ?? FALLBACK_PRIMITIVES.Platform,
         };

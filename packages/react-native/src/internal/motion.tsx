@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import type { SpringSpec } from '@monok-ui/tokens';
 import type { NativeStyle } from '../design.js';
 import { useMonokNative } from '../provider.js';
-import { getRnPrimitives, type RnAnimatedValueLike, type RnPanGestureState } from '../runtime.js';
+import { getDirection, getRnPrimitives, type RnAnimatedValueLike, type RnPanGestureState } from '../runtime.js';
 
 type Spring = SpringSpec['rn'];
 
@@ -113,6 +113,8 @@ export function SpringPressable({
 export interface Position {
   /** Goes into a `transform` or `opacity`. */
   value: RnAnimatedValueLike | number;
+  /** The same, for a `translateX` that counts from the start of the line. */
+  along: unknown;
   /** Puts it there at once, as while a finger drags it. */
   set: (to: number) => void;
   /** Lets go of it. `done` runs when it has arrived. */
@@ -131,8 +133,12 @@ export function usePosition(initial: number): Position {
     const { Animated } = getRnPrimitives();
     const value = Animated ? new Animated.Value(initial) : undefined;
     let last = initial;
+    const mirrored = getDirection() < 0;
     return {
       value: value ?? initial,
+      along: !mirrored
+        ? (value ?? initial)
+        : (value?.interpolate?.({ inputRange: [-1, 1], outputRange: [1, -1], extrapolate: 'extend' }) ?? -initial),
       set(to) {
         last = to;
         value?.setValue(to);
@@ -160,7 +166,7 @@ export interface PanHandlers {
   /** Leave out to take every drag along the axis. */
   shouldStart?: (gesture: RnPanGestureState) => boolean;
   onStart?: () => void;
-  /** Distance from where the finger went down. */
+  /** Distance from where the finger went down. Along x it grows towards the end of the line. */
   onMove: (distance: number, gesture: RnPanGestureState) => void;
   /** Speed is in pixels per second. */
   onEnd: (distance: number, speed: number) => void;
@@ -173,14 +179,14 @@ export function usePan(handlers: PanHandlers): Record<string, unknown> {
   return useMemo(() => {
     const { PanResponder } = getRnPrimitives();
     if (!PanResponder) return {};
-    const along = (it: RnPanGestureState) => (latest.current.axis === 'x' ? it.dx : it.dy);
+    const along = (it: RnPanGestureState) => (latest.current.axis === 'x' ? it.dx * getDirection() : it.dy);
     const across = (it: RnPanGestureState) => (latest.current.axis === 'x' ? it.dy : it.dx);
     const starts = (_event: unknown, it: RnPanGestureState) =>
       Math.abs(along(it)) > 6 &&
       Math.abs(along(it)) > Math.abs(across(it)) &&
       (latest.current.shouldStart?.(it) ?? true);
     const end = (_event: unknown, it: RnPanGestureState) =>
-      latest.current.onEnd(along(it), ((latest.current.axis === 'x' ? it.vx : it.vy) ?? 0) * 1000);
+      latest.current.onEnd(along(it), ((latest.current.axis === 'x' ? (it.vx ?? 0) * getDirection() : it.vy) ?? 0) * 1000);
     return PanResponder.create({
       onMoveShouldSetPanResponder: starts,
       onMoveShouldSetPanResponderCapture: starts,

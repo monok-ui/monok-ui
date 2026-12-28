@@ -214,6 +214,7 @@ export function SwipeActions({
   );
   const startOffsetRef = useRef(0);
   const draggingRef = useRef(false);
+  const [attempt, setAttempt] = useState(0);
 
   const setOpen = useCallback(
     (next: SwipeActionsOpen) => {
@@ -250,7 +251,7 @@ export function SwipeActions({
     } else {
       translateX.settle(0);
     }
-  }, [currentOpen, leadingWidth, trailingWidth, translateX, coordinator, rowId, open, onOpenChange]);
+  }, [currentOpen, leadingWidth, trailingWidth, translateX, coordinator, rowId, open, onOpenChange, attempt]);
 
   const panHandlers = usePan({
     axis: 'x',
@@ -303,6 +304,8 @@ export function SwipeActions({
 
       setOpen(next);
       translateX.settle(next === 'leading' ? leadingWidth : next === 'trailing' ? -trailingWidth : 0);
+      // The app may keep the old state. Then nothing else moves the row back.
+      setAttempt((count) => count + 1);
     },
   });
 
@@ -398,7 +401,7 @@ export function SwipeActions({
         }}
         style={{
           backgroundColor: colors.content,
-          transform: [{ translateX: translateX.value }],
+          transform: [{ translateX: translateX.along }],
         }}
       >
         {children}

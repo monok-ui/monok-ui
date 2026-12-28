@@ -382,7 +382,7 @@ export function MessageBar({
     if (!keyboard) return setCovered(0);
     layerRef.current?.measureInWindow?.((_x, top, _width, height) =>
       barRef.current?.measureInWindow?.((_left, y, _barWidth, barHeight) =>
-        setCovered(Math.max(0, y + barHeight + 8 - (top + height - keyboard)))
+        setCovered((moved) => Math.max(0, y + moved + barHeight + 8 - (top + height - keyboard)))
       )
     );
   }, [keyboard, layerRef]);

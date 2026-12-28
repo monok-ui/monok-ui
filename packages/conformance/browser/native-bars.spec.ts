@@ -180,6 +180,48 @@ const axeScenes: Record<string, string | null> = {
   notification: 'button',
 };
 
+test.describe('from right to left', () => {
+  const drag = async (page: Page, from: { x: number; y: number }, dx: number) => {
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    await page.mouse.move(from.x + dx, from.y, { steps: 8 });
+    await page.mouse.up();
+  };
+  const middle = async (locator: ReturnType<Page['locator']>) => {
+    const box = (await locator.boundingBox())!;
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  };
+
+  test('the tab bar starts at the right, and its selection follows the finger', async ({ page }) => {
+    await openScene(page, 'tab-bar', '&dir=rtl');
+    const home = await middle(page.getByRole('tab', { name: 'Home' }));
+    const explore = await middle(page.getByRole('tab', { name: 'Explore' }));
+    expect(home.x).toBeGreaterThan(explore.x);
+    await drag(page, home, explore.x - home.x);
+    await expect(page.getByTestId('active-tab')).toHaveText('Active: explore');
+  });
+
+  test('a row opens its last actions to the right', async ({ page }) => {
+    await openScene(page, 'swipe-actions', '&dir=rtl');
+    const row = await middle(page.getByText('Weekly update'));
+    await drag(page, row, 100);
+    const flag = page.getByRole('button', { name: 'Flag' });
+    expect((await middle(flag)).x).toBeLessThan(row.x);
+    await flag.click();
+    await expect(log(page)).toHaveText('flag-1');
+  });
+
+  test('the sidebar comes from the right and leaves to the right', async ({ page }) => {
+    await openScene(page, 'sidebar', '&dir=rtl');
+    await page.getByRole('button', { name: 'Open Menu' }).click();
+    const sidebar = page.getByRole('dialog', { name: 'Navigation' });
+    await expect(sidebar.getByRole('button', { name: 'Drafts' })).toBeInViewport();
+    await sidebar.getByRole('button', { name: 'Drafts' }).hover();
+    await drag(page, await middle(sidebar.getByText('Workspace')), 220);
+    await expect(sidebar).toHaveCount(0);
+  });
+});
+
 for (const [scene, opener] of Object.entries(axeScenes)) {
   test(`axe light mode: ${scene}`, async ({ page }) => {
     await openScene(page, scene, '&mode=light');

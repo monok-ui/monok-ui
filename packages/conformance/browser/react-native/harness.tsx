@@ -31,8 +31,10 @@ const backHandlers: Array<() => boolean> = [];
 (window as unknown as { pressBack: () => void }).pressBack = () => {
   for (const handler of backHandlers.slice().reverse()) if (handler()) return;
 };
+const rtl = new URLSearchParams(location.search).get('dir') === 'rtl';
 setRnPrimitives({
   ...RN,
+  I18nManager: { getConstants: () => ({ isRTL: rtl }) },
   BackHandler: {
     addEventListener: (_event: string, handler: () => boolean) => {
       backHandlers.push(handler);
@@ -185,11 +187,14 @@ const Scene = scenes[params.get('scene') ?? 'controls']!;
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <MonokNativeProvider design={design} mode={(params.get('mode') as 'light' | 'dark') ?? 'light'} locale={params.get('locale') ?? 'en-US'}>
-      <View testID="scene" style={{ flex: 1, padding: 24, gap: 14 }}>
-        <Scene />
-      </View>
-      <Toaster />
-    </MonokNativeProvider>
+    {/* `dir` does here what the system's setting does on a device. */}
+    <View {...({ dir: rtl ? 'rtl' : 'ltr' } as object)} style={{ flex: 1 }}>
+      <MonokNativeProvider design={design} mode={(params.get('mode') as 'light' | 'dark') ?? 'light'} locale={params.get('locale') ?? 'en-US'}>
+        <View testID="scene" style={{ flex: 1, padding: 24, gap: 14 }}>
+          <Scene />
+        </View>
+        <Toaster />
+      </MonokNativeProvider>
+    </View>
   </React.StrictMode>
 );

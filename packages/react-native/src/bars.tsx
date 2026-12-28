@@ -6,7 +6,7 @@ import { getAnimatedView, usePan, usePosition } from './internal/motion.js';
 import { Bar, EdgeLayer } from './internal/popup.js';
 import type { NativeStyle } from './design.js';
 import { useMonokNative, useRnMachine } from './provider.js';
-import { getRnPrimitives, type RnAnimatedValueLike } from './runtime.js';
+import { getDirection, getRnPrimitives, type RnAnimatedValueLike } from './runtime.js';
 
 const EDGE_STRIPS: ReadonlyArray<readonly [number, number]> = [
   [1, 0.14],
@@ -238,7 +238,7 @@ export function NavigationBar({
             marginTop: 4,
             opacity: largeOpacity,
             transform: [{ scale: largeScale }],
-            transformOrigin: 'left center',
+            transformOrigin: getDirection() < 0 ? 'right center' : 'left center',
           }}
         >
           {typeof title === 'string' || typeof title === 'number' ? (
@@ -498,6 +498,7 @@ export function TabBar({
   const maxX = Math.max(0, tabWidth * Math.max(0, items.length - 1));
 
   const pillX = usePosition(0);
+  const [attempt, setAttempt] = useState(0);
   const placedRef = useRef(false);
   const dragStartRef = useRef(0);
   const draggingRef = useRef(false);
@@ -511,7 +512,7 @@ export function TabBar({
     } else {
       pillX.settle(target);
     }
-  }, [activeIndex, tabWidth, pillX]);
+  }, [activeIndex, tabWidth, pillX, attempt]);
 
   const selectIndex = (index: number, fromTap: boolean) => {
     const item = items[index];
@@ -525,6 +526,8 @@ export function TabBar({
     if (value === undefined) setOwn(item.value);
     onValueChange?.(item.value);
     pillX.settle(index * tabWidth);
+    // The app may keep the old tab. Then nothing else moves the pill back.
+    setAttempt((count) => count + 1);
   };
 
   const panHandlers = usePan({
@@ -591,7 +594,7 @@ export function TabBar({
               width: tabWidth,
               borderRadius: radii.pill,
               backgroundColor: colors.well,
-              transform: [{ translateX: pillX.value }],
+              transform: [{ translateX: pillX.along }],
             }}
           />
         ) : null}

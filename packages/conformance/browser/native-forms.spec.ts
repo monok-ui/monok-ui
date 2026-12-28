@@ -43,6 +43,17 @@ test('Slider updates value on track tap and drag', async ({ page }) => {
   await expect(log(page)).toHaveText(/^commit:\d+$/);
 });
 
+test('Slider grows to the left from right to left', async ({ page }) => {
+  await openScene(page, 'forms-slider', '&dir=rtl');
+  const slider = page.getByRole('slider', { name: 'Volume' });
+  const box = (await slider.boundingBox())!;
+  await page.mouse.move(box.x + box.width * 0.7, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.3, box.y + box.height / 2, { steps: 40 });
+  await page.mouse.up();
+  await expect(log(page)).toHaveText('commit:70');
+});
+
 test('DatePicker opens calendar, picks a day, and closes', async ({ page }) => {
   await openScene(page, 'forms-date');
   await page.getByRole('combobox', { name: 'Start date' }).click();

@@ -569,6 +569,8 @@ export function createNotificationControl(config: {
 
     if (!wasDragging) return;
     suppressClick = moved;
+    // The click of this drag comes at once. A later one, such as from the keyboard, is meant.
+    setTimeout(() => (suppressClick = false), 0);
     const dy = event.clientY - startY;
     const elapsed = event.timeStamp - startTime;
     const height = rootEl.offsetHeight || 64;

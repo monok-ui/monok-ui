@@ -422,6 +422,8 @@ export function createSwipeActionsControl(config: {
 
     if (!wasDragging) return;
     suppressClick = moved;
+    // The click of this drag comes at once. A later one, such as from the keyboard, is meant.
+    setTimeout(() => (suppressClick = false), 0);
 
     setButtonTransitions(false);
     const velocity = computeVelocity(event.timeStamp);

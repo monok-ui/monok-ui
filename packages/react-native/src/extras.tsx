@@ -1,4 +1,4 @@
-import React, { cloneElement, isValidElement, useCallback, useMemo, useRef, useState, type ReactElement, type ReactNode } from 'react';
+import React, { useEffect, cloneElement, isValidElement, useCallback, useMemo, useRef, useState, type ReactElement, type ReactNode } from 'react';
 import {
   buildListIndexEntries,
   DEFAULT_COLOR_SWATCHES,
@@ -9,7 +9,7 @@ import {
 import type { NativeStyle } from './design.js';
 import { ChevronLeftIcon, ChevronRightIcon, CrossIcon, PlusIcon } from './internal/icons.js';
 import { useLook } from './internal/look.js';
-import { SpringPressable, usePosition, useSpringStyle } from './internal/motion.js';
+import { getAnimatedView, SpringPressable, usePosition } from './internal/motion.js';
 import { AnchoredPopup, Bar, FILL, Portal, useBackButton } from './internal/popup.js';
 import { useMonokNative } from './provider.js';
 import { getRnPrimitives, type RnMeasurable } from './runtime.js';
@@ -335,10 +335,15 @@ export function Fab({
   const align =
     position === 'bottom-start' ? 'flex-start' : position === 'bottom-center' ? 'center' : 'flex-end';
 
-  const iconStyle = useSpringStyle(
-    { transform: [{ rotate: isOpen ? 45 : 0 }] },
-    tokens.motion.open?.rn
-  );
+  const AnimatedView = getAnimatedView();
+  const turn = usePosition(0);
+  useEffect(() => turn.settle(isOpen ? 1 : 0), [isOpen, turn]);
+  const rotate =
+    typeof turn.value === 'object' && turn.value.interpolate
+      ? turn.value.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '45deg'] })
+      : isOpen
+        ? '45deg'
+        : '0deg';
 
   const content = (
     <View
@@ -429,9 +434,9 @@ export function Fab({
           boxShadow: '0 6px 18px rgba(0, 0, 0, 0.2)',
         }}
       >
-        <View style={{ width: 24, height: 24, alignItems: 'center', justifyContent: 'center', ...iconStyle }}>
+        <AnimatedView style={{ width: 24, height: 24, alignItems: 'center', justifyContent: 'center', transform: [{ rotate }] }}>
           {icon ?? <PlusIcon color={look.colors.onAction} size={22} />}
-        </View>
+        </AnimatedView>
         {extended ? (
           <Text style={{ ...look.type.title, fontSize: 15, color: look.colors.onAction }}>
             {label}

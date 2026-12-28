@@ -19,7 +19,6 @@
       <view
         v-else
         :class="part('list-index', 'letter', { active: entry.index === activeIndex })"
-        @tap.stop="selectIndex(entry.index)"
       >
         {{ entry.item.label }}
       </view>

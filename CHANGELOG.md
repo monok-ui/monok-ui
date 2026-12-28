@@ -13,6 +13,7 @@ Liquid Glass follows the finger with `enableGlassMotion()` from `@monok-ui/desig
 - Toolbar takes groups of buttons, `items={[[…], 'spacer', […]]}`, and calls `onSelect` instead of `onAction`. It has no `toggleMode` and no `orientation`.
 - SearchField takes `value` and `onValueChange`, and keeps no recent searches.
 - ActionSheet is a dialog with a `trigger`, and its items have `onSelect`.
+- In `@monok-ui/design-liquid-glass`, `toolbar.css` is now `bars.css`.
 
 ### iOS components for React Native and uni-app
 The components above also exist for React Native and uni-app, in both designs, with the same names and props. uni-app has no ScrollEdge and no EditMenu. Both platforms are `experimental`.

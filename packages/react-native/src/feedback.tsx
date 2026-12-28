@@ -15,7 +15,7 @@ import { getAnimatedView, usePan, usePosition } from './internal/motion.js';
 import { EdgeLayer, Panel, usePopupStyles } from './internal/popup.js';
 import type { NativeStyle } from './design.js';
 import { useMonokNative, useRnMachine } from './provider.js';
-import { getRnPrimitives } from './runtime.js';
+import { getDirection, getRnPrimitives } from './runtime.js';
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
@@ -113,7 +113,7 @@ export function PageControl({
         if (draggedRef.current || safeCount <= 1) return;
         const x = event?.nativeEvent?.locationX;
         if (typeof x === 'number' && width > 0) {
-          emit(x < width / 2 ? activePage - 1 : activePage + 1);
+          emit((x - width / 2) * getDirection() < 0 ? activePage - 1 : activePage + 1);
         } else {
           emit(activePage + 1);
         }

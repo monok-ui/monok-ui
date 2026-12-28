@@ -167,8 +167,11 @@ function selectValue(value: string) {
   }
 }
 
+/** When the last drag ended. The platform may still report a tap for the same finger. */
+let draggedAt = 0;
+
 function onTap(item: MkTabBarItem) {
-  if (dragging.value || item.disabled) return;
+  if (dragging.value || item.disabled || Date.now() - draggedAt < 100) return;
   selectValue(item.value);
 }
 
@@ -229,6 +232,7 @@ function onTouchEnd() {
   }
   const target = props.items[underIndex.value];
   dragging.value = false;
+  draggedAt = Date.now();
   underIndex.value = -1;
   axis = 'pending';
   if (target && !target.disabled) selectValue(target.value);

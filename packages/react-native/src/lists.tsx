@@ -7,7 +7,7 @@ import { FILL, Panel, Portal, useBackButton, useModal, usePopupStyles } from './
 import { SwipeListContext, type SwipeListCoordinator } from './internal/swipe-context.js';
 import type { NativeStyle } from './design.js';
 import { useMonokNative } from './provider.js';
-import { getRnPrimitives } from './runtime.js';
+import { getDirection, getRnPrimitives } from './runtime.js';
 
 export interface ListProps {
   /** Small text above the rows. Also names the list when it is a string. */
@@ -341,7 +341,7 @@ function SidebarContent({
 
   const panHandlers = usePan({
     axis: 'x',
-    shouldStart: (gesture) => (side === 'start' ? gesture.dx < 0 : gesture.dx > 0),
+    shouldStart: (gesture) => gesture.dx * getDirection() * (side === 'start' ? 1 : -1) < 0,
     onMove: (distance) => {
       const clamped =
         side === 'start'
@@ -396,7 +396,7 @@ function SidebarContent({
           [side === 'start' ? 'start' : 'end']: 8,
           width: SIDEBAR_WIDTH,
           maxWidth: '82%',
-          transform: [{ translateX: translateX.value }],
+          transform: [{ translateX: translateX.along }],
         }}
       >
         <Panel
