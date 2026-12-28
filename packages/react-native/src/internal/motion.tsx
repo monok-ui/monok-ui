@@ -45,7 +45,16 @@ export function useSpringStyle(style: NativeStyle, spring: Spring | undefined): 
       else moveTo(known.value, to, spring!);
     }
   });
-  useEffect(() => () => values.forEach(({ value }) => value.stopAnimation?.()), [values]);
+  useEffect(
+    () => () => {
+      for (const known of values.values()) {
+        known.value.stopAnimation?.();
+        // If the view comes back, as in StrictMode, it moves on from where it is.
+        known.to = Number.NaN;
+      }
+    },
+    [values]
+  );
   if (!moves) return style;
   return { ...style, transform: steps.map(([name]) => ({ [name]: values.get(name)!.value })) };
 }

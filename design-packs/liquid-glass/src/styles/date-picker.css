@@ -165,6 +165,11 @@
       background: Highlight;
       color: HighlightText;
       forced-color-adjust: none;
+
+      &:focus-visible {
+        outline: 2px solid CanvasText;
+        outline-offset: 2px;
+      }
     }
   }
 }

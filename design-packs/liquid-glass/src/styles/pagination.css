@@ -58,6 +58,9 @@
     &:is([data-part="prev"], [data-part="next"]) {
       color: var(--mk-glass-action-text);
 
+      &:active:not([aria-disabled="true"]) {
+        color: var(--mk-glass-fg-primary);
+      }
       &:dir(rtl) svg {
         transform: scaleX(-1);
       }

@@ -1877,6 +1877,28 @@ const hardestGlass = `
   [data-mk-design="glass"][data-mk-mode="dark"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"], [data-scope="notification"][data-part="root"], [data-scope="tip"][data-part="panel"]:not([data-inline]), [data-scope="edit-menu"][data-part="bar"]) { --mk-glass-glass-face: rgb(0 70 70); }
 `;
 
+test('Liquid Glass has a curve for browsers without linear(), and never needs :dir()', async ({ page }) => {
+  test.skip(design !== 'glass', 'only Liquid Glass has springs');
+  await openScene(page, 'button');
+  const { curves, withDir } = await page.evaluate(() => {
+    const rules: CSSStyleRule[] = [];
+    const collect = (list: CSSRuleList, inSupports: boolean) => {
+      for (const rule of Array.from(list)) {
+        if (rule instanceof CSSStyleRule && !inSupports) rules.push(rule);
+        else if ('cssRules' in rule) collect((rule as CSSGroupingRule).cssRules, inSupports || rule instanceof CSSSupportsRule);
+      }
+    };
+    for (const sheet of Array.from(document.styleSheets)) collect(sheet.cssRules, false);
+    return {
+      curves: rules.map((rule) => rule.style.getPropertyValue('--mk-glass-spring-press').trim()).filter(Boolean),
+      withDir: rules.filter((rule) => rule.selectorText.includes(':dir(')).map((rule) => rule.selectorText),
+    };
+  });
+  expect(curves.length).toBeGreaterThan(0);
+  expect(curves.every((curve) => curve.startsWith('cubic-bezier'))).toBe(true);
+  expect(withDir).toEqual([]);
+});
+
 for (const [scene, opener] of Object.entries(openers)) {
   for (const mode of ['light', 'dark']) {
     test(`axe finds no violations: ${scene}, ${mode}`, async ({ page }) => {

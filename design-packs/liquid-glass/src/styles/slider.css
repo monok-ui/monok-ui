@@ -132,9 +132,20 @@
       scale: 1;
     }
   }
+  @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+    [data-mk-design="glass"] [data-scope="slider"][data-part="control"]:active:enabled::-webkit-slider-thumb {
+      background: var(--mk-glass-knob);
+    }
+    [data-mk-design="glass"] [data-scope="slider"][data-part="control"]:active:enabled::-moz-range-thumb {
+      background: var(--mk-glass-knob);
+    }
+  }
   @media (forced-colors: active) {
     [data-mk-design="glass"] [data-scope="slider"][data-part="control"] {
       --mk-slider-track: CanvasText;
+      --mk-glass-knob: ButtonFace;
+      --mk-glass-glass-edge: CanvasText;
+      --mk-glass-accent: Highlight;
       forced-color-adjust: none;
     }
   }
