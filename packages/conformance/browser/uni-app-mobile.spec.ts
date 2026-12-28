@@ -236,6 +236,7 @@ test('Slider reports the new value when a touch ends at once', async ({ page }) 
   });
   await expect(page.getByRole('slider', { name: 'Volume' })).toHaveAttribute('aria-valuenow', '75');
   await expect(log(page)).toHaveText('volume:75');
+  await expect(page.getByTestId('changes')).toHaveText('1');
 });
 
 test('PinInput replaces a full cell, and NumberInput keeps its number when emptied', async ({ page }) => {
@@ -262,4 +263,132 @@ test('Extra form, display, and navigation controls work', async ({ page }) => {
   await expect(page.getByText('First details')).toBeVisible();
   await page.getByRole('button', { name: 'Next page' }).tap();
   await expect(log(page)).toContainText('page:2');
+});
+
+test('AlertDialog keeps the question open until its action works', async ({ page }) => {
+  await openScene(page, 'alert-dialog');
+  const dialog = page.getByRole('alertdialog', { name: 'Delete this project?' });
+  await page.getByRole('button', { name: 'Delete project' }).tap();
+  await expect(dialog).toBeVisible();
+  await expectNoSpill(page);
+  await page.touchscreen.tap(200, 20);
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole('button', { name: 'Cancel' }).tap();
+  await expect(dialog).toHaveCount(0);
+  await page.getByRole('button', { name: 'Delete project' }).tap();
+  await dialog.getByRole('button', { name: 'Delete' }).tap();
+  await expect(dialog.getByRole('button', { name: 'Cancel' })).toHaveAttribute('aria-disabled', 'true');
+  await expect(log(page)).toContainText('failed');
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole('button', { name: 'Delete' }).tap();
+  await expect(dialog).toHaveCount(0);
+  await expect(log(page)).toHaveText('true:|false:close-trigger|true:|confirm|failed|confirm|false:programmatic');
+});
+
+async function hold(page: Page, text: string): Promise<void> {
+  const box = (await page.getByText(text).boundingBox())!;
+  const client = await page.context().newCDPSession(page);
+  const touchPoints = [{ x: box.x + 60, y: box.y + box.height / 2 }];
+  await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints });
+  await page.waitForTimeout(500);
+  await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+}
+
+test('ContextMenu opens on a long press, and not on a tap', async ({ page }) => {
+  await openScene(page, 'context-menu');
+  await page.getByText('Hold report.pdf').tap();
+  await expect(page.getByRole('menu')).toHaveCount(0);
+  await hold(page, 'Hold nothing');
+  await expect(page.getByRole('menu')).toHaveCount(0);
+  await hold(page, 'Hold report.pdf');
+  await expect(page.getByRole('menu')).toBeVisible();
+  await expectNoSpill(page);
+  await page.getByRole('menuitem', { name: 'Share' }).tap();
+  await page.getByRole('menuitem', { name: 'Copy link' }).tap();
+  await expect(page.getByRole('menu')).toHaveCount(0);
+  await hold(page, 'Hold report.pdf');
+  await expect(page.getByRole('menuitem', { name: 'Rename' })).toBeVisible();
+  await page.touchscreen.tap(200, 500);
+  await expect(page.getByRole('menu')).toHaveCount(0);
+  await expect(log(page)).toHaveText('tap|open:true|copy-link|open:false|open:true|open:false');
+});
+
+test('DatePicker picks a day, and leaves closed days alone', async ({ page }) => {
+  // A forced tap does not wait for the sheet to slide in.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openScene(page, 'date-picker');
+  await expect(page.getByRole('alert')).toHaveText('Choose a day');
+  await page.getByRole('button', { name: /^End/ }).tap({ force: true });
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  const field = page.getByRole('button', { name: /^Start/ });
+  await expect(field).toContainText('Jun 15, 2026');
+  await field.tap();
+  const calendar = page.getByRole('dialog', { name: 'Start' });
+  await expect(calendar.getByText('June 2026')).toBeVisible();
+  await expectNoSpill(page);
+  await expect(calendar.getByRole('button', { name: 'Monday, June 15, 2026' })).toHaveAttribute('aria-pressed', 'true');
+  for (const closed of ['Wednesday, June 17, 2026', 'Tuesday, June 9, 2026', 'Previous month']) {
+    await calendar.getByRole('button', { name: closed }).tap({ force: true });
+  }
+  await expect(calendar.getByText('June 2026')).toBeVisible();
+  await calendar.getByRole('button', { name: 'Next month' }).tap();
+  await expect(calendar.getByText('July 2026')).toBeVisible();
+  await calendar.getByRole('button', { name: 'Thursday, July 2, 2026' }).tap();
+  await expect(calendar).toHaveCount(0);
+  await expect(field).toContainText('Jul 2, 2026');
+  await expect(log(page)).toHaveText('2026-07-02');
+});
+
+test('FileUpload adds, turns away and removes files', async ({ page }) => {
+  await openScene(page, 'file-upload');
+  const file = (name: string, size = 10) => ({ name, mimeType: 'text/plain', buffer: Buffer.alloc(size) });
+  const pick = async (files: ReturnType<typeof file>[]) => {
+    const [chooser] = await Promise.all([
+      page.waitForEvent('filechooser'),
+      page.getByRole('button', { name: 'Files, Choose files' }).tap(),
+    ]);
+    await chooser.setFiles(files);
+  };
+  await pick([file('a.txt'), file('big.txt', 2000)]);
+  await expect(page.getByText('big.txt is too large')).toBeVisible();
+  await expect(page.getByRole('listitem')).toHaveCount(1);
+  await expectNoSpill(page);
+  await pick([file('b.txt')]);
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Files, Choose files' })).toHaveAttribute('aria-disabled', 'true');
+  await page.getByRole('button', { name: 'Remove a.txt' }).tap();
+  await expect(page.getByRole('listitem')).toHaveCount(1);
+  await expect(log(page)).toHaveText('files:a.txt|no:size|files:a.txt+b.txt|files:b.txt');
+});
+
+test('Table sorts, selects, and shows when it is empty or loading', async ({ page }) => {
+  await openScene(page, 'table');
+  await expectNoSpill(page);
+  const table = page.getByRole('table', { name: 'Team' });
+  const names = table.locator(`.mk-${design}-table__body .mk-${design}-table__row`);
+  await expect(names).toHaveText([/Cleo/, /Ada/, /Ben/]);
+  await table.getByRole('button', { name: 'Name' }).tap();
+  await expect(names).toHaveText([/Ada/, /Ben/, /Cleo/]);
+  await expect(table.getByRole('columnheader', { name: 'Name' })).toHaveAttribute('aria-sort', 'ascending');
+  await table.getByRole('checkbox', { name: 'Select row 2' }).tap();
+  await expect(table.getByRole('checkbox', { name: 'Select all' })).toHaveAttribute('aria-checked', 'mixed');
+  await table.getByRole('checkbox', { name: 'Select all' }).tap();
+  await expect(names.locator('[aria-checked="true"]')).toHaveCount(3);
+  await expect(log(page)).toHaveText('name:asc|keys:Ben|keys:Ada+Ben+Cleo');
+  await expect(page.getByText('Nobody yet')).toBeVisible();
+  await expect(page.getByText('Loading...')).toBeVisible();
+});
+
+test('Breadcrumb, EmptyState and Separator', async ({ page }) => {
+  await openScene(page, 'structure');
+  await expectNoSpill(page);
+  await expect(page.getByRole('link')).toHaveText(['Home']);
+  await page.getByRole('button', { name: 'Show 3 more items' }).tap();
+  await expect(page.getByRole('link')).toHaveText(['Home', 'Teams', 'Design', 'Files']);
+  await page.getByRole('link', { name: 'Design' }).tap();
+  await expect(page.locator('[aria-current="page"]')).toHaveText('Report');
+  await expect(page.getByRole('heading', { name: 'No projects' })).toBeVisible();
+  await page.getByRole('button', { name: 'New project' }).tap();
+  await expect(page.getByRole('separator')).toHaveCount(1);
+  await expect(log(page)).toHaveText('2:Design|create');
 });

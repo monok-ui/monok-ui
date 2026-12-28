@@ -53,7 +53,9 @@
         "mk-masked-value", "mk-queue-status", "mk-rollback-banner", "mk-billing-cycle-card",
         "mk-page-slice", "mk-api-rate-limit-card", "mk-team-seat-meter",
         "mk-quota-ratio", "mk-audit-export-card", "mk-ci-build-row",
-        "mk-duration-badge", "mk-secret-rotation-row", "mk-domain-verify-card"
+        "mk-duration-badge", "mk-secret-rotation-row", "mk-domain-verify-card",
+        "mk-alert-dialog", "mk-context-menu", "mk-date-picker", "mk-file-upload", "mk-table",
+        "mk-breadcrumb", "mk-empty-state", "mk-separator"
       ]
     },
     {

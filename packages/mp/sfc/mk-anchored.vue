@@ -1,5 +1,13 @@
 <template>
-  <view :id="anchorId" class="mk-anchor" style="display: inline-block" @tap="onTap" @longpress="emit('hold')">
+  <view
+    :id="anchorId"
+    class="mk-anchor"
+    :style="block ? 'display: block' : 'display: inline-block'"
+    @tap="onTap"
+    @longpress="onHold"
+    @touchstart="onTouch"
+    @touchend="onRelease"
+  >
     <slot name="trigger" />
   </view>
   <mk-popup
@@ -21,13 +29,19 @@ import { computed, getCurrentInstance, nextTick, ref, watch } from 'vue';
 import { computeFloatingPosition, type FloatingAlign, type FloatingSide } from '@monok-ui/core/positioner';
 import MkPopup from './mk-popup.vue';
 
-/** Building block of popover and tooltip: a panel placed next to its trigger. */
+/** Building block of popover, tooltip and context menu: a panel placed next to its trigger. */
 export interface MkAnchoredProps {
   open: boolean;
   side?: FloatingSide;
   align?: FloatingAlign;
   tooltip?: boolean;
   label?: string;
+  /** The trigger fills the width, like a row of a list. */
+  block?: boolean;
+  /** Places the panel at the finger instead of next to the trigger. */
+  atTouch?: boolean;
+  /** The panel is placed again when this changes, for content of another size. */
+  contentKey?: string;
 }
 
 const props = withDefaults(defineProps<MkAnchoredProps>(), {
@@ -35,6 +49,9 @@ const props = withDefaults(defineProps<MkAnchoredProps>(), {
   align: 'start',
   tooltip: false,
   label: undefined,
+  block: false,
+  atTouch: false,
+  contentKey: '',
 });
 const emit = defineEmits<{ (e: 'press'): void; (e: 'hold'): void; (e: 'dismiss'): void }>();
 
@@ -47,6 +64,11 @@ const position = ref<{ x: number; y: number } | null>(null);
 const style = computed(() =>
   position.value ? `left:${position.value.x}px;top:${position.value.y}px` : 'left:0;top:0;opacity:0'
 );
+
+let touched: { clientX: number; clientY: number } | null = null;
+const onTouch = (event: TouchEvent) => {
+  touched = event.touches[0] ?? null;
+};
 
 type Rect = { left: number; top: number; width: number; height: number };
 
@@ -68,7 +90,10 @@ function place(attempt = 0): void {
       const { windowWidth, windowHeight } = uni.getSystemInfoSync();
       const frame = props.tooltip ? { x: 20, y: 14 } : { x: 12, y: 12 };
       const { x, y } = computeFloatingPosition({
-        anchor: { x: anchor.left, y: anchor.top, width: anchor.width, height: anchor.height },
+        anchor:
+          props.atTouch && touched
+            ? { x: touched.clientX, y: touched.clientY, width: 0, height: 0 }
+            : { x: anchor.left, y: anchor.top, width: anchor.width, height: anchor.height },
         floating: { width: content.width + frame.x, height: content.height + frame.y },
         viewport: { width: windowWidth, height: windowHeight },
         side: props.side,
@@ -88,5 +113,20 @@ watch(
   { immediate: true }
 );
 
+watch(
+  () => props.contentKey,
+  () => void nextTick(() => place())
+);
+
 const onTap = () => emit('press');
+let held = false;
+const onHold = () => {
+  held = true;
+  emit('hold');
+};
+/** Without this, a browser counts lifting the finger as a tap on what has just opened. */
+const onRelease = (event: TouchEvent) => {
+  if (held && props.open) event.preventDefault?.();
+  held = false;
+};
 </script>

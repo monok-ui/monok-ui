@@ -346,6 +346,9 @@ test.describe('FileUpload', () => {
     await expect(page.getByText('notes.pdf is not an accepted type')).toBeVisible();
     await expect(items).toHaveCount(1);
     expect(await input.evaluate((element: HTMLInputElement) => [...element.files!].map(({ name }) => name))).toEqual(['b.png']);
+    await input.setInputFiles([file('c.txt'), file('big.txt', 2000)]);
+    await expect(items).toHaveCount(2);
+    await expect(page.getByText('big.txt is too large')).toBeVisible();
   });
 
   test('takes dropped files', async ({ page }) => {

@@ -29,12 +29,24 @@ function toClasses(selector: string, design: string): string | null {
   return UNSUPPORTED.test(converted) ? null : converted;
 }
 
+/** `a:is(b, c)` as `ab, ac`, because mini-programs cannot be relied on to know `:is()`. */
+function expandIs(css: string): string {
+  // An option may hold one more pair of brackets, as in `:is(a:not(b), c)`.
+  const rule = /([^{}();,]*):is\(((?:[^()]|\([^()]*\))*)\)([^{}(),]*(?:\([^()]*\)[^{}(),]*)*)(?=[,{])/;
+  let out = css;
+  for (let match = rule.exec(out); match; match = rule.exec(out)) {
+    const [all, before, options, after] = match as unknown as [string, string, string, string];
+    out = out.replace(all, () => options.split(/,(?![^()]*\))/).map((it) => `${before}${it.trim()}${after}`).join(','));
+  }
+  return out;
+}
+
 /**
  * Mini-program stylesheet. Rules are flattened out of cascade layers and matched by class,
  * because components there are isolated and cannot be reached through ancestors or attributes.
  */
 export function toWxss(css: string, design = 'solid'): string {
-  const sheet = postcss.parse(css);
+  const sheet = postcss.parse(expandIs(css));
   sheet.walkAtRules('media', (rule) => {
     if (DROPPED_MEDIA.test(rule.params)) rule.remove();
   });

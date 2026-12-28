@@ -3,28 +3,39 @@
  * A control turns a machine snapshot into attributes and event handlers for each part.
  * Adapters render the parts, and bind `bindFloating` and the overlay layer while the popup is open.
  */
-import type {
-  ComboboxEvent,
-  ComboboxOption,
-  ComboboxSnapshot,
-  DialogEvent,
-  DialogSnapshot,
-  MenuEvent,
-  MenuItemSpec,
-  MenuSnapshot,
-  PopoverEvent,
-  PopoverSnapshot,
-  SelectEvent,
-  SelectOptionSpec,
-  SelectSnapshot,
-  TooltipEvent,
-  TooltipSnapshot,
+import {
+  isActionEntry,
+  isSubmenuEntry,
+  type ComboboxEvent,
+  type ComboboxOption,
+  type ComboboxSnapshot,
+  type DialogEvent,
+  type DialogSnapshot,
+  type MenuEvent,
+  type MenuItemSpec,
+  type MenuLevel,
+  type MenuSnapshot,
+  type MenuSubmenuEntrySpec,
+  type PopoverEvent,
+  type PopoverSnapshot,
+  type SelectEvent,
+  type SelectOptionSpec,
+  type SelectSnapshot,
+  type TooltipEvent,
+  type TooltipSnapshot,
 } from '@monok-ui/core';
 import { connectDialog } from './connectors.js';
 import { connectField, type FieldParts, type FieldView } from './field.js';
 import { scrollItemIntoList } from './floating.js';
 import { isImeComposing, type CanonicalEvents, type DomPartProps } from './normalize.js';
 import { getOverlayManager, type OverlayLayerConfig } from './overlay-manager.js';
+
+export {
+  menuLevelActions,
+  resolveMenuLevel,
+  type MenuLevel,
+  type MenuSubmenuEntrySpec,
+} from '@monok-ui/core';
 
 type LayerPolicy = Pick<
   OverlayLayerConfig,
@@ -417,61 +428,6 @@ export function createComboboxControl(config: {
 }
 
 /* Dropdown menu */
-
-export interface MenuSubmenuEntrySpec<TEntry = unknown> extends MenuItemSpec {
-  type: 'submenu';
-  items: TEntry[];
-}
-
-export interface MenuLevel<TEntry> {
-  /** Entries of the level currently shown. */
-  items: TEntry[];
-  /** Label of the open submenu, or `undefined` on the first level. */
-  title: string | undefined;
-  /** Id of the submenu row that opened this level, or `undefined` on the first level. */
-  parentId: string | undefined;
-  /** Number of open submenu levels (0 on the first level). */
-  depth: number;
-}
-
-const isSubmenuEntry = (entry: unknown): entry is MenuSubmenuEntrySpec =>
-  typeof entry === 'object' &&
-  entry !== null &&
-  (entry as { type?: unknown }).type === 'submenu' &&
-  Array.isArray((entry as { items?: unknown }).items);
-
-const isActionEntry = (entry: unknown): entry is MenuItemSpec => {
-  if (typeof entry !== 'object' || entry === null) return false;
-  const type = (entry as { type?: unknown }).type;
-  return type !== 'separator' && type !== 'label';
-};
-
-/** Walks `path` of submenu ids and returns the entries, title, and depth of the shown level. */
-export function resolveMenuLevel<TEntry>(
-  root: readonly TEntry[],
-  path: readonly string[]
-): MenuLevel<TEntry> {
-  let items = root as TEntry[];
-  let title: string | undefined;
-  let parentId: string | undefined;
-  let depth = 0;
-  for (const id of path) {
-    const next = items.find(
-      (entry): entry is TEntry & MenuSubmenuEntrySpec<TEntry> => isSubmenuEntry(entry) && entry.id === id
-    );
-    if (!next) break;
-    items = next.items;
-    title = next.label;
-    parentId = next.id;
-    depth += 1;
-  }
-  return { items, title, parentId, depth };
-}
-
-/** Filters a level's entries down to actionable items and submenus for the menu machine. */
-export function menuLevelActions<TEntry>(entries: readonly TEntry[]): MenuItemSpec[] {
-  return entries.filter((entry): entry is TEntry & MenuItemSpec => isActionEntry(entry));
-}
 
 const MENU_DIRECTIONS: Record<string, 'next' | 'prev' | 'first' | 'last' | undefined> = {
   ArrowDown: 'next',

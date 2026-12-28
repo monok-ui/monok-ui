@@ -1449,3 +1449,247 @@
 [data-scope="swipe-actions"][data-part="action"] {
   padding: 0 4px;
 }
+
+/* A checkbox without a label is 22 wide, and 44 to press. */
+[data-scope="checkbox"][data-part="root"][data-bare="true"]::after {
+  position: absolute;
+  top: -11px;
+  right: -11px;
+  bottom: -11px;
+  left: -11px;
+  content: "";
+}
+
+/* Alert dialog: both answers share the width. */
+[data-scope="dialog"][data-part="action"] {
+  --mk-button-width: 100%;
+  flex: 1 1 116px;
+}
+[data-scope="button"][data-part="root"] {
+  width: var(--mk-button-width, auto);
+}
+
+/* Context menu */
+[data-scope="context-menu"][data-part="area"] {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+[data-scope="context-menu"][data-part="content"] {
+  min-width: 200px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+/* Breadcrumb */
+[data-scope="breadcrumb"][data-part="link"],
+[data-scope="breadcrumb"][data-part="ellipsis"] {
+  position: relative;
+}
+[data-scope="breadcrumb"][data-part="link"]::after,
+[data-scope="breadcrumb"][data-part="ellipsis"]::after {
+  position: absolute;
+  top: -8px;
+  right: 0;
+  bottom: -8px;
+  left: 0;
+  content: "";
+}
+[data-scope="breadcrumb"][data-part="link"][data-pressed="true"],
+[data-scope="breadcrumb"][data-part="ellipsis"][data-pressed="true"] {
+  opacity: 0.4;
+}
+
+/* Date picker: the calendar fills the sheet. */
+[data-scope="date-picker"][data-part="trigger"] {
+  height: 44px;
+  font-size: 16px;
+}
+[data-scope="date-picker"][data-part="trigger"][data-disabled="true"] {
+  opacity: 0.5;
+}
+[data-scope="date-picker"][data-part="icon"] {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 17px;
+  height: 16px;
+  border: 1.5px solid var(--mk-solid-fg-secondary);
+  border-radius: 4px;
+}
+[data-scope="date-picker"][data-part="icon"]::after {
+  position: absolute;
+  top: 3px;
+  right: 0;
+  left: 0;
+  height: 1.5px;
+  background: var(--mk-solid-fg-secondary);
+  content: "";
+}
+[data-scope="date-picker"][data-part="previous"],
+[data-scope="date-picker"][data-part="next"] {
+  width: 44px;
+  height: 44px;
+}
+[data-scope="date-picker"][data-part="previous"][data-disabled="true"],
+[data-scope="date-picker"][data-part="next"][data-disabled="true"] {
+  opacity: 0.4;
+}
+[data-scope="date-picker"][data-part="title"] {
+  padding: 0;
+  font-size: 17px;
+}
+[data-scope="date-picker"][data-part="row"] {
+  display: flex;
+}
+[data-scope="date-picker"][data-part="weekday"],
+[data-scope="date-picker"][data-part="day"] {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 0;
+}
+[data-scope="date-picker"][data-part="weekday"] {
+  height: 28px;
+  color: var(--mk-solid-fg-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+[data-scope="date-picker"][data-part="day"] {
+  height: 44px;
+  border-radius: 22px;
+  font-size: 17px;
+}
+[data-scope="date-picker"][data-part="day"][data-disabled="true"] {
+  background: transparent;
+  opacity: 0.4;
+  text-decoration: line-through;
+}
+[data-scope="date-picker"][data-part="previous"][data-pressed="true"],
+[data-scope="date-picker"][data-part="next"][data-pressed="true"] {
+  background: var(--mk-solid-well);
+}
+
+/* File upload */
+[data-scope="file-upload"][data-part="icon"] {
+  position: relative;
+  width: 20px;
+  height: 20px;
+}
+[data-scope="file-upload"][data-part="icon"]::before {
+  position: absolute;
+  top: 3px;
+  left: 6px;
+  box-sizing: border-box;
+  width: 9px;
+  height: 9px;
+  border-top: 2px solid currentColor;
+  border-left: 2px solid currentColor;
+  transform: rotate(45deg);
+  content: "";
+}
+[data-scope="file-upload"][data-part="icon"]::after {
+  position: absolute;
+  top: 3px;
+  left: 9.5px;
+  width: 2px;
+  height: 15px;
+  background: currentColor;
+  content: "";
+}
+[data-scope="file-upload"][data-part="prompt"] {
+  color: var(--mk-solid-action-text);
+  font-weight: 500;
+}
+[data-scope="file-upload"][data-part="dropzone"][data-pressed="true"] {
+  background: var(--mk-solid-well);
+}
+[data-scope="file-upload"][data-part="dropzone"][data-disabled="true"],
+[data-scope="file-upload"][data-part="remove"][data-disabled="true"] {
+  opacity: 0.5;
+}
+[data-scope="file-upload"][data-part="remove"] {
+  width: 44px;
+  height: 44px;
+  margin: -7px -8px -7px 0;
+}
+
+/* Table: a mini-program has no table elements. */
+[data-scope="table"][data-part="root"] {
+  display: table;
+  width: 100%;
+}
+[data-scope="table"][data-part="head"] {
+  display: table-header-group;
+}
+[data-scope="table"][data-part="body"] {
+  display: table-row-group;
+}
+[data-scope="table"][data-part="row"] {
+  display: table-row;
+}
+[data-scope="table"][data-part="header-cell"],
+[data-scope="table"][data-part="cell"],
+[data-scope="table"][data-part="selection-cell"] {
+  display: table-cell;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--mk-solid-hairline);
+}
+[data-scope="table"][data-part="body"] [data-part="row"]:last-child [data-part="cell"],
+[data-scope="table"][data-part="body"] [data-part="row"]:last-child [data-part="selection-cell"] {
+  border-bottom: 0;
+}
+[data-scope="table"][data-part="sort-button"] {
+  min-height: 32px;
+}
+[data-scope="table"][data-part="sort-button"][data-pressed="true"] {
+  background: var(--mk-solid-well);
+}
+[data-scope="table"][data-part="sort-mark"] {
+  position: relative;
+  width: 8px;
+  height: 14px;
+}
+[data-scope="table"][data-part="sort-mark"]::before,
+[data-scope="table"][data-part="sort-mark"]::after {
+  position: absolute;
+  left: 0;
+  border: 4px solid transparent;
+  content: "";
+}
+[data-scope="table"][data-part="sort-mark"]::before {
+  top: -2px;
+  border-bottom-color: currentColor;
+}
+[data-scope="table"][data-part="sort-mark"]::after {
+  bottom: -2px;
+  border-top-color: currentColor;
+}
+[data-scope="table"][data-part="sort-mark"][data-direction="asc"]::after,
+[data-scope="table"][data-part="sort-mark"][data-direction="desc"]::before {
+  opacity: 0.25;
+}
+
+/* The web mixes these colors, which mini-programs cannot. */
+[data-scope="separator"][data-part="line"] {
+  background: var(--mk-solid-border);
+}
+
+/* Long file names shrink instead of widening the list. */
+[data-scope="file-upload"][data-part="list"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* The web keeps this text for screen readers. Here it is only rendered to be seen. */
+[data-scope="spinner"][data-part="label"] {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip-path: none;
+}
+[data-scope="breadcrumb"][data-part="separator"] [data-part="chevron"] {
+  margin-right: 4px;
+}

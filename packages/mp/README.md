@@ -1,6 +1,6 @@
 # `@monok-ui/mp`
 
-Official **uni-app & Mini-Program** platform connector for Monok UI: single page-level `OverlayHost`, WXSS-safe class helpers, **52** pure zero-DOM ES2022 headless state/utility modules (including `highlight-match`, `button-group`, `input-group`, `spinner`, `duration-format`, `ratio-clamp`, `chunk-pager`, `privacy-mask`, `step-queue`, `byte-format`, `text-truncate`, `sticky-header`, `batch-select`, `scroll-spy`, `action-bar`, `copy-feedback`, `steps-progress`, `segment-group`, `json-tree`, `marquee`, `color-area`, `disclosure-group`, `inline-confirm`, `split-button`, `countdown-button`, `stopwatch`, `shortcut-recorder`, `angle-slider`, `grid-list`, `navigation-rail`, `range-slider`, `search-field`, `color-swatch`, `callout`, `time-field`, `password-strength`, `relative-time`, `tag-input`, `pagination`, `wizard`, `selection`, `number-format`, and `date-range`), and **150** `easycom`-ready Vue 3 SFC templates.
+Official **uni-app & Mini-Program** platform connector for Monok UI: single page-level `OverlayHost`, WXSS-safe class helpers, **52** pure zero-DOM ES2022 headless state/utility modules (including `highlight-match`, `button-group`, `input-group`, `spinner`, `duration-format`, `ratio-clamp`, `chunk-pager`, `privacy-mask`, `step-queue`, `byte-format`, `text-truncate`, `sticky-header`, `batch-select`, `scroll-spy`, `action-bar`, `copy-feedback`, `steps-progress`, `segment-group`, `json-tree`, `marquee`, `color-area`, `disclosure-group`, `inline-confirm`, `split-button`, `countdown-button`, `stopwatch`, `shortcut-recorder`, `angle-slider`, `grid-list`, `navigation-rail`, `range-slider`, `search-field`, `color-swatch`, `callout`, `time-field`, `password-strength`, `relative-time`, `tag-input`, `pagination`, `wizard`, `selection`, `number-format`, and `date-range`), and **187** `easycom`-ready Vue 3 SFC templates.
 
 ## Subpath Exports (Pure Zero-DOM ES2022)
 
@@ -56,9 +56,9 @@ Official **uni-app & Mini-Program** platform connector for Monok UI: single page
 - `@monok-ui/mp/spinner` — `createMpSpinnerModel()` zero-DOM delayed spinner phase reducer (`idle | waiting | visible`, monotonic `opSeq` guard, deterministic `advance(deltaMs)`) matching `@monok-ui/core`
 - `@monok-ui/mp/button-group` — `createMpButtonGroupModel()` zero-DOM WCAG 2.2 (`>=24px` target floor) ButtonGroup roving-focus controller matching `@monok-ui/core`
 - `@monok-ui/mp/highlight-match` — `splitMpHighlightSegments()` zero-DOM XSS-safe text-match highlighter with interval merging, zero RegExp injection, and Unicode-safe case folding
-- `@monok-ui/mp/sfc/*` — **150** easycom Vue 3 SFC templates
+- `@monok-ui/mp/sfc/*` — **187** easycom Vue 3 SFC templates
 
-## Vue 3 Easycom SFC Templates (150 Total)
+## Vue 3 Easycom SFC Templates (187 Total)
 
 | Category | Templates under `packages/mp/sfc/` |
 | :--- | :--- |
@@ -67,6 +67,7 @@ Official **uni-app & Mini-Program** platform connector for Monok UI: single page
 | **Feedback & Status (37)** | `mk-banner.vue`, `mk-release-banner.vue`, `mk-offline-banner.vue`, `mk-quota-banner.vue`, `mk-maintenance-banner.vue`, `mk-rollback-banner.vue`, `mk-callout.vue`, `mk-notice-bar.vue`, `mk-error-summary.vue`, `mk-progress.vue`, `mk-progress-circle.vue`, `mk-meter.vue`, `mk-rate-limit-meter.vue`, `mk-quota-ratio.vue`, `mk-usage-quota-bar.vue`, `mk-team-seat-meter.vue`, `mk-sla-uptime-strip.vue`, `mk-queue-status.vue`, `mk-page-slice.vue`, `mk-ci-build-row.vue`, `mk-duration-badge.vue`, `mk-cors-origin-pill.vue`, `mk-api-endpoint-badge.vue`, `mk-payload-encoding-pill.vue`, `mk-count-down.vue`, `mk-stopwatch.vue`, `mk-load-spinner.vue`, `mk-spinner.vue`, `mk-status-dot.vue`, `mk-result.vue`, `mk-empty.vue`, `mk-empty-card.vue`, `mk-skeleton.vue`, `mk-live-region.vue`, `mk-pull-hint.vue`, `mk-pull-refresh.vue`, `mk-load-more.vue` |
 | **Overlays & Navigation (9)** | `mk-sheet.vue`, `mk-action-sheet.vue`, `mk-fab.vue`, `mk-back-top.vue`, `mk-external-link.vue`, `mk-navigation-rail.vue`, `mk-scroll-spy.vue`, `mk-sticky-header.vue`, `mk-stepper-nav.vue` |
 | **Shared-machine components (14)** | `mk-input.vue`, `mk-select.vue`, `mk-combobox.vue`, `mk-field.vue`, `mk-options.vue`, `mk-dropdown-menu.vue`, `mk-popover.vue`, `mk-tooltip.vue`, `mk-dialog.vue`, `mk-popup.vue`, `mk-anchored.vue`, `mk-tabs.vue`, `mk-toaster.vue`, `mk-provider.vue` |
+| **More, with the same names and props as on the web (39)** | `mk-accordion.vue`, `mk-alert.vue`, `mk-alert-dialog.vue`, `mk-back-button.vue`, `mk-badge.vue`, `mk-breadcrumb.vue`, `mk-color-well.vue`, `mk-context-menu.vue`, `mk-date-picker.vue`, `mk-empty-state.vue`, `mk-file-upload.vue`, `mk-kbd-hint.vue`, `mk-list.vue`, `mk-list-index.vue`, `mk-list-item.vue`, `mk-menu-rows.vue`, `mk-message.vue`, `mk-message-bar.vue`, `mk-message-list.vue`, `mk-navigation-bar.vue`, `mk-notification.vue`, `mk-number-input.vue`, `mk-page-control.vue`, `mk-pin-input.vue`, `mk-pull-to-refresh.vue`, `mk-radio-group.vue`, `mk-reorder-list.vue`, `mk-separator.vue`, `mk-sidebar.vue`, `mk-skeleton-block.vue`, `mk-slider.vue`, `mk-swipe-actions.vue`, `mk-tab-bar.vue`, `mk-table.vue`, `mk-textarea.vue`, `mk-tip.vue`, `mk-toggle-group.vue`, `mk-wheel-date-picker.vue`, `mk-wheel-picker.vue` |
 
 ## `easycom` Setup (uni-app Vue 3)
 

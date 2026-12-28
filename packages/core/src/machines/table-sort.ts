@@ -1,3 +1,5 @@
+import { formatNumber } from './i18n.js';
+
 export type SortDirection = 'asc' | 'desc' | null;
 
 export interface SortState {
@@ -88,4 +90,93 @@ export function sortAndPaginateRows<T>(
     page: safePage,
     pageCount,
   };
+}
+
+export interface TableSelectionState {
+  allSelected: boolean;
+  someSelected: boolean;
+  headerChecked: boolean | 'indeterminate';
+  selectedSet: Set<string>;
+}
+
+/** Computes header checkbox state and quick lookup set for the visible rows. */
+export function computeTableSelection(
+  rowKeys: readonly string[],
+  selectedKeys: readonly string[]
+): TableSelectionState {
+  const selectedSet = new Set(selectedKeys);
+  if (rowKeys.length === 0) {
+    return { allSelected: false, someSelected: false, headerChecked: false, selectedSet };
+  }
+  let selectedCount = 0;
+  for (const key of rowKeys) {
+    if (selectedSet.has(key)) selectedCount += 1;
+  }
+  const allSelected = selectedCount === rowKeys.length;
+  const someSelected = selectedCount > 0 && !allSelected;
+  return {
+    allSelected,
+    someSelected,
+    headerChecked: allSelected ? true : someSelected ? 'indeterminate' : false,
+    selectedSet,
+  };
+}
+
+/** Toggles selection for all rows currently shown in the table. */
+export function toggleAllTableRows(
+  rowKeys: readonly string[],
+  selectedKeys: readonly string[],
+  nextChecked: boolean
+): string[] {
+  const visible = new Set(rowKeys);
+  const kept = selectedKeys.filter((key) => !visible.has(key));
+  return nextChecked ? [...kept, ...rowKeys] : kept;
+}
+
+/** Toggles selection for a single row key. */
+export function toggleTableRow(
+  selectedKeys: readonly string[],
+  key: string,
+  nextChecked: boolean
+): string[] {
+  if (nextChecked) {
+    return selectedKeys.includes(key) ? [...selectedKeys] : [...selectedKeys, key];
+  }
+  return selectedKeys.filter((entry) => entry !== key);
+}
+
+export interface KeyedTableRow<T> {
+  row: T;
+  key: string;
+  /** Place in the sorted table. */
+  index: number;
+}
+
+/** Rows in the order they are shown, each with its key. */
+export function arrangeTableRows<T>(
+  rows: readonly T[],
+  columns: ReadonlyArray<{ id: string; sortable?: boolean; accessor?: SortableColumnDef<T>['accessor'] }>,
+  rowKey: (row: T, index: number) => string,
+  sort: SortState
+): Array<KeyedTableRow<T>> {
+  // Keys come before sorting, so a key made from the index stays with its row.
+  const keyed = rows.map((row, index) => ({ row, key: rowKey(row, index) }));
+  const sortable = columns.flatMap(({ id, sortable: on, accessor }) =>
+    on && accessor ? [{ id, accessor: (entry: { row: T }) => accessor(entry.row) }] : []
+  );
+  const sorted = sort.columnId && sort.direction ? sortAndPaginateRows(keyed, sortable, sort).rows : keyed;
+  return sorted.map((entry, index) => ({ ...entry, index }));
+}
+
+/** Text of a cell that has no renderer of its own. */
+export function formatTableValue(value: string | number | boolean | null | undefined, locale: string): string {
+  if (value === null || value === undefined) return '';
+  return typeof value === 'number' ? formatNumber(value, locale) : String(value);
+}
+
+/** `aria-sort` of a column that can be sorted. */
+export function sortAriaValue(direction: SortDirection): 'ascending' | 'descending' | 'none' {
+  if (direction === 'asc') return 'ascending';
+  if (direction === 'desc') return 'descending';
+  return 'none';
 }

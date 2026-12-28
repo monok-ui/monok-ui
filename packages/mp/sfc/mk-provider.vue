@@ -31,6 +31,7 @@ const props = withDefaults(defineProps<MkProviderProps>(), {
 const theme = computed(() => ({
   design: props.design,
   classes: themeClasses(props.design, props.preset ?? (props.design === 'glass' ? 'frost' : 'crisp'), props.mode),
+  locale: props.locale,
   messages: createTranslator(props.locale, props.messages).messages,
 }));
 provideTheme(theme);
