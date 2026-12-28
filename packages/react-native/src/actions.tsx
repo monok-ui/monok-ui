@@ -14,7 +14,7 @@ import {
 import { hiddenFromReaders } from './internal/accessibility.js';
 import { CrossIcon } from './internal/icons.js';
 import { useLook } from './internal/look.js';
-import { getAnimatedView, useEntrance, usePan, usePosition } from './internal/motion.js';
+import { Draggable, getAnimatedView, useEntrance, usePan, usePosition, type Points } from './internal/motion.js';
 import { FILL, Panel, Portal, useBackButton, useModal, usePopupStyles } from './internal/popup.js';
 import { useSwipeListCoordinator } from './internal/swipe-context.js';
 import type { NativeStyle } from './design.js';
@@ -185,6 +185,16 @@ export interface SwipeActionsProps {
   style?: NativeStyle;
 }
 
+/** The row follows as far as the actions are wide, and then yields. It does not move towards a side without any. */
+function swipePoints(leadingWidth: number, trailingWidth: number): Points {
+  const pulls = [0, 20, 60, 140, 300, 600];
+  const side = (width: number, way: 1 | -1) =>
+    width > 0
+      ? pulls.map((pull) => [way * (width + pull), way * applySwipeResistance(width + pull, width)] as const)
+      : [[way * 1000, 0] as const];
+  return [...side(trailingWidth, -1).reverse(), [0, 0], ...side(leadingWidth, 1)];
+}
+
 export function SwipeActions({
   leading = [],
   trailing = [],
@@ -212,7 +222,6 @@ export function SwipeActions({
   const translateX = usePosition(
     currentOpen === 'leading' ? leadingWidth : currentOpen === 'trailing' ? -trailingWidth : 0
   );
-  const startOffsetRef = useRef(0);
   const draggingRef = useRef(false);
   const [attempt, setAttempt] = useState(0);
 
@@ -253,27 +262,18 @@ export function SwipeActions({
     }
   }, [currentOpen, leadingWidth, trailingWidth, translateX, coordinator, rowId, open, onOpenChange, attempt]);
 
-  const panHandlers = usePan({
+  const pan = usePan({
     axis: 'x',
-    shouldStart: () => leading.length > 0 || trailing.length > 0,
+    enabled: leading.length > 0 || trailing.length > 0,
+    position: translateX,
+    rest: currentOpen === 'leading' ? leadingWidth : currentOpen === 'trailing' ? -trailingWidth : 0,
+    points: swipePoints(leadingWidth, trailingWidth),
     onStart: () => {
       draggingRef.current = true;
-      translateX.hold((at) => {
-        startOffsetRef.current = at;
-      });
     },
-    onMove: (distance) => {
-      let raw = startOffsetRef.current + distance;
-      if (leadingWidth === 0 && raw > 0) raw = 0;
-      if (trailingWidth === 0 && raw < 0) raw = 0;
-      const limit = raw >= 0 ? leadingWidth : trailingWidth;
-      translateX.set(limit > 0 ? applySwipeResistance(raw, limit) : 0);
-    },
-    onEnd: (distance, speed) => {
+    onEnd: ({ raw: pulled, speed }) => {
       draggingRef.current = false;
-      let raw = startOffsetRef.current + distance;
-      if (leadingWidth === 0 && raw > 0) raw = 0;
-      if (trailingWidth === 0 && raw < 0) raw = 0;
+      const raw = Math.min(leadingWidth > 0 ? pulled : 0, Math.max(trailingWidth > 0 ? pulled : 0, pulled));
 
       const fullThreshold = rowWidth * SWIPE_FULL_RATIO;
       if (fullSwipe && raw >= fullThreshold && leading.length > 0) {
@@ -391,8 +391,9 @@ export function SwipeActions({
     >
       {leading.length > 0 ? renderSide(leading, 'leading') : null}
       {trailing.length > 0 ? renderSide(trailing, 'trailing') : null}
-      <AnimatedView
-        {...panHandlers}
+      <Draggable
+        pan={pan}
+        view={AnimatedView}
         accessibilityActions={accessibilityActions}
         onAccessibilityAction={(event: { nativeEvent: { actionName: string } }) => {
           const match = allActions.find((a) => a.id === event.nativeEvent.actionName);
@@ -403,11 +404,11 @@ export function SwipeActions({
         }}
         style={{
           backgroundColor: colors.content,
-          transform: [{ translateX: translateX.along }],
+          transform: [{ translateX: pan.shown }],
         }}
       >
         {children}
-      </AnimatedView>
+      </Draggable>
     </View>
   );
 }

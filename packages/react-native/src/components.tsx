@@ -17,7 +17,7 @@ import {
   type SolidButtonVariant,
 } from '@monok-ui/styles/rn';
 import { hiddenFromReaders } from './internal/accessibility.js';
-import { getAnimatedView, SpringPressable, useSpringStyle } from './internal/motion.js';
+import { Draggable, getAnimatedView, SpringPressable, usePan, useSpringStyle, type Points } from './internal/motion.js';
 import { Panel, useModal } from './internal/popup.js';
 import { useMonokNative, useRnMachine } from './provider.js';
 import { getRnPrimitives, type RnAnimatedValueLike } from './runtime.js';
@@ -259,13 +259,15 @@ export function computeRubberBandOffset(deltaY: number): number {
   return deltaY < 0 ? Math.round(deltaY * 0.2) : deltaY;
 }
 
-/**
- * React Native Adaptive BottomSheet (backed by `@monok-ui/core` DialogMachine):
- * - Mounts inside `<PortalHost>` (avoids iOS nested `<Modal>` freeze bugs)
- * - Continuous drag motion lives strictly on `Animated.Value` + `PanResponder` / `MotionDriver`
- *   (ZERO per-frame React `setState` or Portal re-renders!)
- * - Sends ONLY discrete lifecycle events (`REQUEST_CLOSE { reason: 'gesture' }`) to Core FSM
- */
+/** Follows the finger down, and yields on the way up. */
+const SHEET_POINTS: Points = [[-1000, -200], [0, 0], [2000, 2000]];
+
+const sheetPosition = (value: RnAnimatedValueLike) => ({
+  value,
+  set: (to: number) => value.setValue(to),
+  hold: (done: (at: number) => void) => value.stopAnimation?.(done),
+});
+
 /** Starts a movement once its view exists. A view that goes away, even for a moment, stops its movement. */
 function OnMount({ run }: { run: () => void }) {
   const latest = useRef(run);
@@ -274,6 +276,13 @@ function OnMount({ run }: { run: () => void }) {
   return null;
 }
 
+/**
+ * React Native Adaptive BottomSheet (backed by `@monok-ui/core` DialogMachine):
+ * - Mounts inside `<PortalHost>` (avoids iOS nested `<Modal>` freeze bugs)
+ * - Continuous drag motion lives strictly on `Animated.Value`, moved by Gesture Handler or `PanResponder`
+ *   (ZERO per-frame React `setState` or Portal re-renders!)
+ * - Sends ONLY discrete lifecycle events (`REQUEST_CLOSE { reason: 'gesture' }`) to Core FSM
+ */
 export function Sheet({
   title,
   description,
@@ -286,7 +295,7 @@ export function Sheet({
   children,
   ...coreProps
 }: NativeSheetProps) {
-  const { View, Pressable, Text, Animated, PanResponder, BackHandler, Platform } = getRnPrimitives();
+  const { View, Pressable, Text, Animated, BackHandler, Platform } = getRnPrimitives();
   const { tokens, haptics, motion, messages, insets, mountPortal, unmountPortal, setSheetActive, nativeDesign, reduceMotion } = useMonokNative();
   const AnimatedView = getAnimatedView();
   const portalId = useId();
@@ -317,7 +326,6 @@ export function Sheet({
   }
   const sheetHeight = sheetHeightRef.current;
 
-  const dragFrom = useRef(0);
   const dragStartHeight = useRef(0);
   const latestDetentState = useRef({
     detents,
@@ -358,108 +366,91 @@ export function Sheet({
     snapToHeight(target, snapshot.open);
   }, [hasDetents, detents, activeDetent, containerHeight, snapshot.open]);
 
-  const panResponder = useMemo(() => {
-    if (!PanResponder || !draggable) return null;
+  const springBackY = () => {
+    if (!dragTranslateY) return;
     const sheetSpring = tokens.motion.sheet?.rn;
-    const springBackY = () => {
-      if (!dragTranslateY) return;
-      if (Animated?.spring && sheetSpring && !reduceMotion) {
-        Animated.spring(dragTranslateY, {
-          toValue: 0,
-          ...sheetSpring,
-          useNativeDriver: Platform.OS !== 'web',
-        }).start();
-      } else {
-        dragTranslateY.setValue(0);
-      }
-    };
+    if (Animated?.spring && sheetSpring && !reduceMotion) {
+      Animated.spring(dragTranslateY, {
+        toValue: 0,
+        ...sheetSpring,
+        useNativeDriver: Platform.OS !== 'web',
+      }).start();
+    } else {
+      dragTranslateY.setValue(0);
+    }
+  };
 
-    const handleRelease = (dy: number, vy: number) => {
-      const ds = latestDetentState.current;
-      if (ds.hasDetents) {
-        const result = resolveSheetSnapRelease({
-          snapPoints: [...ds.detents],
-          activeIndex: ds.activeDetent,
-          currentOffset: dy,
-          velocityPxPerMs: vy,
-          containerHeight: ds.containerHeight,
-          dismissible: ds.dismissible,
-        });
-        springBackY();
-        if (result.action === 'dismiss') {
-          haptics?.impactLight?.();
-          send({ type: 'REQUEST_CLOSE', reason: 'gesture' });
-        } else {
-          const targetH = normalizeSnapHeight(ds.detents[result.index]!, ds.containerHeight);
-          snapToHeight(targetH, true);
-          if (result.index !== ds.activeDetent) {
-            haptics?.selection?.();
-            if (!ds.detentControlled) setOwnDetent(result.index);
-            ds.onDetentChange?.(result.index);
-          }
-        }
-        return;
-      }
-
+  const release = (dy: number, vy: number) => {
+    const ds = latestDetentState.current;
+    if (ds.hasDetents) {
+      const result = resolveSheetSnapRelease({
+        snapPoints: [...ds.detents],
+        activeIndex: ds.activeDetent,
+        currentOffset: dy,
+        velocityPxPerMs: vy,
+        containerHeight: ds.containerHeight,
+        dismissible: ds.dismissible,
+      });
       springBackY();
-      if (ds.dismissible && dy >= dismissThresholdPx) {
+      if (result.action === 'dismiss') {
         haptics?.impactLight?.();
         send({ type: 'REQUEST_CLOSE', reason: 'gesture' });
-      } else if (sheetSpring) {
-        motion.onSpringTransition?.({
-          target: 'sheet.translateY',
-          toValue: 0,
-          spring: sheetSpring,
-        });
+      } else {
+        const targetH = normalizeSnapHeight(ds.detents[result.index]!, ds.containerHeight);
+        snapToHeight(targetH, true);
+        if (result.index !== ds.activeDetent) {
+          haptics?.selection?.();
+          if (!ds.detentControlled) setOwnDetent(result.index);
+          ds.onDetentChange?.(result.index);
+        }
       }
-    };
+      return;
+    }
 
-    return PanResponder.create({
-      onStartShouldSetPanResponder: () => true,
-      onMoveShouldSetPanResponder: (_ev, gesture) => Math.abs(gesture.dy) > 2,
-      onPanResponderGrant: () => {
-        // The sheet may still be sliding in. It stays under the finger.
-        dragFrom.current = 0;
-        dragTranslateY?.stopAnimation?.((value) => {
-          dragFrom.current = value;
-        });
-        const ds = latestDetentState.current;
-        if (ds.hasDetents) {
-          dragStartHeight.current = normalizeSnapHeight(ds.detents[ds.activeDetent]!, ds.containerHeight);
-          sheetHeight?.stopAnimation?.((value) => {
-            dragStartHeight.current = value;
-          });
-        }
-      },
-      onPanResponderMove: (_ev, gesture) => {
-        const ds = latestDetentState.current;
-        if (ds.hasDetents && sheetHeight) {
-          const lowest = normalizeSnapHeight(ds.detents[0]!, ds.containerHeight);
-          const highest = normalizeSnapHeight(ds.detents[ds.detents.length - 1]!, ds.containerHeight);
-          const rawHeight = dragStartHeight.current - gesture.dy;
-          if (rawHeight < lowest) {
-            sheetHeight.setValue(lowest);
-            const drop = lowest - rawHeight;
-            dragTranslateY?.setValue(drop);
-            motion.onDragFrame?.({ target: 'sheet.translateY', value: drop });
-          } else if (rawHeight > highest) {
-            const extra = (rawHeight - highest) * 0.2;
-            sheetHeight.setValue(highest + extra);
-            dragTranslateY?.setValue(0);
-          } else {
-            sheetHeight.setValue(rawHeight);
-            dragTranslateY?.setValue(0);
-          }
-          return;
-        }
-        const offset = computeRubberBandOffset(dragFrom.current + gesture.dy);
-        dragTranslateY?.setValue(offset);
-        motion.onDragFrame?.({ target: 'sheet.translateY', value: offset });
-      },
-      onPanResponderRelease: (_ev, gesture) => handleRelease(gesture.dy, gesture.vy ?? 0),
-      onPanResponderTerminate: (_ev, gesture) => handleRelease(gesture.dy, gesture.vy ?? 0),
-    });
-  }, [PanResponder, Animated, Platform.OS, draggable, dragTranslateY, sheetHeight, dismissThresholdPx, haptics, motion, reduceMotion, send, tokens.motion.sheet]);
+    springBackY();
+    const sheetSpring = tokens.motion.sheet?.rn;
+    if (ds.dismissible && dy >= dismissThresholdPx) {
+      haptics?.impactLight?.();
+      send({ type: 'REQUEST_CLOSE', reason: 'gesture' });
+    } else if (sheetSpring) {
+      motion.onSpringTransition?.({
+        target: 'sheet.translateY',
+        toValue: 0,
+        spring: sheetSpring,
+      });
+    }
+  };
+
+  const pan = usePan({
+    axis: 'y',
+    enabled: draggable,
+    atOnce: true,
+    // A height is layout, which the native side cannot animate. So a sheet with heights follows through JavaScript.
+    position: hasDetents || !dragTranslateY ? undefined : sheetPosition(dragTranslateY),
+    points: SHEET_POINTS,
+    onStart: () => {
+      if (!hasDetents) return;
+      dragTranslateY?.stopAnimation?.();
+      dragStartHeight.current = normalizeSnapHeight(detents[activeDetent]!, containerHeight);
+      sheetHeight?.stopAnimation?.((value) => {
+        dragStartHeight.current = value;
+      });
+    },
+    onMove: ({ at, distance }) => {
+      if (!hasDetents || !sheetHeight) {
+        motion.onDragFrame?.({ target: 'sheet.translateY', value: at });
+        return;
+      }
+      const lowest = normalizeSnapHeight(detents[0]!, containerHeight);
+      const highest = normalizeSnapHeight(detents[detents.length - 1]!, containerHeight);
+      const rawHeight = dragStartHeight.current - distance;
+      const drop = Math.max(0, lowest - rawHeight);
+      sheetHeight.setValue(rawHeight > highest ? highest + (rawHeight - highest) * 0.2 : Math.max(lowest, rawHeight));
+      dragTranslateY?.setValue(drop);
+      if (drop > 0) motion.onDragFrame?.({ target: 'sheet.translateY', value: drop });
+    },
+    onEnd: ({ distance, speed }) => release(distance, speed / 1000),
+  });
 
   // Notify root surface for scale-behind animation
   useEffect(() => {
@@ -546,7 +537,7 @@ export function Sheet({
             ...sheetStyles.contentStyle,
             padding: 0,
             paddingTop: 0,
-            transform: [{ translateY: dragTranslateY ?? 0 }],
+            transform: [{ translateY: hasDetents ? dragTranslateY ?? 0 : pan.shown }],
           }}
         >
           {snapshot.open ? <OnMount run={slideIn} /> : null}
@@ -565,9 +556,10 @@ export function Sheet({
             }}
           >
             {draggable ? (
-              <View
+              <Draggable
+                pan={pan}
+                view={View}
                 data-part="grabber"
-                {...(panResponder?.panHandlers ?? {})}
                 accessibilityRole={hasDetents && detents.length > 1 ? 'adjustable' : undefined}
                 aria-label={hasDetents && detents.length > 1 ? messages.sheetHeight : undefined}
                 aria-valuemin={hasDetents && detents.length > 1 ? 0 : undefined}
@@ -590,7 +582,7 @@ export function Sheet({
                 style={{ alignItems: 'center', paddingVertical: 8, minHeight: 28, cursor: 'grab', userSelect: 'none' }}
               >
                 <View style={sheetStyles.grabberStyle} />
-              </View>
+              </Draggable>
             ) : null}
             {title ? (
               <Text data-part="title" style={sheetStyles.titleStyle}>
@@ -628,7 +620,7 @@ export function Sheet({
     draggable,
     insets.bottom,
     messages.sheetHeight,
-    panResponder,
+    pan,
     title,
     description,
     children,

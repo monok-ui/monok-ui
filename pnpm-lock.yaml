@@ -244,6 +244,9 @@ importers:
       react-native:
         specifier: '>=0.73.0'
         version: 0.89.1(@babel/core@7.29.21)(@types/react@19.3.4)(react@19.3.1)
+      react-native-gesture-handler:
+        specifier: '>=3.0.0'
+        version: 3.5.2(react-native@0.89.1(@babel/core@7.29.21)(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
 
   packages/registry-schema: {}
 
@@ -1039,6 +1042,9 @@ packages:
     resolution: {integrity: sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==}
     peerDependencies:
       '@types/react': ^19.3.0
+
+  '@types/react-test-renderer@19.3.1':
+    resolution: {integrity: sha512-9AwMfeBOcXsN5kC4oAauNTOKEwqLHtc69tkJC2CihQ5fCELDwzfQvookvtyaxm6i+vc5LLD0V5OLB8arzY8Smw==}
 
   '@types/react@19.3.4':
     resolution: {integrity: sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==}
@@ -2485,6 +2491,12 @@ packages:
   react-is@18.3.1:
     resolution: {integrity: sha512-/LLMVyas0ljjAtoYiPqYiL8VWXzUUdThrmU5+n20DZv+a+ClRoevUzw5JxU+Ieh5/c87ytoTBV9G1FiKfNJdmg==}
 
+  react-native-gesture-handler@3.5.2:
+    resolution: {integrity: sha512-+mwEQdtan708O+5ohbcqfy1oUM4QbVRbbD2nuXovqHJ2hA+9Dasxd/zX2Vhi2g/Bk4Bny3zpq1PqOcUxSIijSg==}
+    peerDependencies:
+      react: '*'
+      react-native: '*'
+
   react-native-web@0.22.0:
     resolution: {integrity: sha512-qvxXACbcUyyNjr1AW+RZgXtAp9338Meb6iEdWSx/y9rEO6QI3qcgGNj/ErEY45nVPB1zTKr3eu93irmsdusCyQ==}
     peerDependencies:
@@ -3773,6 +3785,10 @@ snapshots:
       undici-types: 6.21.0
 
   '@types/react-dom@19.3.0(@types/react@19.3.4)':
+    dependencies:
+      '@types/react': 19.3.4
+
+  '@types/react-test-renderer@19.3.1':
     dependencies:
       '@types/react': 19.3.4
 
@@ -5463,6 +5479,13 @@ snapshots:
       scheduler: 0.28.0
 
   react-is@18.3.1: {}
+
+  react-native-gesture-handler@3.5.2(react-native@0.89.1(@babel/core@7.29.21)(@types/react@19.3.4)(react@19.3.1))(react@19.3.1):
+    dependencies:
+      '@types/react-test-renderer': 19.3.1
+      invariant: 2.2.4
+      react: 19.3.1
+      react-native: 0.89.1(@babel/core@7.29.21)(@types/react@19.3.4)(react@19.3.1)
 
   react-native-web@0.22.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react-native@0.89.1(@babel/core@7.29.21)(@types/react@19.3.4)(react@19.3.1))(react@19.3.1):
     dependencies:

@@ -181,7 +181,8 @@ export function MonokNativeProvider({
   messages: overrides,
   children,
 }: MonokNativeProviderProps) {
-  const { View } = getRnPrimitives();
+  const { View, GestureHandler } = getRnPrimitives();
+  const Root = GestureHandler?.GestureHandlerRootView ?? View;
   const [store] = useState(createPortalStore);
   const layerRef = useRef<RnMeasurable | null>(null);
   const blurTargetRef = useRef<unknown>(null);
@@ -253,7 +254,7 @@ export function MonokNativeProvider({
 
   return (
     <MonokNativeContext.Provider value={value}>
-      <View
+      <Root
         data-monok-rn-root="true"
         data-mk-design={designId}
         data-sheet-active={hasActiveSheet ? 'true' : 'false'}
@@ -277,7 +278,7 @@ export function MonokNativeProvider({
         >
           <PortalHost store={store} />
         </View>
-      </View>
+      </Root>
     </MonokNativeContext.Provider>
   );
 }

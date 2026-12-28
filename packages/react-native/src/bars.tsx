@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState, type ReactElement, type Re
 import { createInputMachine } from '@monok-ui/core';
 import { ChevronLeftIcon, CrossIcon, SearchIcon } from './internal/icons.js';
 import { useLook } from './internal/look.js';
-import { getAnimatedView, usePan, usePosition } from './internal/motion.js';
+import { Draggable, getAnimatedView, usePan, usePosition } from './internal/motion.js';
 import { Bar, EdgeLayer } from './internal/popup.js';
 import type { NativeStyle } from './design.js';
 import { useMonokNative, useRnMachine } from './provider.js';
@@ -500,7 +500,6 @@ export function TabBar({
   const pillX = usePosition(0);
   const [attempt, setAttempt] = useState(0);
   const placedRef = useRef(false);
-  const dragStartRef = useRef(0);
   const draggingRef = useRef(false);
 
   useEffect(() => {
@@ -530,23 +529,18 @@ export function TabBar({
     setAttempt((count) => count + 1);
   };
 
-  const panHandlers = usePan({
+  const pan = usePan({
     axis: 'x',
-    shouldStart: () => tabWidth > 0 && items.length > 1,
+    enabled: tabWidth > 0 && items.length > 1,
+    position: pillX,
+    rest: Math.max(0, activeIndex) * tabWidth,
+    points: [[0, 0], [Math.max(1, maxX), Math.max(1, maxX)]],
     onStart: () => {
       draggingRef.current = true;
-      pillX.hold((at) => {
-        dragStartRef.current = at;
-      });
     },
-    onMove: (distance) => {
-      const next = Math.min(maxX, Math.max(0, dragStartRef.current + distance));
-      pillX.set(next);
-    },
-    onEnd: (distance) => {
+    onEnd: ({ at: rawX }) => {
       draggingRef.current = false;
       if (tabWidth <= 0) return;
-      const rawX = Math.min(maxX, Math.max(0, dragStartRef.current + distance));
       const target = nearestEnabledIndex(items, rawX / tabWidth);
       selectIndex(target, false);
     },
@@ -564,8 +558,9 @@ export function TabBar({
         ...style,
       }}
     >
-      <Bar
-        {...panHandlers}
+      <Draggable
+        pan={pan}
+        view={Bar}
         role="tablist"
         aria-label={ariaLabel}
         onLayout={(event: { nativeEvent: { layout: { width: number } } }) => {
@@ -594,7 +589,7 @@ export function TabBar({
               width: tabWidth,
               borderRadius: radii.pill,
               backgroundColor: colors.well,
-              transform: [{ translateX: pillX.along }],
+              transform: [{ translateX: pan.shown }],
             }}
           />
         ) : null}
@@ -660,7 +655,7 @@ export function TabBar({
             </Pressable>
           );
         })}
-      </Bar>
+      </Draggable>
       {action !== undefined && action !== null && action !== false ? (
         <Bar
           style={{

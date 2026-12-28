@@ -9,7 +9,7 @@ import {
 import type { NativeStyle } from './design.js';
 import { ChevronLeftIcon, ChevronRightIcon, CrossIcon, PlusIcon } from './internal/icons.js';
 import { useLook } from './internal/look.js';
-import { getAnimatedView, SpringPressable, usePosition } from './internal/motion.js';
+import { Draggable, getAnimatedView, SpringPressable, usePan, usePosition } from './internal/motion.js';
 import { AnchoredPopup, Bar, FILL, Portal, useBackButton } from './internal/popup.js';
 import { useMonokNative } from './provider.js';
 import { getRnPrimitives, type RnMeasurable } from './runtime.js';
@@ -758,7 +758,7 @@ export function ListIndex({
   'aria-label': ariaLabel,
   style,
 }: ListIndexProps) {
-  const { View, Text, PanResponder } = getRnPrimitives();
+  const { View, Text } = getRnPrimitives();
   const { messages, haptics } = useMonokNative();
   const look = useLook();
   const [ownId, setOwnId] = useState<string | undefined>(items[0]?.id);
@@ -788,42 +788,29 @@ export function ListIndex({
     [activeId, haptics, items, onSelect, scrubbing]
   );
 
-  const latest = useRef({ selectIndex, count: items.length });
-  latest.current = { selectIndex, count: items.length };
+  const touchedAt = useRef(0);
+  const pickAt = (pageY: number) => {
+    const { y, height: h } = rectRef.current;
+    if (h > 0 && items.length > 0) selectIndex(Math.floor(((pageY - y) / h) * items.length));
+  };
+  const latestPick = useRef(pickAt);
+  latestPick.current = pickAt;
 
-  const pan = useMemo(() => {
-    if (!PanResponder) return {};
-    const pickAt = (pageY: number | undefined) => {
-      const { y, height: h } = rectRef.current;
-      if (typeof pageY !== 'number' || h <= 0 || latest.current.count === 0) return;
-      const ratio = (pageY - y) / h;
-      const idx = Math.floor(ratio * latest.current.count);
-      latest.current.selectIndex(idx);
-    };
-    return PanResponder.create({
-      onStartShouldSetPanResponder: () => true,
-      onMoveShouldSetPanResponder: () => true,
-      onPanResponderTerminationRequest: () => false,
-      onPanResponderGrant: (_ev, gesture) => {
-        setScrubbing(true);
-        lastIndexRef.current = -1;
-        const measured = rootRef.current?.measureInWindow;
-        if (measured) {
-          measured.call(rootRef.current, (_x, y, _w, h) => {
-            rectRef.current = { y, height: h };
-            pickAt(gesture.y0);
-          });
-        } else {
-          pickAt(gesture.y0);
-        }
-      },
-      onPanResponderMove: (_ev, gesture) => {
-        pickAt(gesture.moveY ?? (gesture.y0 !== undefined ? gesture.y0 + gesture.dy : undefined));
-      },
-      onPanResponderRelease: () => setScrubbing(false),
-      onPanResponderTerminate: () => setScrubbing(false),
-    }).panHandlers;
-  }, [PanResponder]);
+  const pan = usePan({
+    axis: 'y',
+    atOnce: true,
+    onStart: (pageY = 0) => {
+      setScrubbing(true);
+      lastIndexRef.current = -1;
+      touchedAt.current = pageY;
+      rootRef.current?.measureInWindow?.((_x, y, _w, h) => {
+        rectRef.current = { y, height: h };
+        latestPick.current(pageY);
+      });
+    },
+    onMove: ({ distance }) => pickAt(touchedAt.current + distance),
+    onEnd: () => setScrubbing(false),
+  });
 
   const bubbleTop =
     items.length > 1 && height > 0
@@ -831,9 +818,10 @@ export function ListIndex({
       : height / 2;
 
   return (
-    <View
+    <Draggable
+      pan={pan}
+      view={View}
       ref={rootRef}
-      {...pan}
       data-scope="list-index"
       data-part="root"
       data-scrubbing={scrubbing ? 'true' : undefined}
@@ -926,7 +914,7 @@ export function ListIndex({
           </Text>
         </View>
       ) : null}
-    </View>
+    </Draggable>
   );
 }
 

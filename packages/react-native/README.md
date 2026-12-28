@@ -6,7 +6,7 @@ React Native adapter binding `@monok-ui/core` state machines and `@monok-ui/toke
 - **License**: MIT
 - **Side Effects**: `false`
 - **Dependencies**: `@monok-ui/core`, `@monok-ui/styles`, `@monok-ui/tokens`
-- **Peer Dependencies**: `react >=18.0.0`, `react-native >=0.73.0`
+- **Peer Dependencies**: `react >=18.0.0`, `react-native >=0.73.0`, and optionally `react-native-gesture-handler >=3.0.0`
 
 ## Entrypoints
 
@@ -25,6 +25,12 @@ React Native adapter binding `@monok-ui/core` state machines and `@monok-ui/toke
 
 - **Runtime (`./runtime`)**: `getRnPrimitives()` resolves primitives in order: (1) explicit `setRnPrimitives(...)` injection for tests/custom renderers, (2) real `react-native` in Metro/Expo/RN apps, or (3) pre-allocated stable singleton fallbacks for Node/SSR tests (never allocated per render). Exports `HapticsDriver`, `MotionDriver`, `RnBackHandler`, `RnAnimatedValueLike`, `RnAnimatedLike`, `RnPanGestureState`, `RnPanResponderLike`, and `RnPrimitives`.
 - **Provider (`./provider`)**: `MonokNativeProvider` supplies context (`MonokNativeContextValue`) for theming, optional haptics, and motion drivers. `design` takes a Design Pack, such as `liquidGlass()` from `@monok-ui/design-liquid-glass/rn`. `useRnMachine` connects any `@monok-ui/core` machine to React Native state cleanly.
+
+## Native drags
+
+Install `react-native-gesture-handler` 3 or newer, and rebuild the app. There is nothing to set up. Rows, tabs, sliders, sheets without `detents`, side panels, banners and reordered rows then follow the finger on the native side, also while JavaScript is busy. Without it, `PanResponder` moves them. The look and the distances are the same.
+
+Three drags always run through JavaScript: PullToRefresh, because it depends on how far the content has scrolled, the height of a sheet with `detents`, because the native side cannot animate layout, and the letters of ListIndex, because each one is reported to the app.
 
 ## Wave 4 & Wave 8 Exports (root `.`)
 

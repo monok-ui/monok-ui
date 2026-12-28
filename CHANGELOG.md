@@ -4,6 +4,13 @@ All notable changes to **Monok UI** are recorded here chronologically.
 
 ## Unreleased (2026-12-26)
 
+### Native drags for React Native
+When an app has `react-native-gesture-handler` 3 or newer, what is dragged follows the finger on the native side, also while JavaScript is busy. The package is optional. Without it, everything works as before.
+
+**Fixed:**
+- React Native: a slider's thumb no longer slides to its place when the slider appears or changes its width.
+- Web: an inline Tip stays inside a narrow container.
+
 ### iOS components for the web
 New on React, Vue and Angular, in both designs: NavigationBar with BackButton, TabBar, List, Sidebar, ScrollEdge, Chip, SwipeActions, PageControl, PullToRefresh, Notification, WheelPicker, WheelDatePicker, MessageList with Message, MessageBar, ReorderList, ColorWell, Fab, Tip, EditMenu and ListIndex. Menus have submenus: `{ type: 'submenu', id, label, items }`.
 

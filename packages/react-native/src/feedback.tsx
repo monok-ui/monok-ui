@@ -11,7 +11,7 @@ import {
   PTR_TRIGGER_DISTANCE,
 } from '@monok-ui/core';
 import { useLook } from './internal/look.js';
-import { getAnimatedView, usePan, usePosition } from './internal/motion.js';
+import { Draggable, getAnimatedView, usePan, usePosition, type Points } from './internal/motion.js';
 import { EdgeLayer, Panel, usePopupStyles } from './internal/popup.js';
 import type { NativeStyle } from './design.js';
 import { useMonokNative, useRnMachine } from './provider.js';
@@ -67,17 +67,15 @@ export function PageControl({
     [safeCount, activePage, page, onPageChange, haptics]
   );
 
-  const panHandlers = usePan({
+  const pan = usePan({
     axis: 'x',
-    shouldStart: () => safeCount > 1 && width > 0,
+    enabled: safeCount > 1 && width > 0,
     onStart: () => {
       draggedRef.current = true;
       startRatioRef.current = safeCount > 1 ? activePage / (safeCount - 1) : 0;
     },
-    onMove: () => {
-      // Visual scrub stays lightweight; page commits when the finger lifts.
-    },
-    onEnd: (distance) => {
+    // The page changes when the finger lifts.
+    onEnd: ({ distance }) => {
       draggedRef.current = false;
       if (width <= 0 || safeCount <= 1) return;
       const ratio = clamp(startRatioRef.current + distance / width, 0, 1);
@@ -89,8 +87,9 @@ export function PageControl({
   const valueText = safeCount > 0 ? formatMessage(messages.pageIndicator, { page: activePage + 1, pageCount: safeCount }) : '';
 
   return (
-    <Pressable
-      {...panHandlers}
+    <Draggable
+      pan={pan}
+      view={Pressable}
       role="slider"
       aria-label={ariaLabel ?? messages.paginationLabel}
       aria-valuemin={safeCount > 0 ? 1 : 0}
@@ -147,7 +146,7 @@ export function PageControl({
           />
         );
       })}
-    </Pressable>
+    </Draggable>
   );
 }
 
@@ -240,20 +239,15 @@ export function PullToRefresh({ onRefresh, disabled = false, children, style }: 
     send({ type: 'RELEASE' });
   }, [disabled, snapshot.refreshing, send]);
 
-  const panHandlers = usePan({
+  const pan = usePan({
     axis: 'y',
+    // Whether this is a pull depends on how far the content has scrolled.
     shouldStart: (gesture) => !disabled && !snapshot.refreshing && scrollTopRef.current <= 0 && gesture.dy > 0,
     onStart: () => {
       pullingRef.current = true;
     },
-    onMove: (distance) => {
-      if (distance <= 0) {
-        pullY.set(0);
-        return;
-      }
-      pullY.set(applyPullResistance(distance));
-    },
-    onEnd: (distance) => {
+    onMove: ({ distance }) => pullY.set(applyPullResistance(distance)),
+    onEnd: ({ distance }) => {
       pullingRef.current = false;
       const damped = applyPullResistance(distance);
       if (damped >= PTR_TRIGGER_DISTANCE) {
@@ -287,7 +281,7 @@ export function PullToRefresh({ onRefresh, disabled = false, children, style }: 
 
   return (
     <View
-      {...panHandlers}
+      {...pan.handlers}
       accessibilityActions={[{ name: 'refresh', label: messages.refresh }]}
       onAccessibilityAction={(event: { nativeEvent: { actionName: string } }) => {
         if (event.nativeEvent.actionName === 'refresh') trigger();
@@ -334,6 +328,12 @@ export function PullToRefresh({ onRefresh, disabled = false, children, style }: 
     </View>
   );
 }
+
+/** Follows the finger up, and yields on the way down. */
+const NOTIFICATION_POINTS: Points = [
+  [-1000, -1000],
+  ...[0, 15, 50, 120, 300, 700].map((pull) => [pull, applyNotificationResistance(pull)] as const),
+];
 
 export interface NotificationProps {
   /** Controlled open state. */
@@ -422,17 +422,16 @@ export function Notification({
     return clearTimer;
   }, [isOpen, durationMs, dragY, scheduleTimer, clearTimer]);
 
-  const panHandlers = usePan({
+  const pan = usePan({
     axis: 'y',
+    position: dragY,
+    points: NOTIFICATION_POINTS,
     onStart: () => {
       draggedRef.current = true;
       startTimeRef.current = Date.now();
       clearTimer();
     },
-    onMove: (distance) => {
-      dragY.set(applyNotificationResistance(distance));
-    },
-    onEnd: (distance, speed) => {
+    onEnd: ({ distance, speed }) => {
       const elapsed = Date.now() - startTimeRef.current;
       const shouldDismiss =
         (distance < -NOTIFICATION_FLICK_PX && elapsed < NOTIFICATION_FLICK_MS) ||
@@ -492,8 +491,9 @@ export function Notification({
 
   return (
     <EdgeLayer edge="top">
-      <AnimatedView
-        {...panHandlers}
+      <Draggable
+        pan={pan}
+        view={AnimatedView}
         role="status"
         aria-live="polite"
         accessibilityActions={[{ name: 'dismiss', label: messages.dismiss }]}
@@ -508,7 +508,7 @@ export function Notification({
           alignSelf: 'center',
           width: '100%',
           maxWidth: 568,
-          transform: [{ translateY: dragY.value }],
+          transform: [{ translateY: pan.shown }],
         }}
       >
         <Panel
@@ -536,7 +536,7 @@ export function Notification({
             inner
           )}
         </Panel>
-      </AnimatedView>
+      </Draggable>
     </EdgeLayer>
   );
 }

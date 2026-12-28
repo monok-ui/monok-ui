@@ -3,7 +3,7 @@ import { createReorderMachine, formatMessage } from '@monok-ui/core';
 import type { NativeStyle } from './design.js';
 import { GripIcon } from './internal/icons.js';
 import { useLook } from './internal/look.js';
-import { getAnimatedView, usePan, usePosition, type Position } from './internal/motion.js';
+import { Draggable, getAnimatedView, usePan, usePosition, type Position } from './internal/motion.js';
 import { useMonokNative, useRnMachine } from './provider.js';
 import { getRnPrimitives } from './runtime.js';
 
@@ -84,7 +84,8 @@ function ReorderRow({
 
   const gripPan = usePan({
     axis: 'y',
-    shouldStart: () => !disabled,
+    enabled: !disabled,
+    position: offset,
     onStart: () => {
       liftingRef.current = true;
       setLifting(true);
@@ -92,10 +93,8 @@ function ReorderRow({
       haptics?.impactLight?.();
       onDragStart(item.id, index);
     },
-    onMove: (dy) => {
-      if (!liftingRef.current) return;
-      offset.set(dy);
-      onDragMove(item.id, index, dy);
+    onMove: ({ distance }) => {
+      if (liftingRef.current) onDragMove(item.id, index, distance);
     },
     onEnd: () => {
       if (!liftingRef.current) return;
@@ -142,7 +141,7 @@ function ReorderRow({
         borderBottomEndRadius: isLast ? look.radii.card : 0,
         opacity: disabled ? 0.5 : 1,
         zIndex: lifting ? 10 : 0,
-        transform: [{ translateY: offset.value }, { scale: scale.value }],
+        transform: [{ translateY: gripPan.shown }, { scale: scale.value }],
       }}
     >
       <View data-part="content" style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12, minWidth: 0 }}>
@@ -162,8 +161,9 @@ function ReorderRow({
           </>
         )}
       </View>
-      <View
-        {...gripPan}
+      <Draggable
+        pan={gripPan}
+        view={View}
         data-part="grip"
         role="button"
         accessibilityRole="button"
@@ -191,7 +191,7 @@ function ReorderRow({
         }}
       >
         <GripIcon color={look.colors.secondary} size={20} />
-      </View>
+      </Draggable>
     </AnimatedView>
   );
 }

@@ -34,11 +34,15 @@ export interface RnAnimatedValueLike {
   getValue?: () => number;
   interpolate?: (config: { inputRange: number[]; outputRange: Array<number | string>; extrapolate?: 'clamp' | 'extend' }) => unknown;
   stopAnimation?: (done?: (value: number) => void) => void;
+  addListener?: (listener: (state: { value: number }) => void) => string;
+  removeListener?: (id: string) => void;
 }
 
 export interface RnAnimatedLike {
   View: ComponentType<any>;
   Value: new (initial: number) => RnAnimatedValueLike;
+  add?: (a: unknown, b: unknown) => RnAnimatedValueLike;
+  event?: (mapping: unknown[], config: { useNativeDriver: boolean }) => unknown;
   spring?: (
     value: RnAnimatedValueLike,
     config: {
@@ -77,6 +81,13 @@ export interface RnPanResponderLike {
   }): { panHandlers: Record<string, unknown> };
 }
 
+/** What is used of `react-native-gesture-handler`, in apps that have it. */
+export interface RnGestureHandlerLike {
+  GestureHandlerRootView: ComponentType<any>;
+  GestureDetector: ComponentType<any>;
+  usePanGesture: (config: Record<string, unknown>) => unknown;
+}
+
 export interface RnMeasurable {
   measureInWindow?: (callback: (x: number, y: number, width: number, height: number) => void) => void;
 }
@@ -108,6 +119,8 @@ export interface RnPrimitives {
   AccessibilityInfo?: RnAccessibilityInfo;
   Animated?: RnAnimatedLike;
   PanResponder?: RnPanResponderLike;
+  /** Follows drags without JavaScript. Without it, `PanResponder` does. */
+  GestureHandler?: RnGestureHandlerLike;
   BackHandler: RnBackHandler;
   Platform: { OS: 'ios' | 'android' | 'web' };
   I18nManager?: { isRTL?: boolean; getConstants?: () => { isRTL: boolean } };
@@ -190,6 +203,20 @@ let nativeLoadAttempted = false;
 
 declare const require: ((id: string) => any) | undefined;
 
+/**
+ * Optional. The call has to stand directly inside `try`, or a missing package stops the bundler. It runs
+ * together with this module, because an error in a module that is loaded later is reported even when caught.
+ */
+function loadGestureHandler(): RnGestureHandlerLike | undefined {
+  try {
+    const found = require!('react-native-gesture-handler');
+    return found.usePanGesture ? found : undefined;
+  } catch {
+    return undefined;
+  }
+}
+const gestureHandler = loadGestureHandler();
+
 function tryLoadRealReactNative(): RnPrimitives | null {
   if (nativeLoadAttempted) return resolvedNativePrimitives;
   nativeLoadAttempted = true;
@@ -209,6 +236,7 @@ function tryLoadRealReactNative(): RnPrimitives | null {
           AccessibilityInfo: rn.AccessibilityInfo,
           Animated: rn.Animated,
           PanResponder: rn.PanResponder,
+          GestureHandler: rn.Platform?.OS === 'web' ? undefined : gestureHandler,
           I18nManager: rn.I18nManager,
           BackHandler: rn.BackHandler ?? FALLBACK_PRIMITIVES.BackHandler,
           Platform: rn.Platform ?? FALLBACK_PRIMITIVES.Platform,

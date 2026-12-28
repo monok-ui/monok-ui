@@ -27,7 +27,7 @@ import {
   UploadIcon,
 } from './internal/icons.js';
 import { useLook } from './internal/look.js';
-import { getAnimatedView, usePan, usePosition, useSpringStyle } from './internal/motion.js';
+import { Draggable, getAnimatedView, usePan, usePosition, useSpringStyle } from './internal/motion.js';
 import { AnchoredPopup, useBackButton, usePopupStyles } from './internal/popup.js';
 import { useMonokNative, useRnMachine } from './provider.js';
 import { getDirection, getRnPrimitives, type RnMeasurable } from './runtime.js';
@@ -440,42 +440,40 @@ export function Slider({
   const position = usePosition(snapshot.ratio * usable);
   // The fill ends under the middle of the thumb.
   const fillAt = (px: number) => (px + THUMB_WIDTH / 2) / trackWidth;
-  const fillScale = usePosition(fillAt(snapshot.ratio * usable));
-  const dragStartPx = useRef(0);
   const locked = snapshot.disabled || snapshot.readOnly;
 
+  const measured = useRef(usable);
   useEffect(() => {
-    if (!held) {
-      position.settle(snapshot.ratio * usable);
-      fillScale.settle(fillAt(snapshot.ratio * usable));
-    }
-  }, [snapshot.ratio, usable, held, position, fillScale]);
+    if (held) return;
+    const at = snapshot.ratio * usable;
+    // A track of another width is no movement, so the thumb is in its place at once.
+    if (measured.current === usable) position.settle(at);
+    else position.set(at);
+    measured.current = usable;
+  }, [snapshot.ratio, usable, held, position]);
 
   const ratioToValue = (ratio: number) => {
     const clamped = Math.min(1, Math.max(0, ratio));
     return snapshot.min + clamped * (snapshot.max - snapshot.min);
   };
 
+  const end = Math.max(1, usable);
   const pan = usePan({
     axis: 'x',
-    shouldStart: () => !locked,
+    enabled: !locked,
+    position,
+    rest: snapshot.ratio * usable,
+    points: [[0, 0], [end, end]],
     onStart: () => {
-      dragStartPx.current = snapshot.ratio * usable;
       setHeld(true);
       haptics?.impactLight?.();
     },
-    onMove: (distance) => {
-      if (locked) return;
-      const nextPx = Math.min(usable, Math.max(0, dragStartPx.current + distance));
-      position.set(nextPx);
-      fillScale.set(fillAt(nextPx));
-      send({ type: 'SET', value: ratioToValue(nextPx / usable) });
+    onMove: ({ at }) => {
+      if (!locked) send({ type: 'SET', value: ratioToValue(at / end) });
     },
-    onEnd: (distance) => {
+    onEnd: ({ at }) => {
       setHeld(false);
-      if (locked) return;
-      const nextRatio = Math.min(1, Math.max(0, (dragStartPx.current + distance) / usable));
-      send({ type: 'SET', value: ratioToValue(nextRatio), commit: true });
+      if (!locked) send({ type: 'SET', value: ratioToValue(at / end), commit: true });
     },
   });
 
@@ -503,8 +501,9 @@ export function Slider({
           ) : null}
         </View>
       ) : null}
-      <View
-        {...pan}
+      <Draggable
+        pan={pan}
+        view={View}
         role="slider"
         accessibilityRole="adjustable"
         aria-label={name}
@@ -562,7 +561,7 @@ export function Slider({
                 borderRadius: look.radii.pill,
                 backgroundColor: look.colors.accent,
                 transformOrigin: getDirection() < 0 ? 'right center' : 'left center',
-                transform: [{ scaleX: fillScale.value }],
+                transform: [{ scaleX: pan.derive([[0, fillAt(0)], [end, fillAt(end)]]) }],
               }}
             />
           </View>
@@ -574,7 +573,7 @@ export function Slider({
               start: 0,
               width: THUMB_WIDTH,
               height: THUMB_HEIGHT,
-              transform: [{ translateX: position.along }],
+              transform: [{ translateX: pan.shown }],
             }}
           >
             <AnimatedView
@@ -595,7 +594,7 @@ export function Slider({
             />
           </AnimatedView>
         </Pressable>
-      </View>
+      </Draggable>
       <FieldMessages description={description} />
     </View>
   );

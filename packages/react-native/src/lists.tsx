@@ -2,7 +2,7 @@ import React, { Children, isValidElement, useCallback, useEffect, useId, useMemo
 import { hiddenFromReaders } from './internal/accessibility.js';
 import { ChevronRightIcon } from './internal/icons.js';
 import { useLook } from './internal/look.js';
-import { getAnimatedView, usePan, usePosition } from './internal/motion.js';
+import { Draggable, getAnimatedView, usePan, usePosition } from './internal/motion.js';
 import { FILL, Panel, Portal, useBackButton, useModal, usePopupStyles } from './internal/popup.js';
 import { SwipeListContext, type SwipeListCoordinator } from './internal/swipe-context.js';
 import type { NativeStyle } from './design.js';
@@ -327,38 +327,27 @@ function SidebarContent({
   const closedOffset = side === 'start' ? -panelWidth - 16 : panelWidth + 16;
 
   const translateX = usePosition(closedOffset);
-  const backdropOpacity = usePosition(0);
 
   useEffect(() => {
     if (isOpen) {
       translateX.settle(0);
-      backdropOpacity.settle(1);
     } else {
-      backdropOpacity.settle(0);
       translateX.settle(closedOffset, onExited);
     }
-  }, [isOpen, closedOffset, translateX, backdropOpacity, onExited]);
+  }, [isOpen, closedOffset, translateX, onExited]);
 
-  const panHandlers = usePan({
+  const pan = usePan({
     axis: 'x',
-    shouldStart: (gesture) => gesture.dx * getDirection() * (side === 'start' ? 1 : -1) < 0,
-    onMove: (distance) => {
-      const clamped =
-        side === 'start'
-          ? Math.min(0, Math.max(closedOffset, distance))
-          : Math.max(0, Math.min(closedOffset, distance));
-      translateX.set(clamped);
-      const progress = panelWidth > 0 ? 1 - Math.abs(clamped) / panelWidth : 1;
-      backdropOpacity.set(Math.max(0, Math.min(1, progress)));
-    },
-    onEnd: (distance, speed) => {
+    towards: side === 'start' ? -1 : 1,
+    position: translateX,
+    points: side === 'start' ? [[closedOffset, closedOffset], [0, 0]] : [[0, 0], [closedOffset, closedOffset]],
+    onEnd: ({ distance, speed }) => {
       const towardClose = side === 'start' ? -distance : distance;
       const closeSpeed = side === 'start' ? -speed : speed;
       if (towardClose > panelWidth / 3 || closeSpeed > 300) {
         onClose();
       } else {
         translateX.settle(0);
-        backdropOpacity.settle(1);
       }
     },
   });
@@ -372,7 +361,7 @@ function SidebarContent({
         style={{
           ...FILL,
           backgroundColor: colors.backdrop,
-          opacity: backdropOpacity.value,
+          opacity: pan.derive([[closedOffset, 0], [0, 1]]),
         }}
       />
       <Pressable
@@ -383,8 +372,9 @@ function SidebarContent({
         aria-label={messages.close}
         onPress={onClose}
       />
-      <AnimatedView
-        {...panHandlers}
+      <Draggable
+        pan={pan}
+        view={AnimatedView}
         onLayout={(event: { nativeEvent: { layout: { width: number } } }) => {
           const w = event.nativeEvent.layout.width;
           if (w > 0 && Math.abs(w - panelWidth) > 1) setPanelWidth(w);
@@ -396,7 +386,7 @@ function SidebarContent({
           [side === 'start' ? 'start' : 'end']: 8,
           width: SIDEBAR_WIDTH,
           maxWidth: '82%',
-          transform: [{ translateX: translateX.along }],
+          transform: [{ translateX: pan.shown }],
         }}
       >
         <Panel
@@ -509,7 +499,7 @@ function SidebarContent({
             <View style={{ padding: 12 }}>{footer}</View>
           ) : null}
         </Panel>
-      </AnimatedView>
+      </Draggable>
     </View>
   );
 }

@@ -521,6 +521,7 @@ describe('Cross-framework conformance: @monok-ui/react-native', () => {
     // 2. P0 #8: Continuous PanResponder drag frames MUST NOT re-render Portal content!
     expect(capturedGrabberPan).not.toBeNull();
     const rendersBeforeDrag = sheetContentRenderCount;
+    capturedGrabberPan.onPanResponderGrant(null, { dx: 0, dy: 0 });
     capturedGrabberPan.onPanResponderMove(null, { dx: 0, dy: -40 });
     capturedGrabberPan.onPanResponderMove(null, { dx: 0, dy: 24 });
     capturedGrabberPan.onPanResponderMove(null, { dx: 0, dy: 42 });

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, type ReactNode } from 'react';
+import React, { useEffect, useMemo, useRef, type ComponentType, type ReactNode } from 'react';
 import type { SpringSpec } from '@monok-ui/tokens';
 import type { NativeStyle } from '../design.js';
 import { useMonokNative } from '../provider.js';
@@ -113,8 +113,6 @@ export function SpringPressable({
 export interface Position {
   /** Goes into a `transform` or `opacity`. */
   value: RnAnimatedValueLike | number;
-  /** The same, for a `translateX` that counts from the start of the line. */
-  along: unknown;
   /** Puts it there at once, as while a finger drags it. */
   set: (to: number) => void;
   /** Lets go of it. `done` runs when it has arrived. */
@@ -133,12 +131,8 @@ export function usePosition(initial: number): Position {
     const { Animated } = getRnPrimitives();
     const value = Animated ? new Animated.Value(initial) : undefined;
     let last = initial;
-    const mirrored = getDirection() < 0;
     return {
       value: value ?? initial,
-      along: !mirrored
-        ? (value ?? initial)
-        : (value?.interpolate?.({ inputRange: [-1, 1], outputRange: [1, -1], extrapolate: 'extend' }) ?? -initial),
       set(to) {
         last = to;
         value?.setValue(to);
@@ -160,41 +154,206 @@ export function usePosition(initial: number): Position {
   return position;
 }
 
-export interface PanHandlers {
-  /** The drag starts once the finger has moved this way. */
-  axis: 'x' | 'y';
-  /** Leave out to take every drag along the axis. */
-  shouldStart?: (gesture: RnPanGestureState) => boolean;
-  onStart?: () => void;
-  /** Distance from where the finger went down. Along x it grows towards the end of the line. */
-  onMove: (distance: number, gesture: RnPanGestureState) => void;
-  /** Speed is in pixels per second. */
-  onEnd: (distance: number, speed: number) => void;
+/** Pairs of where the finger would put something, and where it goes. Straight lines in between. */
+export type Points = ReadonlyArray<readonly [number, number]>;
+
+const FREE: Points = [[-10000, -10000], [10000, 10000]];
+
+function follow(points: Points, at: number): number {
+  const next = points.findIndex(([from]) => from >= at);
+  if (next === 0) return points[0]![1];
+  if (next < 0) return points[points.length - 1]![1];
+  const [x0, y0] = points[next - 1]!;
+  const [x1, y1] = points[next]!;
+  return x1 === x0 ? y1 : y0 + ((at - x0) / (x1 - x0)) * (y1 - y0);
 }
 
-/** Follows a drag along one axis. A drag the other way stays with the scroll view around it. */
-export function usePan(handlers: PanHandlers): Record<string, unknown> {
-  const latest = useRef(handlers);
-  latest.current = handlers;
-  return useMemo(() => {
+function interpolate(value: RnAnimatedValueLike | number, points: Points, extrapolate: 'clamp' | 'extend' = 'clamp'): unknown {
+  if (typeof value === 'number' || !value.interpolate) return value;
+  const sorted = [...points].sort(([a], [b]) => a - b);
+  return value.interpolate({ inputRange: sorted.map(([from]) => from), outputRange: sorted.map(([, to]) => to), extrapolate });
+}
+
+export interface Drag {
+  /** Where the part is now. Along x it counts towards the end of the line. */
+  at: number;
+  /** Where the finger would have put it without `points`. */
+  raw: number;
+  /** Distance from where the finger went down. */
+  distance: number;
+  /** In pixels per second. */
+  speed: number;
+}
+
+export interface PanOptions {
+  /** The drag starts once the finger has moved this way. */
+  axis: 'x' | 'y';
+  enabled?: boolean;
+  /** Only starts towards the end (1) or the start (-1). */
+  towards?: 1 | -1;
+  /** Starts with the touch itself, for a part that does nothing but be dragged. */
+  atOnce?: boolean;
+  /** Leaves the drag to JavaScript, which can then decide by more than its direction. */
+  shouldStart?: (gesture: RnPanGestureState) => boolean;
+  /** What follows the finger. */
+  position?: Pick<Position, 'value' | 'set' | 'hold'>;
+  /** Where `position` is while nothing moves it. */
+  rest?: number;
+  /** Limits and resistance. */
+  points?: Points;
+  /** `page` is where the finger is on the screen, along the axis. */
+  onStart?: (page?: number) => void;
+  onMove?: (drag: Drag) => void;
+  onEnd: (drag: Drag) => void;
+}
+
+export interface Pan {
+  /** Goes into the `translateX` or `translateY` of what is dragged. */
+  shown: unknown;
+  /** Another number that depends on the same position, such as an opacity. */
+  derive: (points: Points) => unknown;
+  gesture?: unknown;
+  handlers?: Record<string, unknown>;
+}
+
+/** Physical limits of a drag: 6 along its axis to start, 12 across it to leave it to a scroll view. */
+const START = 6;
+const ACROSS = 12;
+
+/**
+ * Follows a drag along one axis. A drag the other way stays with the scroll view around it. With Gesture
+ * Handler the part follows on the native side, also while JavaScript is busy.
+ */
+export function usePan(options: PanOptions): Pan {
+  const latest = useRef(options);
+  latest.current = options;
+  const { axis, position, rest = 0, points = FREE, enabled = true, towards, atOnce = false } = options;
+  const { Animated, GestureHandler } = getRnPrimitives();
+  // The same for as long as the app runs, so the hooks below keep their order.
+  const native = options.shouldStart ? undefined : GestureHandler;
+  const sign = axis === 'x' ? getDirection() : 1;
+
+  const drag = useMemo(() => {
+    // The finger has a value of its own, which the native side writes. JavaScript only adds it in the end.
+    const finger = native && position && Animated?.event && Animated.add ? new Animated.Value(0) : undefined;
+    let start = 0;
+    let active = false;
+    const read = (distance: number, speed: number): Drag => {
+      const raw = start + distance;
+      return { raw, distance, speed, at: follow(latest.current.points ?? FREE, raw) };
+    };
+    return {
+      finger,
+      begin(page?: number) {
+        active = true;
+        start = latest.current.position ? latest.current.rest ?? 0 : 0;
+        latest.current.position?.hold((at) => {
+          start = at;
+        });
+        latest.current.onStart?.(page);
+      },
+      move(distance: number) {
+        if (!active) return;
+        const now = read(distance, 0);
+        if (!finger) latest.current.position?.set(now.at);
+        latest.current.onMove?.(now);
+      },
+      end(distance: number, speed: number) {
+        if (!active) return;
+        active = false;
+        const now = read(distance, speed);
+        if (finger) {
+          finger.setValue(0);
+          latest.current.position?.set(now.at);
+        }
+        latest.current.onEnd(now);
+      },
+    };
+  }, []);
+  const { finger } = drag;
+
+  const listens = Boolean(finger && options.onMove);
+  useEffect(() => {
+    if (!listens) return;
+    const id = finger!.addListener!(({ value }) => drag.move(value * sign));
+    return () => finger!.removeListener!(id);
+  }, [listens, finger, drag, sign]);
+
+  const value = position?.value ?? 0;
+  const key = `${rest}|${points.join('|')}`;
+  const sum = useMemo((): RnAnimatedValueLike | number => {
+    if (!finger) return value;
+    const fromRest = points.map(([from, to]) => [(from - rest) * sign, to - rest] as const);
+    return Animated!.add!(value, interpolate(finger, fromRest));
+  }, [finger, value, key, sign]);
+  const shown = useMemo(() => (sign < 0 ? interpolate(sum, [[-1, 1], [1, -1]], 'extend') : sum), [sum, sign]);
+
+  const config = useMemo(() => {
+    if (!native) return undefined;
+    const name = axis === 'x' ? 'translationX' : 'translationY';
+    const speed = axis === 'x' ? 'velocityX' : 'velocityY';
+    const way = towards && towards * sign;
+    return {
+      // These callbacks belong to JavaScript, also in apps whose build turns such functions into worklets.
+      disableReanimated: true,
+      useAnimated: Boolean(finger),
+      enabled,
+      ...(atOnce
+        ? { minDistance: 0 }
+        : {
+            [axis === 'x' ? 'activeOffsetX' : 'activeOffsetY']: [way === 1 ? -10000 : -START, way === -1 ? 10000 : START],
+            [axis === 'x' ? 'failOffsetY' : 'failOffsetX']: [-ACROSS, ACROSS],
+          }),
+      onActivate: (event: Record<string, number>) => drag.begin(event[axis === 'x' ? 'absoluteX' : 'absoluteY']),
+      onUpdate: finger
+        ? Animated!.event!([{ nativeEvent: { handlerData: { [name]: finger } } }], { useNativeDriver: true })
+        : (event: Record<string, number>) => drag.move(event[name]! * sign),
+      onDeactivate: (event: Record<string, number>) => drag.end(event[name]! * sign, event[speed]! * sign),
+    };
+  }, [native, axis, enabled, towards, atOnce, sign, finger, drag]);
+  const gesture = native?.usePanGesture(config!);
+
+  const handlers = useMemo(() => {
     const { PanResponder } = getRnPrimitives();
-    if (!PanResponder) return {};
-    const along = (it: RnPanGestureState) => (latest.current.axis === 'x' ? it.dx * getDirection() : it.dy);
-    const across = (it: RnPanGestureState) => (latest.current.axis === 'x' ? it.dy : it.dx);
-    const starts = (_event: unknown, it: RnPanGestureState) =>
-      Math.abs(along(it)) > 6 &&
-      Math.abs(along(it)) > Math.abs(across(it)) &&
-      (latest.current.shouldStart?.(it) ?? true);
+    if (native || !PanResponder) return undefined;
+    const along = (it: RnPanGestureState) => (axis === 'x' ? it.dx * sign : it.dy);
+    const across = (it: RnPanGestureState) => (axis === 'x' ? it.dy : it.dx);
+    const starts = (_event: unknown, it: RnPanGestureState) => {
+      const { enabled: on = true, towards: way, shouldStart } = latest.current;
+      return (
+        on &&
+        Math.abs(along(it)) > START &&
+        Math.abs(along(it)) > Math.abs(across(it)) &&
+        (way === undefined || along(it) * way > 0) &&
+        (shouldStart?.(it) ?? true)
+      );
+    };
     const end = (_event: unknown, it: RnPanGestureState) =>
-      latest.current.onEnd(along(it), ((latest.current.axis === 'x' ? (it.vx ?? 0) * getDirection() : it.vy) ?? 0) * 1000);
+      drag.end(along(it), ((axis === 'x' ? (it.vx ?? 0) * sign : it.vy) ?? 0) * 1000);
     return PanResponder.create({
+      onStartShouldSetPanResponder: () => atOnce && (latest.current.enabled ?? true),
       onMoveShouldSetPanResponder: starts,
       onMoveShouldSetPanResponderCapture: starts,
       onPanResponderTerminationRequest: () => false,
-      onPanResponderGrant: () => latest.current.onStart?.(),
-      onPanResponderMove: (_event, it) => latest.current.onMove(along(it), it),
+      onPanResponderGrant: (_event, it) => drag.begin(axis === 'x' ? it.x0 : it.y0),
+      onPanResponderMove: (_event, it) => drag.move(along(it)),
       onPanResponderRelease: end,
       onPanResponderTerminate: end,
     }).panHandlers;
-  }, []);
+  }, [native, axis, atOnce, sign, drag]);
+
+  return { shown, derive: (to) => interpolate(sum, to), gesture, handlers };
 }
+
+/** A view that takes the drags of `pan`. */
+export const Draggable = React.forwardRef<unknown, { pan: Pan; view: ComponentType<any>; [prop: string]: any }>(
+  function Draggable({ pan, view: View, ...props }, ref) {
+    const { GestureHandler } = getRnPrimitives();
+    if (!pan.gesture || !GestureHandler) return <View ref={ref} {...pan.handlers} {...props} />;
+    return (
+      <GestureHandler.GestureDetector gesture={pan.gesture}>
+        <View ref={ref} collapsable={false} {...props} />
+      </GestureHandler.GestureDetector>
+    );
+  }
+);

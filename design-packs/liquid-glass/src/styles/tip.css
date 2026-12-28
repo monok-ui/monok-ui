@@ -4,6 +4,7 @@
       position: relative;
       box-sizing: border-box;
       inline-size: min(382px, calc(100vw - 20px));
+      max-inline-size: 100%;
       padding: 16px;
       border-radius: 24px;
       color: var(--mk-glass-fg-primary);
