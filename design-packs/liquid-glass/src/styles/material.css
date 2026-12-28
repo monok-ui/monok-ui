@@ -178,6 +178,14 @@
   }
   /* The system drops shadows, so edges become borders and focus becomes an outline. */
   @media (forced-colors: active) {
+    [data-mk-design="glass"] {
+      --mk-glass-blur-regular: none;
+      --mk-glass-glass-regular: ;
+      --mk-glass-blur-clear: none;
+      --mk-glass-glass-clear: ;
+      --mk-glass-lens-button: ;
+      --mk-glass-lens-thumb: ;
+    }
     [data-mk-design="glass"] :is(
       [data-scope="input"][data-part="field"]:focus-within,
       [data-scope="textarea"][data-part="control"]:focus,
