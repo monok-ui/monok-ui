@@ -83,7 +83,7 @@ function onInput(event: { detail?: { value?: string } }, index: number) {
   const before = snapshot.value.cells[index] ?? '';
   let raw = props.numericOnly ? typed.replace(/\D+/g, '') : typed.replace(/\s+/g, '');
   // What is not allowed changes nothing.
-  if (typed.length > 0 && raw.length === 0) return;
+  if (typed.length > 0 && (raw.length === 0 || (raw === before && typed !== raw))) return;
   // One more character in a full cell replaces it, on whichever side it was typed.
   if (before && raw.length === 2 && raw.includes(before)) raw = raw.replace(before, '');
   if (raw.length === 0) {

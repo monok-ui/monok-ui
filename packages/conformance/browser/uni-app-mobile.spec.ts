@@ -224,6 +224,20 @@ test('Slider takes the place of a quick first tap, and reports it once', async (
   await expect(log(page)).toHaveText('volume:25');
 });
 
+test('Slider reports the new value when a touch ends at once', async ({ page }) => {
+  await openScene(page, 'controls-extra');
+  // Start and end arrive together, before the page has drawn or passed the new value down.
+  await page.locator(`.mk-${design}-slider__track`).evaluate((track) => {
+    const box = track.getBoundingClientRect();
+    const touch = new Touch({ identifier: 1, target: track, clientX: box.left + box.width * 0.75, clientY: box.top + box.height / 2 });
+    const options = { bubbles: true, cancelable: true, changedTouches: [touch] };
+    track.dispatchEvent(new TouchEvent('touchstart', { ...options, touches: [touch] }));
+    track.dispatchEvent(new TouchEvent('touchend', { ...options, touches: [] }));
+  });
+  await expect(page.getByRole('slider', { name: 'Volume' })).toHaveAttribute('aria-valuenow', '75');
+  await expect(log(page)).toHaveText('volume:75');
+});
+
 test('PinInput replaces a full cell, and NumberInput keeps its number when emptied', async ({ page }) => {
   await openScene(page, 'controls-extra');
   const cells = page.getByRole('group', { name: 'Code' }).locator('input');

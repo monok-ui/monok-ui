@@ -1,6 +1,6 @@
 <template>
   <view
-    :class="part('slider', 'root', { disabled: snapshot.disabled, dragging: snapshot.dragging })"
+    :class="part('slider', 'root', { disabled: snapshot.disabled, dragging })"
     role="slider"
     :aria-label="label || ariaLabel"
     :aria-valuemin="snapshot.min"
@@ -14,20 +14,20 @@
     </view>
     <view
       :id="trackId"
-      :class="part('slider', 'track', { dragging: snapshot.dragging })"
+      :class="part('slider', 'track', { dragging })"
       @touchstart="onTouchStart"
       @touchmove.stop.prevent="onTouchMove"
       @touchend="onTouchEnd"
       @touchcancel="onTouchEnd"
     >
       <view :class="part('slider', 'range')" :style="rangeStyle" />
-      <view :class="part('slider', 'thumb', { dragging: snapshot.dragging })" :style="thumbStyle" />
+      <view :class="part('slider', 'thumb', { dragging })" :style="thumbStyle" />
     </view>
   </view>
 </template>
 
 <script setup lang="ts">
-import { computed, getCurrentInstance } from 'vue';
+import { computed, getCurrentInstance, ref } from 'vue';
 import { createSliderMachine } from '@monok-ui/core/slider';
 import { useMachine, usePart } from './internal/shared';
 
@@ -88,6 +88,7 @@ const { snapshot, send } = useMachine(createSliderMachine, () => ({
   onValueCommit: (val: number) => emit('commit', val),
 }));
 
+const dragging = ref(false);
 /** Place of the track on the screen, once it is known. */
 let trackRect: { left: number; width: number } | null = null;
 
@@ -123,23 +124,21 @@ function onTouchStart(event: TouchEvent) {
   if (props.disabled) return;
   const touch = getTouch(event);
   if (!touch) return;
-  send({ type: 'DRAG_START' });
+  dragging.value = true;
   measure(() => setFromClientX(touch.clientX));
 }
 
 function onTouchMove(event: TouchEvent) {
-  if (props.disabled || !snapshot.value.dragging) return;
+  if (props.disabled || !dragging.value) return;
   const touch = getTouch(event);
   if (touch) setFromClientX(touch.clientX);
 }
 
 function onTouchEnd(event: TouchEvent) {
-  if (props.disabled) return;
+  dragging.value = false;
   const touch = getTouch(event);
-  // A quick tap ends before the track is measured. `DRAG_END` reports the value the finger left.
-  measure(() => {
-    if (touch) setFromClientX(touch.clientX);
-    send({ type: 'DRAG_END' });
-  });
+  if (props.disabled || !touch) return;
+  // A quick tap ends before the track is measured.
+  measure(() => setFromClientX(touch.clientX, true));
 }
 </script>
