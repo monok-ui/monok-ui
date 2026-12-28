@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { formatTime } from './format-time';
 import { NextIcon, PauseIcon, PlayIcon, PreviousIcon } from './icons';
-import { Waveform } from './Waveform';
+import { Waveform, type WaveformProps } from './Waveform';
 import './nocturne.css';
 import './player-card.css';
 
@@ -41,6 +41,8 @@ export interface PlayerCardProps extends Omit<React.HTMLAttributes<HTMLElement>,
   onNext?: () => void;
   /** Texts for other languages: `nowPlaying`, `play`, `pause`, `previous`, `next` and `seek`. */
   labels?: Partial<typeof defaultLabels>;
+  /** What screen readers say for the position, for other languages. */
+  formatValueText?: WaveformProps['formatValueText'];
 }
 
 /**
@@ -48,7 +50,7 @@ export interface PlayerCardProps extends Omit<React.HTMLAttributes<HTMLElement>,
  * It plays no sound. Connect it to your audio element.
  */
 export const PlayerCard = React.forwardRef<HTMLElement, PlayerCardProps>(function PlayerCard(
-  { title, subtitle, cover, playing, onPlayingChange, position, duration, onSeek, peaks, onPrevious, onNext, labels, className, ...rest },
+  { title, subtitle, cover, playing, onPlayingChange, position, duration, onSeek, peaks, onPrevious, onNext, labels, formatValueText, className, ...rest },
   ref
 ) {
   const text = { ...defaultLabels, ...labels };
@@ -63,7 +65,7 @@ export const PlayerCard = React.forwardRef<HTMLElement, PlayerCardProps>(functio
             {subtitle ? <p className="mk-player-card__subtitle">{subtitle}</p> : null}
           </div>
           <div className="mk-player-card__seek">
-            <Waveform peaks={peaks} value={position} duration={duration} onSeek={onSeek} aria-label={text.seek} />
+            <Waveform peaks={peaks} value={position} duration={duration} onSeek={onSeek} formatValueText={formatValueText} aria-label={text.seek} />
             <div className="mk-player-card__times" dir="ltr" aria-hidden="true">
               <span>{formatTime(position)}</span>
               <span>{formatTime(duration)}</span>

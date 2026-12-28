@@ -9,7 +9,7 @@ export interface GlowTileProps extends Omit<React.ButtonHTMLAttributes<HTMLButto
   label: string;
   /** Color of the light: any CSS color. Follows the preset when left out. */
   glow?: string;
-  /** The icon. */
+  /** The icon, an `svg`. Its fill and stroke stay yours, so a rule of the app for `svg` can change them. */
   children: React.ReactNode;
 }
 

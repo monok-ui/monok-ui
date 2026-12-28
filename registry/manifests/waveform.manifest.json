@@ -16,6 +16,9 @@
     "avoidWhen": [
       "Decoding audio files, zooming or editing regions (use an audio library such as wavesurfer.js)",
       "Choosing a number that is not a position in time (use a slider)"
+    ],
+    "composition": [
+      "Outside a Nocturne panel, put it on a dark background or inside data-mk-design=\"nocturne\" data-mk-mode=\"light\""
     ]
   },
   "implementations": [
@@ -31,12 +34,12 @@
         {
           "source": "sources/nocturne/react-web/Waveform.tsx",
           "target": "src/components/monok/nocturne/Waveform.tsx",
-          "sha256": "f3e95a310788ca7628d46369f4c1f26fdf4549a22eb65fc1e114434bf417c5fe"
+          "sha256": "5e8847ce39307a0ccf6360ec87c4c583b5ad3debba70895c2bc9998aa6984d5a"
         },
         {
           "source": "sources/nocturne/react-web/waveform.css",
           "target": "src/components/monok/nocturne/waveform.css",
-          "sha256": "13d1dd2d0d9fd0d59c8ab8d3fc99a5d9197231e70c788f00d64a6f10d85171aa"
+          "sha256": "ba1d1be07d9dbd686827592731deb9f9077869aa1776bbc63231f9625a26c455"
         },
         {
           "source": "sources/nocturne/react-web/format-time.ts",
@@ -46,7 +49,7 @@
         {
           "source": "sources/nocturne/react-web/nocturne.css",
           "target": "src/components/monok/nocturne/nocturne.css",
-          "sha256": "b508b39bb6624b79fea2c01895ca059bc172eb1ba2b73d6682c33df33e4428b6"
+          "sha256": "421f3cf0415bd705e8c78e0b76a2086f321b065584887327cb87bbb7d9f2c3d1"
         }
       ],
       "peerDependencies": {

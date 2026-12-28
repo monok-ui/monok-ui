@@ -17,6 +17,9 @@
     "avoidWhen": [
       "Dense toolbars, where plain icon buttons are calmer",
       "Actions that need a visible label"
+    ],
+    "composition": [
+      "Use a few in a row as the main places or tools of an app, with one pressed"
     ]
   },
   "implementations": [
@@ -32,17 +35,17 @@
         {
           "source": "sources/nocturne/react-web/GlowTile.tsx",
           "target": "src/components/monok/nocturne/GlowTile.tsx",
-          "sha256": "c6624156ad7fc72885446910eae6f6207469aa769719452a3f7951092701547e"
+          "sha256": "71edb1c373693d7d32ab9aaffe301bec332b782fc955848c0cc527c73d14c134"
         },
         {
           "source": "sources/nocturne/react-web/glow-tile.css",
           "target": "src/components/monok/nocturne/glow-tile.css",
-          "sha256": "0697410862adf2780866a7f904238517581a9c475a83efc8d8c781962028bec2"
+          "sha256": "bce1d2e0a5698b0bd2f337e897bc644a4dbd2dace0424e3a29039b5b7bd5ef9f"
         },
         {
           "source": "sources/nocturne/react-web/nocturne.css",
           "target": "src/components/monok/nocturne/nocturne.css",
-          "sha256": "b508b39bb6624b79fea2c01895ca059bc172eb1ba2b73d6682c33df33e4428b6"
+          "sha256": "421f3cf0415bd705e8c78e0b76a2086f321b065584887327cb87bbb7d9f2c3d1"
         }
       ],
       "peerDependencies": {

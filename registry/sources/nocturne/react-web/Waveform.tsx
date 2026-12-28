@@ -6,10 +6,7 @@ import './nocturne.css';
 import './waveform.css';
 
 export interface WaveformProps
-  extends Omit<
-    React.InputHTMLAttributes<HTMLInputElement>,
-    'type' | 'value' | 'defaultValue' | 'min' | 'max' | 'step' | 'onChange' | 'children'
-  > {
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children' | 'defaultValue' | 'dir' | 'onChange'> {
   /** Bar heights from 0 to 1, in order. One bar for every 4 to 5 pixels looks right. */
   peaks: readonly number[];
   /** Position in seconds. */
@@ -22,13 +19,28 @@ export interface WaveformProps
   step?: number;
   /** What screen readers say for the position. */
   formatValueText?: (value: number, duration: number) => string;
+  /** Blocks seeking. */
+  disabled?: boolean;
 }
 
 const keySteps: Record<string, number> = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 6, PageDown: -6 };
+/** How far a finger moves sideways before it seeks. Without this, scrolling the page would move the track. */
+const touchSlop = 6;
 
 const clamp = (value: number, max: number) => (Number.isFinite(value) ? Math.min(Math.max(value, 0), max) : 0);
 
-/** A seek bar drawn as the sound itself. */
+/** Runs the handler of the app first, which can stop ours with `preventDefault`. */
+const chain =
+  <E extends React.SyntheticEvent>(theirs: ((event: E) => void) | undefined, ours: (event: E) => void) =>
+  (event: E) => {
+    theirs?.(event);
+    if (!event.defaultPrevented) ours(event);
+  };
+
+/**
+ * A seek bar drawn as the sound itself. `ref` is the range input inside. It has no background of its own:
+ * its colors are for a dark one, or for a light one inside `data-mk-design="nocturne" data-mk-mode="light"`.
+ */
 export const Waveform = React.forwardRef<HTMLInputElement, WaveformProps>(function Waveform(
   {
     peaks,
@@ -37,17 +49,27 @@ export const Waveform = React.forwardRef<HTMLInputElement, WaveformProps>(functi
     onSeek,
     step = 5,
     formatValueText = (position, length) => `${formatTime(position)} of ${formatTime(length)}`,
-    disabled,
+    disabled = false,
     className,
     style,
-    onKeyDown,
+    id,
+    tabIndex,
     onBlur,
+    onKeyDown,
+    onMouseDown,
+    onPointerDown,
+    onPointerMove,
+    onPointerUp,
+    onPointerCancel,
     'aria-label': label = 'Seek',
+    'aria-labelledby': labelledBy,
+    'aria-describedby': describedBy,
     ...rest
   },
   ref
 ) {
   const inputRef = React.useRef<HTMLInputElement | null>(null);
+  const drag = React.useRef<{ pointerId: number; startX: number; seeking: boolean } | null>(null);
   // Focus set by a press must not show the keyboard focus ring.
   const [pressed, setPressed] = React.useState(false);
   React.useImperativeHandle(ref, () => inputRef.current!, []);
@@ -67,6 +89,11 @@ export const Waveform = React.forwardRef<HTMLInputElement, WaveformProps>(functi
   );
 
   const seek = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (drag.current && !drag.current.seeking) {
+      drag.current.seeking = true;
+      setPressed(true);
+      inputRef.current?.focus({ preventScroll: true });
+    }
     const box = event.currentTarget.getBoundingClientRect();
     if (box.width > 0) onSeek?.(clamp((event.clientX - box.left) / box.width, 1) * length);
   };
@@ -80,51 +107,64 @@ export const Waveform = React.forwardRef<HTMLInputElement, WaveformProps>(functi
     // Time runs from left to right in every language. The range input gives keyboard and screen reader
     // support. Presses are handled here, because iOS moves a range input only by its thumb.
     <div
+      {...rest}
       dir="ltr"
       className={['mk-waveform', className].filter(Boolean).join(' ')}
       data-disabled={blocked ? '' : undefined}
       data-pressed={pressed ? '' : undefined}
       style={{ '--mk-waveform-played': `${length ? (position / length) * 100 : 0}%`, ...style } as React.CSSProperties}
-      onMouseDown={(event) => event.preventDefault()}
-      onPointerDown={(event) => {
-        if (blocked || event.button !== 0) return;
+      onMouseDown={chain(onMouseDown, (event) => event.preventDefault())}
+      onPointerDown={chain(onPointerDown, (event) => {
+        if (blocked || event.button !== 0 || !event.isPrimary) return;
+        drag.current = { pointerId: event.pointerId, startX: event.clientX, seeking: false };
+        // A finger may be about to scroll the page. The browser then sends `pointercancel`.
+        if (event.pointerType === 'touch') return;
         event.currentTarget.setPointerCapture(event.pointerId);
-        setPressed(true);
-        inputRef.current?.focus({ preventScroll: true });
         seek(event);
-      }}
-      onPointerMove={(event) => {
-        if (event.currentTarget.hasPointerCapture(event.pointerId)) seek(event);
-      }}
+      })}
+      onPointerMove={chain(onPointerMove, (event) => {
+        if (drag.current?.pointerId !== event.pointerId) return;
+        // Without a pressed button, the release happened outside the window and was not reported.
+        if (blocked || event.buttons === 0) drag.current = null;
+        else if (drag.current.seeking || Math.abs(event.clientX - drag.current.startX) >= touchSlop) seek(event);
+      })}
+      onPointerUp={chain(onPointerUp, (event) => {
+        if (drag.current?.pointerId !== event.pointerId) return;
+        if (!blocked && !drag.current.seeking) seek(event);
+        drag.current = null;
+      })}
+      onPointerCancel={chain(onPointerCancel, () => {
+        drag.current = null;
+      })}
+      onBlur={chain(onBlur, () => setPressed(false))}
+      onKeyDown={chain(onKeyDown, (event) => {
+        setPressed(false);
+        const steps = keySteps[event.key];
+        if (steps === undefined || blocked) return;
+        event.preventDefault();
+        onSeek?.(clamp(position + steps * step, length));
+      })}
     >
       {drawing('rest')}
       {drawing('played')}
       <input
-        {...rest}
         ref={inputRef}
         className="mk-waveform__input"
         type="range"
+        id={id}
+        tabIndex={tabIndex}
         min={0}
         max={length}
         step="any"
         value={position}
         disabled={blocked}
         aria-label={label}
+        aria-labelledby={labelledBy}
+        aria-describedby={describedBy}
         aria-valuetext={formatValueText(position, length)}
-        onBlur={(event) => {
-          setPressed(false);
-          onBlur?.(event);
-        }}
-        onKeyDown={(event) => {
-          setPressed(false);
-          onKeyDown?.(event);
-          const steps = keySteps[event.key];
-          if (steps === undefined || event.defaultPrevented) return;
-          event.preventDefault();
-          onSeek?.(clamp(position + steps * step, length));
-        }}
         onChange={(event) => onSeek?.(clamp(Number(event.target.value), length))}
       />
+      <span className="mk-waveform__ring" aria-hidden="true" />
     </div>
   );
 });
