@@ -37,3 +37,16 @@ export function computeQuotaPercent(usedBytes: number, totalBytes: number): numb
   }
   return Math.min(100, Math.round((usedBytes / totalBytes) * 100));
 }
+
+/** Size such as "1.4 MB" in the reader's language. */
+export function formatFileSize(bytes: number, locale: string): string {
+  if (typeof Intl === 'undefined') return formatBytes(bytes, { standard: 'si' });
+  const units = ['byte', 'kilobyte', 'megabyte', 'gigabyte'] as const;
+  const index = Math.min(units.length - 1, bytes < 1000 ? 0 : Math.floor(Math.log10(bytes) / 3));
+  return new Intl.NumberFormat(locale, {
+    style: 'unit',
+    unit: units[index],
+    unitDisplay: index === 0 ? 'long' : 'short',
+    maximumFractionDigits: index === 0 ? 0 : 1,
+  }).format(bytes / 1000 ** index);
+}

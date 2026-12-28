@@ -12,8 +12,11 @@ import type {
   ToggleGroupEvent,
   ToggleGroupSnapshot,
 } from '@monok-ui/core';
+import { formatDay } from '@monok-ui/core';
 import { connectField, type FieldParts, type FieldView } from './field.js';
 import { isImeComposing, type DomPartProps } from './normalize.js';
+
+export { formatFileSize, getToday, getWeekStart } from '@monok-ui/core';
 
 const part = (scope: string, name: string, attrs: DomPartProps['attrs'] = {}): DomPartProps => ({
   attrs: { ...attrs, 'data-scope': scope, 'data-part': name },
@@ -186,37 +189,6 @@ const DAY_KEYS: Record<string, DatePickerMove> = {
   PageUp: 'previous-month',
 };
 
-const formatters = new Map<string, Intl.DateTimeFormat>();
-/** Days have no time zone, so they are formatted in the one they were built in. */
-function format(date: string, locale: string, options: Intl.DateTimeFormatOptions): string {
-  const key = `${locale}|${JSON.stringify(options)}`;
-  let formatter = formatters.get(key);
-  if (!formatter) {
-    formatter = new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' });
-    formatters.set(key, formatter);
-  }
-  return formatter.format(new Date(`${date}T00:00:00Z`));
-}
-
-/** Today on this device as `YYYY-MM-DD`. */
-export function getToday(now: Date = new Date()): string {
-  const pad = (value: number) => String(value).padStart(2, '0');
-  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-}
-
-/** First day of the week in a language, where the browser knows it. 0 is Sunday. */
-export function getWeekStart(locale: string): number {
-  try {
-    const info = new Intl.Locale(locale) as Intl.Locale & {
-      getWeekInfo?: () => { firstDay: number };
-      weekInfo?: { firstDay: number };
-    };
-    return (info.getWeekInfo?.() ?? info.weekInfo)!.firstDay % 7;
-  } catch {
-    return /^(en-(US|CA)|he|ja|ko|pt-BR|zh-TW)\b/i.test(locale) ? 0 : /^(ar|fa)\b/i.test(locale) ? 6 : 1;
-  }
-}
-
 export function connectDatePicker(
   id: string,
   snapshot: DatePickerSnapshot,
@@ -237,7 +209,7 @@ export function connectDatePicker(
     // Stays focusable at the last month, so that keyboard users do not lose their place.
     events: { click: () => enabled && send({ type: 'MOVE', to }) },
   });
-  const valueText = snapshot.value ? format(snapshot.value, locale, { dateStyle: 'medium' }) : '';
+  const valueText = snapshot.value ? formatDay(snapshot.value, locale, { dateStyle: 'medium' }) : '';
   return {
     ...field,
     label: {
@@ -287,7 +259,7 @@ export function connectDatePicker(
     }),
     header: part('date-picker', 'header'),
     title: part('date-picker', 'title', { id: `${id}-month`, 'aria-live': 'polite' }),
-    titleText: format(snapshot.weeks[1]![0]!.date, locale, { month: 'long', year: 'numeric' }),
+    titleText: formatDay(snapshot.weeks[1]![0]!.date, locale, { month: 'long', year: 'numeric' }),
     previous: step('previous', view.previousLabel, 'previous-month', snapshot.canGoBack),
     next: step('next', view.nextLabel, 'next-month', snapshot.canGoForward),
     grid: {
@@ -308,15 +280,15 @@ export function connectDatePicker(
       },
     },
     weekdays: snapshot.weeks[0]!.map(({ date }) => ({
-      short: format(date, locale, { weekday: 'narrow' }),
-      long: format(date, locale, { weekday: 'long' }),
+      short: formatDay(date, locale, { weekday: 'narrow' }),
+      long: formatDay(date, locale, { weekday: 'long' }),
     })),
     getDay: (day) => ({
       attrs: {
         type: 'button',
         // One day takes part in the tab order, and the arrow keys move from there.
         tabindex: day.date === snapshot.focused ? 0 : -1,
-        'aria-label': format(day.date, locale, { dateStyle: 'full' }),
+        'aria-label': formatDay(day.date, locale, { dateStyle: 'full' }),
         'aria-pressed': day.selected ? 'true' : 'false',
         'aria-current': day.today ? 'date' : undefined,
         'aria-disabled': flag(day.disabled),
@@ -474,16 +446,4 @@ export function connectFileUpload(
       events: { click: () => send({ type: 'REMOVE_FILE', id: file.id }) },
     }),
   };
-}
-
-/** Size such as "1.4 MB" in the reader's language. */
-export function formatFileSize(bytes: number, locale: string): string {
-  const units = ['byte', 'kilobyte', 'megabyte', 'gigabyte'] as const;
-  const index = Math.min(units.length - 1, bytes < 1000 ? 0 : Math.floor(Math.log10(bytes) / 3));
-  return new Intl.NumberFormat(locale, {
-    style: 'unit',
-    unit: units[index],
-    unitDisplay: index === 0 ? 'long' : 'short',
-    maximumFractionDigits: index === 0 ? 0 : 1,
-  }).format(bytes / 1000 ** index);
 }

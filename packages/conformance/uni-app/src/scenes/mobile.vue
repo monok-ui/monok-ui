@@ -130,7 +130,8 @@
     </mk-dropdown-menu>
   </block>
   <block v-if="scene === 'controls-extra'">
-    <mk-slider v-model="sliderVal" label="Volume" show-value @commit="add('volume:' + $event)" />
+    <mk-slider v-model="sliderVal" label="Volume" show-value @change="changes += 1" @commit="add('volume:' + $event)" />
+    <text data-testid="changes">{{ changes }}</text>
     <mk-radio-group v-model="radioVal" label="Size" :items="radioItems" />
     <mk-textarea v-model="bio" label="Bio" placeholder="Write here" />
     <mk-pin-input v-model="pin" label="Code" :length="4" @complete="add('pin:' + $event)" />
@@ -146,6 +147,86 @@
     <mk-accordion :items="accordionItems" />
     <mk-stepper :steps="stepperItems" :current="1" interactive @select="(_, v) => add('step:' + v)" />
     <mk-pagination v-model:page="pagerPage" :total-items="50" :page-size="10" @change="add('page:' + $event)" />
+  </block>
+  <block v-if="scene === 'alert-dialog'">
+    <mk-alert-dialog
+      title="Delete this project?"
+      description="Its files are gone for good."
+      confirm-label="Delete"
+      destructive
+      :action="remove"
+      @confirm="add('confirm')"
+      @error="add('failed')"
+      @open-change="(next, reason) => add(next + ':' + (reason || ''))"
+    >
+      <template #trigger><mk-button variant="danger">Delete project</mk-button></template>
+    </mk-alert-dialog>
+  </block>
+  <block v-if="scene === 'context-menu'">
+    <view style="width: 100%">
+      <mk-context-menu :items="contextItems" label="File" @select="add($event)" @open-change="add('open:' + $event)">
+        <view style="padding: 24px 16px" @tap="add('tap')">Hold report.pdf</view>
+      </mk-context-menu>
+      <mk-context-menu :items="contextItems" disabled><view style="padding: 24px 16px">Hold nothing</view></mk-context-menu>
+    </view>
+  </block>
+  <block v-if="scene === 'date-picker'">
+    <view style="width: 280px">
+      <mk-date-picker
+        v-model="day"
+        label="Start"
+        description="First day of the trip"
+        min="2026-06-10"
+        max="2026-07-20"
+        :is-date-disabled="(date: string) => date === '2026-06-17'"
+        @change="add($event || 'none')"
+      />
+      <mk-date-picker label="End" disabled />
+      <mk-date-picker label="Return" error="Choose a day" />
+    </view>
+  </block>
+  <block v-if="scene === 'file-upload'">
+    <view style="width: 280px">
+      <mk-file-upload
+        label="Files"
+        :accept="['.txt', '.png']"
+        :max-size="1000"
+        :max-files="2"
+        @change="(files) => add('files:' + files.map((it) => it.name).join('+'))"
+        @reject="(files) => add('no:' + files.map((it) => it.reason).join('+'))"
+      />
+    </view>
+  </block>
+  <block v-if="scene === 'table'">
+    <mk-table
+      v-model:selected-keys="picked"
+      caption="Team"
+      :columns="tableColumns"
+      :rows="tableRows"
+      :row-key="(row) => row.name"
+      :default-sort="{ columnId: 'hours', direction: 'desc' }"
+      @update:selected-keys="add('keys:' + $event.join('+'))"
+      @update:sort="add(($event.columnId || 'none') + ':' + ($event.direction || ''))"
+    >
+      <template #cell="{ column, row, value }">
+        <mk-badge v-if="column.id === 'role'" :label="row.role" />
+        <text v-else>{{ value }}</text>
+      </template>
+    </mk-table>
+    <mk-table :columns="tableColumns" :rows="[]" :row-key="(row) => row.name" empty="Nobody yet" />
+    <mk-table :columns="tableColumns" :rows="[]" :row-key="(row) => row.name" loading />
+  </block>
+  <block v-if="scene === 'structure'">
+    <mk-breadcrumb :items="crumbs" :max-items="3" @select="(item, index) => add(index + ':' + item.label)" />
+    <mk-separator />
+    <mk-empty-state title="No projects" description="Create one to get started.">
+      <template #icon><text>+</text></template>
+      <template #action><mk-button @press="add('create')">New project</mk-button></template>
+    </mk-empty-state>
+    <mk-separator label="or" />
+    <view style="display: flex; align-items: center; gap: 12px; height: 24px">
+      <text>Left</text><mk-separator orientation="vertical" :decorative="false" /><text>Right</text>
+    </view>
   </block>
 </template>
 
@@ -254,7 +335,52 @@ const submenuItems = [
   },
 ];
 
+let failing = true;
+/** Fails once, then works. */
+const remove = () =>
+  new Promise<void>((done, fail) =>
+    setTimeout(() => {
+      if (failing) fail(new Error('Offline'));
+      else done();
+      failing = false;
+    }, 300)
+  );
+const contextItems = [
+  { id: 'rename', label: 'Rename' },
+  { type: 'separator' as const },
+  {
+    type: 'submenu' as const,
+    id: 'share',
+    label: 'Share',
+    items: [
+      { id: 'copy-link', label: 'Copy link' },
+      { id: 'email', label: 'Email' },
+    ],
+  },
+  { id: 'delete', label: 'Delete', destructive: true },
+];
+const day = ref<string | null>('2026-06-15');
+const picked = ref<string[]>([]);
+const tableColumns = [
+  { id: 'name', header: 'Name', accessor: (row: { name: string }) => row.name, sortable: true },
+  { id: 'role', header: 'Role', accessor: (row: { role: string }) => row.role },
+  { id: 'hours', header: 'Hours', accessor: (row: { hours: number }) => row.hours, sortable: true, align: 'end' as const },
+];
+const tableRows = [
+  { name: 'Ada', role: 'Owner', hours: 12 },
+  { name: 'Ben', role: 'Editor', hours: 7 },
+  { name: 'Cleo', role: 'Viewer', hours: 31 },
+];
+const crumbs = [
+  { label: 'Home', href: '/pages/index/index' },
+  { label: 'Teams', href: '/pages/index/index' },
+  { label: 'Design', href: '/pages/index/index' },
+  { label: 'Files', href: '/pages/index/index' },
+  { label: 'Report' },
+];
+
 const sliderVal = ref(40);
+const changes = ref(0);
 const radioVal = ref('m');
 const radioItems = [
   { value: 's', label: 'Small' },

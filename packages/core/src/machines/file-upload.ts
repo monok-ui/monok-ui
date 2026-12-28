@@ -117,14 +117,13 @@ export function createFileUploadMachine(initialProps: FileUploadProps = {}): Fil
             count++;
           }
 
-          if (rejected.length > 0) {
-            effects.defer(() => props.onReject?.(rejected));
-          }
+          const nextFiles = [...state.files, ...accepted];
+          if (accepted.length > 0) effects.defer(() => props.onFilesChange?.(nextFiles));
+          // Comes last, because a change clears the message about files turned away before.
+          if (rejected.length > 0) effects.defer(() => props.onReject?.(rejected));
           if (accepted.length === 0) {
             return state.dragging ? { ...state, dragging: false } : state;
           }
-          const nextFiles = [...state.files, ...accepted];
-          effects.defer(() => props.onFilesChange?.(nextFiles));
           return { files: nextFiles, dragging: false };
         }
         case 'REMOVE_FILE': {

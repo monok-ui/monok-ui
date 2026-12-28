@@ -1,6 +1,6 @@
 <template>
   <view
-    :class="part('checkbox', 'root', { disabled })"
+    :class="part('checkbox', 'root', { disabled, bare: !label && !description })"
     role="checkbox"
     :aria-checked="snapshot.indeterminate ? 'mixed' : snapshot.checked"
     :aria-disabled="disabled"

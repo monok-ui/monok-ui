@@ -5,6 +5,7 @@
  */
 import {
   computeBreadcrumbItems,
+  formatNumber,
   type AccordionEvent,
   type AccordionSnapshot,
   type BreadcrumbEntry,
@@ -14,22 +15,12 @@ import {
 import type { HeadingLevel } from './display.js';
 import { isImeComposing, type DomPartProps } from './normalize.js';
 
+export { formatNumber } from '@monok-ui/core';
+
 const part = (scope: string, name: string, attrs: DomPartProps['attrs'] = {}): DomPartProps => ({
   attrs: { ...attrs, 'data-scope': scope, 'data-part': name },
 });
 const flag = (value: unknown): 'true' | undefined => (value ? 'true' : undefined);
-
-const numberFormatters = new Map<string, Intl.NumberFormat>();
-
-/** Formats a number according to the active BCP-47 locale. */
-export function formatNumber(value: number, locale: string): string {
-  let formatter = numberFormatters.get(locale);
-  if (!formatter) {
-    formatter = new Intl.NumberFormat(locale);
-    numberFormatters.set(locale, formatter);
-  }
-  return formatter.format(value);
-}
 
 /* Accordion */
 

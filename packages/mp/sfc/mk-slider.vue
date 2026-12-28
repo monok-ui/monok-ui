@@ -74,6 +74,9 @@ const emit = defineEmits<{
   (e: 'commit', value: number): void;
 }>();
 
+/** Last value sent during this touch. With `v-model` it can come back later than the touch ends. */
+let reported: number | null = null;
+
 const { snapshot, send } = useMachine(createSliderMachine, () => ({
   value: props.modelValue,
   defaultValue: props.defaultValue,
@@ -82,6 +85,8 @@ const { snapshot, send } = useMachine(createSliderMachine, () => ({
   step: props.step,
   disabled: props.disabled,
   onValueChange: (val: number) => {
+    if (val === reported) return;
+    reported = val;
     emit('update:modelValue', val);
     emit('change', val);
   },
@@ -125,6 +130,7 @@ function onTouchStart(event: TouchEvent) {
   const touch = getTouch(event);
   if (!touch) return;
   dragging.value = true;
+  reported = null;
   measure(() => setFromClientX(touch.clientX));
 }
 

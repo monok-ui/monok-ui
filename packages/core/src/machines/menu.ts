@@ -166,3 +166,60 @@ export function createMenuMachine(initialProps: MenuProps): MenuMachine {
     },
   });
 }
+
+export interface MenuSubmenuEntrySpec<TEntry = unknown> extends MenuItemSpec {
+  type: 'submenu';
+  items: TEntry[];
+}
+
+export interface MenuLevel<TEntry> {
+  /** Entries of the level currently shown. */
+  items: TEntry[];
+  /** Label of the open submenu, or `undefined` on the first level. */
+  title: string | undefined;
+  /** Id of the submenu row that opened this level, or `undefined` on the first level. */
+  parentId: string | undefined;
+  /** Number of open submenu levels (0 on the first level). */
+  depth: number;
+}
+
+/** Whether an entry opens a menu of its own. */
+export const isSubmenuEntry = (entry: unknown): entry is MenuSubmenuEntrySpec =>
+  typeof entry === 'object' &&
+  entry !== null &&
+  (entry as { type?: unknown }).type === 'submenu' &&
+  Array.isArray((entry as { items?: unknown }).items);
+
+/** Whether an entry can be chosen, unlike a separator or a label. */
+export const isActionEntry = (entry: unknown): entry is MenuItemSpec => {
+  if (typeof entry !== 'object' || entry === null) return false;
+  const type = (entry as { type?: unknown }).type;
+  return type !== 'separator' && type !== 'label';
+};
+
+/** Walks `path` of submenu ids and returns the entries, title, and depth of the shown level. */
+export function resolveMenuLevel<TEntry>(
+  root: readonly TEntry[],
+  path: readonly string[]
+): MenuLevel<TEntry> {
+  let items = root as TEntry[];
+  let title: string | undefined;
+  let parentId: string | undefined;
+  let depth = 0;
+  for (const id of path) {
+    const next = items.find(
+      (entry): entry is TEntry & MenuSubmenuEntrySpec<TEntry> => isSubmenuEntry(entry) && entry.id === id
+    );
+    if (!next) break;
+    items = next.items;
+    title = next.label;
+    parentId = next.id;
+    depth += 1;
+  }
+  return { items, title, parentId, depth };
+}
+
+/** Filters a level's entries down to actionable items and submenus for the menu machine. */
+export function menuLevelActions<TEntry>(entries: readonly TEntry[]): MenuItemSpec[] {
+  return entries.filter((entry): entry is TEntry & MenuItemSpec => isActionEntry(entry));
+}

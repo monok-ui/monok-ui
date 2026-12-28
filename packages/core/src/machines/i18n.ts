@@ -414,3 +414,16 @@ export function createTranslator(
     },
   };
 }
+
+const numberFormatters = new Map<string, Intl.NumberFormat>();
+
+/** Formats a number according to the active BCP-47 locale. */
+export function formatNumber(value: number, locale: string): string {
+  if (typeof Intl === 'undefined') return String(value);
+  let formatter = numberFormatters.get(locale);
+  if (!formatter) {
+    formatter = new Intl.NumberFormat(locale);
+    numberFormatters.set(locale, formatter);
+  }
+  return formatter.format(value);
+}

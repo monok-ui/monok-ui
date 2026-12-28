@@ -346,6 +346,9 @@ test.describe('FileUpload', () => {
     await expect(page.getByText('notes.pdf is not an accepted type')).toBeVisible();
     await expect(items).toHaveCount(1);
     expect(await input.evaluate((element: HTMLInputElement) => [...element.files!].map(({ name }) => name))).toEqual(['b.png']);
+    await input.setInputFiles([file('c.txt'), file('big.txt', 2000)]);
+    await expect(items).toHaveCount(2);
+    await expect(page.getByText('big.txt is too large')).toBeVisible();
   });
 
   test('takes dropped files', async ({ page }) => {
@@ -1382,6 +1385,8 @@ test.describe('HoverCard', () => {
     await expect(card).toBeVisible();
     const more = page.getByRole('link', { name: 'Read more' });
     await more.hover();
+    // The card is still growing when it becomes visible.
+    await page.evaluate(() => Promise.all(document.getAnimations().map((it) => it.finished.catch(() => undefined))));
     const place = (await more.boundingBox())!;
     await page.waitForTimeout(300);
     await expect(card).toBeVisible();
