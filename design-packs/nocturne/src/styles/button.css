@@ -199,6 +199,11 @@
       transform: none;
     }
 
+    [data-mk-design="nocturne"] [data-scope="button"][data-part="root"][data-pressed="true"]:not([data-disabled="true"]),
+    [data-mk-design="nocturne"] [data-scope="button"][data-part="root"]:active:not([disabled]):not([aria-disabled="true"]) {
+      transform: none;
+    }
+
     [data-mk-design="nocturne"] [data-scope="button"][data-part="spinner"] {
       animation-duration: 2.4s;
     }

@@ -47,6 +47,8 @@ The collection is not complete. Fields, selection, overlays, navigation and feed
 
 ### Behavior
 
-- **Waveform** is a native range input under drawn bars, so keyboard, touch and screen readers work as in any slider. The caller passes the bar heights. The value is read out as time.
+- **Waveform** is a native range input under drawn bars, so keyboard, touch and screen readers work as in any slider. The caller passes the bar heights. The value is read out as time. A finger seeks when it lets go or moves sideways, so the page can be scrolled from the bar. It has no background: outside a panel, use it on a dark page or in light mode.
 - **PlayerCard** follows the width of its container, not of the window. It plays no sound itself: the caller passes the state and gets the events.
-- **TrackList** marks the current track with text for screen readers as well as with the moving bars.
+- **TrackList** marks the current track with `aria-current` as well as with the bars. Each button starts with "Play" or "Pause" for screen readers.
+
+All of them keep their look next to the styles of an app, up to rules with one class and one element such as `.content button`.

@@ -1027,6 +1027,9 @@
         "avoidWhen": [
           "Dense toolbars, where plain icon buttons are calmer",
           "Actions that need a visible label"
+        ],
+        "composition": [
+          "Use a few in a row as the main places or tools of an app, with one pressed"
         ]
       },
       "implementations": [
@@ -9198,6 +9201,9 @@
         "avoidWhen": [
           "Decoding audio files, zooming or editing regions (use an audio library such as wavesurfer.js)",
           "Choosing a number that is not a position in time (use a slider)"
+        ],
+        "composition": [
+          "Outside a Nocturne panel, put it on a dark background or inside data-mk-design=\"nocturne\" data-mk-mode=\"light\""
         ]
       },
       "implementations": [

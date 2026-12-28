@@ -1,4 +1,5 @@
-/* Generated from design-packs/nocturne/tokens.json. Only defines variables. */
+/* Generated from design-packs/nocturne/tokens.json. Only defines variables.
+   To change one, set it in your own stylesheet: adding another component replaces this file. */
 @layer monok.tokens {
   :root {
     --mk-nocturne-canvas: #0C0B0E;

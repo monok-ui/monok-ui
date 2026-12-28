@@ -1,0 +1,10 @@
+/* What apps commonly set for bare elements and for elements inside a content area. */
+input[type='range'] { height: 6px; min-width: 200px; margin: 12px; border-radius: 3px; background: #d8d8d8; opacity: 0.9; }
+.content section { padding: 40px; border: 3px solid red; background: yellow; }
+.content button { min-width: 140px; min-height: 60px; border: 2px solid red; background: orange; color: red; letter-spacing: 3px; text-transform: uppercase; box-shadow: 0 0 9px red; }
+.content button:hover { background: red; }
+.content svg { width: 60px; height: 60px; margin: 4px; fill: red; }
+.content img { max-width: 50%; margin: 10px; border-radius: 50%; }
+.content p { margin: 30px; color: red; text-align: center; }
+.content ul { padding-left: 40px; list-style: square; }
+.content li { margin: 20px; padding: 10px; }

@@ -61,7 +61,7 @@ export const TrackList = React.forwardRef<HTMLUListElement, TrackListProps>(func
               <span className="mk-track-list__time">{formatTime(track.duration)}</span>
               <span className="mk-track-list__mark" data-moving={current && playing ? '' : undefined}>
                 {current ? (
-                  <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <svg className="mk-track-list__bars" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
                     <path d="M2 8v4" />
                     <path d="M6 5v10" />
                     <path d="M10 2v16" />
