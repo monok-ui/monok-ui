@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { transform } from 'esbuild';
+import { withoutDir } from '../../sculpted-solid/scripts/direction.js';
 import { toWxss } from '../../sculpted-solid/scripts/wxss.js';
 import { type Lens, lensFilter } from './lens.js';
 
@@ -111,15 +112,6 @@ function tokensCss(): string {
 
 const listCss = (dir: string) =>
   fs.readdirSync(dir).filter((file) => file.endsWith('.css')).sort();
-
-/**
- * `:dir(rtl)` came to Chrome in version 120. This says the same with attributes: the nearest `dir`
- * decides, down to an `rtl` inside an `ltr` inside an `rtl`. `:where()` keeps it from outranking the
- * rules for the system settings that follow.
- */
-const inside = (path: string) => `${path} *:not(${path} [dir=ltr], ${path} [dir=ltr] *)`;
-const RTL = `:where([dir=rtl], ${inside('[dir=rtl]')}, ${inside('[dir=rtl] [dir=ltr] [dir=rtl]')})`;
-const withoutDir = (css: string) => css.replaceAll(':dir(rtl)', RTL);
 
 /** The sources are nested. What is shipped is flat, for browsers that cannot nest. */
 async function readStyle(file: string): Promise<string> {

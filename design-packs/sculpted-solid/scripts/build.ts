@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { withoutDir } from './direction.js';
 import { toWxss } from './wxss.js';
 import {
   compileAppEnvironmentCss,
@@ -120,7 +121,7 @@ const componentFiles = [
 const componentCssChunks: string[] = [];
 
 for (const file of componentFiles) {
-  const css = fs.readFileSync(path.join(stylesDir, file), 'utf8');
+  const css = withoutDir(fs.readFileSync(path.join(stylesDir, file), 'utf8'));
   fs.writeFileSync(path.join(distDir, file), css, 'utf8');
   componentCssChunks.push(css);
 }
@@ -141,7 +142,7 @@ const coreCss = [
   '/* Monok UI: Sculpted Solid tokens and the twelve listed components */',
   '@layer monok.tokens, monok.components;',
   compiled.webCss,
-  ...coreFiles.map((file) => fs.readFileSync(path.join(stylesDir, file), 'utf8')),
+  ...coreFiles.map((file) => withoutDir(fs.readFileSync(path.join(stylesDir, file), 'utf8'))),
 ].join('\n');
 fs.writeFileSync(path.join(distDir, 'core.css'), coreCss, 'utf8');
 
