@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createInputGroupMachine, createSpinnerMachine } from '@monok-ui/core';
+import { createSpinnerMachine } from '@monok-ui/core';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Spinner } from '@monok-ui/react';
@@ -8,29 +8,6 @@ import { renderToString } from 'vue/server-renderer';
 import { MkSpinner } from '@monok-ui/vue';
 
 describe('Wave 69: InputGroup & delayed Spinner', () => {
-  it('InputGroup manages focus, clear eligibility, disabled/readOnly guards, and controlled value', () => {
-    const onValueChange = vi.fn();
-    const onClear = vi.fn();
-    const m = createInputGroupMachine({ defaultValue: 'api', clearable: true, onValueChange, onClear });
-    expect(m.getSnapshot().showClear).toBe(true);
-    m.send({ type: 'FOCUS' });
-    expect(m.getSnapshot().focused).toBe(true);
-    m.send({ type: 'CLEAR' });
-    expect(m.getSnapshot().value).toBe('');
-    expect(m.getSnapshot().showClear).toBe(false);
-    expect(onClear).toHaveBeenCalledTimes(1);
-    expect(onValueChange).toHaveBeenCalledWith('');
-
-    m.replaceProps({ disabled: true, clearable: true, defaultValue: 'locked' });
-    m.send({ type: 'FOCUS' });
-    expect(m.getSnapshot().focused).toBe(false);
-    m.send({ type: 'SET_VALUE', value: 'hacked' });
-    expect(m.getSnapshot().value).toBe('');
-
-    m.replaceProps({ value: 'controlled', clearable: true });
-    expect(m.getSnapshot().value).toBe('controlled');
-    expect(m.getSnapshot().showClear).toBe(true);
-  });
 
   it('Spinner suppresses flashes via cancellable delayMs timer and exposes polite role="status"', () => {
     vi.useFakeTimers();

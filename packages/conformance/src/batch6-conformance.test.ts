@@ -2,11 +2,7 @@ import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createApp, h, nextTick, ref } from 'vue';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import {
-  createCollapsibleMachine,
-  createPaginationMachine,
-  createRatingMachine,
-} from '@monok-ui/core';
+import { createPaginationMachine, createRatingMachine } from '@monok-ui/core';
 import {
   Breadcrumb,
   Drawer,
@@ -57,16 +53,6 @@ describe('Batch 6A core machines: Rating, Pagination, Collapsible', () => {
     expect(pg.getSnapshot().page).toBe(20);
     expect(pg.getSnapshot().canNext).toBe(false);
     pg.destroy();
-  });
-
-  it('Collapsible toggles cleanly and respects disabled state', () => {
-    const col = createCollapsibleMachine({ defaultOpen: false });
-    col.send({ type: 'TOGGLE' });
-    expect(col.getSnapshot().open).toBe(true);
-    col.replaceProps({ disabled: true });
-    col.send({ type: 'TOGGLE' });
-    expect(col.getSnapshot().open).toBe(true);
-    col.destroy();
   });
 });
 

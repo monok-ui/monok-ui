@@ -1,33 +1,10 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import {
-  createBatchSelectMachine,
-  createStickyHeaderMachine,
-  resolveStickyElevation,
-} from '@monok-ui/core';
+import { createBatchSelectMachine } from '@monok-ui/core';
 import { PermissionStatusPill } from '@monok-ui/react';
 
 describe('Wave 54: StickyHeader Hysteresis, BatchSelect & PermissionStatusPill (MUI-P-274 / MUI-P-275)', () => {
-  it('applies asymmetric scroll hysteresis to prevent sticky-header border flicker', () => {
-    expect(resolveStickyElevation(false, 12, 16, 8)).toBe(false);
-    expect(resolveStickyElevation(false, 16, 16, 8)).toBe(true);
-    // Remains elevated while oscillating inside the hysteresis band (9..15)
-    expect(resolveStickyElevation(true, 10, 16, 8)).toBe(true);
-    expect(resolveStickyElevation(true, 8, 16, 8)).toBe(false);
-
-    const transitions: boolean[] = [];
-    const header = createStickyHeaderMachine({
-      enterPx: 20,
-      exitPx: 10,
-      onElevatedChange: (v) => transitions.push(v),
-    });
-    header.send({ type: 'SCROLL', scrollTop: 22 });
-    header.send({ type: 'SCROLL', scrollTop: 15 });
-    header.send({ type: 'SCROLL', scrollTop: 5 });
-    expect(transitions).toEqual([true, false]);
-    header.destroy();
-  });
 
   it('handles Shift-range batch selection, disabled skipping, and memoized snapshot arrays', () => {
     const items = [

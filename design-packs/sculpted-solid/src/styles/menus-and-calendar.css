@@ -101,30 +101,6 @@
     box-shadow: 0 0 0 3px var(--mk-solid-action-soft);
   }
 
-  [data-mk-design="solid"] [data-scope="data-table"][data-part="root"] {
-    width: 100%;
-    border-collapse: collapse;
-    background: var(--mk-solid-surface);
-    border-radius: var(--mk-solid-radius-card);
-    overflow: hidden;
-    font-family: var(--mk-solid-font-sans);
-    font-size: 13px;
-  }
-
-  [data-mk-design="solid"] [data-scope="data-table"][data-part="th"] {
-    text-align: start;
-    padding: 10px 14px;
-    color: var(--mk-solid-fg-secondary);
-    font-weight: 600;
-    border-bottom: 1px solid var(--mk-solid-hairline);
-  }
-
-  [data-mk-design="solid"] [data-scope="data-table"][data-part="td"] {
-    padding: 11px 14px;
-    color: var(--mk-solid-fg-primary);
-    border-bottom: 1px solid var(--mk-solid-hairline);
-  }
-
   [data-mk-design="solid"] [data-scope="approval-banner"][data-part="root"] {
     display: flex;
     flex-direction: column;

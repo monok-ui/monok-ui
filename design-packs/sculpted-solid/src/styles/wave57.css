@@ -6,36 +6,3 @@
   font-weight: 500;
   color: var(--mk-solid-fg-secondary, #555e70);
 }
-
-[data-mk-design="solid"] [data-scope="storage-quota"][data-part="root"] {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-block: 12px;
-  padding-inline: 14px;
-  border-radius: var(--mk-solid-radius-card, 12px);
-  background: var(--mk-solid-surface, #ffffff);
-  color: var(--mk-solid-fg-primary, #10131a);
-  box-shadow: inset 0 0 0 1px var(--mk-solid-border-hairline, rgba(16, 19, 26, 0.1));
-}
-
-[data-mk-design="solid"] [data-scope="storage-quota"] [data-part="track"] {
-  block-size: 6px;
-  border-radius: 999px;
-  overflow: hidden;
-  background: var(--mk-solid-surface-subtle, #f4f6fa);
-}
-
-[data-mk-design="solid"] [data-scope="storage-quota"] [data-part="fill"] {
-  block-size: 100%;
-  inline-size: var(--mk-quota-pct, 0%);
-  background: var(--mk-solid-accent, #005ec4);
-}
-
-@media (forced-colors: active) {
-  [data-mk-design="solid"] [data-scope="storage-quota"][data-part="root"],
-  [data-mk-design="solid"] [data-scope="storage-quota"] [data-part="track"] {
-    border: 1px solid CanvasText;
-    box-shadow: none;
-  }
-}

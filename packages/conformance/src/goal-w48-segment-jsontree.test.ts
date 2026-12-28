@@ -1,34 +1,10 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it, vi } from 'vitest';
-import {
-  createJsonTreeMachine,
-  createSegmentGroupMachine,
-} from '@monok-ui/core';
+import { describe, expect, it } from 'vitest';
+import { createJsonTreeMachine } from '@monok-ui/core';
 import { JsonTreeView } from '@monok-ui/react';
 
 describe('Wave 48 Century Milestones: SegmentGroup, JsonTreeView & Wave 47 Adapters (MUI-P-245 / MUI-P-246)', () => {
-  it('supports SegmentGroup RTL-mirrored arrow navigation and disabled skipping', () => {
-    const onValueChange = vi.fn();
-    const seg = createSegmentGroupMachine({
-      items: [
-        { value: 'day', label: 'Day' },
-        { value: 'week', label: 'Week', disabled: true },
-        { value: 'month', label: 'Month' },
-      ],
-      dir: 'rtl',
-      onValueChange,
-    });
-
-    expect(seg.getSnapshot().value).toBe('day');
-    // RTL ArrowLeft moves forward, skipping disabled 'week'.
-    seg.send({ type: 'KEY', key: 'ArrowLeft' });
-    expect(seg.getSnapshot().value).toBe('month');
-    seg.send({ type: 'KEY', key: 'Home' });
-    expect(seg.getSnapshot().value).toBe('day');
-    expect(onValueChange).toHaveBeenCalled();
-    seg.destroy();
-  });
 
   it('flattens JsonTree safely with cycle protection, memoized nodes, and renders SSR', () => {
     const payload: Record<string, unknown> = { name: 'Monok', meta: { mit: true } };

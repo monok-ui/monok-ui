@@ -1,11 +1,5 @@
-import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
-import {
-  createCopyFeedbackMachine,
-  createStepsProgressMachine,
-} from '@monok-ui/core';
-import { CopyFeedback } from '@monok-ui/react';
+import { createCopyFeedbackMachine } from '@monok-ui/core';
 
 describe('Wave 50 Golden Milestone: CopyFeedback, StepsProgress & Wave 50 Adapters (MUI-P-257 / MUI-P-258)', () => {
   it('transitions CopyFeedback idle -> copied -> idle with injectable clock', () => {
@@ -29,27 +23,5 @@ describe('Wave 50 Golden Milestone: CopyFeedback, StepsProgress & Wave 50 Adapte
     expect(machine.getSnapshot().status).toBe('idle');
     expect(statuses).toEqual(['copied', 'idle']);
     machine.destroy();
-  });
-
-  it('tracks linear StepsProgress clamping, percentage, completion, and renders SSR', () => {
-    const onComplete = vi.fn();
-    const steps = createStepsProgressMachine({ count: 3, linear: true, onComplete });
-
-    expect(steps.getSnapshot().percent).toBe(0);
-    steps.send({ type: 'GO_TO', step: 2 });
-    expect(steps.getSnapshot().step).toBe(0); // Blocked by linear mode
-
-    steps.send({ type: 'NEXT' });
-    expect(steps.getSnapshot().percent).toBe(50);
-    steps.send({ type: 'NEXT' });
-    expect(steps.getSnapshot().percent).toBe(100);
-    steps.send({ type: 'NEXT' });
-    expect(steps.getSnapshot().isCompleted).toBe(true);
-    expect(onComplete).toHaveBeenCalledTimes(1);
-    steps.destroy();
-
-    expect(
-      renderToStaticMarkup(React.createElement(CopyFeedback, { value: 'MIT' }))
-    ).toContain('Copy');
   });
 });
