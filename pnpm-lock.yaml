@@ -76,6 +76,12 @@ importers:
         specifier: ^0.28.2
         version: 0.28.2
 
+  design-packs/nocturne:
+    devDependencies:
+      '@monok-ui/tokens':
+        specifier: workspace:*
+        version: link:../../packages/tokens
+
   design-packs/sculpted-solid:
     dependencies:
       '@monok-ui/tokens':

@@ -2788,6 +2788,42 @@
       }
     },
     {
+      "id": "@monok/glow-tile",
+      "name": "GlowTile",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/nocturne",
+      "manifestPath": "manifests/glow-tile.manifest.json",
+      "ai": {
+        "summary": "Icon button lit from below in its own color. It rises and glows under the pointer, and works as a toggle with aria-pressed.",
+        "useWhen": [
+          "A few main destinations or tools that deserve their own color",
+          "A launcher or control panel on a dark page"
+        ],
+        "avoidWhen": [
+          "Dense toolbars, where plain icon buttons are calmer",
+          "Actions that need a visible label"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "experimental"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/grid-list",
       "name": "Grid List",
       "version": "0.2.0",
@@ -4457,6 +4493,44 @@
       ],
       "verification": {
         "highestTier": "community",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/player-card",
+      "name": "PlayerCard",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/nocturne",
+      "manifestPath": "manifests/player-card.manifest.json",
+      "ai": {
+        "summary": "Player that fits the width of its container: a cover with a play button, a player below its cover, or a player beside it. The app connects the sound.",
+        "useWhen": [
+          "One track that plays now, in a page, a sidebar or a small widget"
+        ],
+        "avoidWhen": [
+          "Video",
+          "A list to choose from (use @monok/track-list)"
+        ],
+        "composition": [
+          "Put @monok/track-list below it and share the current track"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "experimental"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
         "records": []
       }
     },
@@ -13343,6 +13417,44 @@
       }
     },
     {
+      "id": "@monok/track-list",
+      "name": "TrackList",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/nocturne",
+      "manifestPath": "manifests/track-list.manifest.json",
+      "ai": {
+        "summary": "List of tracks with cover, artist and length. The current one is lit and shows moving bars while it plays.",
+        "useWhen": [
+          "Choosing what to play from an album, queue or playlist"
+        ],
+        "avoidWhen": [
+          "Long tables with sorting or many columns",
+          "Lists that are not played"
+        ],
+        "composition": [
+          "Use with @monok/player-card"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "experimental"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      }
+    },
+    {
       "id": "@monok/transfer",
       "name": "Transfer Shuttle Contract",
       "version": "0.2.0",
@@ -13572,6 +13684,41 @@
       ],
       "verification": {
         "highestTier": "community",
+        "records": []
+      }
+    },
+    {
+      "id": "@monok/waveform",
+      "name": "Waveform",
+      "version": "0.1.0",
+      "kind": "component",
+      "license": "MIT",
+      "author": "Monok UI Core Team",
+      "designPack": "@monok/nocturne",
+      "manifestPath": "manifests/waveform.manifest.json",
+      "ai": {
+        "summary": "Seek bar drawn as the sound itself: a native range input over bars whose heights the app passes in.",
+        "useWhen": [
+          "Seeking in music, podcasts or voice messages"
+        ],
+        "avoidWhen": [
+          "Decoding audio files, zooming or editing regions (use an audio library such as wavesurfer.js)",
+          "Choosing a number that is not a position in time (use a slider)"
+        ]
+      },
+      "implementations": [
+        {
+          "id": "react-web",
+          "target": {
+            "framework": "react",
+            "platform": "web"
+          },
+          "distribution": "source",
+          "maturity": "experimental"
+        }
+      ],
+      "verification": {
+        "highestTier": "official",
         "records": []
       }
     },

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/glow-tile",
+  "name": "GlowTile",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/nocturne",
+  "ai": {
+    "summary": "Icon button lit from below in its own color. It rises and glows under the pointer, and works as a toggle with aria-pressed.",
+    "useWhen": [
+      "A few main destinations or tools that deserve their own color",
+      "A launcher or control panel on a dark page"
+    ],
+    "avoidWhen": [
+      "Dense toolbars, where plain icon buttons are calmer",
+      "Actions that need a visible label"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "source",
+      "maturity": "experimental",
+      "files": [
+        {
+          "source": "sources/nocturne/react-web/GlowTile.tsx",
+          "target": "src/components/monok/nocturne/GlowTile.tsx",
+          "sha256": "c6624156ad7fc72885446910eae6f6207469aa769719452a3f7951092701547e"
+        },
+        {
+          "source": "sources/nocturne/react-web/glow-tile.css",
+          "target": "src/components/monok/nocturne/glow-tile.css",
+          "sha256": "0697410862adf2780866a7f904238517581a9c475a83efc8d8c781962028bec2"
+        },
+        {
+          "source": "sources/nocturne/react-web/nocturne.css",
+          "target": "src/components/monok/nocturne/nocturne.css",
+          "sha256": "b508b39bb6624b79fea2c01895ca059bc172eb1ba2b73d6682c33df33e4428b6"
+        }
+      ],
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "any-css-color",
+        "toggle",
+        "reduced-motion",
+        "forced-colors-hcm",
+        "zero-dependencies"
+      ],
+      "usage": [
+        "import { GlowTile } from './components/monok/nocturne/GlowTile';"
+      ]
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 > Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
 
 Generated: 2026-12-26T00:00:00.000Z
-Total Indexed Items: 262
+Total Indexed Items: 266
 
 ## AI Discovery & Installation
 
@@ -478,6 +478,14 @@ Total Indexed Items: 262
 - Targets: react/web (package, experimental)
 - Manifest: `manifests/glass-switch.manifest.json`
 
+### @monok/glow-tile (GlowTile v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/nocturne`
+- Summary: Icon button lit from below in its own color. It rises and glows under the pointer, and works as a toggle with aria-pressed.
+- Use when: A few main destinations or tools that deserve their own color; A launcher or control panel on a dark page
+- Avoid when: Dense toolbars, where plain icon buttons are calmer; Actions that need a visible label
+- Targets: react/web (source, experimental)
+- Manifest: `manifests/glow-tile.manifest.json`
+
 ### @monok/grid-list (Grid List v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/grid-list@1.0.0`
 - Summary: React Aria-inspired interactive GridList supporting single/multiple selection, Shift+Arrow range selection, Ctrl/Cmd+A, inner-focus row navigation, wrap-around typeahead, and stale ID pruning.
@@ -733,6 +741,14 @@ Total Indexed Items: 262
 - Avoid when: Displaying Cache-Control TTL values (use a general badge or metadata row)
 - Targets: react/web (source, experimental); vue/web (source, experimental)
 - Manifest: `manifests/payload-encoding-pill.manifest.json`
+
+### @monok/player-card (PlayerCard v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/nocturne`
+- Summary: Player that fits the width of its container: a cover with a play button, a player below its cover, or a player beside it. The app connects the sound.
+- Use when: One track that plays now, in a page, a sidebar or a small widget
+- Avoid when: Video; A list to choose from (use @monok/track-list)
+- Targets: react/web (source, experimental)
+- Manifest: `manifests/player-card.manifest.json`
 
 ### @monok/presence (Interruptible Presence Lifecycle Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/presence@1.0.0`
@@ -2022,6 +2038,14 @@ Total Indexed Items: 262
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/toolbar-and-meter.manifest.json`
 
+### @monok/track-list (TrackList v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/nocturne`
+- Summary: List of tracks with cover, artist and length. The current one is lit and shows moving bars while it plays.
+- Use when: Choosing what to play from an album, queue or playlist
+- Avoid when: Long tables with sorting or many columns; Lists that are not played
+- Targets: react/web (source, experimental)
+- Manifest: `manifests/track-list.manifest.json`
+
 ### @monok/transfer (Transfer Shuttle Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/transfer@1.0.0`
 - Summary: Pure zero-DOM dual-list shuttle transfer contract (@monok-ui/core ./transfer) with disabled guards and memoized source/target projections.
@@ -2061,6 +2085,14 @@ Total Indexed Items: 262
 - Avoid when: Multi-series time-series analytics or charting (out of scope for Monok UI)
 - Targets: react/web (source, experimental); vue/web (source, experimental)
 - Manifest: `manifests/usage-quota-bar.manifest.json`
+
+### @monok/waveform (Waveform v0.1.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/nocturne`
+- Summary: Seek bar drawn as the sound itself: a native range input over bars whose heights the app passes in.
+- Use when: Seeking in music, podcasts or voice messages
+- Avoid when: Decoding audio files, zooming or editing regions (use an audio library such as wavesurfer.js); Choosing a number that is not a position in time (use a slider)
+- Targets: react/web (source, experimental)
+- Manifest: `manifests/waveform.manifest.json`
 
 ### @monok/wc-primitives (Tier-2 Light DOM Web Components v0.4.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`

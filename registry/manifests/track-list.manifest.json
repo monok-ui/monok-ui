@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/track-list",
+  "name": "TrackList",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/nocturne",
+  "ai": {
+    "summary": "List of tracks with cover, artist and length. The current one is lit and shows moving bars while it plays.",
+    "useWhen": [
+      "Choosing what to play from an album, queue or playlist"
+    ],
+    "avoidWhen": [
+      "Long tables with sorting or many columns",
+      "Lists that are not played"
+    ],
+    "composition": [
+      "Use with @monok/player-card"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "source",
+      "maturity": "experimental",
+      "files": [
+        {
+          "source": "sources/nocturne/react-web/TrackList.tsx",
+          "target": "src/components/monok/nocturne/TrackList.tsx",
+          "sha256": "51bd5ecf9247ace276544c6d3c13bad61cc477364ee0f7ffc3837951c8386d8c"
+        },
+        {
+          "source": "sources/nocturne/react-web/track-list.css",
+          "target": "src/components/monok/nocturne/track-list.css",
+          "sha256": "70657dae274303b60256510a70522e805df075314d6db584b39486760170e0d9"
+        },
+        {
+          "source": "sources/nocturne/react-web/format-time.ts",
+          "target": "src/components/monok/nocturne/format-time.ts",
+          "sha256": "3547fb418f57ee637a9e31fa6ca6795cefc19e0a0c237ec2a3c7bc19541cb965"
+        },
+        {
+          "source": "sources/nocturne/react-web/icons.tsx",
+          "target": "src/components/monok/nocturne/icons.tsx",
+          "sha256": "1cc0c213eb56193b6ed3693684a73caac0e9562c04d34f5c79d4992a04304f94"
+        },
+        {
+          "source": "sources/nocturne/react-web/nocturne.css",
+          "target": "src/components/monok/nocturne/nocturne.css",
+          "sha256": "b508b39bb6624b79fea2c01895ca059bc172eb1ba2b73d6682c33df33e4428b6"
+        }
+      ],
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "screen-reader-state",
+        "rtl-logical-css",
+        "reduced-motion",
+        "forced-colors-hcm",
+        "zero-dependencies"
+      ],
+      "usage": [
+        "import { TrackList } from './components/monok/nocturne/TrackList';"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+.mk-player-card {
+  container-type: inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 600px;
+  font-family: var(--mk-nocturne-font-sans);
+  line-height: 1.3;
+}
+
+.mk-player-card__panel {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  gap: 20px;
+  padding: 12px;
+  border: 1px solid transparent;
+  border-radius: 28px;
+  background:
+    linear-gradient(180deg, var(--mk-nocturne-surface-top), var(--mk-nocturne-surface-bottom)) padding-box,
+    linear-gradient(180deg, var(--mk-nocturne-rim-top), var(--mk-nocturne-rim-bottom)) border-box;
+  box-shadow: var(--mk-nocturne-shadow-floating);
+  color: var(--mk-nocturne-fg-primary);
+}
+
+.mk-player-card__cover {
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 17px;
+  background: var(--mk-nocturne-well);
+}
+
+.mk-player-card__cover > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mk-player-card__body {
+  display: grid;
+  align-content: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 0 12px 12px;
+}
+
+.mk-player-card__text {
+  min-width: 0;
+}
+
+.mk-player-card__eyebrow,
+.mk-player-card__title,
+.mk-player-card__subtitle {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mk-player-card__eyebrow {
+  margin-bottom: 8px;
+  color: var(--mk-nocturne-fg-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.mk-player-card__title {
+  color: inherit;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.mk-player-card__subtitle {
+  margin-top: 4px;
+  color: var(--mk-nocturne-fg-secondary);
+  font-size: 14px;
+}
+
+.mk-player-card__times {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  color: var(--mk-nocturne-fg-secondary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mk-player-card__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.mk-player-card__skip,
+.mk-player-card__play {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--mk-nocturne-fg-primary);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform var(--mk-nocturne-dur-snappy) var(--mk-nocturne-ease-snappy),
+    box-shadow var(--mk-nocturne-dur-snappy) var(--mk-nocturne-ease-snappy);
+}
+
+.mk-player-card__play {
+  width: 52px;
+  height: 52px;
+  background: linear-gradient(180deg, var(--mk-nocturne-action-top), var(--mk-nocturne-action-bottom));
+  color: var(--mk-nocturne-action-foreground);
+}
+
+@media (hover: hover) {
+  .mk-player-card__play:hover {
+    box-shadow: var(--mk-nocturne-shadow-glow);
+    transform: scale(1.06);
+  }
+
+  .mk-player-card__skip:hover {
+    transform: scale(1.12);
+  }
+}
+
+.mk-player-card__skip:active,
+.mk-player-card__play:active {
+  transform: scale(0.95);
+}
+
+.mk-player-card__skip:focus-visible,
+.mk-player-card__play:focus-visible {
+  outline: 2px solid var(--mk-nocturne-accent);
+  outline-offset: 2px;
+}
+
+/* Room for the player beside its cover. */
+@container (min-width: 480px) {
+  .mk-player-card__panel {
+    grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .mk-player-card__body {
+    padding: 4px 16px 4px 12px;
+  }
+}
+
+/* Only room for the cover: the title and the play button lie on it. */
+@container (max-width: 259.98px) {
+  .mk-player-card__panel {
+    padding: 8px;
+    border-radius: 24px;
+  }
+
+  .mk-player-card__body {
+    position: absolute;
+    inset: auto 8px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 28px 10px 10px 12px;
+    border-radius: 0 0 17px 17px;
+    background: linear-gradient(transparent, rgb(12 11 14 / 0.8) 28px);
+    color: #fff;
+  }
+
+  .mk-player-card__eyebrow,
+  .mk-player-card__seek,
+  .mk-player-card__skip {
+    display: none;
+  }
+
+  .mk-player-card__title {
+    font-size: 16px;
+    letter-spacing: 0;
+  }
+
+  .mk-player-card__subtitle {
+    margin-top: 0;
+    color: #e2e2e8;
+    font-size: 12px;
+  }
+
+  .mk-player-card__play {
+    width: 40px;
+    height: 40px;
+    background: #fff;
+    color: #111114;
+  }
+
+  .mk-player-card__play:focus-visible {
+    outline-color: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-player-card__skip,
+  .mk-player-card__play {
+    transition: none;
+  }
+
+  .mk-player-card__skip:is(:hover, :active),
+  .mk-player-card__play:is(:hover, :active) {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .mk-player-card__panel {
+    border-color: CanvasText;
+  }
+
+  .mk-player-card__body {
+    background: Canvas;
+  }
+
+  .mk-player-card__play {
+    border: 1px solid ButtonText;
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/waveform",
+  "name": "Waveform",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/nocturne",
+  "ai": {
+    "summary": "Seek bar drawn as the sound itself: a native range input over bars whose heights the app passes in.",
+    "useWhen": [
+      "Seeking in music, podcasts or voice messages"
+    ],
+    "avoidWhen": [
+      "Decoding audio files, zooming or editing regions (use an audio library such as wavesurfer.js)",
+      "Choosing a number that is not a position in time (use a slider)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "source",
+      "maturity": "experimental",
+      "files": [
+        {
+          "source": "sources/nocturne/react-web/Waveform.tsx",
+          "target": "src/components/monok/nocturne/Waveform.tsx",
+          "sha256": "f3e95a310788ca7628d46369f4c1f26fdf4549a22eb65fc1e114434bf417c5fe"
+        },
+        {
+          "source": "sources/nocturne/react-web/waveform.css",
+          "target": "src/components/monok/nocturne/waveform.css",
+          "sha256": "13d1dd2d0d9fd0d59c8ab8d3fc99a5d9197231e70c788f00d64a6f10d85171aa"
+        },
+        {
+          "source": "sources/nocturne/react-web/format-time.ts",
+          "target": "src/components/monok/nocturne/format-time.ts",
+          "sha256": "3547fb418f57ee637a9e31fa6ca6795cefc19e0a0c237ec2a3c7bc19541cb965"
+        },
+        {
+          "source": "sources/nocturne/react-web/nocturne.css",
+          "target": "src/components/monok/nocturne/nocturne.css",
+          "sha256": "b508b39bb6624b79fea2c01895ca059bc172eb1ba2b73d6682c33df33e4428b6"
+        }
+      ],
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "keyboard",
+        "touch",
+        "screen-reader-time",
+        "forced-colors-hcm",
+        "zero-dependencies"
+      ],
+      "usage": [
+        "import { Waveform } from './components/monok/nocturne/Waveform';"
+      ]
+    }
+  ]
+}
