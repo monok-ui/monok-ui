@@ -3,13 +3,25 @@
  * framework. Pure and SSR-safe: no `window`, no `document`, and no random ids.
  */
 import {
+  arrangeTableRows,
+  computeTableSelection,
+  formatNumber,
+  formatTableValue,
   nextSortState,
-  sortAndPaginateRows,
+  sortAriaValue,
   type SortDirection,
   type SortState,
+  type TableSelectionState,
 } from '@monok-ui/core';
-import { formatNumber } from './navigation.js';
 import type { DomPartProps } from './normalize.js';
+
+export {
+  computeTableSelection,
+  sortAriaValue,
+  toggleAllTableRows,
+  toggleTableRow,
+  type TableSelectionState,
+} from '@monok-ui/core';
 
 const part = (scope: string, name: string, attrs: DomPartProps['attrs'] = {}): DomPartProps => ({
   attrs: { ...attrs, 'data-scope': scope, 'data-part': name },
@@ -23,65 +35,6 @@ export interface TableColumnSpec<T> {
   accessor?: (row: T) => string | number | boolean | null | undefined;
   align?: TableAlign;
   sortable?: boolean;
-}
-
-export interface TableSelectionState {
-  allSelected: boolean;
-  someSelected: boolean;
-  headerChecked: boolean | 'indeterminate';
-  selectedSet: Set<string>;
-}
-
-/** Computes header checkbox state and quick lookup set for the visible rows. */
-export function computeTableSelection(
-  rowKeys: readonly string[],
-  selectedKeys: readonly string[]
-): TableSelectionState {
-  const selectedSet = new Set(selectedKeys);
-  if (rowKeys.length === 0) {
-    return { allSelected: false, someSelected: false, headerChecked: false, selectedSet };
-  }
-  let selectedCount = 0;
-  for (const key of rowKeys) {
-    if (selectedSet.has(key)) selectedCount += 1;
-  }
-  const allSelected = selectedCount === rowKeys.length;
-  const someSelected = selectedCount > 0 && !allSelected;
-  return {
-    allSelected,
-    someSelected,
-    headerChecked: allSelected ? true : someSelected ? 'indeterminate' : false,
-    selectedSet,
-  };
-}
-
-/** Toggles selection for all rows currently shown in the table. */
-export function toggleAllTableRows(
-  rowKeys: readonly string[],
-  selectedKeys: readonly string[],
-  nextChecked: boolean
-): string[] {
-  const visible = new Set(rowKeys);
-  const kept = selectedKeys.filter((key) => !visible.has(key));
-  return nextChecked ? [...kept, ...rowKeys] : kept;
-}
-
-/** Toggles selection for a single row key. */
-export function toggleTableRow(
-  selectedKeys: readonly string[],
-  key: string,
-  nextChecked: boolean
-): string[] {
-  if (nextChecked) {
-    return selectedKeys.includes(key) ? [...selectedKeys] : [...selectedKeys, key];
-  }
-  return selectedKeys.filter((entry) => entry !== key);
-}
-
-export function sortAriaValue(direction: SortDirection): 'ascending' | 'descending' | 'none' {
-  if (direction === 'asc') return 'ascending';
-  if (direction === 'desc') return 'descending';
-  return 'none';
 }
 
 export interface TableView<T> {
@@ -128,18 +81,7 @@ export interface TableParts<T> {
 
 export function connectTable<T>(id: string, view: TableView<T>): TableParts<T> {
   const captionId = `${id}-caption`;
-  const sortableCols = view.columns
-    .filter((col): col is TableColumnSpec<T> & { accessor: NonNullable<TableColumnSpec<T>['accessor']> } =>
-      Boolean(col.sortable && col.accessor)
-    )
-    .map((col) => ({ id: col.id, accessor: (entry: { row: T }) => col.accessor(entry.row) }));
-
-  // Keys come before sorting, so a key made from the index stays with its row.
-  const keyed = view.rows.map((row, index) => ({ row, key: view.rowKey(row, index) }));
-  const sorted = view.sort.columnId && view.sort.direction
-    ? sortAndPaginateRows(keyed, sortableCols, view.sort).rows
-    : keyed;
-  const sortedRows = sorted.map((entry, index) => ({ ...entry, index }));
+  const sortedRows = arrangeTableRows(view.rows, view.columns, view.rowKey, view.sort);
 
   const rowKeys = sortedRows.map((entry) => entry.key);
   const selection = computeTableSelection(rowKeys, view.selectedKeys);
@@ -224,10 +166,6 @@ export function connectTable<T>(id: string, view: TableView<T>): TableParts<T> {
     getRowSelectLabel(index) {
       return view.selectRowLabel(formatNumber(index + 1, view.locale));
     },
-    formatValue(value) {
-      if (value === null || value === undefined) return '';
-      if (typeof value === 'number') return formatNumber(value, view.locale);
-      return String(value);
-    },
+    formatValue: (value) => formatTableValue(value, view.locale),
   };
 }

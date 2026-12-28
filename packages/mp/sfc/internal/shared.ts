@@ -41,6 +41,8 @@ function partClasses(
 export interface MpTheme {
   design: string;
   classes: string;
+  /** BCP-47 language of dates and numbers. */
+  locale: string;
   messages: MonokMessages;
 }
 
@@ -57,6 +59,7 @@ export function provideTheme(theme: ComputedRef<MpTheme>): void {
 const DEFAULT_THEME = computed<MpTheme>(() => ({
   design: 'solid',
   classes: themeClasses('solid', 'crisp', 'light'),
+  locale: 'en-US',
   messages: createTranslator('en-US').messages,
 }));
 

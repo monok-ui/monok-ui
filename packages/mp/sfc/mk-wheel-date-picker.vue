@@ -36,7 +36,7 @@ export interface MkWheelDatePickerProps {
   max?: string;
   /** Interval in minutes for the minute wheel. */
   minuteStep?: number;
-  /** Optional BCP-47 locale override for month names, column order, and hour cycle. */
+  /** BCP-47 locale for month names, column order, and hour cycle. Follows `mk-provider` when left out. */
   locale?: string;
   /** Disables interaction across all wheels. */
   disabled?: boolean;
@@ -51,7 +51,7 @@ const props = withDefaults(defineProps<MkWheelDatePickerProps>(), {
   min: undefined,
   max: undefined,
   minuteStep: 1,
-  locale: 'en-US',
+  locale: undefined,
   disabled: false,
   ariaLabel: undefined,
 });
@@ -65,7 +65,7 @@ const model = computed(() => {
   return buildWheelDatePickerModel({
     mode: props.mode,
     value: props.modelValue !== undefined ? props.modelValue : innerValue.value,
-    locale: props.locale,
+    locale: props.locale ?? theme.value.locale,
     min: props.min,
     max: props.max,
     minuteStep: props.minuteStep,

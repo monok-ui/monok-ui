@@ -11,6 +11,15 @@ When an app has `react-native-gesture-handler` 3 or newer, what is dragged follo
 - React Native: a slider's thumb no longer slides to its place when the slider appears or changes its width.
 - Web: an inline Tip stays inside a narrow container.
 
+### AlertDialog, DatePicker, FileUpload, Table and ContextMenu for uni-app
+They have the same names and props as in Vue, in both designs. FileUpload opens the browser's file dialog on H5 and the files of a chat in WeChat, and takes a `pick` function for apps. Table takes other content than text through its `cell` slot.
+
+New too: `mk-breadcrumb`, `mk-empty-state` and `mk-separator` follow `mk-provider`, like their web versions. The older `mk-breadcrumbs`, `mk-empty` and `mk-divider` stay as they are.
+
+**Fixed:**
+- FileUpload on every platform: when one file is taken and another turned away at the same time, the reason stays on screen.
+- uni-app: a quick tap on `mk-slider` reports `change` once with `v-model`. `mk-wheel-date-picker` follows the language of `mk-provider`. `mk-spinner` shows its label with `show-label`. In Sculpted Solid, the arrows of `mk-pagination` have their style.
+
 ### iOS components for the web
 New on React, Vue and Angular, in both designs: NavigationBar with BackButton, TabBar, List, Sidebar, ScrollEdge, Chip, SwipeActions, PageControl, PullToRefresh, Notification, WheelPicker, WheelDatePicker, MessageList with Message, MessageBar, ReorderList, ColorWell, Fab, Tip, EditMenu and ListIndex. Menus have submenus: `{ type: 'submenu', id, label, items }`.
 

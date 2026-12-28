@@ -245,19 +245,13 @@ const miniProgram = [
   'accordion',
   'stepper',
   'pagination',
+  'breadcrumb',
+  'empty-state',
+  'separator',
+  'date-picker',
+  'file-upload',
+  'table',
 ];
-
-/** `a:is(b, c)` as `ab, ac`, because mini-programs cannot be relied on to know `:is()`. */
-function expandIs(css: string): string {
-  // An option may hold one more pair of brackets, as in `:is(a:not(b), c)`.
-  const rule = /([^{}();,]*):is\(((?:[^()]|\([^()]*\))*)\)([^{}(),]*(?:\([^()]*\)[^{}(),]*)*)(?=[,{])/;
-  let out = css;
-  for (let match = rule.exec(out); match; match = rule.exec(out)) {
-    const [all, before, options, after] = match as unknown as [string, string, string, string];
-    out = out.replace(all, () => options.split(/,(?![^()]*\))/).map((it) => `${before}${it.trim()}${after}`).join(','));
-  }
-  return out;
-}
 
 function stripColorMix(css: string): string {
   let out = css
@@ -286,7 +280,7 @@ function miniProgramCss(): string {
   const styles = sources.map((source) =>
     toWxss(
       stripColorMix(
-        expandIs(source)
+        source
           // A page cannot bend what is behind an element.
           .replace(/var\(--mk-glass-lens-control, var\(--mk-glass-lens-button,\)\)|var\(--mk-glass-lens-\w+,\)/g, '')
           .replace(/\[([\w-]+)=([\w-]+)\]/g, '[$1="$2"]')

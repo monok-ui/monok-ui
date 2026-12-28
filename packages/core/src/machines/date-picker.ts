@@ -206,3 +206,40 @@ export function createDatePickerMachine(initialProps: DatePickerProps = {}): Dat
     },
   });
 }
+
+const formatters = new Map<string, Intl.DateTimeFormat>();
+
+/** A day in words. Days have no time zone, so they are formatted in the one they were built in. */
+export function formatDay(date: string, locale: string, options: Intl.DateTimeFormatOptions): string {
+  if (typeof Intl === 'undefined') {
+    // Some mini-programs have no `Intl`.
+    if (options.weekday) return (/^zh/i.test(locale) ? '日一二三四五六' : 'SMTWTFS')[weekday(date)]!;
+    return options.dateStyle || options.day ? date : date.slice(0, 7);
+  }
+  const key = `${locale}|${JSON.stringify(options)}`;
+  let formatter = formatters.get(key);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' });
+    formatters.set(key, formatter);
+  }
+  return formatter.format(new Date(`${date}T00:00:00Z`));
+}
+
+/** Today on this device as `YYYY-MM-DD`. */
+export function getToday(now: Date = new Date()): string {
+  const pad = (value: number) => String(value).padStart(2, '0');
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}
+
+/** First day of the week in a language, where the browser knows it. 0 is Sunday. */
+export function getWeekStart(locale: string): number {
+  try {
+    const info = new Intl.Locale(locale) as Intl.Locale & {
+      getWeekInfo?: () => { firstDay: number };
+      weekInfo?: { firstDay: number };
+    };
+    return (info.getWeekInfo?.() ?? info.weekInfo)!.firstDay % 7;
+  } catch {
+    return /^(en-(US|CA)|he|ja|ko|pt-BR|zh-TW)\b/i.test(locale) ? 0 : /^(ar|fa)\b/i.test(locale) ? 6 : 1;
+  }
+}

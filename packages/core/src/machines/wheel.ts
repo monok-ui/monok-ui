@@ -3,15 +3,20 @@
 const clamp = (value: number, min: number, max: number): number => Math.min(max, Math.max(min, value));
 
 export interface WheelItem {
+  /** Value that is reported when this row is chosen. */
   value: string;
+  /** Text of the row. */
   label: string;
+  /** Shows the row, but the wheel skips it. */
   disabled?: boolean;
 }
 
 export interface WheelColumn {
+  /** Identifies the column in the value. */
   id: string;
   /** Accessible name for this column. */
   label: string;
+  /** Rows from top to bottom. */
   items: readonly WheelItem[];
   /** Optional unit or suffix rendered beside the column. */
   suffix?: string;
