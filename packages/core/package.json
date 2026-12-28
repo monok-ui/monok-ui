@@ -390,10 +390,6 @@
       "types": "./dist/machines/json-tree.d.ts",
       "import": "./dist/machines/json-tree.js"
     },
-    "./copy-feedback": {
-      "types": "./dist/machines/copy-feedback.d.ts",
-      "import": "./dist/machines/copy-feedback.js"
-    },
     "./focus-scope": {
       "types": "./dist/machines/focus-scope.d.ts",
       "import": "./dist/machines/focus-scope.js"

@@ -14,7 +14,7 @@
       "Highlighting the active heading in a sticky documentation table of contents"
     ],
     "avoidWhen": [
-      "Wizard step progression or multi-step checkouts (use @monok/steps-progress)"
+      "Wizard step progression or multi-step checkouts (use @monok/solid-stepper)"
     ]
   },
   "implementations": [

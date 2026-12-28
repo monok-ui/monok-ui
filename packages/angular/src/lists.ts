@@ -74,6 +74,16 @@ export interface MkReorderListItem {
                   </span>
                 }
               </div>
+              <button [mkPart]="parts().getMove(row, -1)">
+                <svg width="14" height="8" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M1 7l6-6 6 6" />
+                </svg>
+              </button>
+              <button [mkPart]="parts().getMove(row, 1)">
+                <svg width="14" height="8" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M1 1l6 6 6-6" />
+                </svg>
+              </button>
               <button [mkPart]="parts().getGrip(row)">
                 <svg
                   width="21"
@@ -123,6 +133,8 @@ export class MkReorderListComponent
       label: this.ariaLabel ?? messages.actions,
       instructionsId: `${this.uid}-instructions`,
       gripLabel: (itemLabel) => t('reorderGrip', { label: itemLabel }),
+      moveUpLabel: (itemLabel) => `${messages.moveUp}: ${itemLabel}`,
+      moveDownLabel: (itemLabel) => `${messages.moveDown}: ${itemLabel}`,
     });
   });
 

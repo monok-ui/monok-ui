@@ -222,10 +222,6 @@
       "types": "./dist/wave47.d.ts",
       "import": "./dist/wave47.js"
     },
-    "./wave50": {
-      "types": "./dist/wave50.d.ts",
-      "import": "./dist/wave50.js"
-    },
     "./wave52": {
       "types": "./dist/wave52.d.ts",
       "import": "./dist/wave52.js"

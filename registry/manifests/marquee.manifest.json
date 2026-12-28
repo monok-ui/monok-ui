@@ -14,7 +14,7 @@
       "Displaying partner logos, release tickers, or status announcement ribbons with accessible pause controls"
     ],
     "avoidWhen": [
-      "Critical alerts that users must read in full without motion (use @monok/callout or @monok/solid-notice-bar)"
+      "Critical alerts that users must read in full without motion (use @monok/solid-alert)"
     ]
   },
   "implementations": [

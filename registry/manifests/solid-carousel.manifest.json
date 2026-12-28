@@ -18,7 +18,7 @@
       "Media galleries, onboarding slides, and featured product banners"
     ],
     "avoidWhen": [
-      "Dense tabular comparison lists (use @monok/solid-data-table)"
+      "Dense tabular comparison lists (use @monok/solid-table)"
     ]
   },
   "implementations": [

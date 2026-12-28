@@ -12,7 +12,7 @@
   "ai": {
     "summary": "React Aria-inspired interactive GridList supporting single/multiple selection, Shift+Arrow range selection, Ctrl/Cmd+A, inner-focus row navigation, wrap-around typeahead, and stale ID pruning.",
     "useWhen": ["Displaying selectable lists whose rows contain interactive buttons, checkboxes, or links"],
-    "avoidWhen": ["Multi-column sortable tabular data (use @monok/solid-data-table)"]
+    "avoidWhen": ["Multi-column sortable tabular data (use @monok/solid-table)"]
   },
   "implementations": [
     {

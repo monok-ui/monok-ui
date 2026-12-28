@@ -149,6 +149,8 @@ describe('MUI-P-016: React & Vue Wave 4 components', () => {
     expect(MkTimeline).toBeDefined();
     expect(MkWatermark).toBeDefined();
 
+    const onCopy = vi.fn();
+    const onError = vi.fn();
     const container = document.createElement('div');
     document.body.appendChild(container);
     const root = createRoot(container);
@@ -177,7 +179,7 @@ describe('MUI-P-016: React & Vue Wave 4 components', () => {
             items: [{ id: 'open', label: 'Open' }],
           }, React.createElement('div', { id: 'ctx-area' }, 'Right click')),
           React.createElement(FileUpload, { accept: ['.json'] }),
-          React.createElement(CopyButton, { value: 'monok add @monok/solid-button' }),
+          React.createElement(CopyButton, { value: 'monok add @monok/solid-button', onCopy, onError }),
           React.createElement(Watermark, { text: 'Monok UI' }, React.createElement('div', null, 'Body')),
           React.createElement(Fab, {
             label: 'Quick actions',
@@ -223,14 +225,25 @@ describe('MUI-P-016: React & Vue Wave 4 components', () => {
     });
     expect(document.querySelector('[role="menu"][aria-label="Actions"]')).not.toBeNull();
 
-    // CopyButton morphs to completed
+    // CopyButton says whether copying worked
     const copyBtn = Array.from(container.querySelectorAll('button')).find((b) =>
       b.textContent?.includes('复制')
     ) as HTMLButtonElement;
+    const writeText = vi.fn().mockRejectedValueOnce(new Error('denied')).mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
+    await act(async () => {
+      copyBtn.click();
+    });
+    expect(copyBtn.getAttribute('data-state')).toBe('error');
+    expect(copyBtn.textContent).toBe('复制失败');
+    expect(onError).toHaveBeenCalledTimes(1);
+    expect(onCopy).not.toHaveBeenCalled();
     await act(async () => {
       copyBtn.click();
     });
     expect(copyBtn.getAttribute('data-state')).toBe('completed');
+    expect(onCopy).toHaveBeenCalledWith('monok add @monok/solid-button');
+    vi.unstubAllGlobals();
 
     await act(async () => {
       root.unmount();

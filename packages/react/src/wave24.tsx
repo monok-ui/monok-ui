@@ -1,16 +1,8 @@
 'use client';
 
 import * as React from 'react';
-import {
-  computeMeterState,
-  createReorderMachine,
-  type MeterInput,
-  type ReorderItemSpec,
-  type ReorderMoveDetails,
-} from '@monok-ui/core';
-import { isImeComposing } from '@monok-ui/dom';
+import { computeMeterState, type MeterInput } from '@monok-ui/core';
 import { useMonokI18n } from './i18n.js';
-import { useMachine } from './use-machine.js';
 
 export * from './i18n.js';
 
@@ -85,133 +77,6 @@ export function Meter({
                   : 'var(--mk-solid-danger, #dc2626)',
           }}
         />
-      </div>
-    </div>
-  );
-}
-
-export interface ReorderableListProps {
-  items: readonly ReorderItemSpec[];
-  disabled?: boolean;
-  ariaLabel?: string;
-  className?: string;
-  onReorder?: (orderedIds: string[], details: ReorderMoveDetails) => void;
-}
-
-/**
- * WCAG 2.5.7 compliant reorderable list providing BOTH keyboard
- * (`Space`/`Enter` pick up, Arrows move, `Space`/`Enter` drop, `Escape` cancel)
- * AND single-pointer Move Up / Move Down buttons with polite live announcements.
- */
-export function ReorderableList({
-  items,
-  disabled = false,
-  ariaLabel = 'Reorderable list',
-  className,
-  onReorder,
-}: ReorderableListProps): React.ReactElement {
-  const { messages, t } = useMonokI18n();
-  const instructionsId = React.useId();
-
-  const [snapshot, send] = useMachine(createReorderMachine, {
-    items,
-    disabled,
-    messages,
-    onReorder,
-  });
-
-  return (
-    <div data-scope="reorder-list" data-part="root" className={className}>
-      <p
-        id={instructionsId}
-        style={{
-          position: 'absolute',
-          inlineSize: 1,
-          blockSize: 1,
-          overflow: 'hidden',
-          clipPath: 'inset(50%)',
-          whiteSpace: 'nowrap',
-        }}
-      >
-        {t('reorderInstructions')}
-      </p>
-      <ul
-        aria-label={ariaLabel}
-        style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 6 }}
-      >
-        {snapshot.items.map((item) => (
-          <li
-            key={item.id}
-            data-part="item"
-            data-active={item.isActive ? 'true' : undefined}
-            data-disabled={item.disabled ? 'true' : undefined}
-            style={{ display: 'flex', alignItems: 'center', gap: 8 }}
-          >
-            <button
-              type="button"
-              data-part="handle"
-              disabled={item.disabled}
-              aria-pressed={item.isActive}
-              aria-describedby={instructionsId}
-              style={{ flex: 1, textAlign: 'start' }}
-              onClick={() =>
-                send(item.isActive ? { type: 'DROP' } : { type: 'PICK_UP', id: item.id })
-              }
-              onKeyDown={(e) => {
-                if (isImeComposing(e.nativeEvent)) return;
-                if (e.key === ' ' || e.key === 'Enter') {
-                  e.preventDefault();
-                  send(item.isActive ? { type: 'DROP' } : { type: 'PICK_UP', id: item.id });
-                } else if (item.isActive && e.key === 'ArrowUp') {
-                  e.preventDefault();
-                  send({ type: 'MOVE_PREV' });
-                } else if (item.isActive && e.key === 'ArrowDown') {
-                  e.preventDefault();
-                  send({ type: 'MOVE_NEXT' });
-                } else if (item.isActive && e.key === 'Escape') {
-                  e.preventDefault();
-                  send({ type: 'CANCEL' });
-                }
-              }}
-            >
-              {item.label}
-            </button>
-            <button
-              type="button"
-              data-part="move-up"
-              disabled={!item.canMoveUp}
-              aria-label={`${t('moveUp')}: ${item.label}`}
-              onClick={() => send({ type: 'MOVE_ITEM', id: item.id, delta: -1 })}
-            >
-              ↑
-            </button>
-            <button
-              type="button"
-              data-part="move-down"
-              disabled={!item.canMoveDown}
-              aria-label={`${t('moveDown')}: ${item.label}`}
-              onClick={() => send({ type: 'MOVE_ITEM', id: item.id, delta: 1 })}
-            >
-              ↓
-            </button>
-          </li>
-        ))}
-      </ul>
-      <div
-        role="status"
-        aria-live="polite"
-        aria-atomic="true"
-        data-part="announcer"
-        style={{
-          position: 'absolute',
-          inlineSize: 1,
-          blockSize: 1,
-          overflow: 'hidden',
-          clipPath: 'inset(50%)',
-          whiteSpace: 'nowrap',
-        }}
-      >
-        {snapshot.announcement}
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useId, useState, type ReactNode } from 'react';
+import React, { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import {
   createCountdownMachine,
   type CountdownProps as CoreCountdownProps,
@@ -153,24 +153,45 @@ export function CopyButton({
   value,
   label = '复制',
   copiedLabel = '已复制 ✓',
+  errorLabel = '复制失败',
   resetAfterMs = 1600,
   onCopy,
+  onError,
   className,
 }: {
   value: string;
   label?: ReactNode;
   copiedLabel?: ReactNode;
+  /** Shown when the browser does not allow copying. */
+  errorLabel?: ReactNode;
   resetAfterMs?: number;
+  /** Called after the text was copied. */
   onCopy?: (value: string) => void;
+  /** Called when the text could not be copied. */
+  onError?: () => void;
   className?: string;
 }) {
-  const [copied, setCopied] = useState(false);
+  const [result, setResult] = useState<{ status: 'copied' | 'error' } | null>(null);
+  const attempt = useRef(0);
 
   useEffect(() => {
-    if (!copied) return;
-    const id = setTimeout(() => setCopied(false), resetAfterMs);
+    if (!result) return;
+    const id = setTimeout(() => setResult(null), resetAfterMs);
     return () => clearTimeout(id);
-  }, [copied, resetAfterMs]);
+  }, [result, resetAfterMs]);
+
+  // An answer that arrives after the button is gone must not change anything.
+  useEffect(() => () => void (attempt.current += 1), []);
+
+  const copy = async () => {
+    const current = ++attempt.current;
+    const copied = await copyTextToClipboard(value);
+    if (current !== attempt.current) return;
+    setResult({ status: copied ? 'copied' : 'error' });
+    if (copied) onCopy?.(value);
+    else onError?.();
+  };
+  const copied = result?.status === 'copied';
 
   return (
     <button
@@ -179,15 +200,11 @@ export function CopyButton({
       data-part="root"
       data-variant={copied ? 'primary' : 'surface'}
       data-size="sm"
-      data-state={copied ? 'completed' : 'idle'}
+      data-state={copied ? 'completed' : result ? 'error' : 'idle'}
       className={className}
-      onClick={() => {
-        void copyTextToClipboard(value);
-        setCopied(true);
-        onCopy?.(value);
-      }}
+      onClick={() => void copy()}
     >
-      {copied ? copiedLabel : label}
+      <span aria-live="polite">{copied ? copiedLabel : result ? errorLabel : label}</span>
     </button>
   );
 }

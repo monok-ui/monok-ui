@@ -1800,6 +1800,39 @@ test.describe('ReorderList and ColorWell', () => {
     await expect(list.locator('[data-part="item"]').nth(2)).toHaveAttribute('data-id', 'beta');
   });
 
+  test('ReorderList moves rows with buttons and keeps the focus', async ({ page }) => {
+    await openScene(page, 'lists');
+    const list = page.getByRole('list', { name: 'Priority tasks' });
+    const rows = list.locator('[data-part="item"]');
+    await list.getByRole('button', { name: 'Move down: Alpha' }).click();
+    await expect(log(page)).toContainText('order:beta,alpha,gamma,delta');
+
+    const up = list.getByRole('button', { name: 'Move up: Gamma' });
+    await up.focus();
+    await page.keyboard.press('Enter');
+    await expect(rows.nth(1)).toHaveAttribute('data-id', 'gamma');
+    await expect(up).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(rows.nth(0)).toHaveAttribute('data-id', 'gamma');
+    await expect(up).toBeFocused();
+    await expect(up).toHaveAttribute('aria-disabled', 'true');
+    await page.keyboard.press('Enter');
+    await expect(rows.nth(0)).toHaveAttribute('data-id', 'gamma');
+
+    // The grip keeps the focus too, while the row moves with the arrow keys.
+    const grip = list.getByRole('button', { name: 'Drag to reorder Delta' });
+    await grip.focus();
+    await page.keyboard.press('Space');
+    await expect(grip).toHaveAttribute('aria-pressed', 'true');
+    await page.keyboard.press('ArrowUp');
+    await page.keyboard.press('ArrowUp');
+    await expect(rows.nth(1)).toHaveAttribute('data-id', 'delta');
+    await expect(grip).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(rows.nth(3)).toHaveAttribute('data-id', 'delta');
+    await expect(grip).toBeFocused();
+  });
+
   test('ColorWell opens popover, supports 2D arrow keys in LTR/RTL, custom input, and controlled value', async ({ page }) => {
     await openScene(page, 'lists');
     const trigger = page.getByRole('button', { name: /Accent color/ });

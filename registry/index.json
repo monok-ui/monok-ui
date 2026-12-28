@@ -257,7 +257,7 @@
           "Building interactive 2D saturation-brightness or lightness pickers paired with hue sliders and hex inputs"
         ],
         "avoidWhen": [
-          "Simple fixed brand-palette selection (use @monok/solid-color-swatch)"
+          "Simple fixed brand-palette selection (use @monok/solid-color-well)"
         ]
       },
       "implementations": [
@@ -1064,7 +1064,7 @@
           "Displaying selectable lists whose rows contain interactive buttons, checkboxes, or links"
         ],
         "avoidWhen": [
-          "Multi-column sortable tabular data (use @monok/solid-data-table)"
+          "Multi-column sortable tabular data (use @monok/solid-table)"
         ]
       },
       "implementations": [
@@ -1650,7 +1650,7 @@
           "Rendering persistent inline option lists without a popover trigger"
         ],
         "avoidWhen": [
-          "Dropdown select triggers or searchable popup inputs (use @monok/solid-select or @monok/combobox)"
+          "Dropdown select triggers or searchable popup inputs (use @monok/solid-select or @monok/solid-combobox)"
         ]
       },
       "implementations": [
@@ -1740,7 +1740,7 @@
           "Displaying partner logos, release tickers, or status announcement ribbons with accessible pause controls"
         ],
         "avoidWhen": [
-          "Critical alerts that users must read in full without motion (use @monok/callout or @monok/solid-notice-bar)"
+          "Critical alerts that users must read in full without motion (use @monok/solid-alert)"
         ]
       },
       "implementations": [
@@ -2635,7 +2635,7 @@
           "Highlighting the active heading in a sticky documentation table of contents"
         ],
         "avoidWhen": [
-          "Wizard step progression or multi-step checkouts (use @monok/steps-progress)"
+          "Wizard step progression or multi-step checkouts (use @monok/solid-stepper)"
         ]
       },
       "implementations": [
@@ -3302,7 +3302,7 @@
           "Single standalone user profile display"
         ],
         "composition": [
-          "Pair inside @monok/solid-card header or @monok/solid-data-table cells"
+          "Pair inside @monok/solid-card header or @monok/solid-table cells"
         ]
       },
       "implementations": [
@@ -3458,7 +3458,7 @@
           "Top-of-site release announcements, beta notices, or system-wide updates"
         ],
         "avoidWhen": [
-          "Inline card notices (use @monok/solid-notice-bar)"
+          "Inline card notices (use @monok/solid-alert)"
         ]
       },
       "implementations": [
@@ -3800,7 +3800,7 @@
           "Media galleries, onboarding slides, and featured product banners"
         ],
         "avoidWhen": [
-          "Dense tabular comparison lists (use @monok/solid-data-table)"
+          "Dense tabular comparison lists (use @monok/solid-table)"
         ]
       },
       "implementations": [
@@ -4401,7 +4401,7 @@
       "designPack": "@monok/sculpted-solid",
       "manifestPath": "manifests/solid-copy-button.manifest.json",
       "ai": {
-        "summary": "Morphing clipboard button transitioning idle -> completed ('Copied') with automatic timed reset and safe clipboard API guard.",
+        "summary": "Button that copies a text and says whether it worked, then returns to its label.",
         "useWhen": [
           "CLI install commands, API tokens, share links, and code snippet headers"
         ],
@@ -4620,7 +4620,7 @@
           "Detail views, order receipts, artifact metadata, and settings overviews"
         ],
         "avoidWhen": [
-          "Tabular sortable multi-row datasets (use @monok/solid-data-table)"
+          "Tabular sortable multi-row datasets (use @monok/solid-table)"
         ]
       },
       "implementations": [
@@ -4925,9 +4925,6 @@
         "avoidWhen": [
           "Multi-field forms or rich-text/WYSIWYG editing (rich text is out of scope)",
           "Sensitive password or secret inputs (use @monok/solid-password-input)"
-        ],
-        "composition": [
-          "Pair with @monok/solid-live-region to announce rename confirmations to screen readers"
         ]
       },
       "implementations": [
@@ -8838,7 +8835,7 @@
           "Driving multi-stage upload, migration, or deployment queues with skip/failure tracking"
         ],
         "avoidWhen": [
-          "User-navigated wizard forms (use @monok/stepper-form)"
+          "User-navigated wizard forms (use @monok/solid-stepper)"
         ]
       },
       "implementations": [

@@ -58,7 +58,7 @@ Total Indexed Items: 170
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Keyboard & RTL-aware 2D ColorArea interaction contract clamping normalized x/y coordinates in [0, 1] with fine (0.01) / coarse Shift+Arrow (0.1) stepping and Home/End jumps.
 - Use when: Building interactive 2D saturation-brightness or lightness pickers paired with hue sliders and hex inputs
-- Avoid when: Simple fixed brand-palette selection (use @monok/solid-color-swatch)
+- Avoid when: Simple fixed brand-palette selection (use @monok/solid-color-well)
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/color-area.manifest.json`
 
@@ -202,7 +202,7 @@ Total Indexed Items: 170
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/grid-list@1.0.0`
 - Summary: React Aria-inspired interactive GridList supporting single/multiple selection, Shift+Arrow range selection, Ctrl/Cmd+A, inner-focus row navigation, wrap-around typeahead, and stale ID pruning.
 - Use when: Displaying selectable lists whose rows contain interactive buttons, checkboxes, or links
-- Avoid when: Multi-column sortable tabular data (use @monok/solid-data-table)
+- Avoid when: Multi-column sortable tabular data (use @monok/solid-table)
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/grid-list.manifest.json`
 
@@ -290,7 +290,7 @@ Total Indexed Items: 170
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Standalone keyboard-navigable Listbox supporting single/multiple selection, disabled skipping, Shift+Arrow range selection, Ctrl/Cmd+A, and wrap-around typeahead.
 - Use when: Rendering persistent inline option lists without a popover trigger
-- Avoid when: Dropdown select triggers or searchable popup inputs (use @monok/solid-select or @monok/combobox)
+- Avoid when: Dropdown select triggers or searchable popup inputs (use @monok/solid-select or @monok/solid-combobox)
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/listbox.manifest.json`
 
@@ -306,7 +306,7 @@ Total Indexed Items: 170
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Zero-DOM continuous Marquee track controller with pause-on-hover, reverse direction, finite speed/repeat clamping, and automatic reduced-motion freeze.
 - Use when: Displaying partner logos, release tickers, or status announcement ribbons with accessible pause controls
-- Avoid when: Critical alerts that users must read in full without motion (use @monok/callout or @monok/solid-notice-bar)
+- Avoid when: Critical alerts that users must read in full without motion (use @monok/solid-alert)
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/marquee.manifest.json`
 
@@ -442,7 +442,7 @@ Total Indexed Items: 170
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Zero-DOM offset-threshold ScrollSpy solver and docs TOC navigation with bottom-snap activation for short trailing sections.
 - Use when: Highlighting the active heading in a sticky documentation table of contents
-- Avoid when: Wizard step progression or multi-step checkouts (use @monok/steps-progress)
+- Avoid when: Wizard step progression or multi-step checkouts (use @monok/solid-stepper)
 - Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/scroll-spy.manifest.json`
 
@@ -570,7 +570,7 @@ Total Indexed Items: 170
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Full-width high-contrast ink announcement banner with optional action CTA and dismiss control.
 - Use when: Top-of-site release announcements, beta notices, or system-wide updates
-- Avoid when: Inline card notices (use @monok/solid-notice-bar)
+- Avoid when: Inline card notices (use @monok/solid-alert)
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental)
 - Manifest: `manifests/solid-banner.manifest.json`
 
@@ -610,7 +610,7 @@ Total Indexed Items: 170
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/carousel@1.0.0`
 - Summary: Looping accessible slide Carousel with aria-roledescription='carousel', dot tab indicators, arrow key navigation, and swipe release resolver.
 - Use when: Media galleries, onboarding slides, and featured product banners
-- Avoid when: Dense tabular comparison lists (use @monok/solid-data-table)
+- Avoid when: Dense tabular comparison lists (use @monok/solid-table)
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental)
 - Manifest: `manifests/solid-carousel.manifest.json`
 
@@ -688,7 +688,7 @@ Total Indexed Items: 170
 
 ### @monok/solid-copy-button (Sculpted Solid Copy Button v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Morphing clipboard button transitioning idle -> completed ('Copied') with automatic timed reset and safe clipboard API guard.
+- Summary: Button that copies a text and says whether it worked, then returns to its label.
 - Use when: CLI install commands, API tokens, share links, and code snippet headers
 - Avoid when: Multi-step async network mutations (use @monok/solid-button)
 - Targets: react/web (package, experimental); vue/web (package, experimental)
@@ -722,7 +722,7 @@ Total Indexed Items: 170
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Responsive multi-column semantic definition list (dl/dt/dd) for metadata summaries and inspection panels.
 - Use when: Detail views, order receipts, artifact metadata, and settings overviews
-- Avoid when: Tabular sortable multi-row datasets (use @monok/solid-data-table)
+- Avoid when: Tabular sortable multi-row datasets (use @monok/solid-table)
 - Targets: react/web (package, experimental); vue/web (package, experimental)
 - Manifest: `manifests/solid-descriptions.manifest.json`
 
@@ -1298,7 +1298,7 @@ Total Indexed Items: 170
 - Tier: `official` | License: `MIT`
 - Summary: Zero-DOM FIFO workflow step queue tracking pending/active/done/skipped/failed items with memoized snapshot arrays.
 - Use when: Driving multi-stage upload, migration, or deployment queues with skip/failure tracking
-- Avoid when: User-navigated wizard forms (use @monok/stepper-form)
+- Avoid when: User-navigated wizard forms (use @monok/solid-stepper)
 - Targets: react/web (package, experimental)
 - Manifest: `manifests/step-queue.manifest.json`
 

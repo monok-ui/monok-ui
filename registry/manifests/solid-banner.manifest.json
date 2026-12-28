@@ -14,7 +14,7 @@
       "Top-of-site release announcements, beta notices, or system-wide updates"
     ],
     "avoidWhen": [
-      "Inline card notices (use @monok/solid-notice-bar)"
+      "Inline card notices (use @monok/solid-alert)"
     ]
   },
   "implementations": [

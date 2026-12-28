@@ -92,7 +92,6 @@ export * from './machines/color-area.js';
 export * from './machines/listbox.js';
 export * from './machines/qr-card.js';
 export * from './machines/json-tree.js';
-export * from './machines/copy-feedback.js';
 export * from './machines/focus-scope.js';
 export * from './machines/action-bar.js';
 export * from './machines/scroll-spy.js';

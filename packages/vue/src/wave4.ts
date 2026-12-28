@@ -1,5 +1,6 @@
 import { defineComponent, h, onBeforeUnmount, ref, useId, watch, type PropType } from 'vue';
 import { createCountdownMachine } from '@monok-ui/core';
+import { copyTextToClipboard } from '@monok-ui/dom';
 import { useMachine } from './use-machine.js';
 
 export const MkCountDown = defineComponent({
@@ -120,14 +121,30 @@ export const MkCopyButton = defineComponent({
     value: { type: String, required: true },
     label: { type: String, default: '复制' },
     copiedLabel: { type: String, default: '已复制 ✓' },
+    /** Shown when the browser does not allow copying. */
+    errorLabel: { type: String, default: '复制失败' },
+    resetAfterMs: { type: Number, default: 1600 },
   },
-  emits: ['copy'],
+  emits: ['copy', 'error'],
   setup(props, { emit }) {
-    const copied = ref(false);
-    let timer: ReturnType<typeof setTimeout> | null = null;
+    const status = ref<'idle' | 'copied' | 'error'>('idle');
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let attempt = 0;
+    // An answer that arrives after the button is gone must not change anything.
     onBeforeUnmount(() => {
-      if (timer !== null) clearTimeout(timer);
+      attempt += 1;
+      clearTimeout(timer);
     });
+    const copy = async () => {
+      const current = ++attempt;
+      const copied = await copyTextToClipboard(props.value);
+      if (current !== attempt) return;
+      status.value = copied ? 'copied' : 'error';
+      if (copied) emit('copy', props.value);
+      else emit('error');
+      clearTimeout(timer);
+      timer = setTimeout(() => (status.value = 'idle'), props.resetAfterMs);
+    };
     return () =>
       h(
         'button',
@@ -135,19 +152,18 @@ export const MkCopyButton = defineComponent({
           type: 'button',
           'data-scope': 'button',
           'data-part': 'root',
-          'data-variant': copied.value ? 'primary' : 'surface',
+          'data-variant': status.value === 'copied' ? 'primary' : 'surface',
           'data-size': 'sm',
-          onClick: () => {
-            if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-              void navigator.clipboard.writeText(props.value).catch(() => {});
-            }
-            copied.value = true;
-            emit('copy', props.value);
-            if (timer !== null) clearTimeout(timer);
-            timer = setTimeout(() => { copied.value = false; }, 1600);
-          },
+          'data-state': status.value === 'copied' ? 'completed' : status.value,
+          onClick: () => void copy(),
         },
-        copied.value ? props.copiedLabel : props.label
+        [
+          h(
+            'span',
+            { 'aria-live': 'polite' },
+            { idle: props.label, copied: props.copiedLabel, error: props.errorLabel }[status.value]
+          ),
+        ]
       );
   },
 });

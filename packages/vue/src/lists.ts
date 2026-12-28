@@ -52,6 +52,24 @@ const gripIcon = () =>
     ]
   );
 
+const moveIcon = (path: string) =>
+  h(
+    'svg',
+    {
+      width: 14,
+      height: 8,
+      viewBox: '0 0 14 8',
+      fill: 'none',
+      stroke: 'currentColor',
+      'stroke-width': 1.75,
+      'stroke-linecap': 'round',
+      'stroke-linejoin': 'round',
+      'aria-hidden': 'true',
+      focusable: 'false',
+    },
+    [h('path', { d: path })]
+  );
+
 export const MkReorderList = defineComponent({
   name: 'MkReorderList',
   inheritAttrs: false,
@@ -102,6 +120,8 @@ export const MkReorderList = defineComponent({
         label: props.ariaLabel ?? (attrLabel as string | undefined) ?? messages.actions,
         instructionsId,
         gripLabel: (itemLabel) => t('reorderGrip', { label: itemLabel }),
+        moveUpLabel: (itemLabel) => `${messages.moveUp}: ${itemLabel}`,
+        moveDownLabel: (itemLabel) => `${messages.moveDown}: ${itemLabel}`,
       });
 
       return h('div', mergeProps(toVueProps(parts.root), rest), [
@@ -128,6 +148,8 @@ export const MkReorderList = defineComponent({
                       ]),
                     ]
               ),
+              h('button', toVueProps(parts.getMove(row, -1)), [moveIcon('M1 7l6-6 6 6')]),
+              h('button', toVueProps(parts.getMove(row, 1)), [moveIcon('M1 1l6 6 6-6')]),
               h('button', toVueProps(parts.getGrip(row)), [gripIcon()]),
             ]);
           })

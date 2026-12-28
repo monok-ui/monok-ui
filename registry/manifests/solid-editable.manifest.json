@@ -21,9 +21,6 @@
     "avoidWhen": [
       "Multi-field forms or rich-text/WYSIWYG editing (rich text is out of scope)",
       "Sensitive password or secret inputs (use @monok/solid-password-input)"
-    ],
-    "composition": [
-      "Pair with @monok/solid-live-region to announce rename confirmations to screen readers"
     ]
   },
   "implementations": [
