@@ -280,6 +280,7 @@ export function SwipeActions({
         haptics?.impactLight?.();
         setOpen(null);
         translateX.settle(0);
+        setAttempt((count) => count + 1);
         leading[0]!.onAction();
         return;
       }
@@ -287,6 +288,7 @@ export function SwipeActions({
         haptics?.impactLight?.();
         setOpen(null);
         translateX.settle(0);
+        setAttempt((count) => count + 1);
         trailing[trailing.length - 1]!.onAction();
         return;
       }

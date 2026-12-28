@@ -168,10 +168,12 @@ export class MkFabComponent implements OnChanges, OnDestroy {
     this.syncOutside();
   }
 
+  private destroyed = false;
   private syncOutside(): void {
     this.stopOutside();
     this.stopOutside = () => {};
     queueMicrotask(() => {
+      if (this.destroyed) return;
       this.stopOutside();
       if (this.isOpen() && this.root && typeof window !== 'undefined') {
         this.stopOutside = bindFabOutsidePress(this.root.nativeElement, () => this.setOpen(false));
@@ -191,6 +193,7 @@ export class MkFabComponent implements OnChanges, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.destroyed = true;
     this.stopOutside();
   }
 }
@@ -313,11 +316,13 @@ export class MkTipComponent implements AfterViewInit, OnChanges, OnDestroy {
     this.syncBind();
   }
 
+  private destroyed = false;
   private syncBind(): void {
     this.stopBind();
     this.stopBind = () => {};
     if (!this.mounted || this.inline || typeof window === 'undefined') return;
     queueMicrotask(() => {
+      if (this.destroyed) return;
       this.stopBind();
       const anchor = this.target ?? this.trigger?.element;
       const panelEl = this.panel?.nativeElement;
@@ -339,6 +344,7 @@ export class MkTipComponent implements AfterViewInit, OnChanges, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.destroyed = true;
     this.stopBind();
   }
 }

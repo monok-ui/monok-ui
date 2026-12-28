@@ -111,6 +111,19 @@ test('PageControl steps pages on tap', async ({ page }) => {
   await expect(page.getByText('Page 2')).toBeVisible();
 });
 
+test('PageControl goes back on the first tap on its left half', async ({ page }) => {
+  await openScene(page, 'page-control');
+  const control = page.getByRole('slider');
+  const box = (await control.boundingBox())!;
+  const y = box.height / 2;
+  await control.tap({ position: { x: box.width - 8, y } });
+  await expect(control).toHaveAttribute('aria-valuenow', '2');
+  await page.reload();
+  await expect(control).toHaveAttribute('aria-valuenow', '1');
+  await control.tap({ position: { x: 8, y } });
+  await expect(control).toHaveAttribute('aria-valuenow', '1');
+});
+
 test('PullToRefresh refreshes via button', async ({ page }) => {
   await openScene(page, 'pull-to-refresh');
   await expectNoSpill(page);

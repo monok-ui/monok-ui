@@ -127,7 +127,7 @@ let suppressTap = false;
 const leadingW = computed(() => swipeSideWidth(props.leading.length));
 const trailingW = computed(() => swipeSideWidth(props.trailing.length));
 
-onMounted(() => {
+function measure() {
   uni
     .createSelectorQuery()
     .in(instance?.proxy)
@@ -137,7 +137,9 @@ onMounted(() => {
       if (box?.width && box.width > 0) rowWidth.value = box.width;
     })
     .exec();
-});
+}
+
+onMounted(measure);
 
 const restOffset = computed(() => {
   if (currentOpen.value === 'leading') return leadingW.value;
@@ -207,6 +209,7 @@ function getTouch(event: TouchEvent): { clientX: number; clientY: number } | nul
 function onTouchStart(event: TouchEvent) {
   const touch = getTouch(event);
   if (!touch) return;
+  measure();
   startX = touch.clientX;
   startY = touch.clientY;
   baseOffset = restOffset.value;

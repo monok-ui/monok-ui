@@ -92,13 +92,7 @@ function getTouch(event: TouchEvent): { clientX: number; clientY: number } | nul
   return event.touches[0] ?? event.changedTouches[0] ?? null;
 }
 
-function onTouchStart(event: TouchEvent) {
-  const touch = getTouch(event);
-  if (!touch || safeCount.value <= 1) return;
-  startX = touch.clientX;
-  startY = touch.clientY;
-  axis = 'pending';
-  lastIndex = activePage.value;
+function measure(done?: () => void) {
   uni
     .createSelectorQuery()
     .in(instance?.proxy)
@@ -106,8 +100,19 @@ function onTouchStart(event: TouchEvent) {
     .boundingClientRect((res) => {
       const box = res as { left: number; width: number } | null;
       if (box && box.width > 0) rect = box;
+      done?.();
     })
     .exec();
+}
+
+function onTouchStart(event: TouchEvent) {
+  const touch = getTouch(event);
+  if (!touch || safeCount.value <= 1) return;
+  startX = touch.clientX;
+  startY = touch.clientY;
+  axis = 'pending';
+  lastIndex = activePage.value;
+  measure();
 }
 
 function onTouchMove(event: TouchEvent) {
@@ -133,9 +138,12 @@ function onTouchEnd(event: TouchEvent) {
   axis = 'pending';
   if (wasScrubbing || safeCount.value <= 1) return;
   const touch = getTouch(event);
-  if (!touch || rect.width <= 0) return;
-  const ratio = (touch.clientX - rect.left) / rect.width;
-  setPage(ratio < 0.5 ? activePage.value - 1 : activePage.value + 1);
+  if (!touch) return;
+  // A quick tap ends before the place of the dots is known, so it is asked for again.
+  measure(() => {
+    const ratio = (touch.clientX - rect.left) / rect.width;
+    setPage(ratio < 0.5 ? activePage.value - 1 : activePage.value + 1);
+  });
 }
 
 function onTouchCancel() {

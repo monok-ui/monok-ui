@@ -336,7 +336,7 @@ export function Fab({
     position === 'bottom-start' ? 'flex-start' : position === 'bottom-center' ? 'center' : 'flex-end';
 
   const AnimatedView = getAnimatedView();
-  const turn = usePosition(0);
+  const turn = usePosition(isOpen ? 1 : 0);
   useEffect(() => turn.settle(isOpen ? 1 : 0), [isOpen, turn]);
   const rotate =
     typeof turn.value === 'object' && turn.value.interpolate
