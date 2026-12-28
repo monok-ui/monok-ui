@@ -1385,6 +1385,8 @@ test.describe('HoverCard', () => {
     await expect(card).toBeVisible();
     const more = page.getByRole('link', { name: 'Read more' });
     await more.hover();
+    // The card is still growing when it becomes visible.
+    await page.evaluate(() => Promise.all(document.getAnimations().map((it) => it.finished.catch(() => undefined))));
     const place = (await more.boundingBox())!;
     await page.waitForTimeout(300);
     await expect(card).toBeVisible();
