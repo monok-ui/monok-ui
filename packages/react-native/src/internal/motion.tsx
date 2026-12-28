@@ -244,6 +244,7 @@ export function usePan(options: PanOptions): Pan {
     };
     return {
       finger,
+      isActive: () => active,
       begin(page?: number) {
         active = true;
         start = latest.current.position ? latest.current.rest ?? 0 : 0;
@@ -280,10 +281,15 @@ export function usePan(options: PanOptions): Pan {
   }, [listens, finger, drag, sign]);
 
   const value = position?.value ?? 0;
-  const key = `${rest}|${points.join('|')}`;
+  // A slider reports values while it is dragged, and its `rest` changes with them. The drag still counts from
+  // where it began, or its limits would move along.
+  const restRef = useRef(rest);
+  if (!drag.isActive()) restRef.current = rest;
+  const from0 = restRef.current;
+  const key = `${from0}|${points.join('|')}`;
   const sum = useMemo((): RnAnimatedValueLike | number => {
     if (!finger) return value;
-    const fromRest = points.map(([from, to]) => [(from - rest) * sign, to - rest] as const);
+    const fromRest = points.map(([from, to]) => [(from - from0) * sign, to - from0] as const);
     return Animated!.add!(value, interpolate(finger, fromRest));
   }, [finger, value, key, sign]);
   const shown = useMemo(() => (sign < 0 ? interpolate(sum, [[-1, 1], [1, -1]], 'extend') : sum), [sum, sign]);
