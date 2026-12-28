@@ -46,7 +46,7 @@ function springAt(t: number, response: number, damping: number): number {
 }
 
 /** A spring as a CSS easing, and the time it takes to come to rest. */
-function springVars(name: string, [response, damping]: [number, number]): string[] {
+function springVars(name: string, [response, damping]: [number, number], curve = true): string[] {
   let end = 0;
   for (let t = 0; t < 3; t += 0.005) if (Math.abs(1 - springAt(t, response, damping)) > 0.005) end = t;
   const steps = 32;
@@ -54,7 +54,9 @@ function springVars(name: string, [response, damping]: [number, number]): string
     i === steps ? '1' : String(Number(springAt((end * i) / steps, response, damping).toFixed(4)))
   );
   return [
-    `${prefix}-spring-${name}: linear(${points.join(', ')});`,
+    curve
+      ? `${prefix}-spring-${name}: linear(${points.join(', ')});`
+      : `${prefix}-spring-${name}: cubic-bezier(0.22, 1, 0.36, 1);`,
     `${prefix}-spring-${name}-dur: ${Math.round(end * 1000)}ms;`,
   ];
 }
@@ -80,8 +82,13 @@ function tokensCss(): string {
   const scope = `[data-mk-design="${pack.designId}"]`;
   const rule = (selectors: string[], lines: string[]) =>
     `  ${selectors.join(',\n  ')} {\n${lines.map((line) => `    ${line}`).join('\n')}\n  }`;
-  const springs = Object.entries(pack.springs).flatMap(([name, spring]) => springVars(kebab(name), spring));
-  const rules = [rule([scope], springs)];
+  const springs = (curve: boolean) =>
+    Object.entries(pack.springs).flatMap(([name, spring]) => springVars(kebab(name), spring, curve));
+  // A browser without `linear()` would drop every transition that uses such a variable.
+  const rules = [
+    rule([scope], springs(false)),
+    `  @supports (transition-timing-function: linear(0, 1)) {\n${rule([scope], springs(true))}\n  }`,
+  ];
   for (const [preset, modes] of Object.entries(pack.presets)) {
     for (const [mode, tokens] of Object.entries(modes)) {
       const selectors = [`${scope}[data-mk-preset="${preset}"][data-mk-mode="${mode}"]`];
@@ -105,6 +112,21 @@ function tokensCss(): string {
 const listCss = (dir: string) =>
   fs.readdirSync(dir).filter((file) => file.endsWith('.css')).sort();
 
+/** `:dir(rtl)` came to Chrome in version 120. `[dir]` on the element or around it says the same. */
+function withoutDir(css: string): string {
+  return css.replace(/([^{}]*:dir\(rtl\)[^{}]*)\{/g, (_, selectors: string) => {
+    const [, space = '', list = ''] = /^(\s*)([\s\S]*?)\s*$/.exec(selectors) ?? [];
+    const each = list.split(/,(?![^()]*\))/).map((it) => it.trim());
+    return `${space}${each
+      .flatMap((it) => {
+        if (!it.includes(':dir(rtl)')) return [it];
+        const plain = it.replaceAll(':dir(rtl)', '');
+        return [`[dir=rtl] ${plain}`, plain.replace('[data-mk-design=glass]', '[data-mk-design=glass][dir=rtl]'), plain.replace('[data-mk-design=glass] ', '[data-mk-design=glass] [dir=rtl] ')];
+      })
+      .join(`,${space.includes('\n') ? space.slice(space.lastIndexOf('\n')) : ' '}`)} {`;
+  });
+}
+
 /** The sources are nested. What is shipped is flat, for browsers that cannot nest. */
 async function readStyle(file: string): Promise<string> {
   const source = fs.readFileSync(path.join(stylesDir, file), 'utf8');
@@ -113,7 +135,7 @@ async function readStyle(file: string): Promise<string> {
     target: ['chrome111', 'safari16.4', 'firefox113'],
   });
   if (warnings.length > 0) throw new Error(`${file}: ${warnings.map((it) => it.text).join('; ')}`);
-  return code;
+  return withoutDir(code);
 }
 
 fs.mkdirSync(distDir, { recursive: true });

@@ -33,6 +33,10 @@
   
       &:not([data-floating]) {
         transform: translateX(-50%);
+
+        &:dir(rtl) {
+          transform: translateX(50%);
+        }
       }
     }
   }
