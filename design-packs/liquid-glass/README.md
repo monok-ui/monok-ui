@@ -30,7 +30,9 @@ Some components are made of others and need their stylesheets too:
 - Combobox: `input.css` and `select.css`
 - ContextMenu: `menu.css`
 - CommandPalette: `dialog.css`
-- menus and command palettes in Vue and Angular: `field.css`
+- menus and command palettes: `field.css`
+
+Keep `tokens.css` first and `material.css` second. The later files build on them.
 
 Without a framework, put the scope on any element. Presets are `frost` (default) and `obsidian`, which has no blue. Modes are `light` and `dark`.
 
@@ -56,6 +58,7 @@ Glass needs something behind it. On a plain page it looks white or black, as on 
 
 - Browsers other than Chromium blur and tone what is behind the glass, but do not bend it.
 - Without `backdrop-filter`, with reduced transparency and with more contrast, glass is opaque.
+- Right to left follows the nearest `dir="rtl"` or `dir="ltr"`. `dir="auto"` counts as left to right.
 - With reduced motion, things only fade. With forced colors, edges are borders in system colors.
 
 ## Build
