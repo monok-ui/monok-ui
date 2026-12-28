@@ -147,7 +147,8 @@ export function useBackButton(open: boolean, onBack: () => void): void {
   }, [open]);
 }
 
-function useKeyboardHeight(): number {
+/** Height of the keyboard while it lies over the app. */
+export function useKeyboardHeight(): number {
   const [height, setHeight] = useState(0);
   useEffect(() => {
     const { Keyboard, Platform } = getRnPrimitives();

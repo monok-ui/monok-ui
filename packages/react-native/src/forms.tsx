@@ -955,7 +955,7 @@ export function DatePicker({
   align = 'start',
   'aria-label': ariaLabel,
 }: NativeDatePickerProps) {
-  const { View, Pressable, Text } = getRnPrimitives();
+  const { View, Pressable, Text, Platform } = getRnPrimitives();
   const { messages, haptics } = useMonokNative();
   const styles = usePopupStyles();
   const look = useLook();
@@ -993,6 +993,8 @@ export function DatePicker({
         aria-invalid={isInvalid || undefined}
         aria-disabled={snapshot.disabled || undefined}
         accessibilityState={{ expanded: snapshot.open, disabled: snapshot.disabled }}
+        // The name hides the text inside from screen readers on devices.
+        accessibilityValue={Platform.OS === 'web' ? undefined : { text: shown }}
         disabled={snapshot.disabled}
         onPress={() => send({ type: 'TOGGLE' })}
         data-part="trigger"

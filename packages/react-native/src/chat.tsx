@@ -3,9 +3,9 @@ import type { NativeStyle } from './design.js';
 import { SendArrowIcon } from './internal/icons.js';
 import { useLook } from './internal/look.js';
 import { getAnimatedView } from './internal/motion.js';
-import { Bar } from './internal/popup.js';
+import { Bar, useKeyboardHeight } from './internal/popup.js';
 import { useMonokNative } from './provider.js';
-import { getRnPrimitives, type RnAnimatedValueLike } from './runtime.js';
+import { getRnPrimitives, type RnAnimatedValueLike, type RnMeasurable } from './runtime.js';
 
 export type MessageFrom = 'me' | 'other';
 
@@ -365,7 +365,7 @@ export function MessageBar({
   style,
 }: MessageBarProps) {
   const { View, Text, TextInput, Pressable } = getRnPrimitives();
-  const { messages, haptics } = useMonokNative();
+  const { messages, haptics, layerRef } = useMonokNative();
   const look = useLook();
   const [innerValue, setInnerValue] = useState(defaultValue);
   const [inputHeight, setInputHeight] = useState(INPUT_MIN_HEIGHT);
@@ -374,6 +374,18 @@ export function MessageBar({
   const label = placeholder ?? messages.messagePlaceholder;
   const sendText = sendLabel ?? messages.send;
   const Control = TextInput ?? Text;
+  // On iOS the keyboard lies over the app, so the bar moves up by as much as it would be covered.
+  const keyboard = useKeyboardHeight();
+  const barRef = useRef<RnMeasurable | null>(null);
+  const [covered, setCovered] = useState(0);
+  useEffect(() => {
+    if (!keyboard) return setCovered(0);
+    layerRef.current?.measureInWindow?.((_x, top, _width, height) =>
+      barRef.current?.measureInWindow?.((_left, y, _barWidth, barHeight) =>
+        setCovered(Math.max(0, y + barHeight + 8 - (top + height - keyboard)))
+      )
+    );
+  }, [keyboard, layerRef]);
 
   const handleChange = (next: string) => {
     if (value === undefined) setInnerValue(next);
@@ -393,10 +405,13 @@ export function MessageBar({
 
   return (
     <View
+      ref={barRef}
+      collapsable={false}
       data-scope="message-bar"
       data-part="root"
       data-disabled={disabled ? 'true' : undefined}
       style={{
+        ...(covered ? { transform: [{ translateY: -covered }], zIndex: 1 } : undefined),
         flexDirection: 'row',
         alignItems: 'flex-end',
         gap: 8,
