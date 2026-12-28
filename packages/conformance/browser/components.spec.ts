@@ -1,8 +1,11 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
+/** `MONOK_DESIGN=glass` runs the suite in the Liquid Glass design. */
+const design = process.env.MONOK_DESIGN ?? 'solid';
+
 async function openScene(page: Page, scene: string, query = ''): Promise<void> {
-  await page.goto(`?scene=${scene}${query}`);
+  await page.goto(`?scene=${scene}&design=${design}${query}`);
   await expect(page.locator('section')).toBeVisible();
 }
 
@@ -28,7 +31,19 @@ test.describe('Button', () => {
     const busy = page.locator('button[aria-busy="true"]');
     await expect(busy).toBeFocused();
     expect((await busy.boundingBox())!.width).toBeCloseTo(before!.width, 0);
-    await expect(page.getByRole('button', { name: 'Saved' })).toBeVisible();
+    // "Saved" shows only briefly, so the page reads everything at once. White text needs the green
+    // behind it, whatever the variant. Designs paint it as a color or a gradient.
+    await page.waitForFunction(
+      () => {
+        const saved = document.querySelector('[data-scope="button"][data-state="completed"]');
+        if (!saved?.textContent?.includes('Saved')) return false;
+        const { backgroundColor, backgroundImage, color } = getComputedStyle(saved);
+        return color === 'rgb(255, 255, 255)' && (backgroundImage !== 'none' || backgroundColor !== 'rgba(0, 0, 0, 0)');
+      },
+      undefined,
+      // By time, because WebKit without a window draws few frames.
+      { polling: 50 }
+    );
     await expect(page.getByRole('button', { name: 'Save', exact: true })).toBeVisible();
   });
 });
@@ -379,6 +394,24 @@ test.describe('Select', () => {
     await expect(log(page)).toHaveText('banana');
   });
 
+  test('opens a long list at the chosen option', async ({ page }) => {
+    await page.setViewportSize({ width: 600, height: 250 });
+    await openScene(page, 'select');
+    const trigger = page.getByRole('combobox', { name: 'Fruit' });
+    await trigger.focus();
+    const last = page.getByRole('option', { name: 'Durian' });
+    await page.keyboard.press('ArrowDown');
+    await expect(last).toBeAttached();
+    await page.keyboard.press('End');
+    await expect(last).toHaveAttribute('data-highlighted', 'true');
+    await page.keyboard.press('Enter');
+    await expect(trigger).toHaveText('Durian');
+    await expect(last).toHaveCount(0);
+    await page.keyboard.press('ArrowDown');
+    await expect(last).toBeInViewport({ ratio: 0.9 });
+    expect(await page.getByRole('listbox').evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
+  });
+
   test('works from the keyboard', async ({ page }) => {
     await openScene(page, 'select');
     const trigger = page.getByRole('combobox', { name: 'Fruit' });
@@ -644,6 +677,8 @@ test.describe('Tabs', () => {
 
 test.describe('Toast', () => {
   test('expires, pauses on hover, runs its action and follows promises', async ({ page }) => {
+    // This toast is so short that the spring would take most of its time.
+    if (design === 'glass') await page.emulateMedia({ reducedMotion: 'reduce' });
     await openScene(page, 'toast');
     await page.getByRole('button', { name: 'Short' }).click();
     const saved = page.getByText('Saved');
@@ -1042,7 +1077,8 @@ test.describe('Sheet', () => {
               return { left: box.left, right: clientWidth - box.right, top: box.top, bottom: clientHeight - box.bottom }[name];
             }, edge)
           )
-          .toBeCloseTo(0, 0);
+          // A glass sheet floats next to the edge.
+          .toBeCloseTo(design === 'glass' ? 8 : 0, 0);
         await page.keyboard.press('Escape');
         await expect(sheet).toHaveCount(0);
       }
@@ -1138,9 +1174,12 @@ test.describe('HoverCard', () => {
     const card = page.getByText('Wrote the first program.');
     await link.hover();
     await expect(card).toBeVisible();
-    await page.getByRole('link', { name: 'Read more' }).hover();
+    const more = page.getByRole('link', { name: 'Read more' });
+    await more.hover();
+    const place = await more.boundingBox();
     await page.waitForTimeout(300);
     await expect(card).toBeVisible();
+    expect(await more.boundingBox()).toEqual(place);
     await page.mouse.move(900, 600);
     await expect(card).toHaveCount(0);
     // Safari skips links on Tab, so the key only tells the browser that the keyboard is in use.
@@ -1224,12 +1263,88 @@ const openers: Record<string, string | null> = {
   contextmenu: null,
 };
 
+/**
+ * Axe does not see `backdrop-filter`. This paints glass with the tone that leaves its text the least
+ * contrast: what its filter makes of black in light mode, and of white or cyan in dark mode.
+ */
+const hardestGlass = `
+  [data-mk-design="glass"] { --mk-glass-glass-face: rgb(133 133 133); }
+  [data-mk-design="glass"][data-mk-mode="dark"] { --mk-glass-glass-face: rgb(107 107 107); }
+  [data-mk-design="glass"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"]) { --mk-glass-glass-face: rgb(209 209 209); }
+  [data-mk-design="glass"][data-mk-mode="dark"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"]) { --mk-glass-glass-face: rgb(0 70 70); }
+`;
+
+test('Liquid Glass follows the nearest text direction', async ({ page }) => {
+  test.skip(design !== 'glass', 'only this design replaces :dir()');
+  await openScene(page, 'button');
+  const wrong = await page.evaluate(() => {
+    const cases: Array<[outside: string, scope: string, around: string, itself: string, expected: string]> = [
+      ['', '', '', '', 'ltr'],
+      ['rtl', '', '', '', 'rtl'],
+      ['', 'rtl', '', '', 'rtl'],
+      ['', '', 'rtl', '', 'rtl'],
+      ['', '', '', 'rtl', 'rtl'],
+      ['rtl', 'ltr', '', '', 'ltr'],
+      ['rtl', '', 'ltr', '', 'ltr'],
+      ['', 'rtl', '', 'ltr', 'ltr'],
+      ['ltr', 'rtl', '', '', 'rtl'],
+      ['rtl', 'ltr', 'rtl', '', 'rtl'],
+    ];
+    const add = (parent: Element, dir: string, data: Record<string, string> = {}) => {
+      const element = parent.appendChild(document.createElement('div'));
+      if (dir) element.dir = dir;
+      Object.assign(element.dataset, data);
+      return element;
+    };
+    return cases.filter(([outside, scope, around, itself, expected]) => {
+      const root = add(document.body, outside);
+      const sheet = add(add(add(root, scope, { mkDesign: 'glass' }), around), itself, { scope: 'dialog', part: 'content', side: 'start' });
+      const start = getComputedStyle(sheet).getPropertyValue('--mk-sheet-x').includes('-100%') ? 'ltr' : 'rtl';
+      root.remove();
+      return start !== expected;
+    });
+  });
+  expect(wrong).toEqual([]);
+});
+
+test('Liquid Glass has a curve for browsers without linear(), and never needs :dir()', async ({ page }) => {
+  test.skip(design !== 'glass', 'only Liquid Glass has springs');
+  await openScene(page, 'button');
+  const { curves, withDir } = await page.evaluate(() => {
+    const rules: CSSStyleRule[] = [];
+    const collect = (list: CSSRuleList, inSupports: boolean) => {
+      for (const rule of Array.from(list)) {
+        if (rule instanceof CSSStyleRule && !inSupports) rules.push(rule);
+        else if ('cssRules' in rule) collect((rule as CSSGroupingRule).cssRules, inSupports || rule instanceof CSSSupportsRule);
+      }
+    };
+    for (const sheet of Array.from(document.styleSheets)) collect(sheet.cssRules, false);
+    return {
+      curves: rules.map((rule) => rule.style.getPropertyValue('--mk-glass-spring-press').trim()).filter(Boolean),
+      withDir: rules.filter((rule) => rule.selectorText.includes(':dir(')).map((rule) => rule.selectorText),
+    };
+  });
+  expect(curves.length).toBeGreaterThan(0);
+  expect(curves.every((curve) => curve.startsWith('cubic-bezier'))).toBe(true);
+  expect(withDir).toEqual([]);
+});
+
 for (const [scene, opener] of Object.entries(openers)) {
   for (const mode of ['light', 'dark']) {
     test(`axe finds no violations: ${scene}, ${mode}`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await openScene(page, scene, `&mode=${mode}`);
       if (opener) await page.locator(opener).first().click();
+      if (design === 'glass') await page.addStyleTag({ content: hardestGlass });
+      // Text that is still fading in has less contrast.
+      await page.evaluate(() =>
+        Promise.all(
+          document
+            .getAnimations()
+            .filter((it) => it.effect?.getComputedTiming().endTime !== Infinity)
+            .map((it) => it.finished.catch(() => undefined))
+        )
+      );
       const { violations } = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
         .analyze();

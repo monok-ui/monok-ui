@@ -23,6 +23,7 @@
       "Simple fixed-option native OS action sheets without custom child trees (use @monok/native-services)"
     ],
     "composition": [
+      "On the Web, import tokens.css and material.css of the same package too, or core.css alone",
       "Isolate Web sheets inside [data-mk-design=\"glass\"] with --mk-glass-* tokens",
       "Degrades automatically on browsers without backdrop-filter or devices with Reduce Transparency enabled"
     ]

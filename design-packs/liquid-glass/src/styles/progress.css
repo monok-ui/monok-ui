@@ -1,0 +1,82 @@
+@layer monok.components {
+  [data-mk-design="glass"] [data-scope="progress"] {
+    &[data-part="root"] {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      inline-size: 100%;
+      font-family: var(--mk-glass-font-sans);
+    }
+    &[data-part="header"] {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    &[data-part="label"] {
+      color: var(--mk-glass-fg-primary);
+      font: 600 13px/18px var(--mk-glass-font-sans);
+    }
+    &[data-part="value"] {
+      margin-inline-start: auto;
+      color: var(--mk-glass-fg-secondary);
+      font: 400 13px/18px var(--mk-glass-font-sans);
+      font-variant-numeric: tabular-nums;
+    }
+    &[data-part="track"] {
+      position: relative;
+      inline-size: 100%;
+      block-size: 6px;
+      overflow: hidden;
+      border-radius: 3px;
+      background: var(--mk-glass-well-strong);
+    }
+    &[data-part="indicator"] {
+      inline-size: 100%;
+      block-size: 100%;
+      border-radius: 3px;
+      background: var(--mk-glass-accent);
+      transition: inline-size var(--mk-glass-spring-close-dur) var(--mk-glass-spring-close);
+
+      &[data-indeterminate="true"] {
+        --mk-progress-from: -100%;
+        --mk-progress-to: 250%;
+        inline-size: 40%;
+        animation: mk-glass-progress 1.5s cubic-bezier(0.6, 0.1, 0.3, 0.9) infinite;
+
+        &:dir(rtl) {
+          --mk-progress-from: 100%;
+          --mk-progress-to: -250%;
+        }
+      }
+    }
+  }
+
+  @keyframes mk-glass-progress {
+    from {
+      translate: var(--mk-progress-from);
+    }
+    to {
+      translate: var(--mk-progress-to);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="glass"] [data-scope="progress"][data-part="indicator"] {
+      transition: none;
+
+      &[data-indeterminate="true"] {
+        margin-inline: auto;
+        animation: none;
+      }
+    }
+  }
+  @media (forced-colors: active) {
+    [data-mk-design="glass"] [data-scope="progress"][data-part="track"] {
+      border: 1px solid CanvasText;
+
+      & > [data-part="indicator"] {
+        background: CanvasText;
+      }
+    }
+  }
+}

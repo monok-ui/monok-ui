@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui/monok-ui",
   "designPack": "@monok/liquid-glass",
   "ai": {
-    "summary": "Optional optical glass Design Pack scoped under [data-mk-design='glass'] (--mk-glass-*) covering 13 component stylesheets (incl. carousel, avatar-group, editable, error-summary) with RTL logical CSS, forced-colors blur-disable, and @supports/prefers-reduced-transparency solid fallbacks.",
+    "summary": "Optional Liquid Glass Design Pack scoped under [data-mk-design='glass'] (--mk-glass-*) for all listed web components: glass panels and buttons with refraction in Chromium, plain surfaces for content, spring motion, and opaque fallbacks for reduced transparency, more contrast and forced colors.",
     "useWhen": ["Opt-in consumer media, dock, or showcase surfaces layered over vibrant imagery"],
     "avoidWhen": ["Default high-density productivity screens (prefer official zero-blur Sculpted Solid)"]
   },

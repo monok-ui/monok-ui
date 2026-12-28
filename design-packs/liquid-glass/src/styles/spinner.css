@@ -1,0 +1,56 @@
+@layer monok.components {
+  [data-mk-design="glass"] [data-scope="spinner"] {
+    &[data-part="root"] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--mk-glass-fg-secondary);
+
+      &[data-size="sm"] [data-part="ring"] {
+        inline-size: 16px;
+        block-size: 16px;
+      }
+      &[data-size="lg"] [data-part="ring"] {
+        inline-size: 32px;
+        block-size: 32px;
+      }
+    }
+    /* Eight spokes that fade, turning one place at a time. */
+    &[data-part="ring"] {
+      inline-size: 22px;
+      block-size: 22px;
+      background: conic-gradient(color-mix(in srgb, currentColor 20%, transparent), currentColor);
+      mask:
+        radial-gradient(closest-side, transparent 48%, #000 50%),
+        repeating-conic-gradient(from -8deg, #000 0 16deg, transparent 17deg 44deg, #000 45deg);
+      mask-composite: intersect;
+      animation: mk-glass-spin 800ms steps(8) infinite;
+    }
+    &[data-part="label"] {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  @keyframes mk-glass-spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="glass"] [data-scope="spinner"][data-part="ring"] {
+      animation-duration: 2.4s;
+    }
+  }
+  @media (forced-colors: active) {
+    [data-mk-design="glass"] [data-scope="spinner"][data-part="ring"] {
+      background: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+}

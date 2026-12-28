@@ -1,0 +1,176 @@
+@layer monok.components {
+  [data-mk-design="glass"] [data-scope="reorder-list"][data-part="root"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mk-glass-space-2);
+    font-family: var(--mk-glass-font-sans);
+    color: var(--mk-glass-fg-primary);
+  }
+
+  [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="list"] {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="item"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--mk-glass-space-3);
+    padding-block: 10px;
+    padding-inline: 14px;
+    border-radius: var(--mk-glass-radius-inner);
+    border: 1px solid var(--mk-glass-border);
+    background:
+      linear-gradient(180deg, var(--mk-glass-specular-top) 0%, transparent 55%),
+      var(--mk-glass-surface);
+    backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    box-shadow: var(--mk-glass-shadow-lens);
+    color: var(--mk-glass-fg-primary);
+    transition:
+      border-color var(--mk-glass-dur-optical) var(--mk-glass-ease-optical),
+      box-shadow var(--mk-glass-dur-optical) var(--mk-glass-ease-optical);
+  }
+
+  [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="item"][data-grabbed="true"] {
+    border-color: var(--mk-glass-accent);
+    background:
+      linear-gradient(180deg, var(--mk-glass-tint) 0%, transparent 60%),
+      var(--mk-glass-surface-strong);
+  }
+
+  [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="item"]:focus-visible,
+  [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="handle"]:focus-visible {
+    outline: 2px solid var(--mk-glass-accent);
+    outline-offset: 2px;
+  }
+
+  [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="label"] {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    font-size: var(--mk-glass-text-sm);
+    font-weight: 600;
+  }
+
+  [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="actions"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="move-up"],
+  [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="move-down"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 30px;
+    padding-block: 4px;
+    padding-inline: 11px;
+    border-radius: var(--mk-glass-radius-pill);
+    border: 1px solid var(--mk-glass-specular-top);
+    background: var(--mk-glass-surface-strong);
+    box-shadow: var(--mk-glass-shadow-thumb);
+    color: var(--mk-glass-fg-primary);
+    font-family: inherit;
+    font-size: var(--mk-glass-text-xs);
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="move-up"]:hover:not(:disabled),
+  [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="move-down"]:hover:not(:disabled) {
+    background: var(--mk-glass-tint);
+  }
+
+  [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="move-up"]:disabled,
+  [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="move-down"]:disabled,
+  [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="move-up"][aria-disabled="true"],
+  [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="move-down"][aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="move-up"]:focus-visible,
+  [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="move-down"]:focus-visible {
+    outline: 2px solid var(--mk-glass-accent);
+    outline-offset: 2px;
+  }
+
+  [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="announcer"] {
+    font-size: var(--mk-glass-text-xs);
+    color: var(--mk-glass-fg-secondary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="item"] {
+      transition: none;
+    }
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="item"],
+    [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="move-up"],
+    [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="move-down"] {
+      background: var(--mk-glass-solid-fallback-bg);
+      border-color: var(--mk-glass-solid-fallback-border);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="item"],
+    [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="move-up"],
+    [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="move-down"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: var(--mk-glass-reduced-bg);
+      border-color: var(--mk-glass-reduced-border);
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="item"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: Canvas;
+      color: CanvasText;
+      border-color: ButtonText;
+      box-shadow: none;
+    }
+
+    [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="item"][data-grabbed="true"] {
+      background: Highlight;
+      color: HighlightText;
+      border-color: Highlight;
+    }
+
+    [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="move-up"],
+    [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="move-down"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: ButtonFace;
+      color: ButtonText;
+      border-color: ButtonText;
+      box-shadow: none;
+    }
+
+    [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="move-up"]:disabled,
+    [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="move-down"]:disabled {
+      opacity: 1;
+      color: GrayText;
+      border-color: GrayText;
+    }
+
+    [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="item"]:focus-visible,
+    [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="move-up"]:focus-visible,
+    [data-mk-design="glass"] [data-scope="reorder-list"] [data-part="move-down"]:focus-visible {
+      outline: 2px solid Highlight;
+    }
+  }
+}

@@ -3,6 +3,7 @@ import { Component, provideExperimentalZonelessChangeDetection, signal, type Typ
 import { NgComponentOutlet } from '@angular/common';
 import { bootstrapApplication } from '@angular/platform-browser';
 import '@monok-ui/angular/styles.css';
+import '@monok-ui/design-liquid-glass/core.css';
 import {
   MkAccordionComponent,
   MkAlertComponent,
@@ -819,6 +820,7 @@ const scenes: Record<string, Type<Scene>> = {
   command: CommandScene,
 };
 const params = new URLSearchParams(location.search);
+const design = params.get('design') ?? 'solid';
 if (params.get('dir') === 'rtl') document.documentElement.dir = 'rtl';
 
 @Component({
@@ -827,9 +829,10 @@ if (params.get('dir') === 'rtl') document.documentElement.dir = 'rtl';
   template: `
     <div
       monokProvider
+      [design]="design"
       [preset]="preset"
       [mode]="mode"
-      style="background: var(--mk-solid-canvas); color: var(--mk-solid-fg-primary)"
+      style="background: var(--mk-${design}-canvas); color: var(--mk-${design}-fg-primary)"
     >
       <section><ng-container [ngComponentOutlet]="scene" /></section>
       <mk-toaster />
@@ -838,6 +841,7 @@ if (params.get('dir') === 'rtl') document.documentElement.dir = 'rtl';
 })
 class App {
   readonly scene = scenes[params.get('scene') ?? 'button']!;
+  readonly design = design;
   readonly preset = params.get('preset') ?? 'crisp';
   readonly mode = (params.get('mode') as 'light' | 'dark') ?? 'light';
 }

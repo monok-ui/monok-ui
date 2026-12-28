@@ -600,7 +600,7 @@ Total Indexed Items: 242
 
 ### @monok/liquid-glass-pack (Liquid Glass Design Pack v0.3.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/liquid-glass`
-- Summary: Optional optical glass Design Pack scoped under [data-mk-design='glass'] (--mk-glass-*) covering 13 component stylesheets (incl. carousel, avatar-group, editable, error-summary) with RTL logical CSS, forced-colors blur-disable, and @supports/prefers-reduced-transparency solid fallbacks.
+- Summary: Optional Liquid Glass Design Pack scoped under [data-mk-design='glass'] (--mk-glass-*) for all listed web components: glass panels and buttons with refraction in Chromium, plain surfaces for content, spring motion, and opaque fallbacks for reduced transparency, more contrast and forced colors.
 - Use when: Opt-in consumer media, dock, or showcase surfaces layered over vibrant imagery
 - Avoid when: Default high-density productivity screens (prefer official zero-blur Sculpted Solid)
 - Targets: css/web (package, experimental)

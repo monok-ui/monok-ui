@@ -2706,6 +2706,7 @@
           "Simple fixed-option native OS action sheets without custom child trees (use @monok/native-services)"
         ],
         "composition": [
+          "On the Web, import tokens.css and material.css of the same package too, or core.css alone",
           "Isolate Web sheets inside [data-mk-design=\"glass\"] with --mk-glass-* tokens",
           "Degrades automatically on browsers without backdrop-filter or devices with Reduce Transparency enabled"
         ]
@@ -2764,6 +2765,7 @@
           "Dense forms over plain flat white backgrounds where optical refraction adds no contrast or craft"
         ],
         "composition": [
+          "On the Web, import tokens.css and material.css of the same package too, or core.css alone",
           "Mount inside a [data-mk-design=\"glass\"] subtree so --mk-glass-* tokens stay strictly isolated from Sculpted Solid"
         ]
       },
@@ -3567,6 +3569,7 @@
           "Dense form layouts over plain solid backgrounds (prefer @monok/solid-button)"
         ],
         "composition": [
+          "On the Web, import tokens.css and material.css of the same package too, or core.css alone",
           "Can share a screen with @monok/solid-sheet via isolated --mk-glass-* tokens"
         ]
       },
@@ -3610,7 +3613,7 @@
       "designPack": "@monok/liquid-glass",
       "manifestPath": "manifests/liquid-glass-pack.manifest.json",
       "ai": {
-        "summary": "Optional optical glass Design Pack scoped under [data-mk-design='glass'] (--mk-glass-*) covering 13 component stylesheets (incl. carousel, avatar-group, editable, error-summary) with RTL logical CSS, forced-colors blur-disable, and @supports/prefers-reduced-transparency solid fallbacks.",
+        "summary": "Optional Liquid Glass Design Pack scoped under [data-mk-design='glass'] (--mk-glass-*) for all listed web components: glass panels and buttons with refraction in Chromium, plain surfaces for content, spring motion, and opaque fallbacks for reduced transparency, more contrast and forced colors.",
         "useWhen": [
           "Opt-in consumer media, dock, or showcase surfaces layered over vibrant imagery"
         ],

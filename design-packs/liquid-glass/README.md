@@ -1,110 +1,73 @@
 # `@monok-ui/design-liquid-glass`
 
-Optional optical Liquid Glass Design Pack for Monok UI with specular inner highlights and graded solid fallbacks (`0.3.0`, MIT).
+The Liquid Glass Design Pack for Monok UI: iOS 27's glass for React, Vue, Angular and plain HTML (`0.3.0`, MIT). It is CSS only.
 
-## Design Language
+What it has to look and move like is in [SPEC.md](./SPEC.md). The pack is `experimental` until it has been compared with a device.
 
-- **Scope attribute**: `data-mk-design="glass"`
-- **Presets & modes**: `frost` (default) and `obsidian`, each in `light` and `dark`
-- **Token prefix**: strictly isolated `--mk-glass-*` CSS custom properties
-- **Optical effects**: `backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate))` (`20px` blur, `180%` saturation) with specular top/bottom edge highlights
-- **Graded fallbacks**: every translucent component stylesheet includes:
-  - `@supports not (backdrop-filter: blur(1px))` → opaque `--mk-glass-solid-fallback-bg` / `--mk-glass-solid-fallback-border`
-  - `@media (prefers-reduced-transparency: reduce)` → disables blur and uses high-contrast `--mk-glass-reduced-bg` / `--mk-glass-reduced-border`
-  - `@media (forced-colors: active)` → disables blur (`backdrop-filter: none`) and maps colors to system keywords (`Canvas`, `CanvasText`, `ButtonText`, `Highlight`, `LinkText`, `GrayText`)
-- **CSS cascade**: wrapped in `@layer monok.tokens` and `@layer monok.components` so it coexists cleanly alongside `sculpted-solid` and `editorial` on the same page
+## Use
 
-## Subpath Exports
+As a set, for every listed component:
 
-| Export | Output File |
-| :--- | :--- |
-| `@monok-ui/design-liquid-glass/index.css` | `./dist/index.css` (layers + tokens + all 56 components) |
-| `@monok-ui/design-liquid-glass/tokens.css` | `./dist/tokens.web.css` |
-| `@monok-ui/design-liquid-glass/tokens.json` | `./dist/tokens.native.json` |
-| `@monok-ui/design-liquid-glass/button.css` | `./dist/button.css` |
-| `@monok-ui/design-liquid-glass/switch.css` | `./dist/switch.css` |
-| `@monok-ui/design-liquid-glass/sheet.css` | `./dist/sheet.css` |
-| `@monok-ui/design-liquid-glass/dock.css` | `./dist/dock.css` |
-| `@monok-ui/design-liquid-glass/pill.css` | `./dist/pill.css` |
-| `@monok-ui/design-liquid-glass/card.css` | `./dist/card.css` |
-| `@monok-ui/design-liquid-glass/tabs.css` | `./dist/tabs.css` |
-| `@monok-ui/design-liquid-glass/alert-dialog.css` | `./dist/alert-dialog.css` |
-| `@monok-ui/design-liquid-glass/toast.css` | `./dist/toast.css` |
-| `@monok-ui/design-liquid-glass/carousel.css` | `./dist/carousel.css` |
-| `@monok-ui/design-liquid-glass/avatar-group.css` | `./dist/avatar-group.css` |
-| `@monok-ui/design-liquid-glass/editable.css` | `./dist/editable.css` |
-| `@monok-ui/design-liquid-glass/error-summary.css` | `./dist/error-summary.css` |
-| `@monok-ui/design-liquid-glass/meter.css` | `./dist/meter.css` |
-| `@monok-ui/design-liquid-glass/toolbar.css` | `./dist/toolbar.css` |
-| `@monok-ui/design-liquid-glass/breadcrumbs.css` | `./dist/breadcrumbs.css` |
-| `@monok-ui/design-liquid-glass/tag-input.css` | `./dist/tag-input.css` |
-| `@monok-ui/design-liquid-glass/fieldset.css` | `./dist/fieldset.css` |
-| `@monok-ui/design-liquid-glass/reorder-list.css` | `./dist/reorder-list.css` |
-| `@monok-ui/design-liquid-glass/read-more.css` | `./dist/read-more.css` |
-| `@monok-ui/design-liquid-glass/password-strength.css` | `./dist/password-strength.css` |
-| `@monok-ui/design-liquid-glass/callout.css` | `./dist/callout.css` |
-| `@monok-ui/design-liquid-glass/time-field.css` | `./dist/time-field.css` |
-| `@monok-ui/design-liquid-glass/search-field.css` | `./dist/search-field.css` |
-| `@monok-ui/design-liquid-glass/color-swatch-picker.css` | `./dist/color-swatch-picker.css` |
-| `@monok-ui/design-liquid-glass/navigation-rail.css` | `./dist/navigation-rail.css` |
-| `@monok-ui/design-liquid-glass/range-slider.css` | `./dist/range-slider.css` |
-| `@monok-ui/design-liquid-glass/angle-slider.css` | `./dist/angle-slider.css` |
-| `@monok-ui/design-liquid-glass/grid-list.css` | `./dist/grid-list.css` |
-| `@monok-ui/design-liquid-glass/stopwatch.css` | `./dist/stopwatch.css` |
-| `@monok-ui/design-liquid-glass/shortcut-recorder.css` | `./dist/shortcut-recorder.css` |
-| `@monok-ui/design-liquid-glass/split-button.css` | `./dist/split-button.css` |
-| `@monok-ui/design-liquid-glass/countdown-button.css` | `./dist/countdown-button.css` |
-| `@monok-ui/design-liquid-glass/disclosure-group.css` | `./dist/disclosure-group.css` |
-| `@monok-ui/design-liquid-glass/inline-confirm.css` | `./dist/inline-confirm.css` |
-| `@monok-ui/design-liquid-glass/marquee.css` | `./dist/marquee.css` |
-| `@monok-ui/design-liquid-glass/color-area.css` | `./dist/color-area.css` |
-| `@monok-ui/design-liquid-glass/segment-group.css` | `./dist/segment-group.css` |
-| `@monok-ui/design-liquid-glass/json-tree.css` | `./dist/json-tree.css` |
-| `@monok-ui/design-liquid-glass/copy-feedback.css` | `./dist/copy-feedback.css` |
-| `@monok-ui/design-liquid-glass/steps-progress.css` | `./dist/steps-progress.css` |
-| `@monok-ui/design-liquid-glass/scroll-spy.css` | `./dist/scroll-spy.css` |
-| `@monok-ui/design-liquid-glass/action-bar.css` | `./dist/action-bar.css` |
-| `@monok-ui/design-liquid-glass/sticky-header.css` | `./dist/sticky-header.css` |
-| `@monok-ui/design-liquid-glass/stepper-nav.css` | `./dist/stepper-nav.css` |
-| `@monok-ui/design-liquid-glass/file-size.css` | `./dist/file-size.css` |
-| `@monok-ui/design-liquid-glass/shortcut-chord.css` | `./dist/shortcut-chord.css` |
-| `@monok-ui/design-liquid-glass/masked-value.css` | `./dist/masked-value.css` |
-| `@monok-ui/design-liquid-glass/queue-status.css` | `./dist/queue-status.css` |
-| `@monok-ui/design-liquid-glass/page-slice.css` | `./dist/page-slice.css` |
-| `@monok-ui/design-liquid-glass/quota-ratio.css` | `./dist/quota-ratio.css` |
-| `@monok-ui/design-liquid-glass/duration-badge.css` | `./dist/duration-badge.css` |
-| `@monok-ui/design-liquid-glass/external-link.css` | `./dist/external-link.css` |
-| `@monok-ui/design-liquid-glass/input-group.css` | `./dist/input-group.css` |
-| `@monok-ui/design-liquid-glass/spinner.css` | `./dist/spinner.css` |
-| `@monok-ui/design-liquid-glass/button-group.css` | `./dist/button-group.css` |
-
-`package.json` sets `"sideEffects": ["**/*.css"]` so bundlers preserve CSS imports.
-
-## Usage
-
-```html
-<link rel="stylesheet" href="design-packs/liquid-glass/dist/index.css" />
-
-<section data-mk-design="glass" data-mk-preset="frost" data-mk-mode="light">
-  <div data-scope="card" data-part="root">
-    <div data-scope="live-pill" data-part="root">
-      <span data-part="dot"></span>
-      <span>Live</span>
-    </div>
-    <button type="button" data-scope="button" data-part="root" data-variant="glass">
-      Continue
-    </button>
-  </div>
-</section>
+```ts
+import '@monok-ui/design-liquid-glass/core.css';
 ```
 
-Switch to `data-mk-preset="obsidian"` or `data-mk-mode="dark"` on any scoped container to theme that subtree independently.
+```tsx
+<MonokProvider design="glass" mode="system">…</MonokProvider>
+```
+
+As single components, with the tokens and the glass they share:
+
+```ts
+import '@monok-ui/design-liquid-glass/tokens.css';
+import '@monok-ui/design-liquid-glass/material.css';
+import '@monok-ui/design-liquid-glass/switch.css';
+```
+
+Some components are made of others and need their stylesheets too:
+
+- every form control, including Checkbox and Switch: `field.css`
+- Combobox: `input.css` and `select.css`
+- ContextMenu: `menu.css`
+- CommandPalette: `dialog.css`
+- menus and command palettes: `field.css`
+
+Keep `tokens.css` first and `material.css` second. The later files build on them.
+
+Without a framework, put the scope on any element. Presets are `frost` (default) and `obsidian`, which has no blue. Modes are `light` and `dark`.
+
+```html
+<section data-mk-design="glass" data-mk-preset="frost" data-mk-mode="light">…</section>
+```
+
+Glass needs something behind it. On a plain page it looks white or black, as on a device.
+
+## Files
+
+| File | What it has |
+| :--- | :--- |
+| `core.css` | Tokens and the 38 stylesheets of the listed components |
+| `index.css` | `core.css` and 49 stylesheets for components that are not listed yet |
+| `tokens.css`, `tokens.json` | Tokens for the web, and for everything else |
+| `material.css` | The glass, the way popups open, and the system settings |
+| `<component>.css` | One component |
+
+`sheet.css` is `dialog.css`, because these components share their markup. The same file styles the alert dialog of React, Vue and Angular. `alert-dialog.css` is for the Web Component.
+
+## Fallbacks
+
+- Browsers other than Chromium blur and tone what is behind the glass, but do not bend it.
+- Without `backdrop-filter`, with reduced transparency and with more contrast, glass is opaque.
+- Right to left follows the nearest `dir="rtl"` or `dir="ltr"`. `dir="auto"` counts as left to right.
+- With reduced motion, things only fade. With forced colors, edges are borders in system colors.
 
 ## Build
 
 ```sh
 pnpm --filter @monok-ui/design-liquid-glass run build
 ```
+
+The sources are `tokens.json` and `src/styles`. `scripts/lens.ts` writes the refraction.
 
 ## License
 

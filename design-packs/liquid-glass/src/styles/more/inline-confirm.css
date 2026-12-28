@@ -1,0 +1,142 @@
+@layer monok.components {
+  [data-mk-design="glass"] [data-scope="inline-confirm"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mk-glass-font-sans);
+  }
+
+  [data-mk-design="glass"] [data-scope="inline-confirm"] [data-part="trigger"],
+  [data-mk-design="glass"] [data-scope="inline-confirm"][data-part="root"][role="button"],
+  [data-mk-design="glass"] button[data-scope="inline-confirm"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-block: 8px;
+    padding-inline: 16px;
+    border-radius: var(--mk-glass-radius-pill);
+    border: 1px solid var(--mk-glass-border);
+    background:
+      linear-gradient(180deg, var(--mk-glass-specular-top) 0%, var(--mk-glass-specular-bottom) 100%),
+      var(--mk-glass-surface);
+    backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    box-shadow: var(--mk-glass-shadow-thumb);
+    color: var(--mk-glass-fg-primary);
+    font-family: var(--mk-glass-font-sans);
+    font-size: var(--mk-glass-text-sm);
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      background var(--mk-glass-dur-optical) var(--mk-glass-ease-optical),
+      border-color var(--mk-glass-dur-optical) var(--mk-glass-ease-optical),
+      opacity var(--mk-glass-dur-optical) var(--mk-glass-ease-optical);
+  }
+
+  [data-mk-design="glass"] [data-scope="inline-confirm"] [data-part="trigger"]:hover:not(:disabled),
+  [data-mk-design="glass"] [data-scope="inline-confirm"][data-part="root"][role="button"]:hover:not([aria-disabled="true"]),
+  [data-mk-design="glass"] button[data-scope="inline-confirm"][data-part="root"]:hover:not(:disabled) {
+    background: var(--mk-glass-tint);
+  }
+
+  [data-mk-design="glass"] [data-scope="inline-confirm"][data-phase="armed"] [data-part="trigger"],
+  [data-mk-design="glass"] [data-scope="inline-confirm"][data-part="root"][data-phase="armed"][role="button"],
+  [data-mk-design="glass"] button[data-scope="inline-confirm"][data-part="root"][data-phase="armed"] {
+    background: var(--mk-glass-danger-background);
+    border-color: var(--mk-glass-danger-background);
+    color: var(--mk-glass-danger-foreground);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  [data-mk-design="glass"] [data-scope="inline-confirm"][data-phase="confirmed"] [data-part="trigger"],
+  [data-mk-design="glass"] [data-scope="inline-confirm"][data-part="root"][data-phase="confirmed"][role="button"],
+  [data-mk-design="glass"] button[data-scope="inline-confirm"][data-part="root"][data-phase="confirmed"] {
+    background: var(--mk-glass-success-background);
+    border-color: var(--mk-glass-success-background);
+    color: var(--mk-glass-success-foreground);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  [data-mk-design="glass"] [data-scope="inline-confirm"] [data-part="trigger"]:disabled,
+  [data-mk-design="glass"] [data-scope="inline-confirm"][data-part="root"][aria-disabled="true"],
+  [data-mk-design="glass"] [data-scope="inline-confirm"][data-disabled="true"] [data-part="trigger"] {
+    opacity: 0.48;
+    cursor: not-allowed;
+  }
+
+  [data-mk-design="glass"] [data-scope="inline-confirm"] [data-part="trigger"]:focus-visible,
+  [data-mk-design="glass"] [data-scope="inline-confirm"][data-part="root"][role="button"]:focus-visible,
+  [data-mk-design="glass"] button[data-scope="inline-confirm"][data-part="root"]:focus-visible {
+    outline: 2px solid var(--mk-glass-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="glass"] [data-scope="inline-confirm"] [data-part="trigger"],
+    [data-mk-design="glass"] [data-scope="inline-confirm"][data-part="root"][role="button"],
+    [data-mk-design="glass"] button[data-scope="inline-confirm"][data-part="root"] {
+      transition: none;
+    }
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    [data-mk-design="glass"] [data-scope="inline-confirm"] [data-part="trigger"],
+    [data-mk-design="glass"] [data-scope="inline-confirm"][data-part="root"][role="button"],
+    [data-mk-design="glass"] button[data-scope="inline-confirm"][data-part="root"] {
+      background: var(--mk-glass-solid-fallback-bg);
+      border-color: var(--mk-glass-solid-fallback-border);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    [data-mk-design="glass"] [data-scope="inline-confirm"] [data-part="trigger"],
+    [data-mk-design="glass"] [data-scope="inline-confirm"][data-part="root"][role="button"],
+    [data-mk-design="glass"] button[data-scope="inline-confirm"][data-part="root"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: var(--mk-glass-reduced-bg);
+      border-color: var(--mk-glass-reduced-border);
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="glass"] [data-scope="inline-confirm"] [data-part="trigger"],
+    [data-mk-design="glass"] [data-scope="inline-confirm"][data-part="root"][role="button"],
+    [data-mk-design="glass"] button[data-scope="inline-confirm"][data-part="root"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: Canvas;
+      color: ButtonText;
+      border-color: ButtonText;
+      box-shadow: none;
+    }
+
+    [data-mk-design="glass"] [data-scope="inline-confirm"][data-phase="armed"] [data-part="trigger"],
+    [data-mk-design="glass"] [data-scope="inline-confirm"][data-part="root"][data-phase="armed"][role="button"],
+    [data-mk-design="glass"] button[data-scope="inline-confirm"][data-part="root"][data-phase="armed"],
+    [data-mk-design="glass"] [data-scope="inline-confirm"][data-phase="confirmed"] [data-part="trigger"],
+    [data-mk-design="glass"] [data-scope="inline-confirm"][data-part="root"][data-phase="confirmed"][role="button"],
+    [data-mk-design="glass"] button[data-scope="inline-confirm"][data-part="root"][data-phase="confirmed"] {
+      background: Highlight;
+      color: HighlightText;
+      border-color: Highlight;
+    }
+
+    [data-mk-design="glass"] [data-scope="inline-confirm"] [data-part="trigger"]:disabled,
+    [data-mk-design="glass"] [data-scope="inline-confirm"][data-part="root"][aria-disabled="true"] {
+      opacity: 1;
+      color: GrayText;
+      border-color: GrayText;
+    }
+
+    [data-mk-design="glass"] [data-scope="inline-confirm"] [data-part="trigger"]:focus-visible,
+    [data-mk-design="glass"] [data-scope="inline-confirm"][data-part="root"][role="button"]:focus-visible,
+    [data-mk-design="glass"] button[data-scope="inline-confirm"][data-part="root"]:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+  }
+}

@@ -1,0 +1,57 @@
+@layer monok.components {
+  /* Its rows are the options of `select`, and its field is the one of `input`. */
+  [data-mk-design="glass"] [data-scope="combobox"] {
+    &[data-part="root"] {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-inline-size: min(180px, 100%);
+      font-family: var(--mk-glass-font-sans);
+    }
+    &[data-part="listbox"] {
+      position: absolute;
+      inset-block-start: calc(100% + 6px);
+      inset-inline: 0;
+      z-index: 60;
+      box-sizing: border-box;
+      max-inline-size: calc(100vw - 16px);
+      max-block-size: min(320px, var(--mk-available-height, 320px));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 6px;
+      border-radius: var(--mk-glass-radius-inner);
+    }
+    &[data-part="icon-button"] {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      inline-size: 26px;
+      block-size: 26px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--mk-glass-fg-secondary);
+      cursor: pointer;
+
+      &:last-child {
+        margin-inline-end: -6px;
+      }
+      &:hover:enabled {
+        background: var(--mk-glass-well);
+        color: var(--mk-glass-fg-primary);
+      }
+    }
+    &[data-part="empty"] {
+      padding: 14px 12px;
+      color: var(--mk-glass-fg-secondary);
+      font: 400 15px/20px var(--mk-glass-font-sans);
+
+      &:empty {
+        padding: 0;
+      }
+    }
+  }
+}

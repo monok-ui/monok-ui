@@ -1,0 +1,122 @@
+@layer monok.components {
+  [data-mk-design="glass"] [data-scope="input-group"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-block-size: 38px;
+    padding-block: 4px;
+    padding-inline: 12px;
+    border-radius: var(--mk-glass-radius-pill);
+    border: 1px solid var(--mk-glass-border);
+    background:
+      linear-gradient(180deg, var(--mk-glass-specular-top) 0%, var(--mk-glass-specular-bottom) 46%, transparent 100%),
+      var(--mk-glass-surface);
+    backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    box-shadow: var(--mk-glass-shadow-thumb);
+    color: var(--mk-glass-fg-primary);
+    font-family: var(--mk-glass-font-sans);
+    font-size: var(--mk-glass-text-sm);
+    transition:
+      border-color var(--mk-glass-dur-optical) var(--mk-glass-ease-optical),
+      box-shadow var(--mk-glass-dur-optical) var(--mk-glass-ease-optical);
+  }
+
+  [data-mk-design="glass"] [data-scope="input-group"][data-part="root"][data-focused="true"] {
+    border-color: var(--mk-glass-accent);
+    outline: 2px solid var(--mk-glass-accent);
+    outline-offset: 2px;
+  }
+
+  [data-mk-design="glass"] [data-scope="input-group"][data-part="root"][data-invalid="true"] {
+    border-color: var(--mk-glass-danger-background);
+  }
+
+  [data-mk-design="glass"] [data-scope="input-group"][data-part="root"][data-disabled="true"] {
+    opacity: 0.48;
+    cursor: not-allowed;
+  }
+
+  [data-mk-design="glass"] [data-scope="input-group"] [data-part="input"],
+  [data-mk-design="glass"] [data-scope="input-group"] [data-part="control"] {
+    flex: 1;
+    min-inline-size: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+  }
+
+  [data-mk-design="glass"] [data-scope="input-group"] [data-part="prefix"],
+  [data-mk-design="glass"] [data-scope="input-group"] [data-part="suffix"] {
+    color: var(--mk-glass-fg-secondary);
+    font-size: var(--mk-glass-text-xs);
+    white-space: nowrap;
+  }
+
+  [data-mk-design="glass"] [data-scope="input-group"] [data-part="clear"] {
+    border: 1px solid var(--mk-glass-border);
+    border-radius: var(--mk-glass-radius-pill);
+    padding-block: 2px;
+    padding-inline: 8px;
+    background: var(--mk-glass-well);
+    color: var(--mk-glass-fg-secondary);
+    font-size: var(--mk-glass-text-xs);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    [data-mk-design="glass"] [data-scope="input-group"][data-part="root"] {
+      background: var(--mk-glass-solid-fallback-bg);
+      border-color: var(--mk-glass-solid-fallback-border);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    [data-mk-design="glass"] [data-scope="input-group"][data-part="root"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: var(--mk-glass-reduced-bg);
+      border-color: var(--mk-glass-reduced-border);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="glass"] [data-scope="input-group"][data-part="root"] {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="glass"] [data-scope="input-group"][data-part="root"],
+    [data-mk-design="glass"] [data-scope="input-group"][data-part="root"][data-focused="true"],
+    [data-mk-design="glass"] [data-scope="input-group"][data-part="root"][data-invalid="true"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: Canvas;
+      color: CanvasText;
+      border-color: ButtonText;
+      box-shadow: none;
+    }
+
+    [data-mk-design="glass"] [data-scope="input-group"][data-part="root"][data-focused="true"],
+    [data-mk-design="glass"] [data-scope="input-group"][data-part="root"][data-invalid="true"] {
+      outline-color: Highlight;
+    }
+
+    [data-mk-design="glass"] [data-scope="input-group"] [data-part="clear"] {
+      background: Canvas;
+      border-color: ButtonText;
+      color: ButtonText;
+    }
+
+    [data-mk-design="glass"] [data-scope="input-group"][data-part="root"][data-disabled="true"] {
+      opacity: 1;
+      color: GrayText;
+      border-color: GrayText;
+    }
+  }
+}

@@ -1,0 +1,139 @@
+@layer monok.components {
+  [data-mk-design="glass"] [data-scope="range-slider"][data-part="root"] {
+    position: relative;
+    display: flex;
+    align-items: center;
+    inline-size: 100%;
+    block-size: 36px;
+    padding-block: 0;
+    padding-inline: var(--mk-glass-space-2);
+    border-radius: var(--mk-glass-radius-pill);
+    border: 1px solid var(--mk-glass-border);
+    background:
+      linear-gradient(180deg, var(--mk-glass-specular-top) 0%, var(--mk-glass-specular-bottom) 44%, transparent 100%),
+      var(--mk-glass-surface);
+    backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    -webkit-backdrop-filter: blur(var(--mk-glass-blur)) saturate(var(--mk-glass-saturate));
+    box-shadow: var(--mk-glass-shadow-lens);
+    user-select: none;
+    touch-action: none;
+  }
+
+  [data-mk-design="glass"] [data-scope="range-slider"][data-part="root"][data-disabled="true"] {
+    opacity: 0.44;
+    cursor: not-allowed;
+  }
+
+  [data-mk-design="glass"] [data-scope="range-slider"] [data-part="track"] {
+    position: relative;
+    inline-size: 100%;
+    block-size: 6px;
+    border-radius: var(--mk-glass-radius-pill);
+    background: var(--mk-glass-well);
+    box-shadow: inset 0 1px 2px var(--mk-glass-hairline);
+  }
+
+  [data-mk-design="glass"] [data-scope="range-slider"] [data-part="range"] {
+    position: absolute;
+    inset-block-start: 0;
+    block-size: 100%;
+    border-radius: var(--mk-glass-radius-pill);
+    background: linear-gradient(180deg, var(--mk-glass-action-top) 0%, var(--mk-glass-action-bottom) 100%);
+    transition:
+      inset-inline-start var(--mk-glass-dur-optical) var(--mk-glass-ease-optical),
+      inline-size var(--mk-glass-dur-optical) var(--mk-glass-ease-optical);
+  }
+
+  [data-mk-design="glass"] [data-scope="range-slider"] [data-part="thumb"] {
+    position: absolute;
+    inset-block-start: 50%;
+    inline-size: 20px;
+    block-size: 20px;
+    border-radius: var(--mk-glass-radius-pill);
+    border: 2px solid var(--mk-glass-specular-top);
+    background: var(--mk-glass-surface-strong);
+    box-shadow: var(--mk-glass-shadow-thumb);
+    transform: translate(-50%, -50%);
+    cursor: grab;
+    touch-action: none;
+    transition:
+      inset-inline-start var(--mk-glass-dur-optical) var(--mk-glass-ease-optical),
+      box-shadow var(--mk-glass-dur-optical) var(--mk-glass-ease-optical);
+  }
+
+  [dir="rtl"] [data-mk-design="glass"] [data-scope="range-slider"] [data-part="thumb"],
+  [data-mk-design="glass"][dir="rtl"] [data-scope="range-slider"] [data-part="thumb"] {
+    transform: translate(50%, -50%);
+  }
+
+  [data-mk-design="glass"] [data-scope="range-slider"] [data-part="thumb"]:active {
+    cursor: grabbing;
+  }
+
+  [data-mk-design="glass"] [data-scope="range-slider"] [data-part="thumb"]:focus-visible {
+    outline: 2px solid var(--mk-glass-accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="glass"] [data-scope="range-slider"] [data-part="range"],
+    [data-mk-design="glass"] [data-scope="range-slider"] [data-part="thumb"] {
+      transition: none;
+    }
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    [data-mk-design="glass"] [data-scope="range-slider"][data-part="root"] {
+      background: var(--mk-glass-solid-fallback-bg);
+      border-color: var(--mk-glass-solid-fallback-border);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    [data-mk-design="glass"] [data-scope="range-slider"][data-part="root"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: var(--mk-glass-reduced-bg);
+      border-color: var(--mk-glass-reduced-border);
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="glass"] [data-scope="range-slider"][data-part="root"] {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: Canvas;
+      border-color: ButtonText;
+      box-shadow: none;
+    }
+
+    [data-mk-design="glass"] [data-scope="range-slider"] [data-part="track"] {
+      background: Canvas;
+      border: 1px solid ButtonText;
+      box-shadow: none;
+    }
+
+    [data-mk-design="glass"] [data-scope="range-slider"] [data-part="range"] {
+      background: Highlight;
+    }
+
+    [data-mk-design="glass"] [data-scope="range-slider"] [data-part="thumb"] {
+      background: ButtonFace;
+      border-color: Highlight;
+      box-shadow: none;
+    }
+
+    [data-mk-design="glass"] [data-scope="range-slider"] [data-part="thumb"]:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 3px;
+    }
+
+    [data-mk-design="glass"] [data-scope="range-slider"][data-part="root"][data-disabled="true"] {
+      opacity: 1;
+    }
+
+    [data-mk-design="glass"] [data-scope="range-slider"][data-part="root"][data-disabled="true"] [data-part="thumb"] {
+      border-color: GrayText;
+    }
+  }
+}

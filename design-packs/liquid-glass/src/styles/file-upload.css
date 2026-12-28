@@ -1,0 +1,117 @@
+@layer monok.components {
+  [data-mk-design="glass"] [data-scope="file-upload"] {
+    &[data-part="root"] {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-inline-size: min(180px, 100%);
+      font-family: var(--mk-glass-font-sans);
+
+      &[data-disabled="true"] {
+        opacity: 0.5;
+      }
+    }
+    &[data-part="dropzone"] {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-sizing: border-box;
+      min-block-size: 112px;
+      padding: 18px;
+      border: 1.5px dashed var(--mk-glass-control-edge);
+      border-radius: var(--mk-glass-radius-inner);
+      background: var(--mk-glass-field);
+      color: var(--mk-glass-fg-secondary);
+      font: 400 15px/20px var(--mk-glass-font-sans);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 160ms ease, background-color 160ms ease;
+
+      & strong {
+        color: var(--mk-glass-action-text);
+        font-weight: 500;
+      }
+      &:is(:hover, [data-dragging="true"], :focus-within) {
+        border-color: var(--mk-glass-accent);
+      }
+      &[data-dragging="true"] {
+        background: var(--mk-glass-action-soft);
+      }
+      &:focus-within {
+        box-shadow: var(--mk-glass-focus);
+      }
+      &[data-invalid="true"] {
+        border-color: var(--mk-glass-danger-text);
+      }
+      &[data-disabled="true"] {
+        border-color: var(--mk-glass-track);
+        cursor: not-allowed;
+      }
+    }
+    /* Covers the drop area, so that the browser can point its own messages at it. */
+    &[data-part="control"] {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: inherit;
+    }
+    &[data-part="list"] {
+      display: grid;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    &[data-part="item"] {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-block: 7px;
+      padding-inline: 14px 8px;
+      border-radius: var(--mk-glass-radius-control);
+      background: var(--mk-glass-well);
+      color: var(--mk-glass-fg-primary);
+      font: 400 15px/20px var(--mk-glass-font-sans);
+    }
+    &[data-part="name"] {
+      flex: 1;
+      min-inline-size: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    &[data-part="size"] {
+      color: var(--mk-glass-fg-secondary);
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    &[data-part="remove"] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      inline-size: 28px;
+      block-size: 28px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--mk-glass-fg-secondary);
+      cursor: pointer;
+
+      &:hover {
+        background: var(--mk-glass-well-strong);
+        color: var(--mk-glass-fg-primary);
+      }
+      &:focus-visible {
+        outline: 2px solid var(--mk-glass-accent);
+        outline-offset: 1px;
+      }
+    }
+  }
+}

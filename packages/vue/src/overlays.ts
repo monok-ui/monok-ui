@@ -293,10 +293,7 @@ export const MkHoverCard = defineComponent({
           ? h(Portal, null, () => [
               h(
                 'div',
-                mergeProps(toVueProps(parts.content), attrs, {
-                  ref: elementRef(content),
-                  style: FLOATING_STYLE,
-                }),
+                mergeProps(toVueProps(parts.content), attrs, { ref: elementRef(content), style: {} }),
                 slots.default?.()
               ),
             ])
@@ -396,7 +393,7 @@ export const MkCommandPalette = defineComponent({
         snapshot.value.open
           ? h(Portal, null, () => [
               h('div', toVueProps(parts.backdrop), [
-                h('div', mergeProps(toVueProps(parts.content), attrs, { ref: elementRef(content) }), [
+                h('div', mergeProps(toVueProps(parts.content), attrs, { ref: elementRef(content), style: {} }), [
                   h('div', toVueProps(parts.search), [searchIcon(), h('input', toVueProps(parts.input))]),
                   h(
                     'div',
