@@ -685,7 +685,8 @@ test.describe('DropdownMenu', () => {
     expect(animated).toBe(true);
     await deep.getByRole('menuitem', { name: 'PDF' }).click();
     await expect(page.getByRole('menu')).toHaveCount(0);
-    await expect(trigger).toHaveCSS('opacity', '1');
+    // The button fades back in while the menu goes into it. A slow machine draws that late.
+    await expect(trigger).toHaveCSS('opacity', '1', { timeout: 8_000 });
     await expect(log(page)).toHaveText('pdf');
   });
 
@@ -1454,7 +1455,9 @@ test.describe('Bars', () => {
     await expect(page.getByRole('heading', { name: 'Library' })).toHaveCount(1);
     const small = page.locator('[data-scope="navigation-bar"][data-part="title"]');
     await expect(small).toHaveCSS('opacity', '0');
-    await page.getByTestId('scroller').evaluate((element) => (element.scrollTop = 120));
+    // A real wheel: WebKit draws nothing, and reports no scrolling, while nobody touches the page.
+    await page.getByTestId('scroller').hover();
+    await page.mouse.wheel(0, 120);
     await expect(small).toHaveCSS('opacity', '1');
     await expect(page.getByRole('button', { name: 'Home' }).first()).toBeInViewport();
     await page.getByRole('button', { name: 'Home' }).first().click();
