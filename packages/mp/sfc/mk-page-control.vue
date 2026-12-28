@@ -67,7 +67,8 @@ const valueText = computed(() =>
     : ''
 );
 
-let rect = { left: 0, width: 1 };
+/** Place of the dots on the screen, once it is known. */
+let rect: { left: number; width: number } | null = null;
 let startX = 0;
 let startY = 0;
 let axis: 'pending' | 'horizontal' | 'vertical' = 'pending';
@@ -83,7 +84,7 @@ function setPage(next: number) {
 }
 
 function indexAt(clientX: number): number {
-  if (safeCount.value <= 1 || rect.width <= 0) return 0;
+  if (safeCount.value <= 1 || !rect) return activePage.value;
   const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
   return Math.round(ratio * (safeCount.value - 1));
 }
@@ -141,6 +142,7 @@ function onTouchEnd(event: TouchEvent) {
   if (!touch) return;
   // A quick tap ends before the place of the dots is known, so it is asked for again.
   measure(() => {
+    if (!rect) return;
     const ratio = (touch.clientX - rect.left) / rect.width;
     setPage(ratio < 0.5 ? activePage.value - 1 : activePage.value + 1);
   });

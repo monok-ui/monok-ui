@@ -104,7 +104,10 @@ const { snapshot, send } = useMachine(createNumberInputMachine, () => ({
 }));
 
 function commitInput(event: { detail?: { value?: string } }) {
-  const num = Number(event.detail?.value);
+  const text = event.detail?.value?.trim();
+  // An empty field keeps its number.
+  if (!text) return;
+  const num = Number(text);
   if (Number.isFinite(num)) send({ type: 'SET', value: num });
 }
 

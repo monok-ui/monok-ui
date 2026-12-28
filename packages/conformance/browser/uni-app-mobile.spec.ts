@@ -215,6 +215,30 @@ test('DropdownMenu opens submenu in place and selects item', async ({ page }) =>
   await expect(log(page)).toHaveText('copy-link');
 });
 
+test('Slider takes the place of a quick first tap, and reports it once', async ({ page }) => {
+  await openScene(page, 'controls-extra');
+  const track = page.locator(`.mk-${design}-slider__track`);
+  const box = (await track.boundingBox())!;
+  await track.tap({ position: { x: box.width * 0.25, y: box.height / 2 } });
+  await expect(page.getByRole('slider', { name: 'Volume' })).toHaveAttribute('aria-valuenow', '25');
+  await expect(log(page)).toHaveText('volume:25');
+});
+
+test('PinInput replaces a full cell, and NumberInput keeps its number when emptied', async ({ page }) => {
+  await openScene(page, 'controls-extra');
+  const cells = page.getByRole('group', { name: 'Code' }).locator('input');
+  await cells.nth(0).fill('1');
+  await cells.nth(0).fill('12');
+  await expect(cells.nth(0)).toHaveValue('2');
+  await expect(cells.nth(1)).toHaveValue('');
+  const quantity = page.locator(`.mk-${design}-number-input__control input`);
+  const before = await quantity.inputValue();
+  await quantity.fill('');
+  await quantity.blur();
+  await page.getByRole('button', { name: 'Increase' }).tap();
+  await expect(quantity).toHaveValue(String(Number(before) + 1));
+});
+
 test('Extra form, display, and navigation controls work', async ({ page }) => {
   await openScene(page, 'controls-extra');
   await expectNoSpill(page);

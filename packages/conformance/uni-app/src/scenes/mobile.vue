@@ -130,7 +130,7 @@
     </mk-dropdown-menu>
   </block>
   <block v-if="scene === 'controls-extra'">
-    <mk-slider v-model="sliderVal" label="Volume" show-value />
+    <mk-slider v-model="sliderVal" label="Volume" show-value @commit="add('volume:' + $event)" />
     <mk-radio-group v-model="radioVal" label="Size" :items="radioItems" />
     <mk-textarea v-model="bio" label="Bio" placeholder="Write here" />
     <mk-pin-input v-model="pin" label="Code" :length="4" @complete="add('pin:' + $event)" />

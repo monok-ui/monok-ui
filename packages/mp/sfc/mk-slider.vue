@@ -19,7 +19,6 @@
       @touchmove.stop.prevent="onTouchMove"
       @touchend="onTouchEnd"
       @touchcancel="onTouchEnd"
-      @tap="onTap"
     >
       <view :class="part('slider', 'range')" :style="rangeStyle" />
       <view :class="part('slider', 'thumb', { dragging: snapshot.dragging })" :style="thumbStyle" />
@@ -89,7 +88,8 @@ const { snapshot, send } = useMachine(createSliderMachine, () => ({
   onValueCommit: (val: number) => emit('commit', val),
 }));
 
-let trackRect = { left: 0, width: 1 };
+/** Place of the track on the screen, once it is known. */
+let trackRect: { left: number; width: number } | null = null;
 
 const percent = computed(() => `${(snapshot.value.ratio * 100).toFixed(2)}%`);
 const rangeStyle = computed(() => `width: ${percent.value};`);
@@ -109,7 +109,8 @@ function measure(done?: () => void) {
 }
 
 function setFromClientX(clientX: number, commit = false) {
-  const ratio = Math.min(1, Math.max(0, (clientX - trackRect.left) / Math.max(1, trackRect.width)));
+  if (!trackRect) return;
+  const ratio = Math.min(1, Math.max(0, (clientX - trackRect.left) / trackRect.width));
   const raw = snapshot.value.min + ratio * (snapshot.value.max - snapshot.value.min);
   send({ type: 'SET', value: raw, commit });
 }
@@ -133,14 +134,12 @@ function onTouchMove(event: TouchEvent) {
 }
 
 function onTouchEnd(event: TouchEvent) {
+  if (props.disabled) return;
   const touch = getTouch(event);
-  if (touch) setFromClientX(touch.clientX, true);
-  send({ type: 'DRAG_END' });
-}
-
-function onTap(event: { detail?: { x?: number } }) {
-  if (props.disabled || event.detail?.x === undefined) return;
-  const x = event.detail.x;
-  measure(() => setFromClientX(x, true));
+  // A quick tap ends before the track is measured. `DRAG_END` reports the value the finger left.
+  measure(() => {
+    if (touch) setFromClientX(touch.clientX);
+    send({ type: 'DRAG_END' });
+  });
 }
 </script>

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { createMenuMachine } from '@monok-ui/core';
 import type { NativeMenuEntry, NativeMenuItem, NativeMenuSubmenu } from '../popups.js';
 import { useMonokNative, useRnMachine } from '../provider.js';
@@ -42,20 +42,17 @@ export function useMenu({ items, onSelect, ...openProps }: MenuOptions) {
   const [snapshot, send] = useRnMachine(createMenuMachine, {
     ...openProps,
     items: actions,
-    onOpenChange: (next) => {
-      if (!next) setPath([]);
-      openProps.onOpenChange?.(next);
-    },
+    onOpenChange: openProps.onOpenChange,
     onSelect: (item) => {
       const action = item as NativeMenuItem;
       action.onSelect?.();
       onSelect?.(action);
     },
   });
-  const close = () => {
-    setPath([]);
-    send({ type: 'CLOSE' });
-  };
+  const close = () => send({ type: 'CLOSE' });
+  useEffect(() => {
+    if (!snapshot.open) setPath([]);
+  }, [snapshot.open]);
   useBackButton(snapshot.open, () => {
     if (path.length > 0) setPath((prev) => prev.slice(0, -1));
     else close();
