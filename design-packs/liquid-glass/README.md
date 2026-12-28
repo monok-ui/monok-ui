@@ -24,7 +24,13 @@ import '@monok-ui/design-liquid-glass/material.css';
 import '@monok-ui/design-liquid-glass/switch.css';
 ```
 
-Some components are made of others and need their stylesheets too: Combobox needs `field.css`, `input.css` and `select.css`, ContextMenu needs `menu.css`, and every field with a label needs `field.css`.
+Some components are made of others and need their stylesheets too:
+
+- every form control, including Checkbox and Switch: `field.css`
+- Combobox: `input.css` and `select.css`
+- ContextMenu: `menu.css`
+- CommandPalette: `dialog.css`
+- menus and command palettes in Vue and Angular: `field.css`
 
 Without a framework, put the scope on any element. Presets are `frost` (default) and `obsidian`, which has no blue. Modes are `light` and `dark`.
 

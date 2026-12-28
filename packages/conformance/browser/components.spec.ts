@@ -1261,6 +1261,39 @@ const hardestGlass = `
   [data-mk-design="glass"][data-mk-mode="dark"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"]) { --mk-glass-glass-face: rgb(0 70 70); }
 `;
 
+test('Liquid Glass follows the nearest text direction', async ({ page }) => {
+  test.skip(design !== 'glass', 'only this design replaces :dir()');
+  await openScene(page, 'button');
+  const wrong = await page.evaluate(() => {
+    const cases: Array<[outside: string, scope: string, around: string, itself: string, expected: string]> = [
+      ['', '', '', '', 'ltr'],
+      ['rtl', '', '', '', 'rtl'],
+      ['', 'rtl', '', '', 'rtl'],
+      ['', '', 'rtl', '', 'rtl'],
+      ['', '', '', 'rtl', 'rtl'],
+      ['rtl', 'ltr', '', '', 'ltr'],
+      ['rtl', '', 'ltr', '', 'ltr'],
+      ['', 'rtl', '', 'ltr', 'ltr'],
+      ['ltr', 'rtl', '', '', 'rtl'],
+      ['rtl', 'ltr', 'rtl', '', 'rtl'],
+    ];
+    const add = (parent: Element, dir: string, data: Record<string, string> = {}) => {
+      const element = parent.appendChild(document.createElement('div'));
+      if (dir) element.dir = dir;
+      Object.assign(element.dataset, data);
+      return element;
+    };
+    return cases.filter(([outside, scope, around, itself, expected]) => {
+      const root = add(document.body, outside);
+      const sheet = add(add(add(root, scope, { mkDesign: 'glass' }), around), itself, { scope: 'dialog', part: 'content', side: 'start' });
+      const start = getComputedStyle(sheet).getPropertyValue('--mk-sheet-x').includes('-100%') ? 'ltr' : 'rtl';
+      root.remove();
+      return start !== expected;
+    });
+  });
+  expect(wrong).toEqual([]);
+});
+
 test('Liquid Glass has a curve for browsers without linear(), and never needs :dir()', async ({ page }) => {
   test.skip(design !== 'glass', 'only Liquid Glass has springs');
   await openScene(page, 'button');
