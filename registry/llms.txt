@@ -4,7 +4,7 @@
 > Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
 
 Generated: 2026-12-26T00:00:00.000Z
-Total Indexed Items: 266
+Total Indexed Items: 170
 
 ## AI Discovery & Installation
 
@@ -22,22 +22,6 @@ Total Indexed Items: 266
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/action-bar.manifest.json`
 
-### @community/activity-feed-item (Activity Feed Item v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Independent community zero-blur activity feed row with Unicode-safe initials avatar, semantic tone stripe, RTL logical CSS, and forced-colors mode.
-- Use when: Showing team audit logs, deployment updates, or collaboration timelines
-- Avoid when: Full analytics event charts or rich-text comment editors (out of scope)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/activity-feed-item.manifest.json`
-
-### @community/ai-status-card (AI Agent Status Card v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Independent community AI-agent run status card (idle, thinking, running, awaiting-approval, completed, failed) distributed via zero-core-coupling source files with RTL logical CSS and forced-colors mode.
-- Use when: Displaying live LLM/agent workflow status, latency, and token usage; Human-in-the-loop approval cards requiring inline Approve / Cancel actions
-- Avoid when: Full chat message threads or markdown rendering (use @monok/solid-ai-suite); Rich-text editors or analytics token-burn charts (out of scope)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/ai-status-card.manifest.json`
-
 ### @monok/angle-slider (Angle Slider v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/angle-slider@1.0.0`
 - Summary: Ark UI-inspired circular angle dial (0..360 deg) with wrap/clamp modes, clockwise 12-o'clock pointer math, Shift 10x step, PageUp/PageDown large steps, and --mk-angle CSS variable.
@@ -45,38 +29,6 @@ Total Indexed Items: 266
 - Avoid when: Standard linear scalar values (use @monok/solid-slider)
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/angle-slider.manifest.json`
-
-### @community/api-endpoint-badge (API Endpoint Badge v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: 40th independent community template: zero-core-coupling HTTP method + endpoint path + tabular latency badge for API consoles and webhook diagnostics.
-- Use when: Displaying HTTP method, path, and response latency pills in developer dashboards
-- Avoid when: Validating HTTP header values or Cache-Control directives (out of scope for Monok UI)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/api-endpoint-badge.manifest.json`
-
-### @community/api-key-row (API Key Row v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Independent community zero-blur masked API key row with reveal toggle, copy action, optional rotate/revoke buttons, RTL logical CSS, and forced-colors mode.
-- Use when: Displaying developer API tokens, webhook secrets, or service credentials in account settings; Letting users reveal, copy, rotate, or revoke keys with zero core runtime coupling
-- Avoid when: Entering new secrets or passwords with strength meters (use PasswordInput + PasswordStrength)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/api-key-row.manifest.json`
-
-### @community/api-rate-limit-card (API Rate Limit Card v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur API rate-limit quota card showing endpoint monospace label, tabular used/limit ratio, reset window, optional burst cap pill, RTL logical CSS, and forced-colors mode.
-- Use when: Displaying per-endpoint API rate-limit consumption inside developer consoles
-- Avoid when: Account-wide monthly seat or billing quotas (use @community/usage-quota-bar)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/api-rate-limit-card.manifest.json`
-
-### @monok/aspect-crop (Responsive Focal-Point Crop Calculator v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM cover-crop rectangle and CSS object-position calculator that clamps focal coordinates to [0, 1] and guards against zero or non-finite image dimensions.
-- Use when: Framing responsive avatars, hero thumbnails, and media cards consistently across Web, React Native, and mini-programs
-- Avoid when: Running client-side raster image editing or binary decoding
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/aspect-crop.manifest.json`
 
 ### @monok/async-validator (Race-Free Async Field Validator v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/async-validator@1.0.0`
@@ -86,22 +38,6 @@ Total Indexed Items: 266
 - Targets: react-native/ios:fabric (package, experimental)
 - Manifest: `manifests/async-validator.manifest.json`
 
-### @community/audit-export-card (Audit Export Card v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur audit log export card highlighting CSV/JSONL format, OWASP formula-safe pill, tabular event count, retention window, optional disabled-aware export trigger, RTL logical CSS, and forced-colors mode.
-- Use when: Offering CSV or JSONL audit-log exports with explicit formula-injection safety cues in enterprise admin settings
-- Avoid when: Full data table toolbar or multi-step import wizards
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/audit-export-card.manifest.json`
-
-### @community/audit-log-entry (Audit Log Entry v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur security/compliance audit log row with actor, action verb, resource target, IP metadata, severity badge, and forced-colors mode.
-- Use when: Displaying immutable admin, billing, or security audit trails
-- Avoid when: Social/product feed items without compliance metadata (use @community/activity-feed-item)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/audit-log-entry.manifest.json`
-
 ### @monok/batch-select (Batch Select Manager v0.1.0)
 - Tier: `official` | License: `MIT`
 - Summary: Zero-DOM Shift-range batch row selection manager with toggle, select-all, clear, disabled-item skipping, indeterminate state, and memoized selectedIds snapshots.
@@ -110,22 +46,6 @@ Total Indexed Items: 266
 - Targets: react/web (package, experimental)
 - Manifest: `manifests/batch-select.manifest.json`
 
-### @community/billing-cycle-card (Billing Cycle Card v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: 30th independent community template: zero-blur subscription billing cycle summary card with plan title, Monthly/Annual cadence badge, tabular amount, renewal date, masked card last4, RTL logical CSS, and forced-colors mode.
-- Use when: Displaying active plan cadence, next renewal date, and payment card summary in billing settings
-- Avoid when: Marketing plan selection comparisons (use @community/pricing-tier or @community/pricing-comparison-row)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/billing-cycle-card.manifest.json`
-
-### @monok/breadcrumbs-fieldset (Breadcrumbs & Fieldset v0.2.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/breadcrumbs@1.0.0`
-- Summary: Overflow-collapsing Breadcrumbs (@monok-ui/core ./breadcrumbs) with aria-current='page' semantics and semantic native <fieldset>/<legend> Fieldset grouping across React, Vue, Angular, and React Native.
-- Use when: Hierarchical path navigation with deterministic ellipsis collapsing; Grouping related checkboxes, radios, or form inputs under a single accessible legend
-- Avoid when: Step-by-step wizard progress (use Wizard) or tab switching (use Tabs)
-- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios:fabric (package, experimental)
-- Manifest: `manifests/breadcrumbs-fieldset.manifest.json`
-
 ### @monok/button-group (ButtonGroup v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Zero-DOM ButtonGroup enforcing WCAG 2.2 SC 2.5.8 target size (>=24px), required aria-label on role='group', attached border-collapsing RTL seams, and roving focus index.
@@ -133,62 +53,6 @@ Total Indexed Items: 266
 - Avoid when: Single-value mutually exclusive selection (use segment-group or radio-group)
 - Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/button-group.manifest.json`
-
-### @monok/byte-format (Byte Format & Storage Quota Summary v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM SI/IEC file-size formatter and zero-blur StorageQuotaSummary progress bar with finite/non-negative guards and tabular numerals.
-- Use when: Formatting download sizes, cache footprints, or storage quota meters with explicit SI vs IEC units
-- Avoid when: Generic non-byte usage counters (use @community/usage-quota-bar)
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/byte-format.manifest.json`
-
-### @monok/callout-datalist (Callout & Semantic DataList v0.2.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/callout@1.0.0`
-- Summary: Radix Themes-inspired semantic Callout banner (tone -> ARIA role/aria-live via @monok-ui/core ./callout) and native <dl>/<dt>/<dd> DataList across React, Vue, and Angular.
-- Use when: Surfacing inline notices, warnings, or alerts with exact screen-reader politeness; Presenting structured key-value metadata cleanly with semantic definition lists
-- Avoid when: Transient stacked notifications (use Toast)
-- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios:fabric (package, experimental)
-- Manifest: `manifests/callout-datalist.manifest.json`
-
-### @community/changelog-entry (Changelog Entry v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Independent community zero-blur release-notes card with semver badge, Breaking/Added/Changed/Fixed tags, issue ID pills, copyable permalink button, RTL logical CSS, and forced-colors mode.
-- Use when: Publishing release notes, changelogs, or marketplace version logs without rich-text editors; Demonstrating independent multi-author source distribution verified by SHA-256 hashes
-- Avoid when: Full rich-text WYSIWYG release authoring or commit analytics graphs (out of scope)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/changelog-entry.manifest.json`
-
-### @community/changelog-release-card (Changelog Release Card v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur release changelog card with monospace version pill, tabular publish date, category tags, RTL logical CSS, and forced-colors mode.
-- Use when: Displaying product release notes, SDK updates, and patch summaries inside docs sites or dashboards
-- Avoid when: Rendering full long-form Markdown release posts (use a docs page or article layout)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/changelog-release-card.manifest.json`
-
-### @monok/chunk-pager (Chunk Pager v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM deterministic page-slice range calculator paired with PageSliceReadout components across React, Vue, and Angular.
-- Use when: Displaying clamped '11–20 of 42' range readouts alongside paginated tables
-- Avoid when: Full page-button navigation controls (use @monok/pagination)
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/chunk-pager.manifest.json`
-
-### @community/ci-build-row (CI Build Row v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur CI workflow run row showing status indicator dot, branch pill, short commit SHA, tabular runtime duration, RTL logical CSS, and forced-colors mode.
-- Use when: Listing pipeline, build, or deployment workflow runs with compact status and runtime metrics
-- Avoid when: Full multi-step log viewers or deployment rollback banners (use @community/rollback-banner)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/ci-build-row.manifest.json`
-
-### @community/cli-install-card (CLI Install Card (POSIX / PowerShell) v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur interactive install card with live POSIX/PowerShell tab toggle, RTL logical CSS, and forced-colors mode.
-- Use when: Presenting copyable CLI or package-manager commands supporting both macOS/Linux POSIX shells and Windows PowerShell
-- Avoid when: Multi-line syntax-highlighted source files (use @monok/solid-code-block)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/cli-install-card.manifest.json`
 
 ### @monok/color-area (Color Area (2D) v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -214,30 +78,6 @@ Total Indexed Items: 266
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/color-swatch-picker.manifest.json`
 
-### @monok/confirm-queue (Confirm Queue v0.2.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/confirm-queue@1.0.0`
-- Summary: Serialized FIFO confirmation dialog queue preventing stacked overlapping alert modals while exposing pending count and per-request resolution callbacks.
-- Use when: Coordinating multiple concurrent destructive confirmation prompts in desktop/SaaS apps
-- Avoid when: Lightweight single-row two-step delete confirmations (use @monok/inline-confirm)
-- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/confirm-queue.manifest.json`
-
-### @monok/copy-feedback (Copy Feedback v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Stateful CopyFeedback trigger (idle -> copied | error) with injectable clock timeout auto-reset inspired by @zag-js/clipboard.
-- Use when: Adding compact inline copy actions for API tokens, CLI commands, or share links
-- Avoid when: Sensitive clipboard writes on mobile requiring OS TTL/localOnly flags (use MonokClipboardService)
-- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/copy-feedback.manifest.json`
-
-### @community/cors-origin-pill (CORS Origin Status Pill v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur ALLOW/BLOCK CORS origin status pill with optional credentials flag, RTL logical CSS, and forced-colors mode.
-- Use when: Displaying audited CORS origins and credential status inside security or API configuration dashboards
-- Avoid when: Displaying deployment environment tiers and commit SHAs (use @community/env-badge-strip)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/cors-origin-pill.manifest.json`
-
 ### @monok/countdown-button (Countdown Button v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/countdown-button@1.0.0`
 - Summary: Verification/OTP resend button with automatic cooldown disablement, attempt counting, and injectable monotonic clock.
@@ -245,22 +85,6 @@ Total Indexed Items: 266
 - Avoid when: Standalone elapsed lap timers (use @monok/stopwatch)
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/countdown-button.manifest.json`
-
-### @community/csp-policy-card (CSP Policy Card v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur Content-Security-Policy directive card showing enforcing vs report-only mode pill, strict nonce flag, violation count, RTL logical CSS, and forced-colors mode.
-- Use when: Summarizing CSP Level 3 directive enforcement and violation telemetry inside security dashboards
-- Avoid when: Validating individual nonce entropy strings (out of scope for Monok UI)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/csp-policy-card.manifest.json`
-
-### @community/csp-status-card (CSP Policy Status Card v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur CSP policy audit summary card showing STRICT or finding count with RTL logical CSS and forced-colors mode.
-- Use when: Presenting Content-Security-Policy audit summaries inside developer or security dashboards
-- Avoid when: Displaying individual CORS origin allowlist entries (use @community/cors-origin-pill)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/csp-status-card.manifest.json`
 
 ### @monok/date-range (UTC DateRange Presets Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/date-range@1.0.0`
@@ -278,78 +102,6 @@ Total Indexed Items: 266
 - Targets: react/web (package, experimental)
 - Manifest: `manifests/debounce-query.manifest.json`
 
-### @community/deploy-progress-card (Deploy Progress Card v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur CI/CD deployment progress card with stage label, clamped percentage, RTL logical CSS, and forced-colors mode.
-- Use when: Displaying active build, rollout, or release progress inside console status cards
-- Avoid when: Showing static environment tiers without live progress (use @community/env-badge-strip)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/deploy-progress-card.manifest.json`
-
-### @community/deployment-row (Deployment Row v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur CI/CD deployment log row with environment badge (prod/staging/preview), branch, short commit SHA, build status, tabular-nums duration, Rollback trigger, and forced-colors mode.
-- Use when: Listing production, staging, or preview deployment history inside developer console UIs
-- Avoid when: Real-time streaming build terminal logs or multi-stage DAG graphs
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/deployment-row.manifest.json`
-
-### @monok/disclosure-group (Disclosure Group v0.2.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/disclosure-group@1.0.0`
-- Summary: React Aria-inspired DisclosureGroup supporting independent multiple or single accordion expansion modes with disabled guards.
-- Use when: Grouping FAQs, filters, or settings sections where panels expand independently or exclusively
-- Avoid when: Single standalone collapsible note without group coordination (use @monok/solid-collapsible)
-- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/disclosure-group.manifest.json`
-
-### @community/dns-record-row (DNS Record Row v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur DNS zone record row with A/AAAA/CNAME/MX/TXT type badge, host, truncated value with copy action, TTL readout, propagation status, and forced-colors mode.
-- Use when: Displaying custom domain DNS configuration rows inside SaaS hosting/developer dashboards
-- Avoid when: Editable spreadsheet-style bulk DNS zone tables
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/dns-record-row.manifest.json`
-
-### @community/domain-verify-card (Domain Verify Card v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur custom-domain DNS verification card showing hostname, TXT/CNAME verification status pill, optional last-checked timestamp, RTL logical CSS, and forced-colors mode.
-- Use when: Showing custom domain TLS/DNS verification status inside workspace domain settings
-- Avoid when: Full editable DNS zone record tables (use @community/dns-record-row)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/domain-verify-card.manifest.json`
-
-### @monok/download-trigger (Safe Download Trigger v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM download descriptor and trigger modeled after Ark UI v5 DownloadTrigger. Sanitizes filenames against path traversal, Windows reserved names, and control chars while validating MIME essence tokens.
-- Use when: Offering safe file export and download buttons across web dashboards and docs sites
-- Avoid when: Streaming large binary uploads (use FileUpload)
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/download-trigger.manifest.json`
-
-### @monok/drawer-mode (Responsive Drawer / Dialog Mode Switcher v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM responsive overlay presentation mode machine switching between bottom drawer and centered dialog across breakpoints while preserving open, modality, dismissal, and reduced-motion invariants.
-- Use when: Building responsive sheets or modals that present as a bottom drawer on narrow viewports and a centered dialog on desktop
-- Avoid when: Simple inline disclosure accordions that do not trap focus or lock scroll (use @monok/disclosure-group)
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/drawer-mode.manifest.json`
-
-### @monok/drop-zone (DropZone v0.2.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/drop-zone@1.0.0`
-- Summary: Nested-safe React Aria / Ark UI DropZone with dragDepth counter preventing child dragleave flicker, MIME/extension accept filtering, finite size checks, and multiple-file limits.
-- Use when: Accepting dragged file uploads with clear drag-over state and rejection reasons
-- Avoid when: Full resumable multipart upload queues (compose on top of onDropAccepted)
-- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/drop-zone.manifest.json`
-
-### @monok/duration-format (Duration Formatter & Duration Badge v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM millisecond duration formatter paired with tabular-nums DurationBadge (with exact ms title/aria-label) across React, Vue, and Angular.
-- Use when: Displaying CI build durations, request latencies, or task runtimes in monospace/tabular pills
-- Avoid when: Live ticking countdown clocks (use @monok/countdown)
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/duration-format.manifest.json`
-
 ### @monok/editorial-button (Editorial Roll-Up Button v0.1.0)
 - Tier: `verified` | License: `MIT` | Design Pack: `@monok/editorial` | Contract: `@monok/button@1.0.0`
 - Summary: High-craft Editorial button with two-layer clipped roll-up typography and rotating directional glyph, proving a different DOM tree and motion model over the same @monok/button behavior contract.
@@ -366,30 +118,6 @@ Total Indexed Items: 266
 - Targets: css/web (package, experimental)
 - Manifest: `manifests/editorial-pack.manifest.json`
 
-### @community/empty-onboarding (Empty Onboarding v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur empty-state onboarding checklist card with step progress summary, primary/secondary actions, RTL logical CSS, and forced-colors mode.
-- Use when: Guiding new users through first-run setup checklists inside an empty workspace
-- Avoid when: Single icon+caption empty views without steps (use @monok/solid-empty-state)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/empty-onboarding.manifest.json`
-
-### @community/env-badge-strip (Environment Badge Strip (DEV / STAGING / PROD) v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur DEV/STAGING/PROD deployment badge showing optional region and short commit SHA with RTL logical CSS and forced-colors mode.
-- Use when: Surfacing the active deployment environment, region, and commit SHA in console headers or diagnostics panels
-- Avoid when: Displaying live HTTP rate-limit quotas and reset timers (use @community/rate-limit-meter)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/env-badge-strip.manifest.json`
-
-### @community/env-var-row (Env Var Row v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur environment variable row with scope pill, secret masking, copy action, delete trigger, RTL logical CSS, and forced-colors mode.
-- Use when: Managing deployment environment variables, runtime secrets, and scoped config entries
-- Avoid when: Single developer API tokens needing prefix/suffix previews and rotate flows (use @community/api-key-row)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/env-var-row.manifest.json`
-
 ### @monok/external-link-rel (Smart External Link Rel Resolver v0.1.0)
 - Tier: `official` | License: `MIT`
 - Summary: Zero-DOM ES2022 anchor rel resolver adding noopener on target=_blank while making noreferrer/ugc opt-in so trusted outbound analytics stay intact.
@@ -397,14 +125,6 @@ Total Indexed Items: 266
 - Avoid when: Validating untrusted redirect URLs (out of scope for Monok UI)
 - Targets: react/web (package, experimental)
 - Manifest: `manifests/external-link-rel.manifest.json`
-
-### @community/feature-flag-row (Feature Flag Row v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur feature flag toggle row with environment badge, rollout percentage pill, accessible switch, and forced-colors mode.
-- Use when: Managing feature toggles, progressive rollouts, and environment kill-switches
-- Avoid when: Generic unlabeled binary toggles (use @monok/solid-switch)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/feature-flag-row.manifest.json`
 
 ### @monok/fieldset (Fieldset (Contextual Group State) v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -429,14 +149,6 @@ Total Indexed Items: 266
 - Avoid when: Simple single keyword text input (use @monok/solid-search-field)
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/filter-builder.manifest.json`
-
-### @community/flight-card (Flight Status Card v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Independent community consumer-mobile boarding and flight-status card installed via source distribution with zero changes to @monok-ui/core and optional Haptics integration.
-- Use when: Travel, itinerary, and live departure status cards on Web or React Native; Reference template for authoring external community marketplace components without modifying @monok-ui/core
-- Avoid when: Generic key-value stat panels unrelated to origin-to-destination itineraries; Interactive charting or live radar map visualizations (charts are out of scope)
-- Targets: react/web (source, experimental); react-native/ios:fabric (source, experimental)
-- Manifest: `manifests/flight-card.manifest.json`
 
 ### @monok/floating-bubble (Sculpted Solid Floating Bubble v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/floating-bubble@1.0.0`
@@ -534,22 +246,6 @@ Total Indexed Items: 266
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental)
 - Manifest: `manifests/idle-timer.manifest.json`
 
-### @community/incident-timeline-row (Incident Timeline Row v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur status-page incident timeline entry with Investigating/Identified/Monitoring/Resolved phase pill, tabular timestamp, message body, RTL logical CSS, and forced-colors mode.
-- Use when: Listing chronological status updates inside incident detail pages or outage postmortems
-- Avoid when: Compact single-banner current-status summaries (use @community/status-incident-card)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/incident-timeline-row.manifest.json`
-
-### @monok/initials-avatar (Unicode-Safe Initials Avatar Chip v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM Unicode code-point initials extractor and deterministic FNV-1a tone slot picker paired with InitialsChip across React, Vue, and Angular.
-- Use when: Rendering deterministic SSR-safe fallback avatar chips when user profile images are absent
-- Avoid when: Full stacked AvatarGroup overflow menus (use @monok/avatar-group)
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/initials-avatar.manifest.json`
-
 ### @monok/inline-confirm (Inline Confirm v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/inline-confirm@1.0.0`
 - Summary: Two-step inline confirmation button avoiding modal fatigue with accidental double-click armingGuardMs protection, auto-revert timeout, and polite aria-live announcements.
@@ -557,30 +253,6 @@ Total Indexed Items: 266
 - Avoid when: Irreversible high-impact workspace deletions requiring typed confirmation (use @monok/solid-alert-dialog)
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/inline-confirm.manifest.json`
-
-### @monok/inline-notice (Inline Notice v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Contextual dismissible InlineNotice banner supporting hover-paused auto-dismiss timers and explicit acknowledge callbacks distinct from global Toast stacks.
-- Use when: Showing dismissible in-flow contextual notices inside settings panels or forms
-- Avoid when: Transient global app notifications (use @monok/solid-toast or @monok/undo-toast)
-- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/inline-notice.manifest.json`
-
-### @monok/input-group (InputGroup v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM InputGroup primitive and React/Vue/Angular adapters uniting prefix/suffix addons, focus-within state, disabled/readOnly/invalid propagation, and clear button eligibility.
-- Use when: Composing inputs with prefix icons, protocol labels, unit suffixes, or inline clear buttons
-- Avoid when: Multi-character verification codes (use pin-input) or free-form tag chips (use tag-input)
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/input-group.manifest.json`
-
-### @community/invoice-line-item (Invoice Line Item v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: 20th independent community template: zero-blur billing invoice line row with description, quantity, unit price, tax badge, tabular-nums subtotal, and forced-colors mode.
-- Use when: Rendering itemized SaaS billing invoices, receipts, or order breakdowns
-- Avoid when: Editable spreadsheet line-item editors or tax-calculation engines
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/invoice-line-item.manifest.json`
 
 ### @monok/json-tree (JSON Tree View v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -630,14 +302,6 @@ Total Indexed Items: 266
 - Targets: react-native/ios:fabric (package, experimental)
 - Manifest: `manifests/long-press.manifest.json`
 
-### @community/maintenance-banner (Maintenance Banner v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur scheduled maintenance window notice banner with time window label, affected-service pills, HTTPS-only status page link, RTL logical CSS, and forced-colors mode.
-- Use when: Announcing upcoming planned maintenance windows across dashboards or status pages
-- Avoid when: Active live outage timeline entries (use @community/incident-timeline-row)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/maintenance-banner.manifest.json`
-
 ### @monok/marquee (Marquee v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Zero-DOM continuous Marquee track controller with pause-on-hover, reverse direction, finite speed/repeat clamping, and automatic reduced-motion freeze.
@@ -646,14 +310,6 @@ Total Indexed Items: 266
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/marquee.manifest.json`
 
-### @community/media-focal-card (Media Focal-Point Card v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur responsive media card displaying an aspect-ratio stage with a clamped focal-point indicator dot, RTL logical CSS, and forced-colors mode.
-- Use when: Previewing focal-point coordinates and responsive crop framing for thumbnails or hero banners
-- Avoid when: Building a full raster image cropping editor with canvas exports
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/media-focal-card.manifest.json`
-
 ### @monok/media-hooks (SSR-Safe Media, Clipboard & Viewport Hooks v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/viewport@1.0.0`
 - Summary: SSR-hydration-safe useMediaQuery, useReducedMotion, useColorScheme, useForcedColors, and useClipboard hooks (React & Vue) backed by @monok-ui/dom/media and pure @monok-ui/core/viewport breakpoint & infinite-scroll helpers.
@@ -661,14 +317,6 @@ Total Indexed Items: 266
 - Avoid when: Mini-Program runtimes lacking matchMedia/document globals (use @monok-ui/mp helpers)
 - Targets: react/web (package, experimental); vue/web (package, experimental); react-native/ios:fabric (package, experimental)
 - Manifest: `manifests/media-hooks.manifest.json`
-
-### @community/member-invite-row (Member Invite Row v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur workspace member invitation row with email, role, inviter/expiry metadata, status badge (pending/accepted/expired), Resend/Revoke actions, and forced-colors mode.
-- Use when: Managing pending or expired team/workspace email invitations inside admin settings
-- Avoid when: Active team member directory rows with presence/permissions editing
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/member-invite-row.manifest.json`
 
 ### @monok/mentions (Mentions Trigger Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/mentions@1.0.0`
@@ -685,14 +333,6 @@ Total Indexed Items: 266
 - Avoid when: Simple page navigation tabs (use @monok/solid-tabs)
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/menubar.manifest.json`
-
-### @community/metric-tile (KPI Metric Tile v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Independent community KPI summary card (tabular numerals, trend pill, footnote) with zero charting engine and zero coupling to @monok-ui/core.
-- Use when: Displaying headline SaaS metrics, conversion totals, latency medians, or billing summaries; Third community template validating multi-vertical open marketplace distribution
-- Avoid when: Interactive sparklines, area charts, or multi-series data visualization (charts are out of scope)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/metric-tile.manifest.json`
 
 ### @monok/native-services (Monok Native Core Services v0.2.0)
 - Tier: `verified` | License: `MIT`
@@ -718,14 +358,6 @@ Total Indexed Items: 266
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/notification-inbox.manifest.json`
 
-### @monok/number-field (NumberField (Localized & Precision-Safe) v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM ES2022 NumberField state machine modeled after React Aria, Base UI v1, and Ark UI: projects role='textbox' + inputMode to avoid iOS VoiceOver spinbutton bugs, parses localized separators and Unicode minus, and eliminates IEEE-754 step drift.
-- Use when: Collecting bounded numeric quantities, prices, or percentages with keyboard/button steppers across Web, RN, and mini-programs
-- Avoid when: Continuous visual range scrubbing between two endpoints (use @monok/range-slider)
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/number-field.manifest.json`
-
 ### @monok/password-strength (PasswordStrengthMeter & Evaluator v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/password-strength@1.0.0`
 - Summary: Zero-dependency password strength evaluator (@monok-ui/core ./password-strength) with common-password cap, projecting directly into WHATWG <Meter /> across React, Vue, and React Native.
@@ -733,14 +365,6 @@ Total Indexed Items: 266
 - Avoid when: Server-side password hashing or breach database checks
 - Targets: react/web (package, experimental); vue/web (package, experimental); react-native/ios:fabric (package, experimental)
 - Manifest: `manifests/password-strength.manifest.json`
-
-### @community/payload-encoding-pill (Payload Encoding Pill v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur HTTP content-encoding pill (br/gzip/zstd) with optional savings percentage, RTL logical CSS, and forced-colors mode.
-- Use when: Showing negotiated compression encoding and bandwidth savings inside network inspectors or asset cards
-- Avoid when: Displaying Cache-Control TTL values (use a general badge or metadata row)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/payload-encoding-pill.manifest.json`
 
 ### @monok/player-card (PlayerCard v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/nocturne`
@@ -758,30 +382,6 @@ Total Indexed Items: 266
 - Targets: react/web (package, experimental)
 - Manifest: `manifests/presence-contract.manifest.json`
 
-### @community/pricing-comparison-row (Pricing Comparison Row v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: 25th independent community template: zero-blur tabular plan feature comparison row supporting boolean check/cross (with accessible labels) and string values across pricing tiers, RTL logical CSS, and forced-colors mode.
-- Use when: Comparing included features, quotas, or SLA values across Starter/Pro/Enterprise pricing tiers
-- Avoid when: Standalone single-plan pricing cards (use @community/pricing-tier)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/pricing-comparison-row.manifest.json`
-
-### @community/pricing-tier (Pricing Tier v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Independent community zero-blur pricing plan card with tabular price numerals, feature checklist, highlighted recommended badge, RTL logical CSS, and forced-colors mode.
-- Use when: Rendering SaaS subscription tier comparisons, open-source sponsor cards, or plan pickers; Verifying independent multi-author source distribution with SHA-256 hashes
-- Avoid when: Revenue analytics charts or billing ledger spreadsheets (out of scope)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/pricing-tier.manifest.json`
-
-### @monok/privacy-mask (Privacy Mask & Masked Value Text v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM PII/secret masking helpers (parity with Swift/Kotlin MonokPrivacyMaskService) plus MaskedValueText and QueueStatusPill primitives.
-- Use when: Redacting card numbers, email addresses, or API secrets consistently across Web and native screens
-- Avoid when: Full reveal/copy/rotate API key rows (use @community/api-key-row)
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/privacy-mask.manifest.json`
-
 ### @monok/progress-circle (ProgressCircle v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/progress-circle@1.0.0`
 - Summary: Single scalar non-chart circular progressbar indicator (Ark UI / HeroUI pattern) with determinate/indeterminate SVG stroke-dashoffset math and forced-colors support.
@@ -790,14 +390,6 @@ Total Indexed Items: 266
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios:fabric (package, experimental)
 - Manifest: `manifests/progress-circle.manifest.json`
 
-### @monok/progress-label (ProgressStatusBar (WAI-ARIA Indeterminate-Safe) v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM ES2022 WAI-ARIA progressbar helper that suppresses aria-valuenow/aria-valuetext when indeterminate and clamps determinate percentages across React, Vue, Angular, and Sculpted Solid.
-- Use when: Displaying determinate or indeterminate upload, build, or deployment progress with accurate screen-reader announcements
-- Avoid when: Tiny inline busy spinners without a track or percentage (use @monok/spinner)
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/progress-label.manifest.json`
-
 ### @monok/qr-card (QR Verification Card v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Zero-DOM pass/QR verification lifecycle container tracking payload bounds, TTL expiry, refresh state, and optional screen-brightness boost without bundling a matrix renderer.
@@ -805,14 +397,6 @@ Total Indexed Items: 266
 - Avoid when: Generating QR/barcode graphics directly (compose any MIT SVG renderer inside the slot)
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental)
 - Manifest: `manifests/qr-card.manifest.json`
-
-### @community/quota-banner (Quota Banner v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur SaaS API/storage quota warning banner displaying plan tier, usage ratio, upgrade CTA, and forced-colors mode.
-- Use when: Prompting users nearing plan limits inside SaaS billing, API, or storage dashboards
-- Avoid when: Compact meter progress rows without an upgrade CTA (use @community/usage-quota-bar)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/quota-banner.manifest.json`
 
 ### @monok/radio-group-contract (RadioGroup Behavior Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/radio-group@1.0.0`
@@ -830,22 +414,6 @@ Total Indexed Items: 266
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/range-slider.manifest.json`
 
-### @community/rate-limit-meter (API Rate-Limit Meter v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur API rate-limit quota meter with remaining/reset metadata, warning/critical states, RTL logical CSS, and forced-colors mode.
-- Use when: Showing remaining HTTP API quota requests and reset windows in dashboards or developer consoles
-- Avoid when: Indeterminate progress spinners without quota totals (use @monok/spinner)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/rate-limit-meter.manifest.json`
-
-### @monok/ratio-clamp (Ratio Clamp & Quota Ratio Bar v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM finite-safe ratio clamping and WHATWG meter status classifier paired with QuotaRatioBar components across React, Vue, and Angular.
-- Use when: Rendering semantic optimum/suboptimum/even-less-good quota bars in SaaS consoles
-- Avoid when: Full data-visualization charts (out of scope for Monok UI)
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/ratio-clamp.manifest.json`
-
 ### @monok/read-more-back-top (ReadMore, BackTop & PullRefresh FSM v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/pull-refresh@1.0.0`
 - Summary: Accessible mobile/web text & scroll utilities: ReadMore (aria-expanded line clamp across React/Vue/Angular), BackTop (44px target, safe-area-inset-bottom, reduced-motion), and zero-DOM PullRefresh FSM (@monok-ui/core ./pull-refresh).
@@ -861,70 +429,6 @@ Total Indexed Items: 266
 - Avoid when: Full calendar arithmetic or timezone conversion pipelines
 - Targets: react-native/ios:fabric (package, experimental); react-native/ios:fabric (package, experimental)
 - Manifest: `manifests/relative-time-avatar.manifest.json`
-
-### @community/release-banner (Release Banner v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Independent community zero-blur announcement banner with semantic tone border, safe href check, dismissible polite status region, RTL logical CSS, and forced-colors mode.
-- Use when: Announcing new component releases, maintenance windows, or marketplace updates at the top of a page; Verifying independent multi-author source distribution with SHA-256 hashes
-- Avoid when: Critical blocking confirmations requiring modal focus trap (use @monok/solid-alert-dialog)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/release-banner.manifest.json`
-
-### @community/release-note-card (Release Note Card v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur changelog release note card with version pill, semantic date, Added/Fixed/Security summary badges, RTL logical CSS, and forced-colors mode.
-- Use when: Rendering changelog entries, product release notes, or versioned SDK upgrade highlights
-- Avoid when: Full vertical event histories with connector lines (use Timeline)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/release-note-card.manifest.json`
-
-### @monok/reorderable-list (WCAG 2.5.7 Accessible Reorderable List v0.2.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/reorder@1.0.0`
-- Summary: Zero-DOM WCAG 2.5.7 compliant list reordering contract (@monok-ui/core ./reorder) with keyboard pickup/arrow/drop/Escape-revert, single-pointer Move Up/Down alternatives, IME guards, and polite live-region announcements.
-- Use when: Ordered queues, task lists, playlist tracks, or form field builders requiring keyboard and button-based reordering; WCAG 2.2 SC 2.5.7 compliance where drag gestures must have a single-pointer alternative
-- Avoid when: 2D kanban swimlanes or free-form canvas positioning
-- Targets: react/web (package, experimental); vue/web (package, experimental)
-- Manifest: `manifests/reorderable-list.manifest.json`
-
-### @monok/rn-device-badges (RN Device Telemetry Badges v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: React Native low-battery alert banner (BatteryNoticeBanner) and app metadata badge (AppVersionBadge) designed to pair optionally with MonokBatteryService and MonokAppMetaService.
-- Use when: Surfacing battery-saving status banners or version/channel metadata inside React Native settings or diagnostics screens
-- Avoid when: Web-only apps without native device telemetry services
-- Targets: react-native/ios (package, experimental)
-- Manifest: `manifests/rn-device-badges.manifest.json`
-
-### @monok/rn-device-info (RN Device Info & Progress Rows v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: React Native DeviceInfoCard, QuotaNoticeRow, and StepsIndicatorBar designed to pair cleanly with MonokDeviceInfoService and @monok/steps-progress.
-- Use when: Rendering diagnostics screens, quota alerts, or compact onboarding progress in React Native
-- Avoid when: Web-only apps (use @monok/steps-progress or @community/quota-banner)
-- Targets: react-native/ios (package, experimental)
-- Manifest: `manifests/rn-device-info.manifest.json`
-
-### @monok/rn-wave55-essentials (React Native Keyboard & Permission Essentials v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: React Native Wave 55 components (KeyboardInsetSpacerView, PermissionStatusRow, StickyHeaderBar) paired with MonokKeyboardService and read-only MonokPermissionStatusService.
-- Use when: Rendering soft-keyboard bottom spacers, read-only OS permission diagnostics, and elevated sticky headers in React Native
-- Avoid when: Triggering OS permission prompts directly inside UI primitives
-- Targets: react-native/ios (package, experimental); react-native/ios (package, experimental)
-- Manifest: `manifests/rn-wave55.manifest.json`
-
-### @monok/rn-wave65-utils (React Native Masked Value & Duration Pill v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: React Native Wave 65 pure JS/TS utility primitives (MaskedValueTextRN, DurationPillRN) paired with native MonokPrivacyMaskService and MonokDurationService.
-- Use when: Rendering redacted emails/cards/tokens or compact task durations on iOS and Android React Native screens
-- Avoid when: Web DOM rendering (use @monok-ui/react ./wave60, ./wave63)
-- Targets: react-native/ios (package, experimental)
-- Manifest: `manifests/rn-wave65-utils.manifest.json`
-
-### @community/rollback-banner (Rollback Banner v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur deployment rollback action card showing environment pill, current -> target short SHA, guarded action button, RTL logical CSS, and forced-colors mode.
-- Use when: Offering quick rollback actions inside deployment history or release incident screens
-- Avoid when: General-purpose confirmation dialogs (use Dialog / AlertDialog)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/rollback-banner.manifest.json`
 
 ### @monok/scroll-lock (Scroll Lock Lease Manager v0.1.0)
 - Tier: `official` | License: `MIT`
@@ -950,30 +454,6 @@ Total Indexed Items: 266
 - Targets: css/web (package, experimental); uni-app/mp-weixin-webview (package, experimental)
 - Manifest: `manifests/sculpted-solid-pack.manifest.json`
 
-### @community/search-snippet-card (Search Snippet Card v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur search result snippet card with XSS-safe inline match highlighting, RTL logical CSS, and forced-colors mode.
-- Use when: Displaying search results with highlighted query terms inside documentation sites, marketplaces, or command palettes
-- Avoid when: Rendering untrusted HTML snippets (this template renders plain React/Vue text and <mark> nodes only)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/search-snippet-card.manifest.json`
-
-### @community/secret-rotation-row (Secret Rotation Row v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: 35th independent community template: zero-blur secret rotation status row displaying monospace secret name, last-rotated timestamp, urgency pill (healthy/soon/urgent/expired), RTL logical CSS, and forced-colors mode.
-- Use when: Tracking API token, webhook secret, or signing-key rotation schedules in security settings
-- Avoid when: Full reveal/copy/revoke API key actions (use @community/api-key-row)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/secret-rotation-row.manifest.json`
-
-### @monok/segment-group (Segment Group v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Compact WAI-ARIA radiogroup SegmentGroup with horizontal/vertical orientation, RTL-mirrored arrow roving, Home/End navigation, and disabled option skipping.
-- Use when: Switching between 2–5 mutually exclusive view modes, presets, or filter scopes inline
-- Avoid when: Long option lists (use @monok/listbox or @monok/solid-select) or multi-select filters
-- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/segment-group.manifest.json`
-
 ### @monok/selection (Range & Multi-Selection Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/selection@1.0.0`
 - Summary: Zero-DOM single/multiple/Shift-range selection state contract (@monok-ui/core ./selection) with disabled key skipping, toggle-all indeterminate state, and memoized selectedKeys.
@@ -990,14 +470,6 @@ Total Indexed Items: 266
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/separator.manifest.json`
 
-### @community/session-device-row (Session Device Row v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur active login session device row displaying device/browser, location, last-active timestamp, Current badge, Sign out trigger, and forced-colors mode.
-- Use when: Listing active user login sessions inside account security settings
-- Avoid when: Historical security event audit trails without session actions (use @community/audit-log-entry)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/session-device-row.manifest.json`
-
 ### @monok/sheet-snap (Sheet Snap & Velocity Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/sheet-snap@1.0.0`
 - Summary: Pure Vaul-inspired bottom-sheet snap-point and release-velocity resolver (@monok-ui/core ./sheet-snap). Keeps 120Hz continuous drag on the UI thread while deterministically computing dismiss vs snap targets.
@@ -1005,14 +477,6 @@ Total Indexed Items: 266
 - Avoid when: Simple modal dialogs with no drag or detent physics (use @monok/solid-sheet or @monok/solid-alert-dialog)
 - Targets: react/web (package, experimental); react-native/ios:animated (package, experimental)
 - Manifest: `manifests/sheet-snap.manifest.json`
-
-### @community/shortcut-hint-row (Shortcut Hint Row v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur action label + semantic <kbd> keycap row with RTL logical CSS and forced-colors mode.
-- Use when: Listing keyboard shortcuts inside command palettes, help modals, or settings drawers
-- Avoid when: Recording new user shortcut combinations (use @monok/shortcut-recorder)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/shortcut-hint-row.manifest.json`
 
 ### @monok/shortcut-match (Shortcut Chord Matcher v0.1.0)
 - Tier: `official` | License: `MIT`
@@ -1029,30 +493,6 @@ Total Indexed Items: 266
 - Avoid when: Read-only display of fixed shortcuts (use @community/shortcuts-card)
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/shortcut-recorder.manifest.json`
-
-### @community/shortcuts-card (Shortcuts Card v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Independent community zero-blur keyboard shortcuts cheat-sheet card with live filter, grouped <kbd> keycaps, RTL logical CSS, and forced-colors mode.
-- Use when: Displaying searchable application shortcut reference cards or ? help modals; Demonstrating independent multi-author source distribution verified by SHA-256 hashes
-- Avoid when: Global keybinding runtime registration (use @monok-ui/core/hotkeys and @monok-ui/dom)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/shortcuts-card.manifest.json`
-
-### @monok/skeleton-a11y (SkeletonBlock (Decorative / Semantic Loading) v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM ES2022 WAI-ARIA Skeleton helper emitting aria-hidden for decorative placeholders and role='status' + aria-busy for semantic loading regions, with prefers-reduced-motion pulse shutdown.
-- Use when: Rendering shimmer/placeholder loading blocks cleanly for both screen readers and reduced-motion users
-- Avoid when: Showing determinate percentage progress bars (use @monok/progress-label)
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/skeleton-a11y.manifest.json`
-
-### @community/sla-uptime-strip (SLA Uptime Strip v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Discrete CSS operational/degraded/outage uptime pill strip (NOT a charting/data-viz engine) with accessible aria-labels, tabular uptime percentage, RTL logical CSS, and forced-colors mode.
-- Use when: Displaying simple discrete daily/service health pills on a status page
-- Avoid when: Continuous time-series line/area charts or interactive data visualization (out of scope)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/sla-uptime-strip.manifest.json`
 
 ### @monok/solid-accordion (Sculpted Solid Accordion v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/accordion@1.0.0`
@@ -1101,14 +541,6 @@ Total Indexed Items: 266
 - Avoid when: Confirming what just happened (use @monok/solid-toast)
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-alert.manifest.json`
-
-### @monok/solid-aspect-ratio (Sculpted Solid Aspect Ratio v0.2.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Lightweight CSS aspect-ratio container preventing layout shift for media frames and cards.
-- Use when: Thumbnails, video previews, cover art, and responsive card frames
-- Avoid when: Free-height text containers
-- Targets: react/web (package, experimental); vue/web (package, experimental)
-- Manifest: `manifests/solid-aspect-ratio.manifest.json`
 
 ### @monok/solid-avatar-group (Sculpted Solid Avatar Group v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -1214,14 +646,6 @@ Total Indexed Items: 266
 - Targets: react/web (package, experimental); vue/web (package, experimental)
 - Manifest: `manifests/solid-code-block.manifest.json`
 
-### @monok/solid-collapsible (Sculpted Solid Collapsible v0.2.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/collapsible@1.0.0`
-- Summary: Single-region disclosure container backed by @monok-ui/core createCollapsibleMachine with controlled/uncontrolled open state, Presence transition phases, disabled support, and aria-expanded/aria-controls trigger linkage.
-- Use when: Toggling a single optional details section, advanced settings block, or debug payload inline; Lightweight progressive disclosure without multi-item coordination
-- Avoid when: Multiple coordinated FAQ or panel sections requiring single-open or shared navigation (use @monok/solid-accordion); Transient floating content anchored over other elements (use @monok/solid-popover)
-- Targets: react/web (package, experimental); vue/web (package, experimental)
-- Manifest: `manifests/solid-collapsible.manifest.json`
-
 ### @monok/solid-color-field (Sculpted Solid Color Field v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Monospace hex color input paired with live ColorSwatch preview and aria-invalid validation.
@@ -1229,14 +653,6 @@ Total Indexed Items: 266
 - Avoid when: General free-form text input (use @monok/solid-input)
 - Targets: react/web (package, experimental)
 - Manifest: `manifests/solid-color-field.manifest.json`
-
-### @monok/solid-color-swatch (Sculpted Solid Color Swatch v0.2.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Accessible color preview chip backed by zero-DOM hex validation and WCAG 2.1 readable foreground picking.
-- Use when: Design token previews, palette editors, and theme pickers
-- Avoid when: Multi-tone status tags (use Badge)
-- Targets: react/web (package, experimental); vue/web (package, experimental)
-- Manifest: `manifests/solid-color-swatch.manifest.json`
 
 ### @monok/solid-color-well (Sculpted Solid Color Well v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -1285,14 +701,6 @@ Total Indexed Items: 266
 - Avoid when: Static timestamps or historical event feeds (use @monok/solid-timeline)
 - Targets: react/web (package, experimental); vue/web (package, experimental); react-native/ios (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/solid-countdown.manifest.json`
-
-### @monok/solid-data-table (Sculpted Solid Data Table v0.2.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Lightweight inset-hairline sortable table with aria-sort column headers and custom cell renderers.
-- Use when: Structured SaaS lists, registry matrices, or audit tables needing deterministic client-side numeric/locale sorting
-- Avoid when: Charts or data visualization engines (explicitly out of scope); Large 100k-row virtualized spreadsheets requiring specialized grid engines
-- Targets: react/web (package, experimental); vue/web (package, experimental)
-- Manifest: `manifests/solid-data-table.manifest.json`
 
 ### @monok/solid-date-picker (Sculpted Solid Date Picker v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/calendar@1.0.0`
@@ -1446,14 +854,6 @@ Total Indexed Items: 266
 - Targets: react/web (package, experimental)
 - Manifest: `manifests/solid-live-pill.manifest.json`
 
-### @monok/solid-live-region (Sculpted Solid LiveRegion v0.2.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/live-announcer@1.0.0`
-- Summary: Polite/assertive ARIA live region primitive paired with @monok-ui/dom's SSR-safe singleton announcer (ZWSP toggle for consecutive duplicate messages).
-- Use when: Announcing search result counts, clipboard copy feedback, inline save confirmations, or async errors to screen readers
-- Avoid when: Visual transient notifications needing dismiss controls (pair with @monok/solid-toast)
-- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios:fabric (package, experimental)
-- Manifest: `manifests/solid-live-region.manifest.json`
-
 ### @monok/solid-mention-input (Sculpted Solid Mention Input v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/mentions@1.0.0`
 - Summary: AI-friendly text input detecting cursor @mention/#tag triggers (email-safe) with filtered dropdown insertion.
@@ -1485,14 +885,6 @@ Total Indexed Items: 266
 - Avoid when: A page that has the header of a website
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-navigation-bar.manifest.json`
-
-### @monok/solid-notice-bar (Sculpted Solid Notice Bar v0.2.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: TDesign Mobile inspired dismissible inline announcement strip supporting info and warning semantic tones.
-- Use when: Persistent maintenance announcements, non-blocking warnings, or inline feature tips
-- Avoid when: Transient action confirmations (use @monok/solid-toast); Blocking destructive confirmation (use @monok/solid-alert-dialog)
-- Targets: react/web (package, experimental); vue/web (package, experimental); react-native/ios (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/solid-notice-bar.manifest.json`
 
 ### @monok/solid-notification (Sculpted Solid Notification v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -1638,14 +1030,6 @@ Total Indexed Items: 266
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-scroll-edge.manifest.json`
 
-### @monok/solid-search-bar (Sculpted Solid Search Bar v0.2.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Clearable search field with shortcut hint badge, Escape-to-clear behavior, and IME-composition-safe Enter submission.
-- Use when: Header or catalog filtering bars needing quick clear and optional keyboard shortcut hints
-- Avoid when: Full command-execution overlays triggered globally via Cmd/Ctrl+K (use @monok/solid-command-palette)
-- Targets: react/web (package, experimental); vue/web (package, experimental)
-- Manifest: `manifests/solid-search-bar.manifest.json`
-
 ### @monok/solid-search-field (Sculpted Solid Search Field v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: A search field with a clear button, and Cancel while it is in use.
@@ -1773,14 +1157,6 @@ Total Indexed Items: 266
 - Avoid when: Top-level multi-route app navigation (use a router-backed NavigationBar or Sidebar); Binary on/off state toggles (use @monok/solid-switch)
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental); wc/web (package, preview)
 - Manifest: `manifests/solid-tabs.manifest.json`
-
-### @monok/solid-tag (Sculpted Solid Tag v0.2.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Compact pill tag / removable chip for active filters, selected keywords, and metadata labels.
-- Use when: Displaying removable filter tokens or concise categorical labels next to inputs and cards
-- Avoid when: Primary status indicators with semantic tones (use Badge) or pulsing active sessions (use @monok/solid-live-pill)
-- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental)
-- Manifest: `manifests/solid-tag.manifest.json`
 
 ### @monok/solid-textarea (Sculpted Solid Textarea v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -1918,14 +1294,6 @@ Total Indexed Items: 266
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/split-button.manifest.json`
 
-### @community/status-incident-card (Status Incident Card v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur service-status incident card with severity pill, affected services list, update timeline, subscribe CTA, and forced-colors mode.
-- Use when: Displaying live outages, maintenance notices, or incident updates on status pages
-- Avoid when: Single transient toast alerts or in-app inbox notifications (use @monok/solid-toast or @monok/notification-inbox)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/status-incident-card.manifest.json`
-
 ### @monok/step-queue (FIFO Step Queue v0.1.0)
 - Tier: `official` | License: `MIT`
 - Summary: Zero-DOM FIFO workflow step queue tracking pending/active/done/skipped/failed items with memoized snapshot arrays.
@@ -1933,38 +1301,6 @@ Total Indexed Items: 266
 - Avoid when: User-navigated wizard forms (use @monok/stepper-form)
 - Targets: react/web (package, experimental)
 - Manifest: `manifests/step-queue.manifest.json`
-
-### @monok/stepper-form (Stepper Form v0.2.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/stepper-form@1.0.0`
-- Summary: Stateful multi-step form progression controller tracking per-step validity, optional steps, dirtyStepIds, and furthestVisitedIndex with linear guards.
-- Use when: Onboarding, checkout, or configuration flows with per-step validation gating
-- Avoid when: Read-only progress indicator bars without interactive navigation (use @monok/solid-progress)
-- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/stepper-form.manifest.json`
-
-### @monok/stepper-nav (Stepper Navigation Bar v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur discrete step navigation bar with optional linear progression guard and disabled-step skipping.
-- Use when: Rendering horizontal onboarding or checkout step indicators with aria-current=step
-- Avoid when: Full multi-field wizard state machines with dirty tracking (use @monok/stepper-form)
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/stepper-nav.manifest.json`
-
-### @monok/steps-progress (Steps Progress v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Linear and non-linear StepsProgress indicator tracking step index, progress percentage, and completion callbacks inspired by @zag-js/steps.
-- Use when: Showing multi-step onboarding, checkout, or installation progress without coupling to form validation
-- Avoid when: Complex dirty/validity-gated forms (use @monok/stepper-form)
-- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/steps-progress.manifest.json`
-
-### @monok/sticky-header (Sticky Elevation Header v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur sticky header shell with asymmetric scroll hysteresis (enterPx > exitPx) preventing border/shadow flicker around thresholds, paired with read-only PermissionStatusPill.
-- Use when: Top toolbars or page headers that gain an inset hairline and elevation after scrolling
-- Avoid when: Translucent blurred headers in zero-blur Sculpted Solid apps
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/sticky-header.manifest.json`
 
 ### @monok/stopwatch (Stopwatch v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/stopwatch@1.0.0`
@@ -1974,22 +1310,6 @@ Total Indexed Items: 266
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental)
 - Manifest: `manifests/stopwatch.manifest.json`
 
-### @monok/buffered-streaming-text (BufferedStreamingText v0.2.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/streaming-buffer@1.0.0`
-- Summary: Reduced-motion-safe AI BufferedStreamingText display backed by a zero-DOM token-coalescing buffer controller (complementing static @monok/solid-ai-v2 StreamingText).
-- Use when: Rendering incremental LLM responses or agent log lines with prefers-reduced-motion support
-- Avoid when: Full rich-text WYSIWYG markdown editors (out of scope)
-- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/streaming-text.manifest.json`
-
-### @monok/table-and-positioner (Sortable DataTable & Floating Positioner v0.2.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/table-sort@1.0.0`
-- Summary: Deterministic nulls-last stable table sorting/pagination pipeline (@monok-ui/core ./table-sort) and RTL-aware collision-flipping floating positioner (./positioner), paired with React SortableDataTable and Vue MkSortableDataTable.
-- Use when: Sortable paginated tables with Shift-range selection and indeterminate select-all; Cross-platform tooltip/popover/menu collision flipping across Web, RN, and Mini-Programs
-- Avoid when: Spreadsheet formulas or multi-million-row charting grids
-- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios:fabric (package, experimental)
-- Manifest: `manifests/table-and-positioner.manifest.json`
-
 ### @monok/tag-input (Tokenized TagInput v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/tag-input@1.0.0`
 - Summary: IME-safe multi-value TagInput (@monok-ui/core ./tag-input) with delimiter/paste tokenization, case-insensitive deduplication, maxTags limit, and direct remove buttons across React and Vue.
@@ -1997,22 +1317,6 @@ Total Indexed Items: 266
 - Avoid when: Single-line plain text inputs or searchable option pickers (use Combobox)
 - Targets: react/web (package, experimental); vue/web (package, experimental)
 - Manifest: `manifests/tag-input.manifest.json`
-
-### @community/team-seat-meter (Team Seat Meter v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur team seat allocation meter displaying active seats, pending invites, available slots, optional per-seat pricing pill, stacked progress bar, RTL logical CSS, and forced-colors mode.
-- Use when: Showing workspace seat allocation and pending invitations inside SaaS billing and team settings screens
-- Avoid when: Per-endpoint API request quotas (use @community/api-rate-limit-card)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/team-seat-meter.manifest.json`
-
-### @monok/text-truncate (Text Truncate & Truncated ID v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM code-point-safe end and middle truncation helpers plus zero-blur TruncatedIdText preserving file extensions, commit SHAs, and API-key suffixes.
-- Use when: Rendering long UUIDs, hashes, or filenames where prefix and extension/suffix both matter
-- Avoid when: Multi-line collapsible body paragraphs (use ReadMore)
-- Targets: react/web (package, experimental); react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/text-truncate.manifest.json`
 
 ### @monok/time-field (Segmented TimeField v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/time-field@1.0.0`
@@ -2054,38 +1358,6 @@ Total Indexed Items: 266
 - Targets: react/web (package, experimental)
 - Manifest: `manifests/transfer.manifest.json`
 
-### @monok/undo-toast (Undo Toast v0.2.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/undo-toast@1.0.0`
-- Summary: Gmail/Linear-inspired undoable destructive-action toast with deferred commit deadline, explicit undo cancellation, and injectable clock.
-- Use when: Allowing users to cancel archive/delete operations within a short grace window
-- Avoid when: General informational toast queues without deferred commit semantics (use @monok/solid-toast)
-- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/undo-toast.manifest.json`
-
-### @monok/uni-app-sfc (uni-app Easycom SFCs & Zero-DOM Models v0.3.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-DOM uni-app & Mini-Program connector (@monok-ui/mp) with single <page-container> OverlayHost, IndexBar, CountDown, SwipeCell, Carousel, Picker, DateRange, NumberFormat, Selection, FormValidation, Wizard, Pagination, TagInput, RelativeTime, PasswordStrength, Callout, TimeField, SearchField, ColorSwatch, NavigationRail, RangeSlider, AngleSlider, GridList, Stopwatch, ShortcutRecorder, SplitButton, CountdownButton, DisclosureGroup, InlineConfirm, Marquee, ColorArea, SegmentGroup, JsonTree, CopyFeedback, StepsProgress, ScrollSpy, ActionBar, StickyHeader, BatchSelect, ByteFormat, TextTruncate, PrivacyMask, StepQueue, ChunkPager, RatioClamp, DurationFormat models, and easycom Vue 3 SFC templates.
-- Use when: Building uni-app WeChat Mini-Program, H5, or App-Vue apps without DOM APIs or global document portals
-- Avoid when: Browser-only React/Vue apps (use @monok-ui/react or @monok-ui/vue)
-- Targets: uni-app/mp-weixin-webview (package, experimental); uni-app/h5 (package, experimental)
-- Manifest: `manifests/uni-app-sfc.manifest.json`
-
-### @monok/unified-timer (Unified Timer v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Unified countdown and count-up Timer FSM with start/pause/resume/reset/restart, HH:MM:SS formatted parts, and injectable clock.
-- Use when: Building focus timers, SLA countdowns, or elapsed session timers with pause/resume controls
-- Avoid when: Simple static cooldown send buttons (use @monok/countdown-button)
-- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
-- Manifest: `manifests/unified-timer.manifest.json`
-
-### @community/usage-quota-bar (Usage Quota Bar v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Non-chart scalar quota progress bar (storage, API requests, seats) with warning/danger thresholds, billing cycle note, upgrade trigger, and forced-colors mode.
-- Use when: Showing single scalar plan limits or resource consumption inside billing/settings views
-- Avoid when: Multi-series time-series analytics or charting (out of scope for Monok UI)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/usage-quota-bar.manifest.json`
-
 ### @monok/waveform (Waveform v0.1.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/nocturne`
 - Summary: Seek bar drawn as the sound itself: a native range input over bars whose heights the app passes in.
@@ -2093,46 +1365,6 @@ Total Indexed Items: 266
 - Avoid when: Decoding audio files, zooming or editing regions (use an audio library such as wavesurfer.js); Choosing a number that is not a position in time (use a slider)
 - Targets: react/web (source, experimental)
 - Manifest: `manifests/waveform.manifest.json`
-
-### @monok/wc-primitives (Tier-2 Light DOM Web Components v0.4.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Tier-2 non-destructive Light DOM Web Components (incl. editable, empty-state, live-region, scroll-area, error-summary, kbd-shortcut, wizard, metric-tile, steps-bar, history-controls, meter, toolbar, breadcrumbs, tag-input, fieldset, reorder-list, read-more, password-strength, callout, time-field, search-field, color-swatch-picker, navigation-rail, range-slider, angle-slider, grid-list, stopwatch, shortcut-recorder, split-button, countdown-button, disclosure-group, inline-confirm, marquee, color-area, segment-group, json-tree, copy-feedback, steps-progress, scroll-spy, action-bar, sticky-header, stepper-nav, file-size, shortcut-chord, masked-value, queue-status, page-slice, quota-ratio, duration-badge) with zero Shadow DOM barriers for Svelte 5, SolidJS, Astro, Angular Hydration, and Vanilla HTML.
-- Use when: Integrating Sculpted Solid primitives into Svelte 5, SolidJS, Astro, Angular, or plain HTML without wrapper overhead
-- Avoid when: React or Vue applications where Tier-1 packages (@monok-ui/react, @monok-ui/vue) provide tighter ergonomics
-- Targets: wc/web:light-dom (package, experimental)
-- Manifest: `manifests/wc-primitives.manifest.json`
-
-### @community/webhook-delivery-row (Webhook Delivery Row v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Independent community zero-blur webhook delivery log row with HTTP status badge, latency readout, retry trigger, collapsible JSON payload preview, and forced-colors mode.
-- Use when: Inspecting webhook delivery attempts, retries, and response payloads in developer consoles
-- Avoid when: Generic activity timeline items without HTTP status or retry semantics (use @community/activity-feed-item)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/webhook-delivery-row.manifest.json`
-
-### @community/webhook-endpoint-card (Webhook Endpoint Card v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur webhook destination summary card showing truncated HTTPS endpoint URL, active/paused/failing pill, subscribed event count, optional last HTTP status code, RTL logical CSS, and forced-colors mode.
-- Use when: Listing registered webhook destinations and health status inside developer/integration dashboards
-- Avoid when: Individual delivery attempt logs (use @community/webhook-delivery-row) or signing secrets (use @community/webhook-secret-card)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/webhook-endpoint-card.manifest.json`
-
-### @community/webhook-retry-timeline (Webhook Retry Timeline v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-core-coupling webhook retry timeline listing attempt numbers, HTTP status codes, backoff delays, and timestamps.
-- Use when: Rendering outbound webhook retry diagnostics and delivery audit history
-- Avoid when: Computing retry backoff math (out of scope for Monok UI)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/webhook-retry-timeline.manifest.json`
-
-### @community/webhook-secret-card (Webhook Secret Card v0.1.0)
-- Tier: `community` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Zero-blur webhook signing secret card with masked preview, reveal/hide toggle, rotate action, last-rotated metadata, and forced-colors mode.
-- Use when: Displaying webhook signing secrets inside developer security settings
-- Avoid when: API key lists with multiple concurrent scopes/prefixes (use @community/api-key-row)
-- Targets: react/web (source, experimental); vue/web (source, experimental)
-- Manifest: `manifests/webhook-secret-card.manifest.json`
 
 ### @monok/wizard-history (Wizard & History State Contracts v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/wizard@1.0.0`

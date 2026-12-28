@@ -6,7 +6,7 @@ import {
   createStickyHeaderMachine,
   resolveStickyElevation,
 } from '@monok-ui/core';
-import { PermissionStatusPill, StickyElevationHeader } from '@monok-ui/react';
+import { PermissionStatusPill } from '@monok-ui/react';
 
 describe('Wave 54: StickyHeader Hysteresis, BatchSelect & PermissionStatusPill (MUI-P-274 / MUI-P-275)', () => {
   it('applies asymmetric scroll hysteresis to prevent sticky-header border flicker', () => {
@@ -56,11 +56,7 @@ describe('Wave 54: StickyHeader Hysteresis, BatchSelect & PermissionStatusPill (
     batch.destroy();
   });
 
-  it('renders StickyElevationHeader and PermissionStatusPill cleanly during SSR', () => {
-    const headerHtml = renderToStaticMarkup(
-      React.createElement(StickyElevationHeader, { scrollTop: 32, enterPx: 16, exitPx: 8 }, 'Title')
-    );
-    expect(headerHtml).toContain('data-elevated="true"');
+  it('renders PermissionStatusPill cleanly during SSR', () => {
 
     const pillHtml = renderToStaticMarkup(
       React.createElement(PermissionStatusPill, { capability: 'Camera', state: 'denied' })

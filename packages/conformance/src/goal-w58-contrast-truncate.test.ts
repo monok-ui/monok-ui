@@ -7,7 +7,7 @@ import {
   truncateEnd,
   truncateMiddle,
 } from '@monok-ui/core';
-import { ShortcutChordBadge, TruncatedIdText } from '@monok-ui/react';
+import { ShortcutChordBadge } from '@monok-ui/react';
 
 describe('Wave 58: TextTruncate, ShortcutMatch & Wave 58 Adapters (MUI-P-294 / MUI-P-295)', () => {
   it('truncates text cleanly from end and middle while preserving suffixes', () => {
@@ -26,15 +26,7 @@ describe('Wave 58: TextTruncate, ShortcutMatch & Wave 58 Adapters (MUI-P-294 / M
     expect(formatChordDisplay('Mod+Shift+K', false)).toBe('Ctrl+Shift+K');
   });
 
-  it('renders TruncatedIdText and ShortcutChordBadge cleanly during SSR', () => {
-    const idHtml = renderToStaticMarkup(
-      React.createElement(TruncatedIdText, {
-        value: '01948a9c-8b1f-7102-a3e1-98431b00f12e',
-        headChars: 8,
-        tailChars: 4,
-      })
-    );
-    expect(idHtml).toContain('01948a9c…f12e');
+  it('renders ShortcutChordBadge cleanly during SSR', () => {
 
     const chordHtml = renderToStaticMarkup(
       React.createElement(ShortcutChordBadge, { chord: 'Mod+K', isMac: false })

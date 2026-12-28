@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  Input,
-  type OnDestroy,
-} from '@angular/core';
-import { createStickyHeaderMachine } from '@monok-ui/core';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
 export type AngularPermissionState =
   | 'granted'
@@ -22,36 +16,6 @@ const STATE_LABEL: Record<AngularPermissionState, string> = {
   limited: 'Limited',
   unavailable: 'Unavailable',
 };
-
-@Component({
-  selector: 'mk-sticky-elevation-header',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <header
-      data-scope="sticky-header"
-      data-part="root"
-      [attr.data-elevated]="snapshot.elevated ? 'true' : 'false'"
-    >
-      <ng-content />
-    </header>
-  `,
-})
-export class MkStickyElevationHeaderComponent implements OnDestroy {
-  @Input() set scrollTop(value: number) {
-    this.machine.send({ type: 'SCROLL', scrollTop: value });
-  }
-
-  private readonly machine = createStickyHeaderMachine({ enterPx: 16, exitPx: 8 });
-
-  get snapshot() {
-    return this.machine.getSnapshot();
-  }
-
-  ngOnDestroy(): void {
-    this.machine.destroy();
-  }
-}
 
 @Component({
   selector: 'mk-permission-status-pill',

@@ -1,36 +1,6 @@
 'use client';
 
 import * as React from 'react';
-import { maskEmail, maskLast4, maskSecret } from '@monok-ui/core';
-
-export type MaskKind = 'last4' | 'email' | 'secret';
-
-export interface MaskedValueTextProps {
-  value: string;
-  kind?: MaskKind;
-  revealed?: boolean;
-  className?: string;
-}
-
-export function MaskedValueText({
-  value,
-  kind = 'secret',
-  revealed = false,
-  className,
-}: MaskedValueTextProps): React.ReactElement {
-  const display = revealed
-    ? value
-    : kind === 'last4'
-      ? maskLast4(value)
-      : kind === 'email'
-        ? maskEmail(value)
-        : maskSecret(value);
-  return (
-    <span data-scope="masked-value" data-part="root" data-kind={kind} className={className}>
-      {display}
-    </span>
-  );
-}
 
 export interface QueueStatusPillProps {
   completedCount: number;

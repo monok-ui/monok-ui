@@ -2,11 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
   MkActionSheet,
   MkCascader,
-  MkDataTable,
   MkFloatingDock,
   MkHoverCard,
   MkMentionInput,
-  MkSearchBar,
   MkTicketCard,
   MkToggleGroup,
   MkTour,
@@ -20,9 +18,7 @@ describe('MUI-P-043: Vue 3 Wave 9 full parity exports', () => {
     expect(MkCascader.name).toBe('MkCascader');
     expect(MkTour.name).toBe('MkTour');
     expect(MkHoverCard.name).toBe('MkHoverCard');
-    expect(MkSearchBar.name).toBe('MkSearchBar');
     expect(MkToggleGroup.name).toBe('MkToggleGroup');
-    expect(MkDataTable.name).toBe('MkDataTable');
     expect(MkFloatingDock.name).toBe('MkFloatingDock');
     expect(MkTicketCard.name).toBe('MkTicketCard');
     expect(MkActionSheet.name).toBe('MkActionSheet');

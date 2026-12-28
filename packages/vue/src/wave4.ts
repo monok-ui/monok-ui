@@ -56,49 +56,6 @@ export const MkCountDown = defineComponent({
   },
 });
 
-export const MkNoticeBar = defineComponent({
-  name: 'MkNoticeBar',
-  props: {
-    text: { type: String, required: true },
-    tone: { type: String as PropType<'info' | 'warning'>, default: 'info' },
-    closable: { type: Boolean, default: false },
-  },
-  emits: ['close'],
-  setup(props, { emit }) {
-    const dismissed = ref(false);
-    return () =>
-      dismissed.value
-        ? null
-        : h(
-            'div',
-            {
-              role: props.tone === 'warning' ? 'alert' : 'status',
-              'data-scope': 'notice-bar',
-              'data-part': 'root',
-              'data-tone': props.tone,
-            },
-            [
-              h('span', { 'aria-hidden': 'true' }, props.tone === 'warning' ? '!' : 'i'),
-              h('span', { style: { flex: '1', minWidth: 0 } }, props.text),
-              props.closable
-                ? h(
-                    'button',
-                    {
-                      type: 'button',
-                      'aria-label': 'Dismiss notice',
-                      onClick: () => {
-                        dismissed.value = true;
-                        emit('close');
-                      },
-                    },
-                    '×'
-                  )
-                : null,
-            ]
-          );
-  },
-});
-
 export const MkResult = defineComponent({
   name: 'MkResult',
   props: {

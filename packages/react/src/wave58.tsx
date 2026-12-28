@@ -1,27 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { formatChordDisplay, truncateMiddle } from '@monok-ui/core';
-
-export interface TruncatedIdTextProps {
-  value: string;
-  headChars?: number;
-  tailChars?: number;
-  className?: string;
-}
-
-export function TruncatedIdText({
-  value,
-  headChars = 6,
-  tailChars = 4,
-  className,
-}: TruncatedIdTextProps): React.ReactElement {
-  return (
-    <span data-scope="truncated-id" data-part="root" title={value} className={className}>
-      {truncateMiddle(value, headChars, tailChars)}
-    </span>
-  );
-}
+import { formatChordDisplay } from '@monok-ui/core';
 
 export interface ShortcutChordBadgeProps {
   chord: string;

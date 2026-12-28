@@ -343,27 +343,6 @@ export function CodeBlock({
   );
 }
 
-export function AspectRatio({
-  ratio = 16 / 9,
-  className,
-  children,
-}: {
-  ratio?: number;
-  className?: string;
-  children?: ReactNode;
-}) {
-  return (
-    <div
-      data-scope="aspect-ratio"
-      data-part="root"
-      className={className}
-      style={{ position: 'relative', width: '100%', aspectRatio: String(ratio > 0 ? ratio : 16 / 9), overflow: 'hidden' }}
-    >
-      {children}
-    </div>
-  );
-}
-
 export function PasswordInput({
   value,
   defaultValue = '',

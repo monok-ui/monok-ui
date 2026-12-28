@@ -1,13 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import {
-  createNotificationInboxMachine,
-  createStreamingBufferMachine,
-  type InboxFilter,
-  type NotificationInboxProps,
-  type StreamingBufferProps,
-} from '@monok-ui/core';
+import { createNotificationInboxMachine, type InboxFilter, type NotificationInboxProps } from '@monok-ui/core';
 import { useMachine } from './use-machine.js';
 
 export interface NotificationInboxComponentProps extends NotificationInboxProps {
@@ -114,51 +108,5 @@ export function NotificationInbox({
         </ul>
       )}
     </section>
-  );
-}
-
-export interface BufferedStreamingTextProps extends StreamingBufferProps {
-  text: string;
-  showCursor?: boolean;
-  className?: string;
-}
-
-/**
- * Reduced-motion-safe AI `BufferedStreamingText` display powered by `createStreamingBufferMachine`.
- */
-export function BufferedStreamingText({
-  text,
-  showCursor = true,
-  reducedMotion = false,
-  charsPerTick = 4,
-  className,
-}: BufferedStreamingTextProps): React.ReactElement {
-  const [snapshot, send] = useMachine(createStreamingBufferMachine, {
-    reducedMotion,
-    charsPerTick,
-  });
-
-  React.useEffect(() => {
-    send({ type: 'START' });
-    send({ type: 'PUSH', chunk: text });
-    if (reducedMotion) {
-      send({ type: 'COMPLETE' });
-    }
-  }, [text, reducedMotion, send]);
-
-  const rendered = snapshot.renderedText || (reducedMotion ? text : '');
-
-  return (
-    <span
-      data-scope="streaming-text"
-      data-part="root"
-      data-streaming={snapshot.isStreaming ? 'true' : undefined}
-      className={className}
-    >
-      {rendered}
-      {showCursor && snapshot.isStreaming && !reducedMotion ? (
-        <span data-part="cursor" aria-hidden="true" />
-      ) : null}
-    </span>
   );
 }

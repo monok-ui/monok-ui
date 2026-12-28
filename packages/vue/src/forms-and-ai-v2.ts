@@ -2,23 +2,6 @@ import { defineComponent, h, type PropType } from 'vue';
 import { MkBadge } from './primitives.js';
 export { MkRadioGroup, MkTextarea, type VueRadioOption } from './fields.js';
 
-export const MkTag = defineComponent({
-  name: 'MkTag',
-  props: {
-    removable: { type: Boolean, default: false },
-  },
-  emits: ['remove'],
-  setup(props, { slots, emit }) {
-    return () =>
-      h('span', { 'data-scope': 'tag', 'data-part': 'root' }, [
-        h('span', slots.default?.()),
-        props.removable
-          ? h('button', { type: 'button', 'aria-label': 'Remove tag', style: { border: 0, background: 'transparent', padding: 0, cursor: 'pointer', color: 'inherit' }, onClick: () => emit('remove') }, '×')
-          : null,
-      ]);
-  },
-});
-
 export const MkStreamingText = defineComponent({
   name: 'MkStreamingText',
   props: {

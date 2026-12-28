@@ -6,10 +6,7 @@ import {
   type OnDestroy,
   Output,
 } from '@angular/core';
-import {
-  createCopyFeedbackMachine,
-  createStepsProgressMachine,
-} from '@monok-ui/core';
+import { createCopyFeedbackMachine } from '@monok-ui/core';
 
 @Component({
   selector: 'mk-copy-feedback',
@@ -46,39 +43,6 @@ export class MkCopyFeedbackComponent implements OnDestroy {
 
   triggerCopy(): void {
     this.machine.send({ type: 'COPY_SUCCESS' });
-  }
-
-  ngOnDestroy(): void {
-    this.machine.destroy();
-  }
-}
-
-@Component({
-  selector: 'mk-steps-progress',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <section data-scope="steps-progress" data-part="root">
-      <div role="progressbar" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="snapshot.percent">
-        <span data-part="fill" [style.inline-size.%]="snapshot.percent"></span>
-      </div>
-      <span data-part="summary">{{ snapshot.step + 1 }} / {{ snapshot.count }}</span>
-    </section>
-  `,
-})
-export class MkStepsProgressComponent implements OnDestroy {
-  @Input() set count(v: number) {
-    this.machine.patchProps({ count: v });
-  }
-  @Output() stepChange = new EventEmitter<number>();
-
-  private readonly machine = createStepsProgressMachine({
-    count: 3,
-    onStepChange: (s) => this.stepChange.emit(s),
-  });
-
-  get snapshot() {
-    return this.machine.getSnapshot();
   }
 
   ngOnDestroy(): void {

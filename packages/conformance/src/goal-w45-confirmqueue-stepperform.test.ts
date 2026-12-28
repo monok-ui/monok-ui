@@ -1,11 +1,8 @@
-import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import {
   createConfirmQueueMachine,
   createStepperFormMachine,
 } from '@monok-ui/core';
-import { ConfirmQueueHost, StepperForm } from '@monok-ui/react';
 
 describe('Wave 45: ConfirmQueue, StepperForm & Wave 44 Adapters (MUI-P-232 / MUI-P-233)', () => {
   it('serializes ConfirmQueue items FIFO, deduplicates IDs, and resolves one at a time', () => {
@@ -92,19 +89,5 @@ describe('Wave 45: ConfirmQueue, StepperForm & Wave 44 Adapters (MUI-P-232 / MUI
     expect(form.getSnapshot().isComplete).toBe(false);
     expect(form.getSnapshot().dirtyStepIds).toEqual([]);
     form.destroy();
-
-    expect(
-      renderToStaticMarkup(React.createElement(ConfirmQueueHost, { items: [] }))
-    ).toBe('');
-    expect(
-      renderToStaticMarkup(
-        React.createElement(StepperForm, {
-          steps: [
-            { id: 'a', title: 'Step A', valid: true },
-            { id: 'b', title: 'Step B', valid: true },
-          ],
-        })
-      )
-    ).toContain('Step A');
   });
 });

@@ -1,11 +1,8 @@
-import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import {
   createInlineNoticeMachine,
   createUnifiedTimerMachine,
 } from '@monok-ui/core';
-import { InlineNotice, UnifiedTimer } from '@monok-ui/react';
 
 describe('Wave 49: UnifiedTimer, InlineNotice & Wave 49 Adapters (MUI-P-252 / MUI-P-253)', () => {
   it('supports countdown completion and pause/resume in UnifiedTimer', () => {
@@ -61,12 +58,5 @@ describe('Wave 49: UnifiedTimer, InlineNotice & Wave 49 Adapters (MUI-P-252 / MU
     expect(notice.getSnapshot().acknowledged).toBe(true);
     expect(onAcknowledge).toHaveBeenCalledTimes(1);
     notice.destroy();
-
-    expect(
-      renderToStaticMarkup(React.createElement(UnifiedTimer, { countdown: true, startMs: 65_000 }))
-    ).toContain('00:01:05');
-    expect(
-      renderToStaticMarkup(React.createElement(InlineNotice, { title: 'Synced 22 modules' }))
-    ).toContain('Synced 22 modules');
   });
 });

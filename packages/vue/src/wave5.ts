@@ -1,33 +1,4 @@
 import { defineComponent, h, type PropType } from 'vue';
-import { parseHexColor, pickReadableTextColor } from '@monok-ui/core';
-
-export const MkColorSwatch = defineComponent({
-  name: 'MkColorSwatch',
-  props: {
-    color: { type: String, required: true },
-    size: { type: Number, default: 24 },
-  },
-  setup(props) {
-    return () => {
-      const valid = parseHexColor(props.color) !== null;
-      return h('span', {
-        role: 'img',
-        'aria-label': `Color ${props.color}`,
-        'data-scope': 'color-swatch',
-        'data-part': 'root',
-        style: {
-          display: 'inline-flex',
-          width: `${props.size}px`,
-          height: `${props.size}px`,
-          borderRadius: '8px',
-          backgroundColor: valid ? props.color : 'transparent',
-          color: valid ? pickReadableTextColor(props.color) : undefined,
-          boxShadow: 'inset 0 0 0 1px rgba(17,19,24,0.16)',
-        },
-      });
-    };
-  },
-});
 
 export const MkStatistic = defineComponent({
   name: 'MkStatistic',

@@ -1,12 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import {
-  createCopyFeedbackMachine,
-  createStepsProgressMachine,
-  type CopyFeedbackProps,
-  type StepsProgressProps,
-} from '@monok-ui/core';
+import { createCopyFeedbackMachine, type CopyFeedbackProps } from '@monok-ui/core';
 import { useMachine } from './use-machine.js';
 
 export interface CopyFeedbackComponentProps extends CopyFeedbackProps {
@@ -49,49 +44,5 @@ export function CopyFeedback({
     >
       {snapshot.copied ? copiedLabel : snapshot.status === 'error' ? 'Retry' : idleLabel}
     </button>
-  );
-}
-
-export interface StepsProgressComponentProps extends StepsProgressProps {
-  labels?: readonly string[];
-  className?: string;
-}
-
-/**
- * Linear/non-linear `StepsProgress` indicator showing active index and percentage.
- */
-export function StepsProgress({
-  labels,
-  className,
-  ...machineProps
-}: StepsProgressComponentProps): React.ReactElement {
-  const [snapshot, send] = useMachine(createStepsProgressMachine, machineProps);
-
-  return (
-    <section
-      data-scope="steps-progress"
-      data-part="root"
-      data-completed={snapshot.isCompleted ? 'true' : undefined}
-      className={className}
-    >
-      <div
-        role="progressbar"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={snapshot.percent}
-        data-part="bar"
-      >
-        <span data-part="fill" style={{ inlineSize: `${snapshot.percent}%` }} />
-      </div>
-      <ol data-part="list">
-        {Array.from({ length: snapshot.count }, (_, idx) => (
-          <li key={idx} data-part="item" data-state={idx < snapshot.step ? 'done' : idx === snapshot.step ? 'current' : 'upcoming'}>
-            <button type="button" onClick={() => send({ type: 'GO_TO', step: idx })}>
-              {labels?.[idx] ?? `Step ${idx + 1}`}
-            </button>
-          </li>
-        ))}
-      </ol>
-    </section>
   );
 }

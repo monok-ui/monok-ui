@@ -5,7 +5,7 @@ import {
   createJsonTreeMachine,
   createSegmentGroupMachine,
 } from '@monok-ui/core';
-import { JsonTreeView, SegmentGroup } from '@monok-ui/react';
+import { JsonTreeView } from '@monok-ui/react';
 
 describe('Wave 48 Century Milestones: SegmentGroup, JsonTreeView & Wave 47 Adapters (MUI-P-245 / MUI-P-246)', () => {
   it('supports SegmentGroup RTL-mirrored arrow navigation and disabled skipping', () => {
@@ -45,14 +45,6 @@ describe('Wave 48 Century Milestones: SegmentGroup, JsonTreeView & Wave 47 Adapt
     tree.send({ type: 'COLLAPSE_ALL' });
     expect(tree.getSnapshot().visibleNodes.length).toBe(1);
     tree.destroy();
-
-    expect(
-      renderToStaticMarkup(
-        React.createElement(SegmentGroup, {
-          items: [{ value: 'a', label: 'Crisp' }],
-        })
-      )
-    ).toContain('Crisp');
     expect(
       renderToStaticMarkup(
         React.createElement(JsonTreeView, { data: { license: 'MIT' } })

@@ -1,15 +1,9 @@
-import React, { act } from 'react';
-import { createRoot } from 'react-dom/client';
-import { createSSRApp, h } from 'vue';
-import { renderToString } from 'vue/server-renderer';
 import { describe, expect, it } from 'vitest';
 import {
   computeFloatingPosition,
   nextSortState,
   sortAndPaginateRows,
 } from '@monok-ui/core';
-import { SortableDataTable } from '@monok-ui/react';
-import { MkSortableDataTable } from '@monok-ui/vue';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -70,50 +64,5 @@ describe('Wave 22: table-sort pipeline, floating positioner & SortableDataTable'
       rtl: true,
     });
     expect(rtl.x).toBe(120);
-  });
-
-  it('React SortableDataTable sorts columns and toggles row selection; Vue SSR renders cleanly', async () => {
-    const rows = [
-      { id: 'r1', name: 'Bravo', score: 30 },
-      { id: 'r2', name: 'Alpha', score: 10 },
-    ];
-    const cols = [
-      { id: 'name', header: 'Name', accessor: (r: typeof rows[number]) => r.name },
-      { id: 'score', header: 'Score', accessor: (r: typeof rows[number]) => r.score },
-    ];
-
-    const container = document.createElement('div');
-    document.body.appendChild(container);
-    const root = createRoot(container);
-    act(() => {
-      root.render(React.createElement(SortableDataTable<typeof rows[number]>, { rows, columns: cols, selectable: true }));
-    });
-
-    const sortBtn = Array.from(container.querySelectorAll('th button')).find((b) => b.textContent?.includes('Score')) as HTMLButtonElement;
-    act(() => {
-      sortBtn.click();
-    });
-    const firstRowText = container.querySelector('tbody tr')?.textContent ?? '';
-    expect(firstRowText).toContain('Alpha');
-    expect(container.querySelector('th[aria-sort="ascending"]')).toBeTruthy();
-
-    const selectAll = container.querySelector('thead input[type="checkbox"]') as HTMLInputElement;
-    act(() => {
-      selectAll.click();
-    });
-    expect(selectAll.checked).toBe(true);
-
-    const vueHtml = await renderToString(
-      createSSRApp({
-        render() {
-          return h(MkSortableDataTable, { rows, columns: cols as any });
-        },
-      })
-    );
-    expect(vueHtml).toContain('aria-sort="none"');
-    expect(vueHtml).toContain('Alpha');
-
-    act(() => root.unmount());
-    container.remove();
   });
 });

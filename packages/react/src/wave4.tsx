@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import React, { useEffect, useId, useState, type ReactNode } from 'react';
 import {
   createCountdownMachine,
   type CountdownProps as CoreCountdownProps,
@@ -38,49 +38,6 @@ export function CountDown({ className, intervalMs = 1000, ...coreProps }: CountD
     >
       {snapshot.formatted}
     </span>
-  );
-}
-
-export function NoticeBar({
-  text,
-  tone = 'info',
-  closable = false,
-  onClose,
-  className,
-}: {
-  text: ReactNode;
-  tone?: 'info' | 'warning';
-  closable?: boolean;
-  onClose?: () => void;
-  className?: string;
-}) {
-  const [dismissed, setDismissed] = useState(false);
-  if (dismissed) return null;
-
-  return (
-    <div
-      role={tone === 'warning' ? 'alert' : 'status'}
-      data-scope="notice-bar"
-      data-part="root"
-      data-tone={tone}
-      className={className}
-    >
-      <span aria-hidden="true">{tone === 'warning' ? '!' : 'i'}</span>
-      <span style={{ flex: 1, minWidth: 0 }}>{text}</span>
-      {closable ? (
-        <button
-          type="button"
-          aria-label="Dismiss notice"
-          onClick={() => {
-            setDismissed(true);
-            onClose?.();
-          }}
-          style={{ border: 0, background: 'transparent', cursor: 'pointer', color: 'inherit', padding: '0 4px' }}
-        >
-          ×
-        </button>
-      ) : null}
-    </div>
   );
 }
 

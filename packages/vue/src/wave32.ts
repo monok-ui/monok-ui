@@ -1,71 +1,7 @@
 import { defineComponent, h, type PropType } from 'vue';
-import {
-  createTimeFieldMachine,
-  getCalloutSemantics,
-  type CalloutTone,
-  type TimeSegment,
-} from '@monok-ui/core';
+import { createTimeFieldMachine, type TimeSegment } from '@monok-ui/core';
 import { isImeComposing } from '@monok-ui/dom';
 import { useMachine } from './use-machine.js';
-
-export const MkCallout = defineComponent({
-  name: 'MkCallout',
-  props: {
-    tone: { type: String as PropType<CalloutTone>, default: 'info' },
-    title: { type: String, default: undefined },
-  },
-  setup(props, { slots }) {
-    return () => {
-      const sem = getCalloutSemantics(props.tone);
-      return h(
-        'div',
-        {
-          role: sem.role,
-          'aria-live': sem.ariaLive,
-          'data-scope': 'callout',
-          'data-part': 'root',
-          'data-tone': sem.tone,
-        },
-        [
-          props.title ? h('div', { 'data-part': 'title' }, props.title) : null,
-          h('div', { 'data-part': 'body' }, slots.default?.()),
-        ]
-      );
-    };
-  },
-});
-
-export interface VueDataListItem {
-  id: string;
-  label: string;
-  value: string;
-}
-
-export const MkDataList = defineComponent({
-  name: 'MkDataList',
-  props: {
-    items: { type: Array as PropType<VueDataListItem[]>, required: true },
-    orientation: { type: String as PropType<'horizontal' | 'vertical'>, default: 'horizontal' },
-  },
-  setup(props) {
-    return () =>
-      h(
-        'dl',
-        {
-          'data-scope': 'data-list',
-          'data-part': 'root',
-          'data-orientation': props.orientation,
-          style: { margin: 0, display: 'grid', gap: '10px' },
-        },
-        props.items.map((item) =>
-          h('div', { key: item.id, 'data-part': 'item' }, [
-            h('dt', { 'data-part': 'label' }, item.label),
-            h('dd', { 'data-part': 'value', style: { margin: 0 } }, item.value),
-          ])
-        )
-      );
-  },
-});
 
 function pad2(n: number): string {
   return String(n).padStart(2, '0');

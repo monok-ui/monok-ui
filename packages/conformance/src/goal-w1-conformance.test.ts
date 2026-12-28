@@ -17,15 +17,12 @@ import {
   ChainOfThought,
   Combobox,
   CommandPalette,
-  DataTable,
   DropdownMenu,
   ModelPicker,
   MonokProvider,
   PromptComposer,
   RadioCardGroup,
-  SearchBar,
   StreamingText,
-  Tag,
   Textarea,
   ToastViewport,
   ToggleGroup,
@@ -254,7 +251,7 @@ describe('MUI-P-005: Vaul SheetSnap, Menu, Combobox, Calendar & AlertDialog', ()
 });
 
 describe('MUI-P-006 & MUI-P-007: Forms, DataTable & AI/Agent UI v2', () => {
-  it('renders Textarea, Tag, SearchBar, ToggleGroup, RadioCardGroup, sortable DataTable, and AI v2', async () => {
+  it('renders Textarea, ToggleGroup, RadioCardGroup, and AI v2', async () => {
     const container = document.createElement('div');
     document.body.appendChild(container);
     const root = createRoot(container);
@@ -266,8 +263,6 @@ describe('MUI-P-006 & MUI-P-007: Forms, DataTable & AI/Agent UI v2', () => {
         MonokProvider,
         null,
         React.createElement(Textarea, { defaultValue: 'Hi', maxLength: 10 }),
-        React.createElement(Tag, { removable: true }, 'MIT'),
-        React.createElement(SearchBar, { shortcutHint: '⌘K' }),
         React.createElement(ToggleGroup, {
           multiple: true,
           defaultValue: ['react'],
@@ -275,17 +270,6 @@ describe('MUI-P-006 & MUI-P-007: Forms, DataTable & AI/Agent UI v2', () => {
         }),
         React.createElement(RadioCardGroup, {
           items: [{ value: 'solid', title: 'Sculpted Solid' }, { value: 'glass', title: 'Liquid Glass' }],
-        }),
-        React.createElement(DataTable, {
-          rowKey: (r) => r.id,
-          rows: [
-            { id: 'b', name: 'Switch', count: 2 },
-            { id: 'a', name: 'Button', count: 1 },
-          ],
-          columns: [
-            { key: 'name', header: 'Name', sortable: true },
-            { key: 'count', header: 'Count', sortable: true },
-          ],
         }),
         React.createElement(StreamingText, { text: 'Streaming response...', streaming: true }),
         React.createElement(ApprovalBanner, {
@@ -310,14 +294,6 @@ describe('MUI-P-006 & MUI-P-007: Forms, DataTable & AI/Agent UI v2', () => {
     await act(async () => {
       root.render(React.createElement(Harness));
     });
-
-    // Click sortable Name header -> Button moves above Switch
-    const nameSortBtn = container.querySelector('[data-scope="data-table"] th button') as HTMLButtonElement;
-    await act(async () => {
-      nameSortBtn.click();
-    });
-    const firstRow = container.querySelector('[data-scope="data-table"] tbody tr td');
-    expect(firstRow?.textContent).toBe('Button');
 
     // Click Approve on ApprovalBanner
     const approveBtn = Array.from(container.querySelectorAll('[data-scope="approval-banner"] button')).pop() as HTMLButtonElement;

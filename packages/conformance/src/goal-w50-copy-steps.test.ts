@@ -5,7 +5,7 @@ import {
   createCopyFeedbackMachine,
   createStepsProgressMachine,
 } from '@monok-ui/core';
-import { CopyFeedback, StepsProgress } from '@monok-ui/react';
+import { CopyFeedback } from '@monok-ui/react';
 
 describe('Wave 50 Golden Milestone: CopyFeedback, StepsProgress & Wave 50 Adapters (MUI-P-257 / MUI-P-258)', () => {
   it('transitions CopyFeedback idle -> copied -> idle with injectable clock', () => {
@@ -51,8 +51,5 @@ describe('Wave 50 Golden Milestone: CopyFeedback, StepsProgress & Wave 50 Adapte
     expect(
       renderToStaticMarkup(React.createElement(CopyFeedback, { value: 'MIT' }))
     ).toContain('Copy');
-    expect(
-      renderToStaticMarkup(React.createElement(StepsProgress, { count: 4 }))
-    ).toContain('Step 1');
   });
 });

@@ -6,69 +6,7 @@ import {
   type OnDestroy,
   Output,
 } from '@angular/core';
-import {
-  createDisclosureGroupMachine,
-  createInlineConfirmMachine,
-} from '@monok-ui/core';
-
-@Component({
-  selector: 'mk-disclosure-group',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <div data-scope="disclosure-group" data-part="root">
-      @for (section of sections; track section.id) {
-        <div data-part="item" [attr.data-expanded]="snapshot.expandedIds.includes(section.id) ? 'true' : 'false'">
-          <button
-            type="button"
-            data-part="trigger"
-            [disabled]="snapshot.disabled"
-            [attr.aria-expanded]="snapshot.expandedIds.includes(section.id)"
-            (click)="toggle(section.id)"
-          >
-            {{ section.title }}
-          </button>
-          @if (snapshot.expandedIds.includes(section.id)) {
-            <div data-part="panel">{{ section.content }}</div>
-          }
-        </div>
-      }
-    </div>
-  `,
-})
-export class MkDisclosureGroupComponent implements OnDestroy {
-  @Input() set sections(v: Array<{ id: string; title: string; content: string }>) {
-    this._sections = v;
-    this.machine.patchProps({ itemIds: v.map((s) => s.id) });
-  }
-  get sections() {
-    return this._sections;
-  }
-  private _sections: Array<{ id: string; title: string; content: string }> = [];
-
-  @Input() set allowsMultipleExpanded(v: boolean) {
-    this.machine.patchProps({ allowsMultipleExpanded: v });
-  }
-  @Output() expandedChange = new EventEmitter<string[]>();
-
-  private readonly machine = createDisclosureGroupMachine({
-    itemIds: [],
-    allowsMultipleExpanded: true,
-    onExpandedChange: (ids) => this.expandedChange.emit(ids),
-  });
-
-  get snapshot() {
-    return this.machine.getSnapshot();
-  }
-
-  toggle(id: string): void {
-    this.machine.send({ type: 'TOGGLE', id });
-  }
-
-  ngOnDestroy(): void {
-    this.machine.destroy();
-  }
-}
+import { createInlineConfirmMachine } from '@monok-ui/core';
 
 @Component({
   selector: 'mk-inline-confirm',

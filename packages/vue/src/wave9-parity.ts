@@ -1,4 +1,4 @@
-import { computed, defineComponent, h, ref, type PropType } from 'vue';
+import { defineComponent, h, ref, type PropType } from 'vue';
 import {
   applyMentionReplacement,
   computeVirtualWindow,
@@ -10,7 +10,6 @@ import {
   type TourStepSpec,
   type TreeNodeSpec,
 } from '@monok-ui/core';
-import { isImeComposing } from '@monok-ui/dom';
 import { useMachine } from './use-machine.js';
 export { MkToggleGroup, type VueToggleOption } from './pickers.js';
 
@@ -89,62 +88,6 @@ export const MkTour = defineComponent({
         h('button', { type: 'button', onClick: () => send({ type: 'NEXT' }) }, snap.isLast ? '完成' : '下一步'),
       ]);
     };
-  },
-});
-
-export const MkSearchBar = defineComponent({
-  name: 'MkSearchBar',
-  props: {
-    modelValue: { type: String, default: '' },
-    placeholder: { type: String, default: '搜索…' },
-  },
-  emits: ['update:modelValue', 'submit'],
-  setup(props, { emit }) {
-    return () =>
-      h('div', { 'data-scope': 'input', 'data-part': 'field' }, [
-        h('input', {
-          type: 'search',
-          value: props.modelValue,
-          placeholder: props.placeholder,
-          'data-scope': 'input',
-          'data-part': 'control',
-          onInput: (e: Event) => emit('update:modelValue', (e.target as HTMLInputElement | null)?.value ?? ''),
-          onKeydown: (e: KeyboardEvent) => {
-            if (isImeComposing(e)) return;
-            if (e.key === 'Enter') emit('submit', props.modelValue);
-            else if (e.key === 'Escape' && props.modelValue) emit('update:modelValue', '');
-          },
-        }),
-      ]);
-  },
-});
-
-export const MkDataTable = defineComponent({
-  name: 'MkDataTable',
-  props: {
-    rows: { type: Array as PropType<Array<Record<string, unknown>>>, required: true },
-    columns: { type: Array as PropType<Array<{ key: string; header: string; sortable?: boolean }>>, required: true },
-  },
-  setup(props) {
-    const sortKey = ref<string | null>(null);
-    const sortDir = ref<'asc' | 'desc'>('asc');
-    const sorted = computed(() => {
-      if (!sortKey.value) return props.rows;
-      const key = sortKey.value;
-      return [...props.rows].sort((a, b) => {
-        const cmp = String(a[key] ?? '').localeCompare(String(b[key] ?? ''), undefined, { numeric: true });
-        return sortDir.value === 'asc' ? cmp : -cmp;
-      });
-    });
-    return () =>
-      h('table', { 'data-scope': 'data-table', 'data-part': 'root' }, [
-        h('thead', [h('tr', props.columns.map((c) => h('th', { key: c.key, 'data-scope': 'data-table', 'data-part': 'th' },
-          c.sortable
-            ? h('button', { type: 'button', onClick: () => { if (sortKey.value === c.key) sortDir.value = sortDir.value === 'asc' ? 'desc' : 'asc'; else { sortKey.value = c.key; sortDir.value = 'asc'; } } }, c.header)
-            : c.header
-        )))]),
-        h('tbody', sorted.value.map((r, i) => h('tr', { key: i }, props.columns.map((c) => h('td', { key: c.key, 'data-scope': 'data-table', 'data-part': 'td' }, String(r[c.key] ?? '')))))),
-      ]);
   },
 });
 

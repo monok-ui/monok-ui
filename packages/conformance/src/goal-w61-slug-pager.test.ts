@@ -1,8 +1,5 @@
-import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { computePageSlice } from '@monok-ui/core';
-import { PageSliceReadout } from '@monok-ui/react';
 
 describe('Wave 61: ChunkPager', () => {
   it('computes deterministic clamped page slices including empty and overflow pages', () => {
@@ -33,18 +30,5 @@ describe('Wave 61: ChunkPager', () => {
       rangeStart: 1,
       rangeEnd: 10,
     });
-  });
-
-  it('renders PageSliceReadout cleanly during SSR', () => {
-    expect(
-      renderToStaticMarkup(
-        React.createElement(PageSliceReadout, { total: 42, page: 2, pageSize: 10 })
-      )
-    ).toContain('11–20 of 42');
-    expect(
-      renderToStaticMarkup(
-        React.createElement(PageSliceReadout, { total: 0, page: 1, pageSize: 10 })
-      )
-    ).toContain('0 of 0');
   });
 });

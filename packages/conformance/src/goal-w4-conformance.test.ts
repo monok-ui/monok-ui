@@ -19,7 +19,6 @@ import {
   FormField,
   HoverCard,
   MonokProvider,
-  NoticeBar,
   Price,
   Result,
   Timeline,
@@ -30,7 +29,6 @@ import {
   MkCopyButton,
   MkCountDown,
   MkFormField,
-  MkNoticeBar,
   MkPrice,
   MkResult,
   MkTimeline,
@@ -143,7 +141,6 @@ describe('MUI-P-015: Wave 4 core machines', () => {
 describe('MUI-P-016: React & Vue Wave 4 components', () => {
   it('renders React Wave 4 suite cleanly and exports Vue parity components', async () => {
     expect(MkCountDown).toBeDefined();
-    expect(MkNoticeBar).toBeDefined();
     expect(MkResult).toBeDefined();
     expect(MkPrice).toBeDefined();
     expect(MkAvatarGroup).toBeDefined();
@@ -162,7 +159,6 @@ describe('MUI-P-016: React & Vue Wave 4 components', () => {
           MonokProvider,
           null,
           React.createElement(CountDown, { durationMs: 65_000, autoStart: false }),
-          React.createElement(NoticeBar, { text: 'Scheduled maintenance', tone: 'warning', closable: true }),
           React.createElement(Result, { status: 'success', title: 'Published' }),
           React.createElement(Price, { value: 1299.5, currency: '¥', decimals: 2 }),
           React.createElement(AvatarGroup, {

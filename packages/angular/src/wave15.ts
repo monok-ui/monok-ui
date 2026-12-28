@@ -6,7 +6,7 @@ import {
   Output,
   type OnDestroy,
 } from '@angular/core';
-import { createEditableMachine, type LivePoliteness } from '@monok-ui/core';
+import { createEditableMachine } from '@monok-ui/core';
 import { isImeComposing } from '@monok-ui/dom';
 import { createMachineSignal } from './machine-signal.js';
 
@@ -92,29 +92,6 @@ export class MkEditableComponent implements OnDestroy {
   ngOnDestroy(): void {
     this.ctrl.destroy();
   }
-}
-
-@Component({
-  selector: 'mk-live-region',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <div
-      data-scope="live-region"
-      data-part="root"
-      [attr.data-hidden]="visuallyHidden ? 'true' : null"
-      [attr.role]="politeness === 'assertive' ? 'alert' : 'status'"
-      [attr.aria-live]="politeness"
-      aria-atomic="true"
-    >
-      {{ message }}
-    </div>
-  `,
-})
-export class MkLiveRegionComponent {
-  @Input() message = '';
-  @Input() politeness: LivePoliteness = 'polite';
-  @Input() visuallyHidden = true;
 }
 
 export { MkEmptyStateComponent } from './display.js';

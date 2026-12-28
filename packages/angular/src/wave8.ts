@@ -99,33 +99,6 @@ export class MkPriceComponent {
 }
 
 @Component({
-  selector: 'mk-notice-bar',
-  standalone: true,
-  template: `
-    @if (!dismissed) {
-      <div [attr.role]="tone === 'warning' ? 'alert' : 'status'" data-scope="notice-bar" data-part="root" [attr.data-tone]="tone">
-        <span>{{ text }}</span>
-        @if (closable) {
-          <button type="button" aria-label="Dismiss notice" (click)="close()">×</button>
-        }
-      </div>
-    }
-  `,
-})
-export class MkNoticeBarComponent {
-  @Input() text = '';
-  @Input() tone: 'info' | 'warning' = 'info';
-  @Input() closable = false;
-  @Output() closed = new EventEmitter<void>();
-  dismissed = false;
-
-  close(): void {
-    this.dismissed = true;
-    this.closed.emit();
-  }
-}
-
-@Component({
   selector: 'mk-result',
   standalone: true,
   template: `
@@ -241,23 +214,6 @@ export class MkTreeViewComponent implements OnInit, OnChanges, OnDestroy {
   ngOnDestroy(): void {
     this._bridge?.destroy();
   }
-}
-
-@Component({
-  selector: 'mk-tag',
-  standalone: true,
-  template: `
-    <span data-scope="tag" data-part="root">
-      <ng-content></ng-content>
-      @if (removable) {
-        <button type="button" aria-label="Remove tag" (click)="removed.emit()">×</button>
-      }
-    </span>
-  `,
-})
-export class MkTagComponent {
-  @Input() removable = false;
-  @Output() removed = new EventEmitter<void>();
 }
 
 @Component({

@@ -1,12 +1,9 @@
-import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import {
   computeQuotaPercent,
   createDebounceQueryMachine,
   formatBytes,
 } from '@monok-ui/core';
-import { FileSizeLabel, StorageQuotaSummary } from '@monok-ui/react';
 
 describe('Wave 57: ByteFormat, DebounceQuery & StorageQuotaSummary (MUI-P-289 / MUI-P-290)', () => {
   it('formats SI and IEC byte sizes safely with finite and non-negative guards', () => {
@@ -42,21 +39,5 @@ describe('Wave 57: ByteFormat, DebounceQuery & StorageQuotaSummary (MUI-P-289 / 
     q.send({ type: 'CLEAR' });
     expect(commits).toEqual(['button', 'sheet', '']);
     q.destroy();
-  });
-
-  it('renders FileSizeLabel and StorageQuotaSummary cleanly during SSR', () => {
-    expect(
-      renderToStaticMarkup(React.createElement(FileSizeLabel, { bytes: 2048, standard: 'iec' }))
-    ).toContain('2.0 KiB');
-
-    const quota = renderToStaticMarkup(
-      React.createElement(StorageQuotaSummary, {
-        label: 'Cache',
-        usedBytes: 512,
-        totalBytes: 1024,
-      })
-    );
-    expect(quota).toContain('aria-valuenow="50"');
-    expect(quota).toContain('50%');
   });
 });

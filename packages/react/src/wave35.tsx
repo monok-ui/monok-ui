@@ -1,65 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import {
-  computeProgressCircle,
-  createDropZoneMachine,
-  type DropZoneProps,
-  type ProgressCircleInput,
-} from '@monok-ui/core';
-import { useMachine } from './use-machine.js';
-
-export interface DropZoneComponentProps extends DropZoneProps {
-  ariaLabel?: string;
-  className?: string;
-  children?: React.ReactNode;
-}
-
-/**
- * Nested-safe React Aria / Ark UI-inspired `DropZone` preventing child `dragleave` flicker.
- */
-export function DropZone({
-  ariaLabel = 'File drop zone',
-  className,
-  children,
-  ...machineProps
-}: DropZoneComponentProps): React.ReactElement {
-  const [snapshot, send] = useMachine(createDropZoneMachine, machineProps);
-
-  return (
-    <div
-      role="region"
-      aria-label={ariaLabel}
-      data-scope="drop-zone"
-      data-part="root"
-      data-dragging={snapshot.isDragging ? 'true' : undefined}
-      data-disabled={snapshot.disabled ? 'true' : undefined}
-      className={className}
-      onDragEnter={(e) => {
-        e.preventDefault();
-        send({ type: 'DRAG_ENTER' });
-      }}
-      onDragOver={(e) => {
-        e.preventDefault();
-      }}
-      onDragLeave={(e) => {
-        e.preventDefault();
-        send({ type: 'DRAG_LEAVE' });
-      }}
-      onDrop={(e) => {
-        e.preventDefault();
-        const files = Array.from(e.dataTransfer?.files ?? []).map((f) => ({
-          name: f.name,
-          type: f.type,
-          size: f.size,
-        }));
-        send({ type: 'DROP', files });
-      }}
-    >
-      {children}
-    </div>
-  );
-}
+import { computeProgressCircle, type ProgressCircleInput } from '@monok-ui/core';
 
 export interface ProgressCircleComponentProps extends ProgressCircleInput {
   ariaLabel?: string;

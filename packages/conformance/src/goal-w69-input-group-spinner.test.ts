@@ -2,10 +2,10 @@ import { describe, expect, it, vi } from 'vitest';
 import { createInputGroupMachine, createSpinnerMachine } from '@monok-ui/core';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { InputGroup, Spinner } from '@monok-ui/react';
+import { Spinner } from '@monok-ui/react';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
-import { MkInputGroup, MkSpinner } from '@monok-ui/vue';
+import { MkSpinner } from '@monok-ui/vue';
 
 describe('Wave 69: InputGroup & delayed Spinner', () => {
   it('InputGroup manages focus, clear eligibility, disabled/readOnly guards, and controlled value', () => {
@@ -60,17 +60,14 @@ describe('Wave 69: InputGroup & delayed Spinner', () => {
     }
   });
 
-  it('renders SSR-safe React and Vue markup for InputGroup and Spinner', async () => {
+  it('renders SSR-safe React and Vue markup for Spinner', async () => {
     const reactHtml = renderToStaticMarkup(
       React.createElement(
         React.Fragment,
         null,
-        React.createElement(InputGroup, { defaultValue: 'monok', clearable: true, prefix: 'https://', 'aria-label': 'Domain' }),
         React.createElement(Spinner, { label: 'Loading data' }),
       ),
     );
-    expect(reactHtml).toContain('data-scope="input-group"');
-    expect(reactHtml).toContain('https://');
     expect(reactHtml).toContain('role="status"');
     expect(reactHtml).toContain('Loading data');
 
@@ -78,12 +75,10 @@ describe('Wave 69: InputGroup & delayed Spinner', () => {
       createSSRApp({
         render: () =>
           h('div', [
-            h(MkInputGroup, { defaultValue: 'monok', clearable: true }, { prefix: () => 'https://' }),
             h(MkSpinner, { label: 'Loading data' }),
           ]),
       }),
     );
-    expect(vueHtml).toContain('data-scope="input-group"');
     expect(vueHtml).toContain('role="status"');
   });
 });

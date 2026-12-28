@@ -5,7 +5,7 @@ import {
   createDisclosureGroupMachine,
   createInlineConfirmMachine,
 } from '@monok-ui/core';
-import { DisclosureGroup, InlineConfirm } from '@monok-ui/react';
+import { InlineConfirm } from '@monok-ui/react';
 
 describe('Wave 44: DisclosureGroup, InlineConfirm & Wave 43 Adapters (MUI-P-227 / MUI-P-228)', () => {
   it('supports DisclosureGroup single vs multiple expanded modes', () => {
@@ -59,15 +59,6 @@ describe('Wave 44: DisclosureGroup, InlineConfirm & Wave 43 Adapters (MUI-P-227 
     expect(confirm.getSnapshot().phase).toBe('confirmed');
     expect(onConfirm).toHaveBeenCalledTimes(1);
     confirm.destroy();
-
-    expect(
-      renderToStaticMarkup(
-        React.createElement(DisclosureGroup, {
-          sections: [{ id: 's1', title: 'Security', content: 'MIT licensed' }],
-          defaultExpandedIds: ['s1'],
-        })
-      )
-    ).toContain('MIT licensed');
     expect(
       renderToStaticMarkup(React.createElement(InlineConfirm, { idleLabel: 'Revoke' }))
     ).toContain('Revoke');

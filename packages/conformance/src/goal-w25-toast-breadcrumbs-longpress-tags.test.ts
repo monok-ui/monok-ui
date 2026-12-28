@@ -10,8 +10,8 @@ import {
   createToastQueueMachine,
   enqueuePromiseToast,
 } from '@monok-ui/core';
-import { Breadcrumbs, Fieldset, TagInput } from '@monok-ui/react';
-import { MkBreadcrumbs, MkFieldset, MkTagInput } from '@monok-ui/vue';
+import { TagInput } from '@monok-ui/react';
+import { MkTagInput } from '@monok-ui/vue';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -116,46 +116,24 @@ describe('Wave 25: Toast promise/dedupe, Breadcrumbs, LongPress, Fieldset & TagI
     tags.destroy();
   });
 
-  it('renders React DOM (IME-safe TagInput, Breadcrumbs, Fieldset) and Vue SSR cleanly', async () => {
+  it('renders TagInput in React and in Vue SSR', async () => {
     const container = document.createElement('div');
     document.body.appendChild(container);
     const root = createRoot(container);
 
     act(() => {
-      root.render(
-        React.createElement(
-          React.Fragment,
-          null,
-          React.createElement(Breadcrumbs, {
-            items: [
-              { id: 'home', label: 'Home', href: '/' },
-              { id: 'cur', label: 'Settings' },
-            ],
-          }),
-          React.createElement(Fieldset, {
-            legend: 'Notifications',
-            description: 'Choose delivery channels',
-            children: React.createElement(TagInput, { defaultTags: ['email'] }),
-          })
-        )
-      );
+      root.render(React.createElement(TagInput, { defaultTags: ['email'] }));
     });
 
-    expect(container.querySelector('[aria-current="page"]')?.textContent).toBe('Settings');
-    expect(container.querySelector('legend')?.textContent).toBe('Notifications');
     expect(container.querySelector('button[aria-label="Remove email"]')).toBeTruthy();
 
     const vueHtml = await renderToString(
       createSSRApp({
         render() {
-          return h('div', [
-            h(MkBreadcrumbs, { items: [{ id: 'a', label: 'A', href: '/' }, { id: 'b', label: 'B' }] }),
-            h(MkFieldset, { legend: 'Group' }, { default: () => h(MkTagInput, { defaultTags: ['ui'] }) }),
-          ]);
+          return h(MkTagInput, { defaultTags: ['ui'] });
         },
       })
     );
-    expect(vueHtml).toContain('aria-current="page"');
     expect(vueHtml).toContain('Remove ui');
 
     act(() => root.unmount());

@@ -42,7 +42,7 @@ Every manifest in `registry/manifests/*.manifest.json` conforms to `MonokManifes
 | Field | Required | Rules |
 | :--- | :---: | :--- |
 | `schemaVersion` | Yes | Must be `"1"`. |
-| `id` | Yes | Scoped lowercase ID matching `^@[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*$` (e.g., `@community/metric-tile`). |
+| `id` | Yes | Scoped lowercase ID matching `^@[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*$` (e.g., `@community/my-card`). |
 | `name` | Yes | Human-readable non-empty display name. |
 | `version` | Yes | Valid SemVer string (e.g., `"0.1.0"`). |
 | `kind` | Yes | One of `"component"`, `"design-pack"`, `"behavior-contract"`, `"native-service"`. |
@@ -130,17 +130,16 @@ pnpm --filter @monok-ui/cli exec tsx src/bin.ts add @community/my-card --dry-run
 
 If you add a new manifest with `distribution: "package"`, also run [`scripts/verify-registry-exports.ts`](../scripts/verify-registry-exports.ts), which checks exports, built artifacts, version ranges against this repository, and the `ACCEPTED` maturity list. To regenerate the registry index (when permitted for full PRs), run [`scripts/build-registry-index.ts`](../scripts/build-registry-index.ts). No package is published on npm yet; outside this repository, `monok` and `monok-mcp` read the registry copy shipped inside `@monok-ui/registry-schema`.
 
-## 6. Reference Community Templates
+## 6. Example to Follow
 
-Model new submissions on these three `@community/*` reference manifests:
+The Nocturne components show the expected quality. Start with [`waveform.manifest.json`](../registry/manifests/waveform.manifest.json) and its [source](../registry/sources/nocturne/react-web/Waveform.tsx):
 
-| Template | Targets | Highlights |
-| :--- | :--- | :--- |
-| [`flight-card.manifest.json`](../registry/manifests/flight-card.manifest.json) (`@community/flight-card`) | `react/web` (`experimental`), `react-native/ios` Fabric (`experimental`) | Multi-platform consumer mobile card demonstrating optional `haptics` native capability with `requiresNativeRebuild: false` and graceful fallback documentation. |
-| [`ai-status-card.manifest.json`](../registry/manifests/ai-status-card.manifest.json) (`@community/ai-status-card`) | `react/web` (`experimental`), `vue/web` (`experimental`) | AI-agent run status card sharing a single CSS stylesheet (`ai-status-card.css`) across React and Vue with `aria-live` status announcements, RTL logical CSS, and forced-colors mode. |
-| [`metric-tile.manifest.json`](../registry/manifests/metric-tile.manifest.json) (`@community/metric-tile`) | `react/web` (`experimental`), `vue/web` (`experimental`) | KPI summary tile with tabular numerals, trend indicator, shared stylesheet (`metric-tile.css`), zero charting engine, and zero coupling to `@monok-ui/core`. |
+- It has a look of its own and needs only React.
+- Its styles use their own class names, so it changes nothing else in the app.
+- It works with keyboard, touch and screen readers, and in forced colors.
+- `useWhen` and `avoidWhen` say plainly when it fits and when it does not.
 
-Notice how each template keeps `"kind": "component"`, `"license": "MIT"`, clear `useWhen`/`avoidWhen` guidance (explicitly documenting out-of-scope features like charting engines), and zero references to `@monok-ui/core`.
+What the market accepts is in the [proposal](../.agents/notes/proposed/architecture/2026-12-28-collections-and-component-market.md).
 
 ## 7. Pull Request Checklist
 

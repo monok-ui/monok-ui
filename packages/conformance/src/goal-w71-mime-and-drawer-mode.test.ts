@@ -1,11 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createDrawerModeMachine } from '@monok-ui/core';
-import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
-import { ResponsiveOverlayFrame } from '@monok-ui/react';
-import { createSSRApp, h } from 'vue';
-import { renderToString } from 'vue/server-renderer';
-import { MkResponsiveOverlayFrame } from '@monok-ui/vue';
 
 describe('Wave 71: Responsive Drawer/Dialog mode', () => {
   it('switches presentation between drawer and dialog while preserving open, modality, and reducedMotion', () => {
@@ -49,30 +43,5 @@ describe('Wave 71: Responsive Drawer/Dialog mode', () => {
     m.replaceProps({ open: true, viewportWidth: 1280, breakpointPx: 768 });
     m.send({ type: 'CLOSE' });
     expect(m.getSnapshot().open).toBe(true);
-  });
-
-  it('renders SSR-safe React and Vue markup for ResponsiveOverlayFrame', async () => {
-    const reactHtml = renderToStaticMarkup(
-      React.createElement(
-        ResponsiveOverlayFrame,
-        { open: true, viewportWidth: 390, title: 'Filters' },
-        React.createElement('p', null, 'Body'),
-      ),
-    );
-    expect(reactHtml).toContain('data-presentation="drawer"');
-    expect(reactHtml).toContain('aria-modal="true"');
-
-    const vueHtml = await renderToString(
-      createSSRApp({
-        render: () =>
-          h(
-            MkResponsiveOverlayFrame,
-            { open: true, viewportWidth: 1280, modality: 'non-modal', title: 'Inspector' },
-            { default: () => h('p', 'Body') },
-          ),
-      }),
-    );
-    expect(vueHtml).toContain('data-presentation="dialog"');
-    expect(vueHtml).not.toContain('aria-modal');
   });
 });

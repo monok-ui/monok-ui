@@ -297,10 +297,6 @@
       "types": "./dist/wave20-hooks.d.ts",
       "import": "./dist/wave20-hooks.js"
     },
-    "./wave22": {
-      "types": "./dist/wave22.d.ts",
-      "import": "./dist/wave22.js"
-    },
     "./wave24": {
       "types": "./dist/wave24.d.ts",
       "import": "./dist/wave24.js"
@@ -357,10 +353,6 @@
       "types": "./dist/wave43.d.ts",
       "import": "./dist/wave43.js"
     },
-    "./wave44": {
-      "types": "./dist/wave44.d.ts",
-      "import": "./dist/wave44.js"
-    },
     "./wave45": {
       "types": "./dist/wave45.d.ts",
       "import": "./dist/wave45.js"
@@ -372,10 +364,6 @@
     "./wave47": {
       "types": "./dist/wave47.d.ts",
       "import": "./dist/wave47.js"
-    },
-    "./wave49": {
-      "types": "./dist/wave49.d.ts",
-      "import": "./dist/wave49.js"
     },
     "./wave50": {
       "types": "./dist/wave50.d.ts",
@@ -393,14 +381,6 @@
       "types": "./dist/wave54.d.ts",
       "import": "./dist/wave54.js"
     },
-    "./wave56": {
-      "types": "./dist/wave56.d.ts",
-      "import": "./dist/wave56.js"
-    },
-    "./wave57": {
-      "types": "./dist/wave57.d.ts",
-      "import": "./dist/wave57.js"
-    },
     "./wave58": {
       "types": "./dist/wave58.d.ts",
       "import": "./dist/wave58.js"
@@ -408,22 +388,6 @@
     "./wave60": {
       "types": "./dist/wave60.d.ts",
       "import": "./dist/wave60.js"
-    },
-    "./wave61": {
-      "types": "./dist/wave61.d.ts",
-      "import": "./dist/wave61.js"
-    },
-    "./wave62": {
-      "types": "./dist/wave62.d.ts",
-      "import": "./dist/wave62.js"
-    },
-    "./wave63": {
-      "types": "./dist/wave63.d.ts",
-      "import": "./dist/wave63.js"
-    },
-    "./wave64": {
-      "types": "./dist/wave64.d.ts",
-      "import": "./dist/wave64.js"
     },
     "./wave67": {
       "types": "./dist/wave67.d.ts",

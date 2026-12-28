@@ -1,8 +1,5 @@
-import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { createScrollLockManager, createStepperNavMachine } from '@monok-ui/core';
-import { StepperNavBar } from '@monok-ui/react';
 
 describe('Wave 56: ScrollLock Leases & StepperNav (MUI-P-284 / MUI-P-285)', () => {
   it('prevents nested overlays from prematurely unlocking document scroll', () => {
@@ -43,15 +40,5 @@ describe('Wave 56: ScrollLock Leases & StepperNav (MUI-P-284 / MUI-P-285)', () =
     expect(nav.getSnapshot().currentId).toBe('s2');
     expect(nav.getSnapshot().progressPercent).toBe(50);
     nav.destroy();
-
-    const html = renderToStaticMarkup(
-      React.createElement(StepperNavBar, {
-        steps: [
-          { id: 'a', label: 'Start' },
-          { id: 'b', label: 'Finish' },
-        ],
-      })
-    );
-    expect(html).toContain('aria-current="step"');
   });
 });

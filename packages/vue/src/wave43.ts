@@ -1,50 +1,6 @@
-import { computed, defineComponent, h, type PropType } from 'vue';
-import {
-  createDisclosureGroupMachine,
-  createInlineConfirmMachine,
-} from '@monok-ui/core';
+import { defineComponent, h } from 'vue';
+import { createInlineConfirmMachine } from '@monok-ui/core';
 import { useMachine } from './use-machine.js';
-
-export const MkDisclosureGroup = defineComponent({
-  name: 'MkDisclosureGroup',
-  props: {
-    sections: {
-      type: Array as PropType<Array<{ id: string; title: string; content: string }>>,
-      required: true,
-    },
-    allowsMultipleExpanded: { type: Boolean, default: true },
-    disabled: { type: Boolean, default: false },
-  },
-  emits: ['expandedChange'],
-  setup(props, { emit }) {
-    const itemIds = computed(() => props.sections.map((s) => s.id));
-    const { snapshot, send } = useMachine(createDisclosureGroupMachine, () => ({
-      itemIds: itemIds.value,
-      allowsMultipleExpanded: props.allowsMultipleExpanded,
-      disabled: props.disabled,
-      onExpandedChange: (ids: string[]) => emit('expandedChange', ids),
-    }));
-
-    return () =>
-      h(
-        'div',
-        { 'data-scope': 'disclosure-group', 'data-part': 'root' },
-        props.sections.map((section) => {
-          const expanded = snapshot.value.expandedIds.includes(section.id);
-          return h('div', { key: section.id, 'data-part': 'item', 'data-expanded': expanded ? 'true' : 'false' }, [
-            h('button', {
-              type: 'button',
-              'data-part': 'trigger',
-              disabled: snapshot.value.disabled,
-              'aria-expanded': expanded,
-              onClick: () => send({ type: 'TOGGLE', id: section.id }),
-            }, section.title),
-            expanded ? h('div', { 'data-part': 'panel' }, section.content) : null,
-          ]);
-        })
-      );
-  },
-});
 
 export const MkInlineConfirm = defineComponent({
   name: 'MkInlineConfirm',

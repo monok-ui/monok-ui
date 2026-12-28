@@ -6,12 +6,7 @@ import {
   type OnDestroy,
   Output,
 } from '@angular/core';
-import {
-  createNotificationInboxMachine,
-  createStreamingBufferMachine,
-  type InboxFilter,
-  type NotificationItem,
-} from '@monok-ui/core';
+import { createNotificationInboxMachine, type InboxFilter, type NotificationItem } from '@monok-ui/core';
 
 @Component({
   selector: 'mk-notification-inbox',
@@ -81,37 +76,6 @@ export class MkNotificationInboxComponent implements OnDestroy {
 
   archive(id: string): void {
     this.machine.send({ type: 'ARCHIVE', id });
-  }
-
-  ngOnDestroy(): void {
-    this.machine.destroy();
-  }
-}
-
-@Component({
-  selector: 'mk-buffered-streaming-text',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <span data-scope="streaming-text" data-part="root" [attr.data-streaming]="snapshot.isStreaming ? 'true' : null">
-      {{ snapshot.renderedText }}
-    </span>
-  `,
-})
-export class MkBufferedStreamingTextComponent implements OnDestroy {
-  @Input() set reducedMotion(v: boolean) {
-    this.machine.patchProps({ reducedMotion: v });
-  }
-  @Input() set text(v: string) {
-    this.machine.send({ type: 'START' });
-    this.machine.send({ type: 'PUSH', chunk: v });
-    this.machine.send({ type: 'COMPLETE' });
-  }
-
-  private readonly machine = createStreamingBufferMachine();
-
-  get snapshot() {
-    return this.machine.getSnapshot();
   }
 
   ngOnDestroy(): void {
