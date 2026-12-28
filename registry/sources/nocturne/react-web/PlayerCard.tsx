@@ -17,17 +17,21 @@ const defaultLabels = {
 };
 
 export interface PlayerCardProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title' | 'children'> {
+  /** Title of the track. */
   title: string;
   /** Second line, such as artist and album. */
   subtitle?: string;
   /** An image, usually with an empty `alt`, because the title is next to it. */
   cover: React.ReactNode;
+  /** Whether the track plays now. */
   playing: boolean;
+  /** Called when play or pause is pressed. */
   onPlayingChange: (playing: boolean) => void;
   /** Position in seconds. */
   position: number;
   /** Length in seconds. */
   duration: number;
+  /** Called with the new position in seconds, also while dragging. */
   onSeek: (seconds: number) => void;
   /** Bar heights from 0 to 1. See `Waveform`. */
   peaks: readonly number[];
@@ -35,7 +39,7 @@ export interface PlayerCardProps extends Omit<React.HTMLAttributes<HTMLElement>,
   onPrevious?: () => void;
   /** Shows the button for the next track. */
   onNext?: () => void;
-  /** Texts, for other languages. */
+  /** Texts for other languages: `nowPlaying`, `play`, `pause`, `previous`, `next` and `seek`. */
   labels?: Partial<typeof defaultLabels>;
 }
 

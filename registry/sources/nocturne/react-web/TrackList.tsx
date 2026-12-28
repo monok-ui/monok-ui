@@ -7,8 +7,11 @@ import './nocturne.css';
 import './track-list.css';
 
 export interface Track {
+  /** Identifies the track. */
   id: string;
+  /** Title of the track. */
   title: string;
+  /** Second line, such as the artist. */
   artist: string;
   /** Length in seconds. */
   duration: number;
@@ -26,7 +29,7 @@ export interface TrackListProps extends Omit<React.HTMLAttributes<HTMLUListEleme
   playing?: boolean;
   /** Called with the id of the pressed track. For the current one, play or pause it. */
   onTrackPress: (id: string) => void;
-  /** Texts for screen readers, for other languages. */
+  /** Texts for screen readers in other languages: `play` and `pause`. */
   labels?: Partial<typeof defaultLabels>;
 }
 

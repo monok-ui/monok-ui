@@ -34,7 +34,7 @@
         {
           "source": "sources/nocturne/react-web/PlayerCard.tsx",
           "target": "src/components/monok/nocturne/PlayerCard.tsx",
-          "sha256": "ec9328d4cfecfc55195a5e1d8868b1606cb0fa918079c5067c130c5445a71900"
+          "sha256": "6c7778a5d7a65fb6b0312a2030cb11fd8397cdc566ca9e542710ed8dd86ba583"
         },
         {
           "source": "sources/nocturne/react-web/player-card.css",
