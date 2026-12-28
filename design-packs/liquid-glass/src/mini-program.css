@@ -1584,7 +1584,17 @@
   border-bottom: 0;
 }
 [data-scope="table"][data-part="sort-button"] {
+  position: relative;
   min-height: 32px;
+}
+/* 44 to press. */
+[data-scope="table"][data-part="sort-button"]::after {
+  position: absolute;
+  top: -6px;
+  right: 0;
+  bottom: -6px;
+  left: 0;
+  content: "";
 }
 [data-scope="table"][data-part="sort-button"][data-pressed="true"] {
   background: var(--mk-glass-well);

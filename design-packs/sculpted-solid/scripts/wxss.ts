@@ -3,7 +3,7 @@ import postcss, { type AtRule, type Container } from 'postcss';
 /** Browser-only conditions. Mini-programs have no pointer hover, forced colors or contrast setting. */
 const DROPPED_MEDIA = /forced-colors|prefers-contrast|hover\s*:|prefers-reduced-transparency/;
 /** Parts of a selector that mini-program components cannot match. */
-const UNSUPPORTED = /[[\]*]|:has\(|:hover|:focus|:is\(|:where\(|:dir\(|::-webkit-|::placeholder|(?:^|[\s>+~])[a-z]/i;
+const UNSUPPORTED = /[[\]*]|:has\(|:hover|:focus|:is\(|:where\(|:dir\(|::-(?:webkit|moz)-|::placeholder|(?:^|[\s>+~])[a-z]/i;
 
 const word = (value: string) => value.replace(/[^\w-]/g, '-');
 

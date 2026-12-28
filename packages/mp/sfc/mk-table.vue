@@ -176,12 +176,12 @@ const body = computed(() =>
 
 function onSort(columnId: string) {
   const next = nextSortState(sorting.value, columnId);
-  ownSort.value = next;
+  if (props.sort === undefined) ownSort.value = next;
   emit('update:sort', next);
 }
 
 function select(next: string[]) {
-  ownSelected.value = next;
+  if (props.selectedKeys === undefined) ownSelected.value = next;
   emit('update:selectedKeys', next);
 }
 const onToggleAll = (checked: boolean | 'indeterminate') =>

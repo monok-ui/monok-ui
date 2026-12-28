@@ -17,8 +17,9 @@
         <text :class="part('file-upload', 'size')">{{ formatFileSize(file.size, theme.locale) }}</text>
         <view
           :class="part('file-upload', 'remove', { disabled })"
-          hover-class="mk-pressed"
+          :hover-class="disabled ? 'none' : 'mk-pressed'"
           role="button"
+          :aria-disabled="disabled"
           :aria-label="formatMessage(theme.messages.removeItem, { label: file.name })"
           @tap="send({ type: 'REMOVE_FILE', id: file.id })"
         >
@@ -152,7 +153,7 @@ function openPicker(count: number): MkUploadFile[] | Promise<MkUploadFile[]> {
 }
 
 function describe(file: MkUploadFile & { lastModified?: number; time?: number }): FileDescriptor {
-  const name = file.name || file.path.split('/').pop() || file.path;
+  const name = file.name || file.path?.split('/').pop() || 'file';
   const kind = file.type ?? '';
   const descriptor = {
     // The same file chosen twice counts once.

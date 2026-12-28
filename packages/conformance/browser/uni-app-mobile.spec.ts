@@ -285,10 +285,10 @@ test('AlertDialog keeps the question open until its action works', async ({ page
   await expect(log(page)).toHaveText('true:|false:close-trigger|true:|confirm|failed|confirm|false:programmatic');
 });
 
-async function hold(page: Page, text: string): Promise<void> {
+async function hold(page: Page, text: string, x = 60): Promise<void> {
   const box = (await page.getByText(text).boundingBox())!;
   const client = await page.context().newCDPSession(page);
-  const touchPoints = [{ x: box.x + 60, y: box.y + box.height / 2 }];
+  const touchPoints = [{ x: box.x + x, y: box.y + box.height / 2 }];
   await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints });
   await page.waitForTimeout(500);
   await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
@@ -306,8 +306,12 @@ test('ContextMenu opens on a long press, and not on a tap', async ({ page }) => 
   await page.getByRole('menuitem', { name: 'Share' }).tap();
   await page.getByRole('menuitem', { name: 'Copy link' }).tap();
   await expect(page.getByRole('menu')).toHaveCount(0);
-  await hold(page, 'Hold report.pdf');
+  // It opens at the finger, also the second time.
+  await hold(page, 'Hold report.pdf', 20);
   await expect(page.getByRole('menuitem', { name: 'Rename' })).toBeVisible();
+  const place = async () => (await page.locator(`.mk-${design}-popup__panel`).boundingBox())!.x;
+  const text = (await page.getByText('Hold report.pdf').boundingBox())!;
+  await expect.poll(async () => Math.abs((await place()) - text.x - 20)).toBeLessThan(2);
   await page.touchscreen.tap(200, 500);
   await expect(page.getByRole('menu')).toHaveCount(0);
   await expect(log(page)).toHaveText('tap|open:true|copy-link|open:false|open:true|open:false');
