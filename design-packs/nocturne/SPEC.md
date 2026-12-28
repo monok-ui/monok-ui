@@ -41,6 +41,10 @@ The clip has no light mode. Ours is our own design.
 
 The spectrum and the 24-column cards of the clip are left out. The first is decoration, the second is CSS Grid.
 
+The collection is not complete. Fields, selection, overlays, navigation and feedback have no Nocturne style yet.
+
+`GlowTile` is an icon button in this look. It becomes a style of a shared icon button once a component can have several styles.
+
 ### Behavior
 
 - **Waveform** is a native range input under drawn bars, so keyboard, touch and screen readers work as in any slider. The caller passes the bar heights. The value is read out as time.
