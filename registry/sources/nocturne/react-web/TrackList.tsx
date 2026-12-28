@@ -22,6 +22,7 @@ export interface Track {
 const defaultLabels = { play: 'Play', pause: 'Pause' };
 
 export interface TrackListProps extends Omit<React.HTMLAttributes<HTMLUListElement>, 'children'> {
+  /** Tracks in order. */
   tracks: readonly Track[];
   /** Id of the current track. */
   currentId?: string;
