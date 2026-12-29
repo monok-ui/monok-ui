@@ -1,8 +1,5 @@
 /* Two classes in most selectors, so that rules of the app such as `.content p` do not win. */
 .mk-player-card {
-  container-type: inline-size;
-  /* The width in a parent that is as wide as its content. */
-  contain-intrinsic-inline-size: 320px;
   box-sizing: border-box;
   width: 100%;
   max-width: 600px;
@@ -15,6 +12,21 @@
   padding: 0;
   border: 0;
   background: none;
+}
+
+/* Asks for 320px in a parent that is as wide as its content, and still lets a narrower grid column shrink. */
+.mk-player-card.mk-player-card::before {
+  content: "";
+  display: grid;
+  grid-template-columns: minmax(0, 320px);
+}
+
+/* The layouts below follow the width of this element. */
+.mk-player-card .mk-player-card__frame {
+  container-type: inline-size;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 .mk-player-card .mk-player-card__panel {
@@ -119,8 +131,9 @@
   gap: 16px;
 }
 
-.mk-player-card .mk-player-card__skip,
-.mk-player-card .mk-player-card__play {
+/* Four classes for the buttons, so that `.content button:hover:not(:disabled)` in an app does not win. */
+.mk-player-card.mk-player-card.mk-player-card .mk-player-card__skip,
+.mk-player-card.mk-player-card.mk-player-card .mk-player-card__play {
   display: grid;
   place-items: center;
   flex: none;
@@ -135,6 +148,9 @@
   border-radius: 50%;
   background: transparent;
   box-shadow: none;
+  opacity: 1;
+  filter: none;
+  transform: none;
   color: var(--mk-nocturne-fg-primary);
   letter-spacing: normal;
   text-transform: none;
@@ -145,14 +161,14 @@
     box-shadow var(--mk-nocturne-dur-snappy) var(--mk-nocturne-ease-snappy);
 }
 
-.mk-player-card .mk-player-card__play {
+.mk-player-card.mk-player-card.mk-player-card .mk-player-card__play {
   width: 52px;
   height: 52px;
   background: linear-gradient(180deg, var(--mk-nocturne-action-top), var(--mk-nocturne-action-bottom));
   color: var(--mk-nocturne-action-foreground);
 }
 
-.mk-player-card :is(.mk-player-card__skip, .mk-player-card__play) > svg {
+.mk-player-card.mk-player-card.mk-player-card :is(.mk-player-card__skip, .mk-player-card__play) > svg {
   display: block;
   width: 20px;
   height: 20px;
@@ -162,23 +178,23 @@
 }
 
 @media (hover: hover) {
-  .mk-player-card .mk-player-card__play:hover {
+  .mk-player-card.mk-player-card.mk-player-card .mk-player-card__play:hover {
     box-shadow: var(--mk-nocturne-shadow-glow);
     transform: scale(1.06);
   }
 
-  .mk-player-card .mk-player-card__skip:hover {
+  .mk-player-card.mk-player-card.mk-player-card .mk-player-card__skip:hover {
     transform: scale(1.12);
   }
 }
 
-.mk-player-card .mk-player-card__skip:active,
-.mk-player-card .mk-player-card__play:active {
+.mk-player-card.mk-player-card.mk-player-card .mk-player-card__skip:active,
+.mk-player-card.mk-player-card.mk-player-card .mk-player-card__play:active {
   transform: scale(0.95);
 }
 
-.mk-player-card .mk-player-card__skip:focus-visible,
-.mk-player-card .mk-player-card__play:focus-visible {
+.mk-player-card.mk-player-card.mk-player-card .mk-player-card__skip:focus-visible,
+.mk-player-card.mk-player-card.mk-player-card .mk-player-card__play:focus-visible {
   outline: 2px solid var(--mk-nocturne-accent);
   outline-offset: 2px;
 }
@@ -217,7 +233,7 @@
 
   .mk-player-card .mk-player-card__eyebrow,
   .mk-player-card .mk-player-card__seek,
-  .mk-player-card .mk-player-card__skip {
+  .mk-player-card.mk-player-card.mk-player-card .mk-player-card__skip {
     display: none;
   }
 
@@ -232,7 +248,7 @@
     font-size: 12px;
   }
 
-  .mk-player-card .mk-player-card__play {
+  .mk-player-card.mk-player-card.mk-player-card .mk-player-card__play {
     width: 40px;
     height: 40px;
     background: #fff;
@@ -240,20 +256,20 @@
   }
 
   /* Two colors, because the cover can be light or dark. */
-  .mk-player-card .mk-player-card__play:focus-visible {
+  .mk-player-card.mk-player-card.mk-player-card .mk-player-card__play:focus-visible {
     outline-color: #fff;
     box-shadow: 0 0 0 2px #111114, 0 0 0 6px #111114;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mk-player-card .mk-player-card__skip,
-  .mk-player-card .mk-player-card__play {
+  .mk-player-card.mk-player-card.mk-player-card .mk-player-card__skip,
+  .mk-player-card.mk-player-card.mk-player-card .mk-player-card__play {
     transition: none;
   }
 
-  .mk-player-card .mk-player-card__skip:is(:hover, :active),
-  .mk-player-card .mk-player-card__play:is(:hover, :active) {
+  .mk-player-card.mk-player-card.mk-player-card .mk-player-card__skip:is(:hover, :active),
+  .mk-player-card.mk-player-card.mk-player-card .mk-player-card__play:is(:hover, :active) {
     transform: none;
   }
 }
@@ -267,7 +283,7 @@
     background: Canvas;
   }
 
-  .mk-player-card .mk-player-card__play {
+  .mk-player-card.mk-player-card.mk-player-card .mk-player-card__play {
     border: 1px solid ButtonText;
   }
 }

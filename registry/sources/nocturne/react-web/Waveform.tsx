@@ -24,7 +24,7 @@ export interface WaveformProps
 }
 
 const keySteps: Record<string, number> = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 6, PageDown: -6 };
-/** How far a finger moves sideways before it seeks. Without this, scrolling the page would move the track. */
+/** How far a finger moves before its direction counts: sideways seeks, up or down scrolls the page. */
 const touchSlop = 6;
 
 const clamp = (value: number, max: number) => (Number.isFinite(value) ? Math.min(Math.max(value, 0), max) : 0);
@@ -69,7 +69,7 @@ export const Waveform = React.forwardRef<HTMLInputElement, WaveformProps>(functi
   ref
 ) {
   const inputRef = React.useRef<HTMLInputElement | null>(null);
-  const drag = React.useRef<{ pointerId: number; startX: number; seeking: boolean } | null>(null);
+  const drag = React.useRef<{ pointerId: number; x: number; y: number; from: number; seeking: boolean } | null>(null);
   // Focus set by a press must not show the keyboard focus ring.
   const [pressed, setPressed] = React.useState(false);
   React.useImperativeHandle(ref, () => inputRef.current!, []);
@@ -116,25 +116,43 @@ export const Waveform = React.forwardRef<HTMLInputElement, WaveformProps>(functi
       onMouseDown={chain(onMouseDown, (event) => event.preventDefault())}
       onPointerDown={chain(onPointerDown, (event) => {
         if (blocked || event.button !== 0 || !event.isPrimary) return;
-        drag.current = { pointerId: event.pointerId, startX: event.clientX, seeking: false };
+        drag.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, from: position, seeking: false };
         // A finger may be about to scroll the page. The browser then sends `pointercancel`.
         if (event.pointerType === 'touch') return;
         event.currentTarget.setPointerCapture(event.pointerId);
         seek(event);
       })}
       onPointerMove={chain(onPointerMove, (event) => {
-        if (drag.current?.pointerId !== event.pointerId) return;
+        const start = drag.current;
+        if (start?.pointerId !== event.pointerId) return;
         // Without a pressed button, the release happened outside the window and was not reported.
-        if (blocked || event.buttons === 0) drag.current = null;
-        else if (drag.current.seeking || Math.abs(event.clientX - drag.current.startX) >= touchSlop) seek(event);
+        if (blocked || event.buttons === 0) {
+          drag.current = null;
+          return;
+        }
+        if (!start.seeking) {
+          const sideways = Math.abs(event.clientX - start.x);
+          const upOrDown = Math.abs(event.clientY - start.y);
+          if (Math.max(sideways, upOrDown) < touchSlop) return;
+          // A slanted swipe that goes more up or down than sideways is meant for the page.
+          if (upOrDown >= sideways) {
+            drag.current = null;
+            return;
+          }
+        }
+        seek(event);
       })}
       onPointerUp={chain(onPointerUp, (event) => {
         if (drag.current?.pointerId !== event.pointerId) return;
         if (!blocked && !drag.current.seeking) seek(event);
         drag.current = null;
       })}
-      onPointerCancel={chain(onPointerCancel, () => {
+      onPointerCancel={chain(onPointerCancel, (event) => {
+        const start = drag.current;
+        if (start?.pointerId !== event.pointerId) return;
         drag.current = null;
+        // The browser took the gesture over, for example to scroll. Go back to where it started.
+        if (start.seeking && !blocked) onSeek?.(clamp(start.from, length));
       })}
       onBlur={chain(onBlur, () => setPressed(false))}
       onKeyDown={chain(onKeyDown, (event) => {

@@ -39,7 +39,7 @@
         {
           "source": "sources/nocturne/react-web/track-list.css",
           "target": "src/components/monok/nocturne/track-list.css",
-          "sha256": "11f163d44eae67e0dbc7eaa39f7c56f20a0c8eadd990a0efd2fceeaf9c6d8568"
+          "sha256": "64b08db21a8bd7b0bb98c511b310bc275fb14a6c2e91d1b3b599b2b40f41fcee"
         },
         {
           "source": "sources/nocturne/react-web/format-time.ts",

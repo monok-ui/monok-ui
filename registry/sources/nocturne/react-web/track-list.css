@@ -21,7 +21,8 @@
   padding: 0;
 }
 
-.mk-track-list .mk-track-list__row {
+/* Four classes for the button, so that `.content button:hover:not(:disabled)` in an app does not win. */
+.mk-track-list.mk-track-list.mk-track-list .mk-track-list__row {
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
@@ -41,6 +42,9 @@
     linear-gradient(180deg, var(--mk-nocturne-surface-top), var(--mk-nocturne-surface-bottom)) padding-box,
     linear-gradient(180deg, var(--mk-nocturne-rim-top), var(--mk-nocturne-rim-bottom)) border-box;
   box-shadow: none;
+  opacity: 1;
+  filter: none;
+  transform: none;
   color: var(--mk-nocturne-fg-primary);
   font: inherit;
   text-transform: none;
@@ -53,7 +57,7 @@
   touch-action: manipulation;
 }
 
-.mk-track-list .mk-track-list__row::before {
+.mk-track-list.mk-track-list.mk-track-list .mk-track-list__row::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -64,17 +68,17 @@
   transition: opacity var(--mk-nocturne-dur-snappy) var(--mk-nocturne-ease-snappy);
 }
 
-.mk-track-list .mk-track-list__row[aria-current="true"]::before {
+.mk-track-list.mk-track-list.mk-track-list .mk-track-list__row[aria-current="true"]::before {
   opacity: 0.35;
 }
 
 @media (hover: hover) {
-  .mk-track-list .mk-track-list__row:hover::before {
+  .mk-track-list.mk-track-list.mk-track-list .mk-track-list__row:hover::before {
     opacity: 0.55;
   }
 }
 
-.mk-track-list .mk-track-list__row:focus-visible {
+.mk-track-list.mk-track-list.mk-track-list .mk-track-list__row:focus-visible {
   /* Two colors, so that one of them shows on any page. */
   outline: 2px solid var(--mk-nocturne-accent);
   box-shadow: 0 0 0 4px var(--mk-nocturne-canvas);
@@ -153,7 +157,7 @@
   stroke-linecap: round;
 }
 
-.mk-track-list .mk-track-list__row[aria-current="true"] .mk-track-list__mark {
+.mk-track-list.mk-track-list.mk-track-list .mk-track-list__row[aria-current="true"] .mk-track-list__mark {
   color: var(--mk-nocturne-accent);
 }
 
@@ -189,7 +193,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mk-track-list .mk-track-list__row::before {
+  .mk-track-list.mk-track-list.mk-track-list .mk-track-list__row::before {
     transition: none;
   }
 
@@ -199,15 +203,15 @@
 }
 
 @media (forced-colors: active) {
-  .mk-track-list .mk-track-list__row {
+  .mk-track-list.mk-track-list.mk-track-list .mk-track-list__row {
     border-color: ButtonText;
   }
 
-  .mk-track-list .mk-track-list__row::before {
+  .mk-track-list.mk-track-list.mk-track-list .mk-track-list__row::before {
     display: none;
   }
 
-  .mk-track-list .mk-track-list__row[aria-current="true"] {
+  .mk-track-list.mk-track-list.mk-track-list .mk-track-list__row[aria-current="true"] {
     border-color: Highlight;
   }
 }

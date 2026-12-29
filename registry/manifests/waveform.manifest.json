@@ -34,7 +34,7 @@
         {
           "source": "sources/nocturne/react-web/Waveform.tsx",
           "target": "src/components/monok/nocturne/Waveform.tsx",
-          "sha256": "5e8847ce39307a0ccf6360ec87c4c583b5ad3debba70895c2bc9998aa6984d5a"
+          "sha256": "ade8b5a909c90001e88e043c61923acaad2fac2d3ffdc7086a9b368ea52890c4"
         },
         {
           "source": "sources/nocturne/react-web/waveform.css",

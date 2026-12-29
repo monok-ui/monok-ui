@@ -24,6 +24,12 @@ function App() {
   const [log, setLog] = React.useState<string[]>([]);
   const add = (entry: string) => setLog((entries) => [...entries, entry]);
   const track = tracks.find(({ id }) => id === current)!;
+  /** With `?stop` in the address, the app handles what is pressed on the bar itself. */
+  const stop = (event: React.SyntheticEvent) => {
+    if (!params.has('stop')) return;
+    add(event.type);
+    event.preventDefault();
+  };
 
   return (
     <div
@@ -46,6 +52,8 @@ function App() {
           add('seek');
         }}
         onClick={() => add('click')}
+        onPointerDown={stop}
+        onKeyDown={stop}
       />
       <PlayerCard
         data-testid="player"
@@ -81,6 +89,9 @@ function App() {
       </div>
       <div style={{ width: 'max-content' }}>
         <PlayerCard data-testid="shrink" aria-label="In a narrow parent" title="Title" cover={cover} playing={false} onPlayingChange={setPlaying} position={0} duration={100} onSeek={setPosition} peaks={peaks} />
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr', width: 200 }}>
+        <PlayerCard data-testid="column" aria-label="In a narrow column" title="Title" cover={cover} playing={false} onPlayingChange={setPlaying} position={0} duration={100} onSeek={setPosition} peaks={peaks} />
       </div>
       <input type="checkbox" aria-label="Block" checked={blocked} onChange={(event) => setBlocked(event.target.checked)} />
       <output data-testid="log" style={{ color: 'var(--mk-nocturne-fg-primary)' }}>{log.join('|')}</output>

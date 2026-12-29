@@ -61,6 +61,63 @@ test('a drag on Waveform ends when it is blocked', async ({ page }) => {
   await expect(position(page)).toHaveAttribute('aria-valuetext', '0:50 of 1:40');
 });
 
+test('the app can handle what is pressed on Waveform itself', async ({ page }) => {
+  await open(page, 'stop');
+  await page.getByTestId('wave').click();
+  await expect(log(page)).toHaveText('pointerdown|click');
+  await position(page).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(log(page)).toHaveText('pointerdown|click|keydown');
+  await expect(position(page)).toHaveAttribute('aria-valuetext', '0:20 of 1:40');
+});
+
+test('Waveform leaves a slanted swipe to the page and undoes a cancelled one', async ({ page }) => {
+  await open(page);
+  const wave = page.getByTestId('wave');
+  const { x, y, width, height } = await box(wave);
+  const finger = (type: string, dx = 0, dy = 0) =>
+    wave.dispatchEvent(type, {
+      pointerId: 9,
+      pointerType: 'touch',
+      isPrimary: true,
+      buttons: 1,
+      clientX: x + width * 0.7 + dx,
+      clientY: y + height / 2 + dy,
+    });
+  await finger('pointerdown');
+  await finger('pointermove', -12, -20);
+  await finger('pointermove', -60, -40);
+  await finger('pointerup', -60, -40);
+  await finger('pointerdown');
+  await finger('pointermove', -60, -20);
+  await expect(position(page)).not.toHaveAttribute('aria-valuetext', '0:20 of 1:40');
+  await finger('pointercancel', -60, -20);
+  await expect(position(page)).toHaveAttribute('aria-valuetext', '0:20 of 1:40');
+  // Both are from the second swipe: one for the move and one for the way back.
+  await expect(log(page)).toHaveText('seek|seek');
+});
+
+test('every focus ring has two colors', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page);
+  const row = page.getByRole('list', { name: 'Queue' }).getByRole('button').first();
+  const tile = page.getByRole('button', { name: 'Record' });
+  // Here the button lies on the cover, which can have any color.
+  const play = page.getByTestId('column').getByRole('button', { name: 'Play' });
+  const rings: Array<[control: Locator, ring: Locator]> = [
+    [position(page), page.getByTestId('wave').locator('.mk-waveform__ring')],
+    [row, row],
+    [tile, tile],
+    [play, play],
+  ];
+  for (const [control, ring] of rings) {
+    await control.focus();
+    await expect(ring).toHaveCSS('outline-style', 'solid');
+    await expect(ring).toHaveCSS('outline-width', '2px');
+    await expect(ring).toHaveCSS('box-shadow', /0px 0px 0px [46]px/);
+  }
+});
+
 test.describe('with a finger', () => {
   test.use({ hasTouch: true, viewport: { width: 390, height: 700 } });
 
@@ -126,7 +183,9 @@ test('PlayerCard fits the width it gets', async ({ page }) => {
   expect(await layout(900)).toBe('beside');
   expect(await layout(400)).toBe('below');
   expect(await layout(270)).toBe('on the cover');
-  expect((await box(page.getByTestId('shrink'))).width).toBeGreaterThan(200);
+  // 320px where its content sets the width, and never wider than its grid column.
+  expect((await box(page.getByTestId('shrink'))).width).toBeCloseTo(320, 0);
+  expect((await box(page.getByTestId('column'))).width).toBeLessThanOrEqual(200);
 });
 
 test('the styles of the app do not change the components', async ({ page }) => {
@@ -162,6 +221,34 @@ test('the styles of the app do not change the components', async ({ page }) => {
   expect((await box(icon)).width).toBeLessThan(30);
   // The input is invisible and only listens to the keyboard.
   expect(changed.filter((line) => !line.startsWith('mk-waveform__input'))).toEqual([]);
+});
+
+test('the hover styles of the app do not change the buttons', async ({ page }) => {
+  const look = async (query: string) => {
+    await open(page, query);
+    const player = page.getByTestId('player');
+    const buttons = [
+      player.getByRole('button', { name: 'Play' }),
+      player.getByRole('button', { name: 'Next track' }),
+      page.getByRole('list', { name: 'Queue' }).getByRole('button').first(),
+      page.getByRole('button', { name: 'Record' }),
+    ];
+    const looks: Array<Record<string, string>> = [];
+    for (const button of buttons) {
+      await button.hover();
+      looks.push(
+        await button.evaluate((element) => {
+          const style = getComputedStyle(element);
+          const names = ['background-color', 'background-image', 'border-top-color', 'box-shadow', 'color', 'filter', 'opacity', 'transform'];
+          return Object.fromEntries(names.map((name) => [name, style.getPropertyValue(name)]));
+        })
+      );
+    }
+    return looks;
+  };
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const alone = await look('');
+  expect(await look('host')).toEqual(alone);
 });
 
 for (const mode of ['', 'mode=light', 'mode=dark&preset=amber', 'mode=light&preset=jade']) {
