@@ -1,5 +1,11 @@
-import { defineComponent, h, nextTick, ref, watch, type PropType } from 'vue';
-import { createEditableMachine, type LivePoliteness } from '@monok-ui/core';
+import {
+  defineComponent,
+  h,
+  nextTick,
+  ref,
+  watch,
+} from 'vue';
+import { createEditableMachine } from '@monok-ui/core';
 import { isImeComposing } from '@monok-ui/dom';
 import { useMachine } from './use-machine.js';
 
@@ -92,30 +98,6 @@ export const MkEditable = defineComponent({
                 snapshot.value.isEmpty ? props.placeholder : snapshot.value.value
               ),
             ]
-      );
-  },
-});
-
-export const MkLiveRegion = defineComponent({
-  name: 'MkLiveRegion',
-  props: {
-    message: { type: String, required: true },
-    politeness: { type: String as PropType<LivePoliteness>, default: 'polite' },
-    visuallyHidden: { type: Boolean, default: true },
-  },
-  setup(props) {
-    return () =>
-      h(
-        'div',
-        {
-          'data-scope': 'live-region',
-          'data-part': 'root',
-          'data-hidden': props.visuallyHidden ? 'true' : undefined,
-          role: props.politeness === 'assertive' ? 'alert' : 'status',
-          'aria-live': props.politeness,
-          'aria-atomic': 'true',
-        },
-        props.message
       );
   },
 });

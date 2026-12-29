@@ -47,12 +47,6 @@ describe('@monok-ui/mcp', () => {
     );
     expect(mpResults.items.some((i) => i.id === '@monok/liquid-glass-button')).toBe(false);
 
-    const verifiedOnly = store.searchComponents({ query: 'flight', verifiedOnly: true });
-    expect(verifiedOnly.items.some((i) => i.id === '@community/flight-card')).toBe(false);
-
-    const withCommunity = store.searchComponents({ query: 'flight', verifiedOnly: false });
-    expect(withCommunity.items.some((i) => i.id === '@community/flight-card')).toBe(true);
-
     const ranked = store.searchComponents({ query: 'solid-button' });
     expect(ranked.items[0]?.id).toBe('@monok/solid-button');
 
@@ -138,7 +132,7 @@ describe('@monok-ui/mcp', () => {
     const txt = generateLlmsTxt(index);
     expect(txt).toContain('# Monok UI Marketplace Registry');
     expect(txt).toContain('@monok/solid-button');
-    expect(txt).toContain('@community/flight-card');
+    expect(txt).toContain('@monok/player-card');
     expect(txt).toContain('out of scope');
   });
 

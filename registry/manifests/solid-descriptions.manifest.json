@@ -11,7 +11,7 @@
   "ai": {
     "summary": "Responsive multi-column semantic definition list (dl/dt/dd) for metadata summaries and inspection panels.",
     "useWhen": ["Detail views, order receipts, artifact metadata, and settings overviews"],
-    "avoidWhen": ["Tabular sortable multi-row datasets (use @monok/solid-data-table)"]
+    "avoidWhen": ["Tabular sortable multi-row datasets (use @monok/solid-table)"]
   },
   "implementations": [
     {
@@ -30,6 +30,15 @@
       "maturity": "experimental",
       "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave7" },
       "peerDependencies": { "vue": "^3.5.0" },
+      "features": ["semantic-dl", "configurable-columns"]
+    },
+    {
+      "id": "angular-web",
+      "target": { "framework": "angular", "platform": "web" },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": { "name": "@monok-ui/angular", "version": "^0.2.0", "subpath": "./display" },
+      "peerDependencies": { "@angular/common": ">=17.1.0", "@angular/core": ">=17.1.0", "@angular/forms": ">=17.1.0" },
       "features": ["semantic-dl", "configurable-columns"]
     }
   ]

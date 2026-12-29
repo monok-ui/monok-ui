@@ -5,7 +5,9 @@ import {
   Component,
   EventEmitter,
   Input,
+  numberAttribute,
   Output,
+  signal,
   type OnChanges,
   type OnDestroy,
   type OnInit,
@@ -21,6 +23,7 @@ import {
   type RatingProps,
   type RatingSnapshot,
 } from '@monok-ui/core';
+import { copyTextToClipboard } from '@monok-ui/dom';
 import {
   createMachineSignal,
   type MachineSignalBridge,
@@ -88,6 +91,59 @@ export class MkSegmentedControlComponent implements OnInit, OnChanges, OnDestroy
 
   ngOnDestroy(): void {
     this._bridge?.destroy();
+  }
+}
+
+@Component({
+  selector: 'mk-copy-button',
+  standalone: true,
+  template: `
+    <button
+      type="button"
+      data-scope="button"
+      data-part="root"
+      data-size="sm"
+      [attr.data-variant]="status() === 'copied' ? 'primary' : 'surface'"
+      [attr.data-state]="status() === 'copied' ? 'completed' : status()"
+      (click)="copy()"
+    >
+      <span aria-live="polite">{{ status() === 'copied' ? copiedLabel : status() === 'error' ? errorLabel : label }}</span>
+    </button>
+  `,
+})
+export class MkCopyButtonComponent implements OnDestroy {
+  /** The text to copy. */
+  @Input({ required: true }) value = '';
+  @Input() label = '复制';
+  @Input() copiedLabel = '已复制 ✓';
+  /** Shown when the browser does not allow copying. */
+  @Input() errorLabel = '复制失败';
+  @Input({ transform: numberAttribute }) resetAfterMs = 1600;
+  /** Emits the text after it was copied. Not named `copy`, which is an event of the browser. */
+  @Output() readonly copied = new EventEmitter<string>();
+  /** Emits when the text could not be copied. */
+  @Output() readonly copyError = new EventEmitter<void>();
+
+  protected readonly status = signal<'idle' | 'copied' | 'error'>('idle');
+  private timer?: ReturnType<typeof setTimeout>;
+  private attempt = 0;
+
+  protected async copy(): Promise<void> {
+    const current = ++this.attempt;
+    const value = this.value;
+    const copied = await copyTextToClipboard(value);
+    if (current !== this.attempt) return;
+    this.status.set(copied ? 'copied' : 'error');
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => this.status.set('idle'), this.resetAfterMs);
+    if (copied) this.copied.emit(value);
+    else this.copyError.emit();
+  }
+
+  ngOnDestroy(): void {
+    // An answer that arrives after the button is gone must not change anything.
+    this.attempt += 1;
+    clearTimeout(this.timer);
   }
 }
 

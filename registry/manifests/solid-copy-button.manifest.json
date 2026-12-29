@@ -9,28 +9,82 @@
   "repository": "https://github.com/monok-ui/monok-ui",
   "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "Morphing clipboard button transitioning idle -> completed ('Copied') with automatic timed reset and safe clipboard API guard.",
-    "useWhen": ["CLI install commands, API tokens, share links, and code snippet headers"],
-    "avoidWhen": ["Multi-step async network mutations (use @monok/solid-button)"]
+    "summary": "Button that copies a text and says whether it worked, then returns to its label.",
+    "useWhen": [
+      "CLI install commands, API tokens, share links, and code snippet headers"
+    ],
+    "avoidWhen": [
+      "Multi-step async network mutations (use @monok/solid-button)"
+    ]
   },
   "implementations": [
     {
       "id": "react-web",
-      "target": { "framework": "react", "platform": "web" },
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
       "distribution": "package",
       "maturity": "experimental",
-      "package": { "name": "@monok-ui/react", "version": "^0.2.0", "subpath": "./wave4" },
-      "peerDependencies": { "react": "^18.0.0 || ^19.0.0" },
-      "features": ["clipboard-guard", "timed-reset", "morphing-state"]
+      "package": {
+        "name": "@monok-ui/react",
+        "version": "^0.2.0",
+        "subpath": "./wave4"
+      },
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "copy-error",
+        "timed-reset",
+        "live-status"
+      ]
     },
     {
       "id": "vue-web",
-      "target": { "framework": "vue", "platform": "web" },
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
       "distribution": "package",
       "maturity": "experimental",
-      "package": { "name": "@monok-ui/vue", "version": "^0.2.0", "subpath": "./wave4" },
-      "peerDependencies": { "vue": "^3.5.0" },
-      "features": ["clipboard-guard", "timed-reset"]
+      "package": {
+        "name": "@monok-ui/vue",
+        "version": "^0.2.0",
+        "subpath": "./wave4"
+      },
+      "peerDependencies": {
+        "vue": "^3.5.0"
+      },
+      "features": [
+        "copy-error",
+        "timed-reset",
+        "live-status"
+      ]
+    },
+    {
+      "id": "angular-web",
+      "target": {
+        "framework": "angular",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/angular",
+        "version": "^0.2.0",
+        "subpath": "./wave4"
+      },
+      "peerDependencies": {
+        "@angular/common": ">=17.1.0",
+        "@angular/core": ">=17.1.0",
+        "@angular/forms": ">=17.1.0"
+      },
+      "features": [
+        "copy-error",
+        "timed-reset",
+        "live-status"
+      ]
     }
   ]
 }

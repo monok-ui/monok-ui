@@ -1,10 +1,5 @@
-import { defineComponent, h, watch, type PropType } from 'vue';
-import {
-  createNotificationInboxMachine,
-  createStreamingBufferMachine,
-  type InboxFilter,
-  type NotificationItem,
-} from '@monok-ui/core';
+import { defineComponent, h, type PropType } from 'vue';
+import { createNotificationInboxMachine, type InboxFilter, type NotificationItem } from '@monok-ui/core';
 import { useMachine } from './use-machine.js';
 
 const INBOX_TABS: readonly InboxFilter[] = ['all', 'unread', 'archived'];
@@ -79,41 +74,5 @@ export const MkNotificationInbox = defineComponent({
               )
             ),
       ]);
-  },
-});
-
-export const MkBufferedStreamingText = defineComponent({
-  name: 'MkBufferedStreamingText',
-  props: {
-    text: { type: String, required: true },
-    reducedMotion: { type: Boolean, default: false },
-    charsPerTick: { type: Number, default: 4 },
-  },
-  setup(props) {
-    const { snapshot, send } = useMachine(createStreamingBufferMachine, () => ({
-      reducedMotion: props.reducedMotion,
-      charsPerTick: props.charsPerTick,
-    }));
-
-    watch(
-      () => [props.text, props.reducedMotion] as const,
-      ([nextText, rm]) => {
-        send({ type: 'START' });
-        send({ type: 'PUSH', chunk: nextText });
-        if (rm) send({ type: 'COMPLETE' });
-      },
-      { immediate: true }
-    );
-
-    return () =>
-      h(
-        'span',
-        {
-          'data-scope': 'streaming-text',
-          'data-part': 'root',
-          'data-streaming': snapshot.value.isStreaming ? 'true' : undefined,
-        },
-        snapshot.value.renderedText || (props.reducedMotion ? props.text : '')
-      );
   },
 });

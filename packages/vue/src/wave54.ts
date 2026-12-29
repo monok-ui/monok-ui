@@ -1,6 +1,4 @@
-import { defineComponent, h, watch, type PropType } from 'vue';
-import { createStickyHeaderMachine } from '@monok-ui/core';
-import { useMachine } from './use-machine.js';
+import { defineComponent, h, type PropType } from 'vue';
 
 export type VuePermissionState =
   | 'granted'
@@ -18,38 +16,6 @@ const STATE_LABEL: Record<VuePermissionState, string> = {
   limited: 'Limited',
   unavailable: 'Unavailable',
 };
-
-export const MkStickyElevationHeader = defineComponent({
-  name: 'MkStickyElevationHeader',
-  props: {
-    scrollTop: { type: Number, default: 0 },
-    enterPx: { type: Number, default: 16 },
-    exitPx: { type: Number, default: 8 },
-  },
-  setup(props, { slots }) {
-    const { snapshot, send } = useMachine(createStickyHeaderMachine, () => ({
-      enterPx: props.enterPx,
-      exitPx: props.exitPx,
-      initialScrollTop: props.scrollTop,
-    }));
-
-    watch(
-      () => props.scrollTop,
-      (next) => send({ type: 'SCROLL', scrollTop: next })
-    );
-
-    return () =>
-      h(
-        'header',
-        {
-          'data-scope': 'sticky-header',
-          'data-part': 'root',
-          'data-elevated': snapshot.value.elevated ? 'true' : 'false',
-        },
-        slots.default?.()
-      );
-  },
-});
 
 export const MkPermissionStatusPill = defineComponent({
   name: 'MkPermissionStatusPill',

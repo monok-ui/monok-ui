@@ -13,8 +13,8 @@ import {
   normalizeLocale,
   resolveDirection,
 } from '@monok-ui/core';
-import { Meter, MonokI18nProvider, ReorderableList, Toolbar } from '@monok-ui/react';
-import { MkMeter, MkReorderableList, MkToolbar } from '@monok-ui/vue';
+import { Meter, MonokI18nProvider, ReorderList, Toolbar } from '@monok-ui/react';
+import { MkMeter, MkReorderList, MkToolbar } from '@monok-ui/vue';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -157,7 +157,7 @@ describe('Wave 24: i18n/RTL, WHATWG Meter, WCAG 2.5.7 Reorder & APG Toolbar', ()
                 ],
               ],
             }),
-            React.createElement(ReorderableList, {
+            React.createElement(ReorderList, {
               items: [
                 { id: '1', label: 'One' },
                 { id: '2', label: 'Two' },
@@ -173,11 +173,11 @@ describe('Wave 24: i18n/RTL, WHATWG Meter, WCAG 2.5.7 Reorder & APG Toolbar', ()
     expect(meterEl?.getAttribute('data-status')).toBe('optimum');
     expect(meterEl?.getAttribute('aria-valuetext')).toContain('良好');
 
-    const moveDownBtn = container.querySelector('[data-part="move-down"]') as HTMLButtonElement;
+    const moveDownBtn = container.querySelector('[data-part="move"][data-direction="down"]') as HTMLButtonElement;
     act(() => {
       moveDownBtn.click();
     });
-    expect(onReorder).toHaveBeenCalledWith(['2', '1'], { id: '1', fromIndex: 0, toIndex: 1 });
+    expect(onReorder).toHaveBeenCalledWith(['2', '1']);
     expect(container.querySelector('[role="status"]')?.textContent).toContain('第 2 项');
 
     const toolbar = container.querySelector('[role="toolbar"]');
@@ -189,7 +189,7 @@ describe('Wave 24: i18n/RTL, WHATWG Meter, WCAG 2.5.7 Reorder & APG Toolbar', ()
           return h('div', [
             h(MkMeter, { value: 40, min: 0, max: 100, low: 30, high: 70, optimum: 50, label: 'Disk' }),
             h(MkToolbar, { items: [[{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }]] }),
-            h(MkReorderableList, { items: [{ id: 'x', label: 'X' }, { id: 'y', label: 'Y' }] }),
+            h(MkReorderList, { items: [{ id: 'x', label: 'X' }, { id: 'y', label: 'Y' }] }),
           ]);
         },
       })

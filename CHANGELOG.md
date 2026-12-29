@@ -4,6 +4,31 @@ All notable changes to **Monok UI** are recorded here chronologically.
 
 ## Unreleased (2026-12-26)
 
+### Fewer entries in the registry
+**Breaking changes.** 96 entries are gone: components that did the same job as another one, helper functions listed as components, bundles of unrelated parts, and the `@community` templates. For React, Vue and Angular the components behind them are gone too. React Native, uni-app and the web components still have theirs.
+
+Use these instead:
+
+| Removed | Use |
+| --- | --- |
+| NumberField, InputGroup, SearchBar | NumberInput, Input, SearchField |
+| Tag, SegmentGroup, DropZone | Chip, ToggleGroup, FileUpload |
+| DataTable, SortableDataTable | Table |
+| ReorderableList | ReorderList |
+| ProgressStatusBar, SkeletonBlock, InitialsChip | Progress, Skeleton, Avatar |
+| DisclosureGroup, Collapsible | Accordion |
+| InlineNotice, NoticeBar, Callout | Alert |
+| StepperNavBar, StepsProgress, StepperForm | Stepper |
+| UndoToast, ConfirmQueueHost, ResponsiveOverlayFrame | Toast, AlertDialog, Sheet |
+| UnifiedTimer, CopyFeedback | CountDown or Stopwatch, CopyButton |
+| BufferedStreamingText, ColorSwatch | StreamingText, ColorWell |
+| Breadcrumbs, DataList | Breadcrumb, Descriptions |
+
+New with this:
+- ReorderList on the web has buttons that move a row up or down, for people who cannot drag. The focus stays on the button.
+- CopyButton says when copying failed, with `errorLabel` and `onError`. `onCopy` now runs only after the text was copied.
+- Angular has CopyButton, Descriptions and StreamingText too. There, CopyButton emits `(copied)` and `(copyError)`, because `copy` and `error` are events of the browser.
+
 ### AlertDialog, DatePicker, FileUpload, Table and ContextMenu for uni-app
 They have the same names and props as in Vue, in both designs. FileUpload opens the browser's file dialog on H5 and the files of a chat in WeChat, and takes a `pick` function for apps. Table takes other content than text through its `cell` slot.
 

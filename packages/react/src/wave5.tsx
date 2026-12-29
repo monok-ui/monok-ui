@@ -9,7 +9,7 @@ import {
   type BubbleMagneticAxis,
 } from '@monok-ui/core';
 
-export function ColorSwatch({
+function ColorSwatch({
   color,
   size = 24,
   label,

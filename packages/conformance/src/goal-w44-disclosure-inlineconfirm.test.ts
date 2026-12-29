@@ -1,33 +1,10 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
-import {
-  createDisclosureGroupMachine,
-  createInlineConfirmMachine,
-} from '@monok-ui/core';
-import { DisclosureGroup, InlineConfirm } from '@monok-ui/react';
+import { createInlineConfirmMachine } from '@monok-ui/core';
+import { InlineConfirm } from '@monok-ui/react';
 
 describe('Wave 44: DisclosureGroup, InlineConfirm & Wave 43 Adapters (MUI-P-227 / MUI-P-228)', () => {
-  it('supports DisclosureGroup single vs multiple expanded modes', () => {
-    const single = createDisclosureGroupMachine({
-      itemIds: ['a', 'b', 'c'],
-      allowsMultipleExpanded: false,
-    });
-    single.send({ type: 'TOGGLE', id: 'a' });
-    single.send({ type: 'TOGGLE', id: 'b' });
-    expect(single.getSnapshot().expandedIds).toEqual(['b']);
-    single.destroy();
-
-    const multi = createDisclosureGroupMachine({
-      itemIds: ['a', 'b'],
-      allowsMultipleExpanded: true,
-    });
-    multi.send({ type: 'EXPAND_ALL' });
-    expect(multi.getSnapshot().expandedIds).toEqual(['a', 'b']);
-    multi.send({ type: 'COLLAPSE_ALL' });
-    expect(multi.getSnapshot().expandedIds).toEqual([]);
-    multi.destroy();
-  });
 
   it('guards InlineConfirm against rapid double-click and auto-resets after timeout', () => {
     let now = 1000;
@@ -59,15 +36,6 @@ describe('Wave 44: DisclosureGroup, InlineConfirm & Wave 43 Adapters (MUI-P-227 
     expect(confirm.getSnapshot().phase).toBe('confirmed');
     expect(onConfirm).toHaveBeenCalledTimes(1);
     confirm.destroy();
-
-    expect(
-      renderToStaticMarkup(
-        React.createElement(DisclosureGroup, {
-          sections: [{ id: 's1', title: 'Security', content: 'MIT licensed' }],
-          defaultExpandedIds: ['s1'],
-        })
-      )
-    ).toContain('MIT licensed');
     expect(
       renderToStaticMarkup(React.createElement(InlineConfirm, { idleLabel: 'Revoke' }))
     ).toContain('Revoke');

@@ -1,9 +1,5 @@
 import { defineComponent, h } from 'vue';
-import {
-  createCollapsibleMachine,
-  createHoldToConfirmMachine,
-  createRatingMachine,
-} from '@monok-ui/core';
+import { createHoldToConfirmMachine, createRatingMachine } from '@monok-ui/core';
 import { useMachine } from './use-machine.js';
 
 export { MkSelect, type VueSelectItem } from './select.js';
@@ -95,31 +91,6 @@ export const MkRating = defineComponent({
           );
         })
       );
-    };
-  },
-});
-
-export const MkCollapsible = defineComponent({
-  name: 'MkCollapsible',
-  props: {
-    open: { type: Boolean, default: undefined },
-    defaultOpen: { type: Boolean, default: false },
-    title: { type: String, required: true },
-  },
-  emits: ['update:open'],
-  setup(props, { slots, emit }) {
-    const { snapshot, send } = useMachine(createCollapsibleMachine, () => ({
-      open: props.open,
-      defaultOpen: props.defaultOpen,
-      onOpenChange: (o: boolean) => emit('update:open', o),
-    }));
-
-    return () => {
-      const snap = snapshot.value;
-      return h('div', { 'data-scope': 'collapsible', 'data-part': 'root' }, [
-        h('button', { type: 'button', 'aria-expanded': snap.open ? 'true' : 'false', onClick: () => send({ type: 'TOGGLE' }) }, props.title),
-        snap.present ? h('div', { 'data-scope': 'collapsible', 'data-part': 'content' }, slots.default?.()) : null,
-      ]);
     };
   },
 });

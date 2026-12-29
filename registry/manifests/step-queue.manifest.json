@@ -13,7 +13,7 @@
       "Driving multi-stage upload, migration, or deployment queues with skip/failure tracking"
     ],
     "avoidWhen": [
-      "User-navigated wizard forms (use @monok/stepper-form)"
+      "User-navigated wizard forms (use @monok/solid-stepper)"
     ]
   },
   "implementations": [

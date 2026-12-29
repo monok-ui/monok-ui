@@ -1,14 +1,7 @@
 'use client';
 
 import React, { useEffect, useId, type ReactNode } from 'react';
-import {
-  createCollapsibleMachine,
-  createDialogMachine,
-  createRatingMachine,
-  type CollapsibleProps as CoreCollapsibleProps,
-  type DialogProps as CoreDialogProps,
-  type RatingProps as CoreRatingProps,
-} from '@monok-ui/core';
+import { createDialogMachine, createRatingMachine, type DialogProps as CoreDialogProps, type RatingProps as CoreRatingProps } from '@monok-ui/core';
 import { bindDialogDocumentEffects } from '@monok-ui/dom';
 import { useMachine } from './use-machine.js';
 
@@ -67,35 +60,6 @@ export function Rating({
           </button>
         );
       })}
-    </div>
-  );
-}
-
-export function Collapsible({
-  trigger,
-  children,
-  ...coreProps
-}: CoreCollapsibleProps & { trigger: ReactNode; children?: ReactNode }) {
-  const panelId = useId();
-  const [snapshot, send] = useMachine(createCollapsibleMachine, coreProps);
-
-  return (
-    <div data-scope="collapsible" data-part="root" data-state={snapshot.open ? 'open' : 'closed'}>
-      <button
-        type="button"
-        aria-expanded={snapshot.open}
-        aria-controls={panelId}
-        disabled={snapshot.disabled}
-        onClick={() => send({ type: 'TOGGLE' })}
-        style={{ border: 0, background: 'transparent', padding: 0, font: 'inherit', cursor: 'pointer', color: 'inherit' }}
-      >
-        {trigger}
-      </button>
-      {snapshot.present ? (
-        <div id={panelId} data-scope="collapsible" data-part="content">
-          {children}
-        </div>
-      ) : null}
     </div>
   );
 }

@@ -17,7 +17,7 @@
       "Single standalone user profile display"
     ],
     "composition": [
-      "Pair inside @monok/solid-card header or @monok/solid-data-table cells"
+      "Pair inside @monok/solid-card header or @monok/solid-table cells"
     ]
   },
   "implementations": [

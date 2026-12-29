@@ -1,48 +1,6 @@
 'use client';
 
 import * as React from 'react';
-import { createStickyHeaderMachine } from '@monok-ui/core';
-import { useMachine } from './use-machine.js';
-
-export interface StickyElevationHeaderProps {
-  scrollTop?: number;
-  enterPx?: number;
-  exitPx?: number;
-  className?: string;
-  children?: React.ReactNode;
-}
-
-/**
- * Sticky header shell with scroll hysteresis (no flicker around threshold) & zero blur.
- */
-export function StickyElevationHeader({
-  scrollTop = 0,
-  enterPx = 16,
-  exitPx = 8,
-  className,
-  children,
-}: StickyElevationHeaderProps): React.ReactElement {
-  const [snapshot, send] = useMachine(createStickyHeaderMachine, {
-    enterPx,
-    exitPx,
-    initialScrollTop: scrollTop,
-  });
-
-  React.useEffect(() => {
-    send({ type: 'SCROLL', scrollTop });
-  }, [scrollTop, send]);
-
-  return (
-    <header
-      data-scope="sticky-header"
-      data-part="root"
-      data-elevated={snapshot.elevated ? 'true' : 'false'}
-      className={className}
-    >
-      {children}
-    </header>
-  );
-}
 
 export type PermissionPillState =
   | 'granted'

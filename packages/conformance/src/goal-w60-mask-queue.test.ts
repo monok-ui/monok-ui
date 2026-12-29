@@ -7,7 +7,7 @@ import {
   maskLast4,
   maskSecret,
 } from '@monok-ui/core';
-import { MaskedValueText, QueueStatusPill } from '@monok-ui/react';
+import { QueueStatusPill } from '@monok-ui/react';
 
 describe('Wave 60: PrivacyMask, StepQueue & 50 CSS Milestone (MUI-P-304 / MUI-P-305)', () => {
   it('masks last4, email, and secrets identically to native MonokPrivacyMaskService', () => {
@@ -42,10 +42,7 @@ describe('Wave 60: PrivacyMask, StepQueue & 50 CSS Milestone (MUI-P-304 / MUI-P-
     q.destroy();
   });
 
-  it('renders MaskedValueText and QueueStatusPill cleanly during SSR', () => {
-    expect(
-      renderToStaticMarkup(React.createElement(MaskedValueText, { value: 'alice@monok.ui', kind: 'email' }))
-    ).toContain('a***@monok.ui');
+  it('renders QueueStatusPill cleanly during SSR', () => {
     expect(
       renderToStaticMarkup(
         React.createElement(QueueStatusPill, { completedCount: 2, totalCount: 3, failedCount: 1 })

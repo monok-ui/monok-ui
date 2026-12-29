@@ -503,6 +503,42 @@ export class MkEmptyStateComponent implements OnDestroy {
   }
 }
 
+export interface MkDescriptionsItem {
+  label: string;
+  value: string;
+}
+
+@Component({
+  selector: 'mk-descriptions',
+  standalone: true,
+  host: { style: 'display: block' },
+  template: `
+    <dl
+      data-scope="descriptions"
+      data-part="root"
+      style="display: grid; gap: 12px 18px; margin: 0"
+      [style.grid-template-columns]="gridColumns"
+    >
+      @for (item of items; track $index) {
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <dt style="font-size: 11.5px; opacity: 0.62">{{ item.label }}</dt>
+          <dd style="margin: 0; font-size: 13.5px; font-weight: 600">{{ item.value }}</dd>
+        </div>
+      }
+    </dl>
+  `,
+})
+export class MkDescriptionsComponent {
+  /** Names with their values, in reading order. */
+  @Input({ required: true }) items: MkDescriptionsItem[] = [];
+  /** How many pairs stand side by side. */
+  @Input({ transform: numberAttribute }) columns = 2;
+
+  protected get gridColumns(): string {
+    return `repeat(${Math.max(1, this.columns)}, minmax(0, 1fr))`;
+  }
+}
+
 @Component({
   selector: 'mk-separator',
   standalone: true,

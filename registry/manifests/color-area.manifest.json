@@ -14,7 +14,7 @@
       "Building interactive 2D saturation-brightness or lightness pickers paired with hue sliders and hex inputs"
     ],
     "avoidWhen": [
-      "Simple fixed brand-palette selection (use @monok/solid-color-swatch)"
+      "Simple fixed brand-palette selection (use @monok/solid-color-well)"
     ]
   },
   "implementations": [

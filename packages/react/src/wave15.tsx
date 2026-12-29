@@ -1,12 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import {
-  computeScrollThumb,
-  createEditableMachine,
-  type EditableProps,
-  type LivePoliteness,
-} from '@monok-ui/core';
+import { computeScrollThumb, createEditableMachine, type EditableProps } from '@monok-ui/core';
 import { isImeComposing } from '@monok-ui/dom';
 import { useMachine } from './use-machine.js';
 
@@ -83,34 +78,6 @@ export function MkEditable({
           {snapshot.isEmpty ? snapshot.placeholder || 'Click to edit' : snapshot.value}
         </button>
       )}
-    </div>
-  );
-}
-
-export interface MkLiveRegionProps {
-  message: string;
-  politeness?: LivePoliteness;
-  visuallyHidden?: boolean;
-  className?: string;
-}
-
-export function MkLiveRegion({
-  message,
-  politeness = 'polite',
-  visuallyHidden = true,
-  className,
-}: MkLiveRegionProps): React.ReactElement {
-  return (
-    <div
-      data-scope="live-region"
-      data-part="root"
-      data-hidden={visuallyHidden ? 'true' : undefined}
-      role={politeness === 'assertive' ? 'alert' : 'status'}
-      aria-live={politeness}
-      aria-atomic="true"
-      className={className}
-    >
-      {message}
     </div>
   );
 }

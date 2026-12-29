@@ -1,5 +1,5 @@
 import '@angular/compiler';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import {
   applyMentionReplacement,
   createTransferMachine,
@@ -10,10 +10,8 @@ import {
   MkBannerComponent,
   MkCarouselComponent,
   MkCountDownComponent,
-  MkNoticeBarComponent,
   MkPriceComponent,
   MkResultComponent,
-  MkTagComponent,
   MkTreeViewComponent,
 } from '@monok-ui/angular';
 import * as Rn from '@monok-ui/react-native';
@@ -73,13 +71,6 @@ describe('MUI-P-028..031: Wave 8 Core, Angular & RN parity', () => {
     expect(price.formattedInteger).toBe('2,499');
     expect(price.formattedDecimal).toBe('90');
 
-    const nb = new MkNoticeBarComponent();
-    const closed = vi.fn();
-    nb.closed.subscribe(closed);
-    nb.close();
-    expect(nb.dismissed).toBe(true);
-    expect(closed).toHaveBeenCalledTimes(1);
-
     const car = new MkCarouselComponent();
     car.count = 3;
     car.ngOnInit();
@@ -95,7 +86,6 @@ describe('MUI-P-028..031: Wave 8 Core, Angular & RN parity', () => {
     tree.ngOnDestroy();
 
     expect(MkResultComponent).toBeDefined();
-    expect(MkTagComponent).toBeDefined();
     expect(MkBannerComponent).toBeDefined();
 
     expect(Rn.Carousel).toBeDefined();

@@ -8,7 +8,6 @@ import {
   createTreeViewMachine,
 } from '@monok-ui/core';
 import {
-  AspectRatio,
   Banner,
   Carousel,
   Cascader,
@@ -21,7 +20,6 @@ import {
   TreeView,
 } from '@monok-ui/react';
 import {
-  MkAspectRatio,
   MkBanner,
   MkCarousel,
   MkCodeBlock,
@@ -104,7 +102,6 @@ describe('MUI-P-025: Wave 7 React & Vue components', () => {
     expect(MkCarousel).toBeDefined();
     expect(MkDescriptions).toBeDefined();
     expect(MkCodeBlock).toBeDefined();
-    expect(MkAspectRatio).toBeDefined();
     expect(MkPasswordInput).toBeDefined();
     expect(MkBanner).toBeDefined();
 
@@ -131,7 +128,6 @@ describe('MUI-P-025: Wave 7 React & Vue components', () => {
           }),
           React.createElement(Descriptions, { items: [{ label: 'License', value: 'MIT' }] }),
           React.createElement(CodeBlock, { code: 'monok search button --json' }),
-          React.createElement(AspectRatio, { ratio: 16 / 9 }, 'Media'),
           React.createElement(PasswordInput, { defaultValue: 'secret' }),
           React.createElement(Banner, { title: 'Open Marketplace' })
         )

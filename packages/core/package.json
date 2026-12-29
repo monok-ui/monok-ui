@@ -114,10 +114,6 @@
       "types": "./dist/machines/pagination.d.ts",
       "import": "./dist/machines/pagination.js"
     },
-    "./collapsible": {
-      "types": "./dist/machines/collapsible.d.ts",
-      "import": "./dist/machines/collapsible.js"
-    },
     "./sheet-snap": {
       "types": "./dist/machines/sheet-snap.d.ts",
       "import": "./dist/machines/sheet-snap.js"
@@ -322,10 +318,6 @@
       "types": "./dist/machines/menubar.d.ts",
       "import": "./dist/machines/menubar.js"
     },
-    "./drop-zone": {
-      "types": "./dist/machines/drop-zone.d.ts",
-      "import": "./dist/machines/drop-zone.js"
-    },
     "./progress-circle": {
       "types": "./dist/machines/progress-circle.d.ts",
       "import": "./dist/machines/progress-circle.js"
@@ -333,10 +325,6 @@
     "./notification-inbox": {
       "types": "./dist/machines/notification-inbox.d.ts",
       "import": "./dist/machines/notification-inbox.js"
-    },
-    "./streaming-buffer": {
-      "types": "./dist/machines/streaming-buffer.d.ts",
-      "import": "./dist/machines/streaming-buffer.js"
     },
     "./network-status": {
       "types": "./dist/machines/network-status.d.ts",
@@ -374,29 +362,13 @@
       "types": "./dist/machines/split-button.d.ts",
       "import": "./dist/machines/split-button.js"
     },
-    "./undo-toast": {
-      "types": "./dist/machines/undo-toast.d.ts",
-      "import": "./dist/machines/undo-toast.js"
-    },
     "./countdown-button": {
       "types": "./dist/machines/countdown-button.d.ts",
       "import": "./dist/machines/countdown-button.js"
     },
-    "./disclosure-group": {
-      "types": "./dist/machines/disclosure-group.d.ts",
-      "import": "./dist/machines/disclosure-group.js"
-    },
     "./inline-confirm": {
       "types": "./dist/machines/inline-confirm.d.ts",
       "import": "./dist/machines/inline-confirm.js"
-    },
-    "./confirm-queue": {
-      "types": "./dist/machines/confirm-queue.d.ts",
-      "import": "./dist/machines/confirm-queue.js"
-    },
-    "./stepper-form": {
-      "types": "./dist/machines/stepper-form.d.ts",
-      "import": "./dist/machines/stepper-form.js"
     },
     "./marquee": {
       "types": "./dist/machines/marquee.d.ts",
@@ -414,29 +386,9 @@
       "types": "./dist/machines/qr-card.d.ts",
       "import": "./dist/machines/qr-card.js"
     },
-    "./segment-group": {
-      "types": "./dist/machines/segment-group.d.ts",
-      "import": "./dist/machines/segment-group.js"
-    },
     "./json-tree": {
       "types": "./dist/machines/json-tree.d.ts",
       "import": "./dist/machines/json-tree.js"
-    },
-    "./unified-timer": {
-      "types": "./dist/machines/unified-timer.d.ts",
-      "import": "./dist/machines/unified-timer.js"
-    },
-    "./inline-notice": {
-      "types": "./dist/machines/inline-notice.d.ts",
-      "import": "./dist/machines/inline-notice.js"
-    },
-    "./copy-feedback": {
-      "types": "./dist/machines/copy-feedback.d.ts",
-      "import": "./dist/machines/copy-feedback.js"
-    },
-    "./steps-progress": {
-      "types": "./dist/machines/steps-progress.d.ts",
-      "import": "./dist/machines/steps-progress.js"
     },
     "./focus-scope": {
       "types": "./dist/machines/focus-scope.d.ts",
@@ -454,10 +406,6 @@
       "types": "./dist/machines/hotkey-scope.d.ts",
       "import": "./dist/machines/hotkey-scope.js"
     },
-    "./sticky-header": {
-      "types": "./dist/machines/sticky-header.d.ts",
-      "import": "./dist/machines/sticky-header.js"
-    },
     "./batch-select": {
       "types": "./dist/machines/batch-select.d.ts",
       "import": "./dist/machines/batch-select.js"
@@ -466,10 +414,6 @@
       "types": "./dist/machines/scroll-lock.d.ts",
       "import": "./dist/machines/scroll-lock.js"
     },
-    "./stepper-nav": {
-      "types": "./dist/machines/stepper-nav.d.ts",
-      "import": "./dist/machines/stepper-nav.js"
-    },
     "./byte-format": {
       "types": "./dist/machines/byte-format.d.ts",
       "import": "./dist/machines/byte-format.js"
@@ -477,10 +421,6 @@
     "./debounce-query": {
       "types": "./dist/machines/debounce-query.d.ts",
       "import": "./dist/machines/debounce-query.js"
-    },
-    "./text-truncate": {
-      "types": "./dist/machines/text-truncate.d.ts",
-      "import": "./dist/machines/text-truncate.js"
     },
     "./shortcut-match": {
       "types": "./dist/machines/shortcut-match.d.ts",
@@ -494,10 +434,6 @@
       "types": "./dist/machines/step-queue.d.ts",
       "import": "./dist/machines/step-queue.js"
     },
-    "./chunk-pager": {
-      "types": "./dist/machines/chunk-pager.d.ts",
-      "import": "./dist/machines/chunk-pager.js"
-    },
     "./ratio-clamp": {
       "types": "./dist/machines/ratio-clamp.d.ts",
       "import": "./dist/machines/ratio-clamp.js"
@@ -505,10 +441,6 @@
     "./duration-format": {
       "types": "./dist/machines/duration-format.d.ts",
       "import": "./dist/machines/duration-format.js"
-    },
-    "./initials-avatar": {
-      "types": "./dist/machines/initials-avatar.d.ts",
-      "import": "./dist/machines/initials-avatar.js"
     },
     "./file-accept": {
       "types": "./dist/machines/file-accept.d.ts",
@@ -518,10 +450,6 @@
       "types": "./dist/machines/external-link-rel.d.ts",
       "import": "./dist/machines/external-link-rel.js"
     },
-    "./input-group": {
-      "types": "./dist/machines/input-group.d.ts",
-      "import": "./dist/machines/input-group.js"
-    },
     "./spinner": {
       "types": "./dist/machines/spinner.d.ts",
       "import": "./dist/machines/spinner.js"
@@ -529,10 +457,6 @@
     "./button-group": {
       "types": "./dist/machines/button-group.d.ts",
       "import": "./dist/machines/button-group.js"
-    },
-    "./drawer-mode": {
-      "types": "./dist/machines/drawer-mode.d.ts",
-      "import": "./dist/machines/drawer-mode.js"
     },
     "./number-field": {
       "types": "./dist/machines/number-field.d.ts",
@@ -546,10 +470,6 @@
       "types": "./dist/machines/separator.d.ts",
       "import": "./dist/machines/separator.js"
     },
-    "./progress-label": {
-      "types": "./dist/machines/progress-label.d.ts",
-      "import": "./dist/machines/progress-label.js"
-    },
     "./kbd-chord": {
       "types": "./dist/machines/kbd-chord.d.ts",
       "import": "./dist/machines/kbd-chord.js"
@@ -561,14 +481,6 @@
     "./highlight-match": {
       "types": "./dist/machines/highlight-match.d.ts",
       "import": "./dist/machines/highlight-match.js"
-    },
-    "./download-trigger": {
-      "types": "./dist/machines/download-trigger.d.ts",
-      "import": "./dist/machines/download-trigger.js"
-    },
-    "./aspect-crop": {
-      "types": "./dist/machines/aspect-crop.d.ts",
-      "import": "./dist/machines/aspect-crop.js"
     },
     "./toast-api": {
       "types": "./dist/primitives/toast-api.d.ts",

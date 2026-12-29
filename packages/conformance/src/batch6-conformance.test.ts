@@ -2,21 +2,15 @@ import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createApp, h, nextTick, ref } from 'vue';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import {
-  createCollapsibleMachine,
-  createPaginationMachine,
-  createRatingMachine,
-} from '@monok-ui/core';
+import { createPaginationMachine, createRatingMachine } from '@monok-ui/core';
 import {
   Breadcrumb,
-  Collapsible,
   Drawer,
   MonokProvider as ReactProvider,
   Pagination,
   Rating,
 } from '@monok-ui/react';
 import {
-  MkCollapsible,
   MkHoldToConfirm,
   MkNumberInput,
   MkPagination,
@@ -60,20 +54,10 @@ describe('Batch 6A core machines: Rating, Pagination, Collapsible', () => {
     expect(pg.getSnapshot().canNext).toBe(false);
     pg.destroy();
   });
-
-  it('Collapsible toggles cleanly and respects disabled state', () => {
-    const col = createCollapsibleMachine({ defaultOpen: false });
-    col.send({ type: 'TOGGLE' });
-    expect(col.getSnapshot().open).toBe(true);
-    col.replaceProps({ disabled: true });
-    col.send({ type: 'TOGGLE' });
-    expect(col.getSnapshot().open).toBe(true);
-    col.destroy();
-  });
 });
 
 describe('Batch 6A React & Vue full parity', () => {
-  it('React renders Rating, Pagination, Breadcrumb, Collapsible & Drawer', async () => {
+  it('React renders Rating, Pagination, Breadcrumb & Drawer', async () => {
     const container = document.createElement('div');
     document.body.appendChild(container);
     const root = createRoot(container);
@@ -89,11 +73,6 @@ describe('Batch 6A React & Vue full parity', () => {
           React.createElement(Breadcrumb, {
             items: [{ label: 'Monok', href: '/' }, { label: 'Components' }],
           }),
-          React.createElement(
-            Collapsible,
-            { trigger: React.createElement('span', { id: 'col-t' }, 'Details') },
-            React.createElement('p', null, 'More info')
-          ),
           React.createElement(Drawer, { defaultOpen: true, side: 'left', title: 'Filters', onOpenChange: onDrawerChange })
         )
       );
@@ -112,18 +91,12 @@ describe('Batch 6A React & Vue full parity', () => {
     });
     expect(onDrawerChange).toHaveBeenCalledWith(false, 'escape');
 
-    const colTrigger = container.querySelector('#col-t') as HTMLElement;
-    await act(async () => {
-      colTrigger.click();
-    });
-    expect(container.querySelector('[data-scope="collapsible"][data-part="content"]')).not.toBeNull();
-
     await act(async () => {
       root.unmount();
     });
   });
 
-  it('Vue 3 renders interactive suite (Select, NumberInput, HoldToConfirm, Progress, Rating, Pagination, Collapsible)', async () => {
+  it('Vue 3 renders interactive suite (Select, NumberInput, HoldToConfirm, Progress, Rating, Pagination)', async () => {
     const container = document.createElement('div');
     document.body.appendChild(container);
     const sel = ref('solid');
@@ -158,7 +131,6 @@ describe('Batch 6A React & Vue full parity', () => {
               totalItems: 40,
               pageSize: 10,
             }),
-            h(MkCollapsible, { title: 'FAQ' }, () => 'Answer'),
           ]);
       },
     });

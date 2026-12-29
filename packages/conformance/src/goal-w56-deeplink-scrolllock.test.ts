@@ -1,8 +1,5 @@
-import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { createScrollLockManager, createStepperNavMachine } from '@monok-ui/core';
-import { StepperNavBar } from '@monok-ui/react';
+import { createScrollLockManager } from '@monok-ui/core';
 
 describe('Wave 56: ScrollLock Leases & StepperNav (MUI-P-284 / MUI-P-285)', () => {
   it('prevents nested overlays from prematurely unlocking document scroll', () => {
@@ -26,32 +23,5 @@ describe('Wave 56: ScrollLock Leases & StepperNav (MUI-P-284 / MUI-P-285)', () =
     lock.releaseAll();
     expect(lock.getSnapshot().leaseCount).toBe(0);
     expect(transitions).toEqual([true, false, true, false]);
-  });
-
-  it('enforces linear guard, disabled skipping, and SSR markup on StepperNavBar', () => {
-    const nav = createStepperNavMachine({
-      steps: [
-        { id: 's1', label: 'Account' },
-        { id: 's2', label: 'Billing' },
-        { id: 's3', label: 'Confirm' },
-      ],
-      linear: true,
-    });
-    nav.send({ type: 'GO_TO', index: 2 }); // blocked by linear guard
-    expect(nav.getSnapshot().currentId).toBe('s1');
-    nav.send({ type: 'NEXT' });
-    expect(nav.getSnapshot().currentId).toBe('s2');
-    expect(nav.getSnapshot().progressPercent).toBe(50);
-    nav.destroy();
-
-    const html = renderToStaticMarkup(
-      React.createElement(StepperNavBar, {
-        steps: [
-          { id: 'a', label: 'Start' },
-          { id: 'b', label: 'Finish' },
-        ],
-      })
-    );
-    expect(html).toContain('aria-current="step"');
   });
 });

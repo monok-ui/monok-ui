@@ -1,26 +1,7 @@
 @layer monok.components {
-  [data-mk-design="solid"] [data-scope="skeleton-a11y"][data-part="root"] {
-    inline-size: 100%;
-    block-size: 16px;
-    border-radius: 8px;
-    background: var(--mk-solid-surface-hover, #e6eaf0);
-    animation: mk-skeleton-pulse 1.4s ease-in-out infinite;
-  }
 
   @keyframes mk-skeleton-pulse {
     0%, 100% { opacity: 1; }
     50% { opacity: 0.55; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    [data-mk-design="solid"] [data-scope="skeleton-a11y"][data-part="root"] {
-      animation: none;
-    }
-  }
-
-  @media (forced-colors: active) {
-    [data-mk-design="solid"] [data-scope="skeleton-a11y"][data-part="root"] {
-      border: 1px dashed CanvasText;
-    }
   }
 }

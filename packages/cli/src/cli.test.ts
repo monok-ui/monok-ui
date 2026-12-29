@@ -87,7 +87,7 @@ describe('@monok-ui/cli', () => {
     const projectDir = makeTempDir('monok-cli-proj-');
 
     // Dry run writes nothing
-    const dry = addComponent('@community/metric-tile', {
+    const dry = addComponent('@monok/glow-tile', {
       framework: 'react',
       platform: 'web',
       dryRun: true,
@@ -99,7 +99,7 @@ describe('@monok-ui/cli', () => {
     expect(fs.existsSync(path.join(projectDir, 'monok.lock'))).toBe(false);
 
     // Real add copies files, verifies SHA-256, writes monok.lock
-    const installed = addComponent('@community/metric-tile', {
+    const installed = addComponent('@monok/glow-tile', {
       framework: 'react',
       platform: 'web',
       yes: true,
@@ -108,8 +108,9 @@ describe('@monok-ui/cli', () => {
     });
     expect(installed.dryRun).toBe(false);
     expect(installed.writtenFiles).toEqual([
-      'src/components/monok/MetricTile.tsx',
-      'src/components/monok/metric-tile.css',
+      'src/components/monok/nocturne/GlowTile.tsx',
+      'src/components/monok/nocturne/glow-tile.css',
+      'src/components/monok/nocturne/nocturne.css',
     ]);
     expect(fs.existsSync(path.join(projectDir, 'monok.lock'))).toBe(true);
 
@@ -118,40 +119,25 @@ describe('@monok-ui/cli', () => {
     expect(cleanStatus.hasModifications).toBe(false);
     expect(cleanStatus.files.every((f) => f.state === 'clean')).toBe(true);
 
-    // Simulate user editing MetricTile.tsx locally
-    const tilePath = path.join(projectDir, 'src/components/monok/MetricTile.tsx');
+    // Simulate user editing GlowTile.tsx locally
+    const tilePath = path.join(projectDir, 'src/components/monok/nocturne/GlowTile.tsx');
     fs.appendFileSync(tilePath, '\n// local user customization\n', 'utf8');
 
     const dirtyStatus = getProjectStatus({ cwd: projectDir });
     expect(dirtyStatus.hasModifications).toBe(true);
-    expect(dirtyStatus.files.find((f) => f.file.endsWith('MetricTile.tsx'))?.state).toBe('modified');
-    expect(dirtyStatus.files.find((f) => f.file.endsWith('metric-tile.css'))?.state).toBe('clean');
+    expect(dirtyStatus.files.find((f) => f.file.endsWith('GlowTile.tsx'))?.state).toBe('modified');
+    expect(dirtyStatus.files.find((f) => f.file.endsWith('glow-tile.css'))?.state).toBe('clean');
 
     const diff = diffProject({ cwd: projectDir });
     expect(diff.changedFiles).toHaveLength(1);
     expect(diff.formatted).toContain('[MODIFIED]');
   });
 
-  it('installs community @community/flight-card without core changes and blocks unsupported targets', () => {
-    const projectDir = makeTempDir('monok-cli-flight-');
-    const added = addComponent('@community/flight-card', {
-      framework: 'react-native',
-      platform: 'ios',
-      yes: true,
-      cwd: projectDir,
-      registryDir,
-    });
-    expect(added.writtenFiles).toEqual(['src/components/monok/FlightCard.native.tsx']);
-    expect(added.plan.nativeCapabilities.optional).toContain('haptics');
-
-    expect(() =>
-      planAdd('@community/flight-card', {
-        framework: 'uni-app',
-        platform: 'mp-alipay',
-        cwd: projectDir,
-        registryDir,
-      })
-    ).toThrow(/Supported targets/);
+  it('reports optional native capabilities and blocks unsupported targets', () => {
+    const cwd = makeTempDir('monok-cli-targets-');
+    const plan = planAdd('@monok/solid-hold-to-confirm', { framework: 'react-native', cwd, registryDir });
+    expect(plan.nativeCapabilities.optional).toContain('haptics');
+    expect(() => planAdd('@monok/glow-tile', { framework: 'uni-app', platform: 'mp-alipay', cwd, registryDir })).toThrow(/Supported targets/);
   });
 
   it('blocks path traversal attempts', () => {
@@ -184,66 +170,20 @@ describe('@monok-ui/cli', () => {
     expect(doc.checks.find((c) => c.name === 'registry-index')?.status).toBe('pass');
   });
 
-  it('installs 2nd community template @community/ai-status-card (React & Vue) and rejects tampered SHA-256', () => {
-    const reactDir = makeTempDir('monok-cli-ai-react-');
-    const reactRes = addComponent('@community/ai-status-card', {
-      framework: 'react',
-      platform: 'web',
-      yes: true,
-      cwd: reactDir,
-      registryDir,
-    });
-    expect(reactRes.writtenFiles).toEqual([
-      'src/components/monok/AiStatusCard.tsx',
-      'src/components/monok/ai-status-card.css',
-    ]);
-
-    const vueDir = makeTempDir('monok-cli-ai-vue-');
-    const vueRes = addComponent('@community/ai-status-card', {
-      framework: 'vue',
-      platform: 'web',
-      yes: true,
-      cwd: vueDir,
-      registryDir,
-    });
-    expect(vueRes.writtenFiles).toEqual([
-      'src/components/monok/AiStatusCard.vue',
-      'src/components/monok/ai-status-card.css',
-    ]);
-
-    // Copy registry subset into temp dir and tamper with CSS source to assert SHA-256 guard
-    const tamperedReg = makeTempDir('monok-cli-tampered-reg-');
-    fs.cpSync(path.join(registryDir, 'index.json'), path.join(tamperedReg, 'index.json'));
-    fs.cpSync(
-      path.join(registryDir, 'manifests', 'ai-status-card.manifest.json'),
-      path.join(tamperedReg, 'manifests', 'ai-status-card.manifest.json')
-    );
-    fs.cpSync(
-      path.join(registryDir, 'sources', 'ai-status-card'),
-      path.join(tamperedReg, 'sources', 'ai-status-card'),
-      { recursive: true }
-    );
-    fs.appendFileSync(
-      path.join(tamperedReg, 'sources', 'ai-status-card', 'react-web', 'ai-status-card.css'),
-      '\n/* tampered */\n',
-      'utf8'
-    );
-
-    const targetDir = makeTempDir('monok-cli-tampered-target-');
-    expect(() =>
-      addComponent('@community/ai-status-card', {
-        framework: 'react',
-        platform: 'web',
-        yes: true,
-        cwd: targetDir,
-        registryDir: tamperedReg,
-      })
-    ).toThrow(/SHA-256|integrity|digest|mismatch/i);
+  it('rejects a source file that does not match its SHA-256', () => {
+    const tampered = makeTempDir('monok-cli-tampered-reg-');
+    for (const part of ['index.json', 'manifests/glow-tile.manifest.json', 'sources/nocturne']) {
+      fs.cpSync(path.join(registryDir, part), path.join(tampered, part), { recursive: true });
+    }
+    fs.appendFileSync(path.join(tampered, 'sources/nocturne/react-web/glow-tile.css'), '\n/* tampered */\n');
+    const cwd = makeTempDir('monok-cli-tampered-target-');
+    expect(() => addComponent('@monok/glow-tile', { framework: 'react', yes: true, cwd, registryDir: tampered })).toThrow(/SHA-256/);
+    expect(fs.readdirSync(cwd)).toEqual([]);
   });
 
-  it('installs 3rd community template @community/metric-tile and computes registry stats', () => {
+  it('computes registry stats', () => {
     const reactDir = makeTempDir('monok-cli-metric-');
-    const res = addComponent('@community/metric-tile', {
+    const res = addComponent('@monok/glow-tile', {
       framework: 'react',
       platform: 'web',
       yes: true,
@@ -251,36 +191,23 @@ describe('@monok-ui/cli', () => {
       registryDir,
     });
     expect(res.writtenFiles).toEqual([
-      'src/components/monok/MetricTile.tsx',
-      'src/components/monok/metric-tile.css',
+      'src/components/monok/nocturne/GlowTile.tsx',
+      'src/components/monok/nocturne/glow-tile.css',
+      'src/components/monok/nocturne/nocturne.css',
     ]);
 
     const stats = getRegistryStats({ registryDir });
     expect(stats.totalArtifacts).toBeGreaterThanOrEqual(90);
-    expect(stats.communityTemplates).toBeGreaterThanOrEqual(3);
     expect(stats.byTarget['react/web']).toBeGreaterThan(50);
     expect(stats.formatted).toContain('Monok UI Marketplace Stats');
   });
 
-  it('ranks searchRegistry matches with exact slug/id ahead of summary mentions and installs @community/activity-feed-item', () => {
+  it('ranks searchRegistry matches with exact slug/id ahead of summary mentions', () => {
     const rankedToast = searchRegistry({ query: 'toast', registryDir });
     expect(rankedToast.items[0]?.id).toBe('@monok/solid-toast');
 
     const rankedButton = searchRegistry({ query: 'solid-button', registryDir });
     expect(rankedButton.items[0]?.id).toBe('@monok/solid-button');
-
-    const actDir = makeTempDir('monok-cli-activity-');
-    const res = addComponent('@community/activity-feed-item', {
-      framework: 'react',
-      platform: 'web',
-      yes: true,
-      cwd: actDir,
-      registryDir,
-    });
-    expect(res.writtenFiles).toEqual([
-      'src/components/monok/ActivityFeedItem.tsx',
-      'src/components/monok/activity-feed-item.css',
-    ]);
   });
 
   describe('components that live in a package', () => {
@@ -325,12 +252,12 @@ describe('@monok-ui/cli', () => {
 
     it('does not overwrite edited files without --yes', () => {
       const cwd = makeApp({ react: '^19.0.0' });
-      const file = path.join(cwd, 'src/components/monok/MetricTile.tsx');
-      addComponent('metric-tile', { cwd, registryDir });
+      const file = path.join(cwd, 'src/components/monok/nocturne/GlowTile.tsx');
+      addComponent('glow-tile', { cwd, registryDir });
       fs.writeFileSync(file, 'my version');
-      expect(() => addComponent('metric-tile', { cwd, registryDir })).toThrow(/--yes/);
+      expect(() => addComponent('glow-tile', { cwd, registryDir })).toThrow(/--yes/);
       expect(fs.readFileSync(file, 'utf8')).toBe('my version');
-      addComponent('metric-tile', { cwd, registryDir, yes: true });
+      addComponent('glow-tile', { cwd, registryDir, yes: true });
       expect(fs.readFileSync(file, 'utf8')).not.toBe('my version');
     });
 

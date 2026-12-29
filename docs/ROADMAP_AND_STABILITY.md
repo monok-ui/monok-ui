@@ -65,7 +65,7 @@ Monok UI remains strictly focused on:
 - Add live starter verification for Svelte 5, SolidJS, and Astro consuming `@monok-ui/wc` subpath `/register` entrypoints.
 
 ### Milestone D — Community Ecosystem & Governance
-- Grow external `@community/*` submissions following [Community Submission Guide](./COMMUNITY_SUBMISSION_GUIDE.md) (examples include `@community/flight-card`, `@community/ai-status-card`, and `@community/metric-tile`).
+- Grow external `@community/*` submissions following [Community Submission Guide](./COMMUNITY_SUBMISSION_GUIDE.md).
 - Expand independent Design Pack authoring using [Design Pack Authoring](./DESIGN_PACK_AUTHORING.md) and `diffDesignPackTokens` tooling.
 - Publish packages to npm once ready (no package is on npm yet) and establish automated `monok stats` and manifest hash reporting in PR checks.
 

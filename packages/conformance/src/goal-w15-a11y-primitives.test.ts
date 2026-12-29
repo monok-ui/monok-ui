@@ -13,14 +13,9 @@ import {
   createLiveAnnouncerMachine,
 } from '@monok-ui/core';
 import { announce, clearAnnouncements, destroyLiveAnnouncer } from '@monok-ui/dom';
-import { MkEditable, MkEmptyState, MkLiveRegion, MkScrollArea } from '@monok-ui/react';
-import {
-  MkEditable as MkVueEditable,
-  MkEmptyState as MkVueEmptyState,
-  MkLiveRegion as MkVueLiveRegion,
-  MkScrollArea as MkVueScrollArea,
-} from '@monok-ui/vue';
-import { MkEditableComponent, MkEmptyStateComponent, MkLiveRegionComponent } from '@monok-ui/angular';
+import { MkEditable, MkEmptyState, MkScrollArea } from '@monok-ui/react';
+import { MkEditable as MkVueEditable, MkEmptyState as MkVueEmptyState, MkScrollArea as MkVueScrollArea } from '@monok-ui/vue';
+import { MkEditableComponent, MkEmptyStateComponent } from '@monok-ui/angular';
 import { createAngular } from './angular-host.js';
 
 describe('Wave 15: Editable, LiveAnnouncer, ScrollArea & EmptyState', () => {
@@ -137,7 +132,6 @@ describe('Wave 15: Editable, LiveAnnouncer, ScrollArea & EmptyState', () => {
           null,
           React.createElement(MkEditable, { defaultValue: 'Project Alpha', onValueCommit: onCommit }),
           React.createElement(MkEmptyState, { title: 'No components yet', description: 'Search or submit one.', headingOrder: 2 }),
-          React.createElement(MkLiveRegion, { message: '3 results', politeness: 'polite' }),
           React.createElement(MkScrollArea, {
             ariaLabel: 'Scrollable list',
             children: React.createElement('div', null, 'Item'),
@@ -149,7 +143,6 @@ describe('Wave 15: Editable, LiveAnnouncer, ScrollArea & EmptyState', () => {
     const preview = container.querySelector('[data-scope="editable"] [data-part="preview"]') as HTMLButtonElement;
     expect(preview.textContent).toBe('Project Alpha');
     expect(container.querySelector('[data-scope="empty-state"] h2')?.textContent).toBe('No components yet');
-    expect(container.querySelector('[data-scope="live-region"]')?.getAttribute('aria-live')).toBe('polite');
     expect(container.querySelector('[data-scope="scroll-area"] [data-part="viewport"]')?.getAttribute('aria-label')).toBe('Scrollable list');
 
     act(() => {
@@ -184,7 +177,6 @@ describe('Wave 15: Editable, LiveAnnouncer, ScrollArea & EmptyState', () => {
         return h('div', [
           h(MkVueEditable, { defaultValue: 'Vue Inline' }),
           h(MkVueEmptyState, { title: 'Empty', headingLevel: 4 }),
-          h(MkVueLiveRegion, { message: 'Ready' }),
           h(MkVueScrollArea, { ariaLabel: 'Logs' }, () => 'log line'),
         ]);
       },
@@ -192,7 +184,6 @@ describe('Wave 15: Editable, LiveAnnouncer, ScrollArea & EmptyState', () => {
     const html = await renderToString(app);
     expect(html).toContain('Vue Inline');
     expect(html).toContain('<h4 data-scope="empty-state" data-part="title">Empty</h4>');
-    expect(html).toContain('aria-live="polite"');
     expect(html).toContain('aria-label="Logs"');
 
     const ngEditable = new MkEditableComponent();
@@ -202,10 +193,6 @@ describe('Wave 15: Editable, LiveAnnouncer, ScrollArea & EmptyState', () => {
     ngEditable.ctrl.send({ type: 'CANCEL' });
     expect(ngEditable.ctrl.snapshot().editing).toBe(false);
     ngEditable.ctrl.destroy();
-
-    const ngLive = new MkLiveRegionComponent();
-    ngLive.message = 'OK';
-    expect(ngLive.politeness).toBe('polite');
 
     const ngEmpty = createAngular(MkEmptyStateComponent);
     ngEmpty.title = 'Nothing here';

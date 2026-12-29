@@ -1,10 +1,7 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import {
-  createCountdownButtonMachine,
-  createUndoToastMachine,
-} from '@monok-ui/core';
+import { createCountdownButtonMachine } from '@monok-ui/core';
 import {
   IdleWarningBanner,
   StopwatchReadout,
@@ -16,29 +13,6 @@ import {
 describe('Wave 43: UndoToast, CountdownButton & RN wave42 (MUI-P-219 / MUI-P-220)', () => {
   afterEach(() => {
     setRnPrimitives(null);
-  });
-
-  it('supports UndoToast cancel before grace deadline and commits expired items', () => {
-    let now = 1000;
-    const committed: string[] = [];
-    const undone: string[] = [];
-    const ut = createUndoToastMachine({
-      gracePeriodMs: 5000,
-      now: () => now,
-      onCommit: (id) => committed.push(id),
-      onUndo: (id) => undone.push(id),
-    });
-
-    ut.send({ type: 'ENQUEUE', id: 'del-1', label: 'Archived thread' });
-    ut.send({ type: 'ENQUEUE', id: 'del-2', label: 'Deleted key' });
-    ut.send({ type: 'UNDO', id: 'del-1' });
-    expect(undone).toEqual(['del-1']);
-
-    now = 6500;
-    ut.send({ type: 'TICK' });
-    expect(committed).toEqual(['del-2']);
-    expect(ut.getSnapshot().pending).toEqual([]);
-    ut.destroy();
   });
 
   it('enforces CountdownButton cooldown and renders RN wave42 readouts cleanly', () => {

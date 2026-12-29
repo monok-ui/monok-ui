@@ -39,6 +39,12 @@ const GripIcon = () => (
   </svg>
 );
 
+const MoveIcon = ({ path }: { path: string }) => (
+  <svg width="14" height="8" viewBox="0 0 14 8" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+    <path d={path} />
+  </svg>
+);
+
 export const ReorderList = React.forwardRef<HTMLDivElement, ReorderListProps>(function ReorderList(
   {
     items,
@@ -95,6 +101,8 @@ export const ReorderList = React.forwardRef<HTMLDivElement, ReorderListProps>(fu
     label: ariaLabel ?? messages.actions,
     instructionsId,
     gripLabel: (itemLabel) => t('reorderGrip', { label: itemLabel }),
+    moveUpLabel: (itemLabel) => `${messages.moveUp}: ${itemLabel}`,
+    moveDownLabel: (itemLabel) => `${messages.moveDown}: ${itemLabel}`,
   });
 
   return (
@@ -126,6 +134,12 @@ export const ReorderList = React.forwardRef<HTMLDivElement, ReorderListProps>(fu
                   </>
                 )}
               </div>
+              <button {...toReactProps(parts.getMove(row, -1))}>
+                <MoveIcon path="M1 7l6-6 6 6" />
+              </button>
+              <button {...toReactProps(parts.getMove(row, 1))}>
+                <MoveIcon path="M1 1l6 6 6-6" />
+              </button>
               <button {...toReactProps(parts.getGrip(row))}>
                 <GripIcon />
               </button>

@@ -2,20 +2,6 @@
   /* Wave 26: Sculpted Solid coverage for Waves 17-25 (zero-blur, logical CSS, HCM + prefers-contrast) */
 
   /* --- SortableDataTable --- */
-  [data-mk-design="solid"] [data-scope="sortable-table"][data-part="root"] {
-    inline-size: 100%;
-    overflow-x: auto;
-    scrollbar-gutter: stable;
-  }
-
-  [data-mk-design="solid"] [data-scope="sortable-table"] [data-part="th"][aria-sort="ascending"],
-  [data-mk-design="solid"] [data-scope="sortable-table"] [data-part="th"][aria-sort="descending"] {
-    color: var(--mk-solid-accent);
-  }
-
-  [data-mk-design="solid"] [data-scope="sortable-table"] [data-selected="true"] {
-    background: var(--mk-solid-well);
-  }
 
   /* --- Meter (WHATWG scalar gauge) --- */
   [data-mk-design="solid"] [data-scope="meter"][data-part="root"] {

@@ -46,10 +46,10 @@ packages/
 ├── dom/               # Shared per-document OverlayManager + LiveAnnouncer ZWSP singleton + Hotkeys binder + ErrorSummary focus + SSR media/clipboard helpers + IME guards
 ├── tokens/            # Open 3-tier Token Compiler (Web CSS, MP WXSS, RN TS, Native JSON) + Design Pack diff + strict WCAG 2.1 (0.04045) checker
 ├── styles/            # Official default Sculpted Solid CSS/WXSS & compact RN style re-exports
-├── react/             # React 18/19 adapter ('use client' 100%, IME 100%, 0 physical inline styles, Waves 1–68, 220 registry targets)
-├── vue/               # Vue 3.5+ adapter (useId, IME 100%, 0 physical inline styles, Waves 1–68 parity, 162 registry targets)
-├── angular/           # Angular 17–19 Signals adapter + real CVA (100 standalone components milestone!, 81 registry targets)
-├── react-native/      # RN adapter (52 registry targets incl. wave37/wave42/wave48/wave50/wave55/wave65, 120Hz Sheet, 38/38 native bridge parity)
+├── react/             # React 18/19 components
+├── vue/               # Vue 3.5+ components
+├── angular/           # Angular 17–19 components, built on signals
+├── react-native/      # React Native components
 ├── mp/                # uni-app & Mini-Program connector (51 zero-DOM modules, 122 easycom SFCs, 151 tests)
 ├── wc/                # Tier-2 non-destructive Light DOM Web Components (74 elements + /register, 187 tests; Svelte 5/Solid/Astro/Vanilla interop)
 ├── registry-schema/   # Strict TypeScript schemas & validators (monok.manifest.json, monok.lock, VerificationRecord)
@@ -58,8 +58,9 @@ packages/
 └── conformance/       # Unit tests, the browser acceptance suite, the iOS and Android checks, and the install trial
 
 design-packs/
-├── sculpted-solid/    # Official zero-blur flagship Design Pack (crisp/matte/warm, 58 component CSS modules + WXSS, prefers-contrast, scrollbar-gutter, field-sizing, RTL logical CSS, forced-colors HCM)
+├── sculpted-solid/    # Default Design Pack, without blur (crisp, matte and warm), as CSS and WXSS
 ├── editorial/         # Second Design Pack (zero-blur, 56 component stylesheets under --mk-editorial-*, RTL logical CSS, forced-colors HCM)
+├── nocturne/          # Collection for media: graphite panels and colored light (experimental)
 └── liquid-glass/      # Optional 3rd Design Pack (105 stylesheets, `core.css` for the listed components + @supports / reduced-transparency / forced-colors fallbacks)
 
 native/
@@ -69,7 +70,7 @@ native/
     ├── rn-native/     # @monok-ui/rn-native Expo Modules bridge (38/38 module parity, 34/34 Vitest)
     └── uni-native/    # uni_modules/monok-native-services UTS plugin (38/38 module parity across iOS/Android/MP-Weixin/Web)
 
-registry/              # 219 MIT manifests (529 target impls / 505 preview milestone!, 445 verified exports, 243 hashed/verified source files, 39 community templates), index.json & llms.txt
+registry/              # One manifest per entry, the source of components that are copied into an app, index.json and llms.txt. Count them with `monok stats`
 website/               # Independent lightweight static marketplace website prototype (zero backend DB, EN/中文/العربية, auto-RTL, URL query sync, Export Filtered JSON, detail modal focus trap + Arrow nav, ranked search + sort, pack compare, trust ribbon, Has Native & @community filters, Copy AI Context, ? shortcuts, 831 smoke checks!)
 skills/                # Official distributable Agent Skills (monok-use, monok-author)
 scripts/               # 7 mechanical verification gates (agent-notes, md-links, package-boundaries, token-contrast, registry-exports, manifest-hashes, adapter-invariants)

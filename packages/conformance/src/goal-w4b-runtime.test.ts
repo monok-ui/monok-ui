@@ -33,13 +33,12 @@ import {
 } from '@monok-ui/react-native';
 import {
   ColorField,
-  ColorSwatch,
   FloatingBubble,
   MonokProvider,
   ScrollArea,
   Statistic,
 } from '@monok-ui/react';
-import { MkColorSwatch, MkScrollArea, MkStatistic } from '@monok-ui/vue';
+import { MkScrollArea, MkStatistic } from '@monok-ui/vue';
 import { createAngular } from './angular-host.js';
 
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
@@ -250,7 +249,6 @@ describe('MUI-P-021: FloatingBubble, Color utilities, ScrollArea & Statistic', (
   });
 
   it('renders React & exports Vue Wave 5 components', async () => {
-    expect(MkColorSwatch).toBeDefined();
     expect(MkStatistic).toBeDefined();
     expect(MkScrollArea).toBeDefined();
 
@@ -263,7 +261,6 @@ describe('MUI-P-021: FloatingBubble, Color utilities, ScrollArea & Statistic', (
         React.createElement(
           MonokProvider,
           null,
-          React.createElement(ColorSwatch, { color: '#0062D6' }),
           React.createElement(ColorField, { defaultValue: '#0062D6', label: 'Accent' }),
           React.createElement(FloatingBubble, { initialX: 20, initialY: 20 }, '+'),
           React.createElement(ScrollArea, { maxHeight: 160 }, 'Scrollable'),

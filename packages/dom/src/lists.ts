@@ -18,6 +18,33 @@ const flag = (value: unknown): 'true' | undefined => (value ? 'true' : undefined
 
 /* ReorderList */
 
+let stopKeepingFocus: (() => void) | undefined;
+
+/**
+ * Frameworks move rows in the document, some of them a frame later, and a moved button loses the focus.
+ * This gives it back when the list changes. Only the latest move counts.
+ */
+function keepFocus(event: Event): void {
+  stopKeepingFocus?.();
+  const button = event.currentTarget as HTMLElement | null;
+  const list = button?.closest('[data-scope="reorder-list"][data-part="list"]');
+  const doc = button?.ownerDocument;
+  const win = doc?.defaultView;
+  if (!button || !list || !win || doc.activeElement !== button) return;
+  const observer = new win.MutationObserver(() => {
+    if (doc.activeElement === doc.body && button.isConnected) button.focus();
+    else if (doc.activeElement !== button) stop();
+  });
+  const timer = win.setTimeout(() => stop(), 1000);
+  const stop = () => {
+    observer.disconnect();
+    win.clearTimeout(timer);
+    stopKeepingFocus = undefined;
+  };
+  stopKeepingFocus = stop;
+  observer.observe(list, { childList: true });
+}
+
 export interface ReorderListItemData {
   id: string;
   label: string;
@@ -29,6 +56,8 @@ export interface ReorderListView {
   label: string;
   instructionsId: string;
   gripLabel: (itemLabel: string) => string;
+  moveUpLabel: (itemLabel: string) => string;
+  moveDownLabel: (itemLabel: string) => string;
 }
 
 export interface ReorderListParts {
@@ -42,6 +71,8 @@ export interface ReorderListParts {
   getText: () => DomPartProps;
   getLabel: () => DomPartProps;
   getDescription: () => DomPartProps;
+  /** Button that moves the row one place without dragging. */
+  getMove: (item: ReorderItemSnapshot, delta: -1 | 1) => DomPartProps;
   getGrip: (item: ReorderItemSnapshot) => DomPartProps;
 }
 
@@ -84,6 +115,28 @@ export function connectReorderList(
     getDescription() {
       return part('reorder-list', 'description');
     },
+    getMove(item, delta) {
+      const possible = delta < 0 ? item.canMoveUp : item.canMoveDown;
+      return {
+        attrs: {
+          type: 'button',
+          'aria-label': delta < 0 ? view.moveUpLabel(item.label) : view.moveDownLabel(item.label),
+          disabled: item.disabled,
+          // Not `disabled` at the ends of the list, so that the focus can stay on the button.
+          'aria-disabled': flag(!possible),
+          'data-scope': 'reorder-list',
+          'data-part': 'move',
+          'data-direction': delta < 0 ? 'up' : 'down',
+        },
+        events: {
+          click: (event: Event) => {
+            if (!possible) return;
+            keepFocus(event);
+            send({ type: 'MOVE_ITEM', id: item.id, delta });
+          },
+        },
+      };
+    },
     getGrip(item) {
       return {
         attrs: {
@@ -105,9 +158,11 @@ export function connectReorderList(
               send(item.isActive ? { type: 'DROP' } : { type: 'PICK_UP', id: item.id });
             } else if (item.isActive && event.key === 'ArrowUp') {
               event.preventDefault();
+              keepFocus(event);
               send({ type: 'MOVE_PREV' });
             } else if (item.isActive && event.key === 'ArrowDown') {
               event.preventDefault();
+              keepFocus(event);
               send({ type: 'MOVE_NEXT' });
             } else if (item.isActive && event.key === 'Escape') {
               event.preventDefault();

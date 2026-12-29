@@ -1,12 +1,5 @@
 /* Sculpted Solid — Wave 58: TruncatedIdText & ShortcutChordBadge (48 CSS modules, zero-blur, RTL logical CSS, forced-colors) */
 
-[data-mk-design="solid"] [data-scope="truncated-id"][data-part="root"] {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.8rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--mk-solid-fg-primary, #10131a);
-}
-
 [data-mk-design="solid"] [data-scope="shortcut-chord"][data-part="root"] {
   display: inline-flex;
   align-items: center;

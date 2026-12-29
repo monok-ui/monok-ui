@@ -14,7 +14,7 @@
       "Rendering persistent inline option lists without a popover trigger"
     ],
     "avoidWhen": [
-      "Dropdown select triggers or searchable popup inputs (use @monok/solid-select or @monok/combobox)"
+      "Dropdown select triggers or searchable popup inputs (use @monok/solid-select or @monok/solid-combobox)"
     ]
   },
   "implementations": [

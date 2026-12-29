@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createNotificationInboxMachine } from '@monok-ui/core/notification-inbox';
-import { createStreamingBufferMachine } from '@monok-ui/core/streaming-buffer';
 
 describe('Wave 36 core machines: NotificationInbox & StreamingBuffer (MUI-P-183)', () => {
   it('notification-inbox manages unread/all/archived filters, markAllRead, undoArchive, and memoization', () => {
@@ -31,22 +30,5 @@ describe('Wave 36 core machines: NotificationInbox & StreamingBuffer (MUI-P-183)
     m.send({ type: 'MARK_ALL_READ' });
     expect(m.getSnapshot().unreadCount).toBe(0);
     expect(m.getSnapshot().visibleItems).toHaveLength(0);
-  });
-
-  it('streaming-buffer steps deterministically and flushes immediately under reducedMotion', () => {
-    const m = createStreamingBufferMachine({ charsPerTick: 4, reducedMotion: false });
-    m.send({ type: 'START' });
-    m.send({ type: 'PUSH', chunk: 'Hello Monok' });
-    expect(m.getSnapshot().renderedText).toBe('');
-    m.send({ type: 'TICK' });
-    expect(m.getSnapshot().renderedText).toBe('Hell');
-    m.send({ type: 'COMPLETE' });
-    expect(m.getSnapshot().renderedText).toBe('Hello Monok');
-    expect(m.getSnapshot().isComplete).toBe(true);
-
-    const rm = createStreamingBufferMachine({ reducedMotion: true });
-    rm.send({ type: 'START' });
-    rm.send({ type: 'PUSH', chunk: 'Instant!' });
-    expect(rm.getSnapshot().renderedText).toBe('Instant!');
   });
 });

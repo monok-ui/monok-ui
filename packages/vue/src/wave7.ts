@@ -71,14 +71,6 @@ export const MkCodeBlock = defineComponent({
   },
 });
 
-export const MkAspectRatio = defineComponent({
-  name: 'MkAspectRatio',
-  props: { ratio: { type: Number, default: 16 / 9 } },
-  setup(props, { slots }) {
-    return () => h('div', { 'data-scope': 'aspect-ratio', style: { aspectRatio: String(props.ratio), overflow: 'hidden' } }, slots.default?.());
-  },
-});
-
 export const MkPasswordInput = defineComponent({
   name: 'MkPasswordInput',
   props: { modelValue: { type: String, default: '' }, placeholder: { type: String, default: '输入密码…' } },

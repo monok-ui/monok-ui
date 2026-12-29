@@ -15,7 +15,6 @@ import {
   MkCombobox,
   MkDropdownMenu,
   MkStreamingText,
-  MkTag,
   MkTextarea,
   MonokProvider as VueProvider,
 } from '@monok-ui/vue';
@@ -61,7 +60,6 @@ describe('MUI-P-009: Vue 3 parity for Menus, Combobox, Calendar, Forms & AI v2',
               defaultMonth: '2026-12',
             }),
             h(MkTextarea, { modelValue: note.value }),
-            h(MkTag, { removable: true }, () => 'MIT'),
             h(MkStreamingText, { text: 'Streaming...', streaming: true }),
             h(MkApprovalBanner, { title: 'Approve deploy?', toolName: 'deploy', onApprove }),
           ]);
