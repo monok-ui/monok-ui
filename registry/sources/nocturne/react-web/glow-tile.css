@@ -1,0 +1,136 @@
+/* Its size, light and margin are easy to change with a class. */
+.mk-glow-tile {
+  --mk-glow-tile-light: var(--mk-nocturne-glow);
+  margin: 0;
+}
+
+/* The class four times, so that `.content button:hover:not(:disabled)` in an app does not win. */
+.mk-glow-tile.mk-glow-tile.mk-glow-tile.mk-glow-tile {
+  --mk-glow-tile-ring: 0 0 transparent;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  width: var(--mk-glow-tile-size, 72px);
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 29%;
+  background:
+    linear-gradient(180deg, var(--mk-nocturne-surface-top), var(--mk-nocturne-surface-bottom)) padding-box,
+    linear-gradient(180deg, var(--mk-nocturne-rim-top), var(--mk-nocturne-rim-bottom)) border-box;
+  box-shadow: var(--mk-glow-tile-ring), var(--mk-nocturne-shadow-card);
+  color: var(--mk-nocturne-fg-primary);
+  letter-spacing: normal;
+  text-transform: none;
+  opacity: 1;
+  filter: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform var(--mk-nocturne-dur-glide) var(--mk-nocturne-ease-glide),
+    box-shadow var(--mk-nocturne-dur-glide) var(--mk-nocturne-ease-glide);
+}
+
+.mk-glow-tile.mk-glow-tile.mk-glow-tile.mk-glow-tile > svg {
+  width: 38%;
+  height: 38%;
+  margin: 0;
+}
+
+/* The light: strong from below on the left, weak from above on the right. */
+.mk-glow-tile.mk-glow-tile.mk-glow-tile.mk-glow-tile::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(52% 40% at 36% 104%, var(--mk-glow-tile-light), transparent),
+    radial-gradient(95% 80% at 36% 118%, var(--mk-glow-tile-light), transparent),
+    radial-gradient(52% 46% at 98% 2%, var(--mk-glow-tile-light), transparent);
+  opacity: 0.62;
+  transition: opacity var(--mk-nocturne-dur-glide) var(--mk-nocturne-ease-glide);
+}
+
+.mk-glow-tile.mk-glow-tile.mk-glow-tile.mk-glow-tile[aria-pressed="true"]::before {
+  opacity: 1;
+}
+
+/* A toggle that is on also has a line, so it does not depend on color. */
+.mk-glow-tile.mk-glow-tile.mk-glow-tile.mk-glow-tile[aria-pressed="true"] {
+  background:
+    linear-gradient(180deg, var(--mk-nocturne-surface-top), var(--mk-nocturne-surface-bottom)) padding-box,
+    linear-gradient(var(--mk-nocturne-fg-primary), var(--mk-nocturne-fg-primary)) border-box;
+}
+
+@media (hover: hover) {
+  .mk-glow-tile.mk-glow-tile.mk-glow-tile.mk-glow-tile:hover:enabled {
+    transform: translateY(-8%) scale(1.1);
+    box-shadow:
+      var(--mk-glow-tile-ring),
+      var(--mk-nocturne-shadow-card),
+      0 14px 44px -4px color-mix(in srgb, var(--mk-glow-tile-light) 48%, transparent);
+  }
+
+  .mk-glow-tile.mk-glow-tile.mk-glow-tile.mk-glow-tile:hover:enabled::before {
+    opacity: 1;
+  }
+
+  /* Keeps the pointer on the tile while it is raised. */
+  .mk-glow-tile.mk-glow-tile.mk-glow-tile.mk-glow-tile:hover:enabled::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 -10%;
+  }
+}
+
+.mk-glow-tile.mk-glow-tile.mk-glow-tile.mk-glow-tile:active:enabled {
+  transform: scale(0.97);
+}
+
+.mk-glow-tile.mk-glow-tile.mk-glow-tile.mk-glow-tile:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.mk-glow-tile.mk-glow-tile.mk-glow-tile.mk-glow-tile:focus-visible {
+  /* Two colors, so that one of them shows on any page. */
+  --mk-glow-tile-ring: 0 0 0 4px var(--mk-nocturne-canvas);
+  outline: 2px solid var(--mk-nocturne-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-glow-tile.mk-glow-tile.mk-glow-tile.mk-glow-tile,
+  .mk-glow-tile.mk-glow-tile.mk-glow-tile.mk-glow-tile::before {
+    transition: none;
+  }
+
+  .mk-glow-tile.mk-glow-tile.mk-glow-tile.mk-glow-tile:is(:hover, :active):enabled {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .mk-glow-tile.mk-glow-tile.mk-glow-tile.mk-glow-tile {
+    border-color: ButtonText;
+  }
+
+  .mk-glow-tile.mk-glow-tile.mk-glow-tile.mk-glow-tile::before {
+    display: none;
+  }
+
+  .mk-glow-tile.mk-glow-tile.mk-glow-tile.mk-glow-tile[aria-pressed="true"] {
+    border: 3px solid Highlight;
+  }
+
+  .mk-glow-tile.mk-glow-tile.mk-glow-tile.mk-glow-tile:disabled {
+    border-color: GrayText;
+    color: GrayText;
+    opacity: 1;
+  }
+}

@@ -1,0 +1,107 @@
+import * as React from 'react';
+import { createRoot } from 'react-dom/client';
+import { GlowTile } from '../../../../registry/sources/nocturne/react-web/GlowTile';
+import { PlayerCard } from '../../../../registry/sources/nocturne/react-web/PlayerCard';
+import { TrackList } from '../../../../registry/sources/nocturne/react-web/TrackList';
+import { Waveform } from '../../../../registry/sources/nocturne/react-web/Waveform';
+
+const params = new URLSearchParams(location.search);
+if (params.has('host')) await import('./host.css');
+
+const cover = <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%23c60'/%3E%3C/svg%3E" alt="" />;
+const tracks = [
+  { id: 'one', title: 'First Song', artist: 'Some Band', duration: 100, cover },
+  { id: 'two', title: 'Second Song', artist: 'Other Band', duration: 222, cover },
+];
+const peaks = Array.from({ length: 48 }, (_, index) => 0.2 + 0.8 * Math.abs(Math.sin(index * 0.4)));
+
+function App() {
+  const [position, setPosition] = React.useState(20);
+  const [playing, setPlaying] = React.useState(false);
+  const [current, setCurrent] = React.useState('one');
+  const [on, setOn] = React.useState(false);
+  const [blocked, setBlocked] = React.useState(false);
+  const [log, setLog] = React.useState<string[]>([]);
+  const add = (entry: string) => setLog((entries) => [...entries, entry]);
+  const track = tracks.find(({ id }) => id === current)!;
+  /** With `?stop` in the address, the app handles what is pressed on the bar itself. */
+  const stop = (event: React.SyntheticEvent) => {
+    if (!params.has('stop')) return;
+    add(event.type);
+    event.preventDefault();
+  };
+
+  return (
+    <div
+      className="content"
+      data-mk-design={params.has('mode') ? 'nocturne' : undefined}
+      data-mk-preset={params.get('preset') ?? undefined}
+      data-mk-mode={params.get('mode') ?? undefined}
+      style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 24, padding: 16, background: 'var(--mk-nocturne-canvas)' }}
+    >
+      <Waveform
+        data-testid="wave"
+        aria-label="Position"
+        title="Drag to seek"
+        peaks={peaks}
+        value={position}
+        duration={100}
+        disabled={blocked}
+        onSeek={(seconds) => {
+          setPosition(seconds);
+          add('seek');
+        }}
+        onClick={() => add('click')}
+        onPointerDown={stop}
+        onKeyDown={stop}
+      />
+      <PlayerCard
+        data-testid="player"
+        title={track.title}
+        subtitle={track.artist}
+        cover={cover}
+        playing={playing}
+        onPlayingChange={setPlaying}
+        position={position}
+        duration={100}
+        onSeek={setPosition}
+        peaks={peaks}
+        onNext={() => add('next')}
+        labels={{ seek: 'Suchen' }}
+        formatValueText={(value, duration) => `${Math.round(value)} von ${duration}`}
+      />
+      <TrackList
+        aria-label="Queue"
+        tracks={tracks}
+        currentId={current}
+        playing={playing}
+        onTrackPress={(id) => {
+          setPlaying(id === current ? !playing : true);
+          setCurrent(id);
+        }}
+      />
+      <div>
+        <GlowTile label="Record" aria-pressed={on} onClick={() => setOn(!on)}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="7" />
+          </svg>
+        </GlowTile>
+      </div>
+      <div style={{ width: 'max-content' }}>
+        <PlayerCard data-testid="shrink" aria-label="In a narrow parent" title="Title" cover={cover} playing={false} onPlayingChange={setPlaying} position={0} duration={100} onSeek={setPosition} peaks={peaks} />
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr', width: 200 }}>
+        <PlayerCard data-testid="column" aria-label="In a narrow column" title="Title" cover={cover} playing={false} onPlayingChange={setPlaying} position={0} duration={100} onSeek={setPosition} peaks={peaks} />
+      </div>
+      <input type="checkbox" aria-label="Block" checked={blocked} onChange={(event) => setBlocked(event.target.checked)} />
+      <output data-testid="log" style={{ color: 'var(--mk-nocturne-fg-primary)' }}>{log.join('|')}</output>
+      <div style={{ height: 1200 }} />
+    </div>
+  );
+}
+
+createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);

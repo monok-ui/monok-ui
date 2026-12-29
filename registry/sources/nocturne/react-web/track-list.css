@@ -1,0 +1,217 @@
+/* Two classes in most selectors, so that rules of the app such as `.content li` do not win. */
+.mk-track-list {
+  display: grid;
+  gap: var(--mk-track-list-gap, 8px);
+  width: 100%;
+  max-width: 480px;
+  margin: 0;
+  font-family: var(--mk-nocturne-font-sans);
+  line-height: 1.35;
+}
+
+/* Margin and width stay easy to change with a class. */
+.mk-track-list.mk-track-list {
+  padding: 0;
+  list-style: none;
+}
+
+.mk-track-list .mk-track-list__item {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Four classes for the button, so that `.content button:hover:not(:disabled)` in an app does not win. */
+.mk-track-list.mk-track-list.mk-track-list .mk-track-list__row {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 72px;
+  margin: 0;
+  padding: 9px 20px 9px 9px;
+  padding-inline: 9px 20px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, var(--mk-nocturne-surface-top), var(--mk-nocturne-surface-bottom)) padding-box,
+    linear-gradient(180deg, var(--mk-nocturne-rim-top), var(--mk-nocturne-rim-bottom)) border-box;
+  box-shadow: none;
+  opacity: 1;
+  filter: none;
+  transform: none;
+  color: var(--mk-nocturne-fg-primary);
+  font: inherit;
+  text-transform: none;
+  letter-spacing: normal;
+  text-decoration: none;
+  text-shadow: none;
+  text-align: start;
+  white-space: normal;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.mk-track-list.mk-track-list.mk-track-list .mk-track-list__row::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(55% 90% at 50% 130%, var(--mk-nocturne-glow), transparent);
+  opacity: 0;
+  transition: opacity var(--mk-nocturne-dur-snappy) var(--mk-nocturne-ease-snappy);
+}
+
+.mk-track-list.mk-track-list.mk-track-list .mk-track-list__row[aria-current="true"]::before {
+  opacity: 0.35;
+}
+
+@media (hover: hover) {
+  .mk-track-list.mk-track-list.mk-track-list .mk-track-list__row:hover::before {
+    opacity: 0.55;
+  }
+}
+
+.mk-track-list.mk-track-list.mk-track-list .mk-track-list__row:focus-visible {
+  /* Two colors, so that one of them shows on any page. */
+  outline: 2px solid var(--mk-nocturne-accent);
+  box-shadow: 0 0 0 4px var(--mk-nocturne-canvas);
+}
+
+.mk-track-list .mk-track-list__cover {
+  flex: none;
+  overflow: hidden;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: var(--mk-nocturne-well);
+}
+
+.mk-track-list .mk-track-list__cover > * {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+.mk-track-list .mk-track-list__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.mk-track-list .mk-track-list__title,
+.mk-track-list .mk-track-list__artist {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mk-track-list .mk-track-list__title {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.mk-track-list .mk-track-list__artist,
+.mk-track-list .mk-track-list__time {
+  color: var(--mk-nocturne-fg-secondary);
+  font-size: 13px;
+}
+
+.mk-track-list .mk-track-list__time {
+  font-variant-numeric: tabular-nums;
+}
+
+.mk-track-list .mk-track-list__mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+}
+
+.mk-track-list .mk-track-list__mark > svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  fill: currentColor;
+  stroke: none;
+}
+
+.mk-track-list .mk-track-list__mark > .mk-track-list__bars {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
+  stroke-linecap: round;
+}
+
+.mk-track-list.mk-track-list.mk-track-list .mk-track-list__row[aria-current="true"] .mk-track-list__mark {
+  color: var(--mk-nocturne-accent);
+}
+
+.mk-track-list .mk-track-list__mark[data-moving] path {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mk-track-list-bar 900ms ease-in-out infinite alternate;
+}
+
+.mk-track-list .mk-track-list__mark[data-moving] path:nth-child(2n) {
+  animation-duration: 640ms;
+  animation-delay: -300ms;
+}
+
+.mk-track-list .mk-track-list__mark[data-moving] path:nth-child(3) {
+  animation-duration: 760ms;
+  animation-delay: -520ms;
+}
+
+@keyframes mk-track-list-bar {
+  from {
+    transform: scaleY(0.35);
+  }
+}
+
+.mk-track-list .mk-track-list__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-track-list.mk-track-list.mk-track-list .mk-track-list__row::before {
+    transition: none;
+  }
+
+  .mk-track-list .mk-track-list__mark[data-moving] path {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .mk-track-list.mk-track-list.mk-track-list .mk-track-list__row {
+    border-color: ButtonText;
+  }
+
+  .mk-track-list.mk-track-list.mk-track-list .mk-track-list__row::before {
+    display: none;
+  }
+
+  .mk-track-list.mk-track-list.mk-track-list .mk-track-list__row[aria-current="true"] {
+    border-color: Highlight;
+  }
+}

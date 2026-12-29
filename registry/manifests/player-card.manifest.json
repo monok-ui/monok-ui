@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/player-card",
+  "name": "PlayerCard",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "designPack": "@monok/nocturne",
+  "ai": {
+    "summary": "Player that fits the width of its container: a cover with a play button, a player below its cover, or a player beside it. The app connects the sound.",
+    "useWhen": [
+      "One track that plays now, in a page, a sidebar or a small widget"
+    ],
+    "avoidWhen": [
+      "Video",
+      "A list to choose from (use @monok/track-list)"
+    ],
+    "composition": [
+      "Put @monok/track-list below it and share the current track"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "source",
+      "maturity": "experimental",
+      "files": [
+        {
+          "source": "sources/nocturne/react-web/PlayerCard.tsx",
+          "target": "src/components/monok/nocturne/PlayerCard.tsx",
+          "sha256": "debee323f17893263451c147f1e440f0612147af24d6780996204f026c4ac5ce"
+        },
+        {
+          "source": "sources/nocturne/react-web/player-card.css",
+          "target": "src/components/monok/nocturne/player-card.css",
+          "sha256": "9c3aaf326287c7c30998ca5ece2b23a20156cbb600dc9b6d4cbe80bc85abd761"
+        },
+        {
+          "source": "sources/nocturne/react-web/Waveform.tsx",
+          "target": "src/components/monok/nocturne/Waveform.tsx",
+          "sha256": "ade8b5a909c90001e88e043c61923acaad2fac2d3ffdc7086a9b368ea52890c4"
+        },
+        {
+          "source": "sources/nocturne/react-web/waveform.css",
+          "target": "src/components/monok/nocturne/waveform.css",
+          "sha256": "ba1d1be07d9dbd686827592731deb9f9077869aa1776bbc63231f9625a26c455"
+        },
+        {
+          "source": "sources/nocturne/react-web/format-time.ts",
+          "target": "src/components/monok/nocturne/format-time.ts",
+          "sha256": "3547fb418f57ee637a9e31fa6ca6795cefc19e0a0c237ec2a3c7bc19541cb965"
+        },
+        {
+          "source": "sources/nocturne/react-web/icons.tsx",
+          "target": "src/components/monok/nocturne/icons.tsx",
+          "sha256": "e6b65ba4b238eda7364cfbebccc59bc08dbda02a6945e1bb5829561039de1394"
+        },
+        {
+          "source": "sources/nocturne/react-web/nocturne.css",
+          "target": "src/components/monok/nocturne/nocturne.css",
+          "sha256": "421f3cf0415bd705e8c78e0b76a2086f321b065584887327cb87bbb7d9f2c3d1"
+        }
+      ],
+      "peerDependencies": {
+        "react": "^18.0.0 || ^19.0.0"
+      },
+      "features": [
+        "container-queries",
+        "keyboard",
+        "reduced-motion",
+        "forced-colors-hcm",
+        "zero-dependencies"
+      ],
+      "usage": [
+        "import { PlayerCard } from './components/monok/nocturne/PlayerCard';"
+      ]
+    }
+  ]
+}

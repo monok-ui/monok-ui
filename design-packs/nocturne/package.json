@@ -1,0 +1,36 @@
+{
+  "name": "@monok-ui/design-nocturne",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Dark, zero-blur design pack for Monok UI: graphite panels, thin lit edges and colored light.",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./index.css": "./dist/index.css",
+    "./tokens.css": "./dist/tokens.web.css",
+    "./tokens.json": "./dist/tokens.native.json",
+    "./button.css": "./dist/button.css",
+    "./dock.css": "./dist/dock.css"
+  },
+  "scripts": {
+    "build": "tsx scripts/build.ts"
+  },
+  "devDependencies": {
+    "@monok-ui/tokens": "workspace:*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monok-ui/monok-ui.git",
+    "directory": "design-packs/nocturne"
+  },
+  "homepage": "https://monok-ui.github.io",
+  "bugs": "https://github.com/monok-ui/monok-ui/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist"
+  ]
+}

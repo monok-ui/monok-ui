@@ -128,3 +128,16 @@ Hard-won cross-platform invariants and failure modes for Monok UI. Read before m
 - **Eliminate IEEE-754 step drift**: Round stepped values to the decimal precision of `step` (`Math.round((value + Number.EPSILON) * factor) / factor`) and normalize `-0` to `0` via `Object.is`.
 - **Evaluate `q=0` exclusions before `Accept-Language` wildcard fallback**: Reject explicitly excluded tags (`en;q=0`, `fr;q=0`) before applying `*`, and enforce exact 3-decimal `q` syntax (`0..1`) per RFC 9110 §12.5.4.
 - **Check UTS bridge files for duplicate declarations after conflict/revert edits**: Verify unique import/export identifiers across `utssdk/{mp-weixin,web}/index.uts` (captured by `MUI-P-369`).
+
+## 16. Design Packs Inside Each Other, and Light Behind Text (Nocturne)
+
+- **An outer pack can win inside an inner one**: Both packs match a component in a nested scope, because each uses a descendant selector. The outer pack's `[data-variant]` and `:hover` rules are more specific than the inner pack's base rule, so its background shows through. Set the background and shadow again in the inner pack with selectors that are at least as specific, and load the inner pack's stylesheet last. Test by comparing computed styles with and without the outer scope.
+- **`:not(a, b)` is less specific than `:not(a):not(b)`**: The list counts once, the chain counts twice. Use the same form as the pack you have to match.
+- **A page's stylesheet can load before its layout's**: In the Astro documentation site, a pack imported in an MDX page came before the default pack imported in the layout. Import both in the layout, in order.
+- **The contrast gate reads tokens, not pixels**: `verify-token-contrast` passed while labels over an amber or jade glow had only 4.0:1. When light or a gradient lies behind text, measure the rendered pixels, also on hover.
+- **Focus set from a press can show the keyboard ring**: Calling `focus()` in a `pointerdown` handler made `:focus-visible` match after a tap in Chrome. Mark the component as pressed until the next key or blur, and leave the ring out while it is marked. Set `outline: none` as well, or the browser draws its own ring instead.
+- **One class is not enough next to an app's own CSS**: `input[type="range"]` and `.content button` beat a single class. Copied components use two classes for what must not change, and set inherited text properties on buttons. `market.spec.ts` compares the computed styles with and without such rules.
+- **A press is not yet a drag on a touch screen**: Seeking on `pointerdown` moved the track whenever someone scrolled the page from the waveform. For touch, wait for sideways movement or the release, and give up on `pointercancel`.
+- **A drag can lose its release**: Firefox sends a `pointermove` with `buttons` 0 and the position 0,0 after the mouse leaves the window. End the drag there.
+- **Copied source meets stricter compilers**: The React template of Vite turns on `noUnusedLocals`, which rejects an unused `React` import. `tsconfig.market.json` checks the copied components with those options.
+- **Anchor names are shared by the whole page**: Set `anchor-scope` on the component root, or two copies of a component move each other's highlight. Put the fallback under `@supports not (anchor-scope: --name)`.
