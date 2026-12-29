@@ -3171,6 +3171,15 @@
           },
           "distribution": "package",
           "maturity": "experimental"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4430,6 +4439,15 @@
           },
           "distribution": "package",
           "maturity": "experimental"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "experimental"
         }
       ],
       "verification": {
@@ -4640,6 +4658,15 @@
           "id": "vue-web",
           "target": {
             "framework": "vue",
+            "platform": "web"
+          },
+          "distribution": "package",
+          "maturity": "experimental"
+        },
+        {
+          "id": "angular-web",
+          "target": {
+            "framework": "angular",
             "platform": "web"
           },
           "distribution": "package",

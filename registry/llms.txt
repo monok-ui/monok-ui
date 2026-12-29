@@ -523,7 +523,7 @@ Total Indexed Items: 170
 - Summary: Agentic AI UI extension primitives: StreamingText (polite live region + reduced-motion caret), ApprovalBanner (human-in-the-loop gate), ModelPicker, and ChainOfThought step timeline.
 - Use when: Autonomous coding/agent workflows needing explicit human tool-call approvals, streaming tokens, model switching, and step status visualization
 - Avoid when: Rich-text document authoring or chart/data visualization engines (explicitly out of scope)
-- Targets: react/web (package, experimental); vue/web (package, experimental)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/solid-ai-v2.manifest.json`
 
 ### @monok/solid-alert-dialog (Sculpted Solid Alert Dialog v0.2.0)
@@ -691,7 +691,7 @@ Total Indexed Items: 170
 - Summary: Button that copies a text and says whether it worked, then returns to its label.
 - Use when: CLI install commands, API tokens, share links, and code snippet headers
 - Avoid when: Multi-step async network mutations (use @monok/solid-button)
-- Targets: react/web (package, experimental); vue/web (package, experimental)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/solid-copy-button.manifest.json`
 
 ### @monok/solid-countdown (Sculpted Solid CountDown v0.2.0)
@@ -723,7 +723,7 @@ Total Indexed Items: 170
 - Summary: Responsive multi-column semantic definition list (dl/dt/dd) for metadata summaries and inspection panels.
 - Use when: Detail views, order receipts, artifact metadata, and settings overviews
 - Avoid when: Tabular sortable multi-row datasets (use @monok/solid-table)
-- Targets: react/web (package, experimental); vue/web (package, experimental)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/solid-descriptions.manifest.json`
 
 ### @monok/solid-dialog (Sculpted Solid Dialog v0.2.0)

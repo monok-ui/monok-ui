@@ -27,6 +27,7 @@ Use these instead:
 New with this:
 - ReorderList on the web has buttons that move a row up or down, for people who cannot drag. The focus stays on the button.
 - CopyButton says when copying failed, with `errorLabel` and `onError`. `onCopy` now runs only after the text was copied.
+- Angular has CopyButton, Descriptions and StreamingText too. There, CopyButton emits `(copied)` and `(copyError)`, because `copy` and `error` are events of the browser.
 
 ### AlertDialog, DatePicker, FileUpload, Table and ContextMenu for uni-app
 They have the same names and props as in Vue, in both designs. FileUpload opens the browser's file dialog on H5 and the files of a chat in WeChat, and takes a `pick` function for apps. Table takes other content than text through its `cell` slot.
