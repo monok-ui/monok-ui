@@ -200,6 +200,24 @@
     max-inline-size: 100%;
     font-family: var(--mk-solid-font-sans);
   }
+  /* What tab-bar-shapes.css needs. The quotes let mini-programs have it too. */
+  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="root"][data-variant] {
+    --mk-tab-face: var(--mk-solid-surface);
+    --mk-tab-rim: 0 0 0 1px var(--mk-solid-border), var(--mk-solid-shadow-card);
+    --mk-tab-opaque: var(--mk-solid-surface);
+    --mk-tab-cast: drop-shadow(0 0 0.75px var(--mk-solid-control-border)) drop-shadow(0 4px 12px rgba(17, 19, 24, 0.12));
+    --mk-tab-ink: var(--mk-solid-fg-primary);
+    --mk-tab-quiet: var(--mk-solid-fg-secondary);
+    --mk-tab-chosen: var(--mk-solid-action-text);
+    --mk-tab-soft: var(--mk-solid-action-soft);
+    --mk-tab-fill: var(--mk-solid-action-background);
+    --mk-tab-on-fill: var(--mk-solid-action-foreground);
+    --mk-tab-gap: var(--mk-solid-surface);
+    --mk-tab-font: var(--mk-solid-font-sans);
+  }
+  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="root"][data-variant][data-floating] {
+    --mk-tab-rim: 0 0 0 1px var(--mk-solid-control-border), var(--mk-solid-shadow-card);
+  }
   [data-mk-design=solid] [data-scope=tab-bar][data-part=root][data-fixed] {
     position: fixed;
     inset: auto 0 calc(env(safe-area-inset-bottom, 0px) + 20px);
@@ -310,7 +328,7 @@
     padding: 0 4px;
     border-radius: var(--mk-solid-radius-pill);
     background: var(--mk-solid-danger);
-    color: var(--mk-solid-action-foreground);
+    color: var(--mk-solid-surface);
     font: 600 11px/16px var(--mk-solid-font-sans);
     text-align: center;
   }

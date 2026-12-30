@@ -113,9 +113,15 @@ function tokensCss(): string {
 const listCss = (dir: string) =>
   fs.readdirSync(dir).filter((file) => file.endsWith('.css')).sort();
 
+/** The shapes of a tab bar are the same in both designs. The colors and the glass are in `tab-bar.css`. */
+const tabBarShapes = fs
+  .readFileSync(path.join(pkgDir, '../sculpted-solid/src/styles/tab-bar-shapes.css'), 'utf8')
+  .replaceAll('[data-mk-design="solid"]', '[data-mk-design="glass"]');
+
 /** The sources are nested. What is shipped is flat, for browsers that cannot nest. */
 async function readStyle(file: string): Promise<string> {
-  const source = fs.readFileSync(path.join(stylesDir, file), 'utf8');
+  let source = fs.readFileSync(path.join(stylesDir, file), 'utf8');
+  if (file === 'tab-bar.css') source += tabBarShapes;
   const { code, warnings } = await transform(source, {
     loader: 'css',
     target: ['chrome111', 'safari16.4', 'firefox113'],

@@ -15,6 +15,7 @@ import {
   signal,
   TemplateRef,
   ViewChild,
+  type AfterContentChecked,
   type AfterViewInit,
   type OnChanges,
   type OnDestroy,
@@ -30,6 +31,7 @@ import {
   connectToolbar,
   createSearchFieldControl,
   type HeadingLevel,
+  type TabBarVariant,
 } from '@monok-ui/dom';
 import { injectMessages } from './i18n.js';
 import { MkIconComponent, MkPartDirective, MkSlotDirective } from './internal/directives.js';
@@ -261,12 +263,14 @@ export interface MkTabBarItem {
   value: string;
   /** Text under the icon. */
   label: string;
-  /** Shows the template `<ng-template mkSlot="icon" let-item="item">` above the label. */
+  /** Shows the template `<ng-template mkSlot="icon" let-item="item" let-active="active">` above the label. */
   icon?: boolean;
   /** Address of the page. The tab is then a link. */
   href?: string;
-  /** Small text on the icon, such as a count. */
-  badge?: string | number;
+  /** A count or a short text on the icon, or `true` for a dot. Numbers above 99 show as "99+". */
+  badge?: string | number | boolean;
+  /** What screen readers say for the badge, such as "3 unread messages". A dot is silent without it. */
+  badgeLabel?: string;
   disabled?: boolean;
 }
 
@@ -276,9 +280,27 @@ export interface MkTabBarItem {
   imports: [MkPartDirective, NgTemplateOutlet],
   host: { '[attr.aria-label]': 'null', style: 'display: contents' },
   template: `
-    <nav #root [mkPart]="parts().root" [attr.data-fixed]="fixed ? '' : null">
+    <nav
+      #root
+      [mkPart]="parts().root"
+      [attr.data-fixed]="fixed ? '' : null"
+      [style.--mk-tab-count]="parts().place?.['--mk-tab-count']"
+      [style.--mk-tab-at]="parts().place?.['--mk-tab-at']"
+    >
       <div [mkPart]="parts().bar">
-        @for (item of items; track item.value) {
+        @if (parts().ground; as ground) {
+          <div [mkPart]="ground"><div [mkPart]="parts().surface"></div></div>
+        }
+        @if (parts().mark; as mark) {
+          <span [mkPart]="mark"></span>
+        }
+        @for (item of items; track item.value; let index = $index) {
+          @if (index === parts().middleAt) {
+            <button [mkPart]="parts().middle">
+              <span [mkPart]="parts().disc"><ng-container [ngTemplateOutlet]="slot('action')" /></span>
+              <span [mkPart]="parts().middleLabel">{{ actionLabel }}</span>
+            </button>
+          }
           @if (item.href !== undefined) {
             <a [mkPart]="parts().getTab(item)"><ng-container [ngTemplateOutlet]="content" [ngTemplateOutletContext]="{ item }" /></a>
           } @else {
@@ -286,36 +308,54 @@ export interface MkTabBarItem {
           }
         }
       </div>
-      @if (slot('action'); as action) {
+      @if (parts().middleAt === undefined && slot('action'); as action) {
         <div [mkPart]="parts().action"><ng-container [ngTemplateOutlet]="action" /></div>
       }
     </nav>
     <ng-template #content let-item="item">
       @if (item.icon) {
-        <span [mkPart]="parts().icon"><ng-container [ngTemplateOutlet]="slot('icon')" [ngTemplateOutletContext]="{ item }" /></span>
+        <span [mkPart]="parts().getIcon(item)"><ng-container [ngTemplateOutlet]="slot('icon')" [ngTemplateOutletContext]="{ item, active: item.value === current() }" /></span>
       }
-      <span [mkPart]="parts().label">{{ item.label }}</span>
-      @if (item.badge !== undefined) {
-        <span [mkPart]="parts().badge">{{ item.badge }}</span>
+      <span [mkPart]="parts().getLabel(item)">{{ item.label }}</span>
+      @if (parts().getBadge(item); as badge) {
+        <span [mkPart]="badge.part">{{ badge.text }}</span>
       }
     </ng-template>
   `,
 })
-export class MkTabBarComponent implements AfterViewInit, OnChanges, OnDestroy {
+export class MkTabBarComponent implements AfterContentChecked, AfterViewInit, OnChanges, OnDestroy {
   /** Tabs in order. Three to five fit well. */
   @Input({ required: true }) items: readonly MkTabBarItem[] = [];
-  /** Chosen tab. Use with `[(value)]`. */
+  /**
+   * Shape of the bar. All but `capsule` are as wide as the page unless they are `floating`, and need icons:
+   * - `capsule`: a floating capsule with the chosen tab filled
+   * - `line`: a line on the edge slides to the chosen tab
+   * - `pill`: a pill slides behind the chosen icon
+   * - `swap`: the chosen icon turns into its label
+   * - `expand`: the chosen tab widens and shows its label
+   * - `curve`: the edge dips under the chosen icon, which rises
+   * - `notch`: a cutout in the middle holds a button with the `action` template
+   * - `bump`: the edge swells around a button with the `action` template
+   */
+  @Input() variant: TabBarVariant = 'capsule';
+  /** Rounds the bar and keeps it away from the edges. A `capsule` always floats. */
+  @Input({ transform: booleanAttribute }) floating = false;
+  /** Name of the button in the middle, shown under it. `notch` and `bump` need it. */
+  @Input() actionLabel?: string;
+  /** Chosen tab. Use with `[(value)]`. With a value that no tab has, none is chosen. */
   @Input() value?: string;
   /** Initially chosen tab when nothing is bound. */
   @Input() defaultValue?: string;
   /** Fixes the bar to the bottom of the screen. */
   @Input({ transform: booleanAttribute }) fixed = false;
-  /** Makes the bar small while the page scrolls down. */
+  /** Makes the bar small while the page scrolls down. A bar as wide as the page slides away instead. */
   @Input({ transform: booleanAttribute }) minimizeOnScroll = false;
   @Input('aria-label') ariaLabel?: string;
   @Output() readonly valueChange = new EventEmitter<string>();
   /** Emits when the chosen tab is pressed again, usually to scroll up. */
   @Output() readonly reselect = new EventEmitter<string>();
+  /** Emits when the button in the middle of `notch` and `bump` is pressed. */
+  @Output() readonly action = new EventEmitter<void>();
 
   @ContentChildren(MkSlotDirective) private slots?: QueryList<MkSlotDirective>;
   @ViewChild('root') private root?: ElementRef<HTMLElement>;
@@ -323,11 +363,23 @@ export class MkTabBarComponent implements AfterViewInit, OnChanges, OnDestroy {
   private readonly inputs = signal(0);
   private stop = () => {};
 
+  private readonly hasAction = signal(false);
+
+  protected readonly current = computed(() => {
+    this.inputs();
+    return this.value ?? this.own() ?? this.defaultValue ?? this.items.find((item) => !item.disabled)?.value;
+  });
+
   protected readonly parts = computed(() => {
     this.inputs();
     return connectTabBar({
-      value: this.value ?? this.own() ?? this.defaultValue ?? this.items.find((item) => !item.disabled)?.value,
+      items: this.items,
+      value: this.current(),
       label: this.ariaLabel,
+      variant: this.variant,
+      floating: this.floating,
+      hasAction: this.hasAction(),
+      onAction: () => this.action.emit(),
       onReselect: (value) => this.reselect.emit(value),
       onSelect: (value) => {
         this.own.set(value);
@@ -338,6 +390,10 @@ export class MkTabBarComponent implements AfterViewInit, OnChanges, OnDestroy {
 
   protected slot(name: string) {
     return slotIn(this.slots, name);
+  }
+
+  ngAfterContentChecked(): void {
+    this.hasAction.set(Boolean(this.slot('action')));
   }
 
   private follow(): void {

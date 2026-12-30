@@ -26,6 +26,28 @@
         scale: 0.82;
       }
     }
+    /* What `tab-bar-shapes.css` of Sculpted Solid needs. Glass has a straight edge, so a cut bar is opaque. */
+    &[data-part="root"][data-variant] {
+      --mk-tab-face: var(--mk-glass-glass-face, transparent);
+      --mk-tab-rim: var(--mk-glass-rim), var(--mk-glass-shadow-glass);
+      --mk-tab-opaque: var(--mk-glass-glass-opaque);
+      --mk-tab-cast: drop-shadow(0 0 0.75px var(--mk-glass-fg-muted)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.14));
+      --mk-tab-ink: var(--mk-glass-fg-primary);
+      --mk-tab-quiet: var(--mk-glass-glass-secondary);
+      --mk-tab-chosen: var(--mk-glass-glass-action);
+      --mk-tab-soft: var(--mk-glass-well-strong);
+      --mk-tab-fill: var(--mk-glass-action-background);
+      --mk-tab-on-fill: var(--mk-glass-action-foreground);
+      --mk-tab-gap: transparent;
+      --mk-tab-font: var(--mk-glass-font-sans);
+    }
+    /* The bar itself is clear then. The surface under the tabs is the glass, unless it is cut. */
+    &[data-part="bar"][data-variant] {
+      backdrop-filter: none;
+    }
+    &[data-part="surface"]:is([data-variant="line"], [data-variant="pill"], [data-variant="swap"], [data-variant="expand"]) {
+      backdrop-filter: var(--mk-glass-blur-large) var(--mk-glass-glass-large);
+    }
     &:is([data-part="bar"], [data-part="action"]) {
       position: relative;
       box-sizing: border-box;

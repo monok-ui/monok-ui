@@ -22,6 +22,7 @@ import {
   createSearchFieldControl,
   toVueProps,
   type HeadingLevel,
+  type TabBarVariant,
 } from '@monok-ui/dom';
 import { useMessages } from './i18n.js';
 import { chevronLeftIcon, closeIcon, isShown, searchIcon, slotOr } from './internal/render.js';
@@ -168,8 +169,10 @@ export interface VueTabBarItem {
   label: string;
   /** Address of the page. The tab is then a link. */
   href?: string;
-  /** Small text on the icon, such as a count. */
-  badge?: string | number;
+  /** A count or a short text on the icon, or `true` for a dot. Numbers above 99 show as "99+". */
+  badge?: string | number | boolean;
+  /** What screen readers say for the badge, such as "3 unread messages". A dot is silent without it. */
+  badgeLabel?: string;
   disabled?: boolean;
 }
 
@@ -178,18 +181,35 @@ export const MkTabBar = defineComponent({
   props: {
     /** Tabs in order. Three to five fit well. */
     items: { type: Array as PropType<readonly VueTabBarItem[]>, required: true },
-    /** Chosen tab. Use with `v-model`. */
+    /**
+     * Shape of the bar. All but `capsule` are as wide as the page unless they are `floating`, and need icons:
+     * - `capsule`: a floating capsule with the chosen tab filled
+     * - `line`: a line on the edge slides to the chosen tab
+     * - `pill`: a pill slides behind the chosen icon
+     * - `swap`: the chosen icon turns into its label
+     * - `expand`: the chosen tab widens and shows its label
+     * - `curve`: the edge dips under the chosen icon, which rises
+     * - `notch`: a cutout in the middle holds a button with the `action` slot
+     * - `bump`: the edge swells around a button with the `action` slot
+     */
+    variant: { type: String as PropType<TabBarVariant>, default: 'capsule' },
+    /** Rounds the bar and keeps it away from the edges. A `capsule` always floats. */
+    floating: { type: Boolean, default: false },
+    /** Name of the button in the middle, shown under it. `notch` and `bump` need it. */
+    actionLabel: { type: String, default: undefined },
+    /** Chosen tab. Use with `v-model`. With a value that no tab has, none is chosen. */
     modelValue: { type: String, default: undefined },
     /** Initially chosen tab without `v-model`. */
     defaultValue: { type: String, default: undefined },
     /** Fixes the bar to the bottom of the screen. */
     fixed: { type: Boolean, default: false },
-    /** Makes the bar small while the page scrolls down. */
+    /** Makes the bar small while the page scrolls down. A bar as wide as the page slides away instead. */
     minimizeOnScroll: { type: Boolean, default: false },
     ariaLabel: { type: String, default: undefined },
   },
-  emits: ['update:modelValue', 'reselect'],
-  slots: Object as SlotsType<{ icon: { item: VueTabBarItem }; action: void }>,
+  /** `action` when the button in the middle of `notch` and `bump` is pressed. */
+  emits: ['update:modelValue', 'reselect', 'action'],
+  slots: Object as SlotsType<{ icon: { item: VueTabBarItem; active: boolean }; action: void }>,
   setup(props, { emit, slots }) {
     const root = ref<HTMLElement | null>(null);
     const own = ref(props.defaultValue ?? props.items.find((item) => !item.disabled)?.value);
@@ -203,30 +223,42 @@ export const MkTabBar = defineComponent({
       );
     });
     return () => {
+      const action = slots.action?.() as VNodeChild;
+      const current = props.modelValue ?? own.value;
       const parts = connectTabBar({
-        value: props.modelValue ?? own.value,
+        items: props.items,
+        value: current,
         label: props.ariaLabel,
+        variant: props.variant,
+        floating: props.floating,
+        hasAction: isShown(action),
+        onAction: () => emit('action'),
         onReselect: (value) => emit('reselect', value),
         onSelect: (value) => {
           own.value = value;
           emit('update:modelValue', value);
         },
       });
-      const action = slots.action?.() as VNodeChild;
-      return h('nav', { ...toVueProps(parts.root), 'data-fixed': props.fixed ? '' : undefined, ref: root }, [
-        h(
-          'div',
-          toVueProps(parts.bar),
-          props.items.map((item) => {
-            const icon = slots.icon?.({ item }) as VNodeChild;
-            return h(item.href === undefined ? 'button' : 'a', { key: item.value, ...toVueProps(parts.getTab(item)) }, [
-              isShown(icon) ? h('span', toVueProps(parts.icon), [icon]) : null,
-              h('span', toVueProps(parts.label), item.label),
-              item.badge === undefined ? null : h('span', toVueProps(parts.badge), String(item.badge)),
-            ]);
-          })
-        ),
-        isShown(action) ? h('div', toVueProps(parts.action), [action]) : null,
+      const tabs = props.items.map((item) => {
+        const icon = slots.icon?.({ item, active: item.value === current }) as VNodeChild;
+        const badge = parts.getBadge(item);
+        return h(item.href === undefined ? 'button' : 'a', { key: item.value, ...toVueProps(parts.getTab(item)) }, [
+          isShown(icon) ? h('span', toVueProps(parts.getIcon(item)), [icon]) : null,
+          h('span', toVueProps(parts.getLabel(item)), item.label),
+          badge ? h('span', toVueProps(badge.part), badge.text) : null,
+        ]);
+      });
+      if (parts.middleAt !== undefined) {
+        const button = [h('span', toVueProps(parts.disc), [action]), h('span', toVueProps(parts.middleLabel), props.actionLabel)];
+        tabs.splice(parts.middleAt, 0, h('button', { key: 'mk-action', ...toVueProps(parts.middle) }, button));
+      }
+      return h('nav', { ...toVueProps(parts.root), style: parts.place, 'data-fixed': props.fixed ? '' : undefined, ref: root }, [
+        h('div', toVueProps(parts.bar), [
+          parts.ground ? h('div', { key: 'mk-ground', ...toVueProps(parts.ground) }, [h('div', toVueProps(parts.surface))]) : null,
+          parts.mark ? h('span', { key: 'mk-mark', ...toVueProps(parts.mark) }) : null,
+          ...tabs,
+        ]),
+        isShown(action) && parts.middleAt === undefined ? h('div', toVueProps(parts.action), [action]) : null,
       ]);
     };
   },

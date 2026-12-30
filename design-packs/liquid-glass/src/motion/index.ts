@@ -16,11 +16,14 @@ const glass = '[data-mk-design="glass"]';
 const off = ':disabled, [aria-disabled="true"], [data-disabled="true"]';
 const part = (scope: string, name: string) => `[data-scope="${scope}"][data-part="${name}"]`;
 
+/** The other shapes of a tab bar have a mark of their own. */
+const capsule = `${part('tab-bar', 'bar')}:not([data-variant])`;
+
 const pressed = [
   part('button', 'root'),
   part('toolbar', 'group'),
   part('navigation-bar', 'group'),
-  part('tab-bar', 'bar'),
+  capsule,
   part('tab-bar', 'action'),
   part('search-field', 'cancel'),
   part('fab', 'trigger'),
@@ -38,7 +41,7 @@ const lists: readonly (readonly [list: string, kind: SelectionKind])[] = [
     },
   ],
   [
-    part('tab-bar', 'bar'),
+    capsule,
     {
       items: part('tab-bar', 'tab'),
       selected: '[aria-current="page"], [aria-selected="true"]',

@@ -127,39 +127,93 @@ export function bindNavigationBar(bar: HTMLElement): () => void {
 
 /* Tab bar */
 
+/**
+ * - `capsule`: a floating capsule with the chosen tab filled
+ * - `line`: a line on the edge slides to the chosen tab
+ * - `pill`: a pill slides behind the chosen icon
+ * - `swap`: the chosen icon turns into its label
+ * - `expand`: the chosen tab widens and shows its label
+ * - `curve`: the edge dips under the chosen icon, which rises
+ * - `notch`: a cutout in the middle holds the action
+ * - `bump`: the edge swells around the action in the middle
+ */
+export type TabBarVariant = 'capsule' | 'line' | 'pill' | 'swap' | 'expand' | 'curve' | 'notch' | 'bump';
+
 export interface TabBarItemRef {
   value: string;
   label: string;
   disabled?: boolean;
   href?: string;
-  /** Small text on the icon, such as a count. */
-  badge?: string | number;
+  /** A count or a short text on the icon, or `true` for a dot. */
+  badge?: string | number | boolean;
+  /** What screen readers say for the badge. */
+  badgeLabel?: string;
 }
 
 export function connectTabBar(view: {
+  items: readonly TabBarItemRef[];
   value: string | undefined;
   label?: string;
+  variant?: TabBarVariant;
+  floating?: boolean;
+  /** Whether there is an action. Without one, `notch` and `bump` have nothing to hold and look like `line`. */
+  hasAction?: boolean;
   onSelect: (value: string) => void;
   onReselect?: (value: string) => void;
+  onAction?: () => void;
 }) {
+  const { items, value, hasAction = false } = view;
+  const holds = view.variant === 'notch' || view.variant === 'bump';
+  const variant = view.variant === 'capsule' ? undefined : holds && !hasAction ? 'line' : view.variant;
+  const middleAt = holds && hasAction ? Math.floor(items.length / 2) : undefined;
+  const at = middleAt ?? items.findIndex((item) => item.value === value);
+  // Every part names the variant, so that one stylesheet also fits mini-programs, which cannot match ancestors.
+  const piece = (name: string, attrs: DomPartProps['attrs'] = {}) => part('tab-bar', name, { ...attrs, 'data-variant': variant });
+  const active = (item: TabBarItemRef) => (variant && item.value === value ? 'true' : undefined);
+  const drawn = (name: string) => piece(name, { 'aria-hidden': 'true' });
   return {
-    root: part('tab-bar', 'root', { 'aria-label': view.label }),
-    bar: part('tab-bar', 'bar'),
-    icon: part('tab-bar', 'icon', { 'aria-hidden': 'true' }),
-    label: part('tab-bar', 'label'),
-    badge: part('tab-bar', 'badge'),
-    action: part('tab-bar', 'action'),
+    root: piece('root', { 'aria-label': view.label, 'data-floating': variant && view.floating ? '' : undefined }),
+    /** Where the mark and the shape are. Set it as the style of the root. */
+    place: variant ? { '--mk-tab-count': items.length + (middleAt === undefined ? 0 : 1), '--mk-tab-at': at < 0 ? -2 : at } : undefined,
+    bar: piece('bar', { 'data-floating': variant && view.floating ? '' : undefined }),
+    /** What the tabs lie on, with `surface` inside it. The capsule needs none. */
+    ground: variant ? drawn('ground') : undefined,
+    surface: drawn('surface'),
+    mark: variant === 'line' || variant === 'pill' || variant === 'curve' ? piece('mark', { 'aria-hidden': 'true', 'data-none': at < 0 ? '' : undefined }) : undefined,
+    /** `middle` is a button before the tab with this index: `disc` with the icon, then `middleLabel`. Without it, the action is beside the bar, in `action`. */
+    middleAt,
+    middle: { ...piece('middle', { type: 'button' }), events: { click: () => view.onAction?.() } } satisfies DomPartProps,
+    disc: drawn('disc'),
+    middleLabel: piece('middle-label'),
+    action: piece('action'),
+    getIcon: (item: TabBarItemRef) => piece('icon', { 'aria-hidden': 'true', 'data-active': active(item) }),
+    getLabel: (item: TabBarItemRef) => piece('label', { 'data-active': active(item) }),
+    /** The badge and its text, or `undefined` when there is none. */
+    getBadge(item: TabBarItemRef): { part: DomPartProps; text: string } | undefined {
+      const { badge, badgeLabel } = item;
+      if (badge === undefined || badge === false) return undefined;
+      return {
+        part: piece('badge', {
+          role: badgeLabel ? 'img' : undefined,
+          'aria-label': badgeLabel,
+          'data-dot': badge === true ? 'true' : undefined,
+          'data-active': active(item),
+        }),
+        text: badge === true ? '' : typeof badge === 'number' && badge > 99 ? '99+' : String(badge),
+      };
+    },
     getTab(item: TabBarItemRef): DomPartProps {
       const link = item.href !== undefined;
-      const selected = item.value === view.value;
+      const selected = item.value === value;
       return {
         attrs: {
-          ...part('tab-bar', 'tab').attrs,
+          ...piece('tab').attrs,
           type: link ? undefined : 'button',
           href: item.disabled ? undefined : item.href,
           disabled: link ? undefined : Boolean(item.disabled),
           'aria-disabled': link ? flag(item.disabled) : undefined,
           'aria-current': selected ? 'page' : undefined,
+          'data-active': active(item),
           'data-value': item.value,
         },
         events: {

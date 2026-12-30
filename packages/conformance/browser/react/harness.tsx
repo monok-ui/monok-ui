@@ -897,6 +897,42 @@ const scenes: Record<string, () => React.ReactElement> = {
       </div>
     );
   },
+  tabbars() {
+    const [log, add] = useLog();
+    const variants = ['line', 'pill', 'swap', 'expand', 'curve', 'notch', 'bump'] as const;
+    const items = [
+      { value: 'home', label: 'Home', icon: <EmptyIcon /> },
+      { value: 'search', label: 'Search', icon: <EmptyIcon />, activeIcon: <EmptyIcon /> },
+      { value: 'inbox', label: 'Inbox', icon: <EmptyIcon />, badge: 120, badgeLabel: '120 unread' },
+      { value: 'me', label: 'Profile', icon: <EmptyIcon />, badge: true, badgeLabel: 'Updated' },
+    ];
+    return (
+      <div style={{ display: 'grid', gap: 20 }}>
+        {variants.map((variant) => (
+          <TabBar
+            key={variant}
+            aria-label={variant}
+            variant={variant}
+            floating={params.has('floating')}
+            items={items}
+            defaultValue={params.get('at') ?? undefined}
+            onValueChange={(next) => add(`${variant}:${next}`)}
+            onReselect={(next) => add(`again:${next}`)}
+            action={variant === 'notch' || variant === 'bump' ? <EmptyIcon /> : undefined}
+            actionLabel="Create"
+            onAction={() => add(`${variant}:create`)}
+          />
+        ))}
+        <Log entries={log} />
+        {params.has('fixed') ? (
+          <>
+            <div style={{ height: 1400 }} />
+            <TabBar aria-label="fixed" variant="notch" fixed minimizeOnScroll floating={params.has('floating')} items={items} action={<EmptyIcon />} actionLabel="Add" />
+          </>
+        ) : null}
+      </div>
+    );
+  },
   sidebar() {
     const [log, add] = useLog();
     const [open, setOpen] = React.useState(true);

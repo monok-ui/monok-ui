@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { bindTabBarMinimize, connectTabBar, toReactProps } from '@monok-ui/dom';
+import { bindTabBarMinimize, connectTabBar, toReactProps, type TabBarVariant } from '@monok-ui/dom';
 import { isShown, mergePartProps, useMergedRef } from './internal/props.js';
 
 export interface TabBarItem {
@@ -11,10 +11,14 @@ export interface TabBarItem {
   label: string;
   /** Icon of the tab. */
   icon?: React.ReactNode;
+  /** Icon while the tab is chosen, such as a filled one. */
+  activeIcon?: React.ReactNode;
   /** Address of the page. The tab is then a link. */
   href?: string;
-  /** Small text on the icon, such as a count. */
-  badge?: string | number;
+  /** A count or a short text on the icon, or `true` for a dot. Numbers above 99 show as "99+". */
+  badge?: string | number | boolean;
+  /** What screen readers say for the badge, such as "3 unread messages". A dot is silent without it. */
+  badgeLabel?: string;
   /** Shows the tab, but it cannot be chosen. */
   disabled?: boolean;
 }
@@ -22,7 +26,21 @@ export interface TabBarItem {
 export interface TabBarProps extends Omit<React.HTMLAttributes<HTMLElement>, 'defaultValue' | 'children' | 'onChange'> {
   /** Tabs in order. Three to five fit well. */
   items: readonly TabBarItem[];
-  /** Controlled chosen tab. */
+  /**
+   * Shape of the bar. All but `capsule` are as wide as the page unless they are `floating`, and need icons:
+   * - `capsule`: a floating capsule with the chosen tab filled
+   * - `line`: a line on the edge slides to the chosen tab
+   * - `pill`: a pill slides behind the chosen icon
+   * - `swap`: the chosen icon turns into its label
+   * - `expand`: the chosen tab widens and shows its label
+   * - `curve`: the edge dips under the chosen icon, which rises
+   * - `notch`: a cutout in the middle holds a button with the `action`
+   * - `bump`: the edge swells around a button with the `action`
+   */
+  variant?: TabBarVariant;
+  /** Rounds the bar and keeps it away from the edges. A `capsule` always floats. */
+  floating?: boolean;
+  /** Controlled chosen tab. With a value that no tab has, none is chosen. */
   value?: string;
   /** Initially chosen tab. */
   defaultValue?: string;
@@ -30,24 +48,48 @@ export interface TabBarProps extends Omit<React.HTMLAttributes<HTMLElement>, 'de
   onValueChange?: (value: string) => void;
   /** Called when the chosen tab is pressed again, usually to scroll up. */
   onReselect?: (value: string) => void;
-  /** A button of its own beside the bar, such as search. */
+  /** A button of its own beside the bar, such as search. In `notch` and `bump` it is the icon of the button in the middle. */
   action?: React.ReactNode;
+  /** Name of the button in the middle, shown under it. `notch` and `bump` need it. */
+  actionLabel?: string;
+  /** Called when the button in the middle is pressed. */
+  onAction?: () => void;
   /** Fixes the bar to the bottom of the screen. */
   fixed?: boolean;
-  /** Makes the bar small while the page scrolls down. */
+  /** Makes the bar small while the page scrolls down. A bar as wide as the page slides away instead. */
   minimizeOnScroll?: boolean;
 }
 
 export const TabBar = React.forwardRef<HTMLElement, TabBarProps>(function TabBar(
-  { items, value, defaultValue, onValueChange, onReselect, action, fixed = false, minimizeOnScroll = false, 'aria-label': label, ...rest },
+  {
+    items,
+    variant = 'capsule',
+    floating = false,
+    value,
+    defaultValue,
+    onValueChange,
+    onReselect,
+    action,
+    actionLabel,
+    onAction,
+    fixed = false,
+    minimizeOnScroll = false,
+    'aria-label': label,
+    ...rest
+  },
   ref
 ) {
   const barRef = React.useRef<HTMLElement | null>(null);
   const mergedRef = useMergedRef(ref, barRef);
   const [own, setOwn] = React.useState(defaultValue ?? items.find((item) => !item.disabled)?.value);
   const parts = connectTabBar({
+    items,
     value: value ?? own,
     label,
+    variant,
+    floating,
+    hasAction: isShown(action),
+    onAction,
     onReselect,
     onSelect: (next) => {
       setOwn(next);
@@ -57,21 +99,46 @@ export const TabBar = React.forwardRef<HTMLElement, TabBarProps>(function TabBar
 
   React.useEffect(() => (minimizeOnScroll ? bindTabBarMinimize(barRef.current!) : undefined), [minimizeOnScroll]);
 
+  const merged = mergePartProps(toReactProps(parts.root), rest);
+  const middle =
+    parts.middleAt === undefined ? null : (
+      <button {...toReactProps(parts.middle)}>
+        <span {...toReactProps(parts.disc)}>{action}</span>
+        <span {...toReactProps(parts.middleLabel)}>{actionLabel}</span>
+      </button>
+    );
+
   return (
-    <nav {...mergePartProps(toReactProps(parts.root), rest)} data-fixed={fixed ? '' : undefined} ref={mergedRef}>
+    <nav
+      {...merged}
+      style={parts.place ? ({ ...parts.place, ...rest.style } as React.CSSProperties) : rest.style}
+      data-fixed={fixed ? '' : undefined}
+      ref={mergedRef}
+    >
       <div {...toReactProps(parts.bar)}>
-        {items.map((item) => {
+        {parts.ground ? (
+          <div {...toReactProps(parts.ground)}>
+            <div {...toReactProps(parts.surface)} />
+          </div>
+        ) : null}
+        {parts.mark ? <span {...toReactProps(parts.mark)} /> : null}
+        {items.map((item, index) => {
           const Tab = item.href === undefined ? 'button' : 'a';
+          const icon = item.value === (value ?? own) && isShown(item.activeIcon) ? item.activeIcon : item.icon;
+          const badge = parts.getBadge(item);
           return (
-            <Tab key={item.value} {...toReactProps(parts.getTab(item))}>
-              {isShown(item.icon) ? <span {...toReactProps(parts.icon)}>{item.icon}</span> : null}
-              <span {...toReactProps(parts.label)}>{item.label}</span>
-              {item.badge === undefined ? null : <span {...toReactProps(parts.badge)}>{item.badge}</span>}
-            </Tab>
+            <React.Fragment key={item.value}>
+              {index === parts.middleAt ? middle : null}
+              <Tab {...toReactProps(parts.getTab(item))}>
+                {isShown(icon) ? <span {...toReactProps(parts.getIcon(item))}>{icon}</span> : null}
+                <span {...toReactProps(parts.getLabel(item))}>{item.label}</span>
+                {badge ? <span {...toReactProps(badge.part)}>{badge.text}</span> : null}
+              </Tab>
+            </React.Fragment>
           );
         })}
       </div>
-      {isShown(action) ? <div {...toReactProps(parts.action)}>{action}</div> : null}
+      {isShown(action) && !middle ? <div {...toReactProps(parts.action)}>{action}</div> : null}
     </nav>
   );
 });
