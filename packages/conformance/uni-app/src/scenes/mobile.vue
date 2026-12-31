@@ -16,6 +16,53 @@
   <block v-if="scene === 'tab-bar'">
     <mk-tab-bar v-model="tabBarValue" aria-label="Primary" :items="tabBarItems" @reselect="add('re:' + $event)" />
   </block>
+  <block v-if="scene === 'tab-bars'">
+    <mk-button size="sm" @press="floating = true">Float</mk-button>
+    <mk-tab-bar
+      v-for="shape in shapes"
+      :key="shape"
+      :aria-label="shape"
+      :variant="shape"
+      :floating="floating"
+      :items="shapeItems"
+      @update:model-value="add(shape + ':' + $event)"
+      @reselect="add('again:' + $event)"
+    >
+      <template #icon><view class="scene-icon" /></template>
+    </mk-tab-bar>
+    <mk-tab-bar
+      v-for="shape in shapesWithAction"
+      :key="shape"
+      :aria-label="shape"
+      :variant="shape"
+      :floating="floating"
+      :items="shapeItems"
+      action-label="Create"
+      @update:model-value="add(shape + ':' + $event)"
+      @reselect="add('again:' + $event)"
+      @action="add(shape + ':create')"
+    >
+      <template #icon><view class="scene-icon" /></template>
+      <template #action><view class="scene-icon" /></template>
+    </mk-tab-bar>
+  </block>
+  <block v-if="scene.startsWith('tab-bar-fixed')">
+    <mk-button size="sm" @press="scrolling = true">Scroll</mk-button>
+    <mk-tab-bar
+      aria-label="Primary"
+      :variant="scene === 'tab-bar-fixed' ? 'capsule' : 'notch'"
+      :floating="scene === 'tab-bar-fixed-floating'"
+      :items="shapeItems"
+      fixed
+      minimize-on-scroll
+      :minimized="scrolling"
+      action-label="Create"
+      @action="add('create')"
+    >
+      <template #icon><view class="scene-icon" /></template>
+      <template #action><view class="scene-icon" /></template>
+    </mk-tab-bar>
+  </block>
   <block v-if="scene === 'search-field'">
     <mk-search-field v-model="search" cancelable placeholder="Search files" @submit="add('submit:' + $event)" @cancel="add('cancel')" />
   </block>
@@ -250,6 +297,16 @@ const tabBarItems = [
   { value: 'search', label: 'Search' },
   { value: 'alerts', label: 'Alerts', badge: 3 },
 ];
+const shapes = ['line', 'swap', 'expand', 'curve'] as const;
+const shapesWithAction = ['pill', 'notch', 'bump'] as const;
+const shapeItems = [
+  { value: 'home', label: 'Home' },
+  { value: 'search', label: 'Search' },
+  { value: 'inbox', label: 'Inbox', badge: 120, badgeLabel: '120 unread' },
+  { value: 'me', label: 'Profile', badge: true, badgeLabel: 'Updated' },
+];
+const floating = ref(false);
+const scrolling = ref(false);
 const search = ref('');
 const sidebarOpen = ref(false);
 const sidebarValue = ref('inbox');
@@ -418,3 +475,13 @@ function onIndexSelect(id: string) {
   indexActive.value = id;
 }
 </script>
+
+<style>
+.scene-icon {
+  box-sizing: border-box;
+  width: 22px;
+  height: 22px;
+  border: 2px solid currentColor;
+  border-radius: 6px;
+}
+</style>

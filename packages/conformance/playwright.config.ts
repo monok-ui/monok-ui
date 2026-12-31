@@ -2,9 +2,9 @@ import { defineConfig, devices } from '@playwright/test';
 
 /** Web platforms run the same acceptance suite. React Native has no keyboard model, so it has its own. */
 const suites = {
-  react: 'components.spec.ts',
-  vue: 'components.spec.ts',
-  angular: 'components.spec.ts',
+  react: /(components|tab-bars)\.spec\.ts/,
+  vue: /(components|tab-bars)\.spec\.ts/,
+  angular: /(components|tab-bars)\.spec\.ts/,
   'react-native': /native[\w-]*\.spec\.ts/,
   wc: 'elements.spec.ts',
   market: 'market.spec.ts',

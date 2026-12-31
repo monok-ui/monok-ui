@@ -939,6 +939,45 @@ class BarsScene extends Scene {
 }
 
 @Component({
+  selector: 'scene-tab-bars',
+  imports: [MkSlotDirective, MkTabBarComponent],
+  template: `
+    <div style="display: grid; gap: 20px">
+      @for (variant of variants; track variant) {
+        <mk-tab-bar [aria-label]="variant" [variant]="variant" [floating]="floating" [items]="items" [defaultValue]="at" actionLabel="Create"
+          (valueChange)="add(variant + ':' + $event)" (reselect)="add('again:' + $event)" (action)="add(variant + ':create')">
+          <ng-template mkSlot="icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="14" height="11" rx="2" /><path d="M7 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M3 9h14" /></svg></ng-template>
+          @if (variant === 'notch' || variant === 'bump' || beside) {
+            <ng-template mkSlot="action"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="14" height="11" rx="2" /><path d="M7 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M3 9h14" /></svg></ng-template>
+          }
+        </mk-tab-bar>
+      }
+      ${LOG}
+      @if (fixed) {
+        <div style="height: 1400px"></div>
+        <mk-tab-bar aria-label="fixed" variant="notch" fixed minimizeOnScroll [floating]="floating" [items]="items" actionLabel="Add">
+          <ng-template mkSlot="icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="14" height="11" rx="2" /><path d="M7 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M3 9h14" /></svg></ng-template>
+          <ng-template mkSlot="action"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="14" height="11" rx="2" /><path d="M7 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M3 9h14" /></svg></ng-template>
+        </mk-tab-bar>
+      }
+    </div>
+  `,
+})
+class TabBarsScene extends Scene {
+  readonly variants = ['line', 'pill', 'swap', 'expand', 'curve', 'notch', 'bump'] as const;
+  readonly beside = params.has('beside');
+  readonly floating = params.has('floating');
+  readonly fixed = params.has('fixed');
+  readonly at = params.get('at') ?? undefined;
+  readonly items: MkTabBarItem[] = [
+    { value: 'home', label: 'Home', icon: true },
+    { value: 'search', label: 'Search', icon: true },
+    { value: 'inbox', label: 'Inbox', icon: true, badge: 120, badgeLabel: '120 unread' },
+    { value: 'me', label: 'Profile', icon: true, badge: true, badgeLabel: 'Updated' },
+  ];
+}
+
+@Component({
   selector: 'scene-sidebar',
   imports: [MkButtonComponent, MkSearchFieldComponent, MkSidebarComponent, MkSlotDirective],
   template: `
@@ -1440,6 +1479,7 @@ const scenes: Record<string, Type<Scene>> = {
   hovercard: HoverCardScene,
   command: CommandScene,
   bars: BarsScene,
+  tabbars: TabBarsScene,
   sidebar: SidebarScene,
   actions: ActionsScene,
   feedback: FeedbackScene,

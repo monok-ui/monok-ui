@@ -221,22 +221,17 @@
   background: var(--mk-solid-well);
 }
 [data-scope="tab-bar"][data-part="root"] {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-}
-[data-scope="tab-bar"][data-part="bar"] {
-  position: relative;
-  display: flex;
-  align-items: stretch;
-  width: 100%;
-  max-width: 390px;
-  height: 56px;
-  padding: 4px;
+  --mk-tab-bar: 56px;
   box-sizing: border-box;
-  border-radius: var(--mk-solid-radius-pill);
+  width: 100%;
+}
+[data-scope="tab-bar"]:is([data-part="bar"], [data-part="action"]) {
   background: var(--mk-solid-surface);
   border: 1px solid var(--mk-solid-border);
+}
+[data-scope="tab-bar"][data-part="bar"] {
+  width: 100%;
+  max-width: 390px;
 }
 [data-scope="tab-bar"][data-part="pill"] {
   position: absolute;
@@ -252,16 +247,11 @@
   transition: none;
 }
 [data-scope="tab-bar"][data-part="tab"] {
-  position: relative;
   z-index: 1;
   flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
   min-height: 44px;
   font-size: 11px;
-  color: var(--mk-solid-fg-primary);
+  line-height: 14px;
 }
 [data-scope="tab-bar"][data-part="tab"][data-active="true"],
 [data-scope="tab-bar"][data-part="tab"][data-under="true"] {

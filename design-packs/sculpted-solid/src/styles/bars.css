@@ -192,7 +192,8 @@
       background: Highlight;
     }
   }
-  [data-mk-design=solid] [data-scope=tab-bar][data-part=root] {
+  /* Tab bar. Its selectors have quotes, which is how mini-programs get these rules too. */
+  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="root"] {
     --mk-tab-bar: 48px;
     display: flex;
     justify-content: center;
@@ -200,7 +201,25 @@
     max-inline-size: 100%;
     font-family: var(--mk-solid-font-sans);
   }
-  [data-mk-design=solid] [data-scope=tab-bar][data-part=root][data-fixed] {
+  /* What tab-bar-shapes.css needs. */
+  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="root"][data-variant] {
+    --mk-tab-face: var(--mk-solid-surface);
+    --mk-tab-rim: 0 0 0 1px var(--mk-solid-border), var(--mk-solid-shadow-card);
+    --mk-tab-opaque: var(--mk-solid-surface);
+    --mk-tab-cast: drop-shadow(0 0 0.75px var(--mk-solid-control-border)) drop-shadow(0 4px 12px rgba(17, 19, 24, 0.12));
+    --mk-tab-ink: var(--mk-solid-fg-primary);
+    --mk-tab-quiet: var(--mk-solid-fg-secondary);
+    --mk-tab-chosen: var(--mk-solid-action-text);
+    --mk-tab-soft: var(--mk-solid-action-soft);
+    --mk-tab-fill: var(--mk-solid-action-background);
+    --mk-tab-on-fill: var(--mk-solid-action-foreground);
+    --mk-tab-gap: var(--mk-solid-surface);
+    --mk-tab-font: var(--mk-solid-font-sans);
+  }
+  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="root"][data-variant][data-detached] {
+    --mk-tab-rim: 0 0 0 1px var(--mk-solid-control-border), var(--mk-solid-shadow-card);
+  }
+  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="root"][data-fixed] {
     position: fixed;
     inset: auto 0 calc(env(safe-area-inset-bottom, 0px) + 20px);
     z-index: 20;
@@ -209,32 +228,32 @@
     transform-origin: 50% 100%;
     transition: scale var(--mk-solid-dur-sheet) var(--mk-solid-ease-sheet);
   }
-  [data-mk-design=solid] [data-scope=tab-bar][data-part=root][data-fixed] > * {
+  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="root"][data-fixed] > :is([data-part="bar"], [data-part="action"]) {
     pointer-events: auto;
   }
-  [data-mk-design=solid] [data-scope=tab-bar][data-part=root][data-minimized] {
+  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="root"][data-minimized] {
     scale: 0.82;
   }
-  [data-mk-design=solid] [data-scope=tab-bar]:is([data-part=bar], [data-part=action]) {
+  [data-mk-design="solid"] [data-scope="tab-bar"]:is([data-part="bar"], [data-part="action"]) {
     position: relative;
     box-sizing: border-box;
     block-size: var(--mk-tab-bar);
     border-radius: var(--mk-solid-radius-pill);
     isolation: isolate;
   }
-  [data-mk-design=solid] [data-scope=tab-bar][data-part=bar] {
+  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="bar"] {
     display: flex;
     min-inline-size: 0;
     padding: 4px;
     touch-action: none;
   }
-  [data-mk-design=solid] [data-scope=tab-bar][data-part=action] {
+  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="action"] {
     flex: none;
     display: grid;
     place-items: center;
     min-inline-size: var(--mk-tab-bar);
   }
-  [data-mk-design=solid] [data-scope=tab-bar][data-part=action] > :is(button, a):not([data-scope]) {
+  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="action"] > :is(button, a):not([data-scope]) {
     display: grid;
     place-items: center;
     inline-size: 100%;
@@ -246,11 +265,11 @@
     color: var(--mk-solid-fg-primary);
     cursor: pointer;
   }
-  [data-mk-design=solid] [data-scope=tab-bar][data-part=action] > :is(button, a):not([data-scope]):focus-visible {
+  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="action"] > :is(button, a):not([data-scope]):focus-visible {
     outline: 2px solid var(--mk-solid-accent);
     outline-offset: -3px;
   }
-  [data-mk-design=solid] [data-scope=tab-bar][data-part=tab] {
+  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="tab"] {
     position: relative;
     display: flex;
     flex: 1 1 auto;
@@ -272,36 +291,36 @@
     user-select: none;
     -webkit-tap-highlight-color: transparent;
   }
-  [data-mk-design=solid] [data-scope=tab-bar][data-part=tab][aria-current=page] {
+  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="tab"][aria-current="page"] {
     background: var(--mk-solid-action-soft);
     color: var(--mk-solid-action-text);
     font-weight: 600;
   }
-  [data-mk-design=solid] [data-scope=tab-bar][data-part=tab]:is(:disabled, [aria-disabled=true]) {
+  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="tab"]:is(:disabled, [aria-disabled="true"]) {
     opacity: 0.4;
     cursor: not-allowed;
   }
-  [data-mk-design=solid] [data-scope=tab-bar][data-part=tab]:focus-visible {
+  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="tab"]:focus-visible {
     outline: 2px solid var(--mk-solid-accent);
     outline-offset: -2px;
   }
-  [data-mk-design=solid] [data-scope=tab-bar][data-part=icon] {
+  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="icon"] {
     display: grid;
     place-items: center;
     inline-size: calc(var(--mk-tab-bar) * 0.45);
     block-size: calc(var(--mk-tab-bar) * 0.45);
   }
-  [data-mk-design=solid] [data-scope=tab-bar][data-part=icon] > svg {
+  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="icon"] > svg {
     inline-size: 100%;
     block-size: 100%;
   }
-  [data-mk-design=solid] [data-scope=tab-bar][data-part=label] {
+  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="label"] {
     overflow: hidden;
     max-inline-size: 100%;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  [data-mk-design=solid] [data-scope=tab-bar][data-part=badge] {
+  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="badge"] {
     position: absolute;
     inset-block-start: 3px;
     inset-inline-start: calc(50% + 6px);
@@ -310,25 +329,25 @@
     padding: 0 4px;
     border-radius: var(--mk-solid-radius-pill);
     background: var(--mk-solid-danger);
-    color: var(--mk-solid-action-foreground);
+    color: var(--mk-solid-surface);
     font: 600 11px/16px var(--mk-solid-font-sans);
     text-align: center;
   }
   @media (pointer: coarse) {
-    [data-mk-design=solid] [data-scope=tab-bar][data-part=root] {
+    [data-mk-design="solid"] [data-scope="tab-bar"][data-part="root"] {
       --mk-tab-bar: 62px;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    [data-mk-design=solid] [data-scope=tab-bar][data-part=root] {
+    [data-mk-design="solid"] [data-scope="tab-bar"][data-part="root"] {
       transition: none;
     }
-    [data-mk-design=solid] [data-scope=tab-bar][data-part=root][data-minimized] {
+    [data-mk-design="solid"] [data-scope="tab-bar"][data-part="root"][data-minimized] {
       scale: 1;
     }
   }
   @media (forced-colors: active) {
-    [data-mk-design=solid] [data-scope=tab-bar][data-part=tab][aria-current=page] {
+    [data-mk-design="solid"] [data-scope="tab-bar"][data-part="tab"][aria-current="page"] {
       background: Highlight;
       color: HighlightText;
       forced-color-adjust: none;

@@ -232,6 +232,7 @@
 }
 [data-scope="tab-bar"][data-part="root"] {
   --mk-tab-bar: 62px;
+  box-sizing: border-box;
   width: 100%;
 }
 [data-scope="tab-bar"][data-part="bar"] {

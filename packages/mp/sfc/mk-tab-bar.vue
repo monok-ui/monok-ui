@@ -1,5 +1,5 @@
 <template>
-  <view :class="rootClass" role="navigation" :aria-label="ariaLabel">
+  <view :class="rootClass" :style="placeStyle" role="navigation" :aria-label="ariaLabel">
     <view
       :id="barId"
       :class="barClass"
@@ -8,41 +8,64 @@
       @touchend="onTouchEnd"
       @touchcancel="onTouchCancel"
     >
+      <view v-if="shape" :class="piece('ground')" aria-hidden="true">
+        <view :class="piece('surface')" />
+      </view>
+      <view v-if="hasMark" :class="piece('mark', { none: at < 0 })" aria-hidden="true" />
       <view
         v-if="pillStyle"
         :class="pillClass"
         :style="pillStyle"
         aria-hidden="true"
       />
-      <view
-        v-for="(item, index) in items"
-        :key="item.value"
-        :class="tabClass(item, index)"
-        role="tab"
-        :aria-selected="item.value === currentValue"
-        :aria-disabled="Boolean(item.disabled)"
-        @tap="onTap(item)"
-      >
-        <view v-if="$slots.icon" :class="part('tab-bar', 'icon')" aria-hidden="true">
-          <slot name="icon" :item="item" />
+      <block v-for="(item, index) in items" :key="item.value">
+        <view
+          v-if="index === middleAt"
+          :class="piece('middle')"
+          hover-class="mk-pressed"
+          :hover-start-time="0"
+          :hover-stay-time="90"
+          role="button"
+          @tap="emit('action')"
+        >
+          <view :class="piece('disc')" aria-hidden="true"><slot name="action" /></view>
+          <text :class="piece('middle-label')">{{ actionLabel }}</text>
         </view>
-        <text :class="part('tab-bar', 'label')">{{ item.label }}</text>
-        <text v-if="item.badge !== undefined" :class="part('tab-bar', 'badge')">{{ item.badge }}</text>
-      </view>
+        <view
+          :class="tabClass(item, index)"
+          role="tab"
+          :aria-selected="isActive(item)"
+          :aria-disabled="Boolean(item.disabled)"
+          @tap="onTap(item)"
+        >
+          <view v-if="$slots.icon" :class="piece('icon', { active: isActive(item) })" aria-hidden="true">
+            <slot name="icon" :item="item" :active="isActive(item)" />
+          </view>
+          <text :class="piece('label', { active: isActive(item) })">{{ item.label }}</text>
+          <text
+            v-if="hasBadge(item)"
+            :class="piece('badge', { active: isActive(item), dot: item.badge === true })"
+            :role="item.badgeLabel ? 'img' : undefined"
+            :aria-label="item.badgeLabel"
+          >{{ badgeText(item) }}</text>
+        </view>
+      </block>
     </view>
-    <view v-if="$slots.action" :class="part('tab-bar', 'action')">
+    <view v-if="hasAction && middleAt < 0" :class="piece('action')">
       <slot name="action" />
     </view>
   </view>
 </template>
 
 <script setup lang="ts">
-import { computed, getCurrentInstance, nextTick, onMounted, ref, watch } from 'vue';
+import { computed, getCurrentInstance, nextTick, onBeforeUpdate, onMounted, ref, useSlots, watch } from 'vue';
 import { usePart } from './internal/shared';
 
 const part = usePart();
 const instance = getCurrentInstance();
 const barId = `mk-tabbar-${instance?.uid ?? 0}`;
+
+export type MkTabBarVariant = 'capsule' | 'line' | 'pill' | 'swap' | 'expand' | 'curve' | 'notch' | 'bump';
 
 export interface MkTabBarItem {
   /** Unique tab identifier. */
@@ -51,8 +74,10 @@ export interface MkTabBarItem {
   label: string;
   /** Route path of the page. */
   href?: string;
-  /** Small text on the icon, such as a count. */
-  badge?: string | number;
+  /** A count or a short text on the icon, or `true` for a dot. Numbers above 99 show as "99+". */
+  badge?: string | number | boolean;
+  /** What screen readers say for the badge, such as "3 unread messages". A dot is silent without it. */
+  badgeLabel?: string;
   /** Disables selecting this tab. */
   disabled?: boolean;
 }
@@ -60,15 +85,31 @@ export interface MkTabBarItem {
 export interface MkTabBarProps {
   /** Tabs in order. Three to five fit well. */
   items: readonly MkTabBarItem[];
-  /** Chosen tab. Use with `v-model`. */
+  /**
+   * Shape of the bar. All but `capsule` are as wide as the page unless they are `floating`, and need icons:
+   * - `capsule`: a floating capsule with the chosen tab filled
+   * - `line`: a line on the edge slides to the chosen tab
+   * - `pill`: a pill slides behind the chosen icon
+   * - `swap`: the chosen icon turns into its label
+   * - `expand`: the chosen tab widens and shows its label
+   * - `curve`: the edge dips under the chosen icon, which rises
+   * - `notch`: a cutout in the middle holds a button with the `action` slot
+   * - `bump`: the edge swells around a button with the `action` slot
+   */
+  variant?: MkTabBarVariant;
+  /** Rounds the bar and keeps it away from the edges. A `capsule` always floats. */
+  floating?: boolean;
+  /** Name of the button in the middle, shown under it. `notch` and `bump` need it. */
+  actionLabel?: string;
+  /** Chosen tab. Use with `v-model`. With a value that no tab has, none is chosen. */
   modelValue?: string;
   /** Initially chosen tab without `v-model`. */
   defaultValue?: string;
   /** Fixes the bar to the bottom of the screen. */
   fixed?: boolean;
-  /** Lets `minimized` make the bar small. The bar does not follow the scrolling by itself. */
+  /** Makes the bar small while it is `minimized`. A bar as wide as the page slides away instead. */
   minimizeOnScroll?: boolean;
-  /** Makes the bar small while `minimizeOnScroll` is on. Set it from `onPageScroll` of the page. */
+  /** Whether the page scrolls down. Set it in `onPageScroll`, because a component cannot see the page scroll. */
   minimized?: boolean;
   /** Accessible name for the navigation bar. */
   ariaLabel?: string;
@@ -79,6 +120,9 @@ export interface MkTabBarProps {
  * @slot action - A button of its own beside the bar, such as search.
  */
 const props = withDefaults(defineProps<MkTabBarProps>(), {
+  variant: 'capsule',
+  floating: false,
+  actionLabel: undefined,
   modelValue: undefined,
   defaultValue: undefined,
   fixed: false,
@@ -92,10 +136,51 @@ const emit = defineEmits<{
   (e: 'update:modelValue', value: string): void;
   /** The chosen tab was tapped again, or a drag ended on it. Usually used to scroll up. */
   (e: 'reselect', value: string): void;
+  /** The button in the middle of `notch` and `bump` was pressed. */
+  (e: 'action'): void;
 }>();
 
 const ownValue = ref(props.defaultValue ?? props.items.find((item) => !item.disabled)?.value);
 const currentValue = computed(() => props.modelValue ?? ownValue.value);
+const isActive = (item: MkTabBarItem) => item.value === currentValue.value;
+const activeIndex = computed(() => props.items.findIndex(isActive));
+
+// Slots are not reactive, so this is read again before each update.
+const slots = useSlots();
+const hasAction = ref(Boolean(slots.action));
+onBeforeUpdate(() => {
+  hasAction.value = Boolean(slots.action);
+});
+
+const holds = computed(() => props.variant === 'notch' || props.variant === 'bump');
+/** What is drawn, or `undefined` for the capsule. An edge with nothing to hold is a line. */
+const shape = computed(() => {
+  if (props.variant === 'capsule') return undefined;
+  return holds.value && !hasAction.value ? 'line' : props.variant;
+});
+const hasMark = computed(() => shape.value === 'line' || shape.value === 'pill' || shape.value === 'curve');
+/** The button in the middle comes before the tab with this index. */
+const middleAt = computed(() => (holds.value && hasAction.value ? Math.floor(props.items.length / 2) : -1));
+/** Whether the tabs run from right to left. Styles in a mini-program cannot ask for the direction. */
+const mirrored = ref(false);
+/** Where the mark and the shape are. */
+const at = computed(() => (middleAt.value < 0 ? activeIndex.value : middleAt.value));
+const placeStyle = computed(() => {
+  if (!shape.value) return '';
+  const count = props.items.length + (middleAt.value < 0 ? 0 : 1);
+  const place = `--mk-tab-count: ${count}; --mk-tab-at: ${at.value < 0 ? -2 : at.value};`;
+  return mirrored.value ? `${place} --mk-tab-dir: -1;` : place;
+});
+
+/** Every part names the shape, because mini-programs cannot match what is around a part. */
+const piece = (name: string, state: Record<string, boolean | undefined> = {}) =>
+  part('tab-bar', name, shape.value ? { variant: true, [`variant-${shape.value}`]: true, ...state } : state);
+
+const hasBadge = ({ badge }: MkTabBarItem) => badge !== undefined && badge !== false;
+function badgeText({ badge }: MkTabBarItem): string {
+  if (badge === true) return '';
+  return typeof badge === 'number' && badge > 99 ? '99+' : String(badge);
+}
 
 const barRect = ref<{ left: number; width: number }>({ left: 0, width: 0 });
 const tabRects = ref<Array<{ left: number; width: number }>>([]);
@@ -109,11 +194,7 @@ let startY = 0;
 let startPillX = 0;
 let axis: 'pending' | 'horizontal' | 'vertical' = 'pending';
 
-const activeIndex = computed(() =>
-  Math.max(0, props.items.findIndex((item) => item.value === currentValue.value))
-);
-
-function measure(done?: () => void) {
+function measure() {
   uni
     .createSelectorQuery()
     .in(instance?.proxy)
@@ -127,18 +208,19 @@ function measure(done?: () => void) {
       if (bar && bar.width > 0) barRect.value = { left: bar.left, width: bar.width };
       if (tabs && tabs.length > 0 && bar) {
         tabRects.value = tabs.map((rect) => ({ left: rect.left - bar.left, width: rect.width }));
+        mirrored.value = tabs[0]!.left > tabs[tabs.length - 1]!.left;
       }
-      done?.();
     });
 }
 
 onMounted(() => void nextTick(() => measure()));
 watch(
-  () => [props.items.length, currentValue.value],
+  () => [props.items.length, currentValue.value, shape.value],
   () => void nextTick(() => measure())
 );
 
 const pillStyle = computed(() => {
+  if (shape.value) return '';
   if (dragging.value) {
     return `transform: translate3d(${dragX.value.toFixed(1)}px, 0, 0); width: ${dragWidth.value.toFixed(1)}px; transition: none;`;
   }
@@ -147,18 +229,19 @@ const pillStyle = computed(() => {
   return `transform: translate3d(${rect.left.toFixed(1)}px, 0, 0); width: ${rect.width.toFixed(1)}px;`;
 });
 
+const detached = computed(() => Boolean(shape.value) && props.floating);
 const rootClass = computed(() =>
-  part('tab-bar', 'root', { fixed: props.fixed, minimized: props.minimizeOnScroll && props.minimized })
+  piece('root', { detached: detached.value, fixed: props.fixed, minimized: props.minimizeOnScroll && props.minimized })
 );
 const barClass = computed(() =>
-  part('tab-bar', 'bar', { lifted: dragging.value, dragging: dragging.value })
+  piece('bar', { detached: detached.value, lifted: dragging.value, dragging: dragging.value })
 );
 const pillClass = computed(() =>
   part('tab-bar', 'pill', { dragging: dragging.value })
 );
 const tabClass = (item: MkTabBarItem, index: number) =>
-  part('tab-bar', 'tab', {
-    active: item.value === currentValue.value,
+  piece('tab', {
+    active: isActive(item),
     under: dragging.value && index === underIndex.value,
     disabled: item.disabled,
   });
@@ -201,7 +284,7 @@ function getTouch(event: TouchEvent): { clientX: number; clientY: number } | nul
 
 function onTouchStart(event: TouchEvent) {
   const touch = getTouch(event);
-  if (!touch) return;
+  if (!touch || shape.value) return;
   startX = touch.clientX;
   startY = touch.clientY;
   axis = 'pending';
@@ -213,7 +296,8 @@ function onTouchStart(event: TouchEvent) {
 
 function onTouchMove(event: TouchEvent) {
   const touch = getTouch(event);
-  if (!touch || axis === 'vertical' || tabRects.value.length === 0) return;
+  // Without a chosen tab there is nothing to drag.
+  if (!touch || shape.value || axis === 'vertical' || dragWidth.value === 0) return;
   const dx = touch.clientX - startX;
   const dy = touch.clientY - startY;
   if (axis === 'pending') {

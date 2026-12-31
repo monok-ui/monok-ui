@@ -1874,6 +1874,7 @@ test.describe('ReorderList and ColorWell', () => {
 
 const openers: Record<string, string | null> = {
   bars: null,
+  tabbars: null,
   sidebar: null,
   button: null,
   input: null,

@@ -51,6 +51,7 @@ const coreFiles = [
   'lists.css',
   'overlay-components.css',
   'bars.css',
+  'tab-bar-shapes.css',
   'surfaces.css',
   'extras.css',
 ];

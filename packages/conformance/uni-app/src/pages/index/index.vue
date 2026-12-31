@@ -1,6 +1,6 @@
 <template>
   <mk-provider :design="design" :mode="mode" :locale="locale">
-    <view data-testid="scene" :class="['scene', 'scene-' + design]">
+    <view data-testid="scene" :class="['scene', 'scene-' + design]" :style="'direction: ' + dir">
       <block v-if="scene === 'controls'">
         <mk-button @press="add('press')">Send</mk-button>
         <mk-button variant="surface" :action="save" done-label="Saved">Save</mk-button>
@@ -71,6 +71,7 @@ const scene = ref('');
 const design = ref<'solid' | 'glass'>('solid');
 const mode = ref<'light' | 'dark'>('light');
 const locale = ref('en-US');
+const dir = ref<'ltr' | 'rtl'>('ltr');
 const entries = ref<string[]>([]);
 const email = ref('');
 const open = ref(false);
@@ -105,6 +106,7 @@ onLoad((query) => {
   design.value = query?.design === 'glass' ? 'glass' : 'solid';
   mode.value = query?.mode === 'dark' ? 'dark' : 'light';
   locale.value = query?.locale ?? 'en-US';
+  dir.value = query?.dir === 'rtl' ? 'rtl' : 'ltr';
 });
 </script>
 
