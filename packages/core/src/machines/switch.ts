@@ -1,12 +1,19 @@
 import { createStoreMachine, type Machine } from '../kernel.js';
 
 export interface SwitchProps {
+  /** Controlled state. */
   checked?: boolean;
+  /** Initial state when uncontrolled. */
   defaultChecked?: boolean;
+  /** Blocks the switch. */
   disabled?: boolean;
+  /** Keeps the state visible but fixed. */
   readOnly?: boolean;
+  /** Field name for form submission. Not used where there are no forms. */
   name?: string;
+  /** Submitted value when on. Not used where there are no forms. */
   value?: string;
+  /** Called with the new state. */
   onCheckedChange?: (checked: boolean) => void;
 }
 

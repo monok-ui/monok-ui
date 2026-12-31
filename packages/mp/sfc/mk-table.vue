@@ -126,6 +126,10 @@ export interface MkTableProps {
   empty?: string;
 }
 
+/**
+ * @slot cell - Content of every cell, in place of its text. Use `column.id` to tell the columns apart.
+ * @slot empty - Content shown when there are no rows, in place of `empty`.
+ */
 const props = withDefaults(defineProps<MkTableProps>(), {
   caption: undefined,
   sort: undefined,
@@ -136,7 +140,9 @@ const props = withDefaults(defineProps<MkTableProps>(), {
   empty: undefined,
 });
 const emit = defineEmits<{
+  /** A sortable header was tapped. It sorts ascending, then descending, then not at all. */
   (e: 'update:sort', sort: SortState): void;
+  /** Rows were selected or deselected. Passes the keys of all selected rows. */
   (e: 'update:selectedKeys', keys: string[]): void;
 }>();
 

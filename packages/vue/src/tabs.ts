@@ -10,6 +10,12 @@ export interface VueTabItem extends TabItemSpec {
   content?: string;
 }
 
+/**
+ * A slot named after the `value` of a tab fills its panel, in place of its `content`.
+ *
+ * @event update:modelValue - Another tab was selected.
+ * @event change - Fires together with `update:modelValue`, for use without `v-model`.
+ */
 export const MkTabs = defineComponent({
   name: 'MkTabs',
   props: {

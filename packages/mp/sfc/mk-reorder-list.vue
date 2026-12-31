@@ -88,7 +88,10 @@ const props = withDefaults(defineProps<MkReorderListProps>(), {
   ariaLabel: undefined,
 });
 
-const emit = defineEmits<{ (e: 'reorder', orderedIds: string[]): void }>();
+const emit = defineEmits<{
+  /** A row was moved, by a drag or its arrow buttons. The list keeps the new order, so only save it. */
+  (e: 'reorder', orderedIds: string[]): void
+}>();
 
 const { snapshot, send } = useMachine(createReorderMachine, () => ({
   items: props.items.map(({ id, label, disabled }) => ({ id, label, disabled })),

@@ -62,6 +62,14 @@ export interface MkListItemProps {
   disabled?: boolean;
 }
 
+/**
+ * @slot icon - Icon or picture at the start.
+ * @slot title - Main text in place of `title`.
+ * @slot description - Smaller text in place of `description`.
+ * @slot value - Text at the end, in place of `value`.
+ * @slot action - A control at the end, such as a switch. A tap on it does not press the row.
+ * @slot default - More content inside the list item, after the row and its action.
+ */
 const props = withDefaults(defineProps<MkListItemProps>(), {
   title: undefined,
   description: undefined,
@@ -74,7 +82,10 @@ const props = withDefaults(defineProps<MkListItemProps>(), {
   disabled: false,
 });
 
-const emit = defineEmits<{ (e: 'press'): void }>();
+const emit = defineEmits<{
+  /** The row was tapped. Fires with `pressable` or `href`. The row does not open `href`, so do that here. */
+  (e: 'press'): void
+}>();
 
 const acts = computed(() => props.pressable || props.href !== undefined);
 const showChevron = computed(() => props.chevron ?? props.href !== undefined);

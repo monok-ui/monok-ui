@@ -16,6 +16,7 @@ import { fieldLabel, fieldMessages, isShown, minusIcon, plusIcon, slotOr, type S
 import { useMachine } from './use-machine.js';
 
 const shared = {
+  /** Id of the field. Generated when left out. */
   id: { type: String, default: undefined },
   /** Field name for form submission. */
   name: { type: String, default: undefined },
@@ -23,6 +24,7 @@ const shared = {
   label: { type: String, default: undefined },
   /** Help text. */
   description: { type: String, default: undefined },
+  /** Blocks the field. */
   disabled: { type: Boolean, default: false },
 };
 
@@ -70,6 +72,12 @@ function useReset(element: Ref<Element | null>, onReset: () => void): void {
   onBeforeUnmount(() => stop());
 }
 
+/**
+ * @event update:modelValue - The text changed.
+ * @slot label - Visible label, in place of the `label` prop.
+ * @slot description - Help text below the field, in place of the `description` prop.
+ * @slot error - Error text below the field, in place of the `error` prop. Also marks the field invalid.
+ */
 export const MkTextarea = defineComponent({
   name: 'MkTextarea',
   inheritAttrs: false,
@@ -83,8 +91,11 @@ export const MkTextarea = defineComponent({
     error: { type: String, default: undefined },
     /** Marks the field invalid without an error message. */
     invalid: { type: Boolean, default: false },
+    /** Text shown while the field is empty. */
     placeholder: { type: String, default: undefined },
+    /** Keeps the text visible but fixed. */
     readOnly: { type: Boolean, default: false },
+    /** Blocks form submission while the field is empty. */
     required: { type: Boolean, default: false },
     /** Lines to show at least. */
     rows: { type: Number, default: 3 },
@@ -169,13 +180,23 @@ export const MkTextarea = defineComponent({
 });
 
 export interface VueRadioOption {
+  /** Identifies the option. */
   value: string;
+  /** Text next to the radio button. */
   label: string;
   /** Second line under the label. */
   description?: string;
+  /** Shows the option, but it cannot be selected. */
   disabled?: boolean;
 }
 
+/**
+ * @event update:modelValue - Another option was selected.
+ * @slot label - Visible name of the group, in place of the `label` prop.
+ * @slot description - Help text below the options, in place of the `description` prop.
+ * @slot error - Error text below the options, in place of the `error` prop. Also marks the group invalid.
+ * @slot {{ item: VueRadioOption }} item - Text of an option, in place of its `label`.
+ */
 export const MkRadioGroup = defineComponent({
   name: 'MkRadioGroup',
   inheritAttrs: false,
@@ -242,6 +263,11 @@ export const MkRadioGroup = defineComponent({
   },
 });
 
+/**
+ * @event update:modelValue - The value changed. Fires while the user drags.
+ * @slot label - Visible label, in place of the `label` prop.
+ * @slot description - Help text below the slider, in place of the `description` prop.
+ */
 export const MkSlider = defineComponent({
   name: 'MkSlider',
   inheritAttrs: false,
@@ -251,8 +277,11 @@ export const MkSlider = defineComponent({
     modelValue: { type: Number, default: undefined },
     /** Initial value without `v-model`. Defaults to `min`. */
     defaultValue: { type: Number, default: undefined },
+    /** Lowest value. */
     min: { type: Number, default: 0 },
+    /** Highest value. */
     max: { type: Number, default: 100 },
+    /** Size of one step. */
     step: { type: Number, default: 1 },
     /** Shows the value next to the label. */
     showValue: { type: Boolean, default: false },
@@ -316,6 +345,12 @@ export const MkSlider = defineComponent({
   },
 });
 
+/**
+ * @event update:modelValue - The number changed: after a step, on Enter, or when the field loses focus.
+ * @slot label - Visible label, in place of the `label` prop.
+ * @slot description - Help text below the field, in place of the `description` prop.
+ * @slot error - Error text below the field, in place of the `error` prop. Also marks the field invalid.
+ */
 export const MkNumberInput = defineComponent({
   name: 'MkNumberInput',
   inheritAttrs: false,
@@ -325,8 +360,11 @@ export const MkNumberInput = defineComponent({
     modelValue: { type: Number as PropType<number | null>, default: undefined },
     /** Initial number without `v-model`. */
     defaultValue: { type: Number, default: undefined },
+    /** Lowest number allowed. */
     min: { type: Number, default: undefined },
+    /** Highest number allowed. */
     max: { type: Number, default: undefined },
+    /** Size of one step. Numbers are rounded to as many decimals as it has. */
     step: { type: Number, default: 1 },
     /** Character between the whole number and its decimals. */
     decimalSeparator: { type: String, default: undefined },
@@ -334,8 +372,11 @@ export const MkNumberInput = defineComponent({
     error: { type: String, default: undefined },
     /** Marks the field invalid without an error message. */
     invalid: { type: Boolean, default: false },
+    /** Text shown while the field is empty. */
     placeholder: { type: String, default: undefined },
+    /** Keeps the number visible but fixed. */
     readOnly: { type: Boolean, default: false },
+    /** Blocks form submission while the field is empty. */
     required: { type: Boolean, default: false },
   },
   emits: {

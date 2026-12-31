@@ -53,7 +53,15 @@ withDefaults(defineProps<MkAlertProps>(), {
   dismissible: false,
 });
 
-const emit = defineEmits<{ (e: 'dismiss'): void }>();
+/**
+ * @slot icon - Icon before the text. Without it the alert has none.
+ * @slot default - Message in place of `description`.
+ * @slot action - Action beside the message, such as a button.
+ */
+const emit = defineEmits<{
+  /** The close button was tapped. The alert hides by itself. */
+  (e: 'dismiss'): void
+}>();
 const visible = ref(true);
 
 function onDismiss() {

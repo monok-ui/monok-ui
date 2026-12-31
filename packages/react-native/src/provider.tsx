@@ -152,8 +152,11 @@ export interface MonokNativeProviderProps {
   design?: string | NativeDesign;
   /** Color theme inside the Design Pack. */
   preset?: SolidPresetName | (string & {});
+  /** Light or dark colors. It does not follow the system by itself. */
   mode?: ColorMode;
+  /** Functions that play haptic feedback, such as from `expo-haptics`. Without them nothing vibrates. */
   haptics?: HapticsDriver;
+  /** Callbacks for a sheet being dragged and a switch or sheet starting to move. Both move without it. */
   motion?: MotionDriver;
   /** Room for the notch and the home bar, such as the result of `useSafeAreaInsets()`. Bars and sheets stay clear of it. */
   insets?: NativeInsets;
@@ -161,6 +164,7 @@ export interface MonokNativeProviderProps {
   locale?: string;
   /** Overrides for individual built-in messages. */
   messages?: Partial<MonokMessages>;
+  /** The app. Popups are shown above it. */
   children?: ReactNode;
 }
 

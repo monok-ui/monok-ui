@@ -7,7 +7,9 @@ export interface MkMenuEntry {
   type?: 'item' | 'submenu' | 'separator' | 'label';
   /** Required for actions and submenus. */
   id?: string;
+  /** Visible text. An open submenu shows it as its heading. */
   label?: string;
+  /** Shows the entry, but it cannot be chosen. */
   disabled?: boolean;
   /** Marks an action that deletes or cannot be undone. */
   destructive?: boolean;

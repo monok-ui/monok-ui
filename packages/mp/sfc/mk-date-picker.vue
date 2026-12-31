@@ -93,6 +93,7 @@ export interface MkDatePickerProps {
   weekStart?: number;
   /** Text while no day is chosen. */
   placeholder?: string;
+  /** Visible label above the field. Also the heading of the calendar. */
   label?: string;
   /** Help text. */
   description?: string;
@@ -100,9 +101,11 @@ export interface MkDatePickerProps {
   error?: string;
   /** Marks the field invalid without an error message. */
   invalid?: boolean;
+  /** Blocks the field. */
   disabled?: boolean;
   /** Keeps the day visible but fixed. */
   readOnly?: boolean;
+  /** Name for screen readers and heading of the calendar when there is no `label`. */
   ariaLabel?: string;
 }
 
@@ -123,8 +126,11 @@ const props = withDefaults(defineProps<MkDatePickerProps>(), {
   ariaLabel: undefined,
 });
 const emit = defineEmits<{
+  /** Another day was chosen. The calendar closes by itself. */
   (e: 'update:modelValue', value: string | null): void;
+  /** Fires together with `update:modelValue`, for use without `v-model`. */
   (e: 'change', value: string | null): void;
+  /** The calendar opened or closed. Only informs, because there is no `open` prop. */
   (e: 'update:open', open: boolean): void;
 }>();
 

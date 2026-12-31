@@ -78,15 +78,23 @@ function useToggle(
   };
 }
 
+/**
+ * @event update:modelValue - The box was checked or unchecked. A click on `indeterminate` checks it.
+ * @event change - Fires together with `update:modelValue`, for use without `v-model`.
+ * @slot default - Clickable label, in place of the `label` prop.
+ * @slot description - Help text below the label, in place of the `description` prop.
+ */
 export const MkCheckbox = defineComponent({
   name: 'MkCheckbox',
   inheritAttrs: false,
   props: {
+    /** Id of the checkbox. Generated when left out. */
     id: { type: String, default: undefined },
     /** State. Use with `v-model`. `indeterminate` shows a dash. */
     modelValue: { type: [Boolean, String] as PropType<CheckedState>, default: undefined },
     /** Initial state without `v-model`. */
     defaultChecked: { type: [Boolean, String] as PropType<CheckedState>, default: false },
+    /** Blocks the checkbox. */
     disabled: { type: Boolean, default: false },
     /** Keeps the state visible but fixed. */
     readOnly: { type: Boolean, default: false },
@@ -125,15 +133,23 @@ export const MkCheckbox = defineComponent({
   },
 });
 
+/**
+ * @event update:modelValue - The switch was turned on or off.
+ * @event change - Fires together with `update:modelValue`, for use without `v-model`.
+ * @slot default - Clickable label, in place of the `label` prop.
+ * @slot description - Help text below the label, in place of the `description` prop.
+ */
 export const MkSwitch = defineComponent({
   name: 'MkSwitch',
   inheritAttrs: false,
   props: {
+    /** Id of the switch. Generated when left out. */
     id: { type: String, default: undefined },
     /** State. Use with `v-model`. */
     modelValue: { type: Boolean, default: undefined },
     /** Initial state without `v-model`. */
     defaultChecked: { type: Boolean, default: false },
+    /** Blocks the switch. */
     disabled: { type: Boolean, default: false },
     /** Keeps the state visible but fixed. */
     readOnly: { type: Boolean, default: false },

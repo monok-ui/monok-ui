@@ -42,6 +42,10 @@ export interface MkMessageProps {
   groupLast?: boolean;
 }
 
+/**
+ * @slot avatar - Avatar beside the bubble, in place of the text in `avatar`.
+ * @slot default - Content of the bubble.
+ */
 withDefaults(defineProps<MkMessageProps>(), {
   author: undefined,
   avatar: undefined,

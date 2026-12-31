@@ -11,12 +11,18 @@ export interface TabItemSpec {
 }
 
 export interface TabsProps {
+  /** Controlled selected tab. */
   value?: string;
+  /** Initially selected tab. Defaults to the first enabled one. */
   defaultValue?: string;
   items?: TabItemSpec[];
+  /** Row or column of tabs. Touch platforms always show a row. */
   orientation?: TabsOrientation;
+  /** `manual` waits for Enter or Space instead of selecting on arrow keys. A press always selects. */
   activationMode?: TabsActivationMode;
+  /** Arrow keys wrap around at the ends, on platforms that handle them. On by default. */
   loop?: boolean;
+  /** Called with the value of the selected tab. */
   onValueChange?: (value: string) => void;
 }
 

@@ -8,6 +8,7 @@ import {
   type SeparatorOrientation,
 } from '@monok-ui/core';
 import { CheckIcon, CrossIcon, InfoIcon, WarningIcon } from './internal/icons.js';
+import { asText } from './internal/text.js';
 import { useLook } from './internal/look.js';
 import { getAnimatedView } from './internal/motion.js';
 import { useMonokNative, useRnMachine } from './provider.js';
@@ -172,20 +173,8 @@ export function Alert({
         {icon}
       </View>
       <View style={{ flex: 1, gap: 2 }}>
-        {title ? (
-          typeof title === 'string' ? (
-            <Text style={{ ...look.type.callout, fontWeight: '600', color: look.colors.text }}>{title}</Text>
-          ) : (
-            title
-          )
-        ) : null}
-        {children ? (
-          typeof children === 'string' ? (
-            <Text style={{ ...look.type.callout, color: look.colors.secondary }}>{children}</Text>
-          ) : (
-            children
-          )
-        ) : null}
+        {asText(title, { ...look.type.callout, fontWeight: '600', color: look.colors.text })}
+        {asText(children, { ...look.type.callout, color: look.colors.secondary })}
       </View>
       {action ? <View style={{ alignSelf: 'center' }}>{action}</View> : null}
       {canClose ? (

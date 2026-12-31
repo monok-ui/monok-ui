@@ -25,12 +25,15 @@ import { usePart } from './internal/shared';
 const part = usePart();
 
 export interface MkOption {
+  /** Unique value that `v-model` receives. */
   value: string;
+  /** Visible text, also searched by a combobox. */
   label: string;
   /** Second line under the label. */
   description?: string;
   /** Extra words that match in a combobox without being shown. */
   keywords?: string[];
+  /** Shows the option, but it cannot be chosen. */
   disabled?: boolean;
 }
 

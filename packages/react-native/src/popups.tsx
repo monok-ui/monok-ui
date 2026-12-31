@@ -10,6 +10,7 @@ import {
   type MenuItemSpec,
 } from '@monok-ui/core';
 import { hiddenFromReaders } from './internal/accessibility.js';
+import { asText } from './internal/text.js';
 import { ChevronLeftIcon, ChevronRightIcon, CrossIcon } from './internal/icons.js';
 import { useLook } from './internal/look.js';
 import { useMenu } from './internal/menu.js';
@@ -59,13 +60,18 @@ interface PlacementProps {
 }
 
 interface OpenProps {
+  /** Controlled open state. */
   open?: boolean;
+  /** Opens it on first render. */
   defaultOpen?: boolean;
+  /** Called when it opens or closes, also by a touch outside or the Android back button. */
   onOpenChange?: (open: boolean) => void;
 }
 
 export interface NativeMenuItem extends MenuItemSpec {
+  /** Can be omitted. Use `separator`, `label`, or `submenu` entries to organize actions. */
   type?: 'item';
+  /** Icon before the label. */
   icon?: ReactNode;
   /** Runs when this item is chosen. */
   onSelect?: () => void;
@@ -143,16 +149,12 @@ type SlotContent = ReactNode | ((api: { close: () => void }) => ReactNode);
 const renderSlot = (slot: SlotContent, close: () => void) =>
   typeof slot === 'function' ? slot({ close }) : slot;
 
-function asText(content: ReactNode, style: Record<string, unknown>): ReactNode {
-  const { Text } = getRnPrimitives();
-  return typeof content === 'string' ? <Text style={style}>{content}</Text> : content;
-}
-
 export interface NativePopoverProps extends OpenProps, PlacementProps {
   /** The button that opens the popover. */
   trigger: ReactNode;
   /** Popover content. A function receives `close`. */
   children?: SlotContent;
+  /** Name of the popover for screen readers. */
   'aria-label'?: string;
 }
 
@@ -262,10 +264,13 @@ export interface NativeDialogProps {
   children?: SlotContent;
   /** Action row at the bottom. A function receives `close`. */
   footer?: SlotContent;
-  /** Maximum width: 400, 520 or 720 pixels. `full` covers the screen. */
+  /** Maximum width: 440, 520 or 720 pixels. `full` covers the screen. */
   size?: 'sm' | 'md' | 'lg' | 'full';
+  /** Controlled open state. */
   open?: boolean;
+  /** Opens the dialog on first render. */
   defaultOpen?: boolean;
+  /** Called when the dialog opens or closes, with the reason for closing, such as `back-button`. */
   onOpenChange?: (open: boolean, reason?: DialogDismissReason) => void;
   /** Shows the close button in the corner. */
   closeButton?: boolean;

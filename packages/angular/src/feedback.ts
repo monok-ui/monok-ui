@@ -181,6 +181,9 @@ export class MkPullToRefreshComponent implements OnChanges, OnDestroy {
 
 /* Notification */
 
+/**
+ * @slot icon - Icon at the start of the banner.
+ */
 @Component({
   selector: 'mk-notification',
   standalone: true,

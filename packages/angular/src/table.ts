@@ -47,6 +47,10 @@ export interface MkTableColumn<T = any> {
 const EMPTY_SORT: SortState = { columnId: null, direction: null };
 let tableSequence = 0;
 
+/**
+ * @slot {{ row: T; column: MkTableColumn<T>; value: any; index: number }} cell - Content of every body cell.
+ * @slot empty - Content shown when there are no rows, in place of the text in `empty`.
+ */
 @Component({
   selector: 'mk-table',
   standalone: true,
@@ -151,6 +155,7 @@ let tableSequence = 0;
   `,
 })
 export class MkTableComponent<T = any> implements OnChanges, OnDestroy {
+  /** Id of the element. The id of its caption starts with it, or with a generated one. */
   @Input() id?: string;
   /** Column definitions describing headers, values, and sorting. */
   @Input({ required: true }) columns: MkTableColumn<T>[] = [];
@@ -174,7 +179,12 @@ export class MkTableComponent<T = any> implements OnChanges, OnDestroy {
   @Input({ transform: booleanAttribute }) loading = false;
   /** Text shown when there are no rows to display. */
   @Input() empty?: string;
+  /** Fires with the new order when the user presses a sortable header: ascending, descending, then none. */
   @Output() readonly sortChange = new EventEmitter<SortState>();
+  /**
+   * Fires with the keys of all selected rows when the user changes the selection. Listening to it shows the
+   * checkbox column.
+   */
   @Output() readonly selectedKeysChange = new EventEmitter<string[]>();
 
   @ContentChildren(MkSlotDirective) private slots?: QueryList<MkSlotDirective>;

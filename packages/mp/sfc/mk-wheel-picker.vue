@@ -67,7 +67,10 @@ const props = withDefaults(defineProps<MkWheelPickerProps>(), {
   ariaLabel: undefined,
 });
 
-const emit = defineEmits<{ (e: 'update:modelValue', value: WheelValue): void }>();
+const emit = defineEmits<{
+  /** Another item was chosen in a column. Passes the chosen value of every column. */
+  (e: 'update:modelValue', value: WheelValue): void
+}>();
 
 const innerValue = ref<WheelValue>(resolveWheelValue(props.columns, props.defaultValue));
 const currentValue = computed(() =>

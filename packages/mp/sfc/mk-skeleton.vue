@@ -44,6 +44,7 @@ export interface MkSkeletonProps {
   label?: string;
 }
 
+/** @slot default - Content shown once `loading` is false. */
 const props = withDefaults(defineProps<MkSkeletonProps>(), {
   loading: true,
   rows: 3,

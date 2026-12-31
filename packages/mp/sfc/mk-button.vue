@@ -31,7 +31,9 @@ const part = usePart();
 export interface MkButtonProps {
   /** Visual weight. Use one `primary` per page. */
   variant?: 'primary' | 'ink' | 'surface' | 'ghost' | 'danger';
+  /** Control height: 30, 36 or 44 pixels. */
   size?: 'sm' | 'md' | 'lg';
+  /** Blocks the button. */
   disabled?: boolean;
   /** Runs on tap. Return a promise and the button shows a spinner until it settles. */
   action?: () => void | Promise<void>;
@@ -41,14 +43,17 @@ export interface MkButtonProps {
   loadingLabel?: string;
   /** Shown briefly after the `action` promise resolves. */
   doneLabel?: string;
+  /** How long `doneLabel` stays visible, in milliseconds. */
   doneDurationMs?: number;
   /** WeChat open capability, such as `share`. */
   openType?: string;
   /** Submits or resets the form around it. */
   formType?: 'submit' | 'reset';
+  /** Name for screen readers. Needed when the button shows only an icon. */
   ariaLabel?: string;
 }
 
+/** @slot default - Label of the button. `loadingLabel` and `doneLabel` take its place while they show. */
 const props = withDefaults(defineProps<MkButtonProps>(), {
   variant: 'primary',
   size: 'md',
@@ -62,7 +67,12 @@ const props = withDefaults(defineProps<MkButtonProps>(), {
   formType: undefined,
   ariaLabel: undefined,
 });
-const emit = defineEmits<{ (e: 'press'): void; (e: 'error', error: unknown): void }>();
+const emit = defineEmits<{
+  /** The button was tapped. Fires before `action` runs, and never while disabled or loading. */
+  (e: 'press'): void;
+  /** `action` threw or its promise rejected. The error is also written to the console. */
+  (e: 'error', error: unknown): void
+}>();
 
 const { snapshot, send } = useMachine(createAsyncActionMachine, () => ({
   disabled: props.disabled,

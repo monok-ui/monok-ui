@@ -6,6 +6,9 @@ import { connectSwitchField } from '@monok-ui/dom';
 import { MkAfterRenderDirective, MkPartDirective, MkSlotDirective } from './internal/directives.js';
 import { FieldComponent } from './internal/host.js';
 
+/**
+ * @slot label - Clickable label with markup of its own, such as a link. Shown instead of `label`.
+ */
 @Component({
   selector: 'mk-switch',
   standalone: true,
@@ -48,11 +51,13 @@ export class MkSwitchComponent
   @Input() checked?: boolean;
   /** Initial state when nothing is bound. */
   @Input() defaultChecked: boolean = false;
+  /** Blocks the switch and leaves it out of form submission. */
   @Input({ transform: booleanAttribute }) disabled = false;
   /** Keeps the state visible but fixed. */
   @Input({ transform: booleanAttribute }) readOnly = false;
   /** Submitted value when on. */
   @Input() value = 'on';
+  /** Fires with the new state when the user turns it on or off. */
   @Output() readonly checkedChange = new EventEmitter<boolean>();
 
   @ContentChildren(MkSlotDirective) private slots?: QueryList<MkSlotDirective>;

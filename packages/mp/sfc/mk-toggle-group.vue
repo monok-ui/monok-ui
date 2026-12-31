@@ -64,7 +64,9 @@ const props = withDefaults(defineProps<MkToggleGroupProps>(), {
 });
 
 const emit = defineEmits<{
+  /** A button was pressed or released. Passes all pressed values. */
   (e: 'update:modelValue', value: string[]): void;
+  /** Fires together with `update:modelValue`, for use without `v-model`. */
   (e: 'change', value: string[]): void;
 }>();
 

@@ -41,6 +41,9 @@ export type { ActionSheetItemRef, SwipeActionRef, SwipeActionsOpen, SwipeActions
 
 /* Chip */
 
+/**
+ * @slot icon - Icon before the label.
+ */
 @Component({
   selector: 'mk-chip',
   standalone: true,
@@ -251,6 +254,9 @@ export class MkSwipeActionsComponent implements OnChanges, OnDestroy {
 
 /* ActionSheet */
 
+/**
+ * @slot footer - Not used. The actions and the cancel button take its place.
+ */
 @Component({
   selector: 'mk-action-sheet',
   standalone: true,

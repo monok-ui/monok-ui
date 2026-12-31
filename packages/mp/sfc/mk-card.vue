@@ -41,6 +41,12 @@ export interface MkCardProps {
   disabled?: boolean;
 }
 
+/**
+ * @slot header - Whole header, in place of `title`, `description` and the `extra` slot.
+ * @slot extra - Controls at the end of the header row.
+ * @slot default - Body of the card.
+ * @slot footer - Content at the bottom of the card.
+ */
 const props = withDefaults(defineProps<MkCardProps>(), {
   title: undefined,
   description: undefined,
@@ -48,7 +54,10 @@ const props = withDefaults(defineProps<MkCardProps>(), {
   disabled: false,
 });
 
-const emit = defineEmits<{ (e: 'press'): void }>();
+const emit = defineEmits<{
+  /** The card was tapped. Fires only with `interactive`, and not while `disabled`. */
+  (e: 'press'): void
+}>();
 
 function onTap() {
   if (!props.interactive || props.disabled) return;

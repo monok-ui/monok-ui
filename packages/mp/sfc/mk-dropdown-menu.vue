@@ -34,8 +34,12 @@ export interface MkDropdownMenuProps {
   label?: string;
 }
 
+/** @slot trigger - Button that opens the menu. */
 const props = withDefaults(defineProps<MkDropdownMenuProps>(), { label: '' });
-const emit = defineEmits<{ (e: 'select', id: string): void }>();
+const emit = defineEmits<{
+  /** An action was chosen. The menu closes by itself. */
+  (e: 'select', id: string): void
+}>();
 
 const menu = useMenu({ getItems: () => props.items, onSelect: (id) => emit('select', id) });
 const { snapshot, level } = menu;

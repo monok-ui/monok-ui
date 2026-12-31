@@ -32,17 +32,23 @@ import MkPopup from './mk-popup.vue';
 const part = usePart();
 
 export interface MkSelectProps {
+  /** Options to choose from. */
   items: MkOption[];
   /** Chosen value. Use with `v-model`. An empty string means no choice. */
   modelValue?: string;
   /** Initial value without `v-model`. */
   defaultValue?: string;
+  /** Visible label above the field. Also the heading of the open list. */
   label?: string;
+  /** Help text below the field. */
   description?: string;
   /** Error text below the field. Also marks the field invalid. */
   error?: string;
+  /** Text shown before a value is chosen. Defaults to the built-in prompt. */
   placeholder?: string;
+  /** Blocks the field. */
   disabled?: boolean;
+  /** Name for screen readers and heading of the open list when there is no `label`. */
   ariaLabel?: string;
 }
 
@@ -57,7 +63,9 @@ const props = withDefaults(defineProps<MkSelectProps>(), {
   ariaLabel: undefined,
 });
 const emit = defineEmits<{
+  /** Another option was chosen. */
   (e: 'update:modelValue', value: string): void;
+  /** Fires together with `update:modelValue`, for use without `v-model`. */
   (e: 'change', value: string): void;
 }>();
 

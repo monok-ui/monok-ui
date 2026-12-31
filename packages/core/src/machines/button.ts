@@ -87,10 +87,14 @@ export function createButtonBehavior(
 export type AsyncActionStatus = 'idle' | 'pending' | 'completed' | 'error';
 
 export interface AsyncActionProps {
+  /** Blocks presses. */
   disabled?: boolean;
+  /** Marks the action as running and blocks presses. Overrides the state tracked from its promise. */
   pending?: boolean;
   onAction?: () => void | Promise<void>;
+  /** Called after the promise of the action resolves, with a number that grows with each run. */
   onComplete?: (opSeq: number) => void;
+  /** Called when the action throws or its promise rejects. When left out, components log the error. */
   onError?: (error: unknown, opSeq: number) => void;
 }
 

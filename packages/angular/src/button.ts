@@ -50,6 +50,7 @@ export class MkButtonComponent extends MachineComponent<
   @Input() size: SolidButtonSize = 'md';
   /** Submits or resets the form around it when set. */
   @Input() type: 'button' | 'submit' | 'reset' = 'button';
+  /** Blocks the button. */
   @Input({ transform: booleanAttribute }) disabled = false;
   /** Runs on click. Return a promise and the button shows a spinner until it settles. */
   @Input() action?: () => void | Promise<void>;
@@ -63,7 +64,9 @@ export class MkButtonComponent extends MachineComponent<
   @Input({ transform: numberAttribute }) doneDurationMs = 1400;
   /** Called when `action` throws or rejects. Without it the error is reported globally. */
   @Input() onError?: (error: unknown) => void;
+  /** Name for screen readers, needed when the button shows only an icon. */
   @Input('aria-label') ariaLabel?: string;
+  /** Fires on click, right before `action` runs. A disabled or loading button does not fire it. */
   @Output() readonly press = new EventEmitter<void>();
   /** Fires after the `action` promise resolves. */
   @Output() readonly complete = new EventEmitter<void>();

@@ -65,12 +65,19 @@ export interface MkToolbarProps {
   ariaLabel?: string;
 }
 
+/**
+ * @slot icon - Icon of each button, in place of its text. Use `item.id` to pick it.
+ * @slot extra - Content of your own, shown where `items` holds `{ slot: 'extra' }`.
+ */
 const props = withDefaults(defineProps<MkToolbarProps>(), {
   placement: undefined,
   ariaLabel: undefined,
 });
 
-const emit = defineEmits<{ (e: 'select', id: string): void }>();
+const emit = defineEmits<{
+  /** A button was tapped. Fires after its own `onSelect`. The bar does not open `href`, so do that here. */
+  (e: 'select', id: string): void
+}>();
 
 const rootClass = computed(() =>
   part('toolbar', 'root', { placement: props.placement })

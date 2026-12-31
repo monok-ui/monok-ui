@@ -36,15 +36,23 @@ export interface VueToolbarItem {
   label: string;
   /** Turns the button into a link. */
   href?: string;
+  /** Shows the button, but it cannot be pressed. */
   disabled?: boolean;
   /** Marks a button that is switched on. */
   pressed?: boolean;
+  /** Called when the button is pressed. */
   onSelect?: () => void;
 }
 
 /** Buttons that share one piece of glass, `'spacer'` for the room between, or the name of a slot. */
 export type VueToolbarEntry = readonly VueToolbarItem[] | 'spacer' | { slot: string };
 
+/**
+ * An entry `{ slot: 'name' }` in `items` shows the slot of that name.
+ *
+ * @event select - A button was pressed. Fires after its own `onSelect`, with its `id`.
+ * @slot icon - Icon of a button, shown instead of its label.
+ */
 export const MkToolbar = defineComponent({
   name: 'MkToolbar',
   props: {
@@ -52,6 +60,7 @@ export const MkToolbar = defineComponent({
     items: { type: Array as PropType<readonly VueToolbarEntry[]>, required: true },
     /** Fixes the bar to an edge of the screen. */
     placement: { type: String as PropType<'top' | 'bottom'>, default: undefined },
+    /** Name of the toolbar for screen readers. Defaults to the built-in word for toolbar. */
     ariaLabel: { type: String, default: undefined },
   },
   emits: ['select'],
@@ -91,6 +100,12 @@ export const MkToolbar = defineComponent({
 
 /* Navigation bar */
 
+/**
+ * @slot title - Name of the page, in place of the `title` prop.
+ * @slot leading - Buttons at the start, such as `MkBackButton`. They share one piece of glass.
+ * @slot trailing - Buttons at the end. They share one piece of glass.
+ * @slot below - A row under the bar, such as a search field or tabs.
+ */
 export const MkNavigationBar = defineComponent({
   name: 'MkNavigationBar',
   props: {
@@ -163,6 +178,7 @@ export const MkBackButton = defineComponent({
 /* Tab bar */
 
 export interface VueTabBarItem {
+  /** Identifies the tab. */
   value: string;
   /** Text under the icon. The `icon` slot gives the icon. */
   label: string;
@@ -170,9 +186,16 @@ export interface VueTabBarItem {
   href?: string;
   /** Small text on the icon, such as a count. */
   badge?: string | number;
+  /** Shows the tab, but it cannot be chosen. */
   disabled?: boolean;
 }
 
+/**
+ * @event update:modelValue - Another tab was chosen.
+ * @event reselect - The chosen tab was pressed again, usually to scroll up.
+ * @slot icon - Icon of a tab, above its label.
+ * @slot action - A button of its own beside the bar, such as search.
+ */
 export const MkTabBar = defineComponent({
   name: 'MkTabBar',
   props: {
@@ -186,6 +209,7 @@ export const MkTabBar = defineComponent({
     fixed: { type: Boolean, default: false },
     /** Makes the bar small while the page scrolls down. */
     minimizeOnScroll: { type: Boolean, default: false },
+    /** Name of the bar for screen readers. */
     ariaLabel: { type: String, default: undefined },
   },
   emits: ['update:modelValue', 'reselect'],
@@ -234,10 +258,16 @@ export const MkTabBar = defineComponent({
 
 /* Search field */
 
+/**
+ * @event update:modelValue - The text changed, by typing or by clearing it.
+ * @event submit - Enter was pressed. Receives the text. The form around the field is not submitted.
+ * @event cancel - The Cancel button was pressed. The field is already empty then.
+ */
 export const MkSearchField = defineComponent({
   name: 'MkSearchField',
   inheritAttrs: false,
   props: {
+    /** Id of the field. Generated when left out. */
     id: { type: String, default: undefined },
     /** Text of the field. Use with `v-model`. */
     modelValue: { type: String, default: undefined },
@@ -245,9 +275,13 @@ export const MkSearchField = defineComponent({
     defaultValue: { type: String, default: undefined },
     /** Shows a Cancel button while the field is in use. It clears the field and leaves it. */
     cancelable: { type: Boolean, default: false },
+    /** Text shown while the field is empty. Defaults to the built-in word for search. */
     placeholder: { type: String, default: undefined },
+    /** Field name for form submission. */
     name: { type: String, default: undefined },
+    /** Blocks the field. */
     disabled: { type: Boolean, default: false },
+    /** Name of the field for screen readers. Defaults to the built-in word for search. */
     ariaLabel: { type: String, default: undefined },
   },
   emits: ['update:modelValue', 'submit', 'cancel'],

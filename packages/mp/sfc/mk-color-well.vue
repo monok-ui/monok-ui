@@ -81,7 +81,10 @@ const props = withDefaults(defineProps<MkColorWellProps>(), {
   disabled: false,
 });
 
-const emit = defineEmits<{ (e: 'update:modelValue', value: string): void }>();
+const emit = defineEmits<{
+  /** Another color was chosen, from the grid or typed in. Passes it as uppercase `#RRGGBB`. */
+  (e: 'update:modelValue', value: string): void
+}>();
 
 const popoverOpen = ref(false);
 const innerValue = ref(normalizeHexColor(props.defaultValue));

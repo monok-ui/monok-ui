@@ -43,6 +43,7 @@ export interface MkMessageListProps {
   scrollTop?: number;
 }
 
+/** @slot default - Messages, as `mk-message`. New ones are not scrolled into view, so set `scrollTop`. */
 const props = withDefaults(defineProps<MkMessageListProps>(), {
   typing: false,
   ariaLabel: undefined,

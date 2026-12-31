@@ -33,6 +33,9 @@ const TONE_ICON: Record<AlertTone, () => ReturnType<typeof h>> = {
   danger: dangerIcon,
 };
 
+/**
+ * @slot default - Text of the badge.
+ */
 export const MkBadge = defineComponent({
   name: 'MkBadge',
   props: {
@@ -47,6 +50,14 @@ export const MkBadge = defineComponent({
   },
 });
 
+/**
+ * @slot title - Heading, in place of the `title` prop.
+ * @slot description - Text under the title, in place of the `description` prop.
+ * @slot actions - Controls at the end of the header row.
+ * @slot action - Same as `actions`. Ignored when that slot is used.
+ * @slot footer - Content at the bottom of the card, below a divider line.
+ * @slot default - Body of the card.
+ */
 export const MkCard = defineComponent({
   name: 'MkCard',
   props: {
@@ -133,6 +144,12 @@ export const MkAvatar = defineComponent({
   },
 });
 
+/**
+ * @event close - The close button was pressed. Needs `closable`.
+ * @slot title - Headline, in place of the `title` prop.
+ * @slot default - Message under the title.
+ * @slot action - Control beside the message, such as a button.
+ */
 export const MkAlert = defineComponent({
   name: 'MkAlert',
   props: {
@@ -182,10 +199,14 @@ export const MkAlert = defineComponent({
   },
 });
 
+/**
+ * @slot label - Visible label, in place of the `label` prop.
+ */
 export const MkProgress = defineComponent({
   name: 'MkProgress',
   inheritAttrs: false,
   props: {
+    /** Start of the id of the label. Generated when left out. */
     id: { type: String, default: undefined },
     /** Current value. Leave unset or null for an indeterminate bar. */
     value: { type: Number as PropType<number | null>, default: null },
@@ -298,6 +319,13 @@ export const MkSkeleton = defineComponent({
   },
 });
 
+/**
+ * @slot icon - Decorative icon above the title.
+ * @slot title - Main heading, in place of the `title` prop.
+ * @slot description - Helper text below the title, in place of the `description` prop.
+ * @slot action - Primary action, such as a button to create or reset.
+ * @slot actions - Same as `action`. Ignored when that slot is used.
+ */
 export const MkEmptyState = defineComponent({
   name: 'MkEmptyState',
   props: {
@@ -324,6 +352,9 @@ export const MkEmptyState = defineComponent({
   },
 });
 
+/**
+ * @slot default - Text between the line segments, in place of the `label` prop.
+ */
 export const MkSeparator = defineComponent({
   name: 'MkSeparator',
   props: {

@@ -28,7 +28,11 @@ export function useDesignScope(): ComputedRef<VueDesignScope> | null {
   return inject(DESIGN_SCOPE_KEY, null);
 }
 
-/** Applies a Design Pack, preset and color mode to everything inside it, including popups. */
+/**
+ * Applies a Design Pack, preset and color mode to everything inside it, including popups.
+ *
+ * @slot default - The part of the app that uses this theme.
+ */
 export const MonokProvider = defineComponent({
   name: 'MonokProvider',
   props: {

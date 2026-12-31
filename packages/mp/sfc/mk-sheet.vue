@@ -60,7 +60,7 @@ export interface MkSheetProps {
   title?: string;
   /** One or two sentences under the title. */
   description?: string;
-  /** Edge of the screen it slides in from. */
+  /** The sheet always opens from the bottom. Any other value only turns off dragging. */
   side?: 'bottom' | 'start' | 'end' | 'top';
   /** Shows the close button in the corner. */
   closeButton?: boolean;
@@ -76,6 +76,11 @@ export interface MkSheetProps {
   defaultDetent?: number;
 }
 
+/**
+ * @slot trigger - Button that opens the sheet.
+ * @slot default - Content of the sheet, under the title and description.
+ * @slot footer - Action row at the bottom.
+ */
 const props = withDefaults(defineProps<MkSheetProps>(), {
   open: undefined,
   defaultOpen: false,
@@ -91,8 +96,11 @@ const props = withDefaults(defineProps<MkSheetProps>(), {
 });
 
 const emit = defineEmits<{
+  /** The sheet opened or closed. */
   (e: 'update:open', open: boolean): void;
+  /** Fires with `update:open`. The reason for closing is `backdrop`, `close-trigger` or `drag`. */
   (e: 'open-change', open: boolean, reason?: string): void;
+  /** The sheet settled at a height after a drag or a tap on its handle. Passes its position in `detents`. */
   (e: 'update:detent', index: number): void;
 }>();
 

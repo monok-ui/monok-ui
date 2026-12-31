@@ -6,6 +6,10 @@ import { injectMessages } from './i18n.js';
 import { MkAfterRenderDirective, MkPartDirective } from './internal/directives.js';
 import { FieldComponent } from './internal/host.js';
 
+/**
+ * @slot mkStart - Content before the text, such as an icon: `<span mkStart>`.
+ * @slot mkEnd - Content after the text, such as a unit: `<span mkEnd>`.
+ */
 @Component({
   selector: 'mk-input',
   standalone: true,
@@ -56,21 +60,34 @@ export class MkInputComponent
   @Input() error?: string;
   /** Marks the field invalid without an error message. */
   @Input({ transform: booleanAttribute }) invalid = false;
+  /** Hint shown while the field is empty. */
   @Input() placeholder?: string;
+  /** Type of the input element, such as `email`, `password` or `tel`. */
   @Input() type = 'text';
+  /** Tells the browser what it may fill in, such as `email` or `current-password`. */
   @Input() autocomplete?: string;
+  /** Keyboard that phones show, such as `numeric` or `decimal`. It does not limit what can be typed. */
   @Input() inputMode?: string;
+  /** Blocks the field and leaves it out of form submission. */
   @Input({ transform: booleanAttribute }) disabled = false;
+  /** Keeps the text visible but fixed. */
   @Input({ transform: booleanAttribute }) readOnly = false;
+  /**
+   * Makes the browser block form submission while the field is empty. With Angular forms, the `<form>` needs
+   * `ngNativeValidate` for that.
+   */
   @Input({ transform: booleanAttribute }) required = false;
   /** Shows a clear button once the field has text. Escape clears it too. */
   @Input({ transform: booleanAttribute }) clearable = false;
+  /** Longest text allowed, in characters. What the user types or pastes beyond it is cut off. */
   @Input({ transform: numberAttribute }) maxLength?: number;
   /** Text of the clear button. */
   @Input() clearLabel?: string;
+  /** Fires with the new text each time the user changes it, also when it is cleared. */
   @Output() readonly valueChange = new EventEmitter<string>();
   /** Fires after the clear button empties the field. */
   @Output() readonly cleared = new EventEmitter<void>();
+  /** Fires when the field loses focus. */
   @Output() readonly blur = new EventEmitter<FocusEvent>();
 
   @ViewChild('field', { static: true }) private field?: ElementRef<HTMLInputElement>;

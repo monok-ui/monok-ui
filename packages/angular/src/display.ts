@@ -73,6 +73,10 @@ export class MkBadgeComponent implements OnDestroy {
   }
 }
 
+/**
+ * @slot actions - Controls at the end of the header row.
+ * @slot footer - Content at the bottom of the card.
+ */
 @Component({
   selector: 'mk-card',
   standalone: true,
@@ -203,6 +207,9 @@ export class MkAvatarComponent implements AfterViewInit, OnChanges, OnDestroy {
   }
 }
 
+/**
+ * @slot action - Control beside the message, such as a button.
+ */
 @Component({
   selector: 'mk-alert',
   standalone: true,
@@ -310,6 +317,7 @@ export class MkAlertComponent implements OnChanges {
   `,
 })
 export class MkProgressComponent implements OnChanges, OnDestroy {
+  /** Start of the id of the label, which becomes `<id>-label`. No element gets the id itself. */
   @Input() id?: string;
   /** Current value. Leave unset or null for an indeterminate bar. */
   @Input() value?: number | null;
@@ -321,8 +329,11 @@ export class MkProgressComponent implements OnChanges, OnDestroy {
   @Input() label?: string;
   /** Text shown next to the label and read instead of the bare number. */
   @Input() valueText?: string;
+  /** Name for screen readers when there is no visible label. */
   @Input('aria-label') ariaLabel?: string;
+  /** Id of an element that names the bar, in place of `label`. */
   @Input('aria-labelledby') ariaLabelledBy?: string;
+  /** Id of an element with more about the progress, read along with the bar. */
   @Input('aria-describedby') ariaDescribedBy?: string;
 
   private readonly uid = `mk-progress-${(displaySequence += 1)}`;
@@ -455,6 +466,10 @@ export class MkSkeletonComponent implements OnChanges, OnDestroy {
   }
 }
 
+/**
+ * @slot icon - Decorative icon above the title.
+ * @slot action - Main action below the text, such as a button to create or reset.
+ */
 @Component({
   selector: 'mk-empty-state',
   standalone: true,

@@ -59,7 +59,10 @@ const props = withDefaults(defineProps<MkListIndexProps>(), {
   ariaLabel: undefined,
 });
 
-const emit = defineEmits<{ (e: 'select', id: string): void }>();
+const emit = defineEmits<{
+  /** The finger reached an entry. Fires at once for each one while it moves, so the list can follow. */
+  (e: 'select', id: string): void
+}>();
 
 const ownId = ref<string | undefined>(props.items[0]?.id);
 const height = ref(0);

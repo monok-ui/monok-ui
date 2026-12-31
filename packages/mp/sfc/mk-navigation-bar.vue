@@ -61,6 +61,12 @@ export interface MkNavigationBarProps {
   scrollTop?: number;
 }
 
+/**
+ * @slot leading - Buttons at the start, such as `mk-back-button`. They share one piece of glass.
+ * @slot title - Content in place of `title`. With `largeTitle` it appears both in the bar and below it.
+ * @slot trailing - Buttons at the end. They share one piece of glass.
+ * @slot below - A row under the bar, such as a search field or tabs.
+ */
 const props = withDefaults(defineProps<MkNavigationBarProps>(), {
   title: undefined,
   subtitle: undefined,

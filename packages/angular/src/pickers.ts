@@ -97,9 +97,16 @@ export class MkPinInputComponent
   @Input() error?: string;
   /** Marks the field invalid without an error message. */
   @Input({ transform: booleanAttribute }) invalid = false;
+  /** Blocks the field and leaves it out of form submission. */
   @Input({ transform: booleanAttribute }) disabled = false;
+  /** Keeps the characters visible but fixed. */
   @Input({ transform: booleanAttribute }) readOnly = false;
+  /**
+   * Makes the browser block form submission while the field is empty. With Angular forms, the `<form>` needs
+   * `ngNativeValidate` for that.
+   */
   @Input({ transform: booleanAttribute }) required = false;
+  /** Fires with all characters so far each time the user changes them. */
   @Output() readonly valueChange = new EventEmitter<string>();
   /** Once all characters are filled in. */
   @Output() readonly complete = new EventEmitter<string>();
@@ -178,10 +185,13 @@ export class MkPinInputComponent
 }
 
 export interface MkToggleOption {
+  /** Identifies the button. */
   value: string;
+  /** Text of the button. */
   label: string;
   /** Name for screen readers, when the text alone does not say enough. */
   ariaLabel?: string;
+  /** Shows the button, but it cannot be pressed. */
   disabled?: boolean;
 }
 
@@ -214,9 +224,11 @@ export class MkToggleGroupComponent
   @Input({ transform: booleanAttribute }) multiple = false;
   /** Keeps at least one button pressed. */
   @Input({ transform: booleanAttribute }) required = false;
+  /** Blocks every button. */
   @Input({ transform: booleanAttribute }) disabled = false;
   /** Name of the group for screen readers. */
   @Input() label?: string;
+  /** Fires with all pressed values when the user presses a button. */
   @Output() readonly valueChange = new EventEmitter<string[]>();
 
   private onModelChange: (value: string[]) => void = () => {};
@@ -335,6 +347,7 @@ export class MkDatePickerComponent
   @Input() error?: string;
   /** Marks the field invalid without an error message. */
   @Input({ transform: booleanAttribute }) invalid = false;
+  /** Blocks the field and leaves it out of form submission. */
   @Input({ transform: booleanAttribute }) disabled = false;
   /** Keeps the day visible but fixed. */
   @Input({ transform: booleanAttribute }) readOnly = false;
@@ -344,7 +357,9 @@ export class MkDatePickerComponent
   @Input() side: FloatingSide = 'bottom';
   /** Alignment along the field. */
   @Input() align: FloatingAlign = 'start';
+  /** Fires with the day the user chose, as `YYYY-MM-DD`. */
   @Output() readonly valueChange = new EventEmitter<string | null>();
+  /** Fires when the calendar opens or closes. */
   @Output() readonly openChange = new EventEmitter<boolean>();
 
   @ViewChild('trigger', { static: true }) private trigger?: ElementRef<HTMLButtonElement>;
@@ -480,7 +495,12 @@ export class MkFileUploadComponent
   @Input() error?: string;
   /** Marks the field invalid without an error message. */
   @Input({ transform: booleanAttribute }) invalid = false;
+  /** Blocks choosing, dropping and removing files, and leaves the field out of form submission. */
   @Input({ transform: booleanAttribute }) disabled = false;
+  /**
+   * Makes the browser block form submission until a file is chosen. With Angular forms, the `<form>` needs
+   * `ngNativeValidate` for that.
+   */
   @Input({ transform: booleanAttribute }) required = false;
   /** All chosen files, after every change. */
   @Output() readonly filesChange = new EventEmitter<File[]>();

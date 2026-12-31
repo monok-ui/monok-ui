@@ -30,14 +30,18 @@ import { useMachine, usePart } from './internal/shared';
 const part = usePart();
 
 export interface MkTabItem {
+  /** Unique value of the tab. */
   value: string;
+  /** Text of the tab. */
   label: string;
   /** Panel text. For anything richer, use the default slot and `v-if` on the selected value. */
   content?: string;
+  /** Shows the tab, but it cannot be selected. */
   disabled?: boolean;
 }
 
 export interface MkTabsProps {
+  /** Tabs in order, each with a label and, when it is only text, its panel content. */
   items: MkTabItem[];
   /** Selected tab. Use with `v-model`. */
   modelValue?: string;
@@ -47,13 +51,16 @@ export interface MkTabsProps {
   label?: string;
 }
 
+/** @slot default - Panel content, shown for every tab. Use `v-if` on the selected value inside it. */
 const props = withDefaults(defineProps<MkTabsProps>(), {
   modelValue: undefined,
   defaultValue: undefined,
   label: undefined,
 });
 const emit = defineEmits<{
+  /** Another tab was selected. */
   (e: 'update:modelValue', value: string): void;
+  /** Fires together with `update:modelValue`, for use without `v-model`. */
   (e: 'change', value: string): void;
 }>();
 

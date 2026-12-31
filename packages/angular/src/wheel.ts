@@ -62,6 +62,7 @@ let wheelSeq = 0;
   `,
 })
 export class MkWheelPickerComponent implements OnChanges, AfterViewInit, OnDestroy {
+  /** Id of the group of wheels. The ids of the options start with it, or with a generated one. */
   @Input() id?: string;
   /** Column definitions displayed side by side. */
   @Input({ required: true }) columns: readonly WheelColumn[] = [];
@@ -73,8 +74,9 @@ export class MkWheelPickerComponent implements OnChanges, AfterViewInit, OnDestr
   @Input({ transform: booleanAttribute }) disabled = false;
   /** Accessible name for the wheel group. */
   @Input('aria-label') ariaLabel?: string;
-  /** Internal mode tag forwarded from `mk-wheel-date-picker`. */
+  /** Internal. The date picker marks its mode for the stylesheet. */
   @Input() dataMode?: string;
+  /** Fires with the values of all columns when the user changes one of them. */
   @Output() readonly valueChange = new EventEmitter<WheelValue>();
 
   @ViewChildren('listEl') private listRefs?: QueryList<ElementRef<HTMLElement>>;
@@ -217,6 +219,7 @@ export class MkWheelDatePickerComponent implements OnChanges {
   @Input({ transform: booleanAttribute }) disabled = false;
   /** Accessible name for the picker group. */
   @Input('aria-label') ariaLabel?: string;
+  /** Fires with the new ISO value, in the format of `mode`, when the user changes a wheel. */
   @Output() readonly valueChange = new EventEmitter<string>();
 
   private readonly i18n = inject(MONOK_I18N);

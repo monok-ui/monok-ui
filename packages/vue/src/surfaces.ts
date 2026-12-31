@@ -25,6 +25,11 @@ import { chevronRightIcon, isShown, slotOr } from './internal/render.js';
 
 /* List */
 
+/**
+ * @slot default - The rows, as `MkListItem`.
+ * @slot header - Small text above the rows, in place of the `header` prop. Also names the list.
+ * @slot footer - Small text below the rows, in place of the `footer` prop.
+ */
 export const MkList = defineComponent({
   name: 'MkList',
   props: {
@@ -34,6 +39,7 @@ export const MkList = defineComponent({
     footer: { type: String, default: undefined },
     /** Puts the rows on a card with round corners. Otherwise they reach both edges. */
     inset: { type: Boolean, default: true },
+    /** Name of the list for screen readers. Defaults to the header. */
     ariaLabel: { type: String, default: undefined },
   },
   slots: Object as SlotsType<{ default: void; header: void; footer: void }>,
@@ -52,6 +58,15 @@ export const MkList = defineComponent({
   },
 });
 
+/**
+ * @event press - The row was pressed. Needs `pressable` or `href`.
+ * @slot default - More content below the row.
+ * @slot title - Main text of the row, in place of the `title` prop.
+ * @slot description - Smaller text under the title, in place of the `description` prop.
+ * @slot icon - Icon or picture at the start.
+ * @slot value - Text at the end, in place of the `value` prop.
+ * @slot action - A control at the end, such as a switch.
+ */
 export const MkListItem = defineComponent({
   name: 'MkListItem',
   props: {
@@ -71,6 +86,7 @@ export const MkListItem = defineComponent({
     selected: { type: Boolean, default: false },
     /** Colors the title as a warning. */
     destructive: { type: Boolean, default: false },
+    /** Shows the row, but it cannot be pressed. */
     disabled: { type: Boolean, default: false },
   },
   emits: ['press'],
@@ -103,6 +119,7 @@ export const MkListItem = defineComponent({
 /* Sidebar */
 
 export interface VueSidebarItem {
+  /** Identifies the row. */
   value: string;
   /** Text of the row. The `icon` slot gives its icon. */
   label: string;
@@ -110,12 +127,14 @@ export interface VueSidebarItem {
   badge?: string | number;
   /** Address of the page. The row is then a link. */
   href?: string;
+  /** Shows the row, but it cannot be chosen. */
   disabled?: boolean;
 }
 
 export interface VueSidebarGroup {
   /** Heading of the group. */
   label?: string;
+  /** Rows in order. */
   items: readonly VueSidebarItem[];
   /** Lets the heading fold the group. */
   collapsible?: boolean;
@@ -123,6 +142,14 @@ export interface VueSidebarGroup {
   defaultCollapsed?: boolean;
 }
 
+/**
+ * @event update:modelValue - A row was chosen, also when it was chosen already.
+ * @event update:open - The sidebar asks to close, on a small screen. Only fires while `open` is set.
+ * @slot default - The page beside the sidebar.
+ * @slot header - Stays above the rows.
+ * @slot footer - Stays below the rows.
+ * @slot icon - Icon at the start of a row.
+ */
 export const MkSidebar = defineComponent({
   name: 'MkSidebar',
   props: {
@@ -154,8 +181,9 @@ export const MkSidebar = defineComponent({
     );
     const isOpen = computed(() => props.open ?? ownOpen.value);
     const changeOpen = (next: boolean) => {
+      if (next === isOpen.value) return;
       ownOpen.value = next;
-      if (next !== isOpen.value || props.open !== undefined) emit('update:open', next);
+      emit('update:open', next);
     };
     let query: MediaQueryList | undefined;
     const update = () => {

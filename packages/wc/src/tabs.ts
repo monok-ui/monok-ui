@@ -26,6 +26,16 @@ function isTriggerDisabled(el: HTMLElement): boolean {
  * Strictly non-destructive: enhances existing `[role="tab"]` / `[data-part="trigger"]`
  * and `[role="tabpanel"]` / `[data-part="panel"]` nodes via attributes and `hidden`
  * without clearing, moving, wrapping, or deleting any framework-owned child DOM nodes.
+ *
+ * @attr {string} default-value - `data-value` of the tab selected at the start. Without it, the first tab that is not disabled.
+ * @attr {string} value - Sets the selected tab from outside. It then changes only when you change this attribute.
+ * @attr {'horizontal' | 'vertical'} orientation - Direction of the tabs, and of the arrow keys that move between them.
+ * @attr {'automatic' | 'manual'} activation-mode - `manual` selects a tab on Enter or Space instead of with the arrow keys.
+ * @fires {MonokTabsChangeDetail} mk-change - Another tab was selected, or should be when you set `value` yourself.
+ * @part list - Holds the tabs. Name it with `aria-label`.
+ * @part trigger - A tab: a `<button>` with a `data-value`. `disabled` skips it.
+ * @part panel - What a tab shows. Its `data-value` matches its tab, and with an `id` on both they are linked for screen readers.
+ * @method {(value: string) => boolean} select - Selects a tab by its `data-value`. Returns false when it is disabled or already selected.
  */
 export class MonokTabsElement extends SafeHTMLElement {
   static get observedAttributes(): string[] {

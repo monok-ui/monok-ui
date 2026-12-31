@@ -55,6 +55,10 @@ export interface MkChipProps {
   disabled?: boolean;
 }
 
+/**
+ * @slot icon - Icon before the label.
+ * @slot default - Content in place of `label`. The remove button still takes its name from `label`.
+ */
 const props = withDefaults(defineProps<MkChipProps>(), {
   label: undefined,
   selected: false,
@@ -66,6 +70,7 @@ const props = withDefaults(defineProps<MkChipProps>(), {
 });
 
 const emit = defineEmits<{
+  /** The chip was tapped. Passes the next state. Fires only with `interactive` or `onSelectedChange`. */
   (e: 'update:selected', selected: boolean): void;
 }>();
 
