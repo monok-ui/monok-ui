@@ -51,7 +51,10 @@ const props = withDefaults(defineProps<MkPageControlProps>(), {
   ariaLabel: undefined,
 });
 
-const emit = defineEmits<{ (e: 'update:page', page: number): void }>();
+const emit = defineEmits<{
+  /** Another page was chosen, counted from 0. A tap moves by one page, sliding over the dots by more. */
+  (e: 'update:page', page: number): void
+}>();
 
 const ownPage = ref(props.defaultPage);
 const scrubbing = ref(false);

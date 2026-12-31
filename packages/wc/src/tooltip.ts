@@ -35,6 +35,15 @@ function mergeDescribedBy(el: HTMLElement, id: string, add: boolean): void {
  * `[data-part="content"]` / `[role="tooltip"]` nodes in place. Opens on
  * hover/pointerenter/focusin, hides on leave/blur/Escape, and links
  * `aria-describedby` cleanly without clobbering existing description IDs.
+ *
+ * @attr {boolean} open - Sets the state from outside. It then changes only when you change this attribute.
+ * @attr {boolean} disabled - Never shows the tooltip.
+ * @attr {'top' | 'right' | 'bottom' | 'left'} placement - Preferred side. Flips when there is no room. Above the trigger by default.
+ * @fires {MonokTooltipOpenChangeDetail} mk-open-change - It appeared or disappeared, or should when you set `open` yourself.
+ * @part trigger - The element the tooltip describes. Without it, the first element that is not the content.
+ * @part content - The text of the tooltip.
+ * @method {() => void} show - Shows the tooltip, unless it is disabled.
+ * @method {() => void} hide - Hides the tooltip.
  */
 export class MonokTooltipElement extends SafeHTMLElement {
   static get observedAttributes(): string[] {

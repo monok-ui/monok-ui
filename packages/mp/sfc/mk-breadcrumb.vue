@@ -41,9 +41,11 @@ const part = usePart();
 const theme = useTheme();
 
 export interface MkBreadcrumbItem {
+  /** Text displayed for this step in the path. */
   label: string;
   /** Page the entry leads to. With it, or with `onClick`, the entry can be pressed. */
   href?: string;
+  /** Called when the entry is tapped, before `select`. The last entry cannot be tapped. */
   onClick?: () => void;
 }
 
@@ -57,8 +59,10 @@ export interface MkBreadcrumbProps {
 }
 
 const props = withDefaults(defineProps<MkBreadcrumbProps>(), { maxItems: undefined, ariaLabel: undefined });
-/** Open the page of `item.href` here, because only the app knows how. */
-const emit = defineEmits<{ (e: 'select', item: MkBreadcrumbItem, index: number): void }>();
+const emit = defineEmits<{
+  /** An entry was tapped. Open the page of `item.href` here, because only the app knows how. */
+  (e: 'select', item: MkBreadcrumbItem, index: number): void
+}>();
 
 const expanded = ref(false);
 const entries = computed(() =>

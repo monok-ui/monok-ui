@@ -10,6 +10,13 @@ export interface MonokSwitchChangeDetail {
  * Tier-2 Light DOM Web Component enhancer for `<mk-wc-switch>`.
  * Supports controlled (`checked` attribute/property updated by parent) and uncontrolled modes
  * without clearing, moving, wrapping, or deleting any child DOM nodes.
+ *
+ * @attr {boolean} default-checked - Turns it on at the start. It then keeps its own state.
+ * @attr {boolean} checked - Sets the state from outside. It then changes only when you change this attribute.
+ * @attr {boolean} disabled - Blocks the switch and takes it out of the keyboard order.
+ * @fires {MonokSwitchChangeDetail} mk-change - It was turned on or off, or should be when you set `checked` yourself.
+ * @part thumb - The knob that slides along the track.
+ * @method {() => boolean} toggle - Turns it on or off, like a press.
  */
 export class MonokSwitchElement extends SafeHTMLElement {
   static get observedAttributes(): string[] {

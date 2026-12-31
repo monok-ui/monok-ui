@@ -72,6 +72,7 @@ export interface MkActionSheetProps {
   defaultOpen?: boolean;
 }
 
+/** @slot trigger - Button that opens the action sheet. */
 const props = withDefaults(defineProps<MkActionSheetProps>(), {
   title: undefined,
   description: undefined,
@@ -81,8 +82,11 @@ const props = withDefaults(defineProps<MkActionSheetProps>(), {
 });
 
 const emit = defineEmits<{
+  /** An action was chosen. Fires after its own `onSelect`, then the sheet closes. */
   (e: 'select', id: string): void;
+  /** The action sheet opened or closed. */
   (e: 'update:open', open: boolean): void;
+  /** Fires with `update:open`. The reason for closing is `action`, `backdrop` or `close-trigger`. */
   (e: 'open-change', open: boolean, reason?: string): void;
 }>();
 

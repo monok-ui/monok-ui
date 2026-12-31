@@ -44,10 +44,13 @@ export type { HeadingLevel, StepperOrientation };
 /* Accordion */
 
 export interface MkAccordionItem {
+  /** Identifies the section. A template with this name fills it. */
   value: string;
+  /** Heading text shown on the toggle button. */
   title: string;
   /** Text of the section. For anything richer, use `<ng-template mkSlot="value-of-the-section">`. */
   content?: string;
+  /** Prevents the section from being toggled or focused with arrows. */
   disabled?: boolean;
 }
 
@@ -125,6 +128,7 @@ export class MkAccordionComponent
   extends MachineComponent<AccordionSnapshot, AccordionEvent, AccordionProps>
   implements OnDestroy
 {
+  /** Id of the element. The ids of its buttons and sections start with it, or with a generated one. */
   @Input() id?: string;
   /** Sections rendered inside the accordion. */
   @Input({ required: true }) items: MkAccordionItem[] = [];
@@ -138,6 +142,7 @@ export class MkAccordionComponent
   @Input({ transform: booleanAttribute }) collapsible = true;
   /** Heading level wrapping each section toggle button. */
   @Input({ transform: numberAttribute }) headingLevel: HeadingLevel = 3;
+  /** Fires with the values of all open sections when the user opens or closes one. */
   @Output() readonly valueChange = new EventEmitter<string[]>();
 
   @ContentChildren(MkSlotDirective) private slots?: QueryList<MkSlotDirective>;
@@ -191,11 +196,19 @@ export class MkAccordionComponent
 /* Breadcrumb */
 
 export interface MkBreadcrumbItem {
+  /** Text displayed for this step in the path. */
   label: string;
+  /** Address of the page. The last item is the current page and never a link. */
   href?: string;
+  /**
+   * Called when the user activates the item. Without `href` the item is a button. The last item ignores it.
+   */
   onClick?: (event: MouseEvent) => void;
 }
 
+/**
+ * @slot {{ item: MkBreadcrumbItem; props: DomPartProps }} link - A link of your own: `<a [mkPart]="props">`.
+ */
 @Component({
   selector: 'mk-breadcrumb',
   standalone: true,
@@ -354,6 +367,7 @@ export class MkPaginationComponent extends MachineComponent<
   @Input() getHref?: (page: number) => string;
   /** Accessible name for the navigation landmark. Defaults to the built-in label. */
   @Input('aria-label') ariaLabel?: string;
+  /** Fires with the number of the page the user goes to. The first page is 1. */
   @Output() readonly pageChange = new EventEmitter<number>();
 
   private readonly i18n = inject(MONOK_I18N);
@@ -388,8 +402,11 @@ export class MkPaginationComponent extends MachineComponent<
 /* Stepper */
 
 export interface MkStepperStep {
+  /** Unique identifier for this step. */
   id: string;
+  /** Short title shown beside or below the step marker. */
   label: string;
+  /** Optional supporting line explaining the step. */
   description?: string;
 }
 

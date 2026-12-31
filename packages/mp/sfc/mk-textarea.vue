@@ -33,7 +33,7 @@ export interface MkTextareaProps {
   defaultValue?: string;
   /** Visible field label. */
   label?: string;
-  /** Helper text below the label. */
+  /** Help text below the field. */
   description?: string;
   /** Error message below the field. */
   error?: string;
@@ -66,7 +66,9 @@ const props = withDefaults(defineProps<MkTextareaProps>(), {
 });
 
 const emit = defineEmits<{
+  /** The text changed. */
   (e: 'update:modelValue', value: string): void;
+  /** The field lost focus. */
   (e: 'blur'): void;
 }>();
 

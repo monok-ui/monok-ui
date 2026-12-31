@@ -53,7 +53,8 @@ export function createPageControlController(config: {
   let lastIndex = -1;
   let view: PageControlView = { count: 0, page: 0, label: '', valueText: '', onPageChange: config.onPageChange };
 
-  const isRtl = () => (rootEl ? getComputedStyle(rootEl).direction === 'rtl' : false);
+  // Rendering on a server has no window, and no direction to read yet.
+  const isRtl = () => rootEl?.ownerDocument.defaultView?.getComputedStyle?.(rootEl).direction === 'rtl';
   const safeCount = () => Math.max(0, Math.floor(Number.isFinite(view.count) ? view.count : 0));
   const safePage = () => {
     const count = safeCount();

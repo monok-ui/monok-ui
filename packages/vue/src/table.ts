@@ -31,10 +31,18 @@ export interface VueTableColumn<T = any> {
 
 const EMPTY_SORT: SortState = { columnId: null, direction: null };
 
+/**
+ * @event update:sort - A sortable column header was pressed.
+ * @event update:selectedKeys - The selected rows changed. Listening to it shows the checkbox column.
+ * @slot caption - Title of the table, in place of the `caption` prop. Also names the scroll container.
+ * @slot empty - Shown when there are no rows, in place of the `empty` prop.
+ * @slot {{ row: any; column: VueTableColumn; value: unknown; index: number }} cell - Content of every cell.
+ */
 export const MkTable = defineComponent({
   name: 'MkTable',
   inheritAttrs: false,
   props: {
+    /** Id of the scroll container around the table. Generated ids inside start with it. */
     id: { type: String, default: undefined },
     /** Column definitions describing headers, values, and sorting. */
     columns: { type: Array as PropType<VueTableColumn<any>[]>, required: true },

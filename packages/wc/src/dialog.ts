@@ -18,6 +18,16 @@ export interface MonokDialogOpenChangeDetail {
  * `[data-part="content"]` nodes in place without clearing, moving, or wrapping
  * framework-owned children. Supports backdrop click, Escape dismissal, `open`
  * attribute sync, focus entry & restoration, and SSR-safe imports.
+ *
+ * @attr {boolean} open - Shows the dialog. Add or remove it, or call `showModal()` and `close()`.
+ * @attr {boolean} close-on-backdrop - Closes on a press outside the panel. On by default, `false` turns it off.
+ * @attr {boolean} close-on-escape - Closes on Escape. On by default, `false` turns it off.
+ * @fires {MonokDialogOpenChangeDetail} mk-open-change - The dialog opened or closed. `reason` says why it closed.
+ * @part backdrop - Covers the page and holds the panel. A press on it closes the dialog.
+ * @part content - The panel. Name it with `aria-labelledby` or `aria-label`. Focus moves to an element with `autofocus` inside it, or to the panel.
+ * @part close-trigger - A button inside the dialog that closes it.
+ * @method {() => void} showModal - Opens the dialog and keeps focus and scrolling inside it.
+ * @method {(reason?: MonokDialogCloseReason) => void} close - Closes the dialog and returns focus to the button that opened it.
  */
 export class MonokDialogElement extends SafeHTMLElement {
   static get observedAttributes(): string[] {

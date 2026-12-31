@@ -28,6 +28,11 @@ export interface MkListProps {
   ariaLabel?: string;
 }
 
+/**
+ * @slot header - Content above the rows, in place of `header`. Pass `ariaLabel` too, so the list has a name.
+ * @slot default - Rows of the list, as `mk-list-item`.
+ * @slot footer - Content below the rows, in place of `footer`.
+ */
 withDefaults(defineProps<MkListProps>(), {
   header: undefined,
   footer: undefined,

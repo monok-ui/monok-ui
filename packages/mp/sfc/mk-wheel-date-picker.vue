@@ -56,7 +56,10 @@ const props = withDefaults(defineProps<MkWheelDatePickerProps>(), {
   ariaLabel: undefined,
 });
 
-const emit = defineEmits<{ (e: 'update:modelValue', value: string): void }>();
+const emit = defineEmits<{
+  /** Another date or time was chosen. Passes it in the ISO form that fits `mode`. */
+  (e: 'update:modelValue', value: string): void
+}>();
 
 const innerValue = ref<string | undefined>(props.defaultValue);
 

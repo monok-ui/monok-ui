@@ -44,6 +44,16 @@ export type { SheetSide };
 
 const { presentation: _presentation, presenceMode: _presenceMode, ...sheetProps } = dialogProps;
 
+/**
+ * @event update:open - The sheet opened or closed.
+ * @event openChange - Fires together with `update:open`, with the reason for closing.
+ * @event update:detent - The height changed, by dragging or with the arrow keys on the grabber.
+ * @slot trigger - Button that opens the sheet. Text gets wrapped in a button.
+ * @slot title - Heading, in place of the `title` prop. Also used as the accessible name.
+ * @slot description - Text under the title, in place of the `description` prop.
+ * @slot {{ close: () => void }} default - Sheet content. Call `close` to close the sheet.
+ * @slot {{ close: () => void }} footer - Action row at the bottom. Call `close` to close the sheet.
+ */
 export const MkSheet = defineComponent({
   name: 'MkSheet',
   inheritAttrs: false,
@@ -119,6 +129,13 @@ export const MkSheet = defineComponent({
   },
 });
 
+/**
+ * @event update:open - The question opened or closed.
+ * @event openChange - Fires together with `update:open`, with the reason: `programmatic` after confirming.
+ * @event confirm - The confirm button was pressed. Fires before `action` runs.
+ * @slot trigger - Button that opens the question. Text gets wrapped in a button.
+ * @slot default - More content under the description.
+ */
 export const MkAlertDialog = defineComponent({
   name: 'MkAlertDialog',
   inheritAttrs: false,
@@ -139,6 +156,7 @@ export const MkAlertDialog = defineComponent({
     onError: { type: Function as PropType<(error: unknown) => void>, default: undefined },
     /** Open state. Use with `v-model:open`. */
     open: { type: Boolean, default: undefined },
+    /** Opens the question on first render. */
     defaultOpen: { type: Boolean, default: false },
   },
   emits: ['update:open', 'openChange', 'confirm'],
@@ -203,6 +221,12 @@ export const MkAlertDialog = defineComponent({
   },
 });
 
+/**
+ * @event select - An item was chosen. Fires after its own `onSelect`, with the item.
+ * @event openChange - The menu opened or closed.
+ * @slot default - The area that opens the menu.
+ * @slot icon - Icon before the label of an item or submenu.
+ */
 export const MkContextMenu = defineComponent({
   name: 'MkContextMenu',
   inheritAttrs: false,
@@ -311,12 +335,18 @@ export const MkContextMenu = defineComponent({
   },
 });
 
+/**
+ * @event update:open - The card opened or closed.
+ * @slot trigger - The link the card belongs to. Text gets wrapped in a button.
+ * @slot default - Card content. Never put the only copy of important information here.
+ */
 export const MkHoverCard = defineComponent({
   name: 'MkHoverCard',
   inheritAttrs: false,
   props: {
     /** Open state. Use with `v-model:open`. */
     open: { type: Boolean, default: undefined },
+    /** Shows the card on first render. */
     defaultOpen: { type: Boolean, default: false },
     /** Turns the card off. */
     disabled: { type: Boolean, default: false },
@@ -384,6 +414,14 @@ export interface VueCommandItem extends CommandItemSpec {
   onSelect?: () => void;
 }
 
+/**
+ * @event select - A command was chosen. Fires after its own `onSelect`, with the command.
+ * @event update:open - The palette opened or closed.
+ * @event update:query - The search text changed. Not sent when closing the palette empties it.
+ * @slot trigger - Button that opens the palette. Text gets wrapped in a button.
+ * @slot icon - Icon before the label of a command.
+ * @slot empty - Shown when nothing matches, in place of the `emptyLabel` prop.
+ */
 export const MkCommandPalette = defineComponent({
   name: 'MkCommandPalette',
   inheritAttrs: false,
@@ -394,6 +432,7 @@ export const MkCommandPalette = defineComponent({
     hotkey: { type: String, default: undefined },
     /** Open state. Use with `v-model:open`. */
     open: { type: Boolean, default: undefined },
+    /** Opens the palette on first render. */
     defaultOpen: { type: Boolean, default: false },
     /** Search text. Use with `v-model:query`. */
     query: { type: String, default: undefined },

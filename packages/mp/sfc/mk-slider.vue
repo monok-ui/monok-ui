@@ -69,8 +69,11 @@ const props = withDefaults(defineProps<MkSliderProps>(), {
 });
 
 const emit = defineEmits<{
+  /** The value changed. Fires while the finger moves. */
   (e: 'update:modelValue', value: number): void;
+  /** Fires together with `update:modelValue`, for use without `v-model`. */
   (e: 'change', value: number): void;
+  /** The finger was lifted. Fires once per touch, with the final value. */
   (e: 'commit', value: number): void;
 }>();
 

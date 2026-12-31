@@ -70,6 +70,10 @@ export class MkSheetComponent extends MkDialogComponent {
   @Input() detent?: number;
   /** Height it opens with. */
   @Input({ transform: numberAttribute }) defaultDetent = 0;
+  /**
+   * Fires with the new position in `detents` when the user changes the height by dragging or with the
+   * keyboard.
+   */
   @Output() readonly detentChange = new EventEmitter<number>();
 
   override presentation = 'sheet' as const;
@@ -114,7 +118,11 @@ export class MkSheetComponent extends MkDialogComponent {
   }
 }
 
-/** A question that has to be answered before anything else. */
+/**
+ * A question that has to be answered before anything else.
+ *
+ * @slot footer - Not used. The question has two buttons of its own.
+ */
 @Component({
   selector: 'mk-alert-dialog',
   standalone: true,
@@ -149,11 +157,13 @@ export class MkAlertDialogComponent extends MkDialogComponent {
   @Input() action?: () => void | Promise<void>;
   /** Called when `action` throws or rejects. The question then stays open. */
   @Input() onError?: (error: unknown) => void;
+  /** Fires when the user presses the confirm button, right before `action` runs. */
   @Output() readonly confirm = new EventEmitter<void>();
 
   override closeButton = false;
   override closeOnBackdrop = false;
   /** The safe answer comes first. */
+  /** Returns the element to focus on open. Defaults to the cancel button, so Enter never confirms by accident. */
   override initialFocus = (panel: HTMLElement): HTMLElement | null =>
     panel.querySelector<HTMLElement>('[data-scope="dialog"][data-part="footer"] button');
   protected override readonly view = { role: 'alertdialog' as const };
@@ -178,7 +188,11 @@ export class MkAlertDialogComponent extends MkDialogComponent {
   }
 }
 
-/** Opens a menu where the user right-clicks or presses long. The element itself is the area. */
+/**
+ * Opens a menu where the user right-clicks or presses long. The element itself is the area.
+ *
+ * @slot {{ item: MkMenuItem | MkMenuSubmenu }} icon - Icon before the label of an item.
+ */
 @Component({
   selector: 'mk-context-menu',
   standalone: true,
@@ -201,6 +215,7 @@ export class MkContextMenuComponent extends MachineComponent<MenuSnapshot, MenuE
   @Input() label?: string;
   /** Leaves the browser's own menu in place. */
   @Input({ transform: booleanAttribute }) disabled = false;
+  /** Fires when the menu opens or closes. */
   @Output() readonly openChange = new EventEmitter<boolean>();
   /** Fires with the chosen item. Not `select`: text fields inside the area fire an event with that name. */
   @Output() readonly itemSelect = new EventEmitter<MkMenuItem>();
@@ -302,7 +317,12 @@ export class MkContextMenuComponent extends MachineComponent<MenuSnapshot, MenuE
   }
 }
 
-/** Shows more about a link while the pointer rests on it. */
+/**
+ * Shows more about a link while the pointer rests on it.
+ *
+ * @slot mkTrigger - The link the card belongs to: `<a mkTrigger href="/ada">`.
+ * @slot {{ close: () => void }} content - Content of the card, created each time it opens.
+ */
 @Component({
   selector: 'mk-hover-card',
   standalone: true,
@@ -377,7 +397,12 @@ export interface MkCommandItem extends CommandItemSpec {
   onSelect?: () => void;
 }
 
-/** Finds and runs any command of the app from the keyboard. */
+/**
+ * Finds and runs any command of the app from the keyboard.
+ *
+ * @slot mkTrigger - Optional button that opens the palette: `<button mkTrigger>`.
+ * @slot {{ item: MkCommandItem }} icon - Icon before the label of a command.
+ */
 @Component({
   selector: 'mk-command-palette',
   standalone: true,
@@ -436,7 +461,12 @@ export class MkCommandPaletteComponent extends TriggeredComponent<
   @Input() placeholder?: string;
   /** Shown when nothing matches. */
   @Input() emptyLabel?: string;
+  /**
+   * Fires with the search text while the user types. Closing the palette does not fire it, so a bound `query`
+   * keeps its text.
+   */
   @Output() readonly queryChange = new EventEmitter<string>();
+  /** Fires with the chosen command, after its own `onSelect`. */
   @Output() readonly select = new EventEmitter<MkCommandItem>();
 
   @ViewChild('list') private list?: ElementRef<HTMLElement>;

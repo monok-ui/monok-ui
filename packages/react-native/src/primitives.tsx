@@ -66,9 +66,13 @@ export function Card({
   elevation = 'default',
   children,
 }: {
+  /** Heading text shown at the top of the card. */
   title?: string;
+  /** Short supporting text shown under the title. */
   description?: string;
+  /** Depth of the card. `flat` is tinted and has no shadow, `floating` has the strongest one. */
   elevation?: 'default' | 'flat' | 'floating';
+  /** Content under the title and description. */
   children?: ReactNode;
 }) {
   const { View, Text } = getRnPrimitives();
@@ -92,7 +96,12 @@ export function Card({
   );
 }
 
-export function Badge({ tone = 'neutral', children }: { tone?: SolidBadgeTone; children?: ReactNode }) {
+export function Badge({ tone = 'neutral', children }: {
+  /** Color of the badge. `solid` and `ink` have a strong fill, the others a soft tint. */
+  tone?: SolidBadgeTone;
+  /** Short text, such as a status or a count. It is shown inside a `Text`. */
+  children?: ReactNode;
+}) {
   const { View, Text } = getRnPrimitives();
   const { tokens, nativeDesign } = useMonokNative();
   const { containerStyle, textStyle } = useMemo(() => nativeDesign.badge(tokens, tone), [nativeDesign, tokens, tone]);
@@ -104,9 +113,11 @@ export function Badge({ tone = 'neutral', children }: { tone?: SolidBadgeTone; c
 }
 
 export interface NativeCheckboxProps extends CoreCheckboxProps {
+  /** Text next to the checkbox. A press on it toggles the checkbox too. */
   label?: string;
   /** Help text below the label. */
   description?: string;
+  /** Name for screen readers when there is no visible label. */
   'aria-label'?: string;
 }
 
@@ -147,7 +158,7 @@ export function Checkbox({
         onPressIn={() => send({ type: 'PRESS_START' })}
         onPressOut={() => send({ type: 'PRESS_END' })}
         onPress={() => {
-          haptics?.selection?.();
+          if (!snapshot.readOnly) haptics?.selection?.();
           send({ type: 'TOGGLE' });
         }}
         data-part="control"
@@ -176,19 +187,31 @@ export function Checkbox({
 }
 
 export interface NativeInputProps {
+  /** Controlled text. */
   value?: string;
+  /** Initial text when uncontrolled. */
   defaultValue?: string;
+  /** Visible label above the field, also its name for screen readers. */
   label?: string;
+  /** Help text below the field. */
   description?: string;
+  /** Hint shown while empty. */
   placeholder?: string;
+  /** Blocks editing, so a touch does not open the keyboard. */
   disabled?: boolean;
   /** Error text below the field. Also marks the field invalid. */
   error?: string;
+  /** Marks the field invalid without an error message. */
   invalid?: boolean;
+  /** Shows a clear button once the field has text. */
   clearable?: boolean;
+  /** Called with the new text on every change, and with an empty string when cleared. */
   onValueChange?: (value: string) => void;
+  /** Called when the field loses focus. */
   onBlur?: () => void;
+  /** Called when the return key of the keyboard is pressed. */
   onSubmit?: () => void;
+  /** Name for screen readers when there is no `label`. Without both, `placeholder` is read. */
   'aria-label'?: string;
   /** Props for the `TextInput` inside, such as `keyboardType` or `secureTextEntry`. */
   inputProps?: Record<string, unknown>;

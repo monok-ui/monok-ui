@@ -36,6 +36,7 @@ abstract class ValueFieldComponent<TSnapshot, TEvent, TProps, TValue>
   extends FieldComponent<TSnapshot, TEvent, TProps, TValue>
   implements ControlValueAccessor, AfterViewInit
 {
+  /** Blocks the field and leaves it out of form submission. */
   @Input({ transform: booleanAttribute }) disabled = false;
 
   /** Goes back to the default value. */
@@ -96,6 +97,7 @@ export class MkTextareaComponent extends ValueFieldComponent<InputSnapshot, Inpu
   @Input() error?: string;
   /** Marks the field invalid without an error message. */
   @Input({ transform: booleanAttribute }) invalid = false;
+  /** Hint shown while the field is empty. */
   @Input() placeholder?: string;
   /** Lines to show at least. */
   @Input({ transform: numberAttribute }) rows = 3;
@@ -103,8 +105,14 @@ export class MkTextareaComponent extends ValueFieldComponent<InputSnapshot, Inpu
   @Input({ transform: booleanAttribute }) autoResize = true;
   /** Longest text allowed. Also shows how much of it is used. */
   @Input({ transform: numberAttribute }) maxLength?: number;
+  /** Keeps the text visible but fixed. */
   @Input({ transform: booleanAttribute }) readOnly = false;
+  /**
+   * Makes the browser block form submission while the field is empty. With Angular forms, the `<form>` needs
+   * `ngNativeValidate` for that.
+   */
   @Input({ transform: booleanAttribute }) required = false;
+  /** Fires with the new text each time the user changes it. */
   @Output() readonly valueChange = new EventEmitter<string>();
 
   @ViewChild('area', { static: true }) private area?: ElementRef<HTMLTextAreaElement>;
@@ -181,10 +189,13 @@ export class MkTextareaComponent extends ValueFieldComponent<InputSnapshot, Inpu
 }
 
 export interface MkRadioOption {
+  /** Identifies the option. */
   value: string;
+  /** Text next to the radio button. */
   label: string;
   /** Second line under the label. */
   description?: string;
+  /** Shows the option, but it cannot be selected. */
   disabled?: boolean;
 }
 
@@ -234,6 +245,7 @@ export class MkRadioGroupComponent extends ValueFieldComponent<RadioGroupSnapsho
   @Input() orientation: 'vertical' | 'horizontal' = 'vertical';
   /** Blocks form submission until an option is selected. Needs `name`. */
   @Input({ transform: booleanAttribute }) required = false;
+  /** Fires with the value of the option the user selected. */
   @Output() readonly valueChange = new EventEmitter<string>();
 
   protected readonly parts = computed(() =>
@@ -326,8 +338,11 @@ export class MkSliderComponent extends ValueFieldComponent<SliderSnapshot, Slide
   @Input() value?: number;
   /** Initial value when nothing is bound. Defaults to `min`. */
   @Input() defaultValue?: number;
+  /** Lowest value. */
   @Input({ transform: numberAttribute }) min = 0;
+  /** Highest value. */
   @Input({ transform: numberAttribute }) max = 100;
+  /** Size of one step. */
   @Input({ transform: numberAttribute }) step = 1;
   /** Shows the value next to the label. */
   @Input({ transform: booleanAttribute }) showValue = false;
@@ -335,6 +350,7 @@ export class MkSliderComponent extends ValueFieldComponent<SliderSnapshot, Slide
   @Input() formatValue?: (value: number) => string;
   /** Keeps the value visible but fixed. */
   @Input({ transform: booleanAttribute }) readOnly = false;
+  /** Fires while the thumb moves. For one event at the end, use `valueCommit`. */
   @Output() readonly valueChange = new EventEmitter<number>();
   /** Once, when the user lets go. */
   @Output() readonly valueCommit = new EventEmitter<number>();
@@ -426,8 +442,11 @@ export class MkNumberInputComponent extends ValueFieldComponent<NumberFieldSnaps
   @Input() value?: number | null;
   /** Initial number when nothing is bound. */
   @Input() defaultValue?: number | null;
+  /** Lowest number allowed. A lower one that was typed is raised to it. */
   @Input() min?: number;
+  /** Highest number allowed. A higher one that was typed is lowered to it. */
   @Input() max?: number;
+  /** Size of one step. A typed number is rounded to as many decimals as the step has. */
   @Input({ transform: numberAttribute }) step = 1;
   /** Character between the whole number and its decimals. */
   @Input() decimalSeparator?: string;
@@ -435,8 +454,14 @@ export class MkNumberInputComponent extends ValueFieldComponent<NumberFieldSnaps
   @Input() error?: string;
   /** Marks the field invalid without an error message. */
   @Input({ transform: booleanAttribute }) invalid = false;
+  /** Hint shown while the field is empty. */
   @Input() placeholder?: string;
+  /** Keeps the number visible but fixed. */
   @Input({ transform: booleanAttribute }) readOnly = false;
+  /**
+   * Makes the browser block form submission while the field is empty. With Angular forms, the `<form>` needs
+   * `ngNativeValidate` for that.
+   */
   @Input({ transform: booleanAttribute }) required = false;
   /** After a step, on Enter, and when the field loses focus. */
   @Output() readonly valueChange = new EventEmitter<number | null>();

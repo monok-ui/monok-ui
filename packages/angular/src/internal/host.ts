@@ -70,6 +70,7 @@ export abstract class FieldComponent<TSnapshot, TEvent, TProps, TValue> extends 
   TEvent,
   TProps
 > {
+  /** Id of the control itself, not of the element around it. Generated when left out. */
   @Input() id?: string;
   /** Field name for form submission. */
   @Input() name?: string;
@@ -77,8 +78,14 @@ export abstract class FieldComponent<TSnapshot, TEvent, TProps, TValue> extends 
   @Input() label?: string;
   /** Help text. */
   @Input() description?: string;
+  /** Name for screen readers when there is no visible label. */
   @Input('aria-label') ariaLabel?: string;
+  /** Id of an element that names the field, in place of `label`. `mk-search-field` ignores it. */
   @Input('aria-labelledby') ariaLabelledBy?: string;
+  /**
+   * Id of an element with more about the field, read along with the help and error text. `mk-search-field`
+   * ignores it.
+   */
   @Input('aria-describedby') ariaDescribedBy?: string;
 
   protected onModelChange: (value: TValue) => void = () => {};

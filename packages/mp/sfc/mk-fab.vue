@@ -65,6 +65,10 @@ export interface MkFabProps {
   defaultOpen?: boolean;
 }
 
+/**
+ * @slot item-icon - Icon of each small button. Use `item.id` to pick it.
+ * @slot icon - Icon of the main button. Defaults to a plus.
+ */
 const props = withDefaults(defineProps<MkFabProps>(), {
   extended: false,
   items: undefined,
@@ -74,8 +78,11 @@ const props = withDefaults(defineProps<MkFabProps>(), {
 });
 
 const emit = defineEmits<{
+  /** The button was tapped. Fires only without `items`, because with them a tap opens the menu. */
   (e: 'press'): void;
+  /** One of the `items` was tapped. Fires after its own `onSelect`, then the menu closes. */
   (e: 'select', id: string): void;
+  /** The menu opened or closed. */
   (e: 'update:open', open: boolean): void;
 }>();
 

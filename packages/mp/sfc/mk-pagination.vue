@@ -70,7 +70,9 @@ const props = withDefaults(defineProps<MkPaginationProps>(), {
 });
 
 const emit = defineEmits<{
+  /** Another page was chosen. */
   (e: 'update:page', page: number): void;
+  /** Fires together with `update:page`, for use without `v-model:page`. */
   (e: 'change', page: number): void;
 }>();
 

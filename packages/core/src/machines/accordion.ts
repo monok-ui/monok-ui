@@ -1,7 +1,9 @@
 import { createStoreMachine, type Machine } from '../kernel.js';
 
 export interface AccordionItemSpec {
+  /** Unique value of the section. */
   value: string;
+  /** Shows the section, but it cannot be opened or closed. */
   disabled?: boolean;
 }
 

@@ -53,15 +53,20 @@ export interface MkToolbarItem {
   icon?: boolean;
   /** Turns the button into a link. */
   href?: string;
+  /** Shows the button, but it cannot be pressed. */
   disabled?: boolean;
   /** Marks a button that is switched on. */
   pressed?: boolean;
+  /** Called when the button is pressed. */
   onSelect?: () => void;
 }
 
 /** Buttons that share one piece of glass, `'spacer'` for the room between, or the name of a slot. */
 export type MkToolbarEntry = readonly MkToolbarItem[] | 'spacer' | { slot: string };
 
+/**
+ * @slot {{ item: MkToolbarItem }} icon - Icon of a button whose item sets `icon`. Shown instead of its label.
+ */
 @Component({
   selector: 'mk-toolbar',
   standalone: true,
@@ -101,6 +106,7 @@ export class MkToolbarComponent {
   @Input({ required: true }) items: readonly MkToolbarEntry[] = [];
   /** Fixes the bar to an edge of the screen. */
   @Input() placement?: 'top' | 'bottom';
+  /** Name of the toolbar for screen readers. Defaults to a built-in name. */
   @Input('aria-label') ariaLabel?: string;
   /** Emits the id of the pressed button. */
   @Output() readonly select = new EventEmitter<string>();
@@ -133,6 +139,11 @@ export class MkToolbarComponent {
 
 /* Navigation bar */
 
+/**
+ * @slot leading - Buttons at the start, such as `<mk-back-button>`. They share one piece of glass.
+ * @slot trailing - Buttons at the end. They share one piece of glass.
+ * @slot below - A row under the bar, such as a search field or tabs.
+ */
 @Component({
   selector: 'mk-navigation-bar',
   standalone: true,
@@ -260,6 +271,7 @@ export class MkBackButtonComponent {
 /* Tab bar */
 
 export interface MkTabBarItem {
+  /** Identifies the tab. */
   value: string;
   /** Text under the icon. */
   label: string;
@@ -271,9 +283,14 @@ export interface MkTabBarItem {
   badge?: string | number | boolean;
   /** What screen readers say for the badge, such as "3 unread messages". A dot is silent without it. */
   badgeLabel?: string;
+  /** Shows the tab, but it cannot be chosen. */
   disabled?: boolean;
 }
 
+/**
+ * @slot action - A button of its own beside the bar, such as search.
+ * @slot {{ item: MkTabBarItem }} icon - Icon above the label of a tab whose item sets `icon`.
+ */
 @Component({
   selector: 'mk-tab-bar',
   standalone: true,
@@ -350,7 +367,9 @@ export class MkTabBarComponent implements AfterContentChecked, AfterViewInit, On
   @Input({ transform: booleanAttribute }) fixed = false;
   /** Makes the bar small while the page scrolls down. A bar as wide as the page slides away instead. */
   @Input({ transform: booleanAttribute }) minimizeOnScroll = false;
+  /** Name of the bar for screen readers. It has none when left out. */
   @Input('aria-label') ariaLabel?: string;
+  /** Fires with the value of the tab the user chose. */
   @Output() readonly valueChange = new EventEmitter<string>();
   /** Emits when the chosen tab is pressed again, usually to scroll up. */
   @Output() readonly reselect = new EventEmitter<string>();
@@ -448,8 +467,11 @@ export class MkSearchFieldComponent
   @Input() defaultValue?: string;
   /** Shows a Cancel button while the field is in use. It clears the field and leaves it. */
   @Input({ transform: booleanAttribute }) cancelable = false;
+  /** Text in the empty field. Defaults to the built-in word for search. */
   @Input() placeholder?: string;
+  /** Blocks the field and leaves it out of form submission. */
   @Input({ transform: booleanAttribute }) disabled = false;
+  /** Fires with the new text each time the user changes it, also when it is cleared. */
   @Output() readonly valueChange = new EventEmitter<string>();
   /** Emits the text on Enter. */
   @Output() readonly submitted = new EventEmitter<string>();

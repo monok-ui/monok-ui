@@ -62,7 +62,9 @@ const props = withDefaults(defineProps<MkAccordionProps>(), {
 });
 
 const emit = defineEmits<{
+  /** A section was opened or closed. Passes the values of all open sections. */
   (e: 'update:modelValue', value: string[]): void;
+  /** Fires together with `update:modelValue`, for use without `v-model`. */
   (e: 'change', value: string[]): void;
 }>();
 

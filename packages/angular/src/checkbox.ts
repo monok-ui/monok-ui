@@ -6,6 +6,9 @@ import { connectCheckboxField } from '@monok-ui/dom';
 import { MkAfterRenderDirective, MkIconComponent, MkPartDirective, MkSlotDirective } from './internal/directives.js';
 import { FieldComponent } from './internal/host.js';
 
+/**
+ * @slot label - Clickable label with markup of its own, such as a link. Shown instead of `label`.
+ */
 @Component({
   selector: 'mk-checkbox',
   standalone: true,
@@ -48,6 +51,7 @@ export class MkCheckboxComponent
   @Input() checked?: CheckedState;
   /** Initial state when nothing is bound. */
   @Input() defaultChecked: CheckedState = false;
+  /** Blocks the checkbox and leaves it out of form submission. */
   @Input({ transform: booleanAttribute }) disabled = false;
   /** Keeps the state visible but fixed. */
   @Input({ transform: booleanAttribute }) readOnly = false;
@@ -55,6 +59,7 @@ export class MkCheckboxComponent
   @Input({ transform: booleanAttribute }) required = false;
   /** Submitted value when checked. */
   @Input() value = 'on';
+  /** Fires with the new state when the user presses it. From `indeterminate` it goes to checked. */
   @Output() readonly checkedChange = new EventEmitter<CheckedState>();
 
   @ContentChildren(MkSlotDirective) private slots?: QueryList<MkSlotDirective>;

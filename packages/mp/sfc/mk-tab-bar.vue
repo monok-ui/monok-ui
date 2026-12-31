@@ -115,6 +115,10 @@ export interface MkTabBarProps {
   ariaLabel?: string;
 }
 
+/**
+ * @slot icon - Icon of each tab. Use `item.value` to pick it.
+ * @slot action - A button of its own beside the bar, such as search.
+ */
 const props = withDefaults(defineProps<MkTabBarProps>(), {
   variant: 'capsule',
   floating: false,
@@ -128,7 +132,9 @@ const props = withDefaults(defineProps<MkTabBarProps>(), {
 });
 
 const emit = defineEmits<{
+  /** Another tab was chosen, by a tap or a drag. The bar does not open `href`, so do that here. */
   (e: 'update:modelValue', value: string): void;
+  /** The chosen tab was tapped again, or a drag ended on it. Usually used to scroll up. */
   (e: 'reselect', value: string): void;
   /** The button in the middle of `notch` and `bump` was pressed. */
   (e: 'action'): void;

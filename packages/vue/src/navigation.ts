@@ -19,17 +19,26 @@ export type { HeadingLevel, StepperOrientation };
 /* Accordion */
 
 export interface VueAccordionItem {
+  /** Unique identifier for this section. */
   value: string;
+  /** Visible heading text shown on the toggle button. */
   title: string;
   /** Text of the section. For anything richer, use the slot named after `value`. */
   content?: string;
+  /** Prevents the section from being toggled or focused with arrows. */
   disabled?: boolean;
 }
 
+/**
+ * A slot named after the `value` of a section fills it, in place of its `content`.
+ *
+ * @event update:modelValue - A section was opened or closed. Receives the values of all open sections.
+ */
 export const MkAccordion = defineComponent({
   name: 'MkAccordion',
   inheritAttrs: false,
   props: {
+    /** Id of the accordion. The ids of its buttons and panels start with it. */
     id: { type: String, default: undefined },
     /** Sections rendered inside the accordion. */
     items: { type: Array as PropType<VueAccordionItem[]>, required: true },
@@ -90,11 +99,17 @@ export const MkAccordion = defineComponent({
 /* Breadcrumb */
 
 export interface VueBreadcrumbItem {
+  /** Text displayed for this step in the path. */
   label: string;
+  /** Destination URL for intermediate links. */
   href?: string;
+  /** Called when the user activates an intermediate item. */
   onClick?: (event: MouseEvent) => void;
 }
 
+/**
+ * @slot {{ item: VueBreadcrumbItem; props: object }} link - Custom link, such as a router link. Bind `props`.
+ */
 export const MkBreadcrumb = defineComponent({
   name: 'MkBreadcrumb',
   inheritAttrs: false,
@@ -180,6 +195,9 @@ export const MkBreadcrumb = defineComponent({
 
 /* Pagination */
 
+/**
+ * @event update:page - Another page was chosen. Receives its number, counted from 1.
+ */
 export const MkPagination = defineComponent({
   name: 'MkPagination',
   inheritAttrs: false,
@@ -248,8 +266,11 @@ export const MkPagination = defineComponent({
 /* Stepper */
 
 export interface VueStepperStep {
+  /** Unique identifier for this step. */
   id: string;
+  /** Short title shown beside or below the step marker. */
   label: string;
+  /** Optional supporting line explaining the step. */
   description?: string;
 }
 

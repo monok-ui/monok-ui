@@ -19,18 +19,27 @@ interface FieldProps {
   description?: string;
   /** Error text below the field. Also marks the field invalid. */
   error?: string;
+  /** Hint shown while the field is empty. Without it, a built-in text in the provider's language. */
   placeholder?: string;
+  /** Blocks the field. A press does not open the list. */
   disabled?: boolean;
+  /** Controlled open state of the list. */
   open?: boolean;
+  /** Opens the list on first render. */
   defaultOpen?: boolean;
+  /** Called when the list opens or closes, also by a touch outside or the Android back button. */
   onOpenChange?: (open: boolean) => void;
+  /** Controlled value. Pass an empty string for no selection. */
   value?: string;
+  /** Initial value when uncontrolled. */
   defaultValue?: string;
+  /** Called with the chosen value. Clearing a combobox passes an empty string. */
   onValueChange?: (value: string) => void;
   /** Preferred side. Flips when there is no room. */
   side?: FloatingSide;
   /** Alignment along the field. */
   align?: FloatingAlign;
+  /** Name for screen readers when there is no visible label. */
   'aria-label'?: string;
 }
 
@@ -52,12 +61,14 @@ function Field({ label, description, error, children }: FieldProps & { children:
 }
 
 export interface NativeSelectItem extends SelectOptionSpec {
+  /** Icon before the label. The field shows it too once the option is chosen. */
   icon?: ReactNode;
   /** Second line under the label. */
   description?: string;
 }
 
 export interface NativeComboboxItem extends ComboboxOption {
+  /** Icon before the label in the list. */
   icon?: ReactNode;
   /** Second line under the label. */
   description?: string;
@@ -213,7 +224,9 @@ export function Select({ items, side = 'bottom', align = 'start', ...props }: Na
 export interface NativeComboboxProps extends FieldProps {
   /** Options to search. `keywords` match without being shown. */
   items: NativeComboboxItem[];
+  /** Controlled search text. */
   inputValue?: string;
+  /** Called as the search text changes, also when choosing an option fills in its label. */
   onInputValueChange?: (text: string) => void;
   /** Shown when nothing matches. */
   emptyLabel?: string;

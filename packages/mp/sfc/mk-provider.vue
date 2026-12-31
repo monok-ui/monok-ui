@@ -13,6 +13,7 @@ export interface MkProviderProps {
   design?: 'solid' | 'glass';
   /** Color theme. `crisp`, `matte` and `warm` in solid, `frost` and `obsidian` in glass. */
   preset?: 'crisp' | 'matte' | 'warm' | 'frost' | 'obsidian';
+  /** Light or dark colors. Does not follow the system setting by itself. */
   mode?: 'light' | 'dark';
   /** BCP-47 locale for built-in text. English, Simplified Chinese and Arabic are included. */
   locale?: string;
@@ -20,6 +21,7 @@ export interface MkProviderProps {
   messages?: Partial<MonokMessages>;
 }
 
+/** @slot default - Content that takes the design, colors and language, such as a whole page. */
 const props = withDefaults(defineProps<MkProviderProps>(), {
   design: 'solid',
   preset: undefined,

@@ -62,6 +62,10 @@ export interface MkFabItem extends FabItemRef {
   icon?: boolean;
 }
 
+/**
+ * @slot icon - Icon of the main button. Defaults to a plus sign.
+ * @slot {{ item: MkFabItem }} item-icon - Icon of a small button whose item sets `icon`.
+ */
 @Component({
   selector: 'mk-fab',
   standalone: true,
@@ -113,6 +117,7 @@ export class MkFabComponent implements OnChanges, OnDestroy {
   @Input({ transform: booleanAttribute }) defaultOpen = false;
   /** Emits when pressed and there are no `items`. */
   @Output() readonly press = new EventEmitter<void>();
+  /** Fires when the menu of `items` opens or closes. */
   @Output() readonly openChange = new EventEmitter<boolean>();
 
   @ContentChildren(MkSlotDirective) private slots?: QueryList<MkSlotDirective>;
@@ -202,6 +207,10 @@ export class MkFabComponent implements OnChanges, OnDestroy {
 
 export type MkTipAction = TipActionRef;
 
+/**
+ * @slot mkTrigger - Element the tip points at, and a press on it opens or closes the tip.
+ * @slot icon - Icon before the title and text.
+ */
 @Component({
   selector: 'mk-tip',
   standalone: true,
@@ -269,6 +278,7 @@ export class MkTipComponent implements AfterViewInit, OnChanges, OnDestroy {
   @Input() side: FloatingSide = 'bottom';
   /** Renders as a plain card inside the page instead of floating with an arrow. */
   @Input({ transform: booleanAttribute }) inline = false;
+  /** Fires when the tip opens or closes. */
   @Output() readonly openChange = new EventEmitter<boolean>();
 
   @ContentChild(MkTriggerDirective) private trigger?: MkTriggerDirective;
@@ -356,6 +366,9 @@ export interface MkEditMenuItem extends EditMenuItemRef {
   icon?: boolean;
 }
 
+/**
+ * @slot {{ item: MkEditMenuItem }} icon - Icon before the label of an action whose item sets `icon`.
+ */
 @Component({
   selector: 'mk-edit-menu',
   standalone: true,
@@ -402,6 +415,7 @@ export class MkEditMenuComponent implements AfterViewInit, OnChanges, OnDestroy 
   @Input({ required: true }) items: readonly MkEditMenuItem[] = [];
   /** Controlled open state. Use with `[(open)]`. */
   @Input() open?: boolean;
+  /** Fires with `true` for each new selection, and with `false` when the bar closes. */
   @Output() readonly openChange = new EventEmitter<boolean>();
 
   @ContentChildren(MkSlotDirective) private slots?: QueryList<MkSlotDirective>;
@@ -594,6 +608,7 @@ export class MkListIndexComponent implements AfterViewInit, OnChanges, OnDestroy
   @Input({ required: true }) items: readonly MkListIndexItem[] = [];
   /** Currently active entry id. */
   @Input() activeId?: string;
+  /** Name of the index for screen readers. Defaults to a built-in name. */
   @Input('aria-label') ariaLabel?: string;
   /** Emits immediately with the id of the entry under the pointer or keyboard. */
   @Output() readonly select = new EventEmitter<string>();

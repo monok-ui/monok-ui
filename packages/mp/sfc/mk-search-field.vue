@@ -76,8 +76,11 @@ const props = withDefaults(defineProps<MkSearchFieldProps>(), {
 });
 
 const emit = defineEmits<{
+  /** The text changed, by typing, the clear button or Cancel. */
   (e: 'update:modelValue', value: string): void;
+  /** The search key of the keyboard was pressed. */
   (e: 'submit', value: string): void;
+  /** Cancel was tapped. The field is cleared first. */
   (e: 'cancel'): void;
 }>();
 

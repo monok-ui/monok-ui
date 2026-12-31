@@ -11,6 +11,10 @@ export interface MonokPressDetail {
  * Tier-2 Light DOM Web Component enhancer for `<mk-wc-button>`.
  * Strictly non-destructive: NEVER clears `innerHTML`, moves, wraps, or removes
  * framework-owned child nodes (safe for Angular Hydration NG0500, Svelte 5, Solid, Astro).
+ *
+ * @attr {boolean} disabled - Blocks the button. A `disabled` attribute on your own `<button>` does the same.
+ * @fires {MonokPressDetail} mk-press - The button was pressed with the pointer, Enter or Space.
+ * @part root - Your `<button>`. Set `data-variant` and `data-size` on it to change its look.
  */
 export class MonokButtonElement extends SafeHTMLElement {
   static get observedAttributes(): string[] {

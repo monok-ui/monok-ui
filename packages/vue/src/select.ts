@@ -41,6 +41,7 @@ export interface VueComboboxItem extends ComboboxOption {
 }
 
 const sharedProps = {
+  /** Id of the field. Generated when left out. */
   id: { type: String, default: undefined },
   /** Chosen value. Use with `v-model`. An empty string means no choice. */
   modelValue: { type: String, default: undefined },
@@ -48,6 +49,7 @@ const sharedProps = {
   defaultValue: { type: String, default: undefined },
   /** Open state. Use with `v-model:open`. */
   open: { type: Boolean, default: undefined },
+  /** Opens the list on first render. */
   defaultOpen: { type: Boolean, default: false },
   /** Visible label. Without it, pass `aria-label`. */
   label: { type: String, default: undefined },
@@ -59,7 +61,9 @@ const sharedProps = {
   invalid: { type: Boolean, default: false },
   /** Announces the field as required. */
   required: { type: Boolean, default: false },
+  /** Text shown before a value is chosen. Defaults to the built-in prompt. */
   placeholder: { type: String, default: undefined },
+  /** Blocks the field. */
   disabled: { type: Boolean, default: false },
   /** Field name for form submission. */
   name: { type: String, default: undefined },
@@ -99,6 +103,15 @@ function withoutNaming(attrs: Record<string, unknown>) {
   return { className, style: style as StyleValue, rest };
 }
 
+/**
+ * @event update:modelValue - Another option was chosen.
+ * @event update:open - The list opened or closed.
+ * @event change - Fires together with `update:modelValue`, for use without `v-model`.
+ * @slot label - Visible label, in place of the `label` prop.
+ * @slot description - Help text below the field, in place of the `description` prop.
+ * @slot error - Error text below the field, in place of the `error` prop. Also marks the field invalid.
+ * @slot icon - Icon before the label of an option, in the list and in the field.
+ */
 export const MkSelect = defineComponent({
   name: 'MkSelect',
   inheritAttrs: false,
@@ -203,6 +216,17 @@ export const MkSelect = defineComponent({
   },
 });
 
+/**
+ * @event update:modelValue - An option was chosen. Clearing the search text sends an empty string.
+ * @event update:inputValue - The search text changed. Closing the list resets it to the chosen label.
+ * @event update:open - The list opened or closed.
+ * @event change - Fires together with `update:modelValue`, for use without `v-model`.
+ * @slot label - Visible label, in place of the `label` prop.
+ * @slot description - Help text below the field, in place of the `description` prop.
+ * @slot error - Error text below the field, in place of the `error` prop. Also marks the field invalid.
+ * @slot empty - Shown when nothing matches, in place of the `emptyLabel` prop.
+ * @slot icon - Icon before the label of an option in the list.
+ */
 export const MkCombobox = defineComponent({
   name: 'MkCombobox',
   inheritAttrs: false,

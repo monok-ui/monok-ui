@@ -36,6 +36,7 @@ import { chevronIcon, chevronRightIcon, closeIcon, isShown, slotOr } from './int
 import { useMachine } from './use-machine.js';
 
 export interface VueMenuItem extends MenuItemSpec {
+  /** Can be omitted. Use `separator`, `label`, or `submenu` entries to organize actions. */
   type?: 'item';
   /** Keyboard hint after the label. Display only. */
   shortcut?: string;
@@ -93,6 +94,12 @@ export function menuRows(
   ];
 }
 
+/**
+ * @event select - An item was chosen. Fires after its own `onSelect`, with the item.
+ * @event update:open - The menu opened or closed.
+ * @slot trigger - Button that opens the menu. Text gets wrapped in a button.
+ * @slot icon - Icon before the label of an item or submenu.
+ */
 export const MkDropdownMenu = defineComponent({
   name: 'MkDropdownMenu',
   inheritAttrs: false,
@@ -103,6 +110,7 @@ export const MkDropdownMenu = defineComponent({
     label: { type: String, default: 'Actions' },
     /** Open state. Use with `v-model:open`. */
     open: { type: Boolean, default: undefined },
+    /** Opens the menu on first render. */
     defaultOpen: { type: Boolean, default: false },
     /** Preferred side. Flips when there is no room. */
     side: { ...sideProp, default: 'bottom' },
@@ -188,12 +196,18 @@ export const MkDropdownMenu = defineComponent({
   },
 });
 
+/**
+ * @event update:open - The popover opened or closed.
+ * @slot trigger - Button that opens the popover. Text gets wrapped in a button.
+ * @slot default - Popover content. Call `close` to close it.
+ */
 export const MkPopover = defineComponent({
   name: 'MkPopover',
   inheritAttrs: false,
   props: {
     /** Open state. Use with `v-model:open`. */
     open: { type: Boolean, default: undefined },
+    /** Opens the popover on first render. */
     defaultOpen: { type: Boolean, default: false },
     /** Preferred side. Flips when there is no room. */
     side: { ...sideProp, default: 'bottom' },
@@ -259,6 +273,11 @@ export const MkPopover = defineComponent({
   },
 });
 
+/**
+ * @event update:open - The tooltip appeared or disappeared.
+ * @slot default - Element the tooltip describes. Text or a plain element gets wrapped in a button.
+ * @slot content - Text of the tooltip, in place of the `content` prop.
+ */
 export const MkTooltip = defineComponent({
   name: 'MkTooltip',
   inheritAttrs: false,
@@ -267,6 +286,7 @@ export const MkTooltip = defineComponent({
     content: { type: String, default: undefined },
     /** Open state. Use with `v-model:open`. */
     open: { type: Boolean, default: undefined },
+    /** Shows the tooltip on first render. */
     defaultOpen: { type: Boolean, default: false },
     /** Turns the tooltip off. */
     disabled: { type: Boolean, default: false },
@@ -329,6 +349,7 @@ export const MkTooltip = defineComponent({
 export const dialogProps = {
   /** Open state. Use with `v-model:open`. */
   open: { type: Boolean, default: undefined },
+  /** Opens it on first render. */
   defaultOpen: { type: Boolean, default: false },
   /** Heading, also used as the accessible name. Without it, pass `aria-label`. */
   title: { type: String, default: undefined },
@@ -361,6 +382,16 @@ export const dialogSlots = Object as SlotsType<{
   footer: { close: () => void };
 }>;
 
+/**
+ * @event update:open - The dialog opened or closed.
+ * @event openChange - Fires together with `update:open`, with the reason for closing.
+ * @event panel - Internal. Gives the sheet its panel, so that it can be dragged.
+ * @slot trigger - Button that opens the dialog. Text gets wrapped in a button.
+ * @slot title - Heading, in place of the `title` prop. Also used as the accessible name.
+ * @slot description - Text under the title, in place of the `description` prop.
+ * @slot default - Dialog body. Call `close` to close the dialog.
+ * @slot footer - Action row at the bottom. Call `close` to close the dialog.
+ */
 export const MkDialog = defineComponent({
   name: 'MkDialog',
   inheritAttrs: false,

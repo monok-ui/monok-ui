@@ -16,6 +16,7 @@ export interface MkBadgeProps {
   tone?: 'neutral' | 'accent' | 'success' | 'warning' | 'danger';
 }
 
+/** @slot default - Text in place of `label`. */
 withDefaults(defineProps<MkBadgeProps>(), {
   label: undefined,
   tone: 'neutral',

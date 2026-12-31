@@ -25,8 +25,11 @@ const clamp = (value: number, min: number, max: number) => Math.min(max, Math.ma
 export type FabPosition = 'bottom-end' | 'bottom-start' | 'bottom-center' | null;
 
 export interface FabItemRef {
+  /** Identifies the action. */
   id: string;
+  /** Text next to the button of the action, also its name for screen readers. */
   label: string;
+  /** Called when the action is chosen. */
   onSelect?: () => void;
 }
 
@@ -175,8 +178,11 @@ export const TIP_RADIUS = 24;
 export const TIP_ARROW_HALF_BASE = 15;
 
 export interface TipActionRef {
+  /** Identifies the action. */
   id: string;
+  /** Text of the button. */
   label: string;
+  /** Called when the button is pressed. */
   onSelect?: () => void;
 }
 
@@ -377,9 +383,13 @@ export const EDIT_MENU_GAP = 15;
 export const EDIT_MENU_EDGE_PADDING = 8;
 
 export interface EditMenuItemRef {
+  /** Identifies the action. */
   id: string;
+  /** Text of the action. */
   label: string;
+  /** Colors the action as a warning. */
   destructive?: boolean;
+  /** Called when the action is chosen. */
   onSelect?: () => void;
 }
 

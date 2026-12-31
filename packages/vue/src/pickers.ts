@@ -48,6 +48,7 @@ import {
 import { useMachine } from './use-machine.js';
 
 const shared = {
+  /** Id of the field. Generated when left out. */
   id: { type: String, default: undefined },
   /** Field name for form submission. */
   name: { type: String, default: undefined },
@@ -59,7 +60,9 @@ const shared = {
   error: { type: String, default: undefined },
   /** Marks the field invalid without an error message. */
   invalid: { type: Boolean, default: false },
+  /** Blocks the field. */
   disabled: { type: Boolean, default: false },
+  /** Blocks form submission while the field is empty. A date picker only announces it as required. */
   required: { type: Boolean, default: false },
 };
 
@@ -107,6 +110,12 @@ function useReset(element: Ref<Element | null>, onReset: () => void): void {
   onBeforeUnmount(() => stop());
 }
 
+/**
+ * @event update:modelValue - The characters changed.
+ * @slot label - Visible label, in place of the `label` prop.
+ * @slot description - Help text below the field, in place of the `description` prop.
+ * @slot error - Error text below the field, in place of the `error` prop. Also marks the field invalid.
+ */
 export const MkPinInput = defineComponent({
   name: 'MkPinInput',
   inheritAttrs: false,
@@ -122,6 +131,7 @@ export const MkPinInput = defineComponent({
     numericOnly: { type: Boolean, default: true },
     /** Hides the characters. */
     mask: { type: Boolean, default: false },
+    /** Keeps the characters visible but fixed. */
     readOnly: { type: Boolean, default: false },
   },
   emits: {
@@ -191,13 +201,20 @@ export const MkPinInput = defineComponent({
 });
 
 export interface VueToggleOption {
+  /** Identifies the button. */
   value: string;
+  /** Text of the button. */
   label: string;
   /** Name for screen readers, needed when the `item` slot shows only an icon. */
   ariaLabel?: string;
+  /** Shows the button, but it cannot be pressed. */
   disabled?: boolean;
 }
 
+/**
+ * @event update:modelValue - A button was pressed or released. Receives all pressed values.
+ * @slot {{ item: VueToggleOption }} item - Content of a button, such as an icon, in place of its `label`.
+ */
 export const MkToggleGroup = defineComponent({
   name: 'MkToggleGroup',
   props: {
@@ -211,6 +228,7 @@ export const MkToggleGroup = defineComponent({
     multiple: { type: Boolean, default: false },
     /** Keeps at least one button pressed. */
     required: { type: Boolean, default: false },
+    /** Blocks every button. */
     disabled: { type: Boolean, default: false },
     /** Name of the group for screen readers. */
     label: { type: String, default: undefined },
@@ -239,6 +257,13 @@ export const MkToggleGroup = defineComponent({
   },
 });
 
+/**
+ * @event update:modelValue - Another day was chosen.
+ * @event update:open - The calendar opened or closed. Only reports it: there is no `open` prop.
+ * @slot label - Visible label, in place of the `label` prop.
+ * @slot description - Help text below the field, in place of the `description` prop.
+ * @slot error - Error text below the field, in place of the `error` prop. Also marks the field invalid.
+ */
 export const MkDatePicker = defineComponent({
   name: 'MkDatePicker',
   inheritAttrs: false,
@@ -362,6 +387,12 @@ export const MkDatePicker = defineComponent({
 
 const REASONS = { type: 'fileWrongType', size: 'fileTooLarge', count: 'tooManyFiles' } as const;
 
+/**
+ * @slot default - Text inside the drop area, in place of the built-in one.
+ * @slot label - Visible label, in place of the `label` prop.
+ * @slot description - Help text below the field, in place of the `description` prop.
+ * @slot error - Error text below the field, in place of the `error` prop. Also marks the field invalid.
+ */
 export const MkFileUpload = defineComponent({
   name: 'MkFileUpload',
   inheritAttrs: false,
