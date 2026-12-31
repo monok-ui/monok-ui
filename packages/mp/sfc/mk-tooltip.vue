@@ -16,11 +16,13 @@ export interface MkTooltipProps {
   content: string;
   /** Preferred side. Flips when there is no room. */
   side?: FloatingSide;
+  /** Alignment along the element. */
   align?: FloatingAlign;
   /** How long the tooltip stays, in milliseconds. */
   durationMs?: number;
 }
 
+/** @slot default - The element the tooltip describes. A long press on it shows the tooltip. */
 const props = withDefaults(defineProps<MkTooltipProps>(), {
   side: 'top',
   align: 'center',

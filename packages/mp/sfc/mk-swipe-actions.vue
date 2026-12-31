@@ -93,6 +93,7 @@ export interface MkSwipeActionsProps {
   defaultOpen?: MkSwipeActionsOpen;
 }
 
+/** @slot default - Content of the row. A long press on it shows the actions too, and a tap hides them. */
 const props = withDefaults(defineProps<MkSwipeActionsProps>(), {
   leading: () => [],
   trailing: () => [],
@@ -102,8 +103,11 @@ const props = withDefaults(defineProps<MkSwipeActionsProps>(), {
 });
 
 const emit = defineEmits<{
+  /** The row opened or closed. Passes the open side, or `null`. Also fires when a drag changes nothing. */
   (e: 'update:open', open: MkSwipeActionsOpen): void;
+  /** Fires together with `update:open`, for use without `v-model:open`. */
   (e: 'open-change', open: MkSwipeActionsOpen): void;
+  /** An action was tapped or run by a full swipe. Fires after its own `onAction`, then the row closes. */
   (e: 'action', id: string, side: MkSwipeActionsSide): void;
 }>();
 

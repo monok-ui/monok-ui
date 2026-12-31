@@ -49,6 +49,7 @@ abstract class ListFieldComponent<TSnapshot extends { open: boolean }, TEvent, T
   @Input() defaultValue?: string;
   /** Open state. Use with `[(open)]`. */
   @Input() open?: boolean;
+  /** Opens the list on first render. */
   @Input({ transform: booleanAttribute }) defaultOpen = false;
   /** Error text below the field. Also marks the field invalid. */
   @Input() error?: string;
@@ -56,13 +57,17 @@ abstract class ListFieldComponent<TSnapshot extends { open: boolean }, TEvent, T
   @Input({ transform: booleanAttribute }) invalid = false;
   /** Announces the field as required. */
   @Input({ transform: booleanAttribute }) required = false;
+  /** Text shown before a value is chosen. Defaults to a built-in text. */
   @Input() placeholder?: string;
+  /** Blocks the field and leaves it out of form submission. */
   @Input({ transform: booleanAttribute }) disabled = false;
   /** Preferred side. Flips when there is no room. */
   @Input() side: FloatingSide = 'bottom';
   /** Alignment along the field. */
   @Input() align: FloatingAlign = 'start';
+  /** Fires with the chosen value. In `mk-combobox` it is an empty string once the field is cleared. */
   @Output() readonly valueChange = new EventEmitter<string>();
+  /** Fires when the list opens or closes. */
   @Output() readonly openChange = new EventEmitter<boolean>();
 
   @ContentChildren(MkSlotDirective) protected slots?: QueryList<MkSlotDirective>;
@@ -134,6 +139,9 @@ abstract class ListFieldComponent<TSnapshot extends { open: boolean }, TEvent, T
   }
 }
 
+/**
+ * @slot {{ item: MkSelectItem }} icon - Icon before the label of each option and of the chosen one.
+ */
 @Component({
   selector: 'mk-select',
   standalone: true,
@@ -264,6 +272,9 @@ export class MkSelectComponent extends ListFieldComponent<SelectSnapshot, Select
   }
 }
 
+/**
+ * @slot {{ item: MkComboboxItem }} icon - Icon before the label of each option.
+ */
 @Component({
   selector: 'mk-combobox',
   standalone: true,
@@ -337,6 +348,7 @@ export class MkComboboxComponent extends ListFieldComponent<
   @Input() inputValue?: string;
   /** Shown when nothing matches. */
   @Input() emptyLabel?: string;
+  /** Fires with the search text while the user types, and when choosing, clearing or closing replaces it. */
   @Output() readonly inputValueChange = new EventEmitter<string>();
 
   @ViewChild('field', { static: true }) private field?: ElementRef<HTMLElement>;

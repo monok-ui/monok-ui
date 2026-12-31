@@ -51,6 +51,7 @@ export class MkTabsComponent
   @Input() activationMode: TabsActivationMode = 'automatic';
   /** Arrow keys wrap around at the ends. */
   @Input() loop = true;
+  /** Fires with the value of the tab the user selected. */
   @Output() readonly valueChange = new EventEmitter<string>();
 
   @ContentChildren(MkSlotDirective) private slots?: QueryList<MkSlotDirective>;

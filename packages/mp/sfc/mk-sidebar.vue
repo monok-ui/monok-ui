@@ -95,12 +95,18 @@ export interface MkSidebarProps {
   defaultValue?: string;
   /** Open state. Use with `v-model:open`. */
   open?: boolean;
-  /** Whether it starts open. Defaults to closed on phones. */
+  /** Opens it on first render. It starts closed on every screen size. */
   defaultOpen?: boolean;
   /** Side of the content it is on. */
   side?: 'start' | 'end';
 }
 
+/**
+ * @slot header - Stays above the rows.
+ * @slot icon - Icon of each row. Use `item.value` to pick it.
+ * @slot footer - Stays below the rows.
+ * @slot default - The page beside the sidebar.
+ */
 const props = withDefaults(defineProps<MkSidebarProps>(), {
   modelValue: undefined,
   defaultValue: undefined,
@@ -110,7 +116,9 @@ const props = withDefaults(defineProps<MkSidebarProps>(), {
 });
 
 const emit = defineEmits<{
+  /** A row was tapped. The sidebar does not open `href`, so do that here. */
   (e: 'update:modelValue', value: string): void;
+  /** The sidebar closed, after a row was chosen or a tap beside it. Open it yourself with `v-model:open`. */
   (e: 'update:open', open: boolean): void;
 }>();
 

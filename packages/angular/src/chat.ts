@@ -99,6 +99,9 @@ export class MkMessageListComponent implements OnChanges, AfterViewInit, OnDestr
   }
 }
 
+/**
+ * @slot avatar - Picture of the sender, in place of the text in `avatar`.
+ */
 @Component({
   selector: 'mk-message',
   standalone: true,
@@ -189,6 +192,10 @@ export class MkStreamingTextComponent {
   @Input({ transform: booleanAttribute }) streaming = false;
 }
 
+/**
+ * @slot leading - Control before the text field.
+ * @slot trailing - Control after the text field.
+ */
 @Component({
   selector: 'mk-message-bar',
   standalone: true,
@@ -239,7 +246,12 @@ export class MkMessageBarComponent implements OnChanges, AfterViewInit {
   @Input() sendLabel?: string;
   /** Disables typing and sending. */
   @Input({ transform: booleanAttribute }) disabled = false;
+  /** Fires with the draft each time the user changes it, but not when sending empties the field. */
   @Output() readonly valueChange = new EventEmitter<string>();
+  /**
+   * Fires with the draft when the user presses the send button or Enter. On touch screens, Enter adds a line.
+   * With `value` bound, the field keeps its text until you empty `value`.
+   */
   @Output() readonly send = new EventEmitter<string>();
 
   @ViewChild('textareaEl') private textareaRef?: ElementRef<HTMLTextAreaElement>;

@@ -27,10 +27,15 @@ import { useMachine } from './use-machine.js';
 /* ReorderList */
 
 export interface VueReorderListItem {
+  /** Identifies the row. */
   id: string;
+  /** Main text of the row. */
   label: string;
+  /** Smaller text under the label. */
   description?: string;
+  /** Icon at the start. */
   icon?: VNodeChild;
+  /** Shows the row, but it cannot be moved. */
   disabled?: boolean;
 }
 
@@ -70,6 +75,10 @@ const moveIcon = (path: string) =>
     [h('path', { d: path })]
   );
 
+/**
+ * @event reorder - A row was moved, by dragging, with its buttons or by keyboard. Receives all ids in order.
+ * @slot {{ item: VueReorderListItem; index: number }} item - Content of a row, in place of icon and text.
+ */
 export const MkReorderList = defineComponent({
   name: 'MkReorderList',
   inheritAttrs: false,
@@ -162,6 +171,9 @@ export const MkReorderList = defineComponent({
 
 /* ColorWell */
 
+/**
+ * @event update:modelValue - Another color was chosen. Receives it as uppercase `#RRGGBB`.
+ */
 export const MkColorWell = defineComponent({
   name: 'MkColorWell',
   inheritAttrs: false,

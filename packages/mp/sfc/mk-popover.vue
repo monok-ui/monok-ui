@@ -23,18 +23,26 @@ export interface MkPopoverProps {
   open?: boolean;
   /** Preferred side. Flips when there is no room. */
   side?: FloatingSide;
+  /** Alignment along the trigger. */
   align?: FloatingAlign;
   /** Accessible name of the panel. */
   label?: string;
 }
 
+/**
+ * @slot trigger - Button that opens the popover.
+ * @slot default - Content of the popover.
+ */
 const props = withDefaults(defineProps<MkPopoverProps>(), {
   open: undefined,
   side: 'bottom',
   align: 'start',
   label: undefined,
 });
-const emit = defineEmits<{ (e: 'update:open', open: boolean): void }>();
+const emit = defineEmits<{
+  /** The popover opened or closed. */
+  (e: 'update:open', open: boolean): void
+}>();
 
 const { snapshot, send } = useMachine(createPopoverMachine, () => ({
   open: props.open,

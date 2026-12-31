@@ -43,6 +43,12 @@ import { MkDropdownMenu, type VueMenuItem } from './popups.js';
 
 export type VueFabItem = FabItemRef;
 
+/**
+ * @event press - The button was pressed. Only fires without `items`.
+ * @event update:open - The menu opened or closed.
+ * @slot icon - Icon inside the main button. Defaults to a plus.
+ * @slot item-icon - Icon inside the small button of an item.
+ */
 export const MkFab = defineComponent({
   name: 'MkFab',
   props: {
@@ -148,6 +154,11 @@ export const MkFab = defineComponent({
 
 export type VueTipAction = TipActionRef;
 
+/**
+ * @event update:open - The tip opened or closed.
+ * @slot target - Element to point at. A click toggles the tip. Not shown with a `target` prop or `inline`.
+ * @slot icon - Icon before the text.
+ */
 export const MkTip = defineComponent({
   name: 'MkTip',
   inheritAttrs: false,
@@ -266,6 +277,11 @@ export const MkTip = defineComponent({
 
 export type VueEditMenuItem = EditMenuItemRef;
 
+/**
+ * @event update:open - The bar opened or closed. Also fires while open, when the selection changes.
+ * @slot default - Area whose text can be selected.
+ * @slot icon - Icon before the label of an action. Actions behind the chevron show only their label.
+ */
 export const MkEditMenu = defineComponent({
   name: 'MkEditMenu',
   inheritAttrs: false,
@@ -439,6 +455,9 @@ export const MkEditMenu = defineComponent({
 
 export type VueListIndexItem = ListIndexItem;
 
+/**
+ * @event select - An entry is under the pointer or was reached by keyboard. Receives its `id`.
+ */
 export const MkListIndex = defineComponent({
   name: 'MkListIndex',
   props: {
@@ -446,6 +465,7 @@ export const MkListIndex = defineComponent({
     items: { type: Array as PropType<readonly VueListIndexItem[]>, required: true },
     /** Currently active entry id. */
     activeId: { type: String, default: undefined },
+    /** Name of the index for screen readers. Defaults to the built-in word for index. */
     ariaLabel: { type: String, default: undefined },
   },
   emits: ['select'],

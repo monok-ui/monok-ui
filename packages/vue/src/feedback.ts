@@ -24,6 +24,9 @@ import { isShown, slotOr } from './internal/render.js';
 
 /* PageControl */
 
+/**
+ * @event update:page - Another page was chosen. Receives its index, counted from 0.
+ */
 export const MkPageControl = defineComponent({
   name: 'MkPageControl',
   inheritAttrs: false,
@@ -90,6 +93,9 @@ export const MkPageControl = defineComponent({
 
 /* PullToRefresh */
 
+/**
+ * @slot default - Scrollable content wrapped by the control.
+ */
 export const MkPullToRefresh = defineComponent({
   name: 'MkPullToRefresh',
   inheritAttrs: false,
@@ -152,6 +158,13 @@ export const MkPullToRefresh = defineComponent({
 
 /* Notification */
 
+/**
+ * @event update:open - The notification timed out or was dismissed by swiping up. Always sends `false`.
+ * @slot icon - Icon at the start of the banner.
+ * @slot title - Headline, in place of the `title` prop.
+ * @slot time - Small timestamp at the end of the title row, in place of the `time` prop.
+ * @slot description - Message under the title, in place of the `description` prop.
+ */
 export const MkNotification = defineComponent({
   name: 'MkNotification',
   inheritAttrs: false,

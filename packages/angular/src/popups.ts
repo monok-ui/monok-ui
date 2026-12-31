@@ -54,7 +54,9 @@ export abstract class TriggeredComponent<TSnapshot, TEvent, TProps> extends Mach
 > {
   /** Open state. Use with `[(open)]`. */
   @Input() open?: boolean;
+  /** Opens it on first render. */
   @Input({ transform: booleanAttribute }) defaultOpen = false;
+  /** Fires when it opens or closes. */
   @Output() readonly openChange = new EventEmitter<boolean>();
 
   @ContentChild(MkTriggerDirective) protected trigger?: MkTriggerDirective;
@@ -80,6 +82,7 @@ export abstract class TriggeredComponent<TSnapshot, TEvent, TProps> extends Mach
 }
 
 export interface MkMenuItem extends MenuItemSpec {
+  /** Can be omitted. Use `separator`, `label`, or `submenu` entries to organize actions. */
   type?: 'item';
   /** Keyboard hint after the label. Display only. */
   shortcut?: string;
@@ -132,6 +135,10 @@ export const MENU_ROWS = `
   }
 `;
 
+/**
+ * @slot mkTrigger - Button that opens the menu: `<button mkTrigger>`.
+ * @slot {{ item: MkMenuItem | MkMenuSubmenu }} icon - Icon before the label of an item.
+ */
 @Component({
   selector: 'mk-dropdown-menu',
   standalone: true,
@@ -156,6 +163,7 @@ export class MkDropdownMenuComponent extends TriggeredComponent<MenuSnapshot, Me
   @Input() align: FloatingAlign = 'start';
   /** Gap between trigger and menu, in pixels. */
   @Input({ transform: numberAttribute }) sideOffset = 6;
+  /** Fires with the chosen item, after its own `onSelect`. */
   @Output() readonly select = new EventEmitter<MkMenuItem>();
 
   @ViewChild('menu') private menu?: ElementRef<HTMLElement>;
@@ -244,6 +252,10 @@ export class MkDropdownMenuComponent extends TriggeredComponent<MenuSnapshot, Me
   }
 }
 
+/**
+ * @slot mkTrigger - Button that opens the popover: `<button mkTrigger>`.
+ * @slot {{ close: () => void }} content - Content of the popover, created each time it opens.
+ */
 @Component({
   selector: 'mk-popover',
   standalone: true,
@@ -275,6 +287,7 @@ export class MkPopoverComponent extends TriggeredComponent<
   @Input({ transform: numberAttribute }) sideOffset = 8;
   /** Returns the element to focus on open. Defaults to the first focusable element. */
   @Input() initialFocus?: () => HTMLElement | null | undefined;
+  /** Name of the popover for screen readers. Without it, the trigger names the popover. */
   @Input('aria-label') ariaLabel?: string;
 
   protected readonly scope = 'popover';
@@ -351,6 +364,11 @@ export const DIALOG_FOOTER = `
           }
 `;
 
+/**
+ * @slot mkTrigger - Optional button that opens it: `<button mkTrigger>`.
+ * @slot {{ close: () => void }} content - Content under the description, created each time it opens.
+ * @slot {{ close: () => void }} footer - Action row at the bottom.
+ */
 @Component({
   selector: 'mk-dialog',
   standalone: true,
@@ -381,6 +399,7 @@ export class MkDialogComponent extends TriggeredComponent<DialogSnapshot, Dialog
   @Input() presenceMode: PresenceMode = 'immediate';
   /** Returns the element to focus on open. Defaults to the first focusable element. */
   @Input() initialFocus?: (panel: HTMLElement) => HTMLElement | null | undefined;
+  /** Name for screen readers when there is no `title`. */
   @Input('aria-label') ariaLabel?: string;
   /** Fires when something asks the dialog to close, with the reason. */
   @Output() readonly closed = new EventEmitter<DialogDismissReason>();

@@ -12,6 +12,7 @@ import {
   type DialogDismissReason,
 } from '@monok-ui/core';
 import { hiddenFromReaders } from './internal/accessibility.js';
+import { asText } from './internal/text.js';
 import { CrossIcon } from './internal/icons.js';
 import { useLook } from './internal/look.js';
 import { getAnimatedView, useEntrance, usePan, usePosition } from './internal/motion.js';
@@ -62,11 +63,7 @@ export function Chip({
       {hasIcon ? (
         <View style={{ width: 16, height: 16, alignItems: 'center', justifyContent: 'center' }}>{icon}</View>
       ) : null}
-      {typeof children === 'string' || typeof children === 'number' ? (
-        <Text style={{ fontSize: 14, lineHeight: 20, fontWeight: '500', color: tint }}>{children}</Text>
-      ) : (
-        children
-      )}
+      {asText(children, { fontSize: 14, lineHeight: 20, fontWeight: '500', color: tint })}
     </>
   );
 

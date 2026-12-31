@@ -108,6 +108,10 @@ export interface MkTipProps {
   inline?: boolean;
 }
 
+/**
+ * @slot icon - Icon before the text.
+ * @slot target - The element the tip points at. A tap on it opens or closes the tip. Unused with `inline`.
+ */
 const props = withDefaults(defineProps<MkTipProps>(), {
   title: undefined,
   description: undefined,
@@ -119,7 +123,9 @@ const props = withDefaults(defineProps<MkTipProps>(), {
 });
 
 const emit = defineEmits<{
+  /** The tip opened or closed. */
   (e: 'update:open', open: boolean): void;
+  /** An action was tapped. Fires after its own `onSelect`. The tip stays open. */
   (e: 'action', id: string): void;
 }>();
 

@@ -23,6 +23,9 @@ import { isShown, slotOr } from './internal/render.js';
 
 export type { MessageFrom };
 
+/**
+ * @slot default - The messages, as `MkMessage`.
+ */
 export const MkMessageList = defineComponent({
   name: 'MkMessageList',
   inheritAttrs: false,
@@ -80,6 +83,10 @@ export const MkMessageList = defineComponent({
   },
 });
 
+/**
+ * @slot avatar - Picture or text beside the bubble, in place of the `avatar` prop.
+ * @slot default - Bubble content.
+ */
 export const MkMessage = defineComponent({
   name: 'MkMessage',
   inheritAttrs: false,
@@ -136,6 +143,12 @@ const sendArrowIcon = () =>
     [h('path', { d: 'M8 12.5v-9m-4 4 4-4 4 4' })]
   );
 
+/**
+ * @event update:modelValue - The draft text changed. Does not fire when sending empties the field.
+ * @event send - The send button or Enter was pressed. Receives the text. With `v-model`, empty it yourself.
+ * @slot leading - Control before the text field.
+ * @slot trailing - Control after the text field.
+ */
 export const MkMessageBar = defineComponent({
   name: 'MkMessageBar',
   inheritAttrs: false,

@@ -119,6 +119,12 @@ export interface MkNotificationProps {
   durationMs?: number;
 }
 
+/**
+ * @slot icon - Icon at the start of the banner.
+ * @slot title - Headline in place of `title`.
+ * @slot time - Text in place of `time`, at the end of the title row.
+ * @slot description - Message in place of `description`.
+ */
 const props = withDefaults(defineProps<MkNotificationProps>(), {
   open: undefined,
   defaultOpen: false,
@@ -130,6 +136,7 @@ const props = withDefaults(defineProps<MkNotificationProps>(), {
 });
 
 const emit = defineEmits<{
+  /** The notification closed, after `durationMs`, on a swipe up or with its close button. */
   (e: 'update:open', open: boolean): void;
 }>();
 

@@ -70,7 +70,10 @@ const props = withDefaults(defineProps<MkStepperProps>(), {
   label: undefined,
 });
 
-const emit = defineEmits<{ (e: 'select', index: number, value: string): void }>();
+const emit = defineEmits<{
+  /** A step was tapped. Fires only with `interactive`, and not for a disabled step. */
+  (e: 'select', index: number, value: string): void
+}>();
 
 const stepState = (index: number) =>
   index < props.current ? 'complete' : index === props.current ? 'current' : 'upcoming';

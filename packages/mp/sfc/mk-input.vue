@@ -39,21 +39,29 @@ export interface MkInputProps {
   modelValue?: string;
   /** Initial text without `v-model`. */
   defaultValue?: string;
+  /** Visible label above the field. Also its name for screen readers. */
   label?: string;
+  /** Help text below the field. */
   description?: string;
   /** Error text below the field. Also marks the field invalid. */
   error?: string;
+  /** Shown while the field is empty. */
   placeholder?: string;
   /** Keyboard: `text`, `number`, `digit` or `idcard`. */
   type?: string;
+  /** Hides the characters, for passwords. */
   password?: boolean;
+  /** Blocks the field. */
   disabled?: boolean;
   /** Shows a clear button once the field has text. */
   clearable?: boolean;
   /** Most characters allowed. `-1` means no limit. */
   maxLength?: number;
+  /** Field name for form submission, passed to the native `input`. */
   name?: string;
+  /** Confirm key of the keyboard: `send`, `search`, `next`, `go` or `done`. */
   confirmType?: string;
+  /** Name for screen readers when there is no `label`. */
   ariaLabel?: string;
 }
 
@@ -74,8 +82,11 @@ const props = withDefaults(defineProps<MkInputProps>(), {
   ariaLabel: undefined,
 });
 const emit = defineEmits<{
+  /** The text changed, by typing or with the clear button. */
   (e: 'update:modelValue', value: string): void;
+  /** The field lost focus. */
   (e: 'blur'): void;
+  /** The confirm key of the keyboard was pressed. */
   (e: 'confirm', value: string): void;
 }>();
 

@@ -69,7 +69,9 @@ const props = withDefaults(defineProps<MkRadioGroupProps>(), {
 });
 
 const emit = defineEmits<{
+  /** Another option was selected. */
   (e: 'update:modelValue', value: string): void;
+  /** Fires together with `update:modelValue`, for use without `v-model`. */
   (e: 'change', value: string): void;
 }>();
 
@@ -78,6 +80,7 @@ const { snapshot, send } = useMachine(createRadioGroupMachine, () => ({
   defaultValue: props.defaultValue,
   items: props.items.map(({ value, disabled }) => ({ value, disabled })),
   disabled: props.disabled,
+  autoSelect: false,
   onValueChange: (value: string) => {
     emit('update:modelValue', value);
     emit('change', value);

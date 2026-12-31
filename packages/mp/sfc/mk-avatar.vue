@@ -54,7 +54,12 @@ const props = withDefaults(defineProps<MkAvatarProps>(), {
   status: '',
 });
 
-const emit = defineEmits<{ (e: 'click'): void; (e: 'error'): void }>();
+const emit = defineEmits<{
+  /** The avatar was tapped. */
+  (e: 'click'): void;
+  /** The image failed to load. The initials take its place. */
+  (e: 'error'): void
+}>();
 
 const failed = ref(false);
 watch(() => props.src, () => {

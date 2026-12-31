@@ -18,6 +18,14 @@ function parseCheckboxState(raw: string | null): MonokCheckboxState {
  * Tier-2 Light DOM Web Component enhancer for `<mk-wc-checkbox>`.
  * Supports tri-state (`checked`, `unchecked`, `indeterminate`), controlled and uncontrolled
  * modes, and never clears, moves, wraps, or removes framework-owned child DOM nodes.
+ *
+ * @attr {boolean} default-checked - Checks it at the start. It then keeps its own state.
+ * @attr {boolean | 'indeterminate'} checked - Sets the state from outside. It then changes only when you change this attribute.
+ * @attr {boolean} indeterminate - Shows a dash, for a parent whose children are only partly checked.
+ * @attr {boolean} disabled - Blocks the checkbox and takes it out of the keyboard order.
+ * @fires {MonokCheckboxChangeDetail} mk-change - The state changed, or should change when you set `checked` yourself.
+ * @part indicator - The mark inside the box, such as a check or a dash. Style it by its `data-state`.
+ * @method {() => boolean | 'indeterminate'} toggle - Checks or unchecks it, like a press.
  */
 export class MonokCheckboxElement extends SafeHTMLElement {
   static get observedAttributes(): string[] {

@@ -41,9 +41,12 @@ export interface MkContextMenuProps {
   disabled?: boolean;
 }
 
+/** @slot default - The area that opens the menu on a long press. */
 const props = withDefaults(defineProps<MkContextMenuProps>(), { label: '', disabled: false });
 const emit = defineEmits<{
+  /** An action was chosen. The menu closes by itself. */
   (e: 'select', id: string): void;
+  /** The menu opened or closed. */
   (e: 'open-change', open: boolean): void;
 }>();
 

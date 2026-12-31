@@ -37,13 +37,21 @@ import { MkPopoverComponent } from './popups.js';
 /* ReorderList */
 
 export interface MkReorderListItem {
+  /** Identifies the row. */
   id: string;
+  /** Main text of the row. */
   label: string;
+  /** Smaller text under the label. */
   description?: string;
+  /** Text at the start, such as an emoji. For a real icon, use the `item` template. */
   icon?: string;
+  /** Shows the row, but it cannot be moved. */
   disabled?: boolean;
 }
 
+/**
+ * @slot {{ item: MkReorderListItem; index: number }} item - Content of a row, in place of its icon and texts.
+ */
 @Component({
   selector: 'mk-reorder-list',
   standalone: true,
@@ -116,6 +124,7 @@ export class MkReorderListComponent
   @Input({ transform: booleanAttribute }) disabled = false;
   /** Accessible name for the list. */
   @Input('aria-label') ariaLabel?: string;
+  /** Fires with all ids in their new order after a drag, a keyboard drop, or a press on an arrow button. */
   @Output() readonly reorder = new EventEmitter<string[]>();
 
   @ViewChild('listEl') private listRef?: ElementRef<HTMLElement>;
@@ -226,6 +235,7 @@ export class MkColorWellComponent implements OnChanges {
   @Input() swatches: readonly string[] = DEFAULT_COLOR_SWATCHES;
   /** Disables opening the picker. */
   @Input({ transform: booleanAttribute }) disabled = false;
+  /** Fires with the color as an uppercase `#RRGGBB` string when the user picks another one. */
   @Output() readonly valueChange = new EventEmitter<string>();
 
   private readonly i18n = inject(MONOK_I18N);

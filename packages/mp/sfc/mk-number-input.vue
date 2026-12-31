@@ -56,13 +56,13 @@ export interface MkNumberInputProps {
   precision?: number;
   /** Visible field label. */
   label?: string;
-  /** Helper text below the label. */
+  /** Help text below the field. */
   description?: string;
   /** Error message below the field. */
   error?: string;
   /** Disables editing and buttons. */
   disabled?: boolean;
-  /** Prevents changes while staying focusable. */
+  /** Blocks changes, by typing and with the buttons. The field cannot be focused. */
   readOnly?: boolean;
   /** Accessible name when `label` is omitted. */
   ariaLabel?: string;
@@ -84,7 +84,9 @@ const props = withDefaults(defineProps<MkNumberInputProps>(), {
 });
 
 const emit = defineEmits<{
+  /** The number changed: after a step, on the confirm key, or when the field loses focus. */
   (e: 'update:modelValue', value: number): void;
+  /** Fires together with `update:modelValue`, for use without `v-model`. */
   (e: 'change', value: number): void;
 }>();
 

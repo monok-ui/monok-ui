@@ -25,5 +25,11 @@ export interface MkEmptyStateProps {
   headingLevel?: number;
 }
 
+/**
+ * @slot icon - Decorative icon above the title.
+ * @slot title - Heading in place of `title`.
+ * @slot description - Text in place of `description`.
+ * @slot action - Action below the text, such as a button to create something.
+ */
 withDefaults(defineProps<MkEmptyStateProps>(), { description: '', headingLevel: 3 });
 </script>

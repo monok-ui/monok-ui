@@ -1,6 +1,7 @@
 import React, { Children, cloneElement, isValidElement, useCallback, useEffect, useRef, useState, type ReactElement, type ReactNode } from 'react';
 import type { NativeStyle } from './design.js';
 import { SendArrowIcon } from './internal/icons.js';
+import { asText } from './internal/text.js';
 import { useLook } from './internal/look.js';
 import { getAnimatedView } from './internal/motion.js';
 import { Bar, useKeyboardHeight } from './internal/popup.js';
@@ -122,13 +123,7 @@ export function Message({
             maxWidth: '100%',
           }}
         >
-          {typeof children === 'string' || typeof children === 'number' ? (
-            <Text style={{ ...look.type.body, color: isMe ? look.colors.onAction : look.colors.onBubble }}>
-              {children}
-            </Text>
-          ) : (
-            children
-          )}
+          {asText(children, { ...look.type.body, color: isMe ? look.colors.onAction : look.colors.onBubble })}
         </View>
         {showMeta ? (
           <View

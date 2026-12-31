@@ -51,6 +51,7 @@ export interface MkPullToRefreshProps {
   height?: string;
 }
 
+/** @slot default - Content that can be pulled down. It scrolls inside the control, so set `height`. */
 const props = withDefaults(defineProps<MkPullToRefreshProps>(), {
   disabled: false,
   height: '320px',

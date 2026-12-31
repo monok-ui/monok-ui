@@ -5,6 +5,13 @@ import type { SolidButtonSize, SolidButtonVariant } from '@monok-ui/design-sculp
 import { isShown, slotOr } from './internal/render.js';
 import { useMachine } from './use-machine.js';
 
+/**
+ * @event press - The button was pressed. Fires before `action` runs, and never while disabled or loading.
+ * @event complete - The `action` promise resolved. Receives the number of the press, counted from 1.
+ * @slot default - Label of the button.
+ * @slot loading - Replaces the label while loading, in place of the `loadingLabel` prop.
+ * @slot done - Shown in place of the `doneLabel` prop. Has no effect when that prop is not set.
+ */
 export const MkButton = defineComponent({
   name: 'MkButton',
   inheritAttrs: false,

@@ -31,7 +31,11 @@ export function useMessages(): () => MonokMessages {
   return () => translator().messages;
 }
 
-/** Supplies the built-in text (placeholders, close buttons) in the reader's language. */
+/**
+ * Supplies the built-in text (placeholders, close buttons) in the reader's language.
+ *
+ * @slot default - The part of the app that uses this language.
+ */
 export const MonokI18nProvider = defineComponent({
   name: 'MonokI18nProvider',
   props: {

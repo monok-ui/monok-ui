@@ -178,7 +178,8 @@ export function createSwipeActionsControl(config: {
   let stopOutsideListener = () => {};
   let registeredScope: Element | null = null;
 
-  const isRtl = () => (rootEl ? getComputedStyle(rootEl).direction === 'rtl' : false);
+  // Rendering on a server has no window, and no direction to read yet.
+  const isRtl = () => rootEl?.ownerDocument.defaultView?.getComputedStyle?.(rootEl).direction === 'rtl';
 
   const sideWidth = (side: SwipeActionsSide): number => {
     const items = side === 'leading' ? view.leading : view.trailing;

@@ -43,9 +43,14 @@ export interface MkAlertDialogProps {
   action?: () => void | Promise<void>;
   /** Open state. Use with `v-model:open`. */
   open?: boolean;
+  /** Opens the question on first render. */
   defaultOpen?: boolean;
 }
 
+/**
+ * @slot trigger - Button that opens the question.
+ * @slot default - More content under the description.
+ */
 const props = withDefaults(defineProps<MkAlertDialogProps>(), {
   description: '',
   confirmLabel: '',
@@ -56,8 +61,11 @@ const props = withDefaults(defineProps<MkAlertDialogProps>(), {
   defaultOpen: false,
 });
 const emit = defineEmits<{
+  /** The question opened or closed. */
   (e: 'update:open', open: boolean): void;
+  /** Fires with `update:open`. The reason is `close-trigger` on cancel and `programmatic` on confirm. */
   (e: 'open-change', open: boolean, reason?: string): void;
+  /** The confirm button was tapped. Fires before `action` runs. */
   (e: 'confirm'): void;
   /** `action` threw or rejected. The question stays open. */
   (e: 'error', error: unknown): void;

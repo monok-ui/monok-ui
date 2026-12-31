@@ -38,11 +38,17 @@ export interface MkDialogProps {
   description?: string;
   /** `sheet` attaches the panel to the bottom edge. */
   presentation?: 'dialog' | 'sheet';
+  /** Shows the close button in the corner. */
   closeButton?: boolean;
   /** Closes on a tap outside. */
   closeOnBackdrop?: boolean;
 }
 
+/**
+ * @slot trigger - Button that opens the dialog.
+ * @slot default - Body of the dialog, under the title and description.
+ * @slot footer - Action row at the bottom.
+ */
 const props = withDefaults(defineProps<MkDialogProps>(), {
   open: undefined,
   description: '',
@@ -51,7 +57,9 @@ const props = withDefaults(defineProps<MkDialogProps>(), {
   closeOnBackdrop: true,
 });
 const emit = defineEmits<{
+  /** The dialog opened or closed. */
   (e: 'update:open', open: boolean): void;
+  /** Fires with `update:open`. The reason for closing is `backdrop` or `close-trigger`. */
   (e: 'open-change', open: boolean, reason?: string): void;
 }>();
 

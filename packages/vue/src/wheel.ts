@@ -28,10 +28,14 @@ import { useTranslator } from './i18n.js';
 
 export type { WheelColumn, WheelDatePickerMode, WheelItem, WheelValue };
 
+/**
+ * @event update:modelValue - A column changed. Receives the values of all columns.
+ */
 export const MkWheelPicker = defineComponent({
   name: 'MkWheelPicker',
   inheritAttrs: false,
   props: {
+    /** Id of the picker. The ids of its options start with it. */
     id: { type: String, default: undefined },
     /** Column definitions displayed side by side. */
     columns: { type: Array as PropType<readonly WheelColumn[]>, required: true },
@@ -147,6 +151,9 @@ export const MkWheelPicker = defineComponent({
   },
 });
 
+/**
+ * @event update:modelValue - Another date or time was chosen. Receives it in the ISO format of `mode`.
+ */
 export const MkWheelDatePicker = defineComponent({
   name: 'MkWheelDatePicker',
   inheritAttrs: false,

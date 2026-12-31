@@ -64,6 +64,7 @@ export interface MkFileUploadProps {
    * Without it WeChat offers files from chats, and a browser its file dialog.
    */
   pick?: (options: { count: number }) => MkUploadFile[] | Promise<MkUploadFile[]>;
+  /** Visible label above the field. Also its name for screen readers. */
   label?: string;
   /** Help text. */
   description?: string;
@@ -71,10 +72,13 @@ export interface MkFileUploadProps {
   error?: string;
   /** Marks the field invalid without an error message. */
   invalid?: boolean;
+  /** Blocks choosing and removing files. */
   disabled?: boolean;
+  /** Name for screen readers when there is no `label`. */
   ariaLabel?: string;
 }
 
+/** @slot default - Content of the area that opens the picker, in place of the built-in prompt. */
 const props = withDefaults(defineProps<MkFileUploadProps>(), {
   accept: undefined,
   maxSize: undefined,

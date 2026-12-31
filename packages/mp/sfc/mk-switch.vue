@@ -28,16 +28,21 @@ const props = defineProps({
   modelValue: { type: Boolean, default: undefined },
   /** Initial state without `v-model`. */
   defaultChecked: { type: Boolean, default: false },
+  /** Tappable label beside the switch. */
   label: { type: String, default: '' },
   /** Help text below the label. */
   description: { type: String, default: '' },
+  /** Blocks the switch. */
   disabled: { type: Boolean, default: false },
   /** Keeps the state visible but fixed. */
   readOnly: { type: Boolean, default: false },
+  /** Name for screen readers when there is no `label`. */
   ariaLabel: { type: String, default: undefined },
 });
 const emit = defineEmits<{
+  /** The switch was turned on or off. */
   (e: 'update:modelValue', checked: boolean): void;
+  /** Fires together with `update:modelValue`, for use without `v-model`. */
   (e: 'change', checked: boolean): void;
 }>();
 

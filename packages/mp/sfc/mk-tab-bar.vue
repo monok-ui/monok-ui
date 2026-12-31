@@ -66,14 +66,18 @@ export interface MkTabBarProps {
   defaultValue?: string;
   /** Fixes the bar to the bottom of the screen. */
   fixed?: boolean;
-  /** Makes the bar small while the page scrolls down. */
+  /** Lets `minimized` make the bar small. The bar does not follow the scrolling by itself. */
   minimizeOnScroll?: boolean;
-  /** Controlled minimized state for scroll-driven shrinking. */
+  /** Makes the bar small while `minimizeOnScroll` is on. Set it from `onPageScroll` of the page. */
   minimized?: boolean;
   /** Accessible name for the navigation bar. */
   ariaLabel?: string;
 }
 
+/**
+ * @slot icon - Icon of each tab. Use `item.value` to pick it.
+ * @slot action - A button of its own beside the bar, such as search.
+ */
 const props = withDefaults(defineProps<MkTabBarProps>(), {
   modelValue: undefined,
   defaultValue: undefined,
@@ -84,7 +88,9 @@ const props = withDefaults(defineProps<MkTabBarProps>(), {
 });
 
 const emit = defineEmits<{
+  /** Another tab was chosen, by a tap or a drag. The bar does not open `href`, so do that here. */
   (e: 'update:modelValue', value: string): void;
+  /** The chosen tab was tapped again, or a drag ended on it. Usually used to scroll up. */
   (e: 'reselect', value: string): void;
 }>();
 

@@ -39,7 +39,7 @@ export interface MkPinInputProps {
   mask?: boolean;
   /** Disables all cells. */
   disabled?: boolean;
-  /** Visible label for the code input. */
+  /** Name of the field for screen readers. It is not shown, so write a visible label yourself. */
   label?: string;
   /** Accessible name when `label` is omitted. */
   ariaLabel?: string;
@@ -57,7 +57,9 @@ const props = withDefaults(defineProps<MkPinInputProps>(), {
 });
 
 const emit = defineEmits<{
+  /** The characters changed, by typing, pasting or deleting. */
   (e: 'update:modelValue', value: string): void;
+  /** All characters are filled in. Fires again when one of them is replaced. */
   (e: 'complete', value: string): void;
 }>();
 

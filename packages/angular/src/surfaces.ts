@@ -59,6 +59,7 @@ export class MkListComponent {
   @Input() footer?: string;
   /** Puts the rows on a card with round corners. Otherwise they reach both edges. */
   @Input({ transform: booleanAttribute }) inset = true;
+  /** Name of the list for screen readers, in place of `header`. */
   @Input('aria-label') ariaLabel?: string;
 
   private readonly id = `mk-list-${(sequence += 1)}`;
@@ -66,7 +67,12 @@ export class MkListComponent {
     connectList({ id: this.id, hasHeader: Boolean(this.header), label: this.ariaLabel, inset: this.inset });
 }
 
-/** Goes on an `<li>`, so that the list stays a real one: `<li mk-list-item title="Wi-Fi"></li>`. */
+/**
+ * Goes on an `<li>`, so that the list stays a real one: `<li mk-list-item title="Wi-Fi"></li>`.
+ *
+ * @slot action - A control at the end, such as a switch.
+ * @slot icon - Icon or picture at the start.
+ */
 @Component({
   selector: 'li[mk-list-item]',
   standalone: true,
@@ -119,7 +125,9 @@ export class MkListItemComponent implements OnDestroy {
   @Input({ transform: booleanAttribute }) selected = false;
   /** Colors the title as a warning. */
   @Input({ transform: booleanAttribute }) destructive = false;
+  /** Shows the row, but it cannot be pressed. */
   @Input({ transform: booleanAttribute }) disabled = false;
+  /** Fires when the row is pressed. Needs `pressable` or `href`. */
   @Output() readonly press = new EventEmitter<void>();
 
   @ContentChildren(MkSlotDirective) private slots?: QueryList<MkSlotDirective>;
@@ -144,7 +152,9 @@ export class MkListItemComponent implements OnDestroy {
 /* Sidebar */
 
 export interface MkSidebarItem {
+  /** Identifies the row. */
   value: string;
+  /** Text of the row. */
   label: string;
   /** Shows the template `<ng-template mkSlot="icon" let-item="item">` at the start. */
   icon?: boolean;
@@ -152,12 +162,14 @@ export interface MkSidebarItem {
   badge?: string | number;
   /** Address of the page. The row is then a link. */
   href?: string;
+  /** Shows the row, but it cannot be chosen. */
   disabled?: boolean;
 }
 
 export interface MkSidebarGroup {
   /** Heading of the group. */
   label?: string;
+  /** Rows in order. */
   items: readonly MkSidebarItem[];
   /** Lets the heading fold the group. */
   collapsible?: boolean;
@@ -165,6 +177,11 @@ export interface MkSidebarGroup {
   defaultCollapsed?: boolean;
 }
 
+/**
+ * @slot header - Stays above the rows.
+ * @slot footer - Stays below the rows.
+ * @slot {{ item: MkSidebarItem }} icon - Icon at the start of a row whose item sets `icon`.
+ */
 @Component({
   selector: 'mk-sidebar',
   standalone: true,
@@ -234,7 +251,12 @@ export class MkSidebarComponent implements OnInit, OnChanges, AfterViewInit, OnD
   @Input({ transform: booleanAttribute }) defaultOpen = true;
   /** Side of the content it is on. */
   @Input() side: 'start' | 'end' = 'start';
+  /** Fires with the value of the row the user chose. */
   @Output() readonly valueChange = new EventEmitter<string>();
+  /**
+   * Fires with `false` when the sidebar closes itself: on a small screen, after a choice, a press outside or
+   * Escape. Opening it is up to you.
+   */
   @Output() readonly openChange = new EventEmitter<boolean>();
 
   @ContentChildren(MkSlotDirective) private slots?: QueryList<MkSlotDirective>;

@@ -5,10 +5,20 @@ import { useMessages } from './i18n.js';
 import { fieldMessages, isShown, slotOr } from './internal/render.js';
 import { useMachine } from './use-machine.js';
 
+/**
+ * @event update:modelValue - The text changed, by typing or with the clear button.
+ * @event clear - The field was emptied with the clear button or Escape.
+ * @slot label - Visible label, in place of the `label` prop.
+ * @slot description - Help text below the field, in place of the `description` prop.
+ * @slot error - Error text below the field, in place of the `error` prop. Also marks the field invalid.
+ * @slot start - Content before the text, such as an icon.
+ * @slot end - Content after the text, such as a unit.
+ */
 export const MkInput = defineComponent({
   name: 'MkInput',
   inheritAttrs: false,
   props: {
+    /** Id of the field. Generated when left out. */
     id: { type: String, default: undefined },
     /** Text of the field. Use with `v-model`. */
     modelValue: { type: String, default: undefined },
@@ -22,14 +32,21 @@ export const MkInput = defineComponent({
     error: { type: String, default: undefined },
     /** Marks the field invalid without an error message. */
     invalid: { type: Boolean, default: false },
+    /** Text shown while the field is empty. */
     placeholder: { type: String, default: undefined },
+    /** Field name for form submission. */
     name: { type: String, default: undefined },
+    /** Type of the native field, such as `email` or `password`. */
     type: { type: String, default: 'text' },
+    /** Blocks the field. */
     disabled: { type: Boolean, default: false },
+    /** Keeps the text visible but fixed. */
     readOnly: { type: Boolean, default: false },
+    /** Blocks form submission while the field is empty. */
     required: { type: Boolean, default: false },
     /** Shows a clear button once the field has text. Escape clears it too. */
     clearable: { type: Boolean, default: false },
+    /** Longest text allowed, in characters. */
     maxLength: { type: Number, default: undefined },
     /** Text of the clear button. */
     clearLabel: { type: String, default: undefined },
@@ -46,7 +63,7 @@ export const MkInput = defineComponent({
       disabled: props.disabled,
       readOnly: props.readOnly,
       required: props.required,
-      invalid: props.invalid || Boolean(props.error),
+      invalid: props.invalid || isShown(slotOr(slots.error, props.error)),
       clearable: props.clearable,
       maxLength: props.maxLength,
       onValueChange: (value: string) => emit('update:modelValue', value),

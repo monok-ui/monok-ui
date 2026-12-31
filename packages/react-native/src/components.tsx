@@ -17,6 +17,7 @@ import {
   type SolidButtonVariant,
 } from '@monok-ui/styles/rn';
 import { hiddenFromReaders } from './internal/accessibility.js';
+import { asText } from './internal/text.js';
 import { getAnimatedView, SpringPressable, useSpringStyle } from './internal/motion.js';
 import { Panel, useModal } from './internal/popup.js';
 import { useMonokNative, useRnMachine } from './provider.js';
@@ -28,20 +29,31 @@ function reportUnhandled(error: unknown): void {
 }
 
 export interface NativeButtonProps extends Omit<AsyncActionProps, 'onAction'> {
+  /** Visual weight. Use one `primary` per screen, and `danger` only for what cannot be undone. */
   variant?: SolidButtonVariant;
+  /** Height: 30, 36 or 44 pixels in the default design. `sm` and `md` accept touches 8 pixels around them. */
   size?: SolidButtonSize;
+  /** How long `doneLabel` stays visible, in milliseconds. */
   doneDurationMs?: number;
+  /** Shows the loading text and blocks presses. Overrides the state tracked from `onPress`. */
   loading?: boolean;
+  /** Runs on press. Return a promise and the button shows the loading text until it settles. */
   onPress?: () => void | Promise<void>;
+  /** Label. Plain text gets the style of the button. Next to an icon, put it in your own `Text`. */
   children?: ReactNode;
   /** Replaces the label while loading. */
   loadingLabel?: string;
   /** Shown briefly after the `onPress` promise resolves. */
   doneLabel?: string;
+  /** Name for screen readers, needed when the button shows only an icon. */
   'aria-label'?: string;
+  /** Called after holding for 350 milliseconds. `onPress` then does not run for that touch. */
   onLongPress?: () => void;
+  /** Called when the finger lifts or leaves the button, and when the touch is cancelled. */
   onPressOut?: () => void;
+  /** Called when a mouse pointer enters the button. iOS and Android do not report hover by default. */
   onHoverIn?: () => void;
+  /** Called when a mouse pointer leaves the button. iOS and Android do not report hover by default. */
   onHoverOut?: () => void;
 }
 
@@ -144,19 +156,15 @@ export function Button({
       data-variant={variant}
       style={containerStyle}
     >
-      {typeof content === 'string' || typeof content === 'number' ? (
-        <Text data-part="label" allowFontScaling maxFontSizeMultiplier={1.35} style={textStyle}>
-          {content}
-        </Text>
-      ) : (
-        content
-      )}
+      {asText(content, textStyle, { 'data-part': 'label', allowFontScaling: true, maxFontSizeMultiplier: 1.35 })}
     </SpringPressable>
   );
 }
 
 export interface NativeSwitchProps extends CoreSwitchProps {
+  /** Text next to the switch. A press on it toggles the switch too. */
   label?: string;
+  /** Name for screen readers when there is no visible label. */
   'aria-label'?: string;
 }
 
@@ -234,8 +242,11 @@ export function Switch({ label, 'aria-label': ariaLabel, ...coreProps }: NativeS
 }
 
 export interface NativeSheetProps extends CoreDialogProps {
+  /** Heading at the top of the sheet. */
   title?: string;
+  /** One or two sentences under the title. */
   description?: string;
+  /** How far it has to be dragged down to close, in pixels. Not used with `detents`. */
   dismissThresholdPx?: number;
   /** Lets the sheet be dragged down to close or between detents. */
   draggable?: boolean;
@@ -247,6 +258,7 @@ export interface NativeSheetProps extends CoreDialogProps {
   defaultDetent?: number;
   /** Called with the new position in `detents`. */
   onDetentChange?: (index: number) => void;
+  /** Content under the title and description. */
   children?: ReactNode;
 }
 
@@ -646,11 +658,14 @@ export function Sheet({
 }
 
 export interface NativeTabOption extends TabItemSpec {
+  /** Text of the tab. */
   label: string;
+  /** Panel shown while the tab is selected. Only the selected panel is mounted. */
   content?: ReactNode;
 }
 
 export interface NativeTabsProps extends Omit<CoreTabsProps, 'items'> {
+  /** Tabs in order, each with a label and its panel content. */
   items: NativeTabOption[];
 }
 
@@ -699,7 +714,7 @@ export function Tabs({ items, ...coreProps }: NativeTabsProps) {
       </View>
       {activeItem?.content !== undefined ? (
         <View data-part="panel" data-value={activeItem.value}>
-          {activeItem.content}
+          {asText(activeItem.content, { fontSize: 14, lineHeight: 21, color: tokens.colors.fgPrimary })}
         </View>
       ) : null}
     </View>

@@ -18,13 +18,19 @@ export type DialogDismissReason =
 export type DialogPresentation = 'dialog' | 'sheet';
 
 export interface DialogProps {
+  /** Controlled open state. */
   open?: boolean;
+  /** Opens it on first render. */
   defaultOpen?: boolean;
+  /** Closes on a press outside. When off, a sheet cannot be dragged closed either. On by default. */
   closeOnBackdrop?: boolean;
+  /** Closes on Escape, on platforms that listen for it. Has no effect on the Android back button. */
   closeOnEscape?: boolean;
+  /** `sheet` attaches the panel to the bottom edge. Components that are always a sheet ignore it. */
   presentation?: DialogPresentation;
   /** `'immediate'` collapses enter/exit synchronously; `'animated'` waits for `ENTER_COMPLETE` / `EXIT_COMPLETE`. */
   presenceMode?: PresenceMode;
+  /** Called when it opens or closes, with the reason for closing. */
   onOpenChange?: (open: boolean, reason?: DialogDismissReason) => void;
 }
 

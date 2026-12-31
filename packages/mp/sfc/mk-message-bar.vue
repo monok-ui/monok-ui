@@ -54,6 +54,10 @@ export interface MkMessageBarProps {
   disabled?: boolean;
 }
 
+/**
+ * @slot leading - A control before the field, such as a button to add a photo.
+ * @slot trailing - A control after the field.
+ */
 const props = withDefaults(defineProps<MkMessageBarProps>(), {
   modelValue: undefined,
   defaultValue: '',
@@ -63,7 +67,9 @@ const props = withDefaults(defineProps<MkMessageBarProps>(), {
 });
 
 const emit = defineEmits<{
+  /** The text changed by typing. */
   (e: 'update:modelValue', value: string): void;
+  /** The send button or the send key was pressed. With `v-model` the text stays, so clear it here. */
   (e: 'send', text: string): void;
 }>();
 

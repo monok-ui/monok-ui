@@ -6,13 +6,21 @@ export type CheckedState = boolean | 'indeterminate';
  * Pure Behavior Contract `@monok/checkbox@1`.
  */
 export interface CheckboxProps {
+  /** Controlled state. `indeterminate` shows a dash. */
   checked?: CheckedState;
+  /** Initial state when uncontrolled. */
   defaultChecked?: CheckedState;
+  /** Blocks the checkbox. */
   disabled?: boolean;
+  /** Keeps the state visible but fixed. */
   readOnly?: boolean;
+  /** Blocks form submission until checked. Needs `name`, and does nothing where there are no forms. */
   required?: boolean;
+  /** Field name for form submission. Not used where there are no forms. */
   name?: string;
+  /** Submitted value when checked. Not used where there are no forms. */
   value?: string;
+  /** Called with the new state. */
   onCheckedChange?: (checked: CheckedState) => void;
 }
 

@@ -51,17 +51,23 @@ import MkPopup from './mk-popup.vue';
 const part = usePart();
 
 export interface MkComboboxProps {
+  /** Options to search. `keywords` match without being shown. */
   items: MkOption[];
   /** Chosen value. Use with `v-model`. An empty string means no choice. */
   modelValue?: string;
   /** Initial value without `v-model`. */
   defaultValue?: string;
+  /** Visible label above the field. Also the heading of the open list. */
   label?: string;
+  /** Help text below the field. */
   description?: string;
   /** Error text below the field. Also marks the field invalid. */
   error?: string;
+  /** Text shown before a value is chosen. Defaults to the built-in word for search. */
   placeholder?: string;
+  /** Blocks the field. */
   disabled?: boolean;
+  /** Name for screen readers and heading of the open list when there is no `label`. */
   ariaLabel?: string;
   /** Shown when nothing matches. */
   emptyLabel?: string;
@@ -78,7 +84,9 @@ const props = withDefaults(defineProps<MkComboboxProps>(), {
   ariaLabel: undefined,
 });
 const emit = defineEmits<{
+  /** An option was chosen, or the search text was cleared, which sends an empty string. */
   (e: 'update:modelValue', value: string): void;
+  /** Fires together with `update:modelValue`, for use without `v-model`. */
   (e: 'change', value: string): void;
 }>();
 

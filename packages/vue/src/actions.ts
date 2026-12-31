@@ -46,6 +46,10 @@ function extractText(nodes: VNode[] | undefined): string {
 
 /* Chip */
 
+/**
+ * @slot default - Label of the chip, in place of the `label` prop.
+ * @slot icon - Icon before the label.
+ */
 export const MkChip = defineComponent({
   name: 'MkChip',
   inheritAttrs: false,
@@ -109,6 +113,11 @@ export interface VueSwipeAction extends SwipeActionRef {
   icon?: VNodeChild | (() => VNodeChild);
 }
 
+/**
+ * @event update:open - The row was opened to one side, or closed. Receives the side, or `null`.
+ * @event openChange - Fires together with `update:open`, for use without `v-model:open`.
+ * @slot default - Row content shown at rest.
+ */
 export const MkSwipeActions = defineComponent({
   name: 'MkSwipeActions',
   inheritAttrs: false,
@@ -210,6 +219,12 @@ export const MkSwipeActions = defineComponent({
 
 /* ActionSheet */
 
+/**
+ * @event select - An action was chosen. Fires after its own `onSelect`, with its `id`.
+ * @event update:open - The action sheet opened or closed.
+ * @event openChange - Fires together with `update:open`, with the reason for closing.
+ * @slot trigger - Button that opens the action sheet. Text gets wrapped in a button.
+ */
 export const MkActionSheet = defineComponent({
   name: 'MkActionSheet',
   inheritAttrs: false,

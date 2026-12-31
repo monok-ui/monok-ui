@@ -26,6 +26,7 @@ export interface MkSeparatorProps {
   label?: string;
 }
 
+/** @slot default - Text between the line segments, in place of `label`. */
 const props = withDefaults(defineProps<MkSeparatorProps>(), {
   orientation: 'horizontal',
   decorative: true,

@@ -11,6 +11,7 @@ import {
 } from '@monok-ui/core';
 import { Spinner } from './display.js';
 import { CheckIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon, SortIcon } from './internal/icons.js';
+import { asText } from './internal/text.js';
 import { useLook } from './internal/look.js';
 import { Checkbox } from './primitives.js';
 import { useMonokNative, useRnMachine } from './provider.js';
@@ -808,11 +809,7 @@ export function Accordion({
             </Pressable>
             {open ? (
               <View data-part="content" style={{ paddingHorizontal: 16, paddingBottom: 14 }}>
-                {typeof item.content === 'string' ? (
-                  <Text style={look.type.callout}>{item.content}</Text>
-                ) : (
-                  item.content
-                )}
+                {asText(item.content, look.type.callout)}
               </View>
             ) : null}
           </View>

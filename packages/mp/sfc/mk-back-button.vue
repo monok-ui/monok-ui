@@ -35,7 +35,10 @@ const props = withDefaults(defineProps<MkBackButtonProps>(), {
   href: undefined,
 });
 
-const emit = defineEmits<{ (e: 'press'): void }>();
+const emit = defineEmits<{
+  /** The button was tapped. It does not navigate by itself, so call `uni.navigateBack()` here. */
+  (e: 'press'): void
+}>();
 
 const resolvedLabel = computed(() => props.label ?? theme.value.messages.back);
 const isIconOnly = computed(() => props.iconOnly ?? props.label === undefined);
