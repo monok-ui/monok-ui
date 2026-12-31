@@ -88,7 +88,7 @@ pnpm run verify        # Run all 7 mechanical verification gates (notes, links, 
 
 ## Standing Orders, Architecture & Decision Memory
 
-- [`AGENTS.md`](./AGENTS.md) — Concise standing orders, architectural invariants, runtime rules, and scope boundaries
+- [`AGENTS.md`](./AGENTS.md) — Standing orders: architectural invariants, runtime rules, and working rules
 - [`.agents/notes/README.md`](./.agents/notes/README.md) — Lifecycle-encoded engineering decision memory (`proposed/`, `implemented/`, `rejected/`, `archived/`)
 - [`docs/defensive-patterns/README.md`](./docs/defensive-patterns/README.md) — Hard-won runtime, SSR, mini-program, RN, and registry gotchas
 - [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) — 6-layer open component marketplace architecture, two-tier framework matrix, and AI-native layer

@@ -4,7 +4,7 @@ Welcome! **Monok UI** is a 100% MIT-licensed, AI-native, open-source cross-platf
 
 ## Before You Contribute
 
-- Read [`AGENTS.md`](./AGENTS.md) for non-negotiable architectural invariants and scope boundaries (**charts/data-viz engines and rich-text WYSIWYG editors are explicitly out of scope**).
+- Read [`AGENTS.md`](./AGENTS.md) for the rules and [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) for the architecture and scope (**charts/data-viz engines and rich-text WYSIWYG editors are explicitly out of scope**).
 - Read [`skills/monok-author/SKILL.md`](./skills/monok-author/SKILL.md) when adding a component or Design Pack.
 - Check [`docs/defensive-patterns/README.md`](./docs/defensive-patterns/README.md) for hard-won runtime, IME, SSR, mini-program, and native gotchas.
 
@@ -14,7 +14,7 @@ Welcome! **Monok UI** is a 100% MIT-licensed, AI-native, open-source cross-platf
 2. Keep `@monok-ui/core` strictly zero-DOM (`lib: ["ES2022"]`) with memoized derived arrays inside `projectSnapshot`.
 3. Scope every Design Pack under `[data-mk-design="<design>"]` with `--mk-<design>-*` tokens; enforce WCAG 2.1 AA `>= 4.5:1` on interactive surfaces.
 4. Keep every marketplace manifest `license: "MIT"`, zero install scripts, safe relative paths, and accurate `package.name` / `package.subpath`.
-5. Run the full local verification suite before opening a PR:
+5. Before opening a PR, run the checks your change affects. CI runs all of these:
 
 ```sh
 pnpm run build
