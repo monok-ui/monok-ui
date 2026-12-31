@@ -1,9 +1,9 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 const design = process.env.MONOK_DESIGN ?? 'solid';
 
-async function openScene(page: Page, scene: string): Promise<void> {
-  await page.goto(`/#/pages/index/index?scene=${scene}&design=${design}`);
+async function openScene(page: Page, scene: string, query = ''): Promise<void> {
+  await page.goto(`/#/pages/index/index?scene=${scene}&design=${design}${query}`);
   await expect(page.getByTestId('scene')).toBeVisible();
 }
 
@@ -46,6 +46,121 @@ test('TabBar switches tabs and reselects active tab', async ({ page }) => {
   await page.getByRole('tab', { name: 'Search' }).tap();
   await expect(log(page)).toHaveText('re:search');
 });
+
+/* The shapes of TabBar. The same checks for the web are in tab-bars.spec.ts. */
+
+const tabBarShapes = ['line', 'swap', 'expand', 'curve', 'pill', 'notch', 'bump'];
+const tabBar = (page: Page, name: string) => page.getByRole('navigation', { name, exact: true });
+const tabBarPart = (within: Locator, name: string) => within.locator(`.mk-${design}-tab-bar__${name}`);
+const boxOf = async (locator: Locator) => (await locator.boundingBox())!;
+/** How far the middle of what is drawn as `::before` is from the middle of another part. */
+async function gapBetween(drawn: Locator, target: Locator): Promise<number> {
+  const at = await drawn.evaluate((element) => {
+    const style = getComputedStyle(element, '::before');
+    const moved = style.transform === 'none' ? 0 : new DOMMatrix(style.transform).m41;
+    return element.getBoundingClientRect().left + parseFloat(style.left) + parseFloat(style.width) / 2 + moved;
+  });
+  const { x, width } = await boxOf(target);
+  return Math.abs(at - x - width / 2);
+}
+
+test('TabBar moves to the pressed tab in every shape, and its middle button is not a tab', async ({ page }) => {
+  await openScene(page, 'tab-bars');
+  await expectNoSpill(page);
+  for (const shape of tabBarShapes) {
+    const tab = tabBar(page, shape).getByRole('tab', { name: 'Search' });
+    await tab.tap();
+    await expect(tab).toHaveAttribute('aria-selected', 'true');
+    await tab.tap();
+  }
+  for (const shape of ['notch', 'bump']) {
+    await tabBar(page, shape).getByRole('button', { name: 'Create' }).tap();
+    await expect(tabBar(page, shape).getByRole('tab', { name: 'Search' })).toHaveAttribute('aria-selected', 'true');
+    await expect(tabBarPart(tabBar(page, shape), 'bar').locator('[role]')).toHaveText(['Home', 'Search', 'Create', /Inbox/, '99+', /Profile/, '']);
+  }
+  await expect(tabBar(page, 'pill').getByRole('button')).toHaveCount(0);
+  await expect(log(page)).toHaveText([...tabBarShapes.map((shape) => `${shape}:search|again:search`), 'notch:create', 'bump:create'].join('|'));
+});
+
+for (const dir of ['ltr', 'rtl']) {
+  test(`TabBar has its mark and its shape at the chosen tab, ${dir}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openScene(page, 'tab-bars', `&dir=${dir}`);
+    for (const floating of [false, true]) {
+      if (floating) await page.getByRole('button', { name: 'Float' }).tap();
+      for (const name of ['Home', 'Profile']) {
+        for (const shape of ['line', 'pill', 'curve']) {
+          const tab = tabBar(page, shape).getByRole('tab', { name });
+          await tab.tap();
+          await expect(tab).toHaveAttribute('aria-selected', 'true');
+          for (const part of shape === 'curve' ? ['mark', 'surface'] : ['mark']) {
+            expect(await gapBetween(tabBarPart(tabBar(page, shape), part), tabBarPart(tab, 'icon')), `${shape} ${part} ${name}`).toBeLessThan(1);
+          }
+        }
+      }
+      for (const shape of ['notch', 'bump']) {
+        expect(await gapBetween(tabBarPart(tabBar(page, shape), 'surface'), tabBarPart(tabBar(page, shape), 'disc')), shape).toBeLessThan(1);
+      }
+    }
+  });
+}
+
+test('TabBar badges have a name and a limit', async ({ page }) => {
+  await openScene(page, 'tab-bars');
+  const inbox = tabBar(page, 'pill').getByRole('tab', { name: 'Inbox 120 unread' });
+  await expect(tabBarPart(inbox, 'badge')).toHaveText('99+');
+  await expect(tabBar(page, 'pill').getByRole('tab', { name: 'Profile Updated' })).toBeVisible();
+});
+
+test('the badge of a TabBar lies at the top of its tab', async ({ page }) => {
+  await openScene(page, 'tab-bar');
+  const alerts = page.getByRole('tab', { name: 'Alerts' });
+  const [tab, badge] = [await boxOf(alerts), await boxOf(tabBarPart(alerts, 'badge'))];
+  expect(badge.y).toBeGreaterThanOrEqual(tab.y);
+  expect(badge.y + badge.height).toBeLessThan(tab.y + tab.height / 2);
+});
+
+test('TabBar fits a narrow phone, with its action beside it', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openScene(page, 'tab-bars');
+  for (const floating of [false, true]) {
+    if (floating) await page.getByRole('button', { name: 'Float' }).tap();
+    await expectNoSpill(page);
+    for (const shape of tabBarShapes) {
+      for (const tab of await tabBar(page, shape).getByRole('tab').all()) {
+        const { width, height } = await boxOf(tab);
+        expect(Math.min(width, height), shape).toBeGreaterThanOrEqual(36);
+      }
+    }
+    const [bar, action] = [await boxOf(tabBarPart(tabBar(page, 'pill'), 'bar')), await boxOf(tabBarPart(tabBar(page, 'pill'), 'action'))];
+    expect(action.y).toBe(bar.y);
+    expect(action.x).toBeGreaterThanOrEqual(bar.x + bar.width);
+  }
+});
+
+for (const [scene, gap] of [['tab-bar-fixed', 20], ['tab-bar-fixed-notch', 0], ['tab-bar-fixed-floating', 20]] as const) {
+  test(`a fixed TabBar can be pressed at the bottom of the screen: ${scene}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await openScene(page, scene);
+    const nav = tabBar(page, 'Primary');
+    const { x, y, height } = await boxOf(nav);
+    expect(Math.round(y + height)).toBe(page.viewportSize()!.height - gap);
+    await nav.getByRole('tab', { name: 'Search' }).tap();
+    await expect(nav.getByRole('tab', { name: 'Search' })).toHaveAttribute('aria-selected', 'true');
+    if (scene !== 'tab-bar-fixed') {
+      await nav.getByRole('button', { name: 'Create' }).tap();
+      await expect(log(page)).toHaveText('create');
+      // Beside the button, a press goes to the page.
+      const label = await page.evaluate(([left, top]) => document.elementFromPoint(left!, top!)?.closest('[role="navigation"]')?.ariaLabel, [x + 60, y + 10]);
+      expect(label).toBeUndefined();
+    }
+    await page.getByRole('button', { name: 'Scroll' }).tap();
+    await expect(nav).toHaveClass(/mk-minimized/);
+    if (gap === 0) await expect(nav).not.toBeInViewport();
+    else await expect(nav).toBeInViewport();
+  });
+}
 
 test('SearchField enters text, clears, and cancels', async ({ page }) => {
   await openScene(page, 'search-field');

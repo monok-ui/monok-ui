@@ -51,6 +51,21 @@ test('the button in the middle is not a tab', async ({ page }) => {
   await expect(bar(page, 'line').getByRole('button', { name: 'Create' })).toHaveCount(0);
 });
 
+test('an action lies beside the bar, and a floating bar does not come in like a popup', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  for (const query of ['&beside', '&beside&floating']) {
+    await open(page, query);
+    for (const variant of ['line', 'pill', 'swap', 'expand', 'curve']) {
+      const nav = bar(page, variant);
+      const [tabs, action] = [await box(part(nav, 'bar')), await box(part(nav, 'action'))];
+      expect(action.y, variant).toBe(tabs.y);
+      expect(action.x, variant).toBeGreaterThanOrEqual(tabs.x + tabs.width);
+      expect(await nav.evaluate((element) => getComputedStyle(element).animationName), variant).toBe('none');
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  }
+});
+
 test('badges have a name and a limit', async ({ page }) => {
   await open(page);
   const nav = bar(page, 'pill');

@@ -172,10 +172,11 @@ export function connectTabBar(view: {
   const active = (item: TabBarItemRef) => (variant && item.value === value ? 'true' : undefined);
   const drawn = (name: string) => piece(name, { 'aria-hidden': 'true' });
   return {
-    root: piece('root', { 'aria-label': view.label, 'data-floating': variant && view.floating ? '' : undefined }),
+    // Not `data-floating`, which is what popups have.
+    root: piece('root', { 'aria-label': view.label, 'data-detached': variant && view.floating ? '' : undefined }),
     /** Where the mark and the shape are. Set it as the style of the root. */
     place: variant ? { '--mk-tab-count': items.length + (middleAt === undefined ? 0 : 1), '--mk-tab-at': at < 0 ? -2 : at } : undefined,
-    bar: piece('bar', { 'data-floating': variant && view.floating ? '' : undefined }),
+    bar: piece('bar', { 'data-detached': variant && view.floating ? '' : undefined }),
     /** What the tabs lie on, with `surface` inside it. The capsule needs none. */
     ground: variant ? drawn('ground') : undefined,
     surface: drawn('surface'),

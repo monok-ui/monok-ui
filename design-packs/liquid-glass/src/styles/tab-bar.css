@@ -18,7 +18,7 @@
         transform-origin: 50% 100%;
         transition: scale var(--mk-glass-spring-glide-dur) var(--mk-glass-spring-glide);
 
-        & > * {
+        & > :is([data-part="bar"], [data-part="action"]) {
           pointer-events: auto;
         }
       }

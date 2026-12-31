@@ -46,7 +46,8 @@ function expandIs(css: string): string {
  * because components there are isolated and cannot be reached through ancestors or attributes.
  */
 export function toWxss(css: string, design = 'solid'): string {
-  const sheet = postcss.parse(expandIs(css));
+  // Comments go first, because a comma in one would cut the selector that `expandIs` copies.
+  const sheet = postcss.parse(expandIs(css.replace(/\s*\/\*[\s\S]*?\*\//g, '')));
   sheet.walkAtRules('media', (rule) => {
     if (DROPPED_MEDIA.test(rule.params)) rule.remove();
   });
@@ -67,7 +68,6 @@ export function toWxss(css: string, design = 'solid'): string {
   sheet.walkDecls((decl) => {
     if (decl.value.includes('color-mix(')) decl.remove();
   });
-  sheet.walkComments((comment) => comment.remove());
   const prune = (container: Container) => {
     container.each((node) => {
       if ('nodes' in node && node.nodes) {

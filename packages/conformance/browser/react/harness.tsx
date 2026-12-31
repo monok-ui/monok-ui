@@ -918,7 +918,7 @@ const scenes: Record<string, () => React.ReactElement> = {
             defaultValue={params.get('at') ?? undefined}
             onValueChange={(next) => add(`${variant}:${next}`)}
             onReselect={(next) => add(`again:${next}`)}
-            action={variant === 'notch' || variant === 'bump' ? <EmptyIcon /> : undefined}
+            action={variant === 'notch' || variant === 'bump' || params.has('beside') ? <EmptyIcon /> : undefined}
             actionLabel="Create"
             onAction={() => add(`${variant}:create`)}
           />

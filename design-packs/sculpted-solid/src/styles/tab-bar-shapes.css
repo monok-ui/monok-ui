@@ -11,14 +11,13 @@
     --mk-tab-dir: 1;
     --mk-tab-slide: 420ms cubic-bezier(0.3, 1.25, 0.5, 1);
     --mk-tab-fade: 200ms ease;
-    display: block;
     box-sizing: border-box;
     inline-size: 100%;
   }
   [data-mk-design="solid"] [data-scope="tab-bar"][data-part="root"][data-variant]:dir(rtl) {
     --mk-tab-dir: -1;
   }
-  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="root"][data-variant][data-floating] {
+  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="root"][data-variant][data-detached] {
     --mk-tab-radius: 32px;
   }
   /* Room for what reaches above the edge. */
@@ -32,12 +31,12 @@
   [data-mk-design="solid"] [data-scope="tab-bar"][data-part="root"][data-variant="bump"] {
     padding-block-start: 26px;
   }
-  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="root"][data-variant="line"][data-floating] {
+  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="root"][data-variant="line"][data-detached] {
     --mk-tab-radius: 20px;
     --mk-tab-pad: 12px;
   }
   /* The dip needs a straight edge on both sides, also at the first and the last tab. */
-  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="root"][data-variant="curve"][data-floating] {
+  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="root"][data-variant="curve"][data-detached] {
     --mk-tab-radius: 16px;
     --mk-tab-pad: 22px;
   }
@@ -48,19 +47,20 @@
     padding-block-end: env(safe-area-inset-bottom, 0px);
     transition: transform 320ms ease, scale 320ms ease;
   }
-  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="root"][data-variant][data-fixed][data-floating] {
+  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="root"][data-variant][data-fixed][data-detached] {
     --mk-tab-below: 0px;
     inset-block-end: calc(env(safe-area-inset-bottom, 0px) + 20px);
     padding-inline: 20px;
     padding-block-end: 0;
   }
   /* A bar as wide as the page would leave gaps if it shrank. */
-  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="root"][data-variant][data-minimized]:not([data-floating]) {
+  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="root"][data-variant][data-minimized]:not([data-detached]) {
     scale: 1;
     transform: translateY(100%);
   }
 
   [data-mk-design="solid"] [data-scope="tab-bar"][data-part="bar"][data-variant] {
+    flex: 1;
     max-inline-size: none;
     padding: 0 var(--mk-tab-pad);
     border: 0;
@@ -69,9 +69,8 @@
     box-shadow: none;
     touch-action: manipulation;
   }
-  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="bar"][data-variant][data-floating] {
+  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="bar"][data-variant][data-detached] {
     max-inline-size: 480px;
-    margin-inline: auto;
   }
 
   /* What the tabs lie on. The filter gives a cut shape its edge and its shadow. */
@@ -230,11 +229,13 @@
     transition: transform var(--mk-tab-slide), opacity var(--mk-tab-fade);
   }
   [data-mk-design="solid"] [data-scope="tab-bar"][data-part="badge"][data-dot="true"] {
-    inset-block-start: 11px;
-    inset-inline-start: calc(50% + 7px);
     min-inline-size: 8px;
     block-size: 8px;
     padding: 0;
+  }
+  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="badge"][data-variant][data-dot="true"] {
+    inset-block-start: 11px;
+    inset-inline-start: calc(50% + 7px);
   }
   [data-mk-design="solid"] [data-scope="tab-bar"][data-part="badge"][data-variant="pill"][data-active="true"] {
     box-shadow: 0 0 0 2px var(--mk-tab-soft);
@@ -412,7 +413,7 @@
     inline-size: 24px;
     block-size: 24px;
   }
-  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="middle"]:active > [data-part="disc"] {
+  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="middle"]:is(:active, [data-pressed="true"]) > [data-part="disc"] {
     transform: scale(0.94);
   }
   /* Two colors, so that one of them shows on any page. */
