@@ -11,7 +11,7 @@
   border-radius: var(--mk-solid-radius-card, 12px);
   background: var(--mk-solid-surface, #ffffff);
   color: var(--mk-solid-fg-primary, #10131a);
-  box-shadow: inset 0 0 0 1px var(--mk-solid-border-hairline, rgba(16, 19, 26, 0.14));
+  box-shadow: inset 0 0 0 1px var(--mk-solid-hairline, rgba(16, 19, 26, 0.14));
 }
 
 [data-mk-design="solid"] [data-scope="split-button"][data-part="root"] {
@@ -28,8 +28,8 @@
   border: 0;
   border-start-start-radius: 10px;
   border-end-start-radius: 10px;
-  background: var(--mk-solid-action-bg, #005ec4);
-  color: var(--mk-solid-action-fg, #ffffff);
+  background: var(--mk-solid-action-background, #005ec4);
+  color: var(--mk-solid-action-foreground, #ffffff);
   font-weight: 600;
   cursor: pointer;
 }
@@ -41,8 +41,8 @@
   border-inline-start: 1px solid rgba(255, 255, 255, 0.25);
   border-start-end-radius: 10px;
   border-end-end-radius: 10px;
-  background: var(--mk-solid-action-bg, #005ec4);
-  color: var(--mk-solid-action-fg, #ffffff);
+  background: var(--mk-solid-action-background, #005ec4);
+  color: var(--mk-solid-action-foreground, #ffffff);
   cursor: pointer;
 }
 
@@ -57,7 +57,7 @@
   border-radius: 12px;
   background: var(--mk-solid-surface, #ffffff);
   box-shadow:
-    inset 0 0 0 1px var(--mk-solid-border-hairline, rgba(16, 19, 26, 0.12)),
+    inset 0 0 0 1px var(--mk-solid-hairline, rgba(16, 19, 26, 0.12)),
     0 12px 28px -8px rgba(16, 19, 26, 0.2);
 }
 

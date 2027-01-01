@@ -9,9 +9,9 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.72rem;
   font-weight: 600;
-  background: var(--mk-solid-surface-subtle, #f4f6fa);
+  background: var(--mk-solid-well, #f4f6fa);
   color: var(--mk-solid-fg-primary, #10131a);
-  box-shadow: inset 0 0 0 1px var(--mk-solid-border-hairline, rgba(16, 19, 26, 0.14));
+  box-shadow: inset 0 0 0 1px var(--mk-solid-hairline, rgba(16, 19, 26, 0.14));
 }
 
 @media (forced-colors: active) {

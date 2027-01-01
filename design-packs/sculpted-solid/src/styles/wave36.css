@@ -2,7 +2,7 @@
 
 [data-scope="notification-inbox"][data-part="root"] {
   background: var(--mk-solid-surface, #ffffff);
-  color: var(--mk-solid-fg, #111318);
+  color: var(--mk-solid-fg-primary, #111318);
   border: 1px solid var(--mk-solid-hairline, rgba(15, 23, 42, 0.1));
   border-radius: var(--mk-solid-radius-card, 18px);
   padding-block: 14px;
@@ -48,7 +48,7 @@
 }
 
 [data-scope="notification-inbox"] [data-part="tab"][data-active="true"] {
-  background: var(--mk-solid-accent-soft, rgba(0, 98, 214, 0.12));
+  background: var(--mk-solid-action-soft, rgba(0, 98, 214, 0.12));
   border-color: var(--mk-solid-accent, #0062d6);
   color: var(--mk-solid-accent, #0062d6);
 }

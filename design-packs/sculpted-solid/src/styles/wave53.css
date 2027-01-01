@@ -5,7 +5,7 @@
   flex-direction: column;
   gap: 2px;
   padding-inline-start: 12px;
-  border-inline-start: 1px solid var(--mk-solid-border-hairline, rgba(16, 19, 26, 0.1));
+  border-inline-start: 1px solid var(--mk-solid-hairline, rgba(16, 19, 26, 0.1));
 }
 
 [data-mk-design="solid"] [data-scope="scroll-spy"] [data-part="link"] {
@@ -24,7 +24,7 @@
 }
 
 [data-mk-design="solid"] [data-scope="scroll-spy"] [data-part="link"][aria-current="location"] {
-  background: var(--mk-solid-surface-subtle, #f4f6fa);
+  background: var(--mk-solid-well, #f4f6fa);
   color: var(--mk-solid-fg-primary, #10131a);
   font-weight: 600;
   box-shadow: inset 2px 0 0 var(--mk-solid-accent, #005ec4);

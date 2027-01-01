@@ -3,7 +3,7 @@ import {
   computeMeterState,
   type MeterInput,
 } from '@monok-ui/core';
-import { useMonokNative } from './provider.js';
+import { useLook } from './internal/look.js';
 import { getRnPrimitives } from './runtime.js';
 
 export interface RnMeterProps extends MeterInput {
@@ -12,14 +12,14 @@ export interface RnMeterProps extends MeterInput {
 
 export function Meter({ value, min, max, low, high, optimum, label }: RnMeterProps): React.ReactElement {
   const { View, Text } = getRnPrimitives();
-  const { tokens } = useMonokNative();
+  const { colors } = useLook();
   const state = computeMeterState({ value, min, max, low, high, optimum });
   const barColor =
     state.status === 'optimum'
-      ? tokens.colors.success
+      ? colors.successAccent
       : state.status === 'suboptimum'
-        ? tokens.colors.warning
-        : tokens.colors.danger;
+        ? colors.warning
+        : colors.danger;
 
   return (
     <View
@@ -31,7 +31,7 @@ export function Meter({ value, min, max, low, high, optimum, label }: RnMeterPro
       style={{ gap: 4 }}
     >
       {label ? (
-        <Text style={{ fontSize: 12, color: tokens.colors.fgSecondary }}>
+        <Text style={{ fontSize: 12, color: colors.secondary }}>
           {label}: {state.percent}%
         </Text>
       ) : null}
@@ -41,7 +41,7 @@ export function Meter({ value, min, max, low, high, optimum, label }: RnMeterPro
           width: '100%',
           borderRadius: 999,
           overflow: 'hidden',
-          backgroundColor: tokens.colors.well,
+          backgroundColor: colors.well,
         }}
       >
         <View

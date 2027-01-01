@@ -132,18 +132,18 @@
     }
   }
   @media (max-width: 480px) {
-    [data-mk-design="glass"] [data-scope="stepper"][data-orientation="horizontal"] {
-      &[data-part="root"] {
+    [data-mk-design="glass"] [data-scope="stepper"] {
+      &[data-part="root"][data-orientation="horizontal"] {
         flex-direction: column;
         gap: 0;
       }
-      &[data-part="item"] {
+      &[data-part="item"][data-orientation="horizontal"] {
         flex: none;
         flex-direction: column;
         align-items: stretch;
         gap: 0;
       }
-      &[data-part="item"] [data-part="connector"] {
+      &[data-part="item"][data-orientation="horizontal"] [data-part="connector"] {
         flex: none;
         inline-size: 2px;
         min-inline-size: 2px;

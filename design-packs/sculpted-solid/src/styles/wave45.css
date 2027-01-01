@@ -10,7 +10,7 @@
   border-radius: var(--mk-solid-radius-card, 12px);
   background: var(--mk-solid-surface, #ffffff);
   color: var(--mk-solid-fg-primary, #10131a);
-  box-shadow: inset 0 0 0 1px var(--mk-solid-border-hairline, rgba(16, 19, 26, 0.1));
+  box-shadow: inset 0 0 0 1px var(--mk-solid-hairline, rgba(16, 19, 26, 0.1));
 }
 
 [data-mk-design="solid"] [data-scope="marquee"] [data-part="track"] {
@@ -26,8 +26,8 @@
   inline-size: 200px;
   block-size: 160px;
   border-radius: var(--mk-solid-radius-card, 12px);
-  background: var(--mk-solid-surface-subtle, #f4f6fa);
-  box-shadow: inset 0 0 0 1px var(--mk-solid-border-hairline, rgba(16, 19, 26, 0.12));
+  background: var(--mk-solid-well, #f4f6fa);
+  box-shadow: inset 0 0 0 1px var(--mk-solid-hairline, rgba(16, 19, 26, 0.12));
   touch-action: none;
 }
 

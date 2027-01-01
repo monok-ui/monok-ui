@@ -5,11 +5,11 @@
   padding-inline: 14px;
   border: 0;
   border-radius: 10px;
-  background: var(--mk-solid-surface-subtle, #f4f6fa);
+  background: var(--mk-solid-well, #f4f6fa);
   color: var(--mk-solid-fg-primary, #10131a);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  box-shadow: inset 0 0 0 1px var(--mk-solid-border-hairline, rgba(16, 19, 26, 0.12));
+  box-shadow: inset 0 0 0 1px var(--mk-solid-hairline, rgba(16, 19, 26, 0.12));
   cursor: pointer;
 }
 

@@ -9,8 +9,8 @@
   padding-block: 10px;
   padding-inline: 16px;
   border-radius: 999px;
-  background: var(--mk-solid-ink, #10131a);
-  color: var(--mk-solid-ink-fg, #ffffff);
+  background: var(--mk-solid-ink-bottom, #10131a);
+  color: var(--mk-solid-ink-foreground, #ffffff);
   box-shadow: 0 12px 32px -12px rgba(16, 19, 26, 0.35);
 }
 
@@ -26,7 +26,7 @@
   padding-block: 3px;
   padding-inline: 9px;
   border-radius: 999px;
-  background: var(--mk-solid-surface-subtle, #f4f6fa);
+  background: var(--mk-solid-well, #f4f6fa);
   color: var(--mk-solid-fg-secondary, #555e70);
   font-size: 0.74rem;
   font-weight: 600;

@@ -262,9 +262,9 @@ const miniProgram = [
 function stripColorMix(css: string): string {
   let out = css
     .replace(/color-mix\(in srgb, currentColor \d+%, transparent\)/g, 'transparent')
-    .replace(/color-mix\(in srgb, (var\([\w-]+\)) \d+%, (?:white|transparent|var\([\w-]+\))\)/g, '$1')
-    .replace(/color-mix\(in srgb, (var\([\w-]+\)) \d+%, #[0-9a-fA-F]+\)/g, '$1');
-  // Remove any remaining declaration containing color-mix().
+    .replace(/color-mix\(in srgb, (var\([\w-]+\)) (?:[5-9]\d|100)%, (?:white|transparent|var\([\w-]+\)|#[0-9a-fA-F]+)\)/g, '$1')
+    .replace(/color-mix\(in srgb, var\([\w-]+\) [1-4]?\d%, (var\([\w-]+\))\)/g, '$1');
+  // Remove any remaining declaration containing color-mix() (e.g., low-alpha halos mixed with transparent).
   out = out.replace(/[^{};]*color-mix\([^;{}]*\)\s*;?/g, '');
   return out;
 }

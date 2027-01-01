@@ -5,7 +5,7 @@
   padding-inline: 12px;
   border: 0;
   border-radius: 8px;
-  background: var(--mk-solid-surface-subtle, #f4f6fa);
+  background: var(--mk-solid-well, #f4f6fa);
   color: var(--mk-solid-fg-primary, #10131a);
   font-size: 0.82rem;
   font-weight: 600;
@@ -13,7 +13,7 @@
 }
 
 [data-mk-design="solid"] [data-scope="copy-feedback"][data-status="copied"] {
-  color: var(--mk-solid-success, #047857);
+  color: var(--mk-solid-success-accent, #047857);
 }
 
 [data-mk-design="solid"] [data-scope="steps-progress"][data-part="root"] {
@@ -25,7 +25,7 @@
 [data-mk-design="solid"] [data-scope="steps-progress"] [data-part="bar"] {
   block-size: 6px;
   border-radius: 999px;
-  background: var(--mk-solid-surface-subtle, #f4f6fa);
+  background: var(--mk-solid-well, #f4f6fa);
   overflow: hidden;
 }
 

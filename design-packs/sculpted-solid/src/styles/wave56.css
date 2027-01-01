@@ -12,7 +12,7 @@
   padding-inline: 11px;
   border: 0;
   border-radius: 999px;
-  background: var(--mk-solid-surface-subtle, #f4f6fa);
+  background: var(--mk-solid-well, #f4f6fa);
   color: var(--mk-solid-fg-secondary, #555e70);
   font-size: 0.8rem;
   font-weight: 600;
@@ -20,8 +20,8 @@
 }
 
 [data-mk-design="solid"] [data-scope="stepper-nav"] [data-part="step"][aria-current="step"] {
-  background: var(--mk-solid-ink, #10131a);
-  color: var(--mk-solid-ink-fg, #ffffff);
+  background: var(--mk-solid-ink-bottom, #10131a);
+  color: var(--mk-solid-ink-foreground, #ffffff);
 }
 
 @media (forced-colors: active) {

@@ -6,8 +6,8 @@
   gap: 2px;
   padding: 3px;
   border-radius: 10px;
-  background: var(--mk-solid-surface-subtle, #f4f6fa);
-  box-shadow: inset 0 0 0 1px var(--mk-solid-border-hairline, rgba(16, 19, 26, 0.08));
+  background: var(--mk-solid-well, #f4f6fa);
+  box-shadow: inset 0 0 0 1px var(--mk-solid-hairline, rgba(16, 19, 26, 0.08));
 }
 
 [data-mk-design="solid"] [data-scope="segment-group"] [data-part="item"] {
@@ -38,7 +38,7 @@
   color: var(--mk-solid-fg-primary, #10131a);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.8rem;
-  box-shadow: inset 0 0 0 1px var(--mk-solid-border-hairline, rgba(16, 19, 26, 0.1));
+  box-shadow: inset 0 0 0 1px var(--mk-solid-hairline, rgba(16, 19, 26, 0.1));
 }
 
 [data-mk-design="solid"] [data-scope="json-tree"] [data-part="controls"] {

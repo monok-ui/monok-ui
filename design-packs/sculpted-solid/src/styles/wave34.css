@@ -65,7 +65,7 @@
   appearance: none;
   border: none;
   background: transparent;
-  color: var(--mk-solid-fg, #111318);
+  color: var(--mk-solid-fg-primary, #111318);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -78,7 +78,7 @@
 
 [data-scope="menubar"] [data-part="trigger"][data-open="true"],
 [data-scope="menubar"] [data-part="item"][data-highlighted="true"] {
-  background: var(--mk-solid-accent-soft, rgba(0, 98, 214, 0.12));
+  background: var(--mk-solid-action-soft, rgba(0, 98, 214, 0.12));
   color: var(--mk-solid-accent, #0062d6);
 }
 

@@ -8,7 +8,12 @@
       :aria-disabled="disabled"
       @tap="onOpen"
     >
-      <text :class="part('select', 'value')">{{ snapshot.selectedOption?.label || placeholder || theme.messages.selectPlaceholder }}</text>
+      <view :class="part('select', 'value')">
+        <view v-if="$slots.icon && selectedItem" :class="part('select', 'icon')" aria-hidden="true">
+          <slot name="icon" :item="selectedItem" />
+        </view>
+        <text>{{ snapshot.selectedOption?.label || placeholder || theme.messages.selectPlaceholder }}</text>
+      </view>
       <text :class="part('select', 'chevron')" aria-hidden="true">▾</text>
     </view>
   </mk-field>
@@ -16,7 +21,11 @@
     <view :class="part('popup', 'heading')">{{ label || ariaLabel }}</view>
     <view :class="part('popup', 'close')" role="button" :aria-label="theme.messages.close" @tap="onClose">×</view>
     <view :class="part('popup', 'body')">
-      <mk-options :items="items" :value="snapshot.value" :label="label || ariaLabel" @select="onSelect" />
+      <mk-options :items="items" :value="snapshot.value" :label="label || ariaLabel" @select="onSelect">
+        <template v-if="$slots.icon" #icon="{ item }">
+          <slot name="icon" :item="item" />
+        </template>
+      </mk-options>
     </view>
   </mk-popup>
 </template>
@@ -62,6 +71,7 @@ const props = withDefaults(defineProps<MkSelectProps>(), {
   disabled: false,
   ariaLabel: undefined,
 });
+/** @slot {{ item: MkOption }} icon - Optional leading icon for each option and the chosen value. */
 const emit = defineEmits<{
   /** Another option was chosen. */
   (e: 'update:modelValue', value: string): void;
@@ -89,6 +99,7 @@ const triggerClass = computed(() =>
     disabled: props.disabled,
   })
 );
+const selectedItem = computed(() => props.items.find((item) => item.value === snapshot.value.value));
 const onOpen = () => send({ type: 'OPEN' });
 const onClose = () => send({ type: 'CLOSE' });
 const onSelect = (value: string) => send({ type: 'SELECT', value });

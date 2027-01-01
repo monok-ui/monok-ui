@@ -38,7 +38,7 @@ export function useLook() {
       onActionSoft: c.actionSoftText ?? c.actionText,
       dangerText: c.dangerText ?? c.danger,
       danger: c.dangerBackground ?? c.danger,
-      onDanger: c.dangerForeground ?? '#FFFFFF',
+      onDanger: c.dangerForeground ?? c.surface ?? '#FFFFFF',
       success: c.successBackground,
       onSuccess: c.successForeground,
       successAccent: c.successAccent,

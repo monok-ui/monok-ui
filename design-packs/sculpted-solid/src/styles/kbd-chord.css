@@ -11,7 +11,7 @@
     line-height: 1.4;
     background: var(--mk-solid-surface, #ffffff);
     color: var(--mk-solid-fg-primary, #111318);
-    border: 1px solid var(--mk-solid-border-subtle, #d7dce4);
+    border: 1px solid var(--mk-solid-border, #d7dce4);
     box-shadow: inset 0 -1px 0 rgba(17, 19, 24, 0.1);
   }
 

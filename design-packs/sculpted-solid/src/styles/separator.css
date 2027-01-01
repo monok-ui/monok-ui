@@ -1,7 +1,7 @@
 @layer monok.components {
   [data-mk-design="solid"] [data-scope="separator"][data-part="root"] {
     flex-shrink: 0;
-    background: var(--mk-solid-border-subtle, #d7dce4);
+    background: var(--mk-solid-border, #d7dce4);
   }
 
   [data-mk-design="solid"] [data-scope="separator"][data-part="root"][data-orientation="horizontal"] {

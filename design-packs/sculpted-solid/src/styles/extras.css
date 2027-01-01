@@ -283,7 +283,7 @@
     border: 0;
     border-radius: var(--mk-solid-radius-pill);
     background: var(--mk-solid-action-soft);
-    color: var(--mk-solid-action-soft-text);
+    color: var(--mk-solid-action-text);
     font: 600 15px/20px var(--mk-solid-font-sans);
     cursor: pointer;
   }

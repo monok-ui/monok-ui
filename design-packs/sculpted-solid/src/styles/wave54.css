@@ -17,7 +17,7 @@
 
 [data-mk-design="solid"] [data-scope="sticky-header"][data-elevated="true"] {
   box-shadow:
-    inset 0 -1px 0 var(--mk-solid-border-hairline, rgba(16, 19, 26, 0.12)),
+    inset 0 -1px 0 var(--mk-solid-hairline, rgba(16, 19, 26, 0.12)),
     0 8px 20px -14px rgba(16, 19, 26, 0.25);
 }
 
@@ -30,12 +30,12 @@
   border-radius: 999px;
   font-size: 0.74rem;
   font-weight: 600;
-  background: var(--mk-solid-surface-subtle, #f4f6fa);
+  background: var(--mk-solid-well, #f4f6fa);
   color: var(--mk-solid-fg-primary, #10131a);
 }
 
 [data-mk-design="solid"] [data-scope="permission-pill"][data-state="granted"] {
-  color: var(--mk-solid-success, #067647);
+  color: var(--mk-solid-success-accent, #067647);
 }
 
 [data-mk-design="solid"] [data-scope="permission-pill"][data-state="denied"],

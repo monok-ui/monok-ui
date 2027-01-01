@@ -14,7 +14,7 @@
     border-radius: 999px;
     overflow: hidden;
     background: var(--mk-solid-well);
-    box-shadow: inset 0 0 0 1px var(--mk-solid-border-hairline);
+    box-shadow: inset 0 0 0 1px var(--mk-solid-hairline);
   }
 
   [data-mk-design="solid"] [data-scope="meter"] [data-part="indicator"] {
@@ -32,7 +32,7 @@
     padding-inline: 10px;
     border-radius: var(--mk-solid-radius-inner);
     background: var(--mk-solid-surface);
-    box-shadow: inset 0 0 0 1px var(--mk-solid-border-hairline);
+    box-shadow: inset 0 0 0 1px var(--mk-solid-hairline);
   }
 
   [data-mk-design="solid"] [data-scope="reorder-list"] [data-part="item"][data-active="true"] {
@@ -90,7 +90,7 @@
     margin: 0;
     padding-block: 14px;
     padding-inline: 16px;
-    border: 1px solid var(--mk-solid-border-hairline);
+    border: 1px solid var(--mk-solid-hairline);
     border-radius: var(--mk-solid-radius-inner);
     background: var(--mk-solid-surface);
   }
@@ -118,7 +118,7 @@
     padding-inline: 8px;
     border-radius: var(--mk-solid-radius-inner);
     background: var(--mk-solid-surface);
-    box-shadow: inset 0 0 0 1px var(--mk-solid-border-hairline);
+    box-shadow: inset 0 0 0 1px var(--mk-solid-hairline);
   }
 
   [data-mk-design="solid"] [data-scope="tag-input"][data-part="root"]:focus-within {
@@ -179,7 +179,7 @@
     padding-inline: 18px;
     border-radius: var(--mk-solid-radius-card);
     background: var(--mk-solid-surface);
-    box-shadow: inset 0 0 0 1px var(--mk-solid-border-hairline);
+    box-shadow: inset 0 0 0 1px var(--mk-solid-hairline);
     font-variant-numeric: tabular-nums;
   }
 
@@ -190,7 +190,7 @@
     padding-inline: 6px;
     border-radius: 6px;
     background: var(--mk-solid-well);
-    box-shadow: inset 0 0 0 1px var(--mk-solid-border-hairline);
+    box-shadow: inset 0 0 0 1px var(--mk-solid-hairline);
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 11px;
     font-weight: 600;

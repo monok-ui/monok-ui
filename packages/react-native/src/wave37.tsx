@@ -5,6 +5,7 @@ import {
   type CalloutTone,
   type NetworkReachabilityState,
 } from '@monok-ui/core';
+import { useLook } from './internal/look.js';
 import { useMonokNative } from './provider.js';
 import { getRnPrimitives } from './runtime.js';
 
@@ -24,16 +25,16 @@ export function Callout({
   children,
 }: RnCalloutProps): React.ReactElement {
   const { View, Text } = getRnPrimitives();
-  const { tokens } = useMonokNative();
+  const { colors } = useLook();
   const sem = getCalloutSemantics(tone);
   const accentColor =
     tone === 'danger'
-      ? '#dc2626'
+      ? colors.dangerText
       : tone === 'warning'
-        ? '#d97706'
+        ? colors.warning
         : tone === 'success'
-          ? '#15803d'
-          : tokens.colors.actionBackground;
+          ? colors.successAccent
+          : colors.action;
 
   return (
     <View
@@ -45,14 +46,14 @@ export function Callout({
         paddingVertical: 12,
         paddingHorizontal: 14,
         borderRadius: 14,
-        backgroundColor: tokens.colors.surface,
+        backgroundColor: colors.content,
         borderStartWidth: 3,
         borderStartColor: accentColor,
         gap: 4,
       }}
     >
       {title ? (
-        <Text style={{ fontSize: 13.5, fontWeight: '700', color: tokens.colors.fgPrimary }}>
+        <Text style={{ fontSize: 13.5, fontWeight: '700', color: colors.text }}>
           {title}
         </Text>
       ) : null}

@@ -35,6 +35,7 @@ export interface MkTrack {
 @Component({
   selector: 'mk-waveform',
   standalone: true,
+  host: { style: 'display: block; inline-size: 100%', '[attr.aria-label]': 'null' },
   template: `
     <div
       dir="ltr"
@@ -232,6 +233,7 @@ export class MkWaveformComponent {
   selector: 'mk-player-card',
   standalone: true,
   imports: [MkWaveformComponent],
+  host: { style: 'display: contents' },
   template: `
     <section [attr.aria-label]="title" data-scope="player-card" data-part="root">
       <div data-scope="player-card" data-part="frame">
@@ -355,6 +357,7 @@ export class MkPlayerCardComponent {
 @Component({
   selector: 'mk-track-list',
   standalone: true,
+  host: { style: 'display: contents', '[attr.aria-label]': 'null' },
   template: `
     <ul role="list" data-scope="track-list" data-part="root" [attr.aria-label]="ariaLabel">
       @for (track of tracks; track track.id) {
@@ -430,6 +433,7 @@ export class MkTrackListComponent {
 @Component({
   selector: 'mk-glow-tile',
   standalone: true,
+  host: { style: 'display: contents' },
   template: `
     <button
       [type]="type"

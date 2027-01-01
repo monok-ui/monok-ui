@@ -10,6 +10,9 @@
       :aria-disabled="Boolean(item.disabled)"
       @tap="emit('select', item.value)"
     >
+      <view v-if="$slots.icon" :class="part('select', 'icon')" aria-hidden="true">
+        <slot name="icon" :item="item" />
+      </view>
       <view :class="part('field', 'text')">
         <text>{{ item.label }}</text>
         <text v-if="item.description" :class="part('field', 'description')">{{ item.description }}</text>

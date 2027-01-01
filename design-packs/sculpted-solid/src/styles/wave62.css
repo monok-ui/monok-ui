@@ -10,7 +10,7 @@
   block-size: 6px;
   border-radius: 999px;
   overflow: hidden;
-  background: var(--mk-solid-surface-subtle, #f4f6fa);
+  background: var(--mk-solid-well, #f4f6fa);
 }
 
 [data-mk-design="solid"] [data-scope="quota-ratio"][data-part="fill"] {

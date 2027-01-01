@@ -83,7 +83,7 @@
 }
 
 [data-scope="navigation-rail"] [data-part="item"][data-active="true"] {
-  background: var(--mk-solid-accent-soft, rgba(0, 98, 214, 0.1));
+  background: var(--mk-solid-action-soft, rgba(0, 98, 214, 0.1));
   color: var(--mk-solid-accent, #0062d6);
 }
 
