@@ -35,7 +35,7 @@ Monok UI needs to grow to many styles and single-situation feature components. T
 ## Consequences
 
 - Styles and feature components can coexist on one page and install independently via npm (`monok add`).
-- The old documentation site (`monok-ui.github.io`) no longer builds until updated to import `styles/` and `components/`.
+- The documentation site (`monok-ui.github.io`) shows every example in the style the reader picks, with the import of that style.
 - Both styles keep CSS inside `@layer`, `data-scope`/`data-part` attributes for `@monok-ui/dom`, and 14 copied `as unknown` casts until the component redesign.
 - Browser tests, install trial, and picture comparisons remain temporarily paused until the redesign (see [docs/KNOWN_ISSUES.md](../../../../docs/KNOWN_ISSUES.md)).
 - `Liquid Glass` retains its recognizable name; pages must not imply it comes from Apple.

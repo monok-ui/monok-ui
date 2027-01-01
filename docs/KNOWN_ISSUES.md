@@ -19,7 +19,7 @@ Before a browser run, check that the port in `MONOK_TEST_PORT` and the next one 
 
 ## 2. Documentation site
 
-The home page uses the packages in `styles/*` and `components/*`. All other pages import packages that no longer exist, such as `@monok-ui/react` and `design-packs/*`. The site does not build, and the published one stays old, until they use the new ones too. Its pages and its glossary still describe Design Packs that style shared components.
+Only the home page has the new look. The Market and the component pages use the new packages but still look as before.
 
 ## 3. Tests that fail now and then
 
@@ -49,7 +49,7 @@ All were seen in WebKit, and all are older than the current packages.
 In the order that makes sense today:
 
 1. New design of all components, style by style.
-2. Documentation site on the new packages.
+2. New look for the Market and the component pages of the documentation site.
 3. Device checklist in [NATIVE_ARCHITECTURE.md](./NATIVE_ARCHITECTURE.md#device-checklist), and a Gradle build in CI.
 4. Publishing to npm. Nothing is published yet.
 5. Low-code builder with live preview, and translations of built-in text.

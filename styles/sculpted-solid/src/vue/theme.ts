@@ -43,12 +43,19 @@ export function useTranslator(): () => Translator {
   return () => theme.value;
 }
 
-/** Optional theme provider. Components work without it, following `prefers-color-scheme`. */
+/**
+ * Optional theme provider. Components work without it, following `prefers-color-scheme`.
+ *
+ * @slot default - The part of the app it applies to.
+ */
 export const Theme = defineComponent({
   name: 'Theme',
   props: {
+    /** Force `light` or `dark`. Omit to follow `prefers-color-scheme`. */
     mode: { type: String as PropType<ColorMode | 'system'>, default: undefined },
+    /** Preset name inside Sculpted Solid. Omit to use the default preset. */
     preset: { type: String as PropType<PresetName>, default: undefined },
+    /** Overrides for built-in English UI text. */
     messages: { type: Object as PropType<Partial<Messages>>, default: undefined },
   },
   setup(props, { slots }) {

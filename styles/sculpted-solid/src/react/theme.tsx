@@ -30,6 +30,7 @@ export interface ThemeProps {
   preset?: PresetName;
   /** Overrides for built-in English UI text. */
   messages?: Partial<Messages>;
+  /** The part of the app it applies to. */
   children: React.ReactNode;
 }
 

@@ -220,6 +220,10 @@ export type TipAction = TipActionRef;
 })
 class TipFrame {}
 
+/**
+ * @slot mkGlassTrigger - Element the tip points at, and a press on it opens or closes the tip.
+ * @slot icon - Icon before the title and text.
+ */
 @Component({
   selector: 'mk-glass-tip',
   standalone: true,
