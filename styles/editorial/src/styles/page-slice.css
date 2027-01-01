@@ -1,0 +1,46 @@
+@layer monok.components {
+  [data-mk-design="editorial"] [data-scope="page-slice"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding-block: 3px;
+    padding-inline: 10px;
+    border: 1px solid var(--mk-editorial-border);
+    border-radius: var(--mk-editorial-radius-badge);
+    background: var(--mk-editorial-surface);
+    color: var(--mk-editorial-fg-primary);
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: var(--mk-editorial-text-xs);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  [data-mk-design="editorial"] [data-scope="page-slice"][data-empty="true"] {
+    color: var(--mk-editorial-fg-muted);
+    background: var(--mk-editorial-well);
+  }
+
+  [data-mk-design="editorial"] [data-scope="page-slice"] [data-part="icon"] {
+    color: var(--mk-editorial-fg-muted);
+    flex-shrink: 0;
+  }
+
+  [data-mk-design="editorial"] [data-scope="page-slice"] [data-part="label"] {
+    color: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="editorial"] [data-scope="page-slice"][data-part="root"],
+    [data-mk-design="editorial"] [data-scope="page-slice"][data-empty="true"] {
+      background: Canvas;
+      color: CanvasText;
+      border-color: ButtonText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="page-slice"] [data-part="icon"] {
+      color: CanvasText;
+    }
+  }
+}

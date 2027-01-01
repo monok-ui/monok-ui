@@ -1,0 +1,141 @@
+@layer monok.components {
+  [data-mk-design="editorial"] [data-scope="tag-input"][data-part="root"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-block-size: 40px;
+    padding-block: 6px;
+    padding-inline: 10px;
+    border: 0;
+    border-block-end: 1px solid var(--mk-editorial-border-strong);
+    border-radius: var(--mk-editorial-radius-control);
+    background: var(--mk-editorial-surface);
+    color: var(--mk-editorial-fg-primary);
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: var(--mk-editorial-text-sm);
+    transition: border-color var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet);
+  }
+
+  [data-mk-design="editorial"] [data-scope="tag-input"][data-part="root"]:focus-within {
+    border-block-end-width: 2px;
+    border-block-end-color: var(--mk-editorial-accent);
+  }
+
+  [data-mk-design="editorial"] [data-scope="tag-input"][data-part="root"][data-disabled="true"] {
+    opacity: 0.45;
+  }
+
+  [data-mk-design="editorial"] [data-scope="tag-input"] [data-part="list"] {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  [data-mk-design="editorial"] [data-scope="tag-input"] [data-part="tag"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    block-size: 24px;
+    padding-block: 0;
+    padding-inline: 8px 6px;
+    border: 1px solid var(--mk-editorial-border-strong);
+    border-radius: var(--mk-editorial-radius-badge);
+    background: var(--mk-editorial-well);
+    color: var(--mk-editorial-fg-primary);
+    font-size: var(--mk-editorial-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  [data-mk-design="editorial"] [data-scope="tag-input"] [data-part="remove"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 16px;
+    block-size: 16px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--mk-editorial-fg-muted);
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1;
+    touch-action: manipulation;
+  }
+
+  [data-mk-design="editorial"] [data-scope="tag-input"] [data-part="remove"]:hover {
+    color: var(--mk-editorial-fg-primary);
+  }
+
+  [data-mk-design="editorial"] [data-scope="tag-input"] [data-part="remove"]:focus-visible {
+    outline: 2px solid var(--mk-editorial-accent);
+    outline-offset: 1px;
+  }
+
+  [data-mk-design="editorial"] [data-scope="tag-input"] [data-part="input"] {
+    flex: 1 1 120px;
+    min-inline-size: 96px;
+    block-size: 26px;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--mk-editorial-fg-primary);
+    font-family: inherit;
+    font-size: var(--mk-editorial-text-sm);
+    text-align: start;
+  }
+
+  [data-mk-design="editorial"] [data-scope="tag-input"] [data-part="input"]::placeholder {
+    color: var(--mk-editorial-fg-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="editorial"] [data-scope="tag-input"][data-part="root"] {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="editorial"] [data-scope="tag-input"][data-part="root"] {
+      background: Canvas;
+      color: CanvasText;
+      border-block-end-color: ButtonText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="tag-input"][data-part="root"]:focus-within {
+      border-block-end-color: Highlight;
+    }
+
+    [data-mk-design="editorial"] [data-scope="tag-input"] [data-part="tag"] {
+      background: Canvas;
+      color: CanvasText;
+      border-color: ButtonText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="tag-input"] [data-part="remove"] {
+      color: ButtonText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="tag-input"] [data-part="remove"]:focus-visible {
+      outline: 2px solid Highlight;
+    }
+
+    [data-mk-design="editorial"] [data-scope="tag-input"] [data-part="input"] {
+      color: CanvasText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="tag-input"] [data-part="input"]::placeholder {
+      color: GrayText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="tag-input"][data-part="root"][data-disabled="true"] {
+      opacity: 1;
+      color: GrayText;
+      border-block-end-color: GrayText;
+    }
+  }
+}

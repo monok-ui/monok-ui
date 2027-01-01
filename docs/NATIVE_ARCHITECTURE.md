@@ -33,4 +33,25 @@ See [`native/manifest.json`](../native/manifest.json) for the exact module list 
 
 ## Verification
 
-Native Swift/Kotlin verification runs on macOS Tahoe (`Xcode`, `swift test`, `kotlinc`, Android SDK). See [PHYSICAL_DEVICE_CHECKLIST.md](./PHYSICAL_DEVICE_CHECKLIST.md) for required device sign-off before marking targets `stable`.
+Native Swift/Kotlin verification runs on macOS Tahoe (`Xcode`, `swift test`, `kotlinc`, Android SDK).
+
+## Device checklist
+
+Needed before a target becomes `stable`. Nothing on this list was done on a real device yet.
+
+**iOS**
+- Haptics feel right in every style
+- On an iPad, action sheets point at the control that opened them
+- Swiping down does not close a sheet with `allowInteractiveDismiss = false`
+- Date wheels respect minimum, maximum and dark mode
+- VoiceOver order, Dynamic Type and right-to-left layout work without cut-off text
+
+**Android**
+- The Gradle build links `@monok-ui/rn-native`
+- Haptics work from API 26 to 36
+- The Back key respects `allowInteractiveDismiss = false`
+- TalkBack, edge-to-edge insets and a font scale of 1.3 work
+
+**Web**
+- Right-to-left layout, high contrast mode and reduced transparency look right
+- Chinese, Japanese and Korean input works in every field, in Combobox and in CommandPalette

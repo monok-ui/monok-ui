@@ -1,0 +1,61 @@
+@layer monok.components {
+  [data-mk-design="editorial"] [data-scope="badge"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    block-size: 22px;
+    padding-block: 0;
+    padding-inline: 8px;
+    border-radius: var(--mk-editorial-radius-badge);
+    border: 1px solid var(--mk-editorial-border);
+    background: var(--mk-editorial-well);
+    color: var(--mk-editorial-fg-primary);
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: var(--mk-editorial-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  [data-mk-design="editorial"] [data-scope="badge"][data-part="root"][data-tone="accent"] {
+    background: var(--mk-editorial-accent-soft);
+    border-color: var(--mk-editorial-border-strong);
+    color: var(--mk-editorial-fg-primary);
+  }
+
+  [data-mk-design="editorial"] [data-scope="badge"][data-part="root"][data-tone="success"] {
+    background: var(--mk-editorial-success-soft);
+    border-color: var(--mk-editorial-success-background);
+    color: var(--mk-editorial-success-text);
+  }
+
+  [data-mk-design="editorial"] [data-scope="badge"][data-part="root"][data-tone="danger"] {
+    background: var(--mk-editorial-danger-soft);
+    border-color: var(--mk-editorial-danger-background);
+    color: var(--mk-editorial-danger-text);
+  }
+
+  [data-mk-design="editorial"] [data-scope="badge"][data-part="root"][data-tone="solid"],
+  [data-mk-design="editorial"] [data-scope="badge"][data-part="root"][data-tone="ink"] {
+    background: var(--mk-editorial-action-background);
+    border-color: var(--mk-editorial-action-background);
+    color: var(--mk-editorial-action-foreground);
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="editorial"] [data-scope="badge"][data-part="root"] {
+      background: Canvas;
+      color: CanvasText;
+      border-color: ButtonText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="badge"][data-part="root"][data-tone="accent"],
+    [data-mk-design="editorial"] [data-scope="badge"][data-part="root"][data-tone="solid"],
+    [data-mk-design="editorial"] [data-scope="badge"][data-part="root"][data-tone="ink"] {
+      background: Highlight;
+      color: HighlightText;
+      border-color: Highlight;
+    }
+  }
+}

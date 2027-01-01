@@ -1,0 +1,66 @@
+@layer monok.components {
+  [data-mk-design="editorial"] [data-scope="card"][data-part="root"] {
+    box-sizing: border-box;
+    padding: var(--mk-editorial-space-5);
+    border-radius: var(--mk-editorial-radius-card);
+    border: 1px solid var(--mk-editorial-border);
+    background: var(--mk-editorial-surface);
+    color: var(--mk-editorial-fg-primary);
+    box-shadow: var(--mk-editorial-shadow-card);
+    font-family: var(--mk-editorial-font-sans);
+  }
+
+  [data-mk-design="editorial"] [data-scope="card"][data-part="root"][data-elevation="flat"] {
+    background: var(--mk-editorial-canvas);
+    border-color: var(--mk-editorial-hairline);
+    box-shadow: none;
+  }
+
+  [data-mk-design="editorial"] [data-scope="card"][data-part="root"][data-elevation="floating"] {
+    border-color: var(--mk-editorial-border-strong);
+    box-shadow: var(--mk-editorial-shadow-floating);
+  }
+
+  [data-mk-design="editorial"] [data-scope="card"][data-part="header"] {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--mk-editorial-space-3);
+    padding-block-end: var(--mk-editorial-space-3);
+    margin-block-end: var(--mk-editorial-space-3);
+    border-block-end: 1px solid var(--mk-editorial-hairline);
+  }
+
+  [data-mk-design="editorial"] [data-scope="card"][data-part="title"] {
+    margin: 0;
+    font-family: var(--mk-editorial-font-sans);
+    font-size: var(--mk-editorial-text-lg);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--mk-editorial-fg-primary);
+  }
+
+  [data-mk-design="editorial"] [data-scope="card"][data-part="description"] {
+    margin-block: 4px 0;
+    margin-inline: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: var(--mk-editorial-text-sm);
+    line-height: 1.5;
+    color: var(--mk-editorial-fg-secondary);
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="editorial"] [data-scope="card"][data-part="root"],
+    [data-mk-design="editorial"] [data-scope="card"][data-part="root"][data-elevation="flat"],
+    [data-mk-design="editorial"] [data-scope="card"][data-part="root"][data-elevation="floating"] {
+      background: Canvas;
+      color: CanvasText;
+      border-color: ButtonText;
+      box-shadow: none;
+    }
+
+    [data-mk-design="editorial"] [data-scope="card"][data-part="header"] {
+      border-block-end-color: ButtonText;
+    }
+  }
+}

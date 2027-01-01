@@ -2,7 +2,7 @@
 
 Status: implemented — completed on 2027-01-02 across `styles/`, `components/`, `packages/`, `registry/`, CLI, and MCP
 
-This replaces [collections and component market](../../archived/architecture/2026-12-28-collections-and-component-market.md) and the style model in [unified Market](./2027-01-01-unified-market-package-distribution-and-style-switching.md). One Market and npm-only distribution stay. It also updates the [native boundaries](../../proposed/architecture/2026-12-26-shared-native-services-and-platform-boundaries.md) proposal to allow work-owned native views.
+This replaces [collections and component market](../../archived/architecture/2026-12-28-collections-and-component-market.md) and the style model in [unified Market](../../archived/architecture/2027-01-01-unified-market-package-distribution-and-style-switching.md). One Market and npm-only distribution stay. It also updates the [native boundaries](../../archived/architecture/2026-12-26-shared-native-services-and-platform-boundaries.md) proposal to allow work-owned native views.
 
 ## Problem
 
@@ -25,7 +25,8 @@ Monok UI needs to grow to many styles and single-situation feature components. T
 - **A required component list per style.** Rejected: forces styles to ship parts they do not design.
 - **Feature components following an app theme.** Rejected: composing works is the app's choice.
 - **One package per style and platform.** Rejected: multiplies package publishing and version coordination by four.
-- **uni-app and Web Components now.** Put off by the owner (see `docs/KNOWN_ISSUES.md` and git history).
+- **uni-app now.** Put off by the owner. If it returns, it should be as uni-app x: only nvue pages of uni-app can hold native views, DCloud [stopped maintaining nvue in 2024](https://doc.dcloud.net.cn/uni-app-x/), and support for uni-app's App platform ends in early 2027. Three things need a trial first: installing components from npm, sharing one native view with React Native through [`native-view`](https://doc.dcloud.net.cn/uni-app-x/component/native-view.html), and an icon adapter, because Lucide has no package for it.
+- **Web Components now.** Put off by the owner. If they return, a Select in a shadow root needs a trial first. In the light DOM it would create nodes inside markup another framework owns.
 - **Native looks per device kind.** Rejected: layout follows width, not device kind.
 - **Private copies of core/dom/adapters per style.** Rejected: overlay/focus fixes would diverge across works.
 

@@ -1,0 +1,86 @@
+@layer monok.components {
+  [data-mk-design="editorial"] [data-scope="accordion"][data-part="root"] {
+    border-block-start: 1px solid var(--mk-editorial-border-strong);
+    border-block-end: 1px solid var(--mk-editorial-border-strong);
+    background: transparent;
+    font-family: var(--mk-editorial-font-sans);
+  }
+
+  [data-mk-design="editorial"] [data-scope="accordion"][data-part="item"] + [data-part="item"] {
+    border-block-start: 1px solid var(--mk-editorial-hairline);
+  }
+
+  [data-mk-design="editorial"] [data-scope="accordion"][data-part="trigger"] {
+    inline-size: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--mk-editorial-space-4);
+    padding-block: 16px;
+    padding-inline: 0;
+    border: 0;
+    background: transparent;
+    color: var(--mk-editorial-fg-primary);
+    font-family: var(--mk-editorial-font-sans);
+    font-size: var(--mk-editorial-text-lg);
+    font-weight: 400;
+    text-align: start;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  [data-mk-design="editorial"] [data-scope="accordion"][data-part="trigger"]:hover:not([data-disabled="true"]) {
+    color: var(--mk-editorial-fg-secondary);
+  }
+
+  [data-mk-design="editorial"] [data-scope="accordion"][data-part="trigger"][data-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  [data-mk-design="editorial"] [data-scope="accordion"][data-part="trigger"]:focus-visible {
+    outline: 2px solid var(--mk-editorial-accent);
+    outline-offset: 2px;
+  }
+
+  [data-mk-design="editorial"] [data-scope="accordion"][data-part="content"] {
+    padding-block: 0 18px;
+    padding-inline: 0;
+    color: var(--mk-editorial-fg-secondary);
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: var(--mk-editorial-text-sm);
+    line-height: 1.65;
+  }
+
+  [data-mk-design="editorial"] [data-scope="accordion"][data-part="trigger"] [data-part="chevron"] {
+    display: inline-block;
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: 11px;
+    color: var(--mk-editorial-fg-muted);
+    transition: transform var(--mk-editorial-dur-rollup) var(--mk-editorial-ease-rollup);
+  }
+
+  [data-mk-design="editorial"] [data-scope="accordion"][data-part="trigger"][data-state="open"] [data-part="chevron"] {
+    transform: rotate(180deg);
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="editorial"] [data-scope="accordion"][data-part="root"],
+    [data-mk-design="editorial"] [data-scope="accordion"][data-part="item"] + [data-part="item"] {
+      border-color: ButtonText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="accordion"][data-part="trigger"] {
+      color: ButtonText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="accordion"][data-part="trigger"][data-disabled="true"] {
+      opacity: 1;
+      color: GrayText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="accordion"][data-part="trigger"]:focus-visible {
+      outline: 2px solid Highlight;
+    }
+  }
+}

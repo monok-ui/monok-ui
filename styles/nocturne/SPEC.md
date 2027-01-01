@@ -34,21 +34,9 @@ The clip has no light mode. Ours is our own design.
 | --- | --- | --- |
 | `Button` | Light inside the `ink` variant | Styled |
 | `FloatingDock` | One halftone light that slides to the lit item | Styled |
-| `GlowTile` | An icon button lit in its own color, which rises under the pointer | Built for React |
-| `Waveform` | A seek bar drawn as the sound itself | Built for React |
-| `PlayerCard` | A cover that opens into a full player when it has room | Built for React |
-| `TrackList` | Tracks with cover, length and a moving mark on the one that plays | Built for React |
 
 The spectrum and the 24-column cards of the clip are left out. The first is decoration, the second is CSS Grid.
 
 The collection is not complete. Fields, selection, overlays, navigation and feedback have no Nocturne style yet.
 
-`GlowTile` is an icon button in this look. It becomes a style of a shared icon button once a component can have several styles.
-
-### Behavior
-
-- **Waveform** is a native range input under drawn bars, so keyboard, touch and screen readers work as in any slider. The caller passes the bar heights. The value is read out as time. A finger seeks when it lets go or moves sideways. A swipe that goes more up or down than sideways scrolls the page, and a cancelled one puts the position back. It has no background: outside a panel, use it on a dark page or in light mode.
-- **PlayerCard** follows the width of its container, not of the window. It plays no sound itself: the caller passes the state and gets the events.
-- **TrackList** marks the current track with `aria-current` as well as with the bars. Each button starts with "Play" or "Pause" for screen readers.
-
-All of them keep their look next to the styles of an app, up to rules with one class and one element such as `.content button`. Their buttons also keep it next to rules for a state, such as `.content button:hover:not(:disabled)`.
+GlowTile, Waveform, PlayerCard and TrackList were made for this look. They are feature components of their own now, in `components/`, each with its own `SPEC.md`.

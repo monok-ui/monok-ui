@@ -24,7 +24,7 @@ const glassPack = JSON.parse(
   fs.readFileSync(path.join(repoRoot, 'styles/liquid-glass/tokens.json'), 'utf8')
 ) as DesignPackTokenDefinition;
 
-describe('ADR-001 Token Compiler, Style Isolation & WCAG AA Contrast', () => {
+describe('Token compiler, style isolation & WCAG AA Contrast', () => {
   it('compiles 3 targets (Web CSS, RN TS, Native JSON) with scoped --mk-solid-* vars and zero backdrop-filter', () => {
     const compiled = compileDesignPackTokens(solidPack);
     expect(compiled.webCss).toContain('@layer monok.tokens');

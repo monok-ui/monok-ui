@@ -123,7 +123,7 @@ export function compileAppEnvironmentCss(env: AppEnvironmentTokens = defaultAppE
 }
 
 /**
- * Single-source Token Compiler (ADR-001).
+ * Single-source token compiler.
  * Compiles any open Design Pack token definition to 3 targets:
  * 1. `tokens.web.css` (scoped `--mk-<designId>-*` inside `@layer monok.tokens`)
  * 2. `tokens.rn.ts` (Compact runtime RN token object + resolver)

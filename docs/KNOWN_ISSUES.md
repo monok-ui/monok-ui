@@ -54,13 +54,19 @@ The first three also failed on the code from before the move. All were seen in W
 - **Styles lose against plain CSS of an app.** Both styles wrap CSS in `@layer`, so any unlayered rule wins. The four feature components have no `@layer`.
 - **`data-scope` and `data-part` are still on elements** of both styles because `@monok-ui/dom` and browser tests find elements by them.
 - **Vue, Angular, and React Native keep several components in one source file** (e.g., `popups.ts`), with per-component subpath entry wrappers.
+- **ActionSheet sits at the bottom at every width.** The rule in `AGENTS.md` wants it to follow the width of the window. Do this with the redesign.
+- **No machine-readable description of props.** The architecture plan asked for one per component, generated from the source, and the low-code builder needs it. The manifests list only names, texts for AI and imports. The documentation site has a script that reads props from the source and could be a start.
 - **14 `as unknown` casts** carried over from the old code.
 - **`react-native-svg` 15.16 does not bundle with React Native 0.79.** It is an optional peerDependency (`^12.0.0 || ^13.0.0 || ^14.0.0 || ^15.0.0`), so an app can still install a version that fails. The install trial uses 15.11.2.
 - **React Native was only tested in a browser** via `react-native-web`. The React Native versions of GlowTile, PlayerCard, Waveform and TrackList are new and have never run on iOS or Android.
 
 ## 6. Later
 
-- Redesign of all components.
-- Low-code builder with live preview, and built-in text translations.
-- Re-evaluating uni-app x and Web Components.
-- Publishing to npm.
+In the order that makes sense today:
+
+1. New design of all components, style by style.
+2. Documentation site on the new packages.
+3. Device checklist in [NATIVE_ARCHITECTURE.md](./NATIVE_ARCHITECTURE.md#device-checklist), and a Gradle build in CI.
+4. Publishing to npm. Nothing is published yet.
+5. Low-code builder with live preview, and translations of built-in text.
+6. uni-app x and Web Components, if they are wanted again. The [architecture note](../.agents/notes/implemented/architecture/2027-01-02-independent-styles-and-feature-components.md) says what was found out.

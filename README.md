@@ -51,7 +51,7 @@ export function Example() {
 }
 ```
 
-See [docs/MIGRATION_AND_INTEGRATION.md](./docs/MIGRATION_AND_INTEGRATION.md) for React, Vue, Angular, and React Native examples.
+See [docs/INTEGRATION.md](./docs/INTEGRATION.md) for React, Vue, Angular, and React Native examples.
 
 ## Commands
 
@@ -66,15 +66,14 @@ pnpm run verify         # Run mechanical verification gates
 
 ## Documentation
 
-- [Architecture](./docs/ARCHITECTURE.md)
-- [Authoring a work](./docs/AUTHORING_WORKS.md)
-- [Integration guide](./docs/MIGRATION_AND_INTEGRATION.md)
-- [Component catalog](./docs/COMPONENT_CATALOG.md)
-- [Native architecture](./docs/NATIVE_ARCHITECTURE.md)
-- [Testing & quality gates](./docs/TESTING_AND_QUALITY_GATES.md)
-- [Roadmap & stability](./docs/ROADMAP_AND_STABILITY.md)
-- [Known issues & skipped checks](./docs/KNOWN_ISSUES.md)
-- [Defensive patterns](./docs/defensive-patterns/README.md)
+- [Integration](./docs/INTEGRATION.md): use a style or a component in an app
+- [Authoring](./docs/AUTHORING_WORKS.md): make a new style or feature component
+- [Architecture](./docs/ARCHITECTURE.md): how the parts fit together
+- [Native](./docs/NATIVE_ARCHITECTURE.md): Swift and Kotlin services, and the device checklist
+- [Testing](./docs/TESTING.md): checks, gates and maturity levels
+- [Defensive patterns](./docs/DEFENSIVE_PATTERNS.md): mistakes to avoid, and design values
+- [Known issues](./docs/KNOWN_ISSUES.md): what is open, skipped or planned
+- [Decisions](./.agents/notes/README.md): why things are the way they are
 - [Contributing](./CONTRIBUTING.md)
 
 ## License

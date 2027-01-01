@@ -47,4 +47,4 @@ pnpm test               # Unit and conformance tests
 pnpm run verify         # Mechanical gates (notes, links, boundaries, contrast, exports, hashes, invariants, works)
 ```
 
-See [docs/ARCHITECTURE.md](./ARCHITECTURE.md) and [docs/defensive-patterns/README.md](./defensive-patterns/README.md) before modifying state machines, overlays, or native bridges.
+See [docs/ARCHITECTURE.md](./ARCHITECTURE.md) and [docs/DEFENSIVE_PATTERNS.md](./DEFENSIVE_PATTERNS.md) before modifying state machines, overlays, or native bridges.

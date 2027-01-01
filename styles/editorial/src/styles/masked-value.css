@@ -1,0 +1,46 @@
+@layer monok.components {
+  [data-mk-design="editorial"] [data-scope="masked-value"][data-part="root"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding-block: 2px;
+    padding-inline: 8px;
+    border: 1px solid var(--mk-editorial-border);
+    border-radius: var(--mk-editorial-radius-badge);
+    background: var(--mk-editorial-surface);
+    color: var(--mk-editorial-fg-primary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: var(--mk-editorial-text-sm);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  [data-mk-design="editorial"] [data-scope="masked-value"] [data-part="display"] {
+    color: inherit;
+    font-family: inherit;
+  }
+
+  [data-mk-design="editorial"] [data-scope="masked-value"][data-revealed="true"] {
+    border-color: var(--mk-editorial-border-strong);
+    background: var(--mk-editorial-well);
+  }
+
+  [data-mk-design="editorial"] [data-scope="masked-value"] [data-part="icon"] {
+    color: var(--mk-editorial-fg-muted);
+    font-size: 11px;
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="editorial"] [data-scope="masked-value"][data-part="root"],
+    [data-mk-design="editorial"] [data-scope="masked-value"][data-revealed="true"] {
+      background: Canvas;
+      color: CanvasText;
+      border-color: ButtonText;
+    }
+
+    [data-mk-design="editorial"] [data-scope="masked-value"] [data-part="icon"] {
+      color: CanvasText;
+    }
+  }
+}

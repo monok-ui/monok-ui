@@ -6,7 +6,7 @@ Monok UI is 100% MIT-licensed and open source. Contributions flow through GitHub
 
 - Read [AGENTS.md](./AGENTS.md) for architectural invariants and code rules.
 - Read [docs/AUTHORING_WORKS.md](./docs/AUTHORING_WORKS.md) to add or update a style or feature component.
-- Read [docs/defensive-patterns/README.md](./docs/defensive-patterns/README.md) before changing state machines, controlled props, overlays, or native bridges.
+- Read [docs/DEFENSIVE_PATTERNS.md](./docs/DEFENSIVE_PATTERNS.md) before changing state machines, controlled props, overlays, or native bridges.
 - Check [docs/KNOWN_ISSUES.md](./docs/KNOWN_ISSUES.md) for skipped checks and open items.
 
 ## Requirements

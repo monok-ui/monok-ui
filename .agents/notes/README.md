@@ -22,7 +22,7 @@ Every note begins with:
 ```markdown
 # Agent Note: <title>
 
-Status: proposed | implemented | rejected — <one-line reason>
+Status: proposed | implemented | rejected | archived — <one-line reason>
 ```
 
 Required sections:

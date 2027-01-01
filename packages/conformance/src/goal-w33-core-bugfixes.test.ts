@@ -4,7 +4,7 @@ import { createPullRefreshMachine } from '@monok-ui/core/pull-refresh';
 import { createHoverCardMachine } from '@monok-ui/core/hover-card';
 import { computeBreadcrumbItems } from '@monok-ui/core/breadcrumbs';
 
-describe('Wave 33 core edge-case bug regressions (MUI-P-157)', () => {
+describe('Wave 33 core edge-case bug regressions', () => {
   it('avatar falls back to maxChars=2 when maxChars is NaN or Infinity', () => {
     expect(getAvatarInitials('Alice Smith', { maxChars: Number.NaN })).toBe('AS');
     expect(getAvatarInitials('Monok', { maxChars: Number.POSITIVE_INFINITY })).toBe('MO');

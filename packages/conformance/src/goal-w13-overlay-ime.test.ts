@@ -6,7 +6,7 @@ afterEach(() => {
   document.body.style.overflow = '';
 });
 
-describe('MUI-P-048: OverlayManager IME Escape guard & returnFocusTo preservation', () => {
+describe('OverlayManager IME Escape guard & returnFocusTo preservation', () => {
   it('ignores Escape during IME composition and closes normally afterwards', () => {
     const onClose = vi.fn();
     const mgr = getOverlayManager(document);

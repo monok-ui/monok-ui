@@ -1,0 +1,75 @@
+@layer monok.components {
+  [data-mk-design="editorial"] [data-scope="color-swatch-picker"][data-part="root"] {
+    display: grid;
+    grid-template-columns: repeat(var(--mk-swatch-columns, 4), max-content);
+    gap: var(--mk-editorial-space-2);
+    align-items: center;
+  }
+
+  [data-mk-design="editorial"] [data-scope="color-swatch-picker"] [data-part="swatch"] {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 32px;
+    block-size: 32px;
+    padding: 0;
+    border-radius: var(--mk-editorial-radius-badge);
+    border: 1px solid var(--mk-editorial-border-strong);
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: var(--mk-editorial-text-sm);
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      outline-color var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet),
+      border-color var(--mk-editorial-dur-sheet) var(--mk-editorial-ease-sheet);
+  }
+
+  [data-mk-design="editorial"] [data-scope="color-swatch-picker"] [data-part="swatch"][data-selected="true"] {
+    border-color: var(--mk-editorial-accent);
+    box-shadow: 0 0 0 2px var(--mk-editorial-canvas), 0 0 0 4px var(--mk-editorial-accent);
+  }
+
+  [data-mk-design="editorial"] [data-scope="color-swatch-picker"] [data-part="swatch"]:focus-visible {
+    outline: 2px solid var(--mk-editorial-accent);
+    outline-offset: 2px;
+  }
+
+  [data-mk-design="editorial"] [data-scope="color-swatch-picker"] [data-part="swatch"]:disabled,
+  [data-mk-design="editorial"] [data-scope="color-swatch-picker"] [data-part="swatch"][aria-disabled="true"] {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="editorial"] [data-scope="color-swatch-picker"] [data-part="swatch"] {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="editorial"] [data-scope="color-swatch-picker"] [data-part="swatch"] {
+      forced-color-adjust: none;
+      border: 2px solid CanvasText;
+      box-shadow: none;
+    }
+
+    [data-mk-design="editorial"] [data-scope="color-swatch-picker"] [data-part="swatch"][data-selected="true"] {
+      border-color: Highlight;
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+
+    [data-mk-design="editorial"] [data-scope="color-swatch-picker"] [data-part="swatch"]:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 3px;
+    }
+
+    [data-mk-design="editorial"] [data-scope="color-swatch-picker"] [data-part="swatch"]:disabled,
+    [data-mk-design="editorial"] [data-scope="color-swatch-picker"] [data-part="swatch"][aria-disabled="true"] {
+      opacity: 1;
+      border-color: GrayText;
+    }
+  }
+}
