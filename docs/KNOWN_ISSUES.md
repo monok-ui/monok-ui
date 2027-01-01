@@ -19,7 +19,7 @@ Before a browser run, check that the port in `MONOK_TEST_PORT` and the next one 
 
 ## 2. Documentation site
 
-The site imports packages that no longer exist, such as `@monok-ui/react` and `design-packs/*`. It does not build until it uses `styles/*` and `components/*`. Its pages and its glossary still describe Design Packs that style shared components.
+The home page uses the packages in `styles/*` and `components/*`. All other pages import packages that no longer exist, such as `@monok-ui/react` and `design-packs/*`. The site does not build, and the published one stays old, until they use the new ones too. Its pages and its glossary still describe Design Packs that style shared components.
 
 ## 3. Tests that fail now and then
 
