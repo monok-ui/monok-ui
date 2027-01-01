@@ -1,0 +1,215 @@
+@layer monok.components {
+    .mk-glass-fab {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column-reverse;
+      align-items: flex-end;
+      gap: 12px;
+      font-family: var(--mk-glass-font-sans);
+
+      &[data-position] {
+        position: fixed;
+        inset-block-end: calc(env(safe-area-inset-bottom, 0px) + 16px);
+        z-index: 30;
+      }
+      &[data-position="bottom-end"] {
+        inset-inline-end: calc(env(safe-area-inset-right, 0px) + 16px);
+        align-items: flex-end;
+      }
+      &[data-position="bottom-start"] {
+        inset-inline-start: calc(env(safe-area-inset-left, 0px) + 16px);
+        align-items: flex-start;
+      }
+      &[data-position="bottom-center"] {
+        inset-inline-start: 50%;
+        translate: -50% 0;
+        align-items: center;
+      }
+    }
+    .mk-glass-fab-trigger {
+      --mk-glass-lift: 1.08;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-sizing: border-box;
+      min-inline-size: 56px;
+      block-size: 56px;
+      padding: 0;
+      border: 0;
+      border-radius: var(--mk-glass-radius-pill);
+      background: linear-gradient(180deg, var(--mk-glass-action-top), var(--mk-glass-action-bottom));
+      box-shadow:
+        inset 0 1px 0.5px -0.25px rgba(255, 255, 255, 0.6),
+        inset 0 -1px 0.5px -0.25px rgba(255, 255, 255, 0.35),
+        0 0 0 0.5px color-mix(in srgb, var(--mk-glass-action-bottom) 60%, transparent),
+        var(--mk-glass-shadow-panel);
+      color: var(--mk-glass-action-foreground);
+      font: 600 15px/20px var(--mk-glass-font-sans);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition:
+        scale var(--mk-glass-spring-release-dur) var(--mk-glass-spring-release),
+        opacity 200ms ease;
+
+      &::after {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(
+          circle var(--mk-glass-glow-size, 90px) at var(--mk-glass-glow-x, 50%) var(--mk-glass-glow-y, 50%),
+          var(--mk-glass-glass-glow-tinted),
+          transparent
+        );
+        opacity: var(--mk-glass-glow, 0);
+        pointer-events: none;
+        content: "";
+      }
+      &:active {
+        scale: var(--mk-glass-lift);
+        transition-duration: var(--mk-glass-spring-press-dur), 100ms;
+      }
+      &:focus-visible {
+        outline: 2px solid var(--mk-glass-accent);
+        outline-offset: 2px;
+      }
+    }
+    .mk-glass-fab[data-extended] > .mk-glass-fab-trigger {
+      padding-inline: 20px;
+    }
+    .mk-glass-fab-icon {
+      display: grid;
+      place-items: center;
+      inline-size: 24px;
+      block-size: 24px;
+      transition: rotate var(--mk-glass-spring-open-dur) var(--mk-glass-spring-open);
+
+      & > svg {
+        inline-size: 100%;
+        block-size: 100%;
+      }
+    }
+    .mk-glass-fab[data-open] > .mk-glass-fab-trigger > .mk-glass-fab-icon {
+      rotate: 45deg;
+    }
+    .mk-glass-fab-menu {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    .mk-glass-fab[data-position="bottom-start"] .mk-glass-fab-menu {
+      align-items: flex-start;
+    }
+    .mk-glass-fab[data-position="bottom-center"] .mk-glass-fab-menu {
+      align-items: center;
+    }
+    .mk-glass-fab-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0;
+      margin-inline-end: 6px;
+      border: 0;
+      border-radius: var(--mk-glass-radius-pill);
+      background: transparent;
+      color: var(--mk-glass-fg-primary);
+      font: 500 15px/20px var(--mk-glass-font-sans);
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      animation: mk-glass-mk-fab-item-in var(--mk-glass-spring-open-dur) var(--mk-glass-spring-open) both;
+      animation-delay: calc(var(--mk-glass-fab-index, 0) * 50ms);
+
+      &:focus-visible {
+        outline: 2px solid var(--mk-glass-accent);
+        outline-offset: 2px;
+      }
+    }
+    .mk-glass-fab[data-extended] .mk-glass-fab-item {
+      margin-inline-end: 0;
+    }
+    .mk-glass-fab[data-position="bottom-start"] .mk-glass-fab-item {
+      flex-direction: row-reverse;
+      margin-inline-end: 0;
+      margin-inline-start: 6px;
+    }
+    .mk-glass-fab[data-position="bottom-center"] .mk-glass-fab-item {
+      margin-inline: 0;
+    }
+    .mk-glass-fab-item-label {
+      padding: 6px 12px;
+      border-radius: var(--mk-glass-radius-pill);
+      color: var(--mk-glass-fg-primary);
+      font: 500 13px/18px var(--mk-glass-font-sans);
+      white-space: nowrap;
+    }
+    .mk-glass-fab-item-icon {
+      position: relative;
+      display: grid;
+      flex: none;
+      place-items: center;
+      inline-size: 44px;
+      block-size: 44px;
+      border-radius: 50%;
+      color: var(--mk-glass-fg-primary);
+
+      & > svg {
+        inline-size: 20px;
+        block-size: 20px;
+      }
+      &::after {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(
+          circle var(--mk-glass-glow-size, 70px) at var(--mk-glass-glow-x, 50%) var(--mk-glass-glow-y, 50%),
+          var(--mk-glass-glass-glow),
+          transparent
+        );
+        opacity: var(--mk-glass-glow, 0);
+        pointer-events: none;
+        content: "";
+      }
+    }
+
+  @keyframes mk-glass-mk-fab-item-in {
+    from {
+      opacity: 0;
+      scale: 0.4;
+      translate: 0 8px;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+      translate: 0 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+      .mk-glass-fab-trigger {
+        --mk-glass-lift: 1;
+        transition: opacity 160ms ease;
+      }
+      .mk-glass-fab-icon {
+        transition: none;
+      }
+      .mk-glass-fab-item {
+        animation: mk-glass-fade 160ms ease-out;
+        animation-delay: 0ms;
+      }
+  }
+
+  @media (forced-colors: active) {
+      .mk-glass-fab-trigger, .mk-glass-fab-item-icon, .mk-glass-fab-item-label {
+        border: 1px solid CanvasText;
+        background: Canvas;
+        color: CanvasText;
+        forced-color-adjust: auto;
+      }
+  }
+}

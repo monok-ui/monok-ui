@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "2",
+  "id": "sculpted-solid",
+  "name": "Sculpted Solid",
+  "prefix": "solid",
+  "kind": "style",
+  "version": "0.1.0",
+  "license": "MIT",
+  "platforms": {
+    "react": "experimental",
+    "vue": "experimental",
+    "angular": "experimental",
+    "react-native": "experimental"
+  },
+  "components": []
+}

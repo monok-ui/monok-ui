@@ -1,0 +1,158 @@
+@layer monok.components {
+    .mk-glass-color-well-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      inline-size: 44px;
+      block-size: 44px;
+      padding: 0;
+      border: 0;
+      border-radius: var(--mk-glass-radius-pill);
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform var(--mk-glass-spring-press-dur) var(--mk-glass-spring-press);
+
+      &:active:enabled {
+        transform: scale(0.93);
+      }
+      &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+      &:focus-visible {
+        outline: 2px solid var(--mk-glass-accent);
+        outline-offset: 2px;
+      }
+    }
+
+    .mk-glass-color-well-ring {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      inline-size: 28px;
+      block-size: 28px;
+      padding: 3px;
+      box-sizing: border-box;
+      border-radius: var(--mk-glass-radius-pill);
+      background: conic-gradient(
+        from 0deg,
+        #FFD60A,
+        #FF9500,
+        #FF3B30,
+        #FF2D55,
+        #AF52DE,
+        #007AFF,
+        #32ADE6,
+        #34C759,
+        #FFD60A
+      );
+      position: relative;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 3px;
+        border-radius: inherit;
+        background: var(--mk-glass-content);
+      }
+    }
+
+    .mk-glass-color-well-preview {
+      position: relative;
+      z-index: 1;
+      inline-size: 18px;
+      block-size: 18px;
+      border-radius: var(--mk-glass-radius-pill);
+      box-shadow: inset 0 0 0 0.5px var(--mk-glass-hairline);
+    }
+
+    .mk-glass-color-well-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 12px;
+      font-family: var(--mk-glass-font-sans);
+    }
+
+    .mk-glass-color-well-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 32px);
+      gap: 8px;
+    }
+
+    .mk-glass-color-well-swatch {
+      inline-size: 32px;
+      block-size: 32px;
+      padding: 0;
+      border: 0;
+      border-radius: var(--mk-glass-radius-pill);
+      box-shadow: inset 0 0 0 0.5px var(--mk-glass-hairline);
+      cursor: pointer;
+
+      &[data-checked="true"] {
+        box-shadow: 0 0 0 2px var(--mk-glass-content), 0 0 0 4px var(--mk-glass-accent);
+      }
+      &:focus-visible {
+        outline: 2px solid var(--mk-glass-accent);
+        outline-offset: 2px;
+      }
+    }
+
+    .mk-glass-color-well-custom {
+      padding-block-start: 8px;
+      border-block-start: 0.5px solid var(--mk-glass-hairline);
+    }
+
+    .mk-glass-color-well-custom-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-block-size: 32px;
+      font: 500 15px/20px var(--mk-glass-font-sans);
+      color: var(--mk-glass-fg-primary);
+      cursor: pointer;
+    }
+
+    .mk-glass-color-well-custom-input {
+      inline-size: 44px;
+      block-size: 28px;
+      padding: 0;
+      border: 1px solid var(--mk-glass-hairline);
+      border-radius: 8px;
+      background: transparent;
+      cursor: pointer;
+
+      &:focus-visible {
+        outline: 2px solid var(--mk-glass-accent);
+        outline-offset: 2px;
+      }
+    }
+
+  @media (pointer: coarse) {
+      .mk-glass-color-well-grid {
+        grid-template-columns: repeat(5, 44px);
+        gap: 6px;
+      }
+      .mk-glass-color-well-swatch {
+        inline-size: 44px;
+        block-size: 44px;
+      }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mk-glass-color-well-trigger {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .mk-glass-color-well-ring {
+      border: 1px solid CanvasText;
+    }
+    .mk-glass-color-well-swatch[data-checked="true"] {
+      outline: 3px solid Highlight;
+    }
+  }
+}

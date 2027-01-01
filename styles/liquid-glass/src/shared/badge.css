@@ -1,0 +1,36 @@
+@layer monok.components {
+  .mk-glass-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-sizing: border-box;
+    block-size: 22px;
+    padding-inline: 9px;
+    border-radius: var(--mk-glass-radius-pill);
+    background: var(--mk-glass-well-strong);
+    color: var(--mk-glass-fg-primary);
+    font: 600 12px/16px var(--mk-glass-font-sans);
+    white-space: nowrap;
+
+    &[data-tone="accent"] {
+      background: var(--mk-glass-action-soft);
+      color: var(--mk-glass-action-soft-text);
+    }
+    &[data-tone="success"] {
+      background: var(--mk-glass-success-soft);
+      color: var(--mk-glass-success-soft-text);
+    }
+    &[data-tone="warning"] {
+      background: color-mix(in srgb, var(--mk-glass-warning-accent) 24%, var(--mk-glass-content));
+    }
+    &[data-tone="danger"] {
+      background: var(--mk-glass-danger-soft);
+      color: var(--mk-glass-danger-soft-text);
+    }
+  }
+  @media (forced-colors: active) {
+    .mk-glass-badge {
+      border: 1px solid CanvasText;
+    }
+  }
+}

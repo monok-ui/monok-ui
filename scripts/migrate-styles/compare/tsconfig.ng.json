@@ -1,0 +1,23 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./ng-out",
+    "rootDir": "../../../",
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false,
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "paths": {
+      "@monok-ui/angular": ["../../../packages/angular/dist/index.d.ts"]
+    }
+  },
+  "angularCompilerOptions": {
+    "compilationMode": "full",
+    "strictTemplates": true,
+    "strictInjectionParameters": true
+  },
+  "files": [
+    "../../../styles/liquid-glass/src/angular/index.ts",
+    "./angular-entry.ts"
+  ]
+}

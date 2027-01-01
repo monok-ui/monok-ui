@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler"
+  },
+  "include": [
+    "../../styles/sculpted-solid/src/shared/**/*.ts",
+    "../../styles/sculpted-solid/src/react/**/*.ts",
+    "../../styles/sculpted-solid/src/react/**/*.tsx",
+    "../../styles/sculpted-solid/src/vue/**/*.ts",
+    "../../styles/sculpted-solid/src/react-native/**/*.ts",
+    "../../styles/sculpted-solid/src/react-native/**/*.tsx"
+  ]
+}

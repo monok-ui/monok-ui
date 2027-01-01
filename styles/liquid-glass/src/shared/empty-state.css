@@ -1,0 +1,48 @@
+@layer monok.components {
+    .mk-glass-empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      box-sizing: border-box;
+      padding: 40px 24px;
+      border-radius: var(--mk-glass-radius-card);
+      background: var(--mk-glass-content);
+      color: var(--mk-glass-fg-primary);
+      font-family: var(--mk-glass-font-sans);
+      text-align: center;
+    }
+    .mk-glass-empty-state-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      inline-size: 52px;
+      block-size: 52px;
+      margin-block-end: 6px;
+      border-radius: 50%;
+      background: var(--mk-glass-well);
+      color: var(--mk-glass-fg-secondary);
+    }
+    .mk-glass-empty-state-title {
+      margin: 0;
+      font: 700 20px/25px var(--mk-glass-font-sans);
+    }
+    .mk-glass-empty-state-description {
+      max-inline-size: 40ch;
+      margin: 0;
+      color: var(--mk-glass-fg-secondary);
+      font: 400 15px/20px var(--mk-glass-font-sans);
+    }
+    .mk-glass-empty-state-action {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-block-start: 12px;
+    }
+  @media (forced-colors: active) {
+    .mk-glass-empty-state {
+      border: 1px solid CanvasText;
+    }
+  }
+}

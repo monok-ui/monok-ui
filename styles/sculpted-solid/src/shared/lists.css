@@ -1,0 +1,343 @@
+@layer monok.components {
+  /* ReorderList */
+  .mk-solid-reorder-list {
+    display: block;
+    inline-size: 100%;
+    font-family: var(--mk-solid-font-sans);
+    color: var(--mk-solid-fg-primary);
+  }
+
+  .mk-solid-reorder-list-instructions, .mk-solid-reorder-list-announcer {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .mk-solid-reorder-list-list {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--mk-solid-border);
+    border-radius: var(--mk-solid-radius-card);
+    background: var(--mk-solid-surface);
+  }
+
+  .mk-solid-reorder-list-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-block-size: 48px;
+    padding-block: 8px;
+    padding-inline-start: 16px;
+    padding-inline-end: 6px;
+    box-sizing: border-box;
+    background: var(--mk-solid-surface);
+    color: var(--mk-solid-fg-primary);
+  }
+
+  .mk-solid-reorder-list-item:first-child {
+    border-start-start-radius: var(--mk-solid-radius-card);
+    border-start-end-radius: var(--mk-solid-radius-card);
+  }
+
+  .mk-solid-reorder-list-item:last-child {
+    border-end-start-radius: var(--mk-solid-radius-card);
+    border-end-end-radius: var(--mk-solid-radius-card);
+  }
+
+  .mk-solid-reorder-list-item + .mk-solid-reorder-list-item {
+    border-block-start: 1px solid var(--mk-solid-border);
+  }
+
+  .mk-solid-reorder-list-item:is([data-lifting="true"], [data-active="true"]) {
+    z-index: 2;
+    border-radius: 12px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.08);
+  }
+
+  .mk-solid-reorder-list-item[data-active="true"]:not([data-lifting="true"]) {
+    transform: scale(1.035);
+  }
+
+  .mk-solid-reorder-list-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .mk-solid-reorder-list-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: 24px;
+    block-size: 24px;
+    color: var(--mk-solid-fg-secondary);
+  }
+
+  .mk-solid-reorder-list-text {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    gap: 2px;
+  }
+
+  .mk-solid-reorder-list-label {
+    font: 500 17px/22px var(--mk-solid-font-sans);
+    color: var(--mk-solid-fg-primary);
+  }
+
+  .mk-solid-reorder-list-description {
+    font: 400 13px/18px var(--mk-solid-font-sans);
+    color: var(--mk-solid-fg-secondary);
+  }
+
+  .mk-solid-reorder-list-move {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    inline-size: 36px;
+    block-size: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--mk-solid-fg-secondary);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .mk-solid-reorder-list-move:is(:disabled, [aria-disabled="true"]) {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .mk-solid-reorder-list-move:focus-visible {
+    outline: 2px solid var(--mk-solid-accent);
+    outline-offset: -2px;
+  }
+
+  .mk-solid-reorder-list-grip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    margin-inline-start: auto;
+    inline-size: 44px;
+    block-size: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--mk-solid-fg-secondary);
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .mk-solid-reorder-list-grip:focus-visible {
+    outline: 2px solid var(--mk-solid-accent);
+    outline-offset: -2px;
+  }
+
+  /* ColorWell */
+  .mk-solid-color-well-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 44px;
+    block-size: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--mk-solid-radius-pill);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .mk-solid-color-well-trigger:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .mk-solid-color-well-trigger:focus-visible {
+    outline: 2px solid var(--mk-solid-accent);
+    outline-offset: 2px;
+  }
+
+  .mk-solid-color-well-ring {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 28px;
+    block-size: 28px;
+    padding: 3px;
+    box-sizing: border-box;
+    border-radius: var(--mk-solid-radius-pill);
+    background: conic-gradient(
+      from 0deg,
+      #FFD60A,
+      #FF9500,
+      #FF3B30,
+      #FF2D55,
+      #AF52DE,
+      #007AFF,
+      #32ADE6,
+      #34C759,
+      #FFD60A
+    );
+    position: relative;
+  }
+
+  .mk-solid-color-well-ring::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: inherit;
+    background: var(--mk-solid-surface);
+  }
+
+  .mk-solid-color-well-preview {
+    position: relative;
+    z-index: 1;
+    inline-size: 18px;
+    block-size: 18px;
+    border-radius: var(--mk-solid-radius-pill);
+    box-shadow: inset 0 0 0 1px var(--mk-solid-border);
+  }
+
+  .mk-solid-color-well-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+    font-family: var(--mk-solid-font-sans);
+  }
+
+  .mk-solid-color-well-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 32px);
+    gap: 8px;
+  }
+
+  .mk-solid-color-well-swatch {
+    inline-size: 32px;
+    block-size: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--mk-solid-radius-pill);
+    box-shadow: inset 0 0 0 1px var(--mk-solid-border);
+    cursor: pointer;
+  }
+
+  .mk-solid-color-well-swatch[data-checked="true"] {
+    box-shadow: 0 0 0 2px var(--mk-solid-surface), 0 0 0 4px var(--mk-solid-accent);
+  }
+
+  .mk-solid-color-well-swatch:focus-visible {
+    outline: 2px solid var(--mk-solid-accent);
+    outline-offset: 2px;
+  }
+
+  .mk-solid-color-well-custom {
+    padding-block-start: 8px;
+    border-block-start: 1px solid var(--mk-solid-border);
+  }
+
+  .mk-solid-color-well-custom-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-block-size: 32px;
+    font: 500 15px/20px var(--mk-solid-font-sans);
+    color: var(--mk-solid-fg-primary);
+    cursor: pointer;
+  }
+
+  .mk-solid-color-well-custom-input {
+    inline-size: 44px;
+    block-size: 28px;
+    padding: 0;
+    border: 1px solid var(--mk-solid-border);
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  @media (pointer: coarse) {
+    .mk-solid-reorder-list-item {
+      min-block-size: 52px;
+    }
+    .mk-solid-color-well-grid {
+      grid-template-columns: repeat(5, 44px);
+      gap: 6px;
+    }
+    .mk-solid-color-well-swatch {
+      inline-size: 44px;
+      block-size: 44px;
+    }
+  }
+
+  /* A lifted row leaves the card, so the card stops clipping and its own ends get the round corners. */
+  .mk-solid-reorder-list-list[data-pointer-dragging] {
+    background: var(--mk-solid-surface);
+    border-radius: var(--mk-solid-radius-card);
+  }
+  .mk-solid-reorder-list-list[data-pointer-dragging] > .mk-solid-reorder-list-item:not([data-lifting]) {
+    background: transparent;
+  }
+
+  /* High contrast mode replaces every color, also the ones to choose from, and removes the shadow of a
+     lifted row. Colors to choose from stay as they are, and an outline marks the lifted row. */
+  @media (forced-colors: active) {
+    .mk-solid-reorder-list-item:is([data-lifting="true"], [data-active="true"]) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+
+    .mk-solid-reorder-list-move:is(:disabled, [aria-disabled="true"]) {
+      color: GrayText;
+      opacity: 1;
+    }
+
+    .mk-solid-reorder-list-move:focus-visible, .mk-solid-reorder-list-grip:focus-visible, .mk-solid-color-well-trigger:focus-visible, .mk-solid-color-well-swatch:focus-visible {
+      outline-color: Highlight;
+    }
+
+    .mk-solid-color-well-ring, .mk-solid-color-well-swatch {
+      forced-color-adjust: none;
+    }
+
+    .mk-solid-color-well-ring::before {
+      background: Canvas;
+    }
+
+    .mk-solid-color-well-preview, .mk-solid-color-well-swatch {
+      box-shadow: inset 0 0 0 1px CanvasText;
+    }
+
+    .mk-solid-color-well-swatch[data-checked="true"] {
+      box-shadow: inset 0 0 0 1px CanvasText, 0 0 0 2px Canvas, 0 0 0 4px Highlight;
+    }
+
+    .mk-solid-color-well-trigger:disabled {
+      opacity: 1;
+    }
+
+    .mk-solid-color-well-trigger:disabled .mk-solid-color-well-ring {
+      background: GrayText;
+    }
+  }
+}

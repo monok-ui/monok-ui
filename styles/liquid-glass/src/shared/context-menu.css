@@ -1,0 +1,9 @@
+@layer monok.components {
+  @media (hover: none) {
+    .mk-glass-context-menu-area:not([data-disabled]) {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+  }
+}

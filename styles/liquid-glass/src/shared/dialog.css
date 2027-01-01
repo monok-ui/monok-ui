@@ -1,0 +1,334 @@
+@layer monok.components {
+  /* The dim is a color that fades in. Fading the element itself would hide the page from the glass. */
+    .mk-glass-dialog-trigger {
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--mk-glass-action-text);
+      font: inherit;
+      cursor: pointer;
+      transition: opacity 400ms ease;
+
+      &:active {
+        opacity: 0.4;
+        transition-duration: 0s;
+      }
+      &:focus-visible {
+        outline: 2px solid var(--mk-glass-accent);
+        outline-offset: 2px;
+      }
+    }
+    .mk-glass-dialog-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: var(--mk-glass-backdrop);
+      animation: mk-glass-dim 260ms ease-out;
+      transition: background-color 260ms ease-out;
+
+      /* Web Components keep the closed dialog in the page, so `hidden` has to win over `display`. */
+      &[hidden] {
+        display: none;
+      }
+      &[data-presentation="sheet"] {
+        align-items: flex-end;
+        padding: 0;
+      }
+      /* It hangs from the top, so it does not jump while its list gets shorter. */
+      &[data-presentation="palette"] {
+        align-items: flex-start;
+        padding-block-start: min(14vh, 120px);
+      }
+      &[data-phase="exiting"] {
+        background: transparent;
+        pointer-events: none;
+      }
+    }
+    .mk-glass-dialog-content {
+      position: relative;
+      box-sizing: border-box;
+      inline-size: 100%;
+      max-inline-size: 400px;
+      max-block-size: calc(100dvh - 40px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 24px;
+      border-radius: var(--mk-glass-radius-panel);
+      outline: none;
+      font: 400 15px/20px var(--mk-glass-font-sans);
+      animation: mk-glass-dialog-in var(--mk-glass-spring-open-dur) var(--mk-glass-spring-open);
+      transition:
+        scale var(--mk-glass-spring-close-dur) var(--mk-glass-spring-close),
+        opacity 200ms ease-out;
+
+      &[data-size="md"] {
+        max-inline-size: 520px;
+      }
+      &[data-size="lg"] {
+        max-inline-size: 720px;
+      }
+      &[data-phase="exiting"] {
+        opacity: 0;
+        scale: 0.94;
+      }
+    }
+    .mk-glass-dialog-title {
+      margin: 0;
+      padding-inline-end: 36px;
+      border: 0;
+      color: var(--mk-glass-fg-primary);
+      font: 600 17px/22px var(--mk-glass-font-sans);
+    }
+    .mk-glass-dialog-description {
+      margin: 6px 0 18px;
+      color: var(--mk-glass-fg-secondary);
+      font: 400 15px/20px var(--mk-glass-font-sans);
+    }
+    .mk-glass-dialog-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-block-start: 24px;
+    }
+    .mk-glass-dialog-close-trigger {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      inline-size: 30px;
+      block-size: 30px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: var(--mk-glass-well);
+      color: var(--mk-glass-fg-secondary);
+      font-size: 13px;
+      cursor: pointer;
+      transition: scale var(--mk-glass-spring-release-dur) var(--mk-glass-spring-release);
+
+      &:hover {
+        background: var(--mk-glass-well-strong);
+        color: var(--mk-glass-fg-primary);
+      }
+      &:active {
+        scale: 1.1;
+      }
+      &:focus-visible {
+        outline: 2px solid var(--mk-glass-accent);
+        outline-offset: 1px;
+      }
+      position: absolute;
+      inset-block-start: 20px;
+      inset-inline-end: 20px;
+    }
+
+    /* An alert: narrow, with its actions side by side. */
+    .mk-glass-dialog-content[role="alertdialog"] {
+      max-inline-size: 320px;
+
+      & .mk-glass-dialog-title {
+        padding-inline-end: 0;
+      }
+      & .mk-glass-dialog-footer > * {
+        flex: 1 1 116px;
+        block-size: 44px;
+        font-size: 17px;
+        line-height: 22px;
+      }
+    }
+
+    /* A sheet floats 8 away from the edges of the screen. */
+    .mk-glass-dialog-content:is([data-presentation="sheet"], [data-side]) {
+      --mk-glass-sheet-x: 0px;
+      --mk-glass-sheet-y: calc(100% + 8px);
+      inline-size: calc(100% - 16px);
+      max-inline-size: 560px;
+      max-block-size: calc(92dvh - 8px);
+      margin: 8px;
+      margin-block-end: max(8px, env(safe-area-inset-bottom));
+      transition: none;
+      animation: mk-glass-sheet-in var(--mk-glass-spring-sheet-dur) var(--mk-glass-spring-sheet);
+
+      &[data-phase="exiting"] {
+        opacity: 1;
+        scale: 1;
+        animation: mk-glass-sheet-out var(--mk-glass-spring-close-dur) var(--mk-glass-spring-close) forwards;
+      }
+    }
+    .mk-glass-dialog-content[data-side="top"] {
+      --mk-glass-sheet-y: calc(-100% - 8px);
+      align-self: flex-start;
+      margin-block-start: max(8px, env(safe-area-inset-top));
+    }
+    .mk-glass-dialog-content:is([data-side="start"], [data-side="end"]) {
+      --mk-glass-sheet-y: 0px;
+      display: flex;
+      flex-direction: column;
+      align-self: stretch;
+      max-inline-size: min(400px, calc(100vw - 48px));
+      max-block-size: none;
+      padding-block-end: 0;
+
+      &[data-size="md"] {
+        max-inline-size: min(520px, calc(100vw - 48px));
+      }
+      &[data-size="lg"] {
+        max-inline-size: min(720px, calc(100vw - 48px));
+      }
+      /* The end of the content keeps its distance from the edge, with or without a footer. */
+      &::after {
+        flex: none;
+        block-size: 24px;
+        content: "";
+      }
+      /* Actions stay in reach while a long sheet scrolls. */
+      & > .mk-glass-dialog-footer {
+        position: sticky;
+        inset-block-end: 0;
+        flex: none;
+        margin-block: auto -24px;
+        margin-inline: -24px;
+        padding: 16px 24px 24px;
+
+        /* Softens what scrolls under the actions. */
+        &::before {
+          position: absolute;
+          inset: 0;
+          z-index: -1;
+          background: var(--mk-glass-glass-face, transparent);
+          mask: linear-gradient(to top, #000 60%, transparent);
+          backdrop-filter: var(--mk-glass-blur-regular);
+          content: "";
+        }
+      }
+    }
+    .mk-glass-dialog-content[data-side="start"] {
+      --mk-glass-sheet-x: calc(-100% - 8px);
+      margin-inline-end: auto;
+
+      &:dir(rtl) {
+        --mk-glass-sheet-x: calc(100% + 8px);
+      }
+    }
+    .mk-glass-dialog-content[data-side="end"] {
+      --mk-glass-sheet-x: calc(100% + 8px);
+      margin-inline-start: auto;
+
+      &:dir(rtl) {
+        --mk-glass-sheet-x: calc(-100% - 8px);
+      }
+    }
+
+  @keyframes mk-glass-dim {
+    from {
+      background-color: transparent;
+    }
+  }
+  @keyframes mk-glass-dialog-in {
+    from {
+      opacity: 0;
+      scale: 1.12;
+    }
+  }
+  @keyframes mk-glass-sheet-in {
+    from {
+      translate: var(--mk-glass-sheet-x) var(--mk-glass-sheet-y);
+    }
+  }
+  @keyframes mk-glass-sheet-out {
+    to {
+      translate: var(--mk-glass-sheet-x) var(--mk-glass-sheet-y);
+    }
+  }
+  @keyframes mk-glass-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mk-glass-dialog-content {
+      animation: mk-glass-fade 160ms ease-out;
+      transition: opacity 160ms ease-out;
+
+      &[data-phase="exiting"] {
+        scale: 1;
+      }
+      &:is([data-presentation="sheet"], [data-side]) {
+        animation: mk-glass-fade 160ms ease-out;
+
+        &[data-phase="exiting"] {
+          animation: mk-glass-fade-out 160ms ease-out forwards;
+        }
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mk-glass-dialog-close-trigger:active {
+      scale: 1;
+    }
+  }
+
+  /* A sheet with a grabber is dragged. `--mk-sheet-drag` is how far it is pulled down. */
+  .mk-glass-dialog-grabber {
+    position: absolute;
+    inset: 0 0 auto;
+    display: grid;
+    place-items: center;
+    block-size: 20px;
+    outline: none;
+    cursor: grab;
+    touch-action: none;
+  }
+  .mk-glass-dialog-grabber::before {
+    inline-size: 36px;
+    block-size: 5px;
+    border-radius: 999px;
+    background: var(--mk-glass-fg-muted);
+    opacity: 0.6;
+    content: "";
+  }
+  .mk-glass-dialog-grabber:focus-visible::before {
+    outline: 2px solid var(--mk-glass-accent);
+    outline-offset: 3px;
+  }
+  .mk-glass-dialog-content:has(> .mk-glass-dialog-grabber) > .mk-glass-dialog-title {
+    touch-action: none;
+  }
+  .mk-glass-dialog-content[data-side="bottom"]:has(> .mk-glass-dialog-grabber) {
+    translate: 0 var(--mk-sheet-drag, 0px);
+    transition: block-size 400ms var(--mk-glass-ease-sheet), translate 400ms var(--mk-glass-ease-sheet);
+  }
+  .mk-glass-dialog-content[data-side="bottom"][data-detents] {
+    block-size: var(--mk-sheet-height);
+    max-block-size: calc(100dvh - 24px);
+  }
+  .mk-glass-dialog-content[data-side="bottom"][data-dragging] {
+    transition: none;
+    user-select: none;
+  }
+
+  /* Covers the screen. */
+  .mk-glass-dialog-content[data-size="full"] {
+    inline-size: 100vw;
+    max-inline-size: none;
+    block-size: 100dvh;
+    max-block-size: none;
+    margin: -20px;
+    border-radius: 0;
+    background: var(--mk-glass-canvas);
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mk-glass-dialog-content[data-side="bottom"]:has(> .mk-glass-dialog-grabber) {
+      transition: none;
+    }
+  }
+}

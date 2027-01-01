@@ -1,0 +1,102 @@
+@layer monok.components {
+    .mk-glass-accordion {
+      display: block;
+      box-sizing: border-box;
+      overflow: hidden;
+      border-radius: var(--mk-glass-radius-card);
+      background: var(--mk-glass-content);
+      color: var(--mk-glass-fg-primary);
+      font-family: var(--mk-glass-font-sans);
+    }
+    /* The line between two rows starts where their text starts. */
+    .mk-glass-accordion-item + .mk-glass-accordion-item {
+      background: linear-gradient(var(--mk-glass-hairline), var(--mk-glass-hairline)) 50% 0 / calc(100% - 36px) 1px no-repeat;
+    }
+    .mk-glass-accordion-heading {
+      margin: 0;
+      font: inherit;
+    }
+    .mk-glass-accordion-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-sizing: border-box;
+      inline-size: 100%;
+      min-block-size: 48px;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: var(--mk-glass-radius-card);
+      background: transparent;
+      color: var(--mk-glass-fg-primary);
+      font: 500 15px/22px var(--mk-glass-font-sans);
+      text-align: start;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 300ms ease;
+
+      &:active:enabled {
+        background: var(--mk-glass-row-active);
+        transition-duration: 0s;
+      }
+      &:focus-visible {
+        outline: 2px solid var(--mk-glass-accent);
+        outline-offset: -3px;
+      }
+      &:disabled {
+        color: var(--mk-glass-fg-secondary);
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+    }
+    .mk-glass-accordion-title {
+      flex: 1;
+      min-inline-size: 0;
+    }
+    .mk-glass-accordion-indicator {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      color: var(--mk-glass-fg-secondary);
+      transition: rotate var(--mk-glass-spring-glide-dur) var(--mk-glass-spring-glide);
+
+      &[data-state="open"] {
+        rotate: 180deg;
+      }
+    }
+    .mk-glass-accordion-content {
+      padding: 0 18px 18px;
+      color: var(--mk-glass-fg-secondary);
+      font: 400 15px/22px var(--mk-glass-font-sans);
+      animation: mk-glass-reveal 240ms ease-out;
+
+      &[hidden] {
+        display: none;
+      }
+    }
+
+  @keyframes mk-glass-reveal {
+    from {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+  }
+  @media (pointer: coarse) {
+    .mk-glass-accordion-trigger {
+      min-block-size: 52px;
+      font-size: 17px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(.mk-glass-accordion-indicator, .mk-glass-accordion-content) {
+      animation: none;
+      transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .mk-glass-accordion {
+      border: 1px solid CanvasText;
+    }
+  }
+}

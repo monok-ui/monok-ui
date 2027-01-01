@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "2",
+  "id": "liquid-glass",
+  "name": "Liquid Glass",
+  "prefix": "glass",
+  "kind": "style",
+  "version": "0.1.0",
+  "license": "MIT",
+  "platforms": {
+    "react": "experimental",
+    "vue": "experimental",
+    "angular": "experimental",
+    "react-native": "experimental"
+  },
+  "components": []
+}

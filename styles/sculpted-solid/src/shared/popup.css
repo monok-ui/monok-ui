@@ -1,0 +1,102 @@
+@layer monok.components {
+  /* Panels shared by popover, tooltip, select, combobox and menu. Overlays share one z-index, so the
+     one opened last is on top. */
+  .mk-solid-popover-content {
+    position: absolute;
+    top: calc(100% + 8px);
+    inset-inline-start: 0;
+    z-index: 60;
+    box-sizing: border-box;
+    min-width: 220px;
+    max-width: min(360px, calc(100vw - 16px));
+    padding: 16px;
+    border: 1px solid var(--mk-solid-border);
+    border-radius: var(--mk-solid-radius-inner);
+    background: var(--mk-solid-surface);
+    box-shadow: var(--mk-solid-shadow-floating);
+    color: var(--mk-solid-fg-primary);
+    font-family: var(--mk-solid-font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    outline: none;
+  }
+
+  .mk-solid-popover-trigger, .mk-solid-menu-trigger, .mk-solid-dialog-trigger, .mk-solid-tooltip-trigger {
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  .mk-solid-popover-trigger:focus-visible, .mk-solid-menu-trigger:focus-visible, .mk-solid-dialog-trigger:focus-visible, .mk-solid-tooltip-trigger:focus-visible {
+    outline: 2px solid var(--mk-solid-accent);
+    outline-offset: 2px;
+  }
+
+  .mk-solid-tooltip-content {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    z-index: 80;
+    box-sizing: border-box;
+    max-width: 280px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--mk-solid-ink-bottom);
+    box-shadow: var(--mk-solid-shadow-floating);
+    color: var(--mk-solid-ink-foreground);
+    font-family: var(--mk-solid-font-sans);
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    transform: translateX(-50%);
+  }
+
+  .mk-solid [data-floating] {
+    animation: mk-solid-popup-in 140ms var(--mk-solid-ease-snappy);
+  }
+
+  .mk-solid [data-floating][data-part] {
+    transform: none;
+  }
+
+  .mk-solid [data-floating][data-anchor-hidden] {
+    visibility: hidden;
+  }
+
+  .mk-solid-popover-content[data-floating], .mk-solid-menu-content[data-floating], .mk-solid-select-listbox[data-floating], .mk-solid-combobox-listbox[data-floating] {
+    max-height: var(--mk-available-height, 320px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  @keyframes mk-solid-popup-in {
+    from {
+      opacity: 0;
+      scale: 0.98;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mk-solid [data-floating] {
+      animation: none;
+    }
+  }
+
+  /* A tooltip stands out by its fill and shadow. High contrast mode removes both, so it gets a border. */
+  @media (forced-colors: active) {
+    .mk-solid-tooltip-content {
+      border: 1px solid CanvasText;
+    }
+
+    .mk-solid-popover-trigger:focus-visible, .mk-solid-menu-trigger:focus-visible, .mk-solid-dialog-trigger:focus-visible, .mk-solid-tooltip-trigger:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}

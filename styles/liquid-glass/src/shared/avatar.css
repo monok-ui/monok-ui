@@ -1,0 +1,54 @@
+@layer monok.components {
+    .mk-glass-avatar {
+      position: relative;
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      inline-size: 36px;
+      block-size: 36px;
+      overflow: hidden;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #6f7078, #5c5d65);
+      color: #fff;
+      font: 600 14px/1 var(--mk-glass-font-sans);
+      user-select: none;
+
+      &[data-size="sm"] {
+        inline-size: 28px;
+        block-size: 28px;
+        font-size: 11px;
+      }
+      &[data-size="lg"] {
+        inline-size: 52px;
+        block-size: 52px;
+        font-size: 20px;
+      }
+    }
+    .mk-glass-avatar-image {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+
+      &[data-state="loading"] {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        pointer-events: none;
+      }
+    }
+    .mk-glass-avatar-fallback {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      inline-size: 100%;
+      block-size: 100%;
+    }
+  @media (forced-colors: active) {
+    .mk-glass-avatar {
+      border: 1px solid CanvasText;
+    }
+  }
+}

@@ -1,0 +1,62 @@
+@layer monok.components {
+  /* One real input lies over the cells. It cannot be seen, but it takes every press. */
+    .mk-glass-pin-input {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-inline-size: min(180px, 100%);
+      font-family: var(--mk-glass-font-sans);
+
+      &[data-disabled="true"] {
+        opacity: 0.5;
+      }
+    }
+    .mk-glass-pin-input-field {
+      position: relative;
+      display: inline-flex;
+      align-self: flex-start;
+      gap: 8px;
+      max-inline-size: 100%;
+    }
+    .mk-glass-pin-input-control {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      inline-size: 100%;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      outline: none;
+      background: transparent;
+      color: transparent;
+      font-size: 16px;
+      caret-color: transparent;
+      cursor: text;
+      opacity: 0;
+    }
+    .mk-glass-pin-input-cell {
+      display: inline-flex;
+      flex: 0 1 44px;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      inline-size: 44px;
+      min-inline-size: 0;
+      block-size: 52px;
+      border: 1px solid var(--mk-glass-field-edge);
+      border-radius: var(--mk-glass-radius-control);
+      background: var(--mk-glass-field);
+      color: var(--mk-glass-fg-primary);
+      font: 600 22px/28px var(--mk-glass-font-sans);
+      font-variant-numeric: tabular-nums;
+      transition: box-shadow 160ms ease, border-color 160ms ease;
+
+      &[data-active="true"] {
+        border-color: var(--mk-glass-accent);
+        box-shadow: var(--mk-glass-focus);
+      }
+    }
+    .mk-glass-pin-input-field[data-invalid="true"] .mk-glass-pin-input-cell {
+      border-color: var(--mk-glass-danger-text);
+    }
+}

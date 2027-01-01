@@ -1,0 +1,169 @@
+@layer monok.components {
+  /* A segmented control. Where the browser can anchor, one selection glides between the tabs. Without
+     that, each tab draws its own. */
+    .mk-glass-tabs {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 16px;
+      font-family: var(--mk-glass-font-sans);
+
+      &[data-orientation="vertical"] {
+        flex-direction: row;
+        align-items: flex-start;
+      }
+    }
+    .mk-glass-tabs-list {
+      position: relative;
+      display: flex;
+      align-self: flex-start;
+      box-sizing: border-box;
+      max-inline-size: 100%;
+      overflow-x: auto;
+      isolation: isolate;
+      padding: 2px;
+      border-radius: 18px;
+      background: var(--mk-glass-well);
+      scrollbar-width: none;
+
+      &[data-orientation="vertical"] {
+        flex-direction: column;
+      }
+    }
+    .mk-glass-tabs-trigger {
+      flex: none;
+      box-sizing: border-box;
+      min-block-size: 32px;
+      padding: 6px 16px;
+      border: 0;
+      border-radius: 16px;
+      background: transparent;
+      color: var(--mk-glass-fg-primary);
+      font: 500 14px/20px var(--mk-glass-font-sans);
+      text-align: start;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: opacity 300ms ease;
+
+      &[data-state="active"] {
+        background: var(--mk-glass-segment);
+        box-shadow: 0 1px 10px rgba(0, 0, 0, 0.1);
+      }
+      &:active:enabled {
+        opacity: 0.6;
+        transition-duration: 0s;
+      }
+      &[data-disabled="true"] {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      &:focus-visible {
+        outline: 2px solid var(--mk-glass-accent);
+        outline-offset: -2px;
+      }
+    }
+    .mk-glass-tabs-panel {
+      flex: 1;
+      min-inline-size: 0;
+      border-radius: 8px;
+      color: var(--mk-glass-fg-primary);
+      font: 400 15px/22px var(--mk-glass-font-sans);
+
+      &[hidden] {
+        display: none;
+      }
+      &:focus-visible {
+        outline: 2px solid var(--mk-glass-accent);
+        outline-offset: 1px;
+      }
+    }
+  @supports (anchor-scope: --a) {
+    .mk-glass-tabs-list {
+      anchor-scope: --mk-glass-tab;
+
+      &:has(> [data-state="active"])::before {
+        position: absolute;
+        inset-block: anchor(--mk-glass-tab start) anchor(--mk-glass-tab end);
+        inset-inline: anchor(--mk-glass-tab start) anchor(--mk-glass-tab end);
+        z-index: -1;
+        border-radius: 16px;
+        background: var(--mk-glass-segment);
+        box-shadow: 0 1px 10px rgba(0, 0, 0, 0.1);
+        transition: inset var(--mk-glass-spring-glide-dur) var(--mk-glass-spring-glide);
+        content: "";
+      }
+    }
+    .mk-glass-tabs-trigger[data-state="active"] {
+      background: transparent;
+      box-shadow: none;
+      anchor-name: --mk-glass-tab;
+    }
+  }
+  /* `motion` moves the selection. Held, it lifts off and turns into clear glass. */
+  .mk-glass-tabs-list[data-mk-driven] {
+    &::before {
+      position: absolute;
+      inset: 0 auto auto 0;
+      z-index: -1;
+      inline-size: var(--mk-glass-selection-width);
+      block-size: var(--mk-glass-selection-height);
+      translate: var(--mk-glass-selection-x) var(--mk-glass-selection-y);
+      border-radius: 999px;
+      background: var(--mk-glass-segment);
+      box-shadow: 0 1px 10px rgba(0, 0, 0, 0.1);
+      transition: background-color 200ms ease, box-shadow 200ms ease;
+      content: "";
+    }
+    & > .mk-glass-tabs-trigger {
+      background: transparent;
+      box-shadow: none;
+    }
+    &[data-mk-lifted] {
+      overflow: visible;
+
+      & > .mk-glass-tabs-trigger {
+        opacity: 1;
+      }
+
+      &::before {
+        z-index: 1;
+        background: rgba(255, 255, 255, 0.1);
+        box-shadow:
+          inset 0 1px 1px -0.25px var(--mk-glass-glass-light),
+          inset 0 -1px 1px -0.25px var(--mk-glass-glass-light),
+          inset 0 0 6px rgba(255, 255, 255, 0.35),
+          0 0 0 0.5px var(--mk-glass-glass-edge),
+          0 4px 12px rgba(0, 0, 0, 0.12);
+        pointer-events: none;
+        transition-duration: 90ms;
+        backdrop-filter: var(--mk-glass-lens-thumb,) var(--mk-glass-glass-clear);
+      }
+    }
+  }
+  @media (pointer: coarse) {
+    .mk-glass-tabs-trigger {
+      min-block-size: 36px;
+      font-size: 15px;
+    }
+    .mk-glass-tabs-list {
+      border-radius: 20px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mk-glass-tabs-list::before {
+      transition: none !important;
+    }
+  }
+  @media (forced-colors: active) {
+    .mk-glass-tabs-trigger[data-state="active"] {
+      background: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+    .mk-glass-tabs-trigger[data-state="active"]:focus-visible {
+      outline: 2px solid CanvasText;
+      outline-offset: 2px;
+    }
+  }
+}

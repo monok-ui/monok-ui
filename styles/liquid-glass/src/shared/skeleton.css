@@ -1,0 +1,47 @@
+@layer monok.components {
+    :is(.mk-glass-skeleton, .mk-glass-skeleton-line) {
+      display: block;
+      box-sizing: border-box;
+      inline-size: 100%;
+      block-size: 16px;
+      border-radius: 8px;
+      background: var(--mk-glass-well-strong);
+      animation: mk-glass-pulse 1.6s ease-in-out infinite;
+    }
+    .mk-glass-skeleton:is([data-shape="text"], .mk-glass-skeleton-line) {
+      block-size: 14px;
+      border-radius: 7px;
+    }
+    .mk-glass-skeleton[data-shape="circle"] {
+      inline-size: 40px;
+      block-size: 40px;
+      border-radius: 50%;
+    }
+    .mk-glass-skeleton[data-multiline="true"] {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      block-size: auto;
+      background: transparent;
+      animation: none;
+    }
+    .mk-glass-skeleton-line:last-child {
+      inline-size: 72%;
+    }
+
+  @keyframes mk-glass-pulse {
+    50% {
+      opacity: 0.5;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(.mk-glass-skeleton, .mk-glass-skeleton-line) {
+      animation: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .mk-glass-skeleton:is(.mk-glass-skeleton:not([data-multiline="true"]), .mk-glass-skeleton-line) {
+      border: 1px dashed CanvasText;
+    }
+  }
+}

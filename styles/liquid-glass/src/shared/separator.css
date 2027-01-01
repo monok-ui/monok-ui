@@ -1,0 +1,48 @@
+@layer monok.components {
+    .mk-glass-separator {
+      display: flex;
+      flex: none;
+      align-items: center;
+      box-sizing: border-box;
+
+      &[data-labeled="true"] {
+        gap: 12px;
+      }
+      &[data-orientation="horizontal"] {
+        inline-size: 100%;
+        min-block-size: 1px;
+
+        & .mk-glass-separator-line {
+          inline-size: 100%;
+          block-size: 1px;
+        }
+      }
+      &[data-orientation="vertical"] {
+        flex-direction: column;
+        align-self: stretch;
+        min-inline-size: 1px;
+        block-size: 100%;
+        min-block-size: 16px;
+
+        & .mk-glass-separator-line {
+          inline-size: 1px;
+          block-size: 100%;
+        }
+      }
+    }
+    .mk-glass-separator-line {
+      flex: 1;
+      background: var(--mk-glass-hairline);
+    }
+    .mk-glass-separator-label {
+      flex: none;
+      color: var(--mk-glass-fg-secondary);
+      font: 500 13px/18px var(--mk-glass-font-sans);
+      white-space: nowrap;
+    }
+  @media (forced-colors: active) {
+    .mk-glass-separator-line {
+      background: CanvasText;
+    }
+  }
+}

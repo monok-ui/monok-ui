@@ -1,0 +1,96 @@
+@layer monok.components {
+    .mk-glass-alert {
+      --mk-glass-alert-tone: var(--mk-glass-accent);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      box-sizing: border-box;
+      padding-block: 14px;
+      padding-inline: 16px 14px;
+      border-radius: var(--mk-glass-radius-inner);
+      background: color-mix(in srgb, var(--mk-glass-alert-tone) 12%, var(--mk-glass-content));
+      color: var(--mk-glass-fg-primary);
+      font: 400 13px/18px var(--mk-glass-font-sans);
+
+      &[data-tone="success"] {
+        --mk-glass-alert-tone: var(--mk-glass-success-accent);
+      }
+      &[data-tone="warning"] {
+        --mk-glass-alert-tone: var(--mk-glass-warning-accent);
+      }
+      &[data-tone="danger"] {
+        --mk-glass-alert-tone: var(--mk-glass-danger-text);
+      }
+    }
+    .mk-glass-alert-icon {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      block-size: 20px;
+      color: color-mix(in srgb, var(--mk-glass-alert-tone) 78%, var(--mk-glass-fg-primary));
+    }
+    .mk-glass-alert-content {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 2px;
+      min-inline-size: 0;
+    }
+    .mk-glass-alert-title {
+      margin: 0;
+      font: 600 15px/20px var(--mk-glass-font-sans);
+    }
+    .mk-glass-alert-description {
+      margin: 0;
+      color: color-mix(in srgb, var(--mk-glass-fg-primary) 74%, var(--mk-glass-content));
+      font: 400 15px/20px var(--mk-glass-font-sans);
+
+      &:empty {
+        display: none;
+      }
+    }
+    .mk-glass-alert-action {
+      flex: none;
+      align-self: center;
+    }
+    .mk-glass-alert-close-trigger {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      inline-size: 28px;
+      block-size: 28px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--mk-glass-fg-secondary);
+      font-size: 13px;
+      cursor: pointer;
+      transition: scale var(--mk-glass-spring-release-dur) var(--mk-glass-spring-release);
+
+      &:hover {
+        background: var(--mk-glass-well-strong);
+        color: var(--mk-glass-fg-primary);
+      }
+      &:active {
+        scale: 1.1;
+      }
+      &:focus-visible {
+        outline: 2px solid var(--mk-glass-accent);
+        outline-offset: 1px;
+      }
+      align-self: center;
+    }
+  @media (forced-colors: active) {
+    .mk-glass-alert {
+      border: 1px solid CanvasText;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mk-glass-alert-close-trigger:active {
+      scale: 1;
+    }
+  }
+}

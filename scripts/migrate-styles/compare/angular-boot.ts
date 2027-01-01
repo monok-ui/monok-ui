@@ -1,0 +1,16 @@
+import '@angular/compiler';
+import '@monok-ui/design-liquid-glass/tokens.css';
+import '@monok-ui/design-liquid-glass/material.css';
+import '@monok-ui/design-liquid-glass/field.css';
+import '@monok-ui/design-liquid-glass/button.css';
+import '@monok-ui/design-liquid-glass/dialog.css';
+import '@monok-ui/design-liquid-glass/select.css';
+import '@monok-ui/design-liquid-glass/tabs.css';
+import '../../../styles/liquid-glass/src/shared/tokens.css';
+import '../../../styles/liquid-glass/src/shared/material.css';
+import '../../../styles/liquid-glass/src/shared/field.css';
+import '../../../styles/liquid-glass/src/shared/button.css';
+import '../../../styles/liquid-glass/src/shared/dialog.css';
+import '../../../styles/liquid-glass/src/shared/select.css';
+import '../../../styles/liquid-glass/src/shared/tabs.css';
+import './ng-out/scripts/migrate-styles/compare/angular-entry.js';

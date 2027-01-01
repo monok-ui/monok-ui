@@ -1,4 +1,5 @@
 packages:
   - "packages/*"
+  - "styles/*"
   - "design-packs/*"
   - "native/bridges/rn-native"
