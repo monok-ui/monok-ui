@@ -133,9 +133,9 @@ SVG stays allowed for graphics that are not icons, such as the bars of a wavefor
 | Nocturne, Editorial | Moved to `styles/`, marked unfinished, not in the Market |
 | Hand-drawn icons | Replaced by Lucide as each component moves |
 | Chinese and Arabic built-in text | Dropped as each component moves |
-| `waveN` files | Sorted one by one. What is worth keeping joins a work. The rest is listed and confirmed before removal |
+| Components without acceptance, most of them in `waveN` files | Not moved. Removed in step 7. The owner confirmed this on 2027-01-02, because the components get a new design. Git history keeps them |
 | Components in `packages/{react,vue,angular,react-native}`, and `packages/styles` | Removed once both styles have moved |
-| `packages/mp`, `packages/wc`, the uni-app bridge in `native/` | Left as they are, without new work. Removed in step 7 once the owner confirms. Git history keeps them |
+| `packages/mp`, `packages/wc`, the uni-app bridge in `native/` | No new work. Removed in step 7, confirmed by the owner on 2027-01-02. Git history keeps them |
 
 Nothing is published, so there are no compatibility layers.
 
@@ -166,7 +166,7 @@ The rules on zero-DOM `core`, the Style IR, single ownership of native services,
 3. Move **GlowTile** to all four platforms. It is the smallest work, so it proves the package layout cheaply.
 4. Move **Liquid Glass**.
 5. Move **Sculpted Solid** the same way.
-6. Move PlayerCard, Waveform and TrackList, and sort the `waveN` files.
+6. Move PlayerCard, Waveform and TrackList.
 7. Remove the old packages and manifests. Update the CLI, MCP, skills and documentation site.
 
 **Steps 3 to 5 move what exists and redesign nothing.** The owner decided this on 2027-01-02, because the components get a new design later. Looks and behavior stay as they are, known defects included, and the approval of looks on the first platform starts with that new design. New works follow the order of platforms in section 2.
