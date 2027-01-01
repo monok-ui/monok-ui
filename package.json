@@ -19,7 +19,7 @@
     "typecheck": "pnpm -r run typecheck",
     "test:conformance": "pnpm --filter @monok-ui/conformance run test",
     "test:marketplace": "pnpm --filter @monok-ui/registry-schema run test && pnpm --filter @monok-ui/cli run test && pnpm --filter @monok-ui/mcp run test",
-    "test:platforms": "pnpm --filter @monok-ui/wc run test && pnpm --filter @monok-ui/mp run test && pnpm --filter @monok-ui/rn-native run test",
+    "test:platforms": "pnpm --filter @monok-ui/rn-native run test",
     "test": "pnpm run test:conformance && pnpm run test:marketplace && pnpm run test:platforms",
     "build:registry": "tsx scripts/build-registry-index.ts",
     "verify": "tsx scripts/verify-all.ts",
@@ -28,7 +28,7 @@
     "test:browser": "pnpm --filter @monok-ui/conformance run test:browser",
     "pack:platform": "node scripts/pack-platform.mjs",
     "check:examples": "pnpm --filter @monok-ui/conformance run check:examples",
-    "build:web": "pnpm --filter \"@monok-ui/react...\" --filter \"@monok-ui/vue...\" --filter \"@monok-ui/angular...\" --filter \"@monok-ui/react-native...\" --filter \"@monok-ui/wc...\" --filter \"@monok-ui/mp...\" run build"
+    "build:web": "pnpm --filter \"@monok-ui/react...\" --filter \"@monok-ui/vue...\" --filter \"@monok-ui/angular...\" --filter \"@monok-ui/react-native...\" run build"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

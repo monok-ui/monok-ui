@@ -225,16 +225,13 @@ export function runVerifyPackageBoundaries(rootDir: string = process.cwd()): Che
 
       const exportsCss =
         exportStrings.some((s) => s.includes('.css')) || hasFileWithExt(path.join(pkgDir, 'src'), ['.css']) || hasFileWithExt(path.join(pkgDir, 'dist'), ['.css']);
-      const exportsWxss =
-        exportStrings.some((s) => s.includes('.wxss')) || hasFileWithExt(path.join(pkgDir, 'src'), ['.wxss']) || hasFileWithExt(path.join(pkgDir, 'dist'), ['.wxss']);
-      const exportsRegister = exportStrings.some((s) => /(^|\/)register(\.[cm]?js)?$/.test(s));
 
-      if (!exportsCss && !exportsWxss && !exportsRegister) continue;
+      if (!exportsCss) continue;
 
       if (pkg.sideEffects === false) {
         diagnostics.push({
           file: rel,
-          message: `Package exports CSS/WXSS or WC /register entrypoint and must NOT set "sideEffects": false.`,
+          message: `Package exports CSS files and must NOT set "sideEffects": false.`,
         });
         continue;
       }
@@ -245,18 +242,6 @@ export function runVerifyPackageBoundaries(rootDir: string = process.cwd()): Che
           diagnostics.push({
             file: rel,
             message: `Package exports CSS files; "sideEffects" array must retain "**/*.css" (or explicit CSS paths).`,
-          });
-        }
-        if (exportsWxss && !patterns.some((p) => p.includes('.wxss'))) {
-          diagnostics.push({
-            file: rel,
-            message: `Package exports WXSS files; "sideEffects" array must retain "**/*.wxss" (or explicit WXSS paths).`,
-          });
-        }
-        if (exportsRegister && !patterns.some((p) => p.includes('register'))) {
-          diagnostics.push({
-            file: rel,
-            message: `Package exports WC /register entrypoint; "sideEffects" array must retain register entrypoints.`,
           });
         }
       }

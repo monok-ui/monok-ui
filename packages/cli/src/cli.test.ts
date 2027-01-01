@@ -225,7 +225,7 @@ describe('@monok-ui/cli', () => {
     const cwd = makeTempDir('monok-cli-targets-');
     const plan = planAdd('@monok/solid-hold-to-confirm', { framework: 'react-native', cwd, registryDir });
     expect(plan.nativeCapabilities.optional).toContain('haptics');
-    expect(() => planAdd('@monok/glow-tile', { framework: 'uni-app', platform: 'mp-alipay', cwd, registryDir })).toThrow(
+    expect(() => planAdd('@monok/glow-tile', { framework: 'kotlin', platform: 'android', cwd, registryDir })).toThrow(
       /Supported targets/
     );
   });
@@ -249,9 +249,8 @@ describe('@monok-ui/cli', () => {
 
   it('bootstraps a schema-valid monok.json via initProject', () => {
     const dir = makeTempDir('monok-cli-init-');
-    const res = initProject({ framework: 'uni-app', platform: 'mp-weixin-webview', cwd: dir });
+    const res = initProject({ framework: 'react', platform: 'web', cwd: dir });
     expect(fs.existsSync(res.configPath)).toBe(true);
-    expect(res.config.paths.uniModules).toBe('uni_modules');
     expect(res.config.defaultDesignPack).toBe('@monok/sculpted-solid');
 
     const doc = doctorProject({ cwd: dir, registryDir });
@@ -352,7 +351,6 @@ describe('@monok-ui/cli', () => {
 
     it('tells frameworks apart that build on each other', () => {
       expect(detectFramework(makeApp({ react: '*', 'react-native': '*' }))).toBe('react-native');
-      expect(detectFramework(makeApp({ vue: '*', '@dcloudio/uni-app': '*' }))).toBe('uni-app');
       expect(detectFramework(makeApp({}))).toBeUndefined();
     });
 

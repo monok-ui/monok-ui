@@ -316,8 +316,6 @@ const FRAMEWORK_LABELS = {
   vue: 'Vue',
   angular: 'Angular',
   'react-native': 'React Native',
-  'uni-app': 'uni-app',
-  wc: 'WC',
   swift: 'Swift',
   kotlin: 'Kotlin',
 };
@@ -327,8 +325,6 @@ const FRAMEWORK_SHORT = {
   vue: 'Vue',
   angular: 'Angular',
   'react-native': 'RN',
-  'uni-app': 'uni-app',
-  wc: 'WC',
   swift: 'Swift',
   kotlin: 'Kotlin',
 };
@@ -387,8 +383,8 @@ const FILE_FALLBACK_REGISTRY = {
           fallback: 'Skips Taptic feedback when @monok-ui/rn-native haptics is absent.',
         },
         {
-          target: { framework: 'uni-app', platform: 'mp-weixin-webview' },
-          distribution: 'uni-module',
+          target: { framework: 'react-native', platform: 'ios' },
+          distribution: 'package',
           maturity: 'experimental',
           requiresNativeRebuild: false,
           fallback: 'Uses native hover-class tactile feedback with zero JS press lag.',
@@ -410,7 +406,7 @@ const FILE_FALLBACK_REGISTRY = {
         summary:
           'High-craft Editorial button with two-layer clipped roll-up typography and rotating directional glyph over @monok/button.',
         useWhen: ['Editorial galleries, brand landing pages, and studio showcase CTAs'],
-        avoidWhen: ['Dense productivity toolbars or React Native / WeChat Mini-Program screens'],
+        avoidWhen: ['Dense productivity toolbars or React Native screens'],
         composition: ['Coexists safely on the same page as @monok/solid-button via --mk-editorial-* token isolation'],
       },
       implementations: [
@@ -475,7 +471,7 @@ const state = {
   exportJsonTimer: null,
 };
 
-const VALID_FRAMEWORKS = new Set(['react', 'vue', 'angular', 'react-native', 'uni-app', 'wc']);
+const VALID_FRAMEWORKS = new Set(['react', 'vue', 'angular', 'react-native']);
 const VALID_PACKS = new Set(['@monok/sculpted-solid', '@monok/editorial', '@monok/liquid-glass']);
 const VALID_TIERS = new Set(['official', 'verified', 'community']);
 const VALID_SORTS = new Set(['name', 'targets', 'maturity']);
@@ -582,7 +578,6 @@ function inferCategories(item) {
   if (
     kind === 'behavior-contract' ||
     kind === 'native-service' ||
-    id.includes('wc-primitives') ||
     /\b(behavior contract|zero-dom|state machine|monoknativecore)\b/.test(text)
   ) {
     categories.add('core-contracts');
@@ -605,7 +600,7 @@ function inferCategories(item) {
   }
 
   if (
-    /\b(uni-app|mini-program|swipe|dock|floating-dock|live-pill|ticket-card|flight-card|action-sheet|pin-input|hold-to-confirm|mobile|boarding|wechat)\b/.test(
+    /\b(swipe|dock|floating-dock|live-pill|ticket-card|flight-card|action-sheet|pin-input|hold-to-confirm|mobile|boarding)\b/.test(
       text
     )
   ) {
@@ -960,7 +955,6 @@ function summarizeTargets(implementations = []) {
     if (!isCoreContractImpl(impl)) {
       if (fw === 'react-native' && plat === 'ios') label = 'RN iOS';
       else if (fw === 'react-native' && plat === 'android') label = 'RN Android';
-      else if (fw === 'uni-app' && plat.startsWith('mp-weixin')) label = 'uni-app MP';
     }
     if (!seen.has(label)) {
       seen.add(label);
@@ -1542,7 +1536,7 @@ function renderDetailPreview(item) {
   }
 
   if (id === '@monok/highlight-match' || id === '@community/search-snippet-card') {
-    const sampleText = 'Zero-DOM ES2022 state machines shared across React, Vue, Angular, RN, and mini-programs.';
+    const sampleText = 'Zero-DOM ES2022 state machines shared across React, Vue, Angular, and RN.';
     const input = el('input', {
       type: 'search',
       className: 'mk-preview-input',

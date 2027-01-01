@@ -240,56 +240,6 @@ bootstrapApplication(App);
     output: 'dist/browser',
     use: useSelect,
   },
-  'uni-app': {
-    add: ['select'],
-    from: 'uni-app',
-    files: {
-      'src/App.vue': `<script lang="ts">
-export default {};
-</script>
-
-<style>
-@import '@monok-ui/design-sculpted-solid/mp/core.wxss';
-</style>
-`,
-      'src/pages/index/index.vue': `<template>
-  <mk-provider>
-    <mk-select v-model="role" label="Role" :items="roles" />
-    <text>Picked {{ role }}</text>
-  </mk-provider>
-</template>
-
-<script setup lang="ts">
-import { ref } from 'vue';
-
-const role = ref('viewer');
-const roles = ${roles};
-</script>
-`,
-    },
-    build: 'npm run build:h5',
-    output: 'dist/build/h5',
-    use: useSelect,
-  },
-  wc: {
-    add: ['switch', '--framework', 'wc'],
-    devDependencies: vite,
-    files: {
-      'index.html': page(`<main data-mk-design="solid" data-mk-preset="crisp" data-mk-mode="light">
-  <mk-wc-switch aria-label="Quiet hours"><span data-part="thumb"></span></mk-wc-switch>
-</main>
-<script type="module">
-  import '@monok-ui/wc/switch/register';
-  import '@monok-ui/wc/styles.css';
-</script>`),
-    },
-    build: 'npx vite build',
-    output: 'dist',
-    async use(tab) {
-      await tab.getByRole('switch', { name: 'Quiet hours' }).click();
-      await tab.getByRole('switch', { name: 'Quiet hours', checked: true }).waitFor();
-    },
-  },
   // The app with all twelve components that also runs on a phone. Here it only has to install and bundle.
   'react-native': { add: ['select'], from: 'native-app', build: 'npx expo export --platform android --platform ios' },
   'player-card-react': {

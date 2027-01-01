@@ -46,8 +46,8 @@ All tools are defined in `MCP_TOOL_DEFINITIONS` (`src/tools.ts`) with `additiona
 
 ### Enum Constraints
 
-- **`framework`**: `react`, `vue`, `angular`, `uni-app`, `react-native`, `wc`, `swift`, `kotlin`, `css`
-- **`platform`**: `web`, `h5`, `mp-weixin-webview`, `mp-weixin-skyline`, `mp-alipay`, `app-vue-ios`, `app-vue-android`, `ios`, `android`
+- **`framework`**: `react`, `vue`, `angular`, `react-native`, `swift`, `kotlin`, `css`
+- **`platform`**: `web`, `ios`, `android`
 
 ## Programmatic API & `llms.txt`
 

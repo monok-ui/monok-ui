@@ -14,14 +14,14 @@
   "ai": {
     "summary": "Pure Vaul-inspired bottom-sheet snap-point and release-velocity resolver (@monok-ui/core ./sheet-snap). Keeps 120Hz continuous drag on the UI thread while deterministically computing dismiss vs snap targets.",
     "useWhen": [
-      "Implementing multi-detent draggable bottom sheets across Web, React Native, or mini-programs",
+      "Implementing multi-detent draggable bottom sheets across Web and React Native",
       "Supporting fast flick dismissal and snapToSequentialPoint behavior"
     ],
     "avoidWhen": [
       "Simple modal dialogs with no drag or detent physics (use @monok/solid-sheet or @monok/solid-alert-dialog)"
     ],
     "composition": [
-      "Call resolveSheetSnapRelease() on gesture end inside RN Reanimated/Animated, Web pointerup, or uni-app touch handlers"
+      "Call resolveSheetSnapRelease() on gesture end inside RN Reanimated/Animated or Web pointerup"
     ]
   },
   "implementations": [

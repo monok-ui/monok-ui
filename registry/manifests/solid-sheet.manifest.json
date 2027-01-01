@@ -121,32 +121,6 @@
         "arbitrary-children-platform-owned",
         "controlled-dismiss"
       ]
-    },
-    {
-      "id": "uni-mp-weixin-webview",
-      "target": {
-        "framework": "uni-app",
-        "platform": "mp-weixin-webview"
-      },
-      "distribution": "package",
-      "maturity": "experimental",
-      "package": {
-        "name": "@monok-ui/mp",
-        "version": "^0.3.0",
-        "subpath": "./overlay-host"
-      },
-      "dependencies": {
-        "@monok-ui/core": "^0.2.0"
-      },
-      "nativeCapabilities": {
-        "requiresNativeRebuild": false,
-        "fallback": "Mounts through a single page-level <page-container> OverlayHost to respect WeChat Mini-Program's 1-page-container-per-page constraint; arbitrary children remain owned by the MP template tree."
-      },
-      "features": [
-        "single-page-container-overlay-host",
-        "arbitrary-children-platform-owned",
-        "interruptible-presence"
-      ]
     }
   ]
 }

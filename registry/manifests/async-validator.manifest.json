@@ -11,7 +11,7 @@
   "ai": {
     "summary": "Zero-DOM async field validation controller (@monok-ui/core ./async-validator) combining debounce coalescing, AbortController transport cancellation, AbortError suppression, and monotonic sequence stale-response protection.",
     "useWhen": ["Username/email availability checks, coupon validation, or server-side form checks subject to out-of-order responses"],
-    "avoidWhen": ["Pure synchronous client-side rules (use FormField / @monok-ui/mp form-validation)"]
+    "avoidWhen": ["Pure synchronous client-side rules (use synchronous FormField validation)"]
   },
   "implementations": [
     {

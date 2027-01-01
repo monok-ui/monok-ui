@@ -1,7 +1,0 @@
-{
-  "easycom": {
-    "autoscan": true,
-    "custom": { "^mk-(.*)": "@monok-ui/mp/sfc/mk-$1.vue" }
-  },
-  "pages": [{ "path": "pages/index/index", "style": { "navigationStyle": "custom" } }]
-}

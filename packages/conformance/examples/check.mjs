@@ -108,63 +108,6 @@ if (runs('react-native')) {
 }
 await Promise.all(jobs);
 
-// uni-app: compile the templates and make sure every component, prop and event exists.
-if (runs('uni-app')) {
-  const { parse, compileScript, compileTemplate } = await import('vue/compiler-sfc');
-  const sfc = path.join(root, 'packages/mp/sfc');
-  const camel = (name) => name.replace(/-(\w)/g, (_, letter) => letter.toUpperCase());
-  counts['uni-app'] = 0;
-  for (const { component, example, file } of files.filter((entry) => entry.file === 'uni-app.vue')) {
-    counts['uni-app'] += 1;
-    const label = `uni-app ${component}/${example}`;
-    const { descriptor, errors } = parse(readFileSync(path.join(source, component, example, file), 'utf8'));
-    if (errors.length > 0) problems.push(`${label}: ${errors[0].message}`);
-    const { bindings } = compileScript(descriptor, { id: `${component}-${example}` });
-    const result = compileTemplate({
-      source: descriptor.template.content,
-      filename: file,
-      id: `${component}-${example}`,
-      compilerOptions: { bindingMetadata: bindings },
-    });
-    for (const error of result.errors) problems.push(`${label}: ${error.message ?? error}`);
-    const visit = (node) => {
-      if (node.type === 1 && node.tag.startsWith('mk-')) {
-        const target = path.join(sfc, `${node.tag}.vue`);
-        if (!existsSync(target)) problems.push(`${label}: <${node.tag}> does not exist`);
-        else {
-          const text = readFileSync(target, 'utf8');
-          for (const attribute of node.props) {
-            const isEvent = attribute.type === 7 && attribute.name === 'on';
-            const isModel = attribute.type === 7 && attribute.name === 'model';
-            if (attribute.type === 7 && !isEvent && !isModel && attribute.name !== 'bind') continue;
-            const name = attribute.type === 6 ? attribute.name : attribute.arg?.content ?? 'modelValue';
-            if (attribute.type === 6 && /^(class|style|id)$/.test(name)) continue;
-            const known = isEvent
-              ? text.includes(`'${name}'`)
-              : new RegExp(`\\b${camel(name)}\\??:`).test(text);
-            if (!known) problems.push(`${label}: <${node.tag}> has no ${isEvent ? 'event' : 'prop'} "${name}"`);
-          }
-        }
-      }
-      for (const child of node.children ?? []) visit(child);
-    };
-    visit(descriptor.template.ast);
-  }
-}
-
-// HTML: the elements must be registered by the paths the example imports.
-if (runs('wc')) {
-  const elements = JSON.parse(readFileSync(path.join(root, 'packages/wc/package.json'), 'utf8')).exports;
-  const html = files.filter((entry) => entry.file === 'wc.html');
-  counts.HTML = html.length;
-  for (const { component, example, file } of html) {
-    const text = readFileSync(path.join(source, component, example, file), 'utf8');
-    const entries = [...text.matchAll(/import '@monok-ui\/wc(\/[^']+)'/g)].map(([, entry]) => entry);
-    if (entries.length === 0 && text.includes('<mk-wc-')) problems.push(`HTML ${component}/${example}: uses an element without importing it`);
-    for (const entry of entries) if (!elements[`.${entry}`]) problems.push(`HTML ${component}/${example}: missing import ${entry}`);
-  }
-}
-
 rmSync(work, { recursive: true, force: true });
 if (problems.length > 0) {
   console.error(problems.join('\n\n'));

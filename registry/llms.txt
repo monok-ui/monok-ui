@@ -1,10 +1,10 @@
 # Monok UI Marketplace Registry
 
-> 100% MIT-licensed, open-source, cross-platform component marketplace spanning Web (React, Vue), uni-app (Mini-Programs, H5, App), and React Native.
+> 100% MIT-licensed, open-source, cross-platform component marketplace spanning Web (React, Vue, Angular) and React Native.
 > Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
 
 Generated: 2026-12-26T00:00:00.000Z
-Total Indexed Items: 170
+Total Indexed Items: 294
 
 ## AI Discovery & Installation
 
@@ -34,7 +34,7 @@ Total Indexed Items: 170
 - Tier: `official` | License: `MIT` | Contract: `@monok/async-validator@1.0.0`
 - Summary: Zero-DOM async field validation controller (@monok-ui/core ./async-validator) combining debounce coalescing, AbortController transport cancellation, AbortError suppression, and monotonic sequence stale-response protection.
 - Use when: Username/email availability checks, coupon validation, or server-side form checks subject to out-of-order responses
-- Avoid when: Pure synchronous client-side rules (use FormField / @monok-ui/mp form-validation)
+- Avoid when: Pure synchronous client-side rules (use synchronous FormField validation)
 - Targets: react-native/ios:fabric (package, experimental)
 - Manifest: `manifests/async-validator.manifest.json`
 
@@ -106,7 +106,7 @@ Total Indexed Items: 170
 - Tier: `verified` | License: `MIT` | Design Pack: `@monok/editorial` | Contract: `@monok/button@1.0.0`
 - Summary: High-craft Editorial button with two-layer clipped roll-up typography and rotating directional glyph, proving a different DOM tree and motion model over the same @monok/button behavior contract.
 - Use when: Editorial galleries, brand landing pages, and studio showcase CTAs; Demonstrating multi-design-language coexistence alongside Sculpted Solid controls
-- Avoid when: Dense productivity toolbars or React Native / WeChat Mini-Program screens (React Web only); Multi-step async progress indicators requiring compact morphing badges
+- Avoid when: Dense productivity toolbars or React Native screens (React Web only); Multi-step async progress indicators requiring compact morphing badges
 - Targets: react/web (package, experimental)
 - Manifest: `manifests/editorial-button.manifest.json`
 
@@ -174,21 +174,517 @@ Total Indexed Items: 170
 - Targets: react/web (package, experimental)
 - Manifest: `manifests/focus-scope.manifest.json`
 
+### @monok/glass-accordion (Liquid Glass Accordion v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Sections that open and close under their headings, one at a time or several at once.
+- Use when: Long pages where people need only one or two of the sections, such as answers to common questions
+- Avoid when: Content everyone has to read; Switching between views in the same place (use @monok/solid-tabs)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-accordion.manifest.json`
+
+### @monok/glass-action-sheet (Liquid Glass ActionSheet v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: A choice from the bottom of the screen, or a question with its answers.
+- Use when: Presenting mobile-style bottom action menus on Web while targeting native OS UIAlertController/AlertDialog on RN and uni-app App via @monok/native-services
+- Avoid when: Desktop anchored contextual menus next to a trigger button (use @monok/solid-dropdown-menu); Arbitrary custom forms or children (use @monok/solid-sheet)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-action-sheet.manifest.json`
+
+### @monok/glass-alert (Liquid Glass Alert v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Message inside the page with an icon for its tone, and an optional action and close button.
+- Use when: Something the user should know while they stay on the page
+- Avoid when: Confirming what just happened (use @monok/solid-toast)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-alert.manifest.json`
+
+### @monok/glass-alert-dialog (Liquid Glass AlertDialog v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Question that must be answered before anything else, with a safe answer that has focus and a confirm button that waits for its action.
+- Use when: Confirming something that cannot be undone, such as deleting
+- Avoid when: Input or optional information (use @monok/solid-dialog); Undoable actions (do them at once and offer undo in @monok/solid-toast)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-alert-dialog.manifest.json`
+
+### @monok/glass-avatar (Liquid Glass Avatar v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Picture of a person. Shows initials while it loads and when it fails.
+- Use when: People in lists, comments and menus
+- Avoid when: Logos and pictures that carry information of their own
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-avatar.manifest.json`
+
+### @monok/glass-badge (Liquid Glass Badge v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Short status text in one of five tones.
+- Use when: The state of an item in a list or a heading
+- Avoid when: Messages that need a sentence (use @monok/solid-alert)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-badge.manifest.json`
+
+### @monok/glass-breadcrumb (Liquid Glass Breadcrumb v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Path of links from the start of the site to the current page, with the middle folded away when it is long.
+- Use when: Sites and apps with pages inside pages
+- Avoid when: Steps of a task (use @monok/solid-stepper)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-breadcrumb.manifest.json`
+
+### @monok/glass-button (Liquid Glass Button v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Zero-blur sculpted solid action button with inset top rim highlight, WCAG AA calibrated action surface, and async pending/done feedback.
+- Use when: Primary form submissions and CTA triggers; Async save, confirm, or payment actions needing pending/complete feedback; Cross-platform apps requiring consistent tactile solid surfaces across Web, RN, and WeChat MP
+- Avoid when: Standard navigation links where an anchor or router Link should be used; Editorial marketing hero CTAs requiring two-layer roll-up text choreography (use @monok/editorial-button)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-button.manifest.json`
+
+### @monok/glass-card (Liquid Glass Card v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Surface that groups related content, with an optional title, actions and footer.
+- Use when: Independent items that sit next to each other
+- Avoid when: Every section of a page, because borders everywhere stop meaning anything
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-card.manifest.json`
+
+### @monok/glass-checkbox (Liquid Glass Checkbox v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Tactile inset-groove checkbox supporting checked, unchecked, and indeterminate states with strict controlled/uncontrolled semantics, Angular ControlValueAccessor support, and WCAG ARIA tri-state behavior.
+- Use when: Multi-option selections, consent agreements, or bulk-selection rows requiring indeterminate state; Cross-framework forms needing identical tri-state semantics across React, Vue, Angular, and React Native
+- Avoid when: Immediate binary on/off system settings toggles (use @monok/solid-switch); Mutually exclusive choices within a single group (use SegmentedControl or RadioGroup)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-checkbox.manifest.json`
+
+### @monok/glass-chip (Liquid Glass Chip v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: A small pill for a filter, a tag or a chosen contact. It can be switched on, or removed.
+- Use when: Filters above a list; Things the user has picked
+- Avoid when: Status text. Use a badge
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-chip.manifest.json`
+
+### @monok/glass-color-well (Liquid Glass ColorWell v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: A round swatch that opens a choice of colors, and the color picker of the system.
+- Use when: One color as part of a form
+- Avoid when: A full color editor
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-color-well.manifest.json`
+
+### @monok/glass-combobox (Liquid Glass Combobox v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Filterable single-select combobox with live substring filtering, keyboard highlight traversal, and IME-composition-safe Enter selection.
+- Use when: Choosing from medium-to-large option lists where typing narrows choices faster than scrolling; Form fields supporting CJK input methods without premature Enter submission
+- Avoid when: Fewer than 6 static choices (use @monok/solid-select or SegmentedControl); Global cross-app command jumping (use @monok/solid-command-palette)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-combobox.manifest.json`
+
+### @monok/glass-command-palette (Liquid Glass CommandPalette v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Searchable list of the commands of an app, opened with a shortcut and driven from the keyboard.
+- Use when: Apps with many pages or actions that people use often
+- Avoid when: Choosing a value in a form (use @monok/solid-combobox)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-command-palette.manifest.json`
+
+### @monok/glass-context-menu (Liquid Glass ContextMenu v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Menu of actions at the pointer, opened by a right click, a long press or the menu key.
+- Use when: Shortcuts for actions on a file, a row or a canvas
+- Avoid when: Actions that exist nowhere else (offer them in @monok/solid-dropdown-menu too)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-context-menu.manifest.json`
+
+### @monok/glass-date-picker (Liquid Glass DatePicker v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Field that opens a calendar to choose one day. Month and day names, and the first day of the week, follow the language.
+- Use when: Choosing a day near today, such as a delivery or an appointment
+- Avoid when: Days far away that people know by heart, such as a birthday (use @monok/solid-input)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-date-picker.manifest.json`
+
+### @monok/glass-dialog (Liquid Glass Dialog v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Modal dialog with a title, a body and an action row. It keeps focus inside, locks the page behind it, and reports why it closed.
+- Use when: A short task or form that needs an answer before the user goes on; Confirming an action
+- Avoid when: Small extra content next to a button (use @monok/solid-popover); Messages that need no answer (use @monok/solid-toast)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-dialog.manifest.json`
+
+### @monok/glass-dropdown-menu (Liquid Glass DropdownMenu v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Sculpted action menu (role='menu') with Arrow navigation, disabled-item skipping, single-character typeahead, and destructive item styling.
+- Use when: Contextual row or toolbar action lists triggered from a single button; Grouping secondary commands without cluttering primary layout surfaces
+- Avoid when: Selecting a persistent form value (use @monok/solid-select or @monok/solid-combobox); Mobile bottom action lists where native OS presentation is preferred (use @monok/solid-action-sheet or @monok/native-services)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-dropdown-menu.manifest.json`
+
+### @monok/glass-edit-menu (Liquid Glass EditMenu v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Bar of actions above selected text. What does not fit moves into a menu.
+- Use when: Actions on selected text, such as copy or highlight
+- Avoid when: Actions on a whole item. Use a context menu
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-edit-menu.manifest.json`
+
+### @monok/glass-empty-state (Liquid Glass EmptyState v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Says why a list is empty and what to do next.
+- Use when: Lists, searches and new projects without content
+- Avoid when: Errors (use @monok/solid-alert)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-empty-state.manifest.json`
+
+### @monok/glass-fab (Liquid Glass Fab v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Floating action button that can show its label, or open more actions above it.
+- Use when: The one main action of a screen, always in reach
+- Avoid when: Several equal actions. Use a toolbar
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-fab.manifest.json`
+
+### @monok/glass-file-upload (Liquid Glass FileUpload v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Drop area and file button with limits for type, size and number. A form submits exactly the files in the list.
+- Use when: Attaching files in a form
+- Avoid when: Upload progress, which the app has to show itself (combine with @monok/solid-progress)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-file-upload.manifest.json`
+
+### @monok/glass-hover-card (Liquid Glass HoverCard v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Preview of what a link leads to, shown while the pointer or keyboard focus rests on it.
+- Use when: A preview of a person, a page or an issue behind a link
+- Avoid when: Content people need, because touch screens have no hover (use @monok/solid-popover); One line of text (use @monok/solid-tooltip)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
+- Manifest: `works/glass-hover-card.manifest.json`
+
+### @monok/glass-input (Liquid Glass Input v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Recessed inset-groove text input with focus lift, validation state styling, clearable trigger, Angular ControlValueAccessor support, and full label/description ARIA wiring.
+- Use when: Single-line text, search, email, or configuration fields across forms and sheets; Inputs requiring an inline clear button, invalid state messaging, or controlled value syncing
+- Avoid when: Fixed-length verification codes or OTP digits (use @monok/solid-pin-input); Multi-line AI chat prompts with inline submit toolbars (use @monok/solid-ai-suite PromptComposer)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-input.manifest.json`
+
+### @monok/glass-list (Liquid Glass List v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Rows on a card with icons, values, links and controls, as in the settings of a phone.
+- Use when: Settings, menus of pages, and short lists of things
+- Avoid when: Comparing items by several properties. Use a table
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-list.manifest.json`
+
+### @monok/glass-list-index (Liquid Glass ListIndex v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Letters at the edge of a long list that jump to a section when a finger slides over them.
+- Use when: Long sorted lists, such as contacts
+- Avoid when: Filtering a list. Use a search field
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-list-index.manifest.json`
+
+### @monok/glass-message-bar (Liquid Glass MessageBar v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: The field under a chat. It grows with its text and shows a send button.
+- Use when: Writing in a chat
+- Avoid when: Longer texts. Use a textarea
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-message-bar.manifest.json`
+
+### @monok/glass-message-list (Liquid Glass MessageList v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: A chat in bubbles that groups messages by sender and stays at the newest one.
+- Use when: Chats between people, or with an assistant
+- Avoid when: Comments under an article. Use a list
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-message-list.manifest.json`
+
+### @monok/glass-navigation-bar (Liquid Glass NavigationBar v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: The top of a page: its title, a way back and a few actions. A large title moves into the bar on scroll.
+- Use when: Every page of an app that has pages below others
+- Avoid when: A page that has the header of a website
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-navigation-bar.manifest.json`
+
+### @monok/glass-notification (Liquid Glass Notification v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: A banner from the top with an icon, a title, a text and the time. It can be pressed or swiped away.
+- Use when: News from elsewhere in the app, such as a message
+- Avoid when: The result of what the user just did. Use a toast
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-notification.manifest.json`
+
+### @monok/glass-number-input (Liquid Glass NumberInput v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Number field with step buttons. It keeps the number within its limits, avoids rounding errors, and submits a plain number.
+- Use when: Exact amounts, such as quantities and prices
+- Avoid when: Approximate values (use @monok/solid-slider); Digits that are not a number, such as phone numbers or codes (use @monok/solid-input)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-number-input.manifest.json`
+
+### @monok/glass-page-control (Liquid Glass PageControl v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Dots that show which of a few swiped pages is on screen.
+- Use when: Two to about ten pages side by side
+- Avoid when: Pages of a long list. Use a pagination
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-page-control.manifest.json`
+
+### @monok/glass-pagination (Liquid Glass Pagination v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Page numbers with previous and next, as buttons or as real links.
+- Use when: Splitting a long list or a table into pages
+- Avoid when: Short lists that fit on one page
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-pagination.manifest.json`
+
+### @monok/glass-pin-input (Liquid Glass PinInput v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Field for a short code. One real input lies over the cells, so autofill from a text message, paste and screen readers work.
+- Use when: One-time codes and PINs of a fixed length
+- Avoid when: Passwords or codes without a fixed length (use @monok/solid-input)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-pin-input.manifest.json`
+
+### @monok/glass-popover (Liquid Glass Popover v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Click-triggered floating popover container backed by @monok-ui/core createPopoverMachine with controlled/uncontrolled open state, Presence transition phases, Escape close, and dialog ARIA semantics.
+- Use when: Contextual inline controls, quick filters, or rich details anchored to a button trigger; Lightweight interactive overlays that do not require blocking the entire viewport
+- Avoid when: Short non-interactive hover labels (use @monok/solid-tooltip); Large mobile forms or modal confirmations (use @monok/solid-sheet or Drawer)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-popover.manifest.json`
+
+### @monok/glass-progress (Liquid Glass Progress v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Bar for work with a known length, or a moving bar when the length is unknown.
+- Use when: Uploads and other work that takes more than a few seconds
+- Avoid when: Short waits (use @monok/spinner)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-progress.manifest.json`
+
+### @monok/glass-pull-to-refresh (Liquid Glass PullToRefresh v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Loads a scrolling area again when it is pulled down at the top.
+- Use when: Feeds and inboxes on a phone
+- Avoid when: Content that never changes
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-pull-to-refresh.manifest.json`
+
+### @monok/glass-radio-group (Liquid Glass RadioGroup v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: One choice from a few options that all stay visible. Built on real radio buttons, so keyboard and form submission come from the browser.
+- Use when: Two to six options that people should compare
+- Avoid when: Long lists (use @monok/solid-select); A single on or off choice (use @monok/solid-checkbox or @monok/solid-switch)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-radio-group.manifest.json`
+
+### @monok/glass-reorder-list (Liquid Glass ReorderList v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Rows that are put into another order by dragging or with the keyboard.
+- Use when: A short list whose order the user decides
+- Avoid when: Long lists. Offer sorting
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-reorder-list.manifest.json`
+
+### @monok/glass-scroll-edge (Liquid Glass ScrollEdge v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Softens what scrolls under a floating bar, more and more towards the edge.
+- Use when: A bar that floats over a scrolling page
+- Avoid when: Bars with a background of their own
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-scroll-edge.manifest.json`
+
+### @monok/glass-search-field (Liquid Glass SearchField v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: A search field with a clear button, and Cancel while it is in use.
+- Use when: Searching a page or a list
+- Avoid when: Choosing from known options. Use a combobox
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-search-field.manifest.json`
+
+### @monok/glass-select (Liquid Glass Select v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Accessible combobox-style dropdown select backed by @monok-ui/core createSelectMachine with controlled/uncontrolled value and open states, arrow/Escape/Enter navigation, typeahead highlighting, and Presence transitions.
+- Use when: Choosing one option from a medium or long list of predefined items without cluttering the layout; Form fields needing keyboard navigation, typeahead matching, and disabled option handling
+- Avoid when: Quick toggling between 2–4 mutually exclusive options (use SegmentedControl or @monok/solid-tabs); Free-form text entry or fuzzy command search (use @monok/solid-input or @monok/solid-command-palette)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-select.manifest.json`
+
+### @monok/glass-separator (Liquid Glass Separator v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Line between groups of content, with an optional word in the middle.
+- Use when: Separating groups when space alone is not enough
+- Avoid when: Between all items of a list
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-separator.manifest.json`
+
 ### @monok/glass-sheet (Liquid Glass Sheet v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/liquid-glass` | Contract: `@monok/sheet@1.0.0`
 - Summary: Optional optical Liquid Glass bottom sheet restricted to React Web and React Native iOS. Uses translucent specular surfaces on Web and requires native rebuild for iOS optical glass material while keeping arbitrary children platform-owned.
 - Use when: iOS-first or media-rich Web experiences opting into @monok/liquid-glass overlays; Presenting contextual controls over vibrant underlying content with graded solid fallbacks
-- Avoid when: Android or WeChat Mini-Program targets (use @monok/solid-sheet instead); Simple fixed-option native OS action sheets without custom child trees (use @monok/native-services)
+- Avoid when: Android targets (use @monok/solid-sheet instead); Simple fixed-option native OS action sheets without custom child trees (use @monok/native-services)
 - Targets: react/web (package, experimental); react-native/ios:fabric (package, experimental, native-rebuild)
 - Manifest: `manifests/glass-sheet.manifest.json`
+
+### @monok/glass-sheet (Liquid Glass Sheet v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Panel that slides in from an edge of the screen, with a title, a body and actions that stay in reach.
+- Use when: Filters, details or a longer form next to the page the user came from
+- Avoid when: A short question (use @monok/solid-alert-dialog)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-sheet.manifest.json`
+
+### @monok/glass-sidebar (Liquid Glass Sidebar v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Places of an app in groups that fold, beside the page. On a small screen it lies over the page.
+- Use when: Apps with many places, on tablets and computers
+- Avoid when: Three to five places on a phone. Use a tab bar
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-sidebar.manifest.json`
+
+### @monok/glass-skeleton (Liquid Glass Skeleton v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Placeholder in the shape of the content that is loading. Screen readers skip it.
+- Use when: Content with a known layout that takes a moment to load
+- Avoid when: Waits after an action (use @monok/spinner or the loading state of @monok/solid-button)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-skeleton.manifest.json`
+
+### @monok/glass-slider (Liquid Glass Slider v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Picks a number from a range by dragging. Built on the browser range input, so touch and keyboard work everywhere.
+- Use when: Approximate values where the effect is visible right away, such as volume or size
+- Avoid when: Exact numbers (use @monok/solid-number-input)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-slider.manifest.json`
+
+### @monok/glass-spinner (Liquid Glass Spinner v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Small loading indicator with a name for screen readers.
+- Use when: Short waits without a known length
+- Avoid when: Loading a whole page, where the layout is known (use @monok/solid-skeleton)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-spinner.manifest.json`
+
+### @monok/glass-stepper (Liquid Glass Stepper v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Progress through the steps of a longer task: which are done, which is current and which are still to come.
+- Use when: Checkout, onboarding and other tasks that are split into steps
+- Avoid when: Progress in percent (use @monok/solid-progress)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-stepper.manifest.json`
+
+### @monok/glass-swipe-actions (Liquid Glass SwipeActions v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Actions beside a row that show when it is swiped, or reached with the keyboard.
+- Use when: Quick actions on the rows of a list, such as delete or pin
+- Avoid when: Actions that nobody would look for. Offer them in a menu too
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-swipe-actions.manifest.json`
 
 ### @monok/glass-switch (Liquid Glass Switch v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/liquid-glass` | Contract: `@monok/switch@1.0.0`
 - Summary: Optional optical Liquid Glass toggle switch for React Web featuring translucent blurred groove, specular rim highlight, and automatic graded fallback to solid surface under unsupported backdrop-filter or prefers-reduced-transparency.
 - Use when: Floating controls placed over vibrant photography, gradients, or media surfaces on Web; Demonstrating token-isolated @monok/liquid-glass coexistence alongside @monok/solid-switch
-- Avoid when: Android, React Native, or WeChat Mini-Program targets where this CSS lens pack is not shipped (use @monok/solid-switch); Dense forms over plain flat white backgrounds where optical refraction adds no contrast or craft
+- Avoid when: Android or React Native targets where this CSS lens pack is not shipped (use @monok/solid-switch); Dense forms over plain flat white backgrounds where optical refraction adds no contrast or craft
 - Targets: react/web (package, experimental)
 - Manifest: `manifests/glass-switch.manifest.json`
+
+### @monok/glass-switch (Liquid Glass Switch v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Tactile inset-groove toggle switch with elastic thumb physics, strict controlled/uncontrolled semantics, and full WCAG keyboard/ARIA support.
+- Use when: Immediate binary on/off preferences in settings lists and feature panels; Controlled form toggles requiring synchronous render-time state derivation
+- Avoid when: Multi-option selections or form agreements requiring an explicit submit step (use Checkbox or Radio)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-switch.manifest.json`
+
+### @monok/glass-tab-bar (Liquid Glass TabBar v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Three to five main places of an app, with icons, counts and a button of its own beside it.
+- Use when: The main pages of an app on a phone
+- Avoid when: Switching between views on one page. Use tabs; More than five places. Use a sidebar
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-tab-bar.manifest.json`
+
+### @monok/glass-table (Liquid Glass Table v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Rows and columns with sorting, selection, and states for loading and no rows.
+- Use when: Comparing items by the same properties
+- Avoid when: A list with one property per item; Thousands of rows at once, because it has no virtual scrolling
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-table.manifest.json`
+
+### @monok/glass-tabs (Liquid Glass Tabs v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Sculpted solid tab list and sliding indicator built on @monok-ui/core Collection, Selection, and keyboard RovingFocus primitives.
+- Use when: Switching between sibling content views within the same page context; Accessible tabbed interfaces needing arrow-key roving focus and Home/End navigation
+- Avoid when: Top-level multi-route app navigation (use a router-backed NavigationBar or Sidebar); Binary on/off state toggles (use @monok/solid-switch)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-tabs.manifest.json`
+
+### @monok/glass-textarea (Liquid Glass Textarea v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Text field for several lines. It grows with its text, counts characters when there is a limit, and works in plain forms.
+- Use when: Comments, notes and other text that can take several lines
+- Avoid when: A single line of text (use @monok/solid-input); Formatted text, which is out of scope
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-textarea.manifest.json`
+
+### @monok/glass-tip (Liquid Glass Tip v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Short hint that points at an element or sits in the page, with an optional icon and actions.
+- Use when: Introducing a new or hidden feature once
+- Avoid when: Text on hover. Use a tooltip
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-tip.manifest.json`
+
+### @monok/glass-toast (Liquid Glass Toast v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Non-blocking floating toast queue and viewport backed by @monok-ui/core ToastQueueMachine with info, success, and error tones, auto-dismiss timers, and manual close controls.
+- Use when: Brief transient confirmations after copying, saving, uploading, or queueing background actions; Non-blocking error notifications that should not interrupt the user's current task
+- Avoid when: Destructive confirmations requiring explicit user decision (use @monok/solid-sheet or Dialog); Persistent inline form validation messages (use @monok/solid-input description state)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-toast.manifest.json`
+
+### @monok/glass-toggle-group (Liquid Glass ToggleGroup v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Row of buttons that stay pressed, one or several at a time.
+- Use when: Text formatting, alignment and view options that apply right away
+- Avoid when: A choice inside a form (use @monok/solid-radio-group or @monok/solid-checkbox)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-toggle-group.manifest.json`
+
+### @monok/glass-toolbar (Liquid Glass Toolbar v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Buttons in groups that float over the page, with room between the groups.
+- Use when: Actions on what is on screen, such as undo or share
+- Avoid when: Moving between the main pages. Use a tab bar
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-toolbar.manifest.json`
+
+### @monok/glass-tooltip (Liquid Glass Tooltip v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Delayed hover and focus tooltip backed by @monok-ui/core createTooltipMachine with configurable open/close delays, Escape dismissal, disabled suppression, and aria-describedby linkage.
+- Use when: Brief clarifying labels for icon-only buttons, truncated badges, or compact toolbar actions; Supplemental hints triggered on hover or keyboard focus without requiring a click
+- Avoid when: Interactive content such as buttons, links, or forms (use @monok/solid-popover); Critical instructions needed on touch devices where hover does not exist (render inline copy instead)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-tooltip.manifest.json`
+
+### @monok/glass-wheel-date-picker (Liquid Glass WheelDatePicker v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: A date, a time or both on wheels, in the order and the words of the user's language.
+- Use when: A date far away, such as a birthday; A time of day
+- Avoid when: A date near today. Use a date picker with a calendar
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-wheel-date-picker.manifest.json`
+
+### @monok/glass-wheel-picker (Liquid Glass WheelPicker v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Columns that turn like a wheel, for values such as a weight or a unit.
+- Use when: A few short, ordered sets of values on a phone
+- Avoid when: Long or unordered lists. Use a select
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/glass-wheel-picker.manifest.json`
 
 ### @monok/glow-tile (GlowTile v0.1.0)
 - Tier: `official` | License: `MIT`
@@ -226,7 +722,7 @@ Total Indexed Items: 170
 - Tier: `official` | License: `MIT` | Contract: `@monok/hotkeys@1.0.0`
 - Summary: Zero-DOM cross-platform shortcut chord parser/matcher (@monok-ui/core ./hotkeys) with Mod -> Cmd/Ctrl normalization, CJK IME guard, macOS Meta stuck-key reset, DOM binder, and React useHotkeys / KbdShortcut.
 - Use when: Binding desktop shortcuts like Mod+K, Mod+S, or Escape safely alongside CJK inputs; Rendering OS-accurate keycap hints (⌘⇧K vs Ctrl+Shift+K)
-- Avoid when: Touch-only mobile Mini-Programs without hardware keyboards
+- Avoid when: Touch-only screens without hardware keyboards
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/hotkeys.manifest.json`
 
@@ -274,7 +770,7 @@ Total Indexed Items: 170
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/liquid-glass` | Contract: `@monok/button@1.0.0`
 - Summary: Optical refraction and specular lens button intentionally restricted to Web and React Native iOS, demonstrating Monok's sparse target matrix and graded visual fallback.
 - Use when: Floating media overlays, camera controls, or iOS-first consumer surfaces over rich imagery; Apps opting into the optional @monok/liquid-glass Design Pack on Web or iOS
-- Avoid when: Android or WeChat Mini-Program targets where native optical refraction is unavailable; Dense form layouts over plain solid backgrounds (prefer @monok/solid-button)
+- Avoid when: Android targets where native optical refraction is unavailable; Dense form layouts over plain solid backgrounds (prefer @monok/solid-button)
 - Targets: react/web (package, experimental); react-native/ios:fabric (package, experimental, native-rebuild)
 - Manifest: `manifests/liquid-glass-button.manifest.json`
 
@@ -314,7 +810,7 @@ Total Indexed Items: 170
 - Tier: `official` | License: `MIT` | Contract: `@monok/viewport@1.0.0`
 - Summary: SSR-hydration-safe useMediaQuery, useReducedMotion, useColorScheme, useForcedColors, and useClipboard hooks (React & Vue) backed by @monok-ui/dom/media and pure @monok-ui/core/viewport breakpoint & infinite-scroll helpers.
 - Use when: Respecting OS reduced-motion, color-scheme, and forced-colors preferences without SSR hydration mismatches; Safe clipboard copy with hidden-textarea execCommand fallback in restricted WebViews
-- Avoid when: Mini-Program runtimes lacking matchMedia/document globals (use @monok-ui/mp helpers)
+- Avoid when: Runtimes lacking matchMedia/document globals
 - Targets: react/web (package, experimental); vue/web (package, experimental); react-native/ios:fabric (package, experimental)
 - Manifest: `manifests/media-hooks.manifest.json`
 
@@ -336,10 +832,10 @@ Total Indexed Items: 170
 
 ### @monok/native-services (Monok Native Core Services v0.2.0)
 - Tier: `verified` | License: `MIT`
-- Summary: Shared Swift/Kotlin MonokNativeCore services (29 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, AppMeta version/build/channel/semver, Battery level/state/low-battery threshold, DeviceInfo brand/model/OS/emulator/formFactor, Accessibility screenReader/reduceMotion/boldText/fontScale, Keyboard IME inset/animation tracker, read-only PermissionStatus normalizer, WCAG 2.1 ContrastService exact 0.04045, strict Gregorian ISO DateFormatService, PrivacyMaskService PII/secret redactor, and DurationService humanized ms formatter) bridged 29/29 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services).
-- Use when: Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program; Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees
+- Summary: Shared Swift/Kotlin MonokNativeCore services (29 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, AppMeta version/build/channel/semver, Battery level/state/low-battery threshold, DeviceInfo brand/model/OS/emulator/formFactor, Accessibility screenReader/reduceMotion/boldText/fontScale, Keyboard IME inset/animation tracker, read-only PermissionStatus normalizer, WCAG 2.1 ContrastService exact 0.04045, strict Gregorian ISO DateFormatService, PrivacyMaskService PII/secret redactor, and DurationService humanized ms formatter) bridged 29/29 to React Native via Expo Modules (@monok-ui/rn-native).
+- Use when: Triggering native tactile Haptics feedback on iOS or Android; Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees
 - Avoid when: Rendering arbitrary custom child trees inside sheets or dialogs (use platform-owned @monok/solid-sheet or @monok/glass-sheet); Assuming production readiness before completing live Tahoe Xcode / Android SDK native build verification
-- Targets: swift/ios:uikit (source, experimental, native-rebuild); kotlin/android:android-view (source, experimental, native-rebuild); react-native/ios:expo-modules (package, experimental, native-rebuild); uni-app/mp-weixin-webview:uts (uni-module, experimental)
+- Targets: swift/ios:uikit (source, experimental, native-rebuild); kotlin/android:android-view (source, experimental, native-rebuild); react-native/ios:expo-modules (package, experimental, native-rebuild)
 - Manifest: `manifests/native-services.manifest.json`
 
 ### @monok/navigation-rail (NavigationRail v0.2.0)
@@ -376,7 +872,7 @@ Total Indexed Items: 170
 
 ### @monok/presence (Interruptible Presence Lifecycle Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/presence@1.0.0`
-- Summary: Zero-DOM mount/unmount presence machine (@monok-ui/core ./presence) supporting interruptible exit animations across Web, Vue, Angular, RN, and Mini-Programs.
+- Summary: Zero-DOM mount/unmount presence machine (@monok-ui/core ./presence) supporting interruptible exit animations across React, Vue, Angular, and RN.
 - Use when: Dialogs, drawers, sheets, popovers, and toasts requiring safe exit choreography before unmount
 - Avoid when: Static non-animated layout containers
 - Targets: react/web (package, experimental)
@@ -424,8 +920,8 @@ Total Indexed Items: 170
 
 ### @monok/relative-time-avatar (RelativeTime & Avatar Initials Utilities v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/relative-time@1.0.0`
-- Summary: Zero-DOM Hermes/Mini-Program-safe relative time formatter (@monok-ui/core ./relative-time with en-US/zh-CN/ar pure-JS fallback) and Unicode-safe Avatar initials + deterministic WCAG-AA tone color helper (./avatar).
-- Use when: Displaying human-friendly timestamps across Web, RN Hermes, and WeChat Mini-Programs; Rendering CJK/Latin Avatar initials fallbacks cleanly
+- Summary: Zero-DOM Hermes-safe relative time formatter (@monok-ui/core ./relative-time with en-US/zh-CN/ar pure-JS fallback) and Unicode-safe Avatar initials + deterministic WCAG-AA tone color helper (./avatar).
+- Use when: Displaying human-friendly timestamps across Web and RN Hermes; Rendering CJK/Latin Avatar initials fallbacks cleanly
 - Avoid when: Full calendar arithmetic or timezone conversion pipelines
 - Targets: react-native/ios:fabric (package, experimental); react-native/ios:fabric (package, experimental)
 - Manifest: `manifests/relative-time-avatar.manifest.json`
@@ -448,10 +944,10 @@ Total Indexed Items: 170
 
 ### @monok/sculpted-solid-pack (Sculpted Solid Design Pack v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Official zero-blur flagship Design Pack scoped under [data-mk-design='solid'] (--mk-solid-*) with crisp/matte/warm presets, 24 component CSS modules + WeChat WXSS, RTL logical CSS, forced-colors HCM, mobile WebView ergonomics, and WCAG 2.1 AA contrast.
-- Use when: Default tactile, zero-blur UI theme across Web, uni-app Mini-Programs, and React Native
+- Summary: Official zero-blur flagship Design Pack scoped under [data-mk-design='solid'] (--mk-solid-*) with crisp/matte/warm presets, 24 component CSS modules, RTL logical CSS, forced-colors HCM, mobile WebView ergonomics, and WCAG 2.1 AA contrast.
+- Use when: Default tactile, zero-blur UI theme across Web and React Native
 - Avoid when: Surfaces explicitly requesting optical frosted glass (use @monok/liquid-glass-pack)
-- Targets: css/web (package, experimental); uni-app/mp-weixin-webview (package, experimental)
+- Targets: css/web (package, experimental)
 - Manifest: `manifests/sculpted-solid-pack.manifest.json`
 
 ### @monok/selection (Range & Multi-Selection Contract v0.2.0)
@@ -473,7 +969,7 @@ Total Indexed Items: 170
 ### @monok/sheet-snap (Sheet Snap & Velocity Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/sheet-snap@1.0.0`
 - Summary: Pure Vaul-inspired bottom-sheet snap-point and release-velocity resolver (@monok-ui/core ./sheet-snap). Keeps 120Hz continuous drag on the UI thread while deterministically computing dismiss vs snap targets.
-- Use when: Implementing multi-detent draggable bottom sheets across Web, React Native, or mini-programs; Supporting fast flick dismissal and snapToSequentialPoint behavior
+- Use when: Implementing multi-detent draggable bottom sheets across Web and React Native; Supporting fast flick dismissal and snapToSequentialPoint behavior
 - Avoid when: Simple modal dialogs with no drag or detent physics (use @monok/solid-sheet or @monok/solid-alert-dialog)
 - Targets: react/web (package, experimental); react-native/ios:animated (package, experimental)
 - Manifest: `manifests/sheet-snap.manifest.json`
@@ -502,13 +998,29 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios:fabric (package, experimental)
 - Manifest: `manifests/solid-accordion.manifest.json`
 
+### @monok/solid-accordion (Sculpted Solid Accordion v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Sections that open and close under their headings, one at a time or several at once.
+- Use when: Long pages where people need only one or two of the sections, such as answers to common questions
+- Avoid when: Content everyone has to read; Switching between views in the same place (use @monok/solid-tabs)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-accordion.manifest.json`
+
 ### @monok/solid-action-sheet (Sculpted Solid Action Sheet v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: A choice from the bottom of the screen, or a question with its answers.
-- Use when: Presenting mobile-style bottom action menus on Web while targeting native OS UIAlertController/AlertDialog on RN and uni-app App via @monok/native-services
+- Use when: Presenting mobile-style bottom action menus on Web while targeting native OS UIAlertController/AlertDialog on RN via @monok/native-services
 - Avoid when: Desktop anchored contextual menus next to a trigger button (use @monok/solid-dropdown-menu); Arbitrary custom forms or children (use @monok/solid-sheet)
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, experimental)
 - Manifest: `manifests/solid-action-sheet.manifest.json`
+
+### @monok/solid-action-sheet (Sculpted Solid ActionSheet v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: A choice from the bottom of the screen, or a question with its answers.
+- Use when: Presenting mobile-style bottom action menus on Web while targeting native OS UIAlertController/AlertDialog on RN and uni-app App via @monok/native-services
+- Avoid when: Desktop anchored contextual menus next to a trigger button (use @monok/solid-dropdown-menu); Arbitrary custom forms or children (use @monok/solid-sheet)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-action-sheet.manifest.json`
 
 ### @monok/solid-ai-suite (Sculpted Solid AI Suite v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -534,6 +1046,14 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-alert.manifest.json`
 
+### @monok/solid-alert (Sculpted Solid Alert v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Message inside the page with an icon for its tone, and an optional action and close button.
+- Use when: Something the user should know while they stay on the page
+- Avoid when: Confirming what just happened (use @monok/solid-toast)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-alert.manifest.json`
+
 ### @monok/solid-alert-dialog (Sculpted Solid Alert Dialog v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/dialog@1.0.0`
 - Summary: Question that must be answered before anything else, with a safe answer that has focus and a confirm button that waits for its action.
@@ -542,6 +1062,14 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-alert-dialog.manifest.json`
 
+### @monok/solid-alert-dialog (Sculpted Solid AlertDialog v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Question that must be answered before anything else, with a safe answer that has focus and a confirm button that waits for its action.
+- Use when: Confirming something that cannot be undone, such as deleting
+- Avoid when: Input or optional information (use @monok/solid-dialog); Undoable actions (do them at once and offer undo in @monok/solid-toast)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-alert-dialog.manifest.json`
+
 ### @monok/solid-avatar (Sculpted Solid Avatar v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Picture of a person. Shows initials while it loads and when it fails.
@@ -549,6 +1077,14 @@ Total Indexed Items: 170
 - Avoid when: Logos and pictures that carry information of their own
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-avatar.manifest.json`
+
+### @monok/solid-avatar (Sculpted Solid Avatar v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Picture of a person. Shows initials while it loads and when it fails.
+- Use when: People in lists, comments and menus
+- Avoid when: Logos and pictures that carry information of their own
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-avatar.manifest.json`
 
 ### @monok/solid-avatar-group (Sculpted Solid Avatar Group v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -566,6 +1102,14 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-badge.manifest.json`
 
+### @monok/solid-badge (Sculpted Solid Badge v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Short status text in one of five tones.
+- Use when: The state of an item in a list or a heading
+- Avoid when: Messages that need a sentence (use @monok/solid-alert)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-badge.manifest.json`
+
 ### @monok/solid-banner (Sculpted Solid Banner v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Full-width high-contrast ink announcement banner with optional action CTA and dismiss control.
@@ -582,13 +1126,29 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-breadcrumb.manifest.json`
 
+### @monok/solid-breadcrumb (Sculpted Solid Breadcrumb v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Path of links from the start of the site to the current page, with the middle folded away when it is long.
+- Use when: Sites and apps with pages inside pages
+- Avoid when: Steps of a task (use @monok/solid-stepper)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-breadcrumb.manifest.json`
+
 ### @monok/solid-button (Sculpted Solid Button v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/button@1.0.0`
 - Summary: Zero-blur sculpted solid action button with inset top rim highlight, WCAG AA calibrated action surface, and async pending/done feedback.
 - Use when: Primary form submissions and CTA triggers; Async save, confirm, or payment actions needing pending/complete feedback; Cross-platform apps requiring consistent tactile solid surfaces across Web, RN, and WeChat MP
 - Avoid when: Standard navigation links where an anchor or router Link should be used; Editorial marketing hero CTAs requiring two-layer roll-up text choreography (use @monok/editorial-button)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental); wc/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview)
 - Manifest: `manifests/solid-button.manifest.json`
+
+### @monok/solid-button (Sculpted Solid Button v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Zero-blur sculpted solid action button with inset top rim highlight, WCAG AA calibrated action surface, and async pending/done feedback.
+- Use when: Primary form submissions and CTA triggers; Async save, confirm, or payment actions needing pending/complete feedback; Cross-platform apps requiring consistent tactile solid surfaces across Web, RN, and WeChat MP
+- Avoid when: Standard navigation links where an anchor or router Link should be used; Editorial marketing hero CTAs requiring two-layer roll-up text choreography (use @monok/editorial-button)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-button.manifest.json`
 
 ### @monok/solid-calendar (Sculpted Solid Calendar v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/calendar@1.0.0`
@@ -605,6 +1165,14 @@ Total Indexed Items: 170
 - Avoid when: Every section of a page, because borders everywhere stop meaning anything
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios:fabric (package, experimental)
 - Manifest: `manifests/solid-card.manifest.json`
+
+### @monok/solid-card (Sculpted Solid Card v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Surface that groups related content, with an optional title, actions and footer.
+- Use when: Independent items that sit next to each other
+- Avoid when: Every section of a page, because borders everywhere stop meaning anything
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-card.manifest.json`
 
 ### @monok/solid-carousel (Sculpted Solid Carousel v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/carousel@1.0.0`
@@ -627,8 +1195,16 @@ Total Indexed Items: 170
 - Summary: Tactile inset-groove checkbox supporting checked, unchecked, and indeterminate states with strict controlled/uncontrolled semantics, Angular ControlValueAccessor support, and WCAG ARIA tri-state behavior.
 - Use when: Multi-option selections, consent agreements, or bulk-selection rows requiring indeterminate state; Cross-framework forms needing identical tri-state semantics across React, Vue, Angular, and React Native
 - Avoid when: Immediate binary on/off system settings toggles (use @monok/solid-switch); Mutually exclusive choices within a single group (use SegmentedControl or RadioGroup)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental); wc/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview)
 - Manifest: `manifests/solid-checkbox.manifest.json`
+
+### @monok/solid-checkbox (Sculpted Solid Checkbox v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Tactile inset-groove checkbox supporting checked, unchecked, and indeterminate states with strict controlled/uncontrolled semantics, Angular ControlValueAccessor support, and WCAG ARIA tri-state behavior.
+- Use when: Multi-option selections, consent agreements, or bulk-selection rows requiring indeterminate state; Cross-framework forms needing identical tri-state semantics across React, Vue, Angular, and React Native
+- Avoid when: Immediate binary on/off system settings toggles (use @monok/solid-switch); Mutually exclusive choices within a single group (use SegmentedControl or RadioGroup)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-checkbox.manifest.json`
 
 ### @monok/solid-chip (Sculpted Solid Chip v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -637,6 +1213,14 @@ Total Indexed Items: 170
 - Avoid when: Status text. Use a badge
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-chip.manifest.json`
+
+### @monok/solid-chip (Sculpted Solid Chip v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: A small pill for a filter, a tag or a chosen contact. It can be switched on, or removed.
+- Use when: Filters above a list; Things the user has picked
+- Avoid when: Status text. Use a badge
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-chip.manifest.json`
 
 ### @monok/solid-code-block (Sculpted Solid Code Block v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -662,13 +1246,29 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-color-well.manifest.json`
 
+### @monok/solid-color-well (Sculpted Solid ColorWell v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: A round swatch that opens a choice of colors, and the color picker of the system.
+- Use when: One color as part of a form
+- Avoid when: A full color editor
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-color-well.manifest.json`
+
 ### @monok/solid-combobox (Sculpted Solid Combobox v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/combobox@1.0.0`
 - Summary: Filterable single-select combobox with live substring filtering, keyboard highlight traversal, and IME-composition-safe Enter selection.
 - Use when: Choosing from medium-to-large option lists where typing narrows choices faster than scrolling; Form fields supporting CJK input methods without premature Enter submission
 - Avoid when: Fewer than 6 static choices (use @monok/solid-select or SegmentedControl); Global cross-app command jumping (use @monok/solid-command-palette)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview)
 - Manifest: `manifests/solid-combobox.manifest.json`
+
+### @monok/solid-combobox (Sculpted Solid Combobox v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Filterable single-select combobox with live substring filtering, keyboard highlight traversal, and IME-composition-safe Enter selection.
+- Use when: Choosing from medium-to-large option lists where typing narrows choices faster than scrolling; Form fields supporting CJK input methods without premature Enter submission
+- Avoid when: Fewer than 6 static choices (use @monok/solid-select or SegmentedControl); Global cross-app command jumping (use @monok/solid-command-palette)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-combobox.manifest.json`
 
 ### @monok/solid-command-palette (Sculpted Solid Command Palette v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/command-palette@1.0.0`
@@ -678,6 +1278,14 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-command-palette.manifest.json`
 
+### @monok/solid-command-palette (Sculpted Solid CommandPalette v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Searchable list of the commands of an app, opened with a shortcut and driven from the keyboard.
+- Use when: Apps with many pages or actions that people use often
+- Avoid when: Choosing a value in a form (use @monok/solid-combobox)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-command-palette.manifest.json`
+
 ### @monok/solid-context-menu (Sculpted Solid Context Menu v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/context-menu@1.0.0`
 - Summary: Menu of actions at the pointer, opened by a right click, a long press or the menu key.
@@ -685,6 +1293,14 @@ Total Indexed Items: 170
 - Avoid when: Actions that exist nowhere else (offer them in @monok/solid-dropdown-menu too)
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-context-menu.manifest.json`
+
+### @monok/solid-context-menu (Sculpted Solid ContextMenu v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Menu of actions at the pointer, opened by a right click, a long press or the menu key.
+- Use when: Shortcuts for actions on a file, a row or a canvas
+- Avoid when: Actions that exist nowhere else (offer them in @monok/solid-dropdown-menu too)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-context-menu.manifest.json`
 
 ### @monok/solid-copy-button (Sculpted Solid Copy Button v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -710,6 +1326,14 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-date-picker.manifest.json`
 
+### @monok/solid-date-picker (Sculpted Solid DatePicker v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Field that opens a calendar to choose one day. Month and day names, and the first day of the week, follow the language.
+- Use when: Choosing a day near today, such as a delivery or an appointment
+- Avoid when: Days far away that people know by heart, such as a birthday (use @monok/solid-input)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-date-picker.manifest.json`
+
 ### @monok/solid-date-range-presets (Sculpted Solid Date Range Presets v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/date-range@1.0.0`
 - Summary: Quick preset pill bar (Today, Last 7d, Last 30d, This month) backed by timezone-deterministic UTC ISO date math.
@@ -731,16 +1355,32 @@ Total Indexed Items: 170
 - Summary: Modal dialog with a title, a body and an action row. It keeps focus inside, locks the page behind it, and reports why it closed.
 - Use when: A short task or form that needs an answer before the user goes on; Confirming an action
 - Avoid when: Small extra content next to a button (use @monok/solid-popover); Messages that need no answer (use @monok/solid-toast)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental); wc/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview)
 - Manifest: `manifests/solid-dialog.manifest.json`
+
+### @monok/solid-dialog (Sculpted Solid Dialog v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Modal dialog with a title, a body and an action row. It keeps focus inside, locks the page behind it, and reports why it closed.
+- Use when: A short task or form that needs an answer before the user goes on; Confirming an action
+- Avoid when: Small extra content next to a button (use @monok/solid-popover); Messages that need no answer (use @monok/solid-toast)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-dialog.manifest.json`
 
 ### @monok/solid-dropdown-menu (Sculpted Solid Dropdown Menu v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/menu@1.0.0`
 - Summary: Sculpted action menu (role='menu') with Arrow navigation, disabled-item skipping, single-character typeahead, and destructive item styling.
 - Use when: Contextual row or toolbar action lists triggered from a single button; Grouping secondary commands without cluttering primary layout surfaces
 - Avoid when: Selecting a persistent form value (use @monok/solid-select or @monok/solid-combobox); Mobile bottom action lists where native OS presentation is preferred (use @monok/solid-action-sheet or @monok/native-services)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview)
 - Manifest: `manifests/solid-dropdown-menu.manifest.json`
+
+### @monok/solid-dropdown-menu (Sculpted Solid DropdownMenu v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Sculpted action menu (role='menu') with Arrow navigation, disabled-item skipping, single-character typeahead, and destructive item styling.
+- Use when: Contextual row or toolbar action lists triggered from a single button; Grouping secondary commands without cluttering primary layout surfaces
+- Avoid when: Selecting a persistent form value (use @monok/solid-select or @monok/solid-combobox); Mobile bottom action lists where native OS presentation is preferred (use @monok/solid-action-sheet or @monok/native-services)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-dropdown-menu.manifest.json`
 
 ### @monok/solid-edit-menu (Sculpted Solid EditMenu v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -749,6 +1389,14 @@ Total Indexed Items: 170
 - Avoid when: Actions on a whole item. Use a context menu
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-edit-menu.manifest.json`
+
+### @monok/solid-edit-menu (Sculpted Solid EditMenu v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Bar of actions above selected text. What does not fit moves into a menu.
+- Use when: Actions on selected text, such as copy or highlight
+- Avoid when: Actions on a whole item. Use a context menu
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-edit-menu.manifest.json`
 
 ### @monok/solid-editable (Sculpted Solid Editable v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/editable@1.0.0`
@@ -766,6 +1414,14 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios:fabric (package, experimental)
 - Manifest: `manifests/solid-empty-state.manifest.json`
 
+### @monok/solid-empty-state (Sculpted Solid EmptyState v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Says why a list is empty and what to do next.
+- Use when: Lists, searches and new projects without content
+- Avoid when: Errors (use @monok/solid-alert)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-empty-state.manifest.json`
+
 ### @monok/solid-error-summary (Sculpted Solid ErrorSummary v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/error-summary@1.0.0`
 - Summary: GOV.UK-pattern accessible form ErrorSummary (role='alert', auto-focus on submit) with jump-to-field anchor recovery across React, Vue, and Angular.
@@ -782,6 +1438,14 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-fab.manifest.json`
 
+### @monok/solid-fab (Sculpted Solid Fab v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Floating action button that can show its label, or open more actions above it.
+- Use when: The one main action of a screen, always in reach
+- Avoid when: Several equal actions. Use a toolbar
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-fab.manifest.json`
+
 ### @monok/solid-file-upload (Sculpted Solid File Upload v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/file-upload@1.0.0`
 - Summary: Drop area and file button with limits for type, size and number. A form submits exactly the files in the list.
@@ -789,6 +1453,14 @@ Total Indexed Items: 170
 - Avoid when: Upload progress, which the app has to show itself (combine with @monok/solid-progress)
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-file-upload.manifest.json`
+
+### @monok/solid-file-upload (Sculpted Solid FileUpload v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Drop area and file button with limits for type, size and number. A form submits exactly the files in the list.
+- Use when: Attaching files in a form
+- Avoid when: Upload progress, which the app has to show itself (combine with @monok/solid-progress)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-file-upload.manifest.json`
 
 ### @monok/solid-floating-dock (Sculpted Solid Floating Dock v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -822,13 +1494,29 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-hover-card.manifest.json`
 
+### @monok/solid-hover-card (Sculpted Solid HoverCard v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Preview of what a link leads to, shown while the pointer or keyboard focus rests on it.
+- Use when: A preview of a person, a page or an issue behind a link
+- Avoid when: Content people need, because touch screens have no hover (use @monok/solid-popover); One line of text (use @monok/solid-tooltip)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
+- Manifest: `works/solid-hover-card.manifest.json`
+
 ### @monok/solid-input (Sculpted Solid Input v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/input@1.0.0`
 - Summary: Recessed inset-groove text input with focus lift, validation state styling, clearable trigger, Angular ControlValueAccessor support, and full label/description ARIA wiring.
 - Use when: Single-line text, search, email, or configuration fields across forms and sheets; Inputs requiring an inline clear button, invalid state messaging, or controlled value syncing
 - Avoid when: Fixed-length verification codes or OTP digits (use @monok/solid-pin-input); Multi-line AI chat prompts with inline submit toolbars (use @monok/solid-ai-suite PromptComposer)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview)
 - Manifest: `manifests/solid-input.manifest.json`
+
+### @monok/solid-input (Sculpted Solid Input v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Recessed inset-groove text input with focus lift, validation state styling, clearable trigger, Angular ControlValueAccessor support, and full label/description ARIA wiring.
+- Use when: Single-line text, search, email, or configuration fields across forms and sheets; Inputs requiring an inline clear button, invalid state messaging, or controlled value syncing
+- Avoid when: Fixed-length verification codes or OTP digits (use @monok/solid-pin-input); Multi-line AI chat prompts with inline submit toolbars (use @monok/solid-ai-suite PromptComposer)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-input.manifest.json`
 
 ### @monok/solid-list (Sculpted Solid List v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -838,6 +1526,14 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-list.manifest.json`
 
+### @monok/solid-list (Sculpted Solid List v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Rows on a card with icons, values, links and controls, as in the settings of a phone.
+- Use when: Settings, menus of pages, and short lists of things
+- Avoid when: Comparing items by several properties. Use a table
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-list.manifest.json`
+
 ### @monok/solid-list-index (Sculpted Solid ListIndex v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Letters at the edge of a long list that jump to a section when a finger slides over them.
@@ -845,6 +1541,14 @@ Total Indexed Items: 170
 - Avoid when: Filtering a list. Use a search field
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-list-index.manifest.json`
+
+### @monok/solid-list-index (Sculpted Solid ListIndex v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Letters at the edge of a long list that jump to a section when a finger slides over them.
+- Use when: Long sorted lists, such as contacts
+- Avoid when: Filtering a list. Use a search field
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-list-index.manifest.json`
 
 ### @monok/solid-live-pill (Sculpted Solid Live Pill v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -870,6 +1574,14 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-message-bar.manifest.json`
 
+### @monok/solid-message-bar (Sculpted Solid MessageBar v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: The field under a chat. It grows with its text and shows a send button.
+- Use when: Writing in a chat
+- Avoid when: Longer texts. Use a textarea
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-message-bar.manifest.json`
+
 ### @monok/solid-message-list (Sculpted Solid Message List v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: A chat in bubbles that groups messages by sender and stays at the newest one.
@@ -877,6 +1589,14 @@ Total Indexed Items: 170
 - Avoid when: Comments under an article. Use a list
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-message-list.manifest.json`
+
+### @monok/solid-message-list (Sculpted Solid MessageList v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: A chat in bubbles that groups messages by sender and stays at the newest one.
+- Use when: Chats between people, or with an assistant
+- Avoid when: Comments under an article. Use a list
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-message-list.manifest.json`
 
 ### @monok/solid-navigation-bar (Sculpted Solid Navigation Bar v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -886,6 +1606,14 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-navigation-bar.manifest.json`
 
+### @monok/solid-navigation-bar (Sculpted Solid NavigationBar v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: The top of a page: its title, a way back and a few actions. A large title moves into the bar on scroll.
+- Use when: Every page of an app that has pages below others
+- Avoid when: A page that has the header of a website
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-navigation-bar.manifest.json`
+
 ### @monok/solid-notification (Sculpted Solid Notification v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: A banner from the top with an icon, a title, a text and the time. It can be pressed or swiped away.
@@ -893,6 +1621,14 @@ Total Indexed Items: 170
 - Avoid when: The result of what the user just did. Use a toast
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-notification.manifest.json`
+
+### @monok/solid-notification (Sculpted Solid Notification v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: A banner from the top with an icon, a title, a text and the time. It can be pressed or swiped away.
+- Use when: News from elsewhere in the app, such as a message
+- Avoid when: The result of what the user just did. Use a toast
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-notification.manifest.json`
 
 ### @monok/solid-number-flow (Sculpted Solid Number Flow v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -910,6 +1646,14 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, experimental)
 - Manifest: `manifests/solid-number-input.manifest.json`
 
+### @monok/solid-number-input (Sculpted Solid NumberInput v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Number field with step buttons. It keeps the number within its limits, avoids rounding errors, and submits a plain number.
+- Use when: Exact amounts, such as quantities and prices
+- Avoid when: Approximate values (use @monok/solid-slider); Digits that are not a number, such as phone numbers or codes (use @monok/solid-input)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-number-input.manifest.json`
+
 ### @monok/solid-page-control (Sculpted Solid Page Control v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Dots that show which of a few swiped pages is on screen.
@@ -918,6 +1662,14 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-page-control.manifest.json`
 
+### @monok/solid-page-control (Sculpted Solid PageControl v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Dots that show which of a few swiped pages is on screen.
+- Use when: Two to about ten pages side by side
+- Avoid when: Pages of a long list. Use a pagination
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-page-control.manifest.json`
+
 ### @monok/solid-pagination (Sculpted Solid Pagination v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/pagination@1.0.0`
 - Summary: Page numbers with previous and next, as buttons or as real links.
@@ -925,6 +1677,14 @@ Total Indexed Items: 170
 - Avoid when: Short lists that fit on one page
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-pagination.manifest.json`
+
+### @monok/solid-pagination (Sculpted Solid Pagination v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Page numbers with previous and next, as buttons or as real links.
+- Use when: Splitting a long list or a table into pages
+- Avoid when: Short lists that fit on one page
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-pagination.manifest.json`
 
 ### @monok/solid-password-input (Sculpted Solid Password Input v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -942,13 +1702,29 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-pin-input.manifest.json`
 
+### @monok/solid-pin-input (Sculpted Solid PinInput v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Field for a short code. One real input lies over the cells, so autofill from a text message, paste and screen readers work.
+- Use when: One-time codes and PINs of a fixed length
+- Avoid when: Passwords or codes without a fixed length (use @monok/solid-input)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-pin-input.manifest.json`
+
 ### @monok/solid-popover (Sculpted Solid Popover v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/popover@1.0.0`
 - Summary: Click-triggered floating popover container backed by @monok-ui/core createPopoverMachine with controlled/uncontrolled open state, Presence transition phases, Escape close, and dialog ARIA semantics.
 - Use when: Contextual inline controls, quick filters, or rich details anchored to a button trigger; Lightweight interactive overlays that do not require blocking the entire viewport
 - Avoid when: Short non-interactive hover labels (use @monok/solid-tooltip); Large mobile forms or modal confirmations (use @monok/solid-sheet or Drawer)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview)
 - Manifest: `manifests/solid-popover.manifest.json`
+
+### @monok/solid-popover (Sculpted Solid Popover v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Click-triggered floating popover container backed by @monok-ui/core createPopoverMachine with controlled/uncontrolled open state, Presence transition phases, Escape close, and dialog ARIA semantics.
+- Use when: Contextual inline controls, quick filters, or rich details anchored to a button trigger; Lightweight interactive overlays that do not require blocking the entire viewport
+- Avoid when: Short non-interactive hover labels (use @monok/solid-tooltip); Large mobile forms or modal confirmations (use @monok/solid-sheet or Drawer)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-popover.manifest.json`
 
 ### @monok/solid-price (Sculpted Solid Price v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -966,6 +1742,14 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, experimental)
 - Manifest: `manifests/solid-progress.manifest.json`
 
+### @monok/solid-progress (Sculpted Solid Progress v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Bar for work with a known length, or a moving bar when the length is unknown.
+- Use when: Uploads and other work that takes more than a few seconds
+- Avoid when: Short waits (use @monok/spinner)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-progress.manifest.json`
+
 ### @monok/solid-pull-to-refresh (Sculpted Solid Pull to Refresh v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Loads a scrolling area again when it is pulled down at the top.
@@ -973,6 +1757,14 @@ Total Indexed Items: 170
 - Avoid when: Content that never changes
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-pull-to-refresh.manifest.json`
+
+### @monok/solid-pull-to-refresh (Sculpted Solid PullToRefresh v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Loads a scrolling area again when it is pulled down at the top.
+- Use when: Feeds and inboxes on a phone
+- Avoid when: Content that never changes
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-pull-to-refresh.manifest.json`
 
 ### @monok/solid-radio-card (Sculpted Solid Radio Card Group v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -990,6 +1782,14 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-radio-group.manifest.json`
 
+### @monok/solid-radio-group (Sculpted Solid RadioGroup v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: One choice from a few options that all stay visible. Built on real radio buttons, so keyboard and form submission come from the browser.
+- Use when: Two to six options that people should compare
+- Avoid when: Long lists (use @monok/solid-select); A single on or off choice (use @monok/solid-checkbox or @monok/solid-switch)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-radio-group.manifest.json`
+
 ### @monok/solid-rating (Sculpted Solid Rating v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/rating@1.0.0`
 - Summary: Interactive star rating control backed by @monok-ui/core createRatingMachine with hover preview, optional half-star normalization, read-only/disabled states, and radiogroup keyboard stepping (Arrow/Home/End).
@@ -1005,6 +1805,14 @@ Total Indexed Items: 170
 - Avoid when: Long lists. Offer sorting
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-reorder-list.manifest.json`
+
+### @monok/solid-reorder-list (Sculpted Solid ReorderList v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Rows that are put into another order by dragging or with the keyboard.
+- Use when: A short list whose order the user decides
+- Avoid when: Long lists. Offer sorting
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-reorder-list.manifest.json`
 
 ### @monok/solid-result (Sculpted Solid Result v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -1030,6 +1838,14 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-scroll-edge.manifest.json`
 
+### @monok/solid-scroll-edge (Sculpted Solid ScrollEdge v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Softens what scrolls under a floating bar, more and more towards the edge.
+- Use when: A bar that floats over a scrolling page
+- Avoid when: Bars with a background of their own
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-scroll-edge.manifest.json`
+
 ### @monok/solid-search-field (Sculpted Solid Search Field v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: A search field with a clear button, and Cancel while it is in use.
@@ -1038,21 +1854,53 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-search-field.manifest.json`
 
+### @monok/solid-search-field (Sculpted Solid SearchField v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: A search field with a clear button, and Cancel while it is in use.
+- Use when: Searching a page or a list
+- Avoid when: Choosing from known options. Use a combobox
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-search-field.manifest.json`
+
 ### @monok/solid-select (Sculpted Solid Select v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/select@1.0.0`
 - Summary: Accessible combobox-style dropdown select backed by @monok-ui/core createSelectMachine with controlled/uncontrolled value and open states, arrow/Escape/Enter navigation, typeahead highlighting, and Presence transitions.
 - Use when: Choosing one option from a medium or long list of predefined items without cluttering the layout; Form fields needing keyboard navigation, typeahead matching, and disabled option handling
 - Avoid when: Quick toggling between 2–4 mutually exclusive options (use SegmentedControl or @monok/solid-tabs); Free-form text entry or fuzzy command search (use @monok/solid-input or @monok/solid-command-palette)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview)
 - Manifest: `manifests/solid-select.manifest.json`
+
+### @monok/solid-select (Sculpted Solid Select v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Accessible combobox-style dropdown select backed by @monok-ui/core createSelectMachine with controlled/uncontrolled value and open states, arrow/Escape/Enter navigation, typeahead highlighting, and Presence transitions.
+- Use when: Choosing one option from a medium or long list of predefined items without cluttering the layout; Form fields needing keyboard navigation, typeahead matching, and disabled option handling
+- Avoid when: Quick toggling between 2–4 mutually exclusive options (use SegmentedControl or @monok/solid-tabs); Free-form text entry or fuzzy command search (use @monok/solid-input or @monok/solid-command-palette)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-select.manifest.json`
+
+### @monok/solid-separator (Sculpted Solid Separator v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Line between groups of content, with an optional word in the middle.
+- Use when: Separating groups when space alone is not enough
+- Avoid when: Between all items of a list
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-separator.manifest.json`
 
 ### @monok/solid-sheet (Sculpted Solid Sheet v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/sheet@1.0.0`
 - Summary: Panel that slides in from an edge of the screen, with a title, a body and actions that stay in reach.
 - Use when: Filters, details or a longer form next to the page the user came from
 - Avoid when: A short question (use @monok/solid-alert-dialog)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios:reanimated (package, experimental); uni-app/mp-weixin-webview (package, experimental)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios:reanimated (package, experimental)
 - Manifest: `manifests/solid-sheet.manifest.json`
+
+### @monok/solid-sheet (Sculpted Solid Sheet v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Panel that slides in from an edge of the screen, with a title, a body and actions that stay in reach.
+- Use when: Filters, details or a longer form next to the page the user came from
+- Avoid when: A short question (use @monok/solid-alert-dialog)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-sheet.manifest.json`
 
 ### @monok/solid-sidebar (Sculpted Solid Sidebar v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -1061,6 +1909,14 @@ Total Indexed Items: 170
 - Avoid when: Three to five places on a phone. Use a tab bar
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-sidebar.manifest.json`
+
+### @monok/solid-sidebar (Sculpted Solid Sidebar v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Places of an app in groups that fold, beside the page. On a small screen it lies over the page.
+- Use when: Apps with many places, on tablets and computers
+- Avoid when: Three to five places on a phone. Use a tab bar
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-sidebar.manifest.json`
 
 ### @monok/solid-signature-pad (Sculpted Solid Signature Pad v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/signature@1.0.0`
@@ -1078,6 +1934,14 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-skeleton.manifest.json`
 
+### @monok/solid-skeleton (Sculpted Solid Skeleton v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Placeholder in the shape of the content that is loading. Screen readers skip it.
+- Use when: Content with a known layout that takes a moment to load
+- Avoid when: Waits after an action (use @monok/spinner or the loading state of @monok/solid-button)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-skeleton.manifest.json`
+
 ### @monok/solid-slider (Sculpted Solid Slider v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/slider@1.0.0`
 - Summary: Picks a number from a range by dragging. Built on the browser range input, so touch and keyboard work everywhere.
@@ -1085,6 +1949,22 @@ Total Indexed Items: 170
 - Avoid when: Exact numbers (use @monok/solid-number-input)
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-slider.manifest.json`
+
+### @monok/solid-slider (Sculpted Solid Slider v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Picks a number from a range by dragging. Built on the browser range input, so touch and keyboard work everywhere.
+- Use when: Approximate values where the effect is visible right away, such as volume or size
+- Avoid when: Exact numbers (use @monok/solid-number-input)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-slider.manifest.json`
+
+### @monok/solid-spinner (Sculpted Solid Spinner v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Small loading indicator with a name for screen readers.
+- Use when: Short waits without a known length
+- Avoid when: Loading a whole page, where the layout is known (use @monok/solid-skeleton)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-spinner.manifest.json`
 
 ### @monok/solid-split-pane (Sculpted Solid Split Pane v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/splitter@1.0.0`
@@ -1110,6 +1990,14 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-stepper.manifest.json`
 
+### @monok/solid-stepper (Sculpted Solid Stepper v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Progress through the steps of a longer task: which are done, which is current and which are still to come.
+- Use when: Checkout, onboarding and other tasks that are split into steps
+- Avoid when: Progress in percent (use @monok/solid-progress)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-stepper.manifest.json`
+
 ### @monok/solid-swipe-actions (Sculpted Solid Swipe Actions v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Actions beside a row that show when it is swiped, or reached with the keyboard.
@@ -1117,6 +2005,14 @@ Total Indexed Items: 170
 - Avoid when: Actions that nobody would look for. Offer them in a menu too
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-swipe-actions.manifest.json`
+
+### @monok/solid-swipe-actions (Sculpted Solid SwipeActions v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Actions beside a row that show when it is swiped, or reached with the keyboard.
+- Use when: Quick actions on the rows of a list, such as delete or pin
+- Avoid when: Actions that nobody would look for. Offer them in a menu too
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-swipe-actions.manifest.json`
 
 ### @monok/solid-swipe-row (Sculpted Solid Swipe Row Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/swipe-row@1.0.0`
@@ -1131,8 +2027,16 @@ Total Indexed Items: 170
 - Summary: Tactile inset-groove toggle switch with elastic thumb physics, strict controlled/uncontrolled semantics, and full WCAG keyboard/ARIA support.
 - Use when: Immediate binary on/off preferences in settings lists and feature panels; Controlled form toggles requiring synchronous render-time state derivation
 - Avoid when: Multi-option selections or form agreements requiring an explicit submit step (use Checkbox or Radio)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental); wc/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview)
 - Manifest: `manifests/solid-switch.manifest.json`
+
+### @monok/solid-switch (Sculpted Solid Switch v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Tactile inset-groove toggle switch with elastic thumb physics, strict controlled/uncontrolled semantics, and full WCAG keyboard/ARIA support.
+- Use when: Immediate binary on/off preferences in settings lists and feature panels; Controlled form toggles requiring synchronous render-time state derivation
+- Avoid when: Multi-option selections or form agreements requiring an explicit submit step (use Checkbox or Radio)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-switch.manifest.json`
 
 ### @monok/solid-tab-bar (Sculpted Solid Tab Bar v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -1142,6 +2046,14 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-tab-bar.manifest.json`
 
+### @monok/solid-tab-bar (Sculpted Solid TabBar v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Three to five main places of an app, with icons, counts and a button of its own beside it.
+- Use when: The main pages of an app on a phone
+- Avoid when: Switching between views on one page. Use tabs; More than five places. Use a sidebar
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-tab-bar.manifest.json`
+
 ### @monok/solid-table (Sculpted Solid Table v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Rows and columns with sorting, selection, and states for loading and no rows.
@@ -1150,13 +2062,29 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-table.manifest.json`
 
+### @monok/solid-table (Sculpted Solid Table v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Rows and columns with sorting, selection, and states for loading and no rows.
+- Use when: Comparing items by the same properties
+- Avoid when: A list with one property per item; Thousands of rows at once, because it has no virtual scrolling
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-table.manifest.json`
+
 ### @monok/solid-tabs (Sculpted Solid Tabs v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/tabs@1.0.0`
 - Summary: Sculpted solid tab list and sliding indicator built on @monok-ui/core Collection, Selection, and keyboard RovingFocus primitives.
 - Use when: Switching between sibling content views within the same page context; Accessible tabbed interfaces needing arrow-key roving focus and Home/End navigation
 - Avoid when: Top-level multi-route app navigation (use a router-backed NavigationBar or Sidebar); Binary on/off state toggles (use @monok/solid-switch)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental); wc/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview)
 - Manifest: `manifests/solid-tabs.manifest.json`
+
+### @monok/solid-tabs (Sculpted Solid Tabs v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Sculpted solid tab list and sliding indicator built on @monok-ui/core Collection, Selection, and keyboard RovingFocus primitives.
+- Use when: Switching between sibling content views within the same page context; Accessible tabbed interfaces needing arrow-key roving focus and Home/End navigation
+- Avoid when: Top-level multi-route app navigation (use a router-backed NavigationBar or Sidebar); Binary on/off state toggles (use @monok/solid-switch)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-tabs.manifest.json`
 
 ### @monok/solid-textarea (Sculpted Solid Textarea v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -1165,6 +2093,14 @@ Total Indexed Items: 170
 - Avoid when: A single line of text (use @monok/solid-input); Formatted text, which is out of scope
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-textarea.manifest.json`
+
+### @monok/solid-textarea (Sculpted Solid Textarea v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Text field for several lines. It grows with its text, counts characters when there is a limit, and works in plain forms.
+- Use when: Comments, notes and other text that can take several lines
+- Avoid when: A single line of text (use @monok/solid-input); Formatted text, which is out of scope
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-textarea.manifest.json`
 
 ### @monok/solid-ticket-card (Sculpted Solid Ticket Card v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -1190,13 +2126,29 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-tip.manifest.json`
 
+### @monok/solid-tip (Sculpted Solid Tip v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Short hint that points at an element or sits in the page, with an optional icon and actions.
+- Use when: Introducing a new or hidden feature once
+- Avoid when: Text on hover. Use a tooltip
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-tip.manifest.json`
+
 ### @monok/solid-toast (Sculpted Solid Toast v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/toast-queue@1.0.0`
 - Summary: Non-blocking floating toast queue and viewport backed by @monok-ui/core ToastQueueMachine with info, success, and error tones, auto-dismiss timers, and manual close controls.
 - Use when: Brief transient confirmations after copying, saving, uploading, or queueing background actions; Non-blocking error notifications that should not interrupt the user's current task
 - Avoid when: Destructive confirmations requiring explicit user decision (use @monok/solid-sheet or Dialog); Persistent inline form validation messages (use @monok/solid-input description state)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview)
 - Manifest: `manifests/solid-toast.manifest.json`
+
+### @monok/solid-toast (Sculpted Solid Toast v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Non-blocking floating toast queue and viewport backed by @monok-ui/core ToastQueueMachine with info, success, and error tones, auto-dismiss timers, and manual close controls.
+- Use when: Brief transient confirmations after copying, saving, uploading, or queueing background actions; Non-blocking error notifications that should not interrupt the user's current task
+- Avoid when: Destructive confirmations requiring explicit user decision (use @monok/solid-sheet or Dialog); Persistent inline form validation messages (use @monok/solid-input description state)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-toast.manifest.json`
 
 ### @monok/solid-toggle-group (Sculpted Solid Toggle Group v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -1206,6 +2158,14 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-toggle-group.manifest.json`
 
+### @monok/solid-toggle-group (Sculpted Solid ToggleGroup v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Row of buttons that stay pressed, one or several at a time.
+- Use when: Text formatting, alignment and view options that apply right away
+- Avoid when: A choice inside a form (use @monok/solid-radio-group or @monok/solid-checkbox)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-toggle-group.manifest.json`
+
 ### @monok/solid-toolbar (Sculpted Solid Toolbar v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Buttons in groups that float over the page, with room between the groups.
@@ -1214,13 +2174,29 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-toolbar.manifest.json`
 
+### @monok/solid-toolbar (Sculpted Solid Toolbar v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Buttons in groups that float over the page, with room between the groups.
+- Use when: Actions on what is on screen, such as undo or share
+- Avoid when: Moving between the main pages. Use a tab bar
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-toolbar.manifest.json`
+
 ### @monok/solid-tooltip (Sculpted Solid Tooltip v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/tooltip@1.0.0`
 - Summary: Delayed hover and focus tooltip backed by @monok-ui/core createTooltipMachine with configurable open/close delays, Escape dismissal, disabled suppression, and aria-describedby linkage.
 - Use when: Brief clarifying labels for icon-only buttons, truncated badges, or compact toolbar actions; Supplemental hints triggered on hover or keyboard focus without requiring a click
 - Avoid when: Interactive content such as buttons, links, or forms (use @monok/solid-popover); Critical instructions needed on touch devices where hover does not exist (render inline copy instead)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental); wc/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview)
 - Manifest: `manifests/solid-tooltip.manifest.json`
+
+### @monok/solid-tooltip (Sculpted Solid Tooltip v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Delayed hover and focus tooltip backed by @monok-ui/core createTooltipMachine with configurable open/close delays, Escape dismissal, disabled suppression, and aria-describedby linkage.
+- Use when: Brief clarifying labels for icon-only buttons, truncated badges, or compact toolbar actions; Supplemental hints triggered on hover or keyboard focus without requiring a click
+- Avoid when: Interactive content such as buttons, links, or forms (use @monok/solid-popover); Critical instructions needed on touch devices where hover does not exist (render inline copy instead)
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-tooltip.manifest.json`
 
 ### @monok/solid-tour (Sculpted Solid Tour v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/tour@1.0.0`
@@ -1270,6 +2246,14 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-wheel-date-picker.manifest.json`
 
+### @monok/solid-wheel-date-picker (Sculpted Solid WheelDatePicker v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: A date, a time or both on wheels, in the order and the words of the user's language.
+- Use when: A date far away, such as a birthday; A time of day
+- Avoid when: A date near today. Use a date picker with a calendar
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-wheel-date-picker.manifest.json`
+
 ### @monok/solid-wheel-picker (Sculpted Solid Wheel Picker v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Columns that turn like a wheel, for values such as a weight or a unit.
@@ -1277,6 +2261,14 @@ Total Indexed Items: 170
 - Avoid when: Long or unordered lists. Use a select
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-wheel-picker.manifest.json`
+
+### @monok/solid-wheel-picker (Sculpted Solid WheelPicker v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Columns that turn like a wheel, for values such as a weight or a unit.
+- Use when: A few short, ordered sets of values on a phone
+- Avoid when: Long or unordered lists. Use a select
+- Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental); react-native/ios (package, experimental); react-native/android (package, experimental)
+- Manifest: `works/solid-wheel-picker.manifest.json`
 
 ### @monok/spinner (Delayed Spinner v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -1328,7 +2320,7 @@ Total Indexed Items: 170
 
 ### @monok/tokens (Open 3-Tier Token Compiler & Diff v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/tokens@1.0.0`
-- Summary: Open zero-closed-union Design Pack token compiler emitting Web CSS, MP WXSS, RN TS, and Native JSON plus WCAG 2.1 contrast helpers and diffDesignPackTokens parity auditor.
+- Summary: Open zero-closed-union Design Pack token compiler emitting Web CSS, RN TS, and Native JSON plus WCAG 2.1 contrast helpers and diffDesignPackTokens parity auditor.
 - Use when: Authoring a new Design Pack or auditing token parity/contrast across packs
 - Avoid when: Runtime CSS-in-JS theming inside individual leaf components
 - Targets: css/web (package, experimental)

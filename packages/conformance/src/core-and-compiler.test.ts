@@ -24,16 +24,12 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '../../..');
 
 describe('ADR-001 Token Compiler, Design Pack Scoping & WCAG AA Contrast', () => {
-  it('compiles 4 targets (Web CSS, MP WXSS, RN TS, Native JSON) with scoped --mk-solid-* vars and zero backdrop-filter', () => {
+  it('compiles 3 targets (Web CSS, RN TS, Native JSON) with scoped --mk-solid-* vars and zero backdrop-filter', () => {
     const compiled = compileDesignPackTokens(solidPack);
     expect(compiled.webCss).toContain('@layer monok.tokens');
     expect(compiled.webCss).toContain('[data-mk-design="solid"][data-mk-preset="crisp"][data-mk-mode="light"]');
     expect(compiled.webCss).toContain('--mk-solid-action-background:');
     expect(compiled.webCss).not.toContain('backdrop-filter');
-
-    expect(compiled.mpWxss).not.toContain('@layer');
-    expect(compiled.mpWxss).toContain('.mk-design-solid--crisp.mk-mode-light');
-    expect(compiled.mpWxss).not.toMatch(/\brpx\b/);
 
     expect(compiled.rnTs).toContain('resolveDesignPackTokens');
     expect(JSON.parse(compiled.nativeJson).designId).toBe('solid');
@@ -48,10 +44,6 @@ describe('ADR-001 Token Compiler, Design Pack Scoping & WCAG AA Contrast', () =>
       path.join(repoRoot, 'design-packs/editorial/dist/index.css'),
       'utf8'
     );
-    const solidWxss = fs.readFileSync(
-      path.join(repoRoot, 'design-packs/sculpted-solid/dist/mp/index.wxss'),
-      'utf8'
-    );
 
     expect(solidCss).toContain('[data-mk-design="solid"]');
     expect(solidCss).toContain('--mk-solid-action-top');
@@ -59,10 +51,6 @@ describe('ADR-001 Token Compiler, Design Pack Scoping & WCAG AA Contrast', () =>
 
     expect(editorialCss).toContain('[data-mk-design="editorial"]');
     expect(editorialCss).toContain('--mk-editorial-action-background');
-
-    expect(solidWxss).toContain('.mk-solid-button__root::after { border: none; }');
-    expect(solidWxss).not.toContain('@layer');
-    expect(solidWxss).not.toMatch(/\d+rpx/);
   });
 
   it('meets >= 4.5:1 WCAG AA contrast across all interactive action & success surfaces in all design packs', () => {

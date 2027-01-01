@@ -1,18 +1,18 @@
 name: Request Platform / Target Support
-description: Request a new framework, mini-program vendor, or native platform implementation in Monok UI
+description: Request a new framework or native platform implementation in Monok UI
 title: "[Platform Request]: "
 labels: ["request/platform", "triage"]
 body:
   - type: markdown
     attributes:
       value: |
-        Monok UI models platforms explicitly (including concrete `uni-app` sub-targets such as `mp-weixin-webview`, `mp-weixin-skyline`, `mp-alipay`, `app-vue-ios`, `app-vue-android`).
+        Monok UI models platforms explicitly (such as `react / web`, `vue / web`, `angular / web`, `react-native / ios`, and `react-native / android`).
         > **Scope Reminder**: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
   - type: input
     id: target-name
     attributes:
       label: Target Framework & Platform
-      placeholder: "e.g., uni-app / mp-alipay, Svelte 5 / web, React Native / Android"
+      placeholder: "e.g., Svelte 5 / web, React Native / Android"
     validations:
       required: true
   - type: textarea

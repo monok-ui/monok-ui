@@ -14,7 +14,7 @@
       "Respecting OS reduced-motion, color-scheme, and forced-colors preferences without SSR hydration mismatches",
       "Safe clipboard copy with hidden-textarea execCommand fallback in restricted WebViews"
     ],
-    "avoidWhen": ["Mini-Program runtimes lacking matchMedia/document globals (use @monok-ui/mp helpers)"]
+    "avoidWhen": ["Runtimes lacking matchMedia/document globals"]
   },
   "implementations": [
     {

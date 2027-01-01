@@ -236,7 +236,6 @@ export function initProject(options: InitProjectOptions) {
     paths: {
       components: 'src/components/monok',
       styles: 'src/styles/monok',
-      ...(options.framework === 'uni-app' ? { uniModules: 'uni_modules' } : undefined),
     },
   };
   fs.mkdirSync(cwd, { recursive: true });
@@ -446,7 +445,7 @@ export function planAdd(name: string, options: PlanAddOptions = {}): InstallImpa
   const framework = options.framework ?? detectFramework(cwd);
   if (!framework) {
     throw new Error(
-      'Cannot tell which framework this app uses. Add --framework react, vue, angular, react-native, uni-app or wc.'
+      'Cannot tell which framework this app uses. Add --framework react, vue, angular or react-native.'
     );
   }
 

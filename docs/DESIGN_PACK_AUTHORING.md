@@ -11,7 +11,7 @@ Every Design Pack owns an isolated CSS namespace keyed by its short `designId` (
 - **DOM scope attribute**: `[data-mk-design="<design>"]` (plus optional `[data-mk-preset="<preset>"]` and `[data-mk-mode="light" | "dark"]`).
 - **CSS custom properties**: strictly prefixed with `--mk-<design>-*` (never override `--mk-solid-*`, `--mk-editorial-*`, `--mk-glass-*`, or unprefixed `:root` variables).
 - **Cascade layers**: wrap token declarations in `@layer monok.tokens` and component rules in `@layer monok.components` so multiple design packs coexist safely on the same page.
-- **Side effects declaration**: every Design Pack `package.json` exporting CSS must declare `"sideEffects": ["**/*.css"]` (and `"**/*.wxss"` if exporting Mini-Program stylesheets). Never set `"sideEffects": false`—[`scripts/verify-package-boundaries.ts`](../scripts/verify-package-boundaries.ts) fails on violations.
+- **Side effects declaration**: every Design Pack `package.json` exporting CSS must declare `"sideEffects": ["**/*.css"]`. Never set `"sideEffects": false`—[`scripts/verify-package-boundaries.ts`](../scripts/verify-package-boundaries.ts) fails on violations.
 
 ### Zero Closed Unions Invariant
 
@@ -104,7 +104,6 @@ design-packs/<pack-slug>/
 Compile `tokens.json` with `compileDesignPackTokens()` from [`packages/tokens/src/compiler.ts`](../packages/tokens/src/compiler.ts):
 
 - `compiled.webCss` → `dist/tokens.web.css` (scoped `--mk-<designId>-*` inside `@layer monok.tokens`).
-- `compiled.mpWxss` → `dist/mp/tokens.wxss` (WXSS-safe class selectors `.mk-design-<designId>--<preset>.mk-mode-<mode>`, no `@layer`, no `px -> rpx`).
 - `compiled.rnTs` → compact React Native runtime token object with `resolveDesignPackTokens(preset, mode)`.
 - `compiled.nativeJson` → `dist/tokens.native.json` for Swift/Kotlin `MonokNativeCore` and CI contrast audits.
 

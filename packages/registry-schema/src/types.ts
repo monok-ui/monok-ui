@@ -12,9 +12,7 @@ export const TARGET_FRAMEWORKS = [
   'react',
   'vue',
   'angular',
-  'uni-app',
   'react-native',
-  'wc',
   'swift',
   'kotlin',
   'css',
@@ -23,18 +21,12 @@ export type TargetFramework = (typeof TARGET_FRAMEWORKS)[number];
 
 export const TARGET_PLATFORMS = [
   'web',
-  'h5',
-  'mp-weixin-webview',
-  'mp-weixin-skyline',
-  'mp-alipay',
-  'app-vue-ios',
-  'app-vue-android',
   'ios',
   'android',
 ] as const;
 export type TargetPlatform = (typeof TARGET_PLATFORMS)[number];
 
-export const DISTRIBUTION_KINDS = ['source', 'package', 'uni-module'] as const;
+export const DISTRIBUTION_KINDS = ['source', 'package'] as const;
 export type DistributionKind = (typeof DISTRIBUTION_KINDS)[number];
 
 export const MATURITY_LEVELS = ['experimental', 'preview', 'stable', 'deprecated'] as const;
@@ -140,7 +132,6 @@ export interface MonokProjectConfig {
   paths: {
     components: string;
     styles?: string;
-    uniModules?: string;
   };
   capabilities?: string[];
 }

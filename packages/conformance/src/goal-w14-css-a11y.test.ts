@@ -50,12 +50,6 @@ describe('Wave 14: Sculpted Solid RTL logical CSS, forced-colors HCM & WebView e
     expect(indexCss).toContain('-webkit-tap-highlight-color: transparent');
     expect(indexCss).toContain('env(safe-area-inset-bottom)');
     expect(indexCss).toContain('100dvh');
-
-    // MP WXSS must omit Web-only forced-colors media block
-    const mpWxss = fs.readFileSync(path.join(solidDistDir, 'mp', 'index.wxss'), 'utf8');
-    expect(mpWxss).not.toContain('forced-colors: active');
-    const mpCoreWxss = fs.readFileSync(path.join(solidDistDir, 'mp', 'core.wxss'), 'utf8');
-    expect(mpCoreWxss).not.toContain('forced-colors: active');
   });
 
   it('ships forced-colors and color-scheme rules inside Sculpted Solid core.css and per-component core stylesheets', () => {

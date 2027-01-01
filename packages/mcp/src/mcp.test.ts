@@ -38,14 +38,14 @@ describe('@monok-ui/mcp', () => {
   });
 
   it('filters sparse targets via search_components tool', () => {
-    const mpResults = store.searchComponents({
-      framework: 'uni-app',
-      platform: 'mp-weixin-webview',
+    const rnResults = store.searchComponents({
+      framework: 'react-native',
+      platform: 'ios',
     });
-    expect(mpResults.items.map((i) => i.id)).toEqual(
+    expect(rnResults.items.map((i) => i.id)).toEqual(
       expect.arrayContaining(['@monok/solid-button', '@monok/solid-switch', '@monok/solid-sheet'])
     );
-    expect(mpResults.items.some((i) => i.id === '@monok/liquid-glass-button')).toBe(false);
+    expect(rnResults.items.some((i) => i.id === '@monok/editorial-button')).toBe(false);
 
     const ranked = store.searchComponents({ query: 'solid-button' });
     expect(ranked.items[0]?.id).toBe('@monok/solid-button');

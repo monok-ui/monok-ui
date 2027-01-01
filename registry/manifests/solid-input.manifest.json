@@ -172,58 +172,6 @@
         "validation-state",
         "controlled-uncontrolled"
       ]
-    },
-    {
-      "id": "uni-h5",
-      "target": {
-        "framework": "uni-app",
-        "platform": "h5"
-      },
-      "distribution": "package",
-      "maturity": "preview",
-      "package": {
-        "name": "@monok-ui/mp",
-        "version": "^0.3.0",
-        "subpath": "./sfc/mk-input.vue"
-      },
-      "dependencies": {
-        "@monok-ui/design-sculpted-solid": "^0.2.0"
-      },
-      "usage": [
-        "<mk-input />",
-        "// pages.json: \"easycom\": { \"custom\": { \"^mk-(.*)\": \"@monok-ui/mp/sfc/mk-$1.vue\" } }",
-        "// App.vue, inside <style>: @import '@monok-ui/design-sculpted-solid/mp/core.wxss';",
-        "// Guide: https://monok-ui.github.io/components/input/"
-      ],
-      "peerDependencies": {
-        "vue": "^3.4.0"
-      }
-    },
-    {
-      "id": "uni-mp-weixin-webview",
-      "target": {
-        "framework": "uni-app",
-        "platform": "mp-weixin-webview"
-      },
-      "distribution": "package",
-      "maturity": "experimental",
-      "package": {
-        "name": "@monok-ui/mp",
-        "version": "^0.3.0",
-        "subpath": "./sfc/mk-input.vue"
-      },
-      "dependencies": {
-        "@monok-ui/design-sculpted-solid": "^0.2.0"
-      },
-      "usage": [
-        "<mk-input />",
-        "// pages.json: \"easycom\": { \"custom\": { \"^mk-(.*)\": \"@monok-ui/mp/sfc/mk-$1.vue\" } }",
-        "// App.vue, inside <style>: @import '@monok-ui/design-sculpted-solid/mp/core.wxss';",
-        "// Guide: https://monok-ui.github.io/components/input/"
-      ],
-      "peerDependencies": {
-        "vue": "^3.4.0"
-      }
     }
   ]
 }

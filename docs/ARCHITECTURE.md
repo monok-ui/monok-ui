@@ -55,7 +55,7 @@ Only code that is hard to get right stays in shared tools:
 ## 4. Platforms and Authoring Rules
 
 - **Target platforms**: **React**, **Vue**, **Angular**, and **React Native** (minimum React Native version rises from `0.73` to `0.79` for package `exports`; `packages/react-native/package.json` still declares `>=0.73.0` today).
-- **Deferred / excluded**: **uni-app** and **Web Components** are put off (no new work). **HarmonyOS** is not a target.
+- **Deferred / excluded**: **uni-app** and **Web Components** are put off and removed from this checkout. **HarmonyOS** is not a target.
 - **Platform order**: A work starts on one platform (React, or React Native when it depends on native code). It moves to the other platforms only after the project owner approves its look there.
 - **Layout by width**: Overlays adapt to window width; in-page parts adapt to container width. Never branch layout on device kind. Touch or mouse changes only hit areas and hover effects.
 - **Icons**: Lucide only (`lucide-react`, `@lucide/vue`, `@lucide/angular`, `lucide-react-native`). No hand-drawn icon SVGs, view shapes, or glyph characters.
@@ -93,7 +93,7 @@ Four feature components have moved to `components/`. The rest of the repository 
 
 - Feature components: `components/{glow-tile,player-card,track-list,waveform}/` (each built by `monok-build` from `@monok-ui/build` with schema v2 `manifest.json`)
 - Legacy components: `packages/react/`, `packages/vue/`, `packages/angular/`, `packages/react-native/`
-- Paused platform packages: `packages/mp/`, `packages/wc/`, and `native/bridges/uni-native/` (no new work)
+- `packages/mp/`, `packages/wc/`, and `native/bridges/uni-native/` have been removed.
 - Styles and Design Packs: `design-packs/{sculpted-solid,liquid-glass,editorial,nocturne}/` and `packages/styles/` (which copies built Sculpted Solid files)
 - Existing tooling: `packages/{core,dom,adapters,build,tokens,registry-schema,cli,mcp,conformance}/` and `native/{ios,android,bridges/rn-native}/`
 - Not created yet: `styles/`.
@@ -106,6 +106,6 @@ The migration follows section 11 of the [accepted note](../.agents/notes/propose
 4. Move **Liquid Glass** on React, then the other platforms.
 5. Move **Sculpted Solid** the same way.
 6. Move **PlayerCard**, **Waveform**, and **TrackList**, and sort the `waveN` files.
-7. Remove the old packages and manifests (after owner confirmation for `packages/mp`, `packages/wc`, and the uni-app bridge), and update CLI, MCP, skills, and the documentation site.
+7. Remove the old packages and manifests, and update CLI, MCP, skills, and the documentation site. (`packages/mp`, `packages/wc`, and `native/bridges/uni-native` were removed first on 2027-01-02.)
 
 Old packages keep working until step 7. They get fixes only and follow the existing `data-scope`/`data-part` and `--mk-<design>-*` conventions.

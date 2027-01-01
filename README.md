@@ -1,6 +1,6 @@
 # Monok UI
 
-> 100% MIT-licensed, open-source component marketplace and runtime ecosystem targeting **React**, **Vue**, **Angular**, and **React Native**. **uni-app** and **Web Components** are paused (put off); **HarmonyOS** is not a target.
+> 100% MIT-licensed, open-source component marketplace and runtime ecosystem targeting **React**, **Vue**, **Angular**, and **React Native**. **uni-app** and **Web Components** are paused (put off) and removed from this checkout; **HarmonyOS** is not a target.
 
 - **Direction (in migration)**: On 2027-01-02 the project owner accepted [independent styles and feature components](./.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md). Four feature components (`glow-tile`, `player-card`, `track-list`, `waveform`) now live under `components/`; remaining packages still live under `packages/` and `design-packs/` (where `Sculpted Solid`, `Editorial`, `Nocturne`, and `Liquid Glass` share components via `data-scope`/`data-part`).
 - **Documentation site**: Live at [monok-ui.github.io](https://monok-ui.github.io/) (source: [`monok-ui/monok-ui.github.io`](https://github.com/monok-ui/monok-ui.github.io)).
@@ -18,10 +18,8 @@ Accepted `preview` components and their platforms are defined by the `ACCEPTED` 
 | Vue | `@monok-ui/vue` | Active (fixes only during migration) | The same suite as React |
 | Angular | `@monok-ui/angular` | Active (fixes only during migration) | The same suite as React |
 | React Native | `@monok-ui/react-native` | Active (fixes only during migration) | iPhone simulator and Android emulator (run by hand), Chromium through react-native-web |
-| uni-app | `@monok-ui/mp` | Paused (no new work) | H5 build on a phone screen; WeChat build is compiled only |
-| Web Components | `@monok-ui/wc` | Paused (no new work) | Chromium, Firefox, WebKit |
 
-WeChat itself and physical phones are not tested yet. Entries not listed in `ACCEPTED` are `experimental`. Nothing is published to npm yet.
+Physical phones are not tested yet. Entries not listed in `ACCEPTED` are `experimental`. Nothing is published to npm yet.
 
 ```sh
 pnpm run test:browser              # Acceptance tests for every platform. ENGINE=firefox or webkit switches browser
@@ -51,14 +49,12 @@ components/
 packages/
 ├── core/              # State machines without DOM access, one import path per component
 ├── dom/               # Shared OverlayManager, LiveAnnouncer, hotkeys, positioning, SSR/IME helpers
-├── tokens/            # 3-tier Token Compiler (Web CSS, MP WXSS, RN TS, Native JSON) + diff + WCAG 2.1 contrast checker
-├── styles/            # Copies built Sculpted Solid CSS/WXSS artifacts and re-exports RN styles
+├── tokens/            # 3-tier Token Compiler (Web CSS, RN TS, Native JSON) + diff + WCAG 2.1 contrast checker
+├── styles/            # Copies built Sculpted Solid CSS artifacts and re-exports RN styles
 ├── react/             # React 18/19 components
 ├── vue/               # Vue 3.5+ components
 ├── angular/           # Angular 17.1+ components, built on signals
 ├── react-native/      # React Native components (declares >=0.73.0 today; target rises to 0.79)
-├── mp/                # Paused: uni-app & Mini-Program connector and easycom SFCs (no new work)
-├── wc/                # Paused: Light DOM Web Components (no new work)
 ├── registry-schema/   # TypeScript schemas & validators (monok.manifest.json, monok.lock, VerificationRecord)
 ├── cli/               # Declarative monok CLI (init, list, search, stats, doctor, validate, inspect, add, status, diff)
 ├── mcp/               # Read-only stdio JSON-RPC 2.0 MCP server + llms.txt generator
@@ -74,8 +70,7 @@ native/
 ├── ios/               # Pure Swift MonokNativeCore (swift test and simulator build)
 ├── android/           # Pure Kotlin monok.core (kotlinc -Werror against android-36, JVM smoke tests)
 └── bridges/
-    ├── rn-native/     # @monok-ui/rn-native Expo Modules bridge
-    └── uni-native/    # Paused: uni_modules/monok-native-services UTS plugin (no new work)
+    └── rn-native/     # @monok-ui/rn-native Expo Modules bridge
 
 registry/              # Manifests, verification records, index.json, and llms.txt. Count entries with `monok stats`
 website/               # Static marketplace website prototype (zero backend DB)
@@ -89,7 +84,7 @@ scripts/               # Mechanical verification gates (verify-all.ts)
 pnpm install
 pnpm run build         # Build tokens -> design packs -> styles -> workspace packages + rn-native
 pnpm run typecheck     # Strict TypeScript check across all workspace packages
-pnpm test              # Run all Vitest suites (conformance + registry-schema + cli + mcp + wc + mp + rn-native)
+pnpm test              # Run all Vitest suites (conformance + registry-schema + cli + mcp + rn-native)
 pnpm run verify        # Run all mechanical gates (notes, links, boundaries, contrast, exports, hashes, adapter invariants, works)
 ```
 
@@ -98,7 +93,7 @@ pnpm run verify        # Run all mechanical gates (notes, links, boundaries, con
 - [`AGENTS.md`](./AGENTS.md) — Concise standing orders, architectural invariants, runtime rules, and scope boundaries
 - [`.agents/notes/README.md`](./.agents/notes/README.md) — Lifecycle-encoded engineering decision memory (`proposed/`, `implemented/`, `rejected/`, `archived/`)
 - [`.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md`](./.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md) — Accepted architecture note and migration order
-- [`docs/defensive-patterns/README.md`](./docs/defensive-patterns/README.md) — Hard-won runtime, SSR, mini-program, RN, and registry gotchas
+- [`docs/defensive-patterns/README.md`](./docs/defensive-patterns/README.md) — Hard-won runtime, SSR, RN, and registry gotchas
 - [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) — Target architecture, current state, and migration order
 - [`docs/ADR-001-STYLING.md`](./docs/ADR-001-STYLING.md) — Historical styling ADR (with 2027-01-02 correction)
 - [`docs/NATIVE_ARCHITECTURE.md`](./docs/NATIVE_ARCHITECTURE.md) — Shared Swift/Kotlin `MonokNativeCore`, native view boundary, and Tahoe Xcode workflow
@@ -109,7 +104,7 @@ pnpm run verify        # Run all mechanical gates (notes, links, boundaries, con
 
 - [`examples/flagship-app.html`](./examples/flagship-app.html) — Sculpted Solid console with live `Crisp/Matte/Warm`, `Light/Dark`, and `LTR/RTL` switching
 - [`examples/marketplace-catalog.html`](./examples/marketplace-catalog.html) — Interactive Design Pack coexistence showcase
-- [`examples/apps/expo-rn-starter/README.md`](./examples/apps/expo-rn-starter/README.md) & [`examples/apps/uni-app-starter/README.md`](./examples/apps/uni-app-starter/README.md) — Starter blueprints
+- [`examples/apps/expo-rn-starter/README.md`](./examples/apps/expo-rn-starter/README.md) — Starter blueprint
 - [`docs/MIGRATION_AND_INTEGRATION.md`](./docs/MIGRATION_AND_INTEGRATION.md), [`docs/TESTING_AND_QUALITY_GATES.md`](./docs/TESTING_AND_QUALITY_GATES.md), [`docs/COMMUNITY_SUBMISSION_GUIDE.md`](./docs/COMMUNITY_SUBMISSION_GUIDE.md), [`docs/DESIGN_PACK_AUTHORING.md`](./docs/DESIGN_PACK_AUTHORING.md) & [`docs/PHYSICAL_DEVICE_CHECKLIST.md`](./docs/PHYSICAL_DEVICE_CHECKLIST.md) — Integration, quality gates, authoring, and graduation guides
 - [`examples/compiled-css-demo.html`](./examples/compiled-css-demo.html) — Live preview powered by `packages/styles/dist/monok.css`
 - [`design-explorations/index.html`](./design-explorations/index.html) — `Sculpted Solid` visual explorations (`Crisp · Family`, `Matte · Flighty`, `Warm · Airbnb`)

@@ -894,16 +894,12 @@
             <div data-scope="tabs" data-part="list" role="tablist" aria-label="Architecture views">
               <button type="button" data-scope="tabs" data-part="trigger" data-state="active" role="tab" aria-selected="true" data-tab="overview">Overview</button>
               <button type="button" data-scope="tabs" data-part="trigger" data-state="inactive" role="tab" aria-selected="false" data-tab="tokens">Tokens</button>
-              <button type="button" data-scope="tabs" data-part="trigger" data-state="inactive" role="tab" aria-selected="false" data-tab="interop">Interop</button>
             </div>
             <div data-scope="tabs" data-part="panel" data-panel="overview" style="line-height: 1.55; color: var(--mk-solid-fg-secondary);">
               Every component pairs a small headless state machine with pure <strong style="color: var(--mk-solid-fg-primary);">data-scope</strong> and <strong style="color: var(--mk-solid-fg-primary);">data-part</strong> styling contracts.
             </div>
             <div data-scope="tabs" data-part="panel" data-panel="tokens" class="hidden" style="line-height: 1.55; color: var(--mk-solid-fg-secondary);">
               Switch Crisp, Matte, or Warm at the top of this page to re-theme radius, shadow depth, and WCAG AA action contrast instantaneously.
-            </div>
-            <div data-scope="tabs" data-part="panel" data-panel="interop" class="hidden" style="line-height: 1.55; color: var(--mk-solid-fg-secondary);">
-              Light DOM Web Components (<strong style="color: var(--mk-solid-fg-primary);">@monok/wc-primitives</strong>) inherit host design pack CSS directly in Svelte, Solid, Astro, and Angular.
             </div>
           </div>
         </section>
@@ -961,9 +957,9 @@
               </button>
               <div role="listbox" data-scope="select" data-part="listbox" class="hidden" id="demoSelectList">
                 <button type="button" role="option" aria-selected="true" data-scope="select" data-part="option" data-highlighted="true" data-value="Web (React)">Web (React)</button>
-                <button type="button" role="option" aria-selected="false" data-scope="select" data-part="option" data-value="Vue 3 / uni-app">Vue 3 / uni-app</button>
+                <button type="button" role="option" aria-selected="false" data-scope="select" data-part="option" data-value="Vue 3">Vue 3</button>
+                <button type="button" role="option" aria-selected="false" data-scope="select" data-part="option" data-value="Angular">Angular</button>
                 <button type="button" role="option" aria-selected="false" data-scope="select" data-part="option" data-value="React Native">React Native</button>
-                <button type="button" role="option" aria-selected="false" data-scope="select" data-part="option" data-value="Light DOM WC">Light DOM WC</button>
               </div>
             </div>
 
@@ -1131,7 +1127,7 @@
       <div class="stack-sm">
         <div data-scope="notice-bar" data-part="root" data-tone="warning" role="status" id="w48NoticeBar">
           <span aria-hidden="true" style="font-weight: 700;">!</span>
-          <span><strong>Wave 8 Ready:</strong> Zero-DOM behavior contracts power Web, Angular Signals, React Native, uni-app, and Light DOM WC targets.</span>
+          <span><strong>Wave 8 Ready:</strong> Zero-DOM behavior contracts power React, Vue, Angular Signals, and React Native targets.</span>
           <button type="button" class="mk-w48-notice-close" id="w48NoticeClose" aria-label="Dismiss notice">×</button>
         </div>
         <div class="row hidden" id="w48NoticeRestoreRow">
@@ -1217,7 +1213,7 @@
 
             <div class="stack-sm" style="gap: 6px; align-items: flex-end;">
               <span class="row-title">CopyButton</span>
-              <button type="button" data-scope="button" data-part="root" data-variant="ink" data-size="sm" id="w48CopyBtn" data-copy-value="pnpm add @monok-ui/core @monok-ui/wc">
+              <button type="button" data-scope="button" data-part="root" data-variant="ink" data-size="sm" id="w48CopyBtn" data-copy-value="pnpm add @monok-ui/core @monok-ui/react">
                 <span data-scope="button" data-part="label" id="w48CopyLabel">Copy install</span>
               </button>
             </div>
@@ -1246,7 +1242,7 @@
               <span data-scope="timeline" data-part="dot" aria-hidden="true"></span>
               <div class="mk-w48-timeline-body">
                 <span class="row-title">Zero-DOM Core &amp; Token Compiler</span>
-                <span class="mk-w48-timeline-meta">Wave 1 · Web, RN, WXSS, Native JSON</span>
+                <span class="mk-w48-timeline-meta">Wave 1 · Web, RN, Native JSON</span>
               </div>
             </li>
             <li data-scope="timeline" data-part="item">
@@ -1259,8 +1255,8 @@
             <li data-scope="timeline" data-part="item">
               <span data-scope="timeline" data-part="dot" aria-hidden="true" style="background: var(--mk-solid-fg-muted);"></span>
               <div class="mk-w48-timeline-body">
-                <span class="row-title">Light DOM WC &amp; easycom SFC Expansion</span>
-                <span class="mk-w48-timeline-meta">Wave 8 · Non-destructive hydration</span>
+                <span class="row-title">Cross-platform token isolation</span>
+                <span class="mk-w48-timeline-meta">Wave 8 · Scoped CSS variables &amp; RN tokens</span>
               </div>
             </li>
           </ol>
@@ -1305,9 +1301,9 @@
               <span>register.ts</span>
               <button type="button" data-scope="button" data-part="root" data-variant="surface" data-size="sm" id="w48CodeCopyBtn">Copy</button>
             </div>
-            <pre class="mk-w48-code-pre"><code id="w48CodeContent">import '@monok-ui/wc/copy-button/register';
-import '@monok-ui/wc/notice-bar/register';
-import '@monok-ui/wc/avatar-group/register';</code></pre>
+            <pre class="mk-w48-code-pre"><code id="w48CodeContent">import { CopyButton } from '@monok-ui/react/copy-button';
+import { NoticeBar } from '@monok-ui/react/notice-bar';
+import { AvatarGroup } from '@monok-ui/react/avatar-group';</code></pre>
           </div>
         </section>
 
@@ -1321,7 +1317,7 @@ import '@monok-ui/wc/avatar-group/register';</code></pre>
             <div class="mk-w48-carousel-viewport">
               <div class="mk-w48-carousel-slide" data-carousel-slide="0" role="tabpanel" aria-label="Slide 1 of 3">
                 <div class="row-title">One contract, every host</div>
-                <div class="row-desc">Zero-DOM state machines drive React, Vue, Angular Signals, React Native, uni-app, and Light DOM Web Components.</div>
+                <div class="row-desc">Zero-DOM state machines drive React, Vue, Angular Signals, and React Native.</div>
               </div>
               <div class="mk-w48-carousel-slide hidden" data-carousel-slide="1" role="tabpanel" aria-label="Slide 2 of 3">
                 <div class="row-title">Scoped design isolation</div>

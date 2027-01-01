@@ -2,7 +2,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { withoutDir } from '@monok-ui/build';
-import { toWxss } from './wxss.js';
 import {
   compileAppEnvironmentCss,
   compileDesignPackTokens,
@@ -12,10 +11,9 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const pkgDir = path.resolve(__dirname, '..');
 const distDir = path.join(pkgDir, 'dist');
-const mpDir = path.join(distDir, 'mp');
 const stylesDir = path.join(pkgDir, 'src', 'styles');
 
-fs.mkdirSync(mpDir, { recursive: true });
+fs.mkdirSync(distDir, { recursive: true });
 
 const rawTokens = fs.readFileSync(path.join(pkgDir, 'tokens.json'), 'utf8');
 const pack = JSON.parse(rawTokens) as DesignPackTokenDefinition;
@@ -34,7 +32,6 @@ const colorSchemeCss = [
 const webTokensCss = `${compiled.webCss}\n${colorSchemeCss}\n`;
 
 fs.writeFileSync(path.join(distDir, 'tokens.web.css'), webTokensCss, 'utf8');
-fs.writeFileSync(path.join(distDir, 'tokens.mp.wxss'), compiled.mpWxss, 'utf8');
 fs.writeFileSync(path.join(distDir, 'tokens.native.json'), compiled.nativeJson, 'utf8');
 fs.writeFileSync(path.join(pkgDir, 'src', 'generated-tokens.ts'), compiled.rnTs, 'utf8');
 
@@ -151,31 +148,6 @@ const coreCss = [
 ].join('\n');
 fs.writeFileSync(path.join(distDir, 'core.css'), coreCss, 'utf8');
 
-const wxssHeader = [
-  '/* Monok UI Sculpted Solid for mini-programs. Sizes stay in px. */',
-  '.mk-solid-button__root::after { border: none; }',
-];
-const writeWxss = (name: string, files: string[]) => {
-  const rules = files.map((file) => toWxss(fs.readFileSync(path.join(stylesDir, file), 'utf8')));
-  fs.writeFileSync(
-    path.join(mpDir, name),
-    [...wxssHeader, compiled.mpWxss, ...rules.filter(Boolean)].join('\n'),
-    'utf8'
-  );
-};
-/** Separate list for mini-programs so web `core.css` stays unchanged. */
-const miniProgramFiles = [
-  ...coreFiles,
-  'slider.css',
-  'pin-input.css',
-  'accordion.css',
-  'spinner.css',
-  'display.css',
-  'mini-program.css',
-];
-writeWxss('index.wxss', componentFiles.filter((file) => file !== 'a11y-webview.css'));
-writeWxss('core.wxss', miniProgramFiles);
-
 console.log(
-  `[design-sculpted-solid] Built tokens (web/mp/rn/native.json) + ${componentFiles.length} component CSS files + WXSS.`
+  `[design-sculpted-solid] Built tokens (web/rn/native.json) + ${componentFiles.length} component CSS files.`
 );

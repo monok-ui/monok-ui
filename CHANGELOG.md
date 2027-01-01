@@ -4,6 +4,10 @@ All notable changes to **Monok UI** are recorded here chronologically.
 
 ## Unreleased (2026-12-26)
 
+### Remove uni-app and Web Components (part of step 7)
+- Removed `packages/mp`, `packages/wc`, `native/bridges/uni-native`, their browser and conformance tests, `examples/interop`, `examples/apps/uni-app-starter`, and all WXSS/mini-program token outputs.
+- Removed `uni-app` and `wc` targets from `registry/manifests/`, `@monok-ui/registry-schema`, `@monok-ui/cli`, `@monok-ui/mcp`, `scripts/verify-registry-exports.ts`, `scripts/verify-package-boundaries.ts`, `website/`, CI, and issue templates.
+
 ### Feature components moved to standalone packages (step 3 & partial step 6)
 - Moved `GlowTile`, `PlayerCard`, `Waveform`, and `TrackList` to `components/{glow-tile,player-card,track-list,waveform}/` as standalone packages (`@monok-ui/<name>`, version `0.1.0`, MIT) with React, Vue, Angular, and new React Native entries, self-contained CSS without `@layer`, `mode`/`tone` props, Lucide icons, and schema v2 `manifest.json`. Removed their old sources, `packages/dom/src/audio.ts`, `media.css` across all three design packs, legacy manifests, and `market.spec.ts`.
 - Added `monok-build` CLI in `@monok-ui/build` and schema v2 `WorkManifest` validator in `@monok-ui/registry-schema`; `scripts/build-registry-index.ts` converts v2 works into v1-compatible entries in `registry/works/` for the CLI, MCP, and static site.

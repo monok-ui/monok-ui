@@ -8,9 +8,9 @@
   "author": "Monok UI Core Team",
   "repository": "https://github.com/monok-ui/monok-ui",
   "ai": {
-    "summary": "Shared Swift/Kotlin MonokNativeCore services (29 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, AppMeta version/build/channel/semver, Battery level/state/low-battery threshold, DeviceInfo brand/model/OS/emulator/formFactor, Accessibility screenReader/reduceMotion/boldText/fontScale, Keyboard IME inset/animation tracker, read-only PermissionStatus normalizer, WCAG 2.1 ContrastService exact 0.04045, strict Gregorian ISO DateFormatService, PrivacyMaskService PII/secret redactor, and DurationService humanized ms formatter) bridged 29/29 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services).",
+    "summary": "Shared Swift/Kotlin MonokNativeCore services (29 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, AppMeta version/build/channel/semver, Battery level/state/low-battery threshold, DeviceInfo brand/model/OS/emulator/formFactor, Accessibility screenReader/reduceMotion/boldText/fontScale, Keyboard IME inset/animation tracker, read-only PermissionStatus normalizer, WCAG 2.1 ContrastService exact 0.04045, strict Gregorian ISO DateFormatService, PrivacyMaskService PII/secret redactor, and DurationService humanized ms formatter) bridged 29/29 to React Native via Expo Modules (@monok-ui/rn-native).",
     "useWhen": [
-      "Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program",
+      "Triggering native tactile Haptics feedback on iOS or Android",
       "Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees"
     ],
     "avoidWhen": [
@@ -485,57 +485,6 @@
         "date-format-helper",
         "privacy-mask-helper",
         "duration-helper"
-      ]
-    },
-    {
-      "id": "uni-uts-mp-weixin",
-      "target": {
-        "framework": "uni-app",
-        "platform": "mp-weixin-webview",
-        "renderer": "uts"
-      },
-      "distribution": "uni-module",
-      "maturity": "experimental",
-      "files": [
-        {
-          "source": "native/bridges/uni-native/uni_modules/monok-native-services/package.json",
-          "target": "uni_modules/monok-native-services/package.json"
-        },
-        {
-          "source": "native/bridges/uni-native/uni_modules/monok-native-services/utssdk/interface.uts",
-          "target": "uni_modules/monok-native-services/utssdk/interface.uts"
-        },
-        {
-          "source": "native/bridges/uni-native/uni_modules/monok-native-services/utssdk/mp-weixin/index.uts",
-          "target": "uni_modules/monok-native-services/utssdk/mp-weixin/index.uts"
-        },
-        {
-          "source": "native/bridges/uni-native/uni_modules/monok-native-services/utssdk/app-ios/index.uts",
-          "target": "uni_modules/monok-native-services/utssdk/app-ios/index.uts"
-        },
-        {
-          "source": "native/bridges/uni-native/uni_modules/monok-native-services/utssdk/app-android/index.uts",
-          "target": "uni_modules/monok-native-services/utssdk/app-android/index.uts"
-        },
-        {
-          "source": "native/bridges/uni-native/uni_modules/monok-native-services/utssdk/web/index.uts",
-          "target": "uni_modules/monok-native-services/utssdk/web/index.uts"
-        }
-      ],
-      "nativeCapabilities": {
-        "optional": [
-          "wx.vibrateShort",
-          "wx.showActionSheet",
-          "haptics"
-        ],
-        "requiresNativeRebuild": false,
-        "fallback": "Experimental — App-iOS/Android UTS targets pending live Tahoe Xcode / Android SDK builds; WeChat MP delegates to native wx.* APIs."
-      },
-      "features": [
-        "uts-bridge",
-        "haptics-service",
-        "data-driven-action-sheet",
-        "pending-native-sdk-build"
       ]
     }
   ]

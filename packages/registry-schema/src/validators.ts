@@ -255,7 +255,7 @@ function validateImplementation(
       value['files'].forEach((entry, idx) => validateFileEntry(entry, `${fieldPath}.files[${idx}]`, errors));
     }
   }
-  if ((dist === 'source' || dist === 'uni-module') && (!Array.isArray(value['files']) || value['files'].length === 0)) {
+  if (dist === 'source' && (!Array.isArray(value['files']) || value['files'].length === 0)) {
     errors.push({
       path: `${fieldPath}.files`,
       message: `Implementations with distribution "${dist}" must declare at least one file entry.`,
@@ -516,12 +516,6 @@ export function validateProjectConfig(input: unknown): ValidationResult<MonokPro
       (typeof input['paths']['styles'] !== 'string' || !isSafeRelativePath(input['paths']['styles']))
     ) {
       errors.push({ path: 'paths.styles', message: 'Must be a safe relative directory path.' });
-    }
-    if (
-      input['paths']['uniModules'] !== undefined &&
-      (typeof input['paths']['uniModules'] !== 'string' || !isSafeRelativePath(input['paths']['uniModules']))
-    ) {
-      errors.push({ path: 'paths.uniModules', message: 'Must be a safe relative directory path.' });
     }
   }
   if (input['capabilities'] !== undefined) {

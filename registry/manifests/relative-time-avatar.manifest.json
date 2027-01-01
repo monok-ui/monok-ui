@@ -9,8 +9,8 @@
   "repository": "https://github.com/monok-ui/monok-ui",
   "behaviorContract": { "id": "@monok/relative-time", "version": "1.0.0" },
   "ai": {
-    "summary": "Zero-DOM Hermes/Mini-Program-safe relative time formatter (@monok-ui/core ./relative-time with en-US/zh-CN/ar pure-JS fallback) and Unicode-safe Avatar initials + deterministic WCAG-AA tone color helper (./avatar).",
-    "useWhen": ["Displaying human-friendly timestamps across Web, RN Hermes, and WeChat Mini-Programs", "Rendering CJK/Latin Avatar initials fallbacks cleanly"],
+    "summary": "Zero-DOM Hermes-safe relative time formatter (@monok-ui/core ./relative-time with en-US/zh-CN/ar pure-JS fallback) and Unicode-safe Avatar initials + deterministic WCAG-AA tone color helper (./avatar).",
+    "useWhen": ["Displaying human-friendly timestamps across Web and RN Hermes", "Rendering CJK/Latin Avatar initials fallbacks cleanly"],
     "avoidWhen": ["Full calendar arithmetic or timezone conversion pipelines"]
   },
   "implementations": [

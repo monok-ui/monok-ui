@@ -5,8 +5,7 @@
   "type": "module",
   "description": "Optional optical Liquid Glass design pack for Monok UI with specular inner highlights and graded solid fallbacks.",
   "sideEffects": [
-    "**/*.css",
-    "**/*.wxss"
+    "**/*.css"
   ],
   "exports": {
     "./rn": {
@@ -19,7 +18,6 @@
     },
     "./index.css": "./dist/index.css",
     "./core.css": "./dist/core.css",
-    "./mp/core.wxss": "./dist/mp/core.wxss",
     "./tokens.css": "./dist/tokens.web.css",
     "./tokens.json": "./dist/tokens.native.json",
     "./accordion.css": "./dist/accordion.css",

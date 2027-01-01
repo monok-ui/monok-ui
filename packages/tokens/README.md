@@ -19,11 +19,10 @@ Single-source open design-pack token compiler and WCAG 2.1 contrast utilities (A
 
 - `defaultAppEnvironment`: Tier-1 baseline environment tokens (`accent`, `fontSans`, `direction`, `reducedMotion`, `highContrast`).
 - `compileAppEnvironmentCss(env?)`: Emits `@layer monok.tokens` CSS custom properties (`--mk-app-*`).
-- `compileDesignPackTokens(pack)`: Compiles any open `DesignPackTokenDefinition` (no closed global preset or design-language unions) into 4 targets:
+- `compileDesignPackTokens(pack)`: Compiles any open `DesignPackTokenDefinition` (no closed global preset or design-language unions) into 3 targets:
   1. `webCss` — Scoped `--mk-<designId>-*` rules inside `@layer monok.tokens` keyed by `data-mk-design`, `data-mk-preset`, and `data-mk-mode`.
-  2. `mpWxss` — Mini-Program safe class selectors (`.mk-design-<designId>--<preset>.mk-mode-<mode>`) with no `@layer` and no `px -> rpx` rewriting.
-  3. `rnTs` — Runtime TypeScript module exporting `designPackTokens` and `resolveDesignPackTokens(preset?, mode?)`.
-  4. `nativeJson` — Pure JSON for Swift/Kotlin `MonokNativeCore` and automated CI contrast verification.
+  2. `rnTs` — Runtime TypeScript module exporting `designPackTokens` and `resolveDesignPackTokens(preset?, mode?)`.
+  3. `nativeJson` — Pure JSON for Swift/Kotlin `MonokNativeCore` and automated CI contrast verification.
 - Exported types: `ColorMode`, `Direction`, `RnShadowSpec`, `ElevationSpec`, `SpringSpec`, `AppEnvironmentTokens`, `DesignPackModeTokens`, `DesignPackTokenDefinition`, `CompiledDesignPackTokens`.
 
 ## Contrast API (`./contrast`)

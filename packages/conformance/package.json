@@ -8,7 +8,6 @@
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test:browser": "playwright test",
-    "build:uni-app": "node uni-app/build.mjs",
     "check:examples": "node examples/check.mjs",
     "build:android": "node android/build.mjs",
     "test:android": "node android/check.mjs",
@@ -35,8 +34,7 @@
     "@monok-ui/tokens": "workspace:*",
     "@monok-ui/track-list": "workspace:*",
     "@monok-ui/vue": "workspace:*",
-    "@monok-ui/waveform": "workspace:*",
-    "@monok-ui/wc": "workspace:*"
+    "@monok-ui/waveform": "workspace:*"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
