@@ -54,6 +54,52 @@ describe('Wave 14: Sculpted Solid RTL logical CSS, forced-colors HCM & WebView e
     // MP WXSS must omit Web-only forced-colors media block
     const mpWxss = fs.readFileSync(path.join(solidDistDir, 'mp', 'index.wxss'), 'utf8');
     expect(mpWxss).not.toContain('forced-colors: active');
+    const mpCoreWxss = fs.readFileSync(path.join(solidDistDir, 'mp', 'core.wxss'), 'utf8');
+    expect(mpCoreWxss).not.toContain('forced-colors: active');
+  });
+
+  it('ships forced-colors and color-scheme rules inside Sculpted Solid core.css and per-component core stylesheets', () => {
+    const coreCss = fs.readFileSync(path.join(solidDistDir, 'core.css'), 'utf8');
+    expect(coreCss).toContain('@media (forced-colors: active)');
+    expect(coreCss).toContain('color-scheme: light');
+    expect(coreCss).toContain('color-scheme: dark');
+
+    const tokensCss = fs.readFileSync(path.join(solidDistDir, 'tokens.web.css'), 'utf8');
+    expect(tokensCss).toContain('color-scheme: light');
+    expect(tokensCss).toContain('color-scheme: dark');
+
+    const coreComponentFiles = [
+      'field.css',
+      'button.css',
+      'input.css',
+      'checkbox.css',
+      'switch.css',
+      'popup.css',
+      'select.css',
+      'menu.css',
+      'dialog.css',
+      'tabs.css',
+      'toast.css',
+      'value-controls.css',
+      'picker-controls.css',
+      'display-components.css',
+      'navigation.css',
+      'table.css',
+      'actions.css',
+      'feedback.css',
+      'wheel.css',
+      'chat.css',
+      'lists.css',
+      'overlay-components.css',
+      'bars.css',
+      'tab-bar-shapes.css',
+      'surfaces.css',
+      'extras.css',
+    ];
+    for (const file of coreComponentFiles) {
+      const css = fs.readFileSync(path.join(solidDistDir, file), 'utf8');
+      expect(css, `${file} must include forced-colors rules`).toContain('@media (forced-colors: active)');
+    }
   });
 
   it('verifies Editorial (zero-blur) and Liquid Glass (optical fallback) RTL + forced-colors parity', () => {

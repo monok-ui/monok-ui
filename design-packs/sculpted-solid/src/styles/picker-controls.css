@@ -403,4 +403,66 @@
     outline: 2px solid var(--mk-solid-accent);
     outline-offset: 1px;
   }
+
+  /* High contrast mode removes fills and shadows. They mark the chosen toggle and day, today and the
+     focused field, so system colors, borders and outlines do that here. */
+  @media (forced-colors: active) {
+    [data-mk-design="solid"] [data-scope="pin-input"][data-part="cell"][data-active="true"],
+    [data-mk-design="solid"] [data-scope="date-picker"][data-part="trigger"]:focus-visible,
+    [data-mk-design="solid"] [data-scope="date-picker"][data-part="trigger"][aria-expanded="true"],
+    [data-mk-design="solid"] [data-scope="file-upload"][data-part="dropzone"]:focus-within,
+    [data-mk-design="solid"] [data-scope="file-upload"][data-part="dropzone"][data-dragging="true"] {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+
+    [data-mk-design="solid"] [data-scope="toggle-group"][data-part="root"],
+    [data-mk-design="solid"] [data-scope="date-picker"][data-part="day"][data-today="true"] {
+      border: 1px solid ButtonText;
+    }
+
+    [data-mk-design="solid"] [data-scope="file-upload"][data-part="item"] {
+      border: 1px solid CanvasText;
+    }
+
+    [data-mk-design="solid"] [data-scope="toggle-group"][data-part="item"]:disabled,
+    [data-mk-design="solid"] [data-scope="date-picker"]:is([data-part="day"], [data-part="previous"], [data-part="next"])[aria-disabled="true"] {
+      color: GrayText;
+      opacity: 1;
+    }
+
+    [data-mk-design="solid"] [data-scope="toggle-group"][data-part="item"][data-state="on"],
+    [data-mk-design="solid"] [data-scope="toggle-group"][data-part="item"][data-state="on"]:hover:enabled,
+    [data-mk-design="solid"] [data-scope="date-picker"][data-part="day"][data-selected="true"] {
+      forced-color-adjust: none;
+      background: Highlight;
+      box-shadow: none;
+      color: HighlightText;
+    }
+
+    [data-mk-design="solid"] [data-scope="toggle-group"][data-part="item"][data-state="on"]:disabled {
+      background: GrayText;
+      color: Canvas;
+    }
+
+    [data-mk-design="solid"] [data-scope="toggle-group"][data-part="item"]:focus-visible,
+    [data-mk-design="solid"] [data-scope="date-picker"]:is([data-part="day"], [data-part="previous"], [data-part="next"]):focus-visible,
+    [data-mk-design="solid"] [data-scope="file-upload"][data-part="remove"]:focus-visible {
+      outline-color: Highlight;
+    }
+
+    [data-mk-design="solid"] [data-scope="pin-input"][data-part="root"][data-disabled="true"],
+    [data-mk-design="solid"] [data-scope="date-picker"][data-part="root"][data-disabled="true"],
+    [data-mk-design="solid"] [data-scope="file-upload"][data-part="root"][data-disabled="true"] {
+      opacity: 1;
+    }
+
+    [data-mk-design="solid"] [data-scope="pin-input"][data-part="root"][data-disabled="true"] [data-part="cell"],
+    [data-mk-design="solid"] [data-scope="date-picker"][data-part="trigger"]:disabled,
+    [data-mk-design="solid"] [data-scope="file-upload"][data-part="dropzone"][data-disabled="true"],
+    [data-mk-design="solid"] [data-scope="file-upload"][data-part="dropzone"][data-disabled="true"] strong {
+      border-color: GrayText;
+      color: GrayText;
+    }
+  }
 }

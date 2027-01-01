@@ -139,4 +139,20 @@
       transition: none;
     }
   }
+
+  /* High contrast mode removes the fill that marks the close button under the pointer, so a border does
+     that here. Until then the border only takes its space. */
+  @media (forced-colors: active) {
+    [data-mk-design="solid"] [data-scope="dialog"][data-part="close-trigger"] {
+      border: 1px solid Canvas;
+    }
+
+    [data-mk-design="solid"] [data-scope="dialog"][data-part="close-trigger"]:hover {
+      border-color: Highlight;
+    }
+
+    [data-mk-design="solid"] [data-scope="dialog"][data-part="close-trigger"]:focus-visible {
+      outline-color: Highlight;
+    }
+  }
 }

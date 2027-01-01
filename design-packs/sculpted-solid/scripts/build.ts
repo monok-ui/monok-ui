@@ -21,7 +21,19 @@ const rawTokens = fs.readFileSync(path.join(pkgDir, 'tokens.json'), 'utf8');
 const pack = JSON.parse(rawTokens) as DesignPackTokenDefinition;
 const compiled = compileDesignPackTokens(pack);
 
-fs.writeFileSync(path.join(distDir, 'tokens.web.css'), compiled.webCss, 'utf8');
+const colorSchemeCss = [
+  '@layer monok.tokens {',
+  '  [data-mk-design="solid"] {',
+  '    color-scheme: light;',
+  '  }',
+  '  [data-mk-design="solid"][data-mk-mode="dark"] {',
+  '    color-scheme: dark;',
+  '  }',
+  '}',
+].join('\n');
+const webTokensCss = `${compiled.webCss}\n${colorSchemeCss}\n`;
+
+fs.writeFileSync(path.join(distDir, 'tokens.web.css'), webTokensCss, 'utf8');
 fs.writeFileSync(path.join(distDir, 'tokens.mp.wxss'), compiled.mpWxss, 'utf8');
 fs.writeFileSync(path.join(distDir, 'tokens.native.json'), compiled.nativeJson, 'utf8');
 fs.writeFileSync(path.join(pkgDir, 'src', 'generated-tokens.ts'), compiled.rnTs, 'utf8');
@@ -125,7 +137,7 @@ const fullWebCss = [
   '',
   compileAppEnvironmentCss(),
   '',
-  compiled.webCss,
+  webTokensCss,
   ...componentCssChunks,
 ].join('\n');
 
@@ -134,7 +146,7 @@ fs.writeFileSync(path.join(distDir, 'index.css'), fullWebCss, 'utf8');
 const coreCss = [
   '/* Monok UI: Sculpted Solid tokens and the twelve listed components */',
   '@layer monok.tokens, monok.components;',
-  compiled.webCss,
+  webTokensCss,
   ...coreFiles.map((file) => withoutDir(fs.readFileSync(path.join(stylesDir, file), 'utf8'))),
 ].join('\n');
 fs.writeFileSync(path.join(distDir, 'core.css'), coreCss, 'utf8');

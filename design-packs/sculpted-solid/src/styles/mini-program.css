@@ -1440,13 +1440,13 @@
   padding: 0 4px;
 }
 
-/* A checkbox without a label is 22 wide, and 44 to press. */
+/* A checkbox without a label is 20 wide, and 44 to press. */
 [data-scope="checkbox"][data-part="root"][data-bare="true"]::after {
   position: absolute;
-  top: -11px;
-  right: -11px;
-  bottom: -11px;
-  left: -11px;
+  top: -12px;
+  right: -12px;
+  bottom: -12px;
+  left: -12px;
   content: "";
 }
 

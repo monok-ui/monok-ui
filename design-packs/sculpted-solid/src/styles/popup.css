@@ -97,4 +97,18 @@
       animation: none;
     }
   }
+
+  /* A tooltip stands out by its fill and shadow. High contrast mode removes both, so it gets a border. */
+  @media (forced-colors: active) {
+    [data-mk-design="solid"] [data-scope="tooltip"][data-part="content"] {
+      border: 1px solid CanvasText;
+    }
+
+    [data-mk-design="solid"] [data-scope="popover"][data-part="trigger"]:focus-visible,
+    [data-mk-design="solid"] [data-scope="menu"][data-part="trigger"]:focus-visible,
+    [data-mk-design="solid"] [data-scope="dialog"][data-part="trigger"]:focus-visible,
+    [data-mk-design="solid"] [data-scope="tooltip"][data-part="trigger"]:focus-visible {
+      outline-color: Highlight;
+    }
+  }
 }

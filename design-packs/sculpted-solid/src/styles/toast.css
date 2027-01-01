@@ -139,4 +139,21 @@
       animation: none;
     }
   }
+
+  /* High contrast mode removes fills. They draw the dot of the tone and the action button, so system
+     colors do that here. */
+  @media (forced-colors: active) {
+    [data-mk-design="solid"] [data-scope="toast"][data-part="item"]::before {
+      background: CanvasText;
+    }
+
+    [data-mk-design="solid"] [data-scope="toast"][data-part="action"] {
+      border: 1px solid ButtonText;
+    }
+
+    [data-mk-design="solid"] [data-scope="toast"][data-part="action"]:focus-visible,
+    [data-mk-design="solid"] [data-scope="toast"][data-part="close-trigger"]:focus-visible {
+      outline-color: Highlight;
+    }
+  }
 }

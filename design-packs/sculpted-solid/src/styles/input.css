@@ -103,4 +103,33 @@
       transition: none;
     }
   }
+
+  /* High contrast mode removes the glow of a focused field, so an outline takes its place. */
+  @media (forced-colors: active) {
+    [data-mk-design="solid"] [data-scope="input"][data-part="field"][data-focus="true"],
+    [data-mk-design="solid"] [data-scope="input"][data-part="field"]:focus-within {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+
+    [data-mk-design="solid"] [data-scope="input"][data-part="clear-trigger"] {
+      border: 1px solid ButtonText;
+    }
+
+    [data-mk-design="solid"] [data-scope="input"][data-part="clear-trigger"]:focus-visible {
+      outline-color: Highlight;
+    }
+
+    [data-mk-design="solid"] [data-scope="input"][data-part="root"][data-disabled="true"] {
+      opacity: 1;
+    }
+
+    [data-mk-design="solid"] [data-scope="input"][data-part="root"][data-disabled="true"] :is([data-part="label"], [data-part="control"], [data-part="slot"], [data-part="description"]) {
+      color: GrayText;
+    }
+
+    [data-mk-design="solid"] [data-scope="input"][data-part="field"][data-disabled="true"] {
+      border-color: GrayText;
+    }
+  }
 }

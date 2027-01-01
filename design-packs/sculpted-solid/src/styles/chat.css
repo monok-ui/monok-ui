@@ -270,4 +270,37 @@
       opacity: 0.65;
     }
   }
+
+  /* High contrast mode removes fills. They draw the bubbles, the avatars, the typing dots and the send
+     button, so borders and system colors do that here. */
+  @media (forced-colors: active) {
+    [data-mk-design="solid"] [data-scope="message"][data-part="bubble"],
+    [data-mk-design="solid"] [data-scope="message"][data-part="avatar"] {
+      box-sizing: border-box;
+      border: 1px solid CanvasText;
+    }
+
+    [data-mk-design="solid"] [data-scope="message"][data-part="typing-dot"] {
+      background: CanvasText;
+    }
+
+    [data-mk-design="solid"] [data-scope="message-bar"][data-part="send"] {
+      border: 1px solid ButtonText;
+    }
+
+    [data-mk-design="solid"] [data-scope="message-list"][data-part="root"]:focus-visible,
+    [data-mk-design="solid"] [data-scope="message-bar"][data-part="field"]:focus-within,
+    [data-mk-design="solid"] [data-scope="message-bar"][data-part="send"]:focus-visible {
+      outline-color: Highlight;
+    }
+
+    [data-mk-design="solid"] [data-scope="message-bar"][data-part="root"][data-disabled="true"] {
+      opacity: 1;
+    }
+
+    [data-mk-design="solid"] [data-scope="message-bar"][data-part="root"][data-disabled="true"] :is([data-part="field"], [data-part="input"], [data-part="send"]) {
+      border-color: GrayText;
+      color: GrayText;
+    }
+  }
 }

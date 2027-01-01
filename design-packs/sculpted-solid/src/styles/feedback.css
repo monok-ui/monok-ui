@@ -257,4 +257,22 @@
       transition: none;
     }
   }
+
+  /* High contrast mode removes fills, and with them the page dots. System colors draw them here. */
+  @media (forced-colors: active) {
+    [data-mk-design="solid"] [data-scope="page-control"][data-part="dot"] {
+      background: ButtonText;
+    }
+
+    [data-mk-design="solid"] [data-scope="page-control"][data-part="dot"][data-active="true"] {
+      background: Highlight;
+    }
+
+    [data-mk-design="solid"] [data-scope="page-control"][data-part="root"]:focus-visible,
+    [data-mk-design="solid"] [data-scope="pull-to-refresh"][data-part="refresh-button"]:focus,
+    [data-mk-design="solid"] [data-scope="pull-to-refresh"][data-part="refresh-button"]:focus-visible,
+    [data-mk-design="solid"] [data-scope="notification"][data-part="trigger"]:focus-visible {
+      outline-color: Highlight;
+    }
+  }
 }

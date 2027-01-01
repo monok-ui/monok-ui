@@ -294,4 +294,68 @@
       transition: none;
     }
   }
+
+  /* High contrast mode removes gradients and shadows. They draw the dot of a radio, the track of a slider
+     and the glow of a focused field, so system colors draw these here. */
+  @media (forced-colors: active) {
+    [data-mk-design="solid"] [data-scope="textarea"][data-part="control"]:focus,
+    [data-mk-design="solid"] [data-scope="number-input"][data-part="field"]:focus-within {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+
+    [data-mk-design="solid"] [data-scope="radio-group"][data-part="control"]:focus-visible {
+      outline-color: Highlight;
+    }
+
+    [data-mk-design="solid"] [data-scope="radio-group"][data-part="control"]:checked {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background: radial-gradient(circle, Highlight 0 5px, Canvas 5.5px);
+    }
+
+    /* The track, the thumb and the focus ring take their colors from these two tokens. */
+    [data-mk-design="solid"] [data-scope="slider"][data-part="control"] {
+      --mk-solid-accent: Highlight;
+      --mk-solid-control-border: ButtonText;
+      forced-color-adjust: none;
+    }
+
+    [data-mk-design="solid"] [data-scope="slider"][data-part="control"]::-webkit-slider-thumb {
+      background: var(--mk-solid-control-border);
+      box-shadow: none;
+    }
+
+    [data-mk-design="solid"] [data-scope="slider"][data-part="control"]::-moz-range-thumb {
+      background: var(--mk-solid-control-border);
+      box-shadow: none;
+    }
+
+    [data-mk-design="solid"] [data-scope="textarea"][data-part="root"][data-disabled="true"],
+    [data-mk-design="solid"] [data-scope="textarea"][data-part="root"][data-disabled="true"] [data-part="count"],
+    [data-mk-design="solid"] [data-scope="slider"][data-part="field"][data-disabled="true"],
+    [data-mk-design="solid"] [data-scope="slider"][data-part="field"][data-disabled="true"] [data-part="value"],
+    [data-mk-design="solid"] [data-scope="number-input"][data-part="root"][data-disabled="true"],
+    [data-mk-design="solid"] [data-scope="radio-group"][data-part="item"][data-disabled="true"],
+    [data-mk-design="solid"] [data-scope="number-input"][data-part="increment"]:disabled,
+    [data-mk-design="solid"] [data-scope="number-input"][data-part="decrement"]:disabled {
+      color: GrayText;
+      opacity: 1;
+    }
+
+    [data-mk-design="solid"] [data-scope="textarea"][data-part="control"]:disabled,
+    [data-mk-design="solid"] [data-scope="number-input"][data-part="root"][data-disabled="true"] [data-part="field"],
+    [data-mk-design="solid"] [data-scope="radio-group"][data-part="control"]:disabled {
+      border-color: GrayText;
+    }
+
+    [data-mk-design="solid"] [data-scope="radio-group"][data-part="control"]:disabled:checked {
+      background: radial-gradient(circle, GrayText 0 5px, Canvas 5.5px);
+    }
+
+    [data-mk-design="solid"] [data-scope="slider"][data-part="control"]:disabled {
+      --mk-solid-accent: GrayText;
+      --mk-solid-control-border: GrayText;
+    }
+  }
 }

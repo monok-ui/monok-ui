@@ -337,4 +337,64 @@
       transition: none;
     }
   }
+
+  /* High contrast mode removes fills. They draw chips and buttons and mark the chosen chip, so borders
+     and system colors do that here. The box that the browser puts behind text would cover Highlight, so
+     it is off there. */
+  @media (forced-colors: active) {
+    [data-mk-design="solid"] [data-scope="chip"][data-part="root"],
+    [data-mk-design="solid"] [data-scope="swipe-actions"][data-part="action"],
+    [data-mk-design="solid"] [data-scope="action-sheet"][data-part="item"],
+    [data-mk-design="solid"] [data-scope="action-sheet"][data-part="item"] + [data-part="item"],
+    [data-mk-design="solid"] [data-scope="action-sheet"][data-part="cancel"] {
+      border: 1px solid ButtonText;
+    }
+
+    [data-mk-design="solid"] [data-scope="action-sheet"][data-part="item"]:hover:not(:disabled),
+    [data-mk-design="solid"] [data-scope="action-sheet"][data-part="cancel"]:hover:not(:disabled) {
+      border-color: Highlight;
+    }
+
+    [data-mk-design="solid"] [data-scope="chip"][data-part="remove"] {
+      opacity: 1;
+    }
+
+    [data-mk-design="solid"] [data-scope="chip"][data-part="root"][data-disabled="true"],
+    [data-mk-design="solid"] [data-scope="action-sheet"][data-part="item"]:disabled,
+    [data-mk-design="solid"] [data-scope="action-sheet"][data-part="cancel"]:disabled {
+      border-color: GrayText;
+      color: GrayText;
+      opacity: 1;
+    }
+
+    [data-mk-design="solid"] [data-scope="chip"][data-part="root"][data-selected="true"] {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background: Highlight;
+      color: HighlightText;
+    }
+
+    [data-mk-design="solid"] [data-scope="chip"][data-part="root"][data-selected="true"] [data-part="trigger"]:hover {
+      background: transparent;
+    }
+
+    [data-mk-design="solid"] [data-scope="chip"][data-part="root"][data-selected="true"][data-disabled="true"] {
+      border-color: GrayText;
+      background: GrayText;
+      color: Canvas;
+    }
+
+    [data-mk-design="solid"] [data-scope="chip"][data-part="root"]:focus-visible,
+    [data-mk-design="solid"] [data-scope="chip"][data-part="trigger"]:is(button):focus-visible,
+    [data-mk-design="solid"] [data-scope="chip"][data-part="remove"]:focus-visible,
+    [data-mk-design="solid"] [data-scope="swipe-actions"][data-part="action"]:focus-visible,
+    [data-mk-design="solid"] [data-scope="action-sheet"][data-part="item"]:focus-visible,
+    [data-mk-design="solid"] [data-scope="action-sheet"][data-part="cancel"]:focus-visible {
+      outline-color: Highlight;
+    }
+
+    [data-mk-design="solid"] [data-scope="chip"][data-part="root"][data-selected="true"] [data-part="remove"]:focus-visible {
+      outline-color: HighlightText;
+    }
+  }
 }

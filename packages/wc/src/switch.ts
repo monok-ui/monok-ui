@@ -149,6 +149,11 @@ export class MonokSwitchElement extends SafeHTMLElement {
     } else {
       this.removeAttribute('aria-disabled');
     }
+
+    const thumb = this.querySelector<HTMLElement>('[data-part="thumb"]');
+    if (thumb && thumb.closest(MONOK_SWITCH_TAG) === this) {
+      thumb.setAttribute('data-scope', 'switch');
+    }
   }
 }
 

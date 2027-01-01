@@ -12,6 +12,7 @@
     display: inline-flex;
     flex: none;
     align-items: center;
+    box-sizing: border-box;
     width: 42px;
     height: 26px;
     padding: 3px;
@@ -53,7 +54,7 @@
     outline-offset: 2px;
   }
 
-  [data-mk-design="solid"] [data-scope="switch"][data-part="track"]:disabled {
+  [data-mk-design="solid"] [data-scope="switch"][data-part="track"]:is(:disabled, [data-disabled="true"]) {
     cursor: not-allowed;
   }
 
@@ -66,7 +67,9 @@
     user-select: none;
   }
 
-  [data-mk-design="solid"] [data-scope="switch"][data-part="root"][data-disabled="true"] {
+  /* The custom element is a track without a root around it. */
+  [data-mk-design="solid"] [data-scope="switch"][data-part="root"][data-disabled="true"],
+  [data-mk-design="solid"] [data-scope="switch"][data-part="track"][data-disabled="true"]:not([data-scope="switch"][data-part="root"] *) {
     opacity: 0.5;
   }
 
@@ -74,6 +77,50 @@
     [data-mk-design="solid"] [data-scope="switch"][data-part="track"],
     [data-mk-design="solid"] [data-scope="switch"][data-part="thumb"] {
       transition: none;
+    }
+  }
+
+  /* High contrast mode removes fills and shadows, so system colors draw the track and the thumb. */
+  @media (forced-colors: active) {
+    [data-mk-design="solid"] [data-scope="switch"][data-part="track"] {
+      padding: 2px;
+      border: 1px solid ButtonText;
+      background: Canvas;
+    }
+
+    [data-mk-design="solid"] [data-scope="switch"][data-part="thumb"] {
+      background: ButtonText;
+    }
+
+    [data-mk-design="solid"] [data-scope="switch"][data-part="track"][data-state="checked"] {
+      border-color: Highlight;
+      background: Highlight;
+    }
+
+    [data-mk-design="solid"] [data-scope="switch"][data-part="track"][data-state="checked"] [data-part="thumb"] {
+      background: HighlightText;
+    }
+
+    [data-mk-design="solid"] [data-scope="switch"][data-part="track"]:focus-visible {
+      outline-color: Highlight;
+    }
+
+    [data-mk-design="solid"] [data-scope="switch"][data-part="root"][data-disabled="true"],
+    [data-mk-design="solid"] [data-scope="switch"][data-part="track"][data-disabled="true"]:not([data-scope="switch"][data-part="root"] *) {
+      opacity: 1;
+    }
+
+    [data-mk-design="solid"] [data-scope="switch"][data-part="root"][data-disabled="true"] [data-part="label"] {
+      color: GrayText;
+    }
+
+    [data-mk-design="solid"] [data-scope="switch"][data-part="track"]:is(:disabled, [data-disabled="true"]) {
+      border-color: GrayText;
+      background: Canvas;
+    }
+
+    [data-mk-design="solid"] [data-scope="switch"][data-part="track"]:is(:disabled, [data-disabled="true"]) [data-part="thumb"] {
+      background: GrayText;
     }
   }
 }

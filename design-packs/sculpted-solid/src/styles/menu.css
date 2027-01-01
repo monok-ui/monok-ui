@@ -93,4 +93,30 @@
     margin: 5px -5px;
     background: var(--mk-solid-border);
   }
+
+  /* High contrast mode removes the fill of the current item and the line between groups. The box that
+     the browser puts behind text would cover Highlight, so it is off there. */
+  @media (forced-colors: active) {
+    [data-mk-design="solid"] [data-scope="menu"][data-part="separator"] {
+      background: CanvasText;
+    }
+
+    [data-mk-design="solid"] [data-scope="menu"][data-part="item"][data-disabled="true"] {
+      color: GrayText;
+      opacity: 1;
+    }
+
+    [data-mk-design="solid"] [data-scope="menu"][data-part="item"][data-highlighted="true"],
+    [data-mk-design="solid"] [data-scope="menu"][data-part="submenu-title"]:hover {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+    }
+
+    [data-mk-design="solid"] [data-scope="menu"][data-part="item"][data-highlighted="true"] [data-part="shortcut"],
+    [data-mk-design="solid"] [data-scope="menu"][data-part="item"][data-highlighted="true"] [data-part="chevron"],
+    [data-mk-design="solid"] [data-scope="menu"][data-part="submenu-title"]:hover [data-part="chevron"] {
+      color: inherit;
+    }
+  }
 }

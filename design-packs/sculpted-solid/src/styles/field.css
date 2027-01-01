@@ -42,4 +42,11 @@
     opacity: 0;
     pointer-events: none;
   }
+
+  /* Disabled fields fade as a whole. High contrast mode has its own color for that. */
+  @media (forced-colors: active) {
+    [data-mk-design="solid"] [data-disabled="true"] [data-scope="field"]:is([data-part="label"], [data-part="description"]) {
+      color: GrayText;
+    }
+  }
 }

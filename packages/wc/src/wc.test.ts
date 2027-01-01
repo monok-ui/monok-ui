@@ -482,10 +482,12 @@ describe('@monok-ui/wc (non-destructive Light DOM)', () => {
   it('handles uncontrolled keyboard toggle and aria-checked sync on mk-wc-switch', () => {
     const sw = document.createElement(MONOK_SWITCH_TAG) as MonokSwitchElement;
     const thumb = document.createElement('span');
+    thumb.setAttribute('data-part', 'thumb');
     sw.appendChild(thumb);
     document.body.appendChild(sw);
 
     expect(sw.firstChild).toBe(thumb);
+    expect(thumb.getAttribute('data-scope')).toBe('switch');
     expect(sw.getAttribute('role')).toBe('switch');
     expect(sw.getAttribute('aria-checked')).toBe('false');
     expect(sw.getAttribute('data-state')).toBe('unchecked');

@@ -13,6 +13,7 @@
     flex: none;
     align-items: center;
     justify-content: center;
+    box-sizing: border-box;
     width: 20px;
     height: 20px;
     padding: 0;
@@ -48,7 +49,7 @@
     outline-offset: 2px;
   }
 
-  [data-mk-design="solid"] [data-scope="checkbox"][data-part="control"]:disabled {
+  [data-mk-design="solid"] [data-scope="checkbox"][data-part="control"]:is(:disabled, [data-disabled="true"]) {
     cursor: not-allowed;
   }
 
@@ -79,7 +80,9 @@
     user-select: none;
   }
 
-  [data-mk-design="solid"] [data-scope="checkbox"][data-part="root"][data-disabled="true"] {
+  /* The custom element is a box without a root around it. */
+  [data-mk-design="solid"] [data-scope="checkbox"][data-part="root"][data-disabled="true"],
+  [data-mk-design="solid"] [data-scope="checkbox"][data-part="control"][data-disabled="true"]:not([data-scope="checkbox"][data-part="root"] *) {
     opacity: 0.5;
   }
 
@@ -91,6 +94,41 @@
     [data-mk-design="solid"] [data-scope="checkbox"][data-part="control"],
     [data-mk-design="solid"] [data-scope="checkbox"][data-part="indicator"] {
       transition: none;
+    }
+  }
+
+  /* High contrast mode removes the fill of a checked box, so system colors draw it here. */
+  @media (forced-colors: active) {
+    [data-mk-design="solid"] [data-scope="checkbox"][data-part="control"][data-state="checked"],
+    [data-mk-design="solid"] [data-scope="checkbox"][data-part="control"][data-state="indeterminate"] {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background: Highlight;
+      color: HighlightText;
+    }
+
+    [data-mk-design="solid"] [data-part="native-input"]:focus + [data-scope="checkbox"][data-part="control"],
+    [data-mk-design="solid"] [data-scope="checkbox"][data-part="control"]:focus-visible {
+      outline-color: Highlight;
+    }
+
+    [data-mk-design="solid"] [data-scope="checkbox"][data-part="root"][data-disabled="true"],
+    [data-mk-design="solid"] [data-scope="checkbox"][data-part="control"][data-disabled="true"]:not([data-scope="checkbox"][data-part="root"] *) {
+      opacity: 1;
+    }
+
+    [data-mk-design="solid"] [data-scope="checkbox"][data-part="root"][data-disabled="true"] [data-part="label"] {
+      color: GrayText;
+    }
+
+    [data-mk-design="solid"] [data-scope="checkbox"][data-part="control"]:is(:disabled, [data-disabled="true"]) {
+      border-color: GrayText;
+    }
+
+    [data-mk-design="solid"] [data-scope="checkbox"][data-part="control"]:is(:disabled, [data-disabled="true"])[data-state="checked"],
+    [data-mk-design="solid"] [data-scope="checkbox"][data-part="control"]:is(:disabled, [data-disabled="true"])[data-state="indeterminate"] {
+      background: GrayText;
+      color: Canvas;
     }
   }
 }

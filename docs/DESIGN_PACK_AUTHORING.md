@@ -186,6 +186,7 @@ Every component stylesheet in every Design Pack must include a `@media (forced-c
 
 - Backgrounds & text: `Canvas`, `CanvasText`, `ButtonText`.
 - Selected/active/completed/danger emphasis: `Highlight` and `HighlightText` (and `LinkText` for jump links such as `error-summary`).
+- **Text backplate guard on `Highlight` fills**: when painting an active/selected/highlighted surface with `background: Highlight; color: HighlightText;`, also set `forced-color-adjust: none;` on that state selector—otherwise browsers draw a `Canvas` backplate behind the text that covers the `Highlight` fill. Keep `forced-color-adjust: none` tightly scoped to the painted element (never on an ancestor container that holds submenus or unrelated content).
 - Disabled states: set `opacity: 1` and map color/border to `GrayText` so controls remain legible.
 - Remove decorative shadows (`box-shadow: none`) and ensure `:focus-visible` uses `outline: 2px solid Highlight`.
 - **Optical packs**: always explicitly set `backdrop-filter: none; -webkit-backdrop-filter: none;` inside `@media (forced-colors: active)`.

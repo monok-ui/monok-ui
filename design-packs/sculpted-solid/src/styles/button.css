@@ -134,4 +134,36 @@
       animation-duration: 2.4s;
     }
   }
+
+  /* High contrast mode removes fills and shadows, so a border draws the button. */
+  @media (forced-colors: active) {
+    [data-mk-design="solid"] [data-scope="button"][data-part="root"] {
+      box-sizing: border-box;
+      border: 1px solid ButtonText;
+    }
+
+    [data-mk-design="solid"] [data-scope="button"][data-part="root"]:focus-visible {
+      outline-color: Highlight;
+    }
+
+    [data-mk-design="solid"] [data-scope="button"][data-part="root"][data-disabled="true"] {
+      border-color: GrayText;
+      color: GrayText;
+      opacity: 1;
+    }
+
+    /* Takes the space of a border without showing one. */
+    [data-mk-design="solid"] [data-scope="button"][data-part="root"][data-variant="ghost"] {
+      border-color: Canvas;
+    }
+
+    [data-mk-design="solid"] [data-scope="button"][data-part="root"]:hover:not([disabled]):not([aria-disabled="true"]) {
+      border-color: Highlight;
+    }
+
+    /* Keeps the gap in the ring, or nobody can see it turn. */
+    [data-mk-design="solid"] [data-scope="button"][data-part="spinner"] {
+      forced-color-adjust: none;
+    }
+  }
 }

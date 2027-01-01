@@ -4,6 +4,11 @@ All notable changes to **Monok UI** are recorded here chronologically.
 
 ## Unreleased (2026-12-26)
 
+### Sculpted Solid high-contrast (`forced-colors`), `color-scheme`, and Web Component fixes
+- **High-contrast rules in `core.css`**: added `@media (forced-colors: active)` rules directly to all 18 Sculpted Solid core stylesheets that previously relied on `a11y-webview.css` (`field`, `button`, `input`, `checkbox`, `switch`, `popup`, `select`, `menu`, `dialog`, `tabs`, `toast`, `value-controls`, `picker-controls`, `actions`, `feedback`, `chat`, `lists`, `overlay-components`), so `core.css` and per-component CSS imports work in Windows High Contrast Mode without importing the full `index.css`. Cleaned redundant/unused rules in `a11y-webview.css` and added `forced-color-adjust: none` on `Highlight`-filled states so text backplates do not cover the highlight.
+- **`color-scheme` and reduced motion**: declared `color-scheme: light` / `dark` for `[data-mk-design="solid"]` in Sculpted Solid web tokens so native controls and plain links remain readable in dark mode; added `@media (prefers-reduced-motion: reduce)` to `select.css`.
+- **Switch & Checkbox fixes (Web Components and mini-programs)**: `<mk-wc-switch>` now stamps `data-scope="switch"` onto its `[data-part="thumb"]` child so the thumb renders properly; standalone `<mk-wc-switch>` and `<mk-wc-checkbox>` now show disabled styling and use `box-sizing: border-box` (switch track renders at `42×26` instead of `48×32`, checkbox control at `20×20` instead of `22×22`, with the mini-program bare checkbox tap target updated to remain `44×44`).
+
 ### Fewer entries in the registry
 **Breaking changes.** 96 entries are gone: components that did the same job as another one, helper functions listed as components, bundles of unrelated parts, and the `@community` templates. For React, Vue and Angular the components behind them are gone too. React Native, uni-app and the web components still have theirs.
 

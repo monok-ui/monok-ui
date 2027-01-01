@@ -299,4 +299,51 @@
   [data-mk-design="solid"] [data-scope="reorder-list"][data-part="list"][data-pointer-dragging] > [data-part="item"]:not([data-lifting]) {
     background: transparent;
   }
+
+  /* High contrast mode replaces every color, also the ones to choose from, and removes the shadow of a
+     lifted row. Colors to choose from stay as they are, and an outline marks the lifted row. */
+  @media (forced-colors: active) {
+    [data-mk-design="solid"] [data-scope="reorder-list"][data-part="item"]:is([data-lifting="true"], [data-active="true"]) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+
+    [data-mk-design="solid"] [data-scope="reorder-list"][data-part="move"]:is(:disabled, [aria-disabled="true"]) {
+      color: GrayText;
+      opacity: 1;
+    }
+
+    [data-mk-design="solid"] [data-scope="reorder-list"][data-part="move"]:focus-visible,
+    [data-mk-design="solid"] [data-scope="reorder-list"][data-part="grip"]:focus-visible,
+    [data-mk-design="solid"] [data-scope="color-well"][data-part="trigger"]:focus-visible,
+    [data-mk-design="solid"] [data-scope="color-well"][data-part="swatch"]:focus-visible {
+      outline-color: Highlight;
+    }
+
+    [data-mk-design="solid"] [data-scope="color-well"][data-part="ring"],
+    [data-mk-design="solid"] [data-scope="color-well"][data-part="swatch"] {
+      forced-color-adjust: none;
+    }
+
+    [data-mk-design="solid"] [data-scope="color-well"][data-part="ring"]::before {
+      background: Canvas;
+    }
+
+    [data-mk-design="solid"] [data-scope="color-well"][data-part="preview"],
+    [data-mk-design="solid"] [data-scope="color-well"][data-part="swatch"] {
+      box-shadow: inset 0 0 0 1px CanvasText;
+    }
+
+    [data-mk-design="solid"] [data-scope="color-well"][data-part="swatch"][data-checked="true"] {
+      box-shadow: inset 0 0 0 1px CanvasText, 0 0 0 2px Canvas, 0 0 0 4px Highlight;
+    }
+
+    [data-mk-design="solid"] [data-scope="color-well"][data-part="trigger"]:disabled {
+      opacity: 1;
+    }
+
+    [data-mk-design="solid"] [data-scope="color-well"][data-part="trigger"]:disabled [data-part="ring"] {
+      background: GrayText;
+    }
+  }
 }

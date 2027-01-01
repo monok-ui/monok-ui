@@ -155,4 +155,46 @@
   [data-mk-design="solid"] [data-scope="combobox"][data-part="empty"]:empty {
     padding: 0;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="solid"] [data-scope="select"][data-part="trigger"] {
+      transition: none;
+    }
+  }
+
+  /* In high contrast mode the browser puts a box behind text. On Highlight it would hide the text, so it is off there. */
+  @media (forced-colors: active) {
+    [data-mk-design="solid"] [data-scope="select"][data-part="trigger"]:focus-visible,
+    [data-mk-design="solid"] [data-scope="select"][data-part="trigger"][data-state="open"] {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+
+    [data-mk-design="solid"] [data-scope="select"][data-part="trigger"]:disabled {
+      border-color: GrayText;
+      color: GrayText;
+      opacity: 1;
+    }
+
+    /* The root does not say that the field is disabled. Only the control inside does. */
+    [data-mk-design="solid"] [data-scope="select"][data-part="root"]:has([data-part="trigger"]:disabled) :is([data-part="label"], [data-part="description"], [data-part="chevron"]),
+    [data-mk-design="solid"] [data-scope="combobox"][data-part="root"]:has([data-part="field"][data-disabled="true"]) :is([data-part="label"], [data-part="description"], [data-part="control"], [data-part="icon-button"]) {
+      color: GrayText;
+    }
+
+    [data-mk-design="solid"] [data-scope="select"][data-part="option"][data-disabled="true"] {
+      color: GrayText;
+      opacity: 1;
+    }
+
+    [data-mk-design="solid"] [data-scope="select"][data-part="option"][data-highlighted="true"] {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+    }
+
+    [data-mk-design="solid"] [data-scope="select"][data-part="option"][data-highlighted="true"] :is([data-part="check"], [data-part="description"]) {
+      color: inherit;
+    }
+  }
 }

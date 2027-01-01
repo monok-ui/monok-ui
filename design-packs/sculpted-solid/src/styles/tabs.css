@@ -83,4 +83,30 @@
       transition: none;
     }
   }
+
+  /* High contrast mode removes the fill of the chosen tab. The box that the browser puts behind text
+     would cover Highlight, so it is off there. */
+  @media (forced-colors: active) {
+    [data-mk-design="solid"] [data-scope="tabs"][data-part="list"] {
+      border: 1px solid ButtonText;
+    }
+
+    [data-mk-design="solid"] [data-scope="tabs"][data-part="trigger"][data-disabled="true"] {
+      color: GrayText;
+      opacity: 1;
+    }
+
+    [data-mk-design="solid"] [data-scope="tabs"][data-part="trigger"][data-state="active"],
+    [data-mk-design="solid"] [data-scope="tabs"][data-part="trigger"][data-state="active"]:hover:not([disabled]) {
+      forced-color-adjust: none;
+      background: Highlight;
+      box-shadow: none;
+      color: HighlightText;
+    }
+
+    [data-mk-design="solid"] [data-scope="tabs"][data-part="trigger"]:focus-visible,
+    [data-mk-design="solid"] [data-scope="tabs"][data-part="panel"]:focus-visible {
+      outline-color: Highlight;
+    }
+  }
 }
