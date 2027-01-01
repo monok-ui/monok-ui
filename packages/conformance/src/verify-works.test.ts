@@ -443,4 +443,23 @@ describe('scripts/verify-works.ts', () => {
     expect(res.diagnostics).toEqual([]);
     expect(res.passed).toBe(true);
   });
+
+  it('allows empty @lucide/angular svg directives while still rejecting non-Lucide inline svgs', () => {
+    const dir = createTempRepo({
+      'styles/glass/manifest.json': JSON.stringify({ prefix: 'glass' }),
+      'styles/glass/src/angular/icons.ts': `
+        import { Component } from '@angular/core';
+        import { LucidePlay } from '@lucide/angular';
+        @Component({
+          selector: 'mk-glass-play',
+          imports: [LucidePlay],
+          template: \`<svg lucidePlay width="20" height="20" fill="currentColor" aria-hidden="true"></svg>\`,
+        })
+        export class GlassPlay {}
+      `,
+    });
+    const ok = runVerifyWorks(dir);
+    expect(ok.diagnostics).toEqual([]);
+    expect(ok.passed).toBe(true);
+  });
 });

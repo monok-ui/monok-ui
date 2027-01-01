@@ -5,12 +5,19 @@
   "private": true,
   "type": "module",
   "sideEffects": false,
+  "bin": {
+    "monok-build": "./bin/monok-build.mjs"
+  },
   "exports": {
     ".": "./src/index.ts",
     "./direction": "./src/direction.ts"
   },
   "scripts": {
+    "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
-  "description": "Shared build-time utilities for Monok UI packages and works (TypeScript source exports for tsx scripts)."
+  "dependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "description": "Shared build-time utilities and work builder CLI for Monok UI packages and works."
 }

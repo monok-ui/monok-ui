@@ -48,4 +48,4 @@ Use this workflow when authoring a new component (e.g. `@community/my-card`) or 
 - Architecture overview: [ARCHITECTURE.md](../../docs/ARCHITECTURE.md)
 - Defensive runtime patterns: [docs/defensive-patterns/README.md](../../docs/defensive-patterns/README.md)
 - Native architecture & Tahoe workflow: [docs/NATIVE_ARCHITECTURE.md](../../docs/NATIVE_ARCHITECTURE.md)
-- Example component: [waveform.manifest.json](../../registry/manifests/waveform.manifest.json), [React implementation](../../packages/react/src/waveform.tsx), and [Design Pack styles](../../design-packs/nocturne/src/styles/media.css)
+- Example component: [manifest.json](../../components/waveform/manifest.json), [React implementation](../../components/waveform/src/react/waveform.tsx), and [Stylesheet](../../components/waveform/src/shared/waveform.css)

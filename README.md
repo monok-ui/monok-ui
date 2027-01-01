@@ -2,7 +2,7 @@
 
 > 100% MIT-licensed, open-source component marketplace and runtime ecosystem targeting **React**, **Vue**, **Angular**, and **React Native**. **uni-app** and **Web Components** are paused (put off); **HarmonyOS** is not a target.
 
-- **Direction (in migration)**: On 2027-01-02 the project owner accepted [independent styles and feature components](./.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md). No code has moved yet: existing packages still live under `packages/` and `design-packs/` (where `Sculpted Solid`, `Editorial`, `Nocturne`, and `Liquid Glass` share components via `data-scope`/`data-part`).
+- **Direction (in migration)**: On 2027-01-02 the project owner accepted [independent styles and feature components](./.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md). Four feature components (`glow-tile`, `player-card`, `track-list`, `waveform`) now live under `components/`; remaining packages still live under `packages/` and `design-packs/` (where `Sculpted Solid`, `Editorial`, `Nocturne`, and `Liquid Glass` share components via `data-scope`/`data-part`).
 - **Documentation site**: Live at [monok-ui.github.io](https://monok-ui.github.io/) (source: [`monok-ui/monok-ui.github.io`](https://github.com/monok-ui/monok-ui.github.io)).
 - **Lightweight Git-driven marketplace**: Static/edge community site ([`website/`](./website/)) with zero backend DB; component requests go to GitHub Issues ([`.github/ISSUE_TEMPLATE/`](./.github/ISSUE_TEMPLATE/)), and submissions validate against [`@monok-ui/registry-schema`](./packages/registry-schema/).
 - **AI-native distribution**: Ships [`@monok-ui/mcp`](./packages/mcp/), generated [`registry/llms.txt`](./registry/llms.txt), and Agent Skills ([`skills/monok-use`](./skills/monok-use/SKILL.md), [`skills/monok-author`](./skills/monok-author/SKILL.md)).
@@ -40,9 +40,14 @@ pnpm --filter @monok-ui/conformance run test:ios /tmp/mk <simulator id>
 
 ## Workspace Layout
 
-Today all code lives in the existing pre-migration layout. `styles/`, `components/`, the `adapters` package, and the shared build package do not exist yet.
+Four feature components live under `components/`. The remaining components live in the pre-migration layout under `packages/` and `design-packs/`. `styles/` does not exist yet.
 
 ```text
+components/
+├── glow-tile/         # Standalone @monok-ui/glow-tile (React, Vue, Angular, React Native)
+├── player-card/       # Standalone @monok-ui/player-card (React, Vue, Angular, React Native)
+├── track-list/        # Standalone @monok-ui/track-list (React, Vue, Angular, React Native)
+└── waveform/          # Standalone @monok-ui/waveform (React, Vue, Angular, React Native)
 packages/
 ├── core/              # State machines without DOM access, one import path per component
 ├── dom/               # Shared OverlayManager, LiveAnnouncer, hotkeys, positioning, SSR/IME helpers

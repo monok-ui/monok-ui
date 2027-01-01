@@ -6,7 +6,9 @@ import {
   validateProjectConfig,
   validateRegistryIndex,
   validateVerificationRecord,
+  validateWorkManifest,
   type MonokManifest,
+  type WorkManifest,
 } from './index.js';
 
 const validManifest: MonokManifest = {
@@ -184,5 +186,48 @@ describe('@monok-ui/registry-schema', () => {
       ],
     });
     expect(idx.ok).toBe(true);
+  });
+
+  it('validates schema v2 WorkManifest and rejects invalid shapes', () => {
+    const validWork: WorkManifest = {
+      schemaVersion: '2',
+      id: 'player-card',
+      name: 'PlayerCard',
+      prefix: 'player-card',
+      kind: 'component',
+      version: '0.1.0',
+      license: 'MIT',
+      category: 'media',
+      origin: 'Inspired by Nocturne',
+      platforms: { react: 'preview', 'react-native': 'experimental' },
+      dependencies: { 'lucide-react': '^1.98.0' },
+      components: [
+        {
+          name: 'PlayerCard',
+          ai: {
+            summary: 'Audio player card.',
+            useWhen: ['Playing a single track'],
+            avoidWhen: ['Video playback'],
+          },
+          imports: {
+            react: {
+              package: '@monok-ui/player-card',
+              export: 'PlayerCard',
+              subpath: './react',
+              styles: '@monok-ui/player-card/styles.css',
+            },
+            'react-native': {
+              package: '@monok-ui/player-card',
+              export: 'PlayerCard',
+              subpath: './react-native',
+            },
+          },
+        },
+      ],
+    };
+    expect(validateWorkManifest(validWork).ok).toBe(true);
+    expect(validateWorkManifest({ ...validWork, license: 'Apache-2.0' }).ok).toBe(false);
+    expect(validateWorkManifest({ ...validWork, id: '@monok/player-card' }).ok).toBe(false);
+    expect(validateWorkManifest({ ...validWork, components: [] }).ok).toBe(false);
   });
 });

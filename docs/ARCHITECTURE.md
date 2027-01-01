@@ -89,13 +89,14 @@ Today, `registry/manifests/`, `@monok-ui/registry-schema`, `@monok-ui/cli`, and 
 
 ## 7. Current State and Order of Migration
 
-No works have moved yet. Today the repository uses the earlier layout:
+Four feature components have moved to `components/`. The rest of the repository still uses the earlier layout:
 
-- Components: `packages/react/`, `packages/vue/`, `packages/angular/`, `packages/react-native/`
+- Feature components: `components/{glow-tile,player-card,track-list,waveform}/` (each built by `monok-build` from `@monok-ui/build` with schema v2 `manifest.json`)
+- Legacy components: `packages/react/`, `packages/vue/`, `packages/angular/`, `packages/react-native/`
 - Paused platform packages: `packages/mp/`, `packages/wc/`, and `native/bridges/uni-native/` (no new work)
 - Styles and Design Packs: `design-packs/{sculpted-solid,liquid-glass,editorial,nocturne}/` and `packages/styles/` (which copies built Sculpted Solid files)
 - Existing tooling: `packages/{core,dom,adapters,build,tokens,registry-schema,cli,mcp,conformance}/` and `native/{ios,android,bridges/rn-native}/`
-- Not created yet: `styles/` and `components/`.
+- Not created yet: `styles/`.
 
 The migration follows section 11 of the [accepted note](../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md):
 

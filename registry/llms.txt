@@ -190,13 +190,13 @@ Total Indexed Items: 170
 - Targets: react/web (package, experimental)
 - Manifest: `manifests/glass-switch.manifest.json`
 
-### @monok/glow-tile (GlowTile v0.2.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Icon button lit in its own color. It rises and glows under the pointer, and works as a toggle with aria-pressed. Styled by Sculpted Solid, Liquid Glass, or Nocturne.
+### @monok/glow-tile (GlowTile v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Standalone icon button lit in its own color. It rises and glows under the pointer, works as a toggle with aria-pressed, and supports light/dark mode and azure/amber/jade tones without a provider.
 - Use when: A few main destinations or tools that deserve their own color; A launcher or control panel
 - Avoid when: Dense toolbars, where plain icon buttons are calmer; Actions that need a visible label
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
-- Manifest: `manifests/glow-tile.manifest.json`
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview)
+- Manifest: `works/glow-tile.manifest.json`
 
 ### @monok/grid-list (Grid List v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/grid-list@1.0.0`
@@ -366,13 +366,13 @@ Total Indexed Items: 170
 - Targets: react/web (package, experimental); vue/web (package, experimental); react-native/ios:fabric (package, experimental)
 - Manifest: `manifests/password-strength.manifest.json`
 
-### @monok/player-card (PlayerCard v0.2.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Audio player card that adapts to container width: compact cover overlay, vertical stack, or horizontal split. Styled by Sculpted Solid, Liquid Glass, or Nocturne.
-- Use when: One track that plays now, in a page, a sidebar or a small widget
-- Avoid when: Video playback; A list of tracks to choose from (use @monok/track-list)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
-- Manifest: `manifests/player-card.manifest.json`
+### @monok/player-card (PlayerCard v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Standalone audio player card that adapts to container width: compact cover overlay, vertical stack, or horizontal split. Ships its own embedded waveform seek bar and Lucide playback controls.
+- Use when: One track that plays now, in a page, a sidebar, or a small widget
+- Avoid when: Video playback; A list of tracks to choose from (use @monok-ui/track-list)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview)
+- Manifest: `works/player-card.manifest.json`
 
 ### @monok/presence (Interruptible Presence Lifecycle Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/presence@1.0.0`
@@ -526,14 +526,6 @@ Total Indexed Items: 170
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/solid-ai-v2.manifest.json`
 
-### @monok/solid-alert-dialog (Sculpted Solid Alert Dialog v0.2.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/dialog@1.0.0`
-- Summary: Question that must be answered before anything else, with a safe answer that has focus and a confirm button that waits for its action.
-- Use when: Confirming something that cannot be undone, such as deleting
-- Avoid when: Input or optional information (use @monok/solid-dialog); Undoable actions (do them at once and offer undo in @monok/solid-toast)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
-- Manifest: `manifests/solid-alert-dialog.manifest.json`
-
 ### @monok/solid-alert (Sculpted Solid Alert v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Message inside the page with an icon for its tone, and an optional action and close button.
@@ -542,13 +534,13 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-alert.manifest.json`
 
-### @monok/solid-avatar-group (Sculpted Solid Avatar Group v0.2.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: HeroUI inspired overlapping avatar stack with sculpted surface cutout rings and automatic +N overflow counter.
-- Use when: Showing collaborators, reviewers, attendees, or contributors in tight card headers
-- Avoid when: Single standalone user profile display
-- Targets: react/web (package, experimental); vue/web (package, experimental); react-native/ios (package, experimental)
-- Manifest: `manifests/solid-avatar-group.manifest.json`
+### @monok/solid-alert-dialog (Sculpted Solid Alert Dialog v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid` | Contract: `@monok/dialog@1.0.0`
+- Summary: Question that must be answered before anything else, with a safe answer that has focus and a confirm button that waits for its action.
+- Use when: Confirming something that cannot be undone, such as deleting
+- Avoid when: Input or optional information (use @monok/solid-dialog); Undoable actions (do them at once and offer undo in @monok/solid-toast)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-alert-dialog.manifest.json`
 
 ### @monok/solid-avatar (Sculpted Solid Avatar v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -557,6 +549,14 @@ Total Indexed Items: 170
 - Avoid when: Logos and pictures that carry information of their own
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-avatar.manifest.json`
+
+### @monok/solid-avatar-group (Sculpted Solid Avatar Group v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: HeroUI inspired overlapping avatar stack with sculpted surface cutout rings and automatic +N overflow counter.
+- Use when: Showing collaborators, reviewers, attendees, or contributors in tight card headers
+- Avoid when: Single standalone user profile display
+- Targets: react/web (package, experimental); vue/web (package, experimental); react-native/ios (package, experimental)
+- Manifest: `manifests/solid-avatar-group.manifest.json`
 
 ### @monok/solid-badge (Sculpted Solid Badge v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -830,14 +830,6 @@ Total Indexed Items: 170
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental)
 - Manifest: `manifests/solid-input.manifest.json`
 
-### @monok/solid-list-index (Sculpted Solid ListIndex v0.2.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Letters at the edge of a long list that jump to a section when a finger slides over them.
-- Use when: Long sorted lists, such as contacts
-- Avoid when: Filtering a list. Use a search field
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
-- Manifest: `manifests/solid-list-index.manifest.json`
-
 ### @monok/solid-list (Sculpted Solid List v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: Rows on a card with icons, values, links and controls, as in the settings of a phone.
@@ -845,6 +837,14 @@ Total Indexed Items: 170
 - Avoid when: Comparing items by several properties. Use a table
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/solid-list.manifest.json`
+
+### @monok/solid-list-index (Sculpted Solid ListIndex v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Letters at the edge of a long list that jump to a section when a finger slides over them.
+- Use when: Long sorted lists, such as contacts
+- Avoid when: Filtering a list. Use a search field
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
+- Manifest: `manifests/solid-list-index.manifest.json`
 
 ### @monok/solid-live-pill (Sculpted Solid Live Pill v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
@@ -1342,13 +1342,13 @@ Total Indexed Items: 170
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/toolbar-and-meter.manifest.json`
 
-### @monok/track-list (TrackList v0.2.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: List of tracks with cover, artist and length. The current one is highlighted and shows moving bars while it plays. Styled by Sculpted Solid, Liquid Glass, or Nocturne.
-- Use when: Choosing what to play from an album, queue or playlist
+### @monok/track-list (TrackList v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Standalone list of audio tracks with cover art, artist, and duration. The current track is marked with aria-current and shows moving bars while playing.
+- Use when: Choosing what to play from an album, queue, or playlist
 - Avoid when: Long tables with sorting or many columns; Lists that are not played
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
-- Manifest: `manifests/track-list.manifest.json`
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview)
+- Manifest: `works/track-list.manifest.json`
 
 ### @monok/transfer (Transfer Shuttle Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/transfer@1.0.0`
@@ -1358,13 +1358,13 @@ Total Indexed Items: 170
 - Targets: react/web (package, experimental)
 - Manifest: `manifests/transfer.manifest.json`
 
-### @monok/waveform (Waveform v0.2.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Seek bar drawn as the sound itself: a native range input over bars whose heights the app passes in. Styled by Sculpted Solid, Liquid Glass, or Nocturne.
-- Use when: Seeking in music, podcasts or voice messages
-- Avoid when: Decoding audio files, zooming or editing regions (use an audio library such as wavesurfer.js); Choosing a number that is not a position in time (use a slider)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
-- Manifest: `manifests/waveform.manifest.json`
+### @monok/waveform (Waveform v0.1.0)
+- Tier: `official` | License: `MIT`
+- Summary: Standalone seek bar drawn as vertical waveform bars over a native range input, with keyboard, touch, and screen reader support.
+- Use when: Seeking in music, podcasts, or voice messages
+- Avoid when: Decoding audio files, zooming, or editing regions (use an audio library such as wavesurfer.js); Choosing a number that is not a position in time (use a slider)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview)
+- Manifest: `works/waveform.manifest.json`
 
 ### @monok/wizard-history (Wizard & History State Contracts v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/wizard@1.0.0`

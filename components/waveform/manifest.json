@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "2",
+  "id": "waveform",
+  "name": "Waveform",
+  "prefix": "waveform",
+  "kind": "component",
+  "version": "0.1.0",
+  "license": "MIT",
+  "category": "media",
+  "origin": "Inspired by an 18-second motion clip signed jackluos (license unknown). Colors and proportions were read from its frames; no artwork, track names, or signature are used.",
+  "platforms": {
+    "react": "preview",
+    "vue": "preview",
+    "angular": "preview",
+    "react-native": "preview"
+  },
+  "dependencies": {},
+  "components": [
+    {
+      "name": "Waveform",
+      "ai": {
+        "summary": "Standalone seek bar drawn as vertical waveform bars over a native range input, with keyboard, touch, and screen reader support.",
+        "useWhen": [
+          "Seeking in music, podcasts, or voice messages"
+        ],
+        "avoidWhen": [
+          "Decoding audio files, zooming, or editing regions (use an audio library such as wavesurfer.js)",
+          "Choosing a number that is not a position in time (use a slider)"
+        ],
+        "composition": [
+          "Use standalone alongside playback controls"
+        ]
+      },
+      "imports": {
+        "react": {
+          "package": "@monok-ui/waveform",
+          "export": "Waveform",
+          "subpath": "./react",
+          "styles": "@monok-ui/waveform/styles.css"
+        },
+        "vue": {
+          "package": "@monok-ui/waveform",
+          "export": "Waveform",
+          "subpath": "./vue",
+          "styles": "@monok-ui/waveform/styles.css"
+        },
+        "angular": {
+          "package": "@monok-ui/waveform",
+          "export": "Waveform",
+          "subpath": "./angular",
+          "styles": "@monok-ui/waveform/styles.css"
+        },
+        "react-native": {
+          "package": "@monok-ui/waveform",
+          "export": "Waveform",
+          "subpath": "./react-native"
+        }
+      }
+    }
+  ]
+}

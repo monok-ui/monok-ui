@@ -1,0 +1,81 @@
+.mk-waveform.mk-waveform {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: var(--mk-waveform-height, 48px);
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mk-waveform .mk-waveform-bars {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  max-inline-size: none;
+  block-size: 100%;
+  margin: 0;
+  overflow: visible;
+  fill: none;
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+}
+
+.mk-waveform .mk-waveform-bars[data-kind="rest"] {
+  stroke: var(--mk-waveform-fg-muted);
+  opacity: 0.78;
+}
+
+.mk-waveform .mk-waveform-bars[data-kind="played"] {
+  stroke: var(--mk-waveform-accent);
+  clip-path: inset(-4px calc(100% - var(--mk-waveform-played, 0%)) -4px -4px);
+}
+
+.mk-waveform .mk-waveform-input {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: none;
+  block-size: 100%;
+  min-block-size: 0;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mk-waveform .mk-waveform-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+/* Two colors, so that one of them shows on any page. */
+.mk-waveform:not([data-pressed]) .mk-waveform-input:focus-visible + .mk-waveform-ring {
+  outline: 2px solid var(--mk-waveform-accent);
+  box-shadow: 0 0 0 4px var(--mk-waveform-canvas);
+}
+
+.mk-waveform[data-disabled] {
+  cursor: default;
+}
+
+.mk-waveform[data-disabled] .mk-waveform-bars[data-kind="rest"] {
+  opacity: 0.35;
+}
+
+@media (forced-colors: active) {
+  .mk-waveform .mk-waveform-bars[data-kind="rest"] {
+    stroke: GrayText;
+    opacity: 1;
+  }
+
+  .mk-waveform .mk-waveform-bars[data-kind="played"] {
+    stroke: Highlight;
+  }
+}

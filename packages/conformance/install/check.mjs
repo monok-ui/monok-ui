@@ -104,6 +104,16 @@ async function useSelect(tab) {
   if (!radius) throw new Error('The select has no styles');
 }
 
+async function usePlayerCard(tab) {
+  await tab.getByRole('button', { name: 'Play' }).click();
+  await tab.getByRole('button', { name: 'Pause' }).waitFor();
+  const radius = await tab.locator('.mk-player-card-panel').evaluate((el) => getComputedStyle(el).borderTopLeftRadius);
+  if (radius === '0px') throw new Error('PlayerCard has no styles');
+}
+
+const playerPeaks = '[0.2, 0.5, 0.8, 0.4, 0.9, 0.6, 0.3]';
+const playerCover = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%23c60'/%3E%3C/svg%3E";
+
 const apps = {
   react: {
     add: ['select'],
@@ -282,6 +292,183 @@ const roles = ${roles};
   },
   // The app with all twelve components that also runs on a phone. Here it only has to install and bundle.
   'react-native': { add: ['select'], from: 'native-app', build: 'npx expo export --platform android --platform ios' },
+  'player-card-react': {
+    add: ['player-card'],
+    dependencies: { react: '^19.0.0', 'react-dom': '^19.0.0' },
+    devDependencies: { ...vite, '@types/react': '^19.0.0', '@types/react-dom': '^19.0.0' },
+    files: {
+      'index.html': page('<div id="root"></div><script type="module" src="/src/main.tsx"></script>'),
+      'tsconfig.json': tsconfig({ jsx: 'react-jsx' }),
+      'src/main.tsx': `import { useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { PlayerCard } from '@monok-ui/player-card/react';
+import '@monok-ui/player-card/styles.css';
+
+function App() {
+  const [playing, setPlaying] = useState(false);
+  const [position, setPosition] = useState(20);
+  return (
+    <PlayerCard
+      title="Night Drive"
+      subtitle="Studio"
+      cover={<img src="${playerCover}" alt="" />}
+      playing={playing}
+      onPlayingChange={setPlaying}
+      position={position}
+      duration={100}
+      onSeek={setPosition}
+      peaks={${playerPeaks}}
+    />
+  );
+}
+createRoot(document.getElementById('root')!).render(<App />);
+`,
+    },
+    build: 'npx tsc && npx vite build',
+    output: 'dist',
+    use: usePlayerCard,
+  },
+  'player-card-vue': {
+    add: ['player-card'],
+    dependencies: { vue: '^3.5.0' },
+    devDependencies: { ...vite, '@vitejs/plugin-vue': '^6.0.0', 'vue-tsc': '^3.0.0' },
+    files: {
+      'index.html': page('<div id="app"></div><script type="module" src="/src/main.ts"></script>'),
+      'vite.config.mjs': "import vue from '@vitejs/plugin-vue';\nexport default { plugins: [vue()] };\n",
+      'tsconfig.json': tsconfig({}),
+      'src/main.ts': `import { createApp } from 'vue';
+import '@monok-ui/player-card/styles.css';
+import App from './App.vue';
+createApp(App).mount('#app');
+`,
+      'src/App.vue': `<script setup lang="ts">
+import { ref } from 'vue';
+import { PlayerCard } from '@monok-ui/player-card/vue';
+const playing = ref(false);
+const position = ref(20);
+</script>
+
+<template>
+  <PlayerCard
+    title="Night Drive"
+    subtitle="Studio"
+    cover="${playerCover}"
+    :playing="playing"
+    :position="position"
+    :duration="100"
+    :peaks="${playerPeaks}"
+    @update:playing="playing = $event"
+    @seek="position = $event"
+  />
+</template>
+`,
+    },
+    build: 'npx vue-tsc && npx vite build',
+    output: 'dist',
+    use: usePlayerCard,
+  },
+  'player-card-angular': {
+    add: ['player-card'],
+    dependencies: Object.fromEntries(
+      ['common', 'compiler', 'core', 'forms', 'platform-browser'].map((name) => [`@angular/${name}`, '^19.2.0']).concat([['rxjs', '^7.8.0'], ['tslib', '^2.8.0'], ['zone.js', '~0.15.0']])
+    ),
+    devDependencies: { '@angular/build': '^19.2.0', '@angular/cli': '^19.2.0', '@angular/compiler-cli': '^19.2.0', typescript: '~5.8.3' },
+    files: {
+      'angular.json': JSON.stringify({
+        version: 1,
+        cli: { analytics: false },
+        projects: {
+          app: {
+            projectType: 'application',
+            root: '',
+            sourceRoot: 'src',
+            architect: {
+              build: {
+                builder: '@angular/build:application',
+                options: {
+                  outputPath: 'dist',
+                  index: 'src/index.html',
+                  browser: 'src/main.ts',
+                  polyfills: ['zone.js'],
+                  tsConfig: 'tsconfig.json',
+                  styles: ['node_modules/@monok-ui/player-card/dist/styles.css'],
+                },
+              },
+            },
+          },
+        },
+      }),
+      'tsconfig.json': JSON.stringify({
+        compilerOptions: { target: 'ES2022', module: 'ES2022', moduleResolution: 'Bundler', lib: ['ES2022', 'DOM'], strict: true, experimentalDecorators: true, importHelpers: true, types: [] },
+        angularCompilerOptions: { strictTemplates: true },
+        files: ['src/main.ts'],
+      }),
+      'src/index.html': page('<app-root></app-root>').replace('<head>', '<head><base href="/">'),
+      'src/main.ts': `import { Component, signal } from '@angular/core';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { PlayerCard } from '@monok-ui/player-card/angular';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [PlayerCard],
+  template: \`
+    <mk-player-card
+      title="Night Drive"
+      subtitle="Studio"
+      cover="${playerCover}"
+      [playing]="playing()"
+      [position]="position()"
+      [duration]="100"
+      [peaks]="peaks"
+      (playingChange)="playing.set($event)"
+      (seek)="position.set($event)"
+    />
+  \`,
+})
+class App {
+  readonly playing = signal(false);
+  readonly position = signal(20);
+  readonly peaks = ${playerPeaks};
+}
+bootstrapApplication(App);
+`,
+    },
+    build: 'npx ng build',
+    output: 'dist/browser',
+    use: usePlayerCard,
+  },
+  'player-card-react-native': {
+    add: ['player-card'],
+    from: 'native-app',
+    dependencies: { 'react-native-svg': '15.11.2' },
+    files: {
+      'App.js': `import React, { useState } from 'react';
+import { View } from 'react-native';
+import { PlayerCard } from '@monok-ui/player-card/react-native';
+
+export default function App() {
+  const [playing, setPlaying] = useState(false);
+  const [position, setPosition] = useState(20);
+  return (
+    <View style={{ flex: 1, justifyContent: 'center', padding: 16 }}>
+      <PlayerCard
+        title="Night Drive"
+        cover={<View style={{ flex: 1, backgroundColor: '#c60' }} />}
+        playing={playing}
+        onPlayingChange={setPlaying}
+        position={position}
+        duration={100}
+        onSeek={setPosition}
+        peaks={${playerPeaks}}
+      />
+    </View>
+  );
+}
+`,
+    },
+    build: 'npx expo export --platform android --platform ios',
+  },
 };
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
@@ -300,8 +487,15 @@ async function check(name, registry, browser) {
   const { add, from, dependencies = {}, devDependencies = {}, files = {}, build, output, use } = apps[name];
   const app = path.join(work, name);
   mkdirSync(app);
-  if (from) cpSync(path.join(here, '..', from), app, { recursive: true, filter: (file) => !skipped.has(path.basename(file)) });
-  else writeFileSync(path.join(app, 'package.json'), JSON.stringify({ name: `${name}-app`, private: true, type: 'module', dependencies, devDependencies }, null, 2));
+  if (from) {
+    cpSync(path.join(here, '..', from), app, { recursive: true, filter: (file) => !skipped.has(path.basename(file)) });
+    if (Object.keys(dependencies).length > 0) {
+      const pkgPath = path.join(app, 'package.json');
+      const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'));
+      pkg.dependencies = { ...pkg.dependencies, ...dependencies };
+      writeFileSync(pkgPath, JSON.stringify(pkg, null, 2));
+    }
+  } else writeFileSync(path.join(app, 'package.json'), JSON.stringify({ name: `${name}-app`, private: true, type: 'module', dependencies, devDependencies }, null, 2));
   for (const [file, content] of Object.entries(files)) {
     mkdirSync(path.dirname(path.join(app, file)), { recursive: true });
     writeFileSync(path.join(app, file), content);

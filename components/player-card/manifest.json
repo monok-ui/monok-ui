@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "2",
+  "id": "player-card",
+  "name": "PlayerCard",
+  "prefix": "player-card",
+  "kind": "component",
+  "version": "0.1.0",
+  "license": "MIT",
+  "category": "media",
+  "origin": "Inspired by an 18-second motion clip signed jackluos (license unknown). Colors and proportions were read from its frames; no artwork, track names, or signature are used.",
+  "platforms": {
+    "react": "preview",
+    "vue": "preview",
+    "angular": "preview",
+    "react-native": "preview"
+  },
+  "dependencies": {
+    "@lucide/angular": "^1.98.0",
+    "@lucide/vue": "^1.98.0",
+    "lucide-react": "^1.98.0",
+    "lucide-react-native": "^1.98.0"
+  },
+  "components": [
+    {
+      "name": "PlayerCard",
+      "ai": {
+        "summary": "Standalone audio player card that adapts to container width: compact cover overlay, vertical stack, or horizontal split. Ships its own embedded waveform seek bar and Lucide playback controls.",
+        "useWhen": [
+          "One track that plays now, in a page, a sidebar, or a small widget"
+        ],
+        "avoidWhen": [
+          "Video playback",
+          "A list of tracks to choose from (use @monok-ui/track-list)"
+        ],
+        "composition": [
+          "Pair with @monok-ui/track-list and share the current track state"
+        ]
+      },
+      "imports": {
+        "react": {
+          "package": "@monok-ui/player-card",
+          "export": "PlayerCard",
+          "subpath": "./react",
+          "styles": "@monok-ui/player-card/styles.css"
+        },
+        "vue": {
+          "package": "@monok-ui/player-card",
+          "export": "PlayerCard",
+          "subpath": "./vue",
+          "styles": "@monok-ui/player-card/styles.css"
+        },
+        "angular": {
+          "package": "@monok-ui/player-card",
+          "export": "PlayerCard",
+          "subpath": "./angular",
+          "styles": "@monok-ui/player-card/styles.css"
+        },
+        "react-native": {
+          "package": "@monok-ui/player-card",
+          "export": "PlayerCard",
+          "subpath": "./react-native"
+        }
+      }
+    }
+  ]
+}

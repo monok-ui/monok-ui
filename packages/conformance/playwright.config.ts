@@ -1,4 +1,10 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig, devices } from '@playwright/test';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const worksDir = path.join(here, 'browser/works');
 
 /** Web platforms run the same acceptance suite. React Native has no keyboard model, so it has its own. */
 const suites = {
@@ -7,7 +13,6 @@ const suites = {
   angular: /(components|tab-bars)\.spec\.ts/,
   'react-native': /native[\w-]*\.spec\.ts/,
   wc: 'elements.spec.ts',
-  market: 'market.spec.ts',
 };
 /** Set `MONOK_TEST_PORT` to run the suite in two checkouts at once. It takes this port and the next. */
 const port = Number(process.env.MONOK_TEST_PORT ?? 4188);
@@ -24,6 +29,38 @@ const desktop = { chromium: 'Desktop Chrome', firefox: 'Desktop Firefox', webkit
 if (!desktop) throw new Error(`Unknown ENGINE "${engine}". Use chromium, firefox or webkit.`);
 const onChromium = engine === 'chromium';
 const tested = Object.entries(suites).filter(([name]) => onChromium || name !== 'react-native');
+
+/** Auto-discovers per-work test folders under `browser/works/<name>/` so parallel agents avoid shared config edits. */
+function discoverWorkProjects() {
+  if (!fs.existsSync(worksDir)) return [];
+  const projects = [];
+  for (const entry of fs.readdirSync(worksDir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    if (!entry.isDirectory()) continue;
+    const dir = path.join(worksDir, entry.name);
+    const files = fs.readdirSync(dir);
+    const specs = files.filter((f) => f.endsWith('.spec.ts'));
+    const nativeSpec = specs.find((f) => f.startsWith('native'));
+    const webSpec = specs.find((f) => !f.startsWith('native'));
+    if (webSpec) {
+      for (const platform of ['react', 'vue', 'angular'] as const) {
+        if (!files.includes(`${platform}.html`)) continue;
+        projects.push({
+          name: `works-${entry.name}-${platform}`,
+          testMatch: `works/${entry.name}/${webSpec}`,
+          use: { baseURL: `${origin}/works/${entry.name}/${platform}.html` },
+        });
+      }
+    }
+    if (onChromium && nativeSpec && files.includes('react-native.html')) {
+      projects.push({
+        name: `works-${entry.name}-react-native`,
+        testMatch: `works/${entry.name}/${nativeSpec}`,
+        use: { baseURL: `${origin}/works/${entry.name}/react-native.html` },
+      });
+    }
+  }
+  return projects;
+}
 
 export default defineConfig({
   testDir: 'browser',
@@ -43,8 +80,10 @@ export default defineConfig({
     ...tested.map(([name, testMatch]) => ({
       name,
       testMatch,
+      testIgnore: /works[\\/]/,
       use: { baseURL: `${origin}/${name}/` },
     })),
+    ...discoverWorkProjects(),
     ...(onChromium
       ? [
           {

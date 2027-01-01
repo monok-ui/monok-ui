@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "outDir": "./dist",
+    "rootDir": "./src"
+  },
+  "include": [
+    "src/shared",
+    "src/react",
+    "src/vue",
+    "src/react-native"
+  ]
+}

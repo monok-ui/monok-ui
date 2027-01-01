@@ -1,0 +1,46 @@
+.mk-waveform {
+  color-scheme: light;
+  --mk-waveform-canvas: #F3F3F6;
+  --mk-waveform-fg-muted: #64646F;
+  --mk-waveform-accent: #2F56D9;
+}
+
+.mk-waveform[data-tone="amber"] {
+  --mk-waveform-accent: #A85B00;
+}
+
+.mk-waveform[data-tone="jade"] {
+  --mk-waveform-accent: #0B7A60;
+}
+
+@media (prefers-color-scheme: dark) {
+  .mk-waveform:not([data-mode="light"]) {
+    color-scheme: dark;
+    --mk-waveform-canvas: #0C0B0E;
+    --mk-waveform-fg-muted: #8E8E99;
+    --mk-waveform-accent: #9DB4FF;
+  }
+
+  .mk-waveform[data-tone="amber"]:not([data-mode="light"]) {
+    --mk-waveform-accent: #FFC46B;
+  }
+
+  .mk-waveform[data-tone="jade"]:not([data-mode="light"]) {
+    --mk-waveform-accent: #7DE8CC;
+  }
+}
+
+.mk-waveform[data-mode="dark"] {
+  color-scheme: dark;
+  --mk-waveform-canvas: #0C0B0E;
+  --mk-waveform-fg-muted: #8E8E99;
+  --mk-waveform-accent: #9DB4FF;
+}
+
+.mk-waveform[data-mode="dark"][data-tone="amber"] {
+  --mk-waveform-accent: #FFC46B;
+}
+
+.mk-waveform[data-mode="dark"][data-tone="jade"] {
+  --mk-waveform-accent: #7DE8CC;
+}

@@ -26,7 +26,7 @@ Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), the accepted architecture not
 
 ## Migration (in progress)
 
-No works have moved yet. Today, components still live in `packages/{react,vue,angular,react-native,mp,wc}`, `packages/styles`, and `design-packs/`. The `styles/` and `components/` folders described in the accepted note do not exist yet. Shared tools (`@monok-ui/adapters`, `@monok-ui/build`, document-stored `OverlayManager`, and `verify-works`) are in place.
+Four feature components have moved to `components/{glow-tile,player-card,track-list,waveform}/` (each built by `monok-build` from `@monok-ui/build` with schema v2 `manifest.json`). The remaining components still live in `packages/{react,vue,angular,react-native,mp,wc}`, `packages/styles`, and `design-packs/`. `styles/` does not exist yet. Shared tools (`@monok-ui/adapters`, `@monok-ui/build`, document-stored `OverlayManager`, and `verify-works`) are in place.
 
 - Until step 7 of the [accepted note](.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md), those existing packages keep working, get fixes only, and follow the existing `data-scope`/`data-part` and `--mk-<design>-*` conventions.
 - `packages/mp`, `packages/wc`, and `native/bridges/uni-native` get no new work. Rules that only concern mini-programs or Web Components remain while those packages exist.

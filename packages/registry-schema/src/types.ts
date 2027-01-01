@@ -209,3 +209,39 @@ export interface ValidationIssue {
 export type ValidationResult<T> =
   | { ok: true; value: T; errors: [] }
   | { ok: false; errors: ValidationIssue[] };
+
+export const WORK_SCHEMA_VERSION = '2' as const;
+
+export const WORK_KINDS = ['component', 'style'] as const;
+export type WorkKind = (typeof WORK_KINDS)[number];
+
+export const WORK_PLATFORMS = ['react', 'vue', 'angular', 'react-native'] as const;
+export type WorkPlatform = (typeof WORK_PLATFORMS)[number];
+
+export interface WorkComponentImport {
+  package: string;
+  export: string;
+  subpath: string;
+  styles?: string;
+}
+
+export interface WorkComponentEntry {
+  name: string;
+  ai: ManifestAiMetadata;
+  imports: Partial<Record<WorkPlatform, WorkComponentImport>>;
+}
+
+export interface WorkManifest {
+  schemaVersion: '2';
+  id: string;
+  name: string;
+  prefix: string;
+  kind: WorkKind;
+  version: string;
+  license: 'MIT';
+  category: string;
+  origin: string;
+  platforms: Partial<Record<WorkPlatform, MaturityLevel>>;
+  dependencies?: Record<string, string>;
+  components: WorkComponentEntry[];
+}

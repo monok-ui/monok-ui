@@ -192,8 +192,13 @@ export function runVerifyPackageBoundaries(rootDir: string = process.cwd()): Che
     }
   }
 
-  // 4. Check sideEffects in packages/*/package.json and design-packs/*/package.json
-  const pkgContainers = [path.join(rootDir, 'packages'), path.join(rootDir, 'design-packs')];
+  // 4. Check sideEffects in packages/*, components/*, styles/*, and design-packs/*
+  const pkgContainers = [
+    path.join(rootDir, 'packages'),
+    path.join(rootDir, 'components'),
+    path.join(rootDir, 'styles'),
+    path.join(rootDir, 'design-packs'),
+  ];
   for (const container of pkgContainers) {
     if (!fs.existsSync(container)) continue;
     for (const entry of fs.readdirSync(container, { withFileTypes: true })) {

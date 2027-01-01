@@ -1,0 +1,82 @@
+{
+  "name": "@monok-ui/player-card",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Responsive audio player card with embedded waveform seek bar and playback controls.",
+  "files": [
+    "dist",
+    "manifest.json",
+    "SPEC.md",
+    "README.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js"
+    },
+    "./vue": {
+      "types": "./dist/vue/index.d.ts",
+      "import": "./dist/vue/index.js"
+    },
+    "./angular": {
+      "types": "./dist/angular/index.d.ts",
+      "import": "./dist/angular/index.js"
+    },
+    "./react-native": {
+      "types": "./dist/react-native/index.d.ts",
+      "import": "./dist/react-native/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./manifest.json": "./manifest.json"
+  },
+  "scripts": {
+    "build": "monok-build",
+    "typecheck": "monok-build --typecheck"
+  },
+  "dependencies": {
+    "@lucide/angular": "^1.98.0",
+    "@lucide/vue": "^1.98.0",
+    "lucide-react": "^1.98.0",
+    "lucide-react-native": "^1.98.0"
+  },
+  "peerDependencies": {
+    "@angular/common": ">=17.1.0",
+    "@angular/core": ">=17.1.0",
+    "@angular/forms": ">=17.1.0",
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0",
+    "react-native": ">=0.79.0",
+    "react-native-svg": "^12.0.0 || ^13.0.0 || ^14.0.0 || ^15.0.0",
+    "vue": ">=3.5.0"
+  },
+  "peerDependenciesMeta": {
+    "@angular/common": { "optional": true },
+    "@angular/core": { "optional": true },
+    "@angular/forms": { "optional": true },
+    "react": { "optional": true },
+    "react-dom": { "optional": true },
+    "react-native": { "optional": true },
+    "react-native-svg": { "optional": true },
+    "vue": { "optional": true }
+  },
+  "devDependencies": {
+    "@angular/compiler-cli": "^19.2.0",
+    "@monok-ui/build": "workspace:*",
+    "react-native-svg": "^15.16.2",
+    "typescript": "~5.8.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monok-ui/monok-ui.git",
+    "directory": "components/player-card"
+  },
+  "homepage": "https://monok-ui.github.io",
+  "bugs": "https://github.com/monok-ui/monok-ui/issues",
+  "publishConfig": {
+    "access": "public"
+  }
+}
