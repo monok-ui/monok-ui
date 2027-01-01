@@ -156,32 +156,44 @@ describe('@monok-ui/registry-schema', () => {
     expect(lock.ok).toBe(true);
 
     const idx = validateRegistryIndex({
-      schemaVersion: '1',
+      schemaVersion: '2',
       generatedAt: '2026-12-26T00:00:00.000Z',
-      items: [
+      works: [
         {
-          id: validManifest.id,
-          name: validManifest.name,
-          version: validManifest.version,
-          kind: validManifest.kind,
-          license: validManifest.license,
-          author: validManifest.author,
-          designPack: validManifest.designPack,
-          behaviorContract: validManifest.behaviorContract,
-          manifestPath: 'manifests/solid-button.manifest.json',
-          ai: validManifest.ai,
-          implementations: [
+          id: 'player-card',
+          name: 'PlayerCard',
+          prefix: 'player-card',
+          kind: 'component',
+          version: '0.1.0',
+          license: 'MIT',
+          category: 'media',
+          origin: 'Inspired by Nocturne',
+          platforms: { react: 'preview' },
+          manifestPath: 'components/player-card/manifest.json',
+          verification: { highestTier: 'official', records: [] },
+          components: [
             {
-              id: 'react-web',
-              target: { framework: 'react', platform: 'web' },
-              distribution: 'source',
-              maturity: 'preview',
+              name: 'PlayerCard',
+              ai: validManifest.ai,
+              imports: {
+                react: { package: '@monok-ui/player-card', export: 'PlayerCard', subpath: './react' },
+              },
             },
           ],
-          verification: {
-            highestTier: 'official',
-            records: ['verifications/solid-button.react-web.json'],
-          },
+        },
+      ],
+      nativeServices: [
+        {
+          id: '@monok/native-services',
+          name: 'Monok Native Core Services',
+          version: '0.2.0',
+          kind: 'native-service',
+          license: 'MIT',
+          author: 'Monok UI Core Team',
+          manifestPath: 'native/manifest.json',
+          ai: validManifest.ai,
+          implementations: [],
+          verification: { highestTier: 'official', records: [] },
         },
       ],
     });

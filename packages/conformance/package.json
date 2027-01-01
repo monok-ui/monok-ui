@@ -17,23 +17,14 @@
   },
   "dependencies": {
     "@monok-ui/adapters": "workspace:*",
-    "@monok-ui/angular": "workspace:*",
     "@monok-ui/core": "workspace:*",
-    "@monok-ui/design-editorial": "workspace:*",
-    "@monok-ui/design-liquid-glass": "workspace:*",
-    "@monok-ui/design-nocturne": "workspace:*",
-    "@monok-ui/design-sculpted-solid": "workspace:*",
     "@monok-ui/dom": "workspace:*",
     "@monok-ui/glow-tile": "workspace:*",
     "@monok-ui/liquid-glass": "workspace:*",
     "@monok-ui/player-card": "workspace:*",
-    "@monok-ui/react": "workspace:*",
-    "@monok-ui/react-native": "workspace:*",
     "@monok-ui/sculpted-solid": "workspace:*",
-    "@monok-ui/styles": "workspace:*",
     "@monok-ui/tokens": "workspace:*",
     "@monok-ui/track-list": "workspace:*",
-    "@monok-ui/vue": "workspace:*",
     "@monok-ui/waveform": "workspace:*"
   },
   "devDependencies": {

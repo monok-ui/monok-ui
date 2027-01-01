@@ -11,11 +11,9 @@
   "scripts": {
     "build:tokens": "pnpm --filter @monok-ui/tokens run build",
     "build:build": "pnpm --filter @monok-ui/build run build",
-    "build:designs": "pnpm --filter \"./design-packs/*\" run build",
-    "build:styles": "pnpm --filter @monok-ui/styles run build",
     "build:works": "pnpm -r --filter \"./components/*\" --filter \"./styles/*\" run build",
     "clean": "node scripts/clean.mjs",
-    "build": "pnpm run clean && pnpm run build:tokens && pnpm run build:build && pnpm run build:designs && pnpm run build:styles && pnpm --filter @monok-ui/registry-schema run build && pnpm -r --filter \"./packages/*\" --filter \"!@monok-ui/conformance\" run build && pnpm run build:works && pnpm --filter @monok-ui/rn-native run build",
+    "build": "pnpm run clean && pnpm run build:tokens && pnpm run build:build && pnpm --filter @monok-ui/registry-schema run build && pnpm -r --filter \"./packages/*\" --filter \"!@monok-ui/conformance\" run build && pnpm run build:works && pnpm --filter @monok-ui/rn-native run build",
     "typecheck": "pnpm -r run typecheck",
     "test:conformance": "pnpm --filter @monok-ui/conformance run test",
     "test:marketplace": "pnpm --filter @monok-ui/registry-schema run test && pnpm --filter @monok-ui/cli run test && pnpm --filter @monok-ui/mcp run test",
@@ -23,12 +21,8 @@
     "test": "pnpm run test:conformance && pnpm run test:marketplace && pnpm run test:platforms",
     "build:registry": "tsx scripts/build-registry-index.ts",
     "verify": "tsx scripts/verify-all.ts",
-    "build:react": "pnpm --filter \"@monok-ui/react...\" run build",
-    "pack:react": "node scripts/pack-platform.mjs react",
     "test:browser": "pnpm --filter @monok-ui/conformance run test:browser",
-    "pack:platform": "node scripts/pack-platform.mjs",
-    "check:examples": "pnpm --filter @monok-ui/conformance run check:examples",
-    "build:web": "pnpm --filter \"@monok-ui/react...\" --filter \"@monok-ui/vue...\" --filter \"@monok-ui/angular...\" --filter \"@monok-ui/react-native...\" run build"
+    "check:examples": "pnpm --filter @monok-ui/conformance run check:examples"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

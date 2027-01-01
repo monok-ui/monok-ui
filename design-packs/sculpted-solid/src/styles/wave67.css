@@ -1,7 +1,0 @@
-/* Sculpted Solid — Wave 67: ExternalLink (zero-blur, RTL logical CSS, forced-colors) */
-
-[data-mk-design="solid"] [data-scope="external-link"][data-part="root"] {
-  color: var(--mk-solid-accent, #005ec4);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}

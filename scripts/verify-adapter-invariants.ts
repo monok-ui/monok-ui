@@ -3,10 +3,27 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { CheckResult, Diagnostic } from './verify-agent-notes.js';
 
+function collectWorkDirs(rootDir: string): string[] {
+  const dirs: string[] = [];
+  for (const container of ['styles', 'components'] as const) {
+    const base = path.join(rootDir, container);
+    if (!fs.existsSync(base)) continue;
+    for (const entry of fs.readdirSync(base, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      if (!entry.isDirectory()) continue;
+      const dir = path.join(base, entry.name);
+      const hasPkg = fs.existsSync(path.join(dir, 'package.json'));
+      const hasManifest = fs.existsSync(path.join(dir, 'manifest.json'));
+      if (hasPkg && hasManifest) dirs.push(`${container}/${entry.name}`);
+    }
+  }
+  return dirs;
+}
+
 /**
- * Gate 7: Enforces Monok UI cross-framework runtime safety invariants:
+ * Gate 7: Enforces Monok UI cross-framework runtime safety invariants across
+ * `styles/`, `components/`, `packages/adapters`, and `packages/core`:
  *  1. Every React `.tsx` module starts with `'use client';` (Next.js RSC safety)
- *  2. Adapter files handling `Enter`/`Escape` key events reference `isImeComposing`
+ *  2. Adapter/work files handling `Enter`/`Escape` key events reference `isImeComposing`
  *  3. Core machines allocating arrays inside `project` / `projectSnapshot` use `cachedKey` memoization
  *  4. React/Vue/Angular inline styles avoid physical left/right directional properties (RTL safety)
  */
@@ -14,8 +31,20 @@ export function runVerifyAdapterInvariants(rootDir: string = process.cwd()): Che
   const diagnostics: Diagnostic[] = [];
   let checkedCount = 0;
 
+  const workDirs = collectWorkDirs(rootDir);
+  const reactDirs = [
+    'packages/adapters/src/react',
+    ...workDirs.map((d) => `${d}/src/react`),
+  ];
+  const webDirs = [
+    'packages/adapters/src/react',
+    'packages/adapters/src/vue',
+    'packages/adapters/src/angular',
+    ...workDirs.flatMap((d) => [`${d}/src/react`, `${d}/src/vue`, `${d}/src/angular`]),
+  ];
+
   // 1. React 'use client' check
-  for (const rel of ['packages/react/src', 'packages/adapters/src/react']) {
+  for (const rel of reactDirs) {
     const reactDir = path.join(rootDir, rel);
     if (!fs.existsSync(reactDir)) continue;
     for (const file of fs.readdirSync(reactDir).sort()) {
@@ -32,15 +61,8 @@ export function runVerifyAdapterInvariants(rootDir: string = process.cwd()): Che
     }
   }
 
-  // 2. IME guard check on Enter/Escape handlers across React, Vue, Angular (and adapters)
-  for (const rel of [
-    'packages/react/src',
-    'packages/vue/src',
-    'packages/angular/src',
-    'packages/adapters/src/react',
-    'packages/adapters/src/vue',
-    'packages/adapters/src/angular',
-  ]) {
+  // 2. IME guard check on Enter/Escape handlers
+  for (const rel of webDirs) {
     const fullDir = path.join(rootDir, rel);
     if (!fs.existsSync(fullDir)) continue;
     for (const file of fs.readdirSync(fullDir).sort()) {
@@ -94,9 +116,9 @@ export function runVerifyAdapterInvariants(rootDir: string = process.cwd()): Che
     }
   }
 
-  // 4. Web adapter inline RTL logical property check
+  // 4. Web inline RTL logical property check
   const physicalInlineRe = /\b(?:paddingLeft|paddingRight|marginLeft|marginRight|borderLeft|borderRight)\s*:|textAlign\s*:\s*['"](?:left|right)['"]/;
-  for (const rel of ['packages/react/src', 'packages/vue/src', 'packages/angular/src']) {
+  for (const rel of webDirs) {
     const fullDir = path.join(rootDir, rel);
     if (!fs.existsSync(fullDir)) continue;
     for (const file of fs.readdirSync(fullDir).sort()) {

@@ -14,16 +14,17 @@ import {
   contrastRatio,
   type DesignPackTokenDefinition,
 } from '@monok-ui/tokens';
-import {
-  designPackTokens as solidPack,
-  getSolidButtonRnStyles,
-  resolveSolidTokens,
-} from '@monok-ui/design-sculpted-solid/rn';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '../../..');
+const solidPack = JSON.parse(
+  fs.readFileSync(path.join(repoRoot, 'styles/sculpted-solid/tokens.json'), 'utf8')
+) as DesignPackTokenDefinition;
+const glassPack = JSON.parse(
+  fs.readFileSync(path.join(repoRoot, 'styles/liquid-glass/tokens.json'), 'utf8')
+) as DesignPackTokenDefinition;
 
-describe('ADR-001 Token Compiler, Design Pack Scoping & WCAG AA Contrast', () => {
+describe('ADR-001 Token Compiler, Style Isolation & WCAG AA Contrast', () => {
   it('compiles 3 targets (Web CSS, RN TS, Native JSON) with scoped --mk-solid-* vars and zero backdrop-filter', () => {
     const compiled = compileDesignPackTokens(solidPack);
     expect(compiled.webCss).toContain('@layer monok.tokens');
@@ -35,31 +36,26 @@ describe('ADR-001 Token Compiler, Design Pack Scoping & WCAG AA Contrast', () =>
     expect(JSON.parse(compiled.nativeJson).designId).toBe('solid');
   });
 
-  it('keeps built Sculpted Solid & Editorial CSS isolated without global variable collisions', () => {
+  it('keeps built Sculpted Solid & Liquid Glass CSS isolated without global variable collisions', () => {
     const solidCss = fs.readFileSync(
-      path.join(repoRoot, 'design-packs/sculpted-solid/dist/index.css'),
+      path.join(repoRoot, 'styles/sculpted-solid/dist/styles.css'),
       'utf8'
     );
-    const editorialCss = fs.readFileSync(
-      path.join(repoRoot, 'design-packs/editorial/dist/index.css'),
+    const glassCss = fs.readFileSync(
+      path.join(repoRoot, 'styles/liquid-glass/dist/styles.css'),
       'utf8'
     );
 
-    expect(solidCss).toContain('[data-mk-design="solid"]');
+    expect(solidCss).toContain('.mk-solid');
     expect(solidCss).toContain('--mk-solid-action-top');
     expect(solidCss).not.toContain('backdrop-filter');
 
-    expect(editorialCss).toContain('[data-mk-design="editorial"]');
-    expect(editorialCss).toContain('--mk-editorial-action-background');
+    expect(glassCss).toContain('.mk-glass');
+    expect(glassCss).toContain('--mk-glass-action-background');
   });
 
-  it('meets >= 4.5:1 WCAG AA contrast across all interactive action & success surfaces in all design packs', () => {
-    const packs: DesignPackTokenDefinition[] = [
-      solidPack,
-      JSON.parse(
-        fs.readFileSync(path.join(repoRoot, 'design-packs/editorial/tokens.json'), 'utf8')
-      ) as DesignPackTokenDefinition,
-    ];
+  it('meets >= 4.5:1 WCAG AA contrast across all interactive action & success surfaces in both styles', () => {
+    const packs: DesignPackTokenDefinition[] = [solidPack, glassPack];
 
     for (const pack of packs) {
       for (const [presetName, modes] of Object.entries(pack.presets)) {
@@ -84,25 +80,6 @@ describe('ADR-001 Token Compiler, Design Pack Scoping & WCAG AA Contrast', () =>
         }
       }
     }
-  });
-
-  it('eliminates 6x static RN style duplication and keeps compact RN helpers cleanly split', () => {
-    const rnJsSize = fs.statSync(
-      path.join(repoRoot, 'design-packs/sculpted-solid/dist/rn.js')
-    ).size;
-    // Previously packages/styles/dist/rn.js was 83,496 bytes for 3 components
-    expect(rnJsSize).toBeLessThan(18_000);
-
-    const tokens = resolveSolidTokens('crisp', 'light');
-    const { containerStyle, textStyle } = getSolidButtonRnStyles(tokens, {
-      variant: 'primary',
-      size: 'md',
-    });
-    expect(containerStyle.backgroundColor).toBe('#0062D6');
-    expect(containerStyle).not.toHaveProperty('color');
-    expect(containerStyle).not.toHaveProperty('fontSize');
-    expect(textStyle.color).toBe('#FFFFFF');
-    expect(textStyle.fontSize).toBe(13);
   });
 });
 

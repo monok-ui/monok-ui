@@ -1194,12 +1194,28 @@ export function runVerifyWorks(rootDir: string = process.cwd()): CheckResult {
       const dir = path.join(containerDir, entry.name);
       const relDir = `${container}/${entry.name}`;
       const manifestPath = path.join(dir, 'manifest.json');
+      const pkgPath = path.join(dir, 'package.json');
+      const hasManifest = fs.existsSync(manifestPath);
+      const hasPkg = fs.existsSync(pkgPath);
+
+      if (!hasManifest && !hasPkg) {
+        // Unfinished source material (e.g. styles/nocturne, styles/editorial).
+        continue;
+      }
+
       checkedCount += 1;
 
-      if (!fs.existsSync(manifestPath)) {
+      if (!hasManifest) {
         diagnostics.push({
           file: `${relDir}/manifest.json`,
-          message: `Work "${relDir}" is missing manifest.json with a "prefix" field. Add manifest.json declaring a lowercase hyphenated prefix.`,
+          message: `Work "${relDir}" has package.json but is missing manifest.json with a "prefix" field.`,
+        });
+        continue;
+      }
+      if (!hasPkg) {
+        diagnostics.push({
+          file: `${relDir}/package.json`,
+          message: `Work "${relDir}" has manifest.json but is missing package.json.`,
         });
         continue;
       }

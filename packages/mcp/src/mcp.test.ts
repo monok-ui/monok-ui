@@ -1,151 +1,86 @@
+import fs from 'node:fs';
 import path from 'node:path';
-import { PassThrough } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import {
-  createMcpMessageHandler,
-  generateLlmsTxt,
-  RegistryStore,
-  startStdioServer,
-  type JsonRpcResponse,
-} from './index.js';
+import { generateLlmsTxt } from './llms-txt.js';
+import { createMcpMessageHandler } from './server.js';
+import { RegistryStore } from './tools.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const repoRoot = path.resolve(__dirname, '..', '..', '..');
-const registryDir = path.join(repoRoot, 'registry');
+const here = path.dirname(fileURLToPath(import.meta.url));
+const registryDir = path.resolve(here, '../../../registry');
 
 describe('@monok-ui/mcp', () => {
-  const store = new RegistryStore(registryDir);
-  const handler = createMcpMessageHandler({ registryDir });
+  it('handles JSON-RPC initialize, tools/list, and tools/call cleanly', () => {
+    const handle = createMcpMessageHandler({ registryDir });
+    const init = handle({ jsonrpc: '2.0', id: 1, method: 'initialize' });
+    expect(init?.result).toMatchObject({ protocolVersion: '2024-11-05' });
 
-  it('handles initialize, notifications/initialized, and tools/list', () => {
-    const init = handler({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} });
-    expect(init?.error).toBeUndefined();
-    expect((init?.result as { serverInfo: { name: string } }).serverInfo.name).toBe('@monok-ui/mcp');
-
-    const notif = handler({ jsonrpc: '2.0', method: 'notifications/initialized' });
-    expect(notif).toBeNull();
-
-    const list = handler({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
+    const list = handle({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
     const tools = (list?.result as { tools: Array<{ name: string }> }).tools.map((t) => t.name);
     expect(tools).toEqual([
       'search_components',
       'get_component_manifest',
       'plan_install',
       'validate_manifest',
-      'compare_design_packs',
+      'compare_styles',
     ]);
-  });
 
-  it('filters sparse targets via search_components tool', () => {
-    const rnResults = store.searchComponents({
-      framework: 'react-native',
-      platform: 'ios',
+    const search = handle({
+      jsonrpc: '2.0',
+      id: 3,
+      method: 'tools/call',
+      params: { name: 'search_components', arguments: { query: 'player-card', framework: 'react' } },
     });
-    expect(rnResults.items.map((i) => i.id)).toEqual(
-      expect.arrayContaining(['@monok/solid-button', '@monok/solid-switch', '@monok/solid-sheet'])
-    );
-    expect(rnResults.items.some((i) => i.id === '@monok/editorial-button')).toBe(false);
-
-    const ranked = store.searchComponents({ query: 'solid-button' });
-    expect(ranked.items[0]?.id).toBe('@monok/solid-button');
-
-    const rankedToast = store.searchComponents({ query: 'toast' });
-    expect(rankedToast.items[0]?.id).toBe('@monok/solid-toast');
+    expect(search?.error).toBeUndefined();
+    const body = JSON.parse(
+      (search?.result as { content: Array<{ text: string }> }).content[0]!.text
+    ) as { items: Array<{ id: string }> };
+    expect(body.items[0]?.id).toBe('player-card');
   });
 
-  it('returns full manifest and verification records via get_component_manifest', () => {
-    const res = store.getComponentManifest({ id: '@monok/solid-button' });
-    expect(res.manifest.id).toBe('@monok/solid-button');
-    expect(res.verificationTier).toBe('official');
-    expect(res.verifications.length).toBeGreaterThanOrEqual(1);
+  it('compares independent styles with compare_styles', () => {
+    const store = new RegistryStore(registryDir);
+    const { styles } = store.compareStyles();
+    const ids = styles.map((s) => s.id).sort();
+    expect(ids).toEqual(['liquid-glass', 'sculpted-solid']);
+    for (const style of styles) {
+      expect(style.componentCount).toBeGreaterThanOrEqual(60);
+    }
   });
 
-  it('plans install with native rebuild & missing capability reporting via plan_install', () => {
-    const iosGlass = store.planInstall({
-      id: '@monok/liquid-glass-button',
-      framework: 'react-native',
-      platform: 'ios',
-      capabilities: [],
-    });
-    expect(iosGlass.supported).toBe(true);
-    expect(iosGlass.requiresNativeRebuild).toBe(true);
-    expect(iosGlass.missingRequiredCapabilities).toContain('ios-visual-effect-glass');
-    expect(iosGlass.fallback).toContain('Reduce Transparency');
+  it('plans package installs for style/component, feature component, and file copy for native-services', () => {
+    const store = new RegistryStore(registryDir);
 
-    const unsupported = store.planInstall({
-      id: '@monok/liquid-glass-button',
-      framework: 'react-native',
-      platform: 'android',
-    });
-    expect(unsupported.supported).toBe(false);
-    expect(unsupported.supportedAlternatives?.length).toBe(2);
+    const btnPlan = store.planInstall({ id: 'liquid-glass/button', framework: 'react' });
+    expect(btnPlan.supported).toBe(true);
+    expect(btnPlan.packageRef?.name).toBe('@monok-ui/liquid-glass');
+    expect(btnPlan.usage?.[0]).toBe("import { Button } from '@monok-ui/liquid-glass/react/button';");
+
+    const cardPlan = store.planInstall({ id: 'player-card', framework: 'vue' });
+    expect(cardPlan.supported).toBe(true);
+    expect(cardPlan.packageRef?.name).toBe('@monok-ui/player-card');
+    expect(cardPlan.usage?.[0]).toBe("import { PlayerCard } from '@monok-ui/player-card/vue';");
+
+    const nativePlan = store.planInstall({ id: '@monok/native-services', framework: 'swift', platform: 'ios' });
+    expect(nativePlan.supported).toBe(true);
+    expect(nativePlan.requiresNativeRebuild).toBe(true);
+    expect(nativePlan.files.length).toBeGreaterThan(0);
+
+    expect(() => store.getComponentManifest({ id: 'button' })).toThrow(/multiple styles/);
   });
 
-  it('validates manifests via validate_manifest tool', () => {
-    const invalid = store.validateManifestInput({
-      manifest: { schemaVersion: '1', id: 'bad-id', license: 'Apache-2.0' },
-    });
-    expect(invalid.valid).toBe(false);
-    expect(invalid.errors.length).toBeGreaterThan(0);
-  });
+  it('validates manifests and generates llms.txt from registry v2', () => {
+    const store = new RegistryStore(registryDir);
+    const bad = store.validateManifestInput({ manifest: { schemaVersion: '2', id: 'bad', postinstall: 'echo nope' } });
+    expect(bad.valid).toBe(false);
 
-  it('processes newline-delimited JSON-RPC over stdio streams', async () => {
-    const input = new PassThrough();
-    const output = new PassThrough();
-    const responses: JsonRpcResponse[] = [];
-
-    output.on('data', (chunk: Buffer) => {
-      for (const line of chunk.toString('utf8').split(/\r?\n/)) {
-        if (line.trim()) responses.push(JSON.parse(line) as JsonRpcResponse);
-      }
-    });
-
-    const rl = startStdioServer({ registryDir }, input, output);
-    input.write(
-      `${JSON.stringify({
-        jsonrpc: '2.0',
-        id: 10,
-        method: 'tools/call',
-        params: {
-          name: 'search_components',
-          arguments: { design: 'editorial' },
-        },
-      })}\n`
-    );
-    input.end();
-
-    await new Promise<void>((resolve) => rl.on('close', () => resolve()));
-
-    expect(responses).toHaveLength(1);
-    const callResult = responses[0]?.result as { content: Array<{ text: string }>; isError: boolean };
-    expect(callResult.isError).toBe(false);
-    const parsed = JSON.parse(callResult.content[0]!.text) as { total: number; items: Array<{ id: string }> };
-    expect(parsed.total).toBeGreaterThanOrEqual(2);
-    const ids = parsed.items.map((item) => item.id);
-    expect(ids).toContain('@monok/editorial-button');
-    expect(ids).toContain('@monok/editorial-pack');
-  });
-
-  it('generates concise llms.txt catalog from registry index', () => {
-    const index = store.loadIndex();
-    const txt = generateLlmsTxt(index);
-    expect(txt).toContain('# Monok UI Marketplace Registry');
-    expect(txt).toContain('@monok/solid-button');
-    expect(txt).toContain('@monok/player-card');
-    expect(txt).toContain('out of scope');
-  });
-
-  it('compares registered design packs and filters by maturity', () => {
-    const compared = store.compareDesignPacks();
-    expect(compared.total).toBeGreaterThanOrEqual(3);
-    const ids = compared.packs.map((p) => p.designPack);
-    expect(ids).toContain('@monok/sculpted-solid');
-    expect(ids).toContain('@monok/editorial');
-    expect(ids).toContain('@monok/liquid-glass');
-
-    const previewOnly = store.searchComponents({ maturity: 'preview' });
-    // Only what passed the acceptance suite. scripts/verify-registry-exports.ts keeps the list.
-    expect(previewOnly.total).toBe(66);
+    const idx = store.loadIndex();
+    const llms = generateLlmsTxt(idx);
+    expect(llms).toContain('## Styles');
+    expect(llms).toContain('## Feature Components');
+    expect(llms).toContain('liquid-glass');
+    expect(llms).toContain('sculpted-solid');
+    expect(llms).toContain('player-card');
+    expect(fs.existsSync(path.join(registryDir, 'llms.txt'))).toBe(true);
   });
 });

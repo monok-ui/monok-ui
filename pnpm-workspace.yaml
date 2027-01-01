@@ -2,5 +2,4 @@ packages:
   - "packages/*"
   - "components/*"
   - "styles/*"
-  - "design-packs/*"
   - "native/bridges/rn-native"

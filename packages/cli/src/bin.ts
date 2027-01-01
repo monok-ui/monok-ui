@@ -1,16 +1,13 @@
 #!/usr/bin/env node
-import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { TargetFramework, TargetPlatform } from '@monok-ui/registry-schema';
 import {
   addComponent,
-  diffProject,
   doctorProject,
   getProjectStatus,
   getRegistryStats,
   initProject,
   inspectComponent,
-  planAdd,
   searchRegistry,
   validateManifestFile,
 } from './commands.js';
@@ -20,7 +17,6 @@ interface ParsedArgs {
   flags: Record<string, string | boolean>;
 }
 
-/** Flags without a value, so that `add --dry-run select` still sees "select". */
 const SWITCHES = new Set(['json', 'dry-run', 'yes', 'help', 'no-install']);
 
 function parseArgs(argv: string[]): ParsedArgs {
@@ -53,15 +49,14 @@ function printHelp(): void {
   console.log(`Monok UI CLI (monok)
 
 Commands:
-  monok init --framework <fw> --platform <plat> [--design <pack>] [--cwd <dir>]
+  monok init --framework <fw> --platform <plat> [--style <style>] [--cwd <dir>]
   monok doctor [--cwd <dir>] [--registry <dir>] [--json]
-  monok list [--framework <fw>] [--design <pack>] [--kind <k>] [--json] [--registry <dir>]
-  monok search <query> [--framework <fw>] [--design <pack>] [--kind <k>] [--json] [--registry <dir>]
+  monok list [--framework <fw>] [--style <style>] [--kind <k>] [--json] [--registry <dir>]
+  monok search <query> [--framework <fw>] [--style <style>] [--kind <k>] [--json] [--registry <dir>]
   monok validate <manifestPath>
   monok inspect <id> [--registry <dir>]
-  monok add <name> [--framework <fw>] [--platform <plat>] [--renderer <r>] [--dry-run] [--no-install] [--yes] [--cwd <dir>] [--registry <dir>]
+  monok add <style|style/component|component|native-services> [--framework <fw>] [--platform <plat>] [--renderer <r>] [--dry-run] [--no-install] [--cwd <dir>] [--registry <dir>]
   monok status [--cwd <dir>]
-  monok diff [--cwd <dir>]
   monok stats [--registry <dir>] [--json]
 `);
 }
@@ -81,11 +76,7 @@ export function runCli(argv: string[] = process.argv.slice(2)): number {
         cwd: getStringFlag(flags, 'cwd'),
         registryDir: getStringFlag(flags, 'registry'),
       });
-      if (flags['json'] === true) {
-        console.log(JSON.stringify({ ok: res.ok, checks: res.checks }, null, 2));
-      } else {
-        console.log(res.formatted);
-      }
+      console.log(flags['json'] === true ? JSON.stringify({ ok: res.ok, checks: res.checks }, null, 2) : res.formatted);
       return res.ok ? 0 : 1;
     }
 
@@ -93,13 +84,13 @@ export function runCli(argv: string[] = process.argv.slice(2)): number {
       const framework = getStringFlag(flags, 'framework') as TargetFramework | undefined;
       const platform = getStringFlag(flags, 'platform') as TargetPlatform | undefined;
       if (!framework || !platform) {
-        console.error('Usage: monok init --framework <fw> --platform <plat> [--design <pack>] [--cwd <dir>]');
+        console.error('Usage: monok init --framework <fw> --platform <plat> [--style <style>] [--cwd <dir>]');
         return 1;
       }
       const res = initProject({
         framework,
         platform,
-        defaultDesignPack: getStringFlag(flags, 'design'),
+        defaultDesignPack: getStringFlag(flags, 'style') ?? getStringFlag(flags, 'design'),
         cwd: getStringFlag(flags, 'cwd'),
       });
       console.log(res.formatted);
@@ -111,79 +102,57 @@ export function runCli(argv: string[] = process.argv.slice(2)): number {
       const res = searchRegistry({
         query,
         framework: getStringFlag(flags, 'framework') as TargetFramework | undefined,
-        design: getStringFlag(flags, 'design'),
+        style: getStringFlag(flags, 'style') ?? getStringFlag(flags, 'design'),
         kind: getStringFlag(flags, 'kind'),
         registryDir: getStringFlag(flags, 'registry'),
       });
-      if (flags['json'] === true) {
-        console.log(JSON.stringify({ total: res.total, items: res.items }, null, 2));
-      } else {
-        console.log(res.formatted);
-      }
+      console.log(flags['json'] === true ? JSON.stringify({ total: res.total, items: res.items }, null, 2) : res.formatted);
       return 0;
     }
 
     if (cmd === 'validate') {
-      const targetPath = positional[1];
-      if (!targetPath) {
+      const target = positional[1];
+      if (!target) {
         console.error('Usage: monok validate <manifestPath>');
         return 1;
       }
-      const res = validateManifestFile(targetPath);
-      if (res.ok && res.manifest) {
-        console.log(`[VALID] ${res.manifest.id}@${res.manifest.version} (${res.manifestPath})`);
-        return 0;
+      const res = validateManifestFile(target);
+      if (!res.ok) {
+        console.error(`Invalid manifest ${res.manifestPath}:`);
+        for (const err of res.errors) console.error(`  - ${err.path}: ${err.message}`);
+        return 1;
       }
-      console.error(`[INVALID] ${res.manifestPath}`);
-      for (const err of res.errors) {
-        console.error(`  - ${err.path}: ${err.message}`);
-      }
-      return 1;
+      console.log(`Valid manifest: ${res.manifestPath}`);
+      return 0;
     }
 
     if (cmd === 'inspect') {
-      const id = positional[1];
-      if (!id) {
-        console.error('Usage: monok inspect <id> [--registry <dir>]');
+      const target = positional[1];
+      if (!target) {
+        console.error('Usage: monok inspect <id>');
         return 1;
       }
-      const res = inspectComponent(id, { registryDir: getStringFlag(flags, 'registry') });
+      const res = inspectComponent(target, { registryDir: getStringFlag(flags, 'registry') });
       console.log(res.formatted);
       return 0;
     }
 
     if (cmd === 'add') {
-      const name = positional[1];
-      if (!name) {
-        console.error('Usage: monok add <name> [--framework <fw>] [--platform <plat>] [--dry-run] [--no-install] [--yes]');
+      const target = positional[1];
+      if (!target) {
+        console.error('Usage: monok add <style|style/component|component|native-services>');
         return 1;
       }
-      const target = {
+      const res = addComponent(target, {
+        cwd: getStringFlag(flags, 'cwd'),
+        registryDir: getStringFlag(flags, 'registry'),
         framework: getStringFlag(flags, 'framework') as TargetFramework | undefined,
         platform: getStringFlag(flags, 'platform') as TargetPlatform | undefined,
         renderer: getStringFlag(flags, 'renderer'),
-        cwd: getStringFlag(flags, 'cwd'),
-        registryDir: getStringFlag(flags, 'registry'),
-      };
-      console.log(planAdd(name, target).formatted);
-      const res = addComponent(name, {
-        ...target,
         dryRun: flags['dry-run'] === true,
-        yes: flags['yes'] === true,
         install: flags['no-install'] !== true,
       });
-      const command = res.installCommand?.join(' ');
-      if (res.dryRun) {
-        if (command) console.log(`Would run: ${command}`);
-        console.log('\n[DRY-RUN] Nothing was changed.');
-        return 0;
-      }
-      console.log(`\nAdded ${res.plan.name}.`);
-      for (const file of res.writtenFiles) console.log(`  ${file}`);
-      if (command && flags['no-install'] === true) console.log(`\nInstall its packages with:\n  ${command}`);
-      const peers = Object.entries(res.missingPeers).map(([peer, range]) => `${peer} (${range})`);
-      if (peers.length > 0) console.log(`\nYour app also needs: ${peers.join(', ')}`);
-      if (res.plan.usage.length > 0) console.log(`\nUse it:\n${res.plan.usage.map((line) => `  ${line}`).join('\n')}`);
+      console.log(res.formatted);
       return 0;
     }
 
@@ -193,50 +162,20 @@ export function runCli(argv: string[] = process.argv.slice(2)): number {
       return 0;
     }
 
-    if (cmd === 'diff') {
-      const res = diffProject({ cwd: getStringFlag(flags, 'cwd') });
-      console.log(res.formatted);
-      return 0;
-    }
-
     if (cmd === 'stats') {
-      const res = getRegistryStats({
-        registryDir: getStringFlag(flags, 'registry'),
-        cwd: getStringFlag(flags, 'cwd'),
-      });
-      if (flags['json'] === true) {
-        console.log(
-          JSON.stringify(
-            {
-              totalArtifacts: res.totalArtifacts,
-              totalImplementations: res.totalImplementations,
-              communityTemplates: res.communityTemplates,
-              byKind: res.byKind,
-              byDesignPack: res.byDesignPack,
-              byTarget: res.byTarget,
-              byMaturity: res.byMaturity,
-            },
-            null,
-            2
-          )
-        );
-      } else {
-        console.log(res.formatted);
-      }
+      const res = getRegistryStats({ registryDir: getStringFlag(flags, 'registry') });
+      console.log(flags['json'] === true ? JSON.stringify(res, null, 2) : res.formatted);
       return 0;
     }
 
-    console.error(`Unknown command: "${cmd}"`);
-    printHelp();
+    console.error(`Unknown command: ${cmd}`);
     return 1;
   } catch (err) {
-    console.error(`Error: ${err instanceof Error ? err.message : String(err)}`);
+    console.error(err instanceof Error ? err.message : String(err));
     return 1;
   }
 }
 
-/** npm links `monok` to this file on macOS and Linux, so compare real paths instead of names. */
-const entry = process.argv[1];
-if (entry && fs.existsSync(entry) && fs.realpathSync.native(entry) === fs.realpathSync.native(fileURLToPath(import.meta.url))) {
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   process.exit(runCli());
 }

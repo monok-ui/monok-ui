@@ -171,25 +171,42 @@ export interface RegistryVerificationSummary {
   records: string[];
 }
 
-export interface RegistryIndexItem {
+export interface RegistryWorkItem {
+  id: string;
+  name: string;
+  prefix: string;
+  kind: WorkKind;
+  version: string;
+  license: 'MIT';
+  category: string;
+  origin: string;
+  platforms: Partial<Record<WorkPlatform, MaturityLevel>>;
+  dependencies?: Record<string, string>;
+  manifestPath: string;
+  verification: RegistryVerificationSummary;
+  components: WorkComponentEntry[];
+}
+
+export interface RegistryNativeServiceItem {
   id: string;
   name: string;
   version: string;
-  kind: ArtifactKind;
+  kind: 'native-service';
   license: 'MIT';
   author: string;
-  designPack?: string;
-  behaviorContract?: BehaviorContractRef;
   manifestPath: string;
   ai: ManifestAiMetadata;
   implementations: RegistryImplementationSummary[];
   verification: RegistryVerificationSummary;
 }
 
+export const REGISTRY_INDEX_SCHEMA_VERSION = '2' as const;
+
 export interface RegistryIndex {
-  schemaVersion: '1';
+  schemaVersion: '2';
   generatedAt: string;
-  items: RegistryIndexItem[];
+  works: RegistryWorkItem[];
+  nativeServices: RegistryNativeServiceItem[];
 }
 
 export interface ValidationIssue {

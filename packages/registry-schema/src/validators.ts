@@ -3,6 +3,7 @@ import {
   CHECK_STATUSES,
   DISTRIBUTION_KINDS,
   MATURITY_LEVELS,
+  REGISTRY_INDEX_SCHEMA_VERSION,
   REGISTRY_SCHEMA_VERSION,
   TARGET_FRAMEWORKS,
   TARGET_PLATFORMS,
@@ -23,7 +24,8 @@ import {
   type MonokManifest,
   type MonokProjectConfig,
   type RegistryIndex,
-  type RegistryIndexItem,
+  type RegistryNativeServiceItem,
+  type RegistryWorkItem,
   type TargetFramework,
   type TargetPlatform,
   type ValidationIssue,
@@ -594,63 +596,47 @@ export function validateRegistryIndex(input: unknown): ValidationResult<Registry
   if (!isRecord(input)) {
     return { ok: false, errors: [{ path: '$', message: 'Registry index must be a JSON object.' }] };
   }
-  if (input['schemaVersion'] !== REGISTRY_SCHEMA_VERSION) {
-    errors.push({ path: 'schemaVersion', message: `Must be "${REGISTRY_SCHEMA_VERSION}".` });
+  if (input['schemaVersion'] !== REGISTRY_INDEX_SCHEMA_VERSION) {
+    errors.push({ path: 'schemaVersion', message: `Must be "${REGISTRY_INDEX_SCHEMA_VERSION}".` });
   }
   if (!isNonEmptyString(input['generatedAt']) || Number.isNaN(Date.parse(input['generatedAt']))) {
     errors.push({ path: 'generatedAt', message: 'Must be a valid ISO-8601 timestamp.' });
   }
-  if (!Array.isArray(input['items'])) {
-    errors.push({ path: 'items', message: 'Must be an array of registry items.' });
+  if (!Array.isArray(input['works'])) {
+    errors.push({ path: 'works', message: 'Must be an array of registry work items.' });
   } else {
-    input['items'].forEach((item, idx) => {
-      const p = `items[${idx}]`;
+    input['works'].forEach((item, idx) => {
+      const p = `works[${idx}]`;
       if (!isRecord(item)) {
-        errors.push({ path: p, message: 'Registry item must be an object.' });
+        errors.push({ path: p, message: 'Work item must be an object.' });
         return;
       }
-      if (typeof item['id'] !== 'string' || !SCOPED_ID_REGEX.test(item['id'])) {
-        errors.push({ path: `${p}.id`, message: 'Must be a scoped id.' });
+      if (typeof item['id'] !== 'string' || !KEBAB_ID_REGEX.test(item['id'])) {
+        errors.push({ path: `${p}.id`, message: 'Must be a lowercase kebab-case id.' });
       }
       if (!isNonEmptyString(item['name'])) {
         errors.push({ path: `${p}.name`, message: 'Must be a non-empty string.' });
       }
+      if (typeof item['prefix'] !== 'string' || !KEBAB_ID_REGEX.test(item['prefix'])) {
+        errors.push({ path: `${p}.prefix`, message: 'Must be a lowercase kebab-case prefix.' });
+      }
+      if (!isInEnum<WorkKind>(item['kind'], WORK_KINDS)) {
+        errors.push({ path: `${p}.kind`, message: `Must be one of: ${WORK_KINDS.join(', ')}.` });
+      }
       if (typeof item['version'] !== 'string' || !SEMVER_REGEX.test(item['version'])) {
         errors.push({ path: `${p}.version`, message: 'Must be a valid semver string.' });
-      }
-      if (!isInEnum<ArtifactKind>(item['kind'], ARTIFACT_KINDS)) {
-        errors.push({ path: `${p}.kind`, message: `Must be one of: ${ARTIFACT_KINDS.join(', ')}.` });
       }
       if (item['license'] !== 'MIT') {
         errors.push({ path: `${p}.license`, message: 'Must be "MIT".' });
       }
-      if (!isNonEmptyString(item['author'])) {
-        errors.push({ path: `${p}.author`, message: 'Must be a non-empty string.' });
-      }
       if (typeof item['manifestPath'] !== 'string' || !isSafeRelativePath(item['manifestPath'])) {
         errors.push({ path: `${p}.manifestPath`, message: 'Must be a safe relative path.' });
       }
-      validateAiMetadata(item['ai'], `${p}.ai`, errors);
-      if (!Array.isArray(item['implementations'])) {
-        errors.push({ path: `${p}.implementations`, message: 'Must be an array.' });
-      } else {
-        item['implementations'].forEach((impl, iIdx) => {
-          const ip = `${p}.implementations[${iIdx}]`;
-          if (!isRecord(impl)) {
-            errors.push({ path: ip, message: 'Must be an object.' });
-            return;
-          }
-          if (!isNonEmptyString(impl['id'])) {
-            errors.push({ path: `${ip}.id`, message: 'Must be a non-empty string.' });
-          }
-          validateTarget(impl['target'], `${ip}.target`, errors);
-          if (!isInEnum<DistributionKind>(impl['distribution'], DISTRIBUTION_KINDS)) {
-            errors.push({ path: `${ip}.distribution`, message: 'Invalid distribution.' });
-          }
-          if (!isInEnum<MaturityLevel>(impl['maturity'], MATURITY_LEVELS)) {
-            errors.push({ path: `${ip}.maturity`, message: 'Invalid maturity.' });
-          }
-        });
+      if (!isRecord(item['platforms']) || Object.keys(item['platforms']).length === 0) {
+        errors.push({ path: `${p}.platforms`, message: 'Must be a non-empty platform maturity map.' });
+      }
+      if (!Array.isArray(item['components']) || item['components'].length === 0) {
+        errors.push({ path: `${p}.components`, message: 'Must be a non-empty array of components.' });
       }
       if (!isRecord(item['verification'])) {
         errors.push({ path: `${p}.verification`, message: 'Must be an object with highestTier and records.' });
@@ -663,12 +649,51 @@ export function validateRegistryIndex(input: unknown): ValidationResult<Registry
         }
         validateStringArray(item['verification']['records'], `${p}.verification.records`, false, errors);
       }
-      void (item as unknown as RegistryIndexItem);
+      void (item as unknown as RegistryWorkItem);
+    });
+  }
+
+  if (!Array.isArray(input['nativeServices'])) {
+    errors.push({ path: 'nativeServices', message: 'Must be an array of native service items.' });
+  } else {
+    input['nativeServices'].forEach((item, idx) => {
+      const p = `nativeServices[${idx}]`;
+      if (!isRecord(item)) {
+        errors.push({ path: p, message: 'Native service item must be an object.' });
+        return;
+      }
+      if (typeof item['id'] !== 'string' || !SCOPED_ID_REGEX.test(item['id'])) {
+        errors.push({ path: `${p}.id`, message: 'Must be a scoped id.' });
+      }
+      if (item['kind'] !== 'native-service') {
+        errors.push({ path: `${p}.kind`, message: 'Must be "native-service".' });
+      }
+      if (item['license'] !== 'MIT') {
+        errors.push({ path: `${p}.license`, message: 'Must be "MIT".' });
+      }
+      if (typeof item['manifestPath'] !== 'string' || !isSafeRelativePath(item['manifestPath'])) {
+        errors.push({ path: `${p}.manifestPath`, message: 'Must be a safe relative path.' });
+      }
+      validateAiMetadata(item['ai'], `${p}.ai`, errors);
+      if (!Array.isArray(item['implementations'])) {
+        errors.push({ path: `${p}.implementations`, message: 'Must be an array.' });
+      }
+      void (item as unknown as RegistryNativeServiceItem);
     });
   }
 
   if (errors.length > 0) return { ok: false, errors };
   return { ok: true, value: input as unknown as RegistryIndex, errors: [] };
+}
+
+export function validateAnyManifest(
+  input: unknown,
+  options: ValidateManifestOptions = {}
+): ValidationResult<WorkManifest | MonokManifest> {
+  if (isRecord(input) && input['schemaVersion'] === WORK_SCHEMA_VERSION) {
+    return validateWorkManifest(input, options);
+  }
+  return validateManifest(input, options);
 }
 
 export function validateWorkManifest(

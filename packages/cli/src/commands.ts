@@ -4,19 +4,23 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import {
   isSafeRelativePath,
+  validateAnyManifest,
   validateLockfile,
   validateManifest,
   validateRegistryIndex,
-  validateVerificationRecord,
-  type ManifestImplementation,
+  type MaturityLevel,
   type MonokLockfile,
   type MonokManifest,
   type RegistryIndex,
+  type RegistryNativeServiceItem,
+  type RegistryWorkItem,
   type TargetFramework,
   type TargetPlatform,
   type ValidationIssue,
-  type VerificationRecord,
   type VerificationTier,
+  type WorkComponentEntry,
+  type WorkManifest,
+  type WorkPlatform,
 } from '@monok-ui/registry-schema';
 import {
   detectFramework,
@@ -34,6 +38,15 @@ export function sha256String(text: string): string {
   return crypto.createHash('sha256').update(text, 'utf8').digest('hex');
 }
 
+function toKebab(name: string): string {
+  return name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+}
+
+function matchComponent(comp: WorkComponentEntry, name: string): boolean {
+  const needle = name.trim().toLowerCase();
+  return comp.name.toLowerCase() === needle || toKebab(comp.name) === needle;
+}
+
 export function resolveDefaultRegistryDir(cwd: string = process.cwd()): string {
   const candidates = [
     path.resolve(cwd, 'registry'),
@@ -44,17 +57,20 @@ export function resolveDefaultRegistryDir(cwd: string = process.cwd()): string {
       return dir;
     }
   }
-  // Outside this repository, use the copy that ships with the package.
   return path.dirname(createRequire(import.meta.url).resolve('@monok-ui/registry-schema/registry/index.json'));
 }
 
-/** Turns a short name such as "select" into a registry id. */
-export function resolveArtifactId(registryDir: string, name: string): string {
-  if (name.startsWith('@')) return name;
-  const ids = new Set(loadRegistryIndex(registryDir).items.map((item) => item.id));
-  const id = [`@monok/solid-${name}`, `@monok/${name}`, `@community/${name}`].find((candidate) => ids.has(candidate));
-  if (!id) throw new Error(`Nothing is called "${name}". Try: monok search ${name}`);
-  return id;
+export function resolveContainedPath(baseDir: string, relativePath: string, label: string): string {
+  if (!isSafeRelativePath(relativePath)) {
+    throw new Error(`Unsafe ${label} path "${relativePath}": path traversal and absolute paths are blocked.`);
+  }
+  const resolvedBase = path.resolve(baseDir);
+  const resolvedTarget = path.resolve(resolvedBase, relativePath);
+  const rel = path.relative(resolvedBase, resolvedTarget);
+  if (rel.startsWith('..') || path.isAbsolute(rel)) {
+    throw new Error(`Path "${relativePath}" escapes project root "${resolvedBase}".`);
+  }
+  return resolvedTarget;
 }
 
 export function loadRegistryIndex(registryDir: string): RegistryIndex {
@@ -71,61 +87,84 @@ export function loadRegistryIndex(registryDir: string): RegistryIndex {
   return validated.value;
 }
 
-export function loadManifestFromRegistry(
-  registryDir: string,
-  id: string
-): { manifest: MonokManifest; highestTier: VerificationTier; verifications: VerificationRecord[] } {
-  const index = loadRegistryIndex(registryDir);
-  const item = index.items.find((entry) => entry.id === id);
-  if (!item) {
-    throw new Error(`Artifact "${id}" not found in registry. Try: monok search <word>`);
-  }
-  const manifestPath = resolveContainedPath(registryDir, item.manifestPath, 'manifestPath');
-  if (!fs.existsSync(manifestPath)) {
-    throw new Error(`Manifest file missing at "${manifestPath}".`);
-  }
-  const parsed: unknown = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-  const validated = validateManifest(parsed);
-  if (!validated.ok) {
-    const details = validated.errors.map((e) => `${e.path}: ${e.message}`).join('; ');
-    throw new Error(`Invalid manifest for "${id}": ${details}`);
-  }
-
-  const verifications: VerificationRecord[] = [];
-  for (const recRelPath of item.verification.records) {
-    const recPath = resolveContainedPath(registryDir, recRelPath, 'verification record');
-    if (!fs.existsSync(recPath)) continue;
-    const recParsed: unknown = JSON.parse(fs.readFileSync(recPath, 'utf8'));
-    const recValid = validateVerificationRecord(recParsed);
-    if (recValid.ok) {
-      verifications.push(recValid.value);
-    }
-  }
-
-  return {
-    manifest: validated.value,
-    highestTier: item.verification.highestTier,
-    verifications,
-  };
+export interface ResolvedTarget {
+  id: string;
+  work?: RegistryWorkItem;
+  component?: WorkComponentEntry;
+  native?: RegistryNativeServiceItem;
+  nativeManifest?: MonokManifest;
 }
 
-export function resolveContainedPath(baseDir: string, relativePath: string, label: string): string {
-  if (!isSafeRelativePath(relativePath)) {
-    throw new Error(`Unsafe ${label} path "${relativePath}": path traversal and absolute paths are blocked.`);
+function loadNativeManifest(registryDir: string, relPath: string): MonokManifest {
+  const inRegistry = path.resolve(registryDir, relPath);
+  const inRepoRoot = path.resolve(registryDir, '..', relPath);
+  const file = fs.existsSync(inRegistry) ? inRegistry : fs.existsSync(inRepoRoot) ? inRepoRoot : null;
+  if (!file) {
+    throw new Error(`Native service manifest missing for "${relPath}".`);
   }
-  const resolvedBase = path.resolve(baseDir);
-  const resolvedTarget = path.resolve(resolvedBase, relativePath);
-  const rel = path.relative(resolvedBase, resolvedTarget);
-  if (rel.startsWith('..') || path.isAbsolute(rel)) {
-    throw new Error(`Path "${relativePath}" escapes project root "${resolvedBase}".`);
+  const parsed: unknown = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const validated = validateManifest(parsed);
+  if (!validated.ok) {
+    throw new Error(`Invalid native manifest: ${validated.errors.map((e) => e.message).join('; ')}`);
   }
-  return resolvedTarget;
+  return validated.value;
+}
+
+/**
+ * Resolves `liquid-glass`, `liquid-glass/button`, `player-card`, `native-services`,
+ * or an ambiguous bare component name like `button` (listing matching styles).
+ */
+export function resolveArtifact(registryDir: string, name: string): ResolvedTarget {
+  const index = loadRegistryIndex(registryDir);
+  const trimmed = name.trim();
+
+  const native = index.nativeServices.find((n) => n.id === trimmed || n.id === `@monok/${trimmed}`);
+  if (native) {
+    return { id: native.id, native, nativeManifest: loadNativeManifest(registryDir, native.manifestPath) };
+  }
+
+  const slash = trimmed.indexOf('/');
+  if (slash > 0) {
+    const styleId = trimmed.slice(0, slash);
+    const compName = trimmed.slice(slash + 1);
+    const work = index.works.find((w) => w.id === styleId);
+    if (!work) {
+      throw new Error(`Nothing is called "${styleId}". Try: monok search ${styleId}`);
+    }
+    const comp = work.components.find((c) => matchComponent(c, compName));
+    if (!comp) {
+      throw new Error(`"${work.id}" has no component named "${compName}".`);
+    }
+    return { id: `${work.id}/${toKebab(comp.name)}`, work, component: comp };
+  }
+
+  const exactWork = index.works.find((w) => w.id === trimmed);
+  if (exactWork) {
+    return {
+      id: exactWork.id,
+      work: exactWork,
+      component: exactWork.kind === 'component' ? exactWork.components[0] : undefined,
+    };
+  }
+
+  const matches = index.works.filter((w) => w.components.some((c) => matchComponent(c, trimmed)));
+  if (matches.length === 1) {
+    const only = matches[0]!;
+    const comp = only.components.find((c) => matchComponent(c, trimmed))!;
+    return { id: `${only.id}/${toKebab(comp.name)}`, work: only, component: comp };
+  }
+  if (matches.length > 1) {
+    const options = matches.map((m) => `${m.id}/${toKebab(trimmed)}`).join(', ');
+    throw new Error(`"${trimmed}" exists in multiple styles: ${options}. Pick one explicitly.`);
+  }
+
+  throw new Error(`Nothing is called "${name}". Try: monok search ${name}`);
 }
 
 export interface ValidateCommandResult {
   ok: boolean;
   manifestPath: string;
-  manifest?: MonokManifest;
+  manifest?: WorkManifest | MonokManifest;
   errors: ValidationIssue[];
 }
 
@@ -148,731 +187,529 @@ export function validateManifestFile(manifestPath: string): ValidateCommandResul
       errors: [{ path: '$', message: `Invalid JSON: ${err instanceof Error ? err.message : String(err)}` }],
     };
   }
-  const result = validateManifest(parsed);
-  if (!result.ok) {
-    return { ok: false, manifestPath: abs, errors: result.errors };
+  const validated = validateAnyManifest(parsed);
+  if (!validated.ok) {
+    return { ok: false, manifestPath: abs, errors: validated.errors };
   }
-  return { ok: true, manifestPath: abs, manifest: result.value, errors: [] };
+  return { ok: true, manifestPath: abs, manifest: validated.value, errors: [] };
 }
 
-export interface SearchRegistryOptions {
-  query?: string;
-  framework?: TargetFramework;
-  design?: string;
-  kind?: string;
-  registryDir?: string;
-}
-
-function scoreCliItem(item: RegistryIndex['items'][number], q: string): number {
-  const idLower = item.id.toLowerCase();
-  const slugLower = idLower.split('/')[1] ?? idLower;
-  const nameLower = item.name.toLowerCase();
-  if (idLower === q || slugLower === q || nameLower === q) return 100;
-  if (slugLower.startsWith(q) || nameLower.startsWith(q)) return 80;
-  if (idLower.includes(q) || nameLower.includes(q)) return 60;
-  if (item.kind.toLowerCase().includes(q) || (item.designPack ?? '').toLowerCase().includes(q)) return 40;
-  const secondary = [item.ai.summary, ...item.ai.useWhen].join(' ').toLowerCase();
-  return secondary.includes(q) ? 20 : 0;
-}
-
-export function searchRegistry(options: SearchRegistryOptions = {}) {
-  const registryDir = options.registryDir ?? resolveDefaultRegistryDir();
-  const index = loadRegistryIndex(registryDir);
-  const q = options.query?.trim().toLowerCase() ?? '';
-  const designFilter = options.design?.trim().toLowerCase();
-
-  const scored: Array<{ score: number; item: RegistryIndex['items'][number] }> = [];
-  for (const item of index.items) {
-    if (options.kind && item.kind !== options.kind) continue;
-    if (options.framework) {
-      const hasFw = item.implementations.some((impl) => impl.target.framework === options.framework);
-      if (!hasFw) continue;
-    }
-    if (designFilter) {
-      const hay = (item.designPack ?? '').toLowerCase();
-      if (!hay.includes(designFilter)) continue;
-    }
-    const score = q ? scoreCliItem(item, q) : 1;
-    if (q && score <= 0) continue;
-    scored.push({ score, item });
-  }
-  if (q) {
-    scored.sort((a, b) => (b.score !== a.score ? b.score - a.score : a.item.id.localeCompare(b.item.id)));
-  }
-  const items = scored.map((entry) => entry.item);
-
-  const lines = items.map(
-    (item) =>
-      `${item.id}@${item.version} [${item.kind}] — ${item.implementations
-        .map((i) => `${i.target.framework}/${i.target.platform}`)
-        .join(', ')}`
-  );
-
-  return {
-    total: items.length,
-    items,
-    formatted:
-      items.length === 0
-        ? 'No matching artifacts found.'
-        : `Found ${items.length} artifact(s):\n${lines.map((l) => `  - ${l}`).join('\n')}`,
-  };
-}
-
-export interface InitProjectOptions {
-  framework: TargetFramework;
-  platform: TargetPlatform;
-  defaultDesignPack?: string;
-  cwd?: string;
-}
-
-export function initProject(options: InitProjectOptions) {
-  const cwd = path.resolve(options.cwd ?? process.cwd());
-  const configPath = path.join(cwd, 'monok.json');
-  const config = {
-    schemaVersion: '1' as const,
-    framework: options.framework,
-    platform: options.platform,
-    defaultDesignPack: options.defaultDesignPack ?? '@monok/sculpted-solid',
-    paths: {
-      components: 'src/components/monok',
-      styles: 'src/styles/monok',
-    },
-  };
-  fs.mkdirSync(cwd, { recursive: true });
-  fs.writeFileSync(configPath, `${JSON.stringify(config, null, 2)}\n`, 'utf8');
-  return {
-    configPath,
-    config,
-    formatted: `[INITIALIZED] Wrote ${configPath} (${config.framework}/${config.platform}, design: ${config.defaultDesignPack})`,
-  };
-}
-
-export interface DoctorCheck {
-  name: string;
-  status: 'pass' | 'warn' | 'fail';
-  detail: string;
-}
-
-export function doctorProject(options: { cwd?: string; registryDir?: string } = {}) {
-  const cwd = path.resolve(options.cwd ?? process.cwd());
-  const registryDir = options.registryDir ?? resolveDefaultRegistryDir(cwd);
-  const checks: DoctorCheck[] = [];
-
-  // 1. Node runtime check
-  const nodeMajor = Number(process.versions.node.split('.')[0] ?? 0);
-  checks.push({
-    name: 'node-version',
-    status: nodeMajor >= 20 ? 'pass' : 'fail',
-    detail: `Node.js v${process.versions.node} (requires >= 20)`,
-  });
-
-  // 2. monok.json config check
-  const configPath = path.join(cwd, 'monok.json');
-  if (!fs.existsSync(configPath)) {
-    checks.push({
-      name: 'monok-config',
-      status: 'warn',
-      detail: 'monok.json not found (run `monok init --framework <fw> --platform <plat>` to create)',
-    });
-  } else {
-    try {
-      const cfg = JSON.parse(fs.readFileSync(configPath, 'utf8')) as {
-        schemaVersion?: string;
-        framework?: string;
-        platform?: string;
-      };
-      if (cfg.schemaVersion === '1' && cfg.framework && cfg.platform) {
-        checks.push({
-          name: 'monok-config',
-          status: 'pass',
-          detail: `Valid monok.json (${cfg.framework}/${cfg.platform})`,
-        });
-      } else {
-        checks.push({
-          name: 'monok-config',
-          status: 'fail',
-          detail: 'monok.json is missing schemaVersion="1", framework, or platform',
-        });
-      }
-    } catch (err) {
-      checks.push({
-        name: 'monok-config',
-        status: 'fail',
-        detail: `Invalid JSON in monok.json: ${err instanceof Error ? err.message : String(err)}`,
-      });
-    }
-  }
-
-  // 3. Registry availability check
-  try {
-    const index = loadRegistryIndex(registryDir);
-    checks.push({
-      name: 'registry-index',
-      status: 'pass',
-      detail: `Loaded ${index.items.length} artifact(s) from ${registryDir}`,
-    });
-  } catch (err) {
-    checks.push({
-      name: 'registry-index',
-      status: 'fail',
-      detail: err instanceof Error ? err.message : String(err),
-    });
-  }
-
-  // 4. Lockfile hygiene check
-  const lockPath = path.join(cwd, 'monok.lock');
-  if (!fs.existsSync(lockPath)) {
-    checks.push({
-      name: 'lockfile-status',
-      status: 'pass',
-      detail: 'No monok.lock yet (clean workspace)',
-    });
-  } else {
-    try {
-      const status = getProjectStatus({ cwd });
-      checks.push({
-        name: 'lockfile-status',
-        status: status.hasModifications ? 'warn' : 'pass',
-        detail: status.hasModifications
-          ? `${status.files.filter((f) => f.state !== 'clean').length} modified/missing file(s) — run \`monok diff\` before upgrading`
-          : `All ${status.files.length} locked file(s) match SHA-256`,
-      });
-    } catch (err) {
-      checks.push({
-        name: 'lockfile-status',
-        status: 'fail',
-        detail: err instanceof Error ? err.message : String(err),
-      });
-    }
-  }
-
-  const ok = checks.every((c) => c.status !== 'fail');
-  const lines = checks.map((c) => `  [${c.status.toUpperCase()}] ${c.name.padEnd(16)} ${c.detail}`);
-  return {
-    ok,
-    checks,
-    formatted: `Monok UI Doctor\n${lines.join('\n')}\nOverall: ${ok ? 'OK' : 'FAIL'}`,
-  };
-}
-
-export interface InspectCommandResult {
-  manifest: MonokManifest;
-  highestTier: VerificationTier;
-  verifications: VerificationRecord[];
-  formatted: string;
-}
-
-export function inspectComponent(
-  id: string,
-  options: { registryDir?: string } = {}
-): InspectCommandResult {
-  const registryDir = options.registryDir ?? resolveDefaultRegistryDir();
-  const { manifest, highestTier, verifications } = loadManifestFromRegistry(
-    registryDir,
-    resolveArtifactId(registryDir, id)
-  );
-
-  const lines: string[] = [
-    `${manifest.name} (${manifest.id}@${manifest.version})`,
-    `Kind: ${manifest.kind} | License: ${manifest.license} | Author: ${manifest.author}`,
-    `Verification Tier: ${highestTier}${manifest.designPack ? ` | Design Pack: ${manifest.designPack}` : ''}${manifest.behaviorContract ? ` | Contract: ${manifest.behaviorContract.id}@${manifest.behaviorContract.version}` : ''}`,
-    '',
-    `Summary: ${manifest.ai.summary}`,
-    'Use When:',
-    ...manifest.ai.useWhen.map((u) => `  + ${u}`),
-    'Avoid When:',
-    ...manifest.ai.avoidWhen.map((a) => `  - ${a}`),
-    '',
-    'Target Matrix:',
-  ];
-
-  for (const impl of manifest.implementations) {
-    const renderer = impl.target.renderer ? ` (${impl.target.renderer})` : '';
-    const rebuild = impl.nativeCapabilities?.requiresNativeRebuild ? 'YES (native rebuild)' : 'no';
-    const fallback = impl.nativeCapabilities?.fallback ? ` | fallback: ${impl.nativeCapabilities.fallback}` : '';
-    lines.push(
-      `  * ${impl.id}: ${impl.target.framework} / ${impl.target.platform}${renderer} | ${impl.distribution} | maturity=${impl.maturity} | rebuild=${rebuild}${fallback}`
-    );
-  }
-
-  return {
-    manifest,
-    highestTier,
-    verifications,
-    formatted: lines.join('\n'),
-  };
-}
-
-export interface PlanAddOptions {
-  /** Read from monok.json or package.json when left out. */
-  framework?: TargetFramework;
-  /** The first platform the component supports when left out. */
-  platform?: TargetPlatform;
-  renderer?: string;
-  registryDir?: string;
-  cwd?: string;
-}
-
-export interface InstallImpactPlan {
+export interface SearchRegistryItem {
   id: string;
   name: string;
   version: string;
-  license: 'MIT';
+  kind: string;
+  style?: string;
   verificationTier: VerificationTier;
-  contractVersion?: string;
-  implementation: ManifestImplementation;
-  files: Array<{ source: string; target: string; sha256?: string }>;
-  packageRef?: { name: string; version: string; subpath?: string };
-  dependencies: Record<string, string>;
-  peerDependencies: Record<string, string>;
-  /** Packages that `add` installs. */
+  summary: string;
+  platforms: string[];
+}
+
+export function searchRegistry(options: {
+  query?: string;
+  framework?: TargetFramework;
+  style?: string;
+  kind?: string;
+  registryDir?: string;
+}): { total: number; items: SearchRegistryItem[]; formatted: string } {
+  const registryDir = options.registryDir ?? resolveDefaultRegistryDir();
+  const index = loadRegistryIndex(registryDir);
+  const q = options.query?.trim().toLowerCase();
+  const styleFilter = options.style?.trim().toLowerCase();
+  const scored: Array<{ score: number; item: SearchRegistryItem }> = [];
+
+  if (!options.kind || options.kind === 'style' || options.kind === 'component') {
+    for (const work of index.works) {
+      if (styleFilter && work.kind === 'style' && work.id !== styleFilter && work.prefix !== styleFilter) continue;
+      if (styleFilter && work.kind !== 'style') continue;
+
+      if (work.kind === 'style' && (!options.kind || options.kind === 'style') && !q) {
+        const platforms = Object.entries(work.platforms)
+          .filter(([p]) => !options.framework || p === options.framework)
+          .map(([p, m]) => `${p} (${m})`);
+        if (options.framework && platforms.length === 0) continue;
+        scored.push({
+          score: 100,
+          item: {
+            id: work.id,
+            name: work.name,
+            version: work.version,
+            kind: 'style',
+            style: work.id,
+            verificationTier: work.verification.highestTier,
+            summary: `${work.name} style (${work.components.length} components). ${work.origin}`,
+            platforms,
+          },
+        });
+        continue;
+      }
+
+      for (const comp of work.components) {
+        if (options.kind === 'style' && work.kind !== 'style') continue;
+        if (options.kind === 'component' && work.kind === 'style' && !q && !styleFilter) continue;
+        const platforms = Object.entries(comp.imports)
+          .filter(([p]) => !options.framework || p === options.framework)
+          .map(([p]) => `${p} (${work.platforms[p as WorkPlatform] ?? 'experimental'})`);
+        if (options.framework && platforms.length === 0) continue;
+
+        const refId = work.kind === 'component' ? work.id : `${work.id}/${toKebab(comp.name)}`;
+        const kebab = toKebab(comp.name);
+        let score = 50;
+        if (q) {
+          if (refId === q || kebab === q || comp.name.toLowerCase() === q) score = 100;
+          else if (work.id === q) score = 90;
+          else if (kebab.includes(q) || comp.name.toLowerCase().includes(q)) score = 70;
+          else if (comp.ai.summary.toLowerCase().includes(q)) score = 40;
+          else if (`${comp.ai.useWhen.join(' ')} ${comp.ai.avoidWhen.join(' ')}`.toLowerCase().includes(q)) score = 20;
+          else continue;
+        }
+        scored.push({
+          score,
+          item: {
+            id: refId,
+            name: work.kind === 'component' ? work.name : `${work.name} ${comp.name}`,
+            version: work.version,
+            kind: work.kind,
+            style: work.kind === 'style' ? work.id : undefined,
+            verificationTier: work.verification.highestTier,
+            summary: comp.ai.summary,
+            platforms,
+          },
+        });
+      }
+    }
+  }
+
+  if (!styleFilter && (!options.kind || options.kind === 'native-service')) {
+    for (const svc of index.nativeServices) {
+      const platforms = svc.implementations
+        .filter((i) => !options.framework || i.target.framework === options.framework)
+        .map((i) => `${i.target.framework}/${i.target.platform} (${i.maturity})`);
+      if (options.framework && platforms.length === 0) continue;
+      if (q && !`${svc.id} ${svc.name} ${svc.ai.summary}`.toLowerCase().includes(q)) continue;
+      scored.push({
+        score: q && (svc.id === q || q === 'native-services') ? 100 : 30,
+        item: {
+          id: svc.id,
+          name: svc.name,
+          version: svc.version,
+          kind: svc.kind,
+          verificationTier: svc.verification.highestTier,
+          summary: svc.ai.summary,
+          platforms,
+        },
+      });
+    }
+  }
+
+  scored.sort((a, b) => b.score - a.score || a.item.id.localeCompare(b.item.id));
+  const items = scored.map((s) => s.item);
+  const lines = [`Found ${items.length} registry item(s):`];
+  for (const item of items) {
+    lines.push(`  - ${item.id} (${item.name} v${item.version}, ${item.kind}) — ${item.platforms.join(', ')}`);
+  }
+  return { total: items.length, items, formatted: lines.join('\n') };
+}
+
+export function inspectComponent(
+  name: string,
+  options: { registryDir?: string } = {}
+): { resolved: ResolvedTarget; formatted: string } {
+  const registryDir = options.registryDir ?? resolveDefaultRegistryDir();
+  const resolved = resolveArtifact(registryDir, name);
+
+  if (resolved.nativeManifest) {
+    const m = resolved.nativeManifest;
+    const lines = [
+      `${m.name} (${m.id} v${m.version})`,
+      `Kind: ${m.kind} | License: ${m.license} | Tier: ${resolved.native?.verification.highestTier ?? 'official'}`,
+      `Summary: ${m.ai.summary}`,
+      'Implementations:',
+      ...m.implementations.map(
+        (i) => `  - ${i.id}: ${i.target.framework}/${i.target.platform} (${i.distribution}, ${i.maturity})`
+      ),
+    ];
+    return { resolved, formatted: lines.join('\n') };
+  }
+
+  const work = resolved.work!;
+  const comp = resolved.component;
+  const lines = [
+    comp && work.kind === 'style'
+      ? `${work.name} ${comp.name} (${resolved.id} v${work.version})`
+      : `${work.name} (${work.id} v${work.version})`,
+    `Kind: ${work.kind} | Prefix: ${work.prefix} | License: ${work.license} | Origin: ${work.origin}`,
+    `Platforms: ${Object.entries(work.platforms).map(([p, m]) => `${p} (${m})`).join(', ')}`,
+  ];
+  if (comp) {
+    lines.push(`Summary: ${comp.ai.summary}`);
+    lines.push(`Use when: ${comp.ai.useWhen.join('; ')}`);
+    lines.push(`Avoid when: ${comp.ai.avoidWhen.join('; ')}`);
+    lines.push('Imports:');
+    for (const [p, imp] of Object.entries(comp.imports)) {
+      if (!imp) continue;
+      const from = imp.subpath === '.' ? imp.package : `${imp.package}/${imp.subpath.replace(/^\.\//, '')}`;
+      lines.push(`  - ${p}: import { ${imp.export} } from '${from}';${imp.styles ? ` // ${imp.styles}` : ''}`);
+    }
+  } else {
+    lines.push(`Components (${work.components.length}): ${work.components.map((c) => toKebab(c.name)).join(', ')}`);
+  }
+  return { resolved, formatted: lines.join('\n') };
+}
+
+export interface AddPlan {
+  id: string;
+  version: string;
+  license: 'MIT';
+  distribution: 'package' | 'source';
   packages: Record<string, string>;
   usage: string[];
+  files: Array<{ source: string; target: string; sha256?: string }>;
   requiresNativeRebuild: boolean;
-  nativeCapabilities: {
-    required: string[];
-    optional: string[];
-    fallback?: string;
-  };
+  missingPeers: Record<string, string>;
+  maturity: MaturityLevel;
+  framework: TargetFramework;
+  platform: TargetPlatform;
   formatted: string;
 }
 
-export function planAdd(name: string, options: PlanAddOptions = {}): InstallImpactPlan {
-  const registryDir = options.registryDir ?? resolveDefaultRegistryDir(options.cwd);
+export function planAdd(
+  name: string,
+  options: {
+    cwd?: string;
+    registryDir?: string;
+    framework?: TargetFramework;
+    platform?: TargetPlatform;
+    renderer?: string;
+  } = {}
+): AddPlan {
   const cwd = path.resolve(options.cwd ?? process.cwd());
-  const id = resolveArtifactId(registryDir, name);
-  const { manifest, highestTier } = loadManifestFromRegistry(registryDir, id);
-  const framework = options.framework ?? detectFramework(cwd);
-  if (!framework) {
-    throw new Error(
-      'Cannot tell which framework this app uses. Add --framework react, vue, angular or react-native.'
+  const registryDir = options.registryDir ?? resolveDefaultRegistryDir(cwd);
+  const resolved = resolveArtifact(registryDir, name);
+
+  if (resolved.nativeManifest) {
+    const m = resolved.nativeManifest;
+    const fw = options.framework ?? detectFramework(cwd) ?? 'swift';
+    const plat = options.platform ?? (fw === 'kotlin' ? 'android' : 'ios');
+    const impl = m.implementations.find(
+      (i) => i.target.framework === fw && i.target.platform === plat && (!options.renderer || i.target.renderer === options.renderer)
     );
-  }
-
-  const matches = manifest.implementations.filter(
-    (impl) =>
-      impl.target.framework === framework &&
-      (options.platform === undefined || impl.target.platform === options.platform) &&
-      (options.renderer === undefined || impl.target.renderer === options.renderer)
-  );
-
-  const implementation = matches[0];
-  if (!implementation) {
-    const alternatives = manifest.implementations
-      .map(
-        (i) =>
-          `${i.target.framework}/${i.target.platform}${i.target.renderer ? `(${i.target.renderer})` : ''} [${i.maturity}]`
-      )
-      .join(', ');
-    throw new Error(
-      `No implementation of "${id}" supports target ${framework}${options.platform ? `/${options.platform}` : ''}${options.renderer ? ` (${options.renderer})` : ''}. Supported targets: ${alternatives}`
-    );
-  }
-
-  // Validate every declared source & target path before any install action
-  const files = implementation.files ?? [];
-  for (const file of files) {
-    resolveContainedPath(registryDir, file.source, 'source');
-    resolveContainedPath(cwd, file.target, 'target');
-  }
-
-  const requiresNativeRebuild = implementation.nativeCapabilities?.requiresNativeRebuild ?? false;
-  const nativeCapabilities = {
-    required: implementation.nativeCapabilities?.required ?? [],
-    optional: implementation.nativeCapabilities?.optional ?? [],
-    fallback: implementation.nativeCapabilities?.fallback,
-  };
-
-  const dependencies = implementation.dependencies ?? {};
-  const peerDependencies = implementation.peerDependencies ?? {};
-  const packageRef = implementation.package;
-  const packages = { ...(packageRef ? { [packageRef.name]: packageRef.version } : undefined), ...dependencies };
-  const usage =
-    implementation.usage ??
-    (packageRef ? [`import { ... } from '${path.posix.join(packageRef.name, packageRef.subpath ?? '.')}';`] : []);
-
-  const lines: string[] = [
-    `Install Plan: ${manifest.id}@${manifest.version} (${implementation.id})`,
-    `Target: ${implementation.target.framework} / ${implementation.target.platform}${implementation.target.renderer ? ` (${implementation.target.renderer})` : ''}`,
-    `Distribution: ${implementation.distribution} | Maturity: ${implementation.maturity}`,
-    `License: ${manifest.license} | Verification Tier: ${highestTier}`,
-    `Native Rebuild Required: ${requiresNativeRebuild ? 'YES — rebuild native iOS/Android binary' : 'No'}`,
-  ];
-
-  if (nativeCapabilities.required.length > 0) {
-    lines.push(`Required Native Capabilities: ${nativeCapabilities.required.join(', ')}`);
-  }
-  if (nativeCapabilities.optional.length > 0) {
-    lines.push(`Optional Native Capabilities: ${nativeCapabilities.optional.join(', ')}`);
-  }
-  if (nativeCapabilities.fallback) {
-    lines.push(`Fallback Semantics: ${nativeCapabilities.fallback}`);
-  }
-  if (files.length > 0) {
-    lines.push('Target Files:');
-    for (const f of files) {
-      lines.push(`  + ${f.target} (from ${f.source})`);
+    if (!impl) {
+      const supported = m.implementations.map((i) => `${i.target.framework}/${i.target.platform}`).join(', ');
+      throw new Error(`No implementation of "${m.id}" supports ${fw}/${plat}. Supported: ${supported}`);
     }
+    const packages: Record<string, string> = {};
+    if (impl.package) packages[impl.package.name] = impl.package.version;
+    const files = impl.files ?? [];
+    const lines = [
+      `Plan: add ${m.id}@${m.version} (${fw}/${plat}, ${impl.distribution}, ${impl.maturity})`,
+      `License: ${m.license}`,
+      ...(files.length > 0 ? [`Files (${files.length}):`, ...files.map((f) => `  - ${f.target}`)] : []),
+      ...(Object.keys(packages).length > 0 ? [`Packages: ${Object.entries(packages).map(([k, v]) => `${k}@${v}`).join(', ')}`] : []),
+    ];
+    return {
+      id: m.id,
+      version: m.version,
+      license: m.license,
+      distribution: impl.distribution,
+      packages,
+      usage: impl.usage ?? [],
+      files,
+      requiresNativeRebuild: Boolean(impl.nativeCapabilities?.requiresNativeRebuild),
+      missingPeers: {},
+      maturity: impl.maturity,
+      framework: fw,
+      platform: plat,
+      formatted: lines.join('\n'),
+    };
   }
-  if (implementation.package) {
-    const sub = implementation.package.subpath ? ` (subpath: ${implementation.package.subpath})` : '';
-    lines.push(`Package Import: ${implementation.package.name}@${implementation.package.version}${sub}`);
-  }
-  const depKeys = Object.keys(dependencies);
-  if (depKeys.length > 0) {
-    lines.push(`NPM Dependencies: ${depKeys.map((k) => `${k}@${dependencies[k]}`).join(', ')}`);
-  }
-  const peerKeys = Object.keys(peerDependencies);
-  if (peerKeys.length > 0) {
-    lines.push(`Peer Dependencies: ${peerKeys.map((k) => `${k}@${peerDependencies[k]}`).join(', ')}`);
-  }
-  lines.push('Install Scripts: NONE (Monok CLI never executes third-party install scripts)');
 
+  const work = resolved.work!;
+  const framework = (options.framework ?? detectFramework(cwd)) as WorkPlatform | undefined;
+  if (!framework) {
+    throw new Error('Could not detect framework. Pass --framework react|vue|angular|react-native.');
+  }
+  const maturity = work.platforms[framework];
+  if (!maturity) {
+    throw new Error(`"${work.id}" does not support "${framework}". Supported: ${Object.keys(work.platforms).join(', ')}`);
+  }
+  const comp = resolved.component;
+  if (comp && !comp.imports[framework]) {
+    throw new Error(`"${resolved.id}" does not support "${framework}". Supported: ${Object.keys(comp.imports).join(', ')}`);
+  }
+
+  const pkgName = comp?.imports[framework]?.package ?? `@monok-ui/${work.id}`;
+  const packages: Record<string, string> = { [pkgName]: `^${work.version}` };
+  const usage = comp?.imports[framework]
+    ? [
+        `import { ${comp.imports[framework]!.export} } from '${
+          comp.imports[framework]!.subpath === '.'
+            ? pkgName
+            : `${pkgName}/${comp.imports[framework]!.subpath.replace(/^\.\//, '')}`
+        }';`,
+        ...(comp.imports[framework]!.styles ? [`import '${comp.imports[framework]!.styles}';`] : []),
+      ]
+    : [
+        `import { ... } from '${pkgName}/${framework}';`,
+        ...(framework !== 'react-native' ? [`import '${pkgName}/styles.css';`] : []),
+      ];
+
+  const appDeps = readAppDependencies(cwd) ?? {};
+  const missingPeers: Record<string, string> = {};
+  if (framework === 'react') {
+    if (!('react' in appDeps)) missingPeers['react'] = '>=18.0.0';
+    if (!('react-dom' in appDeps)) missingPeers['react-dom'] = '>=18.0.0';
+  } else if (framework === 'vue' && !('vue' in appDeps)) {
+    missingPeers['vue'] = '>=3.5.0';
+  } else if (framework === 'angular' && !('@angular/core' in appDeps)) {
+    missingPeers['@angular/core'] = '>=17.1.0';
+  }
+
+  const platform: TargetPlatform = options.platform ?? (framework === 'react-native' ? 'ios' : 'web');
+  const lines = [
+    `Plan: add ${resolved.id}@${work.version} (${framework}, package, ${maturity})`,
+    `License: ${work.license}`,
+    `Package: ${pkgName}@^${work.version}`,
+    'Usage:',
+    ...usage.map((u) => `  ${u}`),
+  ];
   return {
-    id: manifest.id,
-    name: manifest.name,
-    version: manifest.version,
-    license: manifest.license,
-    verificationTier: highestTier,
-    contractVersion: manifest.behaviorContract?.version,
-    implementation,
-    files,
-    packageRef: implementation.package,
-    dependencies,
-    peerDependencies,
+    id: resolved.id,
+    version: work.version,
+    license: work.license,
+    distribution: 'package',
     packages,
     usage,
-    requiresNativeRebuild,
-    nativeCapabilities,
+    files: [],
+    requiresNativeRebuild: false,
+    missingPeers,
+    maturity,
+    framework,
+    platform,
     formatted: lines.join('\n'),
   };
 }
 
-export interface AddComponentOptions extends PlanAddOptions {
-  dryRun?: boolean;
-  /** Overwrites files that were changed in the app. */
-  yes?: boolean;
-  /** Set to false to leave the packages to the caller. */
-  install?: boolean;
-  /** Runs the package manager. Tests replace it. */
-  runInstall?: (command: string[], cwd: string) => void;
-}
-
-export interface AddComponentResult {
-  plan: InstallImpactPlan;
-  dryRun: boolean;
-  writtenFiles: string[];
-  lockfilePath: string;
-  /** Undefined when there is nothing to install. */
-  installCommand?: string[];
-  /** Peer dependencies the app does not have yet. */
-  missingPeers: Record<string, string>;
-}
-
-function readLockfileOrEmpty(cwd: string): MonokLockfile {
+function readLockfile(cwd: string): MonokLockfile {
   const lockPath = path.join(cwd, 'monok.lock');
   if (!fs.existsSync(lockPath)) {
     return { schemaVersion: '1', entries: {} };
   }
   const parsed: unknown = JSON.parse(fs.readFileSync(lockPath, 'utf8'));
-  const valid = validateLockfile(parsed);
-  if (!valid.ok) {
-    const details = valid.errors.map((e) => `${e.path}: ${e.message}`).join('; ');
-    throw new Error(`Corrupted monok.lock at "${lockPath}": ${details}`);
-  }
-  return valid.value;
+  const validated = validateLockfile(parsed);
+  if (!validated.ok) throw new Error(`Invalid monok.lock: ${validated.errors.map((e) => e.message).join('; ')}`);
+  return validated.value;
 }
 
-export function addComponent(name: string, options: AddComponentOptions = {}): AddComponentResult {
+export function addComponent(
+  name: string,
+  options: {
+    cwd?: string;
+    registryDir?: string;
+    framework?: TargetFramework;
+    platform?: TargetPlatform;
+    renderer?: string;
+    dryRun?: boolean;
+    install?: boolean;
+    runInstall?: (command: string[], cwd: string) => void;
+  } = {}
+): {
+  plan: AddPlan;
+  dryRun: boolean;
+  writtenFiles: string[];
+  installCommand?: string[];
+  missingPeers: Record<string, string>;
+  lockfilePath: string;
+  formatted: string;
+} {
   const cwd = path.resolve(options.cwd ?? process.cwd());
   const registryDir = options.registryDir ?? resolveDefaultRegistryDir(cwd);
-  const plan = planAdd(name, { ...options, cwd, registryDir });
+  const plan = planAdd(name, {
+    cwd,
+    registryDir,
+    framework: options.framework,
+    platform: options.platform,
+    renderer: options.renderer,
+  });
   const lockfilePath = path.join(cwd, 'monok.lock');
   const installCommand =
     Object.keys(plan.packages).length > 0 ? getInstallCommand(cwd, plan.packages) : undefined;
-  const appDependencies = readAppDependencies(cwd);
-  const missingPeers = Object.fromEntries(
-    Object.entries(plan.peerDependencies).filter(([peer]) => !(peer in (appDependencies ?? {})))
-  );
 
   if (options.dryRun) {
     return {
       plan,
       dryRun: true,
       writtenFiles: [],
-      lockfilePath,
       installCommand,
-      missingPeers,
+      missingPeers: plan.missingPeers,
+      lockfilePath,
+      formatted: `${plan.formatted}\n(dry run — nothing changed)`,
     };
   }
 
-  // Check everything first, so that a problem leaves the app as it was.
-  const pending: Array<{ target: string; absolute: string; contents: Buffer }> = [];
-  for (const file of plan.files) {
-    const srcAbs = resolveContainedPath(registryDir, file.source, 'source');
-    const absolute = resolveContainedPath(cwd, file.target, 'target');
-    if (!fs.existsSync(srcAbs)) {
-      throw new Error(`Registry source file missing: "${srcAbs}".`);
+  const writtenFiles: string[] = [];
+  const fileHashes: Record<string, { sha256: string }> = {};
+
+  if (plan.distribution === 'source' && plan.files.length > 0) {
+    for (const file of plan.files) {
+      const repoRoot = path.resolve(registryDir, '..');
+      const srcInReg = path.resolve(registryDir, file.source);
+      const srcInRepo = path.resolve(repoRoot, file.source);
+      const src = fs.existsSync(srcInReg) ? srcInReg : fs.existsSync(srcInRepo) ? srcInRepo : null;
+      if (!src) throw new Error(`Source file missing for "${file.source}".`);
+      const buf = fs.readFileSync(src);
+      const digest = sha256Buffer(buf);
+      if (file.sha256 && file.sha256 !== digest) {
+        throw new Error(`SHA-256 mismatch for "${file.source}"`);
+      }
+      const dest = resolveContainedPath(cwd, file.target, 'target');
+      fs.mkdirSync(path.dirname(dest), { recursive: true });
+      fs.writeFileSync(dest, buf);
+      writtenFiles.push(file.target);
+      fileHashes[file.target] = { sha256: digest };
     }
-    const contents = fs.readFileSync(srcAbs);
-    const actualHash = sha256Buffer(contents);
-    if (file.sha256 && file.sha256 !== actualHash) {
-      throw new Error(`SHA-256 mismatch for "${file.source}": expected ${file.sha256}, computed ${actualHash}.`);
-    }
-    if (!options.yes && fs.existsSync(absolute) && !fs.readFileSync(absolute).equals(contents)) {
-      throw new Error(`"${file.target}" already exists with other content. Add --yes to overwrite it.`);
-    }
-    pending.push({ target: file.target, absolute, contents });
   }
 
   if (installCommand && options.install !== false) {
-    if (!appDependencies) {
-      throw new Error(`No package.json in "${cwd}". Run this in the folder of your app.`);
+    if (!hasInstalledPackages(cwd)) {
+      throw new Error(
+        'Install the dependencies of your app first (node_modules is missing). Monok runs installs with --ignore-scripts.'
+      );
     }
-    // Install scripts stay off, so a first install of the whole app must not happen here.
-    if (Object.keys(appDependencies).length > 0 && !hasInstalledPackages(cwd)) {
-      throw new Error('Install the dependencies of your app first, then run this again.');
-    }
-    (options.runInstall ?? runInstall)(installCommand, cwd);
+    const exec = options.runInstall ?? runInstall;
+    exec(installCommand, cwd);
   }
 
-  const fileRecords: Record<string, { sha256: string }> = {};
-  const writtenFiles: string[] = [];
-  for (const { target, absolute, contents } of pending) {
-    fs.mkdirSync(path.dirname(absolute), { recursive: true });
-    fs.writeFileSync(absolute, contents);
-    fileRecords[target] = { sha256: sha256Buffer(contents) };
-    writtenFiles.push(target);
-  }
-
-  const integritySeed =
-    Object.keys(fileRecords).length > 0
-      ? Object.entries(fileRecords)
-          .sort(([a], [b]) => a.localeCompare(b))
-          .map(([rel, rec]) => `${rel}:${rec.sha256}`)
-          .join('\n')
-      : `${plan.id}@${plan.version}:${plan.implementation.id}:${plan.packageRef?.name ?? ''}`;
-  const integrity = `sha256-${sha256String(integritySeed)}`;
-
-  const lock = readLockfileOrEmpty(cwd);
+  const lock = readLockfile(cwd);
   lock.entries[plan.id] = {
     id: plan.id,
-    implementationId: plan.implementation.id,
+    implementationId: `${plan.framework}-${plan.platform}`,
     version: plan.version,
     installedAt: new Date().toISOString(),
-    target: plan.implementation.target,
-    ...(plan.contractVersion ? { contractVersion: plan.contractVersion } : {}),
-    distribution: plan.implementation.distribution,
-    integrity,
-    files: fileRecords,
+    target: { framework: plan.framework, platform: plan.platform },
+    distribution: plan.distribution,
+    integrity: `sha256-${sha256String(JSON.stringify(plan.packages) + JSON.stringify(fileHashes))}`,
+    files: fileHashes,
   };
+  fs.writeFileSync(lockfilePath, JSON.stringify(lock, null, 2) + '\n', 'utf8');
 
-  const verifiedLock = validateLockfile(lock);
-  if (!verifiedLock.ok) {
-    throw new Error(`Internal lockfile validation error: ${JSON.stringify(verifiedLock.errors)}`);
-  }
-
-  fs.mkdirSync(cwd, { recursive: true });
-  fs.writeFileSync(lockfilePath, `${JSON.stringify(lock, null, 2)}\n`, 'utf8');
-
+  const lines = [
+    plan.formatted,
+    ...(writtenFiles.length > 0 ? [`Copied ${writtenFiles.length} file(s).`] : []),
+    `Updated ${lockfilePath}`,
+  ];
   return {
     plan,
     dryRun: false,
     writtenFiles,
-    lockfilePath,
     installCommand,
-    missingPeers,
+    missingPeers: plan.missingPeers,
+    lockfilePath,
+    formatted: lines.join('\n'),
   };
 }
 
-export type FileStatusState = 'clean' | 'modified' | 'missing';
-
-export interface FileStatusItem {
-  artifactId: string;
-  version: string;
-  file: string;
-  state: FileStatusState;
-  expectedSha256: string;
-  actualSha256?: string;
-}
-
-export interface ProjectStatusResult {
-  lockfileFound: boolean;
-  entriesCount: number;
-  files: FileStatusItem[];
-  hasModifications: boolean;
-  formatted: string;
-}
-
-export function getProjectStatus(options: { cwd?: string } = {}): ProjectStatusResult {
+export function initProject(options: {
+  framework: TargetFramework;
+  platform: TargetPlatform;
+  defaultDesignPack?: string;
+  cwd?: string;
+}): { configPath: string; formatted: string } {
   const cwd = path.resolve(options.cwd ?? process.cwd());
-  const lockPath = path.join(cwd, 'monok.lock');
-
-  if (!fs.existsSync(lockPath)) {
-    return {
-      lockfileFound: false,
-      entriesCount: 0,
-      files: [],
-      hasModifications: false,
-      formatted: 'No monok.lock found in project directory.',
-    };
-  }
-
-  const lock = readLockfileOrEmpty(cwd);
-  const files: FileStatusItem[] = [];
-
-  for (const entry of Object.values(lock.entries)) {
-    for (const [relPath, rec] of Object.entries(entry.files)) {
-      const abs = resolveContainedPath(cwd, relPath, 'lockfile entry');
-      if (!fs.existsSync(abs)) {
-        files.push({
-          artifactId: entry.id,
-          version: entry.version,
-          file: relPath,
-          state: 'missing',
-          expectedSha256: rec.sha256,
-        });
-      } else {
-        const actualSha256 = sha256Buffer(fs.readFileSync(abs));
-        files.push({
-          artifactId: entry.id,
-          version: entry.version,
-          file: relPath,
-          state: actualSha256 === rec.sha256 ? 'clean' : 'modified',
-          expectedSha256: rec.sha256,
-          actualSha256,
-        });
-      }
-    }
-  }
-
-  const hasModifications = files.some((f) => f.state !== 'clean');
-  const lines: string[] = [
-    `Monok Project Status (${Object.keys(lock.entries).length} installed artifact(s), ${files.length} tracked file(s)):`,
-  ];
-  for (const f of files) {
-    lines.push(`  [${f.state.toUpperCase().padEnd(8)}] ${f.file} (${f.artifactId}@${f.version})`);
-  }
-  if (files.length === 0) {
-    lines.push('  (No copied source files tracked; only package references installed.)');
-  }
-
-  return {
-    lockfileFound: true,
-    entriesCount: Object.keys(lock.entries).length,
-    files,
-    hasModifications,
-    formatted: lines.join('\n'),
+  const configPath = path.join(cwd, 'monok.json');
+  const config = {
+    schemaVersion: '1' as const,
+    framework: options.framework,
+    platform: options.platform,
+    ...(options.defaultDesignPack ? { defaultDesignPack: options.defaultDesignPack } : {}),
+    paths: { components: 'src/components/monok' },
   };
+  fs.writeFileSync(configPath, JSON.stringify(config, null, 2) + '\n', 'utf8');
+  return { configPath, formatted: `Wrote ${configPath}` };
 }
 
-export interface ProjectDiffResult extends ProjectStatusResult {
-  changedFiles: FileStatusItem[];
-}
-
-export function diffProject(options: { cwd?: string } = {}): ProjectDiffResult {
-  const status = getProjectStatus(options);
-  const changedFiles = status.files.filter((f) => f.state !== 'clean');
-
-  const lines: string[] = [];
-  if (!status.lockfileFound) {
-    lines.push(status.formatted);
-  } else if (changedFiles.length === 0) {
-    lines.push('All tracked Monok files match monok.lock original SHA-256 digests (clean).');
-  } else {
-    lines.push(`Detected ${changedFiles.length} locally changed or missing Monok file(s):`);
-    for (const f of changedFiles) {
-      if (f.state === 'missing') {
-        lines.push(`  [MISSING ] ${f.file} (expected sha256=${f.expectedSha256.slice(0, 12)}...)`);
-      } else {
-        lines.push(
-          `  [MODIFIED] ${f.file} (locked=${f.expectedSha256.slice(0, 12)}... current=${(f.actualSha256 ?? '').slice(0, 12)}...)`
-        );
-      }
-    }
-  }
-
-  return {
-    ...status,
-    changedFiles,
-    formatted: lines.join('\n'),
-  };
-}
-
-export interface RegistryStatsResult {
-  totalArtifacts: number;
-  totalImplementations: number;
-  communityTemplates: number;
-  byKind: Record<string, number>;
-  byDesignPack: Record<string, number>;
-  byTarget: Record<string, number>;
-  byMaturity: Record<string, number>;
+export function getProjectStatus(options: { cwd?: string } = {}): {
+  entries: Array<{ id: string; version: string; distribution: string; target: string }>;
   formatted: string;
+} {
+  const cwd = path.resolve(options.cwd ?? process.cwd());
+  const lock = readLockfile(cwd);
+  const entries = Object.values(lock.entries).map((e) => ({
+    id: e.id,
+    version: e.version,
+    distribution: e.distribution,
+    target: `${e.target.framework}/${e.target.platform}`,
+  }));
+  const formatted =
+    entries.length === 0
+      ? 'No Monok artifacts recorded in monok.lock.'
+      : ['Installed Monok artifacts:', ...entries.map((e) => `  - ${e.id}@${e.version} (${e.distribution}, ${e.target})`)].join('\n');
+  return { entries, formatted };
 }
 
-export function getRegistryStats(options: { registryDir?: string; cwd?: string } = {}): RegistryStatsResult {
-  const registryDir = options.registryDir ?? resolveDefaultRegistryDir(options.cwd);
-  const manifestsDir = path.join(registryDir, 'manifests');
-  const byKind: Record<string, number> = {};
-  const byDesignPack: Record<string, number> = {};
-  const byTarget: Record<string, number> = {};
-  const byMaturity: Record<string, number> = {};
-  let totalArtifacts = 0;
-  let totalImplementations = 0;
-  let communityTemplates = 0;
-
-  for (const file of fs.readdirSync(manifestsDir).sort()) {
-    if (!file.endsWith('.json')) continue;
-    const raw = JSON.parse(fs.readFileSync(path.join(manifestsDir, file), 'utf8')) as {
-      id?: string;
-      kind?: string;
-      designPack?: string;
-      implementations?: Array<{
-        maturity?: string;
-        target?: { framework?: string; platform?: string };
-      }>;
-    };
-    totalArtifacts += 1;
-    if (raw.id?.startsWith('@community/')) communityTemplates += 1;
-    const kind = raw.kind ?? 'unknown';
-    byKind[kind] = (byKind[kind] ?? 0) + 1;
-    const pack = raw.designPack ?? 'none';
-    byDesignPack[pack] = (byDesignPack[pack] ?? 0) + 1;
-
-    for (const impl of raw.implementations ?? []) {
-      totalImplementations += 1;
-      const targetKey = `${impl.target?.framework ?? 'unknown'}/${impl.target?.platform ?? 'unknown'}`;
-      byTarget[targetKey] = (byTarget[targetKey] ?? 0) + 1;
-      const maturity = impl.maturity ?? 'unknown';
-      byMaturity[maturity] = (byMaturity[maturity] ?? 0) + 1;
+export function getRegistryStats(options: { registryDir?: string } = {}): {
+  totalWorks: number;
+  totalStyles: number;
+  totalFeatureComponents: number;
+  totalComponents: number;
+  totalNativeServices: number;
+  byPlatform: Record<string, number>;
+  formatted: string;
+} {
+  const registryDir = options.registryDir ?? resolveDefaultRegistryDir();
+  const index = loadRegistryIndex(registryDir);
+  const totalStyles = index.works.filter((w) => w.kind === 'style').length;
+  const totalFeatureComponents = index.works.filter((w) => w.kind === 'component').length;
+  const totalComponents = index.works.reduce((sum, w) => sum + w.components.length, 0);
+  const byPlatform: Record<string, number> = {};
+  for (const work of index.works) {
+    for (const comp of work.components) {
+      for (const p of Object.keys(comp.imports)) {
+        byPlatform[p] = (byPlatform[p] ?? 0) + 1;
+      }
     }
   }
-
-  const formatMap = (m: Record<string, number>) =>
-    Object.entries(m)
-      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-      .map(([k, v]) => `  - ${k}: ${v}`);
-
   const formatted = [
-    `Monok UI Marketplace Stats (${totalArtifacts} artifacts, ${totalImplementations} target impls, ${communityTemplates} community templates)`,
-    'By Kind:',
-    ...formatMap(byKind),
-    'By Design Pack:',
-    ...formatMap(byDesignPack),
-    'By Target:',
-    ...formatMap(byTarget),
-    'By Maturity:',
-    ...formatMap(byMaturity),
+    'Monok UI Marketplace Stats',
+    `  Works: ${index.works.length} (${totalStyles} styles, ${totalFeatureComponents} feature components)`,
+    `  Components: ${totalComponents}`,
+    `  Native services: ${index.nativeServices.length}`,
+    `  By platform: ${Object.entries(byPlatform).map(([k, v]) => `${k}=${v}`).join(', ')}`,
   ].join('\n');
-
   return {
-    totalArtifacts,
-    totalImplementations,
-    communityTemplates,
-    byKind,
-    byDesignPack,
-    byTarget,
-    byMaturity,
+    totalWorks: index.works.length,
+    totalStyles,
+    totalFeatureComponents,
+    totalComponents,
+    totalNativeServices: index.nativeServices.length,
+    byPlatform,
     formatted,
   };
+}
+
+export function doctorProject(options: { cwd?: string; registryDir?: string } = {}): {
+  ok: boolean;
+  checks: Array<{ name: string; ok: boolean; detail: string }>;
+  formatted: string;
+} {
+  const cwd = path.resolve(options.cwd ?? process.cwd());
+  const registryDir = options.registryDir ?? resolveDefaultRegistryDir(cwd);
+  const checks: Array<{ name: string; ok: boolean; detail: string }> = [];
+
+  try {
+    const idx = loadRegistryIndex(registryDir);
+    checks.push({ name: 'registry', ok: true, detail: `Valid v${idx.schemaVersion} (${idx.works.length} works)` });
+  } catch (err) {
+    checks.push({ name: 'registry', ok: false, detail: err instanceof Error ? err.message : String(err) });
+  }
+
+  const fw = detectFramework(cwd);
+  checks.push({ name: 'framework', ok: Boolean(fw), detail: fw ?? 'Not detected (pass --framework)' });
+
+  const hasNodeModules = hasInstalledPackages(cwd);
+  checks.push({ name: 'dependencies', ok: hasNodeModules, detail: hasNodeModules ? 'Found node_modules' : 'Missing node_modules' });
+
+  const ok = checks.every((c) => c.ok);
+  const formatted = checks.map((c) => `[${c.ok ? 'OK' : 'WARN'}] ${c.name}: ${c.detail}`).join('\n');
+  return { ok, checks, formatted };
 }

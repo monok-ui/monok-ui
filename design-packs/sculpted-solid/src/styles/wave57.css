@@ -1,8 +1,0 @@
-/* Sculpted Solid — Wave 57: FileSizeLabel & StorageQuotaSummary (47 CSS modules, zero-blur, RTL logical CSS, forced-colors) */
-
-[data-mk-design="solid"] [data-scope="file-size"][data-part="root"] {
-  font-variant-numeric: tabular-nums;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--mk-solid-fg-secondary, #555e70);
-}

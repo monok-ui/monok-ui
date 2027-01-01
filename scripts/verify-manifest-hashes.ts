@@ -20,54 +20,43 @@ interface ManifestJson {
 }
 
 /**
- * Gate 6: Verifies every manifest `files[].source` resolves on disk and every
- * declared `sha256` digest matches the exact file contents.
+ * Gate 6: Verifies every source-distributed manifest entry (`native/manifest.json`)
+ * resolves on disk and matches any declared SHA-256 digest.
  */
 export function runVerifyManifestHashes(rootDir: string = process.cwd()): CheckResult {
-  const registryDir = path.join(rootDir, 'registry');
-  const manifestsDir = path.join(registryDir, 'manifests');
   const diagnostics: Diagnostic[] = [];
   let checkedCount = 0;
 
-  if (!fs.existsSync(manifestsDir)) {
+  const nativeManifestPath = path.join(rootDir, 'native', 'manifest.json');
+  if (!fs.existsSync(nativeManifestPath)) {
     return {
       name: 'verify-manifest-hashes',
       passed: false,
       checkedCount: 0,
-      diagnostics: [{ file: 'registry/manifests', message: 'Missing manifests directory' }],
+      diagnostics: [{ file: 'native/manifest.json', message: 'Missing native/manifest.json' }],
     };
   }
 
-  for (const file of fs.readdirSync(manifestsDir).sort()) {
-    if (!file.endsWith('.json')) continue;
-    const relManifest = `registry/manifests/${file}`;
-    const manifest = JSON.parse(fs.readFileSync(path.join(manifestsDir, file), 'utf8')) as ManifestJson;
-
-    for (const impl of manifest.implementations ?? []) {
-      for (const entry of impl.files ?? []) {
-        if (!entry.source) continue;
-        checkedCount += 1;
-
-        const inRegistry = path.join(registryDir, entry.source);
-        const inRoot = path.join(rootDir, entry.source);
-        const resolved = fs.existsSync(inRegistry) ? inRegistry : fs.existsSync(inRoot) ? inRoot : null;
-
-        if (!resolved) {
+  const manifest = JSON.parse(fs.readFileSync(nativeManifestPath, 'utf8')) as ManifestJson;
+  for (const impl of manifest.implementations ?? []) {
+    for (const entry of impl.files ?? []) {
+      if (!entry.source) continue;
+      checkedCount += 1;
+      const resolved = path.join(rootDir, entry.source);
+      if (!fs.existsSync(resolved)) {
+        diagnostics.push({
+          file: 'native/manifest.json',
+          message: `${impl.id ?? 'impl'}: missing source file "${entry.source}"`,
+        });
+        continue;
+      }
+      if (entry.sha256) {
+        const actual = crypto.createHash('sha256').update(fs.readFileSync(resolved)).digest('hex');
+        if (actual !== entry.sha256) {
           diagnostics.push({
-            file: relManifest,
-            message: `${impl.id ?? 'impl'}: missing source file "${entry.source}"`,
+            file: 'native/manifest.json',
+            message: `${impl.id ?? 'impl'}: sha256 mismatch for "${entry.source}"`,
           });
-          continue;
-        }
-
-        if (entry.sha256) {
-          const actual = crypto.createHash('sha256').update(fs.readFileSync(resolved)).digest('hex');
-          if (actual !== entry.sha256) {
-            diagnostics.push({
-              file: relManifest,
-              message: `${impl.id ?? 'impl'}: sha256 mismatch for "${entry.source}" (expected ${entry.sha256}, actual ${actual})`,
-            });
-          }
         }
       }
     }
@@ -90,7 +79,7 @@ function isMainModule(): boolean {
 if (isMainModule()) {
   const res = runVerifyManifestHashes(process.cwd());
   if (!res.passed) {
-    console.error(`[FAIL] ${res.name}: ${res.diagnostics.length} issue(s) (${res.checkedCount} checked)`);
+    console.error(`[FAIL] ${res.name}: ${res.diagnostics.length} issue(s)`);
     for (const d of res.diagnostics) console.error(`  - ${d.file}: ${d.message}`);
     process.exit(1);
   }
