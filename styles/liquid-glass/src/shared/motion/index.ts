@@ -12,7 +12,7 @@ import { holdSlider } from './slider.js';
 import { reducedMotion } from './spring.js';
 import { holdSwitch } from './switch.js';
 
-const glass = '[data-mk-design="glass"]';
+const glass = '.mk-glass';
 const off = ':disabled, [aria-disabled="true"], [data-disabled="true"]';
 const part = (scope: string, name: string) => `[data-scope="${scope}"][data-part="${name}"]`;
 
@@ -50,7 +50,7 @@ const lists: readonly (readonly [list: string, kind: SelectionKind])[] = [
   ],
 ];
 
-const inGlass = (element: Element) => element.closest('[data-mk-design]')?.matches(glass) ?? false;
+const inGlass = (element: Element) => Boolean(element.closest(glass));
 
 function onPointerDown(event: PointerEvent): void {
   if (event.button !== 0 || !event.isPrimary || !(event.target instanceof Element) || !inGlass(event.target)) return;

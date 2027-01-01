@@ -19,6 +19,7 @@ import {
 } from '@angular/core';
 import { connectList, connectListItem, connectScrollEdge, connectSidebar, SCROLL_EDGE_LAYERS, SIDEBAR_OVERLAY_QUERY, type PopupOptions } from '@monok-ui/dom';
 import { createPartBinding } from './directives.js';
+import { injectTheme } from './theme.js';
 import { AfterRenderDirective, Icon, PartDirective, PopupDirective, SlotDirective } from './directives.js';
 
 let sequence = 0;
@@ -123,7 +124,7 @@ export class ListItem implements OnDestroy {
   @Output() readonly press = new EventEmitter<void>();
 
   @ContentChildren(SlotDirective) private slots?: QueryList<SlotDirective>;
-  private readonly binding = createPartBinding(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement);
+  private readonly binding = createPartBinding(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement, injectTheme());
 
   protected readonly parts = () =>
     connectListItem(

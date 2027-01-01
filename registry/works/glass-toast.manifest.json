@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/glass-toast",
+  "name": "Liquid Glass Toast",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "ai": {
+    "summary": "Non-blocking floating toast queue and viewport backed by @monok-ui/core ToastQueueMachine with info, success, and error tones, auto-dismiss timers, and manual close controls.",
+    "useWhen": [
+      "Brief transient confirmations after copying, saving, uploading, or queueing background actions",
+      "Non-blocking error notifications that should not interrupt the user's current task"
+    ],
+    "avoidWhen": [
+      "Destructive confirmations requiring explicit user decision (use @monok/solid-sheet or Dialog)",
+      "Persistent inline form validation messages (use @monok/solid-input description state)"
+    ],
+    "composition": [
+      "Trigger from @monok/solid-button async completion callbacks or @monok/solid-command-palette actions"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/liquid-glass",
+        "version": "^0.1.0",
+        "subpath": "./react/toast"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
+      },
+      "usage": [
+        "import { Toaster } from '@monok-ui/liquid-glass/react/toast';",
+        "import '@monok-ui/liquid-glass/styles.css';"
+      ]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/liquid-glass",
+        "version": "^0.1.0",
+        "subpath": "./vue/toast"
+      },
+      "peerDependencies": {
+        "vue": ">=3.5.0"
+      },
+      "usage": [
+        "import { Toaster } from '@monok-ui/liquid-glass/vue/toast';",
+        "import '@monok-ui/liquid-glass/styles.css';"
+      ]
+    },
+    {
+      "id": "angular-web",
+      "target": {
+        "framework": "angular",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/liquid-glass",
+        "version": "^0.1.0",
+        "subpath": "./angular/toast"
+      },
+      "peerDependencies": {
+        "@angular/common": ">=17.1.0",
+        "@angular/core": ">=17.1.0",
+        "@angular/forms": ">=17.1.0"
+      },
+      "usage": [
+        "import { Toaster } from '@monok-ui/liquid-glass/angular/toast';",
+        "import '@monok-ui/liquid-glass/styles.css';"
+      ]
+    },
+    {
+      "id": "react-native-ios",
+      "target": {
+        "framework": "react-native",
+        "platform": "ios"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/liquid-glass",
+        "version": "^0.1.0",
+        "subpath": "./react-native/toast"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-native": ">=0.79.0"
+      },
+      "usage": [
+        "import { Toaster } from '@monok-ui/liquid-glass/react-native/toast';"
+      ]
+    },
+    {
+      "id": "react-native-android",
+      "target": {
+        "framework": "react-native",
+        "platform": "android"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/liquid-glass",
+        "version": "^0.1.0",
+        "subpath": "./react-native/toast"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-native": ">=0.79.0"
+      },
+      "usage": [
+        "import { Toaster } from '@monok-ui/liquid-glass/react-native/toast';"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/glass-list",
+  "name": "Liquid Glass List",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "ai": {
+    "summary": "Rows on a card with icons, values, links and controls, as in the settings of a phone.",
+    "useWhen": [
+      "Settings, menus of pages, and short lists of things"
+    ],
+    "avoidWhen": [
+      "Comparing items by several properties. Use a table"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/liquid-glass",
+        "version": "^0.1.0",
+        "subpath": "./react/list"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
+      },
+      "usage": [
+        "import { List } from '@monok-ui/liquid-glass/react/list';",
+        "import '@monok-ui/liquid-glass/styles.css';"
+      ]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/liquid-glass",
+        "version": "^0.1.0",
+        "subpath": "./vue/list"
+      },
+      "peerDependencies": {
+        "vue": ">=3.5.0"
+      },
+      "usage": [
+        "import { List } from '@monok-ui/liquid-glass/vue/list';",
+        "import '@monok-ui/liquid-glass/styles.css';"
+      ]
+    },
+    {
+      "id": "angular-web",
+      "target": {
+        "framework": "angular",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/liquid-glass",
+        "version": "^0.1.0",
+        "subpath": "./angular/list"
+      },
+      "peerDependencies": {
+        "@angular/common": ">=17.1.0",
+        "@angular/core": ">=17.1.0",
+        "@angular/forms": ">=17.1.0"
+      },
+      "usage": [
+        "import { List } from '@monok-ui/liquid-glass/angular/list';",
+        "import '@monok-ui/liquid-glass/styles.css';"
+      ]
+    },
+    {
+      "id": "react-native-ios",
+      "target": {
+        "framework": "react-native",
+        "platform": "ios"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/liquid-glass",
+        "version": "^0.1.0",
+        "subpath": "./react-native/list"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-native": ">=0.79.0"
+      },
+      "usage": [
+        "import { List } from '@monok-ui/liquid-glass/react-native/list';"
+      ]
+    },
+    {
+      "id": "react-native-android",
+      "target": {
+        "framework": "react-native",
+        "platform": "android"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/liquid-glass",
+        "version": "^0.1.0",
+        "subpath": "./react-native/list"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-native": ">=0.79.0"
+      },
+      "usage": [
+        "import { List } from '@monok-ui/liquid-glass/react-native/list';"
+      ]
+    }
+  ]
+}

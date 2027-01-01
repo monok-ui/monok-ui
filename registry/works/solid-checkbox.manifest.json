@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-checkbox",
+  "name": "Sculpted Solid Checkbox",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "ai": {
+    "summary": "Tactile inset-groove checkbox supporting checked, unchecked, and indeterminate states with strict controlled/uncontrolled semantics, Angular ControlValueAccessor support, and WCAG ARIA tri-state behavior.",
+    "useWhen": [
+      "Multi-option selections, consent agreements, or bulk-selection rows requiring indeterminate state",
+      "Cross-framework forms needing identical tri-state semantics across React, Vue, Angular, and React Native"
+    ],
+    "avoidWhen": [
+      "Immediate binary on/off system settings toggles (use @monok/solid-switch)",
+      "Mutually exclusive choices within a single group (use SegmentedControl or RadioGroup)"
+    ],
+    "composition": [
+      "Place inside @monok/solid-card ListGroup rows for clean preference panels",
+      "Pair with @monok/solid-button for explicit form submission flows"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/sculpted-solid",
+        "version": "^0.1.0",
+        "subpath": "./react/checkbox"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
+      },
+      "usage": [
+        "import { Checkbox } from '@monok-ui/sculpted-solid/react/checkbox';",
+        "import '@monok-ui/sculpted-solid/styles.css';"
+      ]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/sculpted-solid",
+        "version": "^0.1.0",
+        "subpath": "./vue/checkbox"
+      },
+      "peerDependencies": {
+        "vue": ">=3.5.0"
+      },
+      "usage": [
+        "import { Checkbox } from '@monok-ui/sculpted-solid/vue/checkbox';",
+        "import '@monok-ui/sculpted-solid/styles.css';"
+      ]
+    },
+    {
+      "id": "angular-web",
+      "target": {
+        "framework": "angular",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/sculpted-solid",
+        "version": "^0.1.0",
+        "subpath": "./angular/checkbox"
+      },
+      "peerDependencies": {
+        "@angular/common": ">=17.1.0",
+        "@angular/core": ">=17.1.0",
+        "@angular/forms": ">=17.1.0"
+      },
+      "usage": [
+        "import { Checkbox } from '@monok-ui/sculpted-solid/angular/checkbox';",
+        "import '@monok-ui/sculpted-solid/styles.css';"
+      ]
+    },
+    {
+      "id": "react-native-ios",
+      "target": {
+        "framework": "react-native",
+        "platform": "ios"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/sculpted-solid",
+        "version": "^0.1.0",
+        "subpath": "./react-native/checkbox"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-native": ">=0.79.0"
+      },
+      "usage": [
+        "import { Checkbox } from '@monok-ui/sculpted-solid/react-native/checkbox';"
+      ]
+    },
+    {
+      "id": "react-native-android",
+      "target": {
+        "framework": "react-native",
+        "platform": "android"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/sculpted-solid",
+        "version": "^0.1.0",
+        "subpath": "./react-native/checkbox"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-native": ">=0.79.0"
+      },
+      "usage": [
+        "import { Checkbox } from '@monok-ui/sculpted-solid/react-native/checkbox';"
+      ]
+    }
+  ]
+}

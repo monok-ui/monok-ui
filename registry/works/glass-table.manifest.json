@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/glass-table",
+  "name": "Liquid Glass Table",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "ai": {
+    "summary": "Rows and columns with sorting, selection, and states for loading and no rows.",
+    "useWhen": [
+      "Comparing items by the same properties"
+    ],
+    "avoidWhen": [
+      "A list with one property per item",
+      "Thousands of rows at once, because it has no virtual scrolling"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/liquid-glass",
+        "version": "^0.1.0",
+        "subpath": "./react/table"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
+      },
+      "usage": [
+        "import { Table } from '@monok-ui/liquid-glass/react/table';",
+        "import '@monok-ui/liquid-glass/styles.css';"
+      ]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/liquid-glass",
+        "version": "^0.1.0",
+        "subpath": "./vue/table"
+      },
+      "peerDependencies": {
+        "vue": ">=3.5.0"
+      },
+      "usage": [
+        "import { Table } from '@monok-ui/liquid-glass/vue/table';",
+        "import '@monok-ui/liquid-glass/styles.css';"
+      ]
+    },
+    {
+      "id": "angular-web",
+      "target": {
+        "framework": "angular",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/liquid-glass",
+        "version": "^0.1.0",
+        "subpath": "./angular/table"
+      },
+      "peerDependencies": {
+        "@angular/common": ">=17.1.0",
+        "@angular/core": ">=17.1.0",
+        "@angular/forms": ">=17.1.0"
+      },
+      "usage": [
+        "import { Table } from '@monok-ui/liquid-glass/angular/table';",
+        "import '@monok-ui/liquid-glass/styles.css';"
+      ]
+    },
+    {
+      "id": "react-native-ios",
+      "target": {
+        "framework": "react-native",
+        "platform": "ios"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/liquid-glass",
+        "version": "^0.1.0",
+        "subpath": "./react-native/table"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-native": ">=0.79.0"
+      },
+      "usage": [
+        "import { Table } from '@monok-ui/liquid-glass/react-native/table';"
+      ]
+    },
+    {
+      "id": "react-native-android",
+      "target": {
+        "framework": "react-native",
+        "platform": "android"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/liquid-glass",
+        "version": "^0.1.0",
+        "subpath": "./react-native/table"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-native": ">=0.79.0"
+      },
+      "usage": [
+        "import { Table } from '@monok-ui/liquid-glass/react-native/table';"
+      ]
+    }
+  ]
+}

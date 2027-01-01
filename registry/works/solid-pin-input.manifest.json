@@ -1,0 +1,129 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-pin-input",
+  "name": "Sculpted Solid PinInput",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "ai": {
+    "summary": "Field for a short code. One real input lies over the cells, so autofill from a text message, paste and screen readers work.",
+    "useWhen": [
+      "One-time codes and PINs of a fixed length"
+    ],
+    "avoidWhen": [
+      "Passwords or codes without a fixed length (use @monok/solid-input)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/sculpted-solid",
+        "version": "^0.1.0",
+        "subpath": "./react/pin-input"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
+      },
+      "usage": [
+        "import { PinInput } from '@monok-ui/sculpted-solid/react/pin-input';",
+        "import '@monok-ui/sculpted-solid/styles.css';"
+      ]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/sculpted-solid",
+        "version": "^0.1.0",
+        "subpath": "./vue/pin-input"
+      },
+      "peerDependencies": {
+        "vue": ">=3.5.0"
+      },
+      "usage": [
+        "import { PinInput } from '@monok-ui/sculpted-solid/vue/pin-input';",
+        "import '@monok-ui/sculpted-solid/styles.css';"
+      ]
+    },
+    {
+      "id": "angular-web",
+      "target": {
+        "framework": "angular",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/sculpted-solid",
+        "version": "^0.1.0",
+        "subpath": "./angular/pin-input"
+      },
+      "peerDependencies": {
+        "@angular/common": ">=17.1.0",
+        "@angular/core": ">=17.1.0",
+        "@angular/forms": ">=17.1.0"
+      },
+      "usage": [
+        "import { PinInput } from '@monok-ui/sculpted-solid/angular/pin-input';",
+        "import '@monok-ui/sculpted-solid/styles.css';"
+      ]
+    },
+    {
+      "id": "react-native-ios",
+      "target": {
+        "framework": "react-native",
+        "platform": "ios"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/sculpted-solid",
+        "version": "^0.1.0",
+        "subpath": "./react-native/pin-input"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-native": ">=0.79.0"
+      },
+      "usage": [
+        "import { PinInput } from '@monok-ui/sculpted-solid/react-native/pin-input';"
+      ]
+    },
+    {
+      "id": "react-native-android",
+      "target": {
+        "framework": "react-native",
+        "platform": "android"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/sculpted-solid",
+        "version": "^0.1.0",
+        "subpath": "./react-native/pin-input"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-native": ">=0.79.0"
+      },
+      "usage": [
+        "import { PinInput } from '@monok-ui/sculpted-solid/react-native/pin-input';"
+      ]
+    }
+  ]
+}

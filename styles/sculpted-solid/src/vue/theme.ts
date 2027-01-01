@@ -87,7 +87,7 @@ export function toPartProps(
   const partName = part.attrs['data-part'];
   const scopeStr = typeof scope === 'string' ? scope : undefined;
   const partStr = typeof partName === 'string' ? partName : undefined;
-  const isRoot = forceRoot || partStr === 'root' || partStr === 'trigger';
+  const isRoot = forceRoot || (theme !== undefined && (partStr === 'root' || partStr === 'trigger'));
   const classes: string[] = [];
   if (isRoot) classes.push('mk-solid');
   if (scopeStr) classes.push(partClass(scopeStr, partStr));

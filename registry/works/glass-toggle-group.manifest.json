@@ -1,0 +1,129 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/glass-toggle-group",
+  "name": "Liquid Glass ToggleGroup",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "ai": {
+    "summary": "Row of buttons that stay pressed, one or several at a time.",
+    "useWhen": [
+      "Text formatting, alignment and view options that apply right away"
+    ],
+    "avoidWhen": [
+      "A choice inside a form (use @monok/solid-radio-group or @monok/solid-checkbox)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/liquid-glass",
+        "version": "^0.1.0",
+        "subpath": "./react/toggle-group"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
+      },
+      "usage": [
+        "import { ToggleGroup } from '@monok-ui/liquid-glass/react/toggle-group';",
+        "import '@monok-ui/liquid-glass/styles.css';"
+      ]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/liquid-glass",
+        "version": "^0.1.0",
+        "subpath": "./vue/toggle-group"
+      },
+      "peerDependencies": {
+        "vue": ">=3.5.0"
+      },
+      "usage": [
+        "import { ToggleGroup } from '@monok-ui/liquid-glass/vue/toggle-group';",
+        "import '@monok-ui/liquid-glass/styles.css';"
+      ]
+    },
+    {
+      "id": "angular-web",
+      "target": {
+        "framework": "angular",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/liquid-glass",
+        "version": "^0.1.0",
+        "subpath": "./angular/toggle-group"
+      },
+      "peerDependencies": {
+        "@angular/common": ">=17.1.0",
+        "@angular/core": ">=17.1.0",
+        "@angular/forms": ">=17.1.0"
+      },
+      "usage": [
+        "import { ToggleGroup } from '@monok-ui/liquid-glass/angular/toggle-group';",
+        "import '@monok-ui/liquid-glass/styles.css';"
+      ]
+    },
+    {
+      "id": "react-native-ios",
+      "target": {
+        "framework": "react-native",
+        "platform": "ios"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/liquid-glass",
+        "version": "^0.1.0",
+        "subpath": "./react-native/toggle-group"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-native": ">=0.79.0"
+      },
+      "usage": [
+        "import { ToggleGroup } from '@monok-ui/liquid-glass/react-native/toggle-group';"
+      ]
+    },
+    {
+      "id": "react-native-android",
+      "target": {
+        "framework": "react-native",
+        "platform": "android"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/liquid-glass",
+        "version": "^0.1.0",
+        "subpath": "./react-native/toggle-group"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-native": ">=0.79.0"
+      },
+      "usage": [
+        "import { ToggleGroup } from '@monok-ui/liquid-glass/react-native/toggle-group';"
+      ]
+    }
+  ]
+}

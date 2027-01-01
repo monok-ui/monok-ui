@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/glass-tab-bar",
+  "name": "Liquid Glass TabBar",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "ai": {
+    "summary": "Three to five main places of an app, with icons, counts and a button of its own beside it.",
+    "useWhen": [
+      "The main pages of an app on a phone"
+    ],
+    "avoidWhen": [
+      "Switching between views on one page. Use tabs",
+      "More than five places. Use a sidebar"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/liquid-glass",
+        "version": "^0.1.0",
+        "subpath": "./react/tab-bar"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
+      },
+      "usage": [
+        "import { TabBar } from '@monok-ui/liquid-glass/react/tab-bar';",
+        "import '@monok-ui/liquid-glass/styles.css';"
+      ]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/liquid-glass",
+        "version": "^0.1.0",
+        "subpath": "./vue/tab-bar"
+      },
+      "peerDependencies": {
+        "vue": ">=3.5.0"
+      },
+      "usage": [
+        "import { TabBar } from '@monok-ui/liquid-glass/vue/tab-bar';",
+        "import '@monok-ui/liquid-glass/styles.css';"
+      ]
+    },
+    {
+      "id": "angular-web",
+      "target": {
+        "framework": "angular",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/liquid-glass",
+        "version": "^0.1.0",
+        "subpath": "./angular/tab-bar"
+      },
+      "peerDependencies": {
+        "@angular/common": ">=17.1.0",
+        "@angular/core": ">=17.1.0",
+        "@angular/forms": ">=17.1.0"
+      },
+      "usage": [
+        "import { TabBar } from '@monok-ui/liquid-glass/angular/tab-bar';",
+        "import '@monok-ui/liquid-glass/styles.css';"
+      ]
+    },
+    {
+      "id": "react-native-ios",
+      "target": {
+        "framework": "react-native",
+        "platform": "ios"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/liquid-glass",
+        "version": "^0.1.0",
+        "subpath": "./react-native/tab-bar"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-native": ">=0.79.0"
+      },
+      "usage": [
+        "import { TabBar } from '@monok-ui/liquid-glass/react-native/tab-bar';"
+      ]
+    },
+    {
+      "id": "react-native-android",
+      "target": {
+        "framework": "react-native",
+        "platform": "android"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/liquid-glass",
+        "version": "^0.1.0",
+        "subpath": "./react-native/tab-bar"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-native": ">=0.79.0"
+      },
+      "usage": [
+        "import { TabBar } from '@monok-ui/liquid-glass/react-native/tab-bar';"
+      ]
+    }
+  ]
+}

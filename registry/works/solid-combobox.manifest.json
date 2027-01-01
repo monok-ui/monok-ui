@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-combobox",
+  "name": "Sculpted Solid Combobox",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "ai": {
+    "summary": "Filterable single-select combobox with live substring filtering, keyboard highlight traversal, and IME-composition-safe Enter selection.",
+    "useWhen": [
+      "Choosing from medium-to-large option lists where typing narrows choices faster than scrolling",
+      "Form fields supporting CJK input methods without premature Enter submission"
+    ],
+    "avoidWhen": [
+      "Fewer than 6 static choices (use @monok/solid-select or SegmentedControl)",
+      "Global cross-app command jumping (use @monok/solid-command-palette)"
+    ],
+    "composition": [
+      "Pair with clear labels and show empty-state feedback when no options match the query"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/sculpted-solid",
+        "version": "^0.1.0",
+        "subpath": "./react/combobox"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
+      },
+      "usage": [
+        "import { Combobox } from '@monok-ui/sculpted-solid/react/combobox';",
+        "import '@monok-ui/sculpted-solid/styles.css';"
+      ]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/sculpted-solid",
+        "version": "^0.1.0",
+        "subpath": "./vue/combobox"
+      },
+      "peerDependencies": {
+        "vue": ">=3.5.0"
+      },
+      "usage": [
+        "import { Combobox } from '@monok-ui/sculpted-solid/vue/combobox';",
+        "import '@monok-ui/sculpted-solid/styles.css';"
+      ]
+    },
+    {
+      "id": "angular-web",
+      "target": {
+        "framework": "angular",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/sculpted-solid",
+        "version": "^0.1.0",
+        "subpath": "./angular/combobox"
+      },
+      "peerDependencies": {
+        "@angular/common": ">=17.1.0",
+        "@angular/core": ">=17.1.0",
+        "@angular/forms": ">=17.1.0"
+      },
+      "usage": [
+        "import { Combobox } from '@monok-ui/sculpted-solid/angular/combobox';",
+        "import '@monok-ui/sculpted-solid/styles.css';"
+      ]
+    },
+    {
+      "id": "react-native-ios",
+      "target": {
+        "framework": "react-native",
+        "platform": "ios"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/sculpted-solid",
+        "version": "^0.1.0",
+        "subpath": "./react-native/combobox"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-native": ">=0.79.0"
+      },
+      "usage": [
+        "import { Combobox } from '@monok-ui/sculpted-solid/react-native/combobox';"
+      ]
+    },
+    {
+      "id": "react-native-android",
+      "target": {
+        "framework": "react-native",
+        "platform": "android"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/sculpted-solid",
+        "version": "^0.1.0",
+        "subpath": "./react-native/combobox"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-native": ">=0.79.0"
+      },
+      "usage": [
+        "import { Combobox } from '@monok-ui/sculpted-solid/react-native/combobox';"
+      ]
+    }
+  ]
+}

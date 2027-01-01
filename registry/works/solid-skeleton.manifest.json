@@ -1,0 +1,129 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-skeleton",
+  "name": "Sculpted Solid Skeleton",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "ai": {
+    "summary": "Placeholder in the shape of the content that is loading. Screen readers skip it.",
+    "useWhen": [
+      "Content with a known layout that takes a moment to load"
+    ],
+    "avoidWhen": [
+      "Waits after an action (use @monok/spinner or the loading state of @monok/solid-button)"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/sculpted-solid",
+        "version": "^0.1.0",
+        "subpath": "./react/skeleton"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
+      },
+      "usage": [
+        "import { Skeleton } from '@monok-ui/sculpted-solid/react/skeleton';",
+        "import '@monok-ui/sculpted-solid/styles.css';"
+      ]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/sculpted-solid",
+        "version": "^0.1.0",
+        "subpath": "./vue/skeleton"
+      },
+      "peerDependencies": {
+        "vue": ">=3.5.0"
+      },
+      "usage": [
+        "import { Skeleton } from '@monok-ui/sculpted-solid/vue/skeleton';",
+        "import '@monok-ui/sculpted-solid/styles.css';"
+      ]
+    },
+    {
+      "id": "angular-web",
+      "target": {
+        "framework": "angular",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/sculpted-solid",
+        "version": "^0.1.0",
+        "subpath": "./angular/skeleton"
+      },
+      "peerDependencies": {
+        "@angular/common": ">=17.1.0",
+        "@angular/core": ">=17.1.0",
+        "@angular/forms": ">=17.1.0"
+      },
+      "usage": [
+        "import { Skeleton } from '@monok-ui/sculpted-solid/angular/skeleton';",
+        "import '@monok-ui/sculpted-solid/styles.css';"
+      ]
+    },
+    {
+      "id": "react-native-ios",
+      "target": {
+        "framework": "react-native",
+        "platform": "ios"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/sculpted-solid",
+        "version": "^0.1.0",
+        "subpath": "./react-native/skeleton"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-native": ">=0.79.0"
+      },
+      "usage": [
+        "import { Skeleton } from '@monok-ui/sculpted-solid/react-native/skeleton';"
+      ]
+    },
+    {
+      "id": "react-native-android",
+      "target": {
+        "framework": "react-native",
+        "platform": "android"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/sculpted-solid",
+        "version": "^0.1.0",
+        "subpath": "./react-native/skeleton"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-native": ">=0.79.0"
+      },
+      "usage": [
+        "import { Skeleton } from '@monok-ui/sculpted-solid/react-native/skeleton';"
+      ]
+    }
+  ]
+}

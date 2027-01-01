@@ -27,7 +27,7 @@ import {
 } from '@monok-ui/core';
 import { connectPopover, connectTooltip, createDialogControl, createMenuControl, finishDialogPhase, menuLevelActions, resolveMenuLevel, resolveTriggerElement, type DomPartProps, type PartBinding, type PopupOptions, type SheetSide } from '@monok-ui/dom';
 import { createPartBinding } from './directives.js';
-import { injectMessages } from './theme.js';
+import { injectMessages, injectTheme } from './theme.js';
 import { AfterRenderDirective, Icon, PartDirective, PopupDirective, PortalDirective, SlotDirective, TriggerDirective, type MkSlotContext } from './directives.js';
 import { MachineComponent } from '@monok-ui/adapters/angular';
 import { signal } from '@angular/core';
@@ -504,6 +504,7 @@ export class TooltipDirective
   @Input() tooltipAlign: FloatingAlign = 'center';
 
   private readonly container = inject(ViewContainerRef);
+  private readonly __mkTheme = injectTheme();
   private panel: ComponentRef<TooltipPanel> | null = null;
   private binding: PartBinding | null = null;
   private target: HTMLElement | null = null;
@@ -558,7 +559,7 @@ export class TooltipDirective
   ngAfterViewChecked(): void {
     if (this.binding) return;
     this.target = resolveTriggerElement(this.host);
-    this.binding = createPartBinding(this.target);
+    this.binding = createPartBinding(this.target, this.__mkTheme);
     this.render();
   }
 

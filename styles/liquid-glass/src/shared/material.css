@@ -51,6 +51,14 @@
     backdrop-filter: var(--mk-glass-blur-large) var(--mk-glass-lens-panel,) var(--mk-glass-glass-large);
   }
 
+  /* Nested components carry `.mk-glass` for standalone use; preserve the panel's higher-contrast text tokens inside glass panels. */
+  :is(.mk-glass-popover-content, .mk-glass-menu-content, .mk-glass-hover-card-content, .mk-glass-select-listbox, .mk-glass-combobox-listbox, .mk-glass-date-picker-panel, .mk-glass-dialog-content, .mk-glass-alert-dialog-content, .mk-glass-command-palette-content, .mk-glass-toast-item, .mk-glass-sidebar-panel, .mk-glass-notification, .mk-glass-tip-panel:not([data-inline]), .mk-glass-edit-menu-bar) .mk-glass {
+    --mk-glass-fg-secondary: var(--mk-glass-glass-secondary);
+    --mk-glass-fg-muted: var(--mk-glass-glass-secondary);
+    --mk-glass-danger-text: var(--mk-glass-glass-danger);
+    --mk-glass-action-text: var(--mk-glass-glass-action);
+  }
+
   /* A field is content: a quiet fill, never glass. */
   .mk-glass {
     --mk-glass-field: var(--mk-glass-content);
@@ -128,7 +136,8 @@
     }
   }
   @media (prefers-contrast: more) {
-    .mk-glass :is([data-floating], .mk-glass-dialog-content, .mk-glass-command-palette-content, .mk-glass-toast-item, .mk-glass-notification) {
+    .mk-glass :is([data-floating], .mk-glass-dialog-content, .mk-glass-command-palette-content, .mk-glass-toast-item, .mk-glass-notification),
+    .mk-glass :is([data-floating], .mk-glass-dialog-content, .mk-glass-command-palette-content, .mk-glass-toast-item, .mk-glass-notification) .mk-glass {
       --mk-glass-fg-secondary: var(--mk-glass-fg-primary);
       --mk-glass-fg-muted: var(--mk-glass-fg-primary);
     }

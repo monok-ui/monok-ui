@@ -54,6 +54,10 @@
     "./styles/*.css": "./dist/*.css",
     "./manifest.json": "./manifest.json"
   },
+  "scripts": {
+    "build": "monok-build",
+    "typecheck": "monok-build --typecheck"
+  },
   "dependencies": {
     "@lucide/angular": "^1.98.0",
     "@lucide/vue": "^1.98.0",
@@ -62,8 +66,7 @@
     "@monok-ui/dom": "workspace:*",
     "@monok-ui/tokens": "workspace:*",
     "lucide-react": "^1.98.0",
-    "lucide-react-native": "^1.98.0",
-    "react-native-svg": "^15.16.2"
+    "lucide-react-native": "^1.98.0"
   },
   "peerDependencies": {
     "@angular/common": ">=17.1.0",
@@ -72,6 +75,7 @@
     "react": ">=18.0.0",
     "react-dom": ">=18.0.0",
     "react-native": ">=0.79.0",
+    "react-native-svg": "^12.0.0 || ^13.0.0 || ^14.0.0 || ^15.0.0",
     "vue": ">=3.5.0"
   },
   "peerDependenciesMeta": {
@@ -81,10 +85,13 @@
     "react": { "optional": true },
     "react-dom": { "optional": true },
     "react-native": { "optional": true },
+    "react-native-svg": { "optional": true },
     "vue": { "optional": true }
   },
   "devDependencies": {
     "@angular/compiler-cli": "^19.2.0",
+    "@monok-ui/build": "workspace:*",
+    "react-native-svg": "^15.16.2",
     "typescript": "~5.8.3"
   },
   "repository": {

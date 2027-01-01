@@ -20,7 +20,7 @@ import {
 import type { SeparatorOrientation } from '@monok-ui/core';
 import { connectAlert, connectAvatar, connectBadge, connectCard, connectEmptyState, connectProgress, connectSeparator, connectSkeleton, connectSpinner, syncAvatarImageStatus, type AlertTone, type AvatarImageStatus, type AvatarSize, type BadgeTone, type CardElevation, type HeadingLevel, type SkeletonShape, type SpinnerSize } from '@monok-ui/dom';
 import { createPartBinding } from './directives.js';
-import { injectMessages } from './theme.js';
+import { injectMessages, injectTheme } from './theme.js';
 import { AfterRenderDirective, Icon, PartDirective, SlotDirective, type IconName } from './directives.js';
 
 export type { AlertTone, AvatarSize, BadgeTone, CardElevation, HeadingLevel, SkeletonShape, SpinnerSize };
@@ -46,7 +46,7 @@ export class Badge implements OnDestroy {
   /** Color tone that communicates the status. */
   @Input() tone: BadgeTone = 'neutral';
 
-  private readonly binding = createPartBinding(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement);
+  private readonly binding = createPartBinding(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement, injectTheme());
   protected readonly afterRender = () => this.binding.update(connectBadge({ tone: this.tone }).root);
 
   ngOnDestroy(): void {
@@ -106,7 +106,7 @@ export class Card implements OnDestroy {
 
   @ContentChildren(SlotDirective) private slots?: QueryList<SlotDirective>;
 
-  private readonly binding = createPartBinding(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement);
+  private readonly binding = createPartBinding(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement, injectTheme());
   protected readonly parts = () => connectCard({ elevation: this.elevation });
   protected readonly afterRender = () => this.binding.update(this.parts().root);
 
@@ -150,7 +150,7 @@ export class Avatar implements AfterViewInit, OnChanges, OnDestroy {
   private readonly status = signal<AvatarImageStatus>('idle');
   private readonly inputs = signal(0);
   private trackedSrc?: string;
-  private readonly binding = createPartBinding(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement);
+  private readonly binding = createPartBinding(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement, injectTheme());
 
   protected readonly parts = computed(() => {
     this.inputs();
@@ -319,7 +319,7 @@ export class Progress implements OnChanges, OnDestroy {
 
   private readonly uid = `mk-progress-${(displaySequence += 1)}`;
   private readonly inputs = signal(0);
-  private readonly binding = createPartBinding(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement);
+  private readonly binding = createPartBinding(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement, injectTheme());
 
   protected readonly parts = computed(() => {
     this.inputs();
@@ -370,7 +370,7 @@ export class Spinner implements OnChanges, OnDestroy {
 
   private readonly messages = injectMessages();
   private readonly inputs = signal(0);
-  private readonly binding = createPartBinding(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement);
+  private readonly binding = createPartBinding(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement, injectTheme());
 
   protected readonly resolvedLabel = computed(() => {
     this.inputs();
@@ -417,7 +417,7 @@ export class Skeleton implements OnChanges, OnDestroy {
   @Input() height?: number | string;
 
   private readonly inputs = signal(0);
-  private readonly binding = createPartBinding(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement);
+  private readonly binding = createPartBinding(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement, injectTheme());
 
   protected get widthStyle(): string | null {
     return toSize(this.width);
@@ -486,7 +486,7 @@ export class EmptyState implements OnDestroy {
 
   @ContentChildren(SlotDirective) private slots?: QueryList<SlotDirective>;
 
-  private readonly binding = createPartBinding(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement);
+  private readonly binding = createPartBinding(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement, injectTheme());
   protected readonly parts = () => connectEmptyState();
   protected readonly afterRender = () => this.binding.update(this.parts().root);
 
@@ -556,7 +556,7 @@ export class Separator implements OnChanges, OnDestroy {
   @Input() label?: string;
 
   private readonly inputs = signal(0);
-  private readonly binding = createPartBinding(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement);
+  private readonly binding = createPartBinding(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement, injectTheme());
 
   protected readonly parts = computed(() => {
     this.inputs();

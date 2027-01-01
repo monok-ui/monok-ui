@@ -34,7 +34,7 @@ export function applyStylePart(
   const partName = part.attrs['data-part'];
   const scopeStr = typeof scope === 'string' ? scope : undefined;
   const partStr = typeof partName === 'string' ? partName : undefined;
-  const isRoot = partStr === 'root' || partStr === 'trigger';
+  const isRoot = theme !== undefined && (partStr === 'root' || partStr === 'trigger');
   if (isRoot) {
     element.classList.add('mk-glass');
     if (theme) {

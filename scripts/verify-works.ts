@@ -769,8 +769,11 @@ function verifyTsContent(
         message: 'Inline "data:image/svg+xml" is forbidden for icons. Use Lucide icons instead, or add a "monok-graphic: <reason>" comment directly above if it is a non-icon graphic.',
       });
     }
-    // Allow empty @lucide/angular icon directive tags such as <svg lucidePlay ...></svg>.
-    const withoutLucideAngular = decoded.replace(/<svg\s+lucide[A-Z]\w*(?:\s+[^>]*)?>\s*<\/svg>/g, '');
+    // Allow empty @lucide/angular icon directive tags such as <svg lucidePlay ...></svg> or <svg [lucideIcon]="..." ...></svg>.
+    const withoutLucideAngular = decoded.replace(
+      /<svg\s+(?:lucide[A-Z]\w*|\[lucideIcon\]="[^"]*")(?:\s+[^>]*)?>\s*<\/svg>/g,
+      ''
+    );
     if (!annotated && /<svg\b/i.test(withoutLucideAngular)) {
       diagnostics.push({
         file: relFile,

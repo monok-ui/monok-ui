@@ -1908,12 +1908,16 @@ const openers: Record<string, string | null> = {
  * contrast: what its filter makes of black in light mode, and of white or cyan in dark mode.
  */
 const hardestGlass = `
-  [data-mk-design="glass"] { --mk-glass-glass-face: rgb(133 133 133); }
-  [data-mk-design="glass"][data-mk-mode="dark"] { --mk-glass-glass-face: rgb(107 107 107); }
-  [data-mk-design="glass"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"], [data-scope="sidebar"][data-part="panel"], [data-scope="tab-bar"], [data-scope="search-field"]) { --mk-glass-glass-face: rgb(209 209 209); }
-  [data-mk-design="glass"][data-mk-mode="dark"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"], [data-scope="sidebar"][data-part="panel"], [data-scope="tab-bar"], [data-scope="search-field"]) { --mk-glass-glass-face: rgb(0 70 70); }
-  [data-mk-design="glass"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"], [data-scope="notification"][data-part="root"], [data-scope="tip"][data-part="panel"]:not([data-inline]), [data-scope="edit-menu"][data-part="bar"]) { --mk-glass-glass-face: rgb(209 209 209); }
-  [data-mk-design="glass"][data-mk-mode="dark"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"], [data-scope="notification"][data-part="root"], [data-scope="tip"][data-part="panel"]:not([data-inline]), [data-scope="edit-menu"][data-part="bar"]) { --mk-glass-glass-face: rgb(0 70 70); }
+  [data-mk-design="glass"], .mk-glass { --mk-glass-glass-face: rgb(133 133 133); }
+  [data-mk-design="glass"][data-mk-mode="dark"], .mk-glass[data-mode="dark"] { --mk-glass-glass-face: rgb(107 107 107); }
+  [data-mk-design="glass"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"], [data-scope="sidebar"][data-part="panel"], [data-scope="tab-bar"], [data-scope="search-field"]),
+  .mk-glass :is([data-floating], .mk-glass-dialog-content, .mk-glass-alert-dialog-content, .mk-glass-command-palette-content, .mk-glass-toast-item, .mk-glass-sidebar-panel, .mk-glass-tab-bar-bar, .mk-glass-tab-bar-action, .mk-glass-search-field-field, .mk-glass-search-field-cancel) { --mk-glass-glass-face: rgb(209 209 209); }
+  [data-mk-design="glass"][data-mk-mode="dark"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"], [data-scope="sidebar"][data-part="panel"], [data-scope="tab-bar"], [data-scope="search-field"]),
+  .mk-glass[data-mode="dark"] :is([data-floating], .mk-glass-dialog-content, .mk-glass-alert-dialog-content, .mk-glass-command-palette-content, .mk-glass-toast-item, .mk-glass-sidebar-panel, .mk-glass-tab-bar-bar, .mk-glass-tab-bar-action, .mk-glass-search-field-field, .mk-glass-search-field-cancel) { --mk-glass-glass-face: rgb(0 70 70); }
+  [data-mk-design="glass"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"], [data-scope="notification"][data-part="root"], [data-scope="tip"][data-part="panel"]:not([data-inline]), [data-scope="edit-menu"][data-part="bar"]),
+  .mk-glass :is([data-floating], .mk-glass-dialog-content, .mk-glass-alert-dialog-content, .mk-glass-command-palette-content, .mk-glass-toast-item, .mk-glass-notification, .mk-glass-tip-panel:not([data-inline]), .mk-glass-edit-menu-bar) { --mk-glass-glass-face: rgb(209 209 209); }
+  [data-mk-design="glass"][data-mk-mode="dark"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"], [data-scope="notification"][data-part="root"], [data-scope="tip"][data-part="panel"]:not([data-inline]), [data-scope="edit-menu"][data-part="bar"]),
+  .mk-glass[data-mode="dark"] :is([data-floating], .mk-glass-dialog-content, .mk-glass-alert-dialog-content, .mk-glass-command-palette-content, .mk-glass-toast-item, .mk-glass-notification, .mk-glass-tip-panel:not([data-inline]), .mk-glass-edit-menu-bar) { --mk-glass-glass-face: rgb(0 70 70); }
 `;
 
 test('Liquid Glass follows the nearest text direction', async ({ page }) => {

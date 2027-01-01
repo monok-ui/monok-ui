@@ -53,7 +53,6 @@ export type IconName = keyof typeof ICONS;
   standalone: true,
   imports: [LucideDynamicIcon],
   host: { style: 'display: contents' },
-  // monok-graphic: @lucide/angular renders icons on an <svg [lucideIcon]> host element
   template: '<svg [lucideIcon]="iconData" [size]="size" [strokeWidth]="strokeWidth" aria-hidden="true" focusable="false"></svg>',
 })
 export class Icon {

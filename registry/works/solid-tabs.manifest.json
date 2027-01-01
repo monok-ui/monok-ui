@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/solid-tabs",
+  "name": "Sculpted Solid Tabs",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "ai": {
+    "summary": "Sculpted solid tab list and sliding indicator built on @monok-ui/core Collection, Selection, and keyboard RovingFocus primitives.",
+    "useWhen": [
+      "Switching between sibling content views within the same page context",
+      "Accessible tabbed interfaces needing arrow-key roving focus and Home/End navigation"
+    ],
+    "avoidWhen": [
+      "Top-level multi-route app navigation (use a router-backed NavigationBar or Sidebar)",
+      "Binary on/off state toggles (use @monok/solid-switch)"
+    ],
+    "composition": [
+      "Embed inside Card headers or @monok/solid-sheet filter views"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/sculpted-solid",
+        "version": "^0.1.0",
+        "subpath": "./react/tabs"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
+      },
+      "usage": [
+        "import { Tabs } from '@monok-ui/sculpted-solid/react/tabs';",
+        "import '@monok-ui/sculpted-solid/styles.css';"
+      ]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/sculpted-solid",
+        "version": "^0.1.0",
+        "subpath": "./vue/tabs"
+      },
+      "peerDependencies": {
+        "vue": ">=3.5.0"
+      },
+      "usage": [
+        "import { Tabs } from '@monok-ui/sculpted-solid/vue/tabs';",
+        "import '@monok-ui/sculpted-solid/styles.css';"
+      ]
+    },
+    {
+      "id": "angular-web",
+      "target": {
+        "framework": "angular",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/sculpted-solid",
+        "version": "^0.1.0",
+        "subpath": "./angular/tabs"
+      },
+      "peerDependencies": {
+        "@angular/common": ">=17.1.0",
+        "@angular/core": ">=17.1.0",
+        "@angular/forms": ">=17.1.0"
+      },
+      "usage": [
+        "import { Tabs } from '@monok-ui/sculpted-solid/angular/tabs';",
+        "import '@monok-ui/sculpted-solid/styles.css';"
+      ]
+    },
+    {
+      "id": "react-native-ios",
+      "target": {
+        "framework": "react-native",
+        "platform": "ios"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/sculpted-solid",
+        "version": "^0.1.0",
+        "subpath": "./react-native/tabs"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-native": ">=0.79.0"
+      },
+      "usage": [
+        "import { Tabs } from '@monok-ui/sculpted-solid/react-native/tabs';"
+      ]
+    },
+    {
+      "id": "react-native-android",
+      "target": {
+        "framework": "react-native",
+        "platform": "android"
+      },
+      "distribution": "package",
+      "maturity": "experimental",
+      "package": {
+        "name": "@monok-ui/sculpted-solid",
+        "version": "^0.1.0",
+        "subpath": "./react-native/tabs"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-native": ">=0.79.0"
+      },
+      "usage": [
+        "import { Tabs } from '@monok-ui/sculpted-solid/react-native/tabs';"
+      ]
+    }
+  ]
+}

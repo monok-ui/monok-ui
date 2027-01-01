@@ -462,4 +462,37 @@ describe('scripts/verify-works.ts', () => {
     expect(ok.diagnostics).toEqual([]);
     expect(ok.passed).toBe(true);
   });
+
+  it('allows empty @lucide/angular [lucideIcon] dynamic bindings while rejecting non-empty svgs', () => {
+    const dir = createTempRepo({
+      'styles/glass/manifest.json': JSON.stringify({ prefix: 'glass' }),
+      'styles/glass/src/angular/icons.ts': `
+        import { Component } from '@angular/core';
+        import { LucideDynamicIcon } from '@lucide/angular';
+        @Component({
+          selector: 'mk-glass-icon',
+          imports: [LucideDynamicIcon],
+          template: '<svg [lucideIcon]="iconData" [size]="size" aria-hidden="true"></svg>',
+        })
+        export class Icon {}
+      `,
+    });
+    const ok = runVerifyWorks(dir);
+    expect(ok.diagnostics).toEqual([]);
+    expect(ok.passed).toBe(true);
+
+    const badDir = createTempRepo({
+      'styles/glass/manifest.json': JSON.stringify({ prefix: 'glass' }),
+      'styles/glass/src/angular/icons.ts': `
+        import { Component } from '@angular/core';
+        @Component({
+          selector: 'mk-glass-icon',
+          template: '<svg [lucideIcon]="iconData"><path d="M0 0h10" /></svg>',
+        })
+        export class Icon {}
+      `,
+    });
+    const bad = runVerifyWorks(badDir);
+    expect(bad.passed).toBe(false);
+  });
 });
