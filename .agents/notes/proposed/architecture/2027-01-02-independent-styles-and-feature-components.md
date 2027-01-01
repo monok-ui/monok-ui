@@ -161,15 +161,17 @@ The rules on zero-DOM `core`, the Style IR, single ownership of native services,
 
 ### 11. Order of work
 
-1. Update `AGENTS.md`, `docs/` and the replaced notes.
-2. Prepare the tools: `OverlayManager` on the document, `adapters`, the build package, and gates for prefixes, imports between works and icons.
+1. Update `AGENTS.md`, `docs/` and the replaced notes. Done.
+2. Prepare the tools: `OverlayManager` on the document, `adapters`, the build package, and gates for prefixes, imports between works and icons. Done.
 3. Move **GlowTile** to all four platforms. It is the smallest work, so it proves the package layout cheaply.
-4. Move **Liquid Glass** on React, then on the other platforms.
+4. Move **Liquid Glass**.
 5. Move **Sculpted Solid** the same way.
 6. Move PlayerCard, Waveform and TrackList, and sort the `waveN` files.
 7. Remove the old packages and manifests. Update the CLI, MCP, skills and documentation site.
 
-The old packages keep working until step 7. Each step ends with all gates and tests passing.
+**Steps 3 to 5 move what exists and redesign nothing.** The owner decided this on 2027-01-02, because the components get a new design later. Looks and behavior stay as they are, known defects included, and the approval of looks on the first platform starts with that new design. New works follow the order of platforms in section 2.
+
+The old packages keep working until step 7. Each step ends with the gates and tests passing, apart from tests that already failed before it.
 
 ## Alternatives considered
 
