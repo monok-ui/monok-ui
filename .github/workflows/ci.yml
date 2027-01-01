@@ -46,9 +46,6 @@ jobs:
             pnpm exec tsx packages/cli/src/bin.ts validate "$f"
           done
 
-      - name: Static marketplace website smoke check
-        run: node website/smoke-check.mjs
-
       - name: Run mechanical verification gates
         run: pnpm run verify
 

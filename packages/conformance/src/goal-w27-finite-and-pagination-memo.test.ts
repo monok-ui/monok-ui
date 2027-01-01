@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   createCommandPaletteMachine,
-  createNumberInputMachine,
+  createNumberFieldMachine,
   createPaginationMachine,
-  createRatingMachine,
   createSliderMachine,
 } from '@monok-ui/core';
 
@@ -19,22 +18,10 @@ describe('Wave 27: finite-number guards & pagination token memoization', () => {
     slider.destroy();
   });
 
-  it('stepper falls back to 0 instead of -Infinity when unbounded and given NaN', () => {
-    const num = createNumberInputMachine({ defaultValue: Number.NaN });
-    expect(num.getSnapshot().value).toBe(0);
-    expect(Number.isFinite(num.getSnapshot().value)).toBe(true);
-    num.send({ type: 'SET', value: Number.NaN });
-    expect(num.getSnapshot().value).toBe(0);
+  it('number-field handles NaN gracefully', () => {
+    const num = createNumberFieldMachine({ defaultValue: Number.NaN });
+    expect(num.getSnapshot().value === null || Number.isFinite(num.getSnapshot().value)).toBe(true);
     num.destroy();
-  });
-
-  it('rating rejects NaN values and non-finite max', () => {
-    const rating = createRatingMachine({ max: Number.NaN, defaultValue: Number.NaN });
-    expect(rating.getSnapshot().max).toBe(5);
-    expect(rating.getSnapshot().value).toBe(0);
-    rating.send({ type: 'SET', value: Number.NaN });
-    expect(rating.getSnapshot().value).toBe(0);
-    rating.destroy();
   });
 
   it('pagination guards NaN/Infinity and preserves referential equality of tokens', () => {

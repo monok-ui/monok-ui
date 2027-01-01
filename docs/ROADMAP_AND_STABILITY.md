@@ -56,7 +56,7 @@ Monok UI remains strictly focused on:
 - Add CI jobs for full Android Gradle builds linking `@monok-ui/rn-native` (moving beyond standalone `kotlinc` + JVM smoke harness once runner virtualization/SDK caching is configured).
 
 ### Milestone C — Web Interop & Accessibility Graduation
-- Run automated browser tests (Playwright/Axe) across Chromium, Firefox, and WebKit covering `website/` and `examples/flagship-app.html`.
+- Run automated browser tests (Playwright/Axe) across Chromium, Firefox, and WebKit covering `examples/flagship-app.html`.
 - Execute live `dir="rtl"`, `prefers-reduced-motion`, `prefers-reduced-transparency`, Windows `forced-colors: active`, and CJK IME composition checks across all interactive primitives.
 
 ### Milestone D — Community Ecosystem & Governance
