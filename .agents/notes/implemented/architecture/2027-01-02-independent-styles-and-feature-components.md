@@ -1,8 +1,8 @@
 # Agent Note: Independent Styles and Feature Components
 
-Status: implemented — completed on 2027-01-02 across `styles/`, `components/`, `packages/`, `registry/`, CLI, and MCP
+Status: implemented
 
-This replaces [collections and component market](../../archived/architecture/2026-12-28-collections-and-component-market.md) and the style model in [unified Market](../../archived/architecture/2027-01-01-unified-market-package-distribution-and-style-switching.md). One Market and npm-only distribution stay. It also updates the [native boundaries](../../archived/architecture/2026-12-26-shared-native-services-and-platform-boundaries.md) proposal to allow work-owned native views.
+This replaces the style model of the [unified Market](../../archived/architecture/2027-01-01-unified-market-package-distribution-and-style-switching.md) and of the rejected [collections](../../rejected/architecture/2026-12-28-collections-and-component-market.md). What works share is in two other notes: [native services](./2026-12-26-shared-native-services-and-platform-boundaries.md) and the [browser layer](./2026-12-26-shared-browser-layer-and-acceptance-suite.md).
 
 ## Problem
 
@@ -24,6 +24,8 @@ Monok UI needs to grow to many styles and single-situation feature components. T
 - **Shared API, free structure.** Rejected: components with different interactions must not be forced into one prop contract.
 - **A required component list per style.** Rejected: forces styles to ship parts they do not design.
 - **Feature components following an app theme.** Rejected: composing works is the app's choice.
+- **Copying source into the app, as shadcn does.** Rejected by the owner: apps would have to maintain the components themselves, and fixes would not reach them.
+- **One set of names for the CSS of all works.** Rejected: two styles on one page would overwrite each other without a warning.
 - **One package per style and platform.** Rejected: multiplies package publishing and version coordination by four.
 - **uni-app now.** Put off by the owner. If it returns, it should be as uni-app x: only nvue pages of uni-app can hold native views, DCloud [stopped maintaining nvue in 2024](https://doc.dcloud.net.cn/uni-app-x/), and support for uni-app's App platform ends in early 2027. Three things need a trial first: installing components from npm, sharing one native view with React Native through [`native-view`](https://doc.dcloud.net.cn/uni-app-x/component/native-view.html), and an icon adapter, because Lucide has no package for it.
 - **Web Components now.** Put off by the owner. If they return, a Select in a shadow root needs a trial first. In the light DOM it would create nodes inside markup another framework owns.

@@ -19,14 +19,14 @@ body:
     id: priority-components
     attributes:
       label: Priority Components or Native Services Needed
-      description: List the specific components (e.g., @monok/solid-button, @monok/solid-sheet) or shared native services (Haptics, ActionSheet, DatePicker) you need on this target.
+      description: List the specific components (e.g., a button or sheet of Sculpted Solid) or shared native services (Haptics, ActionSheet, DatePicker) you need on this target.
     validations:
       required: true
   - type: textarea
     id: platform-constraints
     attributes:
       label: Known Platform Constraints & Fallback Expectations
-      description: Note renderer limitations (e.g., WebView vs Skyline, single <page-container>, SSR hydration rules, native rebuild constraints, bundle size budgets).
+      description: Note renderer limitations (e.g., SSR hydration rules, native rebuild constraints, bundle size budgets).
     validations:
       required: false
   - type: checkboxes

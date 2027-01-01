@@ -1,6 +1,6 @@
 # Agent Note: Open Component Marketplace & Hybrid Registry Architecture
 
-Status: archived — replaced by [independent styles and feature components](../../implemented/architecture/2027-01-02-independent-styles-and-feature-components.md). Open publishing by third parties was dropped
+Status: rejected — apps install npm packages instead of copied source, and only works the project owner approved are listed. Registry, CLI and lockfile were built
 
 ## Problem
 

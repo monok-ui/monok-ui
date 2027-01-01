@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runVerifyAgentNotes, type CheckResult } from './verify-agent-notes.js';
+import { runVerifyDocs } from './verify-docs.js';
 import { runVerifyMdLinks } from './verify-md-links.js';
 import { runVerifyPackageBoundaries } from './verify-package-boundaries.js';
 import { runVerifyTokenContrast } from './verify-token-contrast.js';
@@ -12,6 +13,7 @@ import { runVerifyWorks } from './verify-works.js';
 export function runVerifyAll(rootDir: string = process.cwd()): { passed: boolean; results: CheckResult[] } {
   const results: CheckResult[] = [
     runVerifyAgentNotes(rootDir),
+    runVerifyDocs(rootDir),
     runVerifyMdLinks(rootDir),
     runVerifyPackageBoundaries(rootDir),
     runVerifyTokenContrast(rootDir),

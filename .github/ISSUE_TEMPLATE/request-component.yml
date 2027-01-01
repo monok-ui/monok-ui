@@ -38,6 +38,7 @@ body:
       options:
         - label: React Web
         - label: Vue Web
+        - label: Angular Web
         - label: React Native (iOS)
         - label: React Native (Android)
   - type: textarea

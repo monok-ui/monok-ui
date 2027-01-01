@@ -2,7 +2,9 @@
 
 Monok UI is a 100% MIT-licensed, open-source component marketplace and runtime ecosystem targeting **React**, **Vue**, **Angular**, and **React Native**, backed by **AI Skills & MCP** discovery and authoring. **uni-app** and **Web Components** are put off; **HarmonyOS** is not a target.
 
-Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), the implemented architecture note [independent styles and feature components](.agents/notes/implemented/architecture/2027-01-02-independent-styles-and-feature-components.md), and active proposals in [.agents/notes/proposed/](.agents/notes/README.md) before changing `packages/` or defining new protocols. Read [docs/DEFENSIVE_PATTERNS.md](docs/DEFENSIVE_PATTERNS.md) before modifying state machines, controlled props, overlays, or native bridges.
+Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and the [architecture notes in force](.agents/notes/implemented/architecture/2027-01-02-independent-styles-and-feature-components.md) before changing `packages/` or defining new protocols. Read [docs/DEFENSIVE_PATTERNS.md](docs/DEFENSIVE_PATTERNS.md) before modifying state machines, controlled props, overlays, or native bridges.
+
+**Every change follows [monok-change](.agents/skills/monok-change/SKILL.md)**: what to read first, which records change along with the code, which checks to run, and how to write the commit message.
 
 ## Architectural invariants
 
@@ -26,7 +28,7 @@ Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), the implemented architecture 
 
 ## Current checks
 
-- **Checks until the redesign**: run `pnpm run build`, `pnpm run typecheck`, `pnpm test`, and `pnpm run verify` once per change. Skip browser suites, the install trial, picture comparisons, and the documentation site unless the project owner asks for them. Open problems and skipped checks are listed in [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md); add new ones there instead of chasing them.
+- **Checks until the redesign**: run at most `pnpm run build`, `pnpm run typecheck`, `pnpm test`, and `pnpm run verify`, once per change, and fewer when the change is smaller. Skip browser suites, the install trial, picture comparisons, and the documentation site unless the project owner asks for them. Add new problems to [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md) instead of chasing them.
 
 ## Code & runtime rules
 
@@ -47,10 +49,11 @@ pnpm test              # Run cross-framework conformance + registry/CLI/MCP test
 pnpm run verify        # Run mechanical gates (notes, links, boundaries, contrast, exports, hashes, adapter invariants)
 ```
 
-## Decision memory & documentation
+## Records
 
-- **One home per fact**: Keep `AGENTS.md` to concise standing orders; place current shipped architecture in `docs/`, gotchas in [docs/DEFENSIVE_PATTERNS.md](docs/DEFENSIVE_PATTERNS.md), and decision rationale in [.agents/notes/](.agents/notes/README.md).
-- **Few documents**: `docs/` holds seven files, listed in the README. Extend one of them instead of adding another. Do not keep logs of finished work, surveys or issue lists in the repository: git history and GitHub Issues hold those. Move a lesson to `docs/DEFENSIVE_PATTERNS.md` and an open problem to `docs/KNOWN_ISSUES.md`.
-- **Record durable decisions as Agent Notes**: Every architectural proposal, accepted design shift, or rejected path lives in `.agents/notes/{proposed,implemented,rejected,archived}/{class}/yyyy-mm-dd-topic.md` with a mandatory `## Alternatives considered` section.
-- **Keep `implemented/` notes factual**: When moving a note from `proposed/` to `implemented/`, rewrite `## Proposal` into present-tense `## Decision` and fold `## Acceptance criteria`/`## Risks` into `## Consequences`. Move a note to `archived/` as soon as a newer one replaces it.
-- **Platform verification**: Native iOS Swift/Fabric and Expo Dev Client checks run on the local macOS Tahoe environment (`Xcode` + iOS Simulator + Android SDK); mark unverified targets explicitly in manifest maturity (`experimental | preview | stable`).
+- **One home per fact**: [docs/AGENTS.md](docs/AGENTS.md) says which file owns what. Link to the owner instead of repeating it. Add no logs, surveys, or issue lists.
+- **Records are part of the change**: code, documents, and notes change in the same commit. Documents describe the present; git holds the history.
+- **Notes only for lasting reasons**: write or update an [Agent Note](.agents/notes/README.md) when a decision will matter later and nothing else explains it. Update the note that owns the topic before adding one. Small changes, including the look of a single component, need none.
+- **A new note checks the old ones**: archive what it replaces completely, correct what it replaces in part. A dropped plan goes to `rejected/`, never to `archived/`. Do not follow or edit archived notes.
+- **Gates for rules**: when a script can check a new rule, add it to `pnpm run verify` in the same commit.
+- **Platform verification**: native iOS and Android checks run on the local macOS Tahoe environment (Xcode, iOS Simulator, Android SDK). Say in the manifest maturity (`experimental | preview | stable`) what was not verified.

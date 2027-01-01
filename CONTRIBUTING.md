@@ -4,6 +4,7 @@ Monok UI is 100% MIT-licensed and open source. Contributions flow through GitHub
 
 ## Before you contribute
 
+- Follow [monok-change](./.agents/skills/monok-change/SKILL.md): the steps of a change, from reading to the commit message.
 - Read [AGENTS.md](./AGENTS.md) for architectural invariants and code rules.
 - Read [docs/AUTHORING_WORKS.md](./docs/AUTHORING_WORKS.md) to add or update a style or feature component.
 - Read [docs/DEFENSIVE_PATTERNS.md](./docs/DEFENSIVE_PATTERNS.md) before changing state machines, controlled props, overlays, or native bridges.
@@ -15,7 +16,7 @@ Monok UI is 100% MIT-licensed and open source. Contributions flow through GitHub
 - Works live under `styles/<id>/` or `components/<id>/`, never import each other, and prefix all CSS, Angular tags, and native symbols.
 - Use Lucide icons only; keep built-in UI text English-only and replaceable via props; preserve RTL layout.
 - Keep frameworks and `react-native-svg` as optional peer dependencies.
-- Record durable architectural decisions in `.agents/notes/` with an `## Alternatives considered` section.
+- Update the documents a change affects in the same commit, and record lasting decisions as [Agent Notes](./.agents/notes/README.md).
 
 ## Local checks
 

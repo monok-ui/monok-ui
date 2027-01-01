@@ -5,14 +5,15 @@ import type { CheckDiagnostic, CheckResult } from './verify-agent-notes.js';
 
 const IGNORED_PREFIXES = ['http://', 'https://', 'mailto:', 'file:', 'tel:', 'data:', 'javascript:'];
 
-function collectMarkdownFiles(dir: string): string[] {
+function collectMarkdownFiles(dir: string, skip: string): string[] {
   if (!fs.existsSync(dir)) return [];
   const results: string[] = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (entry.name === 'node_modules' || entry.name === '.git') continue;
     const full = path.join(dir, entry.name);
+    if (full === skip) continue;
     if (entry.isDirectory()) {
-      results.push(...collectMarkdownFiles(full));
+      results.push(...collectMarkdownFiles(full, skip));
     } else if (entry.isFile() && entry.name.endsWith('.md')) {
       results.push(full);
     }
@@ -53,12 +54,14 @@ function extractLinksFromLine(line: string): string[] {
 
 export function runVerifyMdLinks(rootDir: string = process.cwd()): CheckResult {
   const targetFiles: string[] = [];
-  for (const rootFile of ['README.md', 'AGENTS.md', 'CLAUDE.md']) {
+  for (const rootFile of ['README.md', 'AGENTS.md', 'CLAUDE.md', 'CONTRIBUTING.md', 'CHANGELOG.md']) {
     const full = path.join(rootDir, rootFile);
     if (fs.existsSync(full)) targetFiles.push(full);
   }
-  for (const dir of ['docs', '.agents', 'skills']) {
-    targetFiles.push(...collectMarkdownFiles(path.join(rootDir, dir)));
+  // Archived notes are frozen, so their links are not repaired.
+  const archive = path.join(rootDir, '.agents', 'notes', 'archived');
+  for (const dir of ['docs', '.agents', '.github', 'skills', 'styles', 'components']) {
+    targetFiles.push(...collectMarkdownFiles(path.join(rootDir, dir), archive));
   }
 
   const diagnostics: CheckDiagnostic[] = [];

@@ -1,0 +1,41 @@
+name: Request a Style
+description: Suggest a new style, a whole set of components designed together
+title: "[Style Request]: "
+labels: ["request/style", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A style in **Monok UI** has components of its own. Structure, props and motion can differ from every other style.
+        > **Scope**: Chart engines, rich text editors, whole pages and templates are out of scope.
+  - type: input
+    id: style-name
+    attributes:
+      label: Name
+      placeholder: "e.g., Swiss Industrial"
+    validations:
+      required: true
+  - type: textarea
+    id: look
+    attributes:
+      label: Look and motion
+      description: What makes it different from the styles in the Market? Describe surfaces, depth, type and movement. Pictures help.
+    validations:
+      required: true
+  - type: textarea
+    id: first-components
+    attributes:
+      label: First components
+      description: Which 3–5 components would show this style best?
+    validations:
+      required: true
+  - type: checkboxes
+    id: target-platforms
+    attributes:
+      label: Platforms you need
+      options:
+        - label: React
+        - label: Vue
+        - label: Angular
+        - label: React Native (iOS)
+        - label: React Native (Android)

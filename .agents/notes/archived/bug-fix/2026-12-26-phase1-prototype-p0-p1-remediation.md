@@ -1,6 +1,9 @@
 # Agent Note: Phase 1 Prototype P0 & P1 Remediation Plan
 
-Status: archived — fixed in the prototype. The lessons that still matter are in [docs/defensive-patterns](../../../../docs/DEFENSIVE_PATTERNS.md)
+Status: implemented
+Archived: 2027-01-02
+
+Fixed in the prototype. The lessons that still matter are in [docs/defensive-patterns](../../../../docs/DEFENSIVE_PATTERNS.md).
 
 ## Problem
 

@@ -60,6 +60,7 @@ Mistakes that were made here once, and the design values behind the components. 
 - **React**: `'use client'` at the top of client files. Read `matchMedia` after hydration. Updater functions run twice in StrictMode, so they must not log or call back.
 - **Vue**: `@press` also sets `props.onPress`. Do not declare both. Pass async handlers as `:action`.
 - **Angular**: `writeValue` updates the view without calling `onChange`, also while disabled. Create machines in `ngOnInit`. Only `ngc` checks templates, `tsc` does not.
+- **Angular icons**: `@lucide/angular` is one file of 12.5 MB. Compiled in the browser it blocks a test page for five seconds, so test pages go through `packages/conformance/browser/angular-linker-plugin.mjs`. A production build drops unused icons by itself.
 - **Ids** come from `useId()` or a counter on the document, never from `Math.random()`.
 
 ## 7. React Native

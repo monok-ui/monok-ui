@@ -1,6 +1,8 @@
 # Testing & Quality Gates
 
-## Required local checks
+## Local checks
+
+A change runs the smallest set that covers it, see [monok-change](../.agents/skills/monok-change/SKILL.md). All of them are:
 
 ```sh
 pnpm run build      # Cleans dist/, builds packages, styles/*, components/*, and rn-native
@@ -15,8 +17,9 @@ When manifests under `styles/`, `components/`, or `native/` change, run `pnpm ru
 
 | Gate | Script | Checks |
 | --- | --- | --- |
-| `verify-agent-notes` | `scripts/verify-agent-notes.ts` | Required headers and `## Alternatives considered` in `.agents/notes/` |
-| `verify-md-links` | `scripts/verify-md-links.ts` | Relative markdown links resolve to real files |
+| `verify-agent-notes` | `scripts/verify-agent-notes.ts` | Folder, name, status and sections of every note in `.agents/notes/` |
+| `verify-docs` | `scripts/verify-docs.ts` | `docs/` holds only the listed files, and none is longer than its limit |
+| `verify-md-links` | `scripts/verify-md-links.ts` | Relative markdown links resolve to real files. Archived notes are skipped |
 | `verify-package-boundaries` | `scripts/verify-package-boundaries.ts` | Zero-DOM `@monok-ui/core`, no closed global unions in core/tokens, explicit `sideEffects` for CSS |
 | `verify-token-contrast` | `scripts/verify-token-contrast.ts` | >= 4.5:1 WCAG AA contrast for interactive color pairs in `styles/*/tokens.json` |
 | `verify-registry-exports` | `scripts/verify-registry-exports.ts` | Work manifests and `native/manifest.json` exports resolve to built artifacts; `preview` matches `ACCEPTED_WORKS` |
@@ -37,4 +40,4 @@ Every manifest gives a level for each platform.
 
 ## Skipped checks
 
-Browser suites (`pnpm run test:browser`), install trial (`test:install`), and picture comparisons are paused until the component redesign. See [KNOWN_ISSUES.md](./KNOWN_ISSUES.md) for details and the Angular linker setup in `packages/conformance/browser/angular-linker-plugin.mjs`.
+Browser suites (`pnpm run test:browser`), install trial (`test:install`), and picture comparisons are paused until the component redesign. See [KNOWN_ISSUES.md](./KNOWN_ISSUES.md).

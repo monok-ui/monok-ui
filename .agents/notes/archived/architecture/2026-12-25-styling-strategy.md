@@ -1,6 +1,9 @@
 # Agent Note: Styling Strategy — Token Compiler + Dual Native Styling Engines (Replacing Full Component Style IR)
 
-Status: archived — formerly ADR-001. Tokens from one source still hold. Each style now has its own prefixed classes, see [independent styles and feature components](../../implemented/architecture/2027-01-02-independent-styles-and-feature-components.md)
+Status: implemented
+Archived: 2027-01-02
+
+Formerly ADR-001. Tokens from one source still hold. Each style now has its own prefixed classes, see [independent styles and feature components](../../implemented/architecture/2027-01-02-independent-styles-and-feature-components.md).
 
 > **Correction (2027-01-02):** Section 2.B below states that components use hand-written BEM classes in `packages/styles/src/components/`. In fact, the existing CSS sources live in `design-packs/*/src/styles` (and inside `design-packs/editorial/scripts/build.ts` for Editorial), they use `[data-scope][data-part]` selectors, and `packages/styles` only copies the built Sculpted Solid files (`packages/styles/scripts/copy-assets.ts`). Under [independent styles and feature components](../../implemented/architecture/2027-01-02-independent-styles-and-feature-components.md), new works own their own prefixed classes (`mk-<prefix>-*`) instead of `[data-mk-design] [data-scope][data-part]`. The historical text below is kept unchanged.
 

@@ -1,6 +1,9 @@
 # Agent Note: Multi-Design-Language Modeling, Material Primitives & Token Scoping
 
-Status: archived — Design Packs were replaced by [independent styles](../../implemented/architecture/2027-01-02-independent-styles-and-feature-components.md)
+Status: implemented
+Archived: 2027-01-02
+
+Design Packs were replaced by [independent styles](../../implemented/architecture/2027-01-02-independent-styles-and-feature-components.md).
 
 ## Problem
 

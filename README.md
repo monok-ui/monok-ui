@@ -74,6 +74,7 @@ pnpm run verify         # Run mechanical verification gates
 - [Defensive patterns](./docs/DEFENSIVE_PATTERNS.md): mistakes to avoid, and design values
 - [Known issues](./docs/KNOWN_ISSUES.md): what is open, skipped or planned
 - [Decisions](./.agents/notes/README.md): why things are the way they are
+- [Documentation rules](./docs/AGENTS.md): which file owns what
 - [Contributing](./CONTRIBUTING.md)
 
 ## License

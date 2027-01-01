@@ -1,6 +1,6 @@
 # Agent Note: Collections, and a Market of Components in Their Own Styles
 
-Status: archived — replaced by [independent styles and feature components](../../implemented/architecture/2027-01-02-independent-styles-and-feature-components.md)
+Status: rejected — a style is not another look of a shared component. Every style has components of its own
 
 Builds on the [marketplace proposal](./2026-12-26-open-component-marketplace-and-registry.md). It changes what we collect and how it is grouped. The registry, CLI and lockfile stay as described there.
 

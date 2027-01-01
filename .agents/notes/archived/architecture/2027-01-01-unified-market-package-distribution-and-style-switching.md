@@ -1,8 +1,9 @@
 # Agent Note: Unified Market, Package-Only UI Distribution, and Design Style Switching
 
-Status: archived — one Market and npm-only distribution still hold. The style model was replaced by [independent styles and feature components](../../implemented/architecture/2027-01-02-independent-styles-and-feature-components.md)
+Status: implemented
+Archived: 2027-01-02
 
-One Market and npm-only distribution still hold. The style model below (one shared component restyled by many Design Packs, with no feature components) is being replaced by [independent styles and feature components](../../implemented/architecture/2027-01-02-independent-styles-and-feature-components.md). The code follows the old model until that migration ends.
+One Market and npm-only distribution still hold. The style model was replaced by [independent styles and feature components](../../implemented/architecture/2027-01-02-independent-styles-and-feature-components.md).
 
 ## Problem
 
