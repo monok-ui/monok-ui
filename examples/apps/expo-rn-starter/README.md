@@ -1,11 +1,8 @@
-# Monok UI — Expo / React Native Starter Blueprint
+# Expo / React Native Starter
 
-Minimal copy-ready starter showing how `@monok-ui/react-native` integrates with Expo (New Architecture / Fabric enabled) with optional `@monok-ui/rn-native` native services (`MonokNativeCore` Swift/Kotlin).
+Minimal starter app importing `@monok-ui/liquid-glass/react-native` with per-component subpaths (`./button`, `./switch`). `@monok-ui/rn-native` is optional.
 
-## Quick Start
-
-1. Copy these files into a fresh Expo workspace (or install packages inside this directory).
-2. Run `pnpm exec monok doctor` to verify `monok.json` and registry integrity.
-3. For JS-only testing (Expo Go), omit `@monok-ui/rn-native` — haptics and ActionSheet gracefully fall back without crashing.
-4. For native `UIAlertController` / `UIDatePicker` / `UIActivityViewController` Share / `Haptics` (`requiresNativeRebuild: true`), run `npx expo prebuild` and build via Xcode or Gradle.
-5. `@monok-ui/rn-native` exposes safe non-throwing helpers across all **30** `MonokNativeCore` modules (`presentNativeActionSheet`, `presentNativeAlert`, `presentNativeDatePicker`, `presentNativeShare`, `createNativeClipboardService`, `createNativeBiometricService`, `openSafeExternalUrl`, `getNativeNetworkSnapshot`, `createNativeKeepAwakeService`, `createNativeOrientationService`, `getNativeDevicePowerThermalSnapshot`, `createNativeBrightnessService`, `getNativeLocaleSnapshot`, `createNativeScreenSecurityService`, `getNativeAppMetaSnapshot`, `getNativeBatterySnapshot`, `getNativeDeviceInfoSnapshot`, `getNativeAccessibilitySnapshot`, `getNativeKeyboardInsetSnapshot`, `getNativePermissionStatus`, `getNativeContrastReport`, `parseStrictIsoDate`, `maskPrivacyValue`, `formatNativeDurationMs`, `createHapticsService`), and `@monok-ui/react-native` ships `wave37`, `wave42`, `wave48`, `wave50`, `wave55`, and `wave65` (`MaskedValueTextRN`, `DurationPillRN`).
+```sh
+npm install
+npx expo start
+```

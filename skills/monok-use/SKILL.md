@@ -1,70 +1,43 @@
 ---
 name: monok-use
-description: Discover, evaluate, plan, doctor, and safely install Monok UI marketplace components across React Web, Vue Web, Angular, and React Native using @monok-ui/mcp and the monok CLI.
+description: Discover, inspect, compare, and install Monok UI styles, feature components, and native services using @monok-ui/mcp and the monok CLI.
 ---
 
-# Monok UI — Component Discovery & Safe Adoption (`monok-use`)
+# Using Monok UI
 
-Use this workflow whenever a user wants to find, compare, bootstrap, audit, or add UI components from the **Monok UI** open component marketplace.
+Monok UI distributes **styles** (`styles/*`) and **feature components** (`components/*`) as npm packages targeting React, Vue, Angular, and React Native (`>= 0.79`). Charts, rich-text editors, whole pages, and templates are out of scope.
 
-> **Notice (2027-01-02):** Today's CLI and MCP serve the existing registry. Under [independent styles and feature components](../../.agents/notes/implemented/architecture/2027-01-02-independent-styles-and-feature-components.md), **uni-app** and **Web Components** have been removed, and CLI, MCP, and this skill will be updated further in step 7.
+## Discovery & installation
 
-## Non-Negotiable Rules
+### MCP tools (`@monok-ui/mcp`)
 
-1. **Query before guessing**: Never guess whether a component supports a specific `(design pack × framework × platform)` combination. Monok UI is intentionally **sparse** — always check `@monok-ui/mcp`, `monok search`, or `registry/index.json`.
-2. **Respect out-of-scope boundaries**: Charts / data visualization engines, rich-text (WYSIWYG) editors, whole pages, and templates are explicitly out of scope. Compose third-party chart or editor libraries inside Monok layout/overlay containers (`Card`, `Dialog`, `Sheet`, `CodeBlock`).
-3. **Preview before writing**: Always run `plan_install` (MCP) or `monok add <name> --dry-run` (CLI) before writing files to inspect files, npm dependencies, native rebuild requirements, and graded fallback semantics.
-4. **Never lose user edits**: Always check `monok status`, `monok diff`, or `monok doctor` before upgrading or reinstalling source-distributed components. Without `--yes`, `monok add` stops if a target file has local edits.
-5. **Graded visual fallback only**: Visual and motion capabilities may degrade gracefully (e.g. Liquid Glass falling back to translucent solid under Reduce Transparency); never accept silent functional degradation.
+- `search_components`: search by `query`, `framework`, `platform`, `style`, `kind` (`style | component | native-service`), `maturity`, or `verifiedOnly`.
+- `get_component_manifest`: read a work manifest (`liquid-glass`, `player-card`), a single component inside a style (`liquid-glass/button`), or `@monok/native-services`.
+- `plan_install`: return the npm install command, usage imports, and native capability requirements without running scripts.
+- `validate_manifest`: validate a schema v2 `WorkManifest` or native-service manifest against MIT and supply-chain safety rules.
+- `compare_styles`: compare independent styles (prefix, origin, platforms, component count, dependencies).
 
-No package is published on npm yet. The registry ships inside `@monok-ui/registry-schema`, so both `monok` and `monok-mcp` work outside this repository once linked or installed locally.
+### CLI (`@monok-ui/cli`)
 
-## Step-by-Step Workflow
-
-### 0. Bootstrap or audit a project
 ```sh
-monok init --framework react --platform web --design @monok/sculpted-solid
-monok doctor
-```
-
-### 1. Discover matching components via `@monok-ui/mcp` or CLI
-Call `search_components` (MCP) or `monok search <query> --json` (CLI) — both rank exact id/slug/name matches above prefix, contract/pack, and summary matches — with the project's exact target:
-- `query`: role or keyword (e.g., `"button"`, `"sheet"`, `"carousel"`, `"approval"`, `"flight"`)
-- `framework`: `react | vue | angular | react-native | swift | kotlin | css`
-- `platform`: `web | ios | android`
-- `design` *(optional)*: `sculpted-solid`, `editorial`, `liquid-glass`
-- `maturity` *(optional)*: `stable | preview | experimental | deprecated`
-- `verifiedOnly`: default `true` for production apps; set `false` when exploring community packages.
-
-Use `compare_design_packs` (MCP) to summarize all registered Design Packs, artifact counts, and framework coverage.
-
-### 2. Inspect full manifest & verification records
-Call `get_component_manifest({ id })` or run `monok inspect <name>`:
-- Check `maturity` and `verificationTier` (`official | curated | verified | community`).
-- `preview` means the component passed the acceptance suite in `packages/conformance` on that platform; everything else is `experimental`. Check `ACCEPTED` in [`scripts/verify-registry-exports.ts`](../../scripts/verify-registry-exports.ts) for the current list, and `monok stats` or [`registry/index.json`](../../registry/index.json) for counts.
-- Inspect independent verification records (including Tahoe Swift 6.3.3 / Xcode 26.6 Simulator `swift test` and Kotlin `android-36 -Werror` JVM checks for `@monok/native-services`).
-- Confirm `license === "MIT"` and verify platform boundaries (arbitrary-children overlays remain platform-owned; WeChat MP uses one `<page-container>` `OverlayHost` per page).
-
-### 3. Plan installation impact
-Call `plan_install({ id, framework, platform, renderer, capabilities })` or run:
-```sh
-monok add <name> [--framework <fw>] [--platform <plat>] --dry-run
-```
-`monok add` accepts a full id or a short name (for example `select` finds `@monok/solid-select`). `--framework` and `--platform` are optional: framework comes from `monok.json` or the app's `package.json` dependencies, and platform defaults to the first one the component supports. `--dry-run` changes nothing and shows the install command. Review `requiresNativeRebuild`, missing capabilities, `fallback`, dependencies, and zero install-script guarantees.
-
-### 4. Install & verify lockfile hygiene
-```sh
-monok add <name> [--framework <fw>] [--platform <plat>] [--no-install] [--yes]
+monok list --framework react
+monok search toast
+monok inspect liquid-glass/button
+monok add liquid-glass/button --dry-run
+monok add player-card
+monok add native-services --framework swift --platform ios --dry-run
 monok status
-monok diff
-monok stats --json
-monok doctor
+monok stats
 ```
-For package components, `add` installs the package with the app's package manager (`npm`, `pnpm`, `yarn`, or `bun`) with install scripts turned off and prints the import. For source components, it copies files after a SHA-256 check. Both are recorded in `monok.lock`. Pass `--no-install` to leave package installation to the user and print the command. Pass `--yes` to overwrite files the user has edited; without it, `add` stops when an edited file is in the way. `add` also stops when the app's own dependencies are not installed yet, and writes nothing if the install fails.
 
-## Reference Links
-- Architecture overview: [ARCHITECTURE.md](../../docs/ARCHITECTURE.md)
-- Catalog & roadmap: [COMPONENT_CATALOG.md](../../docs/COMPONENT_CATALOG.md)
-- Stability & graduation policy: [ROADMAP_AND_STABILITY.md](../../docs/ROADMAP_AND_STABILITY.md)
-- Live static index: [registry/index.json](../../registry/index.json)
-- LLM summary catalog: [registry/llms.txt](../../registry/llms.txt)
+- Bare ambiguous names (e.g., `monok add button`) list matching styles so you pick explicitly (`liquid-glass/button` or `sculpted-solid/button`).
+- All UI works install strictly via your package manager with `--ignore-scripts`. Source copying applies only to `@monok/native-services`.
+- Check [`registry/llms.txt`](../../registry/llms.txt) for a concise registry overview.
+
+## Composition rules
+
+- Works are independent: import per-component subpaths (e.g., `@monok-ui/liquid-glass/react/button`) and `@monok-ui/liquid-glass/styles.css`.
+- Components work on the web without a provider and follow `prefers-color-scheme`; wrap a subtree in `Theme` (`mode`, `preset`, `messages`) to override defaults.
+- For Liquid Glass web drag/morph motion, call `enableGlassMotion()` from `@monok-ui/liquid-glass/motion`.
+- On React Native, wrap the app root in `Theme` from the style package so overlays can mount portals.
+- Keep charts and rich-text editors from third-party libraries cleanly composed inside Monok containers.

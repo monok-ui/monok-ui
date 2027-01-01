@@ -11,9 +11,7 @@
     "monok:doctor": "monok doctor"
   },
   "dependencies": {
-    "@monok-ui/core": "^0.2.0",
-    "@monok-ui/design-sculpted-solid": "^0.2.0",
-    "@monok-ui/react-native": "^0.2.0",
+    "@monok-ui/liquid-glass": "^0.1.0",
     "expo": "~53.0.0",
     "react": "19.0.0",
     "react-native": "0.79.0"

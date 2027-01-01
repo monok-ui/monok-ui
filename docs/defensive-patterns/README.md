@@ -13,8 +13,8 @@ Hard-won cross-platform invariants and failure modes for Monok UI. Read before m
 
 - **Interruptible exit transitions**: `Presence` must allow `entering ↔ exiting` reversals keyed by `transitionId`. Never let an older `transitionend` or native animation completion callback unmount a newly reopened overlay.
 - **Single per-document `OverlayManager`**: Never attach independent `window` Escape listeners or raw `document.body.style.overflow` saves per dialog instance. Use ref-counted scroll locks, top-of-stack Escape routing, focus traps, and background `inert`. The manager lives on `document` under `Symbol.for('monok-ui.overlay-manager')` so separate versions of `@monok-ui/dom` share one instance; its interface may only grow.
-- **Portal design-scope inheritance**: Portals escape their DOM/View ancestry. Explicitly propagate active Design Pack scope (`data-mk-design`, `data-mk-mode`) and RN Context into portaled overlays.
-- **Fail loudly when `MonokNativeProvider` is absent**: Do not silently no-op `mountPortal` so a `Sheet` disappears with zero feedback in dev mode.
+- **Portal theme inheritance**: Portals escape their DOM/View ancestry. Explicitly propagate active style root class/mode (`mk-<prefix>`, `data-mode`, `data-preset`) and RN Context into portaled overlays.
+- **Warn when React Native `Theme` provider is absent**: Do not silently no-op `mountPortal` so a `Sheet` disappears with zero feedback in dev mode.
 
 ## 3. Framework-Specific Pitfalls
 
@@ -70,7 +70,7 @@ Hard-won cross-platform invariants and failure modes for Monok UI. Read before m
 
 - **Canonical `createStoreMachine` required by React/Vue adapters**: Standalone closure machines missing `getSnapshot()`, `deriveSnapshot()`, `replaceProps()`, `revive()`, and `isDestroyed()` break `useMachine` (`useSyncExternalStore` + StrictMode revival). Always author core contracts via `createStoreMachine`.
 - **Swift 6 strict concurrency in tests**: Capturing a mutable local `var` inside a `@Sendable` closure triggers `#SendableClosureCaptures` warnings/errors in Swift 6; wrap test recorders in a locked `@unchecked Sendable` helper class.
-- **`MonokNativeProvider` SSR wrapper markup**: `MonokNativeProvider` mounts empty overlay host `<View>` containers; when testing components returning `null` (e.g., `OfflineBanner` online), assert absence of `data-scope="..."` rather than `html === ''`.
+- **RN `Theme` SSR wrapper markup**: The React Native `Theme` provider mounts empty overlay host `<View>` containers; when testing components returning `null`, assert absence of `data-scope="..."` rather than `html === ''`.
 - **`selectionMode: 'none'` sanitization**: Passing `defaultSelectedIds` without `selectionMode: 'single' | 'multiple'` intentionally sanitizes selection to `[]` in `grid-list.ts` — always configure `selectionMode` explicitly.
 - **Power & thermal graded fallback**: Query `MonokDeviceStateService` (`ProcessInfo.isLowPowerModeEnabled`/`thermalState` on iOS; API 29 `PowerManager.isPowerSaveMode`/`currentThermalStatus` on Android) to throttle springs and disable optical blur under thermal or battery pressure without degrading functional semantics.
 
@@ -101,12 +101,12 @@ Hard-won cross-platform invariants and failure modes for Monok UI. Read before m
 - **SemVer 2.0.0 precedence (`MonokSemverService` / `semver-2.ts`)**: Normal releases outrank prereleases, numeric prerelease IDs compare numerically (`2 < 10`) and always sort lower than non-numeric IDs (`1 < alpha`), and `+build` metadata is ignored in precedence comparisons.
 - **macOS Tahoe Kotlin JVM smoke runner**: Invoke `$(dirname "$KOTLINC")/kotlin` (instead of bare `java -cp ...`) so `kotlin-stdlib.jar` is always on the runtime classpath alongside `android-36/android.jar`.
 - **Bridge import audits (`MUI-P-317`)**: Whenever adding a new `Monok*Service` module, verify top-level imports match usage in `MonokRnNativeModule.kt`.
-- **React Native test helper name**: Use `setRnPrimitives(...)` (not `registerRnPrimitives`) from `@monok-ui/react-native` and restore `setRnPrimitives(null)` after SSR tests.
+- **React Native test helper name**: Use `setRnPrimitives(...)` (not `registerRnPrimitives`) from `@monok-ui/adapters/react-native` and restore `setRnPrimitives(null)` after SSR tests.
 - **V8 `Date.parse('-5')` trap (`retry-after.ts`)**: Node/V8 parses `'-5'` as May 1, 2001 instead of `NaN`. Always reject `/^[+-]?\d+(?:\.\d+)?$/` before falling through from RFC 9110 `delta-seconds` to `Date.parse(...)`.
 
 ## 14. Wave 69–70 Hard-Won Gotchas (Segmented Scope, SemVer Build IDs & RFC 6901 Escapes)
 
-- **Segmented button selector contract (historical `website/index.html`)**: Design Pack CSS targets `[data-mk-design="solid"] [data-scope="segmented"][data-part="item"]`, requiring `data-scope="segmented"` on every child `<button>` — omitting it reverts toggles to native browser buttons inside a rounded groove.
+- **Prefix isolation vs legacy selectors**: Works prefix their CSS classes (`mk-<prefix>-*`) so nested styles never override each other; see [independent styles and feature components](../../.agents/notes/implemented/architecture/2027-01-02-independent-styles-and-feature-components.md).
 - **SemVer 2.0.0 empty build identifiers (`MUI-P-356` / `MUI-P-362`)**: Checking only trailing `+` misses `1.2.3+build..1`, `1.2.3+build.`, and `1.2.3+.build`. Always reject `build.split('.').some((id) => id.length === 0)` across Core, Swift, Kotlin, and RN.
 - **RFC 6901 strict `~` escapes (`json-pointer.ts`)**: Unescaped `~` or sequences other than `~0`/`~1` (e.g., `~2`, trailing `~`) must be rejected with `/~(?![01])/` before unescaping.
 - **Design Pack vs Color Theme taxonomy (existing packs)**: `Sculpted Solid`'s `crisp`, `matte`, and `warm` share identical spacing, typography, elevation formulas, and motion curves — present them clearly as **color themes** under `Sculpted Solid`, distinct from structural Design Packs (`Sculpted Solid`, `Editorial`, `Liquid Glass`).

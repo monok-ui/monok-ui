@@ -1,6 +1,6 @@
 # Liquid Glass specification
 
-What this Design Pack has to look and move like: Liquid Glass as in iOS 27. Lengths are points, which are CSS pixels. A spring is written as response in seconds and damping ratio.
+What this style has to look and move like: Liquid Glass as in iOS 27. Lengths are points, which are CSS pixels. A spring is written as response in seconds and damping ratio.
 
 None of these values has been checked by us against a device or the iOS 27 simulator yet. Until that is done, components in this pack stay `experimental`.
 

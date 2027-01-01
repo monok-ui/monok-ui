@@ -1,33 +1,35 @@
-# @monok-ui/design-sculpted-solid
+# `@monok-ui/sculpted-solid`
 
-Default zero-blur design pack for Monok UI using scoped `--mk-solid-*` CSS variables, mini-program WXSS, and React Native token exports.
-
-Presets are `crisp` (default), `matte`, and `warm`, each with `light` and `dark` modes. The styles for the twelve components on the docs site are shipped separately as `@monok-ui/design-sculpted-solid/core.css` and are tested on real browsers. Everything else in this package is experimental.
+Sculpted Solid independent style for Monok UI (`prefix: solid`, MIT, 62 components) targeting **React**, **Vue**, **Angular**, and **React Native** (`>= 0.79`). Zero `backdrop-filter`; presets `crisp` (default), `matte`, and `warm`, each with `light` and `dark` modes. See [SPEC.md](./SPEC.md) for the visual spec.
 
 ## Install
 
 ```sh
-pnpm add @monok-ui/design-sculpted-solid
+pnpm add @monok-ui/sculpted-solid
 ```
 
-## Example
+Frameworks and `react-native-svg` are optional peer dependencies.
 
-```ts
-import '@monok-ui/design-sculpted-solid/core.css';
+## Usage
+
+```tsx
+import { Button } from '@monok-ui/sculpted-solid/react/button';
+import '@monok-ui/sculpted-solid/styles.css';
+
+export function SaveButton() {
+  return <Button onPress={() => Promise.resolve()}>Save</Button>;
+}
 ```
 
-```html
-<section data-mk-design="solid" data-mk-preset="crisp" data-mk-mode="light">
-  <button type="button" data-scope="button" data-part="root">Save changes</button>
-</section>
+- **Vue**: `import { Button } from '@monok-ui/sculpted-solid/vue/button';`
+- **Angular**: `import { Button } from '@monok-ui/sculpted-solid/angular/button';` (`<mk-solid-button>`)
+- **React Native**: wrap the app root in `Theme` from `@monok-ui/sculpted-solid/react-native` and import per-component subpaths (e.g. `@monok-ui/sculpted-solid/react-native/button`).
+- **Per-component CSS**: `@monok-ui/sculpted-solid/styles/<component>.css` (or `@monok-ui/sculpted-solid/styles.css` for all).
+- **Theme**: components work on the web without a provider and follow `prefers-color-scheme`; wrap a subtree in `Theme` (`mode`, `preset`, `messages`) to override.
+
+## Build & check
+
+```sh
+pnpm --filter @monok-ui/sculpted-solid run build
+pnpm --filter @monok-ui/sculpted-solid run typecheck
 ```
-
-For React Native or TypeScript token access, import from `@monok-ui/design-sculpted-solid/rn`. For mini-programs, use `@monok-ui/design-sculpted-solid/mp/core.wxss` or `@monok-ui/design-sculpted-solid/mp/index.wxss`.
-
-## Documentation
-
-Full guides and component docs: https://monok-ui.github.io
-
-## License
-
-MIT

@@ -1,82 +1,29 @@
 # Testing & Quality Gates
 
-This document summarizes Monok UI's automated verification gates, Vitest suites, and native macOS Tahoe Swift/Kotlin verification workflows.
+## Required local checks
 
-## 1. Mechanical Verification Gates
-
-Run the full mechanical matrix from the repository root with:
-
-```powershell
-pnpm run verify
+```sh
+pnpm run build      # Cleans dist/, builds packages, styles/*, components/*, and rn-native
+pnpm run typecheck  # Strict TypeScript (and Angular ngc) checks across workspace projects
+pnpm test           # Runs conformance, registry-schema, CLI, MCP, and rn-native Vitest suites
+pnpm run verify     # Runs all mechanical gates below
 ```
 
-`pnpm run verify` executes [`scripts/verify-all.ts`](../scripts/verify-all.ts), which aggregates the standalone checks below.
+When manifests under `styles/`, `components/`, or `native/` change, run `pnpm run build:registry` to refresh `registry/index.json` and `registry/llms.txt`.
 
-| Gate | Script | What It Enforces | Standalone Command |
-| :--- | :--- | :--- | :--- |
-| **`verify-agent-notes`** | [`scripts/verify-agent-notes.ts`](../scripts/verify-agent-notes.ts) | `.agents/notes/<lifecycle>/*.md` `Status:` header matches its folder (`proposed`, `implemented`, `rejected`, `archived`); non-empty `## Alternatives considered`; `implemented/` notes contain `## Decision` and omit `## Proposal`. | `pnpm exec tsx scripts/verify-agent-notes.ts` |
-| **`verify-md-links`** | [`scripts/verify-md-links.ts`](../scripts/verify-md-links.ts) | All relative Markdown links in `README.md`, `AGENTS.md`, `CLAUDE.md`, `docs/**`, `.agents/**`, and `skills/**` resolve to existing files on disk (skipping fenced code blocks, inline code, and external URLs). | `pnpm exec tsx scripts/verify-md-links.ts` |
-| **`verify-package-boundaries`** | [`scripts/verify-package-boundaries.ts`](../scripts/verify-package-boundaries.ts) | `packages/core/tsconfig.json` `compilerOptions.lib` is strictly `["ES2022"]`; zero `window`/`document`/`HTMLElement` globals or forbidden framework/design-pack imports in `@monok-ui/core`; zero closed design-language/preset unions in `core`/`tokens`; packages exporting CSS never set `"sideEffects": false`. | `pnpm exec tsx scripts/verify-package-boundaries.ts` |
-| **`verify-token-contrast`** | [`scripts/verify-token-contrast.ts`](../scripts/verify-token-contrast.ts) | Normal-text color pairs across Design Pack token files meet WCAG AA contrast ratio (`>= 4.5:1`) using relative luminance math. | `pnpm exec tsx scripts/verify-token-contrast.ts` |
-| **`verify-registry-exports`** | [`scripts/verify-registry-exports.ts`](../scripts/verify-registry-exports.ts) | Enforces three rules across `registry/manifests/*.manifest.json` and schema v2 `components/*/manifest.json` / `styles/*/manifest.json`: (1) `maturity: "preview"` matches `ACCEPTED` / `ACCEPTED_WORKS` in its source (everything else is `"experimental"`), (2) manifest version ranges match the versions in this repository, and (3) every package export resolves to a known workspace package and has a built artifact on disk. | `pnpm exec tsx scripts/verify-registry-exports.ts` |
-| **`verify-manifest-hashes`** | [`scripts/verify-manifest-hashes.ts`](../scripts/verify-manifest-hashes.ts) | Every `files[].source` entry in `registry/manifests/*.manifest.json` resolves on disk and every declared `sha256` digest matches exact file contents. | `pnpm exec tsx scripts/verify-manifest-hashes.ts` |
-| **`verify-adapter-invariants`** | [`scripts/verify-adapter-invariants.ts`](../scripts/verify-adapter-invariants.ts) | React `.tsx` modules declare `'use client';` (including `packages/adapters/src/react`), `Enter`/`Escape` handlers invoke `isImeComposing` (including `packages/adapters/src/{react,vue,angular}`), core machine projections (including called `build*`/`filter*`/`compute*`/`derive*` helpers) memoize arrays via `cachedKey`/`last*Key`, and Web adapter inline styles avoid physical left/right properties. | `pnpm exec tsx scripts/verify-adapter-invariants.ts` |
-| **`verify-works`** | [`scripts/verify-works.ts`](../scripts/verify-works.ts) | Enforces work prefix isolation (CSS via PostCSS, Angular selectors, Swift/Kotlin declarations and Expo names), forbids cross-work and legacy package imports, and rejects hand-drawn icons (with `monok-graphic: <reason>` escape hatch). | `pnpm exec tsx scripts/verify-works.ts` |
+## Mechanical gates (`scripts/verify-all.ts`)
 
-## 2. Vitest Suites
+| Gate | Script | Checks |
+| --- | --- | --- |
+| `verify-agent-notes` | `scripts/verify-agent-notes.ts` | Required headers and `## Alternatives considered` in `.agents/notes/` |
+| `verify-md-links` | `scripts/verify-md-links.ts` | Relative markdown links resolve to real files |
+| `verify-package-boundaries` | `scripts/verify-package-boundaries.ts` | Zero-DOM `@monok-ui/core`, no closed global unions in core/tokens, explicit `sideEffects` for CSS |
+| `verify-token-contrast` | `scripts/verify-token-contrast.ts` | >= 4.5:1 WCAG AA contrast for interactive color pairs in `styles/*/tokens.json` |
+| `verify-registry-exports` | `scripts/verify-registry-exports.ts` | Work manifests and `native/manifest.json` exports resolve to built artifacts; `preview` matches `ACCEPTED_WORKS` |
+| `verify-manifest-hashes` | `scripts/verify-manifest-hashes.ts` | Source files and SHA-256 digests in `native/manifest.json` match disk |
+| `verify-adapter-invariants` | `scripts/verify-adapter-invariants.ts` | `'use client'` on React `.tsx`, `isImeComposing` on Enter/Escape handlers, core memoization, no physical left/right inline styles |
+| `verify-works` | `scripts/verify-works.ts` | Prefix isolation, no cross-work imports, Lucide-only icons, and complete `package.json` + `manifest.json` pairs |
 
-Monorepo test scripts defined in `package.json`:
+## Skipped checks
 
-| Scope | Command | Packages Covered |
-| :--- | :--- | :--- |
-| **Conformance** | `pnpm run test:conformance` | `@monok-ui/conformance` (behavior contracts, keyboard/focus/IME invariants, cross-platform acceptance parity) |
-| **Marketplace** | `pnpm run test:marketplace` | `@monok-ui/registry-schema`, `@monok-ui/cli`, `@monok-ui/mcp` |
-| **Platforms** | `pnpm run test:platforms` | `@monok-ui/rn-native` |
-| **Full Matrix** | `pnpm test` | Runs `test:conformance`, `test:marketplace`, and `test:platforms` sequentially |
-
-Useful targeted commands:
-
-```powershell
-pnpm --filter @monok-ui/rn-native run build; pnpm --filter @monok-ui/rn-native run test
-pnpm --filter @monok-ui/conformance run test
-```
-
-## 3. macOS Tahoe Swift & Kotlin Verification Workflows
-
-Shared pure-native services live under `native/ios/Sources/MonokNativeCore/` and `native/android/src/main/kotlin/monok/`. See [Native Architecture](./NATIVE_ARCHITECTURE.md) and [Physical Device Checklist](./PHYSICAL_DEVICE_CHECKLIST.md) for full graduation criteria.
-
-### iOS (`MonokNativeCore` on macOS Tahoe)
-
-Verified host baseline: macOS Tahoe `26.7.2` (`x86_64`), `Swift 6.3.3`, `Xcode 26.6`, `iPhoneSimulator26.5.sdk`.
-
-```bash
-cd native/ios
-swift test
-xcodebuild -scheme MonokNativeCore -destination 'generic/platform=iOS Simulator' build
-```
-
-- `swift test` covers unit tests for `MonokNativeCore` (30/30 passing, recorded in `registry/verifications/native-services.swift-ios.json`).
-- `xcodebuild` verifies universal `arm64 + x86_64` simulator compilation.
-
-### Android (Pure Kotlin JVM Smoke Check)
-
-Because the macOS Tahoe host lacks nested virtualization (`kern.hv_support = 0`), Android compilation and logic tests run via pure `kotlinc` + JVM smoke harness:
-
-```bash
-kotlinc -jvm-target 17 -Werror -cp "$ANDROID_SDK/platforms/android-36/android.jar" -d "$OUT" ...
-java -cp "$OUT:$KOTLIN_STDLIB:$ANDROID_SDK/platforms/android-36/android.jar" monok.core.MonokNativeCoreJvmSmokeKt
-```
-
-- Compiles with `-Werror` against `android-36/android.jar`.
-- `monok.core.MonokNativeCoreJvmSmokeKt` runs pure JVM assertions (173/173 on Tahoe JDK 17, recorded in `registry/verifications/native-services.kotlin-android.json`).
-
-### Pending Graduation Evidence
-
-Only entries listed in `ACCEPTED` in [`scripts/verify-registry-exports.ts`](../scripts/verify-registry-exports.ts) are `preview` today (on their listed platforms). Everything else is `experimental`, including `@monok/native-services`. **uni-app** and **Web Components** are paused and removed.
-
-Items required before promoting `preview` targets to `stable` (or `experimental` targets to `preview` where noted):
-
-- Physical iPhone/iPad Taptic Engine, popover anchoring, VoiceOver, and RTL checks.
-- Full Android Gradle build with `@monok-ui/rn-native` and physical/emulator `HapticFeedbackConstants` + TalkBack checks.
-
-See [Migration & Integration](./MIGRATION_AND_INTEGRATION.md) for framework-specific setup, RTL, forced-colors, and mobile WebView guidance.
+Browser suites (`pnpm run test:browser`), install trial (`test:install`), and picture comparisons are paused until the component redesign. See [KNOWN_ISSUES.md](./KNOWN_ISSUES.md) for details and the Angular linker setup in `packages/conformance/browser/angular-linker-plugin.mjs`.

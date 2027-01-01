@@ -1,81 +1,36 @@
-# Monok UI — Shared Native Services & Platform Boundaries (RN)
+# Shared Native Services & Platform Boundaries
 
-> **Update (2027-01-02):** Per [independent styles and feature components](../.agents/notes/implemented/architecture/2027-01-02-independent-styles-and-feature-components.md), shared system services in `native/` stay single-owner, works may now add their own prefixed Swift/Kotlin **native views** for React Native, and **uni-app** (including `native/bridges/uni-native`) has been removed.
->
-> **Core Distinction**: Separate **data-driven OS services & system presenters** (shareable in pure Swift/Kotlin) from **arbitrary-children overlay containers** (`<Sheet><PaymentForm /></Sheet>`), which belong to each platform's own rendering tree.
+Monok UI separates **data-driven OS services and system presenters** (shared in pure Swift and Kotlin inside `MonokNativeCore`) from **arbitrary-children overlay containers** (owned by each platform's rendering tree). Works may also add their own prefixed Swift/Kotlin native views for React Native when built-in views cannot reach the look or speed.
 
----
-
-## 1. Sharing Matrix
-
-| Capability | Shared Swift/Kotlin Core (`MonokNativeCore`) | RN-Specific (`@monok-ui/react-native` / `rn-native`) | uni-app (`@monok-ui/uni-app`) |
-| :--- | :---: | :---: | :---: |
-| **Haptics** (Taptic Engine / Android HapticFeedback) | ✅ Shared | Expo Module bridge | App: UTS bridge · MP: `uni.vibrateShort` |
-| **System Alert & ActionSheet** | ✅ Shared | Expo Module bridge | App: UTS bridge · MP: `uni.showActionSheet` |
-| **Fixed-Data DatePicker / WheelPicker** | ✅ Shared | Expo Module bridge | App: UTS bridge · MP: `<picker>` |
-| **MediaPreview** (native image/video lightbox) | ✅ Shared | Expo Module bridge | App: UTS bridge · MP: `uni.previewImage` |
-| **Data-Driven Native Sheet** (predefined rows/actions) | ✅ Shared | Expo Module bridge | App: UTS bridge · MP: `<page-container>` |
-| **Native Share Sheet** (`http`/`https` validated) | ✅ Shared (`MonokShareService`) | Expo Module bridge (`presentShare`) | App: UTS bridge · MP: `open-type="share"` |
-| **Privacy-Aware Clipboard** (`isSensitive`, `localOnly`, silent `hasString`) | ✅ Shared (`MonokClipboardService`) | Expo Module bridge (`createNativeClipboardService`) | App: UTS bridge · MP: `uni.setClipboardData` |
-| **Biometric Authentication** (`LAContext` / `BiometricPrompt`, lockout-safe) | ✅ Shared (`MonokBiometricService`) | Expo Module bridge (`createNativeBiometricService`) | App: UTS bridge (`biometricAuthenticate`) |
-| **Safe External Linking** (`https:` + `*.domain` allowlist, anti-spoof) | ✅ Shared (`MonokLinkingService`) | Expo Module bridge (`openSafeExternalUrl`) | App: UTS bridge (`openExternalUrl`) |
-| **Network Reachability** (`NWPathMonitor` / `NetworkCapabilities`, `unvalidated`/`metered`) | ✅ Shared (`MonokNetworkService`) | Expo Module bridge (`getNativeNetworkSnapshot`) | App: UTS bridge (`getNetworkSnapshot`) |
-| **Ref-Counted KeepAwake** (`isIdleTimerDisabled` / `FLAG_KEEP_SCREEN_ON`, tag leases) | ✅ Shared (`MonokKeepAwakeService`) | Expo Module bridge (`createNativeKeepAwakeService`) | App: UTS bridge · MP: `uni.setKeepScreenOn` |
-| **Screen Orientation Lock** (`UIInterfaceOrientationMask` / `ActivityInfo.SCREEN_ORIENTATION_*`) | ✅ Shared (`MonokOrientationService`) | Expo Module bridge (`createNativeOrientationService`) | App: UTS bridge (graceful `preferenceOnly` fallback) |
-| **Power & Thermal Telemetry** (`ProcessInfo` / API 29 `PowerManager` graded blur fallback) | ✅ Shared (`MonokDeviceStateService`) | Expo Module bridge (`getNativeDevicePowerThermalSnapshot`) | App: UTS bridge (`getDevicePowerThermalSnapshot`) |
-| **Screen Brightness Boost/Restore** (`UIScreen.brightness` / `BRIGHTNESS_OVERRIDE_NONE`) | ✅ Shared (`MonokBrightnessService`) | Expo Module bridge (`createNativeBrightnessService`) | App: UTS bridge · MP: `uni.setScreenBrightness` |
-| **BCP-47 Locale, RTL & 24h Clock** (`Locale.current` / `Locale.getDefault()`) | ✅ Shared (`MonokLocaleService`) | Expo Module bridge (`getNativeLocaleSnapshot`) | App: UTS bridge (`getLocaleSnapshot`) |
-| **Screen Security / Capture Detection** (`UIScreen.isCaptured` / `FLAG_SECURE`, tag leases) | ✅ Shared (`MonokScreenSecurityService`) | Expo Module bridge (`createNativeScreenSecurityService`) | App: UTS bridge (`acquireScreenSecurity`/`releaseScreenSecurity`/`isScreenCaptured`) |
-| **App Version, Build, Channel & Semver** (`Bundle.main` / `PackageManager` API 28+ `longVersionCode`) | ✅ Shared (`MonokAppMetaService`) | Expo Module bridge (`getNativeAppMetaSnapshot`) | App: UTS bridge · MP: `uni.getAccountInfoSync` |
-| **Battery Level, Charging & Low-Battery Flag** (`UIDevice` / `ACTION_BATTERY_CHANGED`) | ✅ Shared (`MonokBatteryService`) | Expo Module bridge (`getNativeBatterySnapshot`) | App: UTS bridge · MP: `uni.getBatteryInfoSync` |
-| **Device Info & Form Factor** (`targetEnvironment(simulator)` / `Build.FINGERPRINT`) | ✅ Shared (`MonokDeviceInfoService`) | Expo Module bridge (`getNativeDeviceInfoSnapshot`) | App: UTS bridge · MP: `uni.getDeviceInfo()` |
-| **OS Accessibility Preferences** (`UIAccessibility` / `AccessibilityManager` + `fontScale`) | ✅ Shared (`MonokAccessibilityService`) | Expo Module bridge (`getNativeAccessibilitySnapshot`) | App: UTS bridge · Web: `prefers-reduced-motion` |
-| **Soft-Keyboard IME Insets** (`UIResponder.keyboardFrameEndUserInfoKey` / API 30 `WindowInsets.Type.ime()`) | ✅ Shared (`MonokKeyboardService`) | Expo Module bridge (`getNativeKeyboardInsetSnapshot`) | App: UTS bridge · MP: `uni.onKeyboardHeightChange` |
-| **Read-Only Permission Status** (zero prompts, zero external SDKs) | ✅ Shared (`MonokPermissionStatusService`) | Expo Module bridge (`getNativePermissionStatus`) | App: UTS bridge · MP: `uni.getAppAuthorizeSetting` |
-| **WCAG 2.1 Contrast Checker** (`0.04045` threshold, ink picker) | ✅ Shared (`MonokContrastService`) | Expo Module bridge + JS (`getNativeContrastReport`) | App: UTS bridge · Web: pure formula |
-| **Strict ISO-8601 Date Validator** (leap-year, zero rollover) | ✅ Shared (`MonokDateFormatService`) | Expo Module bridge + JS (`parseStrictIsoDate`) | App: UTS bridge · MP/Web: pure parser |
-| **PII & Secret Privacy Masker** (`maskLast4`, `maskEmail`, `maskSecret`) | ✅ Shared (`MonokPrivacyMaskService`) | Expo Module bridge + JS (`maskPrivacyValue`) | App: UTS bridge · MP/Web: pure masker |
-| **Humanized Millisecond Duration** (`formatMs`) | ✅ Shared (`MonokDurationService`) | Expo Module bridge + JS (`formatNativeDurationMs`) | App: UTS bridge · MP/Web: pure formatter |
-| **Simple Text Native Toast** | ✅ Shared | Expo Module bridge | App: UTS bridge · MP: `uni.showToast` |
-| **Arbitrary-Children `<Sheet>` / `<Dialog>`** | ❌ (not over JSON bridge) | RN tree + Gesture Handler + Reanimated UI thread | App-Vue: WebView container · MP: single page `OverlayHost` (`<page-container>` + `<root-portal>`) |
-| **Inline Native Views** (e.g. `ContextMenu` anchor, `SquircleView`, custom slider) | ❌ (not in `MonokNativeCore`) | Allowed per work in `native/{ios,android}/` (prefixed `Monok<Prefix>*`) | uni-app is put off (web uses web tech) |
-
----
-
-## 2. Repository Layout (Source-Shared First)
-
-During initial milestones, share versioned Swift/Kotlin source directly via build packaging into both bridges (deferring XCFramework / Maven binary registries until APIs stabilize):
+## Repository layout
 
 ```text
 native/
-├── ios/Sources/MonokNativeCore/       # Pure Swift (UIKit / SwiftUI), zero RN or UTS imports
-├── android/src/main/kotlin/monok/     # Pure Kotlin (Android View / Material 3), zero RN or UTS imports
-└── bridges/
-    └── rn-native/                     # @monok-ui/rn-native (Expo Modules API, autolinked)
+  ios/Sources/MonokNativeCore/       Pure Swift (UIKit / SwiftUI), zero RN imports
+  android/src/main/kotlin/monok/     Pure Kotlin (Android View), zero RN imports
+  bridges/rn-native/                 @monok-ui/rn-native (Expo Modules API)
+  manifest.json                      @monok/native-services manifest
 ```
 
-**Single Ownership Rule**: Marketplace visual components MUST NEVER bundle private copies of `MonokNativeCore`. Visual components declare `nativeCapabilities` (`required` / `optional` + `fallback`) in `monok.manifest.json`, resolved once at the app level to prevent CocoaPods/Swift symbol and Kotlin class collisions.
+Visual works never bundle private copies of `MonokNativeCore`. They declare optional capability requirements and degrade gracefully when native modules are omitted.
 
----
+## Sharing boundary
 
-## 3. Native Protocol Rules
+| Category | Owner | Examples |
+| --- | --- | --- |
+| Data-driven OS services & system presenters | Shared Swift/Kotlin `MonokNativeCore` via `@monok-ui/rn-native` | Haptics, Alert, ActionSheet, Toast, DatePicker, WheelPicker, MediaPreview, Share, Clipboard, Biometric, Safe Linking, Network, KeepAwake, Orientation, DeviceState, Brightness, Locale, ScreenSecurity, AppMeta, Battery, DeviceInfo, Accessibility, Keyboard insets, PermissionStatus, Contrast, DateFormat, PrivacyMask, Duration, ThemePayload |
+| Arbitrary-children containers | Platform rendering tree | `Sheet`, `Dialog`, `Popover`, `DropdownMenu` |
+| Inline custom native views | Owning work (`native/{ios,android}/`, prefixed `Monok<Prefix>*`) | Custom shaders, blur, or high-speed views for React Native |
 
-1. **Three-Phase Controlled Dismissal**: Native overlays distinguish `requestClose`, `willDismiss`, and `didDismiss`, tagged with a unique `presentationId`. When business logic may block dismissal (e.g. unsaved form), disable interactive OS dismiss natively until JS explicitly approves.
-2. **Capability-Based Renderer Selection**: `renderer="auto"` evaluates `RendererCapabilities` (`arbitraryChildren`, `customDetents`, `customHeader`, `controlledDismiss`, `customTheme`) alongside OS/device support and locks the chosen renderer for the lifetime of an open overlay.
-3. **Graded Fallback**: Visual, motion, and performance features degrade automatically (`Liquid Glass → translucent solid`); functional or controlled-semantic downgrades are never silent.
-4. **Theme Injection (`NativeThemePayload`)**: Active Design Pack tokens serialize compactly (`mode`, `isDark`, `canvas`, `surface`, `fgPrimary`, `actionBackground`, `radiusCard`) so native sheets, alerts, and pickers match Monok's theme.
-5. **120Hz RN Gesture Rule**: Continuous gesture drag runs strictly on the UI thread (Reanimated shared values / `Animated`). Core FSM only receives discrete lifecycle transitions (`DRAG_START`, `DISMISS`, `SNAP`), never per-frame `setState`.
+See [`native/manifest.json`](../native/manifest.json) for the exact module list and fallback notes.
 
----
+## Protocol rules
 
-## 4. macOS Tahoe Local Verification Workflow
+1. **Three-phase controlled dismissal**: distinguish `requestClose`, `willDismiss`, and `didDismiss` with a `presentationId`. Disable interactive OS dismiss while controlled dismissal blocks closing.
+2. **Graded fallback**: visual, motion, and performance features degrade automatically when unsupported; functional and controlled-dismiss semantics never downgrade silently.
+3. **Single native service ownership**: install `@monok-ui/rn-native` once at the app level; install Swift/Kotlin source files via `monok add native-services`.
+4. **UI-thread gestures**: continuous gesture drag stays on the UI thread; `@monok-ui/core` receives discrete lifecycle events only.
 
-- **First two native milestones (P2)**: Validate **`Haptics`** and **data-driven `NativeActionSheet`** end-to-end across Swift/Kotlin shared source → Expo Dev Client (`apps/rn-playground`) + uni-app UTS (`apps/uni-playground`) before expanding to `DatePicker`.
-- **Note (non-UI removal):** Non-UI services were subsequently removed from `MonokNativeCore`, RN, and UTS bridges; see `native/ios/Sources/MonokNativeCore/` and `native/android/src/main/kotlin/monok/` for the current modules. Swift and Kotlin were not re-compiled on Windows after that removal.
-- **Live Tahoe Verification Status (2026-12-26, Wave 68 — historical snapshot prior to non-UI removal)**:
-  - Host: macOS Tahoe `26.7.2` (`x86_64`), `Swift 6.3.3`, `Xcode 26.6`, `iPhoneSimulator26.5.sdk`, Temurin JDK `17.0.21.1`, `kotlinc` + `android-36/android.jar` (persistent checkouts at `~/Projects/monok-ui-native` and `~/Projects/monok-ui-native-android`).
-  - **38 shared `MonokNativeCore` modules** (zero RN/UTS/AndroidX/Play-Core/MMKV imports): `ThemePayload`, `Haptics`, `ActionSheet`, `Alert`, `Toast`, `DatePicker` (`.date`/`.time`/`.datetime`), `WheelPicker`, `MediaPreview`, `Share`, `Clipboard`, `Biometric`, `Linking`, `Network`, `KeepAwake`, `Orientation`, `DeviceState`, `Brightness`, `Locale`, `ScreenSecurity`, `AppMeta`, `Battery`, `Crypto`, `DeviceInfo`, `Accessibility`, `Keyboard`, `PermissionStatus`, `DeepLinkParser`, `StorageEnvelope`, `Contrast`, `DateFormat`, `PrivacyMask`, `Slug`, `CsvEscape`, `Duration`, `Semver`, `RetryAfter`, `JsonPointer`, and **`Base64Url`** (RFC 4648 unpadded UTF-8 codec).
-  - **Verified iOS**: `swift test` passed **39/39** unit tests (0.017s, warning-free Swift 6); `xcodebuild -scheme MonokNativeCore -destination 'generic/platform=iOS Simulator' build` succeeded (`** BUILD SUCCEEDED **`).
-  - **Verified Android**: `kotlinc -jvm-target 17 -Werror -cp android-36/android.jar` passed with zero warnings; standalone JDK 17 JVM suite passed **224/224** assertions (`KOTLIN_JVM_RUNTIME_TESTS_PASSED=224`, incl. `Base64UrlService` #38 parity).
-  - **Verified Bridges**: `@monok-ui/rn-native` exposes **38/38** core modules (**34/34** Vitest tests); `monok-native-services` UTS plugin mirrors **38/38** core modules across `app-ios`, `app-android`, `mp-weixin`, and `web`.
-  - **Pending before `stable`**: Physical iPhone/iPad & Android API 26–36 runtime validation (Tahoe lacks nested virtualization `kern.hv_support = 0`), full Expo/Gradle linking, and HBuilderX UTS build.
+## Verification
+
+Native Swift/Kotlin verification runs on macOS Tahoe (`Xcode`, `swift test`, `kotlinc`, Android SDK). See [PHYSICAL_DEVICE_CHECKLIST.md](./PHYSICAL_DEVICE_CHECKLIST.md) for required device sign-off before marking targets `stable`.

@@ -1,43 +1,30 @@
 # Contributing to Monok UI
 
-Welcome! **Monok UI** is a 100% MIT-licensed, open-source cross-platform component marketplace.
+Monok UI is 100% MIT-licensed and open source. Contributions flow through GitHub issues and pull requests with automated CI checks.
 
-> **Migration notice (2027-01-02):** The project owner accepted [independent styles and feature components](./.agents/notes/implemented/architecture/2027-01-02-independent-styles-and-feature-components.md). Four feature components have moved to `components/`. Existing packages under `packages/` and `design-packs/` get fixes only and follow the existing `data-scope`/`data-part` and `--mk-<design>-*` rules until step 7. `packages/mp`, `packages/wc`, and `native/bridges/uni-native` have been removed. A new authoring guide replaces [`skills/monok-author/SKILL.md`](./skills/monok-author/SKILL.md) after step 3.
+## Before you contribute
 
-## Before You Contribute
+- Read [AGENTS.md](./AGENTS.md) for architectural invariants and code rules.
+- Read [docs/AUTHORING_WORKS.md](./docs/AUTHORING_WORKS.md) to add or update a style or feature component.
+- Read [docs/defensive-patterns/README.md](./docs/defensive-patterns/README.md) before changing state machines, controlled props, overlays, or native bridges.
+- Check [docs/KNOWN_ISSUES.md](./docs/KNOWN_ISSUES.md) for skipped checks and open items.
 
-- Read [`AGENTS.md`](./AGENTS.md) for standing orders and scope boundaries (**charts / data-viz engines, rich-text WYSIWYG editors, whole pages, and templates are out of scope**).
-- Read [`skills/monok-author/SKILL.md`](./skills/monok-author/SKILL.md) for existing packs (to be updated after step 3).
-- Check [`docs/defensive-patterns/README.md`](./docs/defensive-patterns/README.md) for hard-won runtime, IME, SSR, and native gotchas.
+## Requirements
 
-## Workflow
+- MIT license only; no third-party install scripts in manifests.
+- Works live under `styles/<id>/` or `components/<id>/`, never import each other, and prefix all CSS, Angular tags, and native symbols.
+- Use Lucide icons only; keep built-in UI text English-only and replaceable via props; preserve RTL layout.
+- Keep frameworks and `react-native-svg` as optional peer dependencies.
+- Record durable architectural decisions in `.agents/notes/` with an `## Alternatives considered` section.
 
-1. Track changes via an issue under `.agents/issues/` (or GitHub Issue Form under [`.github/ISSUE_TEMPLATE/`](./.github/ISSUE_TEMPLATE/)).
-2. Keep `@monok-ui/core` strictly zero-DOM (`lib: ["ES2022"]`) with memoized derived arrays inside `projectSnapshot`.
-3. For existing Design Packs, keep tokens scoped under `[data-mk-design="<design>"]` with `--mk-<design>-*`; for new works, follow the prefix rules in the accepted note. Enforce WCAG 2.1 AA `>= 4.5:1` on interactive surfaces.
-4. Keep every marketplace manifest `license: "MIT"`, zero install scripts, safe relative paths, and accurate `package.name` / `package.subpath`.
-5. Run the local verification suite before opening a PR:
+## Local checks
 
 ```sh
+pnpm install
 pnpm run build
-pnpm run build:registry
 pnpm run typecheck
 pnpm test
-node website/smoke-check.mjs
 pnpm run verify
 ```
 
-`pnpm run verify` enforces **7 mechanical gates**:
-- `verify-agent-notes`
-- `verify-md-links`
-- `verify-package-boundaries`
-- `verify-token-contrast`
-- `verify-registry-exports`
-- `verify-manifest-hashes`
-- `verify-adapter-invariants`
-
-## Native Changes (`native/ios`, `native/android`)
-
-- Share pure Swift (`MonokNativeCore`) and pure Kotlin (`monok.core`) source for system services; never embed duplicate copies of `MonokNativeCore` inside visual works. Works may add their own prefixed native views for React Native per the accepted note.
-- Verify Swift via `swift test` and `xcodebuild -destination 'generic/platform=iOS Simulator' build`, and Kotlin via `kotlinc -jvm-target 17 -Werror` against `android-36/android.jar` + `MonokNativeCoreJvmSmoke.kt`.
-- Keep `@monok/native-services` at `experimental`. `preview` is only for entries in `ACCEPTED` in `scripts/verify-registry-exports.ts`.
+If you change any `manifest.json` under `styles/`, `components/`, or `native/`, run `pnpm run build:registry` and commit the updated `registry/index.json` and `registry/llms.txt`.

@@ -1,35 +1,37 @@
 import * as React from 'react';
 import { SafeAreaView, StyleSheet, Text, View } from 'react-native';
-import { MonokNativeProvider, MkRnButton, MkRnSwitch } from '@monok-ui/react-native';
+import { Theme } from '@monok-ui/liquid-glass/react-native';
+import { Button } from '@monok-ui/liquid-glass/react-native/button';
+import { Switch } from '@monok-ui/liquid-glass/react-native/switch';
 
 /**
- * Minimal Expo / React Native starter consuming Monok UI.
+ * Minimal Expo / React Native starter consuming `@monok-ui/liquid-glass/react-native`.
  * `@monok-ui/rn-native` is optional — when omitted (e.g. Expo Go), haptics and
- * ActionSheet gracefully fall back to pure JS implementations with zero crashes.
+ * system presenters fall back to JS implementations without crashing.
  */
 export default function App(): React.ReactElement {
   const [hapticsEnabled, setHapticsEnabled] = React.useState(true);
 
   return (
-    <MonokNativeProvider>
+    <Theme>
       <SafeAreaView style={styles.canvas}>
         <View style={styles.card}>
           <Text style={styles.title}>Monok UI · Expo Starter</Text>
-          <Text style={styles.subtitle}>Sculpted Solid · Zero blur · Optional native bridge</Text>
+          <Text style={styles.subtitle}>Liquid Glass · Optional native bridge</Text>
 
           <View style={styles.row}>
             <Text style={styles.label}>Haptic feedback</Text>
-            <MkRnSwitch
+            <Switch
               checked={hapticsEnabled}
               onCheckedChange={setHapticsEnabled}
-              accessibilityLabel="Toggle haptic feedback"
+              aria-label="Toggle haptic feedback"
             />
           </View>
 
-          <MkRnButton label="Continue" onPress={() => {}} />
+          <Button onPress={() => {}}>Continue</Button>
         </View>
       </SafeAreaView>
-    </MonokNativeProvider>
+    </Theme>
   );
 }
 
