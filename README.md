@@ -81,7 +81,7 @@ scripts/               # Mechanical verification gates (verify-all.ts)
 
 ```bash
 pnpm install
-pnpm run build         # Build tokens -> design packs -> styles -> workspace packages + rn-native
+pnpm run build         # Build tokens -> shared packages -> styles and components -> rn-native
 pnpm run typecheck     # Strict TypeScript check across all workspace packages
 pnpm test              # Run all Vitest suites (conformance + registry-schema + cli + mcp + rn-native)
 pnpm run verify        # Run all mechanical gates (notes, links, boundaries, contrast, exports, hashes, adapter invariants, works)

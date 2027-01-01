@@ -98,19 +98,18 @@
         {
           "name": "Button",
           "ai": {
-            "summary": "Zero-blur sculpted solid action button with inset top rim highlight, WCAG AA calibrated action surface, and async pending/done feedback.",
+            "summary": "Glass action button with a refracting surface and light along its edge. Shows progress and success while a promise runs.",
             "useWhen": [
               "Primary form submissions and CTA triggers",
               "Async save, confirm, or payment actions needing pending/complete feedback",
-              "Cross-platform apps requiring consistent tactile solid surfaces across Web, RN, and WeChat MP"
+              "The main or a secondary action on any of the four platforms"
             ],
             "avoidWhen": [
-              "Standard navigation links where an anchor or router Link should be used",
-              "Editorial marketing hero CTAs requiring two-layer roll-up text choreography (use @monok/editorial-button)"
+              "Standard navigation links where an anchor or router Link should be used"
             ],
             "composition": [
-              "Pair with @monok/solid-sheet footer action bars",
-              "Combine with @monok/solid-switch inside settings forms"
+              "Pair with liquid-glass/sheet footer action bars",
+              "Combine with liquid-glass/switch inside settings forms"
             ]
           },
           "imports": {
@@ -148,12 +147,12 @@
               "Inputs requiring an inline clear button, invalid state messaging, or controlled value syncing"
             ],
             "avoidWhen": [
-              "Fixed-length verification codes or OTP digits (use @monok/solid-pin-input)",
-              "Multi-line AI chat prompts with inline submit toolbars (use @monok/solid-ai-suite PromptComposer)"
+              "Fixed-length verification codes or OTP digits (use liquid-glass/pin-input)",
+              "Chat messages (use the MessageBar of the same style)"
             ],
             "composition": [
-              "Pair with @monok/solid-button for search or form submission rows",
-              "Embed inside @monok/solid-card or @monok/solid-sheet filter forms"
+              "Pair with liquid-glass/button for search or form submission rows",
+              "Embed inside liquid-glass/card or liquid-glass/sheet filter forms"
             ]
           },
           "imports": {
@@ -191,12 +190,12 @@
               "Cross-framework forms needing identical tri-state semantics across React, Vue, Angular, and React Native"
             ],
             "avoidWhen": [
-              "Immediate binary on/off system settings toggles (use @monok/solid-switch)",
+              "Immediate binary on/off system settings toggles (use liquid-glass/switch)",
               "Mutually exclusive choices within a single group (use SegmentedControl or RadioGroup)"
             ],
             "composition": [
-              "Place inside @monok/solid-card ListGroup rows for clean preference panels",
-              "Pair with @monok/solid-button for explicit form submission flows"
+              "Place inside liquid-glass/card ListGroup rows for clean preference panels",
+              "Pair with liquid-glass/button for explicit form submission flows"
             ]
           },
           "imports": {
@@ -238,7 +237,7 @@
             ],
             "composition": [
               "Pair inside SettingsGroup rows with inset hairlines",
-              "Use alongside @monok/solid-button for save/reset forms"
+              "Use alongside liquid-glass/button for save/reset forms"
             ]
           },
           "imports": {
@@ -270,18 +269,18 @@
         {
           "name": "Select",
           "ai": {
-            "summary": "Accessible combobox-style dropdown select backed by @monok-ui/core createSelectMachine with controlled/uncontrolled value and open states, arrow/Escape/Enter navigation, typeahead highlighting, and Presence transitions.",
+            "summary": "Accessible combobox-style dropdown select with controlled/uncontrolled value and open states, arrow/Escape/Enter navigation, typeahead highlighting, and Presence transitions.",
             "useWhen": [
               "Choosing one option from a medium or long list of predefined items without cluttering the layout",
               "Form fields needing keyboard navigation, typeahead matching, and disabled option handling"
             ],
             "avoidWhen": [
-              "Quick toggling between 2–4 mutually exclusive options (use SegmentedControl or @monok/solid-tabs)",
-              "Free-form text entry or fuzzy command search (use @monok/solid-input or @monok/solid-command-palette)"
+              "Quick toggling between 2–4 mutually exclusive options (use SegmentedControl or liquid-glass/tabs)",
+              "Free-form text entry or fuzzy command search (use liquid-glass/input or liquid-glass/command-palette)"
             ],
             "composition": [
-              "Pair with a field label inside @monok/solid-card form groups alongside @monok/solid-input",
-              "Trigger save/reset actions with @monok/solid-button and report errors via @monok/solid-toast"
+              "Pair with a field label inside liquid-glass/card form groups alongside liquid-glass/input",
+              "Trigger save/reset actions with liquid-glass/button and report errors via liquid-glass/toast"
             ]
           },
           "imports": {
@@ -319,8 +318,8 @@
               "Form fields supporting CJK input methods without premature Enter submission"
             ],
             "avoidWhen": [
-              "Fewer than 6 static choices (use @monok/solid-select or SegmentedControl)",
-              "Global cross-app command jumping (use @monok/solid-command-palette)"
+              "Fewer than 6 static choices (use liquid-glass/select or SegmentedControl)",
+              "Global cross-app command jumping (use liquid-glass/command-palette)"
             ],
             "composition": [
               "Pair with clear labels and show empty-state feedback when no options match the query"
@@ -355,17 +354,17 @@
         {
           "name": "DropdownMenu",
           "ai": {
-            "summary": "Sculpted action menu (role='menu') with Arrow navigation, disabled-item skipping, single-character typeahead, and destructive item styling.",
+            "summary": "Glass action menu with arrow keys, typeahead, submenus, skipped disabled items and destructive actions.",
             "useWhen": [
               "Contextual row or toolbar action lists triggered from a single button",
               "Grouping secondary commands without cluttering primary layout surfaces"
             ],
             "avoidWhen": [
-              "Selecting a persistent form value (use @monok/solid-select or @monok/solid-combobox)",
-              "Mobile bottom action lists where native OS presentation is preferred (use @monok/solid-action-sheet or @monok/native-services)"
+              "Selecting a persistent form value (use liquid-glass/select or liquid-glass/combobox)",
+              "Mobile bottom action lists where native OS presentation is preferred (use liquid-glass/action-sheet or @monok/native-services)"
             ],
             "composition": [
-              "Trigger destructive items into @monok/solid-alert-dialog for irreversible operations"
+              "Trigger destructive items into liquid-glass/alert-dialog for irreversible operations"
             ]
           },
           "imports": {
@@ -397,17 +396,17 @@
         {
           "name": "Popover",
           "ai": {
-            "summary": "Click-triggered floating popover container backed by @monok-ui/core createPopoverMachine with controlled/uncontrolled open state, Presence transition phases, Escape close, and dialog ARIA semantics.",
+            "summary": "Click-triggered floating popover container with controlled/uncontrolled open state, Presence transition phases, Escape close, and dialog ARIA semantics.",
             "useWhen": [
               "Contextual inline controls, quick filters, or rich details anchored to a button trigger",
               "Lightweight interactive overlays that do not require blocking the entire viewport"
             ],
             "avoidWhen": [
-              "Short non-interactive hover labels (use @monok/solid-tooltip)",
-              "Large mobile forms or modal confirmations (use @monok/solid-sheet or Drawer)"
+              "Short non-interactive hover labels (use liquid-glass/tooltip)",
+              "Large mobile forms or modal confirmations (use liquid-glass/sheet or Drawer)"
             ],
             "composition": [
-              "Trigger from @monok/solid-button and compose compact controls like @monok/solid-checkbox, @monok/solid-switch, or @monok/solid-slider inside the content panel"
+              "Trigger from liquid-glass/button and compose compact controls like liquid-glass/checkbox, liquid-glass/switch, or liquid-glass/slider inside the content panel"
             ]
           },
           "imports": {
@@ -439,17 +438,17 @@
         {
           "name": "Tooltip",
           "ai": {
-            "summary": "Delayed hover and focus tooltip backed by @monok-ui/core createTooltipMachine with configurable open/close delays, Escape dismissal, disabled suppression, and aria-describedby linkage.",
+            "summary": "Delayed hover and focus tooltip with configurable open/close delays, Escape dismissal, disabled suppression, and aria-describedby linkage.",
             "useWhen": [
               "Brief clarifying labels for icon-only buttons, truncated badges, or compact toolbar actions",
               "Supplemental hints triggered on hover or keyboard focus without requiring a click"
             ],
             "avoidWhen": [
-              "Interactive content such as buttons, links, or forms (use @monok/solid-popover)",
+              "Interactive content such as buttons, links, or forms (use liquid-glass/popover)",
               "Critical instructions needed on touch devices where hover does not exist (render inline copy instead)"
             ],
             "composition": [
-              "Wrap compact @monok/solid-button triggers or status indicators inside toolbars and headers"
+              "Wrap compact liquid-glass/button triggers or status indicators inside toolbars and headers"
             ]
           },
           "imports": {
@@ -487,11 +486,11 @@
               "Confirming an action"
             ],
             "avoidWhen": [
-              "Small extra content next to a button (use @monok/solid-popover)",
-              "Messages that need no answer (use @monok/solid-toast)"
+              "Small extra content next to a button (use liquid-glass/popover)",
+              "Messages that need no answer (use liquid-glass/toast)"
             ],
             "composition": [
-              "Open it with @monok/solid-button and put @monok/solid-input or @monok/solid-select in the body"
+              "Open it with liquid-glass/button and put liquid-glass/input or liquid-glass/select in the body"
             ]
           },
           "imports": {
@@ -523,17 +522,17 @@
         {
           "name": "Tabs",
           "ai": {
-            "summary": "Sculpted solid tab list and sliding indicator built on @monok-ui/core Collection, Selection, and keyboard RovingFocus primitives.",
+            "summary": "Glass tab list with a selection that slides, can be dragged, and moves with the arrow keys.",
             "useWhen": [
               "Switching between sibling content views within the same page context",
               "Accessible tabbed interfaces needing arrow-key roving focus and Home/End navigation"
             ],
             "avoidWhen": [
               "Top-level multi-route app navigation (use a router-backed NavigationBar or Sidebar)",
-              "Binary on/off state toggles (use @monok/solid-switch)"
+              "Binary on/off state toggles (use liquid-glass/switch)"
             ],
             "composition": [
-              "Embed inside Card headers or @monok/solid-sheet filter views"
+              "Embed inside Card headers or liquid-glass/sheet filter views"
             ]
           },
           "imports": {
@@ -565,17 +564,17 @@
         {
           "name": "Toast",
           "ai": {
-            "summary": "Non-blocking floating toast queue and viewport backed by @monok-ui/core ToastQueueMachine with info, success, and error tones, auto-dismiss timers, and manual close controls.",
+            "summary": "Non-blocking floating toast queue and viewport with info, success, and error tones, auto-dismiss timers, and manual close controls.",
             "useWhen": [
               "Brief transient confirmations after copying, saving, uploading, or queueing background actions",
               "Non-blocking error notifications that should not interrupt the user's current task"
             ],
             "avoidWhen": [
-              "Destructive confirmations requiring explicit user decision (use @monok/solid-sheet or Dialog)",
-              "Persistent inline form validation messages (use @monok/solid-input description state)"
+              "Destructive confirmations requiring explicit user decision (use liquid-glass/sheet or Dialog)",
+              "Persistent inline form validation messages (use liquid-glass/input description state)"
             ],
             "composition": [
-              "Trigger from @monok/solid-button async completion callbacks or @monok/solid-command-palette actions"
+              "Trigger from liquid-glass/button async completion callbacks or liquid-glass/command-palette actions"
             ]
           },
           "imports": {
@@ -612,7 +611,7 @@
               "Comments, notes and other text that can take several lines"
             ],
             "avoidWhen": [
-              "A single line of text (use @monok/solid-input)",
+              "A single line of text (use liquid-glass/input)",
               "Formatted text, which is out of scope"
             ]
           },
@@ -650,8 +649,8 @@
               "Two to six options that people should compare"
             ],
             "avoidWhen": [
-              "Long lists (use @monok/solid-select)",
-              "A single on or off choice (use @monok/solid-checkbox or @monok/solid-switch)"
+              "Long lists (use liquid-glass/select)",
+              "A single on or off choice (use liquid-glass/checkbox or liquid-glass/switch)"
             ]
           },
           "imports": {
@@ -688,7 +687,7 @@
               "Approximate values where the effect is visible right away, such as volume or size"
             ],
             "avoidWhen": [
-              "Exact numbers (use @monok/solid-number-input)"
+              "Exact numbers (use liquid-glass/number-input)"
             ]
           },
           "imports": {
@@ -725,8 +724,8 @@
               "Exact amounts, such as quantities and prices"
             ],
             "avoidWhen": [
-              "Approximate values (use @monok/solid-slider)",
-              "Digits that are not a number, such as phone numbers or codes (use @monok/solid-input)"
+              "Approximate values (use liquid-glass/slider)",
+              "Digits that are not a number, such as phone numbers or codes (use liquid-glass/input)"
             ]
           },
           "imports": {
@@ -763,7 +762,7 @@
               "One-time codes and PINs of a fixed length"
             ],
             "avoidWhen": [
-              "Passwords or codes without a fixed length (use @monok/solid-input)"
+              "Passwords or codes without a fixed length (use liquid-glass/input)"
             ]
           },
           "imports": {
@@ -800,7 +799,7 @@
               "Text formatting, alignment and view options that apply right away"
             ],
             "avoidWhen": [
-              "A choice inside a form (use @monok/solid-radio-group or @monok/solid-checkbox)"
+              "A choice inside a form (use liquid-glass/radio-group or liquid-glass/checkbox)"
             ]
           },
           "imports": {
@@ -837,7 +836,7 @@
               "Choosing a day near today, such as a delivery or an appointment"
             ],
             "avoidWhen": [
-              "Days far away that people know by heart, such as a birthday (use @monok/solid-input)"
+              "Days far away that people know by heart, such as a birthday (use liquid-glass/input)"
             ]
           },
           "imports": {
@@ -874,7 +873,7 @@
               "Attaching files in a form"
             ],
             "avoidWhen": [
-              "Upload progress, which the app has to show itself (combine with @monok/solid-progress)"
+              "Upload progress, which the app has to show itself (combine with liquid-glass/progress)"
             ]
           },
           "imports": {
@@ -911,7 +910,7 @@
               "The state of an item in a list or a heading"
             ],
             "avoidWhen": [
-              "Messages that need a sentence (use @monok/solid-alert)"
+              "Messages that need a sentence (use liquid-glass/alert)"
             ]
           },
           "imports": {
@@ -1022,7 +1021,7 @@
               "Something the user should know while they stay on the page"
             ],
             "avoidWhen": [
-              "Confirming what just happened (use @monok/solid-toast)"
+              "Confirming what just happened (use liquid-glass/toast)"
             ]
           },
           "imports": {
@@ -1059,7 +1058,7 @@
               "Uploads and other work that takes more than a few seconds"
             ],
             "avoidWhen": [
-              "Short waits (use @monok/spinner)"
+              "Short waits (use liquid-glass/spinner)"
             ]
           },
           "imports": {
@@ -1096,7 +1095,7 @@
               "Short waits without a known length"
             ],
             "avoidWhen": [
-              "Loading a whole page, where the layout is known (use @monok/solid-skeleton)"
+              "Loading a whole page, where the layout is known (use liquid-glass/skeleton)"
             ]
           },
           "imports": {
@@ -1133,7 +1132,7 @@
               "Content with a known layout that takes a moment to load"
             ],
             "avoidWhen": [
-              "Waits after an action (use @monok/spinner or the loading state of @monok/solid-button)"
+              "Waits after an action (use liquid-glass/spinner or the loading state of liquid-glass/button)"
             ]
           },
           "imports": {
@@ -1170,7 +1169,7 @@
               "Lists, searches and new projects without content"
             ],
             "avoidWhen": [
-              "Errors (use @monok/solid-alert)"
+              "Errors (use liquid-glass/alert)"
             ]
           },
           "imports": {
@@ -1244,8 +1243,8 @@
               "Confirming something that cannot be undone, such as deleting"
             ],
             "avoidWhen": [
-              "Input or optional information (use @monok/solid-dialog)",
-              "Undoable actions (do them at once and offer undo in @monok/solid-toast)"
+              "Input or optional information (use liquid-glass/dialog)",
+              "Undoable actions (do them at once and offer undo in liquid-glass/toast)"
             ]
           },
           "imports": {
@@ -1282,7 +1281,7 @@
               "Filters, details or a longer form next to the page the user came from"
             ],
             "avoidWhen": [
-              "A short question (use @monok/solid-alert-dialog)"
+              "A short question (use liquid-glass/alert-dialog)"
             ]
           },
           "imports": {
@@ -1319,7 +1318,7 @@
               "Shortcuts for actions on a file, a row or a canvas"
             ],
             "avoidWhen": [
-              "Actions that exist nowhere else (offer them in @monok/solid-dropdown-menu too)"
+              "Actions that exist nowhere else (offer them in liquid-glass/dropdown-menu too)"
             ]
           },
           "imports": {
@@ -1356,8 +1355,8 @@
               "A preview of a person, a page or an issue behind a link"
             ],
             "avoidWhen": [
-              "Content people need, because touch screens have no hover (use @monok/solid-popover)",
-              "One line of text (use @monok/solid-tooltip)"
+              "Content people need, because touch screens have no hover (use liquid-glass/popover)",
+              "One line of text (use liquid-glass/tooltip)"
             ]
           },
           "imports": {
@@ -1389,7 +1388,7 @@
               "Apps with many pages or actions that people use often"
             ],
             "avoidWhen": [
-              "Choosing a value in a form (use @monok/solid-combobox)"
+              "Choosing a value in a form (use liquid-glass/combobox)"
             ]
           },
           "imports": {
@@ -1427,7 +1426,7 @@
             ],
             "avoidWhen": [
               "Content everyone has to read",
-              "Switching between views in the same place (use @monok/solid-tabs)"
+              "Switching between views in the same place (use liquid-glass/tabs)"
             ]
           },
           "imports": {
@@ -1464,7 +1463,7 @@
               "Sites and apps with pages inside pages"
             ],
             "avoidWhen": [
-              "Steps of a task (use @monok/solid-stepper)"
+              "Steps of a task (use liquid-glass/stepper)"
             ]
           },
           "imports": {
@@ -1538,7 +1537,7 @@
               "Checkout, onboarding and other tasks that are split into steps"
             ],
             "avoidWhen": [
-              "Progress in percent (use @monok/solid-progress)"
+              "Progress in percent (use liquid-glass/progress)"
             ]
           },
           "imports": {
@@ -2427,14 +2426,14 @@
           "ai": {
             "summary": "A choice from the bottom of the screen, or a question with its answers.",
             "useWhen": [
-              "Presenting mobile-style bottom action menus on Web while targeting native OS UIAlertController/AlertDialog on RN and uni-app App via @monok/native-services"
+              "A short list of actions for the thing at hand, with the system sheet on React Native through @monok/native-services if the app wants it"
             ],
             "avoidWhen": [
-              "Desktop anchored contextual menus next to a trigger button (use @monok/solid-dropdown-menu)",
-              "Arbitrary custom forms or children (use @monok/solid-sheet)"
+              "Desktop anchored contextual menus next to a trigger button (use liquid-glass/dropdown-menu)",
+              "Arbitrary custom forms or children (use liquid-glass/sheet)"
             ],
             "composition": [
-              "Pair with @monok/native-services on RN/uni-app App so native platforms present system sheets while Web falls back to this component"
+              "Use @monok/native-services on React Native to show the sheet of the system instead"
             ]
           },
           "imports": {
@@ -2565,19 +2564,18 @@
         {
           "name": "Button",
           "ai": {
-            "summary": "Zero-blur sculpted solid action button with inset top rim highlight, WCAG AA calibrated action surface, and async pending/done feedback.",
+            "summary": "Solid action button with a light top edge and no blur. Shows progress and success while a promise runs.",
             "useWhen": [
               "Primary form submissions and CTA triggers",
               "Async save, confirm, or payment actions needing pending/complete feedback",
-              "Cross-platform apps requiring consistent tactile solid surfaces across Web, RN, and WeChat MP"
+              "The main or a secondary action on any of the four platforms"
             ],
             "avoidWhen": [
-              "Standard navigation links where an anchor or router Link should be used",
-              "Editorial marketing hero CTAs requiring two-layer roll-up text choreography (use @monok/editorial-button)"
+              "Standard navigation links where an anchor or router Link should be used"
             ],
             "composition": [
-              "Pair with @monok/solid-sheet footer action bars",
-              "Combine with @monok/solid-switch inside settings forms"
+              "Pair with sculpted-solid/sheet footer action bars",
+              "Combine with sculpted-solid/switch inside settings forms"
             ]
           },
           "imports": {
@@ -2615,12 +2613,12 @@
               "Inputs requiring an inline clear button, invalid state messaging, or controlled value syncing"
             ],
             "avoidWhen": [
-              "Fixed-length verification codes or OTP digits (use @monok/solid-pin-input)",
-              "Multi-line AI chat prompts with inline submit toolbars (use @monok/solid-ai-suite PromptComposer)"
+              "Fixed-length verification codes or OTP digits (use sculpted-solid/pin-input)",
+              "Chat messages (use the MessageBar of the same style)"
             ],
             "composition": [
-              "Pair with @monok/solid-button for search or form submission rows",
-              "Embed inside @monok/solid-card or @monok/solid-sheet filter forms"
+              "Pair with sculpted-solid/button for search or form submission rows",
+              "Embed inside sculpted-solid/card or sculpted-solid/sheet filter forms"
             ]
           },
           "imports": {
@@ -2658,12 +2656,12 @@
               "Cross-framework forms needing identical tri-state semantics across React, Vue, Angular, and React Native"
             ],
             "avoidWhen": [
-              "Immediate binary on/off system settings toggles (use @monok/solid-switch)",
+              "Immediate binary on/off system settings toggles (use sculpted-solid/switch)",
               "Mutually exclusive choices within a single group (use SegmentedControl or RadioGroup)"
             ],
             "composition": [
-              "Place inside @monok/solid-card ListGroup rows for clean preference panels",
-              "Pair with @monok/solid-button for explicit form submission flows"
+              "Place inside sculpted-solid/card ListGroup rows for clean preference panels",
+              "Pair with sculpted-solid/button for explicit form submission flows"
             ]
           },
           "imports": {
@@ -2705,7 +2703,7 @@
             ],
             "composition": [
               "Pair inside SettingsGroup rows with inset hairlines",
-              "Use alongside @monok/solid-button for save/reset forms"
+              "Use alongside sculpted-solid/button for save/reset forms"
             ]
           },
           "imports": {
@@ -2737,18 +2735,18 @@
         {
           "name": "Select",
           "ai": {
-            "summary": "Accessible combobox-style dropdown select backed by @monok-ui/core createSelectMachine with controlled/uncontrolled value and open states, arrow/Escape/Enter navigation, typeahead highlighting, and Presence transitions.",
+            "summary": "Accessible combobox-style dropdown select with controlled/uncontrolled value and open states, arrow/Escape/Enter navigation, typeahead highlighting, and Presence transitions.",
             "useWhen": [
               "Choosing one option from a medium or long list of predefined items without cluttering the layout",
               "Form fields needing keyboard navigation, typeahead matching, and disabled option handling"
             ],
             "avoidWhen": [
-              "Quick toggling between 2–4 mutually exclusive options (use SegmentedControl or @monok/solid-tabs)",
-              "Free-form text entry or fuzzy command search (use @monok/solid-input or @monok/solid-command-palette)"
+              "Quick toggling between 2–4 mutually exclusive options (use SegmentedControl or sculpted-solid/tabs)",
+              "Free-form text entry or fuzzy command search (use sculpted-solid/input or sculpted-solid/command-palette)"
             ],
             "composition": [
-              "Pair with a field label inside @monok/solid-card form groups alongside @monok/solid-input",
-              "Trigger save/reset actions with @monok/solid-button and report errors via @monok/solid-toast"
+              "Pair with a field label inside sculpted-solid/card form groups alongside sculpted-solid/input",
+              "Trigger save/reset actions with sculpted-solid/button and report errors via sculpted-solid/toast"
             ]
           },
           "imports": {
@@ -2786,8 +2784,8 @@
               "Form fields supporting CJK input methods without premature Enter submission"
             ],
             "avoidWhen": [
-              "Fewer than 6 static choices (use @monok/solid-select or SegmentedControl)",
-              "Global cross-app command jumping (use @monok/solid-command-palette)"
+              "Fewer than 6 static choices (use sculpted-solid/select or SegmentedControl)",
+              "Global cross-app command jumping (use sculpted-solid/command-palette)"
             ],
             "composition": [
               "Pair with clear labels and show empty-state feedback when no options match the query"
@@ -2822,17 +2820,17 @@
         {
           "name": "DropdownMenu",
           "ai": {
-            "summary": "Sculpted action menu (role='menu') with Arrow navigation, disabled-item skipping, single-character typeahead, and destructive item styling.",
+            "summary": "Solid action menu with arrow keys, typeahead, submenus, skipped disabled items and destructive actions.",
             "useWhen": [
               "Contextual row or toolbar action lists triggered from a single button",
               "Grouping secondary commands without cluttering primary layout surfaces"
             ],
             "avoidWhen": [
-              "Selecting a persistent form value (use @monok/solid-select or @monok/solid-combobox)",
-              "Mobile bottom action lists where native OS presentation is preferred (use @monok/solid-action-sheet or @monok/native-services)"
+              "Selecting a persistent form value (use sculpted-solid/select or sculpted-solid/combobox)",
+              "Mobile bottom action lists where native OS presentation is preferred (use sculpted-solid/action-sheet or @monok/native-services)"
             ],
             "composition": [
-              "Trigger destructive items into @monok/solid-alert-dialog for irreversible operations"
+              "Trigger destructive items into sculpted-solid/alert-dialog for irreversible operations"
             ]
           },
           "imports": {
@@ -2864,17 +2862,17 @@
         {
           "name": "Popover",
           "ai": {
-            "summary": "Click-triggered floating popover container backed by @monok-ui/core createPopoverMachine with controlled/uncontrolled open state, Presence transition phases, Escape close, and dialog ARIA semantics.",
+            "summary": "Click-triggered floating popover container with controlled/uncontrolled open state, Presence transition phases, Escape close, and dialog ARIA semantics.",
             "useWhen": [
               "Contextual inline controls, quick filters, or rich details anchored to a button trigger",
               "Lightweight interactive overlays that do not require blocking the entire viewport"
             ],
             "avoidWhen": [
-              "Short non-interactive hover labels (use @monok/solid-tooltip)",
-              "Large mobile forms or modal confirmations (use @monok/solid-sheet or Drawer)"
+              "Short non-interactive hover labels (use sculpted-solid/tooltip)",
+              "Large mobile forms or modal confirmations (use sculpted-solid/sheet or Drawer)"
             ],
             "composition": [
-              "Trigger from @monok/solid-button and compose compact controls like @monok/solid-checkbox, @monok/solid-switch, or @monok/solid-slider inside the content panel"
+              "Trigger from sculpted-solid/button and compose compact controls like sculpted-solid/checkbox, sculpted-solid/switch, or sculpted-solid/slider inside the content panel"
             ]
           },
           "imports": {
@@ -2906,17 +2904,17 @@
         {
           "name": "Tooltip",
           "ai": {
-            "summary": "Delayed hover and focus tooltip backed by @monok-ui/core createTooltipMachine with configurable open/close delays, Escape dismissal, disabled suppression, and aria-describedby linkage.",
+            "summary": "Delayed hover and focus tooltip with configurable open/close delays, Escape dismissal, disabled suppression, and aria-describedby linkage.",
             "useWhen": [
               "Brief clarifying labels for icon-only buttons, truncated badges, or compact toolbar actions",
               "Supplemental hints triggered on hover or keyboard focus without requiring a click"
             ],
             "avoidWhen": [
-              "Interactive content such as buttons, links, or forms (use @monok/solid-popover)",
+              "Interactive content such as buttons, links, or forms (use sculpted-solid/popover)",
               "Critical instructions needed on touch devices where hover does not exist (render inline copy instead)"
             ],
             "composition": [
-              "Wrap compact @monok/solid-button triggers or status indicators inside toolbars and headers"
+              "Wrap compact sculpted-solid/button triggers or status indicators inside toolbars and headers"
             ]
           },
           "imports": {
@@ -2954,11 +2952,11 @@
               "Confirming an action"
             ],
             "avoidWhen": [
-              "Small extra content next to a button (use @monok/solid-popover)",
-              "Messages that need no answer (use @monok/solid-toast)"
+              "Small extra content next to a button (use sculpted-solid/popover)",
+              "Messages that need no answer (use sculpted-solid/toast)"
             ],
             "composition": [
-              "Open it with @monok/solid-button and put @monok/solid-input or @monok/solid-select in the body"
+              "Open it with sculpted-solid/button and put sculpted-solid/input or sculpted-solid/select in the body"
             ]
           },
           "imports": {
@@ -2990,17 +2988,17 @@
         {
           "name": "Tabs",
           "ai": {
-            "summary": "Sculpted solid tab list and sliding indicator built on @monok-ui/core Collection, Selection, and keyboard RovingFocus primitives.",
+            "summary": "Solid tab list with a selection that slides and moves with the arrow keys.",
             "useWhen": [
               "Switching between sibling content views within the same page context",
               "Accessible tabbed interfaces needing arrow-key roving focus and Home/End navigation"
             ],
             "avoidWhen": [
               "Top-level multi-route app navigation (use a router-backed NavigationBar or Sidebar)",
-              "Binary on/off state toggles (use @monok/solid-switch)"
+              "Binary on/off state toggles (use sculpted-solid/switch)"
             ],
             "composition": [
-              "Embed inside Card headers or @monok/solid-sheet filter views"
+              "Embed inside Card headers or sculpted-solid/sheet filter views"
             ]
           },
           "imports": {
@@ -3032,17 +3030,17 @@
         {
           "name": "Toast",
           "ai": {
-            "summary": "Non-blocking floating toast queue and viewport backed by @monok-ui/core ToastQueueMachine with info, success, and error tones, auto-dismiss timers, and manual close controls.",
+            "summary": "Non-blocking floating toast queue and viewport with info, success, and error tones, auto-dismiss timers, and manual close controls.",
             "useWhen": [
               "Brief transient confirmations after copying, saving, uploading, or queueing background actions",
               "Non-blocking error notifications that should not interrupt the user's current task"
             ],
             "avoidWhen": [
-              "Destructive confirmations requiring explicit user decision (use @monok/solid-sheet or Dialog)",
-              "Persistent inline form validation messages (use @monok/solid-input description state)"
+              "Destructive confirmations requiring explicit user decision (use sculpted-solid/sheet or Dialog)",
+              "Persistent inline form validation messages (use sculpted-solid/input description state)"
             ],
             "composition": [
-              "Trigger from @monok/solid-button async completion callbacks or @monok/solid-command-palette actions"
+              "Trigger from sculpted-solid/button async completion callbacks or sculpted-solid/command-palette actions"
             ]
           },
           "imports": {
@@ -3079,7 +3077,7 @@
               "Comments, notes and other text that can take several lines"
             ],
             "avoidWhen": [
-              "A single line of text (use @monok/solid-input)",
+              "A single line of text (use sculpted-solid/input)",
               "Formatted text, which is out of scope"
             ]
           },
@@ -3117,8 +3115,8 @@
               "Two to six options that people should compare"
             ],
             "avoidWhen": [
-              "Long lists (use @monok/solid-select)",
-              "A single on or off choice (use @monok/solid-checkbox or @monok/solid-switch)"
+              "Long lists (use sculpted-solid/select)",
+              "A single on or off choice (use sculpted-solid/checkbox or sculpted-solid/switch)"
             ]
           },
           "imports": {
@@ -3155,7 +3153,7 @@
               "Approximate values where the effect is visible right away, such as volume or size"
             ],
             "avoidWhen": [
-              "Exact numbers (use @monok/solid-number-input)"
+              "Exact numbers (use sculpted-solid/number-input)"
             ]
           },
           "imports": {
@@ -3192,8 +3190,8 @@
               "Exact amounts, such as quantities and prices"
             ],
             "avoidWhen": [
-              "Approximate values (use @monok/solid-slider)",
-              "Digits that are not a number, such as phone numbers or codes (use @monok/solid-input)"
+              "Approximate values (use sculpted-solid/slider)",
+              "Digits that are not a number, such as phone numbers or codes (use sculpted-solid/input)"
             ]
           },
           "imports": {
@@ -3230,7 +3228,7 @@
               "One-time codes and PINs of a fixed length"
             ],
             "avoidWhen": [
-              "Passwords or codes without a fixed length (use @monok/solid-input)"
+              "Passwords or codes without a fixed length (use sculpted-solid/input)"
             ]
           },
           "imports": {
@@ -3267,7 +3265,7 @@
               "Text formatting, alignment and view options that apply right away"
             ],
             "avoidWhen": [
-              "A choice inside a form (use @monok/solid-radio-group or @monok/solid-checkbox)"
+              "A choice inside a form (use sculpted-solid/radio-group or sculpted-solid/checkbox)"
             ]
           },
           "imports": {
@@ -3304,7 +3302,7 @@
               "Choosing a day near today, such as a delivery or an appointment"
             ],
             "avoidWhen": [
-              "Days far away that people know by heart, such as a birthday (use @monok/solid-input)"
+              "Days far away that people know by heart, such as a birthday (use sculpted-solid/input)"
             ]
           },
           "imports": {
@@ -3341,7 +3339,7 @@
               "Attaching files in a form"
             ],
             "avoidWhen": [
-              "Upload progress, which the app has to show itself (combine with @monok/solid-progress)"
+              "Upload progress, which the app has to show itself (combine with sculpted-solid/progress)"
             ]
           },
           "imports": {
@@ -3378,7 +3376,7 @@
               "The state of an item in a list or a heading"
             ],
             "avoidWhen": [
-              "Messages that need a sentence (use @monok/solid-alert)"
+              "Messages that need a sentence (use sculpted-solid/alert)"
             ]
           },
           "imports": {
@@ -3489,7 +3487,7 @@
               "Something the user should know while they stay on the page"
             ],
             "avoidWhen": [
-              "Confirming what just happened (use @monok/solid-toast)"
+              "Confirming what just happened (use sculpted-solid/toast)"
             ]
           },
           "imports": {
@@ -3526,7 +3524,7 @@
               "Uploads and other work that takes more than a few seconds"
             ],
             "avoidWhen": [
-              "Short waits (use @monok/spinner)"
+              "Short waits (use sculpted-solid/spinner)"
             ]
           },
           "imports": {
@@ -3563,7 +3561,7 @@
               "Short waits without a known length"
             ],
             "avoidWhen": [
-              "Loading a whole page, where the layout is known (use @monok/solid-skeleton)"
+              "Loading a whole page, where the layout is known (use sculpted-solid/skeleton)"
             ]
           },
           "imports": {
@@ -3600,7 +3598,7 @@
               "Content with a known layout that takes a moment to load"
             ],
             "avoidWhen": [
-              "Waits after an action (use @monok/spinner or the loading state of @monok/solid-button)"
+              "Waits after an action (use sculpted-solid/spinner or the loading state of sculpted-solid/button)"
             ]
           },
           "imports": {
@@ -3637,7 +3635,7 @@
               "Lists, searches and new projects without content"
             ],
             "avoidWhen": [
-              "Errors (use @monok/solid-alert)"
+              "Errors (use sculpted-solid/alert)"
             ]
           },
           "imports": {
@@ -3711,8 +3709,8 @@
               "Confirming something that cannot be undone, such as deleting"
             ],
             "avoidWhen": [
-              "Input or optional information (use @monok/solid-dialog)",
-              "Undoable actions (do them at once and offer undo in @monok/solid-toast)"
+              "Input or optional information (use sculpted-solid/dialog)",
+              "Undoable actions (do them at once and offer undo in sculpted-solid/toast)"
             ]
           },
           "imports": {
@@ -3749,7 +3747,7 @@
               "Filters, details or a longer form next to the page the user came from"
             ],
             "avoidWhen": [
-              "A short question (use @monok/solid-alert-dialog)"
+              "A short question (use sculpted-solid/alert-dialog)"
             ]
           },
           "imports": {
@@ -3786,7 +3784,7 @@
               "Shortcuts for actions on a file, a row or a canvas"
             ],
             "avoidWhen": [
-              "Actions that exist nowhere else (offer them in @monok/solid-dropdown-menu too)"
+              "Actions that exist nowhere else (offer them in sculpted-solid/dropdown-menu too)"
             ]
           },
           "imports": {
@@ -3823,8 +3821,8 @@
               "A preview of a person, a page or an issue behind a link"
             ],
             "avoidWhen": [
-              "Content people need, because touch screens have no hover (use @monok/solid-popover)",
-              "One line of text (use @monok/solid-tooltip)"
+              "Content people need, because touch screens have no hover (use sculpted-solid/popover)",
+              "One line of text (use sculpted-solid/tooltip)"
             ]
           },
           "imports": {
@@ -3856,7 +3854,7 @@
               "Apps with many pages or actions that people use often"
             ],
             "avoidWhen": [
-              "Choosing a value in a form (use @monok/solid-combobox)"
+              "Choosing a value in a form (use sculpted-solid/combobox)"
             ]
           },
           "imports": {
@@ -3894,7 +3892,7 @@
             ],
             "avoidWhen": [
               "Content everyone has to read",
-              "Switching between views in the same place (use @monok/solid-tabs)"
+              "Switching between views in the same place (use sculpted-solid/tabs)"
             ]
           },
           "imports": {
@@ -3931,7 +3929,7 @@
               "Sites and apps with pages inside pages"
             ],
             "avoidWhen": [
-              "Steps of a task (use @monok/solid-stepper)"
+              "Steps of a task (use sculpted-solid/stepper)"
             ]
           },
           "imports": {
@@ -4005,7 +4003,7 @@
               "Checkout, onboarding and other tasks that are split into steps"
             ],
             "avoidWhen": [
-              "Progress in percent (use @monok/solid-progress)"
+              "Progress in percent (use sculpted-solid/progress)"
             ]
           },
           "imports": {
@@ -4894,14 +4892,14 @@
           "ai": {
             "summary": "A choice from the bottom of the screen, or a question with its answers.",
             "useWhen": [
-              "Presenting mobile-style bottom action menus on Web while targeting native OS UIAlertController/AlertDialog on RN and uni-app App via @monok/native-services"
+              "A short list of actions for the thing at hand, with the system sheet on React Native through @monok/native-services if the app wants it"
             ],
             "avoidWhen": [
-              "Desktop anchored contextual menus next to a trigger button (use @monok/solid-dropdown-menu)",
-              "Arbitrary custom forms or children (use @monok/solid-sheet)"
+              "Desktop anchored contextual menus next to a trigger button (use sculpted-solid/dropdown-menu)",
+              "Arbitrary custom forms or children (use sculpted-solid/sheet)"
             ],
             "composition": [
-              "Pair with @monok/native-services on RN/uni-app App so native platforms present system sheets while Web falls back to this component"
+              "Use @monok/native-services on React Native to show the sheet of the system instead"
             ]
           },
           "imports": {
