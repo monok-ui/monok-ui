@@ -19,7 +19,7 @@
       "Demonstrating multi-design-language coexistence alongside Sculpted Solid controls"
     ],
     "avoidWhen": [
-      "Dense productivity toolbars or React Native / WeChat Mini-Program screens (React Web only)",
+      "Dense productivity toolbars or React Native screens (React Web only)",
       "Multi-step async progress indicators requiring compact morphing badges"
     ],
     "composition": [

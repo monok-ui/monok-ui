@@ -11,14 +11,14 @@
   "ai": {
     "summary": "A choice from the bottom of the screen, or a question with its answers.",
     "useWhen": [
-      "Presenting mobile-style bottom action menus on Web while targeting native OS UIAlertController/AlertDialog on RN and uni-app App via @monok/native-services"
+      "Presenting mobile-style bottom action menus on Web while targeting native OS UIAlertController/AlertDialog on RN via @monok/native-services"
     ],
     "avoidWhen": [
       "Desktop anchored contextual menus next to a trigger button (use @monok/solid-dropdown-menu)",
       "Arbitrary custom forms or children (use @monok/solid-sheet)"
     ],
     "composition": [
-      "Pair with @monok/native-services on RN/uni-app App so native platforms present system sheets while Web falls back to this component"
+      "Pair with @monok/native-services on RN so native platforms present system sheets while Web falls back to this component"
     ]
   },
   "implementations": [

@@ -19,7 +19,7 @@
       "Apps opting into the optional @monok/liquid-glass Design Pack on Web or iOS"
     ],
     "avoidWhen": [
-      "Android or WeChat Mini-Program targets where native optical refraction is unavailable",
+      "Android targets where native optical refraction is unavailable",
       "Dense form layouts over plain solid backgrounds (prefer @monok/solid-button)"
     ],
     "composition": [

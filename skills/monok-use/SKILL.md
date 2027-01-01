@@ -1,13 +1,13 @@
 ---
 name: monok-use
-description: Discover, evaluate, plan, doctor, and safely install Monok UI marketplace components across React Web, Vue Web, Angular, React Native, uni-app, and Light DOM Web Components using @monok-ui/mcp and the monok CLI.
+description: Discover, evaluate, plan, doctor, and safely install Monok UI marketplace components across React Web, Vue Web, Angular, and React Native using @monok-ui/mcp and the monok CLI.
 ---
 
 # Monok UI — Component Discovery & Safe Adoption (`monok-use`)
 
 Use this workflow whenever a user wants to find, compare, bootstrap, audit, or add UI components from the **Monok UI** open component marketplace.
 
-> **Notice (2027-01-02):** Today's CLI and MCP serve the existing registry. Under [independent styles and feature components](../../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md), **uni-app** and **Web Components** are paused (no new work), and CLI, MCP, and this skill will be updated in step 7.
+> **Notice (2027-01-02):** Today's CLI and MCP serve the existing registry. Under [independent styles and feature components](../../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md), **uni-app** and **Web Components** have been removed, and CLI, MCP, and this skill will be updated further in step 7.
 
 ## Non-Negotiable Rules
 
@@ -30,8 +30,8 @@ monok doctor
 ### 1. Discover matching components via `@monok-ui/mcp` or CLI
 Call `search_components` (MCP) or `monok search <query> --json` (CLI) — both rank exact id/slug/name matches above prefix, contract/pack, and summary matches — with the project's exact target:
 - `query`: role or keyword (e.g., `"button"`, `"sheet"`, `"carousel"`, `"approval"`, `"flight"`)
-- `framework`: `react | vue | angular | uni-app | react-native | wc | swift | kotlin | css`
-- `platform`: `web | h5 | mp-weixin-webview | mp-weixin-skyline | mp-alipay | app-vue-ios | app-vue-android | ios | android`
+- `framework`: `react | vue | angular | react-native | swift | kotlin | css`
+- `platform`: `web | ios | android`
 - `design` *(optional)*: `sculpted-solid`, `editorial`, `liquid-glass`
 - `maturity` *(optional)*: `stable | preview | experimental | deprecated`
 - `verifiedOnly`: default `true` for production apps; set `false` when exploring community packages.
@@ -41,7 +41,7 @@ Use `compare_design_packs` (MCP) to summarize all registered Design Packs, artif
 ### 2. Inspect full manifest & verification records
 Call `get_component_manifest({ id })` or run `monok inspect <name>`:
 - Check `maturity` and `verificationTier` (`official | curated | verified | community`).
-- `preview` means the component passed the acceptance suite in `packages/conformance` on that platform; everything else is `experimental`. Check `ACCEPTED` in [`scripts/verify-registry-exports.ts`](../../scripts/verify-registry-exports.ts) for the current list, and `monok stats` or [`registry/index.json`](../../registry/index.json) for counts. WeChat builds of uni-app components (`uni-app/mp-weixin-webview`) are `experimental` because nobody has run them in WeChat; `uni-app` and `wc` are paused (no new work).
+- `preview` means the component passed the acceptance suite in `packages/conformance` on that platform; everything else is `experimental`. Check `ACCEPTED` in [`scripts/verify-registry-exports.ts`](../../scripts/verify-registry-exports.ts) for the current list, and `monok stats` or [`registry/index.json`](../../registry/index.json) for counts.
 - Inspect independent verification records (including Tahoe Swift 6.3.3 / Xcode 26.6 Simulator `swift test` and Kotlin `android-36 -Werror` JVM checks for `@monok/native-services`).
 - Confirm `license === "MIT"` and verify platform boundaries (arbitrary-children overlays remain platform-owned; WeChat MP uses one `<page-container>` `OverlayHost` per page).
 

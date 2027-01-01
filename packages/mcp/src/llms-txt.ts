@@ -4,7 +4,7 @@ export function generateLlmsTxt(index: RegistryIndex): string {
   const lines: string[] = [
     '# Monok UI Marketplace Registry',
     '',
-    '> 100% MIT-licensed, open-source, cross-platform component marketplace spanning Web (React, Vue), uni-app (Mini-Programs, H5, App), and React Native.',
+    '> 100% MIT-licensed, open-source, cross-platform component marketplace spanning Web (React, Vue, Angular) and React Native.',
     '> Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.',
     '',
     `Generated: ${index.generatedAt}`,

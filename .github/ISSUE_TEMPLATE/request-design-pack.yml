@@ -38,7 +38,6 @@ body:
         - label: Vue Web
         - label: React Native (iOS)
         - label: React Native (Android)
-        - label: uni-app (WeChat Mini-Program / H5 / App)
   - type: checkboxes
     id: standards-confirmation
     attributes:

@@ -16,7 +16,7 @@ pnpm run verify
 | :--- | :--- | :--- | :--- |
 | **`verify-agent-notes`** | [`scripts/verify-agent-notes.ts`](../scripts/verify-agent-notes.ts) | `.agents/notes/<lifecycle>/*.md` `Status:` header matches its folder (`proposed`, `implemented`, `rejected`, `archived`); non-empty `## Alternatives considered`; `implemented/` notes contain `## Decision` and omit `## Proposal`. | `pnpm exec tsx scripts/verify-agent-notes.ts` |
 | **`verify-md-links`** | [`scripts/verify-md-links.ts`](../scripts/verify-md-links.ts) | All relative Markdown links in `README.md`, `AGENTS.md`, `CLAUDE.md`, `docs/**`, `.agents/**`, and `skills/**` resolve to existing files on disk (skipping fenced code blocks, inline code, and external URLs). | `pnpm exec tsx scripts/verify-md-links.ts` |
-| **`verify-package-boundaries`** | [`scripts/verify-package-boundaries.ts`](../scripts/verify-package-boundaries.ts) | `packages/core/tsconfig.json` `compilerOptions.lib` is strictly `["ES2022"]`; zero `window`/`document`/`HTMLElement` globals or forbidden framework/design-pack imports in `@monok-ui/core`; zero closed design-language/preset unions in `core`/`tokens`; packages exporting CSS, WXSS, or WC `/register` entrypoints never set `"sideEffects": false`. | `pnpm exec tsx scripts/verify-package-boundaries.ts` |
+| **`verify-package-boundaries`** | [`scripts/verify-package-boundaries.ts`](../scripts/verify-package-boundaries.ts) | `packages/core/tsconfig.json` `compilerOptions.lib` is strictly `["ES2022"]`; zero `window`/`document`/`HTMLElement` globals or forbidden framework/design-pack imports in `@monok-ui/core`; zero closed design-language/preset unions in `core`/`tokens`; packages exporting CSS never set `"sideEffects": false`. | `pnpm exec tsx scripts/verify-package-boundaries.ts` |
 | **`verify-token-contrast`** | [`scripts/verify-token-contrast.ts`](../scripts/verify-token-contrast.ts) | Normal-text color pairs across Design Pack token files meet WCAG AA contrast ratio (`>= 4.5:1`) using relative luminance math. | `pnpm exec tsx scripts/verify-token-contrast.ts` |
 | **`verify-registry-exports`** | [`scripts/verify-registry-exports.ts`](../scripts/verify-registry-exports.ts) | Enforces three rules across `registry/manifests/*.manifest.json` and schema v2 `components/*/manifest.json` / `styles/*/manifest.json`: (1) `maturity: "preview"` matches `ACCEPTED` / `ACCEPTED_WORKS` in its source (everything else is `"experimental"`), (2) manifest version ranges match the versions in this repository, and (3) every package export resolves to a known workspace package and has a built artifact on disk. | `pnpm exec tsx scripts/verify-registry-exports.ts` |
 | **`verify-manifest-hashes`** | [`scripts/verify-manifest-hashes.ts`](../scripts/verify-manifest-hashes.ts) | Every `files[].source` entry in `registry/manifests/*.manifest.json` resolves on disk and every declared `sha256` digest matches exact file contents. | `pnpm exec tsx scripts/verify-manifest-hashes.ts` |
@@ -31,14 +31,13 @@ Monorepo test scripts defined in `package.json`:
 | :--- | :--- | :--- |
 | **Conformance** | `pnpm run test:conformance` | `@monok-ui/conformance` (behavior contracts, keyboard/focus/IME invariants, cross-platform acceptance parity) |
 | **Marketplace** | `pnpm run test:marketplace` | `@monok-ui/registry-schema`, `@monok-ui/cli`, `@monok-ui/mcp` |
-| **Platforms** | `pnpm run test:platforms` | `@monok-ui/wc` (`happy-dom`), `@monok-ui/mp` (zero-DOM ES2022), `@monok-ui/rn-native` |
+| **Platforms** | `pnpm run test:platforms` | `@monok-ui/rn-native` |
 | **Full Matrix** | `pnpm test` | Runs `test:conformance`, `test:marketplace`, and `test:platforms` sequentially |
 
 Useful targeted commands:
 
 ```powershell
-pnpm --filter @monok-ui/wc run build; pnpm --filter @monok-ui/wc run test
-pnpm --filter @monok-ui/mp run build; pnpm --filter @monok-ui/mp run test
+pnpm --filter @monok-ui/rn-native run build; pnpm --filter @monok-ui/rn-native run test
 pnpm --filter @monok-ui/conformance run test
 ```
 
@@ -54,7 +53,7 @@ node website/smoke-check.mjs
 [`website/smoke-check.mjs`](../website/smoke-check.mjs) validates:
 
 - Required files (`index.html`, `app.js`, `styles.css`, `README.md`) and `app.js` syntax via `node --check`.
-- Relative `href` / `src` assets in `website/index.html`, `examples/editorial-and-glass-gallery.html`, and `examples/interop/vanilla-html-example.html` exist on disk.
+- Relative `href` / `src` assets in `website/index.html` and `examples/editorial-and-glass-gallery.html` exist on disk.
 - `REGISTRY_INDEX_URL` in `website/app.js`, `registry/index.json` validity, and every manifest path referenced by the index.
 - Zero `backdrop-filter` declarations, zero physical `margin/padding/border-left/right` box properties, and presence of `@media (forced-colors: active)` fallback rules in `website/styles.css`.
 - Zero `innerHTML` / `outerHTML` assignments in `website/app.js`, plus keyboard `/` search focus, `Escape` clear/blur, and persisted `document.documentElement.dir` RTL handling.
@@ -91,12 +90,11 @@ java -cp "$OUT:$KOTLIN_STDLIB:$ANDROID_SDK/platforms/android-36/android.jar" mon
 
 ### Pending Graduation Evidence
 
-Only entries listed in `ACCEPTED` in [`scripts/verify-registry-exports.ts`](../scripts/verify-registry-exports.ts) are `preview` today (on their listed platforms). Everything else is `experimental`, including `@monok/native-services` and the WeChat builds of the uni-app components (`uni-app/mp-weixin-webview`, because nobody has run them in WeChat). **uni-app** and **Web Components** are paused (no new work).
+Only entries listed in `ACCEPTED` in [`scripts/verify-registry-exports.ts`](../scripts/verify-registry-exports.ts) are `preview` today (on their listed platforms). Everything else is `experimental`, including `@monok/native-services`. **uni-app** and **Web Components** are paused and removed.
 
 Items required before promoting `preview` targets to `stable` (or `experimental` targets to `preview` where noted):
 
 - Physical iPhone/iPad Taptic Engine, popover anchoring, VoiceOver, and RTL checks.
 - Full Android Gradle build with `@monok-ui/rn-native` and physical/emulator `HapticFeedbackConstants` + TalkBack checks.
-- HBuilderX UTS compilation (`utssdk/app-ios/index.uts`, `utssdk/app-android/index.uts`) and WeChat DevTools `<page-container>` + WXSS audit (required before `uni-app/mp-weixin-webview` can leave `experimental`).
 
 See [Migration & Integration](./MIGRATION_AND_INTEGRATION.md) for framework-specific setup, RTL, forced-colors, and mobile WebView guidance.

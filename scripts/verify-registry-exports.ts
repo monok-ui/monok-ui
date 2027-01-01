@@ -27,21 +27,20 @@ interface ManifestFile {
 }
 
 const ACCEPTED_ON_WEB = ['react/web', 'vue/web', 'angular/web'];
-const ACCEPTED_EVERYWHERE = [...ACCEPTED_ON_WEB, 'react-native/ios', 'react-native/android', 'uni-app/h5'];
-const ACCEPTED_WITH_HTML = [...ACCEPTED_EVERYWHERE, 'wc/web'];
+const ACCEPTED_EVERYWHERE = [...ACCEPTED_ON_WEB, 'react-native/ios', 'react-native/android'];
 /** What the acceptance suite in packages/conformance covers. Only these may call themselves `preview`. */
 const ACCEPTED: Record<string, string[]> = {
-  '@monok/solid-button': ACCEPTED_WITH_HTML,
+  '@monok/solid-button': ACCEPTED_EVERYWHERE,
   '@monok/solid-input': ACCEPTED_EVERYWHERE,
-  '@monok/solid-checkbox': ACCEPTED_WITH_HTML,
-  '@monok/solid-switch': ACCEPTED_WITH_HTML,
+  '@monok/solid-checkbox': ACCEPTED_EVERYWHERE,
+  '@monok/solid-switch': ACCEPTED_EVERYWHERE,
   '@monok/solid-select': ACCEPTED_EVERYWHERE,
   '@monok/solid-combobox': ACCEPTED_EVERYWHERE,
   '@monok/solid-dropdown-menu': ACCEPTED_EVERYWHERE,
   '@monok/solid-popover': ACCEPTED_EVERYWHERE,
-  '@monok/solid-tooltip': ACCEPTED_WITH_HTML,
-  '@monok/solid-dialog': ACCEPTED_WITH_HTML,
-  '@monok/solid-tabs': ACCEPTED_WITH_HTML,
+  '@monok/solid-tooltip': ACCEPTED_EVERYWHERE,
+  '@monok/solid-dialog': ACCEPTED_EVERYWHERE,
+  '@monok/solid-tabs': ACCEPTED_EVERYWHERE,
   '@monok/solid-toast': ACCEPTED_EVERYWHERE,
   '@monok/solid-textarea': ACCEPTED_ON_WEB,
   '@monok/solid-radio-group': ACCEPTED_ON_WEB,

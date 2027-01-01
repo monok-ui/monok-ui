@@ -10,8 +10,6 @@ const platforms = {
   vue: ['core', 'tokens', 'dom', 'adapters', 'design-sculpted-solid', 'vue'],
   angular: ['core', 'tokens', 'dom', 'adapters', 'design-sculpted-solid', 'angular'],
   'react-native': ['core', 'tokens', 'dom', 'adapters', 'design-sculpted-solid', 'styles', 'react-native'],
-  mp: ['core', 'tokens', 'design-sculpted-solid', 'mp'],
-  wc: ['core', 'dom', 'wc'],
 };
 const platform = process.argv[2] ?? 'react';
 const packages = platforms[platform];

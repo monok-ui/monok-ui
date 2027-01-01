@@ -1,6 +1,6 @@
-# Monok UI — Shared Native Services & Platform Boundaries (RN + uni-app)
+# Monok UI — Shared Native Services & Platform Boundaries (RN)
 
-> **Update (2027-01-02):** Per [independent styles and feature components](../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md), shared system services in `native/` stay single-owner, works may now add their own prefixed Swift/Kotlin **native views** for React Native, and **uni-app** (including `native/bridges/uni-native`) is put off (no new work). No native code has changed yet.
+> **Update (2027-01-02):** Per [independent styles and feature components](../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md), shared system services in `native/` stay single-owner, works may now add their own prefixed Swift/Kotlin **native views** for React Native, and **uni-app** (including `native/bridges/uni-native`) has been removed.
 >
 > **Core Distinction**: Separate **data-driven OS services & system presenters** (shareable in pure Swift/Kotlin) from **arbitrary-children overlay containers** (`<Sheet><PaymentForm /></Sheet>`), which belong to each platform's own rendering tree.
 
@@ -51,8 +51,7 @@ native/
 ├── ios/Sources/MonokNativeCore/       # Pure Swift (UIKit / SwiftUI), zero RN or UTS imports
 ├── android/src/main/kotlin/monok/     # Pure Kotlin (Android View / Material 3), zero RN or UTS imports
 └── bridges/
-    ├── rn-native/                     # @monok-ui/rn-native (Expo Modules API, autolinked)
-    └── uni-native/                    # uni_modules/monok-native-services (UTS hybrid plugin)
+    └── rn-native/                     # @monok-ui/rn-native (Expo Modules API, autolinked)
 ```
 
 **Single Ownership Rule**: Marketplace visual components MUST NEVER bundle private copies of `MonokNativeCore`. Visual components declare `nativeCapabilities` (`required` / `optional` + `fallback`) in `monok.manifest.json`, resolved once at the app level to prevent CocoaPods/Swift symbol and Kotlin class collisions.

@@ -1,6 +1,6 @@
 # Migration & Cross-Platform Integration Guide
 
-> **Notice (2027-01-02):** These examples show today's existing packages (`packages/{react,vue,angular,react-native,mp,wc}` and `design-packs/`). No code has moved yet under [independent styles and feature components](../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md). **uni-app** (`@monok-ui/mp`) and **Web Components** (`@monok-ui/wc`) are paused (no new work).
+> **Notice (2027-01-02):** These examples show today's existing packages (`packages/{react,vue,angular,react-native}` and `design-packs/`). Four feature components have moved to `components/` under [independent styles and feature components](../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md). **uni-app** and **Web Components** have been removed.
 
 Copy-paste integration examples for every Monok UI runtime target, plus cross-platform guidance for RTL (`dir="rtl"`), Windows High Contrast Mode (`forced-colors: active`), and mobile WebViews.
 
@@ -105,69 +105,6 @@ export class SettingsComponent implements OnDestroy {
 
 Include `@monok-ui/styles/monok.css` in your global stylesheet or `angular.json` `styles` array.
 
-## Light DOM Web Components (Svelte, Solid, Astro, Vanilla — paused)
-
-`@monok-ui/wc` provides non-destructive Light DOM enhancers that never clear, replace, or reorder framework-owned child DOM nodes. Import per-element `/register` entrypoints (`package.json` keeps `"sideEffects": ["**/*register.js", "**/*.css"]`).
-
-```html
-<div data-mk-design="editorial">
-  <mk-wc-carousel loop label="Highlights">
-    <div data-part="slide">Slide 1</div>
-    <div data-part="slide">Slide 2</div>
-    <button type="button" data-part="prev">Prev</button>
-    <button type="button" data-part="next">Next</button>
-    <button type="button" data-part="dot" aria-label="Go to slide 1"></button>
-    <button type="button" data-part="dot" aria-label="Go to slide 2"></button>
-  </mk-wc-carousel>
-</div>
-
-<script type="module">
-  import '@monok-ui/design-editorial/index.css';
-  import '@monok-ui/wc/carousel/register';
-  import '@monok-ui/wc/timeline/register';
-  import '@monok-ui/wc/code-block/register';
-  import '@monok-ui/wc/password-input/register';
-</script>
-```
-
-Available Wave 14 elements include `<mk-wc-carousel>`, `<mk-wc-timeline>`, `<mk-wc-code-block>`, and `<mk-wc-password-input>`. `@monok-ui/wc` is paused (no new work).
-
-## uni-app & Mini-Program Easycom SFCs (paused)
-
-Import the WXSS-safe stylesheet once in `App.vue`, configure `easycom` in `pages.json`, and use pure zero-DOM state models from `@monok-ui/mp`:
-
-```json
-{
-  "easycom": {
-    "autoscan": true,
-    "custom": {
-      "^mk-(.*)$": "@monok-ui/mp/sfc/mk-$1.vue"
-    }
-  }
-}
-```
-
-```vue
-<script setup lang="ts">
-import { ref } from 'vue';
-import { createDateRangePresets } from '@monok-ui/mp/date-range';
-
-const range = ref<{ start: string | null; end: string | null }>({ start: null, end: null });
-const presets = createDateRangePresets('2026-12-26');
-const query = ref('');
-</script>
-
-<template>
-  <view class="mk-design-solid mk-design-solid--crisp mk-mode-light">
-    <mk-search-bar v-model="query" placeholder="Search orders" show-cancel />
-    <mk-date-range v-model="range" :presets="presets" />
-    <mk-progress :percent="64" show-label />
-  </view>
-</template>
-```
-
-Zero-DOM helpers under `@monok-ui/mp` (`createDateRangeModel`, `createCarouselModel`, `createPickerModel`, `createCountdownModel`, `createSwipeCellModel`, `createIndexBarModel`, `validateForm`) contain no `window`/`document` globals and run identically in Mini-Program JS workers, App-Vue, H5, and Node tests.
-
 ## React Native
 
 `packages/react-native/package.json` currently declares `react-native >= 0.73.0`; under the accepted note, the minimum rises to `0.79` for package `exports` once works ship as packages.
@@ -196,7 +133,7 @@ Set `dir="rtl"` on `<html>` or any subtree container:
 
 - **CSS logical properties**: Design Packs use `margin-inline-*`, `padding-inline-*`, `border-inline-*`, `inset-inline-*`, `border-end-*-radius`, and `text-align: start`, so tabs, toasts, timelines, avatar stacks, and carousels mirror automatically.
 - **Physical motion exceptions**: Transforms such as the Liquid Glass switch thumb flip explicitly under `[dir="rtl"]`.
-- **Keyboard direction**: `<mk-wc-carousel>` detects `dir="rtl"` on the host or nearest `[dir]` ancestor and maps `ArrowLeft` → `next()` and `ArrowRight` → `prev()`.
+- **Keyboard direction**: horizontal carousels detect `dir="rtl"` on the host or nearest `[dir]` ancestor and map `ArrowLeft` → `next()` and `ArrowRight` → `prev()`.
 
 ## Windows High Contrast Mode (`forced-colors: active`)
 
@@ -214,4 +151,4 @@ When embedding Monok UI inside iOS `WKWebView`, Android `WebView`, or mini-app H
 - **Dynamic viewport height**: size full-screen shells and sheets with `min-block-size: 100dvh` (with `100vh` fallback when targeting older WebViews) instead of fixed `100vh` to avoid URL-bar clipping.
 - **Safe-area insets**: built-in bottom sheets and toast viewports pad with `env(safe-area-inset-bottom, 0px)` and side insets (mirrored for `[dir="rtl"]`).
 - **Tap ergonomics**: interactive controls apply `touch-action: manipulation` (removing the 300ms double-tap delay) and `-webkit-tap-highlight-color: transparent` on buttons.
-- **IME safety**: keyboard handlers across `@monok-ui/dom`, `@monok-ui/wc`, and `<mk-search-bar>` ignore `Enter`/`Escape`/arrow events during active CJK composition (`isComposing` / `keyCode === 229`).
+- **IME safety**: keyboard handlers across `@monok-ui/dom` ignore `Enter`/`Escape`/arrow events during active CJK composition (`isComposing` / `keyCode === 229`).

@@ -19,7 +19,7 @@
       "Demonstrating token-isolated @monok/liquid-glass coexistence alongside @monok/solid-switch"
     ],
     "avoidWhen": [
-      "Android, React Native, or WeChat Mini-Program targets where this CSS lens pack is not shipped (use @monok/solid-switch)",
+      "Android or React Native targets where this CSS lens pack is not shipped (use @monok/solid-switch)",
       "Dense forms over plain flat white backgrounds where optical refraction adds no contrast or craft"
     ],
     "composition": [

@@ -9,7 +9,7 @@
   "repository": "https://github.com/monok-ui/monok-ui",
   "behaviorContract": { "id": "@monok/presence", "version": "1.0.0" },
   "ai": {
-    "summary": "Zero-DOM mount/unmount presence machine (@monok-ui/core ./presence) supporting interruptible exit animations across Web, Vue, Angular, RN, and Mini-Programs.",
+    "summary": "Zero-DOM mount/unmount presence machine (@monok-ui/core ./presence) supporting interruptible exit animations across React, Vue, Angular, and RN.",
     "useWhen": ["Dialogs, drawers, sheets, popovers, and toasts requiring safe exit choreography before unmount"],
     "avoidWhen": ["Static non-animated layout containers"]
   },

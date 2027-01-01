@@ -4,14 +4,12 @@
   "license": "MIT",
   "type": "module",
   "sideEffects": [
-    "**/*.css",
-    "**/*.wxss"
+    "**/*.css"
   ],
   "main": "./dist/rn.js",
   "types": "./dist/rn.d.ts",
   "exports": {
     "./monok.css": "./dist/monok.css",
-    "./mp/monok.wxss": "./dist/mp/monok.wxss",
     "./rn": {
       "types": "./dist/rn.d.ts",
       "import": "./dist/rn.js"
@@ -24,7 +22,7 @@
   "dependencies": {
     "@monok-ui/design-sculpted-solid": "workspace:*"
   },
-  "description": "Compiled CSS, WXSS, and React Native style exports for the default Monok UI design pack.",
+  "description": "Compiled CSS and React Native style exports for the default Monok UI design pack.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/monok-ui/monok-ui.git",

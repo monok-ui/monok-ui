@@ -19,7 +19,7 @@
       "Presenting contextual controls over vibrant underlying content with graded solid fallbacks"
     ],
     "avoidWhen": [
-      "Android or WeChat Mini-Program targets (use @monok/solid-sheet instead)",
+      "Android targets (use @monok/solid-sheet instead)",
       "Simple fixed-option native OS action sheets without custom child trees (use @monok/native-services)"
     ],
     "composition": [

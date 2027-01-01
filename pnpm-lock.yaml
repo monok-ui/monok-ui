@@ -411,9 +411,6 @@ importers:
       '@monok-ui/waveform':
         specifier: workspace:*
         version: link:../../components/waveform
-      '@monok-ui/wc':
-        specifier: workspace:*
-        version: link:../wc
     devDependencies:
       '@axe-core/playwright':
         specifier: ^4.14.1
@@ -450,12 +447,6 @@ importers:
       '@monok-ui/registry-schema':
         specifier: workspace:*
         version: link:../registry-schema
-
-  packages/mp:
-    dependencies:
-      '@monok-ui/core':
-        specifier: workspace:*
-        version: link:../core
 
   packages/react:
     dependencies:
@@ -532,15 +523,6 @@ importers:
       vue:
         specifier: '>=3.5.0'
         version: 3.5.48(typescript@5.9.3)
-
-  packages/wc:
-    dependencies:
-      '@monok-ui/core':
-        specifier: workspace:*
-        version: link:../core
-      '@monok-ui/dom':
-        specifier: workspace:*
-        version: link:../dom
 
 packages:
 

@@ -135,7 +135,7 @@ SVG stays allowed for graphics that are not icons, such as the bars of a wavefor
 | Chinese and Arabic built-in text | Dropped as each component moves |
 | Components without acceptance, most of them in `waveN` files | Not moved. Removed in step 7. The owner confirmed this on 2027-01-02, because the components get a new design. Git history keeps them |
 | Components in `packages/{react,vue,angular,react-native}`, and `packages/styles` | Removed once both styles have moved |
-| `packages/mp`, `packages/wc`, the uni-app bridge in `native/` | No new work. Removed in step 7, confirmed by the owner on 2027-01-02. Git history keeps them |
+| `packages/mp`, `packages/wc`, the uni-app bridge in `native/` | Removed on 2027-01-02 (first part of step 7). Git history keeps them |
 
 Nothing is published, so there are no compatibility layers.
 

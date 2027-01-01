@@ -12,17 +12,14 @@ const suites = {
   vue: /(components|tab-bars)\.spec\.ts/,
   angular: /(components|tab-bars)\.spec\.ts/,
   'react-native': /native[\w-]*\.spec\.ts/,
-  wc: 'elements.spec.ts',
 };
-/** Set `MONOK_TEST_PORT` to run the suite in two checkouts at once. It takes this port and the next. */
+/** Set `MONOK_TEST_PORT` to run the suite in two checkouts at once. */
 const port = Number(process.env.MONOK_TEST_PORT ?? 4188);
-/** The uni-app project is built by its own tools, then served as files. */
-const uniOrigin = `http://127.0.0.1:${port + 1}`;
 const origin = `http://127.0.0.1:${port}`;
 
 /**
  * `ENGINE=firefox` or `ENGINE=webkit` runs the web platforms in that browser. WebKit is the engine
- * inside Safari. React Native and uni-app stay on Chromium, where they only stand in for a device.
+ * inside Safari. React Native stays on Chromium, where it only stands in for a device.
  */
 const engine = process.env.ENGINE ?? 'chromium';
 const desktop = { chromium: 'Desktop Chrome', firefox: 'Desktop Firefox', webkit: 'Desktop Safari' }[engine];
@@ -84,15 +81,6 @@ export default defineConfig({
       use: { baseURL: `${origin}/${name}/` },
     })),
     ...discoverWorkProjects(),
-    ...(onChromium
-      ? [
-          {
-            name: 'uni-app',
-            testMatch: /uni-app[\w-]*\.spec\.ts/,
-            use: { ...devices['iPhone 13'], defaultBrowserType: 'chromium' as const, baseURL: uniOrigin },
-          },
-        ]
-      : []),
   ],
   webServer: [
     {
@@ -100,8 +88,5 @@ export default defineConfig({
       url: `${origin}/react/`,
       reuseExistingServer: !process.env.CI,
     },
-    ...(onChromium
-      ? [{ command: 'node uni-app/serve.mjs', url: uniOrigin, reuseExistingServer: !process.env.CI }]
-      : []),
   ],
 });

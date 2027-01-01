@@ -14,7 +14,7 @@
       "Binding desktop shortcuts like Mod+K, Mod+S, or Escape safely alongside CJK inputs",
       "Rendering OS-accurate keycap hints (⌘⇧K vs Ctrl+Shift+K)"
     ],
-    "avoidWhen": ["Touch-only mobile Mini-Programs without hardware keyboards"]
+    "avoidWhen": ["Touch-only screens without hardware keyboards"]
   },
   "implementations": [
     {

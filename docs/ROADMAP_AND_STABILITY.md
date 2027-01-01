@@ -1,6 +1,6 @@
 # Roadmap & Stability Policy
 
-This document describes Monok UI's transparent maturity lifecycle, current platform verification status across Web, React Native, uni-app/Mini-Programs, iOS, Android, and Light DOM Web Components, and concrete next milestones toward `stable` releases.
+This document describes Monok UI's transparent maturity lifecycle, current platform verification status across Web (React, Vue, Angular), React Native, iOS, and Android, and concrete next milestones toward `stable` releases.
 
 ## 1. Maturity Lifecycle
 
@@ -23,7 +23,7 @@ experimental  ->  preview  ->  stable  ->  deprecated
 
 Run `monok stats` for current artifact, target, and maturity counts (see [`registry/index.json`](../registry/index.json)). No package is published on npm yet, and no target is `stable` today.
 
-Accepted `preview` components and platforms are defined by the `ACCEPTED` list in [`scripts/verify-registry-exports.ts`](../scripts/verify-registry-exports.ts). Everything else is `experimental`, including Design Packs, `@monok/native-services`, and the WeChat builds of the uni-app components (`uni-app/mp-weixin-webview`, because nobody has run them in WeChat). **uni-app** (`@monok-ui/mp`) and **Web Components** (`@monok-ui/wc`) are paused (no new work) under [independent styles and feature components](../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md).
+Accepted `preview` components and platforms are defined by the `ACCEPTED` list in [`scripts/verify-registry-exports.ts`](../scripts/verify-registry-exports.ts). Everything else is `experimental`, including Design Packs and `@monok/native-services`. **uni-app** and **Web Components** are paused and removed under [independent styles and feature components](../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md).
 
 | Platform / Runtime | Package / Location | Current State | Verified Today | Pending for `stable` |
 | :--- | :--- | :--- | :--- | :--- |
@@ -31,9 +31,7 @@ Accepted `preview` components and platforms are defined by the `ACCEPTED` list i
 | **Web (Vue 3)** | `@monok-ui/vue` | `preview` for entries in `ACCEPTED`; all others `experimental`. | Core parity builds, conformance tests, RTL & accessibility contracts. | Live NVDA/VoiceOver pass & cross-browser motion verification. |
 | **Web (Angular Signals)** | `@monok-ui/angular` | `preview` for entries in `ACCEPTED`; all others `experimental`. | Signal-based adapters and registry manifest coverage (deterministic SSR IDs + `ngOnDestroy`). | Hydration SSR runtime smoke suite & TalkBack/VoiceOver pass. |
 | **Web (CSS & Design Packs)** | `design-packs/*` | `experimental` (`@monok/sculpted-solid-pack`, `@monok/editorial-pack`, `@monok/liquid-glass-pack`). | WCAG 2.1 AA contrast (`verify-token-contrast.ts`), zero `backdrop-filter` in Sculpted Solid & Editorial, optical fallback in Liquid Glass. | Windows High Contrast Mode visual pass & reduced-transparency browser sweep. |
-| **Web Components (Paused)** | [`@monok-ui/wc`](../packages/wc/README.md) | Paused (no new work). `preview` for `wc/web` entries in `ACCEPTED`; `@monok/wc-primitives` is `experimental`. | `happy-dom` unit suite, SSR-safe `SafeHTMLElement`, disconnected `attributeChangedCallback` guards, `"sideEffects"` preserved, standalone HTML interop demos. | Only if Web Components return: browser interop smoke tests inside Svelte 5, SolidJS, and Astro build pipelines. |
 | **React Native (iOS / Android Fabric)** | `@monok-ui/react-native`, `@monok-ui/rn-native` | `preview` for RN entries in `ACCEPTED`; all others `experimental`. Declares `>=0.73.0` today (target rises to `0.79`). | JS/TS contract parity, mock bridge unit tests, Expo module typings. | Physical iPhone/iPad & Android device testing (`Taptic Engine`, `HapticFeedbackConstants`, popover anchors, Dynamic Type / `fontScale`). |
-| **uni-app & Mini-Programs (Paused)** | [`@monok-ui/mp`](../packages/mp/README.md) | Paused (no new work). `preview` for `uni-app/h5` entries in `ACCEPTED`; `uni-app/mp-weixin-webview` is `experimental`; `@monok/uni-app-sfc` is `experimental`. | Pure zero-DOM ES2022 Vitest suite, WXSS compilation. | Only if uni-app returns: WeChat DevTools `<page-container>` audit, HBuilderX UTS build (`app-ios`/`app-android`), real WeChat WebView scroll-lock & IME testing. |
 | **Native iOS (`MonokNativeCore`)** | `native/ios` | `experimental` (`@monok/native-services`). | `swift test` (30/30) + `xcodebuild` `generic/platform=iOS Simulator` `BUILD SUCCEEDED` on macOS Tahoe (`Swift 6.3.3`, `Xcode 26.6`), recorded in `registry/verifications/native-services.swift-ios.json`. | Physical iPhone/iPad VoiceOver, Taptic Engine, iPad popover anchor, and swipe-to-dismiss verification. |
 | **Native Android (`MonokNativeCore`)** | `native/android` | `experimental` (`@monok/native-services`). | `kotlinc -jvm-target 17 -Werror` against `android-36` + 173/173 JVM smoke checks (`MonokNativeCoreJvmSmokeKt`), recorded in `registry/verifications/native-services.kotlin-android.json`. | Full Gradle build with Expo module linking, API 26–36 emulator/device run, and TalkBack pass. |
 
@@ -54,15 +52,12 @@ Monok UI remains strictly focused on:
 - Verify VoiceOver, TalkBack, Dynamic Type / `fontScale = 1.3`, RTL mirroring, `UIAlertController` popover anchors, `UIDatePicker` Dark Mode wheels, and `allowInteractiveDismiss = false` lock behavior.
 - Record signed verification receipts under `registry/verifications/` to begin graduating eligible targets from `preview` to `stable`.
 
-### Milestone B — Automated Gradle & UTS CI
+### Milestone B — Automated Gradle CI
 - Add CI jobs for full Android Gradle builds linking `@monok-ui/rn-native` (moving beyond standalone `kotlinc` + JVM smoke harness once runner virtualization/SDK caching is configured).
-- Automate HBuilderX CLI / UTS compilation checks for `utssdk/app-ios/index.uts` and `utssdk/app-android/index.uts`.
-- Expand WeChat Mini-Program DevTools headless checks for `design-packs/sculpted-solid/dist/mp/index.wxss` and single `<page-container>` invariants.
 
 ### Milestone C — Web Interop & Accessibility Graduation
-- Run automated browser tests (Playwright/Axe) across Chromium, Firefox, and WebKit covering `website/`, `examples/flagship-app.html`, and `examples/interop/*.html` (including `wizard-and-errors-demo.html`).
+- Run automated browser tests (Playwright/Axe) across Chromium, Firefox, and WebKit covering `website/` and `examples/flagship-app.html`.
 - Execute live `dir="rtl"`, `prefers-reduced-motion`, `prefers-reduced-transparency`, Windows `forced-colors: active`, and CJK IME composition checks across all interactive primitives.
-- Add live starter verification for Svelte 5, SolidJS, and Astro consuming `@monok-ui/wc` subpath `/register` entrypoints.
 
 ### Milestone D — Community Ecosystem & Governance
 - Grow external `@community/*` submissions following [Community Submission Guide](./COMMUNITY_SUBMISSION_GUIDE.md).

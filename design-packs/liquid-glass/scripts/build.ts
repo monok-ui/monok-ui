@@ -3,7 +3,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { transform } from 'esbuild';
 import { withoutDir } from '@monok-ui/build';
-import { toWxss } from '../../sculpted-solid/scripts/wxss.js';
 import { type Lens, lensFilter } from './lens.js';
 
 /** Builds the stylesheets and tokens. Sources: `tokens.json` and `src/styles`. */
@@ -202,105 +201,6 @@ for (const file of listCss(path.join(stylesDir, 'more'))) {
 }
 write('core.css', [order, tokens, ...core].join('\n'));
 write('index.css', [order, tokens, ...core, ...more].join('\n'));
-
-/** Stylesheets that the uni-app components use. */
-const miniProgram = [
-  'material',
-  'field',
-  'button',
-  'input',
-  'checkbox',
-  'switch',
-  'select',
-  'menu',
-  'dialog',
-  'tabs',
-  'toast',
-  'bars',
-  'tab-bar',
-  'search-field',
-  'list',
-  'sidebar',
-  'chip',
-  'swipe-actions',
-  'action-sheet',
-  'page-control',
-  'pull-to-refresh',
-  'notification',
-  'wheel-picker',
-  'message-list',
-  'message-bar',
-  'reorder-list',
-  'color-well',
-  'fab',
-  'tip',
-  'list-index',
-  'slider',
-  'radio-group',
-  'textarea',
-  'pin-input',
-  'toggle-group',
-  'number-input',
-  'progress',
-  'skeleton',
-  'spinner',
-  'avatar',
-  'alert',
-  'badge',
-  'card',
-  'accordion',
-  'stepper',
-  'pagination',
-  'breadcrumb',
-  'empty-state',
-  'separator',
-  'date-picker',
-  'file-upload',
-  'table',
-];
-
-function stripColorMix(css: string): string {
-  let out = css
-    .replace(/color-mix\(in srgb, currentColor \d+%, transparent\)/g, 'transparent')
-    .replace(/color-mix\(in srgb, (var\([\w-]+\)) (?:[5-9]\d|100)%, (?:white|transparent|var\([\w-]+\)|#[0-9a-fA-F]+)\)/g, '$1')
-    .replace(/color-mix\(in srgb, var\([\w-]+\) [1-4]?\d%, (var\([\w-]+\))\)/g, '$1');
-  // Remove any remaining declaration containing color-mix() (e.g., low-alpha halos mixed with transparent).
-  out = out.replace(/[^{};]*color-mix\([^;{}]*\)\s*;?/g, '');
-  return out;
-}
-
-function miniProgramCss(): string {
-  const scopeClass = `.mk-design-${pack.designId}`;
-  const rules = [`${scopeClass} {`, ...Object.entries(pack.springs).flatMap(([name, spring]) => springVars(kebab(name), spring)), '}'];
-  for (const [preset, modes] of Object.entries(pack.presets)) {
-    for (const [mode, tokens] of Object.entries(modes)) {
-      const first = preset === pack.defaultPreset ? [`${scopeClass}.mk-mode-${mode}`] : [];
-      if (first.length > 0 && mode === 'light') first.unshift(scopeClass);
-      rules.push(`${[...first, `${scopeClass}--${preset}.mk-mode-${mode}`].join(', ')} {`, ...modeVars(tokens), '}');
-    }
-  }
-  const sources = [
-    ...miniProgram.map((name) => fs.readFileSync(path.join(distDir, `${name}.css`), 'utf8')),
-    fs.readFileSync(path.join(pkgDir, 'src/mini-program.css'), 'utf8'),
-  ];
-  const styles = sources.map((source) =>
-    toWxss(
-      stripColorMix(
-        source
-          // A page cannot bend what is behind an element.
-          .replace(/var\(--mk-glass-lens-control, var\(--mk-glass-lens-button,\)\)|var\(--mk-glass-lens-\w+,\)/g, '')
-          .replace(/\[([\w-]+)=([\w-]+)\]/g, '[$1="$2"]')
-          .replace(/\[data-mk-design="glass"\]\[data-mk-mode="dark"\](?=\s*[,{])/g, `${scopeClass}.mk-mode-dark`)
-          .replace(/\[data-mk-design="glass"\](?=\s*[,{])/g, scopeClass)
-          .replace(/\[data-mk-design="glass"\]\s+/g, '')
-      ),
-      pack.designId
-    )
-  );
-  return ['/* Liquid Glass for mini-programs. Sizes stay in px. */', ...rules, ...styles.filter(Boolean)].join('\n');
-}
-fs.mkdirSync(path.join(distDir, 'mp'), { recursive: true });
-fs.writeFileSync(path.join(distDir, 'mp/core.wxss'), miniProgramCss(), 'utf8');
 
 // The folder itself stays, because a dev server stops watching a folder that is replaced.
 for (const file of fs.readdirSync(distDir)) {

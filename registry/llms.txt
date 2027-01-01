@@ -1,6 +1,6 @@
 # Monok UI Marketplace Registry
 
-> 100% MIT-licensed, open-source, cross-platform component marketplace spanning Web (React, Vue), uni-app (Mini-Programs, H5, App), and React Native.
+> 100% MIT-licensed, open-source, cross-platform component marketplace spanning Web (React, Vue, Angular) and React Native.
 > Scope note: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.
 
 Generated: 2026-12-26T00:00:00.000Z
@@ -34,7 +34,7 @@ Total Indexed Items: 170
 - Tier: `official` | License: `MIT` | Contract: `@monok/async-validator@1.0.0`
 - Summary: Zero-DOM async field validation controller (@monok-ui/core ./async-validator) combining debounce coalescing, AbortController transport cancellation, AbortError suppression, and monotonic sequence stale-response protection.
 - Use when: Username/email availability checks, coupon validation, or server-side form checks subject to out-of-order responses
-- Avoid when: Pure synchronous client-side rules (use FormField / @monok-ui/mp form-validation)
+- Avoid when: Pure synchronous client-side rules (use synchronous FormField validation)
 - Targets: react-native/ios:fabric (package, experimental)
 - Manifest: `manifests/async-validator.manifest.json`
 
@@ -106,7 +106,7 @@ Total Indexed Items: 170
 - Tier: `verified` | License: `MIT` | Design Pack: `@monok/editorial` | Contract: `@monok/button@1.0.0`
 - Summary: High-craft Editorial button with two-layer clipped roll-up typography and rotating directional glyph, proving a different DOM tree and motion model over the same @monok/button behavior contract.
 - Use when: Editorial galleries, brand landing pages, and studio showcase CTAs; Demonstrating multi-design-language coexistence alongside Sculpted Solid controls
-- Avoid when: Dense productivity toolbars or React Native / WeChat Mini-Program screens (React Web only); Multi-step async progress indicators requiring compact morphing badges
+- Avoid when: Dense productivity toolbars or React Native screens (React Web only); Multi-step async progress indicators requiring compact morphing badges
 - Targets: react/web (package, experimental)
 - Manifest: `manifests/editorial-button.manifest.json`
 
@@ -178,7 +178,7 @@ Total Indexed Items: 170
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/liquid-glass` | Contract: `@monok/sheet@1.0.0`
 - Summary: Optional optical Liquid Glass bottom sheet restricted to React Web and React Native iOS. Uses translucent specular surfaces on Web and requires native rebuild for iOS optical glass material while keeping arbitrary children platform-owned.
 - Use when: iOS-first or media-rich Web experiences opting into @monok/liquid-glass overlays; Presenting contextual controls over vibrant underlying content with graded solid fallbacks
-- Avoid when: Android or WeChat Mini-Program targets (use @monok/solid-sheet instead); Simple fixed-option native OS action sheets without custom child trees (use @monok/native-services)
+- Avoid when: Android targets (use @monok/solid-sheet instead); Simple fixed-option native OS action sheets without custom child trees (use @monok/native-services)
 - Targets: react/web (package, experimental); react-native/ios:fabric (package, experimental, native-rebuild)
 - Manifest: `manifests/glass-sheet.manifest.json`
 
@@ -186,7 +186,7 @@ Total Indexed Items: 170
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/liquid-glass` | Contract: `@monok/switch@1.0.0`
 - Summary: Optional optical Liquid Glass toggle switch for React Web featuring translucent blurred groove, specular rim highlight, and automatic graded fallback to solid surface under unsupported backdrop-filter or prefers-reduced-transparency.
 - Use when: Floating controls placed over vibrant photography, gradients, or media surfaces on Web; Demonstrating token-isolated @monok/liquid-glass coexistence alongside @monok/solid-switch
-- Avoid when: Android, React Native, or WeChat Mini-Program targets where this CSS lens pack is not shipped (use @monok/solid-switch); Dense forms over plain flat white backgrounds where optical refraction adds no contrast or craft
+- Avoid when: Android or React Native targets where this CSS lens pack is not shipped (use @monok/solid-switch); Dense forms over plain flat white backgrounds where optical refraction adds no contrast or craft
 - Targets: react/web (package, experimental)
 - Manifest: `manifests/glass-switch.manifest.json`
 
@@ -226,7 +226,7 @@ Total Indexed Items: 170
 - Tier: `official` | License: `MIT` | Contract: `@monok/hotkeys@1.0.0`
 - Summary: Zero-DOM cross-platform shortcut chord parser/matcher (@monok-ui/core ./hotkeys) with Mod -> Cmd/Ctrl normalization, CJK IME guard, macOS Meta stuck-key reset, DOM binder, and React useHotkeys / KbdShortcut.
 - Use when: Binding desktop shortcuts like Mod+K, Mod+S, or Escape safely alongside CJK inputs; Rendering OS-accurate keycap hints (⌘⇧K vs Ctrl+Shift+K)
-- Avoid when: Touch-only mobile Mini-Programs without hardware keyboards
+- Avoid when: Touch-only screens without hardware keyboards
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/hotkeys.manifest.json`
 
@@ -274,7 +274,7 @@ Total Indexed Items: 170
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/liquid-glass` | Contract: `@monok/button@1.0.0`
 - Summary: Optical refraction and specular lens button intentionally restricted to Web and React Native iOS, demonstrating Monok's sparse target matrix and graded visual fallback.
 - Use when: Floating media overlays, camera controls, or iOS-first consumer surfaces over rich imagery; Apps opting into the optional @monok/liquid-glass Design Pack on Web or iOS
-- Avoid when: Android or WeChat Mini-Program targets where native optical refraction is unavailable; Dense form layouts over plain solid backgrounds (prefer @monok/solid-button)
+- Avoid when: Android targets where native optical refraction is unavailable; Dense form layouts over plain solid backgrounds (prefer @monok/solid-button)
 - Targets: react/web (package, experimental); react-native/ios:fabric (package, experimental, native-rebuild)
 - Manifest: `manifests/liquid-glass-button.manifest.json`
 
@@ -314,7 +314,7 @@ Total Indexed Items: 170
 - Tier: `official` | License: `MIT` | Contract: `@monok/viewport@1.0.0`
 - Summary: SSR-hydration-safe useMediaQuery, useReducedMotion, useColorScheme, useForcedColors, and useClipboard hooks (React & Vue) backed by @monok-ui/dom/media and pure @monok-ui/core/viewport breakpoint & infinite-scroll helpers.
 - Use when: Respecting OS reduced-motion, color-scheme, and forced-colors preferences without SSR hydration mismatches; Safe clipboard copy with hidden-textarea execCommand fallback in restricted WebViews
-- Avoid when: Mini-Program runtimes lacking matchMedia/document globals (use @monok-ui/mp helpers)
+- Avoid when: Runtimes lacking matchMedia/document globals
 - Targets: react/web (package, experimental); vue/web (package, experimental); react-native/ios:fabric (package, experimental)
 - Manifest: `manifests/media-hooks.manifest.json`
 
@@ -336,10 +336,10 @@ Total Indexed Items: 170
 
 ### @monok/native-services (Monok Native Core Services v0.2.0)
 - Tier: `verified` | License: `MIT`
-- Summary: Shared Swift/Kotlin MonokNativeCore services (29 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, AppMeta version/build/channel/semver, Battery level/state/low-battery threshold, DeviceInfo brand/model/OS/emulator/formFactor, Accessibility screenReader/reduceMotion/boldText/fontScale, Keyboard IME inset/animation tracker, read-only PermissionStatus normalizer, WCAG 2.1 ContrastService exact 0.04045, strict Gregorian ISO DateFormatService, PrivacyMaskService PII/secret redactor, and DurationService humanized ms formatter) bridged 29/29 to React Native via Expo Modules (@monok-ui/rn-native) and uni-app via UTS (monok-native-services).
-- Use when: Triggering native tactile Haptics feedback on iOS, Android, or WeChat Mini-Program; Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees
+- Summary: Shared Swift/Kotlin MonokNativeCore services (29 modules: ThemePayload, Haptics, data-driven ActionSheet, Alert, simple-text Toast, DatePicker .date/.time/.datetime, MediaPreview, WheelPicker, Share, privacy-aware Clipboard, Biometric Auth, Safe External Linking, Network Reachability, ref-counted KeepAwake, Screen Orientation, Device Power/Thermal Fallback, Screen Brightness Boost/Restore, BCP-47 Locale/RTL/24h, ref-counted ScreenSecurity FLAG_SECURE/isCaptured, AppMeta version/build/channel/semver, Battery level/state/low-battery threshold, DeviceInfo brand/model/OS/emulator/formFactor, Accessibility screenReader/reduceMotion/boldText/fontScale, Keyboard IME inset/animation tracker, read-only PermissionStatus normalizer, WCAG 2.1 ContrastService exact 0.04045, strict Gregorian ISO DateFormatService, PrivacyMaskService PII/secret redactor, and DurationService humanized ms formatter) bridged 29/29 to React Native via Expo Modules (@monok-ui/rn-native).
+- Use when: Triggering native tactile Haptics feedback on iOS or Android; Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees
 - Avoid when: Rendering arbitrary custom child trees inside sheets or dialogs (use platform-owned @monok/solid-sheet or @monok/glass-sheet); Assuming production readiness before completing live Tahoe Xcode / Android SDK native build verification
-- Targets: swift/ios:uikit (source, experimental, native-rebuild); kotlin/android:android-view (source, experimental, native-rebuild); react-native/ios:expo-modules (package, experimental, native-rebuild); uni-app/mp-weixin-webview:uts (uni-module, experimental)
+- Targets: swift/ios:uikit (source, experimental, native-rebuild); kotlin/android:android-view (source, experimental, native-rebuild); react-native/ios:expo-modules (package, experimental, native-rebuild)
 - Manifest: `manifests/native-services.manifest.json`
 
 ### @monok/navigation-rail (NavigationRail v0.2.0)
@@ -376,7 +376,7 @@ Total Indexed Items: 170
 
 ### @monok/presence (Interruptible Presence Lifecycle Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/presence@1.0.0`
-- Summary: Zero-DOM mount/unmount presence machine (@monok-ui/core ./presence) supporting interruptible exit animations across Web, Vue, Angular, RN, and Mini-Programs.
+- Summary: Zero-DOM mount/unmount presence machine (@monok-ui/core ./presence) supporting interruptible exit animations across React, Vue, Angular, and RN.
 - Use when: Dialogs, drawers, sheets, popovers, and toasts requiring safe exit choreography before unmount
 - Avoid when: Static non-animated layout containers
 - Targets: react/web (package, experimental)
@@ -424,8 +424,8 @@ Total Indexed Items: 170
 
 ### @monok/relative-time-avatar (RelativeTime & Avatar Initials Utilities v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/relative-time@1.0.0`
-- Summary: Zero-DOM Hermes/Mini-Program-safe relative time formatter (@monok-ui/core ./relative-time with en-US/zh-CN/ar pure-JS fallback) and Unicode-safe Avatar initials + deterministic WCAG-AA tone color helper (./avatar).
-- Use when: Displaying human-friendly timestamps across Web, RN Hermes, and WeChat Mini-Programs; Rendering CJK/Latin Avatar initials fallbacks cleanly
+- Summary: Zero-DOM Hermes-safe relative time formatter (@monok-ui/core ./relative-time with en-US/zh-CN/ar pure-JS fallback) and Unicode-safe Avatar initials + deterministic WCAG-AA tone color helper (./avatar).
+- Use when: Displaying human-friendly timestamps across Web and RN Hermes; Rendering CJK/Latin Avatar initials fallbacks cleanly
 - Avoid when: Full calendar arithmetic or timezone conversion pipelines
 - Targets: react-native/ios:fabric (package, experimental); react-native/ios:fabric (package, experimental)
 - Manifest: `manifests/relative-time-avatar.manifest.json`
@@ -448,10 +448,10 @@ Total Indexed Items: 170
 
 ### @monok/sculpted-solid-pack (Sculpted Solid Design Pack v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
-- Summary: Official zero-blur flagship Design Pack scoped under [data-mk-design='solid'] (--mk-solid-*) with crisp/matte/warm presets, 24 component CSS modules + WeChat WXSS, RTL logical CSS, forced-colors HCM, mobile WebView ergonomics, and WCAG 2.1 AA contrast.
-- Use when: Default tactile, zero-blur UI theme across Web, uni-app Mini-Programs, and React Native
+- Summary: Official zero-blur flagship Design Pack scoped under [data-mk-design='solid'] (--mk-solid-*) with crisp/matte/warm presets, 24 component CSS modules, RTL logical CSS, forced-colors HCM, mobile WebView ergonomics, and WCAG 2.1 AA contrast.
+- Use when: Default tactile, zero-blur UI theme across Web and React Native
 - Avoid when: Surfaces explicitly requesting optical frosted glass (use @monok/liquid-glass-pack)
-- Targets: css/web (package, experimental); uni-app/mp-weixin-webview (package, experimental)
+- Targets: css/web (package, experimental)
 - Manifest: `manifests/sculpted-solid-pack.manifest.json`
 
 ### @monok/selection (Range & Multi-Selection Contract v0.2.0)
@@ -473,7 +473,7 @@ Total Indexed Items: 170
 ### @monok/sheet-snap (Sheet Snap & Velocity Contract v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/sheet-snap@1.0.0`
 - Summary: Pure Vaul-inspired bottom-sheet snap-point and release-velocity resolver (@monok-ui/core ./sheet-snap). Keeps 120Hz continuous drag on the UI thread while deterministically computing dismiss vs snap targets.
-- Use when: Implementing multi-detent draggable bottom sheets across Web, React Native, or mini-programs; Supporting fast flick dismissal and snapToSequentialPoint behavior
+- Use when: Implementing multi-detent draggable bottom sheets across Web and React Native; Supporting fast flick dismissal and snapToSequentialPoint behavior
 - Avoid when: Simple modal dialogs with no drag or detent physics (use @monok/solid-sheet or @monok/solid-alert-dialog)
 - Targets: react/web (package, experimental); react-native/ios:animated (package, experimental)
 - Manifest: `manifests/sheet-snap.manifest.json`
@@ -505,7 +505,7 @@ Total Indexed Items: 170
 ### @monok/solid-action-sheet (Sculpted Solid Action Sheet v0.2.0)
 - Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
 - Summary: A choice from the bottom of the screen, or a question with its answers.
-- Use when: Presenting mobile-style bottom action menus on Web while targeting native OS UIAlertController/AlertDialog on RN and uni-app App via @monok/native-services
+- Use when: Presenting mobile-style bottom action menus on Web while targeting native OS UIAlertController/AlertDialog on RN via @monok/native-services
 - Avoid when: Desktop anchored contextual menus next to a trigger button (use @monok/solid-dropdown-menu); Arbitrary custom forms or children (use @monok/solid-sheet)
 - Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, experimental)
 - Manifest: `manifests/solid-action-sheet.manifest.json`
@@ -587,7 +587,7 @@ Total Indexed Items: 170
 - Summary: Zero-blur sculpted solid action button with inset top rim highlight, WCAG AA calibrated action surface, and async pending/done feedback.
 - Use when: Primary form submissions and CTA triggers; Async save, confirm, or payment actions needing pending/complete feedback; Cross-platform apps requiring consistent tactile solid surfaces across Web, RN, and WeChat MP
 - Avoid when: Standard navigation links where an anchor or router Link should be used; Editorial marketing hero CTAs requiring two-layer roll-up text choreography (use @monok/editorial-button)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental); wc/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview)
 - Manifest: `manifests/solid-button.manifest.json`
 
 ### @monok/solid-calendar (Sculpted Solid Calendar v0.2.0)
@@ -627,7 +627,7 @@ Total Indexed Items: 170
 - Summary: Tactile inset-groove checkbox supporting checked, unchecked, and indeterminate states with strict controlled/uncontrolled semantics, Angular ControlValueAccessor support, and WCAG ARIA tri-state behavior.
 - Use when: Multi-option selections, consent agreements, or bulk-selection rows requiring indeterminate state; Cross-framework forms needing identical tri-state semantics across React, Vue, Angular, and React Native
 - Avoid when: Immediate binary on/off system settings toggles (use @monok/solid-switch); Mutually exclusive choices within a single group (use SegmentedControl or RadioGroup)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental); wc/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview)
 - Manifest: `manifests/solid-checkbox.manifest.json`
 
 ### @monok/solid-chip (Sculpted Solid Chip v0.2.0)
@@ -667,7 +667,7 @@ Total Indexed Items: 170
 - Summary: Filterable single-select combobox with live substring filtering, keyboard highlight traversal, and IME-composition-safe Enter selection.
 - Use when: Choosing from medium-to-large option lists where typing narrows choices faster than scrolling; Form fields supporting CJK input methods without premature Enter submission
 - Avoid when: Fewer than 6 static choices (use @monok/solid-select or SegmentedControl); Global cross-app command jumping (use @monok/solid-command-palette)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview)
 - Manifest: `manifests/solid-combobox.manifest.json`
 
 ### @monok/solid-command-palette (Sculpted Solid Command Palette v0.2.0)
@@ -731,7 +731,7 @@ Total Indexed Items: 170
 - Summary: Modal dialog with a title, a body and an action row. It keeps focus inside, locks the page behind it, and reports why it closed.
 - Use when: A short task or form that needs an answer before the user goes on; Confirming an action
 - Avoid when: Small extra content next to a button (use @monok/solid-popover); Messages that need no answer (use @monok/solid-toast)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental); wc/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview)
 - Manifest: `manifests/solid-dialog.manifest.json`
 
 ### @monok/solid-dropdown-menu (Sculpted Solid Dropdown Menu v0.2.0)
@@ -739,7 +739,7 @@ Total Indexed Items: 170
 - Summary: Sculpted action menu (role='menu') with Arrow navigation, disabled-item skipping, single-character typeahead, and destructive item styling.
 - Use when: Contextual row or toolbar action lists triggered from a single button; Grouping secondary commands without cluttering primary layout surfaces
 - Avoid when: Selecting a persistent form value (use @monok/solid-select or @monok/solid-combobox); Mobile bottom action lists where native OS presentation is preferred (use @monok/solid-action-sheet or @monok/native-services)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview)
 - Manifest: `manifests/solid-dropdown-menu.manifest.json`
 
 ### @monok/solid-edit-menu (Sculpted Solid EditMenu v0.2.0)
@@ -827,7 +827,7 @@ Total Indexed Items: 170
 - Summary: Recessed inset-groove text input with focus lift, validation state styling, clearable trigger, Angular ControlValueAccessor support, and full label/description ARIA wiring.
 - Use when: Single-line text, search, email, or configuration fields across forms and sheets; Inputs requiring an inline clear button, invalid state messaging, or controlled value syncing
 - Avoid when: Fixed-length verification codes or OTP digits (use @monok/solid-pin-input); Multi-line AI chat prompts with inline submit toolbars (use @monok/solid-ai-suite PromptComposer)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview)
 - Manifest: `manifests/solid-input.manifest.json`
 
 ### @monok/solid-list (Sculpted Solid List v0.2.0)
@@ -947,7 +947,7 @@ Total Indexed Items: 170
 - Summary: Click-triggered floating popover container backed by @monok-ui/core createPopoverMachine with controlled/uncontrolled open state, Presence transition phases, Escape close, and dialog ARIA semantics.
 - Use when: Contextual inline controls, quick filters, or rich details anchored to a button trigger; Lightweight interactive overlays that do not require blocking the entire viewport
 - Avoid when: Short non-interactive hover labels (use @monok/solid-tooltip); Large mobile forms or modal confirmations (use @monok/solid-sheet or Drawer)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview)
 - Manifest: `manifests/solid-popover.manifest.json`
 
 ### @monok/solid-price (Sculpted Solid Price v0.2.0)
@@ -1043,7 +1043,7 @@ Total Indexed Items: 170
 - Summary: Accessible combobox-style dropdown select backed by @monok-ui/core createSelectMachine with controlled/uncontrolled value and open states, arrow/Escape/Enter navigation, typeahead highlighting, and Presence transitions.
 - Use when: Choosing one option from a medium or long list of predefined items without cluttering the layout; Form fields needing keyboard navigation, typeahead matching, and disabled option handling
 - Avoid when: Quick toggling between 2–4 mutually exclusive options (use SegmentedControl or @monok/solid-tabs); Free-form text entry or fuzzy command search (use @monok/solid-input or @monok/solid-command-palette)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview)
 - Manifest: `manifests/solid-select.manifest.json`
 
 ### @monok/solid-sheet (Sculpted Solid Sheet v0.2.0)
@@ -1051,7 +1051,7 @@ Total Indexed Items: 170
 - Summary: Panel that slides in from an edge of the screen, with a title, a body and actions that stay in reach.
 - Use when: Filters, details or a longer form next to the page the user came from
 - Avoid when: A short question (use @monok/solid-alert-dialog)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios:reanimated (package, experimental); uni-app/mp-weixin-webview (package, experimental)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios:reanimated (package, experimental)
 - Manifest: `manifests/solid-sheet.manifest.json`
 
 ### @monok/solid-sidebar (Sculpted Solid Sidebar v0.2.0)
@@ -1131,7 +1131,7 @@ Total Indexed Items: 170
 - Summary: Tactile inset-groove toggle switch with elastic thumb physics, strict controlled/uncontrolled semantics, and full WCAG keyboard/ARIA support.
 - Use when: Immediate binary on/off preferences in settings lists and feature panels; Controlled form toggles requiring synchronous render-time state derivation
 - Avoid when: Multi-option selections or form agreements requiring an explicit submit step (use Checkbox or Radio)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental); wc/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview)
 - Manifest: `manifests/solid-switch.manifest.json`
 
 ### @monok/solid-tab-bar (Sculpted Solid Tab Bar v0.2.0)
@@ -1155,7 +1155,7 @@ Total Indexed Items: 170
 - Summary: Sculpted solid tab list and sliding indicator built on @monok-ui/core Collection, Selection, and keyboard RovingFocus primitives.
 - Use when: Switching between sibling content views within the same page context; Accessible tabbed interfaces needing arrow-key roving focus and Home/End navigation
 - Avoid when: Top-level multi-route app navigation (use a router-backed NavigationBar or Sidebar); Binary on/off state toggles (use @monok/solid-switch)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental); wc/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview)
 - Manifest: `manifests/solid-tabs.manifest.json`
 
 ### @monok/solid-textarea (Sculpted Solid Textarea v0.2.0)
@@ -1195,7 +1195,7 @@ Total Indexed Items: 170
 - Summary: Non-blocking floating toast queue and viewport backed by @monok-ui/core ToastQueueMachine with info, success, and error tones, auto-dismiss timers, and manual close controls.
 - Use when: Brief transient confirmations after copying, saving, uploading, or queueing background actions; Non-blocking error notifications that should not interrupt the user's current task
 - Avoid when: Destructive confirmations requiring explicit user decision (use @monok/solid-sheet or Dialog); Persistent inline form validation messages (use @monok/solid-input description state)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview)
 - Manifest: `manifests/solid-toast.manifest.json`
 
 ### @monok/solid-toggle-group (Sculpted Solid Toggle Group v0.2.0)
@@ -1219,7 +1219,7 @@ Total Indexed Items: 170
 - Summary: Delayed hover and focus tooltip backed by @monok-ui/core createTooltipMachine with configurable open/close delays, Escape dismissal, disabled suppression, and aria-describedby linkage.
 - Use when: Brief clarifying labels for icon-only buttons, truncated badges, or compact toolbar actions; Supplemental hints triggered on hover or keyboard focus without requiring a click
 - Avoid when: Interactive content such as buttons, links, or forms (use @monok/solid-popover); Critical instructions needed on touch devices where hover does not exist (render inline copy instead)
-- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview); uni-app/h5 (package, preview); uni-app/mp-weixin-webview (package, experimental); wc/web (package, preview)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview); react-native/ios (package, preview); react-native/android (package, preview)
 - Manifest: `manifests/solid-tooltip.manifest.json`
 
 ### @monok/solid-tour (Sculpted Solid Tour v0.2.0)
@@ -1328,7 +1328,7 @@ Total Indexed Items: 170
 
 ### @monok/tokens (Open 3-Tier Token Compiler & Diff v0.2.0)
 - Tier: `official` | License: `MIT` | Contract: `@monok/tokens@1.0.0`
-- Summary: Open zero-closed-union Design Pack token compiler emitting Web CSS, MP WXSS, RN TS, and Native JSON plus WCAG 2.1 contrast helpers and diffDesignPackTokens parity auditor.
+- Summary: Open zero-closed-union Design Pack token compiler emitting Web CSS, RN TS, and Native JSON plus WCAG 2.1 contrast helpers and diffDesignPackTokens parity auditor.
 - Use when: Authoring a new Design Pack or auditing token parity/contrast across packs
 - Avoid when: Runtime CSS-in-JS theming inside individual leaf components
 - Targets: css/web (package, experimental)

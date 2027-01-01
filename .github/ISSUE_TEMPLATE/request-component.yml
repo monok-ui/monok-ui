@@ -40,9 +40,6 @@ body:
         - label: Vue Web
         - label: React Native (iOS)
         - label: React Native (Android)
-        - label: uni-app (WeChat Mini-Program WebView / Skyline)
-        - label: uni-app (H5 / App-Vue)
-        - label: Light DOM Web Component (@monok-ui/wc)
   - type: textarea
     id: problem-and-use-cases
     attributes:

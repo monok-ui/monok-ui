@@ -62,10 +62,10 @@ Each object in `implementations[]` declares:
 
 - `id`: unique label within the manifest (e.g., `"react-web"`, `"vue-web"`, `"rn-ios"`).
 - `target`: `{ framework, platform, renderer? }` where:
-  - `framework`: `react` | `vue` | `angular` | `uni-app` | `react-native` | `wc` | `swift` | `kotlin` | `css`
-  - `platform`: `web` | `h5` | `mp-weixin-webview` | `mp-weixin-skyline` | `mp-alipay` | `app-vue-ios` | `app-vue-android` | `ios` | `android`
-- `distribution`: `"source"` | `"package"` | `"uni-module"`.
-  - `"source"` and `"uni-module"` require a non-empty `files[]` array (`{ source, target, sha256? }`).
+  - `framework`: `react` | `vue` | `angular` | `react-native` | `swift` | `kotlin` | `css`
+  - `platform`: `web` | `ios` | `android`
+- `distribution`: `"source"` | `"package"`.
+  - `"source"` requires a non-empty `files[]` array (`{ source, target, sha256? }`).
   - `"package"` requires `package: { name, version, subpath? }`.
 - `maturity`: `"experimental"` | `"preview"` | `"stable"` | `"deprecated"`.
   - `"preview"` means the component passed the acceptance suite in `packages/conformance` on that platform, enforced by `verify-registry-exports` using the `ACCEPTED` list in `scripts/verify-registry-exports.ts`. Use `"experimental"` for all other targets.

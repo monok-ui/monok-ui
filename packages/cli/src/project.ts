@@ -19,10 +19,9 @@ export function readAppDependencies(cwd: string): Record<string, string> | undef
   return pkg && { ...pkg.devDependencies, ...pkg.dependencies };
 }
 
-/** Specific frameworks come first: a React Native app also depends on React, and uni-app on Vue. */
+/** Specific frameworks come first: a React Native app also depends on React. */
 const FRAMEWORK_PACKAGES: Array<[string, TargetFramework]> = [
   ['react-native', 'react-native'],
-  ['@dcloudio/uni-app', 'uni-app'],
   ['@angular/core', 'angular'],
   ['vue', 'vue'],
   ['react', 'react'],
