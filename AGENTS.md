@@ -29,6 +29,7 @@ Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), the accepted architecture not
 Four feature components have moved to `components/{glow-tile,player-card,track-list,waveform}/` (each built by `monok-build` from `@monok-ui/build` with schema v2 `manifest.json`). The remaining components still live in `packages/{react,vue,angular,react-native}`, `packages/styles`, and `design-packs/`. `styles/` does not exist yet. Shared tools (`@monok-ui/adapters`, `@monok-ui/build`, document-stored `OverlayManager`, and `verify-works`) are in place. `packages/mp`, `packages/wc`, and `native/bridges/uni-native` have been removed.
 
 - Until step 7 of the [accepted note](.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md), those existing packages keep working, get fixes only, and follow the existing `data-scope`/`data-part` and `--mk-<design>-*` conventions.
+- **Checks until the redesign**: run `pnpm run build`, `pnpm run typecheck`, `pnpm test`, and `pnpm run verify` once per change. Skip browser suites, the install trial, picture comparisons, and the documentation site unless the project owner asks for them. Open problems and skipped checks are listed in [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md); add new ones there instead of chasing them.
 
 ## Code & runtime rules
 
