@@ -7,16 +7,18 @@ here=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$1" && work=$(cd "$1" && pwd -P)
 device=$2
 root=$(cd "$here/../../.." && pwd)
-if [ $# -ge 3 ]; then
-  packages=$(cd "$3" && pwd)
-else
-  (cd "$root" && node scripts/pack-platform.mjs react-native)
-  packages=$root/artifacts
-fi
-
 mkdir -p "$work/app" "$work/test"
 cp -R "$here/../native-app/." "$work/app/"
-rm -rf "$work/app/tgz" && cp -R "$packages" "$work/app/tgz"
+rm -rf "$work/app/tgz"
+if [ $# -ge 3 ]; then
+  packages=$(cd "$3" && pwd)
+  cp -R "$packages" "$work/app/tgz"
+else
+  mkdir -p "$work/app/tgz"
+  for pkg in @monok-ui/liquid-glass @monok-ui/adapters @monok-ui/core @monok-ui/dom @monok-ui/tokens; do
+    (cd "$root" && pnpm --filter "$pkg" pack --pack-destination "$work/app/tgz")
+  done
+fi
 cd "$work/app"
 npm install --no-audit --no-fund --legacy-peer-deps ./tgz/*.tgz
 if [ ! -d ios ]; then

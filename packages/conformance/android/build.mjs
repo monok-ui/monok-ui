@@ -20,10 +20,13 @@ const run = (command, cwd = work) =>
 
 mkdirSync(work, { recursive: true });
 cpSync(path.join(here, '../native-app'), work, { recursive: true });
-rmSync(path.join(work, 'tgz'), { recursive: true, force: true });
-run('node scripts/pack-platform.mjs react-native', root);
-cpSync(path.join(root, 'artifacts'), path.join(work, 'tgz'), { recursive: true });
-const packages = readdirSync(path.join(work, 'tgz')).map((file) => `./tgz/${file}`);
+const tgzDir = path.join(work, 'tgz');
+rmSync(tgzDir, { recursive: true, force: true });
+mkdirSync(tgzDir, { recursive: true });
+for (const pkg of ['@monok-ui/liquid-glass', '@monok-ui/adapters', '@monok-ui/core', '@monok-ui/dom', '@monok-ui/tokens']) {
+  run(`pnpm --filter ${pkg} pack --pack-destination "${tgzDir}"`, root);
+}
+const packages = readdirSync(tgzDir).map((file) => `./tgz/${file}`);
 run(`npm install --no-audit --no-fund --legacy-peer-deps ${packages.join(' ')}`);
 if (!existsSync(path.join(work, 'android'))) run('npx expo prebuild -p android --no-install');
 

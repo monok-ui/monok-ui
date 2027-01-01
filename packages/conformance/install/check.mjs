@@ -8,7 +8,7 @@ import { chromium } from '@playwright/test';
 
 /**
  * Publishes every package to a registry on this computer, then installs components into empty apps
- * the way a user would: `npx @monok-ui/cli add select`. Each app is built and used in a browser.
+ * the way a user would: `npx @monok-ui/cli add liquid-glass/select`. Each app is built and used in a browser.
  * Nothing leaves this computer. Run `pnpm run build` first.
  * Usage: node install/check.mjs [react,vue,...]
  */
@@ -116,7 +116,7 @@ const playerCover = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 
 const apps = {
   react: {
-    add: ['select'],
+    add: ['liquid-glass/select'],
     dependencies: { react: '^19.0.0', 'react-dom': '^19.0.0' },
     devDependencies: { ...vite, '@types/react': '^19.0.0', '@types/react-dom': '^19.0.0' },
     files: {
@@ -124,17 +124,17 @@ const apps = {
       'tsconfig.json': tsconfig({ jsx: 'react-jsx' }),
       'src/main.tsx': `import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { MonokProvider, Select } from '@monok-ui/react';
-import '@monok-ui/react/styles.css';
+import { Select } from '@monok-ui/liquid-glass/react/select';
+import '@monok-ui/liquid-glass/styles.css';
 
 const roles = ${roles};
 function App() {
   const [role, setRole] = useState('viewer');
   return (
-    <MonokProvider>
+    <>
       <Select label="Role" items={roles} value={role} onValueChange={setRole} />
       <p>Picked {role}</p>
-    </MonokProvider>
+    </>
   );
 }
 createRoot(document.getElementById('root')!).render(<App />);
@@ -145,30 +145,29 @@ createRoot(document.getElementById('root')!).render(<App />);
     use: useSelect,
   },
   vue: {
-    add: ['select'],
+    add: ['liquid-glass/select'],
     dependencies: { vue: '^3.5.0' },
     devDependencies: { ...vite, '@vitejs/plugin-vue': '^6.0.0', 'vue-tsc': '^3.0.0' },
     files: {
       'index.html': page('<div id="app"></div><script type="module" src="/src/main.ts"></script>'),
       'vite.config.mjs': "import vue from '@vitejs/plugin-vue';\nexport default { plugins: [vue()] };\n",
       'tsconfig.json': tsconfig({}),
-      'src/main.ts': `import { createApp, h } from 'vue';
-import { MonokProvider } from '@monok-ui/vue';
-import '@monok-ui/vue/styles.css';
+      'src/main.ts': `import { createApp } from 'vue';
+import '@monok-ui/liquid-glass/styles.css';
 import App from './App.vue';
 
-createApp({ render: () => h(MonokProvider, null, () => h(App)) }).mount('#app');
+createApp(App).mount('#app');
 `,
       'src/App.vue': `<script setup lang="ts">
 import { ref } from 'vue';
-import { MkSelect } from '@monok-ui/vue';
+import { Select } from '@monok-ui/liquid-glass/vue/select';
 
 const role = ref('viewer');
 const roles = ${roles};
 </script>
 
 <template>
-  <MkSelect v-model="role" label="Role" :items="roles" />
+  <Select v-model="role" label="Role" :items="roles" />
   <p>Picked {{ role }}</p>
 </template>
 `,
@@ -178,7 +177,7 @@ const roles = ${roles};
     use: useSelect,
   },
   angular: {
-    add: ['select'],
+    add: ['liquid-glass/select'],
     dependencies: Object.fromEntries(
       ['common', 'compiler', 'core', 'forms', 'platform-browser'].map((name) => [`@angular/${name}`, '^19.2.0']).concat([['rxjs', '^7.8.0'], ['tslib', '^2.8.0'], ['zone.js', '~0.15.0']])
     ),
@@ -201,7 +200,7 @@ const roles = ${roles};
                   browser: 'src/main.ts',
                   polyfills: ['zone.js'],
                   tsConfig: 'tsconfig.json',
-                  styles: ['node_modules/@monok-ui/angular/dist/styles.css'],
+                  styles: ['node_modules/@monok-ui/liquid-glass/dist/styles.css'],
                 },
               },
             },
@@ -216,17 +215,15 @@ const roles = ${roles};
       'src/index.html': page('<app-root></app-root>').replace('<head>', '<head><base href="/">'),
       'src/main.ts': `import { Component, signal } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
-import { MkSelectComponent, MonokProviderDirective } from '@monok-ui/angular';
+import { Select } from '@monok-ui/liquid-glass/angular/select';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [MkSelectComponent, MonokProviderDirective],
+  imports: [Select],
   template: \`
-    <div monokProvider>
-      <mk-select label="Role" [items]="roles" [value]="role()" (valueChange)="role.set($event)" />
-      <p>Picked {{ role() }}</p>
-    </div>
+    <mk-glass-select label="Role" [items]="roles" [value]="role()" (valueChange)="role.set($event)" />
+    <p>Picked {{ role() }}</p>
   \`,
 })
 class App {
@@ -241,7 +238,7 @@ bootstrapApplication(App);
     use: useSelect,
   },
   // The app with all twelve components that also runs on a phone. Here it only has to install and bundle.
-  'react-native': { add: ['select'], from: 'native-app', build: 'npx expo export --platform android --platform ios' },
+  'react-native': { add: ['liquid-glass/select'], from: 'native-app', build: 'npx expo export --platform android --platform ios' },
   'player-card-react': {
     add: ['player-card'],
     dependencies: { react: '^19.0.0', 'react-dom': '^19.0.0' },
@@ -456,7 +453,7 @@ async function check(name, registry, browser) {
   step('app installed');
   // A cache of its own, because npx would reuse a build of the same version from an earlier run.
   const answer = await run(`npx --yes @monok-ui/cli add ${add.join(' ')}`, app, { npm_config_cache: path.join(work, 'cache', name) });
-  if (!answer.includes('Use it:')) throw new Error(`The command did not say how to use the component:\n${answer}`);
+  if (!answer.includes('Usage:')) throw new Error(`The command did not say how to use the component:\n${answer}`);
   const installed = Object.keys(JSON.parse(readFileSync(path.join(app, 'package.json'), 'utf8')).dependencies ?? {});
   if (!installed.some((dependency) => dependency.startsWith('@monok-ui/'))) throw new Error('Nothing was installed');
   step('component added');

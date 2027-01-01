@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
-import { Button, Checkbox, Combobox, Dialog, DropdownMenu, Input, MonokNativeProvider, Popover, Select, Switch, Tabs, Toaster, Tooltip, toast } from '@monok-ui/react-native';
+import { Button, Checkbox, Combobox, Dialog, DropdownMenu, Input, Popover, Select, Switch, Tabs, Theme, Toaster, Tooltip, toast } from '@monok-ui/liquid-glass/react-native';
 
 const fruit = ['Apple', 'Apricot', 'Banana', 'Cherry', 'Durian'].map((label) => ({ value: label.toLowerCase(), label }));
 
 export default function App() {
   const [log, setLog] = useState('ready');
   return (
-    <MonokNativeProvider>
+    <Theme>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 20, paddingTop: 56, gap: 14 }}>
         <Text testID="log">log:{log}</Text>
         <Select label="Fruit" items={fruit} onValueChange={(v) => setLog('select-' + v)} />
@@ -25,6 +25,6 @@ export default function App() {
         <Tabs items={[{ value: 'a', label: 'One', content: <Text>Panel one</Text> }, { value: 'b', label: 'Two', content: <Text>Panel two</Text> }]} />
       </ScrollView>
       <Toaster />
-    </MonokNativeProvider>
+    </Theme>
   );
 }

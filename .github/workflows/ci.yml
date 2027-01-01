@@ -11,7 +11,7 @@ concurrency:
 
 jobs:
   web-and-marketplace:
-    name: Build, Typecheck, Test & 7-Gate Verify
+    name: Build, Typecheck, Test & Verify
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
