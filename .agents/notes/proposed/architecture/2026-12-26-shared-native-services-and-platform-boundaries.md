@@ -2,6 +2,8 @@
 
 Status: proposed
 
+Updated by [independent styles and feature components](./2027-01-02-independent-styles-and-feature-components.md): works may now add native views for React Native, and uni-app and Web Components are put off. The code has not changed yet.
+
 ## Problem
 
 Monok UI aims to support real OS-native implementations for both **React Native** and **uni-app**, while also reaching broader Web frameworks (Angular, Svelte, Solid, Astro) without exploding maintenance cost or hitting WeChat Mini-Program's 2 MB package cap.

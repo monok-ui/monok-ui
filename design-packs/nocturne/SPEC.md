@@ -1,6 +1,6 @@
 # Nocturne specification
 
-Nocturne is a collection for media: graphite panels, thin lit edges and colored light. This page says what it has to look like and which parts it has. The reasons for collections are in the [proposal](../../.agents/notes/proposed/architecture/2026-12-28-collections-and-component-market.md).
+Nocturne is a collection for media: graphite panels, thin lit edges and colored light. This page says what it has to look like and which parts it has. The reasons for collections are in the [archived proposal](../../.agents/notes/archived/architecture/2026-12-28-collections-and-component-market.md).
 
 ## Origin
 

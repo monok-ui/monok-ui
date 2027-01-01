@@ -1,27 +1,27 @@
 # Monok UI
 
-> 100% MIT-licensed, AI-native, open-source cross-platform component marketplace and runtime ecosystem for **Web (React, Vue, Angular, Web Components)**, **uni-app (Mini-Programs, H5, App)**, and **React Native (JS, Animated/Reanimated, Native iOS/Android)**.
+> 100% MIT-licensed, open-source component marketplace and runtime ecosystem targeting **React**, **Vue**, **Angular**, and **React Native**. **uni-app** and **Web Components** are paused (put off); **HarmonyOS** is not a target.
 
-- **Multi-design-language by design**: Separate zero-DOM Behavior Contracts from Design Packs (`--mk-<design>-*` tokens + full Renderer freedom) with 3 packs coexisting on one page: **`Sculpted Solid`** (official flagship zero-blur default: `crisp` / `matte` / `warm`), **`Editorial`** (two-layer roll-up), and **`Liquid Glass`** (optical lens + solid graded fallbacks).
-- **Documentation site**: Live at [monok-ui.github.io](https://monok-ui.github.io/) (source: [`monok-ui/monok-ui.github.io`](https://github.com/monok-ui/monok-ui.github.io)), covering Quick Starts, Learn, Guides, Reference, and the hosted marketplace showcase.
-- **Lightweight Git-driven marketplace**: Static/edge community site ([`website/`](./website/)) with zero backend DB; component requests route directly to GitHub Issues ([`.github/ISSUE_TEMPLATE/`](./.github/ISSUE_TEMPLATE/)), submissions validate against [`@monok-ui/registry-schema`](./packages/registry-schema/).
-- **AI-native distribution**: Ships [`@monok-ui/mcp`](./packages/mcp/), generated [`registry/llms.txt`](./registry/llms.txt), and official Agent Skills ([`skills/monok-use`](./skills/monok-use/SKILL.md), [`skills/monok-author`](./skills/monok-author/SKILL.md)).
-- **Explicit scope**: Foundational primitives, forms, overlays, AI/Agent UI, consumer mobile, and productivity SaaS are in scope. Charts/data-viz engines and rich-text editors stay out of scope (composable with third-party libraries).
+- **Direction (in migration)**: On 2027-01-02 the project owner accepted [independent styles and feature components](./.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md). No code has moved yet: existing packages still live under `packages/` and `design-packs/` (where `Sculpted Solid`, `Editorial`, `Nocturne`, and `Liquid Glass` share components via `data-scope`/`data-part`).
+- **Documentation site**: Live at [monok-ui.github.io](https://monok-ui.github.io/) (source: [`monok-ui/monok-ui.github.io`](https://github.com/monok-ui/monok-ui.github.io)).
+- **Lightweight Git-driven marketplace**: Static/edge community site ([`website/`](./website/)) with zero backend DB; component requests go to GitHub Issues ([`.github/ISSUE_TEMPLATE/`](./.github/ISSUE_TEMPLATE/)), and submissions validate against [`@monok-ui/registry-schema`](./packages/registry-schema/).
+- **AI-native distribution**: Ships [`@monok-ui/mcp`](./packages/mcp/), generated [`registry/llms.txt`](./registry/llms.txt), and Agent Skills ([`skills/monok-use`](./skills/monok-use/SKILL.md), [`skills/monok-author`](./skills/monok-author/SKILL.md)).
+- **Scope boundary**: Charts / data visualization engines, rich-text (WYSIWYG) editors, whole pages, and templates are out of scope.
 
 ## Component status
 
-Twelve components are ready to try: Button, Input, Checkbox, Switch, Select, Combobox, DropdownMenu, Popover, Tooltip, Dialog, Tabs and Toast. Twenty-seven more are ready for React, Vue and Angular: Textarea, RadioGroup, Slider, NumberInput, PinInput, ToggleGroup, DatePicker, FileUpload, Badge, Card, Avatar, Alert, Progress, Spinner, Skeleton, EmptyState, Separator, AlertDialog, Sheet, ContextMenu, HoverCard, CommandPalette, Accordion, Breadcrumb, Pagination, Stepper and Table. Each one runs on the shared state machines in `core`. Browser behavior lives once in `dom`.
+Accepted `preview` components and their platforms are defined by the `ACCEPTED` list in [`scripts/verify-registry-exports.ts`](./scripts/verify-registry-exports.ts). Run `monok stats` or read [`registry/index.json`](./registry/index.json) for current manifest and maturity counts.
 
-| Platform | Package | Components | Acceptance tests |
+| Platform | Package | Status today | Acceptance tests |
 | --- | --- | --- | --- |
-| React | `@monok-ui/react` | 39 | Chromium, Firefox, WebKit |
-| Vue | `@monok-ui/vue` | 39 | The same suite as React |
-| Angular | `@monok-ui/angular` | 39 | The same suite as React |
-| React Native | `@monok-ui/react-native` | 12 | iPhone simulator and Android emulator (both run by hand), Chromium through react-native-web |
-| uni-app | `@monok-ui/mp` | 12 | H5 build on a phone screen. The WeChat build is compiled only |
-| Plain HTML | `@monok-ui/wc` | 6 | Chromium, Firefox, WebKit |
+| React | `@monok-ui/react` | Active (fixes only during migration) | Chromium, Firefox, WebKit |
+| Vue | `@monok-ui/vue` | Active (fixes only during migration) | The same suite as React |
+| Angular | `@monok-ui/angular` | Active (fixes only during migration) | The same suite as React |
+| React Native | `@monok-ui/react-native` | Active (fixes only during migration) | iPhone simulator and Android emulator (run by hand), Chromium through react-native-web |
+| uni-app | `@monok-ui/mp` | Paused (no new work) | H5 build on a phone screen; WeChat build is compiled only |
+| Web Components | `@monok-ui/wc` | Paused (no new work) | Chromium, Firefox, WebKit |
 
-WeChat itself and physical phones are not tested yet. Everything else in this repository is experimental. Nothing is published to npm yet.
+WeChat itself and physical phones are not tested yet. Entries not listed in `ACCEPTED` are `experimental`. Nothing is published to npm yet.
 
 ```sh
 pnpm run test:browser              # Acceptance tests for every platform. ENGINE=firefox or webkit switches browser
@@ -38,70 +38,73 @@ pnpm --filter @monok-ui/conformance run build:ios /tmp/mk <simulator id>
 pnpm --filter @monok-ui/conformance run test:ios /tmp/mk <simulator id>
 ```
 
-## Workspace Layout (19 Packages)
+## Workspace Layout
+
+Today all code lives in the existing pre-migration layout. `styles/`, `components/`, the `adapters` package, and the shared build package do not exist yet.
 
 ```text
 packages/
 ├── core/              # State machines without DOM access, one import path per component
-├── dom/               # Shared per-document OverlayManager + LiveAnnouncer ZWSP singleton + Hotkeys binder + ErrorSummary focus + SSR media/clipboard helpers + IME guards
-├── tokens/            # Open 3-tier Token Compiler (Web CSS, MP WXSS, RN TS, Native JSON) + Design Pack diff + strict WCAG 2.1 (0.04045) checker
-├── styles/            # Official default Sculpted Solid CSS/WXSS & compact RN style re-exports
+├── dom/               # Shared OverlayManager, LiveAnnouncer, hotkeys, positioning, SSR/IME helpers
+├── tokens/            # 3-tier Token Compiler (Web CSS, MP WXSS, RN TS, Native JSON) + diff + WCAG 2.1 contrast checker
+├── styles/            # Copies built Sculpted Solid CSS/WXSS artifacts and re-exports RN styles
 ├── react/             # React 18/19 components
 ├── vue/               # Vue 3.5+ components
-├── angular/           # Angular 17–19 components, built on signals
-├── react-native/      # React Native components
-├── mp/                # uni-app & Mini-Program connector (51 zero-DOM modules, 122 easycom SFCs, 151 tests)
-├── wc/                # Tier-2 non-destructive Light DOM Web Components (74 elements + /register, 187 tests; Svelte 5/Solid/Astro/Vanilla interop)
-├── registry-schema/   # Strict TypeScript schemas & validators (monok.manifest.json, monok.lock, VerificationRecord)
-├── cli/               # Declarative monok CLI (init, list, search ranked --json, stats --json, doctor, validate, inspect, add, status, diff)
-├── mcp/               # Read-only stdio JSON-RPC 2.0 MCP server (5 tools incl. ranked search_components & compare_design_packs) + llms.txt generator
-└── conformance/       # Unit tests, the browser acceptance suite, the iOS and Android checks, and the install trial
+├── angular/           # Angular 17.1+ components, built on signals
+├── react-native/      # React Native components (declares >=0.73.0 today; target rises to 0.79)
+├── mp/                # Paused: uni-app & Mini-Program connector and easycom SFCs (no new work)
+├── wc/                # Paused: Light DOM Web Components (no new work)
+├── registry-schema/   # TypeScript schemas & validators (monok.manifest.json, monok.lock, VerificationRecord)
+├── cli/               # Declarative monok CLI (init, list, search, stats, doctor, validate, inspect, add, status, diff)
+├── mcp/               # Read-only stdio JSON-RPC 2.0 MCP server + llms.txt generator
+└── conformance/       # Unit tests, browser acceptance suite, iOS/Android checks, and install trial
 
 design-packs/
-├── sculpted-solid/    # Default Design Pack, without blur (crisp, matte and warm), as CSS and WXSS
-├── editorial/         # Second Design Pack (zero-blur, 56 component stylesheets under --mk-editorial-*, RTL logical CSS, forced-colors HCM)
-├── nocturne/          # Collection for media: graphite panels and colored light (experimental)
-└── liquid-glass/      # Optional 3rd Design Pack (105 stylesheets, `core.css` for the listed components + @supports / reduced-transparency / forced-colors fallbacks)
+├── sculpted-solid/    # Existing Design Pack, zero-blur (crisp, matte, warm)
+├── editorial/         # Existing Design Pack, zero-blur serif/ink
+├── nocturne/          # Existing Design Pack for media: graphite panels and colored light (experimental)
+└── liquid-glass/      # Existing optional optical Design Pack with solid fallbacks
 
 native/
-├── ios/               # Pure Swift MonokNativeCore. swift test and a simulator build pass
-├── android/           # Pure Kotlin monok.core. Compiles with -Werror against android-36, and its JVM checks pass
+├── ios/               # Pure Swift MonokNativeCore (swift test and simulator build)
+├── android/           # Pure Kotlin monok.core (kotlinc -Werror against android-36, JVM smoke tests)
 └── bridges/
-    ├── rn-native/     # @monok-ui/rn-native Expo Modules bridge (38/38 module parity, 34/34 Vitest)
-    └── uni-native/    # uni_modules/monok-native-services UTS plugin (38/38 module parity across iOS/Android/MP-Weixin/Web)
+    ├── rn-native/     # @monok-ui/rn-native Expo Modules bridge
+    └── uni-native/    # Paused: uni_modules/monok-native-services UTS plugin (no new work)
 
-registry/              # One manifest per entry, the source of components that are copied into an app, index.json and llms.txt. Count them with `monok stats`
-website/               # Independent lightweight static marketplace website prototype (zero backend DB, EN/中文/العربية, auto-RTL, URL query sync, Export Filtered JSON, detail modal focus trap + Arrow nav, ranked search + sort, pack compare, trust ribbon, Has Native & @community filters, Copy AI Context, ? shortcuts, 831 smoke checks!)
-skills/                # Official distributable Agent Skills (monok-use, monok-author)
-scripts/               # 7 mechanical verification gates (agent-notes, md-links, package-boundaries, token-contrast, registry-exports, manifest-hashes, adapter-invariants)
+registry/              # Manifests, verification records, index.json, and llms.txt. Count entries with `monok stats`
+website/               # Static marketplace website prototype (zero backend DB)
+skills/                # Agent Skills (monok-use, monok-author)
+scripts/               # 7 mechanical verification gates (verify-all.ts)
 ```
 
 ## Commands
 
 ```bash
 pnpm install
-pnpm run build         # Build tokens -> 3 design packs -> styles -> all workspace packages + rn-native
+pnpm run build         # Build tokens -> design packs -> styles -> workspace packages + rn-native
 pnpm run typecheck     # Strict TypeScript check across all workspace packages
 pnpm test              # Run all Vitest suites (conformance + registry-schema + cli + mcp + wc + mp + rn-native)
-pnpm run verify        # Run all 7 mechanical verification gates (notes, links, boundaries, contrast, exports, hashes, adapter invariants)
+pnpm run verify        # Run all 7 mechanical gates (notes, links, boundaries, contrast, exports, hashes, adapter invariants)
 ```
 
 ## Standing Orders, Architecture & Decision Memory
 
 - [`AGENTS.md`](./AGENTS.md) — Concise standing orders, architectural invariants, runtime rules, and scope boundaries
 - [`.agents/notes/README.md`](./.agents/notes/README.md) — Lifecycle-encoded engineering decision memory (`proposed/`, `implemented/`, `rejected/`, `archived/`)
+- [`.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md`](./.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md) — Accepted architecture note and migration order
 - [`docs/defensive-patterns/README.md`](./docs/defensive-patterns/README.md) — Hard-won runtime, SSR, mini-program, RN, and registry gotchas
-- [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) — 6-layer open component marketplace architecture, two-tier framework matrix, and AI-native layer
-- [`docs/ADR-001-STYLING.md`](./docs/ADR-001-STYLING.md) — Styling ADR: single-source Token Compiler + BEM CSS (PostCSS MP transform) + idiomatic RN styles
-- [`docs/NATIVE_ARCHITECTURE.md`](./docs/NATIVE_ARCHITECTURE.md) — Data-driven shared Swift/Kotlin `MonokNativeCore` vs platform-owned arbitrary-children containers + Tahoe Xcode workflow
-- [`docs/COMPONENT_CATALOG.md`](./docs/COMPONENT_CATALOG.md) — Sparse Validation Prototype + open marketplace vertical categories (excluding charts & rich text)
-- [`docs/CONFORMANCE_AND_DX.md`](./docs/CONFORMANCE_AND_DX.md) — Registry manifest/lockfile, independent Verification Records, `@monok-ui/mcp` & Skills, conformance tests, and packaging
+- [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) — Target architecture, current state, and migration order
+- [`docs/ADR-001-STYLING.md`](./docs/ADR-001-STYLING.md) — Historical styling ADR (with 2027-01-02 correction)
+- [`docs/NATIVE_ARCHITECTURE.md`](./docs/NATIVE_ARCHITECTURE.md) — Shared Swift/Kotlin `MonokNativeCore`, native view boundary, and Tahoe Xcode workflow
+- [`docs/COMPONENT_CATALOG.md`](./docs/COMPONENT_CATALOG.md) — Open marketplace categories and earlier prototype notes
+- [`docs/CONFORMANCE_AND_DX.md`](./docs/CONFORMANCE_AND_DX.md) — Current registry manifest/lockfile, Verification Records, `@monok-ui/mcp`, Skills, and packaging
 
 ## Live Demos & Visual Explorations
 
-- [`examples/flagship-app.html`](./examples/flagship-app.html) — Flagship zero-blur Sculpted Solid console with live `Crisp/Matte/Warm`, `Light/Dark`, and `LTR/RTL` switching
-- [`examples/marketplace-catalog.html`](./examples/marketplace-catalog.html) — Interactive 3-Design-Pack coexistence showcase (`Sculpted Solid` + `Editorial` + `Liquid Glass`)
-- [`examples/apps/expo-rn-starter/README.md`](./examples/apps/expo-rn-starter/README.md) & [`examples/apps/uni-app-starter/README.md`](./examples/apps/uni-app-starter/README.md) — Runnable starter blueprints
+- [`examples/flagship-app.html`](./examples/flagship-app.html) — Sculpted Solid console with live `Crisp/Matte/Warm`, `Light/Dark`, and `LTR/RTL` switching
+- [`examples/marketplace-catalog.html`](./examples/marketplace-catalog.html) — Interactive Design Pack coexistence showcase
+- [`examples/apps/expo-rn-starter/README.md`](./examples/apps/expo-rn-starter/README.md) & [`examples/apps/uni-app-starter/README.md`](./examples/apps/uni-app-starter/README.md) — Starter blueprints
 - [`docs/MIGRATION_AND_INTEGRATION.md`](./docs/MIGRATION_AND_INTEGRATION.md), [`docs/TESTING_AND_QUALITY_GATES.md`](./docs/TESTING_AND_QUALITY_GATES.md), [`docs/COMMUNITY_SUBMISSION_GUIDE.md`](./docs/COMMUNITY_SUBMISSION_GUIDE.md), [`docs/DESIGN_PACK_AUTHORING.md`](./docs/DESIGN_PACK_AUTHORING.md) & [`docs/PHYSICAL_DEVICE_CHECKLIST.md`](./docs/PHYSICAL_DEVICE_CHECKLIST.md) — Integration, quality gates, authoring, and graduation guides
-- [`examples/compiled-css-demo.html`](./examples/compiled-css-demo.html) — Minimal live preview powered directly by compiled `packages/styles/dist/monok.css`
-- [`design-explorations/index.html`](./design-explorations/index.html) — Official `Sculpted Solid` visual explorations (`Crisp · Family`, `Matte · Flighty`, `Warm · Airbnb`)
+- [`examples/compiled-css-demo.html`](./examples/compiled-css-demo.html) — Live preview powered by `packages/styles/dist/monok.css`
+- [`design-explorations/index.html`](./design-explorations/index.html) — `Sculpted Solid` visual explorations (`Crisp · Family`, `Matte · Flighty`, `Warm · Airbnb`)

@@ -4,6 +4,9 @@ All notable changes to **Monok UI** are recorded here chronologically.
 
 ## Unreleased (2026-12-26)
 
+### Documentation aligned with independent styles and feature components
+- Updated `AGENTS.md`, `docs/`, `README.md`, `CONTRIBUTING.md`, `skills/*/SKILL.md`, and replaced Agent Notes to match the accepted [independent styles and feature components](.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md) architecture (step 1 of its section 11). Archived `2026-12-28-collections-and-component-market.md` under `.agents/notes/archived/architecture/`. No code moved yet.
+
 ### Cross-platform visual parity across Web, uni-app, and React Native
 - **Floating bars & `TabBar` alignment**: unified Sculpted Solid floating bars (`TabBar`, `Toolbar`, `NavigationBar`, `SearchField`) across Web, uni-app, and React Native to share the same `border` hairline, `shadow-card` elevation, and `action-soft` active pill / pressed tint (adding `barSelection?` on `NativeDesign` so Liquid Glass keeps its translucent `well` / `rowActive` fills). Added iconless capsule `TabBar` layout (horizontal row + inline badge) across Web, uni-app, and React Native so badges never overlap centered text when icons are omitted.
 - **High-frequency component parity**: aligned Sculpted Solid uni-app `Chip` selected state (`action-soft` + `action-text`), `Alert` and `Badge` tone fills/borders, `ActionSheet` pill buttons, `ToggleGroup` control radius + card shadow, `Card`/`Accordion` card shadow, and `Avatar`/`Spinner` size presets (`sm`/`md`/`lg`). Added `warning` and `danger` tones to React Native `Badge` across both Sculpted Solid and Liquid Glass, added `borderWidth: 1` hairline to React Native `Button variant="surface"`, and aligned React Native `ToggleGroup` radii and `Progress` track height/color.

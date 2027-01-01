@@ -10,7 +10,7 @@ Run the full mechanical matrix from the repository root with:
 pnpm run verify
 ```
 
-`pnpm run verify` executes [`scripts/verify-all.ts`](../scripts/verify-all.ts), which aggregates seven standalone checks:
+`pnpm run verify` executes [`scripts/verify-all.ts`](../scripts/verify-all.ts), which aggregates seven standalone checks. (New gates for work prefixes, imports between works, and Lucide-only icons are planned in step 2 of [independent styles and feature components](../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md) and do not exist yet.)
 
 | Gate | Script | What It Enforces | Standalone Command |
 | :--- | :--- | :--- | :--- |
@@ -90,7 +90,7 @@ java -cp "$OUT:$KOTLIN_STDLIB:$ANDROID_SDK/platforms/android-36/android.jar" mon
 
 ### Pending Graduation Evidence
 
-Only the twelve accepted components on their accepted platforms are `preview` today (`Button`, `Input`, `Checkbox`, `Switch`, `Select`, `Combobox`, `DropdownMenu`, `Popover`, `Tooltip`, `Dialog`, `Tabs`, `Toast`, plus `wc/web` for `Button`, `Checkbox`, `Switch`, `Tooltip`, `Dialog`, and `Tabs`). Everything else is `experimental`, including `@monok/native-services` and the WeChat builds of the uni-app components (`uni-app/mp-weixin-webview`, because nobody has run them in WeChat).
+Only entries listed in `ACCEPTED` in [`scripts/verify-registry-exports.ts`](../scripts/verify-registry-exports.ts) are `preview` today (on their listed platforms). Everything else is `experimental`, including `@monok/native-services` and the WeChat builds of the uni-app components (`uni-app/mp-weixin-webview`, because nobody has run them in WeChat). **uni-app** and **Web Components** are paused (no new work).
 
 Items required before promoting `preview` targets to `stable` (or `experimental` targets to `preview` where noted):
 

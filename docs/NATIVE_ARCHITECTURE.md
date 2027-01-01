@@ -1,6 +1,8 @@
 # Monok UI — Shared Native Services & Platform Boundaries (RN + uni-app)
 
-> **Core Distinction**: Separate **data-driven OS services & system presenters** (100% shareable in pure Swift/Kotlin across React Native and uni-app App-UTS) from **arbitrary-children overlay containers** (`<Sheet><PaymentForm /></Sheet>`), which belong to each platform's own rendering tree.
+> **Update (2027-01-02):** Per [independent styles and feature components](../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md), shared system services in `native/` stay single-owner, works may now add their own prefixed Swift/Kotlin **native views** for React Native, and **uni-app** (including `native/bridges/uni-native`) is put off (no new work). No native code has changed yet.
+>
+> **Core Distinction**: Separate **data-driven OS services & system presenters** (shareable in pure Swift/Kotlin) from **arbitrary-children overlay containers** (`<Sheet><PaymentForm /></Sheet>`), which belong to each platform's own rendering tree.
 
 ---
 
@@ -36,7 +38,7 @@
 | **Humanized Millisecond Duration** (`formatMs`) | ✅ Shared (`MonokDurationService`) | Expo Module bridge + JS (`formatNativeDurationMs`) | App: UTS bridge · MP/Web: pure formatter |
 | **Simple Text Native Toast** | ✅ Shared | Expo Module bridge | App: UTS bridge · MP: `uni.showToast` |
 | **Arbitrary-Children `<Sheet>` / `<Dialog>`** | ❌ (not over JSON bridge) | RN tree + Gesture Handler + Reanimated UI thread | App-Vue: WebView container · MP: single page `OverlayHost` (`<page-container>` + `<root-portal>`) |
-| **Inline Native Views** (`ContextMenu` anchor, `SquircleView`) | ❌ (layout engines incompatible) | Deferred RN-only Fabric views | Vue + CSS / MP native tags |
+| **Inline Native Views** (e.g. `ContextMenu` anchor, `SquircleView`, custom slider) | ❌ (not in `MonokNativeCore`) | Allowed per work in `native/{ios,android}/` (prefixed `Monok<Prefix>*`) | uni-app is put off (web uses web tech) |
 
 ---
 
@@ -70,7 +72,7 @@ native/
 ## 4. macOS Tahoe Local Verification Workflow
 
 - **First two native milestones (P2)**: Validate **`Haptics`** and **data-driven `NativeActionSheet`** end-to-end across Swift/Kotlin shared source → Expo Dev Client (`apps/rn-playground`) + uni-app UTS (`apps/uni-playground`) before expanding to `DatePicker`.
-- **Note (non-UI removal):** 21 non-UI services were subsequently removed from `MonokNativeCore`, RN, and UTS bridges, leaving **30** shared modules (`native/ios` tests: 51 → 30; `native/android` smoke assertions: 173). Swift and Kotlin were not re-compiled on Windows after that removal.
+- **Note (non-UI removal):** Non-UI services were subsequently removed from `MonokNativeCore`, RN, and UTS bridges; see `native/ios/Sources/MonokNativeCore/` and `native/android/src/main/kotlin/monok/` for the current modules. Swift and Kotlin were not re-compiled on Windows after that removal.
 - **Live Tahoe Verification Status (2026-12-26, Wave 68 — historical snapshot prior to non-UI removal)**:
   - Host: macOS Tahoe `26.7.2` (`x86_64`), `Swift 6.3.3`, `Xcode 26.6`, `iPhoneSimulator26.5.sdk`, Temurin JDK `17.0.21.1`, `kotlinc` + `android-36/android.jar` (persistent checkouts at `~/Projects/monok-ui-native` and `~/Projects/monok-ui-native-android`).
   - **38 shared `MonokNativeCore` modules** (zero RN/UTS/AndroidX/Play-Core/MMKV imports): `ThemePayload`, `Haptics`, `ActionSheet`, `Alert`, `Toast`, `DatePicker` (`.date`/`.time`/`.datetime`), `WheelPicker`, `MediaPreview`, `Share`, `Clipboard`, `Biometric`, `Linking`, `Network`, `KeepAwake`, `Orientation`, `DeviceState`, `Brightness`, `Locale`, `ScreenSecurity`, `AppMeta`, `Battery`, `Crypto`, `DeviceInfo`, `Accessibility`, `Keyboard`, `PermissionStatus`, `DeepLinkParser`, `StorageEnvelope`, `Contrast`, `DateFormat`, `PrivacyMask`, `Slug`, `CsvEscape`, `Duration`, `Semver`, `RetryAfter`, `JsonPointer`, and **`Base64Url`** (RFC 4648 unpadded UTF-8 codec).

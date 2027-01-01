@@ -7,10 +7,12 @@ description: Discover, evaluate, plan, doctor, and safely install Monok UI marke
 
 Use this workflow whenever a user wants to find, compare, bootstrap, audit, or add UI components from the **Monok UI** open component marketplace.
 
+> **Notice (2027-01-02):** Today's CLI and MCP serve the existing registry. Under [independent styles and feature components](../../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md), **uni-app** and **Web Components** are paused (no new work), and CLI, MCP, and this skill will be updated in step 7.
+
 ## Non-Negotiable Rules
 
 1. **Query before guessing**: Never guess whether a component supports a specific `(design pack × framework × platform)` combination. Monok UI is intentionally **sparse** — always check `@monok-ui/mcp`, `monok search`, or `registry/index.json`.
-2. **Respect out-of-scope boundaries**: Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope. Compose third-party chart or editor libraries inside Monok layout/overlay containers (`Card`, `Dialog`, `Sheet`, `CodeBlock`).
+2. **Respect out-of-scope boundaries**: Charts / data visualization engines, rich-text (WYSIWYG) editors, whole pages, and templates are explicitly out of scope. Compose third-party chart or editor libraries inside Monok layout/overlay containers (`Card`, `Dialog`, `Sheet`, `CodeBlock`).
 3. **Preview before writing**: Always run `plan_install` (MCP) or `monok add <name> --dry-run` (CLI) before writing files to inspect files, npm dependencies, native rebuild requirements, and graded fallback semantics.
 4. **Never lose user edits**: Always check `monok status`, `monok diff`, or `monok doctor` before upgrading or reinstalling source-distributed components. Without `--yes`, `monok add` stops if a target file has local edits.
 5. **Graded visual fallback only**: Visual and motion capabilities may degrade gracefully (e.g. Liquid Glass falling back to translucent solid under Reduce Transparency); never accept silent functional degradation.
@@ -39,7 +41,7 @@ Use `compare_design_packs` (MCP) to summarize all registered Design Packs, artif
 ### 2. Inspect full manifest & verification records
 Call `get_component_manifest({ id })` or run `monok inspect <name>`:
 - Check `maturity` and `verificationTier` (`official | curated | verified | community`).
-- `preview` means the component passed the acceptance suite in `packages/conformance` on that platform; everything else is `experimental`. Twelve components are `preview` today (`Button`, `Input`, `Checkbox`, `Switch`, `Select`, `Combobox`, `DropdownMenu`, `Popover`, `Tooltip`, `Dialog`, `Tabs`, `Toast`), and six of them are also `preview` as Web Components (`Button`, `Checkbox`, `Switch`, `Tooltip`, `Dialog`, `Tabs`). WeChat builds of uni-app components (`uni-app/mp-weixin-webview`) are `experimental` because nobody has run them in WeChat.
+- `preview` means the component passed the acceptance suite in `packages/conformance` on that platform; everything else is `experimental`. Check `ACCEPTED` in [`scripts/verify-registry-exports.ts`](../../scripts/verify-registry-exports.ts) for the current list, and `monok stats` or [`registry/index.json`](../../registry/index.json) for counts. WeChat builds of uni-app components (`uni-app/mp-weixin-webview`) are `experimental` because nobody has run them in WeChat; `uni-app` and `wc` are paused (no new work).
 - Inspect independent verification records (including Tahoe Swift 6.3.3 / Xcode 26.6 Simulator `swift test` and Kotlin `android-36 -Werror` JVM checks for `@monok/native-services`).
 - Confirm `license === "MIT"` and verify platform boundaries (arbitrary-children overlays remain platform-owned; WeChat MP uses one `<page-container>` `OverlayHost` per page).
 

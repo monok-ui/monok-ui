@@ -21,7 +21,9 @@ This checklist defines the exact evidence required to graduate a Monok UI target
 - [ ] Bottom-anchored `AlertDialog` and `KEYCODE_BACK` guard verified when `allowInteractiveDismiss = false`.
 - [ ] TalkBack announcements, edge-to-edge system bar insets, and `fontScale = 1.3` verified.
 
-## 3. uni-app & Mini-Programs (HBuilderX + WeChat DevTools)
+## 3. uni-app & Mini-Programs (HBuilderX + WeChat DevTools — paused)
+
+uni-app is put off under [independent styles and feature components](../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md). These checks apply only if uni-app returns.
 
 - [ ] HBuilderX UTS compilation succeeds for `utssdk/app-ios/index.uts` and `utssdk/app-android/index.uts`.
 - [ ] WeChat Mini-Program DevTools loads `design-packs/sculpted-solid/dist/mp/index.wxss` with zero WXSS selector warnings and preserved `px` sizing.

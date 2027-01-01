@@ -1,77 +1,110 @@
-# Monok UI — Master Architecture (Open Component Marketplace)
+# Monok UI — Architecture
 
-> **Product Identity**: A 100% MIT-licensed, AI-native, cross-platform **open-source component marketplace** built on a stable headless runtime, multi-design-language packs, a declarative Registry + CLI, and shared OS-native services.
->
-> **Scope Boundary**: Covers foundational UI primitives, consumer mobile, AI/Agent UI, productivity SaaS, and creative motion components. **Charts / data visualization engines and rich-text (WYSIWYG) editors are explicitly out of scope.**
+Monok UI is a 100% MIT-licensed, open-source component marketplace and runtime ecosystem. The project owner accepted a new architecture on 2027-01-02; the full rationale, trade-offs, and rules live in [independent styles and feature components](../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md). This page summarizes the target architecture and states clearly where the code stands today.
+
+**Scope boundary**: Charts / data visualization engines, rich-text (WYSIWYG) editors, whole pages, and templates are out of scope. A feature component is at most one section of a page.
 
 ---
 
-## 1. Six-Layer Marketplace Architecture
+## 1. Two Kinds of Work
 
-Dependency direction strictly points inward: **Marketplace knows Components → Components know Runtime → Runtime NEVER knows which Marketplace Components or Design Packs exist.**
+| Kind | What it is | Example |
+| --- | --- | --- |
+| **Style** | A set of components designed together | Liquid Glass, Sculpted Solid |
+| **Feature component** | One component for one situation, with its own design | PlayerCard |
+
+Both are called a **work**. Every work is independent:
+
+- It owns its structure, API, styles, motion, and component list. There is no base component and no default style.
+- It never imports another work. Shared behavior comes from optional tools (section 3), never from another work.
+- It leaves the rest of the page alone by prefixing CSS classes, variables, and keyframes (`mk-<prefix>-*`, `--mk-<prefix>-*`), Angular tags (`<mk-<prefix>-*>`), and Swift/Kotlin names (`Monok<Prefix>*`).
+- It works alone without a Monok provider around the app.
+- It ships as one npm package per work, with one entry per platform and per-component subpaths (for example `@monok-ui/liquid-glass/react` and `@monok-ui/liquid-glass/react/button` once migrated). Frameworks are optional peer dependencies.
+
+---
+
+## 2. Dependency Direction
 
 ```text
-┌────────────────────────────────────────────────────────────────────────────┐
-│  Layer 6 · Monok Market (Unified Static/Edge Docs & Catalog Site)          │
-│  Discovery · Live Previews · Global Design Style & Platform Switchers      │
-│  Independent Verification Badges (Community / Verified / Curated / Official)│
-├────────────────────────────────────────────────────────────────────────────┤
-│  Layer 5 · AI-Native Distribution (@monok-ui/mcp + Official Agent Skills)  │
-│  MCP search/inspect/install-plan tools · llms.txt · monok-use / monok-author│
-├────────────────────────────────────────────────────────────────────────────┤
-│  Layer 4 · Monok Registry & CLI (@monok-ui/cli + registry-schema)          │
-│  monok.manifest.json · monok.json · monok.lock                             │
-│  Package-only UI distribution (package | uni-module; 0 install scripts,    │
-│  no shadcn-style source copying into consumer apps)                        │
-├────────────────────────────────────────────────────────────────────────────┤
-│  Layer 3 · Component Implementations & Design Packs (Open / Pluggable)     │
-│  Each Design Pack owns its tokens (--mk-<design>-*), Material Primitives,  │
-│  and full Renderer freedom (e.g., Sculpted Solid, Editorial, Liquid Glass) │
-├────────────────────────────────────────────────────────────────────────────┤
-│  Layer 2 · Behavior Contracts & Platform Connectors                        │
-│  @monok-ui/dom (ARIA, OverlayManager, FocusTrap, Floating UI)              │
-│  @monok-ui/mp  (uni-app MP SelectorQuery, hover-class, single OverlayHost) │
-│  @monok-ui/react-native + rn-reanimated + shared Native Service Bridges    │
-├────────────────────────────────────────────────────────────────────────────┤
-│  Layer 1 · Stable Zero-DOM Headless Core & App Environment Tokens          │
-│  @monok-ui/core (Composable primitives: ControllableValue, Presence,       │
-│  Collection, Selection, Toggle, Range, Field, AsyncAction, ToastQueue)     │
-│  Shared Native Services Core: native/ios (Swift) + native/android (Kotlin) │
-└────────────────────────────────────────────────────────────────────────────┘
+Market  →  works  →  optional tools
 ```
 
----
+- **Market**: Static/edge catalog, search, filters (by kind, platform, and purpose), MCP server, `llms.txt`, and Agent Skills.
+- **Works**: Independent styles and feature components. They never import each other.
+- **Optional tools**: Shared packages under `packages/` that a work may use when they help, or skip when they do not.
 
-## 2. Core Domain Entities (Decoupled)
-
-| Entity | Role | Example |
-| :--- | :--- | :--- |
-| **Component** | User problem / UI pattern | `button`, `sheet`, `flight-card`, `ai-message` |
-| **Behavior Contract** | Required interaction, keyboard & a11y semantics (optional for novel community widgets) | `@monok/button@1`, `@monok/dialog@1` |
-| **Design Pack** | Cohesive visual language, scoped tokens, motion rules & **Material Primitives** | `@monok/sculpted-solid` (`crisp / matte / warm`), `@monok/liquid-glass`, `@monok/editorial` |
-| **Implementation** | Concrete `(Component × Design Pack × Target)` realization | `rn-ios` Liquid Glass Button |
-| **Artifact** | Installable payload (`package` \| `uni-module`; native OS libraries may reference native source) | npm framework/design package, `uni_modules` |
-| **Verification Record** | Independent marketplace evidence bound to `(artifactId, version, integrity, target)` | `Verified`, `Curated` |
+Core packages never know which works or styles exist. Do not add closed global unions for component names or design language IDs to `@monok-ui/core` or `@monok-ui/tokens`.
 
 ---
 
-## 3. Platform & Adapter Governance (Two-Tier)
+## 3. Optional Tools and the Shared `OverlayManager`
 
-- **Tier 1 · Official First-Class Targets**:
-  - **React Web** (React 18/19, Next.js RSC, Electron/Tauri)
-  - **Vue Web** (Vue 3.5+, Nuxt)
-  - **React Native** (Fabric New Arch, Expo Dev Client, optional Reanimated + Swift/Kotlin Native Services)
-  - **uni-app** (explicitly sub-targeted: `H5`, `MP-Weixin WebView`, `MP-Weixin Skyline`, `MP-Alipay`, `App-Vue iOS`, `App-Vue Android`)
-- **Tier 2 · Compatibility Layer**:
-  - **Light DOM Web Components (`@monok-ui/wc`)** for low-to-medium complexity primitives (`Badge`, `Card`, `Button`, `Switch`, `Checkbox`, `Progress`, `Tabs`, `Accordion`) usable in Angular, Svelte 5, SolidJS, Astro, and Vanilla HTML under strict non-destructive DOM ownership rules (never mutating framework-owned child nodes). Complex widgets (`Select`, `Combobox`, `Form`) rely on dedicated framework adapters or headless primitives.
+Only code that is hard to get right stays in shared tools:
+
+| Tool | Role | Status today |
+| --- | --- | --- |
+| `@monok-ui/core` | Zero-DOM (`lib: ["ES2022"]`) state machines | Exists in `packages/core/` |
+| `@monok-ui/dom` | Keyboard, focus, positioning, and overlays (stops writing `data-scope`/`data-part` once old packages are removed) | Exists in `packages/dom/` |
+| `adapters` | Per-framework bindings connecting `core` and `dom` (such as `useMachine`, portals, Angular directives) | **Planned** (step 2); this code still sits inside `packages/{react,vue,angular}/` |
+| `@monok-ui/tokens` and build package | Token compiler and right-to-left transform | `@monok-ui/tokens` exists in `packages/tokens/`; the shared build package is **planned** (step 2) |
+
+**One exception is not optional.** Overlays from all works must share one `OverlayManager`, so Escape closes only the top overlay and focus traps do not fight. Today it is a module variable inside `@monok-ui/dom`. In step 2 it moves onto `document` under a `Symbol.for` key so separate installed versions of `@monok-ui/dom` still share one manager.
 
 ---
 
-## 4. Phase 0 — Five Frozen Foundation Protocols
+## 4. Platforms and Authoring Rules
 
-Detailed rationale lives in [`.agents/notes/proposed/`](../.agents/notes/README.md):
-1. **Identity & Versioning**: Open namespaces for Component, Contract, Design Pack, Implementation, Release; remove closed enums from core.
-2. **Pure Headless Core**: Remediate Phase 1 P0 defects ([remediation note](../.agents/notes/implemented/bug-fix/2026-12-26-phase1-prototype-p0-p1-remediation.md)) and strip visual props from core behavior contracts.
-3. **Design Pack & 3-Tier Token Scoping**: `--mk-app-*` → `--mk-<design>-*` → component tokens; WCAG AA `actionBackground` split; shared `OverlayManager`.
-4. **Registry Manifest, Lockfile & AI Metadata**: `monok.manifest.json` (with `ai` block), `monok.json`, `monok.lock`, and minimal CLI (`add / inspect / diff / status / validate`).
-5. **Quality Evidence & Sparse Validation Prototype**: Prove the full ecosystem with 5 components (`Button`, `Switch`, `Sheet`, `Tabs`, external community `FlightCard`) across 3 design languages + 2 shared native services (`Haptics`, data-driven `ActionSheet`) verified on macOS Tahoe.
+- **Target platforms**: **React**, **Vue**, **Angular**, and **React Native** (minimum React Native version rises from `0.73` to `0.79` for package `exports`; `packages/react-native/package.json` still declares `>=0.73.0` today).
+- **Deferred / excluded**: **uni-app** and **Web Components** are put off (no new work). **HarmonyOS** is not a target.
+- **Platform order**: A work starts on one platform (React, or React Native when it depends on native code). It moves to the other platforms only after the project owner approves its look there.
+- **Layout by width**: Overlays adapt to window width; in-page parts adapt to container width. Never branch layout on device kind. Touch or mouse changes only hit areas and hover effects.
+- **Icons**: Lucide only (`lucide-react`, `@lucide/vue`, `@lucide/angular`, `lucide-react-native`). No hand-drawn icon SVGs, view shapes, or glyph characters.
+- **Text**: English built-in text only, kept in one place per work and replaceable through props. Right-to-left layout stays supported.
+- **Accessibility & contrast**: Keyboard navigation, screen-reader semantics, reduced motion, and >= 4.5:1 WCAG AA text contrast on every platform a work names.
+
+---
+
+## 5. Native Code
+
+- **Shared system services (`native/`)**: Pure Swift (`MonokNativeCore`) and pure Kotlin (`monok.core`) handle data-driven OS services and system presenters (`Haptics`, `Alert/ActionSheet`, fixed-data `DatePicker`, `MediaPreview`, simple `Toast`, and related helpers). One copy per app; visual works declare capability requirements and never bundle private copies.
+- **Native views (React Native)**: A work may add its own prefixed Swift and Kotlin native views (`native/{ios,android}/` inside the work's folder) when built-in React Native components cannot reach the look or speed. On the web, the same component uses web technology.
+- **Arbitrary-children containers** (`<Sheet><Form /></Sheet>`) stay owned by each platform's rendering tree.
+
+See [NATIVE_ARCHITECTURE.md](./NATIVE_ARCHITECTURE.md) for current native services and macOS Tahoe verification records.
+
+---
+
+## 6. Registry, CLI, and MCP
+
+Target model (not built yet):
+
+- One manifest per work. A style's manifest lists its components, each with its `ai` metadata and platforms.
+- Component names carry no style prefix (`solid-button` becomes `button` inside Sculpted Solid).
+- `monok add` installs npm packages through the app's package manager (file copying remains only where a native build needs it).
+- Generated machine-readable prop descriptions and examples accompany each component (also usable by a planned future low-code builder, which is not part of this migration).
+
+Today, `registry/manifests/`, `@monok-ui/registry-schema`, `@monok-ui/cli`, and `@monok-ui/mcp` still follow the earlier model documented in [CONFORMANCE_AND_DX.md](./CONFORMANCE_AND_DX.md).
+
+---
+
+## 7. Current State and Order of Migration
+
+No code has moved yet. Today the repository uses the earlier layout:
+
+- Components: `packages/react/`, `packages/vue/`, `packages/angular/`, `packages/react-native/`
+- Paused platform packages: `packages/mp/`, `packages/wc/`, and `native/bridges/uni-native/` (no new work)
+- Styles and Design Packs: `design-packs/{sculpted-solid,liquid-glass,editorial,nocturne}/` and `packages/styles/` (which copies built Sculpted Solid files)
+- Existing tooling: `packages/{core,dom,tokens,registry-schema,cli,mcp,conformance}/` and `native/{ios,android,bridges/rn-native}/`
+- Not created yet: `styles/`, `components/`, the `adapters` package, the build package, and the new gates for prefixes, cross-work imports, and icons.
+
+The migration follows section 11 of the [accepted note](../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md):
+
+1. Update `AGENTS.md`, `docs/`, and the replaced notes.
+2. Prepare the tools: `OverlayManager` on `document`, `adapters`, build package, and gates for prefixes, cross-work imports, and icons.
+3. Move **GlowTile** to all four platforms to prove the package layout.
+4. Move **Liquid Glass** on React, then the other platforms.
+5. Move **Sculpted Solid** the same way.
+6. Move **PlayerCard**, **Waveform**, and **TrackList**, and sort the `waveN` files.
+7. Remove the old packages and manifests (after owner confirmation for `packages/mp`, `packages/wc`, and the uni-app bridge), and update CLI, MCP, skills, and the documentation site.
+
+Old packages keep working until step 7. They get fixes only and follow the existing `data-scope`/`data-part` and `--mk-<design>-*` conventions.

@@ -1,5 +1,7 @@
 # Design Pack Authoring Guide
 
+> **Notice (2027-01-02):** This guide describes the **existing** Design Packs under `design-packs/` (fixes only during migration). New works follow [independent styles and feature components](../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md). A new authoring guide will be written after step 3 of that note (once GlowTile proves the package layout).
+
 Monok UI separates **behavior contracts** (`@monok-ui/core`) from **visual design languages** (`design-packs/*`). Any contributor can author an independent, MIT-licensed Design Pack—without registering it in any global union or editing `@monok-ui/core` or `@monok-ui/tokens`.
 
 ## 1. Open Scoping & Zero Closed Unions

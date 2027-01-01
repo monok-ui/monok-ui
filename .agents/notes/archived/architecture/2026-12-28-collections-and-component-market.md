@@ -1,8 +1,8 @@
 # Agent Note: Collections, and a Market of Components in Their Own Styles
 
-Status: proposed
+Status: archived — replaced by [independent styles and feature components](../../proposed/architecture/2027-01-02-independent-styles-and-feature-components.md)
 
-Builds on the [marketplace proposal](./2026-12-26-open-component-marketplace-and-registry.md). It changes what we collect and how it is grouped. The registry, CLI and lockfile stay as described there.
+Builds on the [marketplace proposal](../../proposed/architecture/2026-12-26-open-component-marketplace-and-registry.md). It changes what we collect and how it is grouped. The registry, CLI and lockfile stay as described there.
 
 ## Problem
 

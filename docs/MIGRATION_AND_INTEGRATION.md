@@ -1,5 +1,7 @@
 # Migration & Cross-Platform Integration Guide
 
+> **Notice (2027-01-02):** These examples show today's existing packages (`packages/{react,vue,angular,react-native,mp,wc}` and `design-packs/`). No code has moved yet under [independent styles and feature components](../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md). **uni-app** (`@monok-ui/mp`) and **Web Components** (`@monok-ui/wc`) are paused (no new work).
+
 Copy-paste integration examples for every Monok UI runtime target, plus cross-platform guidance for RTL (`dir="rtl"`), Windows High Contrast Mode (`forced-colors: active`), and mobile WebViews.
 
 For architecture background see [ARCHITECTURE.md](./ARCHITECTURE.md) and [ADR-001-STYLING.md](./ADR-001-STYLING.md).
@@ -103,7 +105,7 @@ export class SettingsComponent implements OnDestroy {
 
 Include `@monok-ui/styles/monok.css` in your global stylesheet or `angular.json` `styles` array.
 
-## Light DOM Web Components (Svelte, Solid, Astro, Vanilla)
+## Light DOM Web Components (Svelte, Solid, Astro, Vanilla — paused)
 
 `@monok-ui/wc` provides non-destructive Light DOM enhancers that never clear, replace, or reorder framework-owned child DOM nodes. Import per-element `/register` entrypoints (`package.json` keeps `"sideEffects": ["**/*register.js", "**/*.css"]`).
 
@@ -128,9 +130,9 @@ Include `@monok-ui/styles/monok.css` in your global stylesheet or `angular.json`
 </script>
 ```
 
-Available Wave 14 elements include `<mk-wc-carousel>`, `<mk-wc-timeline>`, `<mk-wc-code-block>`, and `<mk-wc-password-input>` (22 total custom elements in `@monok-ui/wc`).
+Available Wave 14 elements include `<mk-wc-carousel>`, `<mk-wc-timeline>`, `<mk-wc-code-block>`, and `<mk-wc-password-input>`. `@monok-ui/wc` is paused (no new work).
 
-## uni-app & Mini-Program Easycom SFCs
+## uni-app & Mini-Program Easycom SFCs (paused)
 
 Import the WXSS-safe stylesheet once in `App.vue`, configure `easycom` in `pages.json`, and use pure zero-DOM state models from `@monok-ui/mp`:
 
@@ -167,6 +169,8 @@ const query = ref('');
 Zero-DOM helpers under `@monok-ui/mp` (`createDateRangeModel`, `createCarouselModel`, `createPickerModel`, `createCountdownModel`, `createSwipeCellModel`, `createIndexBarModel`, `validateForm`) contain no `window`/`document` globals and run identically in Mini-Program JS workers, App-Vue, H5, and Node tests.
 
 ## React Native
+
+`packages/react-native/package.json` currently declares `react-native >= 0.73.0`; under the accepted note, the minimum rises to `0.79` for package `exports` once works ship as packages.
 
 Wrap your app root with `MonokNativeProvider` so sheets and dialogs mount through its built-in portal host (avoiding RN `<Modal>` freeze issues):
 

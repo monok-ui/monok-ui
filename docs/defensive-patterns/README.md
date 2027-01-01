@@ -12,7 +12,7 @@ Hard-won cross-platform invariants and failure modes for Monok UI. Read before m
 ## 2. Overlays, Presence & Portal Context
 
 - **Interruptible exit transitions**: `Presence` must allow `entering ↔ exiting` reversals keyed by `transitionId`. Never let an older `transitionend` or native animation completion callback unmount a newly reopened overlay.
-- **Single per-document `OverlayManager`**: Never attach independent `window` Escape listeners or raw `document.body.style.overflow` saves per dialog instance. Use ref-counted scroll locks, top-of-stack Escape routing, focus traps, and background `inert`.
+- **Single per-document `OverlayManager`**: Never attach independent `window` Escape listeners or raw `document.body.style.overflow` saves per dialog instance. Use ref-counted scroll locks, top-of-stack Escape routing, focus traps, and background `inert`. Today the manager is a module variable in `@monok-ui/dom`; it is planned to move onto `document` under a `Symbol.for` key so separate package versions share one instance.
 - **Portal design-scope inheritance**: Portals escape their DOM/View ancestry. Explicitly propagate active Design Pack scope (`data-mk-design`, `data-mk-mode`) and RN Context into portaled overlays.
 - **Fail loudly when `MonokNativeProvider` is absent**: Do not silently no-op `mountPortal` so a `Sheet` disappears with zero feedback in dev mode.
 
@@ -20,20 +20,20 @@ Hard-won cross-platform invariants and failure modes for Monok UI. Read before m
 
 - **Vue `onPress` + `@press` double fire**: Vue maps `@press` listeners to `props.onPress`. Never declare both an `onPress` prop and a `press` emit that both invoke the callback inside one handler.
 - **Angular `ControlValueAccessor` directionality**: `writeValue()` is model → view and must NOT fire `onChange`, and must still update the visual state while `disabled` is true. Initialize machines in `ngOnInit` (not field initializers before `@Input` assignment).
-- **Light DOM Web Components & Hydration**: Without Shadow DOM, never move, delete, or rewrite framework-owned child DOM nodes inside `connectedCallback` (breaks Angular `NG0500` hydration and Svelte/Solid reactivity).
+- **Light DOM Web Components & Hydration (while `packages/wc` exists — paused)**: Without Shadow DOM, never move, delete, or rewrite framework-owned child DOM nodes inside `connectedCallback` (breaks Angular `NG0500` hydration and Svelte/Solid reactivity).
 - **Deterministic SSR IDs**: Never call `Math.random()` to generate `aria-labelledby` / `id` attributes; use framework `useId()` or SSR-safe scoped counters.
 
 ## 4. React Native & Shared Native Bridges
 
 - **Zero per-frame JS/React work on 120Hz gestures**: Never drive sheet drag offsets with React `setState` or Portal re-mounts on move events. Run continuous gesture physics on UI thread (Reanimated / `Animated`), emitting only discrete events (`DRAG_START`, `DISMISS`) to Core FSM.
 - **Native dismissal vs controlled `open={true}`**: Distinguish `requestClose`, `willDismiss`, and `didDismiss` with a `presentationId`. When business logic may block dismissal, prevent OS interactive dismissal natively until JS approves.
-- **No arbitrary children over JSON bridges**: Only data-driven native services (`Haptics`, `Alert/ActionSheet`, fixed `DatePicker`, `MediaPreview`) cross the shared Swift/Kotlin bridge. Arbitrary-children containers (`<Sheet><Form /></Sheet>`) stay in the platform's own rendering tree.
-- **Single shared native binary per app**: Marketplace visual components must never embed private copies of Swift/Kotlin native modules (causes CocoaPods/Kotlin symbol collisions).
+- **No arbitrary children over JSON bridges**: Only data-driven native services (`Haptics`, `Alert/ActionSheet`, fixed `DatePicker`, `MediaPreview`) cross the shared `MonokNativeCore` Swift/Kotlin bridge. Arbitrary-children containers (`<Sheet><Form /></Sheet>`) stay in the platform's own rendering tree. (Works may now add their own prefixed Swift/Kotlin native views for React Native; see [independent styles and feature components](../../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md).)
+- **Single shared `MonokNativeCore` per app**: Visual works must never embed private copies of shared `MonokNativeCore` Swift/Kotlin system services (causes CocoaPods/Kotlin symbol collisions).
 - **UIKit `presentationController.delegate` before `present()`**: On iOS, assigning `alert.presentationController?.delegate = self` inside the `present` completion closure drops immediate swipe-to-dismiss events; always attach it *before* calling `presenter.present(alert, animated: true)`.
 - **CSS `#RRGGBBAA` vs Android `#AARRGGBB`**: `android.graphics.Color.parseColor` expects alpha-first `#AARRGGBB` whereas Web/iOS use `#RRGGBBAA`; explicitly rotate the alpha byte in Kotlin payload parsers.
 - **Avoid deprecated `HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING`**: Call `view.performHapticFeedback(constant)` directly so Android SDK 33+ compiles cleanly under `-Werror` and respects user accessibility settings.
 
-## 5. uni-app & Mini-Program Constraints
+## 5. uni-app & Mini-Program Constraints (while `packages/mp` and `packages/wc` exist — paused)
 
 - **WeChat `<page-container>` limit**: WeChat Mini-Program allows at most **one** `<page-container>` per page. Route multiple sheets through a single page-level `OverlayHost`.
 - **WXSS & bundle budget**: Never ship `@layer` or unsupported attribute combinators to WXSS; never blindly convert `px → rpx`; never unconditionally set `virtualHost: true` on measured/multi-root components; keep static layouts decoupled from 6× theme permutations to stay safely inside the 2 MB package cap.
@@ -120,7 +120,7 @@ Hard-won cross-platform invariants and failure modes for Monok UI. Read before m
 - **Segmented button selector contract (`website/index.html`)**: Design Pack CSS targets `[data-mk-design="solid"] [data-scope="segmented"][data-part="item"]`, requiring `data-scope="segmented"` on every child `<button>` — omitting it reverts toggles to native browser buttons inside a rounded groove.
 - **SemVer 2.0.0 empty build identifiers (`MUI-P-356` / `MUI-P-362`)**: Checking only trailing `+` misses `1.2.3+build..1`, `1.2.3+build.`, and `1.2.3+.build`. Always reject `build.split('.').some((id) => id.length === 0)` across Core, Swift, Kotlin, WC, MP, RN, and UTS.
 - **RFC 6901 strict `~` escapes (`json-pointer.ts`)**: Unescaped `~` or sequences other than `~0`/`~1` (e.g., `~2`, trailing `~`) must be rejected with `/~(?![01])/` before unescaping.
-- **Design Pack vs Color Theme taxonomy**: `Sculpted Solid`'s `crisp`, `matte`, and `warm` share identical spacing, typography, elevation formulas, and motion curves — present them clearly as **color themes** under `Sculpted Solid`, distinct from structural Design Packs (`Sculpted Solid`, `Editorial`, `Liquid Glass`).
+- **Design Pack vs Color Theme taxonomy (existing packs)**: `Sculpted Solid`'s `crisp`, `matte`, and `warm` share identical spacing, typography, elevation formulas, and motion curves — present them clearly as **color themes** under `Sculpted Solid`, distinct from structural Design Packs (`Sculpted Solid`, `Editorial`, `Liquid Glass`).
 
 ## 15. NumberField, `Accept-Language`, and UTS Bridge Deduplication (Waves 71–72)
 

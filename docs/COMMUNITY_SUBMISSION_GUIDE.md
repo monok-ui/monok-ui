@@ -1,5 +1,7 @@
 # Community Submission Guide
 
+> **Notice (2027-01-02):** This guide describes the **existing** registry and Design Pack model (`registry/sources/` no longer exists for UI components). New works follow [independent styles and feature components](../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md). A new submission guide will be written after step 3 of that note (once GlowTile proves the package layout).
+
 This guide walks contributors end-to-end through authoring, validating, hashing, and submitting an **MIT-licensed** community artifact to the Monok UI marketplace without modifying `@monok-ui/core`.
 
 ## 1. Core Contribution Principles

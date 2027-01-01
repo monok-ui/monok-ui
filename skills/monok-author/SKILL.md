@@ -5,6 +5,8 @@ description: Author a brand-new Monok UI marketplace component or Design Pack fr
 
 # Monok UI — Component & Design Pack Authoring (`monok-author`)
 
+> **Notice (2027-01-02):** This skill describes the **existing** Design Pack and package model (`data-scope`/`data-part`, `--mk-<design>-*`). New works follow [independent styles and feature components](../../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md). This skill will be replaced after step 3 of that note (once GlowTile proves the package layout).
+
 Use this workflow when authoring a new component (e.g. `@community/my-card`) or a new Design Pack for the Monok UI open component marketplace.
 
 ## Architectural Invariants (Must Hold)
