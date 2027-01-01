@@ -13,7 +13,7 @@ Skipped until the components are redesigned. The tests stay in the repository, a
 | Pictures of old and new components | Looks that changed in the move | No command (script deleted after migration) |
 | Documentation site | Pages and examples that no longer build | `pnpm run verify` in the `monok-ui.github.io` repository |
 
-No full run of the browser tests has ended since the two styles became packages of their own. The Vue, Angular and React Native versions are the least tested. The install trial passes on Windows for Liquid Glass on all four platforms and for the MCP server. It has not passed for PlayerCard yet, and not on Linux.
+No full run of the browser tests has ended since the two styles became packages of their own. The Vue, Angular and React Native versions are the least tested. The install trial passes in CI for Liquid Glass and PlayerCard on all four platforms, and for the MCP server.
 
 Before a browser run, check that the port in `MONOK_TEST_PORT` and the next one are free. If another program uses the port, every test fails with `Download is starting`.
 
