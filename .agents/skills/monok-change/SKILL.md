@@ -1,6 +1,6 @@
 ---
 name: monok-change
-description: Use for every change to the monok-ui repository, from the first look to the push. Says what to read, which records change along with the code, which checks to run, and how to write the commit message.
+description: Use for every change to monok-ui or its documentation site monok-ui-docs, from the first look to the push. Says what to read, which records change along with the code, which checks to run, and how to write the commit message.
 ---
 
 # Making a change
@@ -21,6 +21,8 @@ description: Use for every change to the monok-ui repository, from the first loo
 | Something an app developer notices | `CHANGELOG.md` |
 | You fell into a trap that others will meet | One entry in `docs/DEFENSIVE_PATTERNS.md` |
 | You left something open | One entry in `docs/KNOWN_ISSUES.md`. Remove it when it is done |
+
+The documentation site is a repository of its own, next to this one (`../monok-ui-docs`). When a change makes one of its pages untrue, correct the page as well, or add an entry to `docs/KNOWN_ISSUES.md`.
 
 ## 3. Checks
 
