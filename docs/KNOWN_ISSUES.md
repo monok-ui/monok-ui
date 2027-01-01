@@ -32,9 +32,9 @@ The first three also failed on the code from before the move. All were seen in W
 
 | Test | What is known |
 | --- | --- |
-| CommandPalette "opens from anywhere" (React) | The shortcut is bound after the first paint, so a key pressed right away may be lost. |
-| PullToRefresh (React) | The second refresh is not counted. Cause unknown. |
-| Search field (Angular) | Escape does not clear the text. Cause unknown. |
+| CommandPalette "opens from anywhere" (React) | The shortcut is bound after the first paint, so a key pressed right away may be lost. Binding it in a layout effect passed 20 repeats, but was not tested enough and is not in the code |
+| PullToRefresh (React) | The second refresh is not counted. The counter in the test page writes its entry twice in StrictMode, but correcting that did not fix the test. Cause unknown |
+| Search field (Angular) | Escape does not clear the text. Reading the text from the field instead of the last snapshot did not help. Cause unknown |
 
 ## 4. Lucide icons in Angular
 
@@ -55,9 +55,8 @@ The first three also failed on the code from before the move. All were seen in W
 - **`data-scope` and `data-part` are still on elements** of both styles because `@monok-ui/dom` and browser tests find elements by them.
 - **Vue, Angular, and React Native keep several components in one source file** (e.g., `popups.ts`), with per-component subpath entry wrappers.
 - **14 `as unknown` casts** carried over from the old code.
-- **`react-native-svg` 15.16 does not bundle with React Native 0.79.** It is an optional peerDependency (`^12.0.0 || ^13.0.0 || ^14.0.0 || ^15.0.0`).
-- **React Native was only tested in a browser** via `react-native-web`.
-- **Legacy `examples/` HTML files** may still reference removed packages or paths.
+- **`react-native-svg` 15.16 does not bundle with React Native 0.79.** It is an optional peerDependency (`^12.0.0 || ^13.0.0 || ^14.0.0 || ^15.0.0`), so an app can still install a version that fails. The install trial uses 15.11.2.
+- **React Native was only tested in a browser** via `react-native-web`. The React Native versions of GlowTile, PlayerCard, Waveform and TrackList are new and have never run on iOS or Android.
 
 ## 6. Later
 
