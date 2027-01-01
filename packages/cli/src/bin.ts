@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { TargetFramework, TargetPlatform } from '@monok-ui/registry-schema';
 import {
@@ -176,6 +177,8 @@ export function runCli(argv: string[] = process.argv.slice(2)): number {
   }
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+/** npm links `monok` to this file on macOS and Linux, so compare real paths instead of names. */
+const entry = process.argv[1];
+if (entry && fs.existsSync(entry) && fs.realpathSync.native(entry) === fs.realpathSync.native(fileURLToPath(import.meta.url))) {
   process.exit(runCli());
 }

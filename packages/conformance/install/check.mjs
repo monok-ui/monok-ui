@@ -483,7 +483,7 @@ async function checkMcp(registry) {
   const call = { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'search_components', arguments: { query: 'select' } } };
   writeFileSync(path.join(app, 'request.json'), `${JSON.stringify(call)}\n`);
   const answer = await run('npx --yes @monok-ui/mcp < request.json', app, { npm_config_cache: path.join(work, 'cache', 'mcp') });
-  if (!answer.includes('@monok/solid-select')) throw new Error(`Unexpected answer: ${answer.slice(0, 500)}`);
+  if (!answer.includes('liquid-glass/select')) throw new Error(`Unexpected answer: ${answer.slice(0, 500)}`);
 }
 
 const started = Date.now();

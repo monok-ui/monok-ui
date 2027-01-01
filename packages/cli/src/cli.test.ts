@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -107,5 +108,13 @@ describe('@monok-ui/cli', () => {
     const plan = planAdd('sculpted-solid/select', { cwd: initDir, registryDir });
     expect(plan.packages).toEqual({ '@monok-ui/sculpted-solid': '^0.1.0' });
     expect(() => getInstallCommand(initDir, { 'a & calc': '^1.0.0' })).toThrow(/Refusing/);
+  });
+
+  it('starts through a link, as npm does on macOS and Linux', () => {
+    const link = path.join(makeTempDir('monok-cli-link-'), 'linked');
+    // A junction needs no extra rights on Windows. Other systems ignore the type.
+    fs.symlinkSync(path.resolve(here, '../dist'), link, 'junction');
+    const answer = execFileSync(process.execPath, [path.join(link, 'bin.js'), 'search', 'toast'], { encoding: 'utf8' });
+    expect(answer).toContain('liquid-glass/toast');
   });
 });
