@@ -199,12 +199,17 @@ export function liquidGlass({ renderBlur, BlurTarget }: LiquidGlassOptions = {})
     }),
     sheetPushesApp: false,
 
-    badge(tokens: DesignPackModeTokens, tone: 'neutral' | 'accent' | 'success' | 'solid' | 'ink' = 'neutral') {
+    badge(
+      tokens: DesignPackModeTokens,
+      tone: 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'solid' | 'ink' = 'neutral'
+    ) {
       const { colors } = tokens;
       const [backgroundColor, color] = {
         neutral: [colors.wellStrong, colors.fgPrimary],
         accent: [colors.actionSoft, colors.actionSoftText],
         success: [colors.successSoft, colors.successSoftText],
+        warning: ['rgba(255, 149, 0, 0.22)', colors.fgPrimary],
+        danger: [colors.dangerSoft, colors.dangerSoftText],
         solid: [colors.actionBackground, colors.actionForeground],
         ink: [colors.inkBottom, colors.inkForeground],
       }[tone];

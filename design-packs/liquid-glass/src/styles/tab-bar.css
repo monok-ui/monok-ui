@@ -150,6 +150,15 @@
       font: 600 11px/16px var(--mk-glass-font-sans);
       text-align: center;
     }
+    /* Without an icon, keep the badge beside the label instead of overlapping centered text. */
+    &[data-part="tab"]:not([data-variant]):not(:has([data-part="icon"])) {
+      flex-direction: row;
+      gap: 5px;
+
+      & [data-part="badge"] {
+        position: static;
+      }
+    }
     /* `motion` moves the selection. Held, it lifts off and turns into clear glass. */
     &[data-part="bar"][data-mk-driven] {
       &::before {

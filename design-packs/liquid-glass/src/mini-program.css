@@ -268,6 +268,13 @@
   min-height: 44px;
   background: transparent;
 }
+[data-scope="tab-bar"][data-part="tab"][data-iconless="true"] {
+  flex-direction: row;
+  gap: 5px;
+}
+[data-scope="tab-bar"][data-part="badge"][data-iconless="true"] {
+  position: static;
+}
 [data-scope="tab-bar"][data-part="tab"][data-active="true"],
 [data-scope="tab-bar"][data-part="tab"][data-under="true"] {
   color: var(--mk-glass-glass-action);

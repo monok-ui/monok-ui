@@ -123,6 +123,8 @@ export function getSolidButtonRnStyles(
     baseText.color = tokens.colors.surface;
   } else if (options.variant === 'surface') {
     baseContainer.backgroundColor = tokens.colors.surface;
+    baseContainer.borderWidth = 1;
+    baseContainer.borderColor = tokens.colors.border;
     Object.assign(baseContainer, pickShadow(tokens.elevations.card));
     baseText.color = tokens.colors.fgPrimary;
   } else {
@@ -241,7 +243,7 @@ export function getSolidTabsRnStyles(
   };
 }
 
-export type SolidBadgeTone = 'neutral' | 'accent' | 'success' | 'solid' | 'ink';
+export type SolidBadgeTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'solid' | 'ink';
 
 export function getSolidCardRnStyles(
   tokens: DesignPackModeTokens,
@@ -268,12 +270,22 @@ export function getSolidBadgeRnStyles(
 ): { containerStyle: RnStyleRecord; textStyle: RnStyleRecord } {
   let backgroundColor = tokens.colors.well;
   let color = tokens.colors.fgPrimary;
+  let borderColor: string | undefined;
   if (tone === 'accent') {
     backgroundColor = tokens.colors.actionSoft ?? tokens.colors.well;
-    color = tokens.colors.actionBackground ?? tokens.colors.fgPrimary;
+    color = tokens.colors.actionText ?? tokens.colors.actionBackground ?? tokens.colors.fgPrimary;
   } else if (tone === 'success') {
     backgroundColor = tokens.colors.successSoft ?? tokens.colors.well;
-    color = tokens.colors.successBackground ?? tokens.colors.fgPrimary;
+    color = tokens.colors.fgPrimary;
+    borderColor = tokens.colors.successAccent;
+  } else if (tone === 'warning') {
+    backgroundColor = tokens.colors.amberSoft ?? tokens.colors.well;
+    color = tokens.colors.fgPrimary;
+    borderColor = tokens.colors.amber;
+  } else if (tone === 'danger') {
+    backgroundColor = 'rgba(196, 52, 30, 0.12)';
+    color = tokens.colors.fgPrimary;
+    borderColor = tokens.colors.danger;
   } else if (tone === 'solid') {
     backgroundColor = tokens.colors.actionBackground ?? tokens.colors.well;
     color = tokens.colors.actionForeground ?? '#FFFFFF';
@@ -285,10 +297,12 @@ export function getSolidBadgeRnStyles(
     containerStyle: {
       flexDirection: 'row',
       alignItems: 'center',
+      alignSelf: 'flex-start',
       height: 22,
       paddingHorizontal: 9,
       borderRadius: 9999,
       backgroundColor,
+      ...(borderColor ? { borderWidth: 1, borderColor } : undefined),
     },
     textStyle: {
       fontSize: 11,
@@ -479,7 +493,14 @@ export function getSolidBarRnStyles(tokens: DesignPackModeTokens): RnStyleRecord
     backgroundColor: tokens.colors.surface,
     borderWidth: 1,
     borderColor: tokens.colors.border,
-    ...pickShadow(tokens.elevations.floating),
+    ...pickShadow(tokens.elevations.card),
+  };
+}
+
+/** Active selection fill inside a floating bar (chosen tab pill, pressed toolbar item). */
+export function getSolidBarSelectionRnStyles(tokens: DesignPackModeTokens): RnStyleRecord {
+  return {
+    backgroundColor: tokens.colors.actionSoft ?? tokens.colors.well,
   };
 }
 
@@ -494,6 +515,7 @@ export const solidNativeDesign = {
   tabs: getSolidTabsRnStyles,
   card: getSolidCardRnStyles,
   bar: getSolidBarRnStyles,
+  barSelection: getSolidBarSelectionRnStyles,
   badge: getSolidBadgeRnStyles,
   checkbox: getSolidCheckboxRnStyles,
   input: getSolidInputRnStyles,

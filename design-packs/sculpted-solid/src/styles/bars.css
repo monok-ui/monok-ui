@@ -1,7 +1,7 @@
 @layer monok.components {
   [data-mk-design=solid] :is([data-scope=toolbar][data-part=group], [data-scope=navigation-bar][data-part=group], [data-scope=tab-bar]:is([data-part=bar], [data-part=action]), [data-scope=search-field]:is([data-part=field], [data-part=cancel])) {
     background: var(--mk-solid-surface);
-    box-shadow: 0 0 0 1px var(--mk-solid-control-border), var(--mk-solid-shadow-card);
+    box-shadow: 0 0 0 1px var(--mk-solid-border), var(--mk-solid-shadow-card);
   }
   [data-mk-design=solid] :is([data-scope=toolbar], [data-scope=navigation-bar])[data-part=group] {
     position: relative;
@@ -217,7 +217,7 @@
     --mk-tab-font: var(--mk-solid-font-sans);
   }
   [data-mk-design="solid"] [data-scope="tab-bar"][data-part="root"][data-variant][data-detached] {
-    --mk-tab-rim: 0 0 0 1px var(--mk-solid-control-border), var(--mk-solid-shadow-card);
+    --mk-tab-rim: 0 0 0 1px var(--mk-solid-border), var(--mk-solid-shadow-card);
   }
   [data-mk-design="solid"] [data-scope="tab-bar"][data-part="root"][data-fixed] {
     position: fixed;
@@ -333,6 +333,14 @@
     font: 600 11px/16px var(--mk-solid-font-sans);
     text-align: center;
   }
+  /* Without an icon, keep the badge beside the label instead of overlapping centered text. */
+  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="tab"]:not([data-variant]):not(:has([data-part="icon"])) {
+    flex-direction: row;
+    gap: 5px;
+  }
+  [data-mk-design="solid"] [data-scope="tab-bar"][data-part="tab"]:not([data-variant]):not(:has([data-part="icon"])) [data-part="badge"] {
+    position: static;
+  }
   @media (pointer: coarse) {
     [data-mk-design="solid"] [data-scope="tab-bar"][data-part="root"] {
       --mk-tab-bar: 62px;
@@ -347,6 +355,9 @@
     }
   }
   @media (forced-colors: active) {
+    [data-mk-design="solid"] :is([data-scope="toolbar"][data-part="group"], [data-scope="navigation-bar"][data-part="group"], [data-scope="tab-bar"]:is([data-part="bar"], [data-part="action"]), [data-scope="search-field"]:is([data-part="field"], [data-part="cancel"])) {
+      border: 1px solid ButtonText;
+    }
     [data-mk-design="solid"] [data-scope="tab-bar"][data-part="tab"][aria-current="page"] {
       background: Highlight;
       color: HighlightText;

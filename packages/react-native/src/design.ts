@@ -5,7 +5,7 @@ export type NativeStyle = Record<string, unknown>;
 
 export type NativeButtonVariant = 'primary' | 'ink' | 'surface' | 'ghost' | 'danger';
 export type NativeButtonSize = 'sm' | 'md' | 'lg';
-export type NativeBadgeTone = 'neutral' | 'accent' | 'success' | 'solid' | 'ink';
+export type NativeBadgeTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'solid' | 'ink';
 
 /** Styles shared by menus, selects, popovers, tooltips, dialogs and toasts. */
 export type NativePopupStyles = Record<
@@ -52,6 +52,8 @@ export interface NativeDesign {
   card(tokens: DesignPackModeTokens, elevation?: 'default' | 'flat' | 'floating'): NativeStyle;
   /** Bars and round buttons that float over the page. Without it they look like a popup panel. */
   bar?(tokens: DesignPackModeTokens): NativeStyle;
+  /** Active selection fill inside a floating bar (such as the chosen tab pill or a pressed toolbar item). */
+  barSelection?(tokens: DesignPackModeTokens): NativeStyle;
   /** Whether the app moves back while a sheet is open. On by default. */
   sheetPushesApp?: boolean;
   badge(

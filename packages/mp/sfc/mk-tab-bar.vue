@@ -44,7 +44,7 @@
           <text :class="piece('label', { active: isActive(item) })">{{ item.label }}</text>
           <text
             v-if="hasBadge(item)"
-            :class="piece('badge', { active: isActive(item), dot: item.badge === true })"
+            :class="piece('badge', { active: isActive(item), dot: item.badge === true, iconless: !shape && !hasIcon })"
             :role="item.badgeLabel ? 'img' : undefined"
             :aria-label="item.badgeLabel"
           >{{ badgeText(item) }}</text>
@@ -148,8 +148,10 @@ const activeIndex = computed(() => props.items.findIndex(isActive));
 // Slots are not reactive, so this is read again before each update.
 const slots = useSlots();
 const hasAction = ref(Boolean(slots.action));
+const hasIcon = ref(Boolean(slots.icon));
 onBeforeUpdate(() => {
   hasAction.value = Boolean(slots.action);
+  hasIcon.value = Boolean(slots.icon);
 });
 
 const holds = computed(() => props.variant === 'notch' || props.variant === 'bump');
@@ -244,6 +246,7 @@ const tabClass = (item: MkTabBarItem, index: number) =>
     active: isActive(item),
     under: dragging.value && index === underIndex.value,
     disabled: item.disabled,
+    iconless: !shape.value && !hasIcon.value,
   });
 
 function selectValue(value: string) {

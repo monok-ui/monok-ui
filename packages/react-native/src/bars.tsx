@@ -346,8 +346,9 @@ const isToolbarGroup = (entry: ToolbarEntry): entry is readonly ToolbarItem[] =>
 
 export function Toolbar({ items, onSelect, placement, 'aria-label': ariaLabel, style }: ToolbarProps) {
   const { View, Pressable, Text, Platform } = getRnPrimitives();
-  const { messages } = useMonokNative();
+  const { messages, tokens, nativeDesign } = useMonokNative();
   const { colors, radii } = useLook();
+  const pressedBackground = nativeDesign.barSelection?.(tokens)?.backgroundColor ?? colors.rowActive;
 
   const content = (
     <View
@@ -398,7 +399,7 @@ export function Toolbar({ items, onSelect, placement, 'aria-label': ariaLabel, s
                     height: 44,
                     paddingHorizontal: hasIcon ? 10 : 14,
                     borderRadius: radii.pill,
-                    backgroundColor: item.pressed ? colors.rowActive : 'transparent',
+                    backgroundColor: item.pressed ? pressedBackground : 'transparent',
                     opacity: item.disabled ? 0.4 : pressed ? 0.6 : 1,
                   })}
                 >
@@ -482,9 +483,10 @@ export function TabBar({
   style,
 }: TabBarProps) {
   const { View, Pressable, Text, Platform } = getRnPrimitives();
-  const { haptics } = useMonokNative();
+  const { haptics, tokens, nativeDesign } = useMonokNative();
   const { colors, radii } = useLook();
   const AnimatedView = getAnimatedView();
+  const pillStyle = nativeDesign.barSelection?.(tokens);
 
   const [own, setOwn] = useState(defaultValue ?? items.find((item) => !item.disabled)?.value);
   const currentValue = value ?? own;
@@ -594,6 +596,7 @@ export function TabBar({
               width: tabWidth,
               borderRadius: radii.pill,
               backgroundColor: colors.well,
+              ...pillStyle,
               transform: [{ translateX: pillX.along }],
             }}
           />
@@ -601,6 +604,9 @@ export function TabBar({
         {items.map((item, index) => {
           const selected = item.value === currentValue;
           const tint = selected ? colors.onBarAction : colors.text;
+          const hasIcon = item.icon !== undefined && item.icon !== null && item.icon !== false;
+          const badgeText =
+            typeof item.badge === 'number' && item.badge > 99 ? '99+' : item.badge;
           return (
             <Pressable
               key={item.value}
@@ -612,6 +618,8 @@ export function TabBar({
               onPress={() => selectIndex(index, true)}
               style={{
                 flex: 1,
+                flexDirection: hasIcon ? 'column' : 'row',
+                gap: hasIcon ? 0 : 5,
                 height: '100%',
                 minWidth: 44,
                 alignItems: 'center',
@@ -621,7 +629,7 @@ export function TabBar({
                 opacity: item.disabled ? 0.4 : 1,
               }}
             >
-              {item.icon !== undefined && item.icon !== null && item.icon !== false ? (
+              {hasIcon ? (
                 <View style={{ width: 24, height: 24, alignItems: 'center', justifyContent: 'center', marginBottom: 2 }}>
                   {item.icon}
                 </View>
@@ -637,12 +645,10 @@ export function TabBar({
               >
                 {item.label}
               </Text>
-              {item.badge !== undefined ? (
+              {badgeText !== undefined ? (
                 <View
                   style={{
-                    position: 'absolute',
-                    top: 3,
-                    start: '54%',
+                    ...(hasIcon ? { position: 'absolute', top: 3, start: '54%' } : undefined),
                     minWidth: 16,
                     height: 16,
                     paddingHorizontal: 4,
@@ -653,7 +659,7 @@ export function TabBar({
                   }}
                 >
                   <Text style={{ fontSize: 10, lineHeight: 12, fontWeight: '700', color: colors.onDanger }}>
-                    {item.badge}
+                    {badgeText}
                   </Text>
                 </View>
               ) : null}

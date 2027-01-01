@@ -4,6 +4,10 @@ All notable changes to **Monok UI** are recorded here chronologically.
 
 ## Unreleased (2026-12-26)
 
+### Cross-platform visual parity across Web, uni-app, and React Native
+- **Floating bars & `TabBar` alignment**: unified Sculpted Solid floating bars (`TabBar`, `Toolbar`, `NavigationBar`, `SearchField`) across Web, uni-app, and React Native to share the same `border` hairline, `shadow-card` elevation, and `action-soft` active pill / pressed tint (adding `barSelection?` on `NativeDesign` so Liquid Glass keeps its translucent `well` / `rowActive` fills). Added iconless capsule `TabBar` layout (horizontal row + inline badge) across Web, uni-app, and React Native so badges never overlap centered text when icons are omitted.
+- **High-frequency component parity**: aligned Sculpted Solid uni-app `Chip` selected state (`action-soft` + `action-text`), `Alert` and `Badge` tone fills/borders, `ActionSheet` pill buttons, `ToggleGroup` control radius + card shadow, `Card`/`Accordion` card shadow, and `Avatar`/`Spinner` size presets (`sm`/`md`/`lg`). Added `warning` and `danger` tones to React Native `Badge` across both Sculpted Solid and Liquid Glass, added `borderWidth: 1` hairline to React Native `Button variant="surface"`, and aligned React Native `ToggleGroup` radii and `Progress` track height/color.
+
 ### Unified Market, package-only UI distribution, and multi-design media components
 - **No shadcn-style source copying for UI components**: promoted `PlayerCard`, `Waveform`, `TrackList`, and `GlowTile` out of `registry/sources/nocturne/` into `@monok-ui/react`, `@monok-ui/vue`, and `@monok-ui/angular` using standard `data-scope`/`data-part` markup, removed `registry/sources/`, and converted all 4 component manifests to `distribution: "package"`.
 - **Multi-design styles (`media.css`)**: added scoped styles for `PlayerCard`, `Waveform`, `TrackList`, and `GlowTile` in `@monok-ui/design-sculpted-solid`, `@monok-ui/design-liquid-glass`, and `@monok-ui/design-nocturne`, so the exact same component switches cleanly across all three Design Packs (plus `color-scheme: light / dark` in Nocturne).

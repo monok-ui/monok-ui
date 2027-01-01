@@ -815,7 +815,7 @@ export function ToggleGroup({
         alignSelf: 'flex-start',
         gap: 2,
         padding: 3,
-        borderRadius: 18,
+        borderRadius: look.radii.control,
         backgroundColor: look.colors.well,
       }}
     >
@@ -843,7 +843,7 @@ export function ToggleGroup({
               minWidth: 44,
               minHeight: 38,
               paddingHorizontal: 14,
-              borderRadius: 15,
+              borderRadius: Math.max(4, look.radii.control - 3),
               alignItems: 'center',
               justifyContent: 'center',
               backgroundColor: pressed ? look.colors.segment : 'transparent',

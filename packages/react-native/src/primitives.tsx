@@ -4,9 +4,7 @@ import {
   createInputMachine,
   type CheckboxProps as CoreCheckboxProps,
 } from '@monok-ui/core';
-import {
-  type SolidBadgeTone,
-} from '@monok-ui/styles/rn';
+import type { NativeBadgeTone } from './design.js';
 import { CheckIcon, CrossIcon, MinusIcon } from './internal/icons.js';
 import { SpringPressable } from './internal/motion.js';
 import { useMonokNative, useRnMachine } from './provider.js';
@@ -98,7 +96,7 @@ export function Card({
 
 export function Badge({ tone = 'neutral', children }: {
   /** Color of the badge. `solid` and `ink` have a strong fill, the others a soft tint. */
-  tone?: SolidBadgeTone;
+  tone?: NativeBadgeTone;
   /** Short text, such as a status or a count. It is shown inside a `Text`. */
   children?: ReactNode;
 }) {

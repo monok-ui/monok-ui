@@ -391,11 +391,11 @@ export function Progress({
         }}
         data-part="track"
         style={{
-          height: 6,
+          height: 8,
           width: '100%',
           borderRadius: look.radii.pill,
           overflow: 'hidden',
-          backgroundColor: look.colors.track,
+          backgroundColor: look.colors.wellStrong,
         }}
       >
         <View
