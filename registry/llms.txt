@@ -190,12 +190,12 @@ Total Indexed Items: 170
 - Targets: react/web (package, experimental)
 - Manifest: `manifests/glass-switch.manifest.json`
 
-### @monok/glow-tile (GlowTile v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/nocturne`
-- Summary: Icon button lit from below in its own color. It rises and glows under the pointer, and works as a toggle with aria-pressed.
-- Use when: A few main destinations or tools that deserve their own color; A launcher or control panel on a dark page
+### @monok/glow-tile (GlowTile v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Icon button lit in its own color. It rises and glows under the pointer, and works as a toggle with aria-pressed. Styled by Sculpted Solid, Liquid Glass, or Nocturne.
+- Use when: A few main destinations or tools that deserve their own color; A launcher or control panel
 - Avoid when: Dense toolbars, where plain icon buttons are calmer; Actions that need a visible label
-- Targets: react/web (source, experimental)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/glow-tile.manifest.json`
 
 ### @monok/grid-list (Grid List v0.2.0)
@@ -366,12 +366,12 @@ Total Indexed Items: 170
 - Targets: react/web (package, experimental); vue/web (package, experimental); react-native/ios:fabric (package, experimental)
 - Manifest: `manifests/password-strength.manifest.json`
 
-### @monok/player-card (PlayerCard v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/nocturne`
-- Summary: Player that fits the width of its container: a cover with a play button, a player below its cover, or a player beside it. The app connects the sound.
+### @monok/player-card (PlayerCard v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Audio player card that adapts to container width: compact cover overlay, vertical stack, or horizontal split. Styled by Sculpted Solid, Liquid Glass, or Nocturne.
 - Use when: One track that plays now, in a page, a sidebar or a small widget
-- Avoid when: Video; A list to choose from (use @monok/track-list)
-- Targets: react/web (source, experimental)
+- Avoid when: Video playback; A list of tracks to choose from (use @monok/track-list)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/player-card.manifest.json`
 
 ### @monok/presence (Interruptible Presence Lifecycle Contract v0.2.0)
@@ -1342,12 +1342,12 @@ Total Indexed Items: 170
 - Targets: react/web (package, experimental); vue/web (package, experimental); angular/web (package, experimental)
 - Manifest: `manifests/toolbar-and-meter.manifest.json`
 
-### @monok/track-list (TrackList v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/nocturne`
-- Summary: List of tracks with cover, artist and length. The current one is lit and shows moving bars while it plays.
+### @monok/track-list (TrackList v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: List of tracks with cover, artist and length. The current one is highlighted and shows moving bars while it plays. Styled by Sculpted Solid, Liquid Glass, or Nocturne.
 - Use when: Choosing what to play from an album, queue or playlist
 - Avoid when: Long tables with sorting or many columns; Lists that are not played
-- Targets: react/web (source, experimental)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/track-list.manifest.json`
 
 ### @monok/transfer (Transfer Shuttle Contract v0.2.0)
@@ -1358,12 +1358,12 @@ Total Indexed Items: 170
 - Targets: react/web (package, experimental)
 - Manifest: `manifests/transfer.manifest.json`
 
-### @monok/waveform (Waveform v0.1.0)
-- Tier: `official` | License: `MIT` | Design Pack: `@monok/nocturne`
-- Summary: Seek bar drawn as the sound itself: a native range input over bars whose heights the app passes in.
+### @monok/waveform (Waveform v0.2.0)
+- Tier: `official` | License: `MIT` | Design Pack: `@monok/sculpted-solid`
+- Summary: Seek bar drawn as the sound itself: a native range input over bars whose heights the app passes in. Styled by Sculpted Solid, Liquid Glass, or Nocturne.
 - Use when: Seeking in music, podcasts or voice messages
 - Avoid when: Decoding audio files, zooming or editing regions (use an audio library such as wavesurfer.js); Choosing a number that is not a position in time (use a slider)
-- Targets: react/web (source, experimental)
+- Targets: react/web (package, preview); vue/web (package, preview); angular/web (package, preview)
 - Manifest: `manifests/waveform.manifest.json`
 
 ### @monok/wizard-history (Wizard & History State Contracts v0.2.0)

@@ -2,14 +2,14 @@
   "schemaVersion": "1",
   "id": "@monok/waveform",
   "name": "Waveform",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "kind": "component",
   "license": "MIT",
   "author": "Monok UI Core Team",
   "repository": "https://github.com/monok-ui/monok-ui",
-  "designPack": "@monok/nocturne",
+  "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "Seek bar drawn as the sound itself: a native range input over bars whose heights the app passes in.",
+    "summary": "Seek bar drawn as the sound itself: a native range input over bars whose heights the app passes in. Styled by Sculpted Solid, Liquid Glass, or Nocturne.",
     "useWhen": [
       "Seeking in music, podcasts or voice messages"
     ],
@@ -18,7 +18,7 @@
       "Choosing a number that is not a position in time (use a slider)"
     ],
     "composition": [
-      "Outside a Nocturne panel, put it on a dark background or inside data-mk-design=\"nocturne\" data-mk-mode=\"light\""
+      "Use standalone or embedded inside @monok/player-card"
     ]
   },
   "implementations": [
@@ -28,42 +28,84 @@
         "framework": "react",
         "platform": "web"
       },
-      "distribution": "source",
-      "maturity": "experimental",
-      "files": [
-        {
-          "source": "sources/nocturne/react-web/Waveform.tsx",
-          "target": "src/components/monok/nocturne/Waveform.tsx",
-          "sha256": "ade8b5a909c90001e88e043c61923acaad2fac2d3ffdc7086a9b368ea52890c4"
-        },
-        {
-          "source": "sources/nocturne/react-web/waveform.css",
-          "target": "src/components/monok/nocturne/waveform.css",
-          "sha256": "ba1d1be07d9dbd686827592731deb9f9077869aa1776bbc63231f9625a26c455"
-        },
-        {
-          "source": "sources/nocturne/react-web/format-time.ts",
-          "target": "src/components/monok/nocturne/format-time.ts",
-          "sha256": "3547fb418f57ee637a9e31fa6ca6795cefc19e0a0c237ec2a3c7bc19541cb965"
-        },
-        {
-          "source": "sources/nocturne/react-web/nocturne.css",
-          "target": "src/components/monok/nocturne/nocturne.css",
-          "sha256": "421f3cf0415bd705e8c78e0b76a2086f321b065584887327cb87bbb7d9f2c3d1"
-        }
-      ],
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/react",
+        "version": "^0.2.0",
+        "subpath": "./waveform"
+      },
       "peerDependencies": {
-        "react": "^18.0.0 || ^19.0.0"
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
       },
       "features": [
         "keyboard",
         "touch",
         "screen-reader-time",
-        "forced-colors-hcm",
-        "zero-dependencies"
+        "forced-colors-hcm"
       ],
       "usage": [
-        "import { Waveform } from './components/monok/nocturne/Waveform';"
+        "import { Waveform } from '@monok-ui/react';",
+        "import '@monok-ui/react/styles.css'; // or another @monok-ui/design-* stylesheet",
+        "// Guide: https://monok-ui.github.io/market/waveform/"
+      ]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/vue",
+        "version": "^0.2.0",
+        "subpath": "./media"
+      },
+      "peerDependencies": {
+        "vue": ">=3.5.0"
+      },
+      "features": [
+        "keyboard",
+        "touch",
+        "screen-reader-time",
+        "forced-colors-hcm"
+      ],
+      "usage": [
+        "import { MkWaveform } from '@monok-ui/vue';",
+        "import '@monok-ui/vue/styles.css'; // or another @monok-ui/design-* stylesheet",
+        "// Guide: https://monok-ui.github.io/market/waveform/"
+      ]
+    },
+    {
+      "id": "angular-web",
+      "target": {
+        "framework": "angular",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/angular",
+        "version": "^0.2.0",
+        "subpath": "./media"
+      },
+      "peerDependencies": {
+        "@angular/common": ">=17.1.0",
+        "@angular/core": ">=17.1.0",
+        "@angular/forms": ">=17.1.0"
+      },
+      "features": [
+        "keyboard",
+        "touch",
+        "screen-reader-time",
+        "forced-colors-hcm"
+      ],
+      "usage": [
+        "import { MkWaveformComponent } from '@monok-ui/angular';",
+        "// Guide: https://monok-ui.github.io/market/waveform/"
       ]
     }
   ]

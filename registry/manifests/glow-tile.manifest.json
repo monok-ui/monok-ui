@@ -2,17 +2,17 @@
   "schemaVersion": "1",
   "id": "@monok/glow-tile",
   "name": "GlowTile",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "kind": "component",
   "license": "MIT",
   "author": "Monok UI Core Team",
   "repository": "https://github.com/monok-ui/monok-ui",
-  "designPack": "@monok/nocturne",
+  "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "Icon button lit from below in its own color. It rises and glows under the pointer, and works as a toggle with aria-pressed.",
+    "summary": "Icon button lit in its own color. It rises and glows under the pointer, and works as a toggle with aria-pressed. Styled by Sculpted Solid, Liquid Glass, or Nocturne.",
     "useWhen": [
       "A few main destinations or tools that deserve their own color",
-      "A launcher or control panel on a dark page"
+      "A launcher or control panel"
     ],
     "avoidWhen": [
       "Dense toolbars, where plain icon buttons are calmer",
@@ -29,37 +29,84 @@
         "framework": "react",
         "platform": "web"
       },
-      "distribution": "source",
-      "maturity": "experimental",
-      "files": [
-        {
-          "source": "sources/nocturne/react-web/GlowTile.tsx",
-          "target": "src/components/monok/nocturne/GlowTile.tsx",
-          "sha256": "71edb1c373693d7d32ab9aaffe301bec332b782fc955848c0cc527c73d14c134"
-        },
-        {
-          "source": "sources/nocturne/react-web/glow-tile.css",
-          "target": "src/components/monok/nocturne/glow-tile.css",
-          "sha256": "e99a0a7dfe2bdf3a468947b21a62974af3127a3ce2362c95c294d98eba21cba2"
-        },
-        {
-          "source": "sources/nocturne/react-web/nocturne.css",
-          "target": "src/components/monok/nocturne/nocturne.css",
-          "sha256": "421f3cf0415bd705e8c78e0b76a2086f321b065584887327cb87bbb7d9f2c3d1"
-        }
-      ],
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/react",
+        "version": "^0.2.0",
+        "subpath": "./glow-tile"
+      },
       "peerDependencies": {
-        "react": "^18.0.0 || ^19.0.0"
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
       },
       "features": [
         "any-css-color",
         "toggle",
         "reduced-motion",
-        "forced-colors-hcm",
-        "zero-dependencies"
+        "forced-colors-hcm"
       ],
       "usage": [
-        "import { GlowTile } from './components/monok/nocturne/GlowTile';"
+        "import { GlowTile } from '@monok-ui/react';",
+        "import '@monok-ui/react/styles.css'; // or another @monok-ui/design-* stylesheet",
+        "// Guide: https://monok-ui.github.io/market/glow-tile/"
+      ]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/vue",
+        "version": "^0.2.0",
+        "subpath": "./media"
+      },
+      "peerDependencies": {
+        "vue": ">=3.5.0"
+      },
+      "features": [
+        "any-css-color",
+        "toggle",
+        "reduced-motion",
+        "forced-colors-hcm"
+      ],
+      "usage": [
+        "import { MkGlowTile } from '@monok-ui/vue';",
+        "import '@monok-ui/vue/styles.css'; // or another @monok-ui/design-* stylesheet",
+        "// Guide: https://monok-ui.github.io/market/glow-tile/"
+      ]
+    },
+    {
+      "id": "angular-web",
+      "target": {
+        "framework": "angular",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/angular",
+        "version": "^0.2.0",
+        "subpath": "./media"
+      },
+      "peerDependencies": {
+        "@angular/common": ">=17.1.0",
+        "@angular/core": ">=17.1.0",
+        "@angular/forms": ">=17.1.0"
+      },
+      "features": [
+        "any-css-color",
+        "toggle",
+        "reduced-motion",
+        "forced-colors-hcm"
+      ],
+      "usage": [
+        "import { MkGlowTileComponent } from '@monok-ui/angular';",
+        "// Guide: https://monok-ui.github.io/market/glow-tile/"
       ]
     }
   ]

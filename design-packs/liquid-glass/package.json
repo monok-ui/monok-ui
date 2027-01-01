@@ -128,7 +128,8 @@
     "./fab.css": "./dist/fab.css",
     "./tip.css": "./dist/tip.css",
     "./edit-menu.css": "./dist/edit-menu.css",
-    "./list-index.css": "./dist/list-index.css"
+    "./list-index.css": "./dist/list-index.css",
+    "./media.css": "./dist/media.css"
   },
   "files": [
     "dist",

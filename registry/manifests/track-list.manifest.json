@@ -2,14 +2,14 @@
   "schemaVersion": "1",
   "id": "@monok/track-list",
   "name": "TrackList",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "kind": "component",
   "license": "MIT",
   "author": "Monok UI Core Team",
   "repository": "https://github.com/monok-ui/monok-ui",
-  "designPack": "@monok/nocturne",
+  "designPack": "@monok/sculpted-solid",
   "ai": {
-    "summary": "List of tracks with cover, artist and length. The current one is lit and shows moving bars while it plays.",
+    "summary": "List of tracks with cover, artist and length. The current one is highlighted and shows moving bars while it plays. Styled by Sculpted Solid, Liquid Glass, or Nocturne.",
     "useWhen": [
       "Choosing what to play from an album, queue or playlist"
     ],
@@ -28,47 +28,84 @@
         "framework": "react",
         "platform": "web"
       },
-      "distribution": "source",
-      "maturity": "experimental",
-      "files": [
-        {
-          "source": "sources/nocturne/react-web/TrackList.tsx",
-          "target": "src/components/monok/nocturne/TrackList.tsx",
-          "sha256": "a5ef02eb04a7b3de38319505e7ad0f5c771f59ba4d537f9030ae5d1f273cf218"
-        },
-        {
-          "source": "sources/nocturne/react-web/track-list.css",
-          "target": "src/components/monok/nocturne/track-list.css",
-          "sha256": "64b08db21a8bd7b0bb98c511b310bc275fb14a6c2e91d1b3b599b2b40f41fcee"
-        },
-        {
-          "source": "sources/nocturne/react-web/format-time.ts",
-          "target": "src/components/monok/nocturne/format-time.ts",
-          "sha256": "3547fb418f57ee637a9e31fa6ca6795cefc19e0a0c237ec2a3c7bc19541cb965"
-        },
-        {
-          "source": "sources/nocturne/react-web/icons.tsx",
-          "target": "src/components/monok/nocturne/icons.tsx",
-          "sha256": "e6b65ba4b238eda7364cfbebccc59bc08dbda02a6945e1bb5829561039de1394"
-        },
-        {
-          "source": "sources/nocturne/react-web/nocturne.css",
-          "target": "src/components/monok/nocturne/nocturne.css",
-          "sha256": "421f3cf0415bd705e8c78e0b76a2086f321b065584887327cb87bbb7d9f2c3d1"
-        }
-      ],
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/react",
+        "version": "^0.2.0",
+        "subpath": "./track-list"
+      },
       "peerDependencies": {
-        "react": "^18.0.0 || ^19.0.0"
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
       },
       "features": [
         "screen-reader-state",
         "rtl-logical-css",
         "reduced-motion",
-        "forced-colors-hcm",
-        "zero-dependencies"
+        "forced-colors-hcm"
       ],
       "usage": [
-        "import { TrackList } from './components/monok/nocturne/TrackList';"
+        "import { TrackList } from '@monok-ui/react';",
+        "import '@monok-ui/react/styles.css'; // or another @monok-ui/design-* stylesheet",
+        "// Guide: https://monok-ui.github.io/market/track-list/"
+      ]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/vue",
+        "version": "^0.2.0",
+        "subpath": "./media"
+      },
+      "peerDependencies": {
+        "vue": ">=3.5.0"
+      },
+      "features": [
+        "screen-reader-state",
+        "rtl-logical-css",
+        "reduced-motion",
+        "forced-colors-hcm"
+      ],
+      "usage": [
+        "import { MkTrackList } from '@monok-ui/vue';",
+        "import '@monok-ui/vue/styles.css'; // or another @monok-ui/design-* stylesheet",
+        "// Guide: https://monok-ui.github.io/market/track-list/"
+      ]
+    },
+    {
+      "id": "angular-web",
+      "target": {
+        "framework": "angular",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/angular",
+        "version": "^0.2.0",
+        "subpath": "./media"
+      },
+      "peerDependencies": {
+        "@angular/common": ">=17.1.0",
+        "@angular/core": ">=17.1.0",
+        "@angular/forms": ">=17.1.0"
+      },
+      "features": [
+        "screen-reader-state",
+        "rtl-logical-css",
+        "reduced-motion",
+        "forced-colors-hcm"
+      ],
+      "usage": [
+        "import { MkTrackListComponent } from '@monok-ui/angular';",
+        "// Guide: https://monok-ui.github.io/market/track-list/"
       ]
     }
   ]

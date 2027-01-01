@@ -452,6 +452,22 @@
     "./list-index": {
       "types": "./dist/list-index.d.ts",
       "import": "./dist/list-index.js"
+    },
+    "./player-card": {
+      "types": "./dist/player-card.d.ts",
+      "import": "./dist/player-card.js"
+    },
+    "./waveform": {
+      "types": "./dist/waveform.d.ts",
+      "import": "./dist/waveform.js"
+    },
+    "./track-list": {
+      "types": "./dist/track-list.d.ts",
+      "import": "./dist/track-list.js"
+    },
+    "./glow-tile": {
+      "types": "./dist/glow-tile.d.ts",
+      "import": "./dist/glow-tile.js"
     }
   },
   "scripts": {

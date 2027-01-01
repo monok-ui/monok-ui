@@ -65,6 +65,7 @@ const coreFiles = [
   'bars.css',
   'tab-bar-shapes.css',
   'surfaces.css',
+  'media.css',
   'extras.css',
 ];
 

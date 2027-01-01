@@ -145,6 +145,9 @@ importers:
       '@monok-ui/design-liquid-glass':
         specifier: workspace:*
         version: link:../../design-packs/liquid-glass
+      '@monok-ui/design-nocturne':
+        specifier: workspace:*
+        version: link:../../design-packs/nocturne
       '@monok-ui/design-sculpted-solid':
         specifier: workspace:*
         version: link:../../design-packs/sculpted-solid

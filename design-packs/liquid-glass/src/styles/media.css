@@ -1,0 +1,660 @@
+@layer monok.components {
+  /* Waveform */
+
+  [data-mk-design="glass"] [data-scope="waveform"][data-part="root"] {
+    position: relative;
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: var(--mk-waveform-height, 48px);
+    cursor: pointer;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  [data-mk-design="glass"] [data-scope="waveform"][data-part="bars"] {
+    position: absolute;
+    inset: 0;
+    display: block;
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: 100%;
+    margin: 0;
+    overflow: visible;
+    fill: none;
+    stroke-width: 2.5px;
+    stroke-linecap: round;
+  }
+
+  [data-mk-design="glass"] [data-scope="waveform"][data-part="bars"][data-kind="rest"] {
+    stroke: var(--mk-glass-fg-muted);
+    opacity: 0.45;
+  }
+
+  [data-mk-design="glass"] [data-scope="waveform"][data-part="bars"][data-kind="played"] {
+    stroke: var(--mk-glass-accent);
+    clip-path: inset(-4px calc(100% - var(--mk-waveform-played, 0%)) -4px -4px);
+  }
+
+  [data-mk-design="glass"] [data-scope="waveform"][data-part="input"] {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: none;
+    block-size: 100%;
+    min-block-size: 0;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  [data-mk-design="glass"] [data-scope="waveform"][data-part="ring"] {
+    position: absolute;
+    inset: -4px;
+    border-radius: 8px;
+    pointer-events: none;
+  }
+
+  [data-mk-design="glass"] [data-scope="waveform"][data-part="root"]:not([data-pressed]) [data-part="input"]:focus-visible + [data-part="ring"] {
+    outline: 2px solid var(--mk-glass-accent);
+    box-shadow: 0 0 0 4px var(--mk-glass-canvas);
+  }
+
+  [data-mk-design="glass"] [data-scope="waveform"][data-part="root"][data-disabled] {
+    cursor: default;
+  }
+
+  [data-mk-design="glass"] [data-scope="waveform"][data-part="root"][data-disabled] [data-part="bars"][data-kind="rest"] {
+    opacity: 0.25;
+  }
+
+  /* PlayerCard */
+
+  [data-mk-design="glass"] [data-scope="player-card"][data-part="root"] {
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: 600px;
+    font-family: var(--mk-glass-font-sans);
+    line-height: 1.3;
+  }
+
+  [data-mk-design="glass"] [data-scope="player-card"][data-part="root"]::before {
+    content: "";
+    display: grid;
+    grid-template-columns: minmax(0, 320px);
+  }
+
+  [data-mk-design="glass"] [data-scope="player-card"][data-part="frame"] {
+    container-type: inline-size;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  [data-mk-design="glass"] [data-scope="player-card"][data-part="panel"] {
+    position: relative;
+    box-sizing: border-box;
+    display: grid;
+    gap: 20px;
+    padding: 12px;
+    border-radius: var(--mk-glass-radius-panel);
+    background: var(--mk-glass-surface);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    backdrop-filter: blur(22px) saturate(160%);
+    box-shadow: var(--mk-glass-rim), var(--mk-glass-shadow-panel);
+    color: var(--mk-glass-fg-primary);
+  }
+
+  [data-mk-design="glass"] [data-scope="player-card"][data-part="cover"] {
+    overflow: hidden;
+    aspect-ratio: 1;
+    border-radius: var(--mk-glass-radius-inner);
+    background: var(--mk-glass-well);
+  }
+
+  [data-mk-design="glass"] [data-scope="player-card"][data-part="cover"] > * {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    object-fit: cover;
+  }
+
+  [data-mk-design="glass"] [data-scope="player-card"][data-part="body"] {
+    display: grid;
+    align-content: center;
+    gap: 16px;
+    min-inline-size: 0;
+    padding-block: 0 12px;
+    padding-inline: 12px;
+  }
+
+  [data-mk-design="glass"] [data-scope="player-card"][data-part="text"] {
+    min-inline-size: 0;
+  }
+
+  [data-mk-design="glass"] [data-scope="player-card"]:is([data-part="eyebrow"], [data-part="title"], [data-part="subtitle"]) {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: inherit;
+    text-align: start;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  [data-mk-design="glass"] [data-scope="player-card"][data-part="eyebrow"] {
+    margin-block-end: 8px;
+    color: var(--mk-glass-fg-secondary);
+    font-size: var(--mk-glass-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  [data-mk-design="glass"] [data-scope="player-card"][data-part="title"] {
+    color: inherit;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  [data-mk-design="glass"] [data-scope="player-card"][data-part="subtitle"] {
+    margin-block-start: 4px;
+    color: var(--mk-glass-fg-secondary);
+    font-size: var(--mk-glass-text-md);
+  }
+
+  [data-mk-design="glass"] [data-scope="player-card"][data-part="times"] {
+    display: flex;
+    justify-content: space-between;
+    margin-block-start: 6px;
+    color: var(--mk-glass-fg-secondary);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  [data-mk-design="glass"] [data-scope="player-card"][data-part="controls"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  [data-mk-design="glass"] [data-scope="player-card"]:is([data-part="skip"], [data-part="play"]) {
+    display: grid;
+    place-items: center;
+    flex: none;
+    box-sizing: border-box;
+    inline-size: 44px;
+    block-size: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--mk-glass-fg-primary);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      transform var(--mk-glass-spring-press-dur, 220ms) var(--mk-glass-spring-press, ease),
+      background-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+
+  [data-mk-design="glass"] [data-scope="player-card"][data-part="play"] {
+    inline-size: 52px;
+    block-size: 52px;
+    background: linear-gradient(180deg, var(--mk-glass-action-top), var(--mk-glass-action-bottom));
+    box-shadow: var(--mk-glass-rim), var(--mk-glass-shadow-glass);
+    color: var(--mk-glass-action-foreground);
+  }
+
+  [data-mk-design="glass"] [data-scope="player-card"]:is([data-part="skip"], [data-part="play"]) > svg {
+    display: block;
+    inline-size: 20px;
+    block-size: 20px;
+    margin: 0;
+    fill: currentColor;
+    stroke: none;
+  }
+
+  @media (hover: hover) {
+    [data-mk-design="glass"] [data-scope="player-card"][data-part="play"]:hover {
+      transform: scale(1.05);
+    }
+
+    [data-mk-design="glass"] [data-scope="player-card"][data-part="skip"]:hover {
+      background: var(--mk-glass-well);
+      transform: scale(1.06);
+    }
+  }
+
+  [data-mk-design="glass"] [data-scope="player-card"]:is([data-part="skip"], [data-part="play"]):active {
+    transform: scale(0.95);
+  }
+
+  [data-mk-design="glass"] [data-scope="player-card"]:is([data-part="skip"], [data-part="play"]):focus-visible {
+    outline: 2px solid var(--mk-glass-accent);
+    outline-offset: 2px;
+  }
+
+  @container (min-width: 480px) {
+    [data-mk-design="glass"] [data-scope="player-card"][data-part="panel"] {
+      grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    [data-mk-design="glass"] [data-scope="player-card"][data-part="body"] {
+      padding-block: 4px;
+      padding-inline: 12px 16px;
+    }
+  }
+
+  @container (max-width: 259.98px) {
+    [data-mk-design="glass"] [data-scope="player-card"][data-part="panel"] {
+      padding: 8px;
+      border-radius: var(--mk-glass-radius-card);
+    }
+
+    [data-mk-design="glass"] [data-scope="player-card"][data-part="body"] {
+      position: absolute;
+      inset-block: auto 8px;
+      inset-inline: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-block: 28px 10px;
+      padding-inline: 12px 10px;
+      border-radius: 0 0 var(--mk-glass-radius-inner) var(--mk-glass-radius-inner);
+      background: linear-gradient(transparent, rgb(12 12 16 / 0.8) 28px);
+      color: #ffffff;
+    }
+
+    [data-mk-design="glass"] [data-scope="player-card"]:is([data-part="eyebrow"], [data-part="seek"], [data-part="skip"]) {
+      display: none;
+    }
+
+    [data-mk-design="glass"] [data-scope="player-card"][data-part="title"] {
+      font-size: 16px;
+      letter-spacing: 0;
+    }
+
+    [data-mk-design="glass"] [data-scope="player-card"][data-part="subtitle"] {
+      margin-block-start: 0;
+      color: #e4e6ec;
+      font-size: 12px;
+    }
+
+    [data-mk-design="glass"] [data-scope="player-card"][data-part="play"] {
+      inline-size: 40px;
+      block-size: 40px;
+      background: #ffffff;
+      box-shadow: none;
+      color: #111318;
+    }
+
+    [data-mk-design="glass"] [data-scope="player-card"][data-part="play"]:focus-visible {
+      outline-color: #ffffff;
+      box-shadow: 0 0 0 2px #111318, 0 0 0 6px #111318;
+    }
+  }
+
+  /* TrackList */
+
+  [data-mk-design="glass"] [data-scope="track-list"][data-part="root"] {
+    display: grid;
+    gap: var(--mk-track-list-gap, 8px);
+    inline-size: 100%;
+    max-inline-size: 480px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--mk-glass-font-sans);
+    line-height: 1.35;
+  }
+
+  [data-mk-design="glass"] [data-scope="track-list"][data-part="item"] {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  [data-mk-design="glass"] [data-scope="track-list"][data-part="row"] {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 72px;
+    margin: 0;
+    padding-block: 9px;
+    padding-inline: 9px 20px;
+    border: 0;
+    border-radius: var(--mk-glass-radius-row);
+    background: var(--mk-glass-content);
+    box-shadow: 0 0 0 0.5px var(--mk-glass-border);
+    color: var(--mk-glass-fg-primary);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  [data-mk-design="glass"] [data-scope="track-list"][data-part="row"][aria-current="true"] {
+    background: var(--mk-glass-surface);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
+    box-shadow: var(--mk-glass-rim), 0 0 0 1px var(--mk-glass-accent);
+  }
+
+  @media (hover: hover) {
+    [data-mk-design="glass"] [data-scope="track-list"][data-part="row"]:hover:not([aria-current="true"]) {
+      background: var(--mk-glass-well);
+    }
+  }
+
+  [data-mk-design="glass"] [data-scope="track-list"][data-part="row"]:focus-visible {
+    outline: 2px solid var(--mk-glass-accent);
+    box-shadow: 0 0 0 4px var(--mk-glass-canvas);
+  }
+
+  [data-mk-design="glass"] [data-scope="track-list"][data-part="cover"] {
+    flex: none;
+    overflow: hidden;
+    inline-size: 52px;
+    block-size: 52px;
+    border-radius: 12px;
+    background: var(--mk-glass-well);
+  }
+
+  [data-mk-design="glass"] [data-scope="track-list"][data-part="cover"] > * {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  [data-mk-design="glass"] [data-scope="track-list"][data-part="text"] {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  [data-mk-design="glass"] [data-scope="track-list"]:is([data-part="title"], [data-part="artist"]) {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  [data-mk-design="glass"] [data-scope="track-list"][data-part="title"] {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  [data-mk-design="glass"] [data-scope="track-list"]:is([data-part="artist"], [data-part="time"]) {
+    color: var(--mk-glass-fg-secondary);
+    font-size: 13px;
+  }
+
+  [data-mk-design="glass"] [data-scope="track-list"][data-part="time"] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  [data-mk-design="glass"] [data-scope="track-list"][data-part="mark"] {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 20px;
+    block-size: 20px;
+    color: var(--mk-glass-fg-secondary);
+  }
+
+  [data-mk-design="glass"] [data-scope="track-list"][data-part="mark"] > svg {
+    display: block;
+    inline-size: 20px;
+    block-size: 20px;
+    fill: currentColor;
+    stroke: none;
+  }
+
+  [data-mk-design="glass"] [data-scope="track-list"][data-part="bars"] {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2px;
+    stroke-linecap: round;
+  }
+
+  [data-mk-design="glass"] [data-scope="track-list"][data-part="row"][aria-current="true"] [data-part="mark"] {
+    color: var(--mk-glass-action-text);
+  }
+
+  [data-mk-design="glass"] [data-scope="track-list"][data-part="mark"][data-moving] path {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: mk-glass-track-bar 900ms ease-in-out infinite alternate;
+  }
+
+  [data-mk-design="glass"] [data-scope="track-list"][data-part="mark"][data-moving] path:nth-child(2n) {
+    animation-duration: 640ms;
+    animation-delay: -300ms;
+  }
+
+  [data-mk-design="glass"] [data-scope="track-list"][data-part="mark"][data-moving] path:nth-child(3) {
+    animation-duration: 760ms;
+    animation-delay: -520ms;
+  }
+
+  @keyframes mk-glass-track-bar {
+    from {
+      transform: scaleY(0.35);
+    }
+  }
+
+  [data-mk-design="glass"] [data-scope="track-list"][data-part="hidden"] {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* GlowTile */
+
+  [data-mk-design="glass"] [data-scope="glow-tile"][data-part="root"] {
+    --mk-glow-tile-light: var(--mk-glass-accent);
+    --mk-glow-tile-ring: 0 0 transparent;
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--mk-glow-tile-size, 72px);
+    aspect-ratio: 1;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 29%;
+    background: var(--mk-glass-surface);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: var(--mk-glow-tile-ring), var(--mk-glass-rim), var(--mk-glass-shadow-glass);
+    color: var(--mk-glass-fg-primary);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      transform var(--mk-glass-spring-glide-dur, 320ms) var(--mk-glass-spring-glide, ease),
+      box-shadow var(--mk-glass-spring-glide-dur, 320ms) var(--mk-glass-spring-glide, ease);
+  }
+
+  [data-mk-design="glass"] [data-scope="glow-tile"][data-part="root"] > svg {
+    inline-size: 38%;
+    block-size: 38%;
+    margin: 0;
+  }
+
+  [data-mk-design="glass"] [data-scope="glow-tile"][data-part="root"]::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      radial-gradient(56% 44% at 36% 106%, color-mix(in srgb, var(--mk-glow-tile-light) 46%, transparent), transparent),
+      radial-gradient(52% 46% at 96% 4%, color-mix(in srgb, var(--mk-glow-tile-light) 26%, transparent), transparent);
+    opacity: 0.7;
+    transition: opacity 220ms ease;
+  }
+
+  [data-mk-design="glass"] [data-scope="glow-tile"][data-part="root"][aria-pressed="true"] {
+    box-shadow: var(--mk-glow-tile-ring), 0 0 0 1.5px var(--mk-glass-fg-primary), var(--mk-glass-shadow-glass);
+  }
+
+  [data-mk-design="glass"] [data-scope="glow-tile"][data-part="root"][aria-pressed="true"]::before {
+    opacity: 1;
+  }
+
+  @media (hover: hover) {
+    [data-mk-design="glass"] [data-scope="glow-tile"][data-part="root"]:hover:enabled {
+      transform: translateY(-5px) scale(1.06);
+      box-shadow:
+        var(--mk-glow-tile-ring),
+        var(--mk-glass-rim),
+        var(--mk-glass-shadow-panel),
+        0 12px 32px -6px color-mix(in srgb, var(--mk-glow-tile-light) 42%, transparent);
+    }
+
+    [data-mk-design="glass"] [data-scope="glow-tile"][data-part="root"]:hover:enabled::before {
+      opacity: 1;
+    }
+  }
+
+  [data-mk-design="glass"] [data-scope="glow-tile"][data-part="root"]:active:enabled {
+    transform: scale(0.96);
+  }
+
+  [data-mk-design="glass"] [data-scope="glow-tile"][data-part="root"]:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  [data-mk-design="glass"] [data-scope="glow-tile"][data-part="root"]:focus-visible {
+    --mk-glow-tile-ring: 0 0 0 4px var(--mk-glass-canvas);
+    outline: 2px solid var(--mk-glass-accent);
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    [data-mk-design="glass"] [data-scope="player-card"][data-part="panel"],
+    [data-mk-design="glass"] [data-scope="track-list"][data-part="row"][aria-current="true"],
+    [data-mk-design="glass"] [data-scope="glow-tile"][data-part="root"] {
+      background: var(--mk-glass-solid-fallback-bg);
+      border: 1px solid var(--mk-glass-solid-fallback-border);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    [data-mk-design="glass"] [data-scope="player-card"][data-part="panel"],
+    [data-mk-design="glass"] [data-scope="track-list"][data-part="row"][aria-current="true"],
+    [data-mk-design="glass"] [data-scope="glow-tile"][data-part="root"] {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      background: var(--mk-glass-reduced-bg);
+      border: 1px solid var(--mk-glass-reduced-border);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-mk-design="glass"] [data-scope="player-card"]:is([data-part="skip"], [data-part="play"]),
+    [data-mk-design="glass"] [data-scope="track-list"][data-part="row"],
+    [data-mk-design="glass"] [data-scope="glow-tile"][data-part="root"],
+    [data-mk-design="glass"] [data-scope="glow-tile"][data-part="root"]::before {
+      transition: none;
+    }
+
+    [data-mk-design="glass"] [data-scope="player-card"]:is([data-part="skip"], [data-part="play"]):is(:hover, :active),
+    [data-mk-design="glass"] [data-scope="glow-tile"][data-part="root"]:is(:hover, :active):enabled {
+      transform: none;
+    }
+
+    [data-mk-design="glass"] [data-scope="track-list"][data-part="mark"][data-moving] path {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-mk-design="glass"] [data-scope="player-card"][data-part="panel"],
+    [data-mk-design="glass"] [data-scope="track-list"][data-part="row"][aria-current="true"],
+    [data-mk-design="glass"] [data-scope="glow-tile"][data-part="root"] {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      box-shadow: none;
+    }
+
+    [data-mk-design="glass"] [data-scope="waveform"][data-part="bars"][data-kind="rest"] {
+      stroke: GrayText;
+      opacity: 1;
+    }
+
+    [data-mk-design="glass"] [data-scope="waveform"][data-part="bars"][data-kind="played"] {
+      stroke: Highlight;
+    }
+
+    [data-mk-design="glass"] [data-scope="player-card"][data-part="panel"] {
+      border: 1px solid CanvasText;
+    }
+
+    [data-mk-design="glass"] [data-scope="player-card"][data-part="body"] {
+      background: Canvas;
+    }
+
+    [data-mk-design="glass"] [data-scope="player-card"][data-part="play"] {
+      border: 1px solid ButtonText;
+    }
+
+    [data-mk-design="glass"] [data-scope="track-list"][data-part="row"] {
+      border: 1px solid ButtonText;
+    }
+
+    [data-mk-design="glass"] [data-scope="track-list"][data-part="row"][aria-current="true"] {
+      forced-color-adjust: none;
+      border: 1px solid Highlight;
+      background: Highlight;
+      color: HighlightText;
+    }
+
+    [data-mk-design="glass"] [data-scope="track-list"][data-part="row"][aria-current="true"] :is([data-part="artist"], [data-part="time"], [data-part="mark"]) {
+      color: inherit;
+    }
+
+    [data-mk-design="glass"] [data-scope="glow-tile"][data-part="root"] {
+      border: 1px solid ButtonText;
+    }
+
+    [data-mk-design="glass"] [data-scope="glow-tile"][data-part="root"]::before {
+      display: none;
+    }
+
+    [data-mk-design="glass"] [data-scope="glow-tile"][data-part="root"][aria-pressed="true"] {
+      border: 3px solid Highlight;
+    }
+
+    [data-mk-design="glass"] [data-scope="glow-tile"][data-part="root"]:disabled {
+      border-color: GrayText;
+      color: GrayText;
+      opacity: 1;
+    }
+  }
+}

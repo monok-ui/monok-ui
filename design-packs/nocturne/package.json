@@ -12,7 +12,8 @@
     "./tokens.css": "./dist/tokens.web.css",
     "./tokens.json": "./dist/tokens.native.json",
     "./button.css": "./dist/button.css",
-    "./dock.css": "./dist/dock.css"
+    "./dock.css": "./dist/dock.css",
+    "./media.css": "./dist/media.css"
   },
   "scripts": {
     "build": "tsx scripts/build.ts"

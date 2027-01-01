@@ -1,8 +1,6 @@
 'use client';
 
 import * as React from 'react';
-import './nocturne.css';
-import './glow-tile.css';
 
 export interface GlowTileProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'aria-label'> {
   /** Name of the action, for screen readers. */
@@ -24,7 +22,9 @@ export const GlowTile = React.forwardRef<HTMLButtonElement, GlowTileProps>(funct
       ref={ref}
       type={type}
       aria-label={label}
-      className={['mk-glow-tile', className].filter(Boolean).join(' ')}
+      data-scope="glow-tile"
+      data-part="root"
+      className={className}
       style={glow ? ({ '--mk-glow-tile-light': glow, ...style } as React.CSSProperties) : style}
     >
       {children}

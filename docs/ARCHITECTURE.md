@@ -12,16 +12,17 @@ Dependency direction strictly points inward: **Marketplace knows Components → 
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────┐
-│  Layer 6 · Monok Marketplace (Independent Lightweight Static/Edge Site)    │
-│  Discovery · Live Previews · Design/Platform Filters · GitHub Requests     │
+│  Layer 6 · Monok Market (Unified Static/Edge Docs & Catalog Site)          │
+│  Discovery · Live Previews · Global Design Style & Platform Switchers      │
 │  Independent Verification Badges (Community / Verified / Curated / Official)│
 ├────────────────────────────────────────────────────────────────────────────┤
 │  Layer 5 · AI-Native Distribution (@monok-ui/mcp + Official Agent Skills)  │
 │  MCP search/inspect/install-plan tools · llms.txt · monok-use / monok-author│
 ├────────────────────────────────────────────────────────────────────────────┤
 │  Layer 4 · Monok Registry & CLI (@monok-ui/cli + registry-schema)          │
-│  monok.manifest.json · monok.json · monok.lock (SHA-256 3-way merge)       │
-│  Distribution types: source | package | uni-module (0 install scripts)     │
+│  monok.manifest.json · monok.json · monok.lock                             │
+│  Package-only UI distribution (package | uni-module; 0 install scripts,    │
+│  no shadcn-style source copying into consumer apps)                        │
 ├────────────────────────────────────────────────────────────────────────────┤
 │  Layer 3 · Component Implementations & Design Packs (Open / Pluggable)     │
 │  Each Design Pack owns its tokens (--mk-<design>-*), Material Primitives,  │
@@ -49,7 +50,7 @@ Dependency direction strictly points inward: **Marketplace knows Components → 
 | **Behavior Contract** | Required interaction, keyboard & a11y semantics (optional for novel community widgets) | `@monok/button@1`, `@monok/dialog@1` |
 | **Design Pack** | Cohesive visual language, scoped tokens, motion rules & **Material Primitives** | `@monok/sculpted-solid` (`crisp / matte / warm`), `@monok/liquid-glass`, `@monok/editorial` |
 | **Implementation** | Concrete `(Component × Design Pack × Target)` realization | `rn-ios` Liquid Glass Button |
-| **Artifact** | Installable payload (`source` \| `package` \| `uni-module`) | TSX source, Vue SFC, npm micro-package, `uni_modules` |
+| **Artifact** | Installable payload (`package` \| `uni-module`; native OS libraries may reference native source) | npm framework/design package, `uni_modules` |
 | **Verification Record** | Independent marketplace evidence bound to `(artifactId, version, integrity, target)` | `Verified`, `Curated` |
 
 ---

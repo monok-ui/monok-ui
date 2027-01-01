@@ -1,9 +1,13 @@
 'use client';
 
 import * as React from 'react';
-import { formatTime } from './format-time';
-import './nocturne.css';
-import './waveform.css';
+import {
+  WAVEFORM_KEY_STEPS,
+  WAVEFORM_TOUCH_SLOP,
+  buildWaveformPath,
+  clampMediaValue,
+  formatMediaTime,
+} from '@monok-ui/dom';
 
 export interface WaveformProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children' | 'defaultValue' | 'dir' | 'onChange'> {
@@ -23,12 +27,6 @@ export interface WaveformProps
   disabled?: boolean;
 }
 
-const keySteps: Record<string, number> = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 6, PageDown: -6 };
-/** How far a finger moves before its direction counts: sideways seeks, up or down scrolls the page. */
-const touchSlop = 6;
-
-const clamp = (value: number, max: number) => (Number.isFinite(value) ? Math.min(Math.max(value, 0), max) : 0);
-
 /** Runs the handler of the app first, which can stop ours with `preventDefault`. */
 const chain =
   <E extends React.SyntheticEvent>(theirs: ((event: E) => void) | undefined, ours: (event: E) => void) =>
@@ -38,8 +36,7 @@ const chain =
   };
 
 /**
- * A seek bar drawn as the sound itself. `ref` is the range input inside. It has no background of its own:
- * its colors are for a dark one, or for a light one inside `data-mk-design="nocturne" data-mk-mode="light"`.
+ * A seek bar drawn as the sound itself. `ref` is the range input inside.
  */
 export const Waveform = React.forwardRef<HTMLInputElement, WaveformProps>(function Waveform(
   {
@@ -48,7 +45,7 @@ export const Waveform = React.forwardRef<HTMLInputElement, WaveformProps>(functi
     duration,
     onSeek,
     step = 5,
-    formatValueText = (position, length) => `${formatTime(position)} of ${formatTime(length)}`,
+    formatValueText = (position, length) => `${formatMediaTime(position)} of ${formatMediaTime(length)}`,
     disabled = false,
     className,
     style,
@@ -75,18 +72,9 @@ export const Waveform = React.forwardRef<HTMLInputElement, WaveformProps>(functi
   React.useImperativeHandle(ref, () => inputRef.current!, []);
 
   const length = Number.isFinite(duration) && duration > 0 ? duration : 0;
-  const position = clamp(value, length);
+  const position = clampMediaValue(value, length);
   const blocked = disabled || length === 0;
-  const bars = React.useMemo(
-    () =>
-      peaks
-        .map((peak, index) => {
-          const half = Math.max(clamp(peak, 1), 0.05) * 47;
-          return `M${index + 0.5} ${(50 - half).toFixed(1)}V${(50 + half).toFixed(1)}`;
-        })
-        .join(''),
-    [peaks]
-  );
+  const bars = React.useMemo(() => buildWaveformPath(peaks), [peaks]);
 
   const seek = (event: React.PointerEvent<HTMLDivElement>) => {
     if (drag.current && !drag.current.seeking) {
@@ -95,10 +83,18 @@ export const Waveform = React.forwardRef<HTMLInputElement, WaveformProps>(functi
       inputRef.current?.focus({ preventScroll: true });
     }
     const box = event.currentTarget.getBoundingClientRect();
-    if (box.width > 0) onSeek?.(clamp((event.clientX - box.left) / box.width, 1) * length);
+    if (box.width > 0) onSeek?.(clampMediaValue((event.clientX - box.left) / box.width, 1) * length);
   };
-  const drawing = (part: string) => (
-    <svg className={`mk-waveform__bars mk-waveform__bars--${part}`} viewBox={`0 0 ${Math.max(peaks.length, 1)} 100`} preserveAspectRatio="none" aria-hidden="true">
+
+  const drawing = (kind: 'rest' | 'played') => (
+    <svg
+      data-scope="waveform"
+      data-part="bars"
+      data-kind={kind}
+      viewBox={`0 0 ${Math.max(peaks.length, 1)} 100`}
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
       <path d={bars} vectorEffect="non-scaling-stroke" />
     </svg>
   );
@@ -109,9 +105,11 @@ export const Waveform = React.forwardRef<HTMLInputElement, WaveformProps>(functi
     <div
       {...rest}
       dir="ltr"
-      className={['mk-waveform', className].filter(Boolean).join(' ')}
+      data-scope="waveform"
+      data-part="root"
       data-disabled={blocked ? '' : undefined}
       data-pressed={pressed ? '' : undefined}
+      className={className}
       style={{ '--mk-waveform-played': `${length ? (position / length) * 100 : 0}%`, ...style } as React.CSSProperties}
       onMouseDown={chain(onMouseDown, (event) => event.preventDefault())}
       onPointerDown={chain(onPointerDown, (event) => {
@@ -133,7 +131,7 @@ export const Waveform = React.forwardRef<HTMLInputElement, WaveformProps>(functi
         if (!start.seeking) {
           const sideways = Math.abs(event.clientX - start.x);
           const upOrDown = Math.abs(event.clientY - start.y);
-          if (Math.max(sideways, upOrDown) < touchSlop) return;
+          if (Math.max(sideways, upOrDown) < WAVEFORM_TOUCH_SLOP) return;
           // A slanted swipe that goes more up or down than sideways is meant for the page.
           if (upOrDown >= sideways) {
             drag.current = null;
@@ -152,22 +150,23 @@ export const Waveform = React.forwardRef<HTMLInputElement, WaveformProps>(functi
         if (start?.pointerId !== event.pointerId) return;
         drag.current = null;
         // The browser took the gesture over, for example to scroll. Go back to where it started.
-        if (start.seeking && !blocked) onSeek?.(clamp(start.from, length));
+        if (start.seeking && !blocked) onSeek?.(clampMediaValue(start.from, length));
       })}
       onBlur={chain(onBlur, () => setPressed(false))}
       onKeyDown={chain(onKeyDown, (event) => {
         setPressed(false);
-        const steps = keySteps[event.key];
+        const steps = WAVEFORM_KEY_STEPS[event.key];
         if (steps === undefined || blocked) return;
         event.preventDefault();
-        onSeek?.(clamp(position + steps * step, length));
+        onSeek?.(clampMediaValue(position + steps * step, length));
       })}
     >
       {drawing('rest')}
       {drawing('played')}
       <input
         ref={inputRef}
-        className="mk-waveform__input"
+        data-scope="waveform"
+        data-part="input"
         type="range"
         id={id}
         tabIndex={tabIndex}
@@ -180,9 +179,9 @@ export const Waveform = React.forwardRef<HTMLInputElement, WaveformProps>(functi
         aria-labelledby={labelledBy}
         aria-describedby={describedBy}
         aria-valuetext={formatValueText(position, length)}
-        onChange={(event) => onSeek?.(clamp(Number(event.target.value), length))}
+        onChange={(event) => onSeek?.(clampMediaValue(Number(event.target.value), length))}
       />
-      <span className="mk-waveform__ring" aria-hidden="true" />
+      <span data-scope="waveform" data-part="ring" aria-hidden="true" />
     </div>
   );
 });

@@ -4,6 +4,11 @@ All notable changes to **Monok UI** are recorded here chronologically.
 
 ## Unreleased (2026-12-26)
 
+### Unified Market, package-only UI distribution, and multi-design media components
+- **No shadcn-style source copying for UI components**: promoted `PlayerCard`, `Waveform`, `TrackList`, and `GlowTile` out of `registry/sources/nocturne/` into `@monok-ui/react`, `@monok-ui/vue`, and `@monok-ui/angular` using standard `data-scope`/`data-part` markup, removed `registry/sources/`, and converted all 4 component manifests to `distribution: "package"`.
+- **Multi-design styles (`media.css`)**: added scoped styles for `PlayerCard`, `Waveform`, `TrackList`, and `GlowTile` in `@monok-ui/design-sculpted-solid`, `@monok-ui/design-liquid-glass`, and `@monok-ui/design-nocturne`, so the exact same component switches cleanly across all three Design Packs (plus `color-scheme: light / dark` in Nocturne).
+- **Architecture & docs**: recorded the unified Market + package-only distribution decision in [`.agents/notes/implemented/architecture/2027-01-01-unified-market-package-distribution-and-style-switching.md`](.agents/notes/implemented/architecture/2027-01-01-unified-market-package-distribution-and-style-switching.md) and updated `AGENTS.md`, `docs/ARCHITECTURE.md`, and `docs/COMMUNITY_SUBMISSION_GUIDE.md`.
+
 ### Sculpted Solid high-contrast (`forced-colors`), `color-scheme`, and Web Component fixes
 - **High-contrast rules in `core.css`**: added `@media (forced-colors: active)` rules directly to all 18 Sculpted Solid core stylesheets that previously relied on `a11y-webview.css` (`field`, `button`, `input`, `checkbox`, `switch`, `popup`, `select`, `menu`, `dialog`, `tabs`, `toast`, `value-controls`, `picker-controls`, `actions`, `feedback`, `chat`, `lists`, `overlay-components`), so `core.css` and per-component CSS imports work in Windows High Contrast Mode without importing the full `index.css`. Cleaned redundant/unused rules in `a11y-webview.css` and added `forced-color-adjust: none` on `Highlight`-filled states so text backplates do not cover the highlight.
 - **`color-scheme` and reduced motion**: declared `color-scheme: light` / `dark` for `[data-mk-design="solid"]` in Sculpted Solid web tokens so native controls and plain links remain readable in dark mode; added `@media (prefers-reduced-motion: reduce)` to `select.css`.

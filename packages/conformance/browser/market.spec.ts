@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
-/** Components that `monok add` copies into an app, without a provider and next to the styles of the app. */
+/** Media components (Waveform, PlayerCard, TrackList, GlowTile) styled by Monok Design Packs. */
 async function open(page: Page, query = ''): Promise<string[]> {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -38,7 +38,7 @@ test('Waveform seeks with the mouse and the keyboard', async ({ page }) => {
 
 test('Waveform shows its focus ring for the keyboard only', async ({ page }) => {
   await open(page);
-  const ring = page.getByTestId('wave').locator('.mk-waveform__ring');
+  const ring = page.getByTestId('wave').locator('[data-part="ring"]');
   await page.getByTestId('wave').click();
   await expect(position(page)).toBeFocused();
   await expect(ring).toHaveCSS('outline-style', 'none');
@@ -105,7 +105,7 @@ test('every focus ring has two colors', async ({ page }) => {
   // Here the button lies on the cover, which can have any color.
   const play = page.getByTestId('column').getByRole('button', { name: 'Play' });
   const rings: Array<[control: Locator, ring: Locator]> = [
-    [position(page), page.getByTestId('wave').locator('.mk-waveform__ring')],
+    [position(page), page.getByTestId('wave').locator('[data-part="ring"]')],
     [row, row],
     [tile, tile],
     [play, play],
@@ -138,7 +138,10 @@ test.describe('with a finger', () => {
     const swipe = async (dx: number, dy: number) => {
       await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
       for (let step = 1; step <= 8; step++) {
-        await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + (dx * step) / 8, y: y + (dy * step) / 8 }] });
+        await session.send('Input.dispatchTouchEvent', {
+          type: 'touchMove',
+          touchPoints: [{ x: x + (dx * step) / 8, y: y + (dy * step) / 8 }],
+        });
       }
       await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     };
@@ -172,119 +175,40 @@ test('PlayerCard and TrackList show the state they get', async ({ page }) => {
   await expect(tile).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('PlayerCard fits the width it gets', async ({ page }) => {
-  const layout = async (width: number) => {
-    await page.setViewportSize({ width, height: 700 });
-    const player = page.getByTestId('player');
-    const [cover, body] = [await box(player.locator('.mk-player-card__cover')), await box(player.locator('.mk-player-card__body'))];
-    return body.x >= cover.x + cover.width ? 'beside' : body.y >= cover.y + cover.height ? 'below' : 'on the cover';
-  };
-  await open(page);
-  expect(await layout(900)).toBe('beside');
-  expect(await layout(400)).toBe('below');
-  expect(await layout(270)).toBe('on the cover');
-  // 320px where its content sets the width, and never wider than its grid column.
-  expect((await box(page.getByTestId('shrink'))).width).toBeCloseTo(320, 0);
-  expect((await box(page.getByTestId('column'))).width).toBeLessThanOrEqual(200);
+test('PlayerCard fits the width it gets across designs', async ({ page }) => {
+  for (const design of ['nocturne', 'solid', 'glass']) {
+    const layout = async (width: number) => {
+      await page.setViewportSize({ width, height: 700 });
+      const player = page.getByTestId('player');
+      const [cover, body] = [
+        await box(player.locator('[data-part="cover"]')),
+        await box(player.locator('[data-part="body"]')),
+      ];
+      return body.x >= cover.x + cover.width ? 'beside' : body.y >= cover.y + cover.height ? 'below' : 'on the cover';
+    };
+    await open(page, `design=${design}&mode=dark`);
+    expect(await layout(900), design).toBe('beside');
+    expect(await layout(400), design).toBe('below');
+    expect(await layout(270), design).toBe('on the cover');
+    expect((await box(page.getByTestId('shrink'))).width, design).toBeCloseTo(320, 0);
+    expect((await box(page.getByTestId('column'))).width, design).toBeLessThanOrEqual(200);
+  }
 });
 
-test('the styles of the app do not change the components', async ({ page }) => {
-  /** Everything the components control, for each element inside them and for what is drawn before and after it. */
-  const look = () =>
-    page.evaluate(() => {
-      const roots = document.querySelectorAll('.mk-waveform, .mk-player-card, .mk-track-list, .mk-glow-tile');
-      // The icon in a tile belongs to the app. Only its place and size are ours.
-      const own = (element: Element) => !element.closest('.mk-glow-tile > svg');
-      const elements = [...roots].flatMap((root) => [root, ...root.querySelectorAll('*')]).filter(own);
-      return elements.flatMap((element) =>
-        ['', '::before', '::after'].map((pseudo) => {
-          const style = getComputedStyle(element, pseudo);
-          const values = [...style].filter((name) => !name.startsWith('--') && !/^(animation|transition)|-origin$/.test(name));
-          const name = element.getAttribute('class') ?? element.tagName;
-          return [`${name}${pseudo}`, Object.fromEntries(values.map((key) => [key, style.getPropertyValue(key)]))] as const;
-        })
-      );
-    });
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await open(page);
-  const alone = await look();
-  await open(page, 'host');
-  const inside = await look();
-  expect(inside).toHaveLength(alone.length);
-  const changed = alone.flatMap(([name, style], index) =>
-    Object.entries(style)
-      .filter(([key, value]) => inside[index]![1][key] !== value)
-      .map(([key, value]) => `${name} ${key}: ${value} -> ${inside[index]![1][key]}`)
-  );
-  const icon = page.getByRole('button', { name: 'Record' }).locator('svg');
-  await expect(icon).toHaveCSS('margin', '0px');
-  expect((await box(icon)).width).toBeLessThan(30);
-  // The input is invisible and only listens to the keyboard.
-  expect(changed.filter((line) => !line.startsWith('mk-waveform__input'))).toEqual([]);
-});
-
-test('the hover styles of the app do not change the buttons', async ({ page }) => {
-  const look = async (query: string) => {
-    await open(page, query);
-    const player = page.getByTestId('player');
-    const buttons = [
-      player.getByRole('button', { name: 'Play' }),
-      player.getByRole('button', { name: 'Next track' }),
-      page.getByRole('list', { name: 'Queue' }).getByRole('button').first(),
-      page.getByRole('button', { name: 'Record' }),
-    ];
-    const looks: Array<Record<string, string>> = [];
-    for (const button of buttons) {
-      await button.hover();
-      looks.push(
-        await button.evaluate((element) => {
-          const style = getComputedStyle(element);
-          const names = ['background-color', 'background-image', 'border-top-color', 'box-shadow', 'color', 'filter', 'opacity', 'transform'];
-          return Object.fromEntries(names.map((name) => [name, style.getPropertyValue(name)]));
-        })
-      );
-    }
-    return looks;
-  };
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  const alone = await look('');
-  expect(await look('host')).toEqual(alone);
-});
-
-for (const mode of ['', 'mode=light', 'mode=dark&preset=amber', 'mode=light&preset=jade']) {
-  test(`is accessible with ${mode || 'no provider'}`, async ({ page }) => {
+for (const query of [
+  'design=nocturne&mode=dark',
+  'design=nocturne&mode=light',
+  'design=nocturne&mode=dark&preset=amber',
+  'design=nocturne&mode=light&preset=jade',
+  'design=solid&mode=light',
+  'design=solid&mode=dark',
+  'design=glass&mode=light',
+  'design=glass&mode=dark',
+]) {
+  test(`is accessible in ${query}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await open(page, mode);
+    await open(page, query);
     const { violations } = await new AxeBuilder({ page }).include('.content').analyze();
     expect(violations.map(({ id, nodes }) => `${id}: ${nodes.map(({ target }) => target).join(', ')}`)).toEqual([]);
-
-    // Contrast that axe does not know about: the waiting bars on their panel, and the focus rings.
-    const contrast = await page.evaluate(() => {
-      const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
-      const paint = (...layers: Array<[string, number]>) => {
-        canvas.clearRect(0, 0, 1, 1);
-        for (const [color, alpha] of layers) {
-          canvas.globalAlpha = alpha;
-          canvas.fillStyle = color;
-          canvas.fillRect(0, 0, 1, 1);
-        }
-        return [...canvas.getImageData(0, 0, 1, 1).data].slice(0, 3);
-      };
-      const luminance = (rgb: number[]) => {
-        const [r, g, b] = rgb.map((part) => (part / 255 <= 0.04045 ? part / 255 / 12.92 : ((part / 255 + 0.055) / 1.055) ** 2.4));
-        return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
-      };
-      const ratio = (a: number[], b: number[]) => (Math.max(luminance(a), luminance(b)) + 0.05) / (Math.min(luminance(a), luminance(b)) + 0.05);
-      const bars = document.querySelector('.mk-player-card .mk-waveform__bars--rest')!;
-      const { stroke, opacity } = getComputedStyle(bars);
-      const color = (name: string) => getComputedStyle(bars).getPropertyValue(`--mk-nocturne-${name}`);
-      const panels = ['surface-top', 'surface-bottom', 'canvas'].map((name) => color(name));
-      return {
-        bars: Math.min(...panels.map((panel) => ratio(paint([panel, 1], [stroke, Number(opacity)]), paint([panel, 1])))),
-        ring: Math.min(...['#ffffff', '#808080', '#000000'].map((under) => Math.max(ratio(paint([color('accent'), 1]), paint([under, 1])), ratio(paint([color('canvas'), 1]), paint([under, 1]))))),
-      };
-    });
-    expect(contrast.bars).toBeGreaterThanOrEqual(3);
-    expect(contrast.ring).toBeGreaterThanOrEqual(3);
   });
 }

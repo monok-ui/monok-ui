@@ -1,10 +1,8 @@
 'use client';
 
 import * as React from 'react';
-import { formatTime } from './format-time';
-import { PlayIcon } from './icons';
-import './nocturne.css';
-import './track-list.css';
+import { DEFAULT_TRACK_LIST_LABELS, formatMediaTime } from '@monok-ui/dom';
+import { PlayIcon } from './internal/audio-icons.js';
 
 export interface Track {
   /** Identifies the track. */
@@ -19,8 +17,6 @@ export interface Track {
   cover?: React.ReactNode;
 }
 
-const defaultLabels = { play: 'Play', pause: 'Pause' };
-
 export interface TrackListProps extends Omit<React.HTMLAttributes<HTMLUListElement>, 'children'> {
   /** Tracks in order. */
   tracks: readonly Track[];
@@ -31,7 +27,7 @@ export interface TrackListProps extends Omit<React.HTMLAttributes<HTMLUListEleme
   /** Called with the id of the pressed track. For the current one, play or pause it. */
   onTrackPress: (id: string) => void;
   /** Texts for screen readers in other languages: `play` and `pause`. */
-  labels?: Partial<typeof defaultLabels>;
+  labels?: Partial<typeof DEFAULT_TRACK_LIST_LABELS>;
 }
 
 /** Tracks to choose from, with moving bars on the one that plays. */
@@ -39,29 +35,42 @@ export const TrackList = React.forwardRef<HTMLUListElement, TrackListProps>(func
   { tracks, currentId, playing = false, onTrackPress, labels, className, ...rest },
   ref
 ) {
-  const text = { ...defaultLabels, ...labels };
+  const text = { ...DEFAULT_TRACK_LIST_LABELS, ...labels };
   return (
-    <ul {...rest} ref={ref} role="list" className={['mk-track-list', className].filter(Boolean).join(' ')}>
+    <ul {...rest} ref={ref} role="list" data-scope="track-list" data-part="root" className={className}>
       {tracks.map((track) => {
         const current = track.id === currentId;
         return (
-          <li key={track.id} className="mk-track-list__item">
+          <li key={track.id} data-scope="track-list" data-part="item">
             <button
               type="button"
-              className="mk-track-list__row"
+              data-scope="track-list"
+              data-part="row"
               aria-current={current ? 'true' : undefined}
               onClick={() => onTrackPress(track.id)}
             >
-              <span className="mk-track-list__hidden">{current && playing ? text.pause : text.play} </span>
-              {track.cover ? <span className="mk-track-list__cover">{track.cover}</span> : null}
-              <span className="mk-track-list__text">
-                <span className="mk-track-list__title">{track.title} </span>
-                <span className="mk-track-list__artist">{track.artist} </span>
+              <span data-scope="track-list" data-part="hidden">
+                {current && playing ? text.pause : text.play}{' '}
               </span>
-              <span className="mk-track-list__time">{formatTime(track.duration)}</span>
-              <span className="mk-track-list__mark" data-moving={current && playing ? '' : undefined}>
+              {track.cover ? (
+                <span data-scope="track-list" data-part="cover">
+                  {track.cover}
+                </span>
+              ) : null}
+              <span data-scope="track-list" data-part="text">
+                <span data-scope="track-list" data-part="title">
+                  {track.title}{' '}
+                </span>
+                <span data-scope="track-list" data-part="artist">
+                  {track.artist}{' '}
+                </span>
+              </span>
+              <span data-scope="track-list" data-part="time">
+                {formatMediaTime(track.duration)}
+              </span>
+              <span data-scope="track-list" data-part="mark" data-moving={current && playing ? '' : undefined}>
                 {current ? (
-                  <svg className="mk-track-list__bars" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+                  <svg data-scope="track-list" data-part="bars" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
                     <path d="M2 8v4" />
                     <path d="M6 5v10" />
                     <path d="M10 2v16" />

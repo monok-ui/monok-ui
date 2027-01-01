@@ -1,15 +1,10 @@
 # `@monok-ui/design-nocturne`
 
-Nocturne is a collection for media: graphite panels, thin lit edges and colored light (MIT, experimental). The look and the parts are described in [SPEC.md](./SPEC.md).
+Nocturne is a dark, zero-blur Design Pack for Monok UI: graphite panels, thin lit edges, and colored light (MIT, experimental). The look and parts are described in [SPEC.md](./SPEC.md).
 
-It comes in two forms:
+It styles shared Monok components—including `Button`, `FloatingDock`, `PlayerCard`, `Waveform`, `TrackList`, and `GlowTile`—through `[data-mk-design="nocturne"]` and `--mk-nocturne-*` tokens. All components are imported from standard framework packages (`@monok-ui/react`, `@monok-ui/vue`, `@monok-ui/angular`) with no source copying.
 
-- **This package** styles the shared `Button` and `FloatingDock`.
-- **`GlowTile`, `Waveform`, `PlayerCard` and `TrackList`** are copied into a React app with `monok add`. They need nothing but React and work next to other libraries. Their source is in [registry/sources/nocturne](../../registry/sources/nocturne/react-web/PlayerCard.tsx).
-
-Building this package also writes the variables those components share. After a change to `tokens.json`, update the hashes in their manifests.
-
-## This package
+## Design Pack Details
 
 - **Scope**: `data-mk-design="nocturne"`, variables `--mk-nocturne-*`
 - **Presets**: `azure` (default), `amber` and `jade`. They change only the color of the light. Each has a `dark` and a `light` mode
@@ -18,9 +13,10 @@ Building this package also writes the variables those components share. After a 
 - **Color**: used as light, never as a large fill, except for danger and success
 
 ```tsx
+import { Button, MonokProvider, PlayerCard } from '@monok-ui/react';
 import '@monok-ui/design-nocturne/index.css';
 
-<MonokProvider design="nocturne" preset="azure" mode="dark">
+<MonokProvider design="nocturne" preset="amber" mode="dark">
   <Button>Play</Button>
 </MonokProvider>
 ```

@@ -93,6 +93,10 @@ const ACCEPTED: Record<string, string[]> = {
   '@monok/solid-reorder-list': ACCEPTED_ON_WEB,
   '@monok/solid-color-well': ACCEPTED_ON_WEB,
   '@monok/solid-action-sheet': ACCEPTED_ON_WEB,
+  '@monok/player-card': ACCEPTED_ON_WEB,
+  '@monok/waveform': ACCEPTED_ON_WEB,
+  '@monok/track-list': ACCEPTED_ON_WEB,
+  '@monok/glow-tile': ACCEPTED_ON_WEB,
 };
 
 /** A range such as ^0.2.0 only covers 0.2.x, so it has to name the version this repository builds. */

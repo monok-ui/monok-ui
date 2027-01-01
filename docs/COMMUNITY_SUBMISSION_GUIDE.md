@@ -132,14 +132,14 @@ If you add a new manifest with `distribution: "package"`, also run [`scripts/ver
 
 ## 6. Example to Follow
 
-The Nocturne components show the expected quality. Start with [`waveform.manifest.json`](../registry/manifests/waveform.manifest.json) and its [source](../registry/sources/nocturne/react-web/Waveform.tsx):
+Start with [`waveform.manifest.json`](../registry/manifests/waveform.manifest.json), its React implementation ([`packages/react/src/waveform.tsx`](../packages/react/src/waveform.tsx)), and its styles across Design Packs ([`design-packs/sculpted-solid/src/styles/media.css`](../design-packs/sculpted-solid/src/styles/media.css), [`design-packs/liquid-glass/src/styles/media.css`](../design-packs/liquid-glass/src/styles/media.css), [`design-packs/nocturne/src/styles/media.css`](../design-packs/nocturne/src/styles/media.css)):
 
-- It has a look of its own and needs only React.
-- Its styles use their own class names, so it changes nothing else in the app.
-- It works with keyboard, touch and screen readers, and in forced colors.
+- Distributed as a package (`distribution: "package"`) using `data-scope`/`data-part`—never copied as raw source into consumer apps.
+- Styled independently by each Design Pack (`--mk-<design>-*`), with zero style leakage across packs.
+- Works with keyboard, touch, screen readers, reduced motion, and forced colors.
 - `useWhen` and `avoidWhen` say plainly when it fits and when it does not.
 
-What the market accepts is in the [proposal](../.agents/notes/proposed/architecture/2026-12-28-collections-and-component-market.md).
+See the architecture decision in [Unified Market, Package-Only UI Distribution, and Design Style Switching](../.agents/notes/implemented/architecture/2027-01-01-unified-market-package-distribution-and-style-switching.md).
 
 ## 7. Pull Request Checklist
 

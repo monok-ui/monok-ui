@@ -778,7 +778,7 @@ for (const interopFile of [
 for (const [packDir, expectedCount, allowHigher] of [
   ['sculpted-solid', 67, true],
   ['editorial', 57, false],
-  ['liquid-glass', 105, false],
+  ['liquid-glass', 106, false],
 ]) {
   const distPath = path.join(repoRoot, 'design-packs', packDir, 'dist');
   if (fs.existsSync(distPath)) {

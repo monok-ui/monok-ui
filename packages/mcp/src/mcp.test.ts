@@ -146,6 +146,6 @@ describe('@monok-ui/mcp', () => {
 
     const previewOnly = store.searchComponents({ maturity: 'preview' });
     // Only what passed the acceptance suite. scripts/verify-registry-exports.ts keeps the list.
-    expect(previewOnly.total).toBe(62);
+    expect(previewOnly.total).toBe(66);
   });
 });

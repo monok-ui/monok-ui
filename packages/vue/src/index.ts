@@ -10,6 +10,7 @@ export * from './wheel.js';
 export * from './chat.js';
 export * from './lists.js';
 export * from './extras.js';
+export * from './media.js';
 export * from './components.js';
 export * from './primitives.js';
 export * from './controls.js';
