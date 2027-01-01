@@ -1,4 +1,4 @@
-import React, { act, useState } from 'react';
+import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
@@ -7,15 +7,10 @@ import {
   createToastQueueMachine,
 } from '@monok-ui/core';
 import {
-  AiMessageBubble,
-  CitationPill,
   MonokProvider,
   PinInput,
-  PromptComposer,
   Slider,
-  ThinkingAccordion,
   ToastViewport,
-  ToolCallCard,
   useToastQueue,
 } from '@monok-ui/react';
 
@@ -80,15 +75,13 @@ describe('Batch 2A core machines: ToastQueue, Slider, PinInput', () => {
   });
 });
 
-describe('Batch 2A React controls & AI/Agent UI vertical', () => {
-  it('renders Slider, PinInput, ToastViewport, and AI components cleanly', async () => {
+describe('Batch 2A React controls', () => {
+  it('renders Slider, PinInput, and ToastViewport cleanly', async () => {
     const container = document.createElement('div');
     document.body.appendChild(container);
     const root = createRoot(container);
-    const onSubmit = vi.fn();
 
     function Harness() {
-      const [prompt, setPrompt] = useState('Build FlightCard');
       const [toastSnap, toastSend] = useToastQueue({ maxVisible: 2 });
       return React.createElement(
         MonokProvider,
@@ -96,19 +89,13 @@ describe('Batch 2A React controls & AI/Agent UI vertical', () => {
         React.createElement(Slider, { label: 'Spring Stiffness', defaultValue: 40 }),
         React.createElement(PinInput, { length: 4, defaultValue: '12' }),
         React.createElement(
-          AiMessageBubble,
-          { role: 'assistant', meta: React.createElement(CitationPill, { index: 1, label: 'AGENTS.md' }) },
-          React.createElement(ThinkingAccordion, { durationLabel: '0.4s' }, 'Checking invariants...'),
-          React.createElement(ToolCallCard, { toolName: 'search_components', status: 'success', detail: '3 matches' })
-        ),
-        React.createElement(PromptComposer, {
-          value: prompt,
-          onValueChange: setPrompt,
-          onSubmit: () => {
-            onSubmit(prompt);
-            toastSend({ type: 'ENQUEUE', toast: { title: 'Sent', tone: 'success' } });
+          'button',
+          {
+            id: 'enqueue-toast',
+            onClick: () => toastSend({ type: 'ENQUEUE', toast: { title: 'Sent', tone: 'success' } }),
           },
-        }),
+          'Send'
+        ),
         React.createElement(ToastViewport, { snapshot: toastSnap, send: toastSend })
       );
     }
@@ -117,23 +104,13 @@ describe('Batch 2A React controls & AI/Agent UI vertical', () => {
       root.render(React.createElement(Harness));
     });
 
-    // Keys and dragging belong to the browser and are covered by the browser tests.
     const slider = container.querySelector('input[type="range"]') as HTMLInputElement;
     expect(slider.value).toBe('40');
     expect(document.getElementById(slider.getAttribute('aria-labelledby')!)?.textContent).toBe('Spring Stiffness');
 
-    const thinkingBtn = container.querySelector('[data-scope="tool-call"] button') as HTMLButtonElement;
-    expect(thinkingBtn.getAttribute('aria-expanded')).toBe('false');
     await act(async () => {
-      thinkingBtn.click();
+      (container.querySelector('#enqueue-toast') as HTMLButtonElement).click();
     });
-    expect(thinkingBtn.getAttribute('aria-expanded')).toBe('true');
-
-    const form = container.querySelector('form') as HTMLFormElement;
-    await act(async () => {
-      form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
-    });
-    expect(onSubmit).toHaveBeenCalledWith('Build FlightCard');
     expect(container.querySelector('[data-scope="toast"][data-part="item"]')).not.toBeNull();
 
     await act(async () => {

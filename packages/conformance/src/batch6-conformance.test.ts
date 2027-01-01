@@ -1,21 +1,17 @@
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createApp, h, nextTick, ref } from 'vue';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createPaginationMachine, createRatingMachine } from '@monok-ui/core';
+import { afterEach, describe, expect, it } from 'vitest';
+import { createPaginationMachine } from '@monok-ui/core';
 import {
   Breadcrumb,
-  Drawer,
   MonokProvider as ReactProvider,
   Pagination,
-  Rating,
 } from '@monok-ui/react';
 import {
-  MkHoldToConfirm,
   MkNumberInput,
   MkPagination,
   MkProgress,
-  MkRating,
   MkSelect,
   MonokProvider as VueProvider,
 } from '@monok-ui/vue';
@@ -27,21 +23,7 @@ afterEach(() => {
   document.body.style.overflow = '';
 });
 
-describe('Batch 6A core machines: Rating, Pagination, Collapsible', () => {
-  it('Rating supports half-step clamping, hover preview, and arrow navigation', () => {
-    const onChange = vi.fn();
-    const r = createRatingMachine({ defaultValue: 2, max: 5, allowHalf: true, onValueChange: onChange });
-    r.send({ type: 'HOVER', value: 4.5 });
-    expect(r.getSnapshot().displayValue).toBe(4.5);
-    expect(r.getSnapshot().value).toBe(2);
-    r.send({ type: 'STEP', direction: 'inc' });
-    expect(r.getSnapshot().value).toBe(2.5);
-    expect(onChange).toHaveBeenCalledWith(2.5);
-    r.send({ type: 'SET_BOUND', bound: 'max' });
-    expect(r.getSnapshot().value).toBe(5);
-    r.destroy();
-  });
-
+describe('Batch 6A core machines: Pagination', () => {
   it('Pagination generates ellipsis windows and clamps bounds cleanly', () => {
     const pg = createPaginationMachine({ totalItems: 200, pageSize: 10, defaultPage: 10 });
     expect(pg.getSnapshot().totalPages).toBe(20);
@@ -57,51 +39,37 @@ describe('Batch 6A core machines: Rating, Pagination, Collapsible', () => {
 });
 
 describe('Batch 6A React & Vue full parity', () => {
-  it('React renders Rating, Pagination, Breadcrumb & Drawer', async () => {
+  it('React renders Pagination & Breadcrumb', async () => {
     const container = document.createElement('div');
     document.body.appendChild(container);
     const root = createRoot(container);
-    const onDrawerChange = vi.fn();
 
     await act(async () => {
       root.render(
         React.createElement(
           ReactProvider,
           null,
-          React.createElement(Rating, { defaultValue: 3 }),
           React.createElement(Pagination, { totalItems: 120, pageSize: 10, defaultPage: 6 }),
           React.createElement(Breadcrumb, {
             items: [{ label: 'Monok', href: '/' }, { label: 'Components' }],
-          }),
-          React.createElement(Drawer, { defaultOpen: true, side: 'left', title: 'Filters', onOpenChange: onDrawerChange })
+          })
         )
       );
     });
 
-    const stars = container.querySelectorAll('[data-scope="rating"][data-part="star"]');
-    expect(stars).toHaveLength(5);
-    await act(async () => {
-      (stars[3] as HTMLButtonElement).click();
-    });
-    expect(stars[3]?.getAttribute('aria-checked')).toBe('true');
-
-    expect(container.querySelector('[data-scope="drawer"][data-side="left"]')).not.toBeNull();
-    await act(async () => {
-      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
-    });
-    expect(onDrawerChange).toHaveBeenCalledWith(false, 'escape');
+    expect(container.querySelector('[aria-current="page"]')?.textContent).toBe('6');
+    expect(container.querySelector('nav[aria-label="Breadcrumb"]')).not.toBeNull();
 
     await act(async () => {
       root.unmount();
     });
   });
 
-  it('Vue 3 renders interactive suite (Select, NumberInput, HoldToConfirm, Progress, Rating, Pagination)', async () => {
+  it('Vue 3 renders interactive suite (Select, NumberInput, Progress, Pagination)', async () => {
     const container = document.createElement('div');
     document.body.appendChild(container);
     const sel = ref('solid');
     const qty = ref(2);
-    const rating = ref(4);
     const page = ref(1);
 
     const app = createApp({
@@ -119,12 +87,7 @@ describe('Batch 6A React & Vue full parity', () => {
               min: 0,
               max: 10,
             }),
-            h(MkHoldToConfirm, null, () => 'Hold'),
             h(MkProgress, { value: 75 }),
-            h(MkRating, {
-              modelValue: rating.value,
-              'onUpdate:modelValue': (v: number) => { rating.value = v; },
-            }),
             h(MkPagination, {
               page: page.value,
               'onUpdate:page': (p: number) => { page.value = p; },

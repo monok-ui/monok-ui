@@ -1,7 +1,7 @@
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, describe, expect, it } from 'vitest';
-import { Accordion, MonokProvider, SegmentedControl, Tabs } from '@monok-ui/react';
+import { Accordion, MonokProvider, Tabs } from '@monok-ui/react';
 
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -98,51 +98,6 @@ describe('MUI-P-012: real DOM roving focus sync', () => {
       triggers[2]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true, cancelable: true }));
     });
     expect(document.activeElement).toBe(triggers[0]);
-
-    await act(async () => {
-      root.unmount();
-    });
-  });
-
-  it('moves activeElement across SegmentedControl options on ArrowRight/End/Home', async () => {
-    const container = document.createElement('div');
-    document.body.appendChild(container);
-    const root = createRoot(container);
-
-    await act(async () => {
-      root.render(
-        React.createElement(
-          MonokProvider,
-          null,
-          React.createElement(SegmentedControl, {
-            defaultValue: 'crisp',
-            items: [
-              { value: 'crisp', label: 'Crisp' },
-              { value: 'matte', label: 'Matte' },
-              { value: 'warm', label: 'Warm' },
-            ],
-          })
-        )
-      );
-    });
-
-    const radios = Array.from(container.querySelectorAll('[role="radio"]')) as HTMLButtonElement[];
-    await act(async () => {
-      radios[0]!.focus();
-      radios[0]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
-    });
-    expect(document.activeElement).toBe(radios[1]);
-    expect(radios[1]!.getAttribute('aria-checked')).toBe('true');
-
-    await act(async () => {
-      radios[1]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true, cancelable: true }));
-    });
-    expect(document.activeElement).toBe(radios[2]);
-
-    await act(async () => {
-      radios[2]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true, cancelable: true }));
-    });
-    expect(document.activeElement).toBe(radios[0]);
 
     await act(async () => {
       root.unmount();

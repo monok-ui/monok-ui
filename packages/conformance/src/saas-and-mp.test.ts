@@ -5,10 +5,7 @@ import { createCommandPaletteMachine, createRadioGroupMachine } from '@monok-ui/
 import {
   CommandPalette,
   EmptyState,
-  Kbd,
-  LivePill,
   MonokProvider,
-  SegmentedControl,
   Skeleton,
 } from '@monok-ui/react';
 
@@ -19,7 +16,7 @@ afterEach(() => {
   document.body.style.overflow = '';
 });
 
-describe('Batch 3A core machines: CommandPalette & RadioGroup/Segmented', () => {
+describe('Batch 3A core machines: CommandPalette & RadioGroup', () => {
   it('filters commands, skips disabled items, and executes active command', () => {
     const onSelect = vi.fn();
     const cmd = createCommandPaletteMachine({
@@ -59,8 +56,8 @@ describe('Batch 3A core machines: CommandPalette & RadioGroup/Segmented', () => 
   });
 });
 
-describe('Batch 3A React SaaS & Consumer Mobile widgets', () => {
-  it('renders SegmentedControl, Kbd, LivePill, EmptyState, Skeleton & CommandPalette (Cmd+K)', async () => {
+describe('Batch 3A React widgets', () => {
+  it('renders EmptyState, Skeleton & CommandPalette (Cmd+K)', async () => {
     const container = document.createElement('div');
     document.body.appendChild(container);
     const root = createRoot(container);
@@ -71,15 +68,6 @@ describe('Batch 3A React SaaS & Consumer Mobile widgets', () => {
         React.createElement(
           MonokProvider,
           { design: 'solid', preset: 'crisp', mode: 'light' },
-          React.createElement(SegmentedControl, {
-            defaultValue: 'solid',
-            items: [
-              { value: 'solid', label: 'Solid' },
-              { value: 'editorial', label: 'Editorial' },
-            ],
-          }),
-          React.createElement(LivePill, { label: 'Flight BA178 · On Time' }),
-          React.createElement(Kbd, null, '⌘K'),
           React.createElement(Skeleton, { width: 120, height: 14 }),
           React.createElement(EmptyState, { title: 'No drafts', description: 'Run monok add' }),
           React.createElement(CommandPalette, {
@@ -91,7 +79,6 @@ describe('Batch 3A React SaaS & Consumer Mobile widgets', () => {
       );
     });
 
-    // Cmd+K opens CommandPalette
     expect(document.querySelector('[role="dialog"]')).toBeNull();
     await act(async () => {
       window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }));
@@ -104,13 +91,6 @@ describe('Batch 3A React SaaS & Consumer Mobile widgets', () => {
     });
     expect(onExec).toHaveBeenCalledWith(expect.objectContaining({ id: 'open-flight' }));
     expect(document.querySelector('[role="dialog"]')).toBeNull();
-
-    // SegmentedControl click updates state
-    const edBtn = container.querySelectorAll('[role="radio"]')[1] as HTMLButtonElement;
-    await act(async () => {
-      edBtn.click();
-    });
-    expect(edBtn.getAttribute('aria-checked')).toBe('true');
 
     await act(async () => {
       root.unmount();

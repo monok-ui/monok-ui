@@ -23,7 +23,7 @@ This checklist defines the exact evidence required to graduate a Monok UI target
 
 ## 3. Web Accessibility & Cross-Browser Matrix
 
-- [ ] Zero `backdrop-filter` in `Sculpted Solid`, `Editorial`, and `website/`.
+- [ ] Zero `backdrop-filter` in `Sculpted Solid` and `Editorial`.
 - [ ] `@supports not (backdrop-filter: blur(1px))` and `prefers-reduced-transparency: reduce` verified on `Liquid Glass`.
 - [ ] Live `dir="rtl"` visual pass in `examples/flagship-app.html` (arrows, drawers, toasts, avatar overlaps, warning bars).
 - [ ] Windows High Contrast Mode (`forced-colors: active`) tested in Edge/Chrome DevTools Rendering emulation.

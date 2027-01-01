@@ -1,8 +1,3 @@
-import '@angular/compiler';
-import React, { act } from 'react';
-import { createRoot } from 'react-dom/client';
-import { createSSRApp, h } from 'vue';
-import { renderToString } from 'vue/server-renderer';
 import { describe, expect, it, vi } from 'vitest';
 import {
   createKeyStateTracker,
@@ -11,13 +6,8 @@ import {
   parseHotkey,
 } from '@monok-ui/core';
 import { bindHotkeys } from '@monok-ui/dom';
-import { KbdShortcut, useHotkeys } from '@monok-ui/react';
-import { MkKbdShortcut } from '@monok-ui/vue';
-import { MkKbdShortcutComponent } from '@monok-ui/angular';
 
-(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-
-describe('Wave 17: Cross-platform Hotkeys engine, DOM binder & React hook', () => {
+describe('Wave 17: Cross-platform Hotkeys engine & DOM binder', () => {
   it('normalizes Mod chords canonically and formats Mac vs non-Mac display hints', () => {
     const parsed = parseHotkey('shift+mod+k');
     expect(parsed.canonical).toBe('Mod+Shift+K');
@@ -41,7 +31,6 @@ describe('Wave 17: Cross-platform Hotkeys engine, DOM binder & React hook', () =
         'other'
       )
     ).toBe(true);
-    // Shift mismatch must NOT match Mod+Z
     expect(
       matchesHotkey(
         'Mod+Z',
@@ -49,7 +38,6 @@ describe('Wave 17: Cross-platform Hotkeys engine, DOM binder & React hook', () =
         'mac'
       )
     ).toBe(false);
-    // IME composition must be blocked
     expect(
       matchesHotkey(
         'Mod+S',
@@ -95,57 +83,10 @@ describe('Wave 17: Cross-platform Hotkeys engine, DOM binder & React hook', () =
     input.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true, bubbles: true }));
     expect(onModK).toHaveBeenCalledTimes(1);
 
-    // Outside input, plain key fires cleanly
     document.body.dispatchEvent(new KeyboardEvent('keydown', { key: '/', bubbles: true }));
     expect(onSlash).toHaveBeenCalledTimes(1);
 
     unbind();
     input.remove();
-  });
-
-  it('React useHotkeys and KbdShortcut wire cleanly and clean up on unmount', () => {
-    const onSave = vi.fn();
-    function Demo() {
-      useHotkeys([{ hotkey: 'Mod+S', handler: onSave }], { platform: 'other' });
-      return React.createElement(KbdShortcut, { hotkey: 'Mod+S', platform: 'other' });
-    }
-
-    const container = document.createElement('div');
-    document.body.appendChild(container);
-    const root = createRoot(container);
-    act(() => {
-      root.render(React.createElement(Demo));
-    });
-    expect(container.querySelector('kbd')?.textContent).toBe('Ctrl+S');
-
-    act(() => {
-      window.dispatchEvent(new KeyboardEvent('keydown', { key: 's', ctrlKey: true, bubbles: true }));
-    });
-    expect(onSave).toHaveBeenCalledTimes(1);
-
-    act(() => root.unmount());
-    window.dispatchEvent(new KeyboardEvent('keydown', { key: 's', ctrlKey: true, bubbles: true }));
-    expect(onSave).toHaveBeenCalledTimes(1);
-    container.remove();
-  });
-
-  it('Vue MkKbdShortcut renders SSR-safe Mac and non-Mac shortcut hints', async () => {
-    const html = await renderToString(
-      createSSRApp({
-        render() {
-          return h('div', [
-            h(MkKbdShortcut, { hotkey: 'Mod+K', platform: 'mac' }),
-            h(MkKbdShortcut, { hotkey: 'Mod+K', platform: 'other' }),
-          ]);
-        },
-      })
-    );
-    expect(html).toContain('⌘K');
-    expect(html).toContain('Ctrl+K');
-
-    const ngKbd = new MkKbdShortcutComponent();
-    ngKbd.hotkey = 'Mod+Shift+P';
-    ngKbd.platform = 'mac';
-    expect(ngKbd.display).toBe('⇧⌘P');
   });
 });

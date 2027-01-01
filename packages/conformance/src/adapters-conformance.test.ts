@@ -7,7 +7,6 @@ import { getOverlayManager } from '@monok-ui/dom';
 import {
   Button as ReactButton,
   Dialog as ReactDialog,
-  EditorialButton,
   MonokProvider as ReactProvider,
   Switch as ReactSwitch,
   Tabs as ReactTabs,
@@ -200,66 +199,6 @@ describe('Cross-framework conformance: @monok-ui/react + OverlayManager + Multi-
     });
   });
 
-  it('supports same-page multi-design-language coexistence (Sculpted Solid + Editorial) and Tabs', async () => {
-    const container = document.createElement('div');
-    document.body.appendChild(container);
-    const root = createRoot(container);
-    const solidPress = vi.fn();
-    const editorialPress = vi.fn();
-
-    await act(async () => {
-      root.render(
-        React.createElement(
-          'div',
-          null,
-          React.createElement(
-            ReactProvider,
-            { design: 'solid', preset: 'crisp', mode: 'light' },
-            React.createElement(ReactButton, { variant: 'primary', onPress: solidPress }, 'Solid'),
-            React.createElement(ReactTabs, {
-              defaultValue: 'a',
-              items: [
-                { value: 'a', label: 'Tab A', content: 'Panel A' },
-                { value: 'b', label: 'Tab B', content: 'Panel B' },
-              ],
-            })
-          ),
-          React.createElement(
-            ReactProvider,
-            { design: 'editorial', preset: 'ink', mode: 'light' },
-            React.createElement(EditorialButton, { onPress: editorialPress }, 'Explore')
-          )
-        )
-      );
-    });
-
-    const solidScope = container.querySelector('[data-mk-design="solid"]') as HTMLElement;
-    const editorialScope = container.querySelector('[data-mk-design="editorial"]') as HTMLElement;
-    expect(solidScope).not.toBeNull();
-    expect(editorialScope).not.toBeNull();
-
-    const solidBtn = solidScope.querySelector('[data-scope="button"][data-part="root"]') as HTMLButtonElement;
-    const editorialBtn = editorialScope.querySelector('[data-scope="button"][data-part="root"]') as HTMLButtonElement;
-    expect(editorialBtn.querySelector('[data-part="rollup-track"]')).not.toBeNull();
-
-    await act(async () => {
-      solidBtn.click();
-      editorialBtn.click();
-    });
-    expect(solidPress).toHaveBeenCalledTimes(1);
-    expect(editorialPress).toHaveBeenCalledTimes(1);
-
-    // Tabs interaction
-    const tabB = solidScope.querySelector('[role="tab"][data-value="b"]') as HTMLButtonElement;
-    await act(async () => {
-      tabB.click();
-    });
-    expect(tabB.getAttribute('aria-selected')).toBe('true');
-
-    await act(async () => {
-      root.unmount();
-    });
-  });
 });
 
 describe('Cross-framework conformance: @monok-ui/vue', () => {

@@ -3,42 +3,21 @@ import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
-  clampBubblePoint,
-  contrastRatioHex,
-  formatHexColor,
-  parseHexColor,
-  pickReadableTextColor,
-  snapBubbleToEdge,
-} from '@monok-ui/core';
-import {
   MkAccordionComponent,
   MkAlertDialogComponent,
   MkNumberInputComponent,
   MkProgressComponent,
-  MkRatingComponent,
-  MkSegmentedControlComponent,
   MkSelectComponent,
   MkSliderComponent,
 } from '@monok-ui/angular';
 import {
   ActionSheet,
-  CountDown,
   MonokNativeProvider,
   NumberInput,
-  Price,
   Progress,
-  Rating,
   setRnPrimitives,
   type RnPrimitives,
 } from '@monok-ui/react-native';
-import {
-  ColorField,
-  FloatingBubble,
-  MonokProvider,
-  ScrollArea,
-  Statistic,
-} from '@monok-ui/react';
-import { MkScrollArea, MkStatistic } from '@monok-ui/vue';
 import { createAngular } from './angular-host.js';
 
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
@@ -88,7 +67,7 @@ afterEach(() => {
   document.body.innerHTML = '';
 });
 
-describe('MUI-P-020: Angular Wave 4 Signals runtime behavior', () => {
+describe('MUI-P-020: Angular Signals runtime behavior', () => {
   it('supports Slider CVA writeValue/keyboard/disabled without emitting on writeValue', () => {
     const slider = createAngular(MkSliderComponent);
     slider.min = 0;
@@ -110,7 +89,7 @@ describe('MUI-P-020: Angular Wave 4 Signals runtime behavior', () => {
     slider.ngOnDestroy();
   });
 
-  it('operates Accordion, Select, NumberInput, SegmentedControl, AlertDialog, Progress & Rating', () => {
+  it('operates Accordion, Select, NumberInput, AlertDialog & Progress', () => {
     const acc = createAngular(MkAccordionComponent);
     acc.items = [{ value: 'a', title: 'A', content: 'CA' }, { value: 'b', title: 'B', content: 'CB' }];
     acc.ngOnInit();
@@ -134,20 +113,13 @@ describe('MUI-P-020: Angular Wave 4 Signals runtime behavior', () => {
     expect(num.bridge.snapshot().canIncrement).toBe(false);
     num.ngOnDestroy();
 
-    const seg = new MkSegmentedControlComponent();
-    seg.items = [{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }];
-    seg.ngOnInit();
-    seg.bridge.send({ type: 'SELECT', value: 'dark' });
-    expect(seg.bridge.snapshot().value).toBe('dark');
-    seg.ngOnDestroy();
-
     const alert = createAngular(MkAlertDialogComponent);
     alert.defaultOpen = true;
     const confirmed = vi.fn();
     alert.confirm.subscribe(confirmed);
     alert.ngOnInit();
     alert.bridge.send({ type: 'REQUEST_CLOSE', reason: 'backdrop' });
-    expect(alert.bridge.snapshot().open).toBe(true); // locked!
+    expect(alert.bridge.snapshot().open).toBe(true);
     alert.confirm.emit();
     alert.closeDialog();
     expect(confirmed).toHaveBeenCalledTimes(1);
@@ -160,16 +132,10 @@ describe('MUI-P-020: Angular Wave 4 Signals runtime behavior', () => {
     expect(prog.max).toBe(80);
     expect(prog.value).toBe(40);
     prog.ngOnDestroy();
-
-    const rate = new MkRatingComponent();
-    rate.ngOnInit();
-    rate.bridge.send({ type: 'SET', value: 4 });
-    expect(rate.bridge.snapshot().value).toBe(4);
-    rate.ngOnDestroy();
   });
 });
 
-describe('MUI-P-020: React Native Wave 4 ActionSheet & widgets', () => {
+describe('MUI-P-020: React Native ActionSheet & widgets', () => {
   it('delegates ActionSheet to nativePresenter when handled and falls back to PortalHost otherwise', async () => {
     setRnPrimitives(createMockRnPrimitives());
     const container = document.createElement('div');
@@ -198,7 +164,6 @@ describe('MUI-P-020: React Native Wave 4 ActionSheet & widgets', () => {
     expect(nativePresent).toHaveBeenCalledTimes(1);
     expect(container.querySelector('[data-scope="action-sheet"]')).toBeNull();
 
-    // When nativePresenter returns false, degrade cleanly to JS bottom sheet inside PortalHost
     await act(async () => {
       root.render(
         React.createElement(
@@ -213,65 +178,12 @@ describe('MUI-P-020: React Native Wave 4 ActionSheet & widgets', () => {
             onOpenChange: () => {},
           }),
           React.createElement(Progress, { value: 60 }),
-          React.createElement(Rating, { defaultValue: 3 }),
-          React.createElement(NumberInput, { defaultValue: 5 }),
-          React.createElement(Price, { value: 99.5, currency: '$' }),
-          React.createElement(CountDown, { durationMs: 12000, autoStart: false })
+          React.createElement(NumberInput, { defaultValue: 5 })
         )
       );
     });
     expect(fallbackPresent).toHaveBeenCalledTimes(1);
     expect(container.querySelector('[data-scope="action-sheet"]')).not.toBeNull();
-    expect(container.querySelector('[data-scope="price"]')?.textContent).toBe('$99.50');
-    expect(container.querySelector('[data-scope="countdown"]')?.textContent).toBe('00:00:12');
-
-    await act(async () => {
-      root.unmount();
-    });
-  });
-});
-
-describe('MUI-P-021: FloatingBubble, Color utilities, ScrollArea & Statistic', () => {
-  it('clamps and magnetically snaps FloatingBubble coordinates cleanly', () => {
-    const bounds = { width: 390, height: 844, bubbleSize: 48, gap: 16 };
-    expect(clampBubblePoint({ x: -100, y: 1200 }, bounds)).toEqual({ x: 16, y: 780 });
-    expect(snapBubbleToEdge({ x: 240, y: 300 }, bounds, 'x')).toEqual({ x: 326, y: 300 });
-    expect(snapBubbleToEdge({ x: 120, y: 300 }, bounds, 'x')).toEqual({ x: 16, y: 300 });
-    expect(snapBubbleToEdge({ x: 200, y: 700 }, bounds, 'y')).toEqual({ x: 200, y: 780 });
-  });
-
-  it('parses colors, formats hex, computes WCAG contrast, and picks readable text', () => {
-    expect(parseHexColor('#fff')).toEqual({ r: 255, g: 255, b: 255 });
-    expect(formatHexColor({ r: 0, g: 98, b: 214 })).toBe('#0062D6');
-    expect(contrastRatioHex('#111318', '#FFFFFF')).toBeGreaterThan(15);
-    expect(pickReadableTextColor('#111318')).toBe('#FFFFFF');
-    expect(pickReadableTextColor('#F2F3F7')).toBe('#111318');
-  });
-
-  it('renders React & exports Vue Wave 5 components', async () => {
-    expect(MkStatistic).toBeDefined();
-    expect(MkScrollArea).toBeDefined();
-
-    const container = document.createElement('div');
-    document.body.appendChild(container);
-    const root = createRoot(container);
-
-    await act(async () => {
-      root.render(
-        React.createElement(
-          MonokProvider,
-          null,
-          React.createElement(ColorField, { defaultValue: '#0062D6', label: 'Accent' }),
-          React.createElement(FloatingBubble, { initialX: 20, initialY: 20 }, '+'),
-          React.createElement(ScrollArea, { maxHeight: 160 }, 'Scrollable'),
-          React.createElement(Statistic, { label: 'Manifests', value: 65, delta: '+18', trend: 'up' })
-        )
-      );
-    });
-
-    expect(container.querySelector('[data-scope="color-swatch"]')).not.toBeNull();
-    expect(container.querySelector('[data-scope="stat"]')?.textContent).toContain('65');
-    expect(container.querySelector('[data-scope="floating-bubble"]')).not.toBeNull();
 
     await act(async () => {
       root.unmount();

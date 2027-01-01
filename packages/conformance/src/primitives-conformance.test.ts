@@ -13,13 +13,8 @@ import {
   Badge as ReactBadge,
   Card as ReactCard,
   Checkbox as ReactCheckbox,
-  Divider as ReactDivider,
   Input as ReactInput,
-  ListGroup as ReactListGroup,
-  ListRow as ReactListRow,
   MonokProvider as ReactProvider,
-  Stack as ReactStack,
-  Text as ReactText,
 } from '@monok-ui/react';
 import {
   MkAccordion as VueAccordion,
@@ -132,37 +127,24 @@ describe('Batch 1A cross-framework primitives: React, Vue, Angular, RN', () => {
           React.createElement(
             ReactCard,
             { title: 'Preferences', description: 'Inset hairline group' },
-            React.createElement(
-              ReactListGroup,
-              null,
-              React.createElement(
-                ReactListRow,
-                { trailing: React.createElement(ReactBadge, { tone: 'success' }, 'MIT') },
-                React.createElement(ReactText, { size: 'md' }, 'License')
-              )
-            ),
-            React.createElement(ReactDivider),
-            React.createElement(
-              ReactStack,
-              { direction: 'column', gap: 12 },
-              React.createElement(ReactCheckbox, {
-                defaultChecked: 'indeterminate',
-                name: 'terms',
-                label: 'Select all',
-              }),
-              React.createElement(ReactInput, {
-                label: 'Package Name',
-                defaultValue: 'monok',
-                clearable: true,
-              }),
-              React.createElement(ReactAccordion, {
-                defaultValue: ['faq1'],
-                items: [
-                  { value: 'faq1', title: 'Why zero-blur?', content: 'Crisp tactile depth.' },
-                  { value: 'faq2', title: 'MIT?', content: '100% MIT open source.' },
-                ],
-              })
-            )
+            React.createElement(ReactBadge, { tone: 'success' }, 'MIT'),
+            React.createElement(ReactCheckbox, {
+              defaultChecked: 'indeterminate',
+              name: 'terms',
+              label: 'Select all',
+            }),
+            React.createElement(ReactInput, {
+              label: 'Package Name',
+              defaultValue: 'monok',
+              clearable: true,
+            }),
+            React.createElement(ReactAccordion, {
+              defaultValue: ['faq1'],
+              items: [
+                { value: 'faq1', title: 'Why zero-blur?', content: 'Crisp tactile depth.' },
+                { value: 'faq2', title: 'MIT?', content: '100% MIT open source.' },
+              ],
+            })
           )
         )
       );

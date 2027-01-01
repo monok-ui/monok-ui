@@ -61,25 +61,22 @@ describe('@monok-ui/mcp', () => {
     expect(res.verifications.length).toBeGreaterThanOrEqual(1);
   });
 
-  it('plans install with native rebuild & missing capability reporting via plan_install', () => {
-    const iosGlass = store.planInstall({
-      id: '@monok/liquid-glass-button',
+  it('plans install and reports unsupported targets via plan_install', () => {
+    const iosSheet = store.planInstall({
+      id: '@monok/solid-sheet',
       framework: 'react-native',
       platform: 'ios',
       capabilities: [],
     });
-    expect(iosGlass.supported).toBe(true);
-    expect(iosGlass.requiresNativeRebuild).toBe(true);
-    expect(iosGlass.missingRequiredCapabilities).toContain('ios-visual-effect-glass');
-    expect(iosGlass.fallback).toContain('Reduce Transparency');
+    expect(iosSheet.supported).toBe(true);
 
     const unsupported = store.planInstall({
-      id: '@monok/liquid-glass-button',
-      framework: 'react-native',
+      id: '@monok/glow-tile',
+      framework: 'kotlin',
       platform: 'android',
     });
     expect(unsupported.supported).toBe(false);
-    expect(unsupported.supportedAlternatives?.length).toBe(2);
+    expect((unsupported.supportedAlternatives?.length ?? 0)).toBeGreaterThan(0);
   });
 
   it('validates manifests via validate_manifest tool', () => {
@@ -121,9 +118,8 @@ describe('@monok-ui/mcp', () => {
     const callResult = responses[0]?.result as { content: Array<{ text: string }>; isError: boolean };
     expect(callResult.isError).toBe(false);
     const parsed = JSON.parse(callResult.content[0]!.text) as { total: number; items: Array<{ id: string }> };
-    expect(parsed.total).toBeGreaterThanOrEqual(2);
+    expect(parsed.total).toBeGreaterThanOrEqual(1);
     const ids = parsed.items.map((item) => item.id);
-    expect(ids).toContain('@monok/editorial-button');
     expect(ids).toContain('@monok/editorial-pack');
   });
 

@@ -10,54 +10,6 @@ import { SpringPressable } from './internal/motion.js';
 import { useMonokNative, useRnMachine } from './provider.js';
 import { getRnPrimitives } from './runtime.js';
 
-export function Box({ style, children }: { style?: Record<string, unknown>; children?: ReactNode }) {
-  const { View } = getRnPrimitives();
-  return (
-    <View data-scope="box" data-part="root" style={style}>
-      {children}
-    </View>
-  );
-}
-
-export function Stack({
-  direction = 'column',
-  gap = 12,
-  style,
-  children,
-}: {
-  direction?: 'column' | 'row';
-  gap?: number;
-  style?: Record<string, unknown>;
-  children?: ReactNode;
-}) {
-  const { View } = getRnPrimitives();
-  return (
-    <View
-      data-scope="stack"
-      data-part="root"
-      style={{ flexDirection: direction, gap, ...(direction === 'row' ? { alignItems: 'center' } : undefined), ...style }}
-    >
-      {children}
-    </View>
-  );
-}
-
-export function Divider({ orientation = 'horizontal' }: { orientation?: 'horizontal' | 'vertical' }) {
-  const { View } = getRnPrimitives();
-  const { tokens } = useMonokNative();
-  return (
-    <View
-      data-scope="divider"
-      data-part="root"
-      style={
-        orientation === 'horizontal'
-          ? { height: 1, width: '100%', backgroundColor: tokens.colors.hairline }
-          : { width: 1, alignSelf: 'stretch', backgroundColor: tokens.colors.hairline }
-      }
-    />
-  );
-}
-
 export function Card({
   title,
   description,

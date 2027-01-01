@@ -4,16 +4,13 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   createPopoverMachine,
   createProgressMachine,
-  createSwipeRowMachine,
   createTooltipMachine,
 } from '@monok-ui/core';
 import {
-  AlertBanner,
   Avatar,
   MonokProvider,
   Popover,
   Progress,
-  Steps,
   Tooltip,
 } from '@monok-ui/react';
 
@@ -23,7 +20,7 @@ afterEach(() => {
   document.body.innerHTML = '';
 });
 
-describe('Batch 5A core machines: Tooltip, Progress, Popover, SwipeRow', () => {
+describe('Batch 5A core machines: Tooltip, Progress, Popover', () => {
   it('Tooltip handles delayed open/close and immediate Escape dismissal', () => {
     vi.useFakeTimers();
     const tip = createTooltipMachine({ openDelayMs: 200, closeDelayMs: 100 });
@@ -47,27 +44,18 @@ describe('Batch 5A core machines: Tooltip, Progress, Popover, SwipeRow', () => {
     p.destroy();
   });
 
-  it('Popover & SwipeRow enforce discrete state contracts cleanly', () => {
+  it('Popover enforces discrete state contracts cleanly', () => {
     const pop = createPopoverMachine({ defaultOpen: false });
     pop.send({ type: 'TOGGLE' });
     expect(pop.getSnapshot().open).toBe(true);
     pop.send({ type: 'CLOSE' });
     expect(pop.getSnapshot().present).toBe(false);
     pop.destroy();
-
-    const row = createSwipeRowMachine({ leftThresholdPx: 50, rightThresholdPx: 50 });
-    row.send({ type: 'SETTLE_DRAG', deltaX: 25 });
-    expect(row.getSnapshot().revealState).toBe('closed');
-    row.send({ type: 'SETTLE_DRAG', deltaX: -65 });
-    expect(row.getSnapshot().revealState).toBe('revealed-right');
-    row.send({ type: 'CLOSE' });
-    expect(row.getSnapshot().isOpen).toBe(false);
-    row.destroy();
   });
 });
 
 describe('Batch 5A React feedback & overlay primitives', () => {
-  it('renders Progress, Avatar, AlertBanner, Tooltip, Popover & Steps', async () => {
+  it('renders Progress, Avatar, Tooltip & Popover', async () => {
     const container = document.createElement('div');
     document.body.appendChild(container);
     const root = createRoot(container);
@@ -79,7 +67,6 @@ describe('Batch 5A React feedback & overlay primitives', () => {
           null,
           React.createElement(Progress, { value: 64, label: 'Sync' }),
           React.createElement(Avatar, { name: 'Monok Kit' }),
-          React.createElement(AlertBanner, { tone: 'success', title: 'Synced', description: '21 manifests ready' }),
           React.createElement(Tooltip, {
             content: 'Copy SHA-256',
             children: React.createElement('button', { id: 'tip-trigger' }, 'Copy'),
@@ -88,21 +75,12 @@ describe('Batch 5A React feedback & overlay primitives', () => {
             Popover,
             { trigger: React.createElement('span', { id: 'pop-trigger' }, 'Menu') },
             React.createElement('div', null, 'Popover Body')
-          ),
-          React.createElement(Steps, {
-            currentIndex: 1,
-            items: [
-              { id: '1', label: 'Core' },
-              { id: '2', label: 'Design Packs' },
-              { id: '3', label: 'Verify' },
-            ],
-          })
+          )
         )
       );
     });
 
     expect(container.querySelector('[role="progressbar"]')?.getAttribute('aria-valuenow')).toBe('64');
-    expect(container.querySelector('[data-scope="steps"] [aria-current="step"]')?.textContent).toContain('Design Packs');
 
     const popTrigger = container.querySelector('#pop-trigger') as HTMLElement;
     await act(async () => {

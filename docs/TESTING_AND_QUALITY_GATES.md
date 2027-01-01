@@ -1,6 +1,6 @@
 # Testing & Quality Gates
 
-This document summarizes Monok UI's automated verification gates, Vitest suites, static website smoke checks, and native macOS Tahoe Swift/Kotlin verification workflows.
+This document summarizes Monok UI's automated verification gates, Vitest suites, and native macOS Tahoe Swift/Kotlin verification workflows.
 
 ## 1. Mechanical Verification Gates
 
@@ -41,25 +41,7 @@ pnpm --filter @monok-ui/rn-native run build; pnpm --filter @monok-ui/rn-native r
 pnpm --filter @monok-ui/conformance run test
 ```
 
-## 3. Website Smoke Check & Static Policy
-
-Run both checks after modifying `website/**` or linked example galleries:
-
-```powershell
-node --check website/app.js
-node website/smoke-check.mjs
-```
-
-[`website/smoke-check.mjs`](../website/smoke-check.mjs) validates:
-
-- Required files (`index.html`, `app.js`, `styles.css`, `README.md`) and `app.js` syntax via `node --check`.
-- Relative `href` / `src` assets in `website/index.html` and `examples/editorial-and-glass-gallery.html` exist on disk.
-- `REGISTRY_INDEX_URL` in `website/app.js`, `registry/index.json` validity, and every manifest path referenced by the index.
-- Zero `backdrop-filter` declarations, zero physical `margin/padding/border-left/right` box properties, and presence of `@media (forced-colors: active)` fallback rules in `website/styles.css`.
-- Zero `innerHTML` / `outerHTML` assignments in `website/app.js`, plus keyboard `/` search focus, `Escape` clear/blur, and persisted `document.documentElement.dir` RTL handling.
-- Presence of category pills, maturity pills, stats counters, verification tier legend, `#live-galleries` links (including `../examples/flagship-app.html`), and the `LTR / RTL` segmented direction toggle.
-
-## 4. macOS Tahoe Swift & Kotlin Verification Workflows
+## 3. macOS Tahoe Swift & Kotlin Verification Workflows
 
 Shared pure-native services live under `native/ios/Sources/MonokNativeCore/` and `native/android/src/main/kotlin/monok/`. See [Native Architecture](./NATIVE_ARCHITECTURE.md) and [Physical Device Checklist](./PHYSICAL_DEVICE_CHECKLIST.md) for full graduation criteria.
 

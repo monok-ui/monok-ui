@@ -82,14 +82,6 @@
       "types": "./dist/machines/select.d.ts",
       "import": "./dist/machines/select.js"
     },
-    "./stepper": {
-      "types": "./dist/machines/stepper.d.ts",
-      "import": "./dist/machines/stepper.js"
-    },
-    "./hold-to-confirm": {
-      "types": "./dist/machines/hold-to-confirm.d.ts",
-      "import": "./dist/machines/hold-to-confirm.js"
-    },
     "./tooltip": {
       "types": "./dist/machines/tooltip.d.ts",
       "import": "./dist/machines/tooltip.js"
@@ -101,14 +93,6 @@
     "./popover": {
       "types": "./dist/machines/popover.d.ts",
       "import": "./dist/machines/popover.js"
-    },
-    "./swipe-row": {
-      "types": "./dist/machines/swipe-row.d.ts",
-      "import": "./dist/machines/swipe-row.js"
-    },
-    "./rating": {
-      "types": "./dist/machines/rating.d.ts",
-      "import": "./dist/machines/rating.js"
     },
     "./pagination": {
       "types": "./dist/machines/pagination.d.ts",
@@ -130,105 +114,17 @@
       "types": "./dist/machines/calendar.d.ts",
       "import": "./dist/machines/calendar.js"
     },
-    "./countdown": {
-      "types": "./dist/machines/countdown.d.ts",
-      "import": "./dist/machines/countdown.js"
-    },
     "./hover-card": {
       "types": "./dist/machines/hover-card.d.ts",
       "import": "./dist/machines/hover-card.js"
-    },
-    "./context-menu": {
-      "types": "./dist/machines/context-menu.d.ts",
-      "import": "./dist/machines/context-menu.js"
     },
     "./file-upload": {
       "types": "./dist/machines/file-upload.d.ts",
       "import": "./dist/machines/file-upload.js"
     },
-    "./floating-bubble": {
-      "types": "./dist/machines/floating-bubble.d.ts",
-      "import": "./dist/machines/floating-bubble.js"
-    },
-    "./color": {
-      "types": "./dist/machines/color.d.ts",
-      "import": "./dist/machines/color.js"
-    },
-    "./virtual-list": {
-      "types": "./dist/machines/virtual-list.d.ts",
-      "import": "./dist/machines/virtual-list.js"
-    },
-    "./splitter": {
-      "types": "./dist/machines/splitter.d.ts",
-      "import": "./dist/machines/splitter.js"
-    },
-    "./signature": {
-      "types": "./dist/machines/signature.d.ts",
-      "import": "./dist/machines/signature.js"
-    },
-    "./tree-view": {
-      "types": "./dist/machines/tree-view.d.ts",
-      "import": "./dist/machines/tree-view.js"
-    },
-    "./carousel": {
-      "types": "./dist/machines/carousel.d.ts",
-      "import": "./dist/machines/carousel.js"
-    },
-    "./cascader": {
-      "types": "./dist/machines/cascader.d.ts",
-      "import": "./dist/machines/cascader.js"
-    },
-    "./tour": {
-      "types": "./dist/machines/tour.d.ts",
-      "import": "./dist/machines/tour.js"
-    },
-    "./transfer": {
-      "types": "./dist/machines/transfer.d.ts",
-      "import": "./dist/machines/transfer.js"
-    },
-    "./mentions": {
-      "types": "./dist/machines/mentions.d.ts",
-      "import": "./dist/machines/mentions.js"
-    },
-    "./date-range": {
-      "types": "./dist/machines/date-range.d.ts",
-      "import": "./dist/machines/date-range.js"
-    },
-    "./editable": {
-      "types": "./dist/machines/editable.d.ts",
-      "import": "./dist/machines/editable.js"
-    },
-    "./live-announcer": {
-      "types": "./dist/machines/live-announcer.d.ts",
-      "import": "./dist/machines/live-announcer.js"
-    },
-    "./scroll-area": {
-      "types": "./dist/machines/scroll-area.d.ts",
-      "import": "./dist/machines/scroll-area.js"
-    },
     "./hotkeys": {
       "types": "./dist/machines/hotkeys.d.ts",
       "import": "./dist/machines/hotkeys.js"
-    },
-    "./wizard": {
-      "types": "./dist/machines/wizard.d.ts",
-      "import": "./dist/machines/wizard.js"
-    },
-    "./history": {
-      "types": "./dist/machines/history.d.ts",
-      "import": "./dist/machines/history.js"
-    },
-    "./error-summary": {
-      "types": "./dist/machines/error-summary.d.ts",
-      "import": "./dist/machines/error-summary.js"
-    },
-    "./selection": {
-      "types": "./dist/machines/selection.d.ts",
-      "import": "./dist/machines/selection.js"
-    },
-    "./viewport": {
-      "types": "./dist/machines/viewport.d.ts",
-      "import": "./dist/machines/viewport.js"
     },
     "./table-sort": {
       "types": "./dist/machines/table-sort.d.ts",
@@ -246,241 +142,37 @@
       "types": "./dist/machines/i18n.d.ts",
       "import": "./dist/machines/i18n.js"
     },
-    "./meter": {
-      "types": "./dist/machines/meter.d.ts",
-      "import": "./dist/machines/meter.js"
-    },
     "./reorder": {
       "types": "./dist/machines/reorder.d.ts",
       "import": "./dist/machines/reorder.js"
-    },
-    "./toolbar": {
-      "types": "./dist/machines/toolbar.d.ts",
-      "import": "./dist/machines/toolbar.js"
     },
     "./breadcrumbs": {
       "types": "./dist/machines/breadcrumbs.d.ts",
       "import": "./dist/machines/breadcrumbs.js"
     },
-    "./long-press": {
-      "types": "./dist/machines/long-press.d.ts",
-      "import": "./dist/machines/long-press.js"
-    },
-    "./tag-input": {
-      "types": "./dist/machines/tag-input.d.ts",
-      "import": "./dist/machines/tag-input.js"
-    },
-    "./async-validator": {
-      "types": "./dist/machines/async-validator.d.ts",
-      "import": "./dist/machines/async-validator.js"
-    },
-    "./relative-time": {
-      "types": "./dist/machines/relative-time.d.ts",
-      "import": "./dist/machines/relative-time.js"
-    },
     "./avatar": {
       "types": "./dist/machines/avatar.d.ts",
       "import": "./dist/machines/avatar.js"
-    },
-    "./password-strength": {
-      "types": "./dist/machines/password-strength.d.ts",
-      "import": "./dist/machines/password-strength.js"
     },
     "./pull-refresh": {
       "types": "./dist/machines/pull-refresh.d.ts",
       "import": "./dist/machines/pull-refresh.js"
     },
-    "./time-field": {
-      "types": "./dist/machines/time-field.d.ts",
-      "import": "./dist/machines/time-field.js"
-    },
-    "./callout": {
-      "types": "./dist/machines/callout.d.ts",
-      "import": "./dist/machines/callout.js"
-    },
-    "./search-field": {
-      "types": "./dist/machines/search-field.d.ts",
-      "import": "./dist/machines/search-field.js"
-    },
-    "./color-swatch": {
-      "types": "./dist/machines/color-swatch.d.ts",
-      "import": "./dist/machines/color-swatch.js"
-    },
-    "./navigation-rail": {
-      "types": "./dist/machines/navigation-rail.d.ts",
-      "import": "./dist/machines/navigation-rail.js"
-    },
-    "./range-slider": {
-      "types": "./dist/machines/range-slider.d.ts",
-      "import": "./dist/machines/range-slider.js"
-    },
-    "./menubar": {
-      "types": "./dist/machines/menubar.d.ts",
-      "import": "./dist/machines/menubar.js"
-    },
-    "./progress-circle": {
-      "types": "./dist/machines/progress-circle.d.ts",
-      "import": "./dist/machines/progress-circle.js"
-    },
-    "./notification-inbox": {
-      "types": "./dist/machines/notification-inbox.d.ts",
-      "import": "./dist/machines/notification-inbox.js"
-    },
-    "./network-status": {
-      "types": "./dist/machines/network-status.d.ts",
-      "import": "./dist/machines/network-status.js"
-    },
-    "./angle-slider": {
-      "types": "./dist/machines/angle-slider.d.ts",
-      "import": "./dist/machines/angle-slider.js"
-    },
-    "./grid-list": {
-      "types": "./dist/machines/grid-list.d.ts",
-      "import": "./dist/machines/grid-list.js"
-    },
-    "./stopwatch": {
-      "types": "./dist/machines/stopwatch.d.ts",
-      "import": "./dist/machines/stopwatch.js"
-    },
-    "./shortcut-recorder": {
-      "types": "./dist/machines/shortcut-recorder.d.ts",
-      "import": "./dist/machines/shortcut-recorder.js"
-    },
-    "./floating-panel": {
-      "types": "./dist/machines/floating-panel.d.ts",
-      "import": "./dist/machines/floating-panel.js"
-    },
-    "./filter-builder": {
-      "types": "./dist/machines/filter-builder.d.ts",
-      "import": "./dist/machines/filter-builder.js"
-    },
-    "./idle-timer": {
-      "types": "./dist/machines/idle-timer.d.ts",
-      "import": "./dist/machines/idle-timer.js"
-    },
-    "./split-button": {
-      "types": "./dist/machines/split-button.d.ts",
-      "import": "./dist/machines/split-button.js"
-    },
-    "./countdown-button": {
-      "types": "./dist/machines/countdown-button.d.ts",
-      "import": "./dist/machines/countdown-button.js"
-    },
-    "./inline-confirm": {
-      "types": "./dist/machines/inline-confirm.d.ts",
-      "import": "./dist/machines/inline-confirm.js"
-    },
-    "./marquee": {
-      "types": "./dist/machines/marquee.d.ts",
-      "import": "./dist/machines/marquee.js"
-    },
-    "./color-area": {
-      "types": "./dist/machines/color-area.d.ts",
-      "import": "./dist/machines/color-area.js"
-    },
-    "./listbox": {
-      "types": "./dist/machines/listbox.d.ts",
-      "import": "./dist/machines/listbox.js"
-    },
-    "./qr-card": {
-      "types": "./dist/machines/qr-card.d.ts",
-      "import": "./dist/machines/qr-card.js"
-    },
-    "./json-tree": {
-      "types": "./dist/machines/json-tree.d.ts",
-      "import": "./dist/machines/json-tree.js"
-    },
-    "./focus-scope": {
-      "types": "./dist/machines/focus-scope.d.ts",
-      "import": "./dist/machines/focus-scope.js"
-    },
-    "./action-bar": {
-      "types": "./dist/machines/action-bar.d.ts",
-      "import": "./dist/machines/action-bar.js"
-    },
-    "./scroll-spy": {
-      "types": "./dist/machines/scroll-spy.d.ts",
-      "import": "./dist/machines/scroll-spy.js"
-    },
-    "./hotkey-scope": {
-      "types": "./dist/machines/hotkey-scope.d.ts",
-      "import": "./dist/machines/hotkey-scope.js"
-    },
-    "./batch-select": {
-      "types": "./dist/machines/batch-select.d.ts",
-      "import": "./dist/machines/batch-select.js"
-    },
-    "./scroll-lock": {
-      "types": "./dist/machines/scroll-lock.d.ts",
-      "import": "./dist/machines/scroll-lock.js"
-    },
     "./byte-format": {
       "types": "./dist/machines/byte-format.d.ts",
       "import": "./dist/machines/byte-format.js"
-    },
-    "./debounce-query": {
-      "types": "./dist/machines/debounce-query.d.ts",
-      "import": "./dist/machines/debounce-query.js"
-    },
-    "./shortcut-match": {
-      "types": "./dist/machines/shortcut-match.d.ts",
-      "import": "./dist/machines/shortcut-match.js"
-    },
-    "./privacy-mask": {
-      "types": "./dist/machines/privacy-mask.d.ts",
-      "import": "./dist/machines/privacy-mask.js"
-    },
-    "./step-queue": {
-      "types": "./dist/machines/step-queue.d.ts",
-      "import": "./dist/machines/step-queue.js"
-    },
-    "./ratio-clamp": {
-      "types": "./dist/machines/ratio-clamp.d.ts",
-      "import": "./dist/machines/ratio-clamp.js"
-    },
-    "./duration-format": {
-      "types": "./dist/machines/duration-format.d.ts",
-      "import": "./dist/machines/duration-format.js"
-    },
-    "./file-accept": {
-      "types": "./dist/machines/file-accept.d.ts",
-      "import": "./dist/machines/file-accept.js"
-    },
-    "./external-link-rel": {
-      "types": "./dist/machines/external-link-rel.d.ts",
-      "import": "./dist/machines/external-link-rel.js"
-    },
-    "./spinner": {
-      "types": "./dist/machines/spinner.d.ts",
-      "import": "./dist/machines/spinner.js"
-    },
-    "./button-group": {
-      "types": "./dist/machines/button-group.d.ts",
-      "import": "./dist/machines/button-group.js"
     },
     "./number-field": {
       "types": "./dist/machines/number-field.d.ts",
       "import": "./dist/machines/number-field.js"
     },
-    "./fieldset": {
-      "types": "./dist/machines/fieldset.d.ts",
-      "import": "./dist/machines/fieldset.js"
-    },
     "./separator": {
       "types": "./dist/machines/separator.d.ts",
       "import": "./dist/machines/separator.js"
     },
-    "./kbd-chord": {
-      "types": "./dist/machines/kbd-chord.d.ts",
-      "import": "./dist/machines/kbd-chord.js"
-    },
     "./skeleton-a11y": {
       "types": "./dist/machines/skeleton-a11y.d.ts",
       "import": "./dist/machines/skeleton-a11y.js"
-    },
-    "./highlight-match": {
-      "types": "./dist/machines/highlight-match.d.ts",
-      "import": "./dist/machines/highlight-match.js"
     },
     "./toast-api": {
       "types": "./dist/primitives/toast-api.d.ts",

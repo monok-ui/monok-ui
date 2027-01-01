@@ -174,24 +174,6 @@ export class MkMessageComponent implements OnChanges, OnDestroy {
   }
 }
 
-@Component({
-  selector: 'mk-streaming-text',
-  standalone: true,
-  template: `
-    <span
-      data-scope="streaming-text"
-      [attr.aria-live]="streaming ? 'polite' : null"
-      [attr.data-streaming]="streaming ? 'true' : null"
-    >{{ text }}@if (streaming) {<span data-scope="streaming-cursor" aria-hidden="true"></span>}</span>
-  `,
-})
-export class MkStreamingTextComponent {
-  /** The text received so far. */
-  @Input({ required: true }) text = '';
-  /** Shows a cursor after the text and announces what is added. */
-  @Input({ transform: booleanAttribute }) streaming = false;
-}
-
 /**
  * @slot leading - Control before the text field.
  * @slot trailing - Control after the text field.

@@ -1,4 +1,4 @@
-import React, { act, useState } from 'react';
+import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
@@ -12,17 +12,10 @@ import {
 import { isImeComposing } from '@monok-ui/dom';
 import {
   AlertDialog,
-  ApprovalBanner,
-  Calendar,
-  ChainOfThought,
   Combobox,
   CommandPalette,
   DropdownMenu,
-  ModelPicker,
   MonokProvider,
-  PromptComposer,
-  RadioCardGroup,
-  StreamingText,
   Textarea,
   ToastViewport,
   ToggleGroup,
@@ -44,12 +37,11 @@ describe('MUI-P-003: IME composition safety', () => {
     expect(isImeComposing({ isComposing: false, keyCode: 13 })).toBe(false);
   });
 
-  it('prevents CommandPalette & PromptComposer from submitting/executing during IME composition', async () => {
+  it('prevents CommandPalette from submitting/executing during IME composition', async () => {
     const container = document.createElement('div');
     document.body.appendChild(container);
     const root = createRoot(container);
     const onSelect = vi.fn();
-    const onSubmit = vi.fn();
 
     await act(async () => {
       root.render(
@@ -60,11 +52,6 @@ describe('MUI-P-003: IME composition safety', () => {
             defaultOpen: true,
             items: [{ id: 'a', label: 'Action A' }],
             onSelect,
-          }),
-          React.createElement(PromptComposer, {
-            value: 'nihao',
-            onValueChange: () => {},
-            onSubmit,
           })
         )
       );
@@ -78,13 +65,6 @@ describe('MUI-P-003: IME composition safety', () => {
     });
     expect(onSelect).not.toHaveBeenCalled();
 
-    const textarea = container.querySelector('[data-scope="prompt-composer"][data-part="textarea"]') as HTMLTextAreaElement;
-    const ime229 = new KeyboardEvent('keydown', { key: 'Enter', keyCode: 229, bubbles: true, cancelable: true });
-    await act(async () => {
-      textarea.dispatchEvent(ime229);
-    });
-    expect(onSubmit).not.toHaveBeenCalled();
-
     await act(async () => {
       root.unmount();
     });
@@ -94,8 +74,8 @@ describe('MUI-P-003: IME composition safety', () => {
 describe('MUI-P-004: Sonner-grade ToastQueue & ToastViewport', () => {
   it('evaluates velocity-aware swipe dismiss and separates visibility vs hover pause', () => {
     vi.useFakeTimers();
-    expect(shouldDismissSwipe(20, 0.25)).toBe(true); // brisk short flick
-    expect(shouldDismissSwipe(60, 0.01)).toBe(true); // long slow drag
+    expect(shouldDismissSwipe(20, 0.25)).toBe(true);
+    expect(shouldDismissSwipe(60, 0.01)).toBe(true);
     expect(shouldDismissSwipe(20, 0.05)).toBe(false);
 
     const onDismiss = vi.fn();
@@ -103,7 +83,7 @@ describe('MUI-P-004: Sonner-grade ToastQueue & ToastViewport', () => {
     q.send({ type: 'ENQUEUE', toast: { id: 't1', title: 'Hi' } });
     q.send({ type: 'PAUSE' });
     q.send({ type: 'SET_VISIBILITY_PAUSED', value: true });
-    q.send({ type: 'RESUME' }); // still paused by visibility!
+    q.send({ type: 'RESUME' });
     vi.advanceTimersByTime(1500);
     expect(q.getSnapshot().count).toBe(1);
     expect(q.getSnapshot().paused).toBe(true);
@@ -205,7 +185,7 @@ describe('MUI-P-005: Vaul SheetSnap, Menu, Combobox, Calendar & AlertDialog', ()
 
     const cal = createCalendarMachine({ mode: 'range', defaultMonth: '2026-12' });
     cal.send({ type: 'SELECT_DATE', iso: '2026-12-20' });
-    cal.send({ type: 'SELECT_DATE', iso: '2026-12-12' }); // auto-swap earlier end!
+    cal.send({ type: 'SELECT_DATE', iso: '2026-12-12' });
     expect(cal.getSnapshot().rangeStart).toBe('2026-12-12');
     expect(cal.getSnapshot().rangeEnd).toBe('2026-12-20');
     cal.destroy();
@@ -225,15 +205,13 @@ describe('MUI-P-005: Vaul SheetSnap, Menu, Combobox, Calendar & AlertDialog', ()
             trigger: React.createElement('span', null, 'Actions'),
             items: [{ id: 'dup', label: 'Duplicate' }],
           }),
-          React.createElement(Combobox, { items: [{ value: 'a', label: 'Alpha' }] }),
-          React.createElement(Calendar, { defaultMonth: '2026-12' })
+          React.createElement(Combobox, { items: [{ value: 'a', label: 'Alpha' }] })
         )
       );
     });
 
     const alertDlg = document.querySelector('[role="alertdialog"]');
     expect(alertDlg).not.toBeNull();
-    // A press beside the question must not answer it. Escape does, the same way as Cancel.
     await act(async () => {
       (alertDlg!.parentElement as HTMLElement).click();
     });
@@ -250,58 +228,29 @@ describe('MUI-P-005: Vaul SheetSnap, Menu, Combobox, Calendar & AlertDialog', ()
   });
 });
 
-describe('MUI-P-006 & MUI-P-007: Forms, DataTable & AI/Agent UI v2', () => {
-  it('renders Textarea, ToggleGroup, RadioCardGroup, and AI v2', async () => {
+describe('MUI-P-006: Forms', () => {
+  it('renders Textarea and ToggleGroup', async () => {
     const container = document.createElement('div');
     document.body.appendChild(container);
     const root = createRoot(container);
-    const onApprove = vi.fn();
 
-    function Harness() {
-      const [model, setModel] = useState('neon');
-      return React.createElement(
-        MonokProvider,
-        null,
-        React.createElement(Textarea, { defaultValue: 'Hi', maxLength: 10 }),
-        React.createElement(ToggleGroup, {
-          multiple: true,
-          defaultValue: ['react'],
-          items: [{ value: 'react', label: 'React' }, { value: 'vue', label: 'Vue' }],
-        }),
-        React.createElement(RadioCardGroup, {
-          items: [{ value: 'solid', title: 'Sculpted Solid' }, { value: 'glass', title: 'Liquid Glass' }],
-        }),
-        React.createElement(StreamingText, { text: 'Streaming response...', streaming: true }),
-        React.createElement(ApprovalBanner, {
-          title: 'Run swift test?',
-          toolName: 'ssh tahoe',
-          onApprove,
-        }),
-        React.createElement(ModelPicker, {
-          value: model,
-          onValueChange: setModel,
-          models: [{ id: 'neon', label: 'Gemini Neon', provider: 'Google' }],
-        }),
-        React.createElement(ChainOfThought, {
-          steps: [
-            { id: '1', title: 'Benchmark OSS', status: 'done' },
-            { id: '2', title: 'Verify Tahoe', status: 'running' },
-          ],
-        })
+    await act(async () => {
+      root.render(
+        React.createElement(
+          MonokProvider,
+          null,
+          React.createElement(Textarea, { defaultValue: 'Hi', maxLength: 10 }),
+          React.createElement(ToggleGroup, {
+            multiple: true,
+            defaultValue: ['react'],
+            items: [{ value: 'react', label: 'React' }, { value: 'vue', label: 'Vue' }],
+          })
+        )
       );
-    }
-
-    await act(async () => {
-      root.render(React.createElement(Harness));
     });
 
-    // Click Approve on ApprovalBanner
-    const approveBtn = Array.from(container.querySelectorAll('[data-scope="approval-banner"] button')).pop() as HTMLButtonElement;
-    await act(async () => {
-      approveBtn.click();
-    });
-    expect(onApprove).toHaveBeenCalledTimes(1);
-    expect(container.querySelector('[data-scope="streaming-cursor"]')).not.toBeNull();
+    expect((container.querySelector('textarea') as HTMLTextAreaElement).value).toBe('Hi');
+    expect(container.querySelectorAll('[aria-pressed="true"]').length).toBe(1);
 
     await act(async () => {
       root.unmount();

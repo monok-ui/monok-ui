@@ -4,6 +4,11 @@ All notable changes to **Monok UI** are recorded here chronologically.
 
 ## Unreleased (2026-12-26)
 
+### Remove unaccepted components and old website (part of step 7)
+- Removed all components outside the accepted set across `@monok-ui/{react,vue,angular,react-native}`, along with their exports, manifests, `behavior-contract` manifests, single-style manifests, `editorial-button` verification record, and tests.
+- Removed unused modules and exports from `@monok-ui/core` and `@monok-ui/dom`, and kept React Native `Tag` and `SegmentedControl` because the existing browser test suite still exercises them.
+- Removed `website/`, removed its CI smoke check, and pointed links to https://monok-ui.github.io/.
+
 ### Remove uni-app and Web Components (part of step 7)
 - Removed `packages/mp`, `packages/wc`, `native/bridges/uni-native`, their browser and conformance tests, `examples/interop`, `examples/apps/uni-app-starter`, and all WXSS/mini-program token outputs.
 - Removed `uni-app` and `wc` targets from `registry/manifests/`, `@monok-ui/registry-schema`, `@monok-ui/cli`, `@monok-ui/mcp`, `scripts/verify-registry-exports.ts`, `scripts/verify-package-boundaries.ts`, `website/`, CI, and issue templates.

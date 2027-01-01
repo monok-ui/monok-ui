@@ -1,25 +1,15 @@
-import React, { act } from 'react';
-import { createRoot } from 'react-dom/client';
-import { createSSRApp, h } from 'vue';
-import { renderToString } from 'vue/server-renderer';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   computeBreadcrumbItems,
-  createLongPressMachine,
-  createTagInputMachine,
   createToastQueueMachine,
   enqueuePromiseToast,
 } from '@monok-ui/core';
-import { TagInput } from '@monok-ui/react';
-import { MkTagInput } from '@monok-ui/vue';
-
-(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
 afterEach(() => {
   vi.useRealTimers();
 });
 
-describe('Wave 25: Toast promise/dedupe, Breadcrumbs, LongPress, Fieldset & TagInput', () => {
+describe('Wave 25: Toast promise/dedupe & Breadcrumbs', () => {
   it('supports toast dedupe counts, in-place UPDATE, and enqueuePromiseToast settle paths', async () => {
     const queue = createToastQueueMachine({ dedupe: true, defaultDurationMs: 0 });
     queue.send({ type: 'ENQUEUE', toast: { title: 'Network offline', tone: 'error' } });
@@ -54,7 +44,6 @@ describe('Wave 25: Toast promise/dedupe, Breadcrumbs, LongPress, Fieldset & TagI
       tone: 'error',
     });
 
-    // In-place UPDATE preserves array position
     const idsBefore = queue.getSnapshot().items.map((i) => i.id);
     queue.send({ type: 'UPDATE', toast: { id: 'save-job', description: 'Updated inline' } });
     expect(queue.getSnapshot().items.map((i) => i.id)).toEqual(idsBefore);
@@ -77,66 +66,5 @@ describe('Wave 25: Toast promise/dedupe, Breadcrumbs, LongPress, Fieldset & TagI
     expect(collapsed[1]?.collapsedItems?.map((i) => i.id)).toEqual(['2', '3', '4']);
     expect(collapsed[2]?.isCurrent).toBe(true);
     expect(collapsed[2]?.href).toBeUndefined();
-  });
-
-  it('fires LongPress after thresholdMs and cancels on pointer drift beyond maxMovePx', () => {
-    vi.useFakeTimers();
-    const onLongPress = vi.fn();
-    const onCancel = vi.fn();
-    const lp = createLongPressMachine({ thresholdMs: 400, maxMovePx: 10, onLongPress, onCancel });
-
-    // Drift beyond 10px cancels cleanly
-    lp.send({ type: 'START', x: 0, y: 0 });
-    lp.send({ type: 'MOVE', x: 15, y: 0 });
-    vi.advanceTimersByTime(500);
-    expect(onLongPress).not.toHaveBeenCalled();
-    expect(onCancel).toHaveBeenCalledTimes(1);
-
-    // Steady hold triggers once
-    lp.send({ type: 'START', x: 10, y: 10 });
-    lp.send({ type: 'MOVE', x: 14, y: 12 });
-    vi.advanceTimersByTime(400);
-    expect(onLongPress).toHaveBeenCalledTimes(1);
-    expect(lp.getSnapshot().triggered).toBe(true);
-    lp.destroy();
-  });
-
-  it('tokenizes TagInput with paste splitting, case-insensitive dedupe, maxTags, and Backspace', () => {
-    const onTagsChange = vi.fn();
-    const tags = createTagInputMachine({ defaultTags: ['React'], maxTags: 3, onTagsChange });
-    tags.send({ type: 'PASTE', text: 'react, Vue; Angular\nSvelte' });
-    expect(tags.getSnapshot().tags).toEqual(['React', 'Vue', 'Angular']);
-    expect(tags.getSnapshot().atLimit).toBe(true);
-
-    tags.send({ type: 'REMOVE_LAST' });
-    expect(tags.getSnapshot().tags).toEqual(['React', 'Vue']);
-    tags.send({ type: 'REMOVE_TAG', tag: 'React' });
-    expect(tags.getSnapshot().tags).toEqual(['Vue']);
-    expect(onTagsChange).toHaveBeenCalledTimes(3);
-    tags.destroy();
-  });
-
-  it('renders TagInput in React and in Vue SSR', async () => {
-    const container = document.createElement('div');
-    document.body.appendChild(container);
-    const root = createRoot(container);
-
-    act(() => {
-      root.render(React.createElement(TagInput, { defaultTags: ['email'] }));
-    });
-
-    expect(container.querySelector('button[aria-label="Remove email"]')).toBeTruthy();
-
-    const vueHtml = await renderToString(
-      createSSRApp({
-        render() {
-          return h(MkTagInput, { defaultTags: ['ui'] });
-        },
-      })
-    );
-    expect(vueHtml).toContain('Remove ui');
-
-    act(() => root.unmount());
-    container.remove();
   });
 });

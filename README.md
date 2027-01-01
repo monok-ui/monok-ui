@@ -4,7 +4,7 @@
 
 - **Direction (in migration)**: On 2027-01-02 the project owner accepted [independent styles and feature components](./.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md). Four feature components (`glow-tile`, `player-card`, `track-list`, `waveform`) now live under `components/`; remaining packages still live under `packages/` and `design-packs/` (where `Sculpted Solid`, `Editorial`, `Nocturne`, and `Liquid Glass` share components via `data-scope`/`data-part`).
 - **Documentation site**: Live at [monok-ui.github.io](https://monok-ui.github.io/) (source: [`monok-ui/monok-ui.github.io`](https://github.com/monok-ui/monok-ui.github.io)).
-- **Lightweight Git-driven marketplace**: Static/edge community site ([`website/`](./website/)) with zero backend DB; component requests go to GitHub Issues ([`.github/ISSUE_TEMPLATE/`](./.github/ISSUE_TEMPLATE/)), and submissions validate against [`@monok-ui/registry-schema`](./packages/registry-schema/).
+- **Lightweight Git-driven marketplace**: Static/edge community site ([monok-ui.github.io](https://monok-ui.github.io/)) with zero backend DB; component requests go to GitHub Issues ([`.github/ISSUE_TEMPLATE/`](./.github/ISSUE_TEMPLATE/)), and submissions validate against [`@monok-ui/registry-schema`](./packages/registry-schema/).
 - **AI-native distribution**: Ships [`@monok-ui/mcp`](./packages/mcp/), generated [`registry/llms.txt`](./registry/llms.txt), and Agent Skills ([`skills/monok-use`](./skills/monok-use/SKILL.md), [`skills/monok-author`](./skills/monok-author/SKILL.md)).
 - **Scope boundary**: Charts / data visualization engines, rich-text (WYSIWYG) editors, whole pages, and templates are out of scope.
 
@@ -73,7 +73,6 @@ native/
     └── rn-native/     # @monok-ui/rn-native Expo Modules bridge
 
 registry/              # Manifests, verification records, index.json, and llms.txt. Count entries with `monok stats`
-website/               # Static marketplace website prototype (zero backend DB)
 skills/                # Agent Skills (monok-use, monok-author)
 scripts/               # Mechanical verification gates (verify-all.ts)
 ```

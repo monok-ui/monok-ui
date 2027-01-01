@@ -160,11 +160,10 @@ describe('@monok-ui/cli', () => {
   });
 
   it('inspects component metadata, AI guidance, and sparse target matrix', () => {
-    const res = inspectComponent('@monok/liquid-glass-button', { registryDir });
-    expect(res.manifest.id).toBe('@monok/liquid-glass-button');
+    const res = inspectComponent('@monok/solid-button', { registryDir });
+    expect(res.manifest.id).toBe('@monok/solid-button');
     expect(res.formatted).toContain('Target Matrix:');
-    expect(res.formatted).toContain('react-native / ios (fabric)');
-    expect(res.formatted).toContain('YES (native rebuild)');
+    expect(res.formatted).toContain('react-native / ios');
   });
 
   it('supports dry-run, file hash checks, status, diff, and overwrite guards on file-backed entries', () => {
@@ -223,8 +222,8 @@ describe('@monok-ui/cli', () => {
 
   it('reports optional native capabilities and blocks unsupported targets', () => {
     const cwd = makeTempDir('monok-cli-targets-');
-    const plan = planAdd('@monok/solid-hold-to-confirm', { framework: 'react-native', cwd, registryDir });
-    expect(plan.nativeCapabilities.optional).toContain('haptics');
+    const plan = planAdd('@monok/solid-button', { framework: 'react-native', cwd, registryDir });
+    expect(plan.packages).toHaveProperty('@monok-ui/react-native');
     expect(() => planAdd('@monok/glow-tile', { framework: 'kotlin', platform: 'android', cwd, registryDir })).toThrow(
       /Supported targets/
     );
@@ -243,8 +242,8 @@ describe('@monok-ui/cli', () => {
     const glass = searchRegistry({ design: 'glass', registryDir });
     expect(glass.items.some((i) => i.id === '@monok/liquid-glass-pack')).toBe(true);
 
-    const vueMatches = searchRegistry({ query: 'carousel', framework: 'vue', registryDir });
-    expect(vueMatches.items.some((i) => i.id === '@monok/solid-carousel')).toBe(true);
+    const vueMatches = searchRegistry({ query: 'dialog', framework: 'vue', registryDir });
+    expect(vueMatches.items.some((i) => i.id === '@monok/solid-dialog')).toBe(true);
   });
 
   it('bootstraps a schema-valid monok.json via initProject', () => {
@@ -271,7 +270,7 @@ describe('@monok-ui/cli', () => {
 
   it('computes registry stats', () => {
     const stats = getRegistryStats({ registryDir });
-    expect(stats.totalArtifacts).toBeGreaterThanOrEqual(90);
+    expect(stats.totalArtifacts).toBeGreaterThanOrEqual(66);
     expect(stats.byTarget['react/web']).toBeGreaterThan(50);
     expect(stats.formatted).toContain('Monok UI Marketplace Stats');
   });
