@@ -18,7 +18,7 @@ import {
 } from '@angular/core';
 import { connectActionSheet, connectChip, createSwipeActionsControl, type ActionSheetItemRef, type SwipeActionRef, type SwipeActionsOpen, type SwipeActionsSide } from '@monok-ui/dom';
 import { createPartBinding } from './directives.js';
-import { injectMessages, MONOK_I18N, injectTheme } from './theme.js';
+import { injectMessages, injectTheme } from './theme.js';
 import {
   AfterRenderDirective,
   Icon,
@@ -81,7 +81,7 @@ export class Chip implements AfterViewInit, OnChanges, OnDestroy {
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly binding = createPartBinding(this.host, this.__mkTheme);
-  private readonly i18n = inject(MONOK_I18N);
+  private readonly i18n = injectTheme();
   private readonly inputs = signal(0);
   private readonly projectedLabel = signal('');
 

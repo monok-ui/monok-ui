@@ -28,7 +28,7 @@ import {
   type WheelItem,
   type WheelValue,
 } from '@monok-ui/dom';
-import { MONOK_I18N } from './theme.js';
+import { injectTheme } from './theme.js';
 import { AfterRenderDirective, PartDirective } from './directives.js';
 
 export type { WheelColumn, WheelDatePickerMode, WheelItem, WheelValue };
@@ -81,7 +81,7 @@ export class WheelPicker implements OnChanges, AfterViewInit, OnDestroy {
 
   @ViewChildren('listEl') private listRefs?: QueryList<ElementRef<HTMLElement>>;
 
-  private readonly i18n = inject(MONOK_I18N);
+  private readonly i18n = injectTheme();
   private readonly uid = `mk-wheel-${(wheelSeq += 1)}`;
   private readonly inputs = signal(0);
   private readonly innerValue = signal<WheelValue>({});
@@ -222,7 +222,7 @@ export class WheelDatePicker implements OnChanges {
   /** Fires with the new ISO value, in the format of `mode`, when the user changes a wheel. */
   @Output() readonly valueChange = new EventEmitter<string>();
 
-  private readonly i18n = inject(MONOK_I18N);
+  private readonly i18n = injectTheme();
   private readonly inputs = signal(0);
   private readonly innerValue = signal<string | undefined>(undefined);
   private initializedDefault = false;

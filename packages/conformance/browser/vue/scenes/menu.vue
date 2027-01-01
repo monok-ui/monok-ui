@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MkButton, MkDropdownMenu, type VueMenuEntry } from '@monok-ui/vue';
+import { Button, DropdownMenu, type VueMenuEntry } from '@monok-style/vue';
 import { SUBMENU_ITEMS, useLog } from '../log';
 
 const { log, add } = useLog();
@@ -14,13 +14,13 @@ const items: VueMenuEntry[] = [
 
 <template>
   <div>
-    <MkDropdownMenu :items="items" @select="add($event.id)">
-      <template #trigger><MkButton>Actions</MkButton></template>
-    </MkDropdownMenu>
+    <DropdownMenu :items="items" @select="add($event.id)">
+      <template #trigger><Button>Actions</Button></template>
+    </DropdownMenu>
     <button type="button">After</button>
-    <MkDropdownMenu :items="SUBMENU_ITEMS" @select="add($event.id)">
-      <template #trigger><MkButton>More options</MkButton></template>
-    </MkDropdownMenu>
+    <DropdownMenu :items="SUBMENU_ITEMS" @select="add($event.id)">
+      <template #trigger><Button>More options</Button></template>
+    </DropdownMenu>
     <output data-testid="log">{{ log }}</output>
   </div>
 </template>

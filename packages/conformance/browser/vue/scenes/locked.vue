@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MkDialog, MkInput } from '@monok-ui/vue';
+import { Dialog, Input } from '@monok-style/vue';
 import { useLog } from '../log';
 
 const { log, add } = useLog();
@@ -7,9 +7,9 @@ const { log, add } = useLog();
 
 <template>
   <div>
-    <MkDialog open title="Unsaved changes" @open-change="(_open: boolean, reason?: string) => add(reason ?? '')">
-      <MkInput label="Name" />
-    </MkDialog>
+    <Dialog open title="Unsaved changes" @open-change="(_open: boolean, reason?: string) => add(reason ?? '')">
+      <Input label="Name" />
+    </Dialog>
     <output data-testid="log">{{ log }}</output>
   </div>
 </template>

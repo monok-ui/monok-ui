@@ -1945,7 +1945,8 @@ test('Liquid Glass follows the nearest text direction', async ({ page }) => {
     return cases.filter(([outside, scope, around, itself, expected]) => {
       const root = add(document.body, outside);
       const sheet = add(add(add(root, scope, { mkDesign: 'glass' }), around), itself, { scope: 'dialog', part: 'content', side: 'start' });
-      const start = getComputedStyle(sheet).getPropertyValue('--mk-sheet-x').includes('-100%') ? 'ltr' : 'rtl';
+      sheet.className = 'mk-glass mk-glass-dialog-content';
+      const start = getComputedStyle(sheet).getPropertyValue('--mk-glass-sheet-x').includes('-100%') ? 'ltr' : 'rtl';
       root.remove();
       return start !== expected;
     });

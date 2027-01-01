@@ -1,12 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import {
-  MkActionSheet,
-  MkButton,
-  MkChip,
-  MkSwipeActions,
-  type SwipeActionsOpen,
-} from '@monok-ui/vue';
+  MkActionSheet, Button, Chip, SwipeActions, type SwipeActionsOpen } from '@monok-style/vue';
 import { useLog } from '../log';
 
 const { log, add } = useLog();
@@ -24,14 +19,14 @@ const sheetItems = [
 <template>
   <div style="display: flex; flex-direction: column; gap: 24px; max-width: 480px; padding: 16px">
     <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
-      <MkChip>Static</MkChip>
-      <MkChip
+      <Chip>Static</Chip>
+      <Chip
         :selected="designSelected"
         :on-selected-change="(next: boolean) => { designSelected = next; add(`design:${next}`); }"
       >
         Design
-      </MkChip>
-      <MkChip
+      </Chip>
+      <Chip
         :selected="filterSelected"
         :on-selected-change="(next: boolean) => { filterSelected = next; add(`filter:${next}`); }"
         :on-remove="() => add('remove:Filter')"
@@ -42,20 +37,20 @@ const sheetItems = [
           </svg>
         </template>
         Filter
-      </MkChip>
-      <MkChip :on-remove="() => add('remove:Removable')">Removable</MkChip>
-      <MkChip
+      </Chip>
+      <Chip :on-remove="() => add('remove:Removable')">Removable</Chip>
+      <Chip
         disabled
         :on-selected-change="() => add('never')"
         :on-remove="() => add('never')"
       >
         Disabled
-      </MkChip>
+      </Chip>
     </div>
 
     <div role="list" style="display: flex; flex-direction: column; border-radius: 16px; overflow: hidden">
       <div role="listitem">
-        <MkSwipeActions
+        <SwipeActions
           data-testid="swipe-row-1"
           :leading="[{ id: 'pin', label: 'Pin', onAction: () => add('action:pin') }]"
           :trailing="[
@@ -65,10 +60,10 @@ const sheetItems = [
           @open-change="add(`row1:${$event ?? 'closed'}`)"
         >
           <div style="padding: 18px 16px">First swipe row</div>
-        </MkSwipeActions>
+        </SwipeActions>
       </div>
       <div role="listitem">
-        <MkSwipeActions
+        <SwipeActions
           data-testid="swipe-row-2"
           :open="row2Open"
           :leading="[{ id: 'read', label: 'Read', onAction: () => add('action:read') }]"
@@ -76,7 +71,7 @@ const sheetItems = [
           @open-change="(next: SwipeActionsOpen) => { row2Open = next; add(`row2:${next ?? 'closed'}`); }"
         >
           <div style="padding: 18px 16px">Second swipe row</div>
-        </MkSwipeActions>
+        </SwipeActions>
       </div>
     </div>
 
@@ -88,7 +83,7 @@ const sheetItems = [
       @open-change="(open: boolean, reason?: string) => add(`sheetOpen:${open}:${reason ?? ''}`)"
     >
       <template #trigger>
-        <MkButton>Open choices</MkButton>
+        <Button>Open choices</Button>
       </template>
     </MkActionSheet>
 

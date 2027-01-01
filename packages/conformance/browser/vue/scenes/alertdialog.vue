@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MkAlertDialog, MkButton } from '@monok-ui/vue';
+import { AlertDialog, Button } from '@monok-style/vue';
 import { useLog } from '../log';
 
 const { log, add } = useLog();
@@ -16,7 +16,7 @@ const remove = () =>
 
 <template>
   <div>
-    <MkAlertDialog
+    <AlertDialog
       title="Delete this project?"
       description="Its files are removed for good."
       confirm-label="Delete"
@@ -25,8 +25,8 @@ const remove = () =>
       :on-error="(error) => add((error as Error).message)"
       @open-change="(open: boolean, reason?: string) => add(`${open}:${reason ?? ''}`)"
     >
-      <template #trigger><MkButton>Delete project</MkButton></template>
-    </MkAlertDialog>
+      <template #trigger><Button>Delete project</Button></template>
+    </AlertDialog>
     <output data-testid="log">{{ log }}</output>
   </div>
 </template>

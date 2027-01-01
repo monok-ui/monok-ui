@@ -29,7 +29,7 @@ import {
   DEFAULT_COLOR_SWATCHES,
   normalizeHexColor,
 } from '@monok-ui/dom';
-import { MONOK_I18N } from './theme.js';
+import { injectTheme } from './theme.js';
 import { PartDirective, SlotDirective, TriggerDirective, Icon } from './directives.js';
 import { MachineComponent } from '@monok-ui/adapters/angular';
 import { Popover } from './popups.js';
@@ -116,7 +116,7 @@ export class ReorderList
   @ContentChildren(SlotDirective) private slots?: QueryList<SlotDirective>;
 
   protected readonly noop = () => {};
-  private readonly i18n = inject(MONOK_I18N);
+  private readonly i18n = injectTheme();
   private dragController: ReturnType<typeof attachReorderDrag> | null = null;
 
   protected readonly instructionsText = computed(() => this.i18n().messages.reorderInstructions);
@@ -223,7 +223,7 @@ export class ColorWell implements OnChanges {
   /** Fires with the color as an uppercase `#RRGGBB` string when the user picks another one. */
   @Output() readonly valueChange = new EventEmitter<string>();
 
-  private readonly i18n = inject(MONOK_I18N);
+  private readonly i18n = injectTheme();
   private readonly inputs = signal(0);
   private readonly innerValue = signal('#007AFF');
   private initializedDefault = false;

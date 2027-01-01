@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkTable, type SortState, type VueTableColumn } from '@monok-ui/vue';
+import { MkTable, type SortState, type VueTableColumn } from '@monok-style/vue';
 import { useLog } from '../log';
 
 interface ItemRow {

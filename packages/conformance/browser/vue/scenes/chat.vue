@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkButton, MkMessage, MkMessageBar, MkMessageList } from '@monok-ui/vue';
+import { MkButton, Message, MessageBar, MessageList } from '@monok-style/vue';
 import { useLog } from '../log';
 
 const { log, add } = useLog();
@@ -20,33 +20,33 @@ const seeds = Array.from({ length: 6 }, (_, idx) => idx);
         Toggle typing
       </MkButton>
     </div>
-    <MkMessageList
+    <MessageList
       aria-label="Team chat"
       :typing="typing"
       style="height: 220px; border: 1px solid var(--mk-glass-hairline, var(--mk-solid-border)); border-radius: 18px"
     >
-      <MkMessage from="other" author="Ada" avatar="A">Hello there</MkMessage>
-      <MkMessage from="other" author="Ada" avatar="A" time="09:40">Want to review the notes?</MkMessage>
-      <MkMessage from="me">Yes, sending them now.</MkMessage>
-      <MkMessage from="me" time="09:41" status="Read">Just pushed the update.</MkMessage>
-      <MkMessage
+      <Message from="other" author="Ada" avatar="A">Hello there</Message>
+      <Message from="other" author="Ada" avatar="A" time="09:40">Want to review the notes?</Message>
+      <Message from="me">Yes, sending them now.</Message>
+      <Message from="me" time="09:41" status="Read">Just pushed the update.</Message>
+      <Message
         v-for="idx in seeds"
         :key="`seed-${idx}`"
         :from="idx % 2 === 0 ? 'other' : 'me'"
         :author="idx % 2 === 0 ? 'Ada' : undefined"
       >
         Message line {{ idx + 1 }}
-      </MkMessage>
-      <MkMessage v-for="(text, idx) in extra" :key="`extra-${idx}`" from="other" author="Ada">
+      </Message>
+      <Message v-for="(text, idx) in extra" :key="`extra-${idx}`" from="other" author="Ada">
         {{ text }}
-      </MkMessage>
-    </MkMessageList>
-    <MkMessageBar placeholder="Write a message" @send="add(`send:${$event}`)">
+      </Message>
+    </MessageList>
+    <MessageBar placeholder="Write a message" @send="add(`send:${$event}`)">
       <template #leading>
         <MkButton variant="ghost" size="sm" aria-label="Attach">+</MkButton>
       </template>
-    </MkMessageBar>
-    <MkMessageBar
+    </MessageBar>
+    <MessageBar
       placeholder="Controlled message"
       v-model="draft"
       @send="add(`csend:${$event}`); draft = ''"

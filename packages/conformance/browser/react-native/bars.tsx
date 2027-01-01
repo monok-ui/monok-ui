@@ -19,7 +19,7 @@ import {
   TabBar,
   Toolbar,
   useScrollOffset,
-} from '@monok-ui/react-native';
+} from '@monok-style/react-native';
 import { Log, useLog } from './shared';
 
 const DotIcon = ({ color }: { color: string }) => (

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MkButton, MkDialog, MkInput, MkSheet } from '@monok-ui/vue';
+import { Button, Dialog, Input, Sheet } from '@monok-style/vue';
 import { useLog } from '../log';
 
 const { log, add } = useLog();
@@ -8,7 +8,7 @@ const sides = ['start', 'end', 'top', 'bottom'] as const;
 
 <template>
   <div style="height: 1600px">
-    <MkSheet
+    <Sheet
       v-for="side in sides"
       :key="side"
       :side="side"
@@ -16,24 +16,24 @@ const sides = ['start', 'end', 'top', 'bottom'] as const;
       description="Narrow the list."
       @open-change="(open: boolean, reason?: string) => add(`${open}:${reason ?? ''}`)"
     >
-      <template #trigger><MkButton>Open {{ side }}</MkButton></template>
-      <MkInput label="Name" />
+      <template #trigger><Button>Open {{ side }}</Button></template>
+      <Input label="Name" />
       <div v-if="side === 'end'" style="height: 1200px">Long content</div>
-      <template #footer="{ close }"><MkButton @click="close">Apply</MkButton></template>
-    </MkSheet>
-    <MkSheet
+      <template #footer="{ close }"><Button @click="close">Apply</Button></template>
+    </Sheet>
+    <Sheet
       side="bottom"
       title="Places"
       :detents="[0.4, 0.8]"
       @update:detent="add(`detent:${$event}`)"
       @update:open="add(`places:${$event}`)"
     >
-      <template #trigger><MkButton>Open places</MkButton></template>
+      <template #trigger><Button>Open places</Button></template>
       Nearby
-    </MkSheet>
-    <MkDialog size="full" title="Whole screen">
-      <template #trigger><MkButton>Open full</MkButton></template>
-    </MkDialog>
+    </Sheet>
+    <Dialog size="full" title="Whole screen">
+      <template #trigger><Button>Open full</Button></template>
+    </Dialog>
     <output data-testid="log">{{ log }}</output>
   </div>
 </template>

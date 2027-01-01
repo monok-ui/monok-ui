@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { MkButton, MkTooltip } from '@monok-ui/vue';
+import { Button, Tooltip } from '@monok-style/vue';
 </script>
 
 <template>
   <div style="overflow: hidden; height: 40px">
-    <MkTooltip content="Copies the link" :open-delay-ms="50">
-      <MkButton>Copy</MkButton>
-    </MkTooltip>
+    <Tooltip content="Copies the link" :open-delay-ms="50">
+      <Button>Copy</Button>
+    </Tooltip>
   </div>
 </template>

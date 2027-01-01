@@ -326,7 +326,6 @@
     overflow: hidden;
     border-radius: var(--mk-solid-radius-pill);
     background: color-mix(in srgb, var(--mk-solid-fg-primary) 9%, transparent);
-    box-shadow: var(--mk-solid-shadow-groove);
   }
 
   .mk-solid-progress-indicator {

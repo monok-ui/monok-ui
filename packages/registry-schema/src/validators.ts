@@ -545,8 +545,13 @@ export function validateLockfile(input: unknown): ValidationResult<MonokLockfile
         errors.push({ path: p, message: 'Entry must be an object.' });
         continue;
       }
-      if (typeof entry['id'] !== 'string' || !SCOPED_ID_REGEX.test(entry['id'])) {
-        errors.push({ path: `${p}.id`, message: 'Must be a scoped artifact id.' });
+      const validId =
+        typeof entry['id'] === 'string' &&
+        (SCOPED_ID_REGEX.test(entry['id']) ||
+          KEBAB_ID_REGEX.test(entry['id']) ||
+          /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*\/[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(entry['id']));
+      if (!validId) {
+        errors.push({ path: `${p}.id`, message: 'Must be a valid work id, style/component id, or scoped artifact id.' });
       }
       if (!isNonEmptyString(entry['implementationId'])) {
         errors.push({ path: `${p}.implementationId`, message: 'Must be a non-empty string.' });

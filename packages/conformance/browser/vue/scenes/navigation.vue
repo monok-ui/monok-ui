@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkAccordion, MkBreadcrumb, MkPagination, MkStepper } from '@monok-ui/vue';
+import { MkAccordion, Breadcrumb, Pagination, Stepper } from '@monok-style/vue';
 import { useLog } from '../log';
 
 const { log, add } = useLog();
@@ -49,20 +49,20 @@ const steps = [
       <template #m2><a href="#more" style="color: inherit">Read more</a></template>
     </MkAccordion>
 
-    <MkBreadcrumb :items="breadcrumbItems" :max-items="3">
+    <Breadcrumb :items="breadcrumbItems" :max-items="3">
       <template #link="{ item, props }">
         <a v-bind="props" data-custom-link="true">{{ item.label }}</a>
       </template>
-    </MkBreadcrumb>
+    </Breadcrumb>
 
-    <MkPagination
+    <Pagination
       :total-items="120"
       :page-size="10"
       :default-page="2"
       @update:page="add(`page:${$event}`)"
     />
 
-    <MkPagination
+    <Pagination
       aria-label="Linked pagination"
       :total-items="50"
       :page-size="10"
@@ -71,13 +71,13 @@ const steps = [
       @update:page="page = $event; add(`linked:${$event}`)"
     />
 
-    <MkStepper
+    <Stepper
       :steps="steps"
       :current="1"
       @step-click="(index: number, step: { id: string }) => add(`step:${index}:${step.id}`)"
     />
 
-    <MkStepper
+    <Stepper
       aria-label="Vertical progress"
       orientation="vertical"
       :steps="steps"

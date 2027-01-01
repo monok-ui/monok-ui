@@ -27,7 +27,7 @@ import {
 } from '@monok-ui/core';
 import { connectBreadcrumb, connectPagination, connectStepper, createAccordionControl, focusRevealedBreadcrumbItem, type HeadingLevel, type StepperOrientation } from '@monok-ui/dom';
 import { createPartBinding } from './directives.js';
-import { MONOK_I18N, injectTheme } from './theme.js';
+import { injectTheme } from './theme.js';
 import { AfterRenderDirective, Icon, PartDirective, SlotDirective } from './directives.js';
 import { MachineComponent } from '@monok-ui/adapters/angular';
 
@@ -256,7 +256,7 @@ export class Breadcrumb implements OnChanges {
   @ContentChildren(SlotDirective) private slots?: QueryList<SlotDirective>;
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  private readonly i18n = inject(MONOK_I18N);
+  private readonly i18n = injectTheme();
   private readonly inputs = signal(0);
   private readonly expanded = signal(false);
   private pendingFocusIndex: number | null = null;
@@ -365,7 +365,7 @@ export class Pagination extends MachineComponent<
   /** Fires with the number of the page the user goes to. The first page is 1. */
   @Output() readonly pageChange = new EventEmitter<number>();
 
-  private readonly i18n = inject(MONOK_I18N);
+  private readonly i18n = injectTheme();
 
   protected readonly parts = computed(() => {
     this.inputs();
@@ -469,7 +469,7 @@ export class Stepper implements OnChanges {
   /** Fires for a finished step. Without a listener, steps are not buttons. */
   @Output() readonly stepClick = new EventEmitter<{ index: number; step: StepperStep }>();
 
-  private readonly i18n = inject(MONOK_I18N);
+  private readonly i18n = injectTheme();
   private readonly inputs = signal(0);
 
   protected readonly parts = computed(() => {

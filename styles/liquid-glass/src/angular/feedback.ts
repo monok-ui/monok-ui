@@ -20,7 +20,7 @@ import type { PullRefreshSnapshot } from '@monok-ui/core';
 import { createNotificationControl, createPageControlController, createPullToRefreshControl } from '@monok-ui/dom';
 import { createPartBinding } from './directives.js';
 import { Spinner } from './display.js';
-import { injectMessages, MONOK_I18N, injectTheme } from './theme.js';
+import { injectMessages, injectTheme } from './theme.js';
 import { AfterRenderDirective, PartDirective, PortalDirective, SlotDirective } from './directives.js';
 
 /* PageControl */
@@ -54,7 +54,7 @@ export class PageControl implements OnChanges, OnDestroy {
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly binding = createPartBinding(this.host, this.__mkTheme);
-  private readonly i18n = inject(MONOK_I18N);
+  private readonly i18n = injectTheme();
   private readonly ownPage = signal(0);
   private readonly inputs = signal(0);
   private initializedDefault = false;

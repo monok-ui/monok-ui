@@ -1,8 +1,7 @@
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
-import '@monok-ui/react/styles.css';
-import '@monok-ui/design-liquid-glass/core.css';
-import { enableGlassMotion } from '@monok-ui/design-liquid-glass/motion';
+import '@monok-style/styles.css';
+import { enableGlassMotion } from '@monok-style/motion';
 import {
   Accordion,
   ActionSheet,
@@ -35,7 +34,7 @@ import {
   Message,
   MessageBar,
   MessageList,
-  MonokProvider,
+  Theme,
   NavigationBar,
   Notification,
   NumberInput,
@@ -74,7 +73,7 @@ import {
   type DropdownMenuEntry,
   type SwipeActionsOpen,
   type TableColumn,
-} from '@monok-ui/react';
+} from '@monok-style/react';
 
 const FRUIT = ['Apple', 'Apricot', 'Banana', 'Cherry', 'Durian'].map((label) => ({
   value: label.toLowerCase(),
@@ -1434,16 +1433,18 @@ if (dir) document.documentElement.dir = dir;
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <MonokProvider
-      design={design}
-      preset={params.get('preset') ?? undefined}
-      mode={(params.get('mode') as 'light' | 'dark') ?? 'light'}
-      style={{ background: `var(--mk-${design}-canvas)`, color: `var(--mk-${design}-fg-primary)` }}
-    >
+    <Theme preset={params.get('preset') ?? undefined} mode={(params.get('mode') as 'light' | 'dark') ?? 'light'}>
+      <div
+        className={`mk-${design}`}
+        data-mode={(params.get('mode') as 'light' | 'dark') ?? 'light'}
+        data-preset={params.get('preset') ?? undefined}
+        style={{ background: `var(--mk-${design}-canvas)`, color: `var(--mk-${design}-fg-primary)` }}
+      >
       <section>
         <Scene />
       </section>
       <Toaster />
-    </MonokProvider>
+    </div>
+    </Theme>
   </React.StrictMode>
 );

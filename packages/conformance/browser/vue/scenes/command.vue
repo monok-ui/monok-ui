@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MkButton, MkCommandPalette, MkInput } from '@monok-ui/vue';
+import { Button, CommandPalette, Input } from '@monok-style/vue';
 import { COMMANDS, useLog } from '../log';
 
 const { log, add } = useLog();
@@ -7,10 +7,10 @@ const { log, add } = useLog();
 
 <template>
   <div>
-    <MkCommandPalette :items="COMMANDS" hotkey="Mod+K" @select="add($event.id)">
-      <template #trigger><MkButton>Find a command</MkButton></template>
-    </MkCommandPalette>
-    <MkInput label="Title" />
+    <CommandPalette :items="COMMANDS" hotkey="Mod+K" @select="add($event.id)">
+      <template #trigger><Button>Find a command</Button></template>
+    </CommandPalette>
+    <Input label="Title" />
     <output data-testid="log">{{ log }}</output>
   </div>
 </template>

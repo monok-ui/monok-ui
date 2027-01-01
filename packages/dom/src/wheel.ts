@@ -273,21 +273,6 @@ export function updateWheelTransforms(listEl: HTMLElement, reducedMotion: boolea
   }
 }
 
-export function scrollWheelColumnToIndex(listEl: HTMLElement, index: number, smooth = false): void {
-  const itemHeight = getWheelItemHeight(listEl);
-  const targetTop = Math.max(0, index * itemHeight);
-  if (Math.abs(listEl.scrollTop - targetTop) < 0.5) {
-    updateWheelTransforms(listEl, prefersReducedMotion(listEl));
-    return;
-  }
-  if (smooth && typeof listEl.scrollTo === 'function') {
-    listEl.scrollTo({ top: targetTop, behavior: 'smooth' });
-  } else {
-    listEl.scrollTop = targetTop;
-  }
-  updateWheelTransforms(listEl, prefersReducedMotion(listEl));
-}
-
 function prefersReducedMotion(el: HTMLElement): boolean {
   const win = el.ownerDocument.defaultView;
   return Boolean(win?.matchMedia?.('(prefers-reduced-motion: reduce)').matches);

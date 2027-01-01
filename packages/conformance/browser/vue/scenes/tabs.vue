@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { MkTabs } from '@monok-ui/vue';
+import { Tabs } from '@monok-style/vue';
 </script>
 
 <template>
   <div>
-    <MkTabs
+    <Tabs
       label="Account"
       :items="[
         { value: 'one', label: 'One', content: 'First panel' },
@@ -12,7 +12,7 @@ import { MkTabs } from '@monok-ui/vue';
         { value: 'three', label: 'Three', content: 'Third panel' },
       ]"
     />
-    <MkTabs
+    <Tabs
       label="Manual"
       activation-mode="manual"
       :items="[

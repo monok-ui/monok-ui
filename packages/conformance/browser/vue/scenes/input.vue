@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkButton, MkInput } from '@monok-ui/vue';
+import { MkButton, Input } from '@monok-style/vue';
 import { useLog } from '../log';
 
 const { log, add } = useLog();
@@ -13,7 +13,7 @@ const fill = () => {
 
 <template>
   <div>
-    <MkInput
+    <Input
       ref="email"
       name="email"
       type="email"
@@ -23,8 +23,8 @@ const fill = () => {
       @blur="add('blur')"
       @input="add(`change:${($event.target as HTMLInputElement).value}`)"
     />
-    <MkInput label="Code" :model-value="code" @update:model-value="code = $event.toUpperCase()" />
-    <MkInput label="Broken" error="Enter a name" />
+    <Input label="Code" :model-value="code" @update:model-value="code = $event.toUpperCase()" />
+    <Input label="Broken" error="Enter a name" />
     <MkButton @click="fill">Set through ref</MkButton>
     <output data-testid="log">{{ log }}</output>
   </div>

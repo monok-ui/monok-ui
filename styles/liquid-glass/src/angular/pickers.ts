@@ -36,7 +36,7 @@ import {
   writeFiles,
   type PopupOptions,
 } from '@monok-ui/dom';
-import { MONOK_I18N } from './theme.js';
+import { injectTheme } from './theme.js';
 import {
   AfterRenderDirective,
   Icon,
@@ -365,7 +365,7 @@ export class DatePicker
 
   @ViewChild('trigger', { static: true }) private trigger?: ElementRef<HTMLButtonElement>;
   @ViewChild('panel') private panel?: ElementRef<HTMLElement>;
-  private readonly i18n = inject(MONOK_I18N);
+  private readonly i18n = injectTheme();
   // The server has another time zone and does not know the week of the reader's region.
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
 
@@ -509,7 +509,7 @@ export class FileUpload
   @Output() readonly reject = new EventEmitter<RejectedFile[]>();
 
   @ViewChild('field', { static: true }) private field?: ElementRef<HTMLInputElement>;
-  private readonly i18n = inject(MONOK_I18N);
+  private readonly i18n = injectTheme();
   private readonly store = createFileStore();
   private readonly rejected = signal<RejectedFile[]>([]);
   private written: unknown[] = [];

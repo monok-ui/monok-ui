@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MkButton, toast } from '@monok-ui/vue';
+import { Button, toast } from '@monok-style/vue';
 import { useLog } from '../log';
 
 const { log, add } = useLog();
@@ -15,9 +15,9 @@ const upload = () => {
 
 <template>
   <div>
-    <MkButton @click="toast.success('Saved', { durationMs: 600 })">Short</MkButton>
-    <MkButton @click="archive">With action</MkButton>
-    <MkButton @click="upload">Promise</MkButton>
+    <Button @click="toast.success('Saved', { durationMs: 600 })">Short</Button>
+    <Button @click="archive">With action</Button>
+    <Button @click="upload">Promise</Button>
     <output data-testid="log">{{ log }}</output>
   </div>
 </template>

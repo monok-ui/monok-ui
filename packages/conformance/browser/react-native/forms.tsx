@@ -27,7 +27,7 @@ import {
   Tag,
   Textarea,
   ToggleGroup,
-} from '@monok-ui/react-native';
+} from '@monok-style/react-native';
 import { Log, useLog } from './shared';
 
 const TABLE_ROWS = [

@@ -60,7 +60,6 @@
     --mk-solid-shadow-primary-button: 0 1px 2px rgba(0, 60, 140, 0.22), 0 6px 14px -4px rgba(0, 98, 214, 0.42), inset 0 1px 0.5px rgba(255, 255, 255, 0.32), inset 0 -1px 0.5px rgba(0, 0, 0, 0.16);
     --mk-solid-shadow-ink-button: 0 1px 2px rgba(0, 0, 0, 0.22), 0 6px 14px -4px rgba(17, 19, 24, 0.34), inset 0 1px 0.5px rgba(255, 255, 255, 0.18), inset 0 -1px 0.5px rgba(0, 0, 0, 0.3);
     --mk-solid-shadow-thumb: 0 0.5px 1px rgba(0, 0, 0, 0.14), 0 3px 7px rgba(0, 0, 0, 0.2);
-    --mk-solid-shadow-groove: undefined;
     --mk-solid-ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
     --mk-solid-dur-snappy: 240ms;
     --mk-solid-ease-bouncy: cubic-bezier(0.34, 1.48, 0.64, 1);
@@ -125,7 +124,6 @@
     --mk-solid-shadow-primary-button: 0 1px 2px rgba(0, 40, 110, 0.38), 0 6px 14px -4px rgba(5, 99, 214, 0.48), inset 0 1px 0.5px rgba(255, 255, 255, 0.24), inset 0 -1px 0.5px rgba(0, 0, 0, 0.25);
     --mk-solid-shadow-ink-button: 0 1px 2px rgba(0, 0, 0, 0.32), 0 6px 14px -4px rgba(0, 0, 0, 0.45), inset 0 1px 0.5px rgba(255, 255, 255, 0.6);
     --mk-solid-shadow-thumb: 0 0.5px 1px rgba(0, 0, 0, 0.22), 0 3px 7px rgba(0, 0, 0, 0.35);
-    --mk-solid-shadow-groove: undefined;
     --mk-solid-ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
     --mk-solid-dur-snappy: 240ms;
     --mk-solid-ease-bouncy: cubic-bezier(0.34, 1.48, 0.64, 1);
@@ -189,7 +187,6 @@
     --mk-solid-shadow-primary-button: 0 1px 2px rgba(20, 50, 140, 0.22), 0 6px 14px -4px rgba(29, 84, 212, 0.38), inset 0 1px 0.5px rgba(255, 255, 255, 0.28), inset 0 -1px 0.5px rgba(0, 0, 0, 0.16);
     --mk-solid-shadow-ink-button: 0 1px 2px rgba(0, 0, 0, 0.22), 0 6px 14px -4px rgba(15, 17, 22, 0.34), inset 0 1px 0.5px rgba(255, 255, 255, 0.18), inset 0 -1px 0.5px rgba(0, 0, 0, 0.3);
     --mk-solid-shadow-thumb: 0 0.5px 1px rgba(0, 0, 0, 0.14), 0 3px 7px rgba(0, 0, 0, 0.2);
-    --mk-solid-shadow-groove: undefined;
     --mk-solid-ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
     --mk-solid-dur-snappy: 240ms;
     --mk-solid-ease-bouncy: cubic-bezier(0.34, 1.48, 0.64, 1);
@@ -253,7 +250,6 @@
     --mk-solid-shadow-primary-button: 0 1px 2px rgba(0, 0, 0, 0.42), 0 6px 14px -4px rgba(29, 84, 212, 0.48), inset 0 1px 0.5px rgba(255, 255, 255, 0.24);
     --mk-solid-shadow-ink-button: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 14px -4px rgba(0, 0, 0, 0.48), inset 0 1px 0.5px rgba(255, 255, 255, 0.65);
     --mk-solid-shadow-thumb: 0 0.5px 1px rgba(0, 0, 0, 0.22), 0 3px 7px rgba(0, 0, 0, 0.35);
-    --mk-solid-shadow-groove: undefined;
     --mk-solid-ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
     --mk-solid-dur-snappy: 240ms;
     --mk-solid-ease-bouncy: cubic-bezier(0.34, 1.48, 0.64, 1);
@@ -317,7 +313,6 @@
     --mk-solid-shadow-primary-button: 0 1px 2px rgba(150, 35, 18, 0.24), 0 6px 14px -4px rgba(196, 52, 30, 0.4), inset 0 1px 0.5px rgba(255, 255, 255, 0.28), inset 0 -1px 0.5px rgba(0, 0, 0, 0.16);
     --mk-solid-shadow-ink-button: 0 1px 2px rgba(0, 0, 0, 0.22), 0 6px 14px -4px rgba(28, 25, 23, 0.34), inset 0 1px 0.5px rgba(255, 255, 255, 0.18), inset 0 -1px 0.5px rgba(0, 0, 0, 0.3);
     --mk-solid-shadow-thumb: 0 0.5px 1px rgba(0, 0, 0, 0.14), 0 3px 7px rgba(0, 0, 0, 0.2);
-    --mk-solid-shadow-groove: undefined;
     --mk-solid-ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
     --mk-solid-dur-snappy: 240ms;
     --mk-solid-ease-bouncy: cubic-bezier(0.34, 1.48, 0.64, 1);
@@ -381,7 +376,6 @@
     --mk-solid-shadow-primary-button: 0 1px 2px rgba(0, 0, 0, 0.38), 0 6px 14px -4px rgba(196, 52, 30, 0.45), inset 0 1px 0.5px rgba(255, 255, 255, 0.24);
     --mk-solid-shadow-ink-button: 0 1px 2px rgba(0, 0, 0, 0.32), 0 6px 14px -4px rgba(0, 0, 0, 0.45), inset 0 1px 0.5px rgba(255, 255, 255, 0.6);
     --mk-solid-shadow-thumb: 0 0.5px 1px rgba(0, 0, 0, 0.22), 0 3px 7px rgba(0, 0, 0, 0.35);
-    --mk-solid-shadow-groove: undefined;
     --mk-solid-ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
     --mk-solid-dur-snappy: 240ms;
     --mk-solid-ease-bouncy: cubic-bezier(0.34, 1.48, 0.64, 1);
@@ -446,7 +440,6 @@
       --mk-solid-shadow-primary-button: 0 1px 2px rgba(0, 40, 110, 0.38), 0 6px 14px -4px rgba(5, 99, 214, 0.48), inset 0 1px 0.5px rgba(255, 255, 255, 0.24), inset 0 -1px 0.5px rgba(0, 0, 0, 0.25);
       --mk-solid-shadow-ink-button: 0 1px 2px rgba(0, 0, 0, 0.32), 0 6px 14px -4px rgba(0, 0, 0, 0.45), inset 0 1px 0.5px rgba(255, 255, 255, 0.6);
       --mk-solid-shadow-thumb: 0 0.5px 1px rgba(0, 0, 0, 0.22), 0 3px 7px rgba(0, 0, 0, 0.35);
-      --mk-solid-shadow-groove: undefined;
       --mk-solid-ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
       --mk-solid-dur-snappy: 240ms;
       --mk-solid-ease-bouncy: cubic-bezier(0.34, 1.48, 0.64, 1);
@@ -510,7 +503,6 @@
       --mk-solid-shadow-primary-button: 0 1px 2px rgba(0, 0, 0, 0.42), 0 6px 14px -4px rgba(29, 84, 212, 0.48), inset 0 1px 0.5px rgba(255, 255, 255, 0.24);
       --mk-solid-shadow-ink-button: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 14px -4px rgba(0, 0, 0, 0.48), inset 0 1px 0.5px rgba(255, 255, 255, 0.65);
       --mk-solid-shadow-thumb: 0 0.5px 1px rgba(0, 0, 0, 0.22), 0 3px 7px rgba(0, 0, 0, 0.35);
-      --mk-solid-shadow-groove: undefined;
       --mk-solid-ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
       --mk-solid-dur-snappy: 240ms;
       --mk-solid-ease-bouncy: cubic-bezier(0.34, 1.48, 0.64, 1);
@@ -574,7 +566,6 @@
       --mk-solid-shadow-primary-button: 0 1px 2px rgba(0, 0, 0, 0.38), 0 6px 14px -4px rgba(196, 52, 30, 0.45), inset 0 1px 0.5px rgba(255, 255, 255, 0.24);
       --mk-solid-shadow-ink-button: 0 1px 2px rgba(0, 0, 0, 0.32), 0 6px 14px -4px rgba(0, 0, 0, 0.45), inset 0 1px 0.5px rgba(255, 255, 255, 0.6);
       --mk-solid-shadow-thumb: 0 0.5px 1px rgba(0, 0, 0, 0.22), 0 3px 7px rgba(0, 0, 0, 0.35);
-      --mk-solid-shadow-groove: undefined;
       --mk-solid-ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
       --mk-solid-dur-snappy: 240ms;
       --mk-solid-ease-bouncy: cubic-bezier(0.34, 1.48, 0.64, 1);

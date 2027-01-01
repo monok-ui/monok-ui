@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkButton } from '@monok-ui/vue';
+import { MkButton } from '@monok-style/vue';
 import { useLog } from '../log';
 
 const { log, add } = useLog();

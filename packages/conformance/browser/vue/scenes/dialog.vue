@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MkButton, MkDialog, MkInput, MkSelect, toast } from '@monok-ui/vue';
+import { Button, Dialog, Input, Select, toast } from '@monok-style/vue';
 import { FRUIT, useLog } from '../log';
 
 const { log, add } = useLog();
@@ -7,17 +7,17 @@ const { log, add } = useLog();
 
 <template>
   <div style="height: 1600px">
-    <MkDialog
+    <Dialog
       title="Invite a teammate"
       description="They get an email."
       @open-change="(open: boolean, reason?: string) => add(`${open}:${reason ?? ''}`)"
     >
-      <template #trigger><MkButton>Invite</MkButton></template>
-      <MkInput label="Email" />
-      <MkSelect label="Role" :items="FRUIT" />
-      <MkButton variant="surface" @click="toast('Link copied', { durationMs: 0 })">Copy link</MkButton>
-      <template #footer="{ close }"><MkButton @click="close">Send invite</MkButton></template>
-    </MkDialog>
+      <template #trigger><Button>Invite</Button></template>
+      <Input label="Email" />
+      <Select label="Role" :items="FRUIT" />
+      <Button variant="surface" @click="toast('Link copied', { durationMs: 0 })">Copy link</Button>
+      <template #footer="{ close }"><Button @click="close">Send invite</Button></template>
+    </Dialog>
     <output data-testid="log">{{ log }}</output>
   </div>
 </template>

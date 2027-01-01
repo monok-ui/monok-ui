@@ -1,11 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import {
-  MkButton,
-  MkNotification,
-  MkPageControl,
-  MkPullToRefresh,
-} from '@monok-ui/vue';
+  MkButton, Notification, PageControl, PullToRefresh } from '@monok-style/vue';
 import { useLog } from '../log';
 
 const { log, add } = useLog();
@@ -24,13 +20,13 @@ const handleRefresh = async () => {
 <template>
   <div style="display: flex; flex-direction: column; gap: 24px; max-width: 480px; padding: 16px">
     <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px">
-      <MkPageControl
+      <PageControl
         aria-label="Onboarding pages"
         :count="5"
         :default-page="1"
         @update:page="add(`pc:${$event}`)"
       />
-      <MkPageControl
+      <PageControl
         aria-label="Gallery pages"
         :count="12"
         :page="galleryPage"
@@ -38,7 +34,7 @@ const handleRefresh = async () => {
       />
     </div>
 
-    <MkPullToRefresh
+    <PullToRefresh
       data-testid="ptr-area"
       :on-refresh="handleRefresh"
       style="height: 200px; border-radius: 16px; border: 1px solid rgba(128,128,128,0.25)"
@@ -46,14 +42,14 @@ const handleRefresh = async () => {
       <div style="height: 360px; padding: 16px">
         <p style="margin: 0">Pull down to refresh ({{ refreshCount }})</p>
       </div>
-    </MkPullToRefresh>
+    </PullToRefresh>
 
     <div style="display: flex; gap: 8px">
       <MkButton @click="bannerOpen = true">Show banner</MkButton>
       <MkButton variant="surface" @click="timedOpen = true">Show timed</MkButton>
     </div>
 
-    <MkNotification
+    <Notification
       v-model:open="bannerOpen"
       title="New message"
       description="Dinner at 7?"
@@ -66,9 +62,9 @@ const handleRefresh = async () => {
           <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
         </svg>
       </template>
-    </MkNotification>
+    </Notification>
 
-    <MkNotification
+    <Notification
       v-model:open="timedOpen"
       title="Timed update"
       description="Closes automatically."

@@ -1,23 +1,23 @@
 <script setup lang="ts">
-import { MkButton, MkPopover, MkSelect } from '@monok-ui/vue';
+import { Button, Popover, Select } from '@monok-style/vue';
 import { FRUIT } from '../log';
 </script>
 
 <template>
   <div>
-    <MkPopover>
-      <template #trigger><MkButton>Filters</MkButton></template>
+    <Popover>
+      <template #trigger><Button>Filters</Button></template>
       <template #default="{ close }">
         <div>
-          <MkSelect label="Fruit" :items="FRUIT" />
+          <Select label="Fruit" :items="FRUIT" />
           <button type="button" @click="close">Done</button>
         </div>
       </template>
-    </MkPopover>
-    <MkPopover>
+    </Popover>
+    <Popover>
       <template #trigger>Plain text trigger</template>
       Text only
-    </MkPopover>
+    </Popover>
     <button type="button">After</button>
   </div>
 </template>

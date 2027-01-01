@@ -26,7 +26,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build all workspace packages & design packs
+      - name: Build all workspace packages & works
         run: pnpm run build
 
       - name: Verify generated registry index & llms.txt are fresh
@@ -40,9 +40,9 @@ jobs:
       - name: Run all Vitest suites
         run: pnpm test
 
-      - name: Validate every manifest under registry/manifests/
+      - name: Validate every work manifest and native manifest
         run: |
-          for f in registry/manifests/*.manifest.json; do
+          for f in styles/*/manifest.json components/*/manifest.json native/manifest.json; do
             pnpm exec tsx packages/cli/src/bin.ts validate "$f"
           done
 

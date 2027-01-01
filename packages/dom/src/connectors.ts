@@ -1,10 +1,6 @@
 import type {
-  AccordionEvent,
-  AccordionSnapshot,
   AsyncActionEvent,
   AsyncActionSnapshot,
-  ButtonBehaviorEvent,
-  ButtonBehaviorSnapshot,
   CheckboxEvent,
   CheckboxSnapshot,
   DialogEvent,
@@ -17,40 +13,6 @@ import type {
   TabsSnapshot,
 } from '@monok-ui/core';
 import { isImeComposing, type DomPartProps } from './normalize.js';
-import { getOverlayManager } from './overlay-manager.js';
-
-export function connectButtonBehavior(
-  snapshot: ButtonBehaviorSnapshot,
-  send: (event: ButtonBehaviorEvent) => void
-): { root: DomPartProps; label: DomPartProps } {
-  return {
-    root: {
-      attrs: {
-        type: 'button',
-        disabled: !snapshot.interactive,
-        'aria-busy': snapshot.busy ? 'true' : undefined,
-        'aria-disabled': snapshot.disabled ? 'true' : undefined,
-        'data-scope': 'button',
-        'data-part': 'root',
-        'data-state': snapshot.busy ? 'pending' : 'idle',
-        'data-pressed': snapshot.pressed ? 'true' : 'false',
-        'data-disabled': snapshot.disabled ? 'true' : undefined,
-      },
-      events: {
-        pointerdown: () => send({ type: 'PRESS_START' }),
-        pointerup: () => send({ type: 'PRESS_END' }),
-        pointerleave: () => send({ type: 'PRESS_END' }),
-        click: () => send({ type: 'PRESS' }),
-      },
-    },
-    label: {
-      attrs: {
-        'data-scope': 'button',
-        'data-part': 'label',
-      },
-    },
-  };
-}
 
 export function connectAsyncButton(
   snapshot: AsyncActionSnapshot,
@@ -338,8 +300,6 @@ export function connectTabs(
   };
 }
 
-let autoLayerSeq = 0;
-
 export function connectCheckbox(
   snapshot: CheckboxSnapshot,
   send: (event: CheckboxEvent) => void,
@@ -528,123 +488,4 @@ export function connectInput(
       },
     },
   };
-}
-
-export function connectAccordion(
-  snapshot: AccordionSnapshot,
-  send: (event: AccordionEvent) => void,
-  baseId: string
-): {
-  root: DomPartProps;
-  getItemProps: (value: string, disabled?: boolean) => DomPartProps;
-  getTriggerProps: (item: { value: string; disabled?: boolean }) => DomPartProps;
-  getContentProps: (value: string) => DomPartProps;
-} {
-  return {
-    root: {
-      attrs: {
-        'data-scope': 'accordion',
-        'data-part': 'root',
-      },
-    },
-    getItemProps(value, disabled) {
-      const open = snapshot.value.includes(value);
-      return {
-        attrs: {
-          'data-scope': 'accordion',
-          'data-part': 'item',
-          'data-state': open ? 'open' : 'closed',
-          'data-value': value,
-          'data-disabled': disabled ? 'true' : undefined,
-        },
-      };
-    },
-    getTriggerProps(item) {
-      const open = snapshot.value.includes(item.value);
-      const triggerId = `${baseId}-acc-trigger-${item.value}`;
-      const contentId = `${baseId}-acc-content-${item.value}`;
-      return {
-        attrs: {
-          id: triggerId,
-          type: 'button',
-          'aria-expanded': open ? 'true' : 'false',
-          'aria-controls': contentId,
-          'aria-disabled': item.disabled ? 'true' : undefined,
-          disabled: item.disabled,
-          'data-scope': 'accordion',
-          'data-part': 'trigger',
-          'data-state': open ? 'open' : 'closed',
-          'data-value': item.value,
-        },
-        events: {
-          click: () => send({ type: 'TOGGLE', value: item.value }),
-          focus: () => send({ type: 'FOCUS', value: item.value }),
-          blur: () => send({ type: 'BLUR' }),
-          keydown: (event: KeyboardEvent) => {
-            if (event.key === 'ArrowDown') {
-              event.preventDefault();
-              send({ type: 'NAVIGATE', direction: 'next' });
-            } else if (event.key === 'ArrowUp') {
-              event.preventDefault();
-              send({ type: 'NAVIGATE', direction: 'prev' });
-            } else if (event.key === 'Home') {
-              event.preventDefault();
-              send({ type: 'NAVIGATE', direction: 'first' });
-            } else if (event.key === 'End') {
-              event.preventDefault();
-              send({ type: 'NAVIGATE', direction: 'last' });
-            }
-          },
-        },
-      };
-    },
-    getContentProps(value) {
-      const open = snapshot.value.includes(value);
-      const triggerId = `${baseId}-acc-trigger-${value}`;
-      const contentId = `${baseId}-acc-content-${value}`;
-      return {
-        attrs: {
-          id: contentId,
-          role: 'region',
-          'aria-labelledby': triggerId,
-          hidden: !open,
-          'data-scope': 'accordion',
-          'data-part': 'content',
-          'data-state': open ? 'open' : 'closed',
-          'data-value': value,
-        },
-      };
-    },
-  };
-}
-
-/**
- * Convenience wrapper registering a Dialog/Sheet with the per-document shared `OverlayManager`.
- * Handles nested Escape top-layer routing, ref-counted scroll lock, focus trap, and `inert`.
- */
-export function bindDialogDocumentEffects(options: {
-  id?: string;
-  open: boolean;
-  contentEl?: HTMLElement | null;
-  closeOnEscape?: boolean;
-  lockScroll?: boolean;
-  trapFocus?: boolean;
-  modal?: boolean;
-  document?: Document;
-  onEscape: () => void;
-}): () => void {
-  if (!options.open) return () => {};
-  const manager = getOverlayManager(options.document);
-  const id = options.id ?? `mk-overlay-${++autoLayerSeq}`;
-  return manager.register({
-    id,
-    contentEl: options.contentEl,
-    closeOnEscape: options.closeOnEscape,
-    lockScroll: options.lockScroll,
-    trapFocus: options.trapFocus,
-    modal: options.modal,
-    onRequestClose: (reason) => {
-      if (reason === 'escape') options.onEscape();
-    },
-  });
 }

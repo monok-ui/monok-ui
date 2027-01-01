@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkButton, MkEditMenu, MkFab, MkListIndex, MkTip } from '@monok-ui/vue';
+import { MkButton, EditMenu, Fab, ListIndex, Tip } from '@monok-style/vue';
 import { useLog } from '../log';
 
 const { log, add } = useLog();
@@ -34,9 +34,9 @@ const inlineActions = [
 <template>
   <div style="display: flex; flex-direction: column; gap: 24px; max-width: 480px; padding: 16px; padding-bottom: 110px">
     <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
-      <MkFab label="Compose" @press="add('fab:compose')" />
-      <MkFab label="New note" extended @press="add('fab:extended')" />
-      <MkFab
+      <Fab label="Compose" @press="add('fab:compose')" />
+      <Fab label="New note" extended @press="add('fab:extended')" />
+      <Fab
         v-model:open="fabOpen"
         label="Quick actions"
         position="bottom-end"
@@ -48,13 +48,13 @@ const inlineActions = [
             <circle cx="10" cy="10" r="6" />
           </svg>
         </template>
-      </MkFab>
+      </Fab>
       <MkButton variant="surface" @click="fabOpen = !fabOpen">Toggle FAB</MkButton>
       <MkButton variant="surface" @click="add('page:clicked')">Page button</MkButton>
     </div>
 
     <div style="display: flex; gap: 16px; align-items: center">
-      <MkTip
+      <Tip
         v-model:open="tipOpen"
         side="bottom"
         title="Floating tip"
@@ -69,10 +69,10 @@ const inlineActions = [
             <path d="M16 14v8M16 10h.01" />
           </svg>
         </template>
-      </MkTip>
+      </Tip>
     </div>
 
-    <MkTip
+    <Tip
       inline
       title="Sync enabled"
       description="Your notes stay up to date across every device."
@@ -84,29 +84,29 @@ const inlineActions = [
           <path d="M16 14v8M16 10h.01" />
         </svg>
       </template>
-    </MkTip>
+    </Tip>
 
     <div data-testid="edit-scroller" tabindex="0" role="region" aria-label="Document" style="max-height: 160px; overflow: auto; padding: 12px; border-radius: 16px; border: 1px solid rgba(128,128,128,0.25)">
-      <MkEditMenu :items="editItems">
+      <EditMenu :items="editItems">
         <p data-testid="selectable-text" style="margin: 64px 0; line-height: 1.6">
           Select part of this sentence to show the edit menu bar above the text.
         </p>
         <p style="margin: 0 0 120px">Extra scrollable content below.</p>
-      </MkEditMenu>
+      </EditMenu>
     </div>
 
     <div style="display: flex; gap: 32px; align-items: flex-start; padding-inline-start: 48px">
       <div>
         <p style="margin: 0 0 8px">Selected: <strong data-testid="index-value">{{ activeLetter }}</strong></p>
         <div style="display: flex; gap: 40px; align-items: flex-start">
-          <MkListIndex
+          <ListIndex
             aria-label="Contacts index"
             :items="letters"
             :active-id="activeLetter"
             style="height: 380px"
             @select="activeLetter = $event; add(`idx:${$event}`)"
           />
-          <MkListIndex
+          <ListIndex
             aria-label="Compact index"
             :items="letters"
             style="height: 200px"

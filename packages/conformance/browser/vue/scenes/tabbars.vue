@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MkTabBar } from '@monok-ui/vue';
+import { TabBar } from '@monok-style/vue';
 import { useLog } from '../log';
 
 const { log, add } = useLog();
@@ -15,7 +15,7 @@ const items = [
 
 <template>
   <div style="display: grid; gap: 20px">
-    <MkTabBar
+    <TabBar
       v-for="variant in variants"
       :key="variant"
       :aria-label="variant"
@@ -30,14 +30,14 @@ const items = [
     >
       <template #icon><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="14" height="11" rx="2" /><path d="M7 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M3 9h14" /></svg></template>
       <template v-if="variant === 'notch' || variant === 'bump' || params.has('beside')" #action><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="14" height="11" rx="2" /><path d="M7 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M3 9h14" /></svg></template>
-    </MkTabBar>
+    </TabBar>
     <output data-testid="log">{{ log }}</output>
     <template v-if="params.has('fixed')">
       <div style="height: 1400px" />
-      <MkTabBar aria-label="fixed" variant="notch" fixed minimize-on-scroll :floating="params.has('floating')" :items="items" action-label="Add">
+      <TabBar aria-label="fixed" variant="notch" fixed minimize-on-scroll :floating="params.has('floating')" :items="items" action-label="Add">
         <template #icon><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="14" height="11" rx="2" /><path d="M7 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M3 9h14" /></svg></template>
         <template #action><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="14" height="11" rx="2" /><path d="M7 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M3 9h14" /></svg></template>
-      </MkTabBar>
+      </TabBar>
     </template>
   </div>
 </template>

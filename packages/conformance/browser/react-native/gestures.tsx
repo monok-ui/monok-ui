@@ -16,7 +16,7 @@ import {
   Tip,
   WheelDatePicker,
   WheelPicker,
-} from '@monok-ui/react-native';
+} from '@monok-style/react-native';
 import { Log, useLog } from './shared';
 
 const HOURS = Array.from({ length: 12 }, (_, idx) => ({

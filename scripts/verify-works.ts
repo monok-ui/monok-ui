@@ -1241,7 +1241,6 @@ export function runVerifyWorks(rootDir: string = process.cwd()): CheckResult {
       }
 
       let packageName: string | undefined;
-      const pkgPath = path.join(dir, 'package.json');
       if (fs.existsSync(pkgPath)) {
         try {
           const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8')) as { name?: unknown };

@@ -23,12 +23,6 @@ const DEFAULT_THEME: ThemeValue = {
 };
 
 export const THEME_TOKEN = new InjectionToken<Signal<ThemeValue>>('MONOK_GLASS_THEME');
-/** Compatibility alias for migrated components that inject the message translator. */
-export const MONOK_I18N = new InjectionToken<Signal<ThemeValue>>('MONOK_GLASS_I18N', {
-  providedIn: 'root',
-  factory: () => inject(THEME_TOKEN, { optional: true }) ?? computed(() => DEFAULT_THEME),
-});
-
 export function injectTheme(): Signal<ThemeValue> {
   return inject(THEME_TOKEN, { optional: true }) ?? computed(() => DEFAULT_THEME);
 }

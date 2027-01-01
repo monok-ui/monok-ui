@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MkButton, MkWheelDatePicker, MkWheelPicker } from '@monok-ui/vue';
+import { MkButton, WheelDatePicker, WheelPicker } from '@monok-style/vue';
 import { useLog } from '../log';
 
 const { log, add } = useLog();
@@ -41,14 +41,14 @@ const numCols = [
 
 <template>
   <div style="display: flex; flex-direction: column; gap: 20px; max-width: 420px; padding: 16px">
-    <MkWheelPicker
+    <WheelPicker
       aria-label="Grocery wheel"
       :columns="columns"
       :default-value="{ amount: '1', fruit: 'apple' }"
       @update:model-value="add(`w:${$event.amount}-${$event.fruit}`)"
     />
     <div style="display: flex; align-items: center; gap: 12px">
-      <MkWheelPicker
+      <WheelPicker
         aria-label="Controlled wheel"
         :columns="numCols"
         v-model="controlled"
@@ -56,7 +56,7 @@ const numCols = [
       />
       <MkButton variant="surface" @click="controlled = { n: '8' }">Set to 8</MkButton>
     </div>
-    <MkWheelDatePicker
+    <WheelDatePicker
       aria-label="Event date"
       mode="date"
       locale="en-US"
@@ -65,7 +65,7 @@ const numCols = [
       max="2026-12-31"
       @update:model-value="add(`d:${$event}`)"
     />
-    <MkWheelDatePicker
+    <WheelDatePicker
       aria-label="Event time 24h"
       mode="time"
       locale="de-DE"
@@ -73,7 +73,7 @@ const numCols = [
       default-value="14:30"
       @update:model-value="add(`t:${$event}`)"
     />
-    <MkWheelDatePicker
+    <WheelDatePicker
       aria-label="Event time 12h"
       mode="time"
       locale="en-US"

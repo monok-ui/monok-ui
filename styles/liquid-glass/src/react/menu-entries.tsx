@@ -1,3 +1,5 @@
+'use client';
+
 import * as React from 'react';
 import type { MenuItemSpec } from '@monok-ui/core';
 import { type MenuLevel, type createMenuControl } from '@monok-ui/dom';

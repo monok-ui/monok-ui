@@ -1,7 +1,6 @@
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
 import * as RN from 'react-native-web';
-import { liquidGlass } from '@monok-ui/design-liquid-glass/rn';
 import {
   Button,
   Checkbox,
@@ -9,7 +8,7 @@ import {
   Dialog,
   DropdownMenu,
   Input,
-  MonokNativeProvider,
+  Theme,
   Popover,
   Select,
   setRnPrimitives,
@@ -18,7 +17,7 @@ import {
   Toaster,
   Tooltip,
   toast,
-} from '@monok-ui/react-native';
+} from '@monok-style/react-native';
 import { barScenes } from './bars';
 import { formScenes } from './forms';
 import { gestureScenes } from './gestures';
@@ -177,24 +176,18 @@ const scenes: Record<string, () => React.ReactElement> = {
 
 const params = new URLSearchParams(location.search);
 /** Stands in for a native blur library. */
-const glass = liquidGlass({
-  renderBlur: () => (
-    <View style={{ position: 'absolute', inset: 0, backdropFilter: 'blur(16px) saturate(1.8)' } as object} />
-  ),
-});
-const design = params.get('design') !== 'glass' ? undefined : params.get('blur') === 'none' ? liquidGlass() : glass;
 const Scene = scenes[params.get('scene') ?? 'controls']!;
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     {/* `dir` does here what the system's setting does on a device. */}
     <View {...({ dir: rtl ? 'rtl' : 'ltr' } as object)} style={{ flex: 1 }}>
-      <MonokNativeProvider design={design} mode={(params.get('mode') as 'light' | 'dark') ?? 'light'} locale={params.get('locale') ?? 'en-US'}>
+      <Theme mode={(params.get('mode') as 'light' | 'dark') ?? 'light'}>
         <View testID="scene" style={{ flex: 1, padding: 24, gap: 14 }}>
           <Scene />
         </View>
         <Toaster />
-      </MonokNativeProvider>
+      </Theme>
     </View>
   </React.StrictMode>
 );

@@ -18,7 +18,7 @@ import {
 } from '@angular/core';
 import { attachMessageListAutoScroll, connectMessage, connectMessageBar, connectMessageList, syncMessageBarHeight, type MessageFrom } from '@monok-ui/dom';
 import { createPartBinding, Icon } from './directives.js';
-import { MONOK_I18N, injectTheme } from './theme.js';
+import { injectTheme } from './theme.js';
 import { AfterRenderDirective, PartDirective, SlotDirective } from './directives.js';
 
 export type { MessageFrom };
@@ -54,7 +54,7 @@ export class MessageList implements OnChanges, AfterViewInit, OnDestroy {
 
   @ViewChild('logEl') private logRef?: ElementRef<HTMLElement>;
 
-  private readonly i18n = inject(MONOK_I18N);
+  private readonly i18n = injectTheme();
   private readonly inputs = signal(0);
   private controller: ReturnType<typeof attachMessageListAutoScroll> | null = null;
   private lastTyping = false;
@@ -241,7 +241,7 @@ export class MessageBar implements OnChanges, AfterViewInit {
   @ContentChildren(SlotDirective) private slots?: QueryList<SlotDirective>;
 
   protected readonly noop = () => {};
-  private readonly i18n = inject(MONOK_I18N);
+  private readonly i18n = injectTheme();
   private readonly inputs = signal(0);
   private readonly innerValue = signal('');
   private initializedDefault = false;

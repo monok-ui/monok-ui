@@ -9,10 +9,19 @@ const tempDirs: string[] = [];
 function createTempRepo(files: Record<string, string>): string {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'monok-verify-works-'));
   tempDirs.push(dir);
+  const workDirsWithManifest = new Set<string>();
   for (const [rel, content] of Object.entries(files)) {
     const full = path.join(dir, rel);
     fs.mkdirSync(path.dirname(full), { recursive: true });
     fs.writeFileSync(full, content, 'utf8');
+    const m = rel.match(/^((?:styles|components)\/[^/]+)\/manifest\.json$/);
+    if (m) workDirsWithManifest.add(m[1]!);
+  }
+  for (const workDir of workDirsWithManifest) {
+    const pkgPath = path.join(dir, workDir, 'package.json');
+    if (!fs.existsSync(pkgPath)) {
+      fs.writeFileSync(pkgPath, JSON.stringify({ name: `@monok-ui/${path.basename(workDir)}` }), 'utf8');
+    }
   }
   return dir;
 }
@@ -25,6 +34,25 @@ afterEach(() => {
 });
 
 describe('scripts/verify-works.ts', () => {
+  it('skips unfinished source-material folders with neither package.json nor manifest.json, and flags incomplete ones', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'monok-verify-works-incomplete-'));
+    tempDirs.push(dir);
+    fs.mkdirSync(path.join(dir, 'styles/nocturne'), { recursive: true });
+    fs.writeFileSync(path.join(dir, 'styles/nocturne/README.md'), 'source material\n', 'utf8');
+    expect(runVerifyWorks(dir).passed).toBe(true);
+
+    fs.mkdirSync(path.join(dir, 'styles/only-pkg'), { recursive: true });
+    fs.writeFileSync(path.join(dir, 'styles/only-pkg/package.json'), '{}', 'utf8');
+    fs.mkdirSync(path.join(dir, 'styles/only-manifest'), { recursive: true });
+    fs.writeFileSync(path.join(dir, 'styles/only-manifest/manifest.json'), JSON.stringify({ prefix: 'only' }), 'utf8');
+    const res = runVerifyWorks(dir);
+    expect(res.passed).toBe(false);
+    expect(res.diagnostics.map((d) => d.file).sort()).toEqual([
+      'styles/only-manifest/package.json',
+      'styles/only-pkg/manifest.json',
+    ]);
+  });
+
   it('passes when styles/ and components/ do not exist', () => {
     const dir = createTempRepo({});
     const res = runVerifyWorks(dir);

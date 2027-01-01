@@ -13,7 +13,7 @@ const repoRoot = path.resolve(__dirname, '..', '..', '..');
 
 function loadPack(name: string): DesignPackTokenDefinition {
   return JSON.parse(
-    fs.readFileSync(path.join(repoRoot, 'design-packs', name, 'tokens.json'), 'utf8')
+    fs.readFileSync(path.join(repoRoot, 'styles', name, 'tokens.json'), 'utf8')
   ) as DesignPackTokenDefinition;
 }
 

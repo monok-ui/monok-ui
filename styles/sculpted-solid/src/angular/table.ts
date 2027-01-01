@@ -19,7 +19,7 @@ import { connectTable, toggleAllTableRows, toggleTableRow, type TableAlign } fro
 import { createPartBinding } from './directives.js';
 import { Checkbox } from './checkbox.js';
 import { Spinner } from './display.js';
-import { MONOK_I18N, injectTheme } from './theme.js';
+import { injectTheme } from './theme.js';
 import { AfterRenderDirective, Icon, PartDirective, SlotDirective } from './directives.js';
 
 export type { SortState, TableAlign };
@@ -188,7 +188,7 @@ export class Table<T = any> implements OnChanges, OnDestroy {
   private readonly uid = `mk-table-${(tableSequence += 1)}`;
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly binding = createPartBinding(this.host, this.__mkTheme);
-  private readonly i18n = inject(MONOK_I18N);
+  private readonly i18n = injectTheme();
   private readonly inputs = signal(0);
   private readonly innerSort = signal<SortState>(EMPTY_SORT);
   private readonly innerSelected = signal<string[]>([]);
