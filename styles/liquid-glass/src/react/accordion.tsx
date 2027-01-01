@@ -79,9 +79,9 @@ export const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(functi
 
   return (
     <div
-      {...mergePartProps(toPartProps(parts.root, __mkTheme), rest)}
+      {...mergePartProps(toPartProps(parts.root, __mkTheme), { ...rest, className })}
       id={id}
-      className={className}
+      
       style={style}
       ref={ref}
     >

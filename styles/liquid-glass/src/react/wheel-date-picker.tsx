@@ -118,7 +118,7 @@ export const WheelDatePicker = React.forwardRef<HTMLDivElement, WheelDatePickerP
         disabled={disabled}
         aria-label={ariaLabel ?? defaultLabel}
         data-scope="wheel-picker"
-        data-mode={mode}
+        data-picker-mode={mode}
       />
     );
   }

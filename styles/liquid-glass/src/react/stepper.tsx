@@ -56,6 +56,7 @@ export const Stepper = React.forwardRef<HTMLOListElement, StepperProps>(function
   return (
     <ol
       {...mergePartProps(toPartProps(parts.root, __mkTheme), { ...rest, className })}
+      
       style={style}
       ref={ref}
     >

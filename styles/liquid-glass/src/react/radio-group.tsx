@@ -102,7 +102,7 @@ export const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(func
   });
 
   return (
-    <div {...toPartProps(parts.root, __mkTheme)} className={className} style={style}>
+    <div {...mergePartProps(toPartProps(parts.root, __mkTheme), { className })} style={style}>
       <FieldLabel parts={parts} label={label} />
       <div {...mergePartProps(toPartProps(parts.list), rest)} ref={mergedRef}>
         {items.map((item) => {

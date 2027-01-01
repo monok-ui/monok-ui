@@ -149,7 +149,7 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(function 
   }, [control, snapshot.open, snapshot.highlightedValue]);
 
   return (
-    <div data-scope="select" data-part="root" className={[`mk-glass mk-glass-select`, className].filter(Boolean).join(' ')} style={style}>
+    <div data-scope="select" data-part="root" data-mode={__mkTheme.mode} data-preset={__mkTheme.preset} className={[`mk-glass mk-glass-select`, className].filter(Boolean).join(' ')} style={style}>
       <FieldLabel parts={parts} label={label} />
       <button {...mergePartProps(toPartProps(parts.trigger, __mkTheme), rest)} ref={mergedRef}>
         <span data-scope="select" data-part="value" className="mk-glass-select-value">

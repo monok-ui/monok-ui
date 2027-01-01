@@ -11,7 +11,7 @@ import { createToasterControl, EMPTY_TOAST_SNAPSHOT, getToastAction, getToastQue
 import { toPartProps, partClass, useTheme } from './theme.js';
 import { CloseIcon } from './icons.js';
 import { Portal } from './portal.js';
-import { useMachine } from '@monok-ui/adapters/react';
+import { useMachine, mergePartProps } from '@monok-ui/adapters/react';
 
 export { toast } from '@monok-ui/dom';
 export type { ToastAction, ToastOptions, ToastPosition, ToastPromiseMessages } from '@monok-ui/dom';
@@ -54,7 +54,7 @@ export function ToastViewport({
   });
 
   return (
-    <div {...toPartProps(parts.viewport)} ref={viewportRef} className={className}>
+    <div {...mergePartProps(toPartProps(parts.viewport), { className })} ref={viewportRef}>
       {snapshot.items.map((item, index) => {
         const action = getAction?.(item.id);
         return (

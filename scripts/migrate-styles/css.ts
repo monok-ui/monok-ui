@@ -200,7 +200,7 @@ function transformSingleSelector(
  * the outer rule is just a scope grouping wrapper! We flatten it so children become `.mk-glass-button` and
  * `.mk-glass-button-label` directly instead of `.mk-glass-button.mk-glass-button-label`!
  */
-function isBareScopeWrapper(rule: Rule): { scopes: string[] } | null {
+function isBareScopeWrapper(rule: Rule): { scopes: string[]; directDecls: Declaration[] } | null {
   const sels = splitTopLevel(rule.selector, ',');
   const scopes: string[] = [];
   for (const raw of sels) {
@@ -208,10 +208,10 @@ function isBareScopeWrapper(rule: Rule): { scopes: string[] } | null {
     if (!m) return null;
     scopes.push(m[1]!);
   }
-  // Only treat as wrapper if it has NO direct declarations (only child rules / comments)
-  const hasDirectDecl = (rule.nodes ?? []).some((n) => n.type === 'decl');
-  if (hasDirectDecl) return null;
-  return { scopes };
+  const hasChildRule = (rule.nodes ?? []).some((n) => n.type === 'rule');
+  if (!hasChildRule) return null;
+  const directDecls = (rule.nodes ?? []).filter((n): n is Declaration => n.type === 'decl');
+  return { scopes, directDecls };
 }
 
 function prefixCustomProp(name: string, prefix: string): string {
@@ -308,7 +308,16 @@ export function transformCssFile(
             continue;
           }
           const lifted: ChildNode[] = [];
+          if (wrapper.directDecls.length > 0) {
+            lifted.push(
+              postcss.rule({
+                selector: activeScopes.map((s) => `[data-scope="${s}"][data-part="root"]`).join(', '),
+                nodes: wrapper.directDecls.map((d) => d.clone()),
+              })
+            );
+          }
           for (const child of [...rule.nodes]) {
+            if (child.type === 'decl') continue;
             if (child.type === 'rule') {
               const childRule = child as Rule;
               // Replace leading `&` with explicit scope attribute so transform handles it cleanly
@@ -352,6 +361,29 @@ export function transformCssFile(
             })
           );
           replacements.push({ target: rule, items: [rule.clone(), media] });
+          continue;
+        }
+        // Keep `--mk-glass-field: var(--mk-glass-well)` winning over nested component roots' `.mk-glass` inside dialogs/floating panels
+        if (
+          fileName === 'material.css' &&
+          style.id === 'glass' &&
+          rule.selector.includes('[data-floating]') &&
+          rule.selector.includes('[data-scope="command-palette"]') &&
+          (rule.nodes ?? []).some((n) => n.type === 'decl' && n.prop === '--mk-glass-field')
+        ) {
+          const innerRule = postcss.rule({
+            selector:
+              ':is([data-floating], .mk-glass-dialog-content, .mk-glass-command-palette), :is([data-floating], .mk-glass-dialog-content, .mk-glass-command-palette) .mk-glass',
+            nodes: (rule.nodes ?? []).map((n) => {
+              const c = n.clone();
+              if (c.type === 'decl') c.value = rewriteVarReferences(c.value, style.prefix);
+              return c;
+            }),
+          });
+          // Scope bare [data-floating] under .mk-glass for verify-works.ts
+          innerRule.selector =
+            '.mk-glass :is([data-floating], .mk-glass-dialog-content, .mk-glass-command-palette), .mk-glass :is([data-floating], .mk-glass-dialog-content, .mk-glass-command-palette) .mk-glass';
+          replacements.push({ target: rule, items: [innerRule] });
           continue;
         }
 

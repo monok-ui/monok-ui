@@ -70,6 +70,7 @@ export const PullToRefresh = React.forwardRef<HTMLDivElement, PullToRefreshProps
     return (
       <div
         {...mergePartProps(toPartProps(parts.root, __mkTheme), { ...rest, className })}
+        
         style={style}
         ref={mergedRef}
       >

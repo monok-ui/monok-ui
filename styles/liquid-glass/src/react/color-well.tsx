@@ -64,8 +64,8 @@ export const ColorWell = React.forwardRef<HTMLButtonElement, ColorWellProps>(fun
 
   const triggerButton = (
     <button
-      {...mergePartProps(toPartProps(parts.trigger, __mkTheme), rest)}
-      className={className}
+      {...mergePartProps(toPartProps(parts.trigger, __mkTheme), { ...rest, className })}
+      
       style={style}
       ref={ref}
     >

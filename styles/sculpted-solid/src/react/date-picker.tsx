@@ -140,7 +140,7 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(f
   });
 
   return (
-    <div {...toPartProps(parts.root, __mkTheme)} className={className} style={style}>
+    <div {...mergePartProps(toPartProps(parts.root, __mkTheme), { className })} style={style}>
       <FieldLabel parts={parts} label={label} />
       <button {...mergePartProps(toPartProps(parts.trigger, __mkTheme), rest)} ref={mergedRef}>
         <span id={`${controlId}-value`} data-scope="date-picker" data-part="value" className="mk-solid-date-picker-value">

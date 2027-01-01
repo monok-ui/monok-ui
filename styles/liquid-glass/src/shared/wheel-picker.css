@@ -1,8 +1,9 @@
 @layer monok.components {
   .mk-glass-wheel-picker {
     --mk-glass-wheel-item-height: 36px;
+  }
 
-    &.mk-glass-wheel-picker {
+    .mk-glass-wheel-picker {
       position: relative;
       display: flex;
       align-items: stretch;
@@ -22,7 +23,7 @@
       }
     }
 
-    &.mk-glass-wheel-picker-highlight {
+    .mk-glass-wheel-picker-highlight {
       position: absolute;
       inset-inline: 12px;
       inset-block-start: 50%;
@@ -33,7 +34,7 @@
       pointer-events: none;
     }
 
-    &.mk-glass-wheel-picker-column {
+    .mk-glass-wheel-picker-column {
       position: relative;
       display: flex;
       align-items: center;
@@ -43,7 +44,7 @@
       transform-style: preserve-3d;
     }
 
-    &.mk-glass-wheel-picker-list {
+    .mk-glass-wheel-picker-list {
       position: relative;
       flex: 1 1 auto;
       min-inline-size: 0;
@@ -69,7 +70,7 @@
       }
     }
 
-    &.mk-glass-wheel-picker-item {
+    .mk-glass-wheel-picker-item {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -96,7 +97,7 @@
       }
     }
 
-    &.mk-glass-wheel-picker-item-label {
+    .mk-glass-wheel-picker-item-label {
       display: inline-block;
       max-inline-size: 100%;
       overflow: hidden;
@@ -106,14 +107,13 @@
       transform-origin: center center -100px;
     }
 
-    &.mk-glass-wheel-picker-suffix {
+    .mk-glass-wheel-picker-suffix {
       flex: none;
       padding-inline-end: 8px;
       font: 500 17px/22px var(--mk-glass-font-sans);
       color: var(--mk-glass-fg-secondary);
       pointer-events: none;
     }
-  }
 
   @media (pointer: coarse) {
     .mk-glass-wheel-picker {

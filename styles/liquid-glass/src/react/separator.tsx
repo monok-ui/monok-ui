@@ -28,6 +28,7 @@ export const Separator = React.forwardRef<HTMLDivElement, SeparatorProps>(functi
   return (
     <div
       {...mergePartProps(toPartProps(parts.root, __mkTheme), { ...rest, className })}
+      
       style={style}
       ref={ref}
     >

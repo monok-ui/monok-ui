@@ -170,7 +170,7 @@ export const Combobox = React.forwardRef<HTMLInputElement, ComboboxProps>(functi
   }, [control, snapshot.open, snapshot.highlightedValue]);
 
   return (
-    <div data-scope="combobox" data-part="root" className={[`mk-solid mk-solid-combobox`, className].filter(Boolean).join(' ')} style={style}>
+    <div data-scope="combobox" data-part="root" data-mode={__mkTheme.mode} data-preset={__mkTheme.preset} className={[`mk-solid mk-solid-combobox`, className].filter(Boolean).join(' ')} style={style}>
       <FieldLabel parts={parts} label={label} />
       <div {...toPartProps(parts.field)} ref={fieldRef}>
         <input {...mergePartProps({ ...input, onChange: onInput }, rest)} ref={mergedRef} />

@@ -89,7 +89,7 @@ export const Checkbox = React.forwardRef<HTMLButtonElement, CheckboxProps>(funct
   });
 
   return (
-    <div {...toPartProps(parts.root, __mkTheme)} className={className} style={style}>
+    <div {...mergePartProps(toPartProps(parts.root, __mkTheme), { className })} style={style}>
       {parts.nativeInput ? <input {...toPartProps(parts.nativeInput)} ref={nativeRef} /> : null}
       <button {...mergePartProps(toPartProps(parts.toggle), rest)} ref={mergedRef}>
         <span {...toPartProps(parts.indicator)}>

@@ -21,6 +21,7 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(function Badg
   return (
     <span
       {...mergePartProps(toPartProps(parts.root, __mkTheme), { ...rest, className })}
+      
       style={style}
       ref={ref}
     >

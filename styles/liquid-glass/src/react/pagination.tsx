@@ -65,6 +65,7 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(functio
   return (
     <nav
       {...mergePartProps(toPartProps(parts.root, __mkTheme), { ...rest, className })}
+      
       style={style}
       ref={ref}
     >

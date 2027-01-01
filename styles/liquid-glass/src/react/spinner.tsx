@@ -26,6 +26,7 @@ export const Spinner = React.forwardRef<HTMLSpanElement, SpinnerProps>(function 
   return (
     <span
       {...mergePartProps(toPartProps(parts.root, __mkTheme), { ...rest, className })}
+      
       style={style}
       ref={ref}
     >

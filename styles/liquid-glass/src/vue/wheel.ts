@@ -233,7 +233,7 @@ export const WheelDatePicker = defineComponent({
         modelValue: model.value.wheelValue,
         disabled: props.disabled,
         ariaLabel: props.ariaLabel ?? (attrLabel as string | undefined) ?? defaultLabel,
-        'data-mode': props.mode,
+        'data-picker-mode': props.mode,
         'onUpdate:modelValue': handleChange,
       });
     };

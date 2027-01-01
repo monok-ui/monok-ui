@@ -70,6 +70,7 @@ export const PageControl = React.forwardRef<HTMLDivElement, PageControlProps>(fu
   return (
     <div
       {...mergePartProps(toPartProps(parts.root, __mkTheme), { ...rest, className })}
+      
       style={style}
       ref={mergedRef}
     >

@@ -33,6 +33,7 @@ export const Skeleton = React.forwardRef<HTMLDivElement, SkeletonProps>(function
   return (
     <div
       {...mergePartProps(toPartProps(parts.root, __mkTheme), { ...rest, className })}
+      
       style={sizeStyle}
       ref={ref}
     >

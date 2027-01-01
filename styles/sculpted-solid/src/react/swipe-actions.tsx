@@ -107,6 +107,7 @@ export const SwipeActions = React.forwardRef<HTMLDivElement, SwipeActionsProps>(
     return (
       <div
         {...mergePartProps(toPartProps(parts.root, __mkTheme), { ...rest, className })}
+        
         style={style}
         ref={mergedRef}
       >

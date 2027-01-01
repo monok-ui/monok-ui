@@ -102,7 +102,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(fun
   });
 
   return (
-    <div {...toPartProps(parts.root, __mkTheme)} className={className} style={style}>
+    <div {...mergePartProps(toPartProps(parts.root, __mkTheme), { className })} style={style}>
       <FieldLabel parts={parts} label={label} />
       <textarea
         {...mergePartProps({ ...area, onChange: onInput }, rest)}

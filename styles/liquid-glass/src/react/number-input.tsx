@@ -105,7 +105,7 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
   });
 
   return (
-    <div {...toPartProps(parts.root, __mkTheme)} className={className} style={style}>
+    <div {...mergePartProps(toPartProps(parts.root, __mkTheme), { className })} style={style}>
       <FieldLabel parts={parts} label={label} />
       <div {...toPartProps(parts.field)}>
         <button {...toPartProps(parts.decrement)}>

@@ -114,7 +114,7 @@ export const FileUpload = React.forwardRef<HTMLInputElement, FileUploadProps>(fu
   });
 
   return (
-    <div {...toPartProps(parts.root, __mkTheme)} className={className} style={style}>
+    <div {...mergePartProps(toPartProps(parts.root, __mkTheme), { className })} style={style}>
       <FieldLabel parts={parts} label={label} />
       <label {...toPartProps(parts.dropzone)}>
         <input {...mergePartProps(toPartProps(parts.input), rest)} ref={mergedRef} />

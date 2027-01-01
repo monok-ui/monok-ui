@@ -68,6 +68,7 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(function Alert
   return (
     <div
       {...mergePartProps(toPartProps(parts.root, __mkTheme), { ...rest, className })}
+      
       style={style}
       ref={ref}
     >

@@ -35,7 +35,7 @@ export interface VueReorderListItem {
 
 import { gripIcon, moveDownIcon, moveUpIcon } from './icons.js';
 
-const moveIcon = (d: string) => (d.includes('1.5') ? moveDownIcon() : moveUpIcon());
+const moveIcon = (d: string) => (d.startsWith('M1 7') ? moveUpIcon() : moveDownIcon());
 
 /**
  * @event reorder - A row was moved, by dragging, with its buttons or by keyboard. Receives all ids in order.

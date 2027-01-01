@@ -56,15 +56,29 @@ function transformReactFile(raw: string, fileName: string, style: StyleConfig): 
     /data-scope="([a-z0-9-]+)"\s+data-part="([a-z0-9-]+)"(?:\s+className=\{([^}]+)\})?/g,
     (_m, scope: string, part: string, existingClass?: string) => {
       const cls = part === 'root' ? `mk-${p} ${partClass(p, scope, part)}` : partClass(p, scope, part);
+      const themeAttrs = part === 'root' ? ` data-mode={__mkTheme.mode} data-preset={__mkTheme.preset}` : '';
       if (existingClass) {
-        return `data-scope="${scope}" data-part="${part}" className={[\`${cls}\`, ${existingClass}].filter(Boolean).join(' ')}`;
+        return `data-scope="${scope}" data-part="${part}"${themeAttrs} className={[\`${cls}\`, ${existingClass}].filter(Boolean).join(' ')}`;
       }
-      return `data-scope="${scope}" data-part="${part}" className="${cls}"`;
+      return `data-scope="${scope}" data-part="${part}"${themeAttrs} className="${cls}"`;
     }
   );
 
   // Replace toReactProps(...) with toPartProps(...)
+  // Note: always pass __mkTheme for `parts.table` (which has `data-part="root"` in @monok-ui/dom!)
   out = out.replaceAll('toReactProps(', 'toPartProps(');
+  if (fileName === 'table.tsx') {
+    out = out.replaceAll('toPartProps(parts.table)', 'toPartProps(parts.table, __mkTheme)');
+    out = out.replaceAll('toPartProps(parts.container)', 'toPartProps(parts.container, __mkTheme, true)');
+    out = out.replace(
+      'const visibleKeys = parts.sortedRows.map((entry) => entry.key);',
+      'const __mkTheme = useTheme();\n  const visibleKeys = parts.sortedRows.map((entry) => entry.key);'
+    );
+  }
+  if (fileName === 'wheel-date-picker.tsx') {
+    // Avoid colliding with Theme's `data-mode="light" | "dark"`
+    out = out.replace('data-mode={mode}', 'data-picker-mode={mode}');
+  }
 
   // If file has a root JSX element with `mk-${p} ` class literal, pass `data-mode={__theme.mode} data-preset={__theme.preset}`?
   // Better: replace `toPartProps(parts.root)` with `toPartProps(parts.root, __theme)` when useTheme is called,
@@ -90,14 +104,6 @@ function transformReactFile(raw: string, fileName: string, style: StyleConfig): 
     );
     out = out.replaceAll('toPartProps(parts.root)', 'toPartProps(parts.root, __mkTheme)');
     out = out.replaceAll('toPartProps(parts.trigger)', 'toPartProps(parts.trigger, __mkTheme)');
-    out = out.replaceAll(
-      `className="mk-${p} `,
-      `data-mode={__mkTheme.mode} data-preset={__mkTheme.preset} className="mk-${p} `
-    );
-    out = out.replaceAll(
-      `className={[\`mk-${p} `,
-      `data-mode={__mkTheme.mode} data-preset={__mkTheme.preset} className={[\`mk-${p} `
-    );
   }
 
   // Dedupe any duplicate `useTheme` imported from `./theme.js`
@@ -175,11 +181,32 @@ function transformReactFile(raw: string, fileName: string, style: StyleConfig): 
       }
     }
   }
-  // Prevent explicit `className={className}` from wiping out `mk-<p> mk-<p>-<scope>` set by `toPartProps(parts.root, __mkTheme)`
+  // Prevent explicit `className={className}` from wiping out `mk-<p> mk-<p>-<scope>` set by `toPartProps(...)`
+  // Case 1: `<tag {...toPartProps(parts.foo...)} ... className={className}` (with or without ref/etc between)
   out = out.replace(
-    /mergePartProps\(toPartProps\(parts\.root, __mkTheme\), rest\)\}\n(\s*)className=\{className\}/g,
-    'mergePartProps(toPartProps(parts.root, __mkTheme), { ...rest, className })}'
+    /\{\.\.\.toPartProps\((parts\.[a-zA-Z0-9_]+(?:,\s*__mkTheme)?)\)\}([^>]*?)\s+className=\{className\}/g,
+    (_m, args: string, middle: string) => `{...mergePartProps(toPartProps(${args}), { className })}${middle}`
   );
+  // Case 2: `<tag {...mergePartProps(toPartProps(...), rest)} ... className={className}` (with optional id/ref/style between)
+  out = out.replace(
+    /mergePartProps\(toPartProps\(([^)]+)\),\s*rest\)(\}(?:\s+(?:id|ref|style)=\{[^}]+\})*\s+)className=\{className\}/g,
+    'mergePartProps(toPartProps($1), { ...rest, className })$2'
+  );
+  // Ensure `mergePartProps` is imported if we introduced it (check ALL imports from @monok-ui/adapters/react!)
+  const hasMergeImport = /import\s+\{[^}]*\bmergePartProps\b[^}]*\}\s+from\s+'@monok-ui\/adapters\/react';/s.test(out);
+  if (out.includes('mergePartProps(') && !hasMergeImport) {
+    if (out.includes("from '@monok-ui/adapters/react'")) {
+      out = out.replace(
+        /import \{([^}]*)\} from '@monok-ui\/adapters\/react';/,
+        (_m, names: string) => {
+          const cleaned = names.replace(/,\s*$/, '').trim();
+          return `import { ${cleaned}, mergePartProps } from '@monok-ui/adapters/react';`;
+        }
+      );
+    } else {
+      out = out.replace(/('use client';\s*)/, `$1import { mergePartProps } from '@monok-ui/adapters/react';\n`);
+    }
+  }
 
   // Replace inline `--mk-*` CSS variable strings
   out = out.replace(/['"](--mk-[a-z0-9-]+)['"]/gi, (_m, v: string) => `'${prefixLocalCssVar(v, p)}'`);
@@ -194,7 +221,7 @@ function transformReactFile(raw: string, fileName: string, style: StyleConfig): 
   if (fileName === 'reorder-list.tsx') {
     out = out.replace(
       /const GripIcon = \(\) => \([\s\S]*?\n\);\s*\nconst MoveIcon = [\s\S]*?\n\);/,
-      `import { GripIcon, MoveDownIcon, MoveUpIcon } from './icons.js';\nconst MoveIcon = ({ path }: { path: string }) => (path.includes('1.5') ? <MoveDownIcon /> : <MoveUpIcon />);`
+      `import { GripIcon, MoveDownIcon, MoveUpIcon } from './icons.js';\nconst MoveIcon = ({ path }: { path: string }) => (path.startsWith('M1 7') ? <MoveUpIcon /> : <MoveDownIcon />);`
     );
   }
   if (fileName === 'tip.tsx') {
@@ -248,6 +275,13 @@ function transformVueFile(raw: string, fileName: string, style: StyleConfig): st
 
   // Replace toVueProps(...) with toPartProps(...)
   out = out.replaceAll('toVueProps(', 'toPartProps(');
+  if (fileName === 'table.ts') {
+    out = out.replaceAll('toPartProps(parts.table)', 'toPartProps(parts.table, __mkTheme.value)');
+    out = out.replaceAll('toPartProps(parts.container)', 'toPartProps(parts.container, __mkTheme.value, true)');
+  }
+  if (fileName === 'wheel.ts') {
+    out = out.replaceAll("'data-mode': props.mode", "'data-picker-mode': props.mode");
+  }
 
   // Replace literal `'data-scope': 'X', 'data-part': 'Y'` in h() objects with class too (merging any existing `class: ...`!)
   out = out.replace(
@@ -282,7 +316,7 @@ function transformVueFile(raw: string, fileName: string, style: StyleConfig): st
     );
     out = out.replace(
       /const moveIcon = \((?:d|path): string\) =>[\s\S]*?\n\s*\);/,
-      `const moveIcon = (d: string) => (d.includes('1.5') ? moveDownIcon() : moveUpIcon());`
+      `const moveIcon = (d: string) => (d.startsWith('M1 7') ? moveUpIcon() : moveDownIcon());`
     );
   }
   if (fileName === 'extras.ts') {

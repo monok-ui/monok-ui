@@ -29,6 +29,7 @@ export const EmptyState = React.forwardRef<HTMLDivElement, EmptyStateProps>(func
   return (
     <div
       {...mergePartProps(toPartProps(parts.root, __mkTheme), { ...rest, className })}
+      
       style={style}
       ref={ref}
     >

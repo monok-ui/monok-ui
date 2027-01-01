@@ -62,6 +62,7 @@ export const Table = defineComponent({
   },
   emits: ['update:sort', 'update:selectedKeys'],
   setup(props, { attrs, emit, slots }) {
+    const __mkTheme = useTheme();
     const generatedId = useId();
     const tableId = computed(() => props.id ?? generatedId);
     const translator = useTranslator();
@@ -112,9 +113,9 @@ export const Table = defineComponent({
 
       return h(
         'div',
-        mergeProps(toPartProps(parts.container), attrs, props.id ? { id: props.id } : {}),
+        mergeProps(toPartProps(parts.container, __mkTheme.value, true), attrs, props.id ? { id: props.id } : {}),
         [
-          h('table', toPartProps(parts.table), [
+          h('table', toPartProps(parts.table, __mkTheme.value), [
             hasCaption ? h('caption', toPartProps(parts.caption), [caption]) : null,
             h('thead', toPartProps(parts.thead), [
               h('tr', toPartProps(parts.headerRow), [

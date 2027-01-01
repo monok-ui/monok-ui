@@ -116,17 +116,18 @@ function TableInner<T>(
     locale,
   });
 
+  const __mkTheme = useTheme();
   const visibleKeys = parts.sortedRows.map((entry) => entry.key);
 
   return (
     <div
-      {...mergePartProps(toPartProps(parts.container), rest)}
+      {...mergePartProps(toPartProps(parts.container, __mkTheme, true), { ...rest, className })}
       id={id}
-      className={className}
+      
       style={style}
       ref={ref}
     >
-      <table {...toPartProps(parts.table)}>
+      <table {...toPartProps(parts.table, __mkTheme)}>
         {hasCaption ? <caption {...toPartProps(parts.caption)}>{caption}</caption> : null}
         <thead {...toPartProps(parts.thead)}>
           <tr {...toPartProps(parts.headerRow)}>

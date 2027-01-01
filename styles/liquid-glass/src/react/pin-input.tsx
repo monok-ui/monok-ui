@@ -105,7 +105,7 @@ export const PinInput = React.forwardRef<HTMLInputElement, PinInputProps>(functi
   });
 
   return (
-    <div {...toPartProps(parts.root, __mkTheme)} className={className} style={style}>
+    <div {...mergePartProps(toPartProps(parts.root, __mkTheme), { className })} style={style}>
       <FieldLabel parts={parts} label={label} />
       <div {...toPartProps(parts.field)}>
         <input

@@ -4,13 +4,11 @@ import * as React from 'react';
 import { createMenuMachine } from '@monok-ui/core';
 import { createMenuControl, menuLevelActions, resolveMenuLevel } from '@monok-ui/dom';
 import { toPartProps, partClass, useTheme } from './theme.js';
-import {
-  FLOATING_STYLE,
+import { FLOATING_STYLE,
   useFloating,
   useOverlayLayer,
   type FloatingAlign,
-  type FloatingSide,
-} from '@monok-ui/adapters/react';
+  type FloatingSide, mergePartProps } from '@monok-ui/adapters/react';
 import {
   MenuEntries,
   type DropdownMenuEntry,
@@ -135,9 +133,8 @@ export const DropdownMenu = React.forwardRef<HTMLDivElement, DropdownMenuProps>(
       {snapshot.present ? (
         <Portal>
           <div
-            {...toPartProps(parts.content)}
+            {...mergePartProps(toPartProps(parts.content), { className })}
             ref={menuRef}
-            className={className}
             style={FLOATING_STYLE}
           >
             <MenuEntries items={level.items} parts={parts} level={level} />

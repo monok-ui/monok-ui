@@ -44,7 +44,7 @@ export const SearchField = React.forwardRef<HTMLInputElement, SearchFieldProps>(
   });
   const { onInput, ...input } = toPartProps(parts.input);
   return (
-    <div {...toPartProps(parts.root, __mkTheme)} className={className} style={style}>
+    <div {...mergePartProps(toPartProps(parts.root, __mkTheme), { className })} style={style}>
       <div {...toPartProps(parts.field)}>
         <span {...toPartProps(parts.icon)}>
           <SearchIcon />

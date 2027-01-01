@@ -48,6 +48,7 @@ export const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(function Av
   return (
     <span
       {...mergePartProps(toPartProps(parts.root, __mkTheme), { ...rest, className })}
+      
       style={style}
       ref={ref}
     >

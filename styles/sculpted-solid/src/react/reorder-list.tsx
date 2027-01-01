@@ -32,7 +32,7 @@ export interface ReorderListProps extends Omit<React.HTMLAttributes<HTMLDivEleme
 }
 
 import { GripIcon, MoveDownIcon, MoveUpIcon } from './icons.js';
-const MoveIcon = ({ path }: { path: string }) => (path.includes('1.5') ? <MoveDownIcon /> : <MoveUpIcon />);
+const MoveIcon = ({ path }: { path: string }) => (path.startsWith('M1 7') ? <MoveUpIcon /> : <MoveDownIcon />);
 
 export const ReorderList = React.forwardRef<HTMLDivElement, ReorderListProps>(function ReorderList(
   {
@@ -98,6 +98,7 @@ export const ReorderList = React.forwardRef<HTMLDivElement, ReorderListProps>(fu
   return (
     <div
       {...mergePartProps(toPartProps(parts.root, __mkTheme), { ...rest, className })}
+      
       style={style}
       ref={ref}
     >

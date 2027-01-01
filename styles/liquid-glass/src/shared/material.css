@@ -56,7 +56,7 @@
     --mk-glass-field: var(--mk-glass-content);
     --mk-glass-field-edge: var(--mk-glass-hairline);
   }
-  .mk-glass :is([data-floating], .mk-glass-dialog-content, .mk-glass-command-palette) {
+  .mk-glass :is([data-floating], .mk-glass-dialog-content, .mk-glass-command-palette), .mk-glass :is([data-floating], .mk-glass-dialog-content, .mk-glass-command-palette) .mk-glass {
     --mk-glass-field: var(--mk-glass-well);
   }
 

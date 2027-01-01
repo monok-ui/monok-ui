@@ -113,7 +113,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
   });
 
   return (
-    <div {...toPartProps(parts.root, __mkTheme)} className={className} style={style}>
+    <div {...mergePartProps(toPartProps(parts.root, __mkTheme), { className })} style={style}>
       {isShown(label) ? <label {...toPartProps(parts.label)}>{label}</label> : null}
       <div {...toPartProps(parts.field)}>
         {startSlot ? <span data-scope="input" data-part="slot" className="mk-glass-input-slot">{startSlot}</span> : null}

@@ -111,7 +111,7 @@ export const Slider = React.forwardRef<HTMLInputElement, SliderProps>(function S
   });
 
   return (
-    <div {...toPartProps(parts.root, __mkTheme)} className={className} style={style}>
+    <div {...mergePartProps(toPartProps(parts.root, __mkTheme), { className })} style={style}>
       {isShown(label) || showValue ? (
         <div {...toPartProps(parts.header)}>
           <FieldLabel parts={parts} label={label} />

@@ -94,6 +94,7 @@ export const Notification = React.forwardRef<HTMLDivElement, NotificationProps>(
       <Portal exemptFromInert>
         <div
           {...mergePartProps(toPartProps(parts.root, __mkTheme), { ...rest, className })}
+          
           style={style}
           ref={mergedRef}
         >

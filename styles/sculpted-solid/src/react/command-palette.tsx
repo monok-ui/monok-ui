@@ -4,7 +4,7 @@ import * as React from 'react';
 import { createCommandPaletteMachine, type CommandItemSpec } from '@monok-ui/core';
 import { bindHotkeys, createCommandPaletteControl, groupCommands } from '@monok-ui/dom';
 import { toPartProps, partClass, useTheme } from './theme.js';
-import { useOverlayLayer } from '@monok-ui/adapters/react';
+import { useOverlayLayer, mergePartProps } from '@monok-ui/adapters/react';
 import { SearchIcon } from './icons.js';
 import { Portal } from './portal.js';
 import { useMergedRef } from '@monok-ui/adapters/react';
@@ -132,7 +132,7 @@ export const CommandPalette = React.forwardRef<HTMLDivElement, CommandPalettePro
         {snapshot.open ? (
           <Portal>
             <div {...toPartProps(parts.backdrop)}>
-              <div {...toPartProps(parts.content)} ref={mergedRef} className={className}>
+              <div {...mergePartProps(toPartProps(parts.content), { className })} ref={mergedRef}>
                 <div {...toPartProps(parts.search)}>
                   <SearchIcon />
                   <input {...input} onChange={onInput as React.ChangeEventHandler} />

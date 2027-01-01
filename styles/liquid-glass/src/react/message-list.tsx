@@ -48,6 +48,7 @@ export const MessageList = React.forwardRef<HTMLDivElement, MessageListProps>(fu
   return (
     <div
       {...mergePartProps(toPartProps(parts.root, __mkTheme), { ...rest, className })}
+      
       style={style}
       ref={mergedRef}
     >
@@ -92,6 +93,7 @@ export const Message = React.forwardRef<HTMLDivElement, MessageProps>(function M
   return (
     <div
       {...mergePartProps(toPartProps(parts.root, __mkTheme), { ...rest, className })}
+      
       style={style}
       ref={ref}
     >

@@ -123,9 +123,9 @@ export const WheelPicker = React.forwardRef<HTMLDivElement, WheelPickerProps>(fu
 
   return (
     <div
-      {...mergePartProps(toPartProps(parts.root, __mkTheme), rest)}
+      {...mergePartProps(toPartProps(parts.root, __mkTheme), { ...rest, className })}
       id={id}
-      className={className}
+      
       style={style}
       ref={ref}
     >
