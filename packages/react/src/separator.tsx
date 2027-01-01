@@ -3,7 +3,7 @@
 import * as React from 'react';
 import type { SeparatorOrientation } from '@monok-ui/core';
 import { connectSeparator, toReactProps } from '@monok-ui/dom';
-import { isShown, mergePartProps } from './internal/props.js';
+import { isShown, mergePartProps } from '@monok-ui/adapters/react';
 
 export type { SeparatorOrientation };
 

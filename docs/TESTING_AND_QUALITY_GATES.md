@@ -2,7 +2,7 @@
 
 This document summarizes Monok UI's automated verification gates, Vitest suites, static website smoke checks, and native macOS Tahoe Swift/Kotlin verification workflows.
 
-## 1. Seven Mechanical Verification Gates
+## 1. Mechanical Verification Gates
 
 Run the full mechanical matrix from the repository root with:
 
@@ -10,7 +10,7 @@ Run the full mechanical matrix from the repository root with:
 pnpm run verify
 ```
 
-`pnpm run verify` executes [`scripts/verify-all.ts`](../scripts/verify-all.ts), which aggregates seven standalone checks. (New gates for work prefixes, imports between works, and Lucide-only icons are planned in step 2 of [independent styles and feature components](../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md) and do not exist yet.)
+`pnpm run verify` executes [`scripts/verify-all.ts`](../scripts/verify-all.ts), which aggregates the standalone checks below.
 
 | Gate | Script | What It Enforces | Standalone Command |
 | :--- | :--- | :--- | :--- |
@@ -20,7 +20,8 @@ pnpm run verify
 | **`verify-token-contrast`** | [`scripts/verify-token-contrast.ts`](../scripts/verify-token-contrast.ts) | Normal-text color pairs across Design Pack token files meet WCAG AA contrast ratio (`>= 4.5:1`) using relative luminance math. | `pnpm exec tsx scripts/verify-token-contrast.ts` |
 | **`verify-registry-exports`** | [`scripts/verify-registry-exports.ts`](../scripts/verify-registry-exports.ts) | Enforces three rules across `registry/manifests/*.manifest.json`: (1) `maturity: "preview"` matches the `ACCEPTED` list in its source (passed `packages/conformance` on that platform; everything else is `"experimental"`), (2) manifest version ranges match the versions in this repository, and (3) every `implementations[].package` reference resolves to a known workspace package, declares the referenced subpath in `exports`, and has a built artifact on disk. | `pnpm exec tsx scripts/verify-registry-exports.ts` |
 | **`verify-manifest-hashes`** | [`scripts/verify-manifest-hashes.ts`](../scripts/verify-manifest-hashes.ts) | Every `files[].source` entry in `registry/manifests/*.manifest.json` resolves on disk and every declared `sha256` digest matches exact file contents. | `pnpm exec tsx scripts/verify-manifest-hashes.ts` |
-| **`verify-adapter-invariants`** | [`scripts/verify-adapter-invariants.ts`](../scripts/verify-adapter-invariants.ts) | React `.tsx` modules declare `'use client';`, `Enter`/`Escape` handlers invoke `isImeComposing`, core machine projections (including called `build*`/`filter*`/`compute*`/`derive*` helpers) memoize arrays via `cachedKey`/`last*Key`, and Web adapter inline styles avoid physical left/right properties. | `pnpm exec tsx scripts/verify-adapter-invariants.ts` |
+| **`verify-adapter-invariants`** | [`scripts/verify-adapter-invariants.ts`](../scripts/verify-adapter-invariants.ts) | React `.tsx` modules declare `'use client';` (including `packages/adapters/src/react`), `Enter`/`Escape` handlers invoke `isImeComposing` (including `packages/adapters/src/{react,vue,angular}`), core machine projections (including called `build*`/`filter*`/`compute*`/`derive*` helpers) memoize arrays via `cachedKey`/`last*Key`, and Web adapter inline styles avoid physical left/right properties. | `pnpm exec tsx scripts/verify-adapter-invariants.ts` |
+| **`verify-works`** | [`scripts/verify-works.ts`](../scripts/verify-works.ts) | Enforces work prefix isolation (CSS via PostCSS, Angular selectors, Swift/Kotlin declarations and Expo names), forbids cross-work and legacy package imports, and rejects hand-drawn icons (with `monok-graphic: <reason>` escape hatch). | `pnpm exec tsx scripts/verify-works.ts` |
 
 ## 2. Vitest Suites
 

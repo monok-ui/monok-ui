@@ -1,18 +1,8 @@
-import { Comment, Fragment, h, Text, type Slot, type VNode, type VNodeChild } from 'vue';
+import { h, type Slot, type VNode, type VNodeChild } from 'vue';
 import { toVueProps, type DomPartProps, type FieldParts } from '@monok-ui/dom';
+import { isShown, type SlotContent } from '@monok-ui/adapters/vue';
 
-export type SlotContent = VNodeChild | undefined;
-
-export function isShown(content: SlotContent): boolean {
-  if (content === undefined || content === null || content === '' || content === false) return false;
-  if (Array.isArray(content)) return content.some((node) => isShown(node as SlotContent));
-  // What a `v-if` leaves behind when it is false.
-  if (typeof content === 'object' && 'type' in content) {
-    if (content.type === Comment) return false;
-    if (content.type === Fragment) return isShown(content.children as SlotContent);
-  }
-  return true;
-}
+export { isShown, type SlotContent };
 
 /** Slot content when the slot has any, otherwise the prop of the same name. */
 export function slotOr(slot: Slot | undefined, fallback?: SlotContent): SlotContent {
@@ -98,19 +88,4 @@ export function optionRow<T extends OptionContent>(
     ]),
     h('span', { 'data-scope': 'select', 'data-part': 'check' }, [selected ? checkIcon() : null]),
   ]);
-}
-
-/** The slot's only element, ignoring comments and blank text. */
-export function singleElement(nodes: VNode[] | undefined): VNode | null {
-  const elements: VNode[] = [];
-  const collect = (list: VNode[]) => {
-    for (const node of list) {
-      if (node.type === Comment) continue;
-      if (node.type === Text && String(node.children).trim() === '') continue;
-      if (node.type === Fragment && Array.isArray(node.children)) collect(node.children as VNode[]);
-      else elements.push(node);
-    }
-  };
-  collect(nodes ?? []);
-  return elements.length === 1 ? elements[0]! : null;
 }

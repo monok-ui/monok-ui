@@ -2,9 +2,9 @@
 
 import * as React from 'react';
 import { connectSidebar, SIDEBAR_OVERLAY_QUERY, toReactProps } from '@monok-ui/dom';
-import { useOverlayLayer } from './internal/floating.js';
+import { useOverlayLayer } from '@monok-ui/adapters/react';
 import { ChevronRightIcon } from './internal/icons.js';
-import { isShown, mergePartProps, useMergedRef } from './internal/props.js';
+import { isShown, mergePartProps, useMergedRef } from '@monok-ui/adapters/react';
 
 export interface SidebarItem {
   /** Identifies the row. */

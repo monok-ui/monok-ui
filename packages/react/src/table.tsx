@@ -12,7 +12,7 @@ import {
 import { Checkbox } from './checkbox.js';
 import { useMonokI18n } from './i18n.js';
 import { SortAscIcon, SortDescIcon, SortIcon } from './internal/icons.js';
-import { isShown, mergePartProps } from './internal/props.js';
+import { isShown, mergePartProps } from '@monok-ui/adapters/react';
 import { Spinner } from './spinner.js';
 
 export type { SortState, TableAlign };

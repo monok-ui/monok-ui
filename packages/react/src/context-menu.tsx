@@ -12,14 +12,14 @@ import {
   type FloatingPoint,
 } from '@monok-ui/dom';
 import { useMonokI18n } from './i18n.js';
-import { FLOATING_STYLE, useFloating, useOverlayLayer } from './internal/floating.js';
+import { FLOATING_STYLE, useFloating, useOverlayLayer } from '@monok-ui/adapters/react';
 import {
   MenuEntries,
   type DropdownMenuEntry,
   type DropdownMenuItem,
 } from './internal/menu-entries.js';
 import { Portal } from './internal/portal.js';
-import { mergePartProps, useMergedRef } from './internal/props.js';
+import { mergePartProps, useMergedRef } from '@monok-ui/adapters/react';
 import { useMachine } from './use-machine.js';
 
 const useIsomorphicLayoutEffect =

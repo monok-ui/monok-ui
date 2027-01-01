@@ -152,46 +152,33 @@ export function resolveTriggerElement(host: HTMLElement): HTMLElement {
   return host.matches(TRIGGER_TARGETS) ? host : host.querySelector<HTMLElement>(TRIGGER_TARGETS) ?? host;
 }
 
-const SCOPE_ATTRIBUTES = ['data-mk-design', 'data-mk-preset', 'data-mk-mode'] as const;
-const DEFAULT_SCOPE = ['solid', 'crisp', 'light'] as const;
+export interface CreatePortalOptions {
+  exemptFromInert?: boolean;
+  /** Optional attributes applied to the portal container element. Without them, none are added. */
+  attributes?: Record<string, string | undefined>;
+}
 
 /**
- * Creates a container at the end of the page that keeps the theme of `origin`, and follows it
- * when it changes. Popups go in here so no scrolling panel can cut them off.
+ * Creates a container at the end of the page. Popups go in here so no scrolling panel can cut them off.
  */
 export function createPortal(
   origin: Element | null,
-  options: { exemptFromInert?: boolean } = {}
+  options: CreatePortalOptions = {}
 ): { container: HTMLElement; destroy: () => void } {
   const doc = origin?.ownerDocument ?? document;
   const container = doc.createElement('div');
-  container.setAttribute('data-mk-portal', '');
   if (options.exemptFromInert) container.setAttribute('data-mk-overlay-exempt', '');
-  Object.assign(container.style, { position: 'absolute', top: '0px', insetInlineStart: '0px' });
-
-  const scope = origin?.closest('[data-mk-design]') ?? null;
-  // A theme on `<html>` or `<body>` already covers the container.
-  const inherits = scope ? scope.contains(doc.body) : doc.body.closest('[data-mk-design]') !== null;
-  const sync = () => {
-    SCOPE_ATTRIBUTES.forEach((name, index) => {
-      const value = scope ? scope.getAttribute(name) : DEFAULT_SCOPE[index]!;
-      if (value === null) container.removeAttribute(name);
+  if (options.attributes) {
+    for (const [name, value] of Object.entries(options.attributes)) {
+      if (value === undefined) container.removeAttribute(name);
       else container.setAttribute(name, value);
-    });
-  };
-  let observer: MutationObserver | null = null;
-  if (!inherits) {
-    sync();
-    if (scope && typeof MutationObserver !== 'undefined') {
-      observer = new MutationObserver(sync);
-      observer.observe(scope, { attributes: true, attributeFilter: [...SCOPE_ATTRIBUTES] });
     }
   }
+  Object.assign(container.style, { position: 'absolute', top: '0px', insetInlineStart: '0px' });
   doc.body.append(container);
   return {
     container,
     destroy() {
-      observer?.disconnect();
       container.remove();
     },
   };

@@ -133,6 +133,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
+    "@monok-ui/adapters": "workspace:*",
     "@monok-ui/core": "workspace:*",
     "@monok-ui/styles": "workspace:*",
     "@monok-ui/tokens": "workspace:*"

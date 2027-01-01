@@ -9,7 +9,7 @@ import {
   useOverlayLayer,
   type FloatingAlign,
   type FloatingSide,
-} from './internal/floating.js';
+} from '@monok-ui/adapters/react';
 import {
   MenuEntries,
   type DropdownMenuEntry,

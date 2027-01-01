@@ -44,7 +44,8 @@ import {
   MkPopupDirective,
   MkPortalDirective,
 } from './internal/directives.js';
-import { FieldComponent, MachineComponent } from './internal/host.js';
+import { MachineComponent } from '@monok-ui/adapters/angular';
+import { FieldComponent } from './internal/host.js';
 
 @Component({
   selector: 'mk-pin-input',

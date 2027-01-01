@@ -13,7 +13,7 @@ import { DropdownMenu, type DropdownMenuItem } from './dropdown-menu.js';
 import { useMonokI18n } from './i18n.js';
 import { ChevronRightIcon } from './internal/icons.js';
 import { Portal, useHydrated } from './internal/portal.js';
-import { isShown, mergePartProps, useIsomorphicLayoutEffect, useMergedRef } from './internal/props.js';
+import { isShown, mergePartProps, useIsomorphicLayoutEffect, useMergedRef } from '@monok-ui/adapters/react';
 
 export interface EditMenuItem {
   /** Identifies the action. */

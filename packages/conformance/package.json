@@ -17,6 +17,7 @@
     "test:install": "node install/check.mjs"
   },
   "dependencies": {
+    "@monok-ui/adapters": "workspace:*",
     "@monok-ui/angular": "workspace:*",
     "@monok-ui/core": "workspace:*",
     "@monok-ui/design-editorial": "workspace:*",

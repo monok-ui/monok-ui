@@ -4,7 +4,7 @@ import * as React from 'react';
 import { createReorderMachine } from '@monok-ui/core';
 import { attachReorderDrag, connectReorderList, toReactProps } from '@monok-ui/dom';
 import { useMonokI18n } from './i18n.js';
-import { isShown, mergePartProps } from './internal/props.js';
+import { isShown, mergePartProps } from '@monok-ui/adapters/react';
 import { useMachine } from './use-machine.js';
 
 export interface ReorderListItem {

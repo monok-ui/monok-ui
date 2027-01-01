@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { connectSpinner, toReactProps, type SpinnerSize } from '@monok-ui/dom';
 import { useMonokI18n } from './i18n.js';
-import { mergePartProps } from './internal/props.js';
+import { mergePartProps } from '@monok-ui/adapters/react';
 
 export type { SpinnerSize };
 

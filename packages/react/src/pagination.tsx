@@ -5,7 +5,7 @@ import { createPaginationMachine } from '@monok-ui/core';
 import { connectPagination, toReactProps } from '@monok-ui/dom';
 import { useMonokI18n } from './i18n.js';
 import { ChevronLeftIcon, ChevronRightIcon } from './internal/icons.js';
-import { mergePartProps } from './internal/props.js';
+import { mergePartProps } from '@monok-ui/adapters/react';
 import { useMachine } from './use-machine.js';
 
 export interface PaginationProps extends Omit<React.HTMLAttributes<HTMLElement>, 'children'> {

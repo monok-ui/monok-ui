@@ -6,7 +6,7 @@ import { bindTip, connectTip, FLOATING_STYLE, toReactProps } from '@monok-ui/dom
 import { useMonokI18n } from './i18n.js';
 import { CloseIcon } from './internal/icons.js';
 import { Portal, useHydrated } from './internal/portal.js';
-import { isShown, mergePartProps, useIsomorphicLayoutEffect, useMergedRef } from './internal/props.js';
+import { isShown, mergePartProps, useIsomorphicLayoutEffect, useMergedRef } from '@monok-ui/adapters/react';
 import { TriggerSlot } from './internal/trigger.js';
 
 export interface TipAction {

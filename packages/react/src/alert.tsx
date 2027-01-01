@@ -4,7 +4,7 @@ import * as React from 'react';
 import { connectAlert, toReactProps, type AlertTone } from '@monok-ui/dom';
 import { useMonokI18n } from './i18n.js';
 import { CloseIcon, DangerIcon, InfoIcon, SuccessIcon, WarningIcon } from './internal/icons.js';
-import { isShown, mergePartProps } from './internal/props.js';
+import { isShown, mergePartProps } from '@monok-ui/adapters/react';
 
 export type { AlertTone };
 

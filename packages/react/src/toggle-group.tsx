@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { createToggleGroupMachine } from '@monok-ui/core';
 import { connectToggleGroup, toReactProps } from '@monok-ui/dom';
-import { mergePartProps } from './internal/props.js';
+import { mergePartProps } from '@monok-ui/adapters/react';
 import { useMachine } from './use-machine.js';
 
 export interface ToggleOption {

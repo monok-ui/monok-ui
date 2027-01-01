@@ -5,7 +5,7 @@ import { createCheckboxMachine, type CheckedState } from '@monok-ui/core';
 import { connectCheckboxField, toReactProps } from '@monok-ui/dom';
 import { CheckIcon, MinusIcon } from './internal/icons.js';
 import { ToggleText } from './internal/parts.js';
-import { isShown, mergePartProps, useFormReset, useMergedRef } from './internal/props.js';
+import { isShown, mergePartProps, useFormReset, useMergedRef } from '@monok-ui/adapters/react';
 import { useMachine } from './use-machine.js';
 
 export interface CheckboxProps

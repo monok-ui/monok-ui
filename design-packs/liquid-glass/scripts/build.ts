@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { transform } from 'esbuild';
-import { withoutDir } from '../../sculpted-solid/scripts/direction.js';
+import { withoutDir } from '@monok-ui/build';
 import { toWxss } from '../../sculpted-solid/scripts/wxss.js';
 import { type Lens, lensFilter } from './lens.js';
 

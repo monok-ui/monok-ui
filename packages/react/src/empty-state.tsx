@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { connectEmptyState, toReactProps, type HeadingLevel } from '@monok-ui/dom';
-import { isShown, mergePartProps } from './internal/props.js';
+import { isShown, mergePartProps } from '@monok-ui/adapters/react';
 
 export interface EmptyStateProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
   /** Decorative icon displayed above the title. */

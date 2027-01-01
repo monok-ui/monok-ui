@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { connectCard, toReactProps, type CardElevation, type HeadingLevel } from '@monok-ui/dom';
-import { isShown, mergePartProps } from './internal/props.js';
+import { isShown, mergePartProps } from '@monok-ui/adapters/react';
 
 export type { CardElevation, HeadingLevel };
 

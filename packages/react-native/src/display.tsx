@@ -8,7 +8,7 @@ import {
   type SeparatorOrientation,
 } from '@monok-ui/core';
 import { CheckIcon, CrossIcon, InfoIcon, WarningIcon } from './internal/icons.js';
-import { asText } from './internal/text.js';
+import { asText } from '@monok-ui/adapters/react-native';
 import { useLook } from './internal/look.js';
 import { getAnimatedView } from './internal/motion.js';
 import { useMonokNative, useRnMachine } from './provider.js';

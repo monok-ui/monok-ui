@@ -11,7 +11,7 @@ import {
 } from '@monok-ui/core';
 import { Spinner } from './display.js';
 import { CheckIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon, SortIcon } from './internal/icons.js';
-import { asText } from './internal/text.js';
+import { asText } from '@monok-ui/adapters/react-native';
 import { useLook } from './internal/look.js';
 import { Checkbox } from './primitives.js';
 import { useMonokNative, useRnMachine } from './provider.js';

@@ -1,26 +1,7 @@
+import { computed, defineComponent, h, onBeforeUnmount, onMounted, ref, shallowRef, useId, type PropType, type SlotsType, type VNodeChild, } from 'vue';
 import {
-  computed,
-  defineComponent,
-  h,
-  onBeforeUnmount,
-  onMounted,
-  ref,
-  shallowRef,
-  useId,
-  type PropType,
-  type SlotsType,
-  type VNodeChild,
-} from 'vue';
-import {
-  connectList,
-  connectListItem,
-  connectScrollEdge,
-  connectSidebar,
-  SCROLL_EDGE_LAYERS,
-  SIDEBAR_OVERLAY_QUERY,
-  toVueProps,
-} from '@monok-ui/dom';
-import { elementRef, useOverlayLayer } from './internal/overlay.js';
+  connectList, connectListItem, connectScrollEdge, connectSidebar, SCROLL_EDGE_LAYERS, SIDEBAR_OVERLAY_QUERY, toVueProps, } from '@monok-ui/dom';
+import { elementRef, useOverlayLayer } from '@monok-ui/adapters/vue';
 import { chevronRightIcon, isShown, slotOr } from './internal/render.js';
 
 /* List */

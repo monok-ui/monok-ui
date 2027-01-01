@@ -12,7 +12,7 @@ Hard-won cross-platform invariants and failure modes for Monok UI. Read before m
 ## 2. Overlays, Presence & Portal Context
 
 - **Interruptible exit transitions**: `Presence` must allow `entering ↔ exiting` reversals keyed by `transitionId`. Never let an older `transitionend` or native animation completion callback unmount a newly reopened overlay.
-- **Single per-document `OverlayManager`**: Never attach independent `window` Escape listeners or raw `document.body.style.overflow` saves per dialog instance. Use ref-counted scroll locks, top-of-stack Escape routing, focus traps, and background `inert`. Today the manager is a module variable in `@monok-ui/dom`; it is planned to move onto `document` under a `Symbol.for` key so separate package versions share one instance.
+- **Single per-document `OverlayManager`**: Never attach independent `window` Escape listeners or raw `document.body.style.overflow` saves per dialog instance. Use ref-counted scroll locks, top-of-stack Escape routing, focus traps, and background `inert`. The manager lives on `document` under `Symbol.for('monok-ui.overlay-manager')` so separate versions of `@monok-ui/dom` share one instance; its interface may only grow.
 - **Portal design-scope inheritance**: Portals escape their DOM/View ancestry. Explicitly propagate active Design Pack scope (`data-mk-design`, `data-mk-mode`) and RN Context into portaled overlays.
 - **Fail loudly when `MonokNativeProvider` is absent**: Do not silently no-op `mountPortal` so a `Sheet` disappears with zero feedback in dev mode.
 

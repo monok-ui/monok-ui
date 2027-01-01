@@ -75,7 +75,7 @@ native/
 registry/              # Manifests, verification records, index.json, and llms.txt. Count entries with `monok stats`
 website/               # Static marketplace website prototype (zero backend DB)
 skills/                # Agent Skills (monok-use, monok-author)
-scripts/               # 7 mechanical verification gates (verify-all.ts)
+scripts/               # Mechanical verification gates (verify-all.ts)
 ```
 
 ## Commands
@@ -85,7 +85,7 @@ pnpm install
 pnpm run build         # Build tokens -> design packs -> styles -> workspace packages + rn-native
 pnpm run typecheck     # Strict TypeScript check across all workspace packages
 pnpm test              # Run all Vitest suites (conformance + registry-schema + cli + mcp + wc + mp + rn-native)
-pnpm run verify        # Run all 7 mechanical gates (notes, links, boundaries, contrast, exports, hashes, adapter invariants)
+pnpm run verify        # Run all mechanical gates (notes, links, boundaries, contrast, exports, hashes, adapter invariants, works)
 ```
 
 ## Standing Orders, Architecture & Decision Memory

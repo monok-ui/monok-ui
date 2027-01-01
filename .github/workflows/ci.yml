@@ -49,7 +49,7 @@ jobs:
       - name: Static marketplace website smoke check
         run: node website/smoke-check.mjs
 
-      - name: Run 7 mechanical verification gates
+      - name: Run mechanical verification gates
         run: pnpm run verify
 
   acceptance:

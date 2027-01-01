@@ -4,7 +4,7 @@ import * as React from 'react';
 import { createNotificationControl, toReactProps } from '@monok-ui/dom';
 import { useMonokI18n } from './i18n.js';
 import { Portal } from './internal/portal.js';
-import { isShown, mergePartProps, useIsomorphicLayoutEffect, useMergedRef } from './internal/props.js';
+import { isShown, mergePartProps, useIsomorphicLayoutEffect, useMergedRef } from '@monok-ui/adapters/react';
 
 export interface NotificationProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title' | 'children'> {

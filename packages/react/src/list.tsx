@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { connectList, connectListItem, toReactProps } from '@monok-ui/dom';
 import { ChevronRightIcon } from './internal/icons.js';
-import { isShown, mergePartProps } from './internal/props.js';
+import { isShown, mergePartProps } from '@monok-ui/adapters/react';
 
 export interface ListProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Small text above the rows. Also names the list. */

@@ -8,7 +8,7 @@ import {
   type SwipeActionsOpen,
   type SwipeActionsSide,
 } from '@monok-ui/dom';
-import { isShown, mergePartProps, useIsomorphicLayoutEffect, useMergedRef } from './internal/props.js';
+import { isShown, mergePartProps, useIsomorphicLayoutEffect, useMergedRef } from '@monok-ui/adapters/react';
 
 export type { SwipeActionsOpen, SwipeActionsSide };
 

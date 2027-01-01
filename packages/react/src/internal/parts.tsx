@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { toReactProps, type DomPartProps, type FieldParts, type ToggleParts } from '@monok-ui/dom';
 import { CheckIcon } from './icons.js';
-import { isShown } from './props.js';
+import { isShown } from '@monok-ui/adapters/react';
 
 export function FieldLabel({ parts, label }: { parts: FieldParts; label: React.ReactNode }) {
   return isShown(label) ? <label {...toReactProps(parts.label)}>{label}</label> : null;

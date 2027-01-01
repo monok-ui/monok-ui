@@ -63,6 +63,12 @@ function findBodyBranch(doc: Document, el: HTMLElement | null | undefined): HTML
   return curr && curr.parentElement === doc.body ? curr : null;
 }
 
+/**
+ * Per-document overlay stack interface.
+ *
+ * This interface may only grow: a page can run a manager created by an older copy of
+ * `@monok-ui/dom`, so code calling a method added later must check that it exists first.
+ */
 export interface OverlayManager {
   register(layer: OverlayLayerConfig): () => void;
   updateContentElement(id: string, contentEl: HTMLElement | null): void;
@@ -360,21 +366,34 @@ function createDocumentOverlayManager(doc: Document): OverlayManager {
   };
 }
 
-const managersByDoc = new WeakMap<Document, OverlayManager>();
+const OVERLAY_MANAGER_KEY = Symbol.for('monok-ui.overlay-manager');
+
+interface DocumentWithOverlayManager extends Document {
+  [OVERLAY_MANAGER_KEY]?: OverlayManager;
+}
 
 /**
  * Returns the per-document shared OverlayManager coordinating Escape routing, outside presses,
  * ref-counted scroll locking, focus trapping, focus restoration, and background `inert`
- * across all components and Design Packs on the same page.
+ * across all components and works on the same page.
+ *
+ * Stored on the document under `Symbol.for('monok-ui.overlay-manager')` so separate installed
+ * versions of `@monok-ui/dom` share a single manager instance.
  */
 export function getOverlayManager(doc?: Document): OverlayManager {
   const resolvedDoc = doc ?? (typeof document !== 'undefined' ? document : undefined);
   if (!resolvedDoc) return NOOP_MANAGER;
 
-  let manager = managersByDoc.get(resolvedDoc);
+  const keyedDoc = resolvedDoc as DocumentWithOverlayManager;
+  let manager = keyedDoc[OVERLAY_MANAGER_KEY];
   if (!manager) {
     manager = createDocumentOverlayManager(resolvedDoc);
-    managersByDoc.set(resolvedDoc, manager);
+    Object.defineProperty(keyedDoc, OVERLAY_MANAGER_KEY, {
+      value: manager,
+      configurable: true,
+      enumerable: false,
+      writable: false,
+    });
   }
   return manager;
 }

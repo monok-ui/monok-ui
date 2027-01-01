@@ -8,7 +8,7 @@ import {
   type TabsOrientation,
 } from '@monok-ui/core';
 import { createTabsControl, toReactProps } from '@monok-ui/dom';
-import { mergePartProps } from './internal/props.js';
+import { mergePartProps } from '@monok-ui/adapters/react';
 import { useMachine } from './use-machine.js';
 
 export interface TabOption extends TabItemSpec {

@@ -9,9 +9,9 @@ import {
   useOverlayLayer,
   type FloatingAlign,
   type FloatingSide,
-} from './internal/floating.js';
+} from '@monok-ui/adapters/react';
 import { Portal } from './internal/portal.js';
-import { mergePartProps, useMergedRef } from './internal/props.js';
+import { mergePartProps, useMergedRef } from '@monok-ui/adapters/react';
 import { TriggerSlot } from './internal/trigger.js';
 import { useMachine } from './use-machine.js';
 

@@ -4,7 +4,7 @@ import * as React from 'react';
 import { connectChip, toReactProps } from '@monok-ui/dom';
 import { useMonokI18n } from './i18n.js';
 import { CloseIcon } from './internal/icons.js';
-import { isShown, mergePartProps } from './internal/props.js';
+import { isShown, mergePartProps } from '@monok-ui/adapters/react';
 
 export interface ChipProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'onSelect'> {
   /** Label shown inside the chip. */

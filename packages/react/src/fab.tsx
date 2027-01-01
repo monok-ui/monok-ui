@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { bindFabOutsidePress, connectFab, toReactProps, type FabPosition } from '@monok-ui/dom';
 import { PlusIcon } from './internal/icons.js';
-import { mergePartProps, useIsomorphicLayoutEffect, useMergedRef } from './internal/props.js';
+import { mergePartProps, useIsomorphicLayoutEffect, useMergedRef } from '@monok-ui/adapters/react';
 
 export type { FabPosition };
 

@@ -8,7 +8,7 @@ import {
   type AvatarImageStatus,
   type AvatarSize,
 } from '@monok-ui/dom';
-import { mergePartProps } from './internal/props.js';
+import { mergePartProps } from '@monok-ui/adapters/react';
 
 export type { AvatarSize };
 

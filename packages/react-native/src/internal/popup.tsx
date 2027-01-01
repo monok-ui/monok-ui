@@ -3,7 +3,7 @@ import { computeFloatingPosition, type FloatingAlign, type FloatingSide } from '
 import type { NativeStyle } from '../design.js';
 import { useMonokNative } from '../provider.js';
 import { getRnPrimitives, type RnMeasurable } from '../runtime.js';
-import { hiddenFromReaders } from './accessibility.js';
+import { hiddenFromReaders } from '@monok-ui/adapters/react-native';
 import { getAnimatedView, useEntrance } from './motion.js';
 
 const FILL = { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 } as const;

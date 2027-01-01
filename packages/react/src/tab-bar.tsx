@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { bindTabBarMinimize, connectTabBar, toReactProps, type TabBarVariant } from '@monok-ui/dom';
-import { isShown, mergePartProps, useMergedRef } from './internal/props.js';
+import { isShown, mergePartProps, useMergedRef } from '@monok-ui/adapters/react';
 
 export interface TabBarItem {
   /** Identifies the tab. */

@@ -4,7 +4,7 @@ import * as React from 'react';
 import { bindSheetDrag, connectSheetGrabber, toReactProps, type SheetDrag, type SheetSide } from '@monok-ui/dom';
 import { Dialog, type DialogProps } from './dialog.js';
 import { useMonokI18n } from './i18n.js';
-import { useMergedRef } from './internal/props.js';
+import { useMergedRef } from '@monok-ui/adapters/react';
 
 export type { SheetSide };
 

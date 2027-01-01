@@ -11,11 +11,11 @@ import {
   toReactProps,
 } from '@monok-ui/dom';
 import { useMonokI18n } from './i18n.js';
-import { FLOATING_STYLE, useFloating, useOverlayLayer, type FloatingAlign, type FloatingSide } from './internal/floating.js';
+import { FLOATING_STYLE, useFloating, useOverlayLayer, type FloatingAlign, type FloatingSide } from '@monok-ui/adapters/react';
 import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from './internal/icons.js';
 import { FieldLabel, FieldMessages } from './internal/parts.js';
 import { Portal, useHydrated } from './internal/portal.js';
-import { isShown, mergePartProps, useFormReset, useMergedRef } from './internal/props.js';
+import { isShown, mergePartProps, useFormReset, useMergedRef } from '@monok-ui/adapters/react';
 import { useMachine } from './use-machine.js';
 
 export interface DatePickerProps

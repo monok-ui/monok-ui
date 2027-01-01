@@ -7,6 +7,7 @@ import { runVerifyTokenContrast } from './verify-token-contrast.js';
 import { runVerifyRegistryExports } from './verify-registry-exports.js';
 import { runVerifyManifestHashes } from './verify-manifest-hashes.js';
 import { runVerifyAdapterInvariants } from './verify-adapter-invariants.js';
+import { runVerifyWorks } from './verify-works.js';
 
 export function runVerifyAll(rootDir: string = process.cwd()): { passed: boolean; results: CheckResult[] } {
   const results: CheckResult[] = [
@@ -17,6 +18,7 @@ export function runVerifyAll(rootDir: string = process.cwd()): { passed: boolean
     runVerifyRegistryExports(rootDir),
     runVerifyManifestHashes(rootDir),
     runVerifyAdapterInvariants(rootDir),
+    runVerifyWorks(rootDir),
   ];
   return {
     passed: results.every((r) => r.passed),

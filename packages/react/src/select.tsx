@@ -10,11 +10,11 @@ import {
   useOverlayLayer,
   type FloatingAlign,
   type FloatingSide,
-} from './internal/floating.js';
+} from '@monok-ui/adapters/react';
 import { ChevronIcon } from './internal/icons.js';
 import { FieldLabel, FieldMessages, OptionRow } from './internal/parts.js';
 import { Portal } from './internal/portal.js';
-import { isShown, mergePartProps, useFormReset, useMergedRef } from './internal/props.js';
+import { isShown, mergePartProps, useFormReset, useMergedRef } from '@monok-ui/adapters/react';
 import { useMachine } from './use-machine.js';
 
 export interface SelectItem extends SelectOptionSpec {

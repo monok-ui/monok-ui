@@ -144,6 +144,7 @@
     "@monok-ui/tokens": "workspace:*"
   },
   "devDependencies": {
+    "@monok-ui/build": "workspace:*",
     "esbuild": "^0.28.2"
   },
   "repository": {

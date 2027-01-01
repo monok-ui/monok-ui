@@ -1,16 +1,10 @@
 import { defineComponent, h, onBeforeUnmount, onMounted, shallowRef, watch, type PropType } from 'vue';
 import type { ToastQueueEvent, ToastQueueSnapshot } from '@monok-ui/core';
 import {
-  createToasterControl,
-  EMPTY_TOAST_SNAPSHOT,
-  getToastAction,
-  getToastQueue,
-  toVueProps,
-  type ToastAction,
-  type ToastPosition,
-} from '@monok-ui/dom';
+  createToasterControl, EMPTY_TOAST_SNAPSHOT, getToastAction, getToastQueue, toVueProps, type ToastAction, type ToastPosition, } from '@monok-ui/dom';
 import { useMessages } from './i18n.js';
-import { createElementSlot, elementRef, Portal } from './internal/overlay.js';
+import { createElementSlot, elementRef } from '@monok-ui/adapters/vue';
+import { Portal } from './internal/overlay.js';
 import { closeIcon } from './internal/render.js';
 
 export { toast } from '@monok-ui/dom';

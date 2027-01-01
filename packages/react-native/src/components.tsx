@@ -16,8 +16,8 @@ import {
   type SolidButtonSize,
   type SolidButtonVariant,
 } from '@monok-ui/styles/rn';
-import { hiddenFromReaders } from './internal/accessibility.js';
-import { asText } from './internal/text.js';
+import { hiddenFromReaders } from '@monok-ui/adapters/react-native';
+import { asText } from '@monok-ui/adapters/react-native';
 import { getAnimatedView, SpringPressable, useSpringStyle } from './internal/motion.js';
 import { Panel, useModal } from './internal/popup.js';
 import { useMonokNative, useRnMachine } from './provider.js';

@@ -1,0 +1,83 @@
+{
+  "name": "@monok-ui/adapters",
+  "version": "0.2.0",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "exports": {
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js"
+    },
+    "./vue": {
+      "types": "./dist/vue/index.d.ts",
+      "import": "./dist/vue/index.js"
+    },
+    "./angular": {
+      "types": "./dist/angular/index.d.ts",
+      "import": "./dist/angular/index.js"
+    },
+    "./react-native": {
+      "types": "./dist/react-native/index.d.ts",
+      "import": "./dist/react-native/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && ngc -p tsconfig.angular.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && ngc -p tsconfig.angular.json --noEmit"
+  },
+  "dependencies": {
+    "@monok-ui/core": "workspace:*",
+    "@monok-ui/dom": "workspace:*"
+  },
+  "peerDependencies": {
+    "@angular/common": ">=17.1.0",
+    "@angular/core": ">=17.1.0",
+    "@angular/forms": ">=17.1.0",
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0",
+    "react-native": ">=0.73.0",
+    "vue": ">=3.5.0"
+  },
+  "peerDependenciesMeta": {
+    "@angular/common": {
+      "optional": true
+    },
+    "@angular/core": {
+      "optional": true
+    },
+    "@angular/forms": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "react-native": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@angular/compiler-cli": "^19.2.0",
+    "typescript": "~5.8.3"
+  },
+  "description": "Look-free framework adapters connecting @monok-ui/core and @monok-ui/dom to React, Vue, Angular, and React Native.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monok-ui/monok-ui.git",
+    "directory": "packages/adapters"
+  },
+  "homepage": "https://monok-ui.github.io",
+  "bugs": "https://github.com/monok-ui/monok-ui/issues",
+  "publishConfig": {
+    "access": "public"
+  }
+}

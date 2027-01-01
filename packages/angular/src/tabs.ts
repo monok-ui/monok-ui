@@ -3,7 +3,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { createTabsMachine, type TabItemSpec, type TabsActivationMode, type TabsEvent, type TabsOrientation, type TabsProps, type TabsSnapshot } from '@monok-ui/core';
 import { createPartBinding, createTabsControl } from '@monok-ui/dom';
 import { MkAfterRenderDirective, MkPartDirective, MkSlotDirective, type MkSlotContext } from './internal/directives.js';
-import { MachineComponent } from './internal/host.js';
+import { MachineComponent } from '@monok-ui/adapters/angular';
 
 export interface MkTabItem extends TabItemSpec {
   /** Text of the tab. */

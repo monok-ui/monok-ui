@@ -4,6 +4,12 @@ All notable changes to **Monok UI** are recorded here chronologically.
 
 ## Unreleased (2026-12-26)
 
+### Shared tools for independent works (step 2)
+- Stored `OverlayManager` on `document` under `Symbol.for('monok-ui.overlay-manager')` as a non-enumerable property, with a grow-only interface comment and a multi-copy test.
+- Added `@monok-ui/adapters` (`./react`, `./vue`, `./angular`, `./react-native`) with look-free bindings, moved shared adapter code out of the framework packages, made `createPortal`/`Portal`/`TriggerSlot`/`renderTrigger` take caller attributes, turned Angular `mkSlot`/`mkTrigger` into selectorless base classes, and moved Angular ID counters onto `DOCUMENT` under a `Symbol.for` key.
+- Added private `@monok-ui/build` package exporting TypeScript sources directly and moved `withoutDir` into it for both design packs.
+- Added `scripts/verify-works.ts` (prefixes, cross-work imports, and hand-drawn icon checks) to `pnpm run verify`, with tests in `packages/conformance/src/verify-works.test.ts`, and removed hardcoded gate counts from docs and CI.
+
 ### Documentation aligned with independent styles and feature components
 - Updated `AGENTS.md`, `docs/`, `README.md`, `CONTRIBUTING.md`, `skills/*/SKILL.md`, and replaced Agent Notes to match the accepted [independent styles and feature components](.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md) architecture (step 1 of its section 11). Archived `2026-12-28-collections-and-component-market.md` under `.agents/notes/archived/architecture/`. No code moved yet.
 

@@ -4,7 +4,7 @@ import * as React from 'react';
 import { connectStepper, toReactProps, type StepperOrientation } from '@monok-ui/dom';
 import { useMonokI18n } from './i18n.js';
 import { CheckIcon } from './internal/icons.js';
-import { isShown, mergePartProps } from './internal/props.js';
+import { isShown, mergePartProps } from '@monok-ui/adapters/react';
 
 export type { StepperOrientation };
 

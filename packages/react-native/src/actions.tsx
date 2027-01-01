@@ -11,8 +11,8 @@ import {
   formatMessage,
   type DialogDismissReason,
 } from '@monok-ui/core';
-import { hiddenFromReaders } from './internal/accessibility.js';
-import { asText } from './internal/text.js';
+import { hiddenFromReaders } from '@monok-ui/adapters/react-native';
+import { asText } from '@monok-ui/adapters/react-native';
 import { CrossIcon } from './internal/icons.js';
 import { useLook } from './internal/look.js';
 import { getAnimatedView, useEntrance, usePan, usePosition } from './internal/motion.js';

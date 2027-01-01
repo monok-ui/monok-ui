@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { connectProgress, toReactProps } from '@monok-ui/dom';
-import { isShown, mergePartProps } from './internal/props.js';
+import { isShown, mergePartProps } from '@monok-ui/adapters/react';
 
 export interface ProgressProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children'> {
   /** Current value. Leave unset or null for an indeterminate bar. */

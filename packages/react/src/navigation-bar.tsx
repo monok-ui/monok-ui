@@ -4,7 +4,7 @@ import * as React from 'react';
 import { bindNavigationBar, connectBackButton, connectNavigationBar, toReactProps, type HeadingLevel } from '@monok-ui/dom';
 import { useMonokI18n } from './i18n.js';
 import { ChevronLeftIcon } from './internal/icons.js';
-import { isShown, mergePartProps, useMergedRef } from './internal/props.js';
+import { isShown, mergePartProps, useMergedRef } from '@monok-ui/adapters/react';
 
 export interface NavigationBarProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title' | 'children'> {
   /** Name of the page. */

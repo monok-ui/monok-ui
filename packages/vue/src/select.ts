@@ -1,23 +1,10 @@
 import { computed, defineComponent, h, mergeProps, onBeforeUnmount, onMounted, useId, watch, type PropType, type SlotsType, type StyleValue } from 'vue';
 import { createComboboxMachine, createSelectMachine, type ComboboxOption, type SelectOptionSpec } from '@monok-ui/core';
 import {
-  createComboboxControl,
-  createSelectControl,
-  onFormReset,
-  toVueProps,
-  type FieldView,
-} from '@monok-ui/dom';
+  createComboboxControl, createSelectControl, onFormReset, toVueProps, type FieldView, } from '@monok-ui/dom';
 import { useMessages } from './i18n.js';
-import {
-  alignProp,
-  createElementSlot,
-  elementRef,
-  FLOATING_STYLE,
-  Portal,
-  sideProp,
-  useFloating,
-  useOverlayLayer,
-} from './internal/overlay.js';
+import { createElementSlot, elementRef, FLOATING_STYLE, useFloating, useOverlayLayer } from '@monok-ui/adapters/vue';
+import { alignProp, Portal, sideProp } from './internal/overlay.js';
 import {
   chevronIcon,
   closeIcon,

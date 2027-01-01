@@ -4,7 +4,7 @@ import * as React from 'react';
 import { connectBreadcrumb, focusRevealedBreadcrumbItem, toReactProps } from '@monok-ui/dom';
 import { useMonokI18n } from './i18n.js';
 import { ChevronRightIcon } from './internal/icons.js';
-import { mergePartProps, useMergedRef } from './internal/props.js';
+import { mergePartProps, useMergedRef } from '@monok-ui/adapters/react';
 
 const useIsomorphicLayoutEffect =
   typeof document !== 'undefined' ? React.useLayoutEffect : React.useEffect;

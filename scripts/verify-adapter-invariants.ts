@@ -15,15 +15,16 @@ export function runVerifyAdapterInvariants(rootDir: string = process.cwd()): Che
   let checkedCount = 0;
 
   // 1. React 'use client' check
-  const reactDir = path.join(rootDir, 'packages', 'react', 'src');
-  if (fs.existsSync(reactDir)) {
+  for (const rel of ['packages/react/src', 'packages/adapters/src/react']) {
+    const reactDir = path.join(rootDir, rel);
+    if (!fs.existsSync(reactDir)) continue;
     for (const file of fs.readdirSync(reactDir).sort()) {
       if (!file.endsWith('.tsx')) continue;
       checkedCount += 1;
       const firstLine = fs.readFileSync(path.join(reactDir, file), 'utf8').split(/\r?\n/)[0] ?? '';
       if (!firstLine.includes("'use client'") && !firstLine.includes('"use client"')) {
         diagnostics.push({
-          file: `packages/react/src/${file}`,
+          file: `${rel}/${file}`,
           line: 1,
           message: "Missing 'use client'; directive on React client module",
         });
@@ -31,8 +32,15 @@ export function runVerifyAdapterInvariants(rootDir: string = process.cwd()): Che
     }
   }
 
-  // 2. IME guard check on Enter/Escape handlers across React, Vue, Angular
-  for (const rel of ['packages/react/src', 'packages/vue/src', 'packages/angular/src']) {
+  // 2. IME guard check on Enter/Escape handlers across React, Vue, Angular (and adapters)
+  for (const rel of [
+    'packages/react/src',
+    'packages/vue/src',
+    'packages/angular/src',
+    'packages/adapters/src/react',
+    'packages/adapters/src/vue',
+    'packages/adapters/src/angular',
+  ]) {
     const fullDir = path.join(rootDir, rel);
     if (!fs.existsSync(fullDir)) continue;
     for (const file of fs.readdirSync(fullDir).sort()) {

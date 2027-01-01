@@ -1,7 +1,7 @@
 import React, { Children, cloneElement, isValidElement, useCallback, useEffect, useRef, useState, type ReactElement, type ReactNode } from 'react';
 import type { NativeStyle } from './design.js';
 import { SendArrowIcon } from './internal/icons.js';
-import { asText } from './internal/text.js';
+import { asText } from '@monok-ui/adapters/react-native';
 import { useLook } from './internal/look.js';
 import { getAnimatedView } from './internal/motion.js';
 import { Bar, useKeyboardHeight } from './internal/popup.js';

@@ -1,5 +1,5 @@
 import React, { Children, isValidElement, useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
-import { hiddenFromReaders } from './internal/accessibility.js';
+import { hiddenFromReaders } from '@monok-ui/adapters/react-native';
 import { ChevronRightIcon } from './internal/icons.js';
 import { useLook } from './internal/look.js';
 import { getAnimatedView, usePan, usePosition } from './internal/motion.js';

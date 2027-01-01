@@ -1,0 +1,16 @@
+{
+  "name": "@monok-ui/build",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./direction": "./src/direction.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "description": "Shared build-time utilities for Monok UI packages and works (TypeScript source exports for tsx scripts)."
+}

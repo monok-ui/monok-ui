@@ -1,25 +1,10 @@
-import {
-  computed,
-  defineComponent,
-  h,
-  mergeProps,
-  onBeforeUnmount,
-  onMounted,
-  onUpdated,
-  ref,
-  shallowRef,
-  type PropType,
-} from 'vue';
+import { computed, defineComponent, h, mergeProps, onBeforeUnmount, onMounted, onUpdated, ref, shallowRef, type PropType, } from 'vue';
 import type { PullRefreshSnapshot } from '@monok-ui/core';
 import {
-  createNotificationControl,
-  createPageControlController,
-  createPullToRefreshControl,
-  toVueProps,
-} from '@monok-ui/dom';
+  createNotificationControl, createPageControlController, createPullToRefreshControl, toVueProps, } from '@monok-ui/dom';
 import { MkSpinner } from './display.js';
 import { useMessages, useTranslator } from './i18n.js';
-import { Portal } from './internal/overlay.js';
+import { Portal } from '@monok-ui/adapters/vue';
 import { isShown, slotOr } from './internal/render.js';
 
 /* PageControl */

@@ -1,29 +1,12 @@
-import { Component, Directive, ElementRef, inject, Input, PLATFORM_ID, TemplateRef, type AfterViewChecked, type OnChanges, type OnDestroy, type OnInit } from '@angular/core';
+import { Component, Directive, ElementRef, inject, Input, PLATFORM_ID, type OnDestroy, type OnInit } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import {
-  createPartBinding,
-  createPopupBinding,
-  createPortal,
-  resolveTriggerElement,
-  type DomPartProps,
-  type PartBinding,
-  type PopupOptions,
-} from '@monok-ui/dom';
+import { createPortal, type DomPartProps } from '@monok-ui/dom';
+import { SlotDirectiveBase, TriggerDirectiveBase, type MkSlotContext } from '@monok-ui/adapters/angular';
 
-/** Applies the attributes and event handlers of a part to its element. */
-@Directive({ selector: '[mkPart]', standalone: true })
-export class MkPartDirective implements OnChanges, OnDestroy {
-  @Input({ required: true }) mkPart!: DomPartProps;
-  private readonly binding = createPartBinding(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement);
+export { MkAfterRenderDirective, MkPartDirective, MkPopupDirective, type MkSlotContext } from '@monok-ui/adapters/angular';
 
-  ngOnChanges(): void {
-    this.binding.update(this.mkPart);
-  }
-
-  ngOnDestroy(): void {
-    this.binding.destroy();
-  }
-}
+const SCOPE_ATTRIBUTES = ['data-mk-design', 'data-mk-preset', 'data-mk-mode'] as const;
+const DEFAULT_SCOPE = ['solid', 'crisp', 'light'] as const;
 
 /** Moves its element to the end of the page and keeps the theme of the place it came from. */
 @Directive({ selector: '[mkPortal]', standalone: true })
@@ -33,73 +16,55 @@ export class MkPortalDirective implements OnInit, OnDestroy {
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   private portal?: ReturnType<typeof createPortal>;
+  private observer?: MutationObserver;
 
   ngOnInit(): void {
     if (!this.browser) return;
-    this.portal = createPortal(this.element.parentElement, {
+    const origin = this.element.parentElement;
+    const doc = origin?.ownerDocument ?? document;
+    const scope = origin?.closest('[data-mk-design]') ?? null;
+    // A theme on `<html>` or `<body>` already covers the container.
+    const inherits = scope ? scope.contains(doc.body) : doc.body.closest('[data-mk-design]') !== null;
+    const readAttributes = (): Record<string, string | undefined> => {
+      const attrs: Record<string, string | undefined> = { 'data-mk-portal': '' };
+      if (!inherits) {
+        SCOPE_ATTRIBUTES.forEach((name, index) => {
+          attrs[name] = scope ? (scope.getAttribute(name) ?? undefined) : DEFAULT_SCOPE[index]!;
+        });
+      }
+      return attrs;
+    };
+    this.portal = createPortal(origin, {
       exemptFromInert: this.mkPortal === 'exempt',
+      attributes: readAttributes(),
     });
-    this.portal.container.append(this.element);
+    const container = this.portal.container;
+    if (!inherits && scope && typeof MutationObserver !== 'undefined') {
+      this.observer = new MutationObserver(() => {
+        const next = readAttributes();
+        for (const name of SCOPE_ATTRIBUTES) {
+          const value = next[name];
+          if (value === undefined) container.removeAttribute(name);
+          else container.setAttribute(name, value);
+        }
+      });
+      this.observer.observe(scope, { attributes: true, attributeFilter: [...SCOPE_ATTRIBUTES] });
+    }
+    container.append(this.element);
   }
 
   ngOnDestroy(): void {
+    this.observer?.disconnect();
     this.portal?.destroy();
   }
-}
-
-/** Positions its element and takes part in the overlay stack while the popup is open. */
-@Directive({ selector: '[mkPopup]', standalone: true })
-export class MkPopupDirective implements AfterViewChecked, OnDestroy {
-  @Input({ required: true }) mkPopup!: () => PopupOptions;
-  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
-  private readonly binding = createPopupBinding(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement);
-
-  ngAfterViewChecked(): void {
-    if (this.browser) this.binding.update(this.mkPopup());
-  }
-
-  ngOnDestroy(): void {
-    this.binding.destroy();
-  }
-}
-
-/**
- * Runs a callback each time the surrounding template has rendered. A component's own lifecycle
- * hooks belong to its parent's template, and are skipped when only a signal of the component changed.
- */
-@Directive({ selector: '[mkAfterRender]', standalone: true })
-export class MkAfterRenderDirective implements AfterViewChecked {
-  @Input({ required: true }) mkAfterRender!: () => void;
-
-  ngAfterViewChecked(): void {
-    this.mkAfterRender();
-  }
-}
-
-export interface MkSlotContext {
-  /** Closes the surrounding dialog or popover. */
-  close: () => void;
-  /** The option, menu item, breadcrumb item, or table row being rendered. */
-  item: any;
-  /** Attributes and events for a custom element, such as a router link: `<a [mkPart]="props">`. */
-  props?: any;
-  /** Row object for custom table cell templates. */
-  row?: any;
-  /** Column definition for custom table cell templates. */
-  column?: any;
-  /** Raw accessor value for custom table cell templates. */
-  value?: any;
-  /** Zero-based row index for custom table cell templates. */
-  index?: number;
 }
 
 /**
  * Content for a named place in a component: `<ng-template mkSlot="footer" let-close="close">`.
  */
 @Directive({ selector: 'ng-template[mkSlot]', standalone: true })
-export class MkSlotDirective {
+export class MkSlotDirective extends SlotDirectiveBase {
   @Input({ required: true }) mkSlot!: string;
-  readonly template = inject<TemplateRef<MkSlotContext>>(TemplateRef);
 
   static ngTemplateContextGuard(_: MkSlotDirective, context: unknown): context is MkSlotContext {
     return true;
@@ -108,32 +73,10 @@ export class MkSlotDirective {
 
 /** Marks the button that opens the surrounding menu, popover or dialog. */
 @Directive({ selector: '[mkTrigger]', standalone: true })
-export class MkTriggerDirective implements OnDestroy {
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  private target: HTMLElement | null = null;
-  private binding: PartBinding | null = null;
-
-  get element(): HTMLElement {
-    return this.target ?? resolveTriggerElement(this.host);
-  }
-
-  apply(part: DomPartProps, scope: string): void {
-    if (!this.binding) {
-      this.target = resolveTriggerElement(this.host);
-      this.binding = createPartBinding(this.target);
-      if (!this.target.hasAttribute('data-scope')) {
-        this.target.setAttribute('data-scope', scope);
-        this.target.setAttribute('data-part', 'trigger');
-      }
-    }
-    // An id the app gave its button wins over the generated one.
-    const { id, ...attrs } = part.attrs;
-    const keepId = this.target!.id !== '' && this.target!.id !== id;
-    this.binding.update(keepId ? { ...part, attrs } : part);
-  }
-
-  ngOnDestroy(): void {
-    this.binding?.destroy();
+export class MkTriggerDirective extends TriggerDirectiveBase {
+  override apply(part: DomPartProps, scope: string | Record<string, string> = {}): void {
+    const attrs = typeof scope === 'string' ? { 'data-scope': scope, 'data-part': 'trigger' } : scope;
+    this.applyTrigger(part, attrs);
   }
 }
 

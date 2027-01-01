@@ -5,7 +5,7 @@ import { createInputMachine } from '@monok-ui/core';
 import { createInputControl, toReactProps } from '@monok-ui/dom';
 import { useMonokI18n } from './i18n.js';
 import { FieldMessages } from './internal/parts.js';
-import { isShown, mergePartProps, useFormReset, useMergedRef } from './internal/props.js';
+import { isShown, mergePartProps, useFormReset, useMergedRef } from '@monok-ui/adapters/react';
 import { useMachine } from './use-machine.js';
 
 export interface InputProps

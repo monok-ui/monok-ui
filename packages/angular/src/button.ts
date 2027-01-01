@@ -3,7 +3,7 @@ import { createAsyncActionMachine, type AsyncActionEvent, type AsyncActionProps,
 import { connectActionButton, reportUnhandledError } from '@monok-ui/dom';
 import type { SolidButtonSize, SolidButtonVariant } from '@monok-ui/design-sculpted-solid/rn';
 import { MkPartDirective } from './internal/directives.js';
-import { MachineComponent } from './internal/host.js';
+import { MachineComponent } from '@monok-ui/adapters/angular';
 
 @Component({
   selector: 'mk-button',

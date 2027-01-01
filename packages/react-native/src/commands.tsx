@@ -7,7 +7,7 @@ import {
   type DialogDismissReason,
 } from '@monok-ui/core';
 import { Button } from './components.js';
-import { hiddenFromReaders } from './internal/accessibility.js';
+import { hiddenFromReaders } from '@monok-ui/adapters/react-native';
 import { CrossIcon, SearchIcon } from './internal/icons.js';
 import { useLook } from './internal/look.js';
 import { useMenu } from './internal/menu.js';

@@ -42,7 +42,7 @@ import {
 } from '@monok-ui/dom';
 import { injectMessages } from './i18n.js';
 import { MkAfterRenderDirective, MkIconComponent, MkPartDirective, MkPopupDirective, MkPortalDirective, MkSlotDirective, MkTriggerDirective, type MkSlotContext } from './internal/directives.js';
-import { MachineComponent } from './internal/host.js';
+import { MachineComponent } from '@monok-ui/adapters/angular';
 import { signal } from '@angular/core';
 
 /** What menus, popovers and dialogs have in common: a trigger, slots and an open state. */

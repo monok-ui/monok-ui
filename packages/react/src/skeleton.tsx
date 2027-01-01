@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { connectSkeleton, toReactProps, type SkeletonShape } from '@monok-ui/dom';
-import { mergePartProps } from './internal/props.js';
+import { mergePartProps } from '@monok-ui/adapters/react';
 
 export type { SkeletonShape };
 

@@ -4,7 +4,7 @@ import * as React from 'react';
 import { createRadioGroupMachine } from '@monok-ui/core';
 import { connectRadioGroup, toReactProps } from '@monok-ui/dom';
 import { FieldLabel, FieldMessages } from './internal/parts.js';
-import { isShown, mergePartProps, useFormReset, useMergedRef } from './internal/props.js';
+import { isShown, mergePartProps, useFormReset, useMergedRef } from '@monok-ui/adapters/react';
 import { useMachine } from './use-machine.js';
 
 export interface RadioOption {

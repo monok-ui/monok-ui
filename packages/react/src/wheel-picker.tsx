@@ -13,7 +13,7 @@ import {
   type WheelValue,
 } from '@monok-ui/dom';
 import { useMonokI18n } from './i18n.js';
-import { mergePartProps, useIsomorphicLayoutEffect } from './internal/props.js';
+import { mergePartProps, useIsomorphicLayoutEffect } from '@monok-ui/adapters/react';
 
 export type { WheelColumn, WheelItem, WheelValue };
 

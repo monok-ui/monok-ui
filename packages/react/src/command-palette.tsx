@@ -9,10 +9,10 @@ import {
   toReactProps,
 } from '@monok-ui/dom';
 import { useMonokI18n } from './i18n.js';
-import { useOverlayLayer } from './internal/floating.js';
+import { useOverlayLayer } from '@monok-ui/adapters/react';
 import { SearchIcon } from './internal/icons.js';
 import { Portal } from './internal/portal.js';
-import { useMergedRef } from './internal/props.js';
+import { useMergedRef } from '@monok-ui/adapters/react';
 import { TriggerSlot } from './internal/trigger.js';
 import { useMachine } from './use-machine.js';
 

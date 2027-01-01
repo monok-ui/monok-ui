@@ -1,41 +1,10 @@
-import {
-  defineComponent,
-  h,
-  mergeProps,
-  nextTick,
-  onMounted,
-  ref,
-  shallowRef,
-  useId,
-  watch,
-  type PropType,
-  type SlotsType,
-  type VNodeChild,
-} from 'vue';
+import { defineComponent, h, mergeProps, nextTick, onMounted, ref, shallowRef, useId, watch, type PropType, type SlotsType, type VNodeChild, } from 'vue';
 import type { FloatingSide } from '@monok-ui/core';
 import {
-  bindEditMenuArea,
-  bindEditMenuPosition,
-  bindFabOutsidePress,
-  bindListIndex,
-  bindTip,
-  buildListIndexEntries,
-  computeEditMenuFitCount,
-  connectEditMenu,
-  connectFab,
-  connectListIndex,
-  connectTip,
-  EDIT_MENU_MAX_WIDTH,
-  FLOATING_STYLE,
-  toVueProps,
-  type EditMenuItemRef,
-  type FabItemRef,
-  type FabPosition,
-  type ListIndexItem,
-  type TipActionRef,
-} from '@monok-ui/dom';
+  bindEditMenuArea, bindEditMenuPosition, bindFabOutsidePress, bindListIndex, bindTip, buildListIndexEntries, computeEditMenuFitCount, connectEditMenu, connectFab, connectListIndex, connectTip, EDIT_MENU_MAX_WIDTH, FLOATING_STYLE, toVueProps, type EditMenuItemRef, type FabItemRef, type FabPosition, type ListIndexItem, type TipActionRef, } from '@monok-ui/dom';
 import { useMessages } from './i18n.js';
-import { createElementSlot, elementRef, Portal, renderTrigger, sideProp } from './internal/overlay.js';
+import { createElementSlot, elementRef } from '@monok-ui/adapters/vue';
+import { Portal, renderTrigger, sideProp } from './internal/overlay.js';
 import { chevronRightIcon, closeIcon, isShown, plusIcon } from './internal/render.js';
 import { MkDropdownMenu, type VueMenuItem } from './popups.js';
 

@@ -1,3 +1,5 @@
+'use client';
+
 import * as React from 'react';
 import type { DialogEvent, DialogSnapshot, FloatingAlign, FloatingSide } from '@monok-ui/core';
 import {

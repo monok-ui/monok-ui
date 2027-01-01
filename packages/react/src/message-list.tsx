@@ -9,7 +9,7 @@ import {
   type MessageFrom,
 } from '@monok-ui/dom';
 import { useMonokI18n } from './i18n.js';
-import { isShown, mergePartProps, useMergedRef } from './internal/props.js';
+import { isShown, mergePartProps, useMergedRef } from '@monok-ui/adapters/react';
 
 export type { MessageFrom };
 

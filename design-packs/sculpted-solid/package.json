@@ -102,6 +102,7 @@
     "@monok-ui/tokens": "workspace:*"
   },
   "devDependencies": {
+    "@monok-ui/build": "workspace:*",
     "postcss": "^8.5.0"
   },
   "description": "Default zero-blur Sculpted Solid design pack for Monok UI with scoped --mk-solid-* tokens.",

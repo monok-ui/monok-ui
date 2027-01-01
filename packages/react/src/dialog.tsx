@@ -9,10 +9,10 @@ import {
 } from '@monok-ui/core';
 import { createDialogControl, toReactProps } from '@monok-ui/dom';
 import { useMonokI18n } from './i18n.js';
-import { useDialogPhase, useOverlayLayer } from './internal/floating.js';
+import { useDialogPhase, useOverlayLayer } from '@monok-ui/adapters/react';
 import { CloseIcon } from './internal/icons.js';
 import { Portal } from './internal/portal.js';
-import { isShown, mergePartProps, useMergedRef } from './internal/props.js';
+import { isShown, mergePartProps, useMergedRef } from '@monok-ui/adapters/react';
 import { TriggerSlot } from './internal/trigger.js';
 import { useMachine } from './use-machine.js';
 

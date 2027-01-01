@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { connectScrollEdge, SCROLL_EDGE_LAYERS, toReactProps } from '@monok-ui/dom';
-import { mergePartProps } from './internal/props.js';
+import { mergePartProps } from '@monok-ui/adapters/react';
 
 export interface ScrollEdgeProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Edge that the content softens towards. */

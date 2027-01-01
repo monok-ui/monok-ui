@@ -6,10 +6,10 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const out = fileURLToPath(new URL('../artifacts', import.meta.url)).replaceAll('\\', '/');
 const platforms = {
-  react: ['core', 'tokens', 'dom', 'design-sculpted-solid', 'react'],
-  vue: ['core', 'tokens', 'dom', 'design-sculpted-solid', 'vue'],
-  angular: ['core', 'tokens', 'dom', 'design-sculpted-solid', 'angular'],
-  'react-native': ['core', 'tokens', 'design-sculpted-solid', 'styles', 'react-native'],
+  react: ['core', 'tokens', 'dom', 'adapters', 'design-sculpted-solid', 'react'],
+  vue: ['core', 'tokens', 'dom', 'adapters', 'design-sculpted-solid', 'vue'],
+  angular: ['core', 'tokens', 'dom', 'adapters', 'design-sculpted-solid', 'angular'],
+  'react-native': ['core', 'tokens', 'dom', 'adapters', 'design-sculpted-solid', 'styles', 'react-native'],
   mp: ['core', 'tokens', 'design-sculpted-solid', 'mp'],
   wc: ['core', 'dom', 'wc'],
 };

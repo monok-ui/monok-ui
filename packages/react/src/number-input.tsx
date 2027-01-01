@@ -6,7 +6,7 @@ import { connectNumberInput, toReactProps } from '@monok-ui/dom';
 import { useMonokI18n } from './i18n.js';
 import { MinusIcon, PlusIcon } from './internal/icons.js';
 import { FieldLabel, FieldMessages } from './internal/parts.js';
-import { isShown, mergePartProps, useFormReset, useMergedRef } from './internal/props.js';
+import { isShown, mergePartProps, useFormReset, useMergedRef } from '@monok-ui/adapters/react';
 import { useMachine } from './use-machine.js';
 
 export interface NumberInputProps

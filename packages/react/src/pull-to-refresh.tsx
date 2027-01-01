@@ -4,7 +4,7 @@ import * as React from 'react';
 import type { PullRefreshSnapshot } from '@monok-ui/core';
 import { createPullToRefreshControl, toReactProps } from '@monok-ui/dom';
 import { useMonokI18n } from './i18n.js';
-import { mergePartProps, useIsomorphicLayoutEffect, useMergedRef } from './internal/props.js';
+import { mergePartProps, useIsomorphicLayoutEffect, useMergedRef } from '@monok-ui/adapters/react';
 import { Spinner } from './spinner.js';
 
 export interface PullToRefreshProps extends React.HTMLAttributes<HTMLDivElement> {

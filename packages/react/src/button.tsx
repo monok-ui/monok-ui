@@ -4,7 +4,7 @@ import * as React from 'react';
 import { createAsyncActionMachine } from '@monok-ui/core';
 import { connectActionButton, reportUnhandledError, toReactProps } from '@monok-ui/dom';
 import type { SolidButtonSize, SolidButtonVariant } from '@monok-ui/design-sculpted-solid/rn';
-import { isShown, mergePartProps } from './internal/props.js';
+import { isShown, mergePartProps } from '@monok-ui/adapters/react';
 import { useMachine } from './use-machine.js';
 
 export interface ButtonProps

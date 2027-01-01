@@ -6,7 +6,7 @@ import { connectFileUpload, createFileStore, formatFileSize, toReactProps, write
 import { useMonokI18n } from './i18n.js';
 import { CloseIcon, UploadIcon } from './internal/icons.js';
 import { FieldLabel, FieldMessages } from './internal/parts.js';
-import { isShown, mergePartProps, useFormReset, useMergedRef } from './internal/props.js';
+import { isShown, mergePartProps, useFormReset, useMergedRef } from '@monok-ui/adapters/react';
 import { useMachine } from './use-machine.js';
 
 export interface FileUploadProps

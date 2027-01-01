@@ -31,7 +31,7 @@ import {
 } from '@monok-ui/dom';
 import { MONOK_I18N } from './i18n.js';
 import { MkPartDirective, MkSlotDirective, MkTriggerDirective } from './internal/directives.js';
-import { MachineComponent } from './internal/host.js';
+import { MachineComponent } from '@monok-ui/adapters/angular';
 import { MkPopoverComponent } from './popups.js';
 
 /* ReorderList */

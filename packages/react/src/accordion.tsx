@@ -4,7 +4,7 @@ import * as React from 'react';
 import { createAccordionMachine } from '@monok-ui/core';
 import { createAccordionControl, toReactProps, type HeadingLevel } from '@monok-ui/dom';
 import { ChevronIcon } from './internal/icons.js';
-import { mergePartProps } from './internal/props.js';
+import { mergePartProps } from '@monok-ui/adapters/react';
 import { useMachine } from './use-machine.js';
 
 export type { HeadingLevel };

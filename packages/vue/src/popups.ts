@@ -1,37 +1,11 @@
 import { computed, defineComponent, h, mergeProps, ref, useId, watch, type PropType, type SlotsType, type VNode, type VNodeChild } from 'vue';
 import {
-  createDialogMachine,
-  createMenuMachine,
-  createPopoverMachine,
-  createTooltipMachine,
-  type DialogDismissReason,
-  type DialogPresentation,
-  type MenuItemSpec,
-  type PresenceMode,
-} from '@monok-ui/core';
+  createDialogMachine, createMenuMachine, createPopoverMachine, createTooltipMachine, type DialogDismissReason, type DialogPresentation, type MenuItemSpec, type PresenceMode, } from '@monok-ui/core';
 import {
-  connectPopover,
-  connectTooltip,
-  createDialogControl,
-  createMenuControl,
-  menuLevelActions,
-  resolveMenuLevel,
-  toVueProps,
-  type MenuLevel,
-} from '@monok-ui/dom';
+  connectPopover, connectTooltip, createDialogControl, createMenuControl, menuLevelActions, resolveMenuLevel, toVueProps, type MenuLevel, } from '@monok-ui/dom';
 import { useMessages } from './i18n.js';
-import {
-  alignProp,
-  createElementSlot,
-  elementRef,
-  FLOATING_STYLE,
-  Portal,
-  renderTrigger,
-  sideProp,
-  useDialogPhase,
-  useFloating,
-  useOverlayLayer,
-} from './internal/overlay.js';
+import { createElementSlot, elementRef, FLOATING_STYLE, useDialogPhase, useFloating, useOverlayLayer } from '@monok-ui/adapters/vue';
+import { alignProp, Portal, renderTrigger, sideProp } from './internal/overlay.js';
 import { chevronIcon, chevronRightIcon, closeIcon, isShown, slotOr } from './internal/render.js';
 import { useMachine } from './use-machine.js';
 

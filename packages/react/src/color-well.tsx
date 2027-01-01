@@ -9,7 +9,7 @@ import {
 } from '@monok-ui/dom';
 import { useMonokI18n } from './i18n.js';
 import { Popover } from './popover.js';
-import { mergePartProps } from './internal/props.js';
+import { mergePartProps } from '@monok-ui/adapters/react';
 
 export interface ColorWellProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'value' | 'defaultValue' | 'onChange'> {
   /** Controlled hex color (`#RRGGBB`). */

@@ -1,5 +1,5 @@
 import React, { Children, type ReactNode } from 'react';
-import { getRnPrimitives } from '../runtime.js';
+import { getRnPrimitives } from './runtime.js';
 
 const isText = (node: ReactNode) => typeof node === 'string' || typeof node === 'number';
 

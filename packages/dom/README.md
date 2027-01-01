@@ -32,7 +32,7 @@ From [`package.json`](./package.json):
 
 ### Overlay Manager (`./overlay-manager`)
 
-`getOverlayManager(doc?)` returns a per-document singleton (`WeakMap<Document, OverlayManager>`)—or a no-op stub in SSR environments without `document`. It coordinates:
+`getOverlayManager(doc?)` returns a per-document singleton stored on the document under `Symbol.for('monok-ui.overlay-manager')`—or a no-op stub in SSR environments without `document`. It coordinates:
 
 - Topmost-layer `Escape` dismissal (ignoring events while `isImeComposing(event)` is true)
 - Reference-counted `document.body.style.overflow` scroll locking

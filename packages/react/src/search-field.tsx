@@ -5,7 +5,7 @@ import { createInputMachine } from '@monok-ui/core';
 import { createSearchFieldControl, toReactProps } from '@monok-ui/dom';
 import { useMonokI18n } from './i18n.js';
 import { CloseIcon, SearchIcon } from './internal/icons.js';
-import { mergePartProps, useMergedRef } from './internal/props.js';
+import { mergePartProps, useMergedRef } from '@monok-ui/adapters/react';
 import { useMachine } from './use-machine.js';
 
 export interface SearchFieldProps

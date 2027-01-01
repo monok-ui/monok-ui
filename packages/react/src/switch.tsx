@@ -4,7 +4,7 @@ import * as React from 'react';
 import { createSwitchMachine } from '@monok-ui/core';
 import { connectSwitchField, toReactProps } from '@monok-ui/dom';
 import { ToggleText } from './internal/parts.js';
-import { isShown, mergePartProps, useFormReset, useMergedRef } from './internal/props.js';
+import { isShown, mergePartProps, useFormReset, useMergedRef } from '@monok-ui/adapters/react';
 import { useMachine } from './use-machine.js';
 
 export interface SwitchProps

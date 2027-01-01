@@ -1,38 +1,11 @@
 import { computed, defineComponent, h, mergeProps, nextTick, onBeforeUnmount, onMounted, ref, useId, watch, type PropType, type Ref, type Slots, type StyleValue } from 'vue';
 import {
-  createDatePickerMachine,
-  createFileUploadMachine,
-  createPinInputMachine,
-  createToggleGroupMachine,
-  type RejectedFile,
-} from '@monok-ui/core';
+  createDatePickerMachine, createFileUploadMachine, createPinInputMachine, createToggleGroupMachine, type RejectedFile, } from '@monok-ui/core';
 import {
-  connectDatePicker,
-  connectFileUpload,
-  connectPinField,
-  connectToggleGroup,
-  createFileStore,
-  findFocusedDay,
-  followFocusedDay,
-  formatFileSize,
-  getToday,
-  getWeekStart,
-  onFormReset,
-  toVueProps,
-  writeFiles,
-  type FieldView,
-} from '@monok-ui/dom';
+  connectDatePicker, connectFileUpload, connectPinField, connectToggleGroup, createFileStore, findFocusedDay, followFocusedDay, formatFileSize, getToday, getWeekStart, onFormReset, toVueProps, writeFiles, type FieldView, } from '@monok-ui/dom';
 import { useTranslator } from './i18n.js';
-import {
-  alignProp,
-  createElementSlot,
-  elementRef,
-  FLOATING_STYLE,
-  Portal,
-  sideProp,
-  useFloating,
-  useOverlayLayer,
-} from './internal/overlay.js';
+import { createElementSlot, elementRef, FLOATING_STYLE, useFloating, useOverlayLayer } from '@monok-ui/adapters/vue';
+import { alignProp, Portal, sideProp } from './internal/overlay.js';
 import {
   calendarIcon,
   chevronLeftIcon,

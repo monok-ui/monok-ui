@@ -45,10 +45,10 @@ Only code that is hard to get right stays in shared tools:
 | --- | --- | --- |
 | `@monok-ui/core` | Zero-DOM (`lib: ["ES2022"]`) state machines | Exists in `packages/core/` |
 | `@monok-ui/dom` | Keyboard, focus, positioning, and overlays (stops writing `data-scope`/`data-part` once old packages are removed) | Exists in `packages/dom/` |
-| `adapters` | Per-framework bindings connecting `core` and `dom` (such as `useMachine`, portals, Angular directives) | **Planned** (step 2); this code still sits inside `packages/{react,vue,angular}/` |
-| `@monok-ui/tokens` and build package | Token compiler and right-to-left transform | `@monok-ui/tokens` exists in `packages/tokens/`; the shared build package is **planned** (step 2) |
+| `@monok-ui/adapters` | Per-framework bindings connecting `core` and `dom` (`./react`, `./vue`, `./angular`, `./react-native`) without styles or provider assumptions | Exists in `packages/adapters/` |
+| `@monok-ui/tokens` and `@monok-ui/build` | Token compiler and shared build-time helpers (`withoutDir`) | Exist in `packages/tokens/` and `packages/build/` |
 
-**One exception is not optional.** Overlays from all works must share one `OverlayManager`, so Escape closes only the top overlay and focus traps do not fight. Today it is a module variable inside `@monok-ui/dom`. In step 2 it moves onto `document` under a `Symbol.for` key so separate installed versions of `@monok-ui/dom` still share one manager.
+**One exception is not optional.** Overlays from all works must share one `OverlayManager`, so Escape closes only the top overlay and focus traps do not fight. It is stored on `document` under `Symbol.for('monok-ui.overlay-manager')`, so separate installed versions of `@monok-ui/dom` share one manager.
 
 ---
 
@@ -89,13 +89,13 @@ Today, `registry/manifests/`, `@monok-ui/registry-schema`, `@monok-ui/cli`, and 
 
 ## 7. Current State and Order of Migration
 
-No code has moved yet. Today the repository uses the earlier layout:
+No works have moved yet. Today the repository uses the earlier layout:
 
 - Components: `packages/react/`, `packages/vue/`, `packages/angular/`, `packages/react-native/`
 - Paused platform packages: `packages/mp/`, `packages/wc/`, and `native/bridges/uni-native/` (no new work)
 - Styles and Design Packs: `design-packs/{sculpted-solid,liquid-glass,editorial,nocturne}/` and `packages/styles/` (which copies built Sculpted Solid files)
-- Existing tooling: `packages/{core,dom,tokens,registry-schema,cli,mcp,conformance}/` and `native/{ios,android,bridges/rn-native}/`
-- Not created yet: `styles/`, `components/`, the `adapters` package, the build package, and the new gates for prefixes, cross-work imports, and icons.
+- Existing tooling: `packages/{core,dom,adapters,build,tokens,registry-schema,cli,mcp,conformance}/` and `native/{ios,android,bridges/rn-native}/`
+- Not created yet: `styles/` and `components/`.
 
 The migration follows section 11 of the [accepted note](../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md):
 

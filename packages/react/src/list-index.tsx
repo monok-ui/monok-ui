@@ -9,7 +9,7 @@ import {
   type ListIndexItem,
 } from '@monok-ui/dom';
 import { useMonokI18n } from './i18n.js';
-import { mergePartProps, useMergedRef } from './internal/props.js';
+import { mergePartProps, useMergedRef } from '@monok-ui/adapters/react';
 
 export type { ListIndexItem };
 

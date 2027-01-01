@@ -1,41 +1,12 @@
 import { computed, defineComponent, h, mergeProps, onBeforeUnmount, onMounted, ref, shallowRef, useId, watch, type ComponentPublicInstance, type PropType, type SlotsType } from 'vue';
 import {
-  createCommandPaletteMachine,
-  createHoverCardMachine,
-  createMenuMachine,
-  type CommandItemSpec,
-  type DialogDismissReason,
-  type MenuItemSpec,
-} from '@monok-ui/core';
+  createCommandPaletteMachine, createHoverCardMachine, createMenuMachine, type CommandItemSpec, type DialogDismissReason, type MenuItemSpec, } from '@monok-ui/core';
 import {
-  bindHotkeys,
-  bindSheetDrag,
-  connectHoverCard,
-  connectSheetGrabber,
-  createCommandPaletteControl,
-  createContextMenuArea,
-  createMenuControl,
-  groupCommands,
-  menuLevelActions,
-  resolveMenuLevel,
-  toVueProps,
-  withoutNativeMenu,
-  type FloatingPoint,
-  type SheetSide,
-} from '@monok-ui/dom';
+  bindHotkeys, bindSheetDrag, connectHoverCard, connectSheetGrabber, createCommandPaletteControl, createContextMenuArea, createMenuControl, groupCommands, menuLevelActions, resolveMenuLevel, toVueProps, withoutNativeMenu, type FloatingPoint, type SheetSide, } from '@monok-ui/dom';
 import { MkButton } from './button.js';
 import { useMessages } from './i18n.js';
-import {
-  alignProp,
-  createElementSlot,
-  elementRef,
-  FLOATING_STYLE,
-  Portal,
-  renderTrigger,
-  sideProp,
-  useFloating,
-  useOverlayLayer,
-} from './internal/overlay.js';
+import { createElementSlot, elementRef, FLOATING_STYLE, useFloating, useOverlayLayer } from '@monok-ui/adapters/vue';
+import { alignProp, Portal, renderTrigger, sideProp } from './internal/overlay.js';
 import { searchIcon, slotOr } from './internal/render.js';
 import { dialogProps, dialogSlots, menuRows, MkDialog, type VueMenuEntry, type VueMenuItem, type VueMenuSubmenu } from './popups.js';
 import { useMachine } from './use-machine.js';
