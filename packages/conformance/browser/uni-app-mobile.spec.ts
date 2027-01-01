@@ -112,12 +112,25 @@ test('TabBar badges have a name and a limit', async ({ page }) => {
   await expect(tabBar(page, 'pill').getByRole('tab', { name: 'Profile Updated' })).toBeVisible();
 });
 
-test('the badge of a TabBar lies at the top of its tab', async ({ page }) => {
+test('the badge of a text-only TabBar sits beside its label', async ({ page }) => {
   await openScene(page, 'tab-bar');
   const alerts = page.getByRole('tab', { name: 'Alerts' });
-  const [tab, badge] = [await boxOf(alerts), await boxOf(tabBarPart(alerts, 'badge'))];
+  const [tab, label, badge] = [
+    await boxOf(alerts),
+    await boxOf(tabBarPart(alerts, 'label')),
+    await boxOf(tabBarPart(alerts, 'badge')),
+  ];
   expect(badge.y).toBeGreaterThanOrEqual(tab.y);
-  expect(badge.y + badge.height).toBeLessThan(tab.y + tab.height / 2);
+  expect(badge.y + badge.height).toBeLessThanOrEqual(tab.y + tab.height);
+  expect(badge.x).toBeGreaterThanOrEqual(label.x + label.width);
+});
+
+test('the badge of an iconed TabBar lies at the top of its tab', async ({ page }) => {
+  await openScene(page, 'tab-bar-fixed');
+  const inbox = page.getByRole('tab', { name: 'Inbox 120 unread' });
+  const [iconTab, iconBadge] = [await boxOf(inbox), await boxOf(tabBarPart(inbox, 'badge'))];
+  expect(iconBadge.y).toBeGreaterThanOrEqual(iconTab.y);
+  expect(iconBadge.y + iconBadge.height).toBeLessThan(iconTab.y + iconTab.height / 2);
 });
 
 test('TabBar fits a narrow phone, with its action beside it', async ({ page }) => {
