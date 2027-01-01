@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "2",
+  "id": "track-list",
+  "name": "TrackList",
+  "prefix": "track-list",
+  "kind": "component",
+  "version": "0.1.0",
+  "license": "MIT",
+  "category": "media",
+  "origin": "Inspired by an 18-second motion clip signed jackluos (license unknown). Colors and proportions were read from its frames; no artwork, track names, or signature are used.",
+  "platforms": {
+    "react": "preview",
+    "vue": "preview",
+    "angular": "preview",
+    "react-native": "preview"
+  },
+  "dependencies": {
+    "@lucide/angular": "^1.98.0",
+    "@lucide/vue": "^1.98.0",
+    "lucide-react": "^1.98.0",
+    "lucide-react-native": "^1.98.0"
+  },
+  "components": [
+    {
+      "name": "TrackList",
+      "ai": {
+        "summary": "Standalone list of audio tracks with cover art, artist, and duration. The current track is marked with aria-current and shows moving bars while playing.",
+        "useWhen": [
+          "Choosing what to play from an album, queue, or playlist"
+        ],
+        "avoidWhen": [
+          "Long tables with sorting or many columns",
+          "Lists that are not played"
+        ],
+        "composition": [
+          "Pair with PlayerCard and share the current track and playing state"
+        ]
+      },
+      "imports": {
+        "react": {
+          "package": "@monok-ui/track-list",
+          "export": "TrackList",
+          "subpath": "./react",
+          "styles": "@monok-ui/track-list/styles.css"
+        },
+        "vue": {
+          "package": "@monok-ui/track-list",
+          "export": "TrackList",
+          "subpath": "./vue",
+          "styles": "@monok-ui/track-list/styles.css"
+        },
+        "angular": {
+          "package": "@monok-ui/track-list",
+          "export": "TrackList",
+          "subpath": "./angular",
+          "styles": "@monok-ui/track-list/styles.css"
+        },
+        "react-native": {
+          "package": "@monok-ui/track-list",
+          "export": "TrackList",
+          "subpath": "./react-native"
+        }
+      }
+    }
+  ]
+}

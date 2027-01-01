@@ -63,6 +63,178 @@ importers:
         specifier: ^3.5.13
         version: 3.5.48(typescript@5.9.3)
 
+  components/glow-tile:
+    dependencies:
+      '@angular/common':
+        specifier: '>=17.1.0'
+        version: 19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2)
+      '@angular/core':
+        specifier: '>=17.1.0'
+        version: 19.2.25(rxjs@7.8.2)(zone.js@0.15.1)
+      '@angular/forms':
+        specifier: '>=17.1.0'
+        version: 19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2)
+      react:
+        specifier: '>=18.0.0'
+        version: 19.3.1
+      react-dom:
+        specifier: '>=18.0.0'
+        version: 19.3.1(react@19.3.1)
+      react-native:
+        specifier: '>=0.79.0'
+        version: 0.89.1(@babel/core@7.29.21)(@types/react@19.3.4)(react@19.3.1)
+      vue:
+        specifier: '>=3.5.0'
+        version: 3.5.48(typescript@5.8.3)
+    devDependencies:
+      '@angular/compiler-cli':
+        specifier: ^19.2.0
+        version: 19.2.25(@angular/compiler@19.2.25)(typescript@5.8.3)
+      '@monok-ui/build':
+        specifier: workspace:*
+        version: link:../../packages/build
+      react-native-svg:
+        specifier: ^15.16.2
+        version: 15.16.2(react-native@0.89.1(@babel/core@7.29.21)(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
+      typescript:
+        specifier: ~5.8.3
+        version: 5.8.3
+
+  components/player-card:
+    dependencies:
+      '@angular/common':
+        specifier: '>=17.1.0'
+        version: 19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2)
+      '@angular/core':
+        specifier: '>=17.1.0'
+        version: 19.2.25(rxjs@7.8.2)(zone.js@0.15.1)
+      '@angular/forms':
+        specifier: '>=17.1.0'
+        version: 19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2)
+      '@lucide/angular':
+        specifier: ^1.98.0
+        version: 1.98.0(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))
+      '@lucide/vue':
+        specifier: ^1.98.0
+        version: 1.98.0(vue@3.5.48(typescript@5.8.3))
+      lucide-react:
+        specifier: ^1.98.0
+        version: 1.98.0(@types/react@19.3.4)(react@19.3.1)
+      lucide-react-native:
+        specifier: ^1.98.0
+        version: 1.98.0(@types/react@19.3.4)(react-native-svg@15.16.2(react-native@0.89.1(@babel/core@7.29.21)(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-native@0.89.1(@babel/core@7.29.21)(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: '>=18.0.0'
+        version: 19.3.1
+      react-dom:
+        specifier: '>=18.0.0'
+        version: 19.3.1(react@19.3.1)
+      react-native:
+        specifier: '>=0.79.0'
+        version: 0.89.1(@babel/core@7.29.21)(@types/react@19.3.4)(react@19.3.1)
+      vue:
+        specifier: '>=3.5.0'
+        version: 3.5.48(typescript@5.8.3)
+    devDependencies:
+      '@angular/compiler-cli':
+        specifier: ^19.2.0
+        version: 19.2.25(@angular/compiler@19.2.25)(typescript@5.8.3)
+      '@monok-ui/build':
+        specifier: workspace:*
+        version: link:../../packages/build
+      react-native-svg:
+        specifier: ^15.16.2
+        version: 15.16.2(react-native@0.89.1(@babel/core@7.29.21)(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
+      typescript:
+        specifier: ~5.8.3
+        version: 5.8.3
+
+  components/track-list:
+    dependencies:
+      '@angular/common':
+        specifier: '>=17.1.0'
+        version: 19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2)
+      '@angular/core':
+        specifier: '>=17.1.0'
+        version: 19.2.25(rxjs@7.8.2)(zone.js@0.15.1)
+      '@angular/forms':
+        specifier: '>=17.1.0'
+        version: 19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2)
+      '@lucide/angular':
+        specifier: ^1.98.0
+        version: 1.98.0(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))
+      '@lucide/vue':
+        specifier: ^1.98.0
+        version: 1.98.0(vue@3.5.48(typescript@5.8.3))
+      lucide-react:
+        specifier: ^1.98.0
+        version: 1.98.0(@types/react@19.3.4)(react@19.3.1)
+      lucide-react-native:
+        specifier: ^1.98.0
+        version: 1.98.0(@types/react@19.3.4)(react-native-svg@15.16.2(react-native@0.89.1(@babel/core@7.29.21)(@types/react@19.3.4)(react@19.3.1))(react@19.3.1))(react-native@0.89.1(@babel/core@7.29.21)(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: '>=18.0.0'
+        version: 19.3.1
+      react-dom:
+        specifier: '>=18.0.0'
+        version: 19.3.1(react@19.3.1)
+      react-native:
+        specifier: '>=0.79.0'
+        version: 0.89.1(@babel/core@7.29.21)(@types/react@19.3.4)(react@19.3.1)
+      vue:
+        specifier: '>=3.5.0'
+        version: 3.5.48(typescript@5.8.3)
+    devDependencies:
+      '@angular/compiler-cli':
+        specifier: ^19.2.0
+        version: 19.2.25(@angular/compiler@19.2.25)(typescript@5.8.3)
+      '@monok-ui/build':
+        specifier: workspace:*
+        version: link:../../packages/build
+      react-native-svg:
+        specifier: ^15.16.2
+        version: 15.16.2(react-native@0.89.1(@babel/core@7.29.21)(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
+      typescript:
+        specifier: ~5.8.3
+        version: 5.8.3
+
+  components/waveform:
+    dependencies:
+      '@angular/common':
+        specifier: '>=17.1.0'
+        version: 19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2)
+      '@angular/core':
+        specifier: '>=17.1.0'
+        version: 19.2.25(rxjs@7.8.2)(zone.js@0.15.1)
+      '@angular/forms':
+        specifier: '>=17.1.0'
+        version: 19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2)
+      react:
+        specifier: '>=18.0.0'
+        version: 19.3.1
+      react-dom:
+        specifier: '>=18.0.0'
+        version: 19.3.1(react@19.3.1)
+      react-native:
+        specifier: '>=0.79.0'
+        version: 0.89.1(@babel/core@7.29.21)(@types/react@19.3.4)(react@19.3.1)
+      vue:
+        specifier: '>=3.5.0'
+        version: 3.5.48(typescript@5.8.3)
+    devDependencies:
+      '@angular/compiler-cli':
+        specifier: ^19.2.0
+        version: 19.2.25(@angular/compiler@19.2.25)(typescript@5.8.3)
+      '@monok-ui/build':
+        specifier: workspace:*
+        version: link:../../packages/build
+      react-native-svg:
+        specifier: ^15.16.2
+        version: 15.16.2(react-native@0.89.1(@babel/core@7.29.21)(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
+      typescript:
+        specifier: ~5.8.3
+        version: 5.8.3
+
   design-packs/editorial:
     dependencies:
       '@monok-ui/tokens':
@@ -174,7 +346,11 @@ importers:
         specifier: ~5.8.3
         version: 5.8.3
 
-  packages/build: {}
+  packages/build:
+    dependencies:
+      esbuild:
+        specifier: ^0.28.2
+        version: 0.28.2
 
   packages/cli:
     dependencies:
@@ -208,6 +384,12 @@ importers:
       '@monok-ui/dom':
         specifier: workspace:*
         version: link:../dom
+      '@monok-ui/glow-tile':
+        specifier: workspace:*
+        version: link:../../components/glow-tile
+      '@monok-ui/player-card':
+        specifier: workspace:*
+        version: link:../../components/player-card
       '@monok-ui/react':
         specifier: workspace:*
         version: link:../react
@@ -220,9 +402,15 @@ importers:
       '@monok-ui/tokens':
         specifier: workspace:*
         version: link:../tokens
+      '@monok-ui/track-list':
+        specifier: workspace:*
+        version: link:../../components/track-list
       '@monok-ui/vue':
         specifier: workspace:*
         version: link:../vue
+      '@monok-ui/waveform':
+        specifier: workspace:*
+        version: link:../../components/waveform
       '@monok-ui/wc':
         specifier: workspace:*
         version: link:../wc

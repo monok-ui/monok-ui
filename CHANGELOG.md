@@ -4,6 +4,10 @@ All notable changes to **Monok UI** are recorded here chronologically.
 
 ## Unreleased (2026-12-26)
 
+### Feature components moved to standalone packages (step 3 & partial step 6)
+- Moved `GlowTile`, `PlayerCard`, `Waveform`, and `TrackList` to `components/{glow-tile,player-card,track-list,waveform}/` as standalone packages (`@monok-ui/<name>`, version `0.1.0`, MIT) with React, Vue, Angular, and new React Native entries, self-contained CSS without `@layer`, `mode`/`tone` props, Lucide icons, and schema v2 `manifest.json`. Removed their old sources, `packages/dom/src/audio.ts`, `media.css` across all three design packs, legacy manifests, and `market.spec.ts`.
+- Added `monok-build` CLI in `@monok-ui/build` and schema v2 `WorkManifest` validator in `@monok-ui/registry-schema`; `scripts/build-registry-index.ts` converts v2 works into v1-compatible entries in `registry/works/` for the CLI, MCP, and static site.
+
 ### Shared tools for independent works (step 2)
 - Stored `OverlayManager` on `document` under `Symbol.for('monok-ui.overlay-manager')` as a non-enumerable property, with a grow-only interface comment and a multi-copy test.
 - Added `@monok-ui/adapters` (`./react`, `./vue`, `./angular`, `./react-native`) with look-free bindings, moved shared adapter code out of the framework packages, made `createPortal`/`Portal`/`TriggerSlot`/`renderTrigger` take caller attributes, turned Angular `mkSlot`/`mkTrigger` into selectorless base classes, and moved Angular ID counters onto `DOCUMENT` under a `Symbol.for` key.

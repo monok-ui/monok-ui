@@ -7,6 +7,9 @@ import {
   TARGET_FRAMEWORKS,
   TARGET_PLATFORMS,
   VERIFICATION_TIERS,
+  WORK_KINDS,
+  WORK_PLATFORMS,
+  WORK_SCHEMA_VERSION,
   type ArtifactKind,
   type CheckStatus,
   type DistributionKind,
@@ -27,7 +30,13 @@ import {
   type ValidationResult,
   type VerificationRecord,
   type VerificationTier,
+  type WorkComponentEntry,
+  type WorkKind,
+  type WorkManifest,
+  type WorkPlatform,
 } from './types.js';
+
+const KEBAB_ID_REGEX = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 
 const SCOPED_ID_REGEX = /^@[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*$/;
 const SEMVER_REGEX =
@@ -666,4 +675,143 @@ export function validateRegistryIndex(input: unknown): ValidationResult<Registry
 
   if (errors.length > 0) return { ok: false, errors };
   return { ok: true, value: input as unknown as RegistryIndex, errors: [] };
+}
+
+export function validateWorkManifest(
+  input: unknown,
+  options: ValidateManifestOptions = {}
+): ValidationResult<WorkManifest> {
+  const strictLicense = options.strictLicense ?? true;
+  const errors: ValidationIssue[] = [];
+
+  if (!isRecord(input)) {
+    return { ok: false, errors: [{ path: '$', message: 'Work manifest must be a JSON object.' }] };
+  }
+
+  checkForbiddenKeys(input, '', errors);
+
+  if (input['schemaVersion'] !== WORK_SCHEMA_VERSION) {
+    errors.push({ path: 'schemaVersion', message: `Must be "${WORK_SCHEMA_VERSION}".` });
+  }
+  if (typeof input['id'] !== 'string' || !KEBAB_ID_REGEX.test(input['id'])) {
+    errors.push({
+      path: 'id',
+      message: 'Must be a lowercase kebab-case identifier (e.g. "player-card" or "liquid-glass").',
+    });
+  }
+  if (!isNonEmptyString(input['name'])) {
+    errors.push({ path: 'name', message: 'Must be a non-empty string.' });
+  }
+  if (typeof input['prefix'] !== 'string' || !KEBAB_ID_REGEX.test(input['prefix'])) {
+    errors.push({
+      path: 'prefix',
+      message: 'Must be a lowercase kebab-case prefix (e.g. "player-card" or "glass").',
+    });
+  }
+  if (!isInEnum<WorkKind>(input['kind'], WORK_KINDS)) {
+    errors.push({ path: 'kind', message: `Must be one of: ${WORK_KINDS.join(', ')}.` });
+  }
+  if (typeof input['version'] !== 'string' || !SEMVER_REGEX.test(input['version'])) {
+    errors.push({ path: 'version', message: 'Must be a valid semver string (e.g. "0.1.0").' });
+  }
+  if (strictLicense) {
+    if (input['license'] !== 'MIT') {
+      errors.push({
+        path: 'license',
+        message: 'Strict marketplace mode requires license to be strictly "MIT".',
+      });
+    }
+  } else if (!isNonEmptyString(input['license'])) {
+    errors.push({ path: 'license', message: 'Must be a non-empty SPDX license identifier.' });
+  }
+  if (!isNonEmptyString(input['category'])) {
+    errors.push({ path: 'category', message: 'Must be a non-empty string.' });
+  }
+  if (!isNonEmptyString(input['origin'])) {
+    errors.push({ path: 'origin', message: 'Must be a non-empty string.' });
+  }
+
+  const declaredPlatforms = new Set<string>();
+  if (!isRecord(input['platforms']) || Object.keys(input['platforms']).length === 0) {
+    errors.push({ path: 'platforms', message: 'Must be a non-empty map of platform to maturity.' });
+  } else {
+    for (const [platform, maturity] of Object.entries(input['platforms'])) {
+      if (!isInEnum<WorkPlatform>(platform, WORK_PLATFORMS)) {
+        errors.push({
+          path: `platforms.${platform}`,
+          message: `Unknown platform "${platform}". Must be one of: ${WORK_PLATFORMS.join(', ')}.`,
+        });
+      }
+      if (!isInEnum<MaturityLevel>(maturity, MATURITY_LEVELS)) {
+        errors.push({
+          path: `platforms.${platform}`,
+          message: `Must be one of: ${MATURITY_LEVELS.join(', ')}.`,
+        });
+      }
+      declaredPlatforms.add(platform);
+    }
+  }
+
+  if (input['dependencies'] !== undefined) {
+    validateStringRecord(input['dependencies'], 'dependencies', errors);
+  }
+
+  if (!Array.isArray(input['components']) || input['components'].length === 0) {
+    errors.push({ path: 'components', message: 'Must be a non-empty array of component entries.' });
+  } else {
+    if (input['kind'] === 'component' && input['components'].length !== 1) {
+      errors.push({
+        path: 'components',
+        message: 'Feature component manifests must declare exactly one component entry.',
+      });
+    }
+    const seenNames = new Set<string>();
+    input['components'].forEach((entry, index) => {
+      const p = `components[${index}]`;
+      if (!isRecord(entry)) {
+        errors.push({ path: p, message: 'Component entry must be an object.' });
+        return;
+      }
+      if (!isNonEmptyString(entry['name'])) {
+        errors.push({ path: `${p}.name`, message: 'Must be a non-empty string.' });
+      } else if (seenNames.has(entry['name'])) {
+        errors.push({ path: `${p}.name`, message: `Duplicate component name "${entry['name']}".` });
+      } else {
+        seenNames.add(entry['name']);
+      }
+      validateAiMetadata(entry['ai'], `${p}.ai`, errors);
+      if (!isRecord(entry['imports']) || Object.keys(entry['imports']).length === 0) {
+        errors.push({ path: `${p}.imports`, message: 'Must be a non-empty map of platform imports.' });
+      } else {
+        for (const [platform, imp] of Object.entries(entry['imports'])) {
+          const ip = `${p}.imports.${platform}`;
+          if (!isInEnum<WorkPlatform>(platform, WORK_PLATFORMS)) {
+            errors.push({ path: ip, message: `Unknown platform "${platform}".` });
+          } else if (declaredPlatforms.size > 0 && !declaredPlatforms.has(platform)) {
+            errors.push({ path: ip, message: `Platform "${platform}" is not declared in "platforms".` });
+          }
+          if (!isRecord(imp)) {
+            errors.push({ path: ip, message: 'Import descriptor must be an object.' });
+            continue;
+          }
+          if (!isNonEmptyString(imp['package'])) {
+            errors.push({ path: `${ip}.package`, message: 'Must be a non-empty package name.' });
+          }
+          if (!isNonEmptyString(imp['export'])) {
+            errors.push({ path: `${ip}.export`, message: 'Must be a non-empty export identifier.' });
+          }
+          if (!isNonEmptyString(imp['subpath'])) {
+            errors.push({ path: `${ip}.subpath`, message: 'Must be a non-empty export subpath.' });
+          }
+          if (imp['styles'] !== undefined && !isNonEmptyString(imp['styles'])) {
+            errors.push({ path: `${ip}.styles`, message: 'Must be a non-empty stylesheet specifier when provided.' });
+          }
+        }
+      }
+      void (entry as unknown as WorkComponentEntry);
+    });
+  }
+
+  if (errors.length > 0) return { ok: false, errors };
+  return { ok: true, value: input as unknown as WorkManifest, errors: [] };
 }

@@ -1,0 +1,76 @@
+.mk-track-list {
+  color-scheme: light;
+  --mk-track-list-canvas: #F3F3F6;
+  --mk-track-list-surface-top: #FFFFFF;
+  --mk-track-list-surface-bottom: #F1F1F5;
+  --mk-track-list-well: #E6E6EC;
+  --mk-track-list-fg-primary: #17171B;
+  --mk-track-list-fg-secondary: #55555F;
+  --mk-track-list-accent: #2F56D9;
+  --mk-track-list-glow: #5B84FF;
+  --mk-track-list-rim-top: rgba(23, 23, 27, 0.09);
+  --mk-track-list-rim-bottom: rgba(23, 23, 27, 0.2);
+  --mk-track-list-font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mk-track-list-dur-snappy: 200ms;
+  --mk-track-list-ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mk-track-list[data-tone="amber"] {
+  --mk-track-list-accent: #A85B00;
+  --mk-track-list-glow: #F0A040;
+}
+
+.mk-track-list[data-tone="jade"] {
+  --mk-track-list-accent: #0B7A60;
+  --mk-track-list-glow: #2FBF9B;
+}
+
+@media (prefers-color-scheme: dark) {
+  .mk-track-list:not([data-mode="light"]) {
+    color-scheme: dark;
+    --mk-track-list-canvas: #0C0B0E;
+    --mk-track-list-surface-top: #2D2D33;
+    --mk-track-list-surface-bottom: #17171B;
+    --mk-track-list-well: #111114;
+    --mk-track-list-fg-primary: #FAFAFC;
+    --mk-track-list-fg-secondary: #A9A9B4;
+    --mk-track-list-accent: #9DB4FF;
+    --mk-track-list-glow: #4C78FF;
+    --mk-track-list-rim-top: rgba(255, 255, 255, 0.28);
+    --mk-track-list-rim-bottom: rgba(255, 255, 255, 0.1);
+  }
+
+  .mk-track-list[data-tone="amber"]:not([data-mode="light"]) {
+    --mk-track-list-accent: #FFC46B;
+    --mk-track-list-glow: #D98522;
+  }
+
+  .mk-track-list[data-tone="jade"]:not([data-mode="light"]) {
+    --mk-track-list-accent: #7DE8CC;
+    --mk-track-list-glow: #1FA888;
+  }
+}
+
+.mk-track-list[data-mode="dark"] {
+  color-scheme: dark;
+  --mk-track-list-canvas: #0C0B0E;
+  --mk-track-list-surface-top: #2D2D33;
+  --mk-track-list-surface-bottom: #17171B;
+  --mk-track-list-well: #111114;
+  --mk-track-list-fg-primary: #FAFAFC;
+  --mk-track-list-fg-secondary: #A9A9B4;
+  --mk-track-list-accent: #9DB4FF;
+  --mk-track-list-glow: #4C78FF;
+  --mk-track-list-rim-top: rgba(255, 255, 255, 0.28);
+  --mk-track-list-rim-bottom: rgba(255, 255, 255, 0.1);
+}
+
+.mk-track-list[data-mode="dark"][data-tone="amber"] {
+  --mk-track-list-accent: #FFC46B;
+  --mk-track-list-glow: #D98522;
+}
+
+.mk-track-list[data-mode="dark"][data-tone="jade"] {
+  --mk-track-list-accent: #7DE8CC;
+  --mk-track-list-glow: #1FA888;
+}

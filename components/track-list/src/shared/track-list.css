@@ -1,0 +1,210 @@
+.mk-track-list.mk-track-list {
+  display: grid;
+  gap: var(--mk-track-list-gap, 8px);
+  inline-size: 100%;
+  max-inline-size: 480px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--mk-track-list-font-sans);
+  line-height: 1.35;
+}
+
+.mk-track-list .mk-track-list-item {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.mk-track-list .mk-track-list-row {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: auto;
+  min-block-size: 72px;
+  margin: 0;
+  padding-block: 9px;
+  padding-inline: 9px 20px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, var(--mk-track-list-surface-top), var(--mk-track-list-surface-bottom)) padding-box,
+    linear-gradient(180deg, var(--mk-track-list-rim-top), var(--mk-track-list-rim-bottom)) border-box;
+  box-shadow: none;
+  opacity: 1;
+  filter: none;
+  transform: none;
+  color: var(--mk-track-list-fg-primary);
+  font: inherit;
+  text-transform: none;
+  letter-spacing: normal;
+  text-decoration: none;
+  text-shadow: none;
+  text-align: start;
+  white-space: normal;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.mk-track-list .mk-track-list-row::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(55% 90% at 50% 130%, var(--mk-track-list-glow), transparent);
+  opacity: 0;
+  transition: opacity var(--mk-track-list-dur-snappy) var(--mk-track-list-ease-snappy);
+}
+
+.mk-track-list .mk-track-list-row[aria-current="true"]::before {
+  opacity: 0.35;
+}
+
+@media (hover: hover) {
+  .mk-track-list .mk-track-list-row:hover::before {
+    opacity: 0.55;
+  }
+}
+
+.mk-track-list .mk-track-list-row:focus-visible {
+  outline: 2px solid var(--mk-track-list-accent);
+  box-shadow: 0 0 0 4px var(--mk-track-list-canvas);
+}
+
+.mk-track-list .mk-track-list-cover {
+  flex: none;
+  overflow: hidden;
+  inline-size: 52px;
+  block-size: 52px;
+  border-radius: 12px;
+  background: var(--mk-track-list-well);
+}
+
+.mk-track-list .mk-track-list-cover > * {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: none;
+  block-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+.mk-track-list .mk-track-list-text {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.mk-track-list .mk-track-list-title,
+.mk-track-list .mk-track-list-artist {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mk-track-list .mk-track-list-title {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.mk-track-list .mk-track-list-artist,
+.mk-track-list .mk-track-list-time {
+  color: var(--mk-track-list-fg-secondary);
+  font-size: 13px;
+}
+
+.mk-track-list .mk-track-list-time {
+  font-variant-numeric: tabular-nums;
+}
+
+.mk-track-list .mk-track-list-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.mk-track-list .mk-track-list-mark > svg {
+  display: block;
+  inline-size: 20px;
+  block-size: 20px;
+  margin: 0;
+  fill: currentColor;
+  stroke: none;
+}
+
+.mk-track-list .mk-track-list-mark > .mk-track-list-bars {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
+  stroke-linecap: round;
+}
+
+.mk-track-list .mk-track-list-row[aria-current="true"] .mk-track-list-mark {
+  color: var(--mk-track-list-accent);
+}
+
+.mk-track-list .mk-track-list-mark[data-moving] path {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mk-track-list-bar 900ms ease-in-out infinite alternate;
+}
+
+.mk-track-list .mk-track-list-mark[data-moving] path:nth-child(2n) {
+  animation-duration: 640ms;
+  animation-delay: -300ms;
+}
+
+.mk-track-list .mk-track-list-mark[data-moving] path:nth-child(3) {
+  animation-duration: 760ms;
+  animation-delay: -520ms;
+}
+
+@keyframes mk-track-list-bar {
+  from {
+    transform: scaleY(0.35);
+  }
+}
+
+.mk-track-list .mk-track-list-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-track-list .mk-track-list-row::before {
+    transition: none;
+  }
+
+  .mk-track-list .mk-track-list-mark[data-moving] path {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .mk-track-list .mk-track-list-row {
+    border-color: ButtonText;
+  }
+
+  .mk-track-list .mk-track-list-row::before {
+    display: none;
+  }
+
+  .mk-track-list .mk-track-list-row[aria-current="true"] {
+    border-color: Highlight;
+  }
+}

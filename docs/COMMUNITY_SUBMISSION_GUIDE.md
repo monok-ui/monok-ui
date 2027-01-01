@@ -134,7 +134,7 @@ If you add a new manifest with `distribution: "package"`, also run [`scripts/ver
 
 ## 6. Example to Follow
 
-Start with [`waveform.manifest.json`](../registry/manifests/waveform.manifest.json), its React implementation ([`packages/react/src/waveform.tsx`](../packages/react/src/waveform.tsx)), and its styles across Design Packs ([`design-packs/sculpted-solid/src/styles/media.css`](../design-packs/sculpted-solid/src/styles/media.css), [`design-packs/liquid-glass/src/styles/media.css`](../design-packs/liquid-glass/src/styles/media.css), [`design-packs/nocturne/src/styles/media.css`](../design-packs/nocturne/src/styles/media.css)):
+Start with [`components/waveform/manifest.json`](../components/waveform/manifest.json), its React implementation ([`components/waveform/src/react/waveform.tsx`](../components/waveform/src/react/waveform.tsx)), and its self-contained stylesheet ([`components/waveform/src/shared/waveform.css`](../components/waveform/src/shared/waveform.css)):
 
 - Distributed as a package (`distribution: "package"`) using `data-scope`/`data-part`—never copied as raw source into consumer apps.
 - Styled independently by each Design Pack (`--mk-<design>-*`), with zero style leakage across packs.

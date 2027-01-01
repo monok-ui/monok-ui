@@ -27,7 +27,7 @@ const webTokensCss = `${compiled.webCss}\n${colorSchemeCss}\n`;
 fs.writeFileSync(path.join(distDir, 'tokens.web.css'), webTokensCss, 'utf8');
 fs.writeFileSync(path.join(distDir, 'tokens.native.json'), compiled.nativeJson, 'utf8');
 
-const componentCss = ['button.css', 'dock.css', 'media.css'].map((file) => {
+const componentCss = ['button.css', 'dock.css'].map((file) => {
   const css = fs.readFileSync(path.join(stylesDir, file), 'utf8');
   fs.writeFileSync(path.join(distDir, file), css, 'utf8');
   return css;

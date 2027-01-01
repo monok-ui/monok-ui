@@ -304,7 +304,7 @@ describe('@monok-ui/cli', () => {
       expect(fs.existsSync(res.lockfilePath)).toBe(true);
     });
 
-    it('installs glow-tile and media components as packages across React, Vue, and Angular', () => {
+    it('installs glow-tile and media components as standalone work packages across React, Vue, and Angular', () => {
       const reactDir = makeApp({ react: '^19.0.0', 'react-dom': '^19.0.0' }, 'pnpm-lock.yaml');
       const reactCmds: string[][] = [];
       const reactRes = addComponent('glow-tile', {
@@ -312,9 +312,9 @@ describe('@monok-ui/cli', () => {
         registryDir,
         runInstall: (command) => reactCmds.push(command),
       });
-      expect(reactCmds).toEqual([['pnpm', 'add', '--ignore-scripts', '@monok-ui/react@^0.2.0']]);
+      expect(reactCmds).toEqual([['pnpm', 'add', '--ignore-scripts', '@monok-ui/glow-tile@^0.1.0']]);
       expect(reactRes.writtenFiles).toEqual([]);
-      expect(reactRes.plan.usage[0]).toBe("import { GlowTile } from '@monok-ui/react';");
+      expect(reactRes.plan.usage[0]).toBe("import { GlowTile } from '@monok-ui/glow-tile/react';");
 
       const vueDir = makeApp({ vue: '^3.5.0' }, 'pnpm-lock.yaml');
       const vueCmds: string[][] = [];
@@ -323,8 +323,8 @@ describe('@monok-ui/cli', () => {
         registryDir,
         runInstall: (command) => vueCmds.push(command),
       });
-      expect(vueCmds).toEqual([['pnpm', 'add', '--ignore-scripts', '@monok-ui/vue@^0.2.0']]);
-      expect(vueRes.plan.usage[0]).toBe("import { MkPlayerCard } from '@monok-ui/vue';");
+      expect(vueCmds).toEqual([['pnpm', 'add', '--ignore-scripts', '@monok-ui/player-card@^0.1.0']]);
+      expect(vueRes.plan.usage[0]).toBe("import { PlayerCard } from '@monok-ui/player-card/vue';");
     });
 
     it('leaves the app alone when the install fails or is not wanted', () => {

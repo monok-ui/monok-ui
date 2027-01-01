@@ -1,0 +1,72 @@
+.mk-glow-tile {
+  color-scheme: light;
+  --mk-glow-tile-canvas: #F3F3F6;
+  --mk-glow-tile-surface-top: #FFFFFF;
+  --mk-glow-tile-surface-bottom: #F1F1F5;
+  --mk-glow-tile-fg-primary: #17171B;
+  --mk-glow-tile-accent: #2F56D9;
+  --mk-glow-tile-glow: #5B84FF;
+  --mk-glow-tile-rim-top: rgba(23, 23, 27, 0.09);
+  --mk-glow-tile-rim-bottom: rgba(23, 23, 27, 0.2);
+  --mk-glow-tile-shadow-card: 0 1px 2px rgba(23, 23, 27, 0.06), 0 8px 20px -12px rgba(23, 23, 27, 0.22);
+  --mk-glow-tile-dur-glide: 420ms;
+  --mk-glow-tile-ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mk-glow-tile[data-tone="amber"] {
+  --mk-glow-tile-accent: #A85B00;
+  --mk-glow-tile-glow: #F0A040;
+}
+
+.mk-glow-tile[data-tone="jade"] {
+  --mk-glow-tile-accent: #0B7A60;
+  --mk-glow-tile-glow: #2FBF9B;
+}
+
+@media (prefers-color-scheme: dark) {
+  .mk-glow-tile:not([data-mode="light"]) {
+    color-scheme: dark;
+    --mk-glow-tile-canvas: #0C0B0E;
+    --mk-glow-tile-surface-top: #2D2D33;
+    --mk-glow-tile-surface-bottom: #17171B;
+    --mk-glow-tile-fg-primary: #FAFAFC;
+    --mk-glow-tile-accent: #9DB4FF;
+    --mk-glow-tile-glow: #4C78FF;
+    --mk-glow-tile-rim-top: rgba(255, 255, 255, 0.28);
+    --mk-glow-tile-rim-bottom: rgba(255, 255, 255, 0.1);
+    --mk-glow-tile-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 24px -12px rgba(0, 0, 0, 0.8);
+  }
+
+  .mk-glow-tile[data-tone="amber"]:not([data-mode="light"]) {
+    --mk-glow-tile-accent: #FFC46B;
+    --mk-glow-tile-glow: #D98522;
+  }
+
+  .mk-glow-tile[data-tone="jade"]:not([data-mode="light"]) {
+    --mk-glow-tile-accent: #7DE8CC;
+    --mk-glow-tile-glow: #1FA888;
+  }
+}
+
+.mk-glow-tile[data-mode="dark"] {
+  color-scheme: dark;
+  --mk-glow-tile-canvas: #0C0B0E;
+  --mk-glow-tile-surface-top: #2D2D33;
+  --mk-glow-tile-surface-bottom: #17171B;
+  --mk-glow-tile-fg-primary: #FAFAFC;
+  --mk-glow-tile-accent: #9DB4FF;
+  --mk-glow-tile-glow: #4C78FF;
+  --mk-glow-tile-rim-top: rgba(255, 255, 255, 0.28);
+  --mk-glow-tile-rim-bottom: rgba(255, 255, 255, 0.1);
+  --mk-glow-tile-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 24px -12px rgba(0, 0, 0, 0.8);
+}
+
+.mk-glow-tile[data-mode="dark"][data-tone="amber"] {
+  --mk-glow-tile-accent: #FFC46B;
+  --mk-glow-tile-glow: #D98522;
+}
+
+.mk-glow-tile[data-mode="dark"][data-tone="jade"] {
+  --mk-glow-tile-accent: #7DE8CC;
+  --mk-glow-tile-glow: #1FA888;
+}

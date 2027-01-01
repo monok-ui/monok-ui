@@ -94,7 +94,6 @@ describe('Wave 14: Sculpted Solid RTL logical CSS, forced-colors HCM & WebView e
       'bars.css',
       'tab-bar-shapes.css',
       'surfaces.css',
-      'media.css',
       'extras.css',
     ];
     for (const file of coreComponentFiles) {

@@ -27,7 +27,6 @@
     "./popup.css": "./dist/popup.css",
     "./select.css": "./dist/select.css",
     "./menu.css": "./dist/menu.css",
-    "./media.css": "./dist/media.css",
     "./tokens.css": "./dist/tokens.web.css",
     "./tokens.wxss": "./dist/tokens.mp.wxss",
     "./mp/index.wxss": "./dist/mp/index.wxss",

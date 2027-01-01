@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "1",
+  "id": "@monok/glow-tile",
+  "name": "GlowTile",
+  "version": "0.1.0",
+  "kind": "component",
+  "license": "MIT",
+  "author": "Monok UI Core Team",
+  "repository": "https://github.com/monok-ui/monok-ui",
+  "ai": {
+    "summary": "Standalone icon button lit in its own color. It rises and glows under the pointer, works as a toggle with aria-pressed, and supports light/dark mode and azure/amber/jade tones without a provider.",
+    "useWhen": [
+      "A few main destinations or tools that deserve their own color",
+      "A launcher or control panel"
+    ],
+    "avoidWhen": [
+      "Dense toolbars, where plain icon buttons are calmer",
+      "Actions that need a visible label"
+    ],
+    "composition": [
+      "Use a few in a row as the main places or tools of an app, with one pressed"
+    ]
+  },
+  "implementations": [
+    {
+      "id": "react-web",
+      "target": {
+        "framework": "react",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/glow-tile",
+        "version": "^0.1.0",
+        "subpath": "./react"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-dom": ">=18.0.0"
+      },
+      "usage": [
+        "import { GlowTile } from '@monok-ui/glow-tile/react';",
+        "import '@monok-ui/glow-tile/styles.css';"
+      ]
+    },
+    {
+      "id": "vue-web",
+      "target": {
+        "framework": "vue",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/glow-tile",
+        "version": "^0.1.0",
+        "subpath": "./vue"
+      },
+      "peerDependencies": {
+        "vue": ">=3.5.0"
+      },
+      "usage": [
+        "import { GlowTile } from '@monok-ui/glow-tile/vue';",
+        "import '@monok-ui/glow-tile/styles.css';"
+      ]
+    },
+    {
+      "id": "angular-web",
+      "target": {
+        "framework": "angular",
+        "platform": "web"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/glow-tile",
+        "version": "^0.1.0",
+        "subpath": "./angular"
+      },
+      "peerDependencies": {
+        "@angular/common": ">=17.1.0",
+        "@angular/core": ">=17.1.0",
+        "@angular/forms": ">=17.1.0"
+      },
+      "usage": [
+        "import { GlowTile } from '@monok-ui/glow-tile/angular';",
+        "import '@monok-ui/glow-tile/styles.css';"
+      ]
+    },
+    {
+      "id": "react-native-ios",
+      "target": {
+        "framework": "react-native",
+        "platform": "ios"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/glow-tile",
+        "version": "^0.1.0",
+        "subpath": "./react-native"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-native": ">=0.79.0"
+      },
+      "usage": [
+        "import { GlowTile } from '@monok-ui/glow-tile/react-native';"
+      ]
+    },
+    {
+      "id": "react-native-android",
+      "target": {
+        "framework": "react-native",
+        "platform": "android"
+      },
+      "distribution": "package",
+      "maturity": "preview",
+      "package": {
+        "name": "@monok-ui/glow-tile",
+        "version": "^0.1.0",
+        "subpath": "./react-native"
+      },
+      "peerDependencies": {
+        "react": ">=18.0.0",
+        "react-native": ">=0.79.0"
+      },
+      "usage": [
+        "import { GlowTile } from '@monok-ui/glow-tile/react-native';"
+      ]
+    }
+  ]
+}
