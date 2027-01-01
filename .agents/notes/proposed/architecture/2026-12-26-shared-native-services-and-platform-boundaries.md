@@ -2,7 +2,7 @@
 
 Status: proposed
 
-Updated by [independent styles and feature components](./2027-01-02-independent-styles-and-feature-components.md): works may now add native views for React Native, and uni-app and Web Components are put off. The code has not changed yet.
+Updated by [independent styles and feature components](../../implemented/architecture/2027-01-02-independent-styles-and-feature-components.md): works may now add native views for React Native, and uni-app and Web Components are put off. The code has not changed yet.
 
 ## Problem
 

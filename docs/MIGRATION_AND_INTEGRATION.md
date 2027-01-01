@@ -1,6 +1,6 @@
 # Migration & Cross-Platform Integration Guide
 
-> **Notice (2027-01-02):** These examples show today's existing packages (`packages/{react,vue,angular,react-native}` and `design-packs/`). Four feature components have moved to `components/` under [independent styles and feature components](../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md). **uni-app** and **Web Components** have been removed.
+> **Notice (2027-01-02):** These examples show today's existing packages (`packages/{react,vue,angular,react-native}` and `design-packs/`). Four feature components have moved to `components/` under [independent styles and feature components](../.agents/notes/implemented/architecture/2027-01-02-independent-styles-and-feature-components.md). **uni-app** and **Web Components** have been removed.
 
 Copy-paste integration examples for every Monok UI runtime target, plus cross-platform guidance for RTL (`dir="rtl"`), Windows High Contrast Mode (`forced-colors: active`), and mobile WebViews.
 

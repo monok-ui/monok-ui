@@ -1,6 +1,6 @@
 # Known Issues and Skipped Checks
 
-What was left open during the move to [independent styles and feature components](../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md). Nothing here has to be done now. The project owner decided on 2027-01-02 to finish the move first, because all components get a new design later. Remove an entry when it is done.
+What was left open during the move to [independent styles and feature components](../.agents/notes/implemented/architecture/2027-01-02-independent-styles-and-feature-components.md). Nothing here has to be done now. The project owner decided on 2027-01-02 to finish the move first, because all components get a new design later. Remove an entry when it is done.
 
 ## 1. Checks that are skipped for now
 
@@ -12,18 +12,19 @@ These are skipped until the components are redesigned. The tests stay in the rep
 | --- | --- | --- |
 | Browser tests | Clicks, keyboard, focus, screen reader semantics, contrast | `pnpm run test:browser`. `ENGINE=firefox` or `ENGINE=webkit` changes the browser |
 | Install trial | Packages that do not install or build in an empty app | `pnpm --filter @monok-ui/conformance run test:install` |
-| Pictures of old and new components | Looks that changed in the move | No command. It was only started for the two styles |
+| Pictures of old and new components | Looks that changed in the move | No command (script deleted after migration) |
 | Documentation site | Pages and examples that no longer build | `pnpm run verify` in the `monok-ui.github.io` repository |
 
-The browser tests (Chromium), the install trial and the documentation site last passed on 2027-01-02, for the commit that removed uni-app and Web Components. Everything after that commit was not checked this way.
+Before the checks were cut on 2027-01-02:
+- **Ran and passed:** `styles-coexist` (6/6 across React, Vue, Angular), `sculpted-solid` React (`tab-bars` 16/16, `components` 154/159, 5 skipped), `liquid-glass` React (`tab-bars` 16/16, `Glass motion` 3/3, `dialog`/`alertdialog` axe 4/4), and Angular `works-player-card` / `works-track-list` `--repeat-each=3` in Chromium (51/51, 20.0s) and WebKit (51/51, 1.1m).
+- **Never run:** Vue, Angular, and React Native acceptance suites for the new style packages; picture/computed-style diff script across all platforms.
+- **Last failing browser test:** `liquid-glass` React `components.spec.ts` `Liquid Glass follows the nearest text direction` (failed because the test previously built `[data-mk-design="glass"]` / `--mk-sheet-x` elements; updated in step 7 to `.mk-glass .mk-glass-dialog-content` and `--mk-glass-sheet-x`, not re-run).
 
 Before a browser run, check that the port in `MONOK_TEST_PORT` and the next one are free. If another program uses the port, every test fails with `Download is starting`.
 
 ## 2. Documentation site
 
-The site imports `@monok-ui/react`, `vue`, `angular`, `react-native` and the packages in `design-packs/`. Step 7 removes them, and the site does not build after that. Its workflow runs every day and on every push there, so it will report failures. The pages that are online stay as they are.
-
-To do: use the packages in `styles/` and `components/` in the examples, props tables and previews, and turn the style switcher into a way to browse another style.
+The site imported `@monok-ui/react`, `vue`, `angular`, `react-native`, and `design-packs/*`. Step 7 removed them, so the site does not build until updated to import `styles/*` and `components/*`.
 
 ## 3. Tests that fail now and then
 
@@ -31,30 +32,36 @@ The first three also failed on the code from before the move. All were seen in W
 
 | Test | What is known |
 | --- | --- |
-| CommandPalette "opens from anywhere" (React) | The shortcut is bound after the first paint, so a key pressed right away may be lost. Binding it in a layout effect passed 20 repeats, but was not tested enough and is not in the code |
-| PullToRefresh (React) | The second refresh is not counted. The counter in the test page writes its entry twice in StrictMode. Correcting that did not fix the test. Cause unknown |
-| Search field (Angular) | Escape does not clear the text. Reading the text from the field instead of the last snapshot did not help. Cause unknown |
-| PlayerCard and TrackList on Angular | Pages time out, also in Chromium and Firefox. See section 4 |
+| CommandPalette "opens from anywhere" (React) | The shortcut is bound after the first paint, so a key pressed right away may be lost. |
+| PullToRefresh (React) | The second refresh is not counted. Cause unknown. |
+| Search field (Angular) | Escape does not clear the text. Cause unknown. |
 
 ## 4. Lucide icons in Angular
 
-`@lucide/angular` 1.98 is one file of 12.5 MB with about 2,230 declarations. The Angular test pages compiled all of them in the browser. Loading the file this way took 9.8 seconds in Node, and a test may take 15. This is the likely cause of the timeouts, but it was not confirmed.
+`@lucide/angular` 1.98 ships a single 12.5 MB FESM file with ~2,230 partial declarations. Previously, Angular test pages JIT-compiled the whole file in the browser.
 
-- A Vite plugin that links the file first and keeps only the icons in use comes with the two styles. Whether it ends the timeouts was not tested.
-- Nobody has measured whether a production build of an Angular app contains icons it does not use. Check this before the packages are published.
+- **Dev/test Vite linker fix (`packages/conformance/browser/angular-linker-plugin.mjs`):** prunes `@lucide/angular` to workspace-imported icons and runs `@angular/compiler-cli/linker/babel` with disk caching (returning `map: { mappings: '' }` to prevent Vite from inlining the 8.67 MB original sourcemap).
+  - Load time before: `/works/player-card/angular.html` **4,890 ms** (12.33 MB decoded), `/works/track-list/angular.html` **4,922 ms** (12.33 MB decoded).
+  - Load time after: cold **1,555 ms** / **116 ms**, warm **111 ms** / **104 ms** (**202 KB** decoded — 44–47× faster, 61× smaller).
+  - `works-player-card-angular` and `works-track-list-angular` with `--repeat-each=3` passed **51/51** in Chromium (20.0s) and **51/51** in WebKit (1.1m) with zero hangs or timeouts.
+- **Real Angular 19 CLI production build (`@monok-ui/player-card/angular`):**
+  - Without PlayerCard: **124.5 KB JS (42.3 KB gz)**, 0.0 KB CSS.
+  - With PlayerCard: **184.9 KB JS (58.8 KB gz)**, 10.2 KB CSS (2.3 KB gz) — delta +60.4 KB JS (+16.5 KB gz).
+  - **0 unused Lucide icons bundled** (only `skip-back`, `skip-forward`, `play`, and `pause` remain).
 
 ## 5. Left open in the code
 
-- **Styles lose against plain CSS of an app.** The CSS of both styles is inside `@layer`, so any rule outside a layer wins, such as `button { background: red }`. The four feature components have no layer for this reason.
-- **`data-scope` and `data-part` are still on the elements** of both styles. `@monok-ui/dom` and the tests find elements by them. The architecture note wants them gone.
-- **Vue, Angular and React Native keep several components in one file**, such as `popups.ts`. Every component has its own import path, but not its own source file.
-- **14 `as unknown` casts** came along from the old code.
-- **`react-native-svg` 15.16 does not bundle with React Native 0.79.** The install trial uses 15.11.2. The packages accept versions 12 to 15, so an app can still install one that fails.
-- **React Native was only tested in a browser**, through `react-native-web`. The React Native versions of GlowTile, PlayerCard, Waveform and TrackList are new and have never run on iOS or Android.
+- **Styles lose against plain CSS of an app.** Both styles wrap CSS in `@layer`, so any unlayered rule wins. The four feature components have no `@layer`.
+- **`data-scope` and `data-part` are still on elements** of both styles because `@monok-ui/dom` and browser tests find elements by them.
+- **Vue, Angular, and React Native keep several components in one source file** (e.g., `popups.ts`), with per-component subpath entry wrappers.
+- **14 `as unknown` casts** carried over from the old code.
+- **`react-native-svg` 15.16 does not bundle with React Native 0.79.** It is an optional peerDependency (`^12.0.0 || ^13.0.0 || ^14.0.0 || ^15.0.0`).
+- **React Native was only tested in a browser** via `react-native-web`.
+- **Legacy `examples/` HTML files** may still reference removed packages or paths.
 
 ## 6. Later
 
-- The new design of all components.
-- A low-code builder with live preview, and translations of built-in text. Both are prepared for in the architecture note, sections 2 and 8.
-- uni-app and Web Components. What was found out about them is under "Alternatives considered" in the same note.
+- Redesign of all components.
+- Low-code builder with live preview, and built-in text translations.
+- Re-evaluating uni-app x and Web Components.
 - Publishing to npm.

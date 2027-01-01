@@ -2,7 +2,7 @@
 
 > 100% MIT-licensed, open-source component marketplace and runtime ecosystem targeting **React**, **Vue**, **Angular**, and **React Native**. **uni-app** and **Web Components** are paused (put off) and removed from this checkout; **HarmonyOS** is not a target.
 
-- **Direction (in migration)**: On 2027-01-02 the project owner accepted [independent styles and feature components](./.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md). Four feature components (`glow-tile`, `player-card`, `track-list`, `waveform`) now live under `components/`; remaining packages still live under `packages/` and `design-packs/` (where `Sculpted Solid`, `Editorial`, `Nocturne`, and `Liquid Glass` share components via `data-scope`/`data-part`).
+- **Direction (in migration)**: On 2027-01-02 the project owner accepted [independent styles and feature components](./.agents/notes/implemented/architecture/2027-01-02-independent-styles-and-feature-components.md). Four feature components (`glow-tile`, `player-card`, `track-list`, `waveform`) now live under `components/`; remaining packages still live under `packages/` and `design-packs/` (where `Sculpted Solid`, `Editorial`, `Nocturne`, and `Liquid Glass` share components via `data-scope`/`data-part`).
 - **Documentation site**: Live at [monok-ui.github.io](https://monok-ui.github.io/) (source: [`monok-ui/monok-ui.github.io`](https://github.com/monok-ui/monok-ui.github.io)).
 - **Lightweight Git-driven marketplace**: Static/edge community site ([monok-ui.github.io](https://monok-ui.github.io/)) with zero backend DB; component requests go to GitHub Issues ([`.github/ISSUE_TEMPLATE/`](./.github/ISSUE_TEMPLATE/)), and submissions validate against [`@monok-ui/registry-schema`](./packages/registry-schema/).
 - **AI-native distribution**: Ships [`@monok-ui/mcp`](./packages/mcp/), generated [`registry/llms.txt`](./registry/llms.txt), and Agent Skills ([`skills/monok-use`](./skills/monok-use/SKILL.md), [`skills/monok-author`](./skills/monok-author/SKILL.md)).
@@ -91,7 +91,7 @@ pnpm run verify        # Run all mechanical gates (notes, links, boundaries, con
 
 - [`AGENTS.md`](./AGENTS.md) — Concise standing orders, architectural invariants, runtime rules, and scope boundaries
 - [`.agents/notes/README.md`](./.agents/notes/README.md) — Lifecycle-encoded engineering decision memory (`proposed/`, `implemented/`, `rejected/`, `archived/`)
-- [`.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md`](./.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md) — Accepted architecture note and migration order
+- [`.agents/notes/implemented/architecture/2027-01-02-independent-styles-and-feature-components.md`](./.agents/notes/implemented/architecture/2027-01-02-independent-styles-and-feature-components.md) — Accepted architecture note and migration order
 - [`docs/defensive-patterns/README.md`](./docs/defensive-patterns/README.md) — Hard-won runtime, SSR, RN, and registry gotchas
 - [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) — Target architecture, current state, and migration order
 - [`docs/ADR-001-STYLING.md`](./docs/ADR-001-STYLING.md) — Historical styling ADR (with 2027-01-02 correction)
@@ -104,6 +104,6 @@ pnpm run verify        # Run all mechanical gates (notes, links, boundaries, con
 - [`examples/flagship-app.html`](./examples/flagship-app.html) — Sculpted Solid console with live `Crisp/Matte/Warm`, `Light/Dark`, and `LTR/RTL` switching
 - [`examples/marketplace-catalog.html`](./examples/marketplace-catalog.html) — Interactive Design Pack coexistence showcase
 - [`examples/apps/expo-rn-starter/README.md`](./examples/apps/expo-rn-starter/README.md) — Starter blueprint
-- [`docs/MIGRATION_AND_INTEGRATION.md`](./docs/MIGRATION_AND_INTEGRATION.md), [`docs/TESTING_AND_QUALITY_GATES.md`](./docs/TESTING_AND_QUALITY_GATES.md), [`docs/COMMUNITY_SUBMISSION_GUIDE.md`](./docs/COMMUNITY_SUBMISSION_GUIDE.md), [`docs/DESIGN_PACK_AUTHORING.md`](./docs/DESIGN_PACK_AUTHORING.md) & [`docs/PHYSICAL_DEVICE_CHECKLIST.md`](./docs/PHYSICAL_DEVICE_CHECKLIST.md) — Integration, quality gates, authoring, and graduation guides
+- [`docs/MIGRATION_AND_INTEGRATION.md`](./docs/MIGRATION_AND_INTEGRATION.md), [`docs/TESTING_AND_QUALITY_GATES.md`](./docs/TESTING_AND_QUALITY_GATES.md), [`docs/AUTHORING_WORKS.md`](./docs/AUTHORING_WORKS.md), [`docs/AUTHORING_WORKS.md`](./docs/AUTHORING_WORKS.md) & [`docs/PHYSICAL_DEVICE_CHECKLIST.md`](./docs/PHYSICAL_DEVICE_CHECKLIST.md) — Integration, quality gates, authoring, and graduation guides
 - [`examples/compiled-css-demo.html`](./examples/compiled-css-demo.html) — Live preview powered by `packages/styles/dist/monok.css`
 - [`design-explorations/index.html`](./design-explorations/index.html) — `Sculpted Solid` visual explorations (`Crisp · Family`, `Matte · Flighty`, `Warm · Airbnb`)

@@ -1,51 +1,16 @@
 ---
 name: monok-author
-description: Author a brand-new Monok UI marketplace component or Design Pack from scratch with zero-DOM @monok-ui/core behavior contracts, 3-tier scoped tokens, RTL logical CSS, forced-colors HCM, WCAG 2.1 AA contrast (0.04045 threshold), declarative monok.manifest.json, and all 7 mechanical verification gates.
+description: Author or update an independent Monok UI style or feature component across React, Vue, Angular, and React Native.
 ---
 
-# Monok UI — Component & Design Pack Authoring (`monok-author`)
+# Authoring Monok UI Works
 
-> **Notice (2027-01-02):** This skill describes the **existing** Design Pack and package model (`data-scope`/`data-part`, `--mk-<design>-*`). New works follow [independent styles and feature components](../../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md). This skill will be replaced after step 3 of that note (once GlowTile proves the package layout).
+Read [docs/AUTHORING_WORKS.md](../../docs/AUTHORING_WORKS.md) and [AGENTS.md](../../AGENTS.md) before creating or editing a work under `styles/` or `components/`.
 
-Use this workflow when authoring a new component (e.g. `@community/my-card`) or a new Design Pack for the Monok UI open component marketplace.
+## Workflow
 
-## Architectural Invariants (Must Hold)
-
-1. **Inward dependency flow only**: Never edit `@monok-ui/core` or `@monok-ui/tokens` to register a marketplace component or add a closed design-language union.
-2. **Zero-DOM `@monok-ui/core`**: Shared behavior contracts compile with `lib: ["ES2022"]` only — zero `window`, `document`, `HTMLElement`, framework imports, or visual fields.
-3. **Memoize projected arrays (incl. helper calls)**: `kernel.ts` `shallowValueEqual` compares 1-level array elements with `Object.is`. Any machine returning derived arrays (`days`, `cells`, `tokens`, `filteredItems`, `visibleNodes`, `columns`) — directly OR via helper functions (`build*`, `filter*`, `compute*`, `derive*`) — MUST memoize them with `cachedKey` (or closure `last*Key`) to prevent React 19 `useSyncExternalStore` update loops.
-4. **IME composition & finite-number safety**: Guard keyboard `Enter`/`Escape`/typeahead handlers with `isImeComposing(event)` (`isComposing || nativeEvent?.isComposing || keyCode === 229`), guard numeric math with `Number.isFinite(...)`, and prefix every React `.tsx` client module with `'use client';`.
-5. **Three-tier scoped tokens, RTL & Forced-Colors**: `--mk-app-*`, `--mk-<design>-*`, and `--mk-<design>-<component>-*` under `[data-mk-design="<design>"][data-mk-mode="light|dark"]`. Use CSS logical properties (`inset-inline-*`, `padding-inline`, `margin-inline-*`, `border-inline-*`, `text-align: start`) — including in inline React/Vue/Angular styles — ship `@media (forced-colors: active)` system-color fallbacks, and meet WCAG 2.1 AA `>= 4.5:1` (`0.04045` sRGB threshold). Compare Design Pack parity with `diffDesignPackTokens` from `@monok-ui/tokens`.
-6. **Native service boundary (shared `MonokNativeCore` modules)**:
-   - Attach `UIAlertController.presentationController?.delegate` *before* calling `present(...)` on iOS.
-   - Convert CSS `#RRGGBBAA` → Android `#AARRGGBB` in Kotlin theme payload parsers.
-   - Restrict URL schemes in `MonokMediaPreviewService` and `MonokShareService` strictly to `http`/`https`, and enforce `https:` + `*.domain` anti-spoof allowlists in `MonokLinkingService`.
-   - Default `localOnly: true` for sensitive writes in `MonokClipboardService` (Android 13 `EXTRA_IS_SENSITIVE`, iOS silent `hasStrings`), and never auto-retry lockout errors in `MonokBiometricService`.
-   - Release `NWPathMonitor` with `[weak self]` + `cancel()` in `MonokNetworkService`, use tag-based ref-counted leases in `MonokKeepAwakeService` and `MonokScreenSecurityService` (Android `FLAG_SECURE`, iOS `isCaptured`), treat resizable-window orientation locks as `preferenceOnly` in `MonokOrientationService`, query `MonokDeviceStateService` (`shouldThrottleMotion` / `shouldDisableOpticalBlur`), guard `locale.currency?.identifier` with `#available(macOS 13, iOS 16, *)` fallback to `currencyCode` in `MonokLocaleService`, and preserve the original baseline level in `MonokBrightnessService`.
-   - Never bundle private copies of `MonokNativeCore` inside visual components.
-   - Avoid deprecated `HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING` (call `view.performHapticFeedback(constant)`).
-   - Keep `MonokAppMetaService` pure stdlib/OS (`Bundle.main` / `PackageManager` with API 28 `longVersionCode`, API 30 `getInstallSourceInfo`, API 33 `PackageInfoFlags` guards — zero Play Core SDK), enable `UIDevice.current.isBatteryMonitoringEnabled` before reading `MonokBatteryService`, query `MonokDeviceInfoService` / `MonokAccessibilityService` (`fontScale >= 1.3`, `ANIMATOR_DURATION_SCALE == 0f`), subtract `navigationBars()` from API 30 `WindowInsets.Type.ime()` in `MonokKeyboardService`, keep `MonokPermissionStatusService` read-only (zero prompts/SDKs), validate hex with `/^[0-9a-fA-F]+$/` + exact `0.04045` threshold in `MonokContrastService`, reject Gregorian rollover dates in `MonokDateFormatService`, redact PII/secrets identically via `MonokPrivacyMaskService`, format humanized durations via `MonokDurationService`
-7. **MIT License & Supply-Chain Safety**: `"license": "MIT"`, safe relative paths, SHA-256 hashes for copied source files, and **zero** install scripts.
-8. **Scope boundary**: Do not author charting/data-viz engines or WYSIWYG rich-text editors as Monok marketplace items.
-
-## Authoring Checklist
-
-1. Reuse an existing `@monok-ui/core` contract when applicable; declare only the concrete `(framework × platform × renderer)` implementations actually built and tested.
-2. For Web Light DOM WC elements, never mutate framework-owned child DOM nodes while disconnected or inside `connectedCallback` (guards SSR/hydration).
-3. Keep `"sideEffects": ["**/*.css"]` on packages exporting styles.
-4. Author `monok.manifest.json` with `schemaVersion: "1"`, `license: "MIT"`, non-empty `ai` metadata (`summary`, `useWhen`, `avoidWhen`), and accurate `package.name`/`package.subpath`. Set `maturity` to `"experimental"` unless the component passed the acceptance suite in `packages/conformance` on that platform and is listed in `ACCEPTED` in `scripts/verify-registry-exports.ts`. When referencing workspace packages, use version ranges that match the versions in this repository. No package is published on npm yet.
-5. Validate with all 7 mechanical gates + dry-run install:
-   ```sh
-   monok validate ./monok.manifest.json
-   pnpm run build:registry
-   monok stats --json
-   pnpm run verify
-   monok add @scope/your-component --dry-run
-   ```
-   `monok add` accepts a full id or a short name; `--framework` and `--platform` are optional (framework comes from `monok.json` or `package.json`, platform defaults to the first supported target). `pnpm run verify` runs `verify-agent-notes`, `verify-md-links`, `verify-package-boundaries`, `verify-token-contrast`, `verify-registry-exports` (exports, version ranges, and `ACCEPTED` maturity rules), `verify-manifest-hashes`, and `verify-adapter-invariants`.
-
-## Reference Links
-- Architecture overview: [ARCHITECTURE.md](../../docs/ARCHITECTURE.md)
-- Defensive runtime patterns: [docs/defensive-patterns/README.md](../../docs/defensive-patterns/README.md)
-- Native architecture & Tahoe workflow: [docs/NATIVE_ARCHITECTURE.md](../../docs/NATIVE_ARCHITECTURE.md)
-- Example component: [manifest.json](../../components/waveform/manifest.json), [React implementation](../../components/waveform/src/react/waveform.tsx), and [Stylesheet](../../components/waveform/src/shared/waveform.css)
+1. Choose `styles/<id>/` (multi-component style) or `components/<id>/` (single feature component) with a unique lowercase kebab-case `prefix`.
+2. Author `SPEC.md`, `manifest.json` (`schemaVersion: "2"`, MIT license, `ai` metadata per component), and `package.json` (optional framework & `react-native-svg` peerDeps, `sideEffects: ["**/*.css"]`, `"build": "monok-build"`).
+3. Implement on React first (or React Native if native-backed), prefixing all CSS (`mk-<prefix>-*`, `--mk-<prefix>-*`), Angular tags (`<mk-<prefix>-*>`), and native symbols (`Monok<Prefix>*`).
+4. Use Lucide icons only, centralize English default text in `src/shared/`, use logical CSS properties for RTL, and share `@monok-ui/dom`'s `OverlayManager`.
+5. Run `pnpm run build`, `pnpm run build:registry`, `pnpm run typecheck`, `pnpm test`, and `pnpm run verify`.

@@ -2,7 +2,7 @@
 
 > **Open Catalog Philosophy**: Monok UI is an **open, sparsely-populated component marketplace**, not a closed monolithic component list. Components, Design Packs, and Platform Implementations evolve independently and declare per-target maturity (`Stable | Preview | Experimental | Native enhancement | Planned | N/A`).
 >
-> **Notice (2027-01-02):** The roadmap and prototype tables below reflect the earlier Design Pack model. Current architecture and migration order live in [independent styles and feature components](../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md).
+> **Notice (2027-01-02):** The roadmap and prototype tables below reflect the earlier Design Pack model. Current architecture and migration order live in [independent styles and feature components](../.agents/notes/implemented/architecture/2027-01-02-independent-styles-and-feature-components.md).
 >
 > **Explicitly Out of Scope**: Charts / data visualization engines, rich-text (WYSIWYG) editors, whole pages, and templates.
 
@@ -49,6 +49,6 @@ User requests submitted via the lightweight Marketplace Website sync directly to
 
 ## 4. What Is in the Registry
 
-`monok stats` counts the entries by kind, platform and maturity, and [`registry/index.json`](../registry/index.json) lists them. Helper functions, duplicates and the `@community` templates were removed on 2026-12-28. The [archived market proposal](../.agents/notes/archived/architecture/2026-12-28-collections-and-component-market.md) records the rules used then; new direction lives in [independent styles and feature components](../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md).
+`monok stats` counts the entries by kind, platform and maturity, and [`registry/index.json`](../registry/index.json) lists them. Helper functions, duplicates and the `@community` templates were removed on 2026-12-28. The [archived market proposal](../.agents/notes/archived/architecture/2026-12-28-collections-and-component-market.md) records the rules used then; new direction lives in [independent styles and feature components](../.agents/notes/implemented/architecture/2027-01-02-independent-styles-and-feature-components.md).
 
 See the OSS research benchmarks under [`docs/benchmarks/`](./benchmarks/), initial benchmark [`docs/research/2026-12-26-oss-component-libraries-benchmark.md`](./research/2026-12-26-oss-component-libraries-benchmark.md), stability policy in [`docs/ROADMAP_AND_STABILITY.md`](./ROADMAP_AND_STABILITY.md), and git-tracked issue log in [`.agents/issues/README.md`](../.agents/issues/README.md).

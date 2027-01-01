@@ -1,6 +1,6 @@
 # Monok UI — Registry Protocol, AI Ecosystem, Conformance & Packaging
 
-> Operational contracts keeping an open, MIT-licensed component marketplace trustworthy, upgradeable, and AI-native. This page describes the **current** registry and tooling; the accepted target model (one manifest per work, style-free component names, package-manager installs) is in [independent styles and feature components](../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md).
+> Operational contracts keeping an open, MIT-licensed component marketplace trustworthy, upgradeable, and AI-native. This page describes the **current** registry and tooling; the accepted target model (one manifest per work, style-free component names, package-manager installs) is in [independent styles and feature components](../.agents/notes/implemented/architecture/2027-01-02-independent-styles-and-feature-components.md).
 
 ---
 

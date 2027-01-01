@@ -2,7 +2,7 @@
 
 Welcome! **Monok UI** is a 100% MIT-licensed, open-source cross-platform component marketplace.
 
-> **Migration notice (2027-01-02):** The project owner accepted [independent styles and feature components](./.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md). Four feature components have moved to `components/`. Existing packages under `packages/` and `design-packs/` get fixes only and follow the existing `data-scope`/`data-part` and `--mk-<design>-*` rules until step 7. `packages/mp`, `packages/wc`, and `native/bridges/uni-native` have been removed. A new authoring guide replaces [`skills/monok-author/SKILL.md`](./skills/monok-author/SKILL.md) after step 3.
+> **Migration notice (2027-01-02):** The project owner accepted [independent styles and feature components](./.agents/notes/implemented/architecture/2027-01-02-independent-styles-and-feature-components.md). Four feature components have moved to `components/`. Existing packages under `packages/` and `design-packs/` get fixes only and follow the existing `data-scope`/`data-part` and `--mk-<design>-*` rules until step 7. `packages/mp`, `packages/wc`, and `native/bridges/uni-native` have been removed. A new authoring guide replaces [`skills/monok-author/SKILL.md`](./skills/monok-author/SKILL.md) after step 3.
 
 ## Before You Contribute
 

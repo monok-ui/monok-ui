@@ -2,7 +2,7 @@
 
 Monok UI is a 100% MIT-licensed, open-source component marketplace and runtime ecosystem targeting **React**, **Vue**, **Angular**, and **React Native**, backed by **AI Skills & MCP** discovery and authoring. **uni-app** and **Web Components** are put off; **HarmonyOS** is not a target.
 
-Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), the accepted architecture note [independent styles and feature components](.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md), and other active proposals in [.agents/notes/proposed/](.agents/notes/README.md) before changing `packages/` or defining new protocols. Read [docs/defensive-patterns/README.md](docs/defensive-patterns/README.md) before modifying state machines, controlled props, overlays, or native bridges.
+Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), the implemented architecture note [independent styles and feature components](.agents/notes/implemented/architecture/2027-01-02-independent-styles-and-feature-components.md), and active proposals in [.agents/notes/proposed/](.agents/notes/README.md) before changing `packages/` or defining new protocols. Read [docs/defensive-patterns/README.md](docs/defensive-patterns/README.md) before modifying state machines, controlled props, overlays, or native bridges.
 
 ## Architectural invariants
 
@@ -19,16 +19,13 @@ Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), the accepted architecture not
 - **Product scope boundary**: Charts / data visualization engines, rich-text (WYSIWYG) editors, **whole pages, and templates** are explicitly **out of scope**. A feature component is at most one section of a page; keep Monok containers cleanly composable with third-party chart/editor libraries. All other UI categories—foundational primitives, consumer mobile, AI/Agent UI, productivity SaaS, and creative motion—are in scope.
 - **AI-native metadata first**: Every work ships one manifest; a style's manifest lists its components, each with structured `ai` metadata (`summary`, `useWhen`, `avoidWhen`, `composition`) and supported platforms, so `@monok-ui/mcp`, `llms.txt`, and official `monok-*` Agent Skills can reliably discover, select, and author works.
 - **Lightweight Git-driven marketplace**: The independent marketplace website stays static/edge-deployed with zero custom database ops; user component requests route directly to GitHub Issues/Discussions, and submissions flow through GitHub PRs + automated CI verification.
-- **Platform order**: Target **React**, **Vue**, **Angular**, and **React Native** (minimum RN version rises from `0.73` to `0.79` for package `exports`; `packages/react-native` still declares `>=0.73.0` today). Start a work on one platform—React, or React Native when it depends on native code. Port it to the other platforms only after the project owner approves how it looks there.
+- **Platform order**: Target **React**, **Vue**, **Angular**, and **React Native** (minimum RN version `0.79` for package `exports`). Start a work on one platform—React, or React Native when it depends on native code. Port it to the other platforms only after the project owner approves how it looks there.
 - **Width, not device kind**: Adapt layout to width (window width for overlays, container width for parts inside a page), never to the kind of device. Touch or mouse only changes hit area sizes and hover effects.
 - **Lucide icons only**: Take icons from Lucide (`lucide-react`, `@lucide/vue`, `@lucide/angular`, `lucide-react-native`). Do not draw icons by hand as SVG paths, view shapes, or characters such as `▾` and `×`. SVG stays allowed for non-icon graphics (such as waveforms or glass refraction).
 - **English built-in text only**: Ship English built-in text only, kept in one place per work and replaceable through props. Keep right-to-left layout supported.
 
-## Migration (in progress)
+## Current checks
 
-Four feature components have moved to `components/{glow-tile,player-card,track-list,waveform}/` (each built by `monok-build` from `@monok-ui/build` with schema v2 `manifest.json`). The remaining components still live in `packages/{react,vue,angular,react-native}`, `packages/styles`, and `design-packs/`. `styles/` does not exist yet. Shared tools (`@monok-ui/adapters`, `@monok-ui/build`, document-stored `OverlayManager`, and `verify-works`) are in place. `packages/mp`, `packages/wc`, and `native/bridges/uni-native` have been removed.
-
-- Until step 7 of the [accepted note](.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md), those existing packages keep working, get fixes only, and follow the existing `data-scope`/`data-part` and `--mk-<design>-*` conventions.
 - **Checks until the redesign**: run `pnpm run build`, `pnpm run typecheck`, `pnpm test`, and `pnpm run verify` once per change. Skip browser suites, the install trial, picture comparisons, and the documentation site unless the project owner asks for them. Open problems and skipped checks are listed in [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md); add new ones there instead of chasing them.
 
 ## Code & runtime rules

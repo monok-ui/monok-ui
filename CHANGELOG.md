@@ -4,6 +4,13 @@ All notable changes to **Monok UI** are recorded here chronologically.
 
 ## Unreleased (2026-12-26)
 
+### Complete independent styles migration (steps 4, 5, and 7)
+- Moved Liquid Glass and Sculpted Solid into independent packages `styles/liquid-glass` and `styles/sculpted-solid` across React, Vue, Angular, and React Native with prefix isolation, Lucide icons, English-only messages, optional `Theme`, and per-component subpath exports; kept `styles/nocturne` and `styles/editorial` as unfinished source material without `package.json`/`manifest.json`.
+- Removed `packages/{react,vue,angular,react-native,styles}`, `design-packs/`, `registry/manifests/`, `registry/works/`, `scripts/copy-component-css.mjs`, `scripts/pack-platform.mjs`, legacy conformance tests, and unused `core`/`dom` exports (`machines/hotkeys.ts`, `connectButtonBehavior`, `connectAccordion`, `bindDialogDocumentEffects`, `connectSlider`, `connectPinInput`, `scrollWheelColumnToIndex`).
+- Moved `@monok/native-services` manifest to `native/manifest.json` so `monok add native-services` continues copying Swift/Kotlin sources.
+- Upgraded `registry/index.json` to schema v2 (works + nativeServices directly), updated `@monok-ui/cli` and `@monok-ui/mcp` (replacing `compare_design_packs` with `compare_styles`), updated browser harnesses to import `@monok-style/*` via `MONOK_DESIGN`, and added the Vite Angular linker plugin (`angular-linker-plugin.mjs`).
+- Fixed `--mk-solid-shadow-groove: undefined`, removed `MONOK_I18N` compatibility alias, moved the architecture note to `implemented/`, replaced old authoring guides with `docs/AUTHORING_WORKS.md`, and updated `docs/KNOWN_ISSUES.md` with measured Angular linker and CLI production bundle results.
+
 ### Remove unaccepted components and old website (part of step 7)
 - Removed all components outside the accepted set across `@monok-ui/{react,vue,angular,react-native}`, along with their exports, manifests, `behavior-contract` manifests, single-style manifests, `editorial-button` verification record, and tests.
 - Removed unused modules and exports from `@monok-ui/core` and `@monok-ui/dom`, and kept React Native `Tag` and `SegmentedControl` because the existing browser test suite still exercises them.
@@ -24,7 +31,7 @@ All notable changes to **Monok UI** are recorded here chronologically.
 - Added `scripts/verify-works.ts` (prefixes, cross-work imports, and hand-drawn icon checks) to `pnpm run verify`, with tests in `packages/conformance/src/verify-works.test.ts`, and removed hardcoded gate counts from docs and CI.
 
 ### Documentation aligned with independent styles and feature components
-- Updated `AGENTS.md`, `docs/`, `README.md`, `CONTRIBUTING.md`, `skills/*/SKILL.md`, and replaced Agent Notes to match the accepted [independent styles and feature components](.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md) architecture (step 1 of its section 11). Archived `2026-12-28-collections-and-component-market.md` under `.agents/notes/archived/architecture/`. No code moved yet.
+- Updated `AGENTS.md`, `docs/`, `README.md`, `CONTRIBUTING.md`, `skills/*/SKILL.md`, and replaced Agent Notes to match the accepted [independent styles and feature components](.agents/notes/implemented/architecture/2027-01-02-independent-styles-and-feature-components.md) architecture (step 1 of its section 11). Archived `2026-12-28-collections-and-component-market.md` under `.agents/notes/archived/architecture/`. No code moved yet.
 
 ### Cross-platform visual parity across Web, uni-app, and React Native
 - **Floating bars & `TabBar` alignment**: unified Sculpted Solid floating bars (`TabBar`, `Toolbar`, `NavigationBar`, `SearchField`) across Web, uni-app, and React Native to share the same `border` hairline, `shadow-card` elevation, and `action-soft` active pill / pressed tint (adding `barSelection?` on `NativeDesign` so Liquid Glass keeps its translucent `well` / `rowActive` fills). Added iconless capsule `TabBar` layout (horizontal row + inline badge) across Web, uni-app, and React Native so badges never overlap centered text when icons are omitted.
@@ -37,7 +44,7 @@ All notable changes to **Monok UI** are recorded here chronologically.
 ### Unified Market, package-only UI distribution, and multi-design media components
 - **No shadcn-style source copying for UI components**: promoted `PlayerCard`, `Waveform`, `TrackList`, and `GlowTile` out of `registry/sources/nocturne/` into `@monok-ui/react`, `@monok-ui/vue`, and `@monok-ui/angular` using standard `data-scope`/`data-part` markup, removed `registry/sources/`, and converted all 4 component manifests to `distribution: "package"`.
 - **Multi-design styles (`media.css`)**: added scoped styles for `PlayerCard`, `Waveform`, `TrackList`, and `GlowTile` in `@monok-ui/design-sculpted-solid`, `@monok-ui/design-liquid-glass`, and `@monok-ui/design-nocturne`, so the exact same component switches cleanly across all three Design Packs (plus `color-scheme: light / dark` in Nocturne).
-- **Architecture & docs**: recorded the unified Market + package-only distribution decision in [`.agents/notes/implemented/architecture/2027-01-01-unified-market-package-distribution-and-style-switching.md`](.agents/notes/implemented/architecture/2027-01-01-unified-market-package-distribution-and-style-switching.md) and updated `AGENTS.md`, `docs/ARCHITECTURE.md`, and `docs/COMMUNITY_SUBMISSION_GUIDE.md`.
+- **Architecture & docs**: recorded the unified Market + package-only distribution decision in [`.agents/notes/implemented/architecture/2027-01-01-unified-market-package-distribution-and-style-switching.md`](.agents/notes/implemented/architecture/2027-01-01-unified-market-package-distribution-and-style-switching.md) and updated `AGENTS.md`, `docs/ARCHITECTURE.md`, and `docs/AUTHORING_WORKS.md`.
 
 ### Sculpted Solid high-contrast (`forced-colors`), `color-scheme`, and Web Component fixes
 - **High-contrast rules in `core.css`**: added `@media (forced-colors: active)` rules directly to all 18 Sculpted Solid core stylesheets that previously relied on `a11y-webview.css` (`field`, `button`, `input`, `checkbox`, `switch`, `popup`, `select`, `menu`, `dialog`, `tabs`, `toast`, `value-controls`, `picker-controls`, `actions`, `feedback`, `chat`, `lists`, `overlay-components`), so `core.css` and per-component CSS imports work in Windows High Contrast Mode without importing the full `index.css`. Cleaned redundant/unused rules in `a11y-webview.css` and added `forced-color-adjust: none` on `Highlight`-filled states so text backplates do not cover the highlight.
@@ -323,7 +330,7 @@ Button, Input, Checkbox, Switch, Select, Combobox, DropdownMenu, Popover, Toolti
   - Aligned `packages/tokens/src/contrast.ts` sRGB threshold from `0.03928` to WCAG 2.1 `0.04045`.
   - Reused shared `copyTextToClipboard` inside React `CopyButton`.
 - **SSR-Safe Hooks, Viewport & RN Wizard**: Added `@monok-ui/core/viewport` (**53** subpaths), `@monok-ui/dom/media`, React/Vue `useMediaQuery`/`useReducedMotion`/`useColorScheme`/`useForcedColors`/`useClipboard`, and RN `Wizard`; refreshed `skills/monok-author/SKILL.md`.
-- **Helium Platforms & Authoring Guides**: `Editorial` reached **14** modules, `Liquid Glass` reached **13** optical modules, `@monok-ui/wc` reached **30 elements (36/36)**, `@monok-ui/mp` added `selection.ts` and reached **35 SFCs (11/11)**, and added `COMMUNITY_SUBMISSION_GUIDE.md` + `DESIGN_PACK_AUTHORING.md`.
+- **Helium Platforms & Authoring Guides**: `Editorial` reached **14** modules, `Liquid Glass` reached **13** optical modules, `@monok-ui/wc` reached **30 elements (36/36)**, `@monok-ui/mp` added `selection.ts` and reached **35 SFCs (11/11)**, and added `AUTHORING_WORKS.md` + `AUTHORING_WORKS.md`.
 - **Verified Totals**: **101 MIT manifests**, **231 target impls**, **219 verified exports**, **193 Vitest tests (35 files)**, **160 website checks**, **7 mechanical gates ALL PASS**.
 
 ### Waves 17–19 (`f2d16bd` / `6ef3c7e`)

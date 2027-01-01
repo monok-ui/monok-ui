@@ -1,6 +1,6 @@
 # Agent Note: Collections, and a Market of Components in Their Own Styles
 
-Status: archived — replaced by [independent styles and feature components](../../proposed/architecture/2027-01-02-independent-styles-and-feature-components.md)
+Status: archived — replaced by [independent styles and feature components](../../implemented/architecture/2027-01-02-independent-styles-and-feature-components.md)
 
 Builds on the [marketplace proposal](../../proposed/architecture/2026-12-26-open-component-marketplace-and-registry.md). It changes what we collect and how it is grouped. The registry, CLI and lockfile stay as described there.
 
@@ -60,7 +60,7 @@ Source, styles, examples, tests, description and pictures of a component are in 
 
 ### 8. Order of work
 
-1. Take [Nocturne](../../../../design-packs/nocturne/SPEC.md) through the whole path, ending inside an app that uses another library.
+1. Take [Nocturne](../../../../styles/nocturne/SPEC.md) through the whole path, ending inside an app that uses another library.
 2. Build the market page in the documentation site: search, filters by purpose, collection and platform, and a picture and live preview of each component.
 3. Clean up the registry. Remove helper functions and duplicates, and drop styles from names. Every removal is listed with its reason and confirmed first.
 4. Move to one folder per component.

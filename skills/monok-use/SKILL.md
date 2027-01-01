@@ -7,7 +7,7 @@ description: Discover, evaluate, plan, doctor, and safely install Monok UI marke
 
 Use this workflow whenever a user wants to find, compare, bootstrap, audit, or add UI components from the **Monok UI** open component marketplace.
 
-> **Notice (2027-01-02):** Today's CLI and MCP serve the existing registry. Under [independent styles and feature components](../../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md), **uni-app** and **Web Components** have been removed, and CLI, MCP, and this skill will be updated further in step 7.
+> **Notice (2027-01-02):** Today's CLI and MCP serve the existing registry. Under [independent styles and feature components](../../.agents/notes/implemented/architecture/2027-01-02-independent-styles-and-feature-components.md), **uni-app** and **Web Components** have been removed, and CLI, MCP, and this skill will be updated further in step 7.
 
 ## Non-Negotiable Rules
 

@@ -235,44 +235,6 @@ importers:
         specifier: ~5.8.3
         version: 5.8.3
 
-  design-packs/editorial:
-    dependencies:
-      '@monok-ui/tokens':
-        specifier: workspace:*
-        version: link:../../packages/tokens
-
-  design-packs/liquid-glass:
-    dependencies:
-      '@monok-ui/tokens':
-        specifier: workspace:*
-        version: link:../../packages/tokens
-    devDependencies:
-      '@monok-ui/build':
-        specifier: workspace:*
-        version: link:../../packages/build
-      esbuild:
-        specifier: ^0.28.2
-        version: 0.28.2
-
-  design-packs/nocturne:
-    devDependencies:
-      '@monok-ui/tokens':
-        specifier: workspace:*
-        version: link:../../packages/tokens
-
-  design-packs/sculpted-solid:
-    dependencies:
-      '@monok-ui/tokens':
-        specifier: workspace:*
-        version: link:../../packages/tokens
-    devDependencies:
-      '@monok-ui/build':
-        specifier: workspace:*
-        version: link:../../packages/build
-      postcss:
-        specifier: ^8.5.0
-        version: 8.5.35
-
   native/bridges/rn-native: {}
 
   packages/adapters:
@@ -312,40 +274,6 @@ importers:
         specifier: ~5.8.3
         version: 5.8.3
 
-  packages/angular:
-    dependencies:
-      '@angular/common':
-        specifier: '>=17.1.0'
-        version: 19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2)
-      '@angular/core':
-        specifier: '>=17.1.0'
-        version: 19.2.25(rxjs@7.8.2)(zone.js@0.15.1)
-      '@angular/forms':
-        specifier: '>=17.1.0'
-        version: 19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(@angular/platform-browser@19.2.25(@angular/common@19.2.25(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@19.2.25(rxjs@7.8.2)(zone.js@0.15.1)))(rxjs@7.8.2)
-      '@monok-ui/adapters':
-        specifier: workspace:*
-        version: link:../adapters
-      '@monok-ui/core':
-        specifier: workspace:*
-        version: link:../core
-      '@monok-ui/design-sculpted-solid':
-        specifier: workspace:*
-        version: link:../../design-packs/sculpted-solid
-      '@monok-ui/dom':
-        specifier: workspace:*
-        version: link:../dom
-      '@monok-ui/tokens':
-        specifier: workspace:*
-        version: link:../tokens
-    devDependencies:
-      '@angular/compiler-cli':
-        specifier: ^19.2.0
-        version: 19.2.25(@angular/compiler@19.2.25)(typescript@5.8.3)
-      typescript:
-        specifier: ~5.8.3
-        version: 5.8.3
-
   packages/build:
     dependencies:
       esbuild:
@@ -363,24 +291,9 @@ importers:
       '@monok-ui/adapters':
         specifier: workspace:*
         version: link:../adapters
-      '@monok-ui/angular':
-        specifier: workspace:*
-        version: link:../angular
       '@monok-ui/core':
         specifier: workspace:*
         version: link:../core
-      '@monok-ui/design-editorial':
-        specifier: workspace:*
-        version: link:../../design-packs/editorial
-      '@monok-ui/design-liquid-glass':
-        specifier: workspace:*
-        version: link:../../design-packs/liquid-glass
-      '@monok-ui/design-nocturne':
-        specifier: workspace:*
-        version: link:../../design-packs/nocturne
-      '@monok-ui/design-sculpted-solid':
-        specifier: workspace:*
-        version: link:../../design-packs/sculpted-solid
       '@monok-ui/dom':
         specifier: workspace:*
         version: link:../dom
@@ -393,27 +306,15 @@ importers:
       '@monok-ui/player-card':
         specifier: workspace:*
         version: link:../../components/player-card
-      '@monok-ui/react':
-        specifier: workspace:*
-        version: link:../react
-      '@monok-ui/react-native':
-        specifier: workspace:*
-        version: link:../react-native
       '@monok-ui/sculpted-solid':
         specifier: workspace:*
         version: link:../../styles/sculpted-solid
-      '@monok-ui/styles':
-        specifier: workspace:*
-        version: link:../styles
       '@monok-ui/tokens':
         specifier: workspace:*
         version: link:../tokens
       '@monok-ui/track-list':
         specifier: workspace:*
         version: link:../../components/track-list
-      '@monok-ui/vue':
-        specifier: workspace:*
-        version: link:../vue
       '@monok-ui/waveform':
         specifier: workspace:*
         version: link:../../components/waveform
@@ -454,81 +355,9 @@ importers:
         specifier: workspace:*
         version: link:../registry-schema
 
-  packages/react:
-    dependencies:
-      '@monok-ui/adapters':
-        specifier: workspace:*
-        version: link:../adapters
-      '@monok-ui/core':
-        specifier: workspace:*
-        version: link:../core
-      '@monok-ui/design-sculpted-solid':
-        specifier: workspace:*
-        version: link:../../design-packs/sculpted-solid
-      '@monok-ui/dom':
-        specifier: workspace:*
-        version: link:../dom
-      '@monok-ui/tokens':
-        specifier: workspace:*
-        version: link:../tokens
-      react:
-        specifier: '>=18.0.0'
-        version: 19.3.1
-      react-dom:
-        specifier: '>=18.0.0'
-        version: 19.3.1(react@19.3.1)
-
-  packages/react-native:
-    dependencies:
-      '@monok-ui/adapters':
-        specifier: workspace:*
-        version: link:../adapters
-      '@monok-ui/core':
-        specifier: workspace:*
-        version: link:../core
-      '@monok-ui/styles':
-        specifier: workspace:*
-        version: link:../styles
-      '@monok-ui/tokens':
-        specifier: workspace:*
-        version: link:../tokens
-      react:
-        specifier: '>=18.0.0'
-        version: 19.3.1
-      react-native:
-        specifier: '>=0.73.0'
-        version: 0.89.1(@babel/core@7.29.21)(@types/react@19.3.4)(react@19.3.1)
-
   packages/registry-schema: {}
 
-  packages/styles:
-    dependencies:
-      '@monok-ui/design-sculpted-solid':
-        specifier: workspace:*
-        version: link:../../design-packs/sculpted-solid
-
   packages/tokens: {}
-
-  packages/vue:
-    dependencies:
-      '@monok-ui/adapters':
-        specifier: workspace:*
-        version: link:../adapters
-      '@monok-ui/core':
-        specifier: workspace:*
-        version: link:../core
-      '@monok-ui/design-sculpted-solid':
-        specifier: workspace:*
-        version: link:../../design-packs/sculpted-solid
-      '@monok-ui/dom':
-        specifier: workspace:*
-        version: link:../dom
-      '@monok-ui/tokens':
-        specifier: workspace:*
-        version: link:../tokens
-      vue:
-        specifier: '>=3.5.0'
-        version: 3.5.48(typescript@5.9.3)
 
   styles/liquid-glass:
     dependencies:

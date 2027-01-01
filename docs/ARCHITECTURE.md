@@ -1,6 +1,6 @@
 # Monok UI — Architecture
 
-Monok UI is a 100% MIT-licensed, open-source component marketplace and runtime ecosystem. The project owner accepted a new architecture on 2027-01-02; the full rationale, trade-offs, and rules live in [independent styles and feature components](../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md). This page summarizes the target architecture and states clearly where the code stands today.
+Monok UI is a 100% MIT-licensed, open-source component marketplace and runtime ecosystem. The project owner accepted a new architecture on 2027-01-02; the full rationale, trade-offs, and rules live in [independent styles and feature components](../.agents/notes/implemented/architecture/2027-01-02-independent-styles-and-feature-components.md). This page summarizes the target architecture and states clearly where the code stands today.
 
 **Scope boundary**: Charts / data visualization engines, rich-text (WYSIWYG) editors, whole pages, and templates are out of scope. A feature component is at most one section of a page.
 
@@ -98,7 +98,7 @@ Four feature components have moved to `components/`. The rest of the repository 
 - Existing tooling: `packages/{core,dom,adapters,build,tokens,registry-schema,cli,mcp,conformance}/` and `native/{ios,android,bridges/rn-native}/`
 - Not created yet: `styles/`.
 
-The migration follows section 11 of the [accepted note](../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md):
+The migration follows section 11 of the [accepted note](../.agents/notes/implemented/architecture/2027-01-02-independent-styles-and-feature-components.md):
 
 1. Update `AGENTS.md`, `docs/`, and the replaced notes.
 2. Prepare the tools: `OverlayManager` on `document`, `adapters`, build package, and gates for prefixes, cross-work imports, and icons.

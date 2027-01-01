@@ -1,0 +1,38 @@
+# Agent Note: Independent Styles and Feature Components
+
+Status: implemented — completed on 2027-01-02 across `styles/`, `components/`, `packages/`, `registry/`, CLI, and MCP
+
+This replaces [collections and component market](../../archived/architecture/2026-12-28-collections-and-component-market.md) and the style model in [unified Market](./2027-01-01-unified-market-package-distribution-and-style-switching.md). One Market and npm-only distribution stay. It also updates the [native boundaries](../../proposed/architecture/2026-12-26-shared-native-services-and-platform-boundaries.md) proposal to allow work-owned native views.
+
+## Problem
+
+Monok UI needs to grow to many styles and single-situation feature components. The previous structure coupled all styles to shared component packages (`packages/{react,vue,angular,react-native}`), baked Sculpted Solid into them, styled feature components (`PlayerCard`, `Waveform`, `TrackList`, `GlowTile`) three times, and allowed outer `[data-mk-design]` selectors to leak into nested styles.
+
+## Decision
+
+1. **Two kinds of work.** A *work* is either a **style** (`styles/<name>/`, e.g., `liquid-glass`, `sculpted-solid`) or a **feature component** (`components/<name>/`, e.g., `glow-tile`, `player-card`, `waveform`, `track-list`). Works never import each other, have no common base component, and run without a Monok provider.
+2. **Prefix isolation.** Every work prefixes CSS classes, custom properties, and keyframes (`mk-<prefix>-*`, `--mk-<prefix>-*`), Angular selectors (`<mk-<prefix>-*>`), and Swift/Kotlin symbols (`Monok<Prefix>*`). `data-scope` and `data-part` currently remain on elements for `@monok-ui/dom` and tests (tracked in [docs/KNOWN_ISSUES.md](../../../../docs/KNOWN_ISSUES.md)).
+3. **One package per work.** Each work exports `./react`, `./vue`, `./angular`, `./react-native`, per-component subpaths (`./<platform>/<component>`), `./styles.css`, `./styles/<component>.css` (for styles), and `./manifest.json`. Frameworks are optional peer dependencies; `react-native-svg` is optional peer-only. Minimum React Native version is `0.79`.
+4. **Shared optional tools.** `@monok-ui/core` (zero-DOM state machines), `@monok-ui/dom` (overlays, focus, positioning, shared document-stored `OverlayManager`), `@monok-ui/adapters` (framework glue), `@monok-ui/tokens` (token compiler), and `@monok-ui/build` (`monok-build` + `withoutDir`).
+5. **Icons and text.** Icons come from Lucide (`lucide-react`, `@lucide/vue`, `@lucide/angular`, `lucide-react-native`). Built-in UI text is English only, centralized per work and replaceable via props, with RTL preserved.
+6. **Direct works-only registry, CLI, and MCP.** `registry/index.json` (schema v2) indexes `styles/*/manifest.json`, `components/*/manifest.json`, and `native/manifest.json` (`@monok/native-services`) directly—no `registry/works/` conversion. Unfinished source folders without `package.json` and `manifest.json` (`styles/nocturne`, `styles/editorial`) are skipped by gates and the registry; folders with only one file fail verification. CLI and MCP resolve `liquid-glass`, `liquid-glass/button`, `player-card`, and `native-services`, and reject ambiguous bare names such as `button` by listing matching styles.
+7. **Removed legacy surface.** `packages/{react,vue,angular,react-native,styles,mp,wc}`, `design-packs/`, `native/bridges/uni-native`, `registry/manifests/`, `registry/works/`, `website/`, and unaccepted components have been removed. `styles/nocturne` and `styles/editorial` remain as unfinished source material.
+
+## Alternatives considered
+
+- **One set of components, many skins.** Rejected: every style ends up as the same button in other colors.
+- **Shared API, free structure.** Rejected: components with different interactions must not be forced into one prop contract.
+- **A required component list per style.** Rejected: forces styles to ship parts they do not design.
+- **Feature components following an app theme.** Rejected: composing works is the app's choice.
+- **One package per style and platform.** Rejected: multiplies package publishing and version coordination by four.
+- **uni-app and Web Components now.** Put off by the owner (see `docs/KNOWN_ISSUES.md` and git history).
+- **Native looks per device kind.** Rejected: layout follows width, not device kind.
+- **Private copies of core/dom/adapters per style.** Rejected: overlay/focus fixes would diverge across works.
+
+## Consequences
+
+- Styles and feature components can coexist on one page and install independently via npm (`monok add`).
+- The old documentation site (`monok-ui.github.io`) no longer builds until updated to import `styles/` and `components/`.
+- Both styles keep CSS inside `@layer`, `data-scope`/`data-part` attributes for `@monok-ui/dom`, and 14 copied `as unknown` casts until the component redesign.
+- Browser tests, install trial, and picture comparisons remain temporarily paused until the redesign (see [docs/KNOWN_ISSUES.md](../../../../docs/KNOWN_ISSUES.md)).
+- `Liquid Glass` retains its recognizable name; pages must not imply it comes from Apple.

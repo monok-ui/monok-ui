@@ -2,7 +2,7 @@
 
 Status: implemented — unified Components and Market into one package-based Market with global Design Style switching
 
-One Market and npm-only distribution still hold. The style model below (one shared component restyled by many Design Packs, with no feature components) is being replaced by [independent styles and feature components](../../proposed/architecture/2027-01-02-independent-styles-and-feature-components.md). The code follows the old model until that migration ends.
+One Market and npm-only distribution still hold. The style model below (one shared component restyled by many Design Packs, with no feature components) is being replaced by [independent styles and feature components](../../implemented/architecture/2027-01-02-independent-styles-and-feature-components.md). The code follows the old model until that migration ends.
 
 ## Problem
 

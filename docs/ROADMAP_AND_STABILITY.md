@@ -23,7 +23,7 @@ experimental  ->  preview  ->  stable  ->  deprecated
 
 Run `monok stats` for current artifact, target, and maturity counts (see [`registry/index.json`](../registry/index.json)). No package is published on npm yet, and no target is `stable` today.
 
-Accepted `preview` components and platforms are defined by the `ACCEPTED` list in [`scripts/verify-registry-exports.ts`](../scripts/verify-registry-exports.ts). Everything else is `experimental`, including Design Packs and `@monok/native-services`. **uni-app** and **Web Components** are paused and removed under [independent styles and feature components](../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md).
+Accepted `preview` components and platforms are defined by the `ACCEPTED` list in [`scripts/verify-registry-exports.ts`](../scripts/verify-registry-exports.ts). Everything else is `experimental`, including Design Packs and `@monok/native-services`. **uni-app** and **Web Components** are paused and removed under [independent styles and feature components](../.agents/notes/implemented/architecture/2027-01-02-independent-styles-and-feature-components.md).
 
 | Platform / Runtime | Package / Location | Current State | Verified Today | Pending for `stable` |
 | :--- | :--- | :--- | :--- | :--- |
@@ -60,8 +60,8 @@ Monok UI remains strictly focused on:
 - Execute live `dir="rtl"`, `prefers-reduced-motion`, `prefers-reduced-transparency`, Windows `forced-colors: active`, and CJK IME composition checks across all interactive primitives.
 
 ### Milestone D — Community Ecosystem & Governance
-- Grow external `@community/*` submissions following [Community Submission Guide](./COMMUNITY_SUBMISSION_GUIDE.md).
-- Expand independent Design Pack authoring using [Design Pack Authoring](./DESIGN_PACK_AUTHORING.md) and `diffDesignPackTokens` tooling.
+- Grow external `@community/*` submissions following [Community Submission Guide](./AUTHORING_WORKS.md).
+- Expand independent Design Pack authoring using [Design Pack Authoring](./AUTHORING_WORKS.md) and `diffDesignPackTokens` tooling.
 - Publish packages to npm once ready (no package is on npm yet) and establish automated `monok stats` and manifest hash reporting in PR checks.
 
 ## Related Documentation
@@ -70,5 +70,5 @@ Monok UI remains strictly focused on:
 - [Testing & Quality Gates](./TESTING_AND_QUALITY_GATES.md)
 - [Physical Device Checklist](./PHYSICAL_DEVICE_CHECKLIST.md)
 - [Native Architecture](./NATIVE_ARCHITECTURE.md)
-- [Community Submission Guide](./COMMUNITY_SUBMISSION_GUIDE.md)
-- [Design Pack Authoring](./DESIGN_PACK_AUTHORING.md)
+- [Community Submission Guide](./AUTHORING_WORKS.md)
+- [Design Pack Authoring](./AUTHORING_WORKS.md)

@@ -1,6 +1,6 @@
 # Monok UI — Shared Native Services & Platform Boundaries (RN)
 
-> **Update (2027-01-02):** Per [independent styles and feature components](../.agents/notes/proposed/architecture/2027-01-02-independent-styles-and-feature-components.md), shared system services in `native/` stay single-owner, works may now add their own prefixed Swift/Kotlin **native views** for React Native, and **uni-app** (including `native/bridges/uni-native`) has been removed.
+> **Update (2027-01-02):** Per [independent styles and feature components](../.agents/notes/implemented/architecture/2027-01-02-independent-styles-and-feature-components.md), shared system services in `native/` stay single-owner, works may now add their own prefixed Swift/Kotlin **native views** for React Native, and **uni-app** (including `native/bridges/uni-native`) has been removed.
 >
 > **Core Distinction**: Separate **data-driven OS services & system presenters** (shareable in pure Swift/Kotlin) from **arbitrary-children overlay containers** (`<Sheet><PaymentForm /></Sheet>`), which belong to each platform's own rendering tree.
 
