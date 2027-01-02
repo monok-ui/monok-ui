@@ -11,6 +11,7 @@
 
 ```text
 styles/
+  cozy-island/          @monok-ui/cozy-island (prefix: island, 43 components, React only)
   liquid-glass/         @monok-ui/liquid-glass (prefix: glass, 23 components, React only)
   sculpted-solid/       @monok-ui/sculpted-solid (prefix: solid, 62 components)
   nocturne/             unfinished source material (no package.json or manifest.json)

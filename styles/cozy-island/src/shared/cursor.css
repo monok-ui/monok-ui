@@ -1,0 +1,93 @@
+/* Cursor images: default is a solid arrow with a thick stroke and rounded corners — classic
+   7-vertex pointer silhouette. Every corner is rounded, filled and stroked in one closed path,
+   with stroke near 15% of shape width: thick dark outline around a small light core, blunt tip.
+   Edges use L (line) and corners use Q (quadratic curve): chaining Q directly from one corner
+   exit to the next entry bows long edges by ~1px, most visibly on the left edge.
+   The arrow is mirror-symmetric across a diagonal axis through the tip at 28.86° from vertical:
+   only vertices 1–4 are defined and 5–7 are mirrored, so 1→2 = 1→7 (19.12 each) and
+   2→3 = 6→7 (6.35 each) hold automatically. Left edge leans 1.8 right for a hand-drawn feel.
+   Note the axis is not vertical: both long edges are ~19 units on a 32-wide canvas, so mirroring
+   vertically would push the left edge into negative x outside the canvas.
+   Silhouette scale 1.12: stroke included covers 75% of canvas height (1.36 gave 89%, too full).
+   Scaling applies only to base vertices, not TILT or the 1.2 manual offset, so re-measure axis
+   angle and all 4 edge lengths instead of scaling proportionally. Stroke stays fixed at 2.75,
+   raising stroke-to-width ratio from 13.1% to 15.4% — keeps the smaller cursor crisp, but it is
+   the lower bound of legibility; going smaller eats the inner core.
+   raindrop keeps its original geometric droplet.
+   All inline SVG, no external image assets. */
+/* ============ Image and hotspot definitions (shared below; edit only here) ============ */
+.mk-island-cursor {
+  /* default: thick-stroked rounded arrow, 32×32, tip at 8 5 */
+  /* monok-graphic: the picture of the mouse pointer */
+  --mk-island-cursor-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M8.5 7.9L9.7 21.1Q10.0 23.8 11.6 21.6L13.1 19.8Q13.8 18.8 14.4 19.9L17.0 24.7Q17.8 26.1 19.2 25.3L19.6 25.1Q21.0 24.3 20.2 22.9L17.6 18.1Q17.0 17.1 18.2 17.0L20.5 16.7Q23.3 16.5 21.1 14.8L10.6 6.7Q8.2 4.8 8.5 7.9Z' fill='%23fff7e6' stroke='%23794f27' stroke-width='2.75' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+  --mk-island-cursor-hotspot: 8 5;
+  /* Selection: warm yellow fill + dark text. Text color must be explicit — default #794f27 on
+       this fill is only 4.25:1 (fails body AA); #2b2620 is 8.97:1 and passes WCAG AAA. */
+  --mk-island-selection-bg: #e9c46a;
+  --mk-island-selection-fg: #2b2620;
+}
+/* raindrop: blue droplet, 32×32, tip at 16 6 */
+.mk-island-cursor--raindrop {
+  /* monok-graphic: the picture of the mouse pointer */
+  --mk-island-cursor-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 6s-9 12-9 16a9 9 0 0 0 18 0c0-4-9-16-9-16z' fill='%2374ccff' stroke='%232e86ab' stroke-width='1.5'/%3E%3Cellipse cx='12.5' cy='19' rx='2' ry='3.2' fill='%23dff4ff' transform='rotate(-18 12.5 19)'/%3E%3C/svg%3E");
+  --mk-island-cursor-hotspot: 16 6;
+  /* Reset selection to system defaults. Must override here: raindrop is often nested in default,
+       so ::selection set only on default would tint nested raindrop too. */
+  --mk-island-selection-bg: Highlight;
+  --mk-island-selection-fg: HighlightText;
+}
+/* Selection in every Cursor uses these two vars — custom properties resolve to the nearest
+   Cursor ancestor, so nested inner Cursors win automatically without !important. */
+.mk-island-cursor ::selection {
+  background: var(--mk-island-selection-bg);
+  color: var(--mk-island-selection-fg);
+}
+/* ============ force mode (default): overrides all descendants ============ */
+.mk-island-cursor--force,
+.mk-island-cursor--force * {
+  cursor: var(--mk-island-cursor-img) var(--mk-island-cursor-hotspot), default !important;
+}
+/* ============ scoped mode: preserves interactive semantics ============
+   Note: when a scoped Cursor sits inside a force Cursor, outer .mk-island-cursor--force *
+   overrides with !important; the rules below use double classes + !important to win. */
+/* Container itself: custom cursor (double class raises specificity (0,2,0) > ancestor (0,1,1)) */
+.mk-island-cursor.mk-island-cursor--scoped {
+  cursor: var(--mk-island-cursor-img) var(--mk-island-cursor-hotspot), default !important;
+}
+/* Regular descendants in scoped: restore browser default (prevents ancestor force override) */
+.mk-island-cursor--scoped *,
+.mk-island-cursor.mk-island-cursor--scoped * {
+  cursor: auto !important;
+}
+/* Explicitly restore pointer on interactive elements */
+.mk-island-cursor--scoped a[href],
+.mk-island-cursor--scoped button,
+.mk-island-cursor--scoped [role='button'],
+.mk-island-cursor--scoped [role='link'],
+.mk-island-cursor--scoped label[for],
+.mk-island-cursor--scoped select,
+.mk-island-cursor--scoped summary,
+.mk-island-cursor--scoped input[type='button'],
+.mk-island-cursor--scoped input[type='submit'],
+.mk-island-cursor--scoped input[type='reset'],
+.mk-island-cursor--scoped input[type='checkbox'],
+.mk-island-cursor--scoped input[type='radio'],
+.mk-island-cursor--scoped [data-cursor='pointer'] {
+  cursor: pointer !important;
+}
+/* Keep text cursor on text inputs */
+.mk-island-cursor--scoped input[type='text'],
+.mk-island-cursor--scoped input[type='search'],
+.mk-island-cursor--scoped input[type='email'],
+.mk-island-cursor--scoped input[type='password'],
+.mk-island-cursor--scoped input[type='number'],
+.mk-island-cursor--scoped input[type='tel'],
+.mk-island-cursor--scoped input[type='url'],
+.mk-island-cursor--scoped textarea {
+  cursor: text !important;
+}
+/* Disabled state takes precedence */
+.mk-island-cursor--scoped [disabled],
+.mk-island-cursor--scoped [aria-disabled='true'] {
+  cursor: not-allowed !important;
+}

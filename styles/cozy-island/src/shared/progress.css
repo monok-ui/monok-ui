@@ -1,0 +1,117 @@
+/* Progress
+   Outlined style: dotted track + 2px solid border; fill uses a vertical mint gradient.
+   tone=yellow/green/brown switches preset solid colors; variant / color override both inline. */
+/* Tokens (avoid importing variables.less in module CSS) */
+/* Root */
+.mk-island-progress {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  font-family: inherit;
+  line-height: 1;
+  user-select: none;
+  vertical-align: middle;
+  width: 100%;
+}
+.mk-island-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.mk-island-progress-info {
+  font-weight: 700;
+  color: var(--mk-island-text-body);
+  white-space: nowrap;
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+}
+.mk-island-progress-info.mk-island-progress-right {
+  min-width: 44px;
+  text-align: end;
+}
+/* Track
+   A solid border replaces the old inset groove: inset shadows barely read on light
+   backgrounds, while a border defines the track on any surface. Only the small dot layer
+   remains (the 28px large-dot layer was dropped because it looked cluttered inside a border).
+   Dot radius rose from 1px to 1.5px: the 2px border takes 4px from the height (10px left in
+   the 14px size), making the original dots look too small and sparse.
+   Color rgba(196,184,158,0.1), 14px grid, and 7px offset are unchanged.
+   background-origin defaults to padding-box, so dots start inside the border. */
+.mk-island-progress-track {
+  position: relative;
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  background: radial-gradient(circle, var(--mk-island-wallpaper-speck) 1.5px, transparent 1.5px) 7px 7px / 14px 14px, var(--mk-island-surface-base);
+  border: 2px solid var(--mk-island-progress-border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.mk-island-progress-track.mk-island-progress-size-small {
+  height: 14px;
+}
+.mk-island-progress-track.mk-island-progress-size-middle {
+  height: 24px;
+}
+.mk-island-progress-track.mk-island-progress-size-large {
+  height: 32px;
+}
+/* Fill (current progress)
+   Default vertical gradient + top inset highlight; tone classes switch to preset solid
+   colors; variant / color override background-image inline with higher priority. */
+.mk-island-progress-fill {
+  color: var(--mk-island-text-on-accent);
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  bottom: 0;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--mk-island-accent-hover), var(--mk-island-accent) 60%, var(--mk-island-progress-base));
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45);
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+.mk-island-progress-fill.mk-island-progress-no-transition {
+  transition: none;
+}
+/* 100% complete: brightened so it reads as arrived rather than still loading.
+   Keyed off aria-valuenow on the root element; no component logic changes needed. */
+.mk-island-progress[aria-valuenow='100'] .mk-island-progress-fill {
+  background: linear-gradient(180deg, var(--mk-island-progress-teal-top), var(--mk-island-accent-hover));
+}
+/* Preset colors: yellow/green/brown/pink are exact solid colors; each brightens at 100%. */
+.mk-island-progress-fill.mk-island-progress-tone-yellow {
+  background: var(--mk-island-progress-yellow);
+}
+.mk-island-progress[aria-valuenow='100'] .mk-island-progress-fill.mk-island-progress-tone-yellow {
+  background: linear-gradient(180deg, var(--mk-island-progress-yellow-top), var(--mk-island-progress-yellow-bottom));
+}
+.mk-island-progress-fill.mk-island-progress-tone-green {
+  background: var(--mk-island-progress-green);
+}
+.mk-island-progress[aria-valuenow='100'] .mk-island-progress-fill.mk-island-progress-tone-green {
+  background: linear-gradient(180deg, var(--mk-island-progress-green-top), var(--mk-island-progress-green-bottom));
+}
+.mk-island-progress-fill.mk-island-progress-tone-brown {
+  background: var(--mk-island-progress-brown);
+}
+.mk-island-progress[aria-valuenow='100'] .mk-island-progress-fill.mk-island-progress-tone-brown {
+  background: linear-gradient(180deg, var(--mk-island-progress-brown-top), var(--mk-island-progress-brown-bottom));
+}
+.mk-island-progress-fill.mk-island-progress-tone-pink {
+  background: var(--mk-island-progress-pink);
+}
+.mk-island-progress[aria-valuenow='100'] .mk-island-progress-fill.mk-island-progress-tone-pink {
+  background: linear-gradient(180deg, var(--mk-island-progress-pink-top), var(--mk-island-progress-pink-bottom));
+}
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .mk-island-progress-fill {
+    transition: none;
+  }
+}

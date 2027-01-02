@@ -1,0 +1,241 @@
+/* UptimeBar */
+.mk-island-uptime-bar {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  font-family: var(--mk-island-font-family);
+  color: var(--mk-island-text-body);
+}
+.mk-island-uptime-bar-track-wrap {
+  position: relative;
+  width: 100%;
+}
+.mk-island-uptime-bar-track {
+  display: grid;
+  grid-template-columns: repeat(var(--mk-island-uptime-count), minmax(0, 1fr));
+  width: 100%;
+  column-gap: min(var(--mk-island-uptime-gap), calc(40% / var(--mk-island-uptime-count)));
+}
+.mk-island-uptime-bar-size-small {
+  height: 20px;
+  --mk-island-uptime-gap: 2px;
+}
+.mk-island-uptime-bar-size-middle {
+  height: 28px;
+  --mk-island-uptime-gap: 3px;
+}
+.mk-island-uptime-bar-size-large {
+  height: 36px;
+  --mk-island-uptime-gap: 4px;
+}
+.mk-island-uptime-bar-bar {
+  position: relative;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 999px;
+  background: var(--mk-island-uptime-bar-color, var(--mk-island-indicator));
+  cursor: default;
+  outline: none;
+  transform-origin: center bottom;
+  transition: transform 0.18s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.18s cubic-bezier(0.4, 0, 0.2, 1), filter 0.18s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mk-island-uptime-bar-bar:hover,
+.mk-island-uptime-bar-bar.mk-island-uptime-bar-bar-active {
+  transform: scaleY(1.14);
+  filter: brightness(1.06);
+  z-index: 1;
+}
+.mk-island-uptime-bar-bar:focus-visible {
+  outline: 2px solid var(--mk-island-focus-ring);
+  outline-offset: 2px;
+  transform: scaleY(1.14);
+  z-index: 2;
+}
+.mk-island-uptime-bar-clickable {
+  cursor: pointer;
+}
+.mk-island-uptime-bar-clickable:active {
+  transform: scaleY(0.96);
+}
+.mk-island-uptime-bar-animated {
+  /* Keeping the end frame overrides transform on hover, focus, and active states. */
+  animation: mk-island-uptime-rise 0.3s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  animation-delay: var(--mk-island-uptime-delay, 0ms);
+}
+@keyframes mk-island-uptime-rise {
+  from {
+    opacity: 0;
+    transform: scaleY(0.35);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+/* Status colors (semantic theme tokens) */
+.mk-island-uptime-bar-status-operational {
+  --mk-island-uptime-bar-color: var(--mk-island-success-color);
+}
+.mk-island-uptime-bar-status-operational:hover,
+.mk-island-uptime-bar-status-operational.mk-island-uptime-bar-bar-active {
+  --mk-island-uptime-bar-color: var(--mk-island-success-color-hover);
+}
+.mk-island-uptime-bar-status-degraded {
+  --mk-island-uptime-bar-color: var(--mk-island-warning-color);
+}
+.mk-island-uptime-bar-status-degraded:hover,
+.mk-island-uptime-bar-status-degraded.mk-island-uptime-bar-bar-active {
+  --mk-island-uptime-bar-color: var(--mk-island-warning-color-hover);
+}
+.mk-island-uptime-bar-status-outage {
+  --mk-island-uptime-bar-color: var(--mk-island-error-color);
+}
+.mk-island-uptime-bar-status-outage:hover,
+.mk-island-uptime-bar-status-outage.mk-island-uptime-bar-bar-active {
+  --mk-island-uptime-bar-color: var(--mk-island-error-color-hover);
+}
+.mk-island-uptime-bar-status-maintenance {
+  --mk-island-uptime-bar-color: var(--mk-island-primary-color);
+}
+.mk-island-uptime-bar-status-maintenance:hover,
+.mk-island-uptime-bar-status-maintenance.mk-island-uptime-bar-bar-active {
+  --mk-island-uptime-bar-color: var(--mk-island-primary-color-hover);
+}
+.mk-island-uptime-bar-status-unknown {
+  --mk-island-uptime-bar-color: var(--mk-island-indicator);
+}
+.mk-island-uptime-bar-status-unknown:hover,
+.mk-island-uptime-bar-status-unknown.mk-island-uptime-bar-bar-active {
+  --mk-island-uptime-bar-color: var(--mk-island-border-control);
+}
+/* Floating Tooltip */
+.mk-island-uptime-bar-tooltip {
+  position: absolute;
+  z-index: 50;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(260px, 100%);
+  overflow-wrap: anywhere;
+  padding: 8px 12px;
+  background: var(--mk-island-tooltip-bg, var(--mk-island-bg-surface));
+  border: 2px solid var(--mk-island-tooltip-border, var(--mk-island-border-control));
+  border-radius: 16px;
+  box-shadow: 0 4px 14px 0 var(--mk-island-shadow-raised);
+  color: var(--mk-island-text-body);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  animation: mk-island-uptime-tip-in 0.16s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.mk-island-uptime-bar-tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: var(--mk-island-uptime-arrow-left, 50%);
+  width: 8px;
+  height: 8px;
+  background: var(--mk-island-tooltip-bg, var(--mk-island-bg-surface));
+  border-right: 2px solid var(--mk-island-tooltip-border, var(--mk-island-border-control));
+  border-bottom: 2px solid var(--mk-island-tooltip-border, var(--mk-island-border-control));
+  border-radius: 2px;
+  transform: translateX(-50%) rotate(45deg);
+}
+.mk-island-uptime-bar-tooltip[data-placement='bottom']::after {
+  top: -6px;
+  bottom: auto;
+  transform: translateX(-50%) rotate(225deg);
+}
+@keyframes mk-island-uptime-tip-in {
+  from {
+    opacity: 0;
+    margin-bottom: -4px;
+  }
+  to {
+    opacity: 1;
+    margin-bottom: 0;
+  }
+}
+.mk-island-uptime-bar-tooltip-default {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.mk-island-uptime-bar-tooltip-label {
+  color: var(--mk-island-text-color);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.mk-island-uptime-bar-tooltip-status-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--mk-island-text-body);
+  font-weight: 600;
+}
+.mk-island-uptime-bar-tooltip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--mk-island-uptime-bar-color, var(--mk-island-indicator));
+}
+.mk-island-uptime-bar-tooltip-desc {
+  color: light-dark(var(--mk-island-text-body), var(--mk-island-text-color-secondary));
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  word-break: break-word;
+}
+/* Optional Footer */
+.mk-island-uptime-bar-footer {
+  display: flex;
+  align-items: center;
+  gap: min(8px, 3%);
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--mk-island-text-color-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.mk-island-uptime-bar-footer-label,
+.mk-island-uptime-bar-footer-summary {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mk-island-uptime-bar-footer-summary {
+  color: var(--mk-island-text-body);
+  font-weight: 700;
+}
+.mk-island-uptime-bar-footer-rule {
+  flex: 1 1 0;
+  border-top: 1px dashed var(--mk-island-border-subtle);
+}
+.mk-island-uptime-bar-empty {
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: var(--mk-island-bg-subtle);
+  color: var(--mk-island-text-color-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-island-uptime-bar-bar,
+  .mk-island-uptime-bar-animated,
+  .mk-island-uptime-bar-tooltip {
+    animation: none;
+    transition: none;
+  }
+  .mk-island-uptime-bar-bar:hover,
+  .mk-island-uptime-bar-bar.mk-island-uptime-bar-bar-active,
+  .mk-island-uptime-bar-bar:focus-visible,
+  .mk-island-uptime-bar-clickable:active {
+    transform: none;
+  }
+}

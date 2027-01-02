@@ -1,0 +1,307 @@
+/* Calendar
+   Lightweight month panel sharing the same container style as DatePicker */
+/*
+ * Panel sizing is derived solely from width: the component measures itself and sets
+ * --mk-island-calendar-scale (= actual width / base width 750). All metrics below are
+ * base value × scale, so row height, event bars, and font size scale together without size props.
+ *
+ * Hard constraint: cell height must fit (day number band 38 + 2 event rows 22 × 2 = 82 ≤ 104),
+ * or the 2nd event bar in a week overflows and covers the next week's day numbers.
+ * Base values above match LAYOUT_BASE in Calendar.tsx 1:1; sync changes on both sides.
+ * Both sides hardcode the constraint formula constants so they cannot drift out of sync.
+ */
+/* Day circle diameter */
+/* Panel horizontal padding: shared by table and absolute event overlay to keep columns aligned */
+.mk-island-calendar {
+  --mk-island-calendar-accent: var(--mk-island-calendar-highlight, var(--mk-island-accent));
+  --mk-island-calendar-accent-soft: var(--mk-island-card-accent);
+  --mk-island-calendar-accent-tint: var(--mk-island-accent-tint);
+  --mk-island-calendar-header-height: calc(32px * var(--mk-island-calendar-scale, 1));
+  --mk-island-calendar-number-size: calc(28px * var(--mk-island-calendar-scale, 1));
+  --mk-island-calendar-cell-height: calc(104px * var(--mk-island-calendar-scale, 1));
+  --mk-island-calendar-row-height: calc(22px * var(--mk-island-calendar-scale, 1));
+  --mk-island-calendar-bar-height: calc(17px * var(--mk-island-calendar-scale, 1));
+  display: block;
+  width: 100%;
+  font-family: var(--mk-island-font-family, 'Nunito', 'Noto Sans SC', sans-serif);
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* Header: prev/next month nav + year/month label + today */
+.mk-island-calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mk-island-calendar-header-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.mk-island-calendar-nav-btn {
+  display: flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--mk-island-text-placeholder);
+  cursor: pointer;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mk-island-calendar-nav-btn:hover {
+  background: var(--mk-island-action-subtle);
+  color: var(--mk-island-calendar-accent);
+}
+.mk-island-calendar-nav-btn:focus-visible {
+  outline: 2px solid var(--mk-island-calendar-accent);
+  outline-offset: 1px;
+}
+.mk-island-calendar-nav-icon {
+  display: block;
+  flex-shrink: 0;
+}
+.mk-island-calendar-month-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  background: var(--mk-island-bg-control);
+  color: var(--mk-island-text-body);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.mk-island-calendar-month-icon {
+  display: block;
+  flex-shrink: 0;
+  color: var(--mk-island-calendar-accent);
+}
+.mk-island-calendar-today-btn {
+  margin-inline-end: 2px;
+  padding: 4px 12px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--mk-island-text-label);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mk-island-calendar-today-btn:hover {
+  background: var(--mk-island-action-subtle);
+  color: var(--mk-island-text-body);
+}
+.mk-island-calendar-today-btn:focus-visible {
+  outline: 2px solid var(--mk-island-calendar-accent);
+  outline-offset: 1px;
+}
+/* Same border and radius as the DatePicker popup panel */
+.mk-island-calendar-body {
+  position: relative;
+  /* Padding on all sides: extra bottom room reserves 2 event rows (table only has 6 date rows) */
+  padding: 8px 8px calc(var(--mk-island-calendar-row-height) * 2 + 6px + 8px);
+  border: 1.5px solid var(--mk-island-border-subtle);
+  border-radius: 20px;
+  background: radial-gradient(circle, var(--mk-island-wallpaper-spot) 1.1px, transparent 1.1px) 0 0 / 28px 28px, radial-gradient(circle, var(--mk-island-wallpaper-speck) 0.8px, transparent 0.8px) 7px 7px / 14px 14px, var(--mk-island-picker-panel-bg, var(--mk-island-bg-elevated));
+  box-shadow: 0 6px 18px var(--mk-island-shadow-popup);
+}
+.mk-island-calendar-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.mk-island-calendar-week-cell {
+  height: var(--mk-island-calendar-header-height);
+  color: var(--mk-island-text-hint);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+.mk-island-calendar-cell {
+  /* Day numbers and event bars align to the cell content box (5px left/right) so multi-day bars
+       and day circles share the same track in the 7-column grid and join seamlessly.
+       Top 5px padding balances numberBand vertical spacing so the circle clears the cell top;
+       space below the circle is controlled by numberBand, so cells omit padding-bottom. */
+  height: var(--mk-island-calendar-cell-height);
+  padding: 5px 5px 0;
+  box-sizing: border-box;
+  vertical-align: top;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mk-island-calendar-cell:hover {
+  background: var(--mk-island-calendar-hover);
+}
+.mk-island-calendar-cell:focus-visible {
+  outline: 2px solid var(--mk-island-calendar-accent);
+  outline-offset: -2px;
+}
+.mk-island-calendar-cell-outside {
+  cursor: pointer;
+}
+.mk-island-calendar-cell-selected,
+.mk-island-calendar-cell-selected:hover {
+  background: var(--mk-island-calendar-accent-tint);
+}
+/* When drag-to-create is enabled, show crosshair cursor on day cells */
+.mk-island-calendar[data-draggable='true'] .mk-island-calendar-cell {
+  cursor: crosshair;
+}
+/* Day number: fixed circle decoupled from overlay; hover/selected swap colors directly.
+   Font size scales with panel (set by width on .calendar); border and fill stay on the circle */
+.mk-island-calendar-day-number {
+  display: block;
+  width: var(--mk-island-calendar-number-size);
+  height: var(--mk-island-calendar-number-size);
+  border-radius: 50%;
+  color: var(--mk-island-text-body);
+  /* Fixed 13px font: circle diameter scales with panel, but larger digits would overflow it */
+  font-size: 13px;
+  font-weight: 500;
+  line-height: var(--mk-island-calendar-number-size);
+  text-align: center;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mk-island-calendar-cell:hover .mk-island-calendar-day-number {
+  color: var(--mk-island-text-strong);
+  font-weight: 700;
+}
+.mk-island-calendar-cell-outside .mk-island-calendar-day-number {
+  color: var(--mk-island-picker-outside);
+  font-weight: 400;
+}
+.mk-island-calendar-cell-today .mk-island-calendar-day-number {
+  box-shadow: inset 0 0 0 1.5px var(--mk-island-calendar-accent);
+  color: var(--mk-island-calendar-accent);
+  font-weight: 700;
+}
+.mk-island-calendar-cell-selected .mk-island-calendar-day-number,
+.mk-island-calendar-cell-selected:hover .mk-island-calendar-day-number {
+  background: var(--mk-island-calendar-accent);
+  box-shadow: none;
+  color: var(--mk-island-text-on-accent);
+  font-weight: 700;
+}
+/* Overflow indicator: shows +N when there are more than 2 events */
+.mk-island-calendar-more {
+  display: block;
+  margin: 2px 0 6px;
+  padding: 1px 5px;
+  border-radius: 8px;
+  background: var(--mk-island-calendar-accent-soft);
+  color: var(--mk-island-calendar-accent);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+}
+/* Event overlay: absolutely positioned over the date area; column width = 1/7 of the table.
+   left / width / top are computed by the component and passed inline:
+     left  = colIndex × colWidth + 4px (same content track as day circle)
+     width = colSpan × colWidth - 8px
+     top   = header + weekIndex × cellHeight + numberBand + eventRow × rowHeight
+   Uses computed px values instead of grid-column because event bars are position: absolute
+   and out of grid flow, so grid-column would have no effect. */
+.mk-island-calendar-events-layer {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 8px;
+  bottom: 0;
+  inset-inline-start: 8px;
+  pointer-events: none;
+}
+.mk-island-calendar-event {
+  position: absolute;
+  /* top is computed to the row start, then shifted 0.5em to vertically center the bar in its row */
+  top: calc(var(--mk-island-calendar-bar-top, 0px) + var(--mk-island-calendar-row-height) / 2);
+  inset-inline-start: var(--mk-island-calendar-bar-left, 0);
+  width: var(--mk-island-calendar-bar-width, 0);
+  height: var(--mk-island-calendar-bar-height, 17px);
+  margin: 0;
+  transform: translateY(-50%);
+  padding: 0 6px;
+  overflow: hidden;
+  border: 1px solid var(--mk-island-calendar-accent-soft);
+  border-radius: 10px;
+  background: var(--mk-island-calendar-accent-soft);
+  color: var(--mk-island-text-body);
+  /* Font size scales with panel; a fixed 11px looks too small on large panels */
+  font-size: calc(11px * var(--mk-island-calendar-scale, 1));
+  font-weight: 600;
+  /* Line height matches bar height for single-line centering; inner span handles ellipsis */
+  line-height: var(--mk-island-calendar-bar-height, 17px);
+  white-space: nowrap;
+}
+.mk-island-calendar-event-title,
+.mk-island-calendar-event-time {
+  display: inline;
+}
+/* Multi-day bar: narrow seam gap to 1px (just enough to separate radii) so bars read as one */
+.mk-island-calendar-event[data-span='true'] {
+  margin-inline-end: 1px;
+  margin-inline-start: 1px;
+  border-radius: 6px;
+}
+/* Full-week bar ends sit flush with the grid edges without inner margin */
+.mk-island-calendar-event[data-start='true'] {
+  margin-inline-start: 0;
+}
+.mk-island-calendar-event[data-end='true'] {
+  margin-inline-end: 0;
+}
+.mk-island-calendar-event-time {
+  margin-inline-end: 4px;
+  color: var(--mk-island-text-supporting);
+  font-variant-numeric: tabular-nums;
+}
+.mk-island-calendar-event-title {
+  font-weight: 600;
+}
+/* Event colors */
+.mk-island-calendar-event[data-color='teal'] {
+  border-color: rgba(244, 150, 40, 0.5);
+  background: var(--mk-island-event-apricot);
+  color: var(--mk-island-event-apricot-text);
+}
+.mk-island-calendar-event[data-color='amber'] {
+  border-color: rgba(255, 193, 7, 0.5);
+  background: var(--mk-island-event-yellow);
+  color: var(--mk-island-event-yellow-text);
+}
+.mk-island-calendar-event[data-color='coral'] {
+  border-color: rgba(255, 138, 101, 0.5);
+  background: var(--mk-island-event-peach);
+  color: var(--mk-island-event-peach-text);
+}
+.mk-island-calendar-event[data-color='green'] {
+  border-color: rgba(111, 186, 44, 0.5);
+  background: var(--mk-island-event-green);
+  color: var(--mk-island-event-green-text);
+}
+.mk-island-calendar-event[data-color='purple'] {
+  border-color: rgba(155, 127, 224, 0.5);
+  background: var(--mk-island-event-purple);
+  color: var(--mk-island-event-purple-text);
+}
+/* Drag-to-create preview bar: dashed border distinguishes it from existing events */
+.mk-island-calendar-event[data-preview='true'] {
+  border-style: dashed;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-island-calendar-cell,
+  .mk-island-calendar-day-number,
+  .mk-island-calendar-nav-btn,
+  .mk-island-calendar-today-btn {
+    transition: none;
+  }
+}

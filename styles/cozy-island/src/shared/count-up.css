@@ -1,0 +1,275 @@
+.mk-island-count-up {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mk-island-spacing-sm, 8px);
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--mk-island-text-color, #794f27);
+  font-family: var(--mk-island-font-family, 'Nunito', 'Noto Sans SC');
+  font-weight: 700;
+  border-radius: 20px;
+  transition: transform var(--mk-island-motion-duration-base, 0.2s) var(--mk-island-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+}
+/* Shell (same two skins as Countdown) */
+.mk-island-count-up-default {
+  padding: 12px 18px;
+  background: var(--mk-island-bg-color, #fff);
+  box-shadow: var(--mk-island-shadow-sm, 0 2px 4px rgba(61, 52, 40, 0.06));
+}
+.mk-island-count-up-island {
+  padding: 13px 20px;
+  background: var(--mk-island-bg-surface);
+  border: 2px dashed var(--mk-island-border-strong);
+}
+/* Number plate */
+.mk-island-count-up-plate-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.mk-island-count-up-plate {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  box-sizing: border-box;
+  padding: 3px 8px;
+  /* Same gradient base as Countdown / Time; border controlled by bordered prop, none by default */
+  background: linear-gradient(180deg, var(--mk-island-bg-paper) 0%, var(--mk-island-surface-base) 100%);
+  border-radius: 12px;
+}
+.mk-island-count-up-island .mk-island-count-up-plate {
+  background: linear-gradient(180deg, var(--mk-island-bg-tile) 0%, var(--mk-island-surface-base) 100%);
+}
+.mk-island-count-up-bordered .mk-island-count-up-plate {
+  border: 1.5px solid var(--mk-island-border-tile);
+}
+.mk-island-count-up-bordered.mk-island-count-up-island .mk-island-count-up-plate {
+  border-color: var(--mk-island-border-strong);
+}
+.mk-island-count-up-number {
+  /* Keeps the minus sign in front */
+  direction: ltr;
+  color: var(--mk-island-text-caption);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+/* Prefix/suffix (e.g. ¥ / pts): smaller than digits so it reads as a unit, not the focus */
+.mk-island-count-up-affix {
+  color: var(--mk-island-text-soft);
+  font-weight: 800;
+  font-size: 0.62em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+/* Sizes */
+.mk-island-count-up-small {
+  min-height: 40px;
+  font-size: 13px;
+}
+.mk-island-count-up-small .mk-island-count-up-number {
+  font-size: 20px;
+}
+.mk-island-count-up-small .mk-island-count-up-badge {
+  font-size: 12px;
+}
+.mk-island-count-up-middle {
+  min-height: 48px;
+  font-size: 14px;
+}
+.mk-island-count-up-middle .mk-island-count-up-number {
+  font-size: 26px;
+}
+.mk-island-count-up-middle .mk-island-count-up-badge {
+  font-size: 13px;
+}
+.mk-island-count-up-large {
+  min-height: 56px;
+  font-size: 16px;
+}
+.mk-island-count-up-large .mk-island-count-up-number {
+  font-size: 34px;
+}
+.mk-island-count-up-large .mk-island-count-up-badge {
+  font-size: 15px;
+}
+/* Completion celebration motion */
+/* Effects layer: covers number plate absolutely, out of flow and ignores pointer events */
+.mk-island-count-up-effects {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* Number plate itself: two-beat bounce + slight wobble as the main celebration beat */
+.mk-island-count-up-celebrating .mk-island-count-up-plate {
+  animation: mk-island-countup-pop 0.7s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+/* Two expanding rings (staggered by 0.12s, two beats) */
+.mk-island-count-up-ring {
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(247, 205, 103, 0.85);
+  border-radius: 14px;
+  animation: mk-island-countup-ring 0.7s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.mk-island-count-up-ring:nth-child(2) {
+  border-color: rgba(255, 204, 0, 0.7);
+  animation-delay: 0.12s;
+}
+/* Four-point sparkles: pure CSS clip-path stars that scatter outward and fade */
+.mk-island-count-up-sparkles {
+  position: absolute;
+  inset: 0;
+}
+.mk-island-count-up-sparkle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--mk-island-bg-banner);
+  clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%);
+  animation: mk-island-countup-sparkle 0.72s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.mk-island-count-up-sparkle:nth-child(1) {
+  --mk-island-count-up-x: -16px;
+  --mk-island-count-up-y: -14px;
+  top: 0;
+  inset-inline-start: 0;
+}
+.mk-island-count-up-sparkle:nth-child(2) {
+  --mk-island-count-up-x: 16px;
+  --mk-island-count-up-y: -12px;
+  top: 0;
+  inset-inline-end: 0;
+  animation-delay: 0.06s;
+}
+.mk-island-count-up-sparkle:nth-child(3) {
+  --mk-island-count-up-x: -16px;
+  --mk-island-count-up-y: 14px;
+  bottom: 0;
+  inset-inline-start: 0;
+  animation-delay: 0.12s;
+}
+.mk-island-count-up-sparkle:nth-child(4) {
+  --mk-island-count-up-x: 16px;
+  --mk-island-count-up-y: 14px;
+  bottom: 0;
+  inset-inline-end: 0;
+  animation-delay: 0.18s;
+}
+/* Optional label sticker: pops up above the number plate */
+.mk-island-count-up-badge-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  margin-bottom: 6px;
+  transform: translateX(-50%);
+}
+.mk-island-count-up-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  color: var(--mk-island-text-body);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  white-space: nowrap;
+  background: linear-gradient(180deg, var(--mk-island-bg-highlight-soft) 0%, var(--mk-island-bg-banner) 100%);
+  border: 1.5px solid var(--mk-island-focus-border);
+  border-radius: 50px;
+  box-shadow: 0 2px 6px var(--mk-island-shadow-tooltip);
+  animation: mk-island-countup-badge 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes mk-island-countup-pop {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  16% {
+    transform: scale(1.14) rotate(-2deg);
+  }
+  34% {
+    transform: scale(0.98) rotate(0deg);
+  }
+  52% {
+    transform: scale(1.08) rotate(1.6deg);
+  }
+  72% {
+    transform: scale(0.99) rotate(-0.8deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+@keyframes mk-island-countup-ring {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+@keyframes mk-island-countup-sparkle {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.4) rotate(0deg);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--mk-island-count-up-x, 0), var(--mk-island-count-up-y, 0)) scale(1) rotate(90deg);
+  }
+}
+@keyframes mk-island-countup-badge {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-8deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.12) rotate(3deg);
+  }
+  76% {
+    transform: scale(0.96) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+@keyframes mk-island-countup-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* Screen-reader-only text: animated digits stay hidden; final value is announced when settled */
+.mk-island-count-up-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+/* Reduced motion: drop bounce, rings, and sparkles; badge fades in only (keeps info, softens motion) */
+@media (prefers-reduced-motion: reduce) {
+  .mk-island-count-up-celebrating .mk-island-count-up-plate {
+    animation: none;
+  }
+  .mk-island-count-up-ring,
+  .mk-island-count-up-sparkles {
+    display: none;
+  }
+  .mk-island-count-up-badge {
+    animation: mk-island-countup-fade 0.25s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+}

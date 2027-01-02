@@ -1,0 +1,101 @@
+.mk-island-tabs {
+  background: var(--mk-island-surface-base);
+  border-radius: 24px;
+  border: 2px solid var(--mk-island-border-divider);
+  overflow: hidden;
+}
+.mk-island-tabs-tab-list {
+  display: flex;
+  gap: 4px;
+  padding: 16px;
+  background: var(--mk-island-tab-bg);
+  border-bottom: 2px solid var(--mk-island-border-divider);
+}
+.mk-island-tabs-tab-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: transparent;
+  border: none;
+  border-radius: 24px;
+  cursor: pointer;
+  font-family: var(--mk-island-font-family);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--mk-island-text-heading);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mk-island-tabs-tab-item:hover {
+  background: rgba(25, 200, 185, 0.1);
+  color: var(--mk-island-text-heading);
+}
+.mk-island-tabs-tab-item.mk-island-tabs-active {
+  background: var(--mk-island-tab-active);
+  color: var(--mk-island-tab-content);
+  font-weight: 600;
+  border-radius: 24px;
+}
+.mk-island-tabs-tab-item.mk-island-tabs-active-shadow {
+  box-shadow: 0 3px 0 0 var(--mk-island-shadow-light);
+}
+.mk-island-tabs-tab-icon {
+  font-size: 10px;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mk-island-tabs-active .mk-island-tabs-tab-icon {
+  color: var(--mk-island-tab-marker, var(--mk-island-text-color));
+  transform: scale(1.2);
+}
+.mk-island-tabs-tab-label {
+  position: relative;
+  color: inherit;
+}
+.mk-island-tabs-active .mk-island-tabs-tab-label {
+  color: var(--mk-island-tab-content);
+}
+.mk-island-tabs-tab-leaf {
+  position: absolute;
+  inset-inline-end: -5px;
+  top: -4px;
+  width: 18px;
+  height: 18px;
+  animation: mk-island-leaf-wiggle 2s ease-in-out infinite;
+}
+.mk-island-tabs-tab-leaf-static {
+  animation: none;
+}
+@keyframes mk-island-leaf-wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-10deg);
+  }
+  75% {
+    transform: rotate(10deg);
+  }
+}
+.mk-island-tabs-tab-content {
+  min-height: 60px;
+  padding: 24px;
+  animation: mk-island-fade-in 0.25s ease;
+}
+@keyframes mk-island-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.mk-island-tabs-tab-content-inner {
+  min-height: 40px;
+  color: var(--mk-island-text-color-secondary);
+  font-size: var(--mk-island-font-size-base);
+  line-height: var(--mk-island-line-height-base);
+}

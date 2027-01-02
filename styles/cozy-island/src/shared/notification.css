@@ -1,0 +1,271 @@
+/* Notification
+   4 types share one structure; .type-* sets the left accent and icon background.
+   6 positions are fixed to the viewport and stack in an inner column.
+   Entries slide in from the placement side and exit in the opposite direction. */
+.mk-island-notification-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  /* Above dialogs and popups (60) */
+}
+/* Position groups */
+.mk-island-notification-position-top,
+.mk-island-notification-position-top-left,
+.mk-island-notification-position-top-right,
+.mk-island-notification-position-bottom,
+.mk-island-notification-position-bottom-left,
+.mk-island-notification-position-bottom-right {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: none;
+  max-width: calc(100vw - 32px);
+}
+.mk-island-notification-position-top {
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  align-items: center;
+}
+.mk-island-notification-position-top-left {
+  top: 24px;
+  left: 24px;
+  align-items: flex-start;
+}
+.mk-island-notification-position-top-right {
+  top: 24px;
+  right: 24px;
+  align-items: flex-end;
+}
+.mk-island-notification-position-bottom {
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  align-items: center;
+  flex-direction: column-reverse;
+}
+.mk-island-notification-position-bottom-left {
+  bottom: 24px;
+  left: 24px;
+  align-items: flex-start;
+  flex-direction: column-reverse;
+}
+.mk-island-notification-position-bottom-right {
+  bottom: 24px;
+  right: 24px;
+  align-items: flex-end;
+  flex-direction: column-reverse;
+}
+/* Notification card */
+.mk-island-notification {
+  pointer-events: auto;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 384px;
+  max-width: calc(100vw - 48px);
+  padding: 14px 16px;
+  background: var(--mk-island-bg-surface);
+  border: 2px solid var(--mk-island-border-control);
+  border-radius: 18px;
+  box-shadow: 0 6px 18px var(--mk-island-shadow-deep);
+  font-family: var(--mk-island-font-family);
+  color: var(--mk-island-text-body);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  will-change: transform, opacity;
+}
+.mk-island-notification-clickable {
+  cursor: pointer;
+}
+.mk-island-notification-clickable:hover {
+  box-shadow: 0 10px 26px var(--mk-island-shadow-tooltip);
+  transform: translateY(-1px);
+}
+.mk-island-notification-clickable:focus-visible {
+  outline: 2px solid var(--mk-island-focus-ring);
+  outline-offset: 2px;
+}
+/* Type accent (tinted background + left bar + icon background) */
+.mk-island-notification-type-success {
+  background: var(--mk-island-notification-success);
+  border-color: var(--mk-island-status-success);
+  box-shadow: 0 6px 18px rgba(111, 186, 44, 0.18);
+}
+.mk-island-notification-type-success .mk-island-notification-icon-wrap {
+  background: var(--mk-island-notification-success-border);
+  color: var(--mk-island-status-success-active);
+}
+.mk-island-notification-type-info {
+  background: var(--mk-island-notification-info);
+  border-color: var(--mk-island-accent);
+  box-shadow: 0 6px 18px rgba(25, 200, 185, 0.18);
+}
+.mk-island-notification-type-info .mk-island-notification-icon-wrap {
+  background: var(--mk-island-notification-info-border);
+  color: var(--mk-island-notification-info-icon);
+}
+.mk-island-notification-type-warning {
+  background: var(--mk-island-notification-warning);
+  border-color: var(--mk-island-status-warning);
+  box-shadow: 0 6px 18px rgba(245, 195, 28, 0.2);
+}
+.mk-island-notification-type-warning .mk-island-notification-icon-wrap {
+  background: var(--mk-island-notification-warning-border);
+  color: var(--mk-island-notification-warning-icon);
+}
+.mk-island-notification-type-error {
+  background: var(--mk-island-notification-error);
+  border-color: var(--mk-island-status-error);
+  box-shadow: 0 6px 18px rgba(224, 90, 90, 0.18);
+}
+.mk-island-notification-type-error .mk-island-notification-icon-wrap {
+  background: var(--mk-island-notification-error-border);
+  color: var(--mk-island-status-error-active);
+}
+/* Icon */
+.mk-island-notification-icon-wrap {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 18px;
+  line-height: 1;
+  user-select: none;
+}
+.mk-island-notification-icon-wrap > :where(svg[stroke='currentColor']) {
+  stroke: var(--mk-island-icon-color);
+}
+/* Body */
+.mk-island-notification-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mk-island-notification-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--mk-island-text-heading);
+  letter-spacing: 0.01em;
+  word-break: break-word;
+}
+.mk-island-notification-description {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--mk-island-text-label);
+  letter-spacing: 0.01em;
+  word-break: break-word;
+}
+/* Action button slot */
+.mk-island-notification-btn-slot {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: 4px;
+}
+/* Close button */
+.mk-island-notification-close {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-inline-start: 4px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--mk-island-action-close-hover);
+  font-size: 18px;
+  line-height: 1;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.mk-island-notification-close:hover {
+  background: var(--mk-island-action-pressed);
+  color: var(--mk-island-action-close);
+}
+.mk-island-notification-close:focus-visible {
+  outline: 2px solid var(--mk-island-focus-ring);
+  outline-offset: 2px;
+}
+/* Enter / leave animations
+   placement=top: slide in from -16px, leave upward */
+.mk-island-notification-placement-top {
+  animation: mk-island-notification-slide-from-top 0.25s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.mk-island-notification-placement-top.mk-island-notification-leaving {
+  animation: mk-island-notification-slide-out-top 0.25s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+/* placement=bottom: slide in from +16px, leave downward */
+.mk-island-notification-placement-bottom {
+  animation: mk-island-notification-rise-from-bottom 0.25s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.mk-island-notification-placement-bottom.mk-island-notification-leaving {
+  animation: mk-island-notification-sink-out-bottom 0.25s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+/* top: slide in downward from -16px */
+@keyframes mk-island-notification-slide-from-top {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* top: leave upward to -16px */
+@keyframes mk-island-notification-slide-out-top {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+/* bottom: slide in upward from +16px */
+@keyframes mk-island-notification-rise-from-bottom {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* bottom: leave downward to +16px */
+@keyframes mk-island-notification-sink-out-bottom {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+/* Global reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .mk-island-notification-placement-top,
+  .mk-island-notification-placement-bottom {
+    animation-duration: 0.01s;
+  }
+  .mk-island-notification-placement-top.mk-island-notification-leaving,
+  .mk-island-notification-placement-bottom.mk-island-notification-leaving {
+    animation-duration: 0.01s;
+  }
+}

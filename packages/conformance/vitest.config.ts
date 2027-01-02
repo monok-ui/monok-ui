@@ -9,7 +9,7 @@ export default defineConfig({
           environment: 'happy-dom',
           globals: false,
           include: ['src/**/*.test.ts'],
-          exclude: ['src/liquid-glass/**'],
+          exclude: ['src/liquid-glass/**', 'src/cozy-island/**'],
         },
       },
       {
@@ -22,6 +22,18 @@ export default defineConfig({
           globals: false,
           include: ['src/liquid-glass/**/*.test.{ts,tsx}'],
           setupFiles: ['src/liquid-glass/setup.ts'],
+        },
+      },
+      {
+        // Ported from animal-island-ui together with the style. Testing Library cleans up by itself with globals.
+        resolve: { dedupe: ['react', 'react-dom'] },
+        esbuild: { jsx: 'automatic' },
+        test: {
+          name: 'cozy-island',
+          environment: 'jsdom',
+          globals: true,
+          include: ['src/cozy-island/**/*.test.{ts,tsx}'],
+          setupFiles: ['src/cozy-island/setup.ts'],
         },
       },
     ],

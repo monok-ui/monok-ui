@@ -1,0 +1,268 @@
+/* Visual style:
+   Page numbers and prev/next buttons are ghost circles (transparent) in two palettes:
+     orange (default): DatePicker range amber (hover #ffd54f / active #ffc107)
+     teal: DatePicker single-select teal (hover #e6f9f6 / active #19c8b9)
+   Page-size changer follows Select: white 2px #e8dcc8 bordered trigger (rotating caret),
+     rounded #ffeea0 popup, pointer cursor animation on hover, gold pill bar on active. */
+.mk-island-pagination {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  box-sizing: border-box;
+  font-family: var(--mk-island-font-family);
+  font-size: 14px;
+  color: var(--mk-island-text-body);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mk-island-pagination-disabled {
+  opacity: 0.6;
+}
+.mk-island-pagination-total {
+  margin-inline-end: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mk-island-text-hint);
+  white-space: nowrap;
+}
+/* Page numbers / prev-next: ghost circular buttons */
+.mk-island-pagination-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--mk-island-text-body);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.mk-island-pagination-item:focus-visible {
+  outline: 2px solid var(--mk-island-focus-ring);
+  outline-offset: 1px;
+}
+.mk-island-pagination-item:disabled {
+  color: var(--mk-island-text-disabled);
+  cursor: not-allowed;
+  background: transparent;
+}
+/* Active page base state: bold + default cursor (background set by palette variant) */
+.mk-island-pagination-active {
+  color: var(--mk-island-text-on-accent);
+  font-weight: 700;
+  cursor: default;
+}
+/* Palette variants
+   orange (default) — DatePicker range amber palette */
+.mk-island-pagination-orange .mk-island-pagination-item:hover:not(:disabled):not(.mk-island-pagination-active) {
+  background: var(--mk-island-bg-menu-hover);
+  color: var(--mk-island-text-body);
+}
+.mk-island-pagination-orange .mk-island-pagination-active {
+  background: var(--mk-island-bg-highlight);
+}
+.mk-island-pagination-orange .mk-island-pagination-active:hover {
+  background: var(--mk-island-bg-highlight-active);
+}
+/* teal — DatePicker single-select teal palette */
+.mk-island-pagination-teal .mk-island-pagination-item:hover:not(:disabled):not(.mk-island-pagination-active) {
+  background: var(--mk-island-accent-tint);
+  color: var(--mk-island-accent);
+}
+.mk-island-pagination-teal .mk-island-pagination-active {
+  background: var(--mk-island-accent);
+}
+.mk-island-pagination-teal .mk-island-pagination-active:hover {
+  background: var(--mk-island-accent-hover);
+}
+.mk-island-pagination-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 32px;
+  color: var(--mk-island-text-subdued);
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+/* Page-size changer: follows the Select component */
+.mk-island-pagination-size-changer {
+  display: inline-flex;
+  margin-inline-start: 8px;
+}
+.mk-island-pagination-size-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 34px;
+  padding: 0 12px;
+  border: 2px solid var(--mk-island-border-panel);
+  border-radius: 12px;
+  background: var(--mk-island-bg-paper);
+  color: var(--mk-island-text-body);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.mk-island-pagination-size-trigger:hover:not(:disabled) {
+  border-color: var(--mk-island-border-strong);
+  background: var(--mk-island-bg-elevated);
+}
+.mk-island-pagination-size-trigger:focus-visible {
+  outline: 2px solid var(--mk-island-focus-ring);
+  outline-offset: 1px;
+}
+.mk-island-pagination-size-trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: var(--mk-island-bg-muted);
+}
+/* Caret: rotates 180° when open; color follows palette (orange amber / teal) */
+.mk-island-pagination-caret {
+  display: flex;
+  align-items: center;
+  color: var(--mk-island-text-hint);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+.mk-island-pagination-size-trigger-open .mk-island-pagination-caret {
+  transform: rotate(180deg);
+}
+.mk-island-pagination-orange .mk-island-pagination-size-trigger-open .mk-island-pagination-caret {
+  color: var(--mk-island-bg-highlight-active);
+}
+.mk-island-pagination-teal .mk-island-pagination-size-trigger-open .mk-island-pagination-caret {
+  color: var(--mk-island-accent);
+}
+.mk-island-pagination-size-list {
+  isolation: isolate;
+  box-sizing: border-box;
+  overscroll-behavior: contain;
+  font-family: var(--mk-island-font-family);
+  user-select: none;
+  -webkit-user-select: none;
+  margin: 0;
+  padding: 8px 0;
+  list-style: none;
+  background: var(--mk-island-select-popup-bg, var(--mk-island-bg-menu));
+  border-radius: 28px;
+  box-shadow: 0 6px 18px var(--mk-island-shadow-popup);
+  animation: mk-island-size-list-in 0.2s ease forwards;
+}
+.mk-island-pagination-size-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 108px;
+  padding: 8px 26px;
+  color: var(--mk-island-text-body);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.mk-island-pagination-size-option-at {
+  font-weight: 700;
+}
+/* Hover triangle pointer outside popup (like Select option:hover::before) so text stays clear */
+.mk-island-pagination-size-option-at::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-left: 10px solid var(--mk-island-menu-cursor);
+  animation: mk-island-cursor-slide-in 0.5s ease-out forwards;
+}
+/* Active option: gold pill bar backing (same as Select pillBar) */
+.mk-island-pagination-size-option-active {
+  font-weight: 700;
+}
+.mk-island-pagination-size-option-active::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  top: 56%;
+  transform: translateY(-50%);
+  height: 14px;
+  margin: 0 20px;
+  background: var(--mk-island-menu-marker);
+  border-radius: 7px;
+  z-index: -1;
+}
+/* Quick jumper */
+.mk-island-pagination-jumper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mk-island-text-label);
+  white-space: nowrap;
+}
+.mk-island-pagination-jumper-input {
+  box-sizing: border-box;
+  width: 52px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 50px;
+  background: var(--mk-island-bg-control);
+  color: var(--mk-island-text-body);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+  caret-color: var(--mk-island-text-body);
+}
+.mk-island-pagination-jumper-input::placeholder {
+  color: var(--mk-island-input-hint);
+}
+.mk-island-pagination-jumper-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: var(--mk-island-bg-disabled);
+}
+@keyframes mk-island-size-list-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes mk-island-cursor-slide-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-50%) translateX(-20px) rotate(-15deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-50%) translateX(5px) rotate(5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0) rotate(0deg);
+  }
+}

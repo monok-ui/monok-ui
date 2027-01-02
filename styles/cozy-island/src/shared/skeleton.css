@@ -1,0 +1,62 @@
+/* Skeleton
+   Skeleton loading placeholder: light gray base with a silver-white shimmer */
+/* Root */
+.mk-island-skeleton {
+  background: var(--mk-island-skeleton-base);
+  border-radius: 12px;
+  display: inline-block;
+  line-height: 1;
+  position: relative;
+  overflow: hidden;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+/* Active shimmer animation */
+.mk-island-skeleton-active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--mk-island-skeleton-glow), var(--mk-island-skeleton-shine), var(--mk-island-skeleton-glow), transparent);
+  animation: mk-island-skeleton-shimmer 1.6s ease-in-out infinite;
+}
+@keyframes mk-island-skeleton-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+/* Variants */
+.mk-island-skeleton-vt-text {
+  border-radius: 12px;
+  height: 16px;
+  margin-bottom: 8px;
+}
+.mk-island-skeleton-vt-circle {
+  border-radius: 50%;
+}
+.mk-island-skeleton-vt-rect {
+  border-radius: 18px;
+}
+.mk-island-skeleton-vt-paragraph {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 0;
+  background: none;
+}
+.mk-island-skeleton-paragraph-block {
+  background: none;
+}
+.mk-island-skeleton-line {
+  height: 14px;
+  border-radius: 12px;
+  background: var(--mk-island-skeleton-shade);
+}
+.mk-island-skeleton-line:last-child {
+  width: 60%;
+}
+.mk-island-skeleton-btn {
+  border-radius: 50px;
+}

@@ -36,7 +36,7 @@ monok stats
 
 ## Composition rules
 
-- Liquid Glass is for React only. For Vue, Angular and React Native use `sculpted-solid`.
+- Liquid Glass and Cozy Island are for React only. For Vue, Angular and React Native use `sculpted-solid`.
 - Works are independent: import per-component subpaths (e.g., `@monok-ui/liquid-glass/react/button`) and `@monok-ui/liquid-glass/styles.css`.
 - Components work on the web without a provider and follow `prefers-color-scheme`; wrap a subtree in `Theme` (`mode`, `preset`, `messages`) to override defaults.
 - On React Native, wrap the app root in `Theme` from the style package so overlays can mount portals.

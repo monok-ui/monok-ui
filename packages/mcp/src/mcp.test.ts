@@ -42,9 +42,9 @@ describe('@monok-ui/mcp', () => {
     const store = new RegistryStore(registryDir);
     const { styles } = store.compareStyles();
     const ids = styles.map((s) => s.id).sort();
-    expect(ids).toEqual(['liquid-glass', 'sculpted-solid']);
+    expect(ids).toEqual(['cozy-island', 'liquid-glass', 'sculpted-solid']);
     const counts = Object.fromEntries(styles.map((s) => [s.id, s.componentCount]));
-    expect(counts).toEqual({ 'liquid-glass': 23, 'sculpted-solid': 62 });
+    expect(counts).toEqual({ 'cozy-island': 43, 'liquid-glass': 23, 'sculpted-solid': 62 });
   });
 
   it('plans package installs for style/component, feature component, and file copy for native-services', () => {

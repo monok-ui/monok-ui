@@ -1,0 +1,66 @@
+{
+  "name": "@monok-ui/cozy-island",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Cozy Island style for Monok UI: warm paper colors, round shapes and playful motion. A port of animal-island-ui.",
+  "files": [
+    "dist",
+    "assets",
+    "manifest.json",
+    "SPEC.md",
+    "README.md",
+    "LICENSE-THIRD-PARTY"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js"
+    },
+    "./react/*": {
+      "types": "./dist/react/*.d.ts",
+      "import": "./dist/react/*.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./styles/*.css": "./dist/*.css",
+    "./manifest.json": "./manifest.json"
+  },
+  "scripts": {
+    "build": "monok-build",
+    "typecheck": "monok-build --typecheck"
+  },
+  "dependencies": {
+    "@monok-ui/dom": "workspace:*",
+    "dayjs": "^1.11.23",
+    "lucide-react": "^1.98.0"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@monok-ui/build": "workspace:*",
+    "typescript": "~5.8.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monok-ui/monok-ui.git",
+    "directory": "styles/cozy-island"
+  },
+  "homepage": "https://monok-ui.github.io",
+  "bugs": "https://github.com/monok-ui/monok-ui/issues",
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,161 @@
+/* Badge — count badge
+   Circular corner indicator on top-right of icons/avatars: count, capped count, dot
+   Colors match the Card / Tag palette */
+.mk-island-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1;
+  font-family: inherit;
+}
+.mk-island-badge > :where(svg[stroke='currentColor']) {
+  stroke: var(--mk-island-icon-color);
+}
+.mk-island-badge-indicator {
+  /* Extract offset into vars so the zoom-in animation reuses the same keyframes when standalone */
+  --mk-island-badge-shift-x: 50%;
+  --mk-island-badge-shift-y: -50%;
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(var(--mk-island-badge-shift-x), var(--mk-island-badge-shift-y));
+  transform-origin: 100% 0;
+  background: var(--mk-island-solid-red);
+  color: var(--mk-island-text-on-solid);
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: 999px;
+  /* Cream outline: matches Avatar's sticker outline, separating the badge from covered elements */
+  border: 2px solid var(--mk-island-bg-color, #f8f8f0);
+  box-shadow: var(--mk-island-shadow-sm, 0 2px 4px 0 rgba(61, 52, 40, 0.06));
+  animation: mk-island-badge-zoom-in 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mk-island-badge-indicator > :where(svg[stroke='currentColor']) {
+  stroke: var(--mk-island-icon-color);
+}
+.mk-island-badge-indicator:dir(rtl) {
+  --mk-island-badge-shift-x: -50%;
+  transform-origin: 0 0;
+}
+/* Standalone use
+   No target to overlay: remove offset and cream outline so the badge sits in normal flow */
+.mk-island-badge-standalone .mk-island-badge-indicator {
+  position: static;
+  --mk-island-badge-shift-x: 0;
+  --mk-island-badge-shift-y: 0;
+  border-color: transparent;
+  box-shadow: none;
+}
+/* Size
+   Font size fits the inner box: 2px cream outline takes 4px, leaving 16px in a 20px medium circle.
+   At 12px font size "99" is ~13.5px wide (84%), nearly touching the edge, so step down one size. */
+.mk-island-badge-size-medium {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  font-size: 10px;
+}
+.mk-island-badge-size-small {
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  font-size: 9px;
+}
+/* Circle (1–2 character content)
+   min-width + horizontal padding makes two digits wider than tall (at 12px "99" is ~14px text +
+   12px padding = 26px vs 20px height), rendering a 26×20 pill instead of a circle. Lock
+   width == height for ≤ 2 characters so border-radius: 999px forms a circle; flex centering on
+   .indicator handles alignment. Two full-width CJK chars exceed the diameter, so the component
+   treats them as non-circular. */
+.mk-island-badge-size-medium.mk-island-badge-circle {
+  width: 20px;
+  min-width: 0;
+  padding: 0;
+}
+.mk-island-badge-size-small.mk-island-badge-circle {
+  width: 16px;
+  min-width: 0;
+  padding: 0;
+}
+/* Dot
+   Defined after size classes to override their width and height */
+.mk-island-badge-dot {
+  width: 10px;
+  min-width: 0;
+  height: 10px;
+  padding: 0;
+}
+/* Color
+   Same palette as Card / Tag; light fills (app-yellow / lime-green / yellow-green) use dark text */
+.mk-island-badge-color-app-red {
+  background: var(--mk-island-solid-red);
+  color: var(--mk-island-text-on-solid);
+}
+.mk-island-badge-color-app-pink {
+  background: var(--mk-island-solid-pink);
+  color: var(--mk-island-text-on-solid);
+}
+.mk-island-badge-color-app-orange {
+  background: var(--mk-island-solid-orange);
+  color: var(--mk-island-text-on-solid);
+}
+.mk-island-badge-color-app-yellow {
+  background: var(--mk-island-solid-yellow);
+  color: var(--mk-island-text-on-yellow);
+}
+.mk-island-badge-color-app-teal {
+  background: var(--mk-island-solid-teal);
+  color: var(--mk-island-text-on-solid);
+}
+.mk-island-badge-color-app-green {
+  background: var(--mk-island-solid-green);
+  color: var(--mk-island-text-on-solid);
+}
+.mk-island-badge-color-app-blue {
+  background: var(--mk-island-solid-blue);
+  color: var(--mk-island-text-on-solid);
+}
+.mk-island-badge-color-purple {
+  background: var(--mk-island-solid-purple);
+  color: var(--mk-island-text-on-solid);
+}
+.mk-island-badge-color-lime-green {
+  background: var(--mk-island-solid-lime);
+  color: var(--mk-island-on-lime);
+}
+.mk-island-badge-color-yellow-green {
+  background: var(--mk-island-solid-lemon);
+  color: var(--mk-island-text-on-yellow);
+}
+.mk-island-badge-color-brown {
+  background: var(--mk-island-solid-brown);
+  color: var(--mk-island-text-on-solid);
+}
+.mk-island-badge-color-warm-peach-pink {
+  background: var(--mk-island-solid-peach);
+  color: var(--mk-island-text-on-solid);
+}
+/* Motion */
+@keyframes mk-island-badge-zoom-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--mk-island-badge-shift-x), var(--mk-island-badge-shift-y)) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: translate(var(--mk-island-badge-shift-x), var(--mk-island-badge-shift-y)) scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-island-badge-indicator {
+    animation: none;
+  }
+}

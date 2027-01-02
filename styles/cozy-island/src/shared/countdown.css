@@ -1,0 +1,182 @@
+.mk-island-countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mk-island-spacing-sm, 8px);
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--mk-island-text-color, #794f27);
+  font-family: var(--mk-island-font-family, 'Nunito', 'Noto Sans SC');
+  font-weight: 700;
+  border-radius: 20px;
+  transition: transform var(--mk-island-motion-duration-base, 0.2s) var(--mk-island-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+}
+.mk-island-countdown-default {
+  padding: 12px 18px;
+  background: var(--mk-island-bg-color, #fff);
+  /* border: 1.5px solid var(--mk-island-border-color, #d4c9b4); */
+  box-shadow: var(--mk-island-shadow-sm, 0 2px 4px rgba(61, 52, 40, 0.06));
+}
+.mk-island-countdown-island {
+  padding: 13px 20px;
+  background: var(--mk-island-bg-surface);
+  border: 2px dashed var(--mk-island-border-strong);
+}
+.mk-island-countdown-prefix {
+  color: var(--mk-island-text-color-secondary, #725d42);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.mk-island-countdown-group {
+  /* Hours come first in every writing direction */
+  direction: ltr;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.mk-island-countdown-unit {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  box-sizing: border-box;
+  padding: 3px 8px;
+  border-radius: 12px;
+  /* Same gradient base as Time; border controlled by bordered prop, none by default */
+  background: linear-gradient(180deg, var(--mk-island-bg-paper) 0%, var(--mk-island-surface-base) 100%);
+}
+.mk-island-countdown-island .mk-island-countdown-unit {
+  background: linear-gradient(180deg, var(--mk-island-bg-tile) 0%, var(--mk-island-surface-base) 100%);
+}
+/* Thin border on digit blocks when bordered=true */
+.mk-island-countdown-bordered .mk-island-countdown-unit {
+  border: 1.5px solid var(--mk-island-border-tile);
+}
+.mk-island-countdown-bordered.mk-island-countdown-island .mk-island-countdown-unit {
+  border-color: var(--mk-island-border-strong);
+}
+/* Rolling digit cell */
+.mk-island-countdown-digit-cell {
+  display: inline-block;
+  overflow: hidden;
+  height: 1.2em;
+}
+.mk-island-countdown-digit-strip {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s var(--mk-island-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+  will-change: transform;
+}
+.mk-island-countdown-digit-face {
+  display: block;
+  height: 1.2em;
+  /* Same digit color as Time #8b7355 (weight 900, tabular numerals) */
+  color: var(--mk-island-text-caption);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  text-align: center;
+}
+.mk-island-countdown-sep {
+  color: var(--mk-island-text-caption);
+  font-weight: 700;
+  white-space: pre;
+}
+/* Time colon: matches Time, enlarged and bolded, shifted slightly up for optical centering */
+.mk-island-countdown-colon {
+  color: var(--mk-island-text-caption);
+  font-weight: 900;
+  white-space: pre;
+  position: relative;
+  top: -0.08em;
+}
+.mk-island-countdown-small .mk-island-countdown-colon {
+  font-size: 20px;
+}
+.mk-island-countdown-middle .mk-island-countdown-colon {
+  font-size: 26px;
+}
+.mk-island-countdown-large .mk-island-countdown-colon {
+  font-size: 34px;
+}
+.mk-island-countdown-digit-face,
+.mk-island-countdown-colon,
+.mk-island-countdown-sep {
+  transition: color 0.2s var(--mk-island-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+}
+/* Unify digits and separators in reminder color; keep panel, prefix, and rolling style intact. */
+.mk-island-countdown-reminding .mk-island-countdown-digit-face,
+.mk-island-countdown-reminding .mk-island-countdown-colon,
+.mk-island-countdown-reminding .mk-island-countdown-sep {
+  color: var(--mk-island-countdown-reminder-color);
+}
+.mk-island-countdown-reminding.mk-island-countdown-bordered .mk-island-countdown-unit {
+  border-color: var(--mk-island-countdown-reminder-color);
+}
+/* Shake the digit group as a whole to avoid overriding vertical roll, prefix, or surrounding layout. */
+.mk-island-countdown-shaking .mk-island-countdown-group {
+  animation: mk-island-countdown-shake var(--mk-island-countdown-shake-duration) var(--mk-island-countdown-shake-easing) infinite;
+}
+.mk-island-countdown-shaking.mk-island-countdown-urgent .mk-island-countdown-group {
+  --mk-island-countdown-shake-distance: var(--mk-island-countdown-urgent-distance);
+  --mk-island-countdown-shake-angle: var(--mk-island-countdown-urgent-angle);
+  animation-duration: var(--mk-island-countdown-urgent-duration);
+}
+@keyframes mk-island-countdown-shake {
+  0%,
+  30%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+  6%,
+  18% {
+    transform: translateX(calc(-1 * var(--mk-island-countdown-shake-distance))) rotate(calc(-1 * var(--mk-island-countdown-shake-angle)));
+  }
+  12%,
+  24% {
+    transform: translateX(var(--mk-island-countdown-shake-distance)) rotate(var(--mk-island-countdown-shake-angle));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-island-countdown-shaking .mk-island-countdown-group {
+    animation: none;
+  }
+}
+/* Screen-reader-only text: rolling digit strips are hidden from assistive tech */
+.mk-island-countdown-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.mk-island-countdown-small {
+  min-height: 40px;
+  font-size: 13px;
+}
+.mk-island-countdown-small .mk-island-countdown-digit-cell {
+  font-size: 20px;
+}
+.mk-island-countdown-middle {
+  min-height: 48px;
+  font-size: 14px;
+}
+.mk-island-countdown-middle .mk-island-countdown-digit-cell {
+  font-size: 26px;
+}
+.mk-island-countdown-large {
+  min-height: 56px;
+  font-size: 16px;
+}
+.mk-island-countdown-large .mk-island-countdown-digit-cell {
+  font-size: 34px;
+}
+@media (max-width: 480px) {
+  .mk-island-countdown {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

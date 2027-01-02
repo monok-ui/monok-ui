@@ -4,7 +4,7 @@
 > Scope note: Charts / data visualization engines, rich-text (WYSIWYG) editors, whole pages, and templates are out of scope.
 
 Generated: 2027-01-02T00:00:00.000Z
-Works: 6 (2 styles, 4 feature components) | Native services: 1
+Works: 7 (3 styles, 4 feature components) | Native services: 1
 
 ## AI Discovery & Installation
 
@@ -13,6 +13,13 @@ Works: 6 (2 styles, 4 feature components) | Native services: 1
 - Authoring Guide: `skills/monok-author/SKILL.md` | Usage Guide: `skills/monok-use/SKILL.md`
 
 ## Styles
+
+### cozy-island (Cozy Island v0.1.0)
+- Kind: `style` | Prefix: `island` | License: `MIT` | Tier: `official`
+- Platforms: react (experimental)
+- Origin: Port of animal-island-ui by guokaigdg (MIT): warm paper colors, round shapes and playful motion.
+- Components (43): Avatar, BackTop, Background, Badge, Button, Calendar, Card, Carousel, Checkbox, CodeBlock, Collapse, CountUp, Countdown, Cursor, DatePicker, Divider, Drawer, Footer, Form, Image, Input, Loading, Modal, NoData, Notification, Pagination, Progress, Radio, Rate, Scrollbar, Select, Skeleton, Switch, Table, Tabs, Tag, Time, TimePicker, Title, Tooltip, Typewriter, Upload, UptimeBar
+- Manifest: `styles/cozy-island/manifest.json`
 
 ### liquid-glass (Liquid Glass v0.1.0)
 - Kind: `style` | Prefix: `glass` | License: `MIT` | Tier: `official`

@@ -1,0 +1,44 @@
+/* Period and translation share one value so the loop seam stays smooth at any width. */
+.mk-island-wave {
+  /* Global resets set body color on span; inherit explicitly to keep divider and white fill colors. */
+  color: inherit;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.mk-island-wave::before,
+.mk-island-wave::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  right: -128px;
+  background: currentColor;
+  /* monok-graphic: the outline of a wave */
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 24' preserveAspectRatio='none'%3E%3Cpath d='M0 12 C16 4 48 4 64 12 S112 20 128 12 V24 H0Z' fill='white'/%3E%3C/svg%3E") left center / 128px 100% repeat-x;
+  /* monok-graphic: the outline of a wave */
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 24' preserveAspectRatio='none'%3E%3Cpath d='M0 12 C16 4 48 4 64 12 S112 20 128 12 V24 H0Z' fill='white'/%3E%3C/svg%3E") left center / 128px 100% repeat-x;
+  opacity: 0.28;
+  animation: mk-island-ocean-drift 6s linear infinite;
+  animation-play-state: var(--mk-island-wave-play-state, paused);
+}
+.mk-island-wave::after {
+  top: 20%;
+  opacity: 0.48;
+  -webkit-mask-position: -32px center;
+  mask-position: -32px center;
+  animation-duration: 9s;
+  animation-direction: reverse;
+}
+@keyframes mk-island-ocean-drift {
+  to {
+    transform: translateX(-128px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-island-wave::before,
+  .mk-island-wave::after {
+    animation: none;
+  }
+}

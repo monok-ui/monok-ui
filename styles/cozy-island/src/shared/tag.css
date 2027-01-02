@@ -1,0 +1,288 @@
+/* Tag
+   Colors match Card exactly */
+.mk-island-tag {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  line-height: 1;
+  font-family: inherit;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  transition: all 0.2s ease;
+  user-select: none;
+  white-space: nowrap;
+}
+/* Size
+   Base line-height: 1 with inline-flex + align-items: center handles vertical centering,
+   avoiding text offset when line-height equals height under 1.5px border-box borders.
+   Heights step by 8px (24/32/40) with standard 12/14/16 font sizes. */
+.mk-island-tag-size-small {
+  height: 24px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+.mk-island-tag-size-medium {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+.mk-island-tag-size-large {
+  height: 40px;
+  padding: 0 16px;
+  font-size: 16px;
+}
+/* Variant: solid */
+.mk-island-tag-variant-solid {
+  background: var(--mk-island-bg-surface);
+  color: var(--mk-island-text-tag);
+  border-color: var(--mk-island-border-strong);
+}
+/* Variant: outlined */
+.mk-island-tag-variant-outlined {
+  background: transparent;
+  color: var(--mk-island-text-tag);
+  border-color: var(--mk-island-border-control);
+}
+/* Variant: dashed */
+.mk-island-tag-variant-dashed {
+  background: transparent;
+  color: var(--mk-island-text-tag);
+  border-style: dashed;
+  border-color: var(--mk-island-border-control);
+}
+/* Variant: soft
+   Tonal style: light background + darker matching text, borderless look */
+.mk-island-tag-variant-soft {
+  background: var(--mk-island-bg-subtle);
+  color: var(--mk-island-text-tag);
+  border-color: transparent;
+}
+/* Color — solid variants
+   Background + border = Card .pattern-{color} border color
+   Text = #fff (except default) */
+.mk-island-tag-color-app-pink-solid {
+  background: var(--mk-island-solid-pink);
+  border-color: var(--mk-island-solid-pink);
+  color: var(--mk-island-text-on-solid);
+}
+.mk-island-tag-color-purple-solid {
+  background: var(--mk-island-solid-purple);
+  border-color: var(--mk-island-solid-purple);
+  color: var(--mk-island-text-on-solid);
+}
+.mk-island-tag-color-app-blue-solid {
+  background: var(--mk-island-solid-blue);
+  border-color: var(--mk-island-solid-blue);
+  color: var(--mk-island-text-on-solid);
+}
+.mk-island-tag-color-app-yellow-solid {
+  background: var(--mk-island-solid-yellow);
+  border-color: var(--mk-island-solid-yellow);
+  color: var(--mk-island-text-on-solid);
+}
+.mk-island-tag-color-app-orange-solid {
+  background: var(--mk-island-solid-orange);
+  border-color: var(--mk-island-solid-orange);
+  color: var(--mk-island-text-on-solid);
+}
+.mk-island-tag-color-app-teal-solid {
+  background: var(--mk-island-solid-teal);
+  border-color: var(--mk-island-solid-teal);
+  color: var(--mk-island-text-on-solid);
+}
+.mk-island-tag-color-app-green-solid {
+  background: var(--mk-island-solid-green);
+  border-color: var(--mk-island-solid-green);
+  color: var(--mk-island-text-on-solid);
+}
+.mk-island-tag-color-app-red-solid {
+  background: var(--mk-island-solid-red);
+  border-color: var(--mk-island-solid-red);
+  color: var(--mk-island-text-on-solid);
+}
+.mk-island-tag-color-lime-green-solid {
+  background: var(--mk-island-solid-lime);
+  border-color: var(--mk-island-solid-lime);
+  color: var(--mk-island-text-on-solid);
+}
+.mk-island-tag-color-yellow-green-solid {
+  background: var(--mk-island-solid-lemon);
+  border-color: var(--mk-island-solid-lemon);
+  color: var(--mk-island-text-on-solid);
+}
+.mk-island-tag-color-brown-solid {
+  background: var(--mk-island-solid-brown);
+  border-color: var(--mk-island-solid-brown);
+  color: var(--mk-island-text-on-solid);
+}
+.mk-island-tag-color-warm-peach-pink-solid {
+  background: var(--mk-island-solid-peach);
+  border-color: var(--mk-island-solid-peach);
+  color: var(--mk-island-text-on-solid);
+}
+/* Color — soft variants
+   Tonal style: light background + darker matching text */
+.mk-island-tag-color-app-pink-soft {
+  background: var(--mk-island-tag-bg-pink);
+  color: var(--mk-island-tag-ink-pink);
+}
+.mk-island-tag-color-purple-soft {
+  background: var(--mk-island-tag-bg-purple);
+  color: var(--mk-island-tag-ink-purple);
+}
+.mk-island-tag-color-app-blue-soft {
+  background: var(--mk-island-tag-bg-blue);
+  color: var(--mk-island-tag-ink-blue);
+}
+.mk-island-tag-color-app-yellow-soft {
+  background: var(--mk-island-tag-bg-yellow);
+  color: var(--mk-island-tag-ink-yellow);
+}
+.mk-island-tag-color-app-orange-soft {
+  background: var(--mk-island-tag-bg-orange);
+  color: var(--mk-island-tag-ink-orange);
+}
+.mk-island-tag-color-app-teal-soft {
+  background: var(--mk-island-tag-bg-teal);
+  color: var(--mk-island-tag-ink-teal);
+}
+.mk-island-tag-color-app-green-soft {
+  background: var(--mk-island-tag-bg-green);
+  color: var(--mk-island-tag-ink-green);
+}
+.mk-island-tag-color-app-red-soft {
+  background: var(--mk-island-tag-bg-red);
+  color: var(--mk-island-tag-ink-red);
+}
+.mk-island-tag-color-lime-green-soft {
+  background: var(--mk-island-tag-bg-lime);
+  color: var(--mk-island-tag-ink-lime);
+}
+.mk-island-tag-color-yellow-green-soft {
+  background: var(--mk-island-tag-bg-lemon);
+  color: var(--mk-island-tag-ink-lemon);
+}
+.mk-island-tag-color-brown-soft {
+  background: var(--mk-island-tag-bg-brown);
+  color: var(--mk-island-tag-ink-brown);
+}
+.mk-island-tag-color-warm-peach-pink-soft {
+  background: var(--mk-island-tag-bg-peach);
+  color: var(--mk-island-tag-ink-peach);
+}
+/* Color — outlined & dashed variants
+   Text and border share the saturated Card .card-{color} color */
+.mk-island-tag-color-app-pink-outlined,
+.mk-island-tag-color-app-pink-dashed {
+  color: var(--mk-island-outline-pink);
+  border-color: var(--mk-island-outline-pink);
+}
+.mk-island-tag-color-purple-outlined,
+.mk-island-tag-color-purple-dashed {
+  color: var(--mk-island-outline-purple);
+  border-color: var(--mk-island-outline-purple);
+}
+.mk-island-tag-color-app-blue-outlined,
+.mk-island-tag-color-app-blue-dashed {
+  color: var(--mk-island-outline-blue);
+  border-color: var(--mk-island-outline-blue);
+}
+.mk-island-tag-color-app-yellow-outlined,
+.mk-island-tag-color-app-yellow-dashed {
+  color: var(--mk-island-outline-yellow);
+  border-color: var(--mk-island-outline-yellow);
+}
+.mk-island-tag-color-app-orange-outlined,
+.mk-island-tag-color-app-orange-dashed {
+  color: var(--mk-island-outline-orange);
+  border-color: var(--mk-island-outline-orange);
+}
+.mk-island-tag-color-app-teal-outlined,
+.mk-island-tag-color-app-teal-dashed {
+  color: var(--mk-island-outline-teal);
+  border-color: var(--mk-island-outline-teal);
+}
+.mk-island-tag-color-app-green-outlined,
+.mk-island-tag-color-app-green-dashed {
+  color: var(--mk-island-outline-green);
+  border-color: var(--mk-island-outline-green);
+}
+.mk-island-tag-color-app-red-outlined,
+.mk-island-tag-color-app-red-dashed {
+  color: var(--mk-island-outline-red);
+  border-color: var(--mk-island-outline-red);
+}
+.mk-island-tag-color-lime-green-outlined,
+.mk-island-tag-color-lime-green-dashed {
+  color: var(--mk-island-outline-lime);
+  border-color: var(--mk-island-outline-lime);
+}
+.mk-island-tag-color-yellow-green-outlined,
+.mk-island-tag-color-yellow-green-dashed {
+  color: var(--mk-island-outline-lemon);
+  border-color: var(--mk-island-outline-lemon);
+}
+.mk-island-tag-color-brown-outlined,
+.mk-island-tag-color-brown-dashed {
+  color: var(--mk-island-outline-brown);
+  border-color: var(--mk-island-outline-brown);
+}
+.mk-island-tag-color-warm-peach-pink-outlined,
+.mk-island-tag-color-warm-peach-pink-dashed {
+  color: var(--mk-island-outline-peach);
+  border-color: var(--mk-island-outline-peach);
+}
+/* Text */
+.mk-island-tag-text {
+  color: inherit;
+}
+.mk-island-tag-text > :where(svg[stroke='currentColor']) {
+  stroke: var(--mk-island-icon-color);
+}
+.mk-island-tag-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline-start: 2px;
+  margin-inline-end: -4px;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: none;
+  background: rgba(149, 143, 143, 0.08);
+  color: inherit;
+  font-size: 14px;
+  line-height: 1;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.mk-island-tag-close:hover {
+  background: var(--mk-island-chip-pressed);
+}
+.mk-island-tag-close:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+/* Interactive states */
+.mk-island-tag-is-clickable {
+  cursor: pointer;
+}
+.mk-island-tag-is-clickable:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px var(--mk-island-shadow-popup);
+}
+.mk-island-tag-is-clickable:active {
+  transform: translateY(0);
+}
+.mk-island-tag-is-clickable:focus-visible {
+  outline: 2px solid var(--mk-island-focus-yellow, #f5c31c);
+  outline-offset: 2px;
+}
+.mk-island-tag-is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}

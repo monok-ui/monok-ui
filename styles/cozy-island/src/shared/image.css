@@ -1,0 +1,291 @@
+/* Image
+   Matted photo frame + error placeholder + click-to-preview */
+/* Frame */
+.mk-island-image {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: none;
+  background: var(--mk-island-bg-paper);
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 8px 14px 0 rgba(0, 0, 0, 0.08);
+  line-height: 0;
+  vertical-align: middle;
+  flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* Frame variant
+   default: new default with no border, padding, or background; image fills frame,
+   large card shadow + 8px radius (overrides base styles) */
+.mk-island-image-variant-default {
+  border: none;
+  padding: 0;
+  background: transparent;
+  border-radius: 8px;
+  box-shadow: 0 13px 27px -5px rgba(50, 50, 93, 0.25), 0 8px 16px -8px rgba(0, 0, 0, 0.3), 0 -6px 16px -6px rgba(0, 0, 0, 0.03);
+}
+/* stamp: postage-stamp variant with backing paper, perforated edges, and halftone dots.
+   Perforations: four edge-hugging strips with semicircular cutouts (repeated radial-gradient),
+   combined with mask-composite: intersect to form perforations on all four sides.
+   Hole diameter 10px and pitch 16px stay constant at any aspect ratio
+   (a fixed 240×176 SVG stretched at 100% 100% turned holes into ovals; deprecated).
+   Note: do not revert to subtracting four hole strips from a solid base — mask-composite
+   only applies pairwise across transitions, so Chrome falls back to stacking on the other
+   edges and only the first edge gets perforations. */
+.mk-island-image-variant-stamp {
+  /* Perforation params: 5px hole radius (10px diameter), 16px pitch — real stamp proportions */
+  border: none;
+  padding: 14px;
+  background: var(--mk-island-image-paper);
+  border-radius: 0;
+  box-shadow: none;
+  /* Four edge strips (top/bottom/left/right): each cuts notches on its own edge and stays
+     solid elsewhere; intersecting all four yields perforations on every side */
+  -webkit-mask-image: radial-gradient(circle 5px at 50% 0, transparent 96%, #000), radial-gradient(circle 5px at 50% 100%, transparent 96%, #000), radial-gradient(circle 5px at 0 50%, transparent 96%, #000), radial-gradient(circle 5px at 100% 50%, transparent 96%, #000);
+  -webkit-mask-position: 50% 0,
+        50% 100%,
+        0 50%,
+        100% 50%;
+  -webkit-mask-size: 16px 100%, 16px 100%, 100% 16px, 100% 16px;
+  -webkit-mask-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  -webkit-mask-composite: source-in, source-in, source-in, source-in;
+  mask-image: radial-gradient(circle 5px at 50% 0, transparent 96%, #000), radial-gradient(circle 5px at 50% 100%, transparent 96%, #000), radial-gradient(circle 5px at 0 50%, transparent 96%, #000), radial-gradient(circle 5px at 100% 50%, transparent 96%, #000);
+  mask-position: 50% 0,
+        50% 100%,
+        0 50%,
+        100% 50%;
+  mask-size: 16px 100%, 16px 100%, 100% 16px, 100% 16px;
+  mask-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  mask-composite: intersect, intersect, intersect, intersect;
+  /* Use filter drop-shadow (mask clips box-shadow); two layers match the raised stamp look */
+  filter: drop-shadow(0 2px 3px var(--mk-island-shadow-media)) drop-shadow(0 16px 26px var(--mk-island-media-shade));
+  /* Printed-photo look: slightly desaturated + higher contrast (same as original .stamp-photo) */
+}
+.mk-island-image-variant-stamp .mk-island-image-img {
+  filter: saturate(0.93) contrast(1.03);
+}
+/* Halftone dot print texture over the stamp photo */
+.mk-island-image-variant-stamp::after {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.13;
+  background-image: radial-gradient(circle, rgba(18, 18, 28, 0.6) 0.6px, transparent 0.75px);
+  background-size: 4px 4px;
+}
+/* Stamp text overlay (rendered only when variant='stamp' and the prop is passed)
+   Year: top-right, white text with dark shadow printed over the photo */
+.mk-island-image-variant-stamp .mk-island-image-stamp-year {
+  position: absolute;
+  inset-inline-end: 19px;
+  top: 18px;
+  z-index: 2;
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+.mk-island-image-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.mk-island-image-loaded .mk-island-image-img {
+  opacity: 1;
+}
+/* Error placeholder */
+.mk-island-image-error {
+  line-height: 1.5;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--mk-island-text-subdued);
+  font-size: 13px;
+  font-weight: 500;
+}
+/* Color variants — matching Card pattern base colors (no texture)
+   Default mat (white) comes from base .image; others use solid pattern base colors */
+/* Default — cream */
+.mk-island-image-default {
+  background: var(--mk-island-bg-surface);
+  color: var(--mk-island-text-body);
+}
+/* App Pink */
+.mk-island-image-app-pink {
+  background: var(--mk-island-tint-pink);
+  color: var(--mk-island-ink-pink);
+}
+/* Purple */
+.mk-island-image-purple {
+  background: var(--mk-island-tint-purple);
+  color: var(--mk-island-ink-purple);
+}
+/* App Blue */
+.mk-island-image-app-blue {
+  background: var(--mk-island-tint-blue);
+  color: var(--mk-island-ink-blue);
+}
+/* App Yellow */
+.mk-island-image-app-yellow {
+  background: var(--mk-island-tint-yellow);
+  color: var(--mk-island-ink-yellow);
+}
+/* App Orange */
+.mk-island-image-app-orange {
+  background: var(--mk-island-tint-orange);
+  color: var(--mk-island-ink-orange);
+}
+/* App Teal */
+.mk-island-image-app-teal {
+  background: var(--mk-island-tint-teal);
+  color: var(--mk-island-ink-teal);
+}
+/* App Green */
+.mk-island-image-app-green {
+  background: var(--mk-island-tint-green);
+  color: var(--mk-island-ink-green);
+}
+/* App Red */
+.mk-island-image-app-red {
+  background: var(--mk-island-tint-red);
+  color: var(--mk-island-ink-red);
+}
+/* Lime Green */
+.mk-island-image-lime-green {
+  background: var(--mk-island-tint-lime);
+  color: var(--mk-island-ink-lime);
+}
+/* Yellow-Green */
+.mk-island-image-yellow-green {
+  background: var(--mk-island-tint-lemon);
+  color: var(--mk-island-ink-lemon);
+}
+/* Brown */
+.mk-island-image-brown {
+  background: var(--mk-island-tint-brown);
+  color: var(--mk-island-ink-brown);
+}
+/* Warm Peach Pink */
+.mk-island-image-warm-peach-pink {
+  background: var(--mk-island-tint-orange);
+  color: var(--mk-island-ink-orange);
+}
+/* Preview trigger */
+.mk-island-image-preview {
+  font: inherit;
+  color: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: zoom-in;
+}
+.mk-island-image-preview:focus-visible {
+  outline: 2px solid var(--mk-island-focus-ring);
+  outline-offset: 2px;
+}
+/* Preview mask */
+.mk-island-image-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  animation: mk-island-image-fade-in 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mk-island-image-preview-img {
+  max-width: min(88vw, 1100px);
+  max-height: 86vh;
+  max-height: 86svh;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(43, 33, 24, 0.55);
+  object-fit: contain;
+  animation: mk-island-image-zoom-in 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mk-island-image-dialog {
+  position: relative;
+  display: inline-flex;
+  line-height: 0;
+}
+.mk-island-image-close-btn {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  background: rgba(216, 220, 226, 0.9);
+  color: var(--mk-island-text-on-solid);
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.mk-island-image-close-btn:hover {
+  background: rgba(196, 201, 208, 0.95);
+  transform: scale(1.06);
+}
+.mk-island-image-close-btn:focus-visible {
+  outline: 2px solid var(--mk-island-focus-ring);
+  outline-offset: 2px;
+}
+.mk-island-image-close-mark {
+  position: relative;
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+.mk-island-image-close-mark::before,
+.mk-island-image-close-mark::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.mk-island-image-close-mark::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.mk-island-image-close-mark::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+/* When the image nearly fills the viewport, pin the close button to the top-right corner
+   instead of overlapping the image (JS measures the image size and adds this class) */
+.mk-island-image-close-btn-corner {
+  position: fixed;
+  top: 12px;
+  inset-inline-end: 12px;
+}
+@keyframes mk-island-image-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes mk-island-image-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

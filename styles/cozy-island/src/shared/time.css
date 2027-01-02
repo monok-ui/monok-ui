@@ -1,0 +1,131 @@
+/* Live clock card: borderless soft-shadow panel + accent date pill, stacked vertically
+   in the same design language as Countdown / Tag */
+.mk-island-time {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--mk-island-spacing-md, 12px);
+  box-sizing: border-box;
+  width: fit-content;
+  padding: 20px 32px 15px 32px;
+  border-radius: 20px;
+  background: var(--mk-island-bg-color, #fff);
+  box-shadow: var(--mk-island-shadow-sm, 0 2px 4px rgba(61, 52, 40, 0.06));
+  font-family: var(--mk-island-font-family, 'Nunito', 'Noto Sans SC');
+  animation: mk-island-time-fade-in var(--mk-island-motion-duration-slow, 0.35s) var(--mk-island-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+}
+/* Top clock: HH:MM with tabular numerals; digits and colon share one line and baseline */
+.mk-island-time-clock {
+  /* Hours come first in every writing direction */
+  direction: ltr;
+  color: var(--mk-island-time-color, var(--mk-island-text-caption));
+  font-weight: 900;
+  font-size: 44px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+  line-height: 1;
+  white-space: nowrap;
+}
+/* Colon: blinks every second; nudged up because it sits slightly low in this font */
+.mk-island-time-colon {
+  display: inline-block;
+  color: inherit;
+  margin: 0 2px;
+  transform: translateY(-0.11em);
+  animation: mk-island-time-blink 1s step-end infinite;
+}
+/* Bottom date pill: tinted rounded pill showing weekday · month/day */
+.mk-island-time-date {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mk-island-spacing-xs, 4px);
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--mk-island-primary-color-bg, #e6f9f6);
+  font-size: var(--mk-island-font-size-sm, 12px);
+  font-weight: 700;
+  color: var(--mk-island-text-color-secondary, #9f927d);
+  white-space: nowrap;
+}
+.mk-island-time-weekday {
+  color: var(--mk-island-primary-color, #19c8b9);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.mk-island-time-dot {
+  color: var(--mk-island-time-separator, var(--mk-island-text-color-disabled, #c4b89e));
+}
+.mk-island-time-month-day {
+  font-variant-numeric: tabular-nums;
+}
+/* stacked variant */
+.mk-island-time.mk-island-time-stacked {
+  gap: 0;
+  padding: 50px;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+.mk-island-time.mk-island-time-stacked .mk-island-time-clock {
+  margin-bottom: 8px;
+  font-size: 40px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--mk-island-text-caption);
+}
+.mk-island-time.mk-island-time-stacked .mk-island-time-colon {
+  position: relative;
+  top: -0.08em;
+  margin: 0 1px;
+  transform: none;
+  font-size: 40px;
+}
+/* Divider: spans content width plus 5px */
+.mk-island-time.mk-island-time-stacked .mk-island-time-divider {
+  width: calc(100% + 5px);
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(159, 146, 125, 0.35);
+}
+/* Date row: month/day on the left, weekday pill on the right */
+.mk-island-time.mk-island-time-stacked .mk-island-time-stacked-date {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 5px;
+}
+.mk-island-time.mk-island-time-stacked .mk-island-time-stacked-month-day {
+  color: var(--mk-island-text-caption);
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+/* Weekday pill: cream background. Height comes from padding (7 + 15 + 5 = 27px).
+   Extra 1px on top: CJK glyphs sit slightly high in their em box, so symmetric padding
+   looks off-center. No letter-spacing: trailing spacing pushes text left off center. */
+.mk-island-time.mk-island-time-stacked .mk-island-time-stacked-weekday {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 16px 5px;
+  border-radius: 999px;
+  background: var(--mk-island-bg-control);
+  color: var(--mk-island-text-caption);
+  font-weight: 900;
+  font-size: 15px;
+  line-height: 1;
+}
+@keyframes mk-island-time-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes mk-island-time-blink {
+  50% {
+    opacity: 0;
+  }
+}

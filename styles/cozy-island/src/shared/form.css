@@ -1,0 +1,122 @@
+/* Design tokens (aligned with the site-wide design system) */
+/* island-form */
+.mk-island-form {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  color: var(--mk-island-form-label);
+  font-size: 14px;
+  line-height: 1.6;
+  list-style: none;
+}
+.mk-island-form-horizontal {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mk-island-form-horizontal .mk-island-form-item {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  align-items: baseline;
+  row-gap: 8px;
+  /* In horizontal mode, label/wrapper sit side by side in a 24-column grid with no
+               column-gap; otherwise 23 × 16px = 368px overflows the form */
+}
+.mk-island-form-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mk-island-form-vertical .mk-island-form-item {
+  display: block;
+}
+.mk-island-form-vertical .mk-island-form-item-label {
+  display: block;
+  margin-bottom: 6px;
+}
+.mk-island-form-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mk-island-form-inline .mk-island-form-item {
+  flex: 0 0 auto;
+}
+.mk-island-form-small .mk-island-form-item-label {
+  font-size: 12px;
+}
+.mk-island-form-middle .mk-island-form-item-label {
+  font-size: 14px;
+}
+.mk-island-form-large .mk-island-form-item-label {
+  font-size: 16px;
+}
+.mk-island-form-disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+/* island-form-item */
+.mk-island-form-item {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  vertical-align: top;
+}
+.mk-island-form-item-label {
+  display: inline-block;
+  flex: 0 0 auto;
+  line-height: 1.6;
+  color: var(--mk-island-form-label);
+  font-weight: normal;
+  white-space: nowrap;
+}
+.mk-island-form-item-label-required::before {
+  content: '*';
+  color: var(--mk-island-form-error);
+  margin-inline-end: 4px;
+}
+.mk-island-form-item-label-colon::after {
+  content: ':';
+  margin: 0 4px 0 2px;
+}
+.mk-island-form-item-control {
+  min-width: 0;
+}
+.mk-island-form-item-control-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+}
+.mk-island-form-item-control-input > * {
+  flex: 1 1 auto;
+  max-width: 100%;
+}
+.mk-island-form-item-explain {
+  min-height: 22px;
+  color: var(--mk-island-form-help);
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+.mk-island-form-item-explain-error {
+  color: var(--mk-island-form-error);
+}
+.mk-island-form-item-feedback-icon {
+  display: inline-block;
+  margin-inline-end: 4px;
+  color: var(--mk-island-form-error);
+  font-size: 12px;
+}
+.mk-island-form-item-has-error .mk-island-form-item-explain {
+  color: var(--mk-island-form-error);
+}
+.mk-island-form-item-has-warning .mk-island-form-item-explain {
+  color: var(--mk-island-form-warning);
+}
+.mk-island-form-item-has-success .mk-island-form-item-explain {
+  color: var(--mk-island-form-success);
+}
+.mk-island-form-item-is-validating .mk-island-form-item-explain {
+  color: var(--mk-island-form-validating);
+}

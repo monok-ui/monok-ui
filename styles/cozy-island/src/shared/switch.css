@@ -1,0 +1,121 @@
+/* Switch */
+.mk-island-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 52px;
+  height: 28px;
+  padding: 0;
+  background: var(--mk-island-switch-off);
+  border: 2.5px solid var(--mk-island-border-control);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all var(--mk-island-motion-duration-base) var(--mk-island-motion-ease);
+  outline: none;
+  box-shadow: inset 0 2px 4px rgba(114, 93, 66, 0.15);
+}
+.mk-island-switch:hover:not(.mk-island-switch-disabled) {
+  border-color: var(--mk-island-switch-track);
+}
+.mk-island-switch:focus-visible {
+  outline: 2px solid var(--mk-island-focus-ring);
+  outline-offset: 2px;
+}
+/* Checked */
+.mk-island-switch-checked {
+  background: var(--mk-island-switch-checked);
+  border-color: var(--mk-island-switch-checked-border);
+  box-shadow: inset 0 2px 4px rgba(90, 158, 30, 0.2);
+}
+.mk-island-switch-checked:hover:not(.mk-island-switch-disabled) {
+  border-color: var(--mk-island-switch-checked-border-hover);
+  background: var(--mk-island-switch-checked-hover);
+}
+/* Disabled */
+.mk-island-switch-disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+/* Size: small */
+.mk-island-switch-small {
+  min-width: 38px;
+  height: 20px;
+  border-width: 2.5px;
+}
+.mk-island-switch-small .mk-island-switch-handle {
+  width: 14px;
+  height: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  inset-inline-start: 1px;
+}
+.mk-island-switch-small.mk-island-switch-checked .mk-island-switch-handle {
+  inset-inline-start: calc(100% - 16px);
+}
+/* Handle */
+.mk-island-switch-handle {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  inset-inline-start: 2px;
+  width: 21px;
+  height: 21px;
+  background: var(--mk-island-switch-knob);
+  border: 2.5px solid var(--mk-island-border-control);
+  border-radius: 50%;
+  transition: all var(--mk-island-motion-duration-base) var(--mk-island-motion-ease);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mk-island-switch-checked .mk-island-switch-handle {
+  inset-inline-start: calc(100% - 24px);
+  background: var(--mk-island-switch-knob-checked);
+  border-color: var(--mk-island-switch-checked-border);
+}
+/* Inner Text */
+.mk-island-switch-inner {
+  display: block;
+  padding: 0 8px 0 28px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mk-island-switch-off-label);
+  white-space: nowrap;
+  line-height: 1;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+  letter-spacing: 0.02em;
+}
+.mk-island-switch-checked .mk-island-switch-inner {
+  color: var(--mk-island-text-on-switch);
+  padding: 0 28px 0 8px;
+}
+.mk-island-switch-small .mk-island-switch-inner {
+  padding: 0 6px 0 20px;
+  font-size: 9px;
+}
+.mk-island-switch-small.mk-island-switch-checked .mk-island-switch-inner {
+  padding: 0 20px 0 6px;
+}
+/* Loading */
+.mk-island-switch-loading {
+  pointer-events: none;
+  opacity: 0.7;
+}
+.mk-island-switch-spinner {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--mk-island-switch-spinner-checked);
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: mk-island-spin 0.6s linear infinite;
+}
+.mk-island-switch:not(.mk-island-switch-checked) .mk-island-switch-spinner {
+  border-color: var(--mk-island-switch-spinner);
+  border-inline-end-color: transparent;
+}
+@keyframes mk-island-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

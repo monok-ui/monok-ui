@@ -33,13 +33,13 @@ All were seen in WebKit, and all are older than the current packages.
 
 ## 4. Left open in the code
 
-- **Styles lose against plain CSS of an app.** Sculpted Solid wraps its CSS in `@layer`, so any unlayered rule wins. Liquid Glass and the four feature components have no `@layer`.
+- **Styles lose against plain CSS of an app.** Sculpted Solid wraps its CSS in `@layer`, so any unlayered rule wins. Liquid Glass, Cozy Island and the four feature components have no `@layer`.
 - **`data-scope` and `data-part` are still on elements** of Sculpted Solid because `@monok-ui/dom` and browser tests find elements by them.
 - **Vue, Angular, and React Native keep several components in one source file** (e.g., `popups.ts`), with per-component subpath entry wrappers.
 - **ActionSheet sits at the bottom at every width.** The rule in `AGENTS.md` wants it to follow the width of the window. Do this with the redesign.
 - **No machine-readable description of props.** The architecture plan asked for one per component, generated from the source, and the low-code builder needs it. The manifests list only names, texts for AI and imports. The documentation site has a script that reads props from the source and could be a start.
 - **9 `as unknown` casts** are in the two styles.
-- **Liquid Glass is React only.** Vue, Angular and React Native follow after the project owner has approved the look on React.
+- **Liquid Glass and Cozy Island are React only.** Vue, Angular and React Native follow after the project owner has approved the look on React.
 - **Liquid Glass has no toast, tooltip, popover, table, tabs with panels, date picker** and other parts that Glisse does not have.
 - **A Menu of Liquid Glass opens in place**, so an ancestor with `overflow: hidden` cuts it off. ContextMenu and Combobox open at the end of the page.
 - **The issue forms set labels that do not exist on GitHub**: `triage`, `request/component`, `request/style` and `request/platform`. GitHub leaves them out without a warning.

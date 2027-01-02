@@ -1,0 +1,166 @@
+/* Loading
+   Full-screen night snowfall: 50 white snowflakes of random sizes spin down from the top
+   and fade out together when loading ends.
+   Also has a sailboat mode: the boat drifts on waves and closes with an expanding circle. */
+/* Radius of the expanding circular reveal. Unregistered custom properties cannot be
+   interpolated by transition and only jump discretely — register as <length> to animate. */
+@property --mk-island-loading-mask-r {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+/* Tokens (avoid importing variables.less in module CSS) */
+.mk-island-loading {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #0b101a;
+  opacity: 1;
+  /* Enter: short fade-in; exit duration is overridden inline by transitionDuration (fadeDuration) */
+  transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: mk-island-loading-fade-in 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* No fade-in for circle mode: a 0.2s fade from transparent would leak underlying content,
+   and circle mode reveals content already laid out underneath — it must start opaque */
+.mk-island-loading.mk-island-loading-circle {
+  animation: none;
+}
+/* Fade out: fade the whole overlay and let clicks pass through */
+.mk-island-loading.mk-island-loading-exiting {
+  opacity: 0;
+  pointer-events: none;
+}
+/* Expanding circle reveal: opens a transparent hole from the center to show content below.
+   The mask itself does not transition; --mk-island-loading-mask-r does. */
+.mk-island-loading-masking {
+  -webkit-mask-image: radial-gradient(circle at center, transparent var(--mk-island-loading-mask-r), black calc(var(--mk-island-loading-mask-r) + 1px));
+  mask-image: radial-gradient(circle at center, transparent var(--mk-island-loading-mask-r), black calc(var(--mk-island-loading-mask-r) + 1px));
+  transition: --mk-island-loading-mask-r var(--mk-island-loading-mask-duration, 0.6s) linear;
+  pointer-events: none;
+}
+@keyframes mk-island-loading-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+/* Sailboat mode
+   Parked at bottom-right, matching the original Loading illustration (20px right, 30px bottom) */
+.mk-island-loading-sailboat-scene {
+  position: absolute;
+  inset-inline-end: 20px;
+  bottom: 30px;
+  width: 120px;
+  max-width: 40vw;
+}
+/* Snowflake layer (aria-hidden wrapper) */
+.mk-island-loading-snow {
+  position: absolute;
+  inset: 0;
+}
+/* Single flake: white dot falling from above to below the viewport with one full rotation;
+   size, horizontal position, duration, and negative delay are injected inline by JSX */
+.mk-island-loading-flake {
+  position: absolute;
+  top: -30px;
+  background: #fff;
+  border-radius: 50%;
+  animation: mk-island-loading-snow 10s linear infinite;
+}
+@keyframes mk-island-loading-snow {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    transform: translateY(calc(100vh + 60px)) rotate(360deg);
+  }
+}
+/* Vignette (focuses attention on the center) */
+.mk-island-loading-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(5, 10, 20, 0.6) 100%);
+}
+/* Center tip text */
+.mk-island-loading-tip {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  color: #f8f8f0;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+/* Screen-reader-only text (fallback when there is no tip) */
+.mk-island-loading-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+/* Reduced motion
+   Animation must not be the sole reason flakes are visible: `.flake` rests above the
+   viewport at top: -30px, so removing animation leaves all 50 flakes off-screen and shows
+   a blank dark screen (no visible elements at all when there is no tip).
+   JSX injects a random static vertical position for each flake; when animation is off, use
+   it as top so flakes rest scattered across the viewport regardless of pause state or
+   negative delay handling. The opacity transition is not motion and is kept. */
+@media (prefers-reduced-motion: reduce) {
+  .mk-island-loading-flake {
+    animation: none;
+    top: var(--mk-island-loading-flake-top, 50%);
+  }
+  .mk-island-loading {
+    animation: none;
+  }
+}
+/* Sailboat — drifting on the waves
+   Shape from the icons (sailboat, MIT); the wave layer scrolls horizontally on its own */
+.mk-island-loading-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* Boat bobbing: gentle vertical motion and slight rock */
+.mk-island-loading-boat {
+  animation: mk-island-sailboat-bob 1s ease-in-out infinite alternate;
+}
+/* Wave layer: shift the path by one viewport width (28.74 user units) for a seamless loop */
+.mk-island-loading-wave-track {
+  animation: mk-island-sailboat-wave 4s linear infinite;
+}
+@keyframes mk-island-sailboat-bob {
+  from {
+    transform: translateY(0) rotate(0deg);
+  }
+  to {
+    transform: translateY(-2px) rotate(1deg);
+  }
+}
+@keyframes mk-island-sailboat-wave {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(var(--mk-island-sailboat-wave-scroll, 28.73px));
+  }
+}
+/* Reduced motion
+   Stop instead of removing: the wave path rests inside the canvas, so `animation: none`
+   only stills the water and keeps the boat in place — the scene stays visible */
+@media (prefers-reduced-motion: reduce) {
+  .mk-island-loading-boat,
+  .mk-island-loading-wave-track {
+    animation: none;
+  }
+}

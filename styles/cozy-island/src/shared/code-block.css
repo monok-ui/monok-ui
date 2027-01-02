@@ -1,0 +1,33 @@
+.mk-island-code-block-wrapper {
+  position: relative;
+  min-width: 0;
+  margin: 1em 0;
+}
+.mk-island-code-block-copy-button {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+  min-width: 62px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid rgba(232, 213, 188, 0.3);
+  border-radius: 50px;
+  background: var(--mk-island-code-copy);
+  color: var(--mk-island-code-text);
+  font-family: var(--mk-island-font-family, 'Nunito', 'Noto Sans SC');
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--mk-island-motion-duration-base, 0.2s) var(--mk-island-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+}
+.mk-island-code-block-copy-button:hover {
+  background: var(--mk-island-code-copy-hover);
+  transform: translateY(-1px);
+}
+.mk-island-code-block-copy-button:active {
+  transform: translateY(0);
+}
+.mk-island-code-block-copy-button:focus-visible {
+  outline: 2px solid var(--mk-island-primary-color, #19c8b9);
+  outline-offset: 2px;
+}

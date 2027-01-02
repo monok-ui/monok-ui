@@ -1,0 +1,113 @@
+.mk-island-no-data {
+  --mk-island-no-data-art-width: 96px;
+  --mk-island-no-data-icon-size: 52px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 32px 24px;
+  text-align: center;
+  color: var(--mk-island-text-color, #794f27);
+  font-family: var(--mk-island-font-family, 'Nunito', 'Noto Sans SC');
+  overflow-wrap: anywhere;
+}
+.mk-island-no-data-artwork {
+  display: grid;
+  place-items: center;
+  width: var(--mk-island-no-data-art-width);
+  max-width: 100%;
+  aspect-ratio: 1;
+  margin-bottom: 22px;
+  flex-shrink: 0;
+}
+.mk-island-no-data-scene-icon {
+  width: 100%;
+  height: 100%;
+}
+.mk-island-no-data-simple .mk-island-no-data-artwork,
+.mk-island-no-data-custom-artwork {
+  width: var(--mk-island-no-data-icon-size);
+}
+.mk-island-no-data-simple .mk-island-no-data-artwork {
+  margin-bottom: 16px;
+}
+.mk-island-no-data-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: var(--mk-island-no-data-icon-size);
+}
+.mk-island-no-data-symbol > :where(svg[stroke='currentColor']) {
+  stroke: var(--mk-island-icon-color);
+}
+.mk-island-no-data-symbol svg,
+.mk-island-no-data-symbol img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.mk-island-no-data-title {
+  max-width: 100%;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.mk-island-no-data-description {
+  max-width: 32ch;
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--mk-island-text-color-secondary, #7f6e57);
+  text-wrap: balance;
+}
+.mk-island-no-data-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 100%;
+  margin-top: 22px;
+}
+.mk-island-no-data-bordered {
+  border: 1.5px dashed var(--mk-island-border-color-light, #e8e2d6);
+  border-radius: 20px;
+  background: var(--mk-island-bg-color, #faf8f1);
+}
+.mk-island-no-data-small {
+  --mk-island-no-data-art-width: 64px;
+  --mk-island-no-data-icon-size: 32px;
+  padding: 18px 12px;
+}
+.mk-island-no-data-small .mk-island-no-data-artwork {
+  margin-bottom: 14px;
+}
+.mk-island-no-data-small .mk-island-no-data-title {
+  font-size: 14px;
+}
+.mk-island-no-data-small .mk-island-no-data-description {
+  margin-top: 5px;
+  font-size: 12px;
+}
+.mk-island-no-data-small .mk-island-no-data-actions {
+  margin-top: 14px;
+}
+.mk-island-no-data-large {
+  --mk-island-no-data-art-width: 120px;
+  --mk-island-no-data-icon-size: 64px;
+  padding: 40px 24px;
+}
+.mk-island-no-data-large .mk-island-no-data-artwork {
+  margin-bottom: 26px;
+}
+.mk-island-no-data-large .mk-island-no-data-title {
+  font-size: 18px;
+}
+.mk-island-no-data-large .mk-island-no-data-description {
+  font-size: 14px;
+}

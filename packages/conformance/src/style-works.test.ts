@@ -7,13 +7,14 @@ import { validateWorkManifest } from '../../registry-schema/src/index.js';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 
 const STYLES = {
+  'cozy-island': { components: 43, entries: 43, native: false, firstRule: '.mk-island' },
   'liquid-glass': { components: 23, entries: 23, native: false, firstRule: '.mk-glass' },
   // 62 react + 62 vue + 62 angular + 61 react-native (hover-card web-only)
   'sculpted-solid': { components: 62, entries: 247, native: true, firstRule: '@layer monok.tokens' },
 } as const;
 
-describe('independent style works (liquid-glass & sculpted-solid)', () => {
-  for (const folder of ['liquid-glass', 'sculpted-solid'] as const) {
+describe('independent style works', () => {
+  for (const folder of ['cozy-island', 'liquid-glass', 'sculpted-solid'] as const) {
     const expected = STYLES[folder];
     describe(folder, () => {
       const workDir = path.join(ROOT, 'styles', folder);

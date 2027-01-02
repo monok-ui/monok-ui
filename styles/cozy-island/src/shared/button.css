@@ -1,0 +1,231 @@
+.mk-island-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mk-island-spacing-sm);
+  font-family: var(--mk-island-font-family);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  border: var(--mk-island-border-width) solid transparent;
+  border-radius: 50px;
+  transition: all var(--mk-island-motion-duration-base) var(--mk-island-motion-ease);
+  user-select: none;
+  outline: none;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  box-shadow: var(--mk-island-shadow-sm);
+}
+.mk-island-button:focus-visible {
+  outline: 2px solid var(--mk-island-primary-color);
+  outline-offset: 2px;
+}
+.mk-island-button:disabled:not(.mk-island-button-loading) {
+  cursor: not-allowed;
+  opacity: 0.5;
+  box-shadow: none;
+}
+/* Size */
+.mk-island-button-small {
+  height: var(--mk-island-height-sm);
+  padding: 0 var(--mk-island-spacing-lg);
+  font-size: var(--mk-island-font-size-sm);
+  border-radius: var(--mk-island-border-radius-sm);
+}
+.mk-island-button-middle {
+  height: 45px;
+  padding: 0 20px;
+  font-size: var(--mk-island-font-size-base);
+}
+.mk-island-button-large {
+  height: var(--mk-island-height-lg);
+  padding: 0 32px;
+  font-size: var(--mk-island-font-size-lg);
+  border-radius: var(--mk-island-border-radius-lg);
+}
+/* Type: default */
+.mk-island-button-default {
+  color: var(--mk-island-text-color);
+  background: var(--mk-island-bg-color);
+  border-color: var(--mk-island-border-color);
+}
+.mk-island-button-default:hover:not(:disabled) {
+  color: var(--mk-island-primary-color);
+  border-color: var(--mk-island-primary-color);
+  box-shadow: var(--mk-island-shadow-base);
+  transform: translateY(-1px);
+}
+.mk-island-button-default:active:not(:disabled) {
+  color: var(--mk-island-primary-color-active);
+  border-color: var(--mk-island-primary-color-active);
+  transform: translateY(0);
+  box-shadow: var(--mk-island-shadow-sm);
+}
+/* Type: primary */
+.mk-island-button-primary {
+  color: var(--mk-island-button-primary-text, var(--mk-island-text-heading));
+  background: var(--mk-island-button-primary-bg, var(--mk-island-button-face));
+  border-color: var(--mk-island-button-primary-bg, var(--mk-island-button-face));
+  box-shadow: 0 5px 0 0 var(--mk-island-button-primary-shadow, var(--mk-island-shadow-solid));
+}
+.mk-island-button-primary:hover:not(:disabled) {
+  background: var(--mk-island-button-primary-bg, var(--mk-island-button-face));
+  border-color: var(--mk-island-button-primary-bg, var(--mk-island-button-face));
+  transform: translateY(-1px);
+  box-shadow: 0 6px 0 0 var(--mk-island-button-primary-shadow, var(--mk-island-shadow-solid));
+}
+.mk-island-button-primary:active:not(:disabled) {
+  background: var(--mk-island-button-primary-bg, var(--mk-island-button-face));
+  border-color: var(--mk-island-button-primary-bg, var(--mk-island-button-face));
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 var(--mk-island-button-primary-shadow, var(--mk-island-shadow-solid));
+}
+/* Type: dashed */
+.mk-island-button-dashed {
+  color: var(--mk-island-text-color);
+  background: var(--mk-island-bg-color);
+  border-color: var(--mk-island-border-color);
+  border-style: dashed;
+}
+.mk-island-button-dashed:hover:not(:disabled) {
+  color: var(--mk-island-primary-color);
+  border-color: var(--mk-island-primary-color);
+  transform: translateY(-1px);
+}
+.mk-island-button-dashed:active:not(:disabled) {
+  color: var(--mk-island-primary-color-active);
+  border-color: var(--mk-island-primary-color-active);
+  transform: translateY(0);
+}
+/* Type: text */
+.mk-island-button-text {
+  color: var(--mk-island-text-color);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.mk-island-button-text:hover:not(:disabled) {
+  background: var(--mk-island-bg-color-secondary);
+}
+.mk-island-button-text:active:not(:disabled) {
+  background: var(--mk-island-bg-pressed);
+}
+/* Type: link */
+.mk-island-button-link {
+  color: var(--mk-island-primary-color);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.mk-island-button-link:hover:not(:disabled) {
+  color: var(--mk-island-primary-color-hover);
+  opacity: 0.85;
+}
+.mk-island-button-link:active:not(:disabled) {
+  color: var(--mk-island-primary-color-active);
+}
+/* Danger */
+.mk-island-button-danger.mk-island-button-primary:not(.mk-island-button-ghost) {
+  --mk-island-icon-color: var(--mk-island-icon-on-accent);
+}
+.mk-island-button-danger.mk-island-button-primary {
+  color: var(--mk-island-text-on-accent);
+  background: var(--mk-island-error-color);
+  border-color: var(--mk-island-error-color);
+  box-shadow: 0 5px 0 0 var(--mk-island-error-color-active);
+}
+.mk-island-button-danger.mk-island-button-primary:hover:not(:disabled) {
+  background: var(--mk-island-error-color-hover);
+  border-color: var(--mk-island-error-color-hover);
+  box-shadow: 0 6px 0 0 var(--mk-island-error-color-active);
+}
+.mk-island-button-danger.mk-island-button-primary:active:not(:disabled) {
+  background: var(--mk-island-error-color-active);
+  border-color: var(--mk-island-error-color-active);
+  box-shadow: 0 1px 0 0 var(--mk-island-error-color-active);
+}
+.mk-island-button-danger.mk-island-button-default,
+.mk-island-button-danger.mk-island-button-dashed {
+  color: var(--mk-island-status-error);
+  border-color: var(--mk-island-error-color);
+}
+.mk-island-button-danger.mk-island-button-default:hover:not(:disabled),
+.mk-island-button-danger.mk-island-button-dashed:hover:not(:disabled) {
+  color: var(--mk-island-status-error);
+  border-color: var(--mk-island-error-color-hover);
+}
+.mk-island-button-danger.mk-island-button-default:active:not(:disabled),
+.mk-island-button-danger.mk-island-button-dashed:active:not(:disabled) {
+  color: var(--mk-island-status-error);
+  border-color: var(--mk-island-error-color-active);
+}
+.mk-island-button-danger.mk-island-button-text,
+.mk-island-button-danger.mk-island-button-link {
+  color: var(--mk-island-text-on-solid);
+}
+.mk-island-button-danger.mk-island-button-text:hover:not(:disabled),
+.mk-island-button-danger.mk-island-button-link:hover:not(:disabled) {
+  color: var(--mk-island-text-on-solid);
+}
+.mk-island-button-danger.mk-island-button-text:active:not(:disabled),
+.mk-island-button-danger.mk-island-button-link:active:not(:disabled) {
+  color: var(--mk-island-text-on-solid);
+}
+/* Ghost */
+.mk-island-button-ghost {
+  background: transparent;
+  box-shadow: none;
+}
+.mk-island-button-ghost.mk-island-button-primary {
+  color: var(--mk-island-primary-color);
+  background: transparent;
+  box-shadow: none;
+}
+.mk-island-button-ghost.mk-island-button-primary:hover:not(:disabled) {
+  color: var(--mk-island-primary-color-hover);
+  border-color: var(--mk-island-primary-color-hover);
+  background: var(--mk-island-info-fill);
+}
+/* Block */
+.mk-island-button-block {
+  display: flex;
+  width: 100%;
+}
+/* Loading */
+.mk-island-button-loading {
+  cursor: default;
+  pointer-events: none;
+  box-shadow: none;
+  background: var(--mk-island-action-fill);
+  border: 4px solid var(--mk-island-action-glow);
+  color: var(--mk-island-text-on-accent);
+}
+.mk-island-button-loading:not(:where(.mk-island-button-primary.mk-island-button-ghost)) {
+  --mk-island-icon-color: var(--mk-island-icon-on-accent);
+}
+.mk-island-button-loading.mk-island-button-danger:is(.mk-island-button-default, .mk-island-button-dashed) {
+  color: var(--mk-island-button-danger-loading-text);
+}
+.mk-island-button-loading.mk-island-button-danger:is(.mk-island-button-text, .mk-island-button-link) {
+  color: var(--mk-island-text-on-accent);
+}
+.mk-island-button-loading .mk-island-button-loading-icon {
+  animation: mk-island-btn-spin 2.5s linear infinite;
+}
+/* Clockwise spin animation */
+@keyframes mk-island-btn-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.mk-island-button-icon {
+  display: inline-flex;
+  align-items: center;
+}
+.mk-island-button-icon > :where(svg[stroke='currentColor']) {
+  stroke: var(--mk-island-icon-color);
+}

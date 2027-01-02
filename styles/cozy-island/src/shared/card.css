@@ -1,0 +1,208 @@
+/* Card */
+.mk-island-card {
+  border-radius: 20px;
+  background: var(--mk-island-card-bg, var(--mk-island-bg-surface));
+  padding: 16px 24px;
+  color: var(--mk-island-text-body);
+  font-weight: 500;
+  transition: all 0.3s ease;
+  /* Hover effect is off by default; enable via `hoverable` prop, see .card-hoverable */
+}
+/* Type: dashed */
+.mk-island-card-dashed {
+  background: var(--mk-island-bg-inset);
+  border: 2px dashed var(--mk-island-border-subtle);
+  box-shadow: none;
+  /* Own hover is also off by default; when hoverable, only change border color without lift */
+}
+/* Hoverable (opt-in) */
+.mk-island-card-hoverable {
+  cursor: pointer;
+  /* dashed + hoverable: no lift, only change the dashed border color */
+}
+.mk-island-card-hoverable:hover {
+  transform: translateY(-2px);
+}
+.mk-island-card-hoverable.mk-island-card-dashed:hover {
+  transform: none;
+  border-color: var(--mk-island-border-strong);
+}
+/* Color variants — palette */
+/* App Pink */
+.mk-island-card-app-pink {
+  background: var(--mk-island-solid-pink);
+  color: var(--mk-island-text-on-solid);
+}
+/* Purple */
+.mk-island-card-purple {
+  background: var(--mk-island-solid-purple);
+  color: var(--mk-island-text-on-solid);
+}
+/* App Blue */
+.mk-island-card-app-blue {
+  background: var(--mk-island-solid-blue);
+  color: var(--mk-island-text-on-solid);
+}
+/* App Yellow */
+.mk-island-card-app-yellow {
+  background: var(--mk-island-solid-yellow);
+  color: var(--mk-island-text-on-yellow);
+}
+/* App Orange */
+.mk-island-card-app-orange {
+  background: var(--mk-island-solid-orange);
+  color: var(--mk-island-text-on-solid);
+}
+/* App Teal */
+.mk-island-card-app-teal {
+  background: var(--mk-island-solid-teal);
+  color: var(--mk-island-text-on-solid);
+}
+/* App Green */
+.mk-island-card-app-green {
+  background: var(--mk-island-solid-green);
+  color: var(--mk-island-text-on-solid);
+}
+/* App Red */
+.mk-island-card-app-red {
+  background: var(--mk-island-solid-red);
+  color: var(--mk-island-text-on-solid);
+}
+/* Lime Green */
+.mk-island-card-lime-green {
+  background: var(--mk-island-solid-lime);
+  color: var(--mk-island-on-lime);
+}
+/* Yellow-Green */
+.mk-island-card-yellow-green {
+  background: var(--mk-island-solid-lemon);
+  color: var(--mk-island-text-on-yellow);
+}
+/* Brown */
+.mk-island-card-brown {
+  background: var(--mk-island-solid-brown);
+  color: var(--mk-island-text-on-solid);
+}
+/* Warm Peach Pink */
+.mk-island-card-warm-peach-pink {
+  background: var(--mk-island-solid-peach);
+  color: var(--mk-island-text-on-solid);
+}
+/* Pattern — a cozy island-style UI Style Backgrounds */
+.mk-island-card-pattern-default {
+  background: radial-gradient(circle, var(--mk-island-card-pattern-dot, var(--mk-island-wallpaper-spot)) 1.4px, transparent 1.4px), radial-gradient(circle, var(--mk-island-wallpaper-speck) 1px, transparent 1px), var(--mk-island-card-bg, var(--mk-island-bg-surface));
+  background-size: 28px 28px,
+        14px 14px;
+  background-position: 0 0,
+        7px 7px;
+  border: 1.5px solid var(--mk-island-border-strong);
+  color: var(--mk-island-text-body);
+}
+.mk-island-card-pattern-app-pink {
+  background: radial-gradient(circle, rgba(248, 166, 178, 0.18) 1.4px, transparent 1.4px), radial-gradient(circle, rgba(255, 200, 210, 0.12) 1px, transparent 1px), var(--mk-island-tint-pink);
+  background-size: 28px 28px,
+        14px 14px;
+  background-position: 0 0,
+        7px 7px;
+  border: 1.5px solid var(--mk-island-outline-pink);
+  color: var(--mk-island-ink-pink);
+}
+.mk-island-card-pattern-purple {
+  background: radial-gradient(circle, rgba(183, 125, 238, 0.18) 1.4px, transparent 1.4px), radial-gradient(circle, rgba(220, 180, 255, 0.12) 1px, transparent 1px), var(--mk-island-tint-purple);
+  background-size: 28px 28px,
+        14px 14px;
+  background-position: 0 0,
+        7px 7px;
+  border: 1.5px solid var(--mk-island-outline-purple);
+  color: var(--mk-island-ink-purple);
+}
+.mk-island-card-pattern-app-blue {
+  background: radial-gradient(circle, rgba(136, 157, 240, 0.18) 1.4px, transparent 1.4px), radial-gradient(circle, rgba(180, 195, 255, 0.12) 1px, transparent 1px), var(--mk-island-tint-blue);
+  background-size: 28px 28px,
+        14px 14px;
+  background-position: 0 0,
+        7px 7px;
+  border: 1.5px solid var(--mk-island-outline-blue);
+  color: var(--mk-island-ink-blue);
+}
+.mk-island-card-pattern-app-yellow {
+  background: radial-gradient(circle, rgba(247, 205, 103, 0.18) 1.4px, transparent 1.4px), radial-gradient(circle, rgba(255, 230, 160, 0.12) 1px, transparent 1px), var(--mk-island-tint-yellow);
+  background-size: 28px 28px,
+        14px 14px;
+  background-position: 0 0,
+        7px 7px;
+  border: 1.5px solid var(--mk-island-outline-yellow);
+  color: var(--mk-island-ink-yellow);
+}
+.mk-island-card-pattern-app-orange {
+  background: radial-gradient(circle, rgba(229, 146, 102, 0.18) 1.4px, transparent 1.4px), radial-gradient(circle, rgba(255, 190, 150, 0.12) 1px, transparent 1px), var(--mk-island-tint-orange);
+  background-size: 28px 28px,
+        14px 14px;
+  background-position: 0 0,
+        7px 7px;
+  border: 1.5px solid var(--mk-island-outline-orange);
+  color: var(--mk-island-ink-orange);
+}
+.mk-island-card-pattern-app-teal {
+  background: radial-gradient(circle, rgba(130, 213, 187, 0.18) 1.4px, transparent 1.4px), radial-gradient(circle, rgba(170, 235, 210, 0.12) 1px, transparent 1px), var(--mk-island-tint-teal);
+  background-size: 28px 28px,
+        14px 14px;
+  background-position: 0 0,
+        7px 7px;
+  border: 1.5px solid var(--mk-island-outline-teal);
+  color: var(--mk-island-ink-teal);
+}
+.mk-island-card-pattern-app-green {
+  background: radial-gradient(circle, rgba(138, 198, 138, 0.18) 1.4px, transparent 1.4px), radial-gradient(circle, rgba(180, 220, 180, 0.12) 1px, transparent 1px), var(--mk-island-tint-green);
+  background-size: 28px 28px,
+        14px 14px;
+  background-position: 0 0,
+        7px 7px;
+  border: 1.5px solid var(--mk-island-outline-green);
+  color: var(--mk-island-ink-green);
+}
+.mk-island-card-pattern-app-red {
+  background: radial-gradient(circle, rgba(252, 115, 109, 0.18) 1.4px, transparent 1.4px), radial-gradient(circle, rgba(255, 160, 155, 0.12) 1px, transparent 1px), var(--mk-island-tint-red);
+  background-size: 28px 28px,
+        14px 14px;
+  background-position: 0 0,
+        7px 7px;
+  border: 1.5px solid var(--mk-island-outline-red);
+  color: var(--mk-island-ink-red);
+}
+.mk-island-card-pattern-lime-green {
+  background: radial-gradient(circle, rgba(209, 218, 73, 0.18) 1.4px, transparent 1.4px), radial-gradient(circle, rgba(230, 240, 130, 0.12) 1px, transparent 1px), var(--mk-island-tint-lime);
+  background-size: 28px 28px,
+        14px 14px;
+  background-position: 0 0,
+        7px 7px;
+  border: 1.5px solid var(--mk-island-outline-lime);
+  color: var(--mk-island-ink-lime);
+}
+.mk-island-card-pattern-yellow-green {
+  background: radial-gradient(circle, rgba(236, 223, 82, 0.18) 1.4px, transparent 1.4px), radial-gradient(circle, rgba(255, 245, 140, 0.12) 1px, transparent 1px), var(--mk-island-tint-lemon);
+  background-size: 28px 28px,
+        14px 14px;
+  background-position: 0 0,
+        7px 7px;
+  border: 1.5px solid var(--mk-island-outline-lemon);
+  color: var(--mk-island-ink-lemon);
+}
+.mk-island-card-pattern-brown {
+  background: radial-gradient(circle, rgba(154, 131, 90, 0.18) 1.4px, transparent 1.4px), radial-gradient(circle, rgba(190, 165, 120, 0.12) 1px, transparent 1px), var(--mk-island-tint-brown);
+  background-size: 28px 28px,
+        14px 14px;
+  background-position: 0 0,
+        7px 7px;
+  border: 1.5px solid var(--mk-island-outline-brown);
+  color: var(--mk-island-ink-brown);
+}
+.mk-island-card-pattern-warm-peach-pink {
+  background: radial-gradient(circle, rgba(225, 140, 111, 0.18) 1.4px, transparent 1.4px), radial-gradient(circle, rgba(255, 185, 160, 0.12) 1px, transparent 1px), var(--mk-island-tint-orange);
+  background-size: 28px 28px,
+        14px 14px;
+  background-position: 0 0,
+        7px 7px;
+  border: 1.5px solid var(--mk-island-outline-peach);
+  color: var(--mk-island-ink-orange);
+}

@@ -1,0 +1,524 @@
+/* Upload
+   File upload: pill trigger / dashed drop zone / text row list / picture-card grid */
+/* Tokens */
+/* Root */
+.mk-island-upload {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: inherit;
+  color: var(--mk-island-text-heading);
+}
+.mk-island-upload.mk-island-upload-disabled {
+  opacity: 0.55;
+}
+.mk-island-upload-hidden-input {
+  display: none;
+}
+/* Trigger (text mode; pill + solid bottom shadow matching primary Button) */
+.mk-island-upload-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 0 18px;
+  height: 36px;
+  border: none;
+  border-radius: 50px;
+  background: var(--mk-island-button-primary-bg, var(--mk-island-button-face));
+  color: var(--mk-island-button-primary-text, var(--mk-island-text-heading));
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.15s ease;
+  box-shadow: 0 5px 0 0 var(--mk-island-button-primary-shadow, var(--mk-island-shadow-solid));
+}
+.mk-island-upload-trigger:hover:not(:disabled) {
+  box-shadow: 0 6px 0 0 var(--mk-island-button-primary-shadow, var(--mk-island-shadow-solid));
+  transform: translateY(-1px);
+}
+.mk-island-upload-trigger:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 var(--mk-island-button-primary-shadow, var(--mk-island-shadow-solid));
+}
+.mk-island-upload-trigger:disabled {
+  cursor: not-allowed;
+  box-shadow: 0 5px 0 0 var(--mk-island-border-faint);
+}
+.mk-island-upload-trigger:focus-visible {
+  outline: 2px solid var(--mk-island-status-warning);
+  outline-offset: 2px;
+}
+/* Custom children trigger (transparent wrapper without pill button styles) */
+.mk-island-upload-trigger-custom {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  border: none;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.mk-island-upload-trigger-custom:disabled {
+  cursor: not-allowed;
+}
+/* Drag zone */
+.mk-island-upload-drag-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 28px 20px;
+  border: 2px dashed var(--mk-island-border-control);
+  border-radius: 20px;
+  background: var(--mk-island-bg-elevated);
+  color: var(--mk-island-text-supporting);
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.mk-island-upload-drag-zone:hover {
+  border-color: var(--mk-island-accent);
+  color: var(--mk-island-accent);
+}
+.mk-island-upload-drag-zone:focus-visible {
+  outline: 2px solid var(--mk-island-status-warning);
+  outline-offset: 2px;
+}
+.mk-island-upload-drag-active {
+  border-color: var(--mk-island-accent);
+  background: var(--mk-island-accent-tint);
+  color: var(--mk-island-accent);
+}
+.mk-island-upload-drag-icon {
+  display: inline-flex;
+  transform: scale(1.5);
+}
+.mk-island-upload-drag-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: inherit;
+}
+/* Tip */
+.mk-island-upload-tip {
+  font-size: 12px;
+  color: var(--mk-island-text-supporting);
+  line-height: 1.6;
+}
+/* Text list */
+.mk-island-upload-text-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mk-island-upload-text-item {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: var(--mk-island-bg-elevated);
+  border: 1.5px solid var(--mk-island-border-subtle);
+  font-size: 13px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.mk-island-upload-text-item:hover {
+  background: var(--mk-island-accent-tint);
+}
+.mk-island-upload-item-error {
+  border-color: var(--mk-island-status-error);
+  background: var(--mk-island-upload-error-bg);
+}
+.mk-island-upload-file-icon {
+  display: inline-flex;
+  color: var(--mk-island-text-subdued);
+  flex-shrink: 0;
+}
+.mk-island-upload-file-details {
+  flex: 1;
+  min-width: 0;
+}
+.mk-island-upload-file-details .mk-island-upload-file-name {
+  display: block;
+}
+.mk-island-upload-file-progress {
+  margin-top: 6px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.mk-island-upload-card-progress {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.mk-island-upload-card-percent {
+  color: var(--mk-island-text-on-solid);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.mk-island-upload-background-progress {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.mk-island-upload-background-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--mk-island-primary-color, var(--mk-island-accent));
+  color: var(--mk-island-text-on-accent);
+  opacity: 0.28;
+  overflow: hidden;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mk-island-upload-background-percent {
+  flex-shrink: 0;
+  color: var(--mk-island-text-heading);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.mk-island-upload-card-mask.mk-island-upload-card-mask-background {
+  isolation: isolate;
+  background: var(--mk-island-upload-cover);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-island-upload-background-fill {
+    transition: none;
+  }
+}
+/* Inline thumbnail (listType="picture") */
+.mk-island-upload-text-thumb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--mk-island-bg-elevated);
+  border: 1.5px solid var(--mk-island-border-subtle);
+  color: var(--mk-island-text-subdued);
+}
+.mk-island-upload-text-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.mk-island-upload-file-name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mk-island-upload-file-size {
+  direction: ltr;
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--mk-island-text-file-size);
+}
+/* Status icons */
+.mk-island-upload-status-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: auto;
+  flex-shrink: 0;
+}
+.mk-island-upload-status-done {
+  color: var(--mk-island-status-success);
+}
+.mk-island-upload-status-error {
+  color: var(--mk-island-status-error);
+}
+.mk-island-upload-spinner {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--mk-island-accent-tint);
+  border-top-color: var(--mk-island-accent);
+  animation: mk-island-upload-spin 0.8s linear infinite;
+}
+.mk-island-upload-percent {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mk-island-accent);
+  font-variant-numeric: tabular-nums;
+}
+@keyframes mk-island-upload-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.mk-island-upload-preview-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  margin-inline-start: 4px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.mk-island-upload-preview-btn:hover {
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--mk-island-accent);
+}
+.mk-island-upload-preview-btn:focus-visible {
+  outline: 2px solid var(--mk-island-status-warning);
+  outline-offset: 1px;
+}
+.mk-island-upload-remove-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  margin-inline-start: 4px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+.mk-island-upload-remove-btn:hover {
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--mk-island-status-error);
+}
+.mk-island-upload-remove-btn:focus-visible {
+  outline: 2px solid var(--mk-island-status-warning);
+  outline-offset: 1px;
+}
+/* Picture-card list */
+.mk-island-upload-card-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.mk-island-upload-card {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  border-radius: 16px;
+  border: 1.5px solid var(--mk-island-border-subtle);
+  background: var(--mk-island-bg-elevated);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mk-island-upload-card-done {
+  border-color: var(--mk-island-border-control);
+}
+.mk-island-upload-card-error {
+  border-color: var(--mk-island-status-error);
+}
+.mk-island-upload-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.mk-island-upload-card-img-previewable {
+  cursor: zoom-in;
+}
+/* Built-in preview overlay (images are previewable by default) */
+.mk-island-upload-preview-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 12, 8, 0.82);
+}
+.mk-island-upload-preview-img {
+  max-width: 90vw;
+  max-height: 88vh;
+  max-height: 88svh;
+  border-radius: 16px;
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.6);
+  background: var(--mk-island-bg-paper);
+  object-fit: contain;
+}
+.mk-island-upload-preview-close {
+  position: absolute;
+  top: 16px;
+  inset-inline-end: 16px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--mk-island-text-on-solid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.mk-island-upload-preview-close:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+.mk-island-upload-preview-close:focus-visible {
+  outline: 2px solid var(--mk-island-status-warning);
+  outline-offset: 2px;
+}
+.mk-island-upload-card-file-icon {
+  display: inline-flex;
+  color: var(--mk-island-text-subdued);
+  transform: scale(1.6);
+}
+.mk-island-upload-card-mask {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: rgba(15, 12, 8, 0.55);
+  color: var(--mk-island-text-on-solid);
+}
+.mk-island-upload-card-remove {
+  position: absolute;
+  top: 4px;
+  inset-inline-end: 4px;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  color: var(--mk-island-text-on-solid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+.mk-island-upload-card-remove:hover {
+  background: transparent;
+}
+.mk-island-upload-card-remove:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--mk-island-status-warning);
+  outline-offset: 1px;
+}
+.mk-island-upload-card:hover .mk-island-upload-card-remove {
+  opacity: 1;
+}
+.mk-island-upload-card-preview {
+  position: absolute;
+  top: 4px;
+  inset-inline-start: 4px;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--mk-island-media-shade);
+  color: var(--mk-island-text-on-solid);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+.mk-island-upload-card-preview:hover {
+  background: rgba(0, 0, 0, 0.65);
+}
+.mk-island-upload-card-preview:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--mk-island-status-warning);
+  outline-offset: 1px;
+}
+.mk-island-upload-card:hover .mk-island-upload-card-preview {
+  opacity: 1;
+}
+.mk-island-upload-card-add {
+  width: 84px;
+  height: 84px;
+}
+.mk-island-upload-card-add-btn {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--mk-island-border-control);
+  border-radius: 16px;
+  background: transparent;
+  color: var(--mk-island-text-subdued);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.mk-island-upload-card-add-btn:hover {
+  border-color: var(--mk-island-accent);
+  color: var(--mk-island-accent);
+  background: var(--mk-island-accent-tint);
+}
+.mk-island-upload-card-add-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.mk-island-upload-card-add-btn:focus-visible {
+  outline: 2px solid var(--mk-island-status-warning);
+  outline-offset: 2px;
+}
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .mk-island-upload-spinner {
+    animation: none;
+    border-top-color: var(--mk-island-accent);
+  }
+  .mk-island-upload-trigger,
+  .mk-island-upload-drag-zone,
+  .mk-island-upload-text-item,
+  .mk-island-upload-card-remove {
+    transition: none;
+  }
+}

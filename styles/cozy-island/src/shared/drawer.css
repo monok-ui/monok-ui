@@ -1,0 +1,157 @@
+/* Mask overlay — light dark scrim keeping sunken background visible (key to depth).
+   Uses transition instead of @keyframes+animation so closing reverses automatically and avoids
+   a flash where the overlay skips its exit after a completed animation changes direction. */
+.mk-island-drawer-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--mk-island-drawer-backdrop);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.36s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mk-island-drawer-mask-open {
+  opacity: 1;
+  pointer-events: all;
+}
+/* Panel — drawer panel
+   Closed state is set by placement class (transform: translateX/Y(...)); open state overrides
+   via .panelOpen (transform: none) with a compound selector for higher specificity.
+   Interactivity is controlled by the outer mask (closed lacks maskOpen → pointer-events: none;
+   open adds maskOpen → pointer-events: all), so panel buttons work normally when open. */
+.mk-island-drawer-panel {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  background: var(--mk-island-drawer-bg, var(--mk-island-bg-surface));
+  color: var(--mk-island-text-dialog);
+  font-family: var(--mk-island-font-family);
+  overflow: hidden;
+  transition: transform 0.36s cubic-bezier(0.2, 0, 0.2, 1);
+}
+.mk-island-drawer-panel-right {
+  top: 0;
+  right: 0;
+  height: 100vh;
+  height: 100svh;
+  max-width: calc(100vw - 32px);
+  border-radius: 20px 0 0 20px;
+  box-shadow: -12px 0 32px var(--mk-island-shadow-tooltip);
+  transform: translateX(100%);
+}
+.mk-island-drawer-panel-left {
+  top: 0;
+  left: 0;
+  height: 100vh;
+  height: 100svh;
+  max-width: calc(100vw - 32px);
+  border-radius: 0 20px 20px 0;
+  box-shadow: 12px 0 32px var(--mk-island-shadow-tooltip);
+  transform: translateX(-100%);
+}
+.mk-island-drawer-panel-top {
+  top: 0;
+  left: 0;
+  right: 0;
+  /* Use svh (visible height with browser chrome shown) so mobile URL bar won't clip the bottom */
+  max-height: calc(100vh - 32px);
+  max-height: calc(100svh - 32px);
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 12px 32px var(--mk-island-shadow-tooltip);
+  transform: translateY(-100%);
+}
+.mk-island-drawer-panel-bottom {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  /* Use svh (visible height with browser chrome shown) so mobile URL bar won't clip the bottom */
+  max-height: calc(100vh - 32px);
+  max-height: calc(100svh - 32px);
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -12px 32px var(--mk-island-shadow-tooltip);
+  transform: translateY(100%);
+}
+/* Open state: reset transform to none / 0.
+   Compound .panel.panelOpen beats single .panel{Left,Right,Top,Bottom} regardless of source order. */
+.mk-island-drawer-panel.mk-island-drawer-panel-open {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-island-drawer-panel {
+    transition: none;
+  }
+}
+/* Header
+   The header is chrome: double-clicking the title selects text, and the literal "×" in JSX sits
+   on its own line rendering as " × ", so double-clicking selects surrounding spaces and cursor.css's
+   warm yellow ::selection shows a stray highlight block. Set none here and redeclare on children. */
+.mk-island-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 24px 15px 24px;
+  flex-shrink: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mk-island-drawer-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--mk-island-action-close);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mk-island-drawer-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--mk-island-action-quiet);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mk-island-drawer-close:hover {
+  background: var(--mk-island-action-subtle);
+  color: var(--mk-island-action-close);
+}
+/* Body
+   Body content is readable/copyable, so explicitly restore text: .mask sets none which inherits. */
+.mk-island-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 24px 24px 24px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--mk-island-text-label);
+  user-select: text;
+  -webkit-user-select: text;
+}
+/* Footer */
+.mk-island-drawer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 0 24px 24px 24px;
+  flex-shrink: 0;
+  /* Button area is also chrome, but form controls need selectable text (inheriting none blocks
+       selection in input/textarea), so restore text on them explicitly. */
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mk-island-drawer-footer input,
+.mk-island-drawer-footer textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}

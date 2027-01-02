@@ -1,0 +1,138 @@
+/* Rate (Star Splash)
+   Selected animation: star pop + six dots bursting outward */
+.mk-island-rate {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mk-island-rate-gap);
+  font-family: var(--mk-island-font-family);
+  line-height: 1;
+}
+/* Sizes
+   rate-splash-scale: scales the 22px base splash geometry to the current star size */
+.mk-island-rate-small {
+  --mk-island-rate-size: 20px;
+  --mk-island-rate-gap: var(--mk-island-spacing-xs);
+  --mk-island-rate-splash-scale: 0.91;
+}
+.mk-island-rate-middle {
+  --mk-island-rate-size: 26px;
+  --mk-island-rate-gap: 6px;
+  --mk-island-rate-splash-scale: 1.18;
+}
+.mk-island-rate-large {
+  --mk-island-rate-size: 34px;
+  --mk-island-rate-gap: var(--mk-island-spacing-sm);
+  --mk-island-rate-splash-scale: 1.55;
+}
+/* Item */
+.mk-island-rate-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--mk-island-rate-size);
+  height: var(--mk-island-rate-size);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--mk-island-motion-duration-base) var(--mk-island-motion-ease);
+}
+.mk-island-rate-item:hover {
+  transform: translateY(-1px);
+}
+/* Native radio (visually hidden; preserves radio semantics and keyboard support) */
+.mk-island-rate-input {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  appearance: none;
+  -webkit-appearance: none;
+  opacity: 0;
+  cursor: inherit;
+}
+/* Star */
+.mk-island-rate-star {
+  display: block;
+  width: var(--mk-island-rate-size);
+  height: var(--mk-island-rate-size);
+  /* The star is a stroked icon: outline when unselected; gold fill fades in when selected */
+}
+.mk-island-rate-star .mk-island-rate-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* Icon stroke defaults to #2A2A2A; swap to warm theme colors by state */
+  stroke: var(--mk-island-text-color-disabled);
+  transition: stroke var(--mk-island-motion-duration-base) var(--mk-island-motion-ease);
+}
+.mk-island-rate-star .mk-island-rate-icon path {
+  fill: var(--mk-island-warning-color);
+  fill-opacity: 0;
+  transition: fill-opacity var(--mk-island-motion-duration-base) var(--mk-island-motion-ease);
+}
+.mk-island-rate-active .mk-island-rate-star .mk-island-rate-icon {
+  stroke: var(--mk-island-warning-color-active);
+}
+.mk-island-rate-active .mk-island-rate-star .mk-island-rate-icon path {
+  fill-opacity: 1;
+}
+/* Keyboard focus: yellow focus ring matching input controls */
+.mk-island-rate-input:focus-visible ~ .mk-island-rate-star {
+  border-radius: 50%;
+  outline: 2px solid var(--mk-island-warning-color);
+  outline-offset: 1px;
+}
+/* Selected animation
+   Star pop: remounts with a new key on each commit so the animation replays */
+.mk-island-rate-pop {
+  animation-name: mk-island-rate-pop;
+  animation-duration: var(--mk-island-motion-duration-slow);
+  animation-timing-function: var(--mk-island-motion-ease);
+  animation-delay: var(--mk-island-rate-pop-delay, 0s);
+  animation-fill-mode: both;
+}
+/* Selected splash: drawn at a 22px base size, then scaled to the current star size */
+.mk-island-rate-splash {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  transform: scale(var(--mk-island-rate-splash-scale));
+  animation: mk-island-rate-splash 0.6s ease forwards;
+  pointer-events: none;
+}
+/* Readonly */
+.mk-island-rate-readonly .mk-island-rate-item {
+  cursor: default;
+}
+.mk-island-rate-readonly .mk-island-rate-item:hover {
+  transform: none;
+}
+@keyframes mk-island-rate-pop {
+  0% {
+    transform: scale(0.55);
+  }
+  60% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+/* Draw only the six dots with no background fill so only the star itself glows */
+@keyframes mk-island-rate-splash {
+  40% {
+    box-shadow: 0 -18px 0 -8px var(--mk-island-warning-color), 16px -8px 0 -8px var(--mk-island-warning-color), 16px 8px 0 -8px var(--mk-island-warning-color), 0 18px 0 -8px var(--mk-island-warning-color), -16px 8px 0 -8px var(--mk-island-warning-color), -16px -8px 0 -8px var(--mk-island-warning-color);
+  }
+  100% {
+    box-shadow: 0 -36px 0 -10px transparent, 32px -16px 0 -10px transparent, 32px 16px 0 -10px transparent, 0 36px 0 -10px transparent, -32px 16px 0 -10px transparent, -32px -16px 0 -10px transparent;
+  }
+}

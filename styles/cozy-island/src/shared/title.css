@@ -1,0 +1,261 @@
+/* Title (Ribbon)
+   Based on title-1.html: swallowtail (clip-path) + fold (border triangle) + front face.
+   font-size is injected inline from SIZE_MAP in Title.tsx; em units scale with it. */
+.mk-island-title {
+  display: inline-block;
+  font-family: var(--mk-island-font-family);
+  font-weight: 800;
+  line-height: 1;
+  user-select: none;
+}
+/* Ribbon
+   Front #27d039 / swallowtail back #20992a / fold shadow #115017
+   Base size: font-size 52px → height ≈ 2em */
+.mk-island-title-ribbon {
+  /* Default green palette; CSS variables control all three layers */
+  --mk-island-title-rf: var(--mk-island-ribbon-leaf);
+  --mk-island-title-rb: var(--mk-island-ribbon-leaf-back);
+  --mk-island-title-rk: var(--mk-island-ribbon-leaf-fold);
+  --mk-island-title-rt: var(--mk-island-text-on-solid);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* font-size is injected inline by React (SIZE_MAP), not inherited */
+  height: 2em;
+  padding: 0 1.6em;
+  color: var(--mk-island-title-rt);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  filter: drop-shadow(0 0.08em 0.12em rgba(0, 0, 0, 0.05));
+}
+.mk-island-title-ribbon-text {
+  position: relative;
+  z-index: 4;
+  font-size: inherit;
+  display: inline-flex;
+  align-items: center;
+  height: 2em;
+  padding-top: 0.11em;
+  color: var(--mk-island-title-rt);
+  text-shadow: 0 0.04em 0.08em rgba(0, 0, 0, 0.05);
+}
+/* 1. Left and right swallowtails (back layer, z=1) */
+.mk-island-title-ribbon-back {
+  position: absolute;
+  font-size: inherit;
+  bottom: -0.4em;
+  width: 1.7em;
+  height: 1.7em;
+  background: var(--mk-island-title-rb);
+  z-index: 1;
+}
+.mk-island-title-ribbon-back-left {
+  left: -0.6em;
+  border-radius: 0.08em 0 0 0.08em;
+  clip-path: polygon(100% 0%, 100% 100%, 0% 100%, 30% 50%, 0% 0%);
+}
+.mk-island-title-ribbon-back-right {
+  right: -0.6em;
+  border-radius: 0 0.08em 0.08em 0;
+  /* Right tail: two outer (right) tips with an inward V-notch in the middle */
+  clip-path: polygon(0% 0%, 100% 0%, 70% 50%, 100% 100%, 0% 100%);
+}
+/* 2. Left and right fold shadow triangles (z=2, bridging tails to bottom corners) */
+.mk-island-title-ribbon-fold {
+  position: absolute;
+  font-size: inherit;
+  top: calc(100% - 0.04em);
+  width: 0;
+  height: 0;
+  border-style: solid;
+  z-index: 2;
+}
+.mk-island-title-ribbon-fold-left {
+  left: 0.15em;
+  top: calc(100% - 0.05em);
+  border-width: 0 0.95em 0.45em 0;
+  border-color: transparent var(--mk-island-title-rk) transparent transparent;
+  transform-origin: top left;
+}
+.mk-island-title-ribbon-fold-right {
+  right: 0.16em;
+  top: calc(100% - 0.05em);
+  border-width: 0 0 0.45em 0.95em;
+  border-color: transparent transparent transparent var(--mk-island-title-rk);
+}
+/* 3. Front face (z=3, background only; text renders separately in outer .ribbonText) */
+.mk-island-title-ribbon-front {
+  position: absolute;
+  font-size: inherit;
+  inset: 0 0.1em;
+  background: var(--mk-island-title-rf);
+  border-radius: 0.2em;
+  z-index: 3;
+  transform: perspective(11.5em) rotateX(3deg);
+  box-shadow: inset 0 -0.06em 0 rgba(0, 0, 0, 0.05);
+  pointer-events: none;
+}
+/* Layer (offset stacked sheets)
+   The back sheet peeks out to the top-left behind the front face */
+.mk-island-title-layer {
+  /* Default green palette, matching Ribbon */
+  --mk-island-title-rf: var(--mk-island-ribbon-leaf);
+  --mk-island-title-rb: var(--mk-island-ribbon-leaf-back);
+  --mk-island-title-rk: var(--mk-island-ribbon-leaf-fold);
+  --mk-island-title-rt: var(--mk-island-text-on-solid);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 2.1em;
+  transition: transform 0.2s ease;
+}
+.mk-island-title-layer::before {
+  content: '';
+  position: absolute;
+  left: -0.26em;
+  top: -0.3em;
+  right: 0.65em;
+  bottom: 0;
+  background: var(--mk-island-title-rb);
+  border-radius: 0.35em;
+  z-index: 0;
+}
+.mk-island-title-layer-front {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.1em;
+  padding: 0 1.55em;
+  border-radius: 0.35em;
+  color: var(--mk-island-title-rt);
+  background: var(--mk-island-title-rf);
+  box-shadow: 0 0.1em 0.16em rgba(0, 0, 0, 0.08);
+  letter-spacing: 0.04em;
+  font-weight: 900;
+  white-space: nowrap;
+  text-shadow: 0 0.05em 0.1em rgba(0, 0, 0, 0.12);
+}
+.mk-island-title-layer:hover {
+  transform: scale(1.06);
+}
+/* Tab (folded-corner note)
+   135° gradient cuts the bottom-right corner + dark triangular fold flap */
+.mk-island-title-tab {
+  /* Default green palette, matching Ribbon */
+  --mk-island-title-rf: var(--mk-island-ribbon-leaf);
+  --mk-island-title-rb: var(--mk-island-ribbon-leaf-back);
+  --mk-island-title-rk: var(--mk-island-ribbon-leaf-fold);
+  --mk-island-title-rt: var(--mk-island-text-on-solid);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2em;
+  padding: 0 1.5em;
+  border-radius: 0.32em;
+  color: var(--mk-island-title-rt);
+  background: linear-gradient(135deg, transparent 0.9em, var(--mk-island-title-rf) 0.9em);
+  filter: drop-shadow(0 0.1em 0.16em rgba(0, 0, 0, 0.08));
+  transition: transform 0.2s ease;
+}
+.mk-island-title-tab::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 0 0.9em 0.9em;
+  border-color: transparent transparent var(--mk-island-title-rk) transparent;
+}
+.mk-island-title-tab-text {
+  position: relative;
+  z-index: 2;
+  margin-left: 0.4em;
+  letter-spacing: 0.04em;
+  font-weight: 900;
+  white-space: nowrap;
+  text-shadow: 0 0.05em 0.1em rgba(0, 0, 0, 0.12);
+}
+.mk-island-title-tab:hover {
+  transform: scale(1.06);
+}
+/* Color variants — matching Card palette names
+   Each color overrides --mk-island-title-rf (front), --mk-island-title-rb (tail), --mk-island-title-rk (fold), and --mk-island-title-rt (text) */
+.mk-island-title-color-app-pink {
+  --mk-island-title-rf: var(--mk-island-solid-pink);
+  --mk-island-title-rb: var(--mk-island-ribbon-back-pink);
+  --mk-island-title-rk: var(--mk-island-ribbon-fold-pink);
+  --mk-island-title-rt: var(--mk-island-text-on-solid);
+}
+.mk-island-title-color-purple {
+  --mk-island-title-rf: var(--mk-island-solid-purple);
+  --mk-island-title-rb: var(--mk-island-ribbon-back-purple);
+  --mk-island-title-rk: var(--mk-island-ribbon-fold-purple);
+  --mk-island-title-rt: var(--mk-island-text-on-solid);
+}
+.mk-island-title-color-app-blue {
+  --mk-island-title-rf: var(--mk-island-solid-blue);
+  --mk-island-title-rb: var(--mk-island-ribbon-back-blue);
+  --mk-island-title-rk: var(--mk-island-ribbon-fold-blue);
+  --mk-island-title-rt: var(--mk-island-text-on-solid);
+}
+.mk-island-title-color-app-yellow {
+  --mk-island-title-rf: var(--mk-island-solid-yellow);
+  --mk-island-title-rb: var(--mk-island-ribbon-back-yellow);
+  --mk-island-title-rk: var(--mk-island-ribbon-fold-yellow);
+  --mk-island-title-rt: var(--mk-island-text-on-yellow);
+}
+.mk-island-title-color-app-orange {
+  --mk-island-title-rf: var(--mk-island-solid-orange);
+  --mk-island-title-rb: var(--mk-island-ribbon-back-orange);
+  --mk-island-title-rk: var(--mk-island-ribbon-fold-orange);
+  --mk-island-title-rt: var(--mk-island-text-on-solid);
+}
+.mk-island-title-color-app-teal {
+  --mk-island-title-rf: var(--mk-island-solid-teal);
+  --mk-island-title-rb: var(--mk-island-ribbon-back-teal);
+  --mk-island-title-rk: var(--mk-island-ribbon-fold-teal);
+  --mk-island-title-rt: var(--mk-island-text-on-solid);
+}
+.mk-island-title-color-app-green {
+  --mk-island-title-rf: var(--mk-island-solid-green);
+  --mk-island-title-rb: var(--mk-island-ribbon-back-green);
+  --mk-island-title-rk: var(--mk-island-ribbon-fold-green);
+  --mk-island-title-rt: var(--mk-island-text-on-solid);
+}
+.mk-island-title-color-app-red {
+  --mk-island-title-rf: var(--mk-island-solid-red);
+  --mk-island-title-rb: var(--mk-island-ribbon-back-red);
+  --mk-island-title-rk: var(--mk-island-ribbon-fold-red);
+  --mk-island-title-rt: var(--mk-island-text-on-solid);
+}
+.mk-island-title-color-lime-green {
+  --mk-island-title-rf: var(--mk-island-solid-lime);
+  --mk-island-title-rb: var(--mk-island-ribbon-back-lime);
+  --mk-island-title-rk: var(--mk-island-ribbon-fold-lime);
+  --mk-island-title-rt: var(--mk-island-on-lime);
+}
+.mk-island-title-color-yellow-green {
+  --mk-island-title-rf: var(--mk-island-solid-lemon);
+  --mk-island-title-rb: var(--mk-island-ribbon-back-lemon);
+  --mk-island-title-rk: var(--mk-island-ribbon-fold-lemon);
+  --mk-island-title-rt: var(--mk-island-text-on-yellow);
+}
+.mk-island-title-color-brown {
+  --mk-island-title-rf: var(--mk-island-solid-brown);
+  --mk-island-title-rb: var(--mk-island-ribbon-back-brown);
+  --mk-island-title-rk: var(--mk-island-ribbon-fold-brown);
+  --mk-island-title-rt: var(--mk-island-text-on-solid);
+}
+.mk-island-title-color-warm-peach-pink {
+  --mk-island-title-rf: var(--mk-island-solid-peach);
+  --mk-island-title-rb: var(--mk-island-ribbon-back-peach);
+  --mk-island-title-rk: var(--mk-island-ribbon-fold-peach);
+  --mk-island-title-rt: var(--mk-island-text-on-solid);
+}

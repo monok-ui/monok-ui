@@ -36,6 +36,7 @@ afterEach(() => {
 describe('@monok-ui/cli', () => {
   it('validates work manifests and native/manifest.json cleanly', () => {
     for (const file of [
+      'styles/cozy-island/manifest.json',
       'styles/liquid-glass/manifest.json',
       'styles/sculpted-solid/manifest.json',
       'components/player-card/manifest.json',
@@ -95,7 +96,7 @@ describe('@monok-ui/cli', () => {
     expect(results.items.some((i) => i.id === 'sculpted-solid/toast')).toBe(true);
 
     const stats = getRegistryStats({ registryDir });
-    expect(stats.totalStyles).toBe(2);
+    expect(stats.totalStyles).toBe(3);
     expect(stats.totalFeatureComponents).toBe(4);
     expect(stats.totalNativeServices).toBe(1);
 

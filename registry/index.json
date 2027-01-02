@@ -3,6 +3,1157 @@
   "generatedAt": "2027-01-02T00:00:00.000Z",
   "works": [
     {
+      "id": "cozy-island",
+      "name": "Cozy Island",
+      "prefix": "island",
+      "kind": "style",
+      "version": "0.1.0",
+      "license": "MIT",
+      "category": "style",
+      "origin": "Port of animal-island-ui by guokaigdg (MIT): warm paper colors, round shapes and playful motion.",
+      "platforms": {
+        "react": "experimental"
+      },
+      "dependencies": {
+        "dayjs": "^1.11.23",
+        "lucide-react": "^1.98.0"
+      },
+      "manifestPath": "styles/cozy-island/manifest.json",
+      "verification": {
+        "highestTier": "official",
+        "records": []
+      },
+      "components": [
+        {
+          "name": "Avatar",
+          "ai": {
+            "summary": "A circular or rounded-square badge for a user image, icon, or short text initials, with automatic fallback when an image fails to load. Includes Avatar.Group (AvatarGroup) to arrange multiple avatars with shared size, shape, spacing, and a +N overflow count.",
+            "useWhen": [
+              "Showing a profile picture, icon, or initials next to a user name",
+              "Stacking a row of collaborators with a maxCount overflow indicator using Avatar.Group"
+            ],
+            "avoidWhen": [
+              "Displaying photos, galleries, or full media cards (use cozy-island/image)",
+              "Showing a short status or numeric count overlay (use cozy-island/badge)"
+            ],
+            "composition": [
+              "Pair with cozy-island/badge to show online status or unread counts",
+              "Render inside cozy-island/table cells or cozy-island/card headers"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Avatar",
+              "subpath": "./react/avatar",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "BackTop",
+          "ai": {
+            "summary": "A floating rocket button that appears once a window or scroll container passes visibilityHeight and smoothly scrolls back to the top on click. Scroll duration and target are configurable.",
+            "useWhen": [
+              "Long pages or feeds where returning to the top saves manual scrolling",
+              "Scrollable panels such as tables, logs, or chat histories with their own scroll container"
+            ],
+            "avoidWhen": [
+              "Navigating to the top of a multi-step form or wizard (use cozy-island/button)",
+              "Pagination between separate result pages (use cozy-island/pagination)"
+            ],
+            "composition": [
+              "Mount at page level alongside long cozy-island/table or cozy-island/card lists",
+              "Point target at a scrollable wrapper that also contains cozy-island/pagination"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "BackTop",
+              "subpath": "./react/back-top",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Background",
+          "ai": {
+            "summary": "A container div that renders patterned wallpapers (polka dots, grid, sprinkles) or built-in scene images behind its children. It accepts standard HTML div attributes and defaults to cream polka dots.",
+            "useWhen": [
+              "Framing a page, showcase area, or hero block with a patterned or scene backdrop",
+              "Matching a section wallpaper with cozy-island/card color patterns"
+            ],
+            "avoidWhen": [
+              "Small bordered content tiles (use cozy-island/card)",
+              "Displaying a standalone photo or previewable image (use cozy-island/image)"
+            ],
+            "composition": [
+              "Place cozy-island/card, cozy-island/title, and cozy-island/footer inside",
+              "Wrap with cozy-island/cursor to apply a matching custom cursor over the area"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Background",
+              "subpath": "./react/background",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Badge",
+          "ai": {
+            "summary": "A small count, text, or dot indicator that can sit on top of another element or stand alone. Numeric counts cap at overflowCount, zero can be hidden or shown, and short values render as a circle.",
+            "useWhen": [
+              "Unread counters or notification dots on icons, avatars, or tabs",
+              "Standalone compact status counts in lists or toolbars",
+              "Showing capped counts such as 99+ with the exact number in the native tooltip"
+            ],
+            "avoidWhen": [
+              "Text category labels with colors and variants (use cozy-island/tag)",
+              "Full progress or completion values (use cozy-island/progress)"
+            ],
+            "composition": [
+              "Wrap a cozy-island/button or cozy-island/avatar with a dot or numeric Badge",
+              "Place a standalone Badge next to a title inside a cozy-island/card"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Badge",
+              "subpath": "./react/badge",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Button",
+          "ai": {
+            "summary": "A clickable button with five visual types, three sizes, optional leading icon, danger and ghost styles, full-width block layout, and a loading state. When loading, it displays a spinning icon, sets aria-busy, and disables clicks.",
+            "useWhen": [
+              "Triggering form submissions, saves, confirmations, and other user actions",
+              "Icon-only actions paired with an aria-label",
+              "Actions that need a loading state, full-width layout, or danger styling"
+            ],
+            "avoidWhen": [
+              "Toggling a binary setting on or off immediately (use cozy-island/switch)",
+              "Opening a side panel or dialog without a button action (compose with cozy-island/modal or cozy-island/drawer)"
+            ],
+            "composition": [
+              "Place inside cozy-island/modal or cozy-island/drawer footers for confirm and cancel actions",
+              "Pair with cozy-island/input or cozy-island/select in forms"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Button",
+              "subpath": "./react/button",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Calendar",
+          "ai": {
+            "summary": "An inline 6-week month grid that selects dates, switches months and years, and renders single-day or multi-day event bars with +N overflow badges. Supports controlled date and panel month values, width-based scaling, and dragging across days to create an event.",
+            "useWhen": [
+              "Displaying an always-visible month schedule with single-day or multi-day events",
+              "Letting users select a date or drag across days to trigger onEventCreate"
+            ],
+            "avoidWhen": [
+              "Picking a date from a compact dropdown field inside a form (use cozy-island/date-picker)"
+            ],
+            "composition": [
+              "Place inside cozy-island/card to frame a monthly schedule",
+              "Open cozy-island/modal from onEventCreate to collect details for a new event"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Calendar",
+              "subpath": "./react/calendar",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Card",
+          "ai": {
+            "summary": "A container surface with default or dashed borders, thirteen color options, optional matching background patterns, and an opt-in hoverable lift effect. It accepts all standard HTML div attributes and renders arbitrary children.",
+            "useWhen": [
+              "Grouping related details, summaries, or actions into distinct visual blocks",
+              "Highlighting interactive items with hoverable enabled"
+            ],
+            "avoidWhen": [
+              "Expandable question-and-answer panels (use cozy-island/collapse)",
+              "Full-area decorative wallpapers behind an entire page or section (use cozy-island/background)"
+            ],
+            "composition": [
+              "Combine with cozy-island/title, cozy-island/tag, and cozy-island/button for item summaries",
+              "Separate sections inside a card with cozy-island/divider"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Card",
+              "subpath": "./react/card",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Carousel",
+          "ai": {
+            "summary": "A slide carousel that treats each direct child as a slide and provides previous/next arrows, dot indicators, looping, and optional autoplay. Hovering or focusing inside pauses autoplay, and keyboard arrow keys switch slides.",
+            "useWhen": [
+              "Rotating featured banners, screenshots, or announcements in limited horizontal space",
+              "Galleries where users step through a handful of cards with arrows or dots",
+              "Auto-advancing showcases that pause while the user hovers or focuses controls"
+            ],
+            "avoidWhen": [
+              "Switching between distinct views or settings categories (use cozy-island/tabs)",
+              "Paged lists of records or results (use cozy-island/pagination)"
+            ],
+            "composition": [
+              "Fill slides with cozy-island/card or cozy-island/image content",
+              "Overlay or follow slides with cozy-island/tag badges for labels"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Carousel",
+              "subpath": "./react/carousel",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Checkbox",
+          "ai": {
+            "summary": "A group of native checkbox inputs generated from an options array for selecting zero or more values. Supports controlled or uncontrolled value arrays, horizontal or vertical layout, three sizes, and disabling the whole group or individual options.",
+            "useWhen": [
+              "Selecting multiple options from a visible list of choices",
+              "Filtering data by several independent flags in a horizontal or vertical group"
+            ],
+            "avoidWhen": [
+              "Choosing only one option from a visible list (use cozy-island/radio)",
+              "Toggling a single immediate on/off setting (use cozy-island/switch)"
+            ],
+            "composition": [
+              "Wrap inside cozy-island/form with FormItem to manage array values and validation",
+              "Combine with cozy-island/button for applying or clearing selected filters"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Checkbox",
+              "subpath": "./react/checkbox",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "CodeBlock",
+          "ai": {
+            "summary": "A left-to-right preformatted code block with built-in syntax highlighting for JSX/TypeScript or shell commands and an optional copy button. Shows copy feedback for two seconds and calls onCopy after copying succeeds.",
+            "useWhen": [
+              "Displaying JSX, TypeScript, or CLI command snippets with a copy action",
+              "Showing short read-only examples inside documentation or settings cards"
+            ],
+            "avoidWhen": [
+              "Editing code or multi-line text input (use cozy-island/input)",
+              "Animating short lines of typed text (use cozy-island/typewriter)"
+            ],
+            "composition": [
+              "Place inside cozy-island/card or cozy-island/tabs to present grouped code snippets",
+              "Wrap in cozy-island/scrollbar when placing long blocks in a constrained area"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "CodeBlock",
+              "subpath": "./react/code-block",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Collapse",
+          "ai": {
+            "summary": "An expandable card for a question heading and answer body with uncontrolled defaultExpanded state and a disabled option. Clicking the header button toggles visibility and updates aria-expanded on the trigger linked to the answer region.",
+            "useWhen": [
+              "FAQ entries or help items that readers expand one at a time",
+              "Secondary explanations tucked beneath a short heading"
+            ],
+            "avoidWhen": [
+              "Switching between sibling views where only one is shown (use cozy-island/tabs)",
+              "Controlled accordion state driven by external state (the component only supports defaultExpanded)"
+            ],
+            "composition": [
+              "Stack multiple items with a small gap and place cozy-island/divider above or below the list",
+              "Group related entries inside a cozy-island/card or cozy-island/background"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Collapse",
+              "subpath": "./react/collapse",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "CountUp",
+          "ai": {
+            "summary": "An animated number counter that eases from a start value to an end value with configurable decimals, separators, prefix and suffix, and easing curves. It supports pausing and resuming, custom render children, replay via onComplete, and a celebration effect.",
+            "useWhen": [
+              "Stats dashboards, scores, or metrics that animate when a value arrives or updates",
+              "Numbers that need currency prefixes, thousand separators, or fixed decimal places",
+              "Celebrating a reached target with a short badge or replay loop"
+            ],
+            "avoidWhen": [
+              "Counting down toward a future deadline (use cozy-island/countdown)",
+              "Showing the current time of day (use cozy-island/time)"
+            ],
+            "composition": [
+              "Place inside a cozy-island/card stat header with a cozy-island/tag for delta labels",
+              "Start counting from a cozy-island/button click or after data loads over a cozy-island/skeleton"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "CountUp",
+              "subpath": "./react/count-up",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Countdown",
+          "ai": {
+            "summary": "A live countdown timer to a target timestamp or Date with rolling digits and a customizable format of DD, HH, mm, and ss tokens. It can show prefix text, colored reminder thresholds, shake reminders, and finish callbacks.",
+            "useWhen": [
+              "Time limits for offers, events, sessions, or reservations",
+              "Deadlines that need visual urgency through reminder colors or shaking near the end",
+              "Day-hour-minute countdowns using custom format tokens such as DD:HH:mm:ss"
+            ],
+            "avoidWhen": [
+              "Animating a numeric total upward from zero (use cozy-island/count-up)",
+              "Displaying the current clock time and date (use cozy-island/time)"
+            ],
+            "composition": [
+              "Pair with cozy-island/tag or cozy-island/card headers on event or promotion cards",
+              "Trigger a cozy-island/notification from onFinish when time runs out"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Countdown",
+              "subpath": "./react/countdown",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Cursor",
+          "ai": {
+            "summary": "A wrapper div that applies a custom SVG pointer or raindrop cursor across its subtree. By default it forces the cursor on all descendants, or set forceAll={false} to keep native pointer, text, and not-allowed cursors on interactive and input elements.",
+            "useWhen": [
+              "Giving a page or preview area a themed arrow or raindrop pointer",
+              "Scoping a custom cursor to one region while preserving standard cursors on inputs and buttons"
+            ],
+            "avoidWhen": [
+              "Setting hover styles on individual clickable cards (use hoverable on cozy-island/card)",
+              "Touch-only areas where hover cursors are never shown"
+            ],
+            "composition": [
+              "Wrap cozy-island/background sections or individual cozy-island/card blocks",
+              "Nest a raindrop Cursor inside a default Cursor to switch cursor styles for a subregion"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Cursor",
+              "subpath": "./react/cursor",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "DatePicker",
+          "ai": {
+            "summary": "A combobox trigger that opens a floating calendar panel to pick a single date, a month, or a date range. Values use YYYY-MM-DD (or YYYY-MM in month mode) with strict dayjs parsing, optional disabled dates, clear button, Today shortcut, and confirm-to-commit selection.",
+            "useWhen": [
+              "Choosing a single date or month inside a form or filter bar",
+              "Selecting a start and end date pair with range enabled",
+              "Restricting selectable dates with disabledDate or a custom dayjs display format"
+            ],
+            "avoidWhen": [
+              "Showing an always-visible month grid with events (use cozy-island/calendar)",
+              "Picking only a time of day without a date (use cozy-island/time-picker)"
+            ],
+            "composition": [
+              "Place inside cozy-island/form with FormItem to bind and validate the selected date string",
+              "Pair with cozy-island/time-picker when both a date and a clock time are needed"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "DatePicker",
+              "subpath": "./react/date-picker",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Divider",
+          "ai": {
+            "summary": "A horizontal divider supporting dashed, thin, hairline, wave-yellow, squiggle, and ocean-wave styles, as well as a repeating icon-and-connector row. For ocean-wave, the animation plays only when animated is true, the element is in the viewport, and the page is visible.",
+            "useWhen": [
+              "Visually separating stacked sections, cards, or list groups",
+              "Adding a decorative wave or repeating icon rule between content blocks"
+            ],
+            "avoidWhen": [
+              "Wrapping grouped content inside a bordered container (use cozy-island/card)",
+              "Showing horizontal loading or completion status (use cozy-island/progress)"
+            ],
+            "composition": [
+              "Place between cozy-island/title blocks or above cozy-island/footer",
+              "Pass a Lucide icon element to the icon prop to render a repeating rule"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Divider",
+              "subpath": "./react/divider",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Drawer",
+          "ai": {
+            "summary": "A slide-in dialog panel anchored to the left, right, top, or bottom edge of the viewport with optional title bar, close button, footer, and background push-back effect. It stays mounted in the DOM so CSS transitions reverse smoothly and uses inert and aria-hidden when closed.",
+            "useWhen": [
+              "Side panels for filters, navigation, details, or settings forms",
+              "Bottom or top sheets that slide over the current page without losing context"
+            ],
+            "avoidWhen": [
+              "Centered confirmation prompts or short alerts (use cozy-island/modal)",
+              "Inline collapsible sections within page flow (use cozy-island/collapse)"
+            ],
+            "composition": [
+              "Place cozy-island/button controls in the footer prop",
+              "Wrap long drawer body content with cozy-island/scrollbar"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Drawer",
+              "subpath": "./react/drawer",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Footer",
+          "ai": {
+            "summary": "A semantic footer element that renders a copyright notice with a symbol, year, and customizable text. When year is omitted, it falls back to the current year.",
+            "useWhen": [
+              "Displaying a simple copyright line at the bottom of a page or layout",
+              "Showing a consistent footer text inside a themed container"
+            ],
+            "avoidWhen": [
+              "Multi-column navigation footers or link directories (compose with standard layout elements and cozy-island/divider)",
+              "Floating action bars inside dialogs (use the footer prop on cozy-island/modal or cozy-island/drawer)"
+            ],
+            "composition": [
+              "Place below a cozy-island/divider at the end of a page wrapped in cozy-island/background"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Footer",
+              "subpath": "./react/footer",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Form",
+          "ai": {
+            "summary": "A form container with Form.Item (FormItem), Form.useForm (useForm), and Form.Provider for managing field values, layout, validation, reset, and submission. Supports horizontal, vertical, and inline layouts, built-in and async custom rules, nested dot or array field names, and automatic error linking.",
+            "useWhen": [
+              "Collecting and validating multiple fields before submission",
+              "Driving field values, resets, and error states imperatively with useForm"
+            ],
+            "avoidWhen": [
+              "A single standalone control with no submission or validation needed (use cozy-island/input, cozy-island/select, or cozy-island/switch directly)"
+            ],
+            "composition": [
+              "Wrap cozy-island/input, cozy-island/select, cozy-island/date-picker, cozy-island/time-picker, cozy-island/checkbox, cozy-island/radio, or cozy-island/rate inside Form.Item",
+              "Place submit and reset cozy-island/button controls at the end of the form"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Form",
+              "subpath": "./react/form",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Image",
+          "ai": {
+            "summary": "A framed image with three frame styles (default shadow, bordered, or perforated stamp), lazy loading, an error placeholder, and an optional full-size modal preview on click. The stamp style can print a custom year in the corner.",
+            "useWhen": [
+              "Displaying photos or illustrations with a styled frame and click-to-preview",
+              "Decorative stamp-style thumbnails with a year label",
+              "Lazy-loading images with a graceful fallback when loading fails"
+            ],
+            "avoidWhen": [
+              "Small user profile pictures with fallback initials (use cozy-island/avatar)",
+              "Non-interactive file thumbnails in upload lists (use cozy-island/upload with listType)"
+            ],
+            "composition": [
+              "Use inside cozy-island/card media areas or a cozy-island/carousel slide",
+              "Show in an empty-state recovery panel next to cozy-island/no-data when retrying failed loads"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Image",
+              "subpath": "./react/image",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Input",
+          "ai": {
+            "summary": "A single-line text input supporting controlled and uncontrolled values, three sizes, prefix and suffix slots, validation status styling, optional shadow, and a clear button. Clicking clear resets the value, invokes onClear, and dispatches a native input event.",
+            "useWhen": [
+              "Entering short free-form text such as names, emails, or search queries",
+              "Fields that need a prefix or suffix icon, clear button, or error and warning status styling"
+            ],
+            "avoidWhen": [
+              "Choosing from a fixed list of options (use cozy-island/select)",
+              "Picking a calendar date or clock time (use cozy-island/date-picker or cozy-island/time-picker)"
+            ],
+            "composition": [
+              "Wrap inside cozy-island/form for labeled fields and validation rules",
+              "Pair with cozy-island/button inside cozy-island/modal or cozy-island/drawer"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Input",
+              "subpath": "./react/input",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Loading",
+          "ai": {
+            "summary": "A loading screen over the whole window, as falling snow or as a circle that closes around a small sailboat. It can wait before it appears, show a short text, and fades out when `active` becomes false.",
+            "useWhen": [
+              "Blocking the whole page while a first load or a long change is running",
+              "Avoiding flicker on fast loads by setting a delay in milliseconds"
+            ],
+            "avoidWhen": [
+              "Indicating inline button busy state (use cozy-island/button loading behavior or disabled state)",
+              "Placeholder shapes for known layout structure (use cozy-island/skeleton)"
+            ],
+            "composition": [
+              "Toggle active around async work triggered by a cozy-island/button or inside a cozy-island/modal",
+              "Use with cozy-island/skeleton when placeholder shapes should appear after the overlay fades"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Loading",
+              "subpath": "./react/loading",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Modal",
+          "ai": {
+            "summary": "A dialog over the page with a hand-cut or a rounded outline, a title, a footer with Cancel and OK or your own buttons, and body text that can be typed out letter by letter. Escape and a click on the backdrop close it.",
+            "useWhen": [
+              "Short confirmations, prompts, or focused forms that require user attention",
+              "Blocking overlays with customizable Cancel and OK footer actions"
+            ],
+            "avoidWhen": [
+              "Edge-anchored panels with larger content or scrolling lists (use cozy-island/drawer)",
+              "Brief non-blocking feedback messages (use cozy-island/notification)"
+            ],
+            "composition": [
+              "Pass cozy-island/button controls into the footer prop for custom actions",
+              "Set typewriter={false} when placing cozy-island/input, cozy-island/select, or cozy-island/switch inside"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Modal",
+              "subpath": "./react/modal",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "NoData",
+          "ai": {
+            "summary": "An empty-state block with decorative artwork, a title, optional description, and an action area. It offers default, search, and simple variants in three sizes, plus an optional bordered cream container.",
+            "useWhen": [
+              "Empty tables, lists, or search results with a clear next action",
+              "First-run screens where a primary action such as creating an item helps the user start",
+              "Small inline placeholders inside cards or side panels"
+            ],
+            "avoidWhen": [
+              "Temporary loading states before data arrives (use cozy-island/skeleton or cozy-island/loading)",
+              "Transient toast feedback after an action (use cozy-island/notification)"
+            ],
+            "composition": [
+              "Place below or inside an empty cozy-island/table or cozy-island/card",
+              "Pass a cozy-island/button in extra to retry or create content, or pair with cozy-island/input filters"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "NoData",
+              "subpath": "./react/no-data",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Notification",
+          "ai": {
+            "summary": "Imperative toast notifications called from anywhere with Notification.open, success, info, warning, or error. Notifications support titles, descriptions, actions, six screen positions, and auto-close or persistent display.",
+            "useWhen": [
+              "Confirming background actions such as saves or uploads with a transient message",
+              "Reporting asynchronous errors with type error and an optional close delay of 0",
+              "Showing status updates with an action button without moving focus"
+            ],
+            "avoidWhen": [
+              "Feedback that must stay next to a specific form field or control (use cozy-island/form or cozy-island/tag)",
+              "Empty states inside a panel or table (use cozy-island/no-data)"
+            ],
+            "composition": [
+              "Trigger Notification from cozy-island/button click handlers or after cozy-island/upload changes",
+              "Pass a cozy-island/button in the btn option for a notification action"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Notification",
+              "subpath": "./react/notification",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Pagination",
+          "ai": {
+            "summary": "A navigation bar for moving across paged data with page buttons, ellipses for long ranges, and optional total count, page-size selector, and quick-jump input. Supports controlled or uncontrolled current page and page size, orange or teal variants, and disabled state.",
+            "useWhen": [
+              "Paging through server-side lists, search results, or card grids",
+              "Letting users change items per page or jump straight to a page number"
+            ],
+            "avoidWhen": [
+              "Client-side pagination already managed by cozy-island/table (pass its pagination prop instead)",
+              "Stepping between slides of visual media (use cozy-island/carousel)"
+            ],
+            "composition": [
+              "Place below a list of cozy-island/card items or a cozy-island/table without built-in pagination"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Pagination",
+              "subpath": "./react/pagination",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Progress",
+          "ai": {
+            "summary": "A horizontal progress bar with rounded percentage text, five color tones, four illustrated scene fills, optional wave animation, and custom fill colors. Percent is clamped to 0-100 and transitions smoothly by default.",
+            "useWhen": [
+              "Showing file upload, download, or task completion as a percentage",
+              "Decorative progress meters that benefit from a wave or scene background",
+              "Compact inline progress where percentage text or custom infoFormat output matters"
+            ],
+            "avoidWhen": [
+              "Indeterminate waiting without a known percent (use cozy-island/loading or cozy-island/skeleton)",
+              "Historical service health over many time slots (use cozy-island/uptime-bar)"
+            ],
+            "composition": [
+              "Show below an uploading file list in cozy-island/upload or pair with cozy-island/no-data recovery actions",
+              "Place inside a cozy-island/card with a label referenced by aria-labelledby"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Progress",
+              "subpath": "./react/progress",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Radio",
+          "ai": {
+            "summary": "A radiogroup of native radio inputs built from an options array for picking one value from several visible choices. Supports controlled or uncontrolled values, horizontal or vertical layout, sizes, disabled options, and roving-tabindex arrow, Home, and End navigation.",
+            "useWhen": [
+              "Picking one option from a short list where every choice should stay visible",
+              "Switching between mutually exclusive form options with keyboard navigation"
+            ],
+            "avoidWhen": [
+              "Selecting multiple options at once (use cozy-island/checkbox)",
+              "Choosing from a long list that should stay collapsed (use cozy-island/select)"
+            ],
+            "composition": [
+              "Place inside cozy-island/form with FormItem to bind and validate the selected value",
+              "Pair with cozy-island/checkbox when a section mixes single- and multi-choice options"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Radio",
+              "subpath": "./react/radio",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Rate",
+          "ai": {
+            "summary": "A star rating control built as a radiogroup with hover previews and a pop animation when increasing the score. Supports controlled or uncontrolled numeric values, configurable star count, three sizes, clearing by clicking the active star again, and a readonly display mode.",
+            "useWhen": [
+              "Collecting a numeric star rating in a feedback or review form",
+              "Showing a read-only star score rounded to the nearest whole star"
+            ],
+            "avoidWhen": [
+              "Showing completion percentage or task progress (use cozy-island/progress)",
+              "Picking from labeled options instead of a star scale (use cozy-island/radio)"
+            ],
+            "composition": [
+              "Place inside cozy-island/form with FormItem to submit a score alongside cozy-island/input",
+              "Show in readonly mode inside cozy-island/card or cozy-island/table rows"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Rate",
+              "subpath": "./react/rate",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Scrollbar",
+          "ai": {
+            "summary": "A keyboard-focusable scroll container that styles native scrollbars while keeping scrolling, inertia, keyboard, and touch behavior intact. Supports vertical, horizontal, or both scroll directions, custom thumb color and size, and an optional track background.",
+            "useWhen": [
+              "Constraining long lists, logs, or wide tables inside a fixed height or width box",
+              "Replacing bulky default scrollbars with a rounded themed thumb"
+            ],
+            "avoidWhen": [
+              "Hiding overflow without allowing the user to scroll",
+              "Replacing normal document scrolling for an entire short page"
+            ],
+            "composition": [
+              "Place inside cozy-island/card, cozy-island/modal, or cozy-island/drawer to scroll tall bodies",
+              "Wrap wide cozy-island/table or cozy-island/code-block content with direction='horizontal'"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Scrollbar",
+              "subpath": "./react/scrollbar",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Select",
+          "ai": {
+            "summary": "A single-select combobox with a floating listbox opened below or beside the trigger, supporting controlled and uncontrolled values, optional keyword search and custom filtering, clear button on hover, and full keyboard navigation. Uses a portal panel and handles IME composition safely.",
+            "useWhen": [
+              "Picking one option from a list of string key/label pairs",
+              "Lists that benefit from inline keyword filtering via showSearch or custom notFoundContent"
+            ],
+            "avoidWhen": [
+              "Selecting multiple values at once (use cozy-island/checkbox)",
+              "Choosing between two or three short options visible side by side (use cozy-island/radio or cozy-island/tabs)"
+            ],
+            "composition": [
+              "Pair with cozy-island/form for labeled selection fields and validation",
+              "Combine with cozy-island/button and cozy-island/input inside cozy-island/modal or cozy-island/drawer"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Select",
+              "subpath": "./react/select",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Skeleton",
+          "ai": {
+            "summary": "Placeholder shapes shown while content loads, in text, circle, rect, or paragraph variants plus standalone SkeletonButton, SkeletonInput, and SkeletonAvatar components. When loading is false it renders its children directly.",
+            "useWhen": [
+              "Reserving space for text blocks, images, avatars, or cards during initial fetch",
+              "Showing multi-line paragraph placeholders with custom row widths",
+              "Swapping placeholder shapes directly for real content with loading"
+            ],
+            "avoidWhen": [
+              "Blocking full-screen overlays during page transitions (use cozy-island/loading)",
+              "Showing determinate task progress as a bar (use cozy-island/progress)"
+            ],
+            "composition": [
+              "Combine SkeletonAvatar and paragraph Skeleton with real cozy-island/avatar and cozy-island/card content",
+              "Use SkeletonButton or SkeletonInput before cozy-island/form fields are ready"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Skeleton",
+              "subpath": "./react/skeleton",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Switch",
+          "ai": {
+            "summary": "A two-state toggle button with role='switch', supporting controlled and uncontrolled checked state, two sizes, optional checked and unchecked labels, and disabled and loading states. Responds to clicks as well as Space and Enter keys while blocking toggles during IME composition.",
+            "useWhen": [
+              "Binary settings that take effect immediately such as notifications or dark mode",
+              "Compact on/off controls inside forms, cards, or drawers"
+            ],
+            "avoidWhen": [
+              "Selecting multiple items or giving explicit consent before submitting (use cozy-island/checkbox)",
+              "Picking one option from several labeled choices (use cozy-island/radio)"
+            ],
+            "composition": [
+              "Pair with a visible label referenced via aria-labelledby inside cozy-island/card or cozy-island/modal",
+              "Use inside cozy-island/form for boolean fields"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Switch",
+              "subpath": "./react/switch",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Table",
+          "ai": {
+            "summary": "A structured data table driven by columns and dataSource with custom cell rendering, striped rows, optional header hiding, sticky fixed columns, horizontal/vertical scroll limits, empty state, and loading overlay. Supports built-in client-side pagination via the pagination prop.",
+            "useWhen": [
+              "Presenting tabular records with labeled columns and optional custom renderers",
+              "Displaying multi-page datasets using built-in client-side pagination and sticky columns"
+            ],
+            "avoidWhen": [
+              "Displaying a single record summary or visual tile (use cozy-island/card)",
+              "Showing an empty-state placeholder outside a table (use cozy-island/no-data)"
+            ],
+            "composition": [
+              "Render cozy-island/tag, cozy-island/badge, cozy-island/avatar, or cozy-island/button inside column render functions",
+              "Use cozy-island/pagination separately for server-side pagination"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Table",
+              "subpath": "./react/table",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Tabs",
+          "ai": {
+            "summary": "A horizontal tab list paired with a single active panel, driven by an items array of key, label, and children. Supports controlled or uncontrolled activeKey, optional active tab shadow, and keyboard navigation with ArrowLeft, ArrowRight, Home, and End.",
+            "useWhen": [
+              "Switching between related content panels within the same view",
+              "Organizing settings or details into compact labeled sections"
+            ],
+            "avoidWhen": [
+              "Expanding and collapsing multiple independent sections vertically (use cozy-island/collapse)",
+              "Choosing a single form value from a list of options (use cozy-island/radio)"
+            ],
+            "composition": [
+              "Place inside cozy-island/card or cozy-island/modal to separate grouped content",
+              "Show cozy-island/table or cozy-island/form inside individual tab panels"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Tabs",
+              "subpath": "./react/tabs",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Tag",
+          "ai": {
+            "summary": "A small label for categories, statuses, or keywords in four variants (soft, solid, outlined, dashed) and thirteen colors. Tags can be closed with a close button, made clickable, or disabled.",
+            "useWhen": [
+              "Showing short status or category labels next to items or headings",
+              "Filter chips that can be closed or clicked to toggle a filter",
+              "Colored keywords inside cards or tables"
+            ],
+            "avoidWhen": [
+              "Small numeric counters attached to an icon or avatar (use cozy-island/badge)",
+              "Primary actions that trigger navigation or submit data (use cozy-island/button)"
+            ],
+            "composition": [
+              "Group several tags in a row above a cozy-island/table or inside a cozy-island/card",
+              "Pair a closable tag with a filter cozy-island/input to show active search filters"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Tag",
+              "subpath": "./react/tag",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Time",
+          "ai": {
+            "summary": "A live clock showing hours and minutes above the weekday and date, updating every second. The `stacked` variant puts a line between them and sets the date larger. Takes dayjs format tokens and a locale.",
+            "useWhen": [
+              "Header clocks on dashboards, kiosks, or widget panels",
+              "Showing the current weekday and date together with the local time"
+            ],
+            "avoidWhen": [
+              "Counting down to a specific deadline (use cozy-island/countdown)",
+              "Letting users pick a time value in a form (use cozy-island/time-picker)"
+            ],
+            "composition": [
+              "Place in a top bar beside cozy-island/tabs or inside a cozy-island/card",
+              "Combine with a cozy-island/calendar or cozy-island/date-picker for date displays"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Time",
+              "subpath": "./react/time",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "TimePicker",
+          "ai": {
+            "summary": "A combobox trigger that opens a floating column picker for hours, minutes, and optionally seconds. Values are stored as HH:mm:ss strings with strict validation, configurable unit steps, dayjs display formatting, a Now shortcut, and confirm-to-commit selection.",
+            "useWhen": [
+              "Entering a specific time of day in a form, schedule, or reminder",
+              "Restricting selectable times to fixed increments with hourStep, minuteStep, or secondStep"
+            ],
+            "avoidWhen": [
+              "Selecting a calendar date or date range (use cozy-island/date-picker)",
+              "Counting down to a future timestamp (use cozy-island/countdown)"
+            ],
+            "composition": [
+              "Pair with cozy-island/date-picker for full date-and-time scheduling fields",
+              "Wrap inside cozy-island/form with FormItem for validation and reset handling"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "TimePicker",
+              "subpath": "./react/time-picker",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Title",
+          "ai": {
+            "summary": "A decorative display label for section titles in ribbon, layer, or tab styles. Supports three font sizes and a named color palette matching Card.",
+            "useWhen": [
+              "Styling a short section heading with a ribbon, layered paper, or folded-tab backdrop",
+              "Matching a decorative header color to a cozy-island/card"
+            ],
+            "avoidWhen": [
+              "Body text or multi-line paragraphs (use regular HTML elements)",
+              "Compact inline status labels (use cozy-island/tag)"
+            ],
+            "composition": [
+              "Wrap inside a semantic heading element above cozy-island/card or cozy-island/divider",
+              "Match its color prop with cozy-island/card"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Title",
+              "subpath": "./react/title",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Tooltip",
+          "ai": {
+            "summary": "A floating label anchored around a single child element across 12 placements, triggered by hover, focus, or click. Supports a default rounded box or a blob shape with an optional border and closes with Escape via the shared overlay manager.",
+            "useWhen": [
+              "Showing a brief hint or clarification for a button, icon, or label",
+              "Displaying contextual text in hover, focus, or click trigger modes"
+            ],
+            "avoidWhen": [
+              "Displaying structured content or actions that need focus inside (use cozy-island/modal or cozy-island/drawer)",
+              "Showing persistent status alerts after an action (use cozy-island/notification)"
+            ],
+            "composition": [
+              "Wrap cozy-island/button, cozy-island/tag, or cozy-island/badge to explain short labels or icons"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Tooltip",
+              "subpath": "./react/tooltip",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Typewriter",
+          "ai": {
+            "summary": "Reveals text inside its ReactNode children one character at a time while preserving nested element structure, line breaks, and styles without adding a wrapper element. Supports configurable speed, replay via trigger, immediate display via autoPlay={false}, and an onDone callback.",
+            "useWhen": [
+              "Revealing short dialogue lines, greetings, or status copy character by character",
+              "Replaying a text reveal whenever a trigger value changes"
+            ],
+            "avoidWhen": [
+              "Long paragraphs or data-heavy content where readers need immediate scanning",
+              "Wrapping interactive form controls that should remain immediately accessible"
+            ],
+            "composition": [
+              "Replay alongside a cozy-island/button that increments the trigger prop",
+              "Used internally by cozy-island/modal when its typewriter prop is enabled"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Typewriter",
+              "subpath": "./react/typewriter",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Upload",
+          "ai": {
+            "summary": "A file picker and file list supporting click or drag-and-drop upload, text, picture, or picture-card lists, and per-file status and progress. Uploads can use a server action URL, a custom request function, or built-in simulated progress when neither is set.",
+            "useWhen": [
+              "Selecting one or many files with accept filters, maxCount limits, or directory selection",
+              "Uploading files to an endpoint with XMLHttpRequest progress and cancel on remove",
+              "Custom upload flows via customRequest and beforeUpload validation"
+            ],
+            "avoidWhen": [
+              "Single text or URL entry without file selection (use cozy-island/input)",
+              "Static galleries of images with click preview (use cozy-island/image)"
+            ],
+            "composition": [
+              "Put inside a cozy-island/form field and confirm submissions with cozy-island/button",
+              "Notify completion or errors with cozy-island/notification"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "Upload",
+              "subpath": "./react/upload",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        },
+        {
+          "name": "UptimeBar",
+          "ai": {
+            "summary": "A horizontal strip of colored status bars showing service health history across time slots, such as operational, degraded, outage, maintenance, or unknown. Hover or focus shows a tooltip per slot, and labels summarize the range and overall status.",
+            "useWhen": [
+              "Status pages showing daily or interval service availability history",
+              "Summarizing uptime percentages with start, summary, and end labels",
+              "Interactive timelines where users inspect or click a specific time slot"
+            ],
+            "avoidWhen": [
+              "Progress toward a single numeric percentage (use cozy-island/progress)",
+              "Short status badges for a single current state (use cozy-island/tag or cozy-island/badge)"
+            ],
+            "composition": [
+              "Place inside a cozy-island/card with a cozy-island/tag showing the current status",
+              "Use with cozy-island/no-data when historical status records are unavailable"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/cozy-island",
+              "export": "UptimeBar",
+              "subpath": "./react/uptime-bar",
+              "styles": "@monok-ui/cozy-island/styles.css"
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "glow-tile",
       "name": "GlowTile",
       "prefix": "glow-tile",

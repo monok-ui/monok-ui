@@ -1,0 +1,171 @@
+.mk-island-table-wrapper {
+  position: relative;
+  width: 100%;
+  background: var(--mk-island-table-bg, var(--mk-island-bg-surface));
+  border-radius: 20px;
+  padding: 6px;
+  box-sizing: border-box;
+}
+.mk-island-table-scrollable {
+  overflow-x: auto;
+  overflow-y: auto;
+}
+.mk-island-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: var(--mk-island-font-family);
+}
+.mk-island-table-thead {
+  background: var(--mk-island-table-bg, var(--mk-island-bg-surface));
+}
+.mk-island-table-header-row {
+  position: relative;
+}
+.mk-island-table-header-row::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 20px;
+  inset-inline-end: 20px;
+  bottom: 0;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, var(--mk-island-table-header-bg, var(--mk-island-surface-secondary)) 0, var(--mk-island-table-header-bg, var(--mk-island-surface-secondary)) 6px, transparent 6px, transparent 12px);
+  transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mk-island-table-header-cell {
+  padding: 16px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--mk-island-text-body);
+  text-align: start;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+  background: transparent;
+}
+.mk-island-table-tbody {
+  background: var(--mk-island-table-bg, var(--mk-island-bg-surface));
+}
+.mk-island-table-row {
+  position: relative;
+  /* Note: Chrome wraps tr pseudo-elements in anonymous cells (a leading pseudo-element
+       misaligns the row), so paint hover background on tr directly with border-radius
+       (no effect on hit area, no flicker). */
+  /* Hover background is solid warm sand; dark brown text stays readable without flickering */
+}
+.mk-island-table-row::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 20px;
+  inset-inline-end: 20px;
+  bottom: 0;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, var(--mk-island-table-header-bg, var(--mk-island-surface-secondary)) 0, var(--mk-island-table-header-bg, var(--mk-island-surface-secondary)) 6px, transparent 6px, transparent 12px);
+}
+.mk-island-table-row:hover {
+  background-color: var(--mk-island-table-header);
+  border-radius: 30px;
+}
+.mk-island-table-row:hover::after {
+  opacity: 0;
+}
+.mk-island-table-row:last-child::after {
+  display: none;
+}
+.mk-island-table-striped {
+  background: var(--mk-island-table-row);
+}
+.mk-island-table-striped:hover {
+  background-color: var(--mk-island-table-header);
+  border-radius: 30px;
+}
+.mk-island-table-striped:hover::after {
+  opacity: 0;
+}
+.mk-island-table-cell {
+  padding: 14px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--mk-island-text-body);
+  line-height: 1.6;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mk-island-table-fixed {
+  z-index: 1;
+  background-color: var(--mk-island-table-bg, var(--mk-island-bg-surface));
+  transition-property: background-color;
+}
+.mk-island-table-striped .mk-island-table-fixed {
+  background-color: var(--mk-island-table-stripe);
+}
+.mk-island-table-row:hover .mk-island-table-fixed {
+  background-color: var(--mk-island-table-header);
+}
+.mk-island-table-empty-cell {
+  padding: 60px 20px;
+  text-align: center;
+}
+.mk-island-table-empty-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: var(--mk-island-text-supporting);
+  font-size: 14px;
+}
+.mk-island-table-empty-content svg {
+  opacity: 0.5;
+}
+.mk-island-table-empty-icon {
+  color: var(--mk-island-text-supporting);
+  opacity: 0.5;
+}
+.mk-island-table-pagination-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px 16px 8px;
+}
+.mk-island-table-loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+.mk-island-table-loading-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--mk-island-table-sticky);
+  backdrop-filter: blur(2px);
+}
+.mk-island-table-loading-spinner {
+  color: var(--mk-island-accent);
+  animation: mk-island-spin 1s linear infinite;
+}
+.mk-island-table-loading-spinner svg {
+  display: block;
+}
+.mk-island-table-loading-spinner circle {
+  animation: mk-island-dash 1.5s ease-in-out infinite;
+}
+@keyframes mk-island-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes mk-island-dash {
+  0% {
+    stroke-dasharray: 1, 150;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 90, 150;
+    stroke-dashoffset: -35;
+  }
+  100% {
+    stroke-dasharray: 90, 150;
+    stroke-dashoffset: -124;
+  }
+}

@@ -1,0 +1,89 @@
+/* Scrollbar
+   Gives the native scrollbar an island-style look while keeping scroll behavior,
+   inertia, keyboard, and touch intact — only the track and thumb are replaced. */
+.mk-island-scrollbar {
+  --mk-island-scrollbar-thumb: var(--mk-island-text-color-secondary, #9f927d);
+  --mk-island-scrollbar-thumb-hover: var(--mk-island-text-color, #794f27);
+  --mk-island-scrollbar-track: transparent;
+  /* Thumb and track width; avoid transparent borders so both rounded ends stay symmetric */
+  --mk-island-scrollbar-size: 8px;
+  box-sizing: border-box;
+  overflow: auto;
+  /* Stop scroll chaining at boundaries so the wheel stays inside this scroll area.
+       Standard property supported directly by Chromium / Firefox / Safari; no @supports needed. */
+  overscroll-behavior: contain;
+  /* Chromium / Safari */
+  /* When both axes scroll, browsers paint a white square at the bottom-right corner.
+       Match the track color: transparent by default, or continuous when showTrack is set. */
+  /* Custom scrollbars still show up/down arrows by default, clashing with the rounded style */
+}
+.mk-island-scrollbar::-webkit-scrollbar {
+  width: var(--mk-island-scrollbar-size);
+  height: var(--mk-island-scrollbar-size);
+  /* Explicit display: common host resets like `*::-webkit-scrollbar { display: none }`
+           would hide this scrollbar; higher specificity brings it back. */
+  display: block;
+}
+.mk-island-scrollbar::-webkit-scrollbar-track {
+  background-color: var(--mk-island-scrollbar-track);
+  /* Large radius forms symmetric semicircular ends at 8px width */
+  border-radius: 50px;
+}
+.mk-island-scrollbar::-webkit-scrollbar-corner {
+  background-color: var(--mk-island-scrollbar-track);
+}
+.mk-island-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--mk-island-scrollbar-thumb);
+  /* No one-sided transparent border: it makes padding-box inner radii uneven.
+           Large radius forms symmetric semicircular ends at 8px width. */
+  border-radius: 50px;
+  transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mk-island-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: var(--mk-island-scrollbar-thumb-hover);
+}
+.mk-island-scrollbar::-webkit-scrollbar-button {
+  display: none;
+}
+/* Firefox
+   Firefox ignores ::-webkit-scrollbar and needs standard properties, but putting them in
+   the same rule makes Chrome 121+ ignore ::-webkit-scrollbar — dropping custom width,
+   radius, and thumb shape and falling back to the built-in thin scrollbar (which also
+   fades on macOS). Isolate standard properties behind @supports not selector so
+   Chromium / Safari keep the webkit path and Firefox uses the standard path. */
+@supports not selector(::-webkit-scrollbar) {
+  .mk-island-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--mk-island-scrollbar-thumb) var(--mk-island-scrollbar-track);
+  }
+  /* thumbSize={0}: 0px hides the scrollbar in WebKit; Firefox uses none for the same effect */
+  .mk-island-scrollbar.mk-island-scrollbar-hidden {
+    scrollbar-width: none;
+  }
+}
+/* Direction
+   Sets which axis scrolls and clips the other instead of showing a second scrollbar.
+   Includes .scrollbar to beat the specificity of the base rule. */
+.mk-island-scrollbar.mk-island-scrollbar-vertical {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.mk-island-scrollbar.mk-island-scrollbar-vertical::-webkit-scrollbar {
+  width: var(--mk-island-scrollbar-size);
+  height: 0;
+}
+.mk-island-scrollbar.mk-island-scrollbar-horizontal {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.mk-island-scrollbar.mk-island-scrollbar-horizontal::-webkit-scrollbar {
+  width: 0;
+  height: var(--mk-island-scrollbar-size);
+}
+.mk-island-scrollbar.mk-island-scrollbar-both {
+  overflow: auto;
+}
+/* Track */
+.mk-island-scrollbar.mk-island-scrollbar-show-track {
+  --mk-island-scrollbar-track: var(--mk-island-bg-color-secondary, #f0e8d8);
+}

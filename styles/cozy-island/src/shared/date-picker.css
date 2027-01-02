@@ -1,0 +1,382 @@
+.mk-island-date-picker-wrapper {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+}
+.mk-island-date-picker-wrapper,
+.mk-island-date-picker-panel {
+  font-family: var(--mk-island-font-family);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mk-island-date-picker-trigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  background: var(--mk-island-bg-control);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@layer monok.island-controls {
+  .mk-island-date-picker-trigger {
+    outline: var(--mk-island-control-rest-outline, revert-layer);
+    outline-offset: var(--mk-island-control-rest-offset, revert-layer);
+  }
+  .mk-island-date-picker-trigger:focus-within {
+    outline: var(--mk-island-control-focus-outline, revert-layer);
+    outline-offset: var(--mk-island-control-focus-offset, revert-layer);
+  }
+}
+.mk-island-date-picker-trigger-small {
+  height: 32px;
+  padding: 0 14px;
+  font-size: 12px;
+}
+.mk-island-date-picker-trigger-middle {
+  height: 40px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+.mk-island-date-picker-trigger-large {
+  height: 48px;
+  padding: 0 22px;
+  font-size: 16px;
+}
+.mk-island-date-picker-trigger:hover {
+  box-shadow: 0 3px 0 0 var(--mk-island-shadow-input-hover);
+}
+.mk-island-date-picker-trigger-open {
+  box-shadow: 0 3px 0 0 var(--mk-island-focus-border), 0 0 0 3px var(--mk-island-focus-glow);
+}
+.mk-island-date-picker-trigger-error {
+  box-shadow: 0 3px 0 0 var(--mk-island-status-error-active);
+}
+.mk-island-date-picker-trigger-warning {
+  box-shadow: 0 3px 0 0 var(--mk-island-status-warning-active);
+}
+.mk-island-date-picker-value {
+  flex: 1;
+  color: var(--mk-island-text-label);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.mk-island-date-picker-placeholder {
+  flex: 1;
+  color: var(--mk-island-input-hint);
+  font-weight: 400;
+}
+.mk-island-date-picker-calendar-icon {
+  display: flex;
+  align-items: center;
+  color: var(--mk-island-text-placeholder);
+}
+/* Range trigger divider: start | end */
+.mk-island-date-picker-range-divider {
+  width: 1px;
+  height: 16px;
+  margin: 0 2px;
+  background: var(--mk-island-border-panel);
+  flex-shrink: 0;
+}
+.mk-island-date-picker-clear {
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-inline-start: 4px;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  color: var(--mk-island-text-subdued);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.mk-island-date-picker-clear:hover {
+  color: var(--mk-island-text-body);
+  background: var(--mk-island-action-subtle);
+}
+.mk-island-date-picker-wrapper-disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.mk-island-date-picker-wrapper-disabled .mk-island-date-picker-trigger,
+.mk-island-date-picker-wrapper-disabled .mk-island-date-picker-trigger:hover {
+  background: var(--mk-island-bg-disabled);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.mk-island-date-picker-wrapper-disabled .mk-island-date-picker-value,
+.mk-island-date-picker-wrapper-disabled .mk-island-date-picker-placeholder {
+  color: var(--mk-island-text-subdued);
+}
+/* Popup panel */
+.mk-island-date-picker-panel {
+  position: relative;
+  width: 280px;
+  padding: 14px 14px 14px;
+  background: var(--mk-island-picker-panel-bg, var(--mk-island-bg-elevated));
+  border: 1.5px solid var(--mk-island-border-panel);
+  border-radius: 20px;
+  box-shadow: 0 6px 18px var(--mk-island-shadow-popup);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mk-island-date-picker-panel-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Exit motion: same 0.2s transition as enter; closePanel unmounts after it ends */
+.mk-island-date-picker-panel-closing {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+/* Range mode: dual side-by-side panels */
+.mk-island-date-picker-panel-range {
+  width: 600px;
+}
+.mk-island-date-picker-range-panels {
+  display: flex;
+  gap: 12px;
+}
+.mk-island-date-picker-range-panel {
+  width: 280px;
+}
+.mk-island-date-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.mk-island-date-picker-header-group {
+  display: flex;
+  gap: 2px;
+}
+.mk-island-date-picker-nav-btn {
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  color: var(--mk-island-text-placeholder);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.mk-island-date-picker-nav-btn:hover {
+  background: var(--mk-island-action-subtle);
+}
+.mk-island-date-picker-nav-icon {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+.mk-island-date-picker-label-btn {
+  padding: 4px 10px;
+  border: none;
+  background: transparent;
+  border-radius: 10px;
+  color: var(--mk-island-text-body);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.mk-island-date-picker-label-btn:hover {
+  background: var(--mk-island-accent-tint);
+  color: var(--mk-island-accent);
+}
+.mk-island-date-picker-year-label {
+  padding: 4px 10px;
+  color: var(--mk-island-text-body);
+  font-size: 14px;
+  font-weight: 700;
+}
+/* Weekday header + day grid */
+.mk-island-date-picker-week-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 4px;
+}
+.mk-island-date-picker-week-cell {
+  height: 24px;
+  line-height: 24px;
+  text-align: center;
+  color: var(--mk-island-text-hint);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.mk-island-date-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+.mk-island-date-picker-day-cell {
+  width: 32px;
+  height: 32px;
+  /* Grid tracks are ~34.29px wide; fixed 32×32 centered keeps a circle instead of an oval */
+  justify-self: center;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  color: var(--mk-island-text-body);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.mk-island-date-picker-day-cell:hover {
+  background: var(--mk-island-accent-tint);
+  color: var(--mk-island-accent);
+}
+/* Range mode: day hover uses same amber hue family as selected */
+.mk-island-date-picker-panel-range .mk-island-date-picker-day-cell:hover {
+  background: var(--mk-island-bg-menu-hover);
+  color: var(--mk-island-text-body);
+}
+.mk-island-date-picker-day-cell-outside {
+  color: var(--mk-island-picker-outside);
+  font-weight: 400;
+}
+.mk-island-date-picker-day-cell-today {
+  box-shadow: inset 0 0 0 1.5px var(--mk-island-accent);
+  color: var(--mk-island-accent);
+  font-weight: 700;
+}
+.mk-island-date-picker-day-cell-selected,
+.mk-island-date-picker-day-cell-selected:hover {
+  background: var(--mk-island-accent);
+  color: var(--mk-island-text-on-accent);
+  font-weight: 700;
+}
+.mk-island-date-picker-day-cell-selected:hover {
+  background: var(--mk-island-accent-hover);
+}
+/* Draw each in-range day as its own circle to avoid solid bands across adjacent rows. */
+.mk-island-date-picker-day-cell-in-range,
+.mk-island-date-picker-day-cell-in-range:hover {
+  background: var(--mk-island-bg-highlight);
+  border-radius: 50%;
+  color: var(--mk-island-text-on-accent);
+  font-weight: 600;
+}
+.mk-island-date-picker-day-cell-in-range:hover {
+  background: var(--mk-island-bg-highlight-pressed);
+}
+.mk-island-date-picker-day-cell-range-start,
+.mk-island-date-picker-day-cell-range-end,
+.mk-island-date-picker-day-cell-range-start:hover,
+.mk-island-date-picker-day-cell-range-end:hover {
+  background: var(--mk-island-bg-highlight);
+  border: 1px solid var(--mk-island-text-on-accent);
+  border-radius: 50%;
+  color: var(--mk-island-text-on-accent);
+  font-weight: 700;
+}
+.mk-island-date-picker-day-cell-range-start:hover,
+.mk-island-date-picker-day-cell-range-end:hover {
+  background: var(--mk-island-bg-highlight-active);
+}
+.mk-island-date-picker-day-cell-disabled,
+.mk-island-date-picker-day-cell-disabled:hover {
+  background: transparent;
+  color: var(--mk-island-text-disabled);
+  cursor: not-allowed;
+}
+/* Month / year grid */
+.mk-island-date-picker-grid3x4 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+.mk-island-date-picker-month-cell,
+.mk-island-date-picker-year-cell {
+  height: 36px;
+  border: none;
+  background: transparent;
+  border-radius: 12px;
+  color: var(--mk-island-text-body);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.mk-island-date-picker-month-cell:hover,
+.mk-island-date-picker-year-cell:hover {
+  background: var(--mk-island-accent-tint);
+  color: var(--mk-island-accent);
+}
+.mk-island-date-picker-month-cell-selected,
+.mk-island-date-picker-month-cell-selected:hover,
+.mk-island-date-picker-year-cell-selected,
+.mk-island-date-picker-year-cell-selected:hover {
+  background: var(--mk-island-accent);
+  color: var(--mk-island-text-on-accent);
+  font-weight: 700;
+}
+.mk-island-date-picker-month-cell-selected:hover,
+.mk-island-date-picker-year-cell-selected:hover {
+  background: var(--mk-island-accent-hover);
+}
+/* Footer shortcuts */
+.mk-island-date-picker-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--mk-island-surface-secondary);
+}
+.mk-island-date-picker-today-btn {
+  padding: 4px 12px;
+  border: none;
+  background: transparent;
+  border-radius: 10px;
+  color: var(--mk-island-text-label);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.mk-island-date-picker-month-cell:disabled,
+.mk-island-date-picker-today-btn:disabled {
+  background: transparent;
+  color: var(--mk-island-text-disabled);
+  cursor: not-allowed;
+}
+.mk-island-date-picker-today-btn:hover:not(:disabled) {
+  background: var(--mk-island-action-subtle);
+  color: var(--mk-island-text-body);
+}
+/* Footer confirm button */
+.mk-island-date-picker-confirm-btn {
+  padding: 6px 16px;
+  border: none;
+  background: var(--mk-island-action-subtle);
+  border-radius: 12px;
+  color: var(--mk-island-text-label);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.mk-island-date-picker-confirm-btn:hover {
+  background: var(--mk-island-action-muted);
+  color: var(--mk-island-text-on-solid);
+}

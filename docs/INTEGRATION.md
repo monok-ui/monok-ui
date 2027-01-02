@@ -21,7 +21,7 @@ export function SaveButton() {
 }
 ```
 
-Liquid Glass exists for React only. The other platforms below use Sculpted Solid.
+Liquid Glass and Cozy Island exist for React only. The other platforms below use Sculpted Solid.
 
 ## Vue
 
@@ -80,5 +80,6 @@ See [examples/apps/expo-rn-starter](../examples/apps/expo-rn-starter/README.md) 
 
 - On the web, components work without a provider and follow `prefers-color-scheme`.
 - **Liquid Glass**: `data-theme="light"` or `data-theme="dark"` on any ancestor overrides it. English text is replaced through props.
+- **Cozy Island**: the same `data-theme`, or `ThemeProvider` to switch and remember it. `messages` on a component or on `ThemeProvider` replaces text. The app loads the font Nunito itself.
 - **Sculpted Solid**: wrap a subtree in `Theme` (`mode`, `preset`, `messages`) to override color mode, preset, or English UI text.
 - Multiple styles and feature components can render on the same page; their CSS prefixes and Angular tags are isolated and overlays share one `OverlayManager`.

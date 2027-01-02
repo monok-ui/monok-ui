@@ -11,7 +11,7 @@ pnpm test           # Runs conformance, registry-schema, CLI, MCP, and rn-native
 pnpm run verify     # Runs all mechanical gates below
 ```
 
-Liquid Glass has its own Vitest project in `packages/conformance/src/liquid-glass`, ported from Glisse. It needs jsdom and the built stylesheet.
+Liquid Glass and Cozy Island have Vitest projects of their own in `packages/conformance/src/liquid-glass` and `packages/conformance/src/cozy-island`, ported together with the styles. They need jsdom and the built packages.
 
 When manifests under `styles/`, `components/`, or `native/` change, run `pnpm run build:registry` to refresh `registry/index.json` and `registry/llms.txt`.
 
