@@ -8,15 +8,15 @@ Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and the [architecture notes in
 
 ## Hard rule: do not waste tokens
 
-1. Show the look to the project owner first. Details and tests come after it is approved.
-2. Run only the checks that cover the change, and never repeat one that passed. Run everything at most once, before the push.
+1. Show the look to the project owner first. Details and tests follow approval.
+2. Run only checks that cover the change, and repeat none that passed. Run everything at most once, before the push.
 3. Of pages of one kind, look at 3 to 5. What a test covers is not tried again by hand.
-4. A problem that no user meets and that does not stop a release goes into `docs/KNOWN_ISSUES.md`. Do not investigate it unasked.
-5. Search before you read, read only the part you need, and print only results and errors.
-6. For repetitive work, make one sample and hand the rest to the cheaper model the project owner named.
+4. Record a problem that no user meets and that stops no release in `docs/KNOWN_ISSUES.md`. Do not investigate it unasked.
+5. Search first, read only what you need, print only results and errors.
+6. For repetitive work, make one sample and give the rest to the cheaper model the owner named.
 7. Ask before going beyond this.
 
-Always keep: build and type check before a push, and a look at a file before it is overwritten or deleted.
+Always build and type check before a push, and look at a file before overwriting or deleting it.
 
 ## Architectural invariants
 
