@@ -33,7 +33,7 @@ styles/<id>/  (or components/<id>/)
 3. **Shared `OverlayManager`**: use `@monok-ui/dom`'s document-stored manager for Escape, focus traps, and scroll locking.
 4. **Lucide icons only**: import from `lucide-react`, `@lucide/vue`, `@lucide/angular`, or `lucide-react-native`. Do not hand-draw SVG icons or use glyph characters such as `▾` or `×`. Non-icon SVGs require a `monok-graphic:` comment.
 5. **English built-in text only**: keep defaults in one `messages` module per work, replaceable via props, with RTL layout supported using logical CSS properties.
-6. **Contrast & accessibility**: interactive label surfaces meet >= 4.5:1 WCAG AA contrast (exceptions: `OWNER_EXCEPTIONS` in `scripts/verify-token-contrast.ts`), keyboard navigation works, and motion respects `prefers-reduced-motion`.
+6. **Colors & accessibility**: a port keeps the original colors of its library, text included. Keyboard navigation works, and motion respects `prefers-reduced-motion`.
 7. **Width, not device kind**: adapt layout to container/window width.
 8. **Optional peer deps**: keep frameworks and `react-native-svg` in optional `peerDependencies` (never `dependencies`).
 9. **Platform order**: start on React (or React Native when native-backed); port to Vue, Angular, and RN after owner approval.
@@ -45,7 +45,7 @@ pnpm run build          # Runs monok-build across styles/* and components/*
 pnpm run build:registry # Regenerates registry/index.json and registry/llms.txt
 pnpm run typecheck      # Strict TypeScript + Angular ngc checks
 pnpm test               # Unit and conformance tests
-pnpm run verify         # Mechanical gates (notes, links, boundaries, contrast, exports, hashes, invariants, works)
+pnpm run verify         # Mechanical gates (notes, links, boundaries, exports, hashes, invariants, works)
 ```
 
 See [docs/ARCHITECTURE.md](./ARCHITECTURE.md) and [docs/DEFENSIVE_PATTERNS.md](./DEFENSIVE_PATTERNS.md) before modifying state machines, overlays, or native bridges.

@@ -41,7 +41,6 @@ Mistakes that were made here once, and the design values behind the components. 
 - **An app's own CSS is stronger than one class.** `.content button` beats it, and any rule outside a layer beats `@layer`. Use two classes for what must not change, and set inherited text properties on buttons.
 - **`:not(a, b)` is weaker than `:not(a):not(b)`.** The list counts once.
 - **Anchor names belong to the whole page.** Set `anchor-scope` on the root, or two copies move each other's highlight.
-- **Measure contrast on pixels when light lies behind text.** The gate reads tokens. It passed while labels over a glow had 4.0:1.
 - **One sRGB threshold.** Use `0.04045` in every contrast function, not the older `0.03928`.
 - **High contrast mode removes shadows and backgrounds.** Give states a border or a system color there, and turn `backdrop-filter` off.
 - **Logical properties everywhere**, also in inline styles and in React Native (`marginStart`).

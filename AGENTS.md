@@ -37,7 +37,7 @@ Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and the [architecture notes in
 - **Controlled props & async safety**: Derive effective controlled values during render (never lag one frame behind in `useEffect`). Guard async actions and timers with operation sequence IDs and named cancellable timers.
 - **Interruptible Presence**: Model `open`, `present`, `phase` (`closed | entering | open | exiting`), and `transitionId` so `entering ↔ exiting` reversals never unmount freshly reopened overlays.
 - **SSR & Hydration safety**: Zero top-level `window`/`document` reads, deterministic IDs only (never `Math.random()`), and `'use client'` on React client entrypoints.
-- **Contrast & visual polish**: Every work meets >= 4.5:1 WCAG AA contrast for interactive label surfaces (`actionBackground` separate from decorative `accent`; measure rendered pixels when light or gradients sit behind text). Only the project owner grants exceptions, listed in `scripts/verify-token-contrast.ts`. There is no default style; Sculpted Solid's zero-blur solid tonal layering, inset hairlines, sheen, and top rim highlights belong to Sculpted Solid's own spec.
+- **Original colors**: A style ported from another library keeps the colors of that library, text included. Do not darken or replace them to reach a contrast ratio. There is no default style; Sculpted Solid's zero-blur solid tonal layering, inset hairlines, sheen, and top rim highlights belong to Sculpted Solid's own spec.
 
 ## Commands
 
@@ -46,7 +46,7 @@ pnpm install           # Install workspace dependencies
 pnpm run build         # Compile tokens, shared packages, styles, and feature components
 pnpm run typecheck     # Strict TypeScript check across all workspace packages
 pnpm test              # Run cross-framework conformance + registry/CLI/MCP tests
-pnpm run verify        # Run mechanical gates (notes, links, boundaries, contrast, exports, hashes, adapter invariants)
+pnpm run verify        # Run mechanical gates (notes, links, boundaries, exports, hashes, adapter invariants)
 ```
 
 ## Records

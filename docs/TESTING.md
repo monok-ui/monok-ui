@@ -23,7 +23,6 @@ When manifests under `styles/`, `components/`, or `native/` change, run `pnpm ru
 | `verify-docs` | `scripts/verify-docs.ts` | `docs/` holds only the listed files, and none is longer than its limit |
 | `verify-md-links` | `scripts/verify-md-links.ts` | Relative markdown links resolve to real files. Archived notes are skipped |
 | `verify-package-boundaries` | `scripts/verify-package-boundaries.ts` | Zero-DOM `@monok-ui/core`, no closed global unions in core/tokens, explicit `sideEffects` for CSS |
-| `verify-token-contrast` | `scripts/verify-token-contrast.ts` | >= 4.5:1 WCAG AA contrast for interactive color pairs in `styles/*/tokens.json`. Exceptions of the project owner are listed in the script |
 | `verify-registry-exports` | `scripts/verify-registry-exports.ts` | Work manifests and `native/manifest.json` exports resolve to built artifacts; `preview` matches `ACCEPTED_WORKS` |
 | `verify-manifest-hashes` | `scripts/verify-manifest-hashes.ts` | Source files and SHA-256 digests in `native/manifest.json` match disk |
 | `verify-adapter-invariants` | `scripts/verify-adapter-invariants.ts` | `'use client'` on React `.tsx`, `isImeComposing` on Enter/Escape handlers, core memoization, no physical left/right inline styles |

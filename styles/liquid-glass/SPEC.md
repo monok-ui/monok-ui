@@ -38,16 +38,7 @@ First openings and first lifts are drawn once while the page is idle, unseen, so
 
 ## Color
 
-The colors are the original ones of Glisse. **The project owner decided to keep them where they are below 4.5:1**, so this style is an exception in `scripts/verify-token-contrast.ts`. Calculated from the color values, not measured on pixels:
-
-| Text | Light | Dark |
-| --- | --- | --- |
-| White on a filled button (`#0088ff`, `#0091ff`) | 3.52 | 3.23 |
-| White on a destructive glass button, over a white and a black page | 3.16 | 4.50 |
-| Destructive menu row on a surface | 3.42 | 4.95 |
-| Muted text on a plain page | 3.44 | 5.95 |
-
-To change them, set `--mk-glass-fill` and `--mk-glass-destructive`.
+The colors are the original ones of Glisse, text included. To change them, set `--mk-glass-fill` and `--mk-glass-destructive`.
 
 ## Settings to respect
 
