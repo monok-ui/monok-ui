@@ -172,6 +172,16 @@ for (const style of ['glass', 'island'] as const) {
       });
     }
 
+    test('scrolls the messages and never the page', async ({ page }) => {
+      await open(page, '&scene=long');
+      const extra = () => page.evaluate(() => document.scrollingElement!.scrollHeight - document.scrollingElement!.clientHeight);
+      expect(await log(page).evaluate((el) => el.scrollHeight - el.clientHeight)).toBeGreaterThan(200);
+      expect(await extra()).toBe(0);
+      for (const button of await page.getByRole('button', { name: /sources|^Thought|Look up/ }).all()) await button.click();
+      await page.waitForTimeout(400);
+      expect(await extra()).toBe(0);
+    });
+
     test('keeps numbers and English text in order from right to left', async ({ page }) => {
       await open(page, '&scene=long&dir=rtl');
       // Where the first and the last character are drawn, not how the text is stored.

@@ -22,6 +22,7 @@
 }
 
 .mk-glass-conversation-content {
+  position: relative;
   display: flex;
   box-sizing: border-box;
   flex-direction: column;

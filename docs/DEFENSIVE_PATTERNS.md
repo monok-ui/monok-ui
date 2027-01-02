@@ -52,6 +52,7 @@ Mistakes that were made here once, and the design values behind the components. 
 - **A drag can lose its release.** Firefox sends `pointermove` with `buttons` 0 after the mouse left the window. End the drag there.
 - **Focus from a press can show the keyboard ring.** Chrome does this after `focus()` in `pointerdown`. Mark the component as pressed until the next key or blur.
 - **A scroll event comes a frame late.** When two views follow each other, ignore the event that only repeats the position you set, or a view that moves on every frame is pulled back.
+- **Hidden text can make the page longer.** Text for screen readers is `position: absolute`. Without a positioned parent inside the scroll view it does not scroll along, and the page itself starts to scroll. Give its component `position: relative`.
 - **Two thresholds stop flicker.** A header that sticks at 16px lets go at 8px.
 - **Guard destructive clicks.** Ignore a second click within 250ms, and reset the question after 4s.
 

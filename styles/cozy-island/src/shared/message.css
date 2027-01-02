@@ -52,6 +52,7 @@
 }
 /* Message */
 .mk-island-message {
+  position: relative;
   display: flex;
   gap: var(--mk-island-spacing-md);
   min-width: 0;

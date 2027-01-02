@@ -31,6 +31,7 @@
   outline-offset: -2px;
 }
 .mk-island-conversation-content {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 28px;

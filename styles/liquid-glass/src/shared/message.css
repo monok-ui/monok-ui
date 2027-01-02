@@ -1,4 +1,5 @@
 .mk-glass-message {
+  position: relative;
   display: flex;
   gap: 12px;
   min-width: 0;
