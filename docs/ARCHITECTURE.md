@@ -10,7 +10,7 @@ Market (registry, CLI, MCP, skills) -> works (styles/*, components/*) -> optiona
 
 A **work** is an independent npm package with its own `SPEC.md`, schema v2 `manifest.json`, source files, and styles:
 
-- **Styles** (`styles/*`): multi-component sets designed together — currently `@monok-ui/cozy-island` (prefix `island`, React only), `@monok-ui/liquid-glass` (prefix `glass`, React only) and @monok-ui/cozy-island` (prefix `island`, React only), `@monok-ui/liquid-glass` (prefix `glass`, React only) and placeholder.
+- **Styles** (`styles/*`): multi-component sets designed together — currently `@monok-ui/cozy-island` (prefix `island`, React only) and `@monok-ui/liquid-glass` (prefix `glass`, React only).
 - **Feature components** (`components/*`): standalone single-purpose components — currently `@monok-ui/glow-tile`, `@monok-ui/player-card`, `@monok-ui/track-list`, and `@monok-ui/waveform`.
 
 Works never import each other, share no base component, and render without requiring a Monok provider (React Native keeps an optional `Theme` host for portals/overlays).
