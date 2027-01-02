@@ -22,6 +22,7 @@ packages/
   core/                 @monok-ui/core (zero-DOM ES2022 state machines)
   dom/                  @monok-ui/dom (overlay manager, positioning, keyboard/focus helpers)
   adapters/             @monok-ui/adapters (framework glue for React, Vue, Angular, RN)
+  ai/                   @monok-ui/ai (look-free rules for AI chat)
   tokens/               @monok-ui/tokens (token compiler & WCAG contrast utilities)
   build/                @monok-ui/build (monok-build CLI & withoutDir transform)
   registry-schema/      @monok-ui/registry-schema (schema v2 types & validators)

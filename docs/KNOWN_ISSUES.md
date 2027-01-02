@@ -32,7 +32,7 @@ Cozy Island and Liquid Glass are shown in their own examples on React; feature c
 - **7 `as unknown` casts** are in Liquid Glass and Cozy Island.
 - **Liquid Glass and Cozy Island are React only.** Vue, Angular and React Native follow after the project owner has approved the look on React.
 - **Liquid Glass has no toast, popover, table, tabs with panels, date picker** and other parts that Glisse does not have.
-- **The AI chat components were not tried with a real screen reader, in Firefox or on a phone.**
+- **The AI chat components were not tried with a real screen reader or on a phone.**
 - **A Menu of Liquid Glass opens in place**, so an ancestor with `overflow: hidden` cuts it off. ContextMenu and Combobox open at the end of the page.
 - **The issue forms set labels that do not exist on GitHub**: `triage`, `request/component`, `request/style` and `request/platform`. GitHub leaves them out without a warning.
 - **`react-native-svg` 15.16 does not bundle with React Native 0.79.** It is an optional peerDependency (`^12.0.0 || ^13.0.0 || ^14.0.0 || ^15.0.0`), so an app can still install a version that fails. The install trial uses 15.11.2.

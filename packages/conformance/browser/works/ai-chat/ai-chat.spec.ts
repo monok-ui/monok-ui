@@ -4,14 +4,15 @@ import { expect, test, type Page } from '@playwright/test';
 /** What only a browser can tell: scrolling, focus, input methods, the clipboard and the size of things. */
 for (const style of ['glass', 'island'] as const) {
   test.describe(style, () => {
+    // The first page after the server starts compiles everything, and a whole answer is written in some tests.
+    test.describe.configure({ timeout: 40_000 });
     const problems: string[] = [];
     const field = (page: Page) => page.getByRole('textbox', { name: 'Message', exact: true });
     const log = (page: Page) => page.getByRole('log');
     const left = (page: Page) => log(page).evaluate((el) => Math.round(el.scrollHeight - el.clientHeight - el.scrollTop));
     const open = async (page: Page, query = '') => {
       await page.goto(`react.html?style=${style}${query}`);
-      // The first page of a browser compiles everything.
-      await expect(field(page)).toBeVisible({ timeout: 10_000 });
+      await expect(field(page)).toBeVisible({ timeout: 25_000 });
       // Playwright's WebKit on Windows draws the first frame of a new window after about 3 s. Until then no transition runs.
       await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
     };
@@ -26,7 +27,6 @@ for (const style of ['glass', 'island'] as const) {
     test.afterEach(() => expect(problems).toEqual([]));
 
     test('follows a growing answer, lets go and comes back', async ({ page }) => {
-      test.setTimeout(30_000);
       await page.setViewportSize({ width: 900, height: 520 });
       await open(page, '&pace=0.4');
       await field(page).fill('Why are there two high tides a day?');
@@ -53,8 +53,6 @@ for (const style of ['glass', 'island'] as const) {
     });
 
     test('runs an agent with the keyboard alone', async ({ page }) => {
-      // A whole answer is written here, after a slow first frame in WebKit.
-      test.setTimeout(30_000);
       await open(page, '&pace=0.1');
       await page.getByRole('button', { name: 'Plan a walk on the beach for Saturday' }).press('Enter');
       const allow = page.getByRole('button', { name: 'Allow', exact: true });

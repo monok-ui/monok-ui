@@ -5,12 +5,23 @@ const SNAP_PROPS = [
   'fontSize', 'fontWeight', 'boxShadow', 'backdropFilter',
 ];
 
+/** Liquid Glass adds its lens once the page is idle, at most 500 ms later, so a style counts only when it has stopped changing. */
 async function readStyle(page: Page, selector: string) {
-  return page.evaluate(({ sel, props }) => {
-    const el = document.querySelector(sel);
-    if (!el) return null;
-    const cs = getComputedStyle(el);
-    return Object.fromEntries(props.map((p) => [p, cs[p as keyof CSSStyleDeclaration]]));
+  return page.evaluate(async ({ sel, props }) => {
+    const read = () => {
+      const el = document.querySelector(sel);
+      if (!el) return null;
+      const cs = getComputedStyle(el);
+      return Object.fromEntries(props.map((p) => [p, cs[p as keyof CSSStyleDeclaration]]));
+    };
+    let last = read();
+    for (let still = 0; still < 7; ) {
+      await new Promise((done) => setTimeout(done, 100));
+      const next = read();
+      still = JSON.stringify(next) === JSON.stringify(last) ? still + 1 : 0;
+      last = next;
+    }
+    return last;
   }, { sel: selector, props: SNAP_PROPS });
 }
 
