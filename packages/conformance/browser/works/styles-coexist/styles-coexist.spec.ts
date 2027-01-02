@@ -14,9 +14,10 @@ async function readStyle(page: Page, selector: string) {
   }, { sel: selector, props: SNAP_PROPS });
 }
 
+// Liquid Glass draws a first press ahead on a hidden copy of the button, so its class alone finds two.
 test('both styles render with identical computed styles as when loaded alone', async ({ page }) => {
   await page.goto('?only=glass');
-  await expect(page.locator('.mk-glass-button')).toBeVisible();
+  await expect(page.getByTestId('glass-button')).toBeVisible();
   const glassAlone = {
     button: await readStyle(page, '.mk-glass-button'),
     tabsList: await readStyle(page, '.mk-glass-segmented'),
@@ -32,7 +33,7 @@ test('both styles render with identical computed styles as when loaded alone', a
   };
 
   await page.goto('');
-  await expect(page.locator('.mk-glass-button')).toBeVisible();
+  await expect(page.getByTestId('glass-button')).toBeVisible();
   await expect(page.locator('.mk-solid-button')).toBeVisible();
 
   expect(await readStyle(page, '.mk-glass-button')).toEqual(glassAlone.button);
