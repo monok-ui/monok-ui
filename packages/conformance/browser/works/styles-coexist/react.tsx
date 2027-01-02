@@ -3,11 +3,10 @@ import { createRoot } from 'react-dom/client';
 import '@monok-ui/liquid-glass/styles.css';
 import '@monok-ui/sculpted-solid/styles.css';
 import {
-  Theme as GlassTheme,
   Button as GlassButton,
   Dialog as GlassDialog,
   Select as GlassSelect,
-  Tabs as GlassTabs,
+  SegmentedControl as GlassSegmentedControl,
 } from '@monok-ui/liquid-glass/react';
 import {
   Theme as SolidTheme,
@@ -36,13 +35,20 @@ function App() {
     <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap' }}>
       {only !== 'solid' ? (
         <section id="glass-section">
-          <GlassTheme mode={mode}>
+          <div data-theme={mode}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <GlassButton data-testid="glass-button" variant="primary" onClick={() => setGlassOpen(true)}>
+              <GlassButton data-testid="glass-button" variant="filled" onClick={() => setGlassOpen(true)}>
                 Open Glass
               </GlassButton>
-              <GlassTabs defaultValue="one" items={tabItems} />
-              <GlassSelect label="Glass choice" items={items} defaultValue="a" />
+              <GlassSegmentedControl
+                aria-label="Glass tabs"
+                defaultValue="one"
+                items={[
+                  { value: 'one', label: 'One' },
+                  { value: 'two', label: 'Two' },
+                ]}
+              />
+              <GlassSelect aria-label="Glass choice" items={items} defaultValue="a" />
               <GlassDialog
                 open={glassOpen}
                 onOpenChange={setGlassOpen}
@@ -51,12 +57,12 @@ function App() {
                 data-testid="glass-dialog"
               >
                 <p>Inside Liquid Glass</p>
-                <GlassButton variant="surface" onClick={() => setSolidOpen(true)}>
+                <GlassButton onClick={() => setSolidOpen(true)}>
                   Open Solid on top
                 </GlassButton>
               </GlassDialog>
             </div>
-          </GlassTheme>
+          </div>
         </section>
       ) : null}
       {only !== 'glass' ? (

@@ -36,8 +36,8 @@ monok stats
 
 ## Composition rules
 
+- Liquid Glass is for React only. For Vue, Angular and React Native use `sculpted-solid`.
 - Works are independent: import per-component subpaths (e.g., `@monok-ui/liquid-glass/react/button`) and `@monok-ui/liquid-glass/styles.css`.
 - Components work on the web without a provider and follow `prefers-color-scheme`; wrap a subtree in `Theme` (`mode`, `preset`, `messages`) to override defaults.
-- For Liquid Glass web drag/morph motion, call `enableGlassMotion()` from `@monok-ui/liquid-glass/motion`.
 - On React Native, wrap the app root in `Theme` from the style package so overlays can mount portals.
 - Keep charts and rich-text editors from third-party libraries cleanly composed inside Monok containers.

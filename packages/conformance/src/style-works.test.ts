@@ -6,8 +6,15 @@ import { validateWorkManifest } from '../../registry-schema/src/index.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 
+const STYLES = {
+  'liquid-glass': { components: 23, entries: 23, native: false, firstRule: '.mk-glass' },
+  // 62 react + 62 vue + 62 angular + 61 react-native (hover-card web-only)
+  'sculpted-solid': { components: 62, entries: 247, native: true, firstRule: '@layer monok.tokens' },
+} as const;
+
 describe('independent style works (liquid-glass & sculpted-solid)', () => {
   for (const folder of ['liquid-glass', 'sculpted-solid'] as const) {
+    const expected = STYLES[folder];
     describe(folder, () => {
       const workDir = path.join(ROOT, 'styles', folder);
       const manifestRaw = JSON.parse(fs.readFileSync(path.join(workDir, 'manifest.json'), 'utf8'));
@@ -20,26 +27,28 @@ describe('independent style works (liquid-glass & sculpted-solid)', () => {
         exports: Record<string, unknown>;
       };
 
-      it('passes WorkManifest v2 validation with 62 components', () => {
+      it(`passes WorkManifest v2 validation with ${expected.components} components`, () => {
         const res = validateWorkManifest(manifestRaw);
         expect(res.errors).toEqual([]);
         expect(res.ok).toBe(true);
         if (res.ok) {
           expect(res.value.kind).toBe('style');
-          expect(res.value.components).toHaveLength(62);
+          expect(res.value.components).toHaveLength(expected.components);
         }
       });
 
-      it('keeps react-native-svg as an optional peer dependency', () => {
+      it('keeps frameworks and react-native-svg as optional peer dependencies', () => {
         expect(pkg.dependencies?.['react-native-svg']).toBeUndefined();
-        expect(pkg.peerDependencies?.['react-native-svg']).toBeDefined();
-        expect(pkg.peerDependenciesMeta?.['react-native-svg']?.optional).toBe(true);
+        expect(pkg.peerDependencies?.['react-native-svg'] !== undefined).toBe(expected.native);
+        for (const name of Object.keys(pkg.peerDependencies ?? {})) {
+          expect(pkg.peerDependenciesMeta?.[name]?.optional, name).toBe(true);
+        }
         expect(pkg.sideEffects).toContain('**/*.css');
       });
 
       it('builds dist/styles.css with tokens first and zero data-scope/data-part CSS selectors', () => {
         const stylesCss = fs.readFileSync(path.join(workDir, 'dist/styles.css'), 'utf8');
-        expect(stylesCss.startsWith('@layer monok.tokens')).toBe(true);
+        expect(stylesCss.slice(0, stylesCss.indexOf('{'))).toContain(expected.firstRule);
         expect(stylesCss).not.toMatch(/\[data-(?:scope|part)=/);
       });
 
@@ -72,7 +81,7 @@ describe('independent style works (liquid-glass & sculpted-solid)', () => {
           }
         }
         expect(missing).toEqual([]);
-        expect(checked).toBe(247); // 62 react + 62 vue + 62 angular + 61 react-native (hover-card web-only)
+        expect(checked).toBe(expected.entries);
       });
     });
   }

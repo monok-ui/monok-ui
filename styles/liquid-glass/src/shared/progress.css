@@ -1,80 +1,53 @@
-@layer monok.components {
-    .mk-glass-progress {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      inline-size: 100%;
-      font-family: var(--mk-glass-font-sans);
-    }
-    .mk-glass-progress-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .mk-glass-progress-label {
-      color: var(--mk-glass-fg-primary);
-      font: 600 13px/18px var(--mk-glass-font-sans);
-    }
-    .mk-glass-progress-value {
-      margin-inline-start: auto;
-      color: var(--mk-glass-fg-secondary);
-      font: 400 13px/18px var(--mk-glass-font-sans);
-      font-variant-numeric: tabular-nums;
-    }
-    .mk-glass-progress-track {
-      position: relative;
-      inline-size: 100%;
-      block-size: 6px;
-      overflow: hidden;
-      border-radius: 3px;
-      background: var(--mk-glass-well-strong);
-    }
-    .mk-glass-progress-indicator {
-      inline-size: 100%;
-      block-size: 100%;
-      border-radius: 3px;
-      background: var(--mk-glass-accent);
-      transition: inline-size var(--mk-glass-spring-close-dur) var(--mk-glass-spring-close);
+.mk-glass-progress {
+  width: 100%;
+  max-width: 360px;
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--mk-glass-rail);
+}
 
-      &[data-indeterminate="true"] {
-        --mk-glass-progress-from: -100%;
-        --mk-glass-progress-to: 250%;
-        inline-size: 40%;
-        animation: mk-glass-progress 1.5s cubic-bezier(0.6, 0.1, 0.3, 0.9) infinite;
+.mk-glass-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--mk-glass-fill);
+  transform: translateX(calc((var(--mk-glass-progress, 0) - 1) * 100%));
+  transition: transform 200ms var(--mk-glass-ease);
+}
 
-        &:dir(rtl) {
-          --mk-glass-progress-from: 100%;
-          --mk-glass-progress-to: -250%;
-        }
-      }
-    }
+.mk-glass-progress:dir(rtl) .mk-glass-progress-fill {
+  transform: translateX(calc((1 - var(--mk-glass-progress, 0)) * 100%));
+}
 
-  @keyframes mk-glass-progress {
-    from {
-      translate: var(--mk-glass-progress-from);
-    }
-    to {
-      translate: var(--mk-glass-progress-to);
-    }
+.mk-glass-progress[data-indeterminate] .mk-glass-progress-fill {
+  width: 40%;
+  transform: none;
+  animation: mk-glass-progress 1.4s ease-in-out infinite;
+}
+
+@keyframes mk-glass-progress {
+  from {
+    translate: -100%;
   }
-  @media (prefers-reduced-motion: reduce) {
-    .mk-glass-progress-indicator {
-      transition: none;
-
-      &[data-indeterminate="true"] {
-        margin-inline: auto;
-        animation: none;
-      }
-    }
+  to {
+    translate: 250%;
   }
-  @media (forced-colors: active) {
-    .mk-glass-progress-track {
-      border: 1px solid CanvasText;
+}
 
-      & > .mk-glass-progress-indicator {
-        background: CanvasText;
-      }
-    }
+@media (prefers-reduced-motion: reduce) {
+  .mk-glass-progress[data-indeterminate] .mk-glass-progress-fill {
+    width: 100%;
+    animation: mk-glass-progress-pulse 2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes mk-glass-progress-pulse {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
   }
 }

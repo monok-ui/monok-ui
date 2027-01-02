@@ -5,6 +5,14 @@ import type { CheckDiagnostic, CheckResult } from './verify-agent-notes.js';
 
 const WCAG_AA_NORMAL_TEXT = 4.5;
 
+/**
+ * Styles that keep colors below 4.5:1 because the project owner decided so. Their `SPEC.md` gives the
+ * measured values. They need no `tokens.json`. Add a style only after the owner has said so.
+ */
+export const OWNER_EXCEPTIONS: Readonly<Record<string, string>> = {
+  'liquid-glass': 'keeps the original colors of Glisse',
+};
+
 export interface RgbColor {
   r: number;
   g: number;
@@ -140,6 +148,8 @@ export function runVerifyTokenContrast(rootDir: string = process.cwd()): CheckRe
       continue;
     }
 
+    if (entry.name in OWNER_EXCEPTIONS) continue;
+
     const tokenFile = path.join(dir, 'tokens.json');
     const rel = `styles/${entry.name}/tokens.json`;
     if (!fs.existsSync(tokenFile)) {
@@ -211,4 +221,5 @@ if (isMainModule()) {
     process.exit(1);
   }
   console.log(`[PASS] ${result.name}: all ${result.checkedCount} color pair(s) meet >= 4.5:1 WCAG AA.`);
+  for (const [style, why] of Object.entries(OWNER_EXCEPTIONS)) console.log(`  not checked: ${style}, ${why}`);
 }

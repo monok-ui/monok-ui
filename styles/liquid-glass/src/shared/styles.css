@@ -1,0 +1,26 @@
+/* The order of the parts in dist/styles.css. It decides between rules of the same weight, so keep it. */
+@import "./tokens.css";
+@import "./glass.css";
+@import "./button.css";
+@import "./segments.css";
+@import "./input.css";
+@import "./thumb.css";
+@import "./switch.css";
+@import "./slider.css";
+@import "./menu.css";
+@import "./context-menu.css";
+@import "./combobox.css";
+@import "./preferences.css";
+@import "./sheet.css";
+@import "./dialog.css";
+@import "./modal.css";
+@import "./scroll-area.css";
+@import "./sidebar.css";
+@import "./toolbar.css";
+@import "./checkbox-radio.css";
+@import "./stepper.css";
+@import "./select.css";
+@import "./progress.css";
+@import "./spinner.css";
+@import "./forced-colors.css";
+@import "./glass-on-glass.css";

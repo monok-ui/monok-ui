@@ -1,11 +1,11 @@
 import * as React from 'react';
 import { SafeAreaView, StyleSheet, Text, View } from 'react-native';
-import { Theme } from '@monok-ui/liquid-glass/react-native';
-import { Button } from '@monok-ui/liquid-glass/react-native/button';
-import { Switch } from '@monok-ui/liquid-glass/react-native/switch';
+import { Theme } from '@monok-ui/sculpted-solid/react-native';
+import { Button } from '@monok-ui/sculpted-solid/react-native/button';
+import { Switch } from '@monok-ui/sculpted-solid/react-native/switch';
 
 /**
- * Minimal Expo / React Native starter consuming `@monok-ui/liquid-glass/react-native`.
+ * Minimal Expo / React Native starter consuming `@monok-ui/sculpted-solid/react-native`.
  * `@monok-ui/rn-native` is optional — when omitted (e.g. Expo Go), haptics and
  * system presenters fall back to JS implementations without crashing.
  */
@@ -17,7 +17,7 @@ export default function App(): React.ReactElement {
       <SafeAreaView style={styles.canvas}>
         <View style={styles.card}>
           <Text style={styles.title}>Monok UI · Expo Starter</Text>
-          <Text style={styles.subtitle}>Liquid Glass · Optional native bridge</Text>
+          <Text style={styles.subtitle}>Sculpted Solid · Optional native bridge</Text>
 
           <View style={styles.row}>
             <Text style={styles.label}>Haptic feedback</Text>

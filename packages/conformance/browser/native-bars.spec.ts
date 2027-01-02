@@ -2,10 +2,9 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 /** Acceptance tests for React Native bars, lists, actions and feedback components. */
-const design = process.env.MONOK_DESIGN ?? 'solid';
 
 async function openScene(page: Page, scene: string, query = ''): Promise<void> {
-  await page.goto(`?scene=${scene}&design=${design}${query}`);
+  await page.goto(`?scene=${scene}${query}`);
   await expect(page.getByTestId('scene')).toBeVisible();
 }
 

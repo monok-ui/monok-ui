@@ -8,7 +8,7 @@ import { chromium } from '@playwright/test';
 
 /**
  * Publishes every package to a registry on this computer, then installs components into empty apps
- * the way a user would: `npx @monok-ui/cli add liquid-glass/select`. Each app is built and used in a browser.
+ * the way a user would: `npx @monok-ui/cli add sculpted-solid/select`. Each app is built and used in a browser.
  * Nothing leaves this computer. Run `pnpm run build` first.
  * Usage: node install/check.mjs [react,vue,...]
  */
@@ -116,7 +116,7 @@ const playerCover = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 
 const apps = {
   react: {
-    add: ['liquid-glass/select'],
+    add: ['sculpted-solid/select'],
     dependencies: { react: '^19.0.0', 'react-dom': '^19.0.0' },
     devDependencies: { ...vite, '@types/react': '^19.0.0', '@types/react-dom': '^19.0.0' },
     files: {
@@ -124,8 +124,8 @@ const apps = {
       'tsconfig.json': tsconfig({ jsx: 'react-jsx' }),
       'src/main.tsx': `import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Select } from '@monok-ui/liquid-glass/react/select';
-import '@monok-ui/liquid-glass/styles.css';
+import { Select } from '@monok-ui/sculpted-solid/react/select';
+import '@monok-ui/sculpted-solid/styles.css';
 
 const roles = ${roles};
 function App() {
@@ -145,7 +145,7 @@ createRoot(document.getElementById('root')!).render(<App />);
     use: useSelect,
   },
   vue: {
-    add: ['liquid-glass/select'],
+    add: ['sculpted-solid/select'],
     dependencies: { vue: '^3.5.0' },
     devDependencies: { ...vite, '@vitejs/plugin-vue': '^6.0.0', 'vue-tsc': '^3.0.0' },
     files: {
@@ -153,14 +153,14 @@ createRoot(document.getElementById('root')!).render(<App />);
       'vite.config.mjs': "import vue from '@vitejs/plugin-vue';\nexport default { plugins: [vue()] };\n",
       'tsconfig.json': tsconfig({}),
       'src/main.ts': `import { createApp } from 'vue';
-import '@monok-ui/liquid-glass/styles.css';
+import '@monok-ui/sculpted-solid/styles.css';
 import App from './App.vue';
 
 createApp(App).mount('#app');
 `,
       'src/App.vue': `<script setup lang="ts">
 import { ref } from 'vue';
-import { Select } from '@monok-ui/liquid-glass/vue/select';
+import { Select } from '@monok-ui/sculpted-solid/vue/select';
 
 const role = ref('viewer');
 const roles = ${roles};
@@ -177,7 +177,7 @@ const roles = ${roles};
     use: useSelect,
   },
   angular: {
-    add: ['liquid-glass/select'],
+    add: ['sculpted-solid/select'],
     dependencies: Object.fromEntries(
       ['common', 'compiler', 'core', 'forms', 'platform-browser'].map((name) => [`@angular/${name}`, '^19.2.0']).concat([['rxjs', '^7.8.0'], ['tslib', '^2.8.0'], ['zone.js', '~0.15.0']])
     ),
@@ -200,7 +200,7 @@ const roles = ${roles};
                   browser: 'src/main.ts',
                   polyfills: ['zone.js'],
                   tsConfig: 'tsconfig.json',
-                  styles: ['node_modules/@monok-ui/liquid-glass/dist/styles.css'],
+                  styles: ['node_modules/@monok-ui/sculpted-solid/dist/styles.css'],
                 },
               },
             },
@@ -215,14 +215,14 @@ const roles = ${roles};
       'src/index.html': page('<app-root></app-root>').replace('<head>', '<head><base href="/">'),
       'src/main.ts': `import { Component, signal } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
-import { Select } from '@monok-ui/liquid-glass/angular/select';
+import { Select } from '@monok-ui/sculpted-solid/angular/select';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [Select],
   template: \`
-    <mk-glass-select label="Role" [items]="roles" [value]="role()" (valueChange)="role.set($event)" />
+    <mk-solid-select label="Role" [items]="roles" [value]="role()" (valueChange)="role.set($event)" />
     <p>Picked {{ role() }}</p>
   \`,
 })
@@ -238,7 +238,7 @@ bootstrapApplication(App);
     use: useSelect,
   },
   // The app with all twelve components that also runs on a phone. Here it only has to install and bundle.
-  'react-native': { add: ['liquid-glass/select'], from: 'native-app', build: 'npx expo export --platform android --platform ios' },
+  'react-native': { add: ['sculpted-solid/select'], from: 'native-app', build: 'npx expo export --platform android --platform ios' },
   'player-card-react': {
     add: ['player-card'],
     dependencies: { react: '^19.0.0', 'react-dom': '^19.0.0' },
@@ -483,7 +483,7 @@ async function checkMcp(registry) {
   const call = { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'search_components', arguments: { query: 'select' } } };
   writeFileSync(path.join(app, 'request.json'), `${JSON.stringify(call)}\n`);
   const answer = await run('npx --yes @monok-ui/mcp < request.json', app, { npm_config_cache: path.join(work, 'cache', 'mcp') });
-  if (!answer.includes('liquid-glass/select')) throw new Error(`Unexpected answer: ${answer.slice(0, 500)}`);
+  if (!answer.includes('sculpted-solid/select')) throw new Error(`Unexpected answer: ${answer.slice(0, 500)}`);
 }
 
 const started = Date.now();

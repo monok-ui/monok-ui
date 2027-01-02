@@ -1,54 +1,86 @@
-@layer monok.components {
-    .mk-glass-spinner {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--mk-glass-fg-secondary);
+/* A Mac's spinner: eight spokes, each lit in turn and fading until its turn
+   comes round again, a turn of the ring every 0.8 s. */
+.mk-glass-spinner {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--mk-glass-spinner-size, 20px);
+  height: var(--mk-glass-spinner-size, 20px);
+  vertical-align: middle;
+}
 
-      &[data-size="sm"] .mk-glass-spinner-ring {
-        inline-size: 16px;
-        block-size: 16px;
-      }
-      &[data-size="lg"] .mk-glass-spinner-ring {
-        inline-size: 32px;
-        block-size: 32px;
-      }
-    }
-    /* Eight spokes that fade, turning one place at a time. */
-    .mk-glass-spinner-ring {
-      inline-size: 22px;
-      block-size: 22px;
-      background: conic-gradient(color-mix(in srgb, currentColor 20%, transparent), currentColor);
-      mask:
-        radial-gradient(closest-side, transparent 48%, #000 50%),
-        repeating-conic-gradient(from -8deg, #000 0 16deg, transparent 17deg 44deg, #000 45deg);
-      mask-composite: intersect;
-      animation: mk-glass-spin 800ms steps(8) infinite;
-    }
-    .mk-glass-spinner-label {
-      position: absolute;
-      inline-size: 1px;
-      block-size: 1px;
-      margin: -1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
+.mk-glass-spinner[data-size="sm"] {
+  --mk-glass-spinner-size: 16px;
+}
 
-  @keyframes mk-glass-spin {
-    to {
-      rotate: 360deg;
-    }
+.mk-glass-spinner[data-size="md"] {
+  --mk-glass-spinner-size: 20px;
+}
+
+.mk-glass-spinner[data-size="lg"] {
+  --mk-glass-spinner-size: 32px;
+}
+
+.mk-glass-spinner > span {
+  position: absolute;
+  top: 0;
+  left: 43.75%;
+  width: 12.5%;
+  height: 30%;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.05;
+  transform-origin: 50% 166.667%;
+  animation: mk-glass-spinner 0.8s linear infinite;
+}
+
+.mk-glass-spinner > span:nth-child(1) {
+  animation-delay: -0.8s;
+}
+
+.mk-glass-spinner > span:nth-child(2) {
+  transform: rotate(45deg);
+  animation-delay: -0.7s;
+}
+
+.mk-glass-spinner > span:nth-child(3) {
+  transform: rotate(90deg);
+  animation-delay: -0.6s;
+}
+
+.mk-glass-spinner > span:nth-child(4) {
+  transform: rotate(135deg);
+  animation-delay: -0.5s;
+}
+
+.mk-glass-spinner > span:nth-child(5) {
+  transform: rotate(180deg);
+  animation-delay: -0.4s;
+}
+
+.mk-glass-spinner > span:nth-child(6) {
+  transform: rotate(225deg);
+  animation-delay: -0.3s;
+}
+
+.mk-glass-spinner > span:nth-child(7) {
+  transform: rotate(270deg);
+  animation-delay: -0.2s;
+}
+
+.mk-glass-spinner > span:nth-child(8) {
+  transform: rotate(315deg);
+  animation-delay: -0.1s;
+}
+
+@keyframes mk-glass-spinner {
+  0% {
+    opacity: 0.05;
   }
-  @media (prefers-reduced-motion: reduce) {
-    .mk-glass-spinner-ring {
-      animation-duration: 2.4s;
-    }
+  12.5% {
+    opacity: 0.6;
   }
-  @media (forced-colors: active) {
-    .mk-glass-spinner-ring {
-      background: CanvasText;
-      forced-color-adjust: none;
-    }
+  100% {
+    opacity: 0.05;
   }
 }

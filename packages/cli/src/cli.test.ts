@@ -92,7 +92,6 @@ describe('@monok-ui/cli', () => {
 
   it('searches, computes stats, initializes projects, and rejects unsafe install specs', () => {
     const results = searchRegistry({ query: 'toast', registryDir });
-    expect(results.items.some((i) => i.id === 'liquid-glass/toast')).toBe(true);
     expect(results.items.some((i) => i.id === 'sculpted-solid/toast')).toBe(true);
 
     const stats = getRegistryStats({ registryDir });
@@ -115,6 +114,6 @@ describe('@monok-ui/cli', () => {
     // A junction needs no extra rights on Windows. Other systems ignore the type.
     fs.symlinkSync(path.resolve(here, '../dist'), link, 'junction');
     const answer = execFileSync(process.execPath, [path.join(link, 'bin.js'), 'search', 'toast'], { encoding: 'utf8' });
-    expect(answer).toContain('liquid-glass/toast');
+    expect(answer).toContain('sculpted-solid/toast');
   });
 });

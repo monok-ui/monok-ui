@@ -6,8 +6,7 @@
     "noEmit": true,
     "baseUrl": ".",
     "paths": {
-      "@monok-style/angular": ["../../../../styles/sculpted-solid/dist/angular/index.d.ts"],
-      "@monok-style/motion": ["../../../../styles/liquid-glass/dist/motion/index.d.ts"]
+      "@monok-style/angular": ["../../../../styles/sculpted-solid/dist/angular/index.d.ts"]
     }
   },
   "include": ["."]

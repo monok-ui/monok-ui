@@ -1,0 +1,52 @@
+/* Switch and slider thumbs */
+
+/* At rest, a white knob. Held, it lifts into clear glass, a lens that bends the
+   track under its rim (see lens.ts), so the blur and brightening clear as it
+   lifts and the track shows through true, all but a little frost:
+   --mk-glass-thumb-frost, the blur kept on the lifted glass. */
+.mk-glass-switch-thumb,
+.mk-glass-slider-thumb {
+  --mk-glass-settled: calc(1 - var(--mk-glass-lift, 0));
+  --mk-glass-thumb-blur: calc(2px * var(--mk-glass-settled) + var(--mk-glass-thumb-frost, 0.5px) * var(--mk-glass-lift, 0));
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(var(--mk-glass-thumb-blur)) brightness(calc(1 + 0.15 * var(--mk-glass-settled))) saturate(1.5);
+  backdrop-filter: blur(var(--mk-glass-thumb-blur)) brightness(calc(1 + 0.15 * var(--mk-glass-settled))) saturate(1.5);
+}
+
+/* A thumb's shadows are the costliest thing a browser first draws in a
+   control, and its frosting of what's behind it the next, so a modal draws
+   both once ahead of its first opening (see useAhead), on a stand-in for a
+   thumb it may hold. */
+.mk-glass-ahead-thumb {
+  -webkit-backdrop-filter: blur(2px) brightness(1.15) saturate(1.5);
+  backdrop-filter: blur(2px) brightness(1.15) saturate(1.5);
+}
+
+.mk-glass-switch-thumb,
+.mk-glass-slider-thumb,
+.mk-glass-ahead-thumb {
+  box-shadow:
+    0 6px 24px rgb(0 0 0 / 0.2),
+    inset 0 0 0 1.5px rgb(255 255 255 / 0.5),
+    inset 0 2px 1px rgb(255 255 255 / 0.45),
+    inset 2px 7px 24px rgb(0 0 0 / 0.09),
+    inset -2px -7px 24px rgb(255 255 255 / 0.16);
+}
+
+.mk-glass-ahead-thumb {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  width: 55px;
+  height: 34px;
+  border-radius: 999px;
+}
+
+.mk-glass-thumb-face {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #fff;
+}

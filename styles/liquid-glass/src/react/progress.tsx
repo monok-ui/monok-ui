@@ -1,76 +1,35 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { connectProgress } from '@monok-ui/dom';
-import { toPartProps, partClass, useTheme } from './theme.js';
-import { isShown, mergePartProps } from '@monok-ui/adapters/react';
+import { forwardRef, type CSSProperties, type ForwardRefExoticComponent, type HTMLAttributes, type RefAttributes } from "react";
 
-export interface ProgressProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children'> {
-  /** Current value. Leave unset or null for an indeterminate bar. */
-  value?: number | null;
-  /** Lowest value in the range. */
-  min?: number;
-  /** Highest value in the range. */
+import { cx } from "./internal/cx.js";
+
+export interface ProgressProps extends HTMLAttributes<HTMLDivElement> {
+  /** How far along it is, from 0 to `max`. Left out, it isn't known, and the bar keeps moving. */
+  value?: number;
+  /** The value that counts as done. */
   max?: number;
-  /** Visible label linked to the progress bar. */
-  label?: React.ReactNode;
-  /** Text shown next to the label and read instead of the bare number. */
-  valueText?: string;
 }
 
-export const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(function Progress(
-  {
-    id,
-    value,
-    min = 0,
-    max = 100,
-    label,
-    valueText,
-    className,
-    style,
-    'aria-label': ariaLabel,
-    'aria-labelledby': ariaLabelledBy,
-    'aria-describedby': ariaDescribedBy,
-    ...rest
-  },
-  ref
-) {
-  const __mkTheme = useTheme();
-  const generatedId = React.useId();
-  const controlId = id ?? generatedId;
-  const hasLabel = isShown(label);
-  const parts = connectProgress({
-    id: controlId,
-    value,
-    min,
-    max,
-    hasLabel,
-    valueText,
-    ariaLabel,
-    ariaLabelledBy,
-    ariaDescribedBy,
-  });
-  const shownValue = parts.indeterminate ? null : valueText;
-
+/** A bar that fills as something gets done, as a macOS progress bar. */
+export const Progress: ForwardRefExoticComponent<ProgressProps & RefAttributes<HTMLDivElement>> = /* @__PURE__ */ forwardRef<
+  HTMLDivElement,
+  ProgressProps
+>(function Progress({ value, max = 1, className, style, ...props }, ref) {
+  const done = value == null ? undefined : Math.min(1, Math.max(0, max > 0 ? value / max : 0));
   return (
     <div
-      {...mergePartProps(toPartProps(parts.root, __mkTheme), { ...rest, className })}
-      
-      style={style}
       ref={ref}
+      role="progressbar"
+      aria-valuemin={0}
+      aria-valuemax={max}
+      aria-valuenow={value == null ? undefined : Math.min(max, Math.max(0, value))}
+      className={cx("mk-glass mk-glass-progress", className)}
+      data-indeterminate={done === undefined ? "" : undefined}
+      style={done === undefined ? style : ({ ...style, "--mk-glass-progress": done } as CSSProperties)}
+      {...props}
     >
-      {hasLabel || isShown(shownValue) ? (
-        <div {...toPartProps(parts.header)}>
-          {hasLabel ? <span {...toPartProps(parts.label)}>{label}</span> : null}
-          {isShown(shownValue) ? <span {...toPartProps(parts.value)}>{shownValue}</span> : null}
-        </div>
-      ) : null}
-      <div {...toPartProps(parts.track)}>
-        <div
-          {...toPartProps(parts.indicator)}
-          style={parts.indeterminate ? undefined : { inlineSize: `${parts.percent ?? 0}%` }}
-        />
-      </div>
+      <span className="mk-glass-progress-fill" />
     </div>
   );
 });

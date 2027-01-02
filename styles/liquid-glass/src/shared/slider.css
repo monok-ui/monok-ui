@@ -1,150 +1,136 @@
-@layer monok.components {
-    .mk-glass-slider-field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      min-inline-size: min(180px, 100%);
-      font-family: var(--mk-glass-font-sans);
+/* Slider */
 
-      &[data-disabled="true"] {
-        opacity: 0.5;
-      }
-    }
-    .mk-glass-slider-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .mk-glass-slider-value {
-      margin-inline-start: auto;
-      color: var(--mk-glass-fg-secondary);
-      font: 400 13px/18px var(--mk-glass-font-sans);
-      font-variant-numeric: tabular-nums;
-    }
-    .mk-glass-slider-control {
-      --mk-glass-slider-thumb: 32px;
-      --mk-glass-slider-filled: calc(var(--mk-glass-slider-thumb) / 2 + var(--mk-glass-slider-ratio, 0) * (100% - var(--mk-glass-slider-thumb)));
-      --mk-glass-slider-rail: var(--mk-glass-track);
-      --mk-glass-slider-track: linear-gradient(to right, var(--mk-glass-accent) var(--mk-glass-slider-filled), var(--mk-glass-slider-rail) var(--mk-glass-slider-filled));
-      inline-size: 100%;
-      block-size: 34px;
-      margin: 0;
-      outline: none;
-      background: transparent;
-      appearance: none;
-      cursor: pointer;
-      touch-action: pan-y;
+.mk-glass-slider {
+  position: relative;
+  width: 100%;
+  height: 40px;
+}
 
-      &:dir(rtl) {
-        --mk-glass-slider-track: linear-gradient(to left, var(--mk-glass-accent) var(--mk-glass-slider-filled), var(--mk-glass-slider-rail) var(--mk-glass-slider-filled));
-      }
-      &:disabled {
-        cursor: not-allowed;
-      }
-    }
-    /* Browsers drop a whole rule when they do not know one of its selectors, so these stay apart. */
-    .mk-glass-slider-control::-webkit-slider-runnable-track {
-      block-size: var(--mk-glass-slider-size, 6px);
-      border-radius: 999px;
-      background: var(--mk-glass-slider-track);
-    }
-    .mk-glass-slider-control::-moz-range-track {
-      block-size: var(--mk-glass-slider-size, 6px);
-      border-radius: 999px;
-      background: var(--mk-glass-slider-track);
-    }
-    .mk-glass-slider-control::-webkit-slider-thumb {
-      box-sizing: border-box;
-      inline-size: var(--mk-glass-slider-thumb);
-      block-size: calc(var(--mk-glass-slider-thumb) * 0.65);
-      margin-block-start: calc(var(--mk-glass-slider-size, 6px) / 2 - var(--mk-glass-slider-thumb) * 0.325);
-      border: 0;
-      border-radius: 999px;
-      background: var(--mk-glass-knob);
-      box-shadow: 0 0 0 0.5px var(--mk-glass-glass-edge), 0 1px 10px rgba(0, 0, 0, 0.14);
-      appearance: none;
-      transition:
-        scale var(--mk-glass-spring-drop-dur) var(--mk-glass-spring-drop),
-        background-color 300ms ease 100ms,
-        box-shadow 300ms ease 100ms;
-    }
-    .mk-glass-slider-control:active:enabled::-webkit-slider-thumb {
-      background: rgba(255, 255, 255, 0.12);
-      box-shadow:
-        inset 0 1px 1px -0.25px var(--mk-glass-glass-light),
-        inset 0 -1px 1px -0.25px var(--mk-glass-glass-light),
-        inset 0 0 6px rgba(255, 255, 255, 0.45),
-        0 0 0 0.5px var(--mk-glass-glass-edge),
-        0 4px 12px rgba(0, 0, 0, 0.14);
-      scale: 1.55;
-      transition-duration: var(--mk-glass-spring-lift-dur), 90ms, 90ms;
-      transition-timing-function: var(--mk-glass-spring-lift), ease, ease;
-      transition-delay: 0s;
-    }
-    .mk-glass-slider-control:focus-visible::-webkit-slider-thumb {
-      outline: 2px solid var(--mk-glass-accent);
-      outline-offset: 2px;
-    }
-    .mk-glass-slider-control::-moz-range-thumb {
-      box-sizing: border-box;
-      inline-size: var(--mk-glass-slider-thumb);
-      block-size: calc(var(--mk-glass-slider-thumb) * 0.65);
-      border: 0;
-      border-radius: 999px;
-      background: var(--mk-glass-knob);
-      box-shadow: 0 0 0 0.5px var(--mk-glass-glass-edge), 0 1px 10px rgba(0, 0, 0, 0.14);
-      appearance: none;
-      transition:
-        scale var(--mk-glass-spring-drop-dur) var(--mk-glass-spring-drop),
-        background-color 300ms ease 100ms,
-        box-shadow 300ms ease 100ms;
-    }
-    .mk-glass-slider-control:active:enabled::-moz-range-thumb {
-      background: rgba(255, 255, 255, 0.12);
-      box-shadow:
-        inset 0 1px 1px -0.25px var(--mk-glass-glass-light),
-        inset 0 -1px 1px -0.25px var(--mk-glass-glass-light),
-        inset 0 0 6px rgba(255, 255, 255, 0.45),
-        0 0 0 0.5px var(--mk-glass-glass-edge),
-        0 4px 12px rgba(0, 0, 0, 0.14);
-      scale: 1.55;
-      transition-duration: var(--mk-glass-spring-lift-dur), 90ms, 90ms;
-      transition-timing-function: var(--mk-glass-spring-lift), ease, ease;
-      transition-delay: 0s;
-    }
-    .mk-glass-slider-control:focus-visible::-moz-range-thumb {
-      outline: 2px solid var(--mk-glass-accent);
-      outline-offset: 2px;
-    }
-  @media (pointer: coarse) {
-    .mk-glass-slider-control {
-      --mk-glass-slider-thumb: 37px;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .mk-glass-slider-control:active:enabled::-webkit-slider-thumb {
-      scale: 1;
-    }
-    .mk-glass-slider-control:active:enabled::-moz-range-thumb {
-      scale: 1;
-    }
-  }
-  @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
-    .mk-glass-slider-control:active:enabled::-webkit-slider-thumb {
-      background: var(--mk-glass-knob);
-    }
-    .mk-glass-slider-control:active:enabled::-moz-range-thumb {
-      background: var(--mk-glass-knob);
-    }
-  }
-  @media (forced-colors: active) {
-    .mk-glass-slider-control {
-      --mk-glass-slider-track: CanvasText;
-      --mk-glass-knob: ButtonFace;
-      --mk-glass-glass-edge: CanvasText;
-      --mk-glass-accent: Highlight;
-      forced-color-adjust: none;
-    }
-  }
+/* What the lifted thumb refracts, with room around the track for the whole lens. */
+.mk-glass-slider-bed {
+  position: absolute;
+  inset: -4px -16px;
+  pointer-events: none;
+}
+
+.mk-glass-slider-track {
+  position: absolute;
+  inset: 21px 16px auto;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--mk-glass-rail);
+}
+
+/* Ends under the middle of the thumb, where a lifted thumb shows it. It's
+   rounded rather than clipped by the track, since Safari can't refract
+   content clipped round its corners. */
+.mk-glass-slider-fill {
+  display: block;
+  width: calc((100% - 36px) * var(--mk-glass-progress) + 18px);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--mk-glass-fill);
+}
+
+/* What the lifted thumb shows in place of the track: the track as Aave's
+   slider draws it, a little thicker as if magnified, growing as the thumb
+   does. It's
+   seen only through the thumb (see lens.ts). --mk-glass-slider-line sets how thick
+   it is once the thumb is fully lifted, and --mk-glass-slider-bend how far the
+   thumb's rim bends it. */
+.mk-glass-slider-magnified {
+  visibility: hidden;
+}
+
+.mk-glass-slider-magnified .mk-glass-slider-track {
+  inset: 0 16px;
+  height: calc(var(--mk-glass-slider-line, 8px) * (0.6 + 0.4 * var(--mk-glass-lift, 0)));
+  margin: auto 0;
+  border-radius: 999px;
+}
+
+/* Within a few pixels of either end, the fill gives way from the middle of
+   the thumb to the end of the track, so through the thumb an empty slider
+   shows no fill and a full one no bare track. */
+.mk-glass-slider-magnified .mk-glass-slider-fill {
+  --mk-glass-travel: calc((100% - 36px) * var(--mk-glass-progress));
+  width: calc(
+    var(--mk-glass-travel) + min(18px, var(--mk-glass-travel) * 4) + max(0px, 18px - (100% - 36px - var(--mk-glass-travel)) * 4)
+  );
+}
+
+/* Placed from the inline start, as the fill is, since a range input runs from
+   the right in a right-to-left page. */
+.mk-glass-slider-thumb {
+  top: 0;
+  inset-inline-start: calc((100% - 36px) * var(--mk-glass-progress) - 12px);
+  width: 60px;
+  height: 40px;
+  scale: 0.6;
+}
+
+.mk-glass-slider input {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 40px;
+  margin: 0;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mk-glass-slider input::-webkit-slider-runnable-track {
+  height: 6px;
+  background: transparent;
+}
+
+/* The native thumb only takes the touch; the glass thumb is drawn beneath.
+   iOS shades the native one even without its appearance, so hide it. */
+.mk-glass-slider input::-webkit-slider-thumb {
+  width: 36px;
+  height: 40px;
+  margin-top: -17px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  opacity: 0;
+  /* A touch on the thumb drags it rather than scrolling the page; the rest of
+     the track still scrolls. Blocking touchmove instead would stop Safari's
+     own drag. */
+  touch-action: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.mk-glass-slider input::-moz-range-track {
+  height: 6px;
+  background: transparent;
+}
+
+.mk-glass-slider input::-moz-range-thumb {
+  width: 36px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  opacity: 0;
+}
+
+.mk-glass-slider:has(input:focus-visible) .mk-glass-slider-thumb {
+  outline: 2px solid var(--mk-glass-ring);
+  outline-offset: 3px;
+}
+
+.mk-glass-slider:has(input:disabled) {
+  opacity: 0.35;
+}
+
+.mk-glass-slider input:disabled {
+  cursor: default;
 }

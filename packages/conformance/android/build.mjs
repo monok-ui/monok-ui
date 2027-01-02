@@ -23,7 +23,7 @@ cpSync(path.join(here, '../native-app'), work, { recursive: true });
 const tgzDir = path.join(work, 'tgz');
 rmSync(tgzDir, { recursive: true, force: true });
 mkdirSync(tgzDir, { recursive: true });
-for (const pkg of ['@monok-ui/liquid-glass', '@monok-ui/adapters', '@monok-ui/core', '@monok-ui/dom', '@monok-ui/tokens']) {
+for (const pkg of ['@monok-ui/sculpted-solid', '@monok-ui/adapters', '@monok-ui/core', '@monok-ui/dom', '@monok-ui/tokens']) {
   run(`pnpm --filter ${pkg} pack --pack-destination "${tgzDir}"`, root);
 }
 const packages = readdirSync(tgzDir).map((file) => `./tgz/${file}`);

@@ -1,0 +1,69 @@
+/* A modal is a dialog's card grown to hold a form: a bar across its top
+   as a sheet's, what it holds scrolling under it, its buttons at the
+   trailing end of its bottom edge. */
+.mk-glass-modal-card.mk-glass-dialog-card.mk-glass-glass {
+  width: min(100% - 32px, var(--mk-glass-modal-width, 520px));
+  max-height: min(100% - 64px, var(--mk-glass-modal-height, 100%));
+  padding: 0;
+  --mk-glass-glass: var(--mk-glass-surface);
+  --mk-glass-blur: 30px;
+  border-radius: var(--mk-glass-modal-radius, 16px);
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.mk-glass-modal-scroll {
+  flex: 1;
+}
+
+.mk-glass-modal-body {
+  flex: 1;
+  min-height: 0;
+  padding: 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+/* Its bar lies over what it holds, which scrolls under it and softens
+   there (see .mk-glass-scroll). */
+.mk-glass-modal-bar.mk-glass-sheet-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  /* A Mac's sheet: a bar 48 deep, its name in the type of what's under it, bold. */
+  min-height: 48px;
+  padding: 0 10px;
+}
+
+/* Its name is at the bar's near end, in line with what it holds, as on a
+   Mac's panels; a sheet's is in the middle, as on an iPad. A control for a
+   title, such as a segmented control, stays in the middle. */
+.mk-glass-modal-bar.mk-glass-sheet-bar:not(:has(> .mk-glass-sheet-title > :is(.mk-glass-glass, .mk-glass-segmented))) {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.mk-glass-modal-bar .mk-glass-sheet-title:not(:has(> :is(.mk-glass-glass, .mk-glass-segmented))) {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: start;
+}
+
+.mk-glass-modal-card:has(> .mk-glass-modal-bar) .mk-glass-modal-scroll {
+  --mk-glass-edge-top-size: 48px;
+}
+
+.mk-glass-modal-card:has(> .mk-glass-modal-bar) .mk-glass-modal-body {
+  padding-top: 68px;
+  scroll-padding-top: 68px;
+}
+
+.mk-glass-modal-footer {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0 20px 20px;
+}

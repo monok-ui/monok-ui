@@ -1,127 +1,69 @@
-@layer monok.components {
-    .mk-glass-select {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      min-inline-size: min(180px, 100%);
-      font-family: var(--mk-glass-font-sans);
-    }
-    .mk-glass-select-trigger {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      box-sizing: border-box;
-      inline-size: 100%;
-      block-size: 40px;
-      padding-inline: 14px 12px;
-      border: 1px solid var(--mk-glass-field-edge);
-      border-radius: var(--mk-glass-radius-control);
-      outline: none;
-      background: var(--mk-glass-field);
-      color: var(--mk-glass-fg-primary);
-      font: 400 15px/20px var(--mk-glass-font-sans);
-      text-align: start;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-      transition: box-shadow 160ms ease, border-color 160ms ease;
+/* A pop-up button is a field, of the field's glass (see Input), as a search
+   field, a segmented control and a toolbar's groups are: beside them it's the
+   same material, not a pane of the page's. */
+.mk-glass-select.mk-glass-glass {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: var(--mk-glass-control-size, 40px);
+  border-radius: calc(var(--mk-glass-control-size, 40px) / 2);
+  color: var(--mk-glass-foreground);
+  transition: background-color 200ms ease;
+  --mk-glass-glass: var(--mk-glass-field-glass);
+  --mk-glass-saturate: var(--mk-glass-field-saturate);
+  --mk-glass-gain: var(--mk-glass-field-gain);
+  --mk-glass-rim-shine: var(--mk-glass-field-shine);
+  --mk-glass-rim-lit: along;
+}
 
-      &[data-placeholder] {
-        color: var(--mk-glass-fg-muted);
-      }
-      &:is(:focus-visible, [aria-expanded="true"], [data-state="open"]) {
-        border-color: var(--mk-glass-accent);
-        box-shadow: var(--mk-glass-focus);
-      }
-      &[data-invalid="true"] {
-        border-color: var(--mk-glass-danger-text);
-      }
-      &:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
-      }
-    }
-    .mk-glass-select-value {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      min-inline-size: 0;
+.mk-glass-select.mk-glass-glass[data-rim] {
+  box-shadow:
+    inset 0 4px 10px var(--mk-glass-field-inner),
+    0 0 0 0.5px var(--mk-glass-field-outline),
+    1.5px 0 0 -0.5px var(--mk-glass-field-shade),
+    -1.5px 0 0 -0.5px var(--mk-glass-field-shade),
+    0 1px 3px var(--mk-glass-drop);
+}
 
-      & > span:last-child {
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-    }
-    .mk-glass-select-chevron {
-      display: inline-flex;
-      flex: none;
-      color: var(--mk-glass-fg-secondary);
-    }
-    .mk-glass-select-listbox {
-      position: absolute;
-      inset-block-start: calc(100% + 6px);
-      inset-inline: 0;
-      z-index: 60;
-      box-sizing: border-box;
-      max-inline-size: calc(100vw - 16px);
-      max-block-size: min(320px, var(--mk-available-height, 320px));
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      padding: 6px;
-      border-radius: var(--mk-glass-radius-inner);
-    }
-    .mk-glass-select-option {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      box-sizing: border-box;
-      inline-size: 100%;
-      min-block-size: 34px;
-      padding: 7px 12px;
-      border: 0;
-      border-radius: 16px;
-      outline: none;
-      background: transparent;
-      color: var(--mk-glass-fg-primary);
-      font: 400 15px/20px var(--mk-glass-font-sans);
-      text-align: start;
-      cursor: pointer;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
+.mk-glass-select select {
+  height: 100%;
+  margin: 0;
+  padding-block: 0;
+  padding-inline: var(--mk-glass-control-pad, 16px) 36px;
+  border: 0;
+  border-radius: inherit;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--mk-glass-control-font, 14px);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
 
-      &[data-highlighted="true"] {
-        background: var(--mk-glass-row-active);
-      }
-      &[data-disabled="true"] {
-        opacity: 0.45;
-        cursor: not-allowed;
-      }
-    }
-    .mk-glass-select-check {
-      display: inline-flex;
-      flex: none;
-      inline-size: 16px;
-      color: inherit;
-    }
-  @media (pointer: coarse) {
-    .mk-glass-select-option {
-      min-block-size: 42px;
-      font-size: 17px;
-      line-height: 22px;
-    }
+.mk-glass-select svg {
+  position: absolute;
+  inset-inline-end: 12px;
+  color: var(--mk-glass-muted);
+  pointer-events: none;
+}
+
+/* Tapped, a field whose text is under 16px has iOS zoom the page in on it,
+   and the page stays zoomed after. On iOS a field's text is 16px, near the
+   17 of its own fields. (Only iOS has -webkit-touch-callout.) */
+@supports (-webkit-touch-callout: none) {
+  .mk-glass-input input,
+  .mk-glass-select select {
+    font-size: max(16px, var(--mk-glass-control-font, 14px));
   }
-  @media (pointer: coarse) {
-    .mk-glass-select-trigger {
-      block-size: 44px;
-      font-size: 17px;
-    }
-  }
-  @media (forced-colors: active) {
-    .mk-glass-select-option[data-highlighted="true"] {
-      outline: 2px solid Highlight;
-      outline-offset: -2px;
-    }
-  }
+}
+
+.mk-glass-select:has(select:focus-visible) {
+  outline: 2px solid var(--mk-glass-ring);
+  outline-offset: 2px;
+}
+
+.mk-glass-select[data-disabled] {
+  opacity: 0.4;
 }

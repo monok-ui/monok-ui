@@ -1,181 +1,90 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { createSelectMachine, type SelectOptionSpec } from '@monok-ui/core';
-import { createSelectControl } from '@monok-ui/dom';
-import { toPartProps, partClass, useTheme } from './theme.js';
 import {
-  FLOATING_STYLE,
-  useFloating,
-  useOverlayLayer,
-  type FloatingAlign,
-  type FloatingSide,
-} from '@monok-ui/adapters/react';
-import { ChevronIcon } from './icons.js';
-import { FieldLabel, FieldMessages, OptionRow } from './parts.js';
-import { Portal } from './portal.js';
-import { isShown, mergePartProps, useFormReset, useMergedRef } from '@monok-ui/adapters/react';
-import { useMachine } from '@monok-ui/adapters/react';
+  forwardRef,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  type CSSProperties,
+  type ForwardRefExoticComponent,
+  type RefAttributes,
+  type SelectHTMLAttributes,
+} from "react";
+import { ChevronsUpDown } from "lucide-react";
 
-export interface SelectItem extends SelectOptionSpec {
-  /** Icon before the label. */
-  icon?: React.ReactNode;
-  /** Second line under the label. */
-  description?: React.ReactNode;
+import { useControllable } from "./internal/controllable.js";
+import { cx } from "./internal/cx.js";
+import { useRefraction } from "./internal/refraction.js";
+
+export interface SelectItem {
+  /** What the item is known by. */
+  value: string;
+  /** The text shown. */
+  label: string;
+  /** Whether it cannot be chosen. */
+  disabled?: boolean;
 }
 
-export interface SelectProps
-  extends Omit<
-    React.ButtonHTMLAttributes<HTMLButtonElement>,
-    'value' | 'defaultValue' | 'children' | 'onChange' | 'type'
-  > {
-  /** Options to choose from. */
+export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, "value" | "defaultValue" | "onChange" | "multiple" | "size"> {
+  /** What it lists: the options to choose from. */
   items: SelectItem[];
-  /** Controlled value. */
+  /** The chosen value, when controlled. */
   value?: string;
-  /** Initial value when uncontrolled. */
+  /** The value it starts with, when uncontrolled. */
   defaultValue?: string;
-  /** Called with the chosen value. */
+  /** Called with the new value. */
   onValueChange?: (value: string) => void;
-  /** Controlled open state. */
-  open?: boolean;
-  /** Opens the list on first render. */
-  defaultOpen?: boolean;
-  /** Called when the list opens or closes. */
-  onOpenChange?: (open: boolean) => void;
-  /** Visible label. Without it, pass `aria-label`. */
-  label?: React.ReactNode;
-  /** Help text below the field. */
-  description?: React.ReactNode;
-  /** Error text below the field. Also marks the field invalid. */
-  error?: React.ReactNode;
-  /** Marks the field invalid without an error message. */
-  invalid?: boolean;
-  /** Announces the field as required. */
-  required?: boolean;
-  /** Text shown before a value is chosen. */
-  placeholder?: string;
-  /** Preferred side. Flips when there is no room. */
-  side?: FloatingSide;
-  /** Alignment along the trigger. */
-  align?: FloatingAlign;
+  /** Inline styles of the whole control. */
+  style?: CSSProperties;
+  /** Its height: `sm` 28, `md` 32 or `lg` 40 px. With none, its own, or the `size` of the Modal it's in. */
+  size?: "sm" | "md" | "lg";
 }
 
-export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(function Select(
-  {
-    id,
-    items,
-    value,
-    defaultValue,
-    onValueChange,
-    open,
-    defaultOpen,
-    onOpenChange,
-    label,
-    description,
-    error,
-    invalid,
-    required,
-    placeholder,
-    side = 'bottom',
-    align = 'start',
-    disabled,
-    name,
-    className,
-    style,
-    'aria-label': ariaLabel,
-    'aria-labelledby': ariaLabelledBy,
-    'aria-describedby': ariaDescribedBy,
-    ...rest
-  },
-  ref
-) {
-  const generatedId = React.useId();
-  const controlId = id ?? generatedId;
-  const triggerRef = React.useRef<HTMLButtonElement | null>(null);
-  const listRef = React.useRef<HTMLDivElement | null>(null);
-  const mergedRef = useMergedRef(ref, triggerRef);
-  const __mkTheme = useTheme();
-  const { messages } = __mkTheme;
-  const [snapshot, send] = useMachine(createSelectMachine, {
-    items,
-    value,
-    defaultValue,
-    onValueChange,
-    open,
-    defaultOpen,
-    onOpenChange,
-    disabled,
-  });
-  const control = React.useMemo(
-    () => createSelectControl({ id: controlId, send }),
-    [controlId, send]
-  );
-  const parts = control.connect(snapshot, {
-    items,
-    hasLabel: isShown(label),
-    hasDescription: isShown(description),
-    hasError: isShown(error),
-    invalid,
-    required,
-    ariaLabel,
-    ariaLabelledBy,
-    ariaDescribedBy,
-  });
-  const selected = items.find((item) => item.value === snapshot.value);
+/**
+ * A button of glass that shows one choice and pops up the rest, as a macOS
+ * pop-up button. The list is the browser's own, so it's the system's on a
+ * phone, and it labels and submits as a select.
+ */
+export const Select: ForwardRefExoticComponent<SelectProps & RefAttributes<HTMLSelectElement>> = /* @__PURE__ */ forwardRef<
+  HTMLSelectElement,
+  SelectProps
+>(function Select({ items, value: controlled, defaultValue, onValueChange, size, className, style, ...props }, forwardedRef) {
+  const rootRef = useRef<HTMLSpanElement>(null);
+  const selectRef = useRef<HTMLSelectElement>(null);
+  useImperativeHandle(forwardedRef, () => selectRef.current!);
+  useRefraction(rootRef);
+  const initial = defaultValue ?? items[0]?.value ?? "";
+  const [value, setValue] = useControllable(controlled, initial, onValueChange);
 
-  useFloating({
-    open: snapshot.present,
-    anchorRef: triggerRef,
-    floatingRef: listRef,
-    side,
-    align,
-    sideOffset: 6,
-    matchWidth: true,
-  });
-  useOverlayLayer({
-    id: control.listId,
-    kind: 'listbox',
-    open: snapshot.open,
-    contentRef: listRef,
-    anchorRef: triggerRef,
-    onRequestClose: () => send({ type: 'CLOSE' }),
-  });
-  useFormReset(triggerRef, () => {
-    if (value === undefined) send({ type: 'SYNC_EXTERNAL', value: defaultValue ?? null });
-  });
-  React.useEffect(() => {
-    control.reveal(snapshot, items, listRef.current);
-  }, [control, snapshot.open, snapshot.highlightedValue]);
+  // A form's reset puts the browser's select back to its first option without
+  // a word: it's put back to what it started as, and says so.
+  const latest = useRef({ value, initial, setValue });
+  latest.current = { value, initial, setValue };
+  useEffect(() => {
+    const select = selectRef.current!;
+    const form = select.form;
+    if (!form) return;
+    const reset = () =>
+      // Once the form has reset it.
+      setTimeout(() => {
+        const { value, initial, setValue } = latest.current;
+        if (value !== initial) setValue(initial);
+        select.value = initial;
+      });
+    form.addEventListener("reset", reset);
+    return () => form.removeEventListener("reset", reset);
+  }, []);
 
   return (
-    <div data-scope="select" data-part="root" data-mode={__mkTheme.mode} data-preset={__mkTheme.preset} className={[`mk-glass mk-glass-select`, className].filter(Boolean).join(' ')} style={style}>
-      <FieldLabel parts={parts} label={label} />
-      <button {...mergePartProps(toPartProps(parts.trigger, __mkTheme), rest)} ref={mergedRef}>
-        <span data-scope="select" data-part="value" className="mk-glass-select-value">
-          {selected?.icon}
-          <span>{selected?.label ?? placeholder ?? messages.selectPlaceholder}</span>
-        </span>
-        <span data-scope="select" data-part="chevron" className="mk-glass-select-chevron">
-          <ChevronIcon />
-        </span>
-      </button>
-      {name ? <input type="hidden" name={name} value={snapshot.value ?? ''} disabled={disabled} /> : null}
-      <FieldMessages parts={parts} error={error} description={description} />
-      {snapshot.present ? (
-        <Portal>
-          <div {...toPartProps(parts.listbox)} ref={listRef} style={FLOATING_STYLE}>
-            {items.map((item, index) => (
-              <OptionRow
-                key={item.value}
-                part={parts.getOption(index)}
-                item={item}
-                selected={item.value === snapshot.value}
-              />
-            ))}
-          </div>
-        </Portal>
-      ) : null}
-    </div>
+    <span ref={rootRef} className={cx("mk-glass mk-glass-glass mk-glass-select", className)} style={style} data-disabled={props.disabled ? "" : undefined} data-size={size}>
+      <select ref={selectRef} value={value} onChange={(event) => setValue(event.target.value)} {...props}>
+        {items.map((item) => (
+          <option key={item.value} value={item.value} disabled={item.disabled}>
+            {item.label}
+          </option>
+        ))}
+      </select>
+      <ChevronsUpDown size={16} strokeWidth={1.8} absoluteStrokeWidth aria-hidden />
+    </span>
   );
 });

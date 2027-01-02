@@ -3,7 +3,6 @@ import { Component, provideExperimentalZonelessChangeDetection, signal, type Typ
 import { NgComponentOutlet } from '@angular/common';
 import { bootstrapApplication } from '@angular/platform-browser';
 import '@monok-style/styles.css';
-import { enableGlassMotion } from '@monok-style/motion';
 import {
   MkAccordionComponent, ActionSheet, Alert, AlertDialog, Avatar, BackButton, Badge, Breadcrumb, Button, Card, Checkbox, Chip, ColorWell, Combobox, CommandPalette, ContextMenu, DatePicker, Dialog, DropdownMenu, EditMenu, EmptyState, Fab, FileUpload, HoverCard, Input, List, ListIndex, ListItem, MessageBar, Message, MessageList, NavigationBar, Notification, NumberInput, PageControl, Pagination, PinInput, Popover, Progress, PullToRefresh, RadioGroup, ReorderList, ScrollEdge, SearchField, Select, Separator, Sheet, Sidebar, Skeleton, Slider, SlotDirective, Spinner, Stepper, SwipeActions, Switch, TabBar, PartDirective, Table, Tabs, Textarea, Tip, Toaster, ToggleGroup, Toolbar, TooltipDirective, TriggerDirective, WheelDatePicker, WheelPicker, Theme, toast, type ActionSheetItemRef, type EditMenuItem, type FabItem, type ListIndexItem, type MenuEntry, type TipAction, type SidebarGroup, type TabBarItem, type TableColumn, type ToolbarEntry, type SortState, type SwipeActionRef, type SwipeActionsOpen } from '@monok-style/angular';
 

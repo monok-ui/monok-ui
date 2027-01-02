@@ -1,92 +1,162 @@
-@layer monok.components {
-    .mk-glass-input {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-family: var(--mk-glass-font-sans);
+/* Input */
 
-    }
-    .mk-glass-input-label {
-      color: var(--mk-glass-fg-primary);
-      font: 600 13px/18px var(--mk-glass-font-sans);
-    }
-    .mk-glass-input-field {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      box-sizing: border-box;
-      block-size: 40px;
-      padding-inline: 14px;
-      border: 1px solid transparent;
-      border-radius: var(--mk-glass-radius-control);
-      background: var(--mk-glass-field, var(--mk-glass-well));
-      color: var(--mk-glass-fg-primary);
-      font: 400 15px/20px var(--mk-glass-font-sans);
-      transition: box-shadow 160ms ease, border-color 160ms ease;
-      border-color: var(--mk-glass-field-edge);
+.mk-glass-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 360px;
+  height: var(--mk-glass-control-size, 40px);
+  padding: 0 var(--mk-glass-control-pad, 14px);
+  border-radius: calc(var(--mk-glass-control-size, 40px) / 2);
+  color: var(--mk-glass-foreground);
+  --mk-glass-glass: var(--mk-glass-field-glass);
+  --mk-glass-saturate: var(--mk-glass-field-saturate);
+  --mk-glass-gain: var(--mk-glass-field-gain);
+  --mk-glass-rim-shine: var(--mk-glass-field-shine);
+  --mk-glass-rim-lit: along;
+}
 
-      &[data-focus="true"], &:focus-within {
-        border-color: var(--mk-glass-accent);
-        box-shadow: var(--mk-glass-focus);
-      }
-      &[data-invalid="true"] {
-        border-color: var(--mk-glass-danger-text);
-      }
-      /* Also the field of a combobox, whose root does not know that it is disabled. */
-      &[data-disabled="true"] {
-        opacity: 0.5;
-        cursor: not-allowed;
-      }
-    }
-    .mk-glass-input-control {
-      flex: 1;
-      min-inline-size: 0;
-      block-size: 100%;
-      padding: 0;
-      border: 0;
-      outline: none;
-      background: transparent;
-      color: inherit;
-      font: inherit;
+/* A rim lit along its very edge would be covered by an inset line: the
+   field's edge is a faint hairline outside it instead, a little darker at its
+   ends, where the rim catches no light. macOS draws both about three times as
+   strong, which reads as a border here. */
+.mk-glass-input.mk-glass-glass[data-rim] {
+  box-shadow:
+    inset 0 4px 10px var(--mk-glass-field-inner),
+    0 0 0 0.5px var(--mk-glass-field-outline),
+    1.5px 0 0 -0.5px var(--mk-glass-field-shade),
+    -1.5px 0 0 -0.5px var(--mk-glass-field-shade),
+    0 1px 3px var(--mk-glass-drop);
+}
 
-      &::placeholder {
-        color: var(--mk-glass-fg-muted);
-        opacity: 1;
-      }
-    }
-    .mk-glass-input-slot {
-      display: inline-flex;
-      align-items: center;
-      color: var(--mk-glass-fg-secondary);
-    }
-    .mk-glass-input-clear-trigger {
-      margin-inline-end: -6px;
-      padding: 2px 9px;
-      border: 0;
-      border-radius: var(--mk-glass-radius-pill);
-      background: var(--mk-glass-well-strong);
-      color: var(--mk-glass-fg-primary);
-      font: 500 12px/18px var(--mk-glass-font-sans);
-      cursor: pointer;
+.mk-glass-input input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  font-size: var(--mk-glass-control-font, 14px);
+}
 
-      &:focus-visible {
-        outline: 2px solid var(--mk-glass-accent);
-        outline-offset: 1px;
-      }
-    }
-    .mk-glass-input-description {
-      color: var(--mk-glass-fg-secondary);
-      font: 400 13px/18px var(--mk-glass-font-sans);
+.mk-glass-input input::placeholder {
+  color: var(--mk-glass-placeholder);
+}
 
-      &[data-invalid="true"] {
-        color: var(--mk-glass-danger-text);
-      }
-    }
-  @media (pointer: coarse) {
-    /* Below 16px, iOS zooms into the page on focus. */
-    .mk-glass-input-field {
-      block-size: 44px;
-      font-size: 17px;
-    }
-  }
+.mk-glass-input input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.mk-glass-input-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--mk-glass-placeholder);
+  opacity: var(--mk-glass-vibrant-icon);
+}
+
+.mk-glass-input-icon {
+  display: grid;
+  place-items: center;
+}
+
+.mk-glass-input-icon > svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Over a picture the glass is drawn, and the placeholder and icon are mixed
+   into the drawing. Glass that frosts the page has nothing of it to mix into. */
+.mk-glass-input[data-drawn] input:placeholder-shown,
+.mk-glass-input[data-drawn] .mk-glass-input-icon {
+  mix-blend-mode: var(--mk-glass-vibrant-blend);
+}
+
+.mk-glass-input[data-drawn] input:placeholder-shown {
+  caret-color: var(--mk-glass-vibrant);
+}
+
+.mk-glass-input[data-drawn] input::placeholder,
+.mk-glass-input[data-drawn] .mk-glass-input-icon {
+  color: var(--mk-glass-vibrant);
+}
+
+.mk-glass-input[data-focus-ring] {
+  outline: 2px solid var(--mk-glass-ring);
+  outline-offset: 2px;
+}
+
+/* What's at its far end is quieter than its text, and a key there is drawn
+   as one. */
+.mk-glass-input-trailing {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  color: var(--mk-glass-placeholder);
+  font-size: 12px;
+}
+
+.mk-glass-input-trailing kbd {
+  display: grid;
+  box-sizing: border-box;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 6px;
+  color: var(--mk-glass-muted);
+  background: var(--mk-glass-within);
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, currentColor 30%, transparent);
+  font: 500 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.mk-glass-input-trailing:has(> kbd:only-child) {
+  margin-inline-end: -4px;
+}
+
+/* macOS's: a filled disc with the cross cut out of it, about the middle of
+   the field's round end. */
+.mk-glass-input-clear {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: min(32px, 100%);
+  margin-inline-end: -10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--mk-glass-input-clear);
+  background: none;
+  cursor: pointer;
+}
+
+.mk-glass-input-clear svg {
+  width: 14px;
+  height: 14px;
+}
+
+.mk-glass-input-clear:active {
+  color: var(--mk-glass-foreground);
+}
+
+/* Its text dims, not its glass: a field that can't be typed in is still there. */
+.mk-glass-input:has(input:disabled) {
+  color: var(--mk-glass-placeholder);
+}
+
+.mk-glass-input input:disabled {
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
+}
+
+.mk-glass-input:has(input:disabled) .mk-glass-input-icon,
+.mk-glass-input input:disabled::placeholder {
+  opacity: 0.5;
 }

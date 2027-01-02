@@ -23,7 +23,7 @@ const seeds = Array.from({ length: 6 }, (_, idx) => idx);
     <MessageList
       aria-label="Team chat"
       :typing="typing"
-      style="height: 220px; border: 1px solid var(--mk-glass-hairline, var(--mk-solid-border)); border-radius: 18px"
+      style="height: 220px; border: 1px solid var(--mk-solid-border); border-radius: 18px"
     >
       <Message from="other" author="Ada" avatar="A">Hello there</Message>
       <Message from="other" author="Ada" avatar="A" time="09:40">Want to review the notes?</Message>

@@ -1,0 +1,17 @@
+/* Glass on glass */
+
+/* Glass on glass (see glassUnder) is a faint layer on the glass under it,
+   with its own rim and edge: that glass is what's behind it, not the page.
+   Last, and doubled, to come after each component's own glass and before a
+   page's. */
+.mk-glass-glass.mk-glass-glass[data-within] {
+  --mk-glass-glass: var(--mk-glass-within);
+  --mk-glass-glass-active: var(--mk-glass-within-active);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* A segmented control's track is that layer too, grey enough there for its thumb. */
+.mk-glass-segmented > .mk-glass-tab-bar-glass[data-within] {
+  background-image: var(--mk-glass-rim, none);
+}

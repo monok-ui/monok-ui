@@ -1,0 +1,274 @@
+/* A sheet or a dialog is a <dialog> the size of the window, clear but for
+   the scrim that dims the page and the glass that comes over it. */
+.mk-glass-sheet,
+.mk-glass-dialog {
+  position: fixed;
+  inset: 0;
+  /* Over the page, and under what's opened from inside it later in the page. */
+  z-index: 60;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  /* Clipped, not hidden, where a browser can: focus on something still out
+     of sight, as the sheet slides in, must not scroll it into view. */
+  overflow: clip;
+  background: none;
+  color: var(--mk-glass-foreground);
+}
+
+.mk-glass-sheet:not([open]),
+.mk-glass-dialog:not([open]) {
+  display: none;
+}
+
+/* Drawn ahead of its first opening (see useAhead): in the page, all but
+   transparent and out of reach, with a stand-in for what it will hold. */
+:is(.mk-glass-sheet, .mk-glass-dialog)[data-ahead]:not([open]) {
+  display: block;
+  opacity: 0.01;
+  pointer-events: none;
+}
+
+.mk-glass-dialog[data-ahead]:not([open]) {
+  display: grid;
+  place-items: center;
+}
+
+[data-ahead] > .mk-glass-sheet-panel {
+  min-height: 320px;
+}
+
+[data-ahead] > .mk-glass-dialog-card {
+  min-height: 150px;
+}
+
+[data-ahead] > .mk-glass-modal-card {
+  min-height: 320px;
+}
+
+.mk-glass-sheet::backdrop,
+.mk-glass-dialog::backdrop {
+  background: none;
+}
+
+.mk-glass-sheet-scrim,
+.mk-glass-dialog-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--mk-glass-scrim, rgb(0 0 0 / 0.2));
+  opacity: 0;
+}
+
+/* As iOS 26's, the panel floats a little in from the window's edges,
+   narrow, its corners rounded all the way round. It's glass like any other
+   (see .mk-glass-glass), frosted further so what it holds reads over anything. */
+.mk-glass-sheet-panel.mk-glass-glass {
+  --mk-glass-blur: 16px;
+  /* How far in from the window's edges it floats: as an iPad's sheet in a
+     wide window, and a phone's in a narrow one. */
+  --mk-glass-sheet-gap: 8px;
+  position: absolute;
+  right: 0;
+  /* Clear of a phone's home indicator, where there is one. */
+  bottom: max(var(--mk-glass-sheet-inset, var(--mk-glass-sheet-gap)), env(safe-area-inset-bottom, 0px));
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(100% - 2 * var(--mk-glass-sheet-inset, var(--mk-glass-sheet-gap)), var(--mk-glass-sheet-width, 580px));
+  max-height: calc(100% - 2 * var(--mk-glass-sheet-inset, var(--mk-glass-sheet-gap)) - 18px);
+  margin: 0 auto;
+  border-radius: var(--mk-glass-sheet-radius, 36px);
+  box-shadow:
+    inset 0 0 0 0.5px var(--mk-glass-edge),
+    0 12px 40px var(--mk-glass-shadow);
+  touch-action: none;
+  will-change: transform;
+}
+
+@media (min-width: 700px) {
+  .mk-glass-sheet-panel.mk-glass-glass {
+    --mk-glass-sheet-gap: 20px;
+  }
+}
+
+/* Full width, as vaul's drawer: it spans the window's bottom edge, and
+   hangs a tail below it, so springing a little past its rest shows no gap
+   under it. What it holds keeps to a column (see .mk-glass-sheet-body). */
+.mk-glass-sheet-panel.mk-glass-glass[data-full-width] {
+  --mk-glass-sheet-tail: 96px;
+  bottom: calc(-1 * var(--mk-glass-sheet-tail));
+  width: auto;
+  max-height: calc(100% - 24px + var(--mk-glass-sheet-tail));
+  margin: 0;
+  padding-bottom: calc(var(--mk-glass-sheet-tail) + env(safe-area-inset-bottom, 0px));
+  border-radius: var(--mk-glass-sheet-radius, 28px);
+}
+
+.mk-glass-sheet-panel.mk-glass-glass[data-rim] {
+  box-shadow: 0 12px 40px var(--mk-glass-shadow);
+}
+
+.mk-glass-sheet-panel[data-dragging] {
+  cursor: grabbing;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mk-glass-sheet-handle {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  order: -2;
+  width: 36px;
+  height: 5px;
+  margin: 6px auto 0;
+  border-radius: 2.5px;
+  background: var(--mk-glass-track);
+}
+
+/* A bar along its top, as a pointer wants: its name in the middle, a
+   button to close it in a corner and what's done with it in the other, as
+   an iPadOS sheet's. First in the panel though after what it holds in the
+   page, so focus goes to that first. */
+.mk-glass-sheet-bar {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: none;
+  /* Its name is in the middle while what's in the corners leaves it room,
+     and gives way to them, cut short, when they don't. */
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
+  align-items: center;
+  order: -1;
+  box-sizing: border-box;
+  min-height: 52px;
+  padding: 6px 10px 0;
+  column-gap: 10px;
+}
+
+.mk-glass-sheet-bar > * {
+  grid-row: 1;
+}
+
+.mk-glass-sheet-handle + .mk-glass-sheet-bar,
+.mk-glass-sheet-scroll + .mk-glass-sheet-bar {
+  margin-top: -5px;
+}
+
+/* Whatever a page makes of its headings, this one keeps to the bar. */
+.mk-glass-sheet-bar .mk-glass-sheet-title {
+  grid-column: 2;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  color: inherit;
+  font-family: inherit;
+  font-size: 17px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: normal;
+  text-align: center;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+/* A control for a title, such as a segmented control, keeps its own type
+   and isn't clipped as a line of text is. */
+.mk-glass-sheet-bar .mk-glass-sheet-title:has(> :is(.mk-glass-glass, .mk-glass-segmented)) {
+  overflow: visible;
+  font-size: inherit;
+  font-weight: 400;
+  line-height: inherit;
+}
+
+.mk-glass-sheet-close,
+.mk-glass-sheet-action {
+  grid-column: 3;
+  justify-self: end;
+}
+
+.mk-glass-sheet-close[data-side="near"],
+.mk-glass-sheet-bar:has(> .mk-glass-sheet-action) > .mk-glass-sheet-close {
+  grid-column: 1;
+  justify-self: start;
+}
+
+/* What it holds scrolls only once the sheet is at its tallest; below that
+   a drag over it raises the sheet. */
+/* With heights to move between, the grabber is a button: wider to the
+   touch than it looks, and first in the panel though last in the page. */
+button.mk-glass-sheet-handle {
+  position: relative;
+  /* Over the bar under it, which would take its presses. */
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button.mk-glass-sheet-handle::after {
+  position: absolute;
+  inset: -8px -40px -10px;
+  content: "";
+}
+
+button.mk-glass-sheet-handle:focus-visible {
+  outline: 2px solid var(--mk-glass-ring);
+  outline-offset: 3px;
+}
+
+/* Its grabber and its bar lie over what it holds, which scrolls under
+   them and softens there (see .mk-glass-scroll): `--mk-glass-sheet-over` is how much
+   of its top they take. */
+.mk-glass-sheet-panel:has(> .mk-glass-sheet-handle) {
+  --mk-glass-sheet-over: 11px;
+}
+
+.mk-glass-sheet-panel:has(> .mk-glass-sheet-bar) {
+  --mk-glass-sheet-over: 52px;
+}
+
+.mk-glass-sheet-panel:has(> .mk-glass-sheet-handle):has(> .mk-glass-sheet-bar) {
+  --mk-glass-sheet-over: 58px;
+}
+
+.mk-glass-sheet-scroll.mk-glass-scroll {
+  --mk-glass-edge-top-size: calc(var(--mk-glass-sheet-over, 0px) + 16px);
+  flex: 1;
+  margin-top: calc(-1 * var(--mk-glass-sheet-over, 0px));
+}
+
+/* Under its bar what it holds softens down to the bar's foot and no further. */
+.mk-glass-sheet-panel:has(> .mk-glass-sheet-bar) > .mk-glass-sheet-scroll.mk-glass-scroll {
+  --mk-glass-edge-top-size: var(--mk-glass-sheet-over);
+}
+
+.mk-glass-sheet-body {
+  flex: 1;
+  box-sizing: border-box;
+  width: 100%;
+  /* A panel that spans a wide window keeps what it holds to a column. */
+  max-width: var(--mk-glass-sheet-width, 580px);
+  min-height: 0;
+  margin: 0 auto;
+  padding: calc(16px + var(--mk-glass-sheet-over, 0px)) 20px 20px;
+  scroll-padding-top: var(--mk-glass-sheet-over, 0px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.mk-glass-sheet-panel[data-top] .mk-glass-sheet-body {
+  overflow-y: auto;
+  touch-action: pan-y;
+}

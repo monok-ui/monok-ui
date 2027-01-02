@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
-import { Button, Checkbox, Combobox, Dialog, DropdownMenu, Input, Popover, Select, Switch, Tabs, Theme, Toaster, Tooltip, toast } from '@monok-ui/liquid-glass/react-native';
+import { Button, Checkbox, Combobox, Dialog, DropdownMenu, Input, Popover, Select, Switch, Tabs, Theme, Toaster, Tooltip, toast } from '@monok-ui/sculpted-solid/react-native';
 
 const fruit = ['Apple', 'Apricot', 'Banana', 'Cherry', 'Durian'].map((label) => ({ value: label.toLowerCase(), label }));
 

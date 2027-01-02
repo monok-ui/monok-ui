@@ -1,11 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
-/** `MONOK_DESIGN=glass` runs the suite in the Liquid Glass design. */
-const design = process.env.MONOK_DESIGN ?? 'solid';
-
 async function openScene(page: Page, scene: string, query = ''): Promise<void> {
-  await page.goto(`?scene=${scene}&design=${design}${query}`);
+  await page.goto(`?scene=${scene}${query}`);
   await expect(page.locator('section')).toBeVisible();
 }
 
@@ -700,7 +697,6 @@ test.describe('DropdownMenu', () => {
       await page.getByRole('button', { name: 'More options' }).click();
       await page.getByRole('menuitem', { name: 'Share' }).click();
       await expect(page.getByRole('menu', { name: 'Share' })).toBeVisible();
-      if (design === 'glass') await page.addStyleTag({ content: hardestGlass });
       const { violations } = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
         .analyze();
@@ -850,8 +846,6 @@ test.describe('Tabs', () => {
 
 test.describe('Toast', () => {
   test('expires, pauses on hover, runs its action and follows promises', async ({ page }) => {
-    // This toast is so short that the spring would take most of its time.
-    if (design === 'glass') await page.emulateMedia({ reducedMotion: 'reduce' });
     await openScene(page, 'toast');
     await page.getByRole('button', { name: 'Short' }).click();
     const saved = page.getByText('Saved');
@@ -1250,8 +1244,7 @@ test.describe('Sheet', () => {
               return { left: box.left, right: clientWidth - box.right, top: box.top, bottom: clientHeight - box.bottom }[name];
             }, edge)
           )
-          // A glass sheet floats next to the edge.
-          .toBeCloseTo(design === 'glass' ? 8 : 0, 0);
+          .toBeCloseTo(0, 0);
         await page.keyboard.press('Escape');
         await expect(sheet).toHaveCount(0);
       }
@@ -1584,54 +1577,6 @@ test.describe('Sidebar', () => {
   });
 });
 
-/** Only Liquid Glass moves with the finger. */
-test.describe('Glass motion', () => {
-  test.skip(design !== 'glass');
-  const middle = async (locator: ReturnType<Page['locator']>) => {
-    const box = (await locator.boundingBox())!;
-    return [box.x + box.width / 2, box.y + box.height / 2] as const;
-  };
-
-  test('a switch turns when its thumb is dragged, and only once', async ({ page }) => {
-    await openScene(page, 'toggles');
-    const alerts = page.getByRole('switch', { name: 'Alerts' });
-    await alerts.scrollIntoViewIfNeeded();
-    const [x, y] = await middle(alerts);
-    await page.mouse.move(x + 10, y);
-    await page.mouse.down();
-    await page.mouse.move(x, y, { steps: 3 });
-    await page.mouse.move(x - 30, y, { steps: 5 });
-    await expect(alerts).not.toBeChecked();
-    await page.mouse.up();
-    await expect(alerts).not.toHaveAttribute('data-mk-driven');
-    await expect(alerts).not.toBeChecked();
-    await page.mouse.click(x, y);
-    await expect(alerts).toBeChecked();
-  });
-
-  test('tabs are chosen by dragging the selection', async ({ page }) => {
-    await openScene(page, 'tabs');
-    const tabs = page.getByRole('tablist', { name: 'Account' }).getByRole('tab');
-    const [from, y] = await middle(tabs.first());
-    const [to] = await middle(tabs.last());
-    await page.mouse.move(from, y);
-    await page.mouse.down();
-    await page.mouse.move(to, y, { steps: 8 });
-    await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
-    await page.mouse.up();
-    await expect(tabs.last()).toHaveAttribute('aria-selected', 'true');
-  });
-
-  test('a menu leaves nothing behind when it goes back into its button', async ({ page }) => {
-    await openScene(page, 'menu');
-    const button = page.getByRole('button', { name: 'Actions' });
-    await button.click();
-    await page.getByRole('menuitem', { name: 'Edit' }).click();
-    await expect(page.locator('[data-scope="menu"][data-part="content"]')).toHaveCount(0);
-    await expect(button).toHaveCSS('opacity', '1');
-    await expect(log(page)).toHaveText('edit');
-  });
-});
 test.describe('WheelPicker and WheelDatePicker', () => {
   test('supports keyboard navigation, skips disabled items, typeahead, and external controlled value', async ({ page }) => {
     await openScene(page, 'wheel');
@@ -1903,86 +1848,12 @@ const openers: Record<string, string | null> = {
   contextmenu: null,
 };
 
-/**
- * Axe does not see `backdrop-filter`. This paints glass with the tone that leaves its text the least
- * contrast: what its filter makes of black in light mode, and of white or cyan in dark mode.
- */
-const hardestGlass = `
-  [data-mk-design="glass"], .mk-glass { --mk-glass-glass-face: rgb(133 133 133); }
-  [data-mk-design="glass"][data-mk-mode="dark"], .mk-glass[data-mode="dark"] { --mk-glass-glass-face: rgb(107 107 107); }
-  [data-mk-design="glass"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"], [data-scope="sidebar"][data-part="panel"], [data-scope="tab-bar"], [data-scope="search-field"]),
-  .mk-glass :is([data-floating], .mk-glass-dialog-content, .mk-glass-alert-dialog-content, .mk-glass-command-palette-content, .mk-glass-toast-item, .mk-glass-sidebar-panel, .mk-glass-tab-bar-bar, .mk-glass-tab-bar-action, .mk-glass-search-field-field, .mk-glass-search-field-cancel) { --mk-glass-glass-face: rgb(209 209 209); }
-  [data-mk-design="glass"][data-mk-mode="dark"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"], [data-scope="sidebar"][data-part="panel"], [data-scope="tab-bar"], [data-scope="search-field"]),
-  .mk-glass[data-mode="dark"] :is([data-floating], .mk-glass-dialog-content, .mk-glass-alert-dialog-content, .mk-glass-command-palette-content, .mk-glass-toast-item, .mk-glass-sidebar-panel, .mk-glass-tab-bar-bar, .mk-glass-tab-bar-action, .mk-glass-search-field-field, .mk-glass-search-field-cancel) { --mk-glass-glass-face: rgb(0 70 70); }
-  [data-mk-design="glass"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"], [data-scope="notification"][data-part="root"], [data-scope="tip"][data-part="panel"]:not([data-inline]), [data-scope="edit-menu"][data-part="bar"]),
-  .mk-glass :is([data-floating], .mk-glass-dialog-content, .mk-glass-alert-dialog-content, .mk-glass-command-palette-content, .mk-glass-toast-item, .mk-glass-notification, .mk-glass-tip-panel:not([data-inline]), .mk-glass-edit-menu-bar) { --mk-glass-glass-face: rgb(209 209 209); }
-  [data-mk-design="glass"][data-mk-mode="dark"] :is([data-floating], [data-scope="dialog"], [data-scope="command-palette"], [data-scope="toast"], [data-scope="notification"][data-part="root"], [data-scope="tip"][data-part="panel"]:not([data-inline]), [data-scope="edit-menu"][data-part="bar"]),
-  .mk-glass[data-mode="dark"] :is([data-floating], .mk-glass-dialog-content, .mk-glass-alert-dialog-content, .mk-glass-command-palette-content, .mk-glass-toast-item, .mk-glass-notification, .mk-glass-tip-panel:not([data-inline]), .mk-glass-edit-menu-bar) { --mk-glass-glass-face: rgb(0 70 70); }
-`;
-
-test('Liquid Glass follows the nearest text direction', async ({ page }) => {
-  test.skip(design !== 'glass', 'only this design replaces :dir()');
-  await openScene(page, 'button');
-  const wrong = await page.evaluate(() => {
-    const cases: Array<[outside: string, scope: string, around: string, itself: string, expected: string]> = [
-      ['', '', '', '', 'ltr'],
-      ['rtl', '', '', '', 'rtl'],
-      ['', 'rtl', '', '', 'rtl'],
-      ['', '', 'rtl', '', 'rtl'],
-      ['', '', '', 'rtl', 'rtl'],
-      ['rtl', 'ltr', '', '', 'ltr'],
-      ['rtl', '', 'ltr', '', 'ltr'],
-      ['', 'rtl', '', 'ltr', 'ltr'],
-      ['ltr', 'rtl', '', '', 'rtl'],
-      ['rtl', 'ltr', 'rtl', '', 'rtl'],
-    ];
-    const add = (parent: Element, dir: string, data: Record<string, string> = {}) => {
-      const element = parent.appendChild(document.createElement('div'));
-      if (dir) element.dir = dir;
-      Object.assign(element.dataset, data);
-      return element;
-    };
-    return cases.filter(([outside, scope, around, itself, expected]) => {
-      const root = add(document.body, outside);
-      const sheet = add(add(add(root, scope, { mkDesign: 'glass' }), around), itself, { scope: 'dialog', part: 'content', side: 'start' });
-      sheet.className = 'mk-glass mk-glass-dialog-content';
-      const start = getComputedStyle(sheet).getPropertyValue('--mk-glass-sheet-x').includes('-100%') ? 'ltr' : 'rtl';
-      root.remove();
-      return start !== expected;
-    });
-  });
-  expect(wrong).toEqual([]);
-});
-
-test('Liquid Glass has a curve for browsers without linear(), and never needs :dir()', async ({ page }) => {
-  test.skip(design !== 'glass', 'only Liquid Glass has springs');
-  await openScene(page, 'button');
-  const { curves, withDir } = await page.evaluate(() => {
-    const rules: CSSStyleRule[] = [];
-    const collect = (list: CSSRuleList, inSupports: boolean) => {
-      for (const rule of Array.from(list)) {
-        if (rule instanceof CSSStyleRule && !inSupports) rules.push(rule);
-        else if ('cssRules' in rule) collect((rule as CSSGroupingRule).cssRules, inSupports || rule instanceof CSSSupportsRule);
-      }
-    };
-    for (const sheet of Array.from(document.styleSheets)) collect(sheet.cssRules, false);
-    return {
-      curves: rules.map((rule) => rule.style.getPropertyValue('--mk-glass-spring-press').trim()).filter(Boolean),
-      withDir: rules.filter((rule) => rule.selectorText.includes(':dir(')).map((rule) => rule.selectorText),
-    };
-  });
-  expect(curves.length).toBeGreaterThan(0);
-  expect(curves.every((curve) => curve.startsWith('cubic-bezier'))).toBe(true);
-  expect(withDir).toEqual([]);
-});
-
 for (const [scene, opener] of Object.entries(openers)) {
   for (const mode of ['light', 'dark']) {
     test(`axe finds no violations: ${scene}, ${mode}`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await openScene(page, scene, `&mode=${mode}`);
       if (opener) await page.locator(opener).first().click();
-      if (design === 'glass') await page.addStyleTag({ content: hardestGlass });
       // Text that is still fading in has less contrast.
       await page.evaluate(() =>
         Promise.all(

@@ -76,18 +76,12 @@
       "version": "0.1.0",
       "license": "MIT",
       "category": "style",
-      "origin": "Optical glass style with specular inner highlights, SVG refraction lenses, and graded solid fallbacks.",
+      "origin": "Port of Glisse by Kelvin Zhang (MIT): a Liquid Glass look for the web, with glass that bends, frosts and lights what is behind it.",
       "platforms": {
-        "react": "experimental",
-        "vue": "experimental",
-        "angular": "experimental",
-        "react-native": "experimental"
+        "react": "experimental"
       },
       "dependencies": {
-        "@lucide/angular": "^1.98.0",
-        "@lucide/vue": "^1.98.0",
-        "lucide-react": "^1.98.0",
-        "lucide-react-native": "^1.98.0"
+        "lucide-react": "^1.98.0"
       },
       "manifestPath": "styles/liquid-glass/manifest.json",
       "verification": {
@@ -98,18 +92,19 @@
         {
           "name": "Button",
           "ai": {
-            "summary": "Glass action button with a refracting surface and light along its edge. Shows progress and success while a promise runs.",
+            "summary": "A glass button, or a solid filled button for the primary action. Supports a leading icon, circular icon-only mode, destructive styling, custom tint, and a loading state that replaces the icon with a spinner and blocks presses.",
             "useWhen": [
-              "Primary form submissions and CTA triggers",
-              "Async save, confirm, or payment actions needing pending/complete feedback",
-              "The main or a secondary action on any of the four platforms"
+              "Triggering form submissions, saves, and other user actions",
+              "Icon-only actions with an aria-label",
+              "Actions that need loading feedback or a destructive style"
             ],
             "avoidWhen": [
-              "Standard navigation links where an anchor or router Link should be used"
+              "Opening a list of secondary actions from a button (use liquid-glass/menu)",
+              "A group of buttons sharing one piece of glass in a top bar (use liquid-glass/toolbar)"
             ],
             "composition": [
-              "Pair with liquid-glass/sheet footer action bars",
-              "Combine with liquid-glass/switch inside settings forms"
+              "Use inside liquid-glass/dialog actions or liquid-glass/modal footers",
+              "Pair with liquid-glass/input or liquid-glass/search-field for submit actions"
             ]
           },
           "imports": {
@@ -118,84 +113,24 @@
               "export": "Button",
               "subpath": "./react/button",
               "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Button",
-              "subpath": "./vue/button",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Button",
-              "subpath": "./angular/button",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Button",
-              "subpath": "./react-native/button"
-            }
-          }
-        },
-        {
-          "name": "Input",
-          "ai": {
-            "summary": "Recessed inset-groove text input with focus lift, validation state styling, clearable trigger, Angular ControlValueAccessor support, and full label/description ARIA wiring.",
-            "useWhen": [
-              "Single-line text, search, email, or configuration fields across forms and sheets",
-              "Inputs requiring an inline clear button, invalid state messaging, or controlled value syncing"
-            ],
-            "avoidWhen": [
-              "Fixed-length verification codes or OTP digits (use liquid-glass/pin-input)",
-              "Chat messages (use the MessageBar of the same style)"
-            ],
-            "composition": [
-              "Pair with liquid-glass/button for search or form submission rows",
-              "Embed inside liquid-glass/card or liquid-glass/sheet filter forms"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Input",
-              "subpath": "./react/input",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Input",
-              "subpath": "./vue/input",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Input",
-              "subpath": "./angular/input",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Input",
-              "subpath": "./react-native/input"
             }
           }
         },
         {
           "name": "Checkbox",
           "ai": {
-            "summary": "Tactile inset-groove checkbox supporting checked, unchecked, and indeterminate states with strict controlled/uncontrolled semantics, Angular ControlValueAccessor support, and WCAG ARIA tri-state behavior.",
+            "summary": "A checkbox built on the browser's checkbox input, so labels and form submission work natively. Supports checked, unchecked, and indeterminate states with controlled or uncontrolled checked state.",
             "useWhen": [
-              "Multi-option selections, consent agreements, or bulk-selection rows requiring indeterminate state",
-              "Cross-framework forms needing identical tri-state semantics across React, Vue, Angular, and React Native"
+              "Multi-option choices and consent checkboxes inside forms",
+              "Rows needing an indeterminate state when only some nested items are selected"
             ],
             "avoidWhen": [
-              "Immediate binary on/off system settings toggles (use liquid-glass/switch)",
-              "Mutually exclusive choices within a single group (use SegmentedControl or RadioGroup)"
+              "Immediate binary on or off settings (use liquid-glass/switch)",
+              "Choosing one option from a short visible list (use liquid-glass/radio-group)"
             ],
             "composition": [
-              "Place inside liquid-glass/card ListGroup rows for clean preference panels",
-              "Pair with liquid-glass/button for explicit form submission flows"
+              "Wrap inside a label element with descriptive text",
+              "Pair with liquid-glass/button in forms inside liquid-glass/modal"
             ]
           },
           "imports": {
@@ -204,125 +139,25 @@
               "export": "Checkbox",
               "subpath": "./react/checkbox",
               "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Checkbox",
-              "subpath": "./vue/checkbox",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Checkbox",
-              "subpath": "./angular/checkbox",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Checkbox",
-              "subpath": "./react-native/checkbox"
-            }
-          }
-        },
-        {
-          "name": "Switch",
-          "ai": {
-            "summary": "Tactile inset-groove toggle switch with elastic thumb physics, strict controlled/uncontrolled semantics, and full WCAG keyboard/ARIA support.",
-            "useWhen": [
-              "Immediate binary on/off preferences in settings lists and feature panels",
-              "Controlled form toggles requiring synchronous render-time state derivation"
-            ],
-            "avoidWhen": [
-              "Multi-option selections or form agreements requiring an explicit submit step (use Checkbox or Radio)"
-            ],
-            "composition": [
-              "Pair inside SettingsGroup rows with inset hairlines",
-              "Use alongside liquid-glass/button for save/reset forms"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Switch",
-              "subpath": "./react/switch",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Switch",
-              "subpath": "./vue/switch",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Switch",
-              "subpath": "./angular/switch",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Switch",
-              "subpath": "./react-native/switch"
-            }
-          }
-        },
-        {
-          "name": "Select",
-          "ai": {
-            "summary": "Accessible combobox-style dropdown select with controlled/uncontrolled value and open states, arrow/Escape/Enter navigation, typeahead highlighting, and Presence transitions.",
-            "useWhen": [
-              "Choosing one option from a medium or long list of predefined items without cluttering the layout",
-              "Form fields needing keyboard navigation, typeahead matching, and disabled option handling"
-            ],
-            "avoidWhen": [
-              "Quick toggling between 2–4 mutually exclusive options (use SegmentedControl or liquid-glass/tabs)",
-              "Free-form text entry or fuzzy command search (use liquid-glass/input or liquid-glass/command-palette)"
-            ],
-            "composition": [
-              "Pair with a field label inside liquid-glass/card form groups alongside liquid-glass/input",
-              "Trigger save/reset actions with liquid-glass/button and report errors via liquid-glass/toast"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Select",
-              "subpath": "./react/select",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Select",
-              "subpath": "./vue/select",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Select",
-              "subpath": "./angular/select",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Select",
-              "subpath": "./react-native/select"
             }
           }
         },
         {
           "name": "Combobox",
           "ai": {
-            "summary": "Filterable single-select combobox with live substring filtering, keyboard highlight traversal, and IME-composition-safe Enter selection.",
+            "summary": "A glass text field with a glass list that filters items as you type. Supports controlled value and input text, custom filtering, empty-state content, keyboard navigation, and IME-safe Enter selection.",
             "useWhen": [
-              "Choosing from medium-to-large option lists where typing narrows choices faster than scrolling",
-              "Form fields supporting CJK input methods without premature Enter submission"
+              "Choosing one item from a long list where typing narrows the options",
+              "Fetching matching options through onInputValueChange",
+              "Submitting a chosen value in a form with the name prop"
             ],
             "avoidWhen": [
-              "Fewer than 6 static choices (use liquid-glass/select or SegmentedControl)",
-              "Global cross-app command jumping (use liquid-glass/command-palette)"
+              "Short static lists where the native list picker is enough (use liquid-glass/select)",
+              "Free-form text entry without predefined options (use liquid-glass/input)"
             ],
             "composition": [
-              "Pair with clear labels and show empty-state feedback when no options match the query"
+              "Place inside liquid-glass/modal to inherit the modal's control size",
+              "Pair with liquid-glass/button to submit or confirm the chosen value"
             ]
           },
           "imports": {
@@ -331,994 +166,24 @@
               "export": "Combobox",
               "subpath": "./react/combobox",
               "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Combobox",
-              "subpath": "./vue/combobox",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Combobox",
-              "subpath": "./angular/combobox",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Combobox",
-              "subpath": "./react-native/combobox"
-            }
-          }
-        },
-        {
-          "name": "DropdownMenu",
-          "ai": {
-            "summary": "Glass action menu with arrow keys, typeahead, submenus, skipped disabled items and destructive actions.",
-            "useWhen": [
-              "Contextual row or toolbar action lists triggered from a single button",
-              "Grouping secondary commands without cluttering primary layout surfaces"
-            ],
-            "avoidWhen": [
-              "Selecting a persistent form value (use liquid-glass/select or liquid-glass/combobox)",
-              "Mobile bottom action lists where native OS presentation is preferred (use liquid-glass/action-sheet or @monok/native-services)"
-            ],
-            "composition": [
-              "Trigger destructive items into liquid-glass/alert-dialog for irreversible operations"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "DropdownMenu",
-              "subpath": "./react/dropdown-menu",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "DropdownMenu",
-              "subpath": "./vue/dropdown-menu",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "DropdownMenu",
-              "subpath": "./angular/dropdown-menu",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "DropdownMenu",
-              "subpath": "./react-native/dropdown-menu"
-            }
-          }
-        },
-        {
-          "name": "Popover",
-          "ai": {
-            "summary": "Click-triggered floating popover container with controlled/uncontrolled open state, Presence transition phases, Escape close, and dialog ARIA semantics.",
-            "useWhen": [
-              "Contextual inline controls, quick filters, or rich details anchored to a button trigger",
-              "Lightweight interactive overlays that do not require blocking the entire viewport"
-            ],
-            "avoidWhen": [
-              "Short non-interactive hover labels (use liquid-glass/tooltip)",
-              "Large mobile forms or modal confirmations (use liquid-glass/sheet or Drawer)"
-            ],
-            "composition": [
-              "Trigger from liquid-glass/button and compose compact controls like liquid-glass/checkbox, liquid-glass/switch, or liquid-glass/slider inside the content panel"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Popover",
-              "subpath": "./react/popover",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Popover",
-              "subpath": "./vue/popover",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Popover",
-              "subpath": "./angular/popover",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Popover",
-              "subpath": "./react-native/popover"
-            }
-          }
-        },
-        {
-          "name": "Tooltip",
-          "ai": {
-            "summary": "Delayed hover and focus tooltip with configurable open/close delays, Escape dismissal, disabled suppression, and aria-describedby linkage.",
-            "useWhen": [
-              "Brief clarifying labels for icon-only buttons, truncated badges, or compact toolbar actions",
-              "Supplemental hints triggered on hover or keyboard focus without requiring a click"
-            ],
-            "avoidWhen": [
-              "Interactive content such as buttons, links, or forms (use liquid-glass/popover)",
-              "Critical instructions needed on touch devices where hover does not exist (render inline copy instead)"
-            ],
-            "composition": [
-              "Wrap compact liquid-glass/button triggers or status indicators inside toolbars and headers"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Tooltip",
-              "subpath": "./react/tooltip",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Tooltip",
-              "subpath": "./vue/tooltip",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "TooltipDirective",
-              "subpath": "./angular/tooltip",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Tooltip",
-              "subpath": "./react-native/tooltip"
-            }
-          }
-        },
-        {
-          "name": "Dialog",
-          "ai": {
-            "summary": "Modal dialog with a title, a body and an action row. It keeps focus inside, locks the page behind it, and reports why it closed.",
-            "useWhen": [
-              "A short task or form that needs an answer before the user goes on",
-              "Confirming an action"
-            ],
-            "avoidWhen": [
-              "Small extra content next to a button (use liquid-glass/popover)",
-              "Messages that need no answer (use liquid-glass/toast)"
-            ],
-            "composition": [
-              "Open it with liquid-glass/button and put liquid-glass/input or liquid-glass/select in the body"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Dialog",
-              "subpath": "./react/dialog",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Dialog",
-              "subpath": "./vue/dialog",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Dialog",
-              "subpath": "./angular/dialog",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Dialog",
-              "subpath": "./react-native/dialog"
-            }
-          }
-        },
-        {
-          "name": "Tabs",
-          "ai": {
-            "summary": "Glass tab list with a selection that slides, can be dragged, and moves with the arrow keys.",
-            "useWhen": [
-              "Switching between sibling content views within the same page context",
-              "Accessible tabbed interfaces needing arrow-key roving focus and Home/End navigation"
-            ],
-            "avoidWhen": [
-              "Top-level multi-route app navigation (use a router-backed NavigationBar or Sidebar)",
-              "Binary on/off state toggles (use liquid-glass/switch)"
-            ],
-            "composition": [
-              "Embed inside Card headers or liquid-glass/sheet filter views"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Tabs",
-              "subpath": "./react/tabs",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Tabs",
-              "subpath": "./vue/tabs",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Tabs",
-              "subpath": "./angular/tabs",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Tabs",
-              "subpath": "./react-native/tabs"
-            }
-          }
-        },
-        {
-          "name": "Toast",
-          "ai": {
-            "summary": "Non-blocking floating toast queue and viewport with info, success, and error tones, auto-dismiss timers, and manual close controls.",
-            "useWhen": [
-              "Brief transient confirmations after copying, saving, uploading, or queueing background actions",
-              "Non-blocking error notifications that should not interrupt the user's current task"
-            ],
-            "avoidWhen": [
-              "Destructive confirmations requiring explicit user decision (use liquid-glass/sheet or Dialog)",
-              "Persistent inline form validation messages (use liquid-glass/input description state)"
-            ],
-            "composition": [
-              "Trigger from liquid-glass/button async completion callbacks or liquid-glass/command-palette actions"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Toaster",
-              "subpath": "./react/toast",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Toaster",
-              "subpath": "./vue/toast",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Toaster",
-              "subpath": "./angular/toast",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Toaster",
-              "subpath": "./react-native/toast"
-            }
-          }
-        },
-        {
-          "name": "Textarea",
-          "ai": {
-            "summary": "Text field for several lines. It grows with its text, counts characters when there is a limit, and works in plain forms.",
-            "useWhen": [
-              "Comments, notes and other text that can take several lines"
-            ],
-            "avoidWhen": [
-              "A single line of text (use liquid-glass/input)",
-              "Formatted text, which is out of scope"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Textarea",
-              "subpath": "./react/textarea",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Textarea",
-              "subpath": "./vue/textarea",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Textarea",
-              "subpath": "./angular/textarea",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Textarea",
-              "subpath": "./react-native/textarea"
-            }
-          }
-        },
-        {
-          "name": "RadioGroup",
-          "ai": {
-            "summary": "One choice from a few options that all stay visible. Built on real radio buttons, so keyboard and form submission come from the browser.",
-            "useWhen": [
-              "Two to six options that people should compare"
-            ],
-            "avoidWhen": [
-              "Long lists (use liquid-glass/select)",
-              "A single on or off choice (use liquid-glass/checkbox or liquid-glass/switch)"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "RadioGroup",
-              "subpath": "./react/radio-group",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "RadioGroup",
-              "subpath": "./vue/radio-group",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "RadioGroup",
-              "subpath": "./angular/radio-group",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "RadioGroup",
-              "subpath": "./react-native/radio-group"
-            }
-          }
-        },
-        {
-          "name": "Slider",
-          "ai": {
-            "summary": "Picks a number from a range by dragging. Built on the browser range input, so touch and keyboard work everywhere.",
-            "useWhen": [
-              "Approximate values where the effect is visible right away, such as volume or size"
-            ],
-            "avoidWhen": [
-              "Exact numbers (use liquid-glass/number-input)"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Slider",
-              "subpath": "./react/slider",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Slider",
-              "subpath": "./vue/slider",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Slider",
-              "subpath": "./angular/slider",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Slider",
-              "subpath": "./react-native/slider"
-            }
-          }
-        },
-        {
-          "name": "NumberInput",
-          "ai": {
-            "summary": "Number field with step buttons. It keeps the number within its limits, avoids rounding errors, and submits a plain number.",
-            "useWhen": [
-              "Exact amounts, such as quantities and prices"
-            ],
-            "avoidWhen": [
-              "Approximate values (use liquid-glass/slider)",
-              "Digits that are not a number, such as phone numbers or codes (use liquid-glass/input)"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "NumberInput",
-              "subpath": "./react/number-input",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "NumberInput",
-              "subpath": "./vue/number-input",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "NumberInput",
-              "subpath": "./angular/number-input",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "NumberInput",
-              "subpath": "./react-native/number-input"
-            }
-          }
-        },
-        {
-          "name": "PinInput",
-          "ai": {
-            "summary": "Field for a short code. One real input lies over the cells, so autofill from a text message, paste and screen readers work.",
-            "useWhen": [
-              "One-time codes and PINs of a fixed length"
-            ],
-            "avoidWhen": [
-              "Passwords or codes without a fixed length (use liquid-glass/input)"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "PinInput",
-              "subpath": "./react/pin-input",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "PinInput",
-              "subpath": "./vue/pin-input",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "PinInput",
-              "subpath": "./angular/pin-input",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "PinInput",
-              "subpath": "./react-native/pin-input"
-            }
-          }
-        },
-        {
-          "name": "ToggleGroup",
-          "ai": {
-            "summary": "Row of buttons that stay pressed, one or several at a time.",
-            "useWhen": [
-              "Text formatting, alignment and view options that apply right away"
-            ],
-            "avoidWhen": [
-              "A choice inside a form (use liquid-glass/radio-group or liquid-glass/checkbox)"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "ToggleGroup",
-              "subpath": "./react/toggle-group",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "ToggleGroup",
-              "subpath": "./vue/toggle-group",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "ToggleGroup",
-              "subpath": "./angular/toggle-group",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "ToggleGroup",
-              "subpath": "./react-native/toggle-group"
-            }
-          }
-        },
-        {
-          "name": "DatePicker",
-          "ai": {
-            "summary": "Field that opens a calendar to choose one day. Month and day names, and the first day of the week, follow the language.",
-            "useWhen": [
-              "Choosing a day near today, such as a delivery or an appointment"
-            ],
-            "avoidWhen": [
-              "Days far away that people know by heart, such as a birthday (use liquid-glass/input)"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "DatePicker",
-              "subpath": "./react/date-picker",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "DatePicker",
-              "subpath": "./vue/date-picker",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "DatePicker",
-              "subpath": "./angular/date-picker",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "DatePicker",
-              "subpath": "./react-native/date-picker"
-            }
-          }
-        },
-        {
-          "name": "FileUpload",
-          "ai": {
-            "summary": "Drop area and file button with limits for type, size and number. A form submits exactly the files in the list.",
-            "useWhen": [
-              "Attaching files in a form"
-            ],
-            "avoidWhen": [
-              "Upload progress, which the app has to show itself (combine with liquid-glass/progress)"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "FileUpload",
-              "subpath": "./react/file-upload",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "FileUpload",
-              "subpath": "./vue/file-upload",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "FileUpload",
-              "subpath": "./angular/file-upload",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "FileUpload",
-              "subpath": "./react-native/file-upload"
-            }
-          }
-        },
-        {
-          "name": "Badge",
-          "ai": {
-            "summary": "Short status text in one of five tones.",
-            "useWhen": [
-              "The state of an item in a list or a heading"
-            ],
-            "avoidWhen": [
-              "Messages that need a sentence (use liquid-glass/alert)"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Badge",
-              "subpath": "./react/badge",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Badge",
-              "subpath": "./vue/badge",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Badge",
-              "subpath": "./angular/badge",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Badge",
-              "subpath": "./react-native/badge"
-            }
-          }
-        },
-        {
-          "name": "Card",
-          "ai": {
-            "summary": "Surface that groups related content, with an optional title, actions and footer.",
-            "useWhen": [
-              "Independent items that sit next to each other"
-            ],
-            "avoidWhen": [
-              "Every section of a page, because borders everywhere stop meaning anything"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Card",
-              "subpath": "./react/card",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Card",
-              "subpath": "./vue/card",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Card",
-              "subpath": "./angular/card",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Card",
-              "subpath": "./react-native/card"
-            }
-          }
-        },
-        {
-          "name": "Avatar",
-          "ai": {
-            "summary": "Picture of a person. Shows initials while it loads and when it fails.",
-            "useWhen": [
-              "People in lists, comments and menus"
-            ],
-            "avoidWhen": [
-              "Logos and pictures that carry information of their own"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Avatar",
-              "subpath": "./react/avatar",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Avatar",
-              "subpath": "./vue/avatar",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Avatar",
-              "subpath": "./angular/avatar",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Avatar",
-              "subpath": "./react-native/avatar"
-            }
-          }
-        },
-        {
-          "name": "Alert",
-          "ai": {
-            "summary": "Message inside the page with an icon for its tone, and an optional action and close button.",
-            "useWhen": [
-              "Something the user should know while they stay on the page"
-            ],
-            "avoidWhen": [
-              "Confirming what just happened (use liquid-glass/toast)"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Alert",
-              "subpath": "./react/alert",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Alert",
-              "subpath": "./vue/alert",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Alert",
-              "subpath": "./angular/alert",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Alert",
-              "subpath": "./react-native/alert"
-            }
-          }
-        },
-        {
-          "name": "Progress",
-          "ai": {
-            "summary": "Bar for work with a known length, or a moving bar when the length is unknown.",
-            "useWhen": [
-              "Uploads and other work that takes more than a few seconds"
-            ],
-            "avoidWhen": [
-              "Short waits (use liquid-glass/spinner)"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Progress",
-              "subpath": "./react/progress",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Progress",
-              "subpath": "./vue/progress",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Progress",
-              "subpath": "./angular/progress",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Progress",
-              "subpath": "./react-native/progress"
-            }
-          }
-        },
-        {
-          "name": "Spinner",
-          "ai": {
-            "summary": "Small loading indicator with a name for screen readers.",
-            "useWhen": [
-              "Short waits without a known length"
-            ],
-            "avoidWhen": [
-              "Loading a whole page, where the layout is known (use liquid-glass/skeleton)"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Spinner",
-              "subpath": "./react/spinner",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Spinner",
-              "subpath": "./vue/spinner",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Spinner",
-              "subpath": "./angular/spinner",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Spinner",
-              "subpath": "./react-native/spinner"
-            }
-          }
-        },
-        {
-          "name": "Skeleton",
-          "ai": {
-            "summary": "Placeholder in the shape of the content that is loading. Screen readers skip it.",
-            "useWhen": [
-              "Content with a known layout that takes a moment to load"
-            ],
-            "avoidWhen": [
-              "Waits after an action (use liquid-glass/spinner or the loading state of liquid-glass/button)"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Skeleton",
-              "subpath": "./react/skeleton",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Skeleton",
-              "subpath": "./vue/skeleton",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Skeleton",
-              "subpath": "./angular/skeleton",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Skeleton",
-              "subpath": "./react-native/skeleton"
-            }
-          }
-        },
-        {
-          "name": "EmptyState",
-          "ai": {
-            "summary": "Says why a list is empty and what to do next.",
-            "useWhen": [
-              "Lists, searches and new projects without content"
-            ],
-            "avoidWhen": [
-              "Errors (use liquid-glass/alert)"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "EmptyState",
-              "subpath": "./react/empty-state",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "EmptyState",
-              "subpath": "./vue/empty-state",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "EmptyState",
-              "subpath": "./angular/empty-state",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "EmptyState",
-              "subpath": "./react-native/empty-state"
-            }
-          }
-        },
-        {
-          "name": "Separator",
-          "ai": {
-            "summary": "Line between groups of content, with an optional word in the middle.",
-            "useWhen": [
-              "Separating groups when space alone is not enough"
-            ],
-            "avoidWhen": [
-              "Between all items of a list"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Separator",
-              "subpath": "./react/separator",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Separator",
-              "subpath": "./vue/separator",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Separator",
-              "subpath": "./angular/separator",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Separator",
-              "subpath": "./react-native/separator"
-            }
-          }
-        },
-        {
-          "name": "AlertDialog",
-          "ai": {
-            "summary": "Question that must be answered before anything else, with a safe answer that has focus and a confirm button that waits for its action.",
-            "useWhen": [
-              "Confirming something that cannot be undone, such as deleting"
-            ],
-            "avoidWhen": [
-              "Input or optional information (use liquid-glass/dialog)",
-              "Undoable actions (do them at once and offer undo in liquid-glass/toast)"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "AlertDialog",
-              "subpath": "./react/alert-dialog",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "AlertDialog",
-              "subpath": "./vue/alert-dialog",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "AlertDialog",
-              "subpath": "./angular/alert-dialog",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "AlertDialog",
-              "subpath": "./react-native/alert-dialog"
-            }
-          }
-        },
-        {
-          "name": "Sheet",
-          "ai": {
-            "summary": "Panel that slides in from an edge of the screen, with a title, a body and actions that stay in reach.",
-            "useWhen": [
-              "Filters, details or a longer form next to the page the user came from"
-            ],
-            "avoidWhen": [
-              "A short question (use liquid-glass/alert-dialog)"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Sheet",
-              "subpath": "./react/sheet",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Sheet",
-              "subpath": "./vue/sheet",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Sheet",
-              "subpath": "./angular/sheet",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Sheet",
-              "subpath": "./react-native/sheet"
             }
           }
         },
         {
           "name": "ContextMenu",
           "ai": {
-            "summary": "Menu of actions at the pointer, opened by a right click, a long press or the menu key.",
+            "summary": "Wraps an area and opens a glass action menu where it is right-clicked, long-pressed on touch, or triggered from the keyboard. Supports item icons, separators, disabled items, destructive actions, and typeahead selection.",
             "useWhen": [
-              "Shortcuts for actions on a file, a row or a canvas"
+              "Secondary actions tied to an image, row, or content area on right-click",
+              "Regions that need touch long-press access to the same menu items"
             ],
             "avoidWhen": [
-              "Actions that exist nowhere else (offer them in liquid-glass/dropdown-menu too)"
+              "Menus opened by clicking an explicit button (use liquid-glass/menu)",
+              "Choosing a persistent form value (use liquid-glass/select or liquid-glass/combobox)"
+            ],
+            "composition": [
+              "Wrap content inside liquid-glass/scroll-area or liquid-glass/glass surfaces",
+              "Open liquid-glass/dialog to confirm destructive menu actions"
             ]
           },
           "imports": {
@@ -1327,404 +192,230 @@
               "export": "ContextMenu",
               "subpath": "./react/context-menu",
               "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "ContextMenu",
-              "subpath": "./vue/context-menu",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "ContextMenu",
-              "subpath": "./angular/context-menu",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "ContextMenu",
-              "subpath": "./react-native/context-menu"
             }
           }
         },
         {
-          "name": "HoverCard",
+          "name": "Dialog",
           "ai": {
-            "summary": "Preview of what a link leads to, shown while the pointer or keyboard focus rests on it.",
+            "summary": "A centered modal glass card built on the native dialog element that asks or says one thing and blocks the page behind it. Supports title, description, bottom actions, and a dismissible prop that sets role=\"alertdialog\" when false.",
             "useWhen": [
-              "A preview of a person, a page or an issue behind a link"
+              "Confirming a single action or destructive delete",
+              "Showing a short alert that requires an answer before continuing"
             ],
             "avoidWhen": [
-              "Content people need, because touch screens have no hover (use liquid-glass/popover)",
-              "One line of text (use liquid-glass/tooltip)"
+              "Forms or longer scrollable panels (use liquid-glass/modal)",
+              "Draggable panels sliding up from the bottom edge (use liquid-glass/sheet)"
+            ],
+            "composition": [
+              "Put liquid-glass/button controls in the actions prop",
+              "Open from liquid-glass/button, liquid-glass/menu, or liquid-glass/context-menu actions"
             ]
           },
           "imports": {
             "react": {
               "package": "@monok-ui/liquid-glass",
-              "export": "HoverCard",
-              "subpath": "./react/hover-card",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "HoverCard",
-              "subpath": "./vue/hover-card",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "HoverCard",
-              "subpath": "./angular/hover-card",
+              "export": "Dialog",
+              "subpath": "./react/dialog",
               "styles": "@monok-ui/liquid-glass/styles.css"
             }
           }
         },
         {
-          "name": "CommandPalette",
+          "name": "Glass",
           "ai": {
-            "summary": "Searchable list of the commands of an app, opened with a shortcut and driven from the keyboard.",
+            "summary": "The base glass material surface that bends, frosts, and lights what sits behind it, shaped by its border-radius. Supports regular frosted glass, clear glass for media backdrops, tint colors, and optional press feedback.",
             "useWhen": [
-              "Apps with many pages or actions that people use often"
+              "Custom surfaces, cards, captions, or circular lenses not covered by another component",
+              "Interactive glass containers that respond to presses when interactive is true"
             ],
             "avoidWhen": [
-              "Choosing a value in a form (use liquid-glass/combobox)"
+              "Wrapping controls such as liquid-glass/button, liquid-glass/switch, or liquid-glass/tab-bar, which already use glass",
+              "Action bars across the top of a window (use liquid-glass/toolbar)"
+            ],
+            "composition": [
+              "Place over media or containers marked with data-mk-glass-backdrop",
+              "Combine with liquid-glass/button or liquid-glass/progress inside custom glass surfaces"
             ]
           },
           "imports": {
             "react": {
               "package": "@monok-ui/liquid-glass",
-              "export": "CommandPalette",
-              "subpath": "./react/command-palette",
+              "export": "Glass",
+              "subpath": "./react/glass",
               "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "CommandPalette",
-              "subpath": "./vue/command-palette",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "CommandPalette",
-              "subpath": "./angular/command-palette",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "CommandPalette",
-              "subpath": "./react-native/command-palette"
             }
           }
         },
         {
-          "name": "Accordion",
+          "name": "Input",
           "ai": {
-            "summary": "Sections that open and close under their headings, one at a time or several at once.",
+            "summary": "A single-line text field on glass with optional leading icon, trailing content, clear button, and controlled or uncontrolled value. Clicking the surrounding field focuses the input, and keyboard focus displays a focus ring.",
             "useWhen": [
-              "Long pages where people need only one or two of the sections, such as answers to common questions"
+              "Single-line text, email, or configuration fields",
+              "Fields needing a leading icon, unit, keyboard hint, or clear button"
             ],
             "avoidWhen": [
-              "Content everyone has to read",
-              "Switching between views in the same place (use liquid-glass/tabs)"
+              "Search fields with a default magnifier icon and clear button (use liquid-glass/search-field)",
+              "Text fields that filter a selectable list of items (use liquid-glass/combobox)"
+            ],
+            "composition": [
+              "Place inside liquid-glass/modal to inherit its control size",
+              "Pair with liquid-glass/button for inline submit actions"
             ]
           },
           "imports": {
             "react": {
               "package": "@monok-ui/liquid-glass",
-              "export": "Accordion",
-              "subpath": "./react/accordion",
+              "export": "Input",
+              "subpath": "./react/input",
               "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Accordion",
-              "subpath": "./vue/accordion",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Accordion",
-              "subpath": "./angular/accordion",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Accordion",
-              "subpath": "./react-native/accordion"
             }
           }
         },
         {
-          "name": "Breadcrumb",
+          "name": "Menu",
           "ai": {
-            "summary": "Path of links from the start of the site to the current page, with the middle folded away when it is long.",
+            "summary": "A button that opens a glass menu of actions in place, with arrow keys, Home/End, typeahead, icons, separators, disabled items, and destructive styling. Supports start or end alignment and requires an aria-label.",
             "useWhen": [
-              "Sites and apps with pages inside pages"
+              "Grouping secondary commands behind an ellipsis or icon button",
+              "Opening an action list on button click"
             ],
             "avoidWhen": [
-              "Steps of a task (use liquid-glass/stepper)"
+              "Menus opened by right-clicking an area (use liquid-glass/context-menu)",
+              "Selecting a persistent form value (use liquid-glass/select or liquid-glass/combobox)"
+            ],
+            "composition": [
+              "Keep outside overflow: hidden ancestors so the open menu is not clipped",
+              "Trigger liquid-glass/dialog when a destructive item needs confirmation"
             ]
           },
           "imports": {
             "react": {
               "package": "@monok-ui/liquid-glass",
-              "export": "Breadcrumb",
-              "subpath": "./react/breadcrumb",
+              "export": "Menu",
+              "subpath": "./react/menu",
               "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Breadcrumb",
-              "subpath": "./vue/breadcrumb",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Breadcrumb",
-              "subpath": "./angular/breadcrumb",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Breadcrumb",
-              "subpath": "./react-native/breadcrumb"
             }
           }
         },
         {
-          "name": "Pagination",
+          "name": "Modal",
           "ai": {
-            "summary": "Page numbers with previous and next, as buttons or as real links.",
+            "summary": "A centered modal glass panel built on the native dialog element with a top header bar, scrollable body, and footer. Works with title, action, and footer props or with ModalHeader, ModalTitle, ModalAction, ModalClose, ModalBody, and ModalFooter.",
             "useWhen": [
-              "Splitting a long list or a table into pages"
+              "Forms or multi-field panels displayed over the page",
+              "Overlays with content tall enough to scroll beneath a header"
             ],
             "avoidWhen": [
-              "Short lists that fit on one page"
+              "A single short question or confirmation (use liquid-glass/dialog)",
+              "Draggable panels sliding up from the bottom edge (use liquid-glass/sheet)"
+            ],
+            "composition": [
+              "Set size on liquid-glass/modal to size liquid-glass/button, liquid-glass/input, liquid-glass/select, liquid-glass/stepper, liquid-glass/segmented-control, and liquid-glass/combobox inside it",
+              "Use ModalClose or liquid-glass/button inside the footer"
             ]
           },
           "imports": {
             "react": {
               "package": "@monok-ui/liquid-glass",
-              "export": "Pagination",
-              "subpath": "./react/pagination",
+              "export": "Modal",
+              "subpath": "./react/modal",
               "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Pagination",
-              "subpath": "./vue/pagination",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Pagination",
-              "subpath": "./angular/pagination",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Pagination",
-              "subpath": "./react-native/pagination"
             }
           }
         },
         {
-          "name": "Stepper",
+          "name": "Progress",
           "ai": {
-            "summary": "Progress through the steps of a longer task: which are done, which is current and which are still to come.",
+            "summary": "A horizontal progressbar that fills from 0 to max (default 1). Leave value unset for an indeterminate moving bar.",
             "useWhen": [
-              "Checkout, onboarding and other tasks that are split into steps"
+              "Showing completion for uploads, downloads, or multi-step work",
+              "Showing a horizontal indeterminate bar when total progress is unknown"
             ],
             "avoidWhen": [
-              "Progress in percent (use liquid-glass/progress)"
+              "Compact spinning indicators for work of unknown length (use liquid-glass/spinner)",
+              "Busy state inside a button (use the loading prop on liquid-glass/button)"
+            ],
+            "composition": [
+              "Place inside liquid-glass/glass surfaces or liquid-glass/modal bodies with an aria-label"
             ]
           },
           "imports": {
             "react": {
               "package": "@monok-ui/liquid-glass",
-              "export": "Stepper",
-              "subpath": "./react/stepper",
+              "export": "Progress",
+              "subpath": "./react/progress",
               "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Stepper",
-              "subpath": "./vue/stepper",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Stepper",
-              "subpath": "./angular/stepper",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Stepper",
-              "subpath": "./react-native/stepper"
             }
           }
         },
         {
-          "name": "Table",
+          "name": "RadioGroup",
           "ai": {
-            "summary": "Rows and columns with sorting, selection, and states for loading and no rows.",
+            "summary": "A group of native radio inputs for picking one option from a few visible choices. Supports vertical or horizontal orientation, disabled items, form submission with name, and controlled or uncontrolled value.",
             "useWhen": [
-              "Comparing items by the same properties"
+              "Choosing one option from a small list where every choice stays visible",
+              "Forms needing native arrow-key selection and form submission"
             ],
             "avoidWhen": [
-              "A list with one property per item",
-              "Thousands of rows at once, because it has no virtual scrolling"
+              "2 to 5 compact options placed side by side on a track (use liquid-glass/segmented-control)",
+              "Long lists that should stay collapsed (use liquid-glass/select or liquid-glass/combobox)"
+            ],
+            "composition": [
+              "Place inside liquid-glass/modal or liquid-glass/sheet settings forms",
+              "Pair with liquid-glass/checkbox for related multi-select options"
             ]
           },
           "imports": {
             "react": {
               "package": "@monok-ui/liquid-glass",
-              "export": "Table",
-              "subpath": "./react/table",
+              "export": "RadioGroup",
+              "subpath": "./react/radio-group",
               "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Table",
-              "subpath": "./vue/table",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Table",
-              "subpath": "./angular/table",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Table",
-              "subpath": "./react-native/table"
             }
           }
         },
         {
-          "name": "Toolbar",
+          "name": "ScrollArea",
           "ai": {
-            "summary": "Buttons in groups that float over the page, with room between the groups.",
+            "summary": "A scrollable container whose content blurs and fades behind bars placed over its top or bottom edges. Pass overlapping bar heights using the bar and foot props.",
             "useWhen": [
-              "Actions on what is on screen, such as undo or share"
+              "Content scrolling beneath a positioned liquid-glass/toolbar",
+              "Sidebar lists scrolling between a header and footer"
             ],
             "avoidWhen": [
-              "Moving between the main pages. Use a tab bar"
+              "Modal body content, which already scrolls beneath its header inside liquid-glass/modal"
+            ],
+            "composition": [
+              "Pair with liquid-glass/toolbar placed over the top edge by passing its height to bar",
+              "Wrap SidebarContent inside liquid-glass/sidebar with bar and foot depths"
             ]
           },
           "imports": {
             "react": {
               "package": "@monok-ui/liquid-glass",
-              "export": "Toolbar",
-              "subpath": "./react/toolbar",
+              "export": "ScrollArea",
+              "subpath": "./react/scroll-area",
               "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Toolbar",
-              "subpath": "./vue/toolbar",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Toolbar",
-              "subpath": "./angular/toolbar",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Toolbar",
-              "subpath": "./react-native/toolbar"
-            }
-          }
-        },
-        {
-          "name": "NavigationBar",
-          "ai": {
-            "summary": "The top of a page: its title, a way back and a few actions. A large title moves into the bar on scroll.",
-            "useWhen": [
-              "Every page of an app that has pages below others"
-            ],
-            "avoidWhen": [
-              "A page that has the header of a website"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "NavigationBar",
-              "subpath": "./react/navigation-bar",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "NavigationBar",
-              "subpath": "./vue/navigation-bar",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "NavigationBar",
-              "subpath": "./angular/navigation-bar",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "NavigationBar",
-              "subpath": "./react-native/navigation-bar"
-            }
-          }
-        },
-        {
-          "name": "TabBar",
-          "ai": {
-            "summary": "Three to five main places of an app, with icons, counts and a button of its own beside it.",
-            "useWhen": [
-              "The main pages of an app on a phone"
-            ],
-            "avoidWhen": [
-              "Switching between views on one page. Use tabs",
-              "More than five places. Use a sidebar"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "TabBar",
-              "subpath": "./react/tab-bar",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "TabBar",
-              "subpath": "./vue/tab-bar",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "TabBar",
-              "subpath": "./angular/tab-bar",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "TabBar",
-              "subpath": "./react-native/tab-bar"
             }
           }
         },
         {
           "name": "SearchField",
           "ai": {
-            "summary": "A search field with a clear button, and Cancel while it is in use.",
+            "summary": "A search Input with a default magnifier icon, \"Search\" placeholder, and a clear button that appears once text is entered unless clearable is false. Accepts every Input prop except type.",
             "useWhen": [
-              "Searching a page or a list"
+              "Search boxes in toolbars, sidebars, or list headers",
+              "Search inputs with a trailing key hint that shows while empty"
             ],
             "avoidWhen": [
-              "Choosing from known options. Use a combobox"
+              "General single-line text fields such as names or emails (use liquid-glass/input)",
+              "Filtering and choosing an option from a dropdown list (use liquid-glass/combobox)"
+            ],
+            "composition": [
+              "Place inside liquid-glass/toolbar entries or liquid-glass/sidebar headers",
+              "Use to filter items displayed inside liquid-glass/scroll-area"
             ]
           },
           "imports": {
@@ -1733,72 +424,101 @@
               "export": "SearchField",
               "subpath": "./react/search-field",
               "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "SearchField",
-              "subpath": "./vue/search-field",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "SearchField",
-              "subpath": "./angular/search-field",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "SearchField",
-              "subpath": "./react-native/search-field"
             }
           }
         },
         {
-          "name": "List",
+          "name": "SegmentedControl",
           "ai": {
-            "summary": "Rows on a card with icons, values, links and controls, as in the settings of a phone.",
+            "summary": "A row of mutually exclusive options on a track with a thumb that slides between choices and lifts into a lens while held or dragged. Uses radiogroup semantics, supports arrow and Home/End keys, and accepts size.",
             "useWhen": [
-              "Settings, menus of pages, and short lists of things"
+              "Picking one of a few compact options placed side by side",
+              "Switching inline modes or ranges inside a toolbar or form"
             ],
             "avoidWhen": [
-              "Comparing items by several properties. Use a table"
+              "Primary navigation with optional icons or route links (use liquid-glass/tab-bar)",
+              "Stacked vertical choices with native form submission (use liquid-glass/radio-group)"
+            ],
+            "composition": [
+              "Place inside liquid-glass/toolbar entries or liquid-glass/modal to inherit control size"
             ]
           },
           "imports": {
             "react": {
               "package": "@monok-ui/liquid-glass",
-              "export": "List",
-              "subpath": "./react/list",
+              "export": "SegmentedControl",
+              "subpath": "./react/segmented-control",
               "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
+            }
+          }
+        },
+        {
+          "name": "Select",
+          "ai": {
+            "summary": "A glass button wrapping the browser's select element to choose one item from a list. Labels, keyboard handling, system pickers, and form reset behavior work natively.",
+            "useWhen": [
+              "Compact single-choice fields where the native list picker fits",
+              "Forms needing standard select submission and disabled options"
+            ],
+            "avoidWhen": [
+              "Large lists where typing to filter is faster (use liquid-glass/combobox)",
+              "2 to 5 options that should stay visible side by side (use liquid-glass/segmented-control)"
+            ],
+            "composition": [
+              "Place inside liquid-glass/modal to inherit its control size",
+              "Pair with liquid-glass/input and liquid-glass/button in form layouts"
+            ]
+          },
+          "imports": {
+            "react": {
               "package": "@monok-ui/liquid-glass",
-              "export": "List",
-              "subpath": "./vue/list",
+              "export": "Select",
+              "subpath": "./react/select",
               "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
+            }
+          }
+        },
+        {
+          "name": "Sheet",
+          "ai": {
+            "summary": "A modal glass panel built on the native dialog element that slides up from the bottom edge and can be dragged between snap points or down to close. Supports a grabber handle, optional title bar, close button, corner action, fadeFromIndex, and fullWidth layout.",
+            "useWhen": [
+              "Bottom-edge panels with one or more resting heights",
+              "Overlays with drag-to-dismiss and scrollable content"
+            ],
+            "avoidWhen": [
+              "Centered forms or panels (use liquid-glass/modal)",
+              "Short alerts or single questions (use liquid-glass/dialog)"
+            ],
+            "composition": [
+              "Put a liquid-glass/button in the action prop for tasks like Done",
+              "Place liquid-glass/switch, liquid-glass/slider, or liquid-glass/radio-group controls inside the body"
+            ]
+          },
+          "imports": {
+            "react": {
               "package": "@monok-ui/liquid-glass",
-              "export": "List",
-              "subpath": "./angular/list",
+              "export": "Sheet",
+              "subpath": "./react/sheet",
               "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "List",
-              "subpath": "./react-native/list"
             }
           }
         },
         {
           "name": "Sidebar",
           "ai": {
-            "summary": "Places of an app in groups that fold, beside the page. On a small screen it lies over the page.",
+            "summary": "A collapsible glass navigation column built from parts inside SidebarProvider alongside SidebarInset. Supports offcanvas, icon-rail, or fixed modes, narrow-width overlay behavior, keyboard shortcut toggling, active row tracking, collapsible groups and submenus, and arrow-key navigation.",
             "useWhen": [
-              "Apps with many places, on tablets and computers"
+              "Side navigation beside a main content area",
+              "Collapsible layouts that overlay content below a breakpoint width"
             ],
             "avoidWhen": [
-              "Three to five places on a phone. Use a tab bar"
+              "Compact horizontal navigation across a few destinations (use liquid-glass/tab-bar)",
+              "Single-row action bars across the top of a window (use liquid-glass/toolbar)"
+            ],
+            "composition": [
+              "Wrap SidebarContent in liquid-glass/scroll-area to blur scrolling items under headers and footers",
+              "Place liquid-glass/search-field inside SidebarHeader and pair the inset with liquid-glass/toolbar"
             ]
           },
           "imports": {
@@ -1807,658 +527,155 @@
               "export": "Sidebar",
               "subpath": "./react/sidebar",
               "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Sidebar",
-              "subpath": "./vue/sidebar",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Sidebar",
-              "subpath": "./angular/sidebar",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Sidebar",
-              "subpath": "./react-native/sidebar"
             }
           }
         },
         {
-          "name": "ScrollEdge",
+          "name": "Slider",
           "ai": {
-            "summary": "Softens what scrolls under a floating bar, more and more towards the edge.",
+            "summary": "A numeric range control built on the browser's range input whose thumb lifts into a lens that magnifies the track while held. Supports controlled or uncontrolled value, min, max, and step.",
             "useWhen": [
-              "A bar that floats over a scrolling page"
+              "Adjusting continuous values such as volume or level",
+              "Controls where dragging along a track works better than clicking steps"
             ],
             "avoidWhen": [
-              "Bars with a background of their own"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "ScrollEdge",
-              "subpath": "./react/scroll-edge",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "ScrollEdge",
-              "subpath": "./vue/scroll-edge",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "ScrollEdge",
-              "subpath": "./angular/scroll-edge",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "ScrollEdge",
-              "subpath": "./react-native/scroll-edge"
-            }
-          }
-        },
-        {
-          "name": "Chip",
-          "ai": {
-            "summary": "A small pill for a filter, a tag or a chosen contact. It can be switched on, or removed.",
-            "useWhen": [
-              "Filters above a list",
-              "Things the user has picked"
-            ],
-            "avoidWhen": [
-              "Status text. Use a badge"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Chip",
-              "subpath": "./react/chip",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Chip",
-              "subpath": "./vue/chip",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Chip",
-              "subpath": "./angular/chip",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Chip",
-              "subpath": "./react-native/chip"
-            }
-          }
-        },
-        {
-          "name": "SwipeActions",
-          "ai": {
-            "summary": "Actions beside a row that show when it is swiped, or reached with the keyboard.",
-            "useWhen": [
-              "Quick actions on the rows of a list, such as delete or pin"
-            ],
-            "avoidWhen": [
-              "Actions that nobody would look for. Offer them in a menu too"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "SwipeActions",
-              "subpath": "./react/swipe-actions",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "SwipeActions",
-              "subpath": "./vue/swipe-actions",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "SwipeActions",
-              "subpath": "./angular/swipe-actions",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "SwipeActions",
-              "subpath": "./react-native/swipe-actions"
-            }
-          }
-        },
-        {
-          "name": "PageControl",
-          "ai": {
-            "summary": "Dots that show which of a few swiped pages is on screen.",
-            "useWhen": [
-              "Two to about ten pages side by side"
-            ],
-            "avoidWhen": [
-              "Pages of a long list. Use a pagination"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "PageControl",
-              "subpath": "./react/page-control",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "PageControl",
-              "subpath": "./vue/page-control",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "PageControl",
-              "subpath": "./angular/page-control",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "PageControl",
-              "subpath": "./react-native/page-control"
-            }
-          }
-        },
-        {
-          "name": "PullToRefresh",
-          "ai": {
-            "summary": "Loads a scrolling area again when it is pulled down at the top.",
-            "useWhen": [
-              "Feeds and inboxes on a phone"
-            ],
-            "avoidWhen": [
-              "Content that never changes"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "PullToRefresh",
-              "subpath": "./react/pull-to-refresh",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "PullToRefresh",
-              "subpath": "./vue/pull-to-refresh",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "PullToRefresh",
-              "subpath": "./angular/pull-to-refresh",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "PullToRefresh",
-              "subpath": "./react-native/pull-to-refresh"
-            }
-          }
-        },
-        {
-          "name": "Notification",
-          "ai": {
-            "summary": "A banner from the top with an icon, a title, a text and the time. It can be pressed or swiped away.",
-            "useWhen": [
-              "News from elsewhere in the app, such as a message"
-            ],
-            "avoidWhen": [
-              "The result of what the user just did. Use a toast"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Notification",
-              "subpath": "./react/notification",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Notification",
-              "subpath": "./vue/notification",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Notification",
-              "subpath": "./angular/notification",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Notification",
-              "subpath": "./react-native/notification"
-            }
-          }
-        },
-        {
-          "name": "Fab",
-          "ai": {
-            "summary": "Floating action button that can show its label, or open more actions above it.",
-            "useWhen": [
-              "The one main action of a screen, always in reach"
-            ],
-            "avoidWhen": [
-              "Several equal actions. Use a toolbar"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Fab",
-              "subpath": "./react/fab",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Fab",
-              "subpath": "./vue/fab",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Fab",
-              "subpath": "./angular/fab",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Fab",
-              "subpath": "./react-native/fab"
-            }
-          }
-        },
-        {
-          "name": "Tip",
-          "ai": {
-            "summary": "Short hint that points at an element or sits in the page, with an optional icon and actions.",
-            "useWhen": [
-              "Introducing a new or hidden feature once"
-            ],
-            "avoidWhen": [
-              "Text on hover. Use a tooltip"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Tip",
-              "subpath": "./react/tip",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Tip",
-              "subpath": "./vue/tip",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Tip",
-              "subpath": "./angular/tip",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "Tip",
-              "subpath": "./react-native/tip"
-            }
-          }
-        },
-        {
-          "name": "EditMenu",
-          "ai": {
-            "summary": "Bar of actions above selected text. What does not fit moves into a menu.",
-            "useWhen": [
-              "Actions on selected text, such as copy or highlight"
-            ],
-            "avoidWhen": [
-              "Actions on a whole item. Use a context menu"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "EditMenu",
-              "subpath": "./react/edit-menu",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "EditMenu",
-              "subpath": "./vue/edit-menu",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "EditMenu",
-              "subpath": "./angular/edit-menu",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "EditMenu",
-              "subpath": "./react-native/edit-menu"
-            }
-          }
-        },
-        {
-          "name": "ListIndex",
-          "ai": {
-            "summary": "Letters at the edge of a long list that jump to a section when a finger slides over them.",
-            "useWhen": [
-              "Long sorted lists, such as contacts"
-            ],
-            "avoidWhen": [
-              "Filtering a list. Use a search field"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "ListIndex",
-              "subpath": "./react/list-index",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "ListIndex",
-              "subpath": "./vue/list-index",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "ListIndex",
-              "subpath": "./angular/list-index",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "ListIndex",
-              "subpath": "./react-native/list-index"
-            }
-          }
-        },
-        {
-          "name": "WheelPicker",
-          "ai": {
-            "summary": "Columns that turn like a wheel, for values such as a weight or a unit.",
-            "useWhen": [
-              "A few short, ordered sets of values on a phone"
-            ],
-            "avoidWhen": [
-              "Long or unordered lists. Use a select"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "WheelPicker",
-              "subpath": "./react/wheel-picker",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "WheelPicker",
-              "subpath": "./vue/wheel-picker",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "WheelPicker",
-              "subpath": "./angular/wheel-picker",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "WheelPicker",
-              "subpath": "./react-native/wheel-picker"
-            }
-          }
-        },
-        {
-          "name": "WheelDatePicker",
-          "ai": {
-            "summary": "A date, a time or both on wheels, in the order and the words of the user's language.",
-            "useWhen": [
-              "A date far away, such as a birthday",
-              "A time of day"
-            ],
-            "avoidWhen": [
-              "A date near today. Use a date picker with a calendar"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "WheelDatePicker",
-              "subpath": "./react/wheel-date-picker",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "WheelDatePicker",
-              "subpath": "./vue/wheel-date-picker",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "WheelDatePicker",
-              "subpath": "./angular/wheel-date-picker",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "WheelDatePicker",
-              "subpath": "./react-native/wheel-date-picker"
-            }
-          }
-        },
-        {
-          "name": "MessageList",
-          "ai": {
-            "summary": "A chat in bubbles that groups messages by sender and stays at the newest one.",
-            "useWhen": [
-              "Chats between people, or with an assistant"
-            ],
-            "avoidWhen": [
-              "Comments under an article. Use a list"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "MessageList",
-              "subpath": "./react/message-list",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "MessageList",
-              "subpath": "./vue/message-list",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "MessageList",
-              "subpath": "./angular/message-list",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "MessageList",
-              "subpath": "./react-native/message-list"
-            }
-          }
-        },
-        {
-          "name": "MessageBar",
-          "ai": {
-            "summary": "The field under a chat. It grows with its text and shows a send button.",
-            "useWhen": [
-              "Writing in a chat"
-            ],
-            "avoidWhen": [
-              "Longer texts. Use a textarea"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "MessageBar",
-              "subpath": "./react/message-bar",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "MessageBar",
-              "subpath": "./vue/message-bar",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "MessageBar",
-              "subpath": "./angular/message-bar",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "MessageBar",
-              "subpath": "./react-native/message-bar"
-            }
-          }
-        },
-        {
-          "name": "ReorderList",
-          "ai": {
-            "summary": "Rows that are put into another order by dragging or with the keyboard.",
-            "useWhen": [
-              "A short list whose order the user decides"
-            ],
-            "avoidWhen": [
-              "Long lists. Offer sorting"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "ReorderList",
-              "subpath": "./react/reorder-list",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "ReorderList",
-              "subpath": "./vue/reorder-list",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "ReorderList",
-              "subpath": "./angular/reorder-list",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "ReorderList",
-              "subpath": "./react-native/reorder-list"
-            }
-          }
-        },
-        {
-          "name": "ColorWell",
-          "ai": {
-            "summary": "A round swatch that opens a choice of colors, and the color picker of the system.",
-            "useWhen": [
-              "One color as part of a form"
-            ],
-            "avoidWhen": [
-              "A full color editor"
-            ]
-          },
-          "imports": {
-            "react": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "ColorWell",
-              "subpath": "./react/color-well",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "ColorWell",
-              "subpath": "./vue/color-well",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "ColorWell",
-              "subpath": "./angular/color-well",
-              "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
-              "package": "@monok-ui/liquid-glass",
-              "export": "ColorWell",
-              "subpath": "./react-native/color-well"
-            }
-          }
-        },
-        {
-          "name": "ActionSheet",
-          "ai": {
-            "summary": "A choice from the bottom of the screen, or a question with its answers.",
-            "useWhen": [
-              "A short list of actions for the thing at hand, with the system sheet on React Native through @monok/native-services if the app wants it"
-            ],
-            "avoidWhen": [
-              "Desktop anchored contextual menus next to a trigger button (use liquid-glass/dropdown-menu)",
-              "Arbitrary custom forms or children (use liquid-glass/sheet)"
+              "Incrementing or decrementing exact counts one step at a time (use liquid-glass/stepper)"
             ],
             "composition": [
-              "Use @monok/native-services on React Native to show the sheet of the system instead"
+              "Place inside liquid-glass/sheet or liquid-glass/modal control rows with an aria-label"
             ]
           },
           "imports": {
             "react": {
               "package": "@monok-ui/liquid-glass",
-              "export": "ActionSheet",
-              "subpath": "./react/action-sheet",
+              "export": "Slider",
+              "subpath": "./react/slider",
               "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "vue": {
+            }
+          }
+        },
+        {
+          "name": "Spinner",
+          "ai": {
+            "summary": "An eight-spoke progressbar indicator that lights each spoke in turn while work of unknown length runs. Offers sm (16 px), md (20 px), and lg (32 px) sizes and defaults its aria-label to \"Loading\".",
+            "useWhen": [
+              "Indicating ongoing loading when total progress is unknown",
+              "Compact inline or centered waiting indicators"
+            ],
+            "avoidWhen": [
+              "Busy feedback inside a button (use the loading prop on liquid-glass/button)",
+              "Known or bar-shaped progress indicators (use liquid-glass/progress)"
+            ],
+            "composition": [
+              "Render inside liquid-glass/glass surfaces, liquid-glass/modal bodies, or liquid-glass/sheet content while data loads"
+            ]
+          },
+          "imports": {
+            "react": {
               "package": "@monok-ui/liquid-glass",
-              "export": "ActionSheet",
-              "subpath": "./vue/action-sheet",
+              "export": "Spinner",
+              "subpath": "./react/spinner",
               "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "angular": {
+            }
+          }
+        },
+        {
+          "name": "Stepper",
+          "ai": {
+            "summary": "Two buttons on one piece of glass that step a number down or up, with press-and-hold repeat and decimal rounding. Shows no number itself, includes a live output for assistive technology, and submits a hidden input when name is set.",
+            "useWhen": [
+              "Adjusting exact counts or small increments such as copies or quantities",
+              "Forms needing step buttons without a range track"
+            ],
+            "avoidWhen": [
+              "Adjusting a value continuously along a range (use liquid-glass/slider)"
+            ],
+            "composition": [
+              "Display the current numeric value beside it and place inside liquid-glass/modal to inherit control size"
+            ]
+          },
+          "imports": {
+            "react": {
               "package": "@monok-ui/liquid-glass",
-              "export": "ActionSheet",
-              "subpath": "./angular/action-sheet",
+              "export": "Stepper",
+              "subpath": "./react/stepper",
               "styles": "@monok-ui/liquid-glass/styles.css"
-            },
-            "react-native": {
+            }
+          }
+        },
+        {
+          "name": "Switch",
+          "ai": {
+            "summary": "A toggle button with role=\"switch\" whose thumb springs across its track, follows drags, and lifts into a lens while held. Supports controlled or uncontrolled checked state.",
+            "useWhen": [
+              "Immediate binary on or off settings in preference rows",
+              "Toggles that support both tapping and dragging the thumb"
+            ],
+            "avoidWhen": [
+              "Multi-option selections or form agreements requiring an explicit submit (use liquid-glass/checkbox)",
+              "Choosing one option from several choices (use liquid-glass/radio-group or liquid-glass/segmented-control)"
+            ],
+            "composition": [
+              "Place beside labels inside liquid-glass/sheet, liquid-glass/modal, or liquid-glass/glass panels"
+            ]
+          },
+          "imports": {
+            "react": {
               "package": "@monok-ui/liquid-glass",
-              "export": "ActionSheet",
-              "subpath": "./react-native/action-sheet"
+              "export": "Switch",
+              "subpath": "./react/switch",
+              "styles": "@monok-ui/liquid-glass/styles.css"
+            }
+          }
+        },
+        {
+          "name": "TabBar",
+          "ai": {
+            "summary": "A row of tabs on glass whose selection springs between items, follows drags, and lifts into a lens while held. When every item has href, items render as links through the link prop and the role switches from tablist to navigation.",
+            "useWhen": [
+              "Primary section navigation with optional icons above labels",
+              "Tab navigation backed by router links using href and link"
+            ],
+            "avoidWhen": [
+              "Picking a compact value or mode inline without navigation (use liquid-glass/segmented-control)",
+              "Deep or collapsible multi-group navigation (use liquid-glass/sidebar)"
+            ],
+            "composition": [
+              "Place over content inside liquid-glass/scroll-area with foot set to the bar height"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/liquid-glass",
+              "export": "TabBar",
+              "subpath": "./react/tab-bar",
+              "styles": "@monok-ui/liquid-glass/styles.css"
+            }
+          }
+        },
+        {
+          "name": "Toolbar",
+          "ai": {
+            "summary": "A horizontal toolbar that groups button arrays onto shared glass pieces, supports \"spacer\" entries to push trailing items to the far end, and accepts elements such as ToolbarTitle. Arrow keys and Home/End move between buttons, and icon buttons use label as aria-label and native title.",
+            "useWhen": [
+              "Action bars across the top of a window or content pane",
+              "Grouping related icon buttons, links, pressed toggles, and a window title in one row"
+            ],
+            "avoidWhen": [
+              "Primary section switching with a sliding selection lens (use liquid-glass/tab-bar)",
+              "Collapsible vertical navigation lists (use liquid-glass/sidebar)"
+            ],
+            "composition": [
+              "Place liquid-glass/search-field, liquid-glass/segmented-control, or ToolbarTitle directly in items",
+              "Lay over liquid-glass/scroll-area with bar set to the toolbar height"
+            ]
+          },
+          "imports": {
+            "react": {
+              "package": "@monok-ui/liquid-glass",
+              "export": "Toolbar",
+              "subpath": "./react/toolbar",
+              "styles": "@monok-ui/liquid-glass/styles.css"
             }
           }
         }

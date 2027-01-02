@@ -1,205 +1,904 @@
-@layer monok.components {
-  /* A column of glass that floats beside the page. */
-    .mk-glass-sidebar {
-      --mk-glass-sidebar-width: 260px;
-      position: relative;
-      display: flex;
-      box-sizing: border-box;
-      min-block-size: 100%;
-      font-family: var(--mk-glass-font-sans);
+/* A sidebar is a column of glass that floats beside a window's content, as
+   on macOS and iPadOS: rows 30px high under small headings, the open one on
+   a rounded fill. Its wrapper lays it out beside the content, and is what a
+   page sizes: as tall as the window unless it's told otherwise. */
+.mk-glass-sidebar-wrapper {
+  --mk-glass-sidebar-inset: 8px;
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100svh;
+}
 
-      &[data-side="end"] {
-        flex-direction: row-reverse;
-      }
-    }
-    .mk-glass-sidebar-scrim {
-      display: none;
-    }
-    .mk-glass-sidebar-panel {
-      position: sticky;
-      inset-block-start: 8px;
-      display: flex;
-      flex: none;
-      flex-direction: column;
-      box-sizing: border-box;
-      inline-size: var(--mk-glass-sidebar-width);
-      block-size: calc(var(--mk-glass-sidebar-height, 100dvh) - 16px);
-      margin: 8px;
-      overflow: hidden;
-      border-radius: var(--mk-glass-radius-card);
-      outline: none;
-      transition:
-        margin 450ms var(--mk-glass-ease-sheet),
-        visibility 0s;
-    }
-    .mk-glass-sidebar[data-state="closed"] > .mk-glass-sidebar-panel {
-      margin-inline-start: calc(-1 * var(--mk-glass-sidebar-width) - 8px);
-      visibility: hidden;
-      transition-delay: 0s, 450ms;
-    }
-    .mk-glass-sidebar[data-side="end"][data-state="closed"] > .mk-glass-sidebar-panel {
-      margin-inline: 8px calc(-1 * var(--mk-glass-sidebar-width) - 8px);
-    }
-    :is(.mk-glass-sidebar-header, .mk-glass-sidebar-footer) {
-      flex: none;
-      padding: 12px;
-    }
-    .mk-glass-sidebar-content {
-      flex: 1;
-      min-block-size: 0;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      padding: 8px;
-    }
-    .mk-glass-sidebar-group + .mk-glass-sidebar-group {
-      margin-block-start: 12px;
-    }
-    :is(.mk-glass-sidebar-group-label, .mk-glass-sidebar-group-trigger) {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-sizing: border-box;
-      inline-size: 100%;
-      min-block-size: 28px;
-      padding: 0 10px;
-      border: 0;
-      border-radius: 8px;
-      background: transparent;
-      color: var(--mk-glass-fg-secondary);
-      font: 600 12px/16px var(--mk-glass-font-sans);
-      text-align: start;
-    }
-    .mk-glass-sidebar-group-trigger {
-      cursor: pointer;
-    }
-    .mk-glass-sidebar-chevron {
-      display: grid;
-      transition: rotate 250ms var(--mk-glass-ease-optical);
+.mk-glass-sidebar-inset {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
 
-      &:dir(rtl) {
-        scale: -1 1;
-      }
-    }
-    .mk-glass-sidebar-group-trigger[aria-expanded="true"] > .mk-glass-sidebar-chevron {
-      rotate: 90deg;
+/* As in Weather and Music on macOS 26, the panel floats over the content,
+   which runs on under it and keeps its own edge clear of the panel; the
+   panel slides off the leading edge while the content takes the room back.
+   Timings are traced from Weather: closing drops away fast and settles
+   (330 ms), opening eases out on a critically damped spring (450 ms). */
+@property --mk-glass-sidebar-trigger-room {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
 
-      &:dir(rtl) {
-        rotate: -90deg;
-      }
-    }
-    .mk-glass-sidebar-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
+.mk-glass-sidebar-wrapper,
+.mk-glass-sidebar {
+  --mk-glass-sidebar-open: 450ms cubic-bezier(0.25, 0.8, 0.3, 1);
+  --mk-glass-sidebar-close: 330ms cubic-bezier(0.15, 0.75, 0.25, 1);
+  --mk-glass-sidebar-ease: var(--mk-glass-sidebar-open);
+  --mk-glass-sidebar-room: calc(var(--mk-glass-sidebar-width, 240px) + var(--mk-glass-sidebar-inset, 0px));
+}
 
-      &[hidden] {
-        display: none;
-      }
-    }
-    .mk-glass-sidebar-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      box-sizing: border-box;
-      inline-size: 100%;
-      min-block-size: 34px;
-      padding: 6px 10px;
-      border: 0;
-      border-radius: 14px;
-      background: transparent;
-      color: var(--mk-glass-fg-primary);
-      font: 400 15px/20px var(--mk-glass-font-sans);
-      text-align: start;
-      text-decoration: none;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
+.mk-glass-sidebar {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  width: calc(var(--mk-glass-sidebar-room) + 4px);
+  margin-inline-end: -4px;
+  padding: var(--mk-glass-sidebar-inset, 0px);
+  padding-inline-end: 4px;
+  overflow: clip;
+  transition:
+    width var(--mk-glass-sidebar-ease),
+    padding var(--mk-glass-sidebar-ease);
+}
 
-      &:active:not(:disabled, [aria-disabled="true"]), &[aria-current="page"] {
-        background: var(--mk-glass-row-active);
-      }
-      &[aria-current="page"] {
-        font-weight: 600;
-      }
-      &:is(:disabled, [aria-disabled="true"]) {
-        opacity: 0.45;
-        cursor: not-allowed;
-      }
-    }
-    :is(.mk-glass-sidebar-item, .mk-glass-sidebar-group-trigger):focus-visible {
-      outline: 2px solid var(--mk-glass-accent);
-      outline-offset: -2px;
-    }
-    .mk-glass-sidebar-icon {
-      display: grid;
-      flex: none;
-      place-items: center;
-      inline-size: 20px;
-      block-size: 20px;
-      color: var(--mk-glass-action-text);
-    }
-    .mk-glass-sidebar-label {
-      flex: 1;
-      min-inline-size: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .mk-glass-sidebar-badge {
-      flex: none;
-      color: var(--mk-glass-fg-secondary);
-      font-size: 13px;
-      font-variant-numeric: tabular-nums;
-    }
-    .mk-glass-sidebar-main {
-      flex: 1;
-      min-inline-size: 0;
-    }
-  @media (max-width: 767px) {
-      .mk-glass-sidebar-panel {
-        position: fixed;
-        inset: 0 auto 0 0;
-        z-index: 40;
-        block-size: auto;
-        max-inline-size: calc(100% - 16px);
-
-        &:dir(rtl) {
-          inset-inline: auto 0;
-        }
-      }
-      .mk-glass-sidebar[data-side="end"] > .mk-glass-sidebar-panel {
-        inset-inline: auto 0;
-
-        &:dir(rtl) {
-          inset-inline: 0 auto;
-        }
-      }
-      .mk-glass-sidebar[data-state="open"] > .mk-glass-sidebar-scrim {
-        position: fixed;
-        inset: 0;
-        z-index: 39;
-        display: block;
-        background: var(--mk-glass-backdrop);
-        animation: mk-glass-fade 250ms ease-out;
-      }
+@supports (transition-timing-function: linear(0, 1)) {
+  .mk-glass-sidebar-wrapper,
+  .mk-glass-sidebar {
+    --mk-glass-sidebar-open: 450ms
+      linear(0, 0.066, 0.203, 0.356, 0.497, 0.617, 0.714, 0.789, 0.847, 0.89, 0.922, 0.945, 0.962, 0.974, 0.982, 0.988, 0.992, 0.995, 0.998, 0.999, 1);
+    --mk-glass-sidebar-close: 330ms
+      linear(0, 0.148, 0.267, 0.385, 0.481, 0.578, 0.652, 0.726, 0.778, 0.83, 0.867, 0.896, 0.919, 0.941, 0.956, 0.967, 0.978, 0.985, 0.993, 1);
   }
-  @media (pointer: coarse) {
-    .mk-glass-sidebar-item {
-      min-block-size: 44px;
-      font-size: 17px;
-      line-height: 22px;
+}
+
+.mk-glass-sidebar[data-state="collapsed"] {
+  --mk-glass-sidebar-ease: var(--mk-glass-sidebar-close);
+}
+
+/* Down to its icons it keeps that much room, and opens to the whole of it. */
+.mk-glass-sidebar-wrapper:has(> .mk-glass-sidebar[data-state="collapsed"][data-collapsible="icon"]),
+.mk-glass-sidebar[data-state="collapsed"][data-collapsible="icon"] {
+  --mk-glass-sidebar-room: calc(var(--mk-glass-sidebar-width-icon, 50px) + var(--mk-glass-sidebar-inset, 0px));
+}
+
+.mk-glass-sidebar[data-side="end"] {
+  justify-content: flex-start;
+  margin-inline: -4px 0;
+  padding-inline: 4px var(--mk-glass-sidebar-inset, 0px);
+}
+
+.mk-glass-sidebar[data-state="collapsed"][data-collapsible="offcanvas"] {
+  width: 0;
+  margin-inline: 0;
+  padding-inline: 0;
+}
+
+.mk-glass-sidebar[data-state="collapsed"][data-collapsible="icon"] {
+  width: calc(var(--mk-glass-sidebar-width-icon, 50px) + var(--mk-glass-sidebar-inset, 0px) + 4px);
+}
+
+/* In a provider: over the content, which keeps clear of it. */
+.mk-glass-sidebar-wrapper > .mk-glass-sidebar:not([data-mobile]) {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 10;
+  width: calc(var(--mk-glass-sidebar-width, 240px) + var(--mk-glass-sidebar-inset, 0px) + 24px);
+  margin: 0;
+  padding: var(--mk-glass-sidebar-inset, 0px);
+  padding-inline-end: 24px;
+  justify-content: flex-start;
+  pointer-events: none;
+  transition: none;
+}
+
+.mk-glass-sidebar-wrapper > .mk-glass-sidebar[data-side="end"]:not([data-mobile]) {
+  inset-inline: auto 0;
+  justify-content: flex-end;
+  padding-inline: 24px var(--mk-glass-sidebar-inset, 0px);
+}
+
+.mk-glass-sidebar-wrapper > .mk-glass-sidebar:not([data-mobile]) > .mk-glass-sidebar-panel {
+  pointer-events: auto;
+}
+
+.mk-glass-sidebar-wrapper > .mk-glass-sidebar[data-state="collapsed"][data-collapsible="offcanvas"]:not([data-mobile]) > .mk-glass-sidebar-panel {
+  translate: calc(-100% - var(--mk-glass-sidebar-inset, 0px) - 1px) 0;
+}
+
+.mk-glass-sidebar-wrapper > .mk-glass-sidebar[data-side="end"][data-state="collapsed"][data-collapsible="offcanvas"]:not([data-mobile]) > .mk-glass-sidebar-panel,
+.mk-glass-sidebar-wrapper > .mk-glass-sidebar[data-state="collapsed"][data-collapsible="offcanvas"]:not([data-mobile]):dir(rtl) > .mk-glass-sidebar-panel {
+  translate: calc(100% + var(--mk-glass-sidebar-inset, 0px) + 1px) 0;
+}
+
+.mk-glass-sidebar-wrapper > .mk-glass-sidebar[data-side="end"][data-state="collapsed"][data-collapsible="offcanvas"]:not([data-mobile]):dir(rtl) > .mk-glass-sidebar-panel {
+  translate: calc(-100% - var(--mk-glass-sidebar-inset, 0px) - 1px) 0;
+}
+
+/* A trigger written in the sidebar is the window's own, and lies outside the
+   panel: it rides the panel's top corner as that slides away, and stops at the
+   content's corner once it gets there, so it's never gone and never jumps. */
+@property --mk-glass-sidebar-gone {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.mk-glass-sidebar-bar {
+  --mk-glass-sidebar-gone: 0;
+  --mk-glass-sidebar-span: var(--mk-glass-sidebar-width, 240px);
+  --mk-glass-sidebar-slide: calc(var(--mk-glass-sidebar-span) + var(--mk-glass-sidebar-inset, 0px) + 1px);
+  --mk-glass-sidebar-trigger-at: max(
+    var(--mk-glass-sidebar-trigger-offset, calc(var(--mk-glass-sidebar-inset, 0px) + 8px)),
+    calc(var(--mk-glass-sidebar-inset, 0px) + var(--mk-glass-sidebar-span) - 44px - var(--mk-glass-sidebar-gone) * var(--mk-glass-sidebar-slide))
+  );
+  position: absolute;
+  z-index: 1;
+  inset-block: calc(var(--mk-glass-sidebar-inset, 0px) + 8px);
+  inset-inline-start: var(--mk-glass-sidebar-trigger-at);
+  display: flex;
+  align-items: flex-start;
+  pointer-events: none;
+  transition: --mk-glass-sidebar-gone var(--mk-glass-sidebar-ease);
+}
+
+.mk-glass-sidebar[data-side="end"] > .mk-glass-sidebar-bar {
+  inset-inline: auto var(--mk-glass-sidebar-trigger-at);
+}
+
+.mk-glass-sidebar[data-mobile] > .mk-glass-sidebar-bar {
+  --mk-glass-sidebar-span: min(var(--mk-glass-sidebar-width-mobile, 280px), 100% - 2 * var(--mk-glass-sidebar-inset, 0px));
+  --mk-glass-sidebar-slide: calc(var(--mk-glass-sidebar-span) + var(--mk-glass-sidebar-inset, 0px));
+}
+
+.mk-glass-sidebar[data-state="collapsed"]:is([data-collapsible="offcanvas"], [data-mobile]) > .mk-glass-sidebar-bar {
+  --mk-glass-sidebar-gone: 1;
+}
+
+/* Down to its icons the panel keeps it, in the middle of the rail. */
+.mk-glass-sidebar[data-collapsible="icon"]:not([data-mobile]) > .mk-glass-sidebar-bar {
+  transition: inset var(--mk-glass-sidebar-ease);
+}
+
+.mk-glass-sidebar[data-state="collapsed"][data-collapsible="icon"]:not([data-mobile]) > .mk-glass-sidebar-bar {
+  inset-inline-start: calc(var(--mk-glass-sidebar-inset, 0px) + (var(--mk-glass-sidebar-width-icon, 50px) - 36px) / 2);
+}
+
+.mk-glass-sidebar[data-state="collapsed"][data-collapsible="icon"][data-side="end"]:not([data-mobile]) > .mk-glass-sidebar-bar {
+  inset-inline: auto calc(var(--mk-glass-sidebar-inset, 0px) + (var(--mk-glass-sidebar-width-icon, 50px) - 36px) / 2);
+}
+
+/* Down a page that scrolls under the panel, it stays in the panel's corner. */
+.mk-glass-sidebar-bar > .mk-glass-sidebar-trigger {
+  position: sticky;
+  top: calc(var(--mk-glass-sidebar-inset, 0px) + 8px);
+  width: 36px;
+  height: 36px;
+  pointer-events: auto;
+}
+
+/* It answers the pointer as a toolbar's button does: a little darker, at
+   once, and darker again while pressed. */
+.mk-glass-sidebar-trigger.mk-glass-button {
+  transition: none;
+}
+
+.mk-glass-sidebar-trigger.mk-glass-button:is(:active, [data-pressed]) {
+  background-color: var(--mk-glass-glass);
+  background-image: linear-gradient(var(--mk-glass-selection), var(--mk-glass-selection)), var(--mk-glass-rim, none);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mk-glass-sidebar-trigger.mk-glass-button:hover:not(:active, [data-pressed]) {
+    background-color: var(--mk-glass-glass);
+    background-image: linear-gradient(var(--mk-glass-hover), var(--mk-glass-hover)), var(--mk-glass-rim, none);
+  }
+}
+
+/* The room the trigger takes in the row it's written in. */
+.mk-glass-sidebar-trigger-slot {
+  flex: none;
+  align-self: flex-end;
+  width: 34px;
+  height: 34px;
+}
+
+/* What the content's leading edge keeps clear for it once the panel's gone:
+   whatever the panel's own room no longer covers. So what's padded by it
+   comes away with the content's edge and stops beside the trigger, as a
+   window's toolbar does beside its buttons on macOS, rather than easing
+   there on its own. --mk-glass-sidebar-away runs from 0 to 1 on the timing of the
+   content's edge. (On the wrapper: WebKit drops the content's border
+   transition if another runs on the same element.) Neither it nor the
+   edge worked out from it is handed down: what changes on every frame of
+   the slide would have everything in the wrapper styled again on each,
+   where the room for the trigger changes only over the slide's last 44px. */
+@property --mk-glass-sidebar-away {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --mk-glass-sidebar-edge {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.mk-glass-sidebar-wrapper {
+  --mk-glass-sidebar-away: 0;
+  --mk-glass-sidebar-trigger-room: 0px;
+  transition: --mk-glass-sidebar-away var(--mk-glass-sidebar-open);
+}
+
+.mk-glass-sidebar-wrapper:has(> .mk-glass-sidebar[data-state="collapsed"][data-collapsible="offcanvas"]:not([data-mobile])) {
+  --mk-glass-sidebar-away: 1;
+  transition: --mk-glass-sidebar-away var(--mk-glass-sidebar-close);
+}
+
+.mk-glass-sidebar-wrapper:has(> .mk-glass-sidebar[data-trigger][data-collapsible="offcanvas"]:not([data-mobile])) {
+  --mk-glass-sidebar-trigger-room: max(0px, 44px - var(--mk-glass-sidebar-room) * (1 - var(--mk-glass-sidebar-away)));
+}
+
+/* The content's edge is a border, which is drawn on whole pixels of the
+   screen, and never thinner than one: so is this, or what it pads would
+   shiver while it waits beside the trigger. */
+@supports (width: round(down, 1.5px, 1px)) {
+  .mk-glass-sidebar-wrapper:has(> .mk-glass-sidebar[data-trigger][data-collapsible="offcanvas"]:not([data-mobile])) {
+    --mk-glass-sidebar-pixel: 1px;
+    --mk-glass-sidebar-edge: calc(var(--mk-glass-sidebar-room) * (1 - var(--mk-glass-sidebar-away)));
+    --mk-glass-sidebar-trigger-room: max(
+      0px,
+      44px - max(round(down, var(--mk-glass-sidebar-edge), var(--mk-glass-sidebar-pixel)), min(var(--mk-glass-sidebar-pixel), var(--mk-glass-sidebar-edge) * 1000))
+    );
+  }
+
+  @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2dppx) {
+    .mk-glass-sidebar-wrapper:has(> .mk-glass-sidebar[data-trigger][data-collapsible="offcanvas"]:not([data-mobile])) {
+      --mk-glass-sidebar-pixel: 0.5px;
     }
   }
-  @media (prefers-reduced-motion: reduce) {
-    :is(.mk-glass-sidebar-panel, .mk-glass-sidebar-chevron) {
-      transition-duration: 0s;
-      transition-delay: 0s;
-    }
+}
+
+/* Over the content it takes none of its room, so the content stays put. */
+.mk-glass-sidebar-wrapper:has(> .mk-glass-sidebar[data-trigger][data-mobile]) {
+  --mk-glass-sidebar-trigger-room: 44px;
+}
+
+/* The content's own background runs under the panel: the room it keeps
+   clear is a transparent border, which leaves its padding to the page. */
+.mk-glass-sidebar-wrapper > .mk-glass-sidebar-inset {
+  border: 0 solid transparent;
+  transition: border-width var(--mk-glass-sidebar-ease);
+}
+
+/* Crossing the breakpoint as the window is resized, nothing slides. */
+.mk-glass-sidebar-wrapper[data-resizing],
+.mk-glass-sidebar-wrapper[data-resizing] > .mk-glass-sidebar,
+.mk-glass-sidebar-wrapper[data-resizing] > .mk-glass-sidebar > *,
+.mk-glass-sidebar-wrapper[data-resizing] > .mk-glass-sidebar-inset,
+.mk-glass-sidebar-wrapper[data-resizing] .mk-glass-sidebar-trigger > svg {
+  transition: none !important;
+  animation: none !important;
+}
+
+.mk-glass-sidebar-wrapper:has(> .mk-glass-sidebar[data-state="collapsed"]) > .mk-glass-sidebar-inset {
+  --mk-glass-sidebar-ease: var(--mk-glass-sidebar-close);
+}
+
+.mk-glass-sidebar-wrapper:has(> .mk-glass-sidebar:not([data-mobile], [data-side="end"])) > .mk-glass-sidebar-inset {
+  border-inline-start-width: var(--mk-glass-sidebar-room);
+}
+
+.mk-glass-sidebar-wrapper:has(> .mk-glass-sidebar[data-side="end"]:not([data-mobile])) > .mk-glass-sidebar-inset {
+  border-inline-end-width: var(--mk-glass-sidebar-room);
+}
+
+.mk-glass-sidebar-wrapper:has(> .mk-glass-sidebar[data-state="collapsed"][data-collapsible="offcanvas"]:not([data-mobile])) > .mk-glass-sidebar-inset {
+  border-inline-width: 0;
+}
+
+/* It stays in view down a page that scrolls under it. Its glass is a shade
+   darker than the window's, as a macOS sidebar's is: greyer than a white
+   window, and dimmer than a dark one. */
+.mk-glass-sidebar-panel.mk-glass-glass {
+  --mk-glass-blur: 16px;
+  background-color: var(--mk-glass-sidebar-glass);
+  position: sticky;
+  top: var(--mk-glass-sidebar-inset, 0px);
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: var(--mk-glass-sidebar-width, 240px);
+  max-height: calc(100svh - 2 * var(--mk-glass-sidebar-inset, 0px));
+  border-radius: var(--mk-glass-sidebar-radius, 16px);
+  color: var(--mk-glass-foreground);
+  font-size: 13px;
+  line-height: 1.25;
+  outline: none;
+  transition:
+    width var(--mk-glass-sidebar-ease),
+    translate var(--mk-glass-sidebar-ease),
+    visibility 0s;
+}
+
+.mk-glass-sidebar-wrapper > .mk-glass-sidebar > .mk-glass-sidebar-panel.mk-glass-glass {
+  align-self: flex-start;
+  height: 100%;
+}
+
+/* Out of reach of the keyboard and of assistive technology once it's gone. */
+.mk-glass-sidebar[data-state="collapsed"][data-collapsible="offcanvas"] .mk-glass-sidebar-panel {
+  visibility: hidden;
+  transition-delay: 0s, 0s, 330ms;
+}
+
+.mk-glass-sidebar[data-state="collapsed"][data-collapsible="icon"] .mk-glass-sidebar-panel {
+  width: var(--mk-glass-sidebar-width-icon, 50px);
+}
+
+/* Where there's no room beside the content it lies over it, with the content
+   dimmed behind it, and slides in from the edge. Closed, it keeps its size,
+   for the panel to slide out of. */
+.mk-glass-sidebar[data-mobile],
+.mk-glass-sidebar[data-mobile][data-state="collapsed"][data-collapsible] {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  justify-content: flex-start;
+  width: auto;
+  margin: 0;
+  padding: var(--mk-glass-sidebar-inset, 0px);
+  pointer-events: none;
+  transition: none;
+}
+
+.mk-glass-sidebar[data-mobile][data-side="end"],
+.mk-glass-sidebar[data-mobile][data-state="collapsed"][data-collapsible][data-side="end"] {
+  justify-content: flex-end;
+}
+
+.mk-glass-sidebar[data-mobile] .mk-glass-sidebar-panel.mk-glass-glass {
+  width: min(var(--mk-glass-sidebar-width-mobile, 280px), 100%);
+  pointer-events: auto;
+  transition:
+    translate var(--mk-glass-sidebar-ease),
+    visibility 0s;
+}
+
+.mk-glass-sidebar[data-mobile][data-state="collapsed"] .mk-glass-sidebar-panel.mk-glass-glass {
+  translate: calc(-100% - var(--mk-glass-sidebar-inset, 0px)) 0;
+  transition-delay: 0s, 350ms;
+}
+
+.mk-glass-sidebar[data-mobile][data-state="collapsed"][data-side="end"] .mk-glass-sidebar-panel.mk-glass-glass,
+.mk-glass-sidebar[data-mobile][data-state="collapsed"]:dir(rtl) .mk-glass-sidebar-panel.mk-glass-glass {
+  translate: calc(100% + var(--mk-glass-sidebar-inset, 0px)) 0;
+}
+
+.mk-glass-sidebar[data-mobile][data-state="collapsed"][data-side="end"]:dir(rtl) .mk-glass-sidebar-panel.mk-glass-glass {
+  translate: calc(-100% - var(--mk-glass-sidebar-inset, 0px)) 0;
+}
+
+.mk-glass-sidebar-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.2);
+  pointer-events: auto;
+  transition: opacity 300ms var(--mk-glass-ease);
+}
+
+.mk-glass-sidebar[data-state="collapsed"] .mk-glass-sidebar-scrim {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mk-glass-sidebar-header,
+.mk-glass-sidebar-footer {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+}
+
+.mk-glass-sidebar-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  padding: 10px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  /* Where scrollbars always show, a thumb on the glass: no track of the page's colour down the panel. */
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, currentColor 30%, transparent) transparent;
+}
+
+.mk-glass-sidebar-header + .mk-glass-sidebar-content {
+  padding-top: 0;
+}
+
+/* With a ScrollArea round its content that's given the header's depth as its
+   bar, the header lies over the list, as a window's toolbar does over what
+   scrolls under it: the rows start below it and soften as they pass up
+   behind it. The area scrolls, so the content inside it doesn't. */
+.mk-glass-sidebar-panel:has(> .mk-glass-scroll-area[data-bar]) > .mk-glass-sidebar-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+}
+
+/* Given the footer's depth as its foot, the footer lies over the list's end the same way. */
+.mk-glass-sidebar-panel:has(> .mk-glass-scroll-area[data-foot]) > .mk-glass-sidebar-footer {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+}
+
+.mk-glass-sidebar-panel > .mk-glass-scroll-area > .mk-glass-scroll-view > .mk-glass-sidebar-content {
+  flex: none;
+  overflow: visible;
+}
+
+.mk-glass-sidebar-panel > .mk-glass-scroll-area[data-bar] > .mk-glass-scroll-view > .mk-glass-sidebar-content {
+  padding-top: 0;
+}
+
+/* The panel doesn't clip what it holds round its corners either (see the sheet's, above). */
+.mk-glass-sidebar-panel > .mk-glass-scroll-area {
+  border-radius: inherit;
+}
+
+.mk-glass-sidebar-panel > .mk-glass-scroll-area > .mk-glass-scroll-edge {
+  overflow: hidden;
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+
+.mk-glass-sidebar-panel > .mk-glass-scroll-area > .mk-glass-scroll-edge[data-foot] {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
+
+/* WebKit fills a backdrop drawn inside glass that has a backdrop of its own
+   with that glass's tint once more, which would darken the header while rows
+   are under it. So where the blur is in layers of its own (WebKit), the
+   panel's glass is a layer under what it holds, not the panel itself. */
+.mk-glass-sidebar-panel.mk-glass-glass:has(> .mk-glass-scroll-area[data-soften="backdrop"]) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background-color: transparent;
+  background-image: none;
+}
+
+.mk-glass-sidebar-panel.mk-glass-glass:has(> .mk-glass-scroll-area[data-soften="backdrop"])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: var(--mk-glass-sidebar-glass);
+  background-image: var(--mk-glass-rim, none);
+  background-size: 100% 100%;
+  -webkit-backdrop-filter: blur(var(--mk-glass-blur, 2px)) var(--mk-glass-filter, var(--mk-glass-finish));
+  backdrop-filter: blur(var(--mk-glass-blur, 2px)) var(--mk-glass-filter, var(--mk-glass-finish));
+  pointer-events: none;
+}
+
+.mk-glass-sidebar-panel > .mk-glass-scroll-area > .mk-glass-scroller {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, currentColor 30%, transparent) transparent;
+}
+
+/* Their edges draw in with the panel going down to its icons. */
+.mk-glass-sidebar[data-collapsible="icon"] :is(.mk-glass-sidebar-header, .mk-glass-sidebar-footer, .mk-glass-sidebar-content) {
+  transition: padding var(--mk-glass-sidebar-ease);
+}
+
+.mk-glass-sidebar-separator {
+  flex: none;
+  height: 1px;
+  margin: 0 10px;
+  border: 0;
+  background: var(--mk-glass-separator);
+}
+
+.mk-glass-sidebar-group {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mk-glass-sidebar-group-label {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--mk-glass-muted);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: start;
+  white-space: nowrap;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    height var(--mk-glass-sidebar-ease),
+    opacity 200ms var(--mk-glass-ease);
+}
+
+.mk-glass-sidebar-group-label > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* What shows and hides rows: pointing along the row with them hidden, and
+   down with them shown. */
+.mk-glass-sidebar-chevron {
+  flex: none;
+  transition:
+    rotate 250ms cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 150ms var(--mk-glass-ease);
+}
+
+.mk-glass-sidebar-chevron:dir(rtl) {
+  scale: -1 1;
+}
+
+[aria-expanded="true"] > .mk-glass-sidebar-chevron {
+  rotate: 90deg;
+}
+
+[aria-expanded="true"] > .mk-glass-sidebar-chevron:dir(rtl) {
+  rotate: -90deg;
+}
+
+/* A group's chevron shows with the pointer or the keyboard on its heading,
+   as Finder's does; and always while its rows are hidden, or where there's
+   no pointer to bring it out. */
+@media (hover: hover) and (pointer: fine) {
+  .mk-glass-sidebar-group-label[aria-expanded="true"]:not(:hover, :focus-visible) > .mk-glass-sidebar-chevron {
+    opacity: 0;
   }
-  @media (forced-colors: active) {
-    .mk-glass-sidebar-item[aria-current="page"] {
-      background: Highlight;
-      color: HighlightText;
-      forced-color-adjust: none;
-    }
+}
+
+.mk-glass-sidebar-group-action,
+.mk-glass-sidebar-menu-action,
+.mk-glass-sidebar-menu-disclosure {
+  position: absolute;
+  inset-inline-end: 4px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--mk-glass-muted);
+  font: inherit;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mk-glass-sidebar-group-action {
+  top: 1px;
+}
+
+.mk-glass-sidebar-menu-action,
+.mk-glass-sidebar-menu-disclosure {
+  top: 4px;
+}
+
+.mk-glass-sidebar-group:has(> .mk-glass-sidebar-group-action) > .mk-glass-sidebar-group-label {
+  padding-inline-end: 30px;
+}
+
+.mk-glass-sidebar-group-action > svg,
+.mk-glass-sidebar-menu-action > svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mk-glass-sidebar-group-action:hover,
+  .mk-glass-sidebar-menu-action:hover,
+  .mk-glass-sidebar-menu-disclosure:hover,
+  button.mk-glass-sidebar-group-label:hover {
+    color: var(--mk-glass-foreground);
+  }
+
+  .mk-glass-sidebar-group-action:hover,
+  .mk-glass-sidebar-menu-action:hover,
+  .mk-glass-sidebar-menu-disclosure:hover {
+    background: var(--mk-glass-highlight);
+  }
+
+  .mk-glass-sidebar-menu-action[data-hover] {
+    opacity: 0;
+  }
+
+  .mk-glass-sidebar-menu-item:hover > .mk-glass-sidebar-menu-action[data-hover],
+  .mk-glass-sidebar-menu-item:focus-within > .mk-glass-sidebar-menu-action[data-hover],
+  .mk-glass-sidebar-menu-action[data-hover][aria-expanded="true"] {
+    opacity: 1;
+  }
+}
+
+/* Rows close by their height. Named twice over, as the lists are below. */
+.mk-glass-sidebar-collapse {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 350ms cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 250ms var(--mk-glass-ease),
+    visibility 0s;
+}
+
+.mk-glass-sidebar-collapse > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.mk-glass-sidebar-collapse[data-mk-glass-collapsed] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition-delay: 0s, 0s, 350ms;
+}
+
+/* Named twice over, so a page's own rules for lists don't indent, space or
+   mark its rows. */
+.mk-glass-sidebar-panel .mk-glass-sidebar-menu,
+.mk-glass-sidebar-panel .mk-glass-sidebar-menu-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mk-glass-sidebar-panel .mk-glass-sidebar-menu-item,
+.mk-glass-sidebar-panel .mk-glass-sidebar-menu-sub-item {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mk-glass-sidebar-panel .mk-glass-sidebar-menu-sub {
+  padding: 2px 0 0;
+  padding-inline-start: 26px;
+}
+
+.mk-glass-sidebar-menu-button,
+.mk-glass-sidebar-menu-sub-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 30px;
+  margin: 0;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  text-align: start;
+  text-decoration: none;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    width var(--mk-glass-sidebar-ease),
+    padding var(--mk-glass-sidebar-ease);
+}
+
+.mk-glass-sidebar-menu-button[data-size="sm"],
+.mk-glass-sidebar-menu-sub-button {
+  min-height: 24px;
+  padding-block: 2px;
+  font-size: 12px;
+}
+
+.mk-glass-sidebar-menu-button[data-size="lg"] {
+  gap: 10px;
+  min-height: 46px;
+  padding: 6px 8px;
+  border-radius: 10px;
+}
+
+/* An icon keeps its size and takes the accent colour, as a macOS sidebar's
+   does; the label after it gives way. */
+.mk-glass-sidebar-menu-button > svg,
+.mk-glass-sidebar-menu-button > img,
+.mk-glass-sidebar-menu-sub-button > svg,
+.mk-glass-sidebar-menu-sub-button > img {
+  flex: none;
+}
+
+.mk-glass-sidebar-menu-button > svg,
+.mk-glass-sidebar-menu-sub-button > svg {
+  width: 18px;
+  height: 18px;
+  color: var(--mk-glass-sidebar-icon, var(--mk-glass-fill));
+}
+
+.mk-glass-sidebar-menu-button > span:last-child,
+.mk-glass-sidebar-menu-sub-button > span:last-child {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Room at a row's far end for what lies over it there. */
+.mk-glass-sidebar-menu-item:has(> .mk-glass-sidebar-menu-action, > .mk-glass-sidebar-menu-disclosure) > .mk-glass-sidebar-menu-button {
+  padding-inline-end: 30px;
+}
+
+.mk-glass-sidebar-menu-item:has(> .mk-glass-sidebar-menu-badge) > .mk-glass-sidebar-menu-button {
+  padding-inline-end: 38px;
+}
+
+.mk-glass-sidebar-menu-item:has(> .mk-glass-sidebar-menu-badge):has(> .mk-glass-sidebar-menu-action, > .mk-glass-sidebar-menu-disclosure)
+  > .mk-glass-sidebar-menu-button {
+  padding-inline-end: 62px;
+}
+
+.mk-glass-sidebar-menu-item:has(> .mk-glass-sidebar-menu-action, > .mk-glass-sidebar-menu-disclosure) > .mk-glass-sidebar-menu-badge {
+  inset-inline-end: 32px;
+}
+
+.mk-glass-sidebar-menu-badge {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 10px;
+  display: flex;
+  align-items: center;
+  height: 30px;
+  color: var(--mk-glass-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mk-glass-sidebar-menu-button:hover,
+  .mk-glass-sidebar-menu-sub-button:hover {
+    background: var(--mk-glass-highlight);
+  }
+}
+
+.mk-glass-sidebar-menu-button[data-active],
+.mk-glass-sidebar-menu-sub-button[data-active] {
+  background: var(--mk-glass-sidebar-selection, var(--mk-glass-selection));
+  color: var(--mk-glass-sidebar-selection-foreground, inherit);
+}
+
+.mk-glass-sidebar-menu-button[data-active] > svg,
+.mk-glass-sidebar-menu-sub-button[data-active] > svg {
+  color: var(--mk-glass-sidebar-selection-foreground, var(--mk-glass-sidebar-icon, var(--mk-glass-fill)));
+}
+
+.mk-glass-sidebar-menu-button[data-active] ~ .mk-glass-sidebar-menu-badge,
+.mk-glass-sidebar-menu-button[data-active] ~ .mk-glass-sidebar-menu-disclosure {
+  color: var(--mk-glass-sidebar-selection-foreground, var(--mk-glass-muted));
+}
+
+.mk-glass-sidebar-menu-button:focus-visible,
+.mk-glass-sidebar-menu-sub-button:focus-visible,
+.mk-glass-sidebar-group-label:focus-visible,
+.mk-glass-sidebar-group-action:focus-visible,
+.mk-glass-sidebar-menu-action:focus-visible,
+.mk-glass-sidebar-menu-disclosure:focus-visible {
+  outline: 2px solid var(--mk-glass-ring);
+  outline-offset: -2px;
+}
+
+/* Down to its icons: each row is as wide as its icon, with its label cut off
+   rather than taken away, so it still has its name; headings, counts and the
+   rows under rows are put away. */
+.mk-glass-sidebar[data-state="collapsed"][data-collapsible="icon"] :is(.mk-glass-sidebar-header, .mk-glass-sidebar-footer, .mk-glass-sidebar-content) {
+  padding-inline: 8px;
+  overflow-x: hidden;
+}
+
+.mk-glass-sidebar[data-state="collapsed"][data-collapsible="icon"] .mk-glass-sidebar-menu-button {
+  width: 34px;
+  padding-inline: 8px;
+}
+
+.mk-glass-sidebar[data-state="collapsed"][data-collapsible="icon"] .mk-glass-sidebar-menu-button[data-size="lg"] {
+  padding-inline: 1px;
+}
+
+/* A heading keeps its line, so the icons under it stay where they are. */
+.mk-glass-sidebar[data-state="collapsed"][data-collapsible="icon"] .mk-glass-sidebar-group-label {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mk-glass-sidebar[data-state="collapsed"][data-collapsible="icon"]
+  :is(.mk-glass-sidebar-group-action, .mk-glass-sidebar-menu-action, .mk-glass-sidebar-menu-badge, .mk-glass-sidebar-menu-disclosure, .mk-glass-sidebar-menu-sub) {
+  display: none;
+}
+
+/* The label of a row that's down to its icon, beside it. */
+.mk-glass-sidebar-tooltip.mk-glass-glass {
+  --mk-glass-blur: 12px;
+  position: fixed;
+  z-index: 60;
+  translate: 0 -50%;
+  padding: 5px 10px;
+  border-radius: 9px;
+  color: var(--mk-glass-foreground);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: mk-glass-sidebar-tip 150ms var(--mk-glass-ease);
+}
+
+@keyframes mk-glass-sidebar-tip {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-glass-sidebar,
+  .mk-glass-sidebar-wrapper > .mk-glass-sidebar-inset,
+  .mk-glass-sidebar-bar,
+  .mk-glass-sidebar-panel.mk-glass-glass,
+  .mk-glass-sidebar[data-mobile] .mk-glass-sidebar-panel.mk-glass-glass,
+  .mk-glass-sidebar-collapse,
+  .mk-glass-sidebar-group-label,
+  .mk-glass-sidebar-menu-button,
+  .mk-glass-sidebar-chevron {
+    transition-duration: 0s;
+    transition-delay: 0s;
+  }
+
+  .mk-glass-sidebar-wrapper,
+  .mk-glass-sidebar-wrapper:has(> .mk-glass-sidebar[data-state="collapsed"][data-collapsible="offcanvas"]:not([data-mobile])) {
+    transition-duration: 0s;
   }
 }

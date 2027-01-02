@@ -2,11 +2,8 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 /** React Native components drawn by react-native-web. Covers logic and layout, not a device. */
-/** `MONOK_DESIGN=glass` runs the suite in the Liquid Glass design. */
-const design = process.env.MONOK_DESIGN ?? 'solid';
-
 async function openScene(page: Page, scene: string, query = ''): Promise<void> {
-  await page.goto(`?scene=${scene}&design=${design}${query}`);
+  await page.goto(`?scene=${scene}${query}`);
   await expect(page.getByTestId('scene')).toBeVisible();
 }
 
@@ -186,13 +183,3 @@ for (const [scene, opener] of Object.entries(openers)) {
     });
   }
 }
-
-test('Liquid Glass is opaque without a blur library', async ({ page }) => {
-  test.skip(design !== 'glass', 'only Liquid Glass blurs');
-  await openScene(page, 'controls', '&blur=none');
-  const face = await page.getByRole('button', { name: 'Save' }).evaluate((button) => {
-    const faces = [button, ...button.querySelectorAll('*')].map((it) => getComputedStyle(it).backgroundColor);
-    return faces.find((color) => color !== 'rgba(0, 0, 0, 0)');
-  });
-  expect(face).toMatch(/^rgb\(/);
-});

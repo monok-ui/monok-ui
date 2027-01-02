@@ -1,0 +1,70 @@
+@media (prefers-reduced-motion: reduce) {
+  .mk-glass-menu-plate {
+    transition: opacity 80ms ease-out;
+  }
+
+  .mk-glass-menu-card,
+  .mk-glass-combobox-card {
+    animation: mk-glass-menu-fade 100ms ease-out;
+  }
+}
+
+@keyframes mk-glass-menu-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Where the system is asked for less transparency, glass is a solid surface:
+   its own tint, laid over the page's canvas colour, with nothing behind
+   showing through, bent or frosted. Asked for more contrast, it's the same:
+   a Mac turns the one on with the other, and not every browser hears of the first. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .mk-glass-glass {
+    background-color: Canvas;
+    background-image: linear-gradient(var(--mk-glass-glass), var(--mk-glass-glass));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .mk-glass-switch-thumb,
+  .mk-glass-slider-thumb {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* The thumbs fade their faces from script as they lift. */
+  .mk-glass-thumb-face {
+    opacity: 1 !important;
+  }
+
+  .mk-glass-drawn {
+    display: none;
+  }
+
+  .mk-glass-input[data-drawn] :is(input, .mk-glass-input-icon) {
+    mix-blend-mode: normal;
+    caret-color: auto;
+  }
+
+  .mk-glass-input[data-drawn] input::placeholder,
+  .mk-glass-input[data-drawn] .mk-glass-input-icon {
+    color: var(--mk-glass-placeholder);
+  }
+}
+
+/* A browser that can't frost what's behind glass shows the same solid surface. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .mk-glass-glass:not([data-variant="clear"]) {
+    background-color: Canvas;
+    background-image: linear-gradient(var(--mk-glass-glass), var(--mk-glass-glass));
+  }
+}
+
+/* And for more contrast it has an edge that tells it from what it lies on. */
+@media (prefers-contrast: more) {
+  .mk-glass-glass {
+    outline: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+    outline-offset: -1px;
+  }
+}

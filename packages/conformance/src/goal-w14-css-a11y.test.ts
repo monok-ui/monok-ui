@@ -40,7 +40,7 @@ describe('Style CSS RTL logical properties, forced-colors HCM & optical fallback
     const glassCss = fs.readFileSync(path.join(glassDistDir, 'styles.css'), 'utf8');
     expect(glassCss).toContain('@media (forced-colors: active)');
     expect(glassCss).toContain('backdrop-filter: none');
-    expect(glassCss).toContain('@supports not (backdrop-filter: blur(1px))');
+    expect(glassCss).toMatch(/@supports not \(\(backdrop-filter: blur\(1px\)\)/);
     expect(glassCss).not.toContain(':dir(rtl)');
   });
 });

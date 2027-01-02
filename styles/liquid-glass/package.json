@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "license": "MIT",
   "type": "module",
-  "description": "Liquid Glass independent style for Monok UI with specular inner highlights and graded solid fallbacks.",
+  "description": "Liquid Glass style for Monok UI: glass that bends, frosts and lights what is behind it. A port of Glisse.",
   "files": [
     "dist",
     "manifest.json",
@@ -23,34 +23,6 @@
       "types": "./dist/react/*.d.ts",
       "import": "./dist/react/*.js"
     },
-    "./vue": {
-      "types": "./dist/vue/index.d.ts",
-      "import": "./dist/vue/index.js"
-    },
-    "./vue/*": {
-      "types": "./dist/vue/*.d.ts",
-      "import": "./dist/vue/*.js"
-    },
-    "./angular": {
-      "types": "./dist/angular/index.d.ts",
-      "import": "./dist/angular/index.js"
-    },
-    "./angular/*": {
-      "types": "./dist/angular/*.d.ts",
-      "import": "./dist/angular/*.js"
-    },
-    "./react-native": {
-      "types": "./dist/react-native/index.d.ts",
-      "import": "./dist/react-native/index.js"
-    },
-    "./react-native/*": {
-      "types": "./dist/react-native/*.d.ts",
-      "import": "./dist/react-native/*.js"
-    },
-    "./motion": {
-      "types": "./dist/shared/motion/index.d.ts",
-      "import": "./dist/shared/motion/index.js"
-    },
     "./styles.css": "./dist/styles.css",
     "./styles/*.css": "./dist/*.css",
     "./manifest.json": "./manifest.json"
@@ -60,39 +32,24 @@
     "typecheck": "monok-build --typecheck"
   },
   "dependencies": {
-    "@lucide/angular": "^1.98.0",
-    "@lucide/vue": "^1.98.0",
     "@monok-ui/adapters": "workspace:*",
-    "@monok-ui/core": "workspace:*",
     "@monok-ui/dom": "workspace:*",
-    "@monok-ui/tokens": "workspace:*",
-    "lucide-react": "^1.98.0",
-    "lucide-react-native": "^1.98.0"
+    "lucide-react": "^1.98.0"
   },
   "peerDependencies": {
-    "@angular/common": ">=17.1.0",
-    "@angular/core": ">=17.1.0",
-    "@angular/forms": ">=17.1.0",
     "react": ">=18.0.0",
-    "react-dom": ">=18.0.0",
-    "react-native": ">=0.79.0",
-    "react-native-svg": "^12.0.0 || ^13.0.0 || ^14.0.0 || ^15.0.0",
-    "vue": ">=3.5.0"
+    "react-dom": ">=18.0.0"
   },
   "peerDependenciesMeta": {
-    "@angular/common": { "optional": true },
-    "@angular/core": { "optional": true },
-    "@angular/forms": { "optional": true },
-    "react": { "optional": true },
-    "react-dom": { "optional": true },
-    "react-native": { "optional": true },
-    "react-native-svg": { "optional": true },
-    "vue": { "optional": true }
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
   },
   "devDependencies": {
-    "@angular/compiler-cli": "^19.2.0",
     "@monok-ui/build": "workspace:*",
-    "react-native-svg": "^15.16.2",
     "typescript": "~5.8.3"
   },
   "repository": {

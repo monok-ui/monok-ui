@@ -30,7 +30,10 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
     "@vitejs/plugin-vue": "^6.1.2",
+    "jsdom": "^29.1.1",
     "react-native-web": "^0.22.0",
     "verdaccio": "^6.11.5",
     "vite": "^6.0.0",

@@ -11,7 +11,7 @@
 
 ```text
 styles/
-  liquid-glass/         @monok-ui/liquid-glass (prefix: glass, 62 components)
+  liquid-glass/         @monok-ui/liquid-glass (prefix: glass, 23 components, React only)
   sculpted-solid/       @monok-ui/sculpted-solid (prefix: solid, 62 components)
   nocturne/             unfinished source material (no package.json or manifest.json)
   editorial/            unfinished source material (no package.json or manifest.json)
@@ -47,7 +47,7 @@ import { Button } from '@monok-ui/liquid-glass/react/button';
 import '@monok-ui/liquid-glass/styles.css';
 
 export function Example() {
-  return <Button onPress={() => Promise.resolve()}>Save</Button>;
+  return <Button variant="filled" onClick={() => console.log('saved')}>Save</Button>;
 }
 ```
 

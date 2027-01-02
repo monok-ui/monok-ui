@@ -1,0 +1,95 @@
+/* The small controls: a checkbox, radio buttons, a stepper, a pop-up button
+   and a progress bar, drawn as macOS draws them at the size of the rest. */
+.mk-glass-checkbox,
+.mk-glass-radio input {
+  flex: none;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 0;
+  background: var(--mk-glass-rail) center / 100% no-repeat;
+  /* Empty, it frosts what's behind it as a field does, and has a field's hairline:
+     over a picture it's of the glass beside it, not a faint square. */
+  -webkit-backdrop-filter: blur(8px) saturate(var(--mk-glass-field-saturate));
+  backdrop-filter: blur(8px) saturate(var(--mk-glass-field-saturate));
+  box-shadow:
+    inset 0 0 0 0.5px var(--mk-glass-edge),
+    0 0 0 0.5px var(--mk-glass-field-outline);
+  vertical-align: middle;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 120ms ease,
+    scale 120ms ease;
+}
+
+/* On glass they're a layer on it, as every control is (see Glass on glass). */
+.mk-glass-glass :is(.mk-glass-checkbox, .mk-glass-radio input) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.mk-glass-checkbox {
+  border-radius: 6px;
+}
+
+.mk-glass-radio input {
+  border-radius: 50%;
+}
+
+.mk-glass-checkbox:active:not(:disabled),
+.mk-glass-radio input:active:not(:disabled) {
+  scale: 0.92;
+}
+
+.mk-glass-checkbox:is(:checked, :indeterminate),
+.mk-glass-radio input:checked {
+  background-color: var(--mk-glass-fill);
+  box-shadow: none;
+}
+
+.mk-glass-checkbox:checked {
+  /* monok-graphic: Lucide's check. A checkbox is an input, which holds no icon of its own. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 32 32' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+
+.mk-glass-checkbox:indeterminate {
+  /* monok-graphic: Lucide's minus. A checkbox is an input, which holds no icon of its own. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 32 32' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+}
+
+.mk-glass-radio input:checked {
+  background-image: radial-gradient(circle, white 0 3.5px, transparent 4px);
+}
+
+.mk-glass-checkbox:disabled,
+.mk-glass-radio[data-disabled] {
+  opacity: 0.4;
+}
+
+.mk-glass-checkbox:focus-visible,
+.mk-glass-radio input:focus-visible {
+  outline: 2px solid var(--mk-glass-ring);
+  outline-offset: 2px;
+}
+
+.mk-glass-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--mk-glass-foreground);
+  font-size: 14px;
+}
+
+.mk-glass-radio-group[data-orientation="horizontal"] {
+  flex-direction: row;
+  gap: 16px;
+}
+
+.mk-glass-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}

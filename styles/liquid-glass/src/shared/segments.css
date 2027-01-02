@@ -1,0 +1,440 @@
+/* Tab bar */
+
+/* The bar's padding is --mk-glass-tab-inset. The selection fills its slot, less
+   --mk-glass-thumb-inset on every side: none here, 2px on a segmented control. */
+.mk-glass-tab-bar {
+  --mk-glass-tab-width: 84px;
+  --mk-glass-tab-height: 32px;
+  --mk-glass-tab-inset: 4px;
+  --mk-glass-thumb-inset: 0px;
+  /* Lifted, it's 16px bigger each way, as iOS 26.1's is: it clears the bar by
+     4px above and below, whatever the tabs' size. */
+  --mk-glass-lens-grow-x: 16px;
+  --mk-glass-lens-grow-y: 16px;
+  /* How much further it may reach past itself as it gives (see jelly.ts). */
+  --mk-glass-lens-give: 8px;
+  /* And how far past its end tabs a drag takes it: flush with the bar's end. */
+  --mk-glass-lens-over: var(--mk-glass-tab-inset);
+  position: relative;
+  display: inline-flex;
+  padding: var(--mk-glass-tab-inset);
+  border-radius: calc(var(--mk-glass-tab-height) / 2 + var(--mk-glass-tab-inset));
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mk-glass-tab-bar-glass {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* A tab bar's glass, and a segmented control's, is the field's (see Input):
+   its tint, saturation and gain, its rim lit along the top and bottom, and
+   its faint hairline outside. */
+:is(.mk-glass-tab-bar, .mk-glass-segmented) > .mk-glass-tab-bar-glass {
+  --mk-glass-glass: var(--mk-glass-field-glass);
+  --mk-glass-saturate: var(--mk-glass-field-saturate);
+  --mk-glass-gain: var(--mk-glass-field-gain);
+  --mk-glass-rim-shine: var(--mk-glass-field-shine);
+  --mk-glass-rim-lit: along;
+}
+
+:is(.mk-glass-tab-bar, .mk-glass-segmented) > .mk-glass-tab-bar-glass.mk-glass-glass[data-rim] {
+  box-shadow:
+    inset 0 4px 10px var(--mk-glass-field-inner),
+    0 0 0 0.5px var(--mk-glass-field-outline),
+    1.5px 0 0 -0.5px var(--mk-glass-field-shade),
+    -1.5px 0 0 -0.5px var(--mk-glass-field-shade),
+    0 1px 3px var(--mk-glass-drop);
+}
+
+.mk-glass-tab-bar-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle 260px at var(--mk-glass-x, 20%) 50%,
+    rgb(255 255 255 / 0.09),
+    rgb(255 255 255 / 0.045) 60%,
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+:is(.mk-glass-tab-bar, .mk-glass-segmented)[data-lifted] .mk-glass-tab-bar-glass::before {
+  opacity: 1;
+  transition-duration: 120ms;
+}
+
+/* The labels, with room around them for the whole lifted lens, which
+   refracts them (see lens.ts): Safari paints none of a filter outside its
+   element. The room hangs outside the bar and takes no clicks. */
+.mk-glass-tab-labels {
+  --mk-glass-room-x: calc(var(--mk-glass-lens-grow-x) / 2 + 4px + var(--mk-glass-lens-give, 0px) + var(--mk-glass-lens-over, 0px));
+  --mk-glass-room-y: calc(var(--mk-glass-lens-grow-y) / 2 + 4px + var(--mk-glass-lens-give, 0px));
+  position: relative;
+  z-index: 1;
+  display: flex;
+  margin: calc(var(--mk-glass-room-y) * -1) calc(var(--mk-glass-room-x) * -1);
+  padding: var(--mk-glass-room-y) var(--mk-glass-room-x);
+  pointer-events: none;
+  /* On a layer of their own, as the tint's copy of them is: a browser sets a
+     layer on whole pixels, so on a bar that isn't, labels beside a layer
+     would sit a pixel off the copy and jump as one gives way to the other. */
+  will-change: transform;
+}
+
+/* What the lifted lens shows in place of the labels: the same labels in full
+   colour, laid exactly over them and seen only through the lens. */
+.mk-glass-tab-lensed {
+  position: absolute;
+  top: var(--mk-glass-tab-inset);
+  left: var(--mk-glass-tab-inset);
+  color: var(--mk-glass-tab-selected, var(--mk-glass-foreground));
+  visibility: hidden;
+}
+
+:is(.mk-glass-tab-bar, .mk-glass-segmented)[data-lensing] .mk-glass-tab-tint {
+  visibility: hidden;
+}
+
+.mk-glass-tab,
+.mk-glass-tab-copy {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--mk-glass-tab-width);
+  height: var(--mk-glass-tab-height);
+  font: inherit;
+  font-size: 14px;
+}
+
+.mk-glass-tab {
+  position: relative;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--mk-glass-tab-height) / 2);
+  color: var(--mk-glass-muted);
+  background: none;
+  text-decoration: none;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-touch-callout: none;
+  transition: color 200ms ease;
+}
+
+.mk-glass-tab:focus-visible {
+  outline-offset: -2px;
+}
+
+/* A tab's own label, wrapped so its colour can change at once, without the
+   tab's colour transition. While the selection is over the selected tab (no
+   data-away), it draws that tab's label alone: drawn twice, the copy on its
+   own layer lands a fraction of a pixel off and the label beneath fringes it.
+   Transparent, not hidden, so the tab keeps its name. */
+.mk-glass-tab-face {
+  display: contents;
+}
+
+.mk-glass-tab-bar:not([data-away]) .mk-glass-tab[data-selected] > .mk-glass-tab-face {
+  color: transparent;
+}
+
+/* A label alone, centred by its letters: its box is trimmed to the height of
+   the capitals above the baseline, so neither the font's ascent and descent
+   nor the page's line height moves it off centre. Browsers without text-box
+   centre its line box instead. */
+.mk-glass-tab-text {
+  display: block;
+  text-box: trim-both cap alphabetic;
+}
+
+/* Tabs with icons, as in an iOS tab bar: each icon over a small label, the
+   others in full colour and the selected one in --mk-glass-tab-selected. */
+.mk-glass-tab-bar[data-icons] {
+  --mk-glass-tab-width: 72px;
+  --mk-glass-tab-height: 52px;
+  --mk-glass-tab-selected: color-mix(in srgb, var(--mk-glass-fill), var(--mk-glass-tab-vivid));
+}
+
+.mk-glass-tab-bar[data-icons] :is(.mk-glass-tab, .mk-glass-tab-copy) {
+  flex-direction: column;
+  gap: 1px;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.mk-glass-tab-bar[data-icons] .mk-glass-tab {
+  color: var(--mk-glass-foreground);
+}
+
+.mk-glass-tab-icon {
+  display: flex;
+}
+
+.mk-glass-tab-icon > svg {
+  width: 26px;
+  height: 26px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mk-glass-tab:hover {
+    color: var(--mk-glass-foreground);
+  }
+}
+
+/* Where text runs from the right the first tab is the last from the left, which the selection is placed from. */
+:is(.mk-glass-tab-bar, .mk-glass-segmented):dir(rtl) {
+  --mk-glass-place: calc(var(--mk-glass-tabs, 1) - 1 - var(--mk-glass-index, 0));
+}
+
+.mk-glass-tab-lens,
+.mk-glass-tab-tint,
+.mk-glass-segmented-thumb {
+  position: absolute;
+  top: calc(var(--mk-glass-tab-inset) + var(--mk-glass-thumb-inset));
+  left: calc(var(--mk-glass-tab-inset) + var(--mk-glass-thumb-inset));
+  width: calc(var(--mk-glass-tab-width) - 2 * var(--mk-glass-thumb-inset));
+  height: calc(var(--mk-glass-tab-height) - 2 * var(--mk-glass-thumb-inset));
+  border-radius: calc(var(--mk-glass-tab-height) / 2 - var(--mk-glass-thumb-inset));
+  pointer-events: none;
+  transform: translateX(calc(var(--mk-glass-tab-width) * var(--mk-glass-place, var(--mk-glass-index, 0))));
+  transition: opacity 140ms ease;
+  will-change: transform;
+}
+
+.mk-glass-tab-tint {
+  z-index: 1;
+  overflow: hidden;
+  color: var(--mk-glass-tab-selected, var(--mk-glass-foreground));
+}
+
+/* The labels again, set back by the tint's inset so they line up. */
+.mk-glass-tab-row {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: max-content;
+  height: var(--mk-glass-tab-height);
+  margin: calc(var(--mk-glass-thumb-inset) * -1) 0 0 calc(var(--mk-glass-thumb-inset) * -1);
+  transform: translateX(calc(var(--mk-glass-tab-width) * var(--mk-glass-place, var(--mk-glass-index, 0)) * -1));
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* Lifted, the lens casts iOS's shadow (fitted to iOS 26.1), faded in with its
+   lift (--mk-glass-lift) and kept to iOS's size against its own stretch
+   (--mk-glass-lift-y). The page's --mk-glass-lens-drop colours it: none on a dark page. */
+.mk-glass-tab-lens.mk-glass-glass {
+  z-index: 2;
+  background-color: transparent;
+  background-image: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 calc(7px / var(--mk-glass-lift-y, 1)) calc(11px / var(--mk-glass-lift-y, 1))
+    color-mix(in srgb, var(--mk-glass-lens-drop) calc(var(--mk-glass-lift, 0) * 100%), transparent);
+  transition:
+    opacity 140ms ease,
+    background-color 140ms ease;
+}
+
+.mk-glass-tab-bar[data-lifted] .mk-glass-tab-lens.mk-glass-glass {
+  background-color: var(--mk-glass-lens);
+  transition-duration: 100ms;
+}
+
+.mk-glass-tab-lens::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--mk-glass-selection);
+  transition: opacity 140ms ease;
+}
+
+/* A tab bar's selection is iOS's: darker than the bar in either theme (a dark
+   bar's 60 over a 30 page holds a 34 selection, a light one's 253 over white
+   a 234), which keeps the selected tab's colour legible over a bright
+   picture. On a light bar it is the grey over the label (--mk-glass-tab-selection);
+   on a dark one a well under it (--mk-glass-tab-well), on the tint, so the label
+   keeps its colour, and it gives way to the lens as that lifts. The colour is
+   iOS's too: lighter than --mk-glass-fill on a dark bar, darker on a light one
+   (--mk-glass-tab-vivid). */
+.mk-glass-tab-bar .mk-glass-tab-lens::before {
+  background: var(--mk-glass-tab-selection);
+}
+
+.mk-glass-tab-bar .mk-glass-tab-tint {
+  background-color: var(--mk-glass-tab-well);
+  transition:
+    opacity 140ms ease,
+    background-color 140ms ease;
+}
+
+.mk-glass-tab-bar[data-lifted] .mk-glass-tab-tint {
+  background-color: transparent;
+  transition-duration: 100ms;
+}
+
+.mk-glass-tab-bar[data-lensing] .mk-glass-tab-tint {
+  visibility: visible;
+}
+
+.mk-glass-tab-bar[data-lensing] .mk-glass-tab-row {
+  visibility: hidden;
+}
+
+/* The lens's copy of the labels lies over the well as it comes and goes. */
+.mk-glass-tab-bar .mk-glass-tab-lensed {
+  z-index: 2;
+}
+
+.mk-glass-tab-lens[data-pressed]::after {
+  opacity: 0.2;
+}
+
+.mk-glass-tab-bar[data-lifted] .mk-glass-tab-lens::before {
+  opacity: 0;
+  transition-duration: 100ms;
+}
+
+/* The lifted lens's rim comes and goes with its lift (--mk-glass-lift), as iOS's
+   does: it is gone by the time the lens is back to the selection's size, not
+   cut off there. */
+.mk-glass-tab-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: var(--mk-glass-lift, 0);
+}
+
+:is(.mk-glass-tab-bar, .mk-glass-segmented)[data-refracting] .mk-glass-tab-rim {
+  background: var(--mk-glass-rim, none) 0 0 / 100% 100%;
+}
+
+/* On a light page (data-light), where a faint lens is lost against light
+   glass, the lifted lens stands out as iOS 26.1's does: it drops under the
+   labels and bends the bar's glass and the page behind it, where the browser
+   can (--mk-glass-filter), and takes iOS's brighter rim. The labels it bends on its
+   own, so they bend once. At rest it lies over the labels, as before. */
+:is(.mk-glass-tab-bar, .mk-glass-segmented)[data-refracting][data-light] .mk-glass-tab-rim {
+  background-image: var(--mk-glass-rim-bright, var(--mk-glass-rim, none));
+}
+
+:is(.mk-glass-tab-bar, .mk-glass-segmented)[data-under] .mk-glass-tab-lens.mk-glass-glass {
+  z-index: 0;
+  -webkit-backdrop-filter: var(--mk-glass-filter, none);
+  backdrop-filter: var(--mk-glass-filter, none);
+}
+
+/* A tab bar's lens on a light page changes over with its lift, so the
+   selected label never changes colour at once: the grey of the selection,
+   which lies over the label at rest, fades as the lens lifts (--mk-glass-rest),
+   the lens drops under the labels once it's gone (data-under), and only then
+   does its fill come in (--mk-glass-under), as its bend does. Settling, the same
+   in reverse. */
+.mk-glass-tab-bar[data-light] .mk-glass-tab-lens::before {
+  opacity: var(--mk-glass-rest, 1);
+  transition: none;
+}
+
+.mk-glass-tab-bar[data-light] .mk-glass-tab-lens.mk-glass-glass {
+  background-color: color-mix(in srgb, var(--mk-glass-lens) calc(var(--mk-glass-under, 0) * 100%), transparent);
+  transition: opacity 140ms ease;
+}
+
+:is(.mk-glass-tab-bar, .mk-glass-segmented)[data-hidden] :is(.mk-glass-tab-lens, .mk-glass-tab-tint, .mk-glass-segmented-thumb),
+:is(.mk-glass-tab-bar, .mk-glass-segmented):not([data-ready]):not(:has([data-selected])) :is(.mk-glass-tab-lens, .mk-glass-tab-tint, .mk-glass-segmented-thumb) {
+  opacity: 0;
+}
+
+/* Segmented control, sized as iOS 26.1's, measured from UIKit: a 32px
+   capsule, segments of 13px labels, and under the selected one a thumb inset
+   2px on every side. Held, the thumb fades and the lens lifts in its place,
+   24px wider and 16px taller. Its track is the tab bar's glass. On a light
+   page it's tinted with iOS's track fill (--mk-glass-segment-track), or the white
+   thumb would vanish against a white page; on a dark one it's the glass
+   alone, exactly as the tab bar's. */
+.mk-glass-segmented {
+  --mk-glass-tab-width: 84px;
+  --mk-glass-tab-height: var(--mk-glass-control-size, 32px);
+  --mk-glass-tab-inset: 0px;
+  --mk-glass-thumb-inset: 2px;
+  --mk-glass-lens-grow-x: 24px;
+  --mk-glass-lens-grow-y: 16px;
+  --mk-glass-lens-give: 8px;
+  --mk-glass-lens-over: 12px;
+  --mk-glass-tab-selected: var(--mk-glass-segment-label);
+  position: relative;
+  display: inline-flex;
+  border-radius: calc(var(--mk-glass-tab-height) / 2);
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mk-glass-segmented > .mk-glass-tab-bar-glass {
+  background-image: var(--mk-glass-rim, none), linear-gradient(var(--mk-glass-segment-track) 0 0);
+}
+
+.mk-glass-segmented :is(.mk-glass-tab, .mk-glass-tab-copy) {
+  font-size: 13px;
+}
+
+/* Every label in full colour, the selected one in medium, as UIKit sets it.
+   With no colour to change under the thumb, there's no tint: a second copy
+   of a label drawn over it would thicken it. */
+.mk-glass-segmented .mk-glass-tab,
+.mk-glass-segmented .mk-glass-tab:hover {
+  color: var(--mk-glass-segment-label);
+}
+
+/* Pressed, a segment that isn't the selected one dims, as UIKit's does. So
+   does a tab pressed while another finger has the lens, but all at once. */
+.mk-glass-segmented .mk-glass-tab-face > * {
+  transition: opacity 470ms cubic-bezier(0.25, 0.08, 0.26, 1);
+}
+
+:is(.mk-glass-tab-bar, .mk-glass-segmented) .mk-glass-tab[data-pressed] > .mk-glass-tab-face > * {
+  opacity: 0.2;
+}
+
+.mk-glass-segmented .mk-glass-tab[data-selected] > .mk-glass-tab-face > * {
+  transition: none;
+}
+
+.mk-glass-segmented :is(.mk-glass-tab, .mk-glass-tab-copy)[data-selected] {
+  font-weight: 500;
+}
+
+.mk-glass-segmented .mk-glass-tab-tint {
+  display: none;
+}
+
+.mk-glass-segmented-thumb {
+  background: var(--mk-glass-segment-thumb);
+}
+
+.mk-glass-segmented[data-lifted] .mk-glass-segmented-thumb {
+  opacity: 0;
+  transition-duration: 100ms;
+}
+
+.mk-glass-segmented .mk-glass-tab-lens::before {
+  content: none;
+}
+
+.mk-glass-segmented[data-lifted] .mk-glass-tab-lens.mk-glass-glass {
+  background-color: var(--mk-glass-segment-lens);
+  transition-duration: 100ms;
+}

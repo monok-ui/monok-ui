@@ -1,11 +1,10 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
 /** The shapes of TabBar. What the capsule does is in components.spec.ts, and so are the axe checks. */
-const design = process.env.MONOK_DESIGN ?? 'solid';
 const variants = ['line', 'pill', 'swap', 'expand', 'curve', 'notch', 'bump'] as const;
 
 async function open(page: Page, query = ''): Promise<void> {
-  await page.goto(`?scene=tabbars&design=${design}${query}`);
+  await page.goto(`?scene=tabbars${query}`);
   await expect(bar(page, 'bump')).toBeVisible();
 }
 

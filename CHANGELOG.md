@@ -4,8 +4,9 @@ Nothing is published to npm yet. This file starts with the first release. Before
 
 ## Unreleased
 
-- Two styles, Liquid Glass and Sculpted Solid, with 62 components each.
+- Two styles: Sculpted Solid with 62 components for React, Vue, Angular and React Native, and Liquid Glass with 23 components for React.
+- Liquid Glass is now a port of Glisse. The earlier version, with 62 components on four platforms, is gone. Nothing of its API was kept.
 - Four feature components: GlowTile, PlayerCard, TrackList and Waveform.
-- All of them for React, Vue, Angular and React Native, one package each.
+- The feature components are for React, Vue, Angular and React Native, one package each.
 - `monok` CLI and MCP server to find and install them.
 - Shared Swift and Kotlin services for React Native.

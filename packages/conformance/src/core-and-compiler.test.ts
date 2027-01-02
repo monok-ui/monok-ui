@@ -20,9 +20,6 @@ const repoRoot = path.resolve(__dirname, '../../..');
 const solidPack = JSON.parse(
   fs.readFileSync(path.join(repoRoot, 'styles/sculpted-solid/tokens.json'), 'utf8')
 ) as DesignPackTokenDefinition;
-const glassPack = JSON.parse(
-  fs.readFileSync(path.join(repoRoot, 'styles/liquid-glass/tokens.json'), 'utf8')
-) as DesignPackTokenDefinition;
 
 describe('Token compiler, style isolation & WCAG AA Contrast', () => {
   it('compiles 3 targets (Web CSS, RN TS, Native JSON) with scoped --mk-solid-* vars and zero backdrop-filter', () => {
@@ -51,11 +48,14 @@ describe('Token compiler, style isolation & WCAG AA Contrast', () => {
     expect(solidCss).not.toContain('backdrop-filter');
 
     expect(glassCss).toContain('.mk-glass');
-    expect(glassCss).toContain('--mk-glass-action-background');
+    expect(glassCss).toContain('--mk-glass-fill');
+    expect(glassCss).not.toMatch(/--mk-solid-|\.mk-solid/);
+    expect(solidCss).not.toMatch(/--mk-glass-|\.mk-glass/);
   });
 
-  it('meets >= 4.5:1 WCAG AA contrast across all interactive action & success surfaces in both styles', () => {
-    const packs: DesignPackTokenDefinition[] = [solidPack, glassPack];
+  it('meets >= 4.5:1 WCAG AA contrast across the action & success surfaces of Sculpted Solid', () => {
+    // Liquid Glass keeps the original colors of Glisse, see its SPEC.md.
+    const packs: DesignPackTokenDefinition[] = [solidPack];
 
     for (const pack of packs) {
       for (const [presetName, modes] of Object.entries(pack.presets)) {

@@ -22,7 +22,8 @@ styles/<id>/  (or components/<id>/)
     vue/                index.ts + per-component subpath entries
     angular/            index.ts + per-component subpath entries (<mk-<prefix>-*>)
     react-native/       index.ts + per-component subpath entries (RN >= 0.79)
-    shared/             tokens.css, messages.ts, one CSS file per component
+    shared/             tokens.css, messages.ts, one CSS file per component.
+                        When order matters, styles.css lists the parts as @import
 ```
 
 ## Rules every work must follow
@@ -32,7 +33,7 @@ styles/<id>/  (or components/<id>/)
 3. **Shared `OverlayManager`**: use `@monok-ui/dom`'s document-stored manager for Escape, focus traps, and scroll locking.
 4. **Lucide icons only**: import from `lucide-react`, `@lucide/vue`, `@lucide/angular`, or `lucide-react-native`. Do not hand-draw SVG icons or use glyph characters such as `▾` or `×`. Non-icon SVGs require a `monok-graphic:` comment.
 5. **English built-in text only**: keep defaults in one `messages` module per work, replaceable via props, with RTL layout supported using logical CSS properties.
-6. **Contrast & accessibility**: interactive label surfaces meet >= 4.5:1 WCAG AA contrast, keyboard navigation works, and motion respects `prefers-reduced-motion`.
+6. **Contrast & accessibility**: interactive label surfaces meet >= 4.5:1 WCAG AA contrast (exceptions: `OWNER_EXCEPTIONS` in `scripts/verify-token-contrast.ts`), keyboard navigation works, and motion respects `prefers-reduced-motion`.
 7. **Width, not device kind**: adapt layout to container/window width.
 8. **Optional peer deps**: keep frameworks and `react-native-svg` in optional `peerDependencies` (never `dependencies`).
 9. **Platform order**: start on React (or React Native when native-backed); port to Vue, Angular, and RN after owner approval.

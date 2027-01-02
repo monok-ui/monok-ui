@@ -17,16 +17,18 @@ import { Button } from '@monok-ui/liquid-glass/react/button';
 import '@monok-ui/liquid-glass/styles.css';
 
 export function SaveButton() {
-  return <Button onPress={() => Promise.resolve()}>Save</Button>;
+  return <Button variant="filled" onClick={() => console.log('saved')}>Save</Button>;
 }
 ```
+
+Liquid Glass exists for React only. The other platforms below use Sculpted Solid.
 
 ## Vue
 
 ```vue
 <script setup lang="ts">
-import { Button } from '@monok-ui/liquid-glass/vue/button';
-import '@monok-ui/liquid-glass/styles.css';
+import { Button } from '@monok-ui/sculpted-solid/vue/button';
+import '@monok-ui/sculpted-solid/styles.css';
 
 const save = () => Promise.resolve();
 </script>
@@ -40,27 +42,27 @@ const save = () => Promise.resolve();
 
 ```ts
 import { Component } from '@angular/core';
-import { Button } from '@monok-ui/liquid-glass/angular/button';
+import { Button } from '@monok-ui/sculpted-solid/angular/button';
 
 @Component({
   selector: 'app-save',
   standalone: true,
   imports: [Button],
-  template: '<mk-glass-button [action]="save">Save</mk-glass-button>',
+  template: '<mk-solid-button [action]="save">Save</mk-solid-button>',
 })
 export class SaveComponent {
   save = () => Promise.resolve();
 }
 ```
 
-Include `node_modules/@monok-ui/liquid-glass/dist/styles.css` in your Angular `styles` array.
+Include `node_modules/@monok-ui/sculpted-solid/dist/styles.css` in your Angular `styles` array.
 
 ## React Native (`>= 0.79`)
 
 ```tsx
-import { Theme } from '@monok-ui/liquid-glass/react-native';
-import { Button } from '@monok-ui/liquid-glass/react-native/button';
-import { Switch } from '@monok-ui/liquid-glass/react-native/switch';
+import { Theme } from '@monok-ui/sculpted-solid/react-native';
+import { Button } from '@monok-ui/sculpted-solid/react-native/button';
+import { Switch } from '@monok-ui/sculpted-solid/react-native/switch';
 
 export function App() {
   return (
@@ -74,8 +76,9 @@ export function App() {
 
 See [examples/apps/expo-rn-starter](../examples/apps/expo-rn-starter/README.md) for a minimal Expo starter.
 
-## Optional `Theme` and motion
+## Light, dark and text
 
-- On the web, components work without a provider and follow `prefers-color-scheme`. Wrap a subtree in `Theme` (`mode`, `preset`, `messages`) to override color mode, preset, or English UI text.
-- For Liquid Glass drag/morph interactions on the web, call `enableGlassMotion()` from `@monok-ui/liquid-glass/motion`.
+- On the web, components work without a provider and follow `prefers-color-scheme`.
+- **Liquid Glass**: `data-theme="light"` or `data-theme="dark"` on any ancestor overrides it. English text is replaced through props.
+- **Sculpted Solid**: wrap a subtree in `Theme` (`mode`, `preset`, `messages`) to override color mode, preset, or English UI text.
 - Multiple styles and feature components can render on the same page; their CSS prefixes and Angular tags are isolated and overlays share one `OverlayManager`.

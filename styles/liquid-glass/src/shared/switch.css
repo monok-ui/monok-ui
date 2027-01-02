@@ -1,141 +1,104 @@
-@layer monok.components {
-  /* 63 by 28 with a thumb of 37 by 24. Held, the thumb lifts off the track and turns into clear glass. */
-    .mk-glass-switch {
-      position: relative;
-      display: inline-flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-family: var(--mk-glass-font-sans);
+/* Switch */
 
-      &[data-disabled="true"] {
-        opacity: 0.5;
-      }
-    }
-    .mk-glass-switch-track {
-      --mk-glass-unit: 0.857px;
-      position: relative;
-      display: block;
-      flex: none;
-      box-sizing: border-box;
-      inline-size: calc(63 * var(--mk-glass-unit));
-      block-size: calc(28 * var(--mk-glass-unit));
-      padding: 0;
-      border: 0;
-      border-radius: var(--mk-glass-radius-pill);
-      background: var(--mk-glass-track);
-      cursor: pointer;
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
-      transition: background-color 300ms ease;
+.mk-glass-switch {
+  /* Drawn 160 by 67, at the scale that makes it a whole, even 26px high (and
+     62 wide). Its thumb is drawn apart from its track (it's transformed, and
+     frosts what's behind it), and a browser sets each on the pixel grid by
+     itself: at 25.125px high, half of which is a fraction of a px, the thumb
+     came to rest as much as half a px low, more room over it than under. The
+     thumb's travel in switch.tsx is at this scale too. */
+  --mk-glass-scale: calc(26 / 67);
+  position: relative;
+  flex: none;
+  width: calc(160px * var(--mk-glass-scale));
+  height: calc(67px * var(--mk-glass-scale));
+  height: round(calc(67px * var(--mk-glass-scale)), 2px);
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  cursor: pointer;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
 
-      &[data-state="checked"] {
-        background: var(--mk-glass-success-accent);
-      }
-      &:focus-visible {
-        outline: 2px solid var(--mk-glass-accent);
-        outline-offset: 2px;
-      }
-      &:disabled {
-        cursor: not-allowed;
-      }
-    }
-    .mk-glass-switch-thumb {
-      position: absolute;
-      inset-block-start: calc(2 * var(--mk-glass-unit));
-      inset-inline-start: calc(2 * var(--mk-glass-unit));
-      inline-size: calc(37 * var(--mk-glass-unit));
-      block-size: calc(24 * var(--mk-glass-unit));
-      border-radius: var(--mk-glass-radius-pill);
-      background: var(--mk-glass-knob);
-      box-shadow: var(--mk-glass-shadow-knob);
-      transition:
-        inset-inline-start 420ms var(--mk-glass-spring-glide),
-        scale var(--mk-glass-spring-drop-dur) var(--mk-glass-spring-drop),
-        background-color 300ms ease 120ms,
-        box-shadow 300ms ease 120ms;
-    }
-    .mk-glass-switch-track[data-state="checked"] .mk-glass-switch-thumb {
-      inset-inline-start: calc(24 * var(--mk-glass-unit));
-    }
-    .mk-glass-switch-track:is([data-pressed="true"], :active):enabled .mk-glass-switch-thumb {
-      background: rgba(255, 255, 255, 0.12);
-      box-shadow:
-        inset 0 1px 1px -0.25px var(--mk-glass-glass-light),
-        inset 0 -1px 1px -0.25px var(--mk-glass-glass-light),
-        inset 0 0 6px rgba(255, 255, 255, 0.45),
-        0 0 0 0.5px var(--mk-glass-glass-edge),
-        0 4px 12px rgba(0, 0, 0, 0.14);
-      scale: 1.568 1.597;
-      transition-duration: 420ms, var(--mk-glass-spring-lift-dur), 90ms, 90ms;
-      transition-timing-function: var(--mk-glass-spring-glide), var(--mk-glass-spring-lift), ease, ease;
-      transition-delay: 0s;
-      backdrop-filter: var(--mk-glass-lens-thumb,) var(--mk-glass-glass-clear);
-    }
-    /* `motion` moves the thumb. */
-    .mk-glass-switch-thumb[data-mk-driven] {
-      transform-origin: center;
-      transition: background-color 200ms ease, box-shadow 200ms ease;
-    }
-    .mk-glass-switch-track[data-mk-driven]:not([data-mk-lifted]) .mk-glass-switch-thumb {
-      background: var(--mk-glass-knob);
-      box-shadow: var(--mk-glass-shadow-knob);
-      backdrop-filter: none;
-    }
-    .mk-glass-switch-track[data-mk-lifted] .mk-glass-switch-thumb {
-      background: rgba(255, 255, 255, 0.12);
-      box-shadow:
-        inset 0 1px 1px -0.25px var(--mk-glass-glass-light),
-        inset 0 -1px 1px -0.25px var(--mk-glass-glass-light),
-        inset 0 0 6px rgba(255, 255, 255, 0.45),
-        0 0 0 0.5px var(--mk-glass-glass-edge),
-        0 4px 12px rgba(0, 0, 0, 0.14);
-      transition-duration: 90ms;
-      backdrop-filter: var(--mk-glass-lens-thumb,) var(--mk-glass-glass-clear);
-    }
-    .mk-glass-switch-label {
-      color: var(--mk-glass-fg-primary);
-      font: 400 15px/24px var(--mk-glass-font-sans);
-      cursor: pointer;
-      user-select: none;
-    }
-  .mk-glass-switch-native-input:focus + .mk-glass-switch-track {
-    outline: 2px solid var(--mk-glass-accent);
-    outline-offset: 2px;
-  }
-  @media (pointer: coarse) {
-    .mk-glass-switch-track {
-      --mk-glass-unit: 1px;
-    }
-    .mk-glass-switch-label {
-      font-size: 17px;
-      line-height: 28px;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .mk-glass-switch-track .mk-glass-switch-thumb {
-      scale: 1 !important;
-      transition: none;
-    }
-  }
-  @media (prefers-reduced-transparency: reduce) {
-    .mk-glass-switch-track:is([data-pressed="true"], :active):enabled .mk-glass-switch-thumb {
-      background: var(--mk-glass-knob);
-    }
-  }
-  @media (forced-colors: active) {
-    .mk-glass-switch-track {
-      border: 1px solid ButtonText;
-      background: Canvas;
 
-      &[data-state="checked"] {
-        background: Highlight;
-      }
-      & > .mk-glass-switch-thumb {
-        background: ButtonText !important;
-      }
-      &[data-state="checked"] > .mk-glass-switch-thumb {
-        background: HighlightText !important;
-      }
-    }
-  }
+.mk-glass-switch::before {
+  content: "";
+  position: absolute;
+  inset: min(0px, calc((67px * var(--mk-glass-scale) - 44px) / 2)) -8px;
+}
+
+/* What the lifted thumb refracts: the track, with room around it for the
+   whole lens, since Safari paints none of a filter outside its element. */
+.mk-glass-switch-bed {
+  position: absolute;
+  inset: -6px -12px;
+  pointer-events: none;
+}
+
+.mk-glass-switch-track,
+.mk-glass-switch-fill {
+  position: absolute;
+  border-radius: 999px;
+}
+
+/* Off, the track is the page's grey unless --mk-glass-off says otherwise; on, it's
+   --mk-glass-on, which fades in over it. */
+.mk-glass-switch-track {
+  inset: 6px 12px;
+  background: var(--mk-glass-off, var(--mk-glass-track));
+}
+
+.mk-glass-switch-fill {
+  inset: 0;
+  background: var(--mk-glass-on);
+  opacity: 0;
+}
+
+/* What the lifted thumb shows in place of the track: the track as Aave's
+   switch draws it, a little smaller so the glass rings it, growing as the
+   thumb does. It's seen only through the thumb (see lens.ts). */
+.mk-glass-switch-inset {
+  visibility: hidden;
+}
+
+/* Centred by margins rather than a transform: WebKit sizes a filter's box by
+   its content's untransformed layout, so nothing may sit past it even before
+   a transform moves it back. */
+.mk-glass-switch-inset .mk-glass-switch-track {
+  inset: 0;
+  width: calc((100% - 24px) * (0.85 + 0.1 * var(--mk-glass-lift, 0)));
+  height: calc((100% - 12px) * 0.75 * (0.525 + 0.45 * var(--mk-glass-lift, 0)));
+  margin: auto;
+}
+
+.mk-glass-switch-thumb {
+  top: 50%;
+  left: calc(-21.95px * var(--mk-glass-scale));
+  width: calc(146px * var(--mk-glass-scale));
+  height: calc(92px * var(--mk-glass-scale));
+  transform: translate(0, -50%) scale(0.65);
+}
+
+.mk-glass-switch[aria-checked="true"] .mk-glass-switch-fill {
+  opacity: 1;
+}
+
+.mk-glass-switch[aria-checked="true"] .mk-glass-switch-thumb {
+  transform: translate(calc(57.9px * var(--mk-glass-scale)), -50%) scale(0.65);
+}
+
+/* On at its left where text runs from the right. */
+.mk-glass-switch:dir(rtl) .mk-glass-switch-thumb {
+  transform: translate(calc(57.9px * var(--mk-glass-scale)), -50%) scale(0.65);
+}
+
+.mk-glass-switch[aria-checked="true"]:dir(rtl) .mk-glass-switch-thumb {
+  transform: translate(0, -50%) scale(0.65);
+}
+
+.mk-glass-switch:disabled {
+  opacity: 0.35;
+  cursor: default;
 }

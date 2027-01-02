@@ -7,8 +7,6 @@
   },
   "include": [
     "src/shared",
-    "src/react",
-    "src/vue",
-    "src/react-native"
+    "src/react"
   ]
 }

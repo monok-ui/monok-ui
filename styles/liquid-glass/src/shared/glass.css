@@ -1,0 +1,146 @@
+/* Corners */
+
+/* Corners are round unless --mk-glass-corner-shape says otherwise: squircle, or
+   whatever else CSS's corner-shape takes. That property isn't handed down as
+   a custom one is, so everything of this library's takes its shape from the
+   one that is, and a control's parts are shaped as it is. The glass's rim,
+   its light and its bend follow whatever shape that comes to (see lens.ts).
+   Chrome and Edge shape corners from 139, and Safari from 27.3; elsewhere
+   they stay round. The selector weighs nothing, so a corner-shape set on any
+   one thing wins. */
+:where(.mk-glass, .mk-glass [class^="mk-glass-"], .mk-glass [class*=" mk-glass-"], .mk-glass-input-trailing kbd, .mk-glass-radio input, .mk-glass-stepper button, .mk-glass-select select, .mk-glass-spinner > span),
+:where(.mk-glass, .mk-glass [class^="mk-glass-"], .mk-glass [class*=" mk-glass-"])::before,
+:where(.mk-glass, .mk-glass [class^="mk-glass-"], .mk-glass [class*=" mk-glass-"])::after {
+  corner-shape: var(--mk-glass-corner-shape, round);
+}
+
+/* Glass */
+
+.mk-glass-glass {
+  position: relative;
+  background-color: var(--mk-glass-glass);
+  background-image: var(--mk-glass-rim, none);
+  background-size: 100% 100%;
+  --mk-glass-finish: brightness(var(--mk-glass-gain, 1)) saturate(var(--mk-glass-saturate, 1.5));
+  -webkit-backdrop-filter: blur(var(--mk-glass-blur, 2px)) var(--mk-glass-filter, var(--mk-glass-finish));
+  backdrop-filter: blur(var(--mk-glass-blur, 2px)) var(--mk-glass-filter, var(--mk-glass-finish));
+  box-shadow:
+    inset 0 0 0 0.5px var(--mk-glass-edge),
+    0 1px 3px var(--mk-glass-drop);
+}
+
+/* Glass that paints its rim (see refraction.ts) draws its edge line there,
+   under the light, which an inset shadow would cover. */
+.mk-glass-glass[data-rim] {
+  box-shadow: 0 1px 3px var(--mk-glass-drop);
+}
+
+/* Glass that draws its own bent rim (see drawn.ts) keeps the drawing under
+   everything else it holds, and its lit rim over the drawing. */
+.mk-glass-glass[data-drawn] {
+  isolation: isolate;
+}
+
+/* Glass that draws its whole face has nothing left to frost or tint. */
+.mk-glass-glass[data-drawn="whole"] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.mk-glass-drawn {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.mk-glass-drawn > canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mk-glass-drawn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--mk-glass-rim, none) 0 0 / 100% 100%;
+}
+
+.mk-glass-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 240px at var(--mk-glass-x, 50%) var(--mk-glass-y, 50%),
+    rgb(255 255 255 / 0.035),
+    rgb(255 255 255 / 0.025) 50%,
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 220ms ease-in-out;
+}
+
+.mk-glass-glass[data-pressed]::after {
+  opacity: 1;
+  transition-duration: 0s;
+}
+
+/* Apple's two glasses, as SwiftUI names them. Regular frosts what's behind
+   it, so anything reads on it; clear lets it through, bent at the rim but
+   hardly softened or tinted. */
+.mk-glass-glass[data-variant="regular"] {
+  --mk-glass-blur: 16px;
+}
+
+.mk-glass-glass[data-variant="clear"] {
+  --mk-glass-blur: 0.5px;
+  background-color: var(--mk-glass-glass-clear);
+}
+
+/* Tinted, the glass takes the colour and still shows what's behind it. */
+/* As SwiftUI's tinted glass: nearly the colour itself on regular glass, and
+   a little more of what's behind it on clear. */
+.mk-glass-glass[data-tint] {
+  background-color: color-mix(in srgb, var(--mk-glass-tint) 86%, transparent);
+}
+
+.mk-glass-glass[data-tint][data-variant="clear"] {
+  background-color: color-mix(in srgb, var(--mk-glass-tint) 70%, transparent);
+}
+
+/* Interactive glass answers a press as a control's does: lit under the
+   pointer, and (see usePress) grown and pulled after a drag. */
+.mk-glass-glass[data-interactive] {
+  cursor: default;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color 200ms ease;
+}
+
+.mk-glass-glass[data-interactive]::after {
+  background: radial-gradient(
+    circle 180px at var(--mk-glass-x, 50%) var(--mk-glass-y, 50%),
+    rgb(255 255 255 / 0.2),
+    rgb(255 255 255 / 0.07) 55%,
+    transparent
+  );
+}
+
+.mk-glass-glass[data-interactive][data-pressed]:not([data-tint]) {
+  background-color: var(--mk-glass-glass-active);
+  transition-duration: 0s;
+}
+
+.mk-glass-glass[data-interactive][data-pressed][data-variant="clear"]:not([data-tint]) {
+  background-color: var(--mk-glass-glass-clear-active);
+}

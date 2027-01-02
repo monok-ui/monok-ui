@@ -1,126 +1,69 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { createRadioGroupMachine } from '@monok-ui/core';
-import { connectRadioGroup } from '@monok-ui/dom';
-import { toPartProps, partClass, useTheme } from './theme.js';
-import { FieldLabel, FieldMessages } from './parts.js';
-import { isShown, mergePartProps, useFormReset, useMergedRef } from '@monok-ui/adapters/react';
-import { useMachine } from '@monok-ui/adapters/react';
+import {
+  forwardRef,
+  useId,
+  type ForwardRefExoticComponent,
+  type HTMLAttributes,
+  type ReactNode,
+  type RefAttributes,
+} from "react";
 
-export interface RadioOption {
-  /** Identifies the option. */
+import { useControllable } from "./internal/controllable.js";
+import { cx } from "./internal/cx.js";
+
+export interface RadioGroupItem {
+  /** What the item is known by. */
   value: string;
-  /** Text next to the radio button. */
-  label: React.ReactNode;
-  /** Second line under the label. */
-  description?: React.ReactNode;
-  /** Shows the option, but it cannot be selected. */
+  /** The text shown. */
+  label: ReactNode;
+  /** Whether it cannot be chosen. */
   disabled?: boolean;
 }
 
-export interface RadioGroupProps
-  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'children' | 'onChange'> {
-  /** Options in order. */
-  items: RadioOption[];
-  /** Controlled selected value. */
-  value?: string;
-  /** Initially selected value. Without it, nothing is selected. */
-  defaultValue?: string;
-  /** Called with the selected value. */
+export interface RadioGroupProps extends Omit<HTMLAttributes<HTMLDivElement>, "defaultValue" | "onChange"> {
+  /** What it lists: the radio choices. */
+  items: RadioGroupItem[];
+  /** The chosen item's `value`, or `null` for none. */
+  value?: string | null;
+  /** The value it starts with, when uncontrolled. */
+  defaultValue?: string | null;
+  /** Called with the new value. */
   onValueChange?: (value: string) => void;
-  /** Visible name of the group. */
-  label?: React.ReactNode;
-  /** Help text below the options. */
-  description?: React.ReactNode;
-  /** Error text below the options. Also marks the group invalid. */
-  error?: React.ReactNode;
-  /** Column or row of options. */
-  orientation?: 'vertical' | 'horizontal';
-  /** Blocks every option. */
-  disabled?: boolean;
-  /** Blocks form submission until an option is selected. Needs `name`. */
-  required?: boolean;
-  /** Field name for form submission. */
+  /** The name its value is submitted under in a form. */
   name?: string;
+  /** Whether it cannot be used. */
+  disabled?: boolean;
+  /** Whether its items run down the page or across it. */
+  orientation?: "vertical" | "horizontal";
 }
 
-export const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGroup(
-  {
-    id,
-    items,
-    value,
-    defaultValue,
-    onValueChange,
-    label,
-    description,
-    error,
-    orientation,
-    disabled,
-    required,
-    name,
-    className,
-    style,
-    'aria-label': ariaLabel,
-    'aria-labelledby': ariaLabelledBy,
-    'aria-describedby': ariaDescribedBy,
-    ...rest
-  },
-  ref
+/** A choice of one from a few, as macOS radio buttons. They're the browser's own, so the arrows move the choice and a form submits it. */
+export const RadioGroup: ForwardRefExoticComponent<RadioGroupProps & RefAttributes<HTMLDivElement>> = /* @__PURE__ */ forwardRef<
+  HTMLDivElement,
+  RadioGroupProps
+>(function RadioGroup(
+  { items, value: controlled, defaultValue = null, onValueChange, name, disabled, orientation = "vertical", className, ...props },
+  ref,
 ) {
-  const __mkTheme = useTheme();
-  const generatedId = React.useId();
-  const controlId = id ?? generatedId;
-  const listRef = React.useRef<HTMLDivElement | null>(null);
-  const mergedRef = useMergedRef(ref, listRef);
-  const [snapshot, send, machine] = useMachine(createRadioGroupMachine, {
-    items,
-    value,
-    defaultValue,
-    onValueChange,
-    disabled,
-    autoSelect: false,
-  });
-  const parts = connectRadioGroup(controlId, snapshot, send, {
-    name,
-    orientation,
-    required,
-    hasLabel: isShown(label),
-    hasDescription: isShown(description),
-    hasError: isShown(error),
-    ariaLabel,
-    ariaLabelledBy,
-    ariaDescribedBy,
-  });
-
-  useFormReset(listRef, () => {
-    if (value === undefined) send({ type: 'SYNC_EXTERNAL', value: defaultValue ?? null });
-    const selected = machine.getSnapshot().value;
-    for (const input of listRef.current?.querySelectorAll('input') ?? []) {
-      input.checked = input.value === selected;
-    }
-  });
+  const own = useId();
+  const [value, setValue] = useControllable<string | null, string>(controlled, defaultValue, onValueChange);
 
   return (
-    <div {...mergePartProps(toPartProps(parts.root, __mkTheme), { className })} style={style}>
-      <FieldLabel parts={parts} label={label} />
-      <div {...mergePartProps(toPartProps(parts.list), rest)} ref={mergedRef}>
-        {items.map((item) => {
-          const row = parts.getItem({ ...item, hasDescription: isShown(item.description) });
-          return (
-            <label key={item.value} {...toPartProps(row.root)}>
-              <input {...toPartProps(row.input)} />
-              <span {...toPartProps(row.text)}>
-                <span>{item.label}</span>
-                {isShown(item.description) ? (
-                  <span {...toPartProps(row.description)}>{item.description}</span>
-                ) : null}
-              </span>
-            </label>
-          );
-        })}
-      </div>
-      <FieldMessages parts={parts} error={error} description={description} />
+    <div ref={ref} role="radiogroup" aria-orientation={orientation} className={cx("mk-glass mk-glass-radio-group", className)} data-orientation={orientation} {...props}>
+      {items.map((item) => (
+        <label key={item.value} className="mk-glass-radio" data-disabled={disabled || item.disabled ? "" : undefined}>
+          <input
+            type="radio"
+            name={name ?? own}
+            value={item.value}
+            checked={item.value === value}
+            disabled={disabled || item.disabled}
+            onChange={() => setValue(item.value)}
+          />
+          <span>{item.label}</span>
+        </label>
+      ))}
     </div>
   );
 });

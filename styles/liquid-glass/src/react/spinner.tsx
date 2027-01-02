@@ -1,37 +1,34 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { connectSpinner, type SpinnerSize } from '@monok-ui/dom';
-import { toPartProps, partClass, useTheme } from './theme.js';
-import { mergePartProps } from '@monok-ui/adapters/react';
+import { forwardRef, type ForwardRefExoticComponent, type HTMLAttributes, type RefAttributes } from "react";
 
-export type { SpinnerSize };
+import { MESSAGES } from "../shared/messages.js";
+import { cx } from "./internal/cx.js";
 
-export interface SpinnerProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'children'> {
-  /** Accessible label announcing what is loading. Defaults to the built-in loading message. */
-  label?: string;
-  /** Diameter preset for the spinner ring. */
-  size?: SpinnerSize;
+export interface SpinnerProps extends HTMLAttributes<HTMLSpanElement> {
+  /** How wide it is: 16, 20 or 32 px. */
+  size?: "sm" | "md" | "lg";
 }
 
-export const Spinner = React.forwardRef<HTMLSpanElement, SpinnerProps>(function Spinner(
-  { label, size = 'md', className, style, ...rest },
-  ref
-) {
-  const __mkTheme = useTheme();
-  const { messages } = __mkTheme;
-  const resolvedLabel = label ?? messages.loading;
-  const parts = connectSpinner({ label: resolvedLabel, size });
+const SPOKES = [0, 1, 2, 3, 4, 5, 6, 7];
 
+/** Spokes that light in turn while something of unknown length goes on, as a macOS spinning progress indicator. */
+export const Spinner: ForwardRefExoticComponent<SpinnerProps & RefAttributes<HTMLSpanElement>> = /* @__PURE__ */ forwardRef<
+  HTMLSpanElement,
+  SpinnerProps
+>(function Spinner({ size, className, ...props }, ref) {
   return (
     <span
-      {...mergePartProps(toPartProps(parts.root, __mkTheme), { ...rest, className })}
-      
-      style={style}
       ref={ref}
+      role="progressbar"
+      aria-label={props["aria-labelledby"] ? undefined : MESSAGES.loading}
+      className={cx("mk-glass mk-glass-spinner", className)}
+      data-size={size}
+      {...props}
     >
-      <span {...toPartProps(parts.ring)} />
-      <span {...toPartProps(parts.label)}>{resolvedLabel}</span>
+      {SPOKES.map((spoke) => (
+        <span key={spoke} aria-hidden />
+      ))}
     </span>
   );
 });

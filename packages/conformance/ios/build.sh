@@ -15,7 +15,7 @@ if [ $# -ge 3 ]; then
   cp -R "$packages" "$work/app/tgz"
 else
   mkdir -p "$work/app/tgz"
-  for pkg in @monok-ui/liquid-glass @monok-ui/adapters @monok-ui/core @monok-ui/dom @monok-ui/tokens; do
+  for pkg in @monok-ui/sculpted-solid @monok-ui/adapters @monok-ui/core @monok-ui/dom @monok-ui/tokens; do
     (cd "$root" && pnpm --filter "$pkg" pack --pack-destination "$work/app/tgz")
   done
 fi

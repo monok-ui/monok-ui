@@ -1,7 +1,6 @@
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
 import '@monok-style/styles.css';
-import { enableGlassMotion } from '@monok-style/motion';
 import {
   Accordion,
   ActionSheet,
@@ -1229,7 +1228,7 @@ const scenes: Record<string, () => React.ReactElement> = {
             Toggle typing
           </Button>
         </div>
-        <MessageList aria-label="Team chat" typing={typing} style={{ height: 220, border: '1px solid var(--mk-glass-hairline, var(--mk-solid-border))', borderRadius: 18 }}>
+        <MessageList aria-label="Team chat" typing={typing} style={{ height: 220, border: '1px solid var(--mk-solid-border)', borderRadius: 18 }}>
           <Message from="other" author="Ada" avatar="A">Hello there</Message>
           <Message from="other" author="Ada" avatar="A" time="09:40">Want to review the notes?</Message>
           <Message from="me">Yes, sending them now.</Message>
@@ -1427,7 +1426,6 @@ const scenes: Record<string, () => React.ReactElement> = {
 const params = new URLSearchParams(location.search);
 const Scene = scenes[params.get('scene') ?? 'button']!;
 const design = params.get('design') ?? 'solid';
-if (design === 'glass') enableGlassMotion();
 const dir = params.get('dir') === 'rtl' ? 'rtl' : undefined;
 if (dir) document.documentElement.dir = dir;
 

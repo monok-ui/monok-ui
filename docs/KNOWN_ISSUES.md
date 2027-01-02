@@ -13,7 +13,7 @@ Skipped until the components are redesigned. The tests stay in the repository, a
 | Pictures of old and new components | Looks that changed in the move | No command (script deleted after migration) |
 | Documentation site | Pages and examples that no longer build | `pnpm run verify` in the `monok-ui.github.io` repository |
 
-No full run of the browser tests has ended since the two styles became packages of their own. The Vue, Angular and React Native versions are the least tested. The install trial passes in CI for Liquid Glass and PlayerCard on all four platforms, and for the MCP server.
+No full run of the browser tests has ended since the two styles became packages of their own. The Vue, Angular and React Native versions are the least tested. The shared suite tests Sculpted Solid. Liquid Glass has unit tests, and one browser test next to Sculpted Solid. The install trial covers Sculpted Solid and PlayerCard on all four platforms, and the MCP server.
 
 Before a browser run, check that the port in `MONOK_TEST_PORT` and the next one are free. If another program uses the port, every test fails with `Download is starting`.
 
@@ -33,12 +33,15 @@ All were seen in WebKit, and all are older than the current packages.
 
 ## 4. Left open in the code
 
-- **Styles lose against plain CSS of an app.** Both styles wrap CSS in `@layer`, so any unlayered rule wins. The four feature components have no `@layer`.
-- **`data-scope` and `data-part` are still on elements** of both styles because `@monok-ui/dom` and browser tests find elements by them.
+- **Styles lose against plain CSS of an app.** Sculpted Solid wraps its CSS in `@layer`, so any unlayered rule wins. Liquid Glass and the four feature components have no `@layer`.
+- **`data-scope` and `data-part` are still on elements** of Sculpted Solid because `@monok-ui/dom` and browser tests find elements by them.
 - **Vue, Angular, and React Native keep several components in one source file** (e.g., `popups.ts`), with per-component subpath entry wrappers.
 - **ActionSheet sits at the bottom at every width.** The rule in `AGENTS.md` wants it to follow the width of the window. Do this with the redesign.
 - **No machine-readable description of props.** The architecture plan asked for one per component, generated from the source, and the low-code builder needs it. The manifests list only names, texts for AI and imports. The documentation site has a script that reads props from the source and could be a start.
-- **14 `as unknown` casts** are in the two styles.
+- **9 `as unknown` casts** are in the two styles.
+- **Liquid Glass is React only.** Vue, Angular and React Native follow after the project owner has approved the look on React.
+- **Liquid Glass has no toast, tooltip, popover, table, tabs with panels, date picker** and other parts that Glisse does not have.
+- **A Menu of Liquid Glass opens in place**, so an ancestor with `overflow: hidden` cuts it off. ContextMenu and Combobox open at the end of the page.
 - **The issue forms set labels that do not exist on GitHub**: `triage`, `request/component`, `request/style` and `request/platform`. GitHub leaves them out without a warning.
 - **The AI texts of `native/manifest.json` name components that do not exist**, such as `@monok/solid-button`.
 - **`react-native-svg` 15.16 does not bundle with React Native 0.79.** It is an optional peerDependency (`^12.0.0 || ^13.0.0 || ^14.0.0 || ^15.0.0`), so an app can still install a version that fails. The install trial uses 15.11.2.

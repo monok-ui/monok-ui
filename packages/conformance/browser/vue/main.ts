@@ -1,12 +1,10 @@
 import { createApp, defineAsyncComponent, h } from 'vue';
 import '@monok-style/styles.css';
-import { enableGlassMotion } from '@monok-style/motion';
 import { Toaster, Theme } from '@monok-style/vue';
 
 const scenes = import.meta.glob('./scenes/*.vue');
 const params = new URLSearchParams(location.search);
 const design = params.get('design') ?? 'solid';
-if (design === 'glass') enableGlassMotion();
 if (params.get('dir') === 'rtl') document.documentElement.dir = 'rtl';
 const load = scenes[`./scenes/${params.get('scene') ?? 'button'}.vue`];
 if (!load) throw new Error(`No Vue scene named ${params.get('scene')}`);

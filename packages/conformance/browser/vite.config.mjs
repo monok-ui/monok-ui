@@ -9,37 +9,13 @@ const rnSvgWeb = req.resolve('react-native-svg/lib/module/ReactNativeSVG.web.js'
   paths: [path('../../../components/player-card')],
 });
 
-const design = process.env.MONOK_DESIGN === 'glass' ? 'glass' : 'solid';
-const stylePkg = design === 'glass' ? '@monok-ui/liquid-glass' : '@monok-ui/sculpted-solid';
-const motionId = '\0monok-style-motion';
+const stylePkg = '@monok-ui/sculpted-solid';
 
-/** Rewrites Angular selectors/directives in the shared browser harness when running Liquid Glass. */
-function monokStylePlugin() {
-  return {
-    name: 'monok-style-select',
-    enforce: 'pre',
-    resolveId(id) {
-      if (id === '@monok-style/motion' && design !== 'glass') return motionId;
-      return null;
-    },
-    load(id) {
-      if (id === motionId) return 'export function enableGlassMotion() {}';
-      return null;
-    },
-    transform(code, id) {
-      if (design !== 'glass' || !id.includes('/browser/angular/main.ts')) return null;
-      return code
-        .replaceAll('mk-solid-', 'mk-glass-')
-        .replaceAll('mkSolid', 'mkGlass');
-    },
-  };
-}
-
-/** Serves one harness per platform against the selected style work package (`MONOK_DESIGN=solid|glass`). */
+/** Serves one harness per platform against the Sculpted Solid style work package. */
 export default {
   root: path('.'),
   cacheDir: path('../node_modules/.cache/vite-browser'),
-  plugins: [monokStylePlugin(), angularLinkerPlugin(), vue()],
+  plugins: [angularLinkerPlugin(), vue()],
   esbuild: { jsx: 'automatic' },
   optimizeDeps: {
     include: ['react-native-svg'],
@@ -55,7 +31,6 @@ export default {
       '@monok-style/angular': `${stylePkg}/angular`,
       '@monok-style/react-native': `${stylePkg}/react-native`,
       '@monok-style/styles.css': `${stylePkg}/styles.css`,
-      ...(design === 'glass' ? { '@monok-style/motion': `${stylePkg}/motion` } : {}),
       'react-native': 'react-native-web',
       'react-native-svg': rnSvgWeb,
     },

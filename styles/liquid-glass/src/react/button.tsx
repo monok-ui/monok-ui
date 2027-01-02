@@ -1,101 +1,176 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { createAsyncActionMachine } from '@monok-ui/core';
-import { connectActionButton, reportUnhandledError } from '@monok-ui/dom';
-import { toPartProps, partClass, useTheme } from './theme.js';
-import type { ButtonSize as SolidButtonSize, ButtonVariant as SolidButtonVariant } from './types.js';
-import { isShown, mergePartProps } from '@monok-ui/adapters/react';
-import { useMachine } from '@monok-ui/adapters/react';
+import {
+  forwardRef,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type ButtonHTMLAttributes,
+  type CSSProperties,
+  type ForwardRefExoticComponent,
+  type ReactNode,
+  type RefAttributes,
+} from "react";
 
-export interface ButtonProps
-  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onError'> {
-  /** Visual weight. Use one `primary` per view, and `danger` only for what cannot be undone. */
-  variant?: SolidButtonVariant;
-  /** Control height: 30, 36 or 44 pixels. */
-  size?: SolidButtonSize;
-  /** Runs on click. Return a promise and the button shows a spinner until it settles. */
-  onPress?: () => void | Promise<void>;
-  /** Shows the spinner and blocks clicks. Overrides the state tracked from `onPress`. */
+import { cx } from "./internal/cx.js";
+import { useLayout } from "./internal/layout.js";
+import { usePress } from "./internal/press.js";
+import { useRefraction } from "./internal/refraction.js";
+import { createSpring, type Spring } from "./internal/spring.js";
+import { Spinner } from "./spinner.js";
+
+export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  /** Shown before the label. On its own, the button is a circle; give it an `aria-label`. */
+  icon?: ReactNode;
+  /** `glass` is clear; `filled` fills it with the accent colour, for the primary action. */
+  variant?: "glass" | "filled";
+  /** Marks an action that deletes or can't be undone: red glass, with a white label. */
+  destructive?: boolean;
+  /** Any CSS colour. Tints a glass button's label, a filled button's fill, or a destructive button's glass. */
+  tint?: string;
+  /** Whether it's busy with what it was pressed for. A Spinner takes its icon's place; it keeps its look and its focus, and takes no presses. */
   loading?: boolean;
-  /** Alias of `loading`. */
-  pending?: boolean;
-  /** Replaces the label while loading. By default the label's width is kept. */
-  loadingLabel?: React.ReactNode;
-  /** Shown briefly after the `onPress` promise resolves. */
-  doneLabel?: React.ReactNode;
-  /** How long `doneLabel` stays visible, in milliseconds. */
-  doneDurationMs?: number;
-  /** Called after the `onPress` promise resolves. */
-  onComplete?: (opSeq: number) => void;
-  /** Called when `onPress` throws or rejects. Without it the error is reported globally. */
-  onError?: (error: unknown, opSeq: number) => void;
+  /** Its height: `sm` 28, `md` 32 or `lg` 40 px. With none, its own, or the `size` of the Modal it's in. */
+  size?: "sm" | "md" | "lg";
 }
 
-export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  {
-    variant = 'primary',
-    size = 'md',
-    type = 'button',
-    disabled,
-    onPress,
-    onClick,
-    loading,
-    pending,
-    loadingLabel,
-    doneLabel,
-    doneDurationMs = 1400,
-    onComplete,
-    onError,
-    children,
-    ...rest
-  },
-  ref
-) {
-  const __mkTheme = useTheme();
-  const [snapshot, send] = useMachine(createAsyncActionMachine, {
-    disabled,
-    pending: pending ?? loading,
-    onAction: onPress,
-    onComplete,
-    onError: onError ?? reportUnhandledError,
-  });
-  const hasDoneLabel = isShown(doneLabel);
-  const parts = connectActionButton(snapshot, send, {
-    type,
-    hasDoneLabel,
-    hasLoadingLabel: isShown(loadingLabel),
-  });
+/** How wide it's laid out, to the fraction of a pixel, whatever a press has scaled it to. */
+const widthOf = (el: HTMLElement): number => parseFloat(getComputedStyle(el).width) || el.offsetWidth;
 
-  React.useEffect(() => {
-    if (snapshot.status !== 'completed') return;
-    send({
-      type: 'SCHEDULE_RESET',
-      afterMs: hasDoneLabel ? doneDurationMs : 0,
-      opSeq: snapshot.activeOpSeq,
-    });
-  }, [snapshot.status, snapshot.activeOpSeq, hasDoneLabel, doneDurationMs, send]);
+export const Button: ForwardRefExoticComponent<ButtonProps & RefAttributes<HTMLButtonElement>> = /* @__PURE__ */ forwardRef<
+  HTMLButtonElement,
+  ButtonProps
+>(function Button(
+  { icon, variant = "glass", destructive, tint, loading, size, children, className, style, type = "button", onClick, ...props },
+  forwardedRef,
+) {
+  const ref = useRef<HTMLButtonElement>(null);
+  useImperativeHandle(forwardedRef, () => ref.current!);
+  usePress(ref);
+  useRefraction(ref);
+
+  // Its spinner slides in ahead of a label that had no icon, and out again
+  // once it's done; it takes an icon's place at once.
+  const slides = icon == null && children != null;
+  const [spin, setSpin] = useState<"in" | "out" | null>(loading ? "in" : null);
+  if (loading && spin !== "in") setSpin("in");
+  else if (!loading && spin === "in") setSpin(slides ? "out" : null);
+  if (spin) icon = <Spinner size="sm" aria-hidden className="mk-glass-button-spinner" data-slide={slides ? "" : undefined} />;
+
+  // How far its spinner has come in, from 0 to 1, and how wide it's drawn
+  // while its width is on the way to what it now holds.
+  const springs = useRef<{ spin: Spring; width: Spring; spun: number; goal: number } | null>(null);
+  const rest = useRef("");
+  // What it last held, and how wide that was: read as it's about to hold
+  // something else, while the page still shows the old.
+  const shown = useRef<unknown[] | null>(null);
+  const natural = useRef<number | null>(null);
+  const holds = [children, icon, loading, size, spin];
+  if (ref.current && shown.current?.some((held, i) => held !== holds[i]) && !ref.current.hasAttribute("data-morphing")) {
+    natural.current = widthOf(ref.current);
+  }
+
+  useEffect(() => {
+    const el = ref.current!;
+    const settle = () => {
+      el.removeAttribute("data-morphing");
+      el.style.width = rest.current;
+    };
+    const held = {
+      spun: 1,
+      goal: 0,
+      spin: createSpring(1, 600, 46, (value) => {
+        if (value === held.spun) {
+          el.style.removeProperty("--mk-glass-spin");
+          if (!value) setSpin((now) => (now === "out" ? null : now));
+        } else el.style.setProperty("--mk-glass-spin", String(Math.min(1, Math.max(0, value))));
+      }),
+      width: createSpring(0, 600, 46, (value) => {
+        if (value === held.goal) settle();
+        else el.style.width = `${value}px`;
+      }),
+    };
+    springs.current = held;
+
+    return () => {
+      held.spin.stop();
+      held.width.stop();
+      el.style.removeProperty("--mk-glass-spin");
+      if (el.hasAttribute("data-morphing")) settle();
+      springs.current = null;
+    };
+  }, []);
+
+  const entered = useRef(spin);
+  useLayout(() => {
+    const held = springs.current;
+    const before = entered.current;
+    entered.current = spin;
+    if (!held || before === spin || !spin) return;
+    held.spun = spin === "in" ? 1 : 0;
+    if (before === null) held.spin.set(0, true);
+    held.spin.set(held.spun);
+  }, [spin]);
+
+  useLayout(() => {
+    const el = ref.current!;
+    const held = springs.current;
+    const before = natural.current;
+    const first = shown.current === null;
+    shown.current = holds;
+    natural.current = null;
+    if (!held || first || (before === null && !el.hasAttribute("data-morphing"))) return;
+
+    const moving = el.hasAttribute("data-morphing");
+    const from = moving ? widthOf(el) : before!;
+    if (moving) el.style.width = rest.current;
+    else rest.current = el.style.width;
+    // Measured as it'll be once its spinner is all the way in, or out.
+    const spun = el.style.getPropertyValue("--mk-glass-spin");
+    if (spin) el.style.setProperty("--mk-glass-spin", spin === "out" ? "0" : "1");
+    const to = widthOf(el);
+    if (spun) el.style.setProperty("--mk-glass-spin", spun);
+    else el.style.removeProperty("--mk-glass-spin");
+
+    if (!to || !from || from === to) {
+      if (moving) {
+        held.goal = to;
+        held.width.set(to, true);
+      }
+      return;
+    }
+    el.setAttribute("data-morphing", "");
+    el.style.width = `${from}px`;
+    held.goal = to;
+    if (!moving) held.width.set(from, true);
+    held.width.set(to);
+  }, [children, icon, loading, size, spin]);
 
   return (
     <button
-      {...mergePartProps(
-        { ...toPartProps(parts.root, __mkTheme), 'data-variant': variant, 'data-size': size },
-        rest
-      )}
       ref={ref}
-      onClick={(event) => {
-        if (!snapshot.interactive) {
-          event.preventDefault();
-          return;
-        }
-        onClick?.(event);
-        send({ type: 'TRIGGER' });
-      }}
+      type={type}
+      className={cx("mk-glass mk-glass-glass mk-glass-button", className)}
+      data-icon={icon == null ? undefined : children == null ? "only" : ""}
+      data-variant={variant === "glass" ? undefined : variant}
+      data-destructive={destructive ? "" : undefined}
+      data-tint={tint ? "" : undefined}
+      data-size={size}
+      data-loading={loading ? "" : undefined}
+      aria-busy={loading || undefined}
+      aria-disabled={loading || undefined}
+      onClick={
+        loading
+          ? // Enter and Space still reach it, as it keeps its focus.
+            (event) => event.preventDefault()
+          : onClick
+      }
+      style={tint ? ({ ...style, "--mk-glass-tint": tint } as CSSProperties) : style}
+      {...props}
     >
-      {snapshot.pending ? <span {...toPartProps(parts.spinner)} /> : null}
-      <span {...toPartProps(parts.label)}>
-        {{ default: children, loading: loadingLabel, done: doneLabel }[parts.content]}
-      </span>
+      {icon}
+      {children}
     </button>
   );
 });

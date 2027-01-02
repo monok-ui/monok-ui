@@ -44,17 +44,38 @@ function runNodeTool(cwd: string, pkgName: string, binKey: string, args: string[
   }
 }
 
+/**
+ * The stylesheets of a work in the order they are joined: `tokens.css` first, then by name. A work
+ * whose rules depend on another order lists its parts as `@import "./part.css";` in `styles.css`.
+ */
+function listCssParts(sharedDir: string): string[] {
+  const files = fs.readdirSync(sharedDir).filter((file) => file.endsWith('.css'));
+  if (files.includes('styles.css')) {
+    const source = fs.readFileSync(path.join(sharedDir, 'styles.css'), 'utf8');
+    const listed = [...source.matchAll(/^@import\s+["']\.\/([^"']+\.css)["'];/gm)].map((match) => match[1]!);
+    if (listed.length > 0) {
+      const parts = files.filter((file) => file !== 'styles.css');
+      const wrong = [
+        ...parts.filter((file) => !listed.includes(file)),
+        ...listed.filter((file, index) => !parts.includes(file) || listed.indexOf(file) !== index),
+      ];
+      if (wrong.length > 0) {
+        throw new Error(`styles.css must import every stylesheet next to it once. Check: ${wrong.join(', ')}.`);
+      }
+      return listed;
+    }
+  }
+  return files.sort((a, b) => {
+    if (a === 'tokens.css') return -1;
+    if (b === 'tokens.css') return 1;
+    return a.localeCompare(b);
+  });
+}
+
 async function buildCss(cwd: string): Promise<void> {
   const sharedDir = path.join(cwd, 'src', 'shared');
   if (!fs.existsSync(sharedDir)) return;
-  const cssFiles = fs
-    .readdirSync(sharedDir)
-    .filter((file) => file.endsWith('.css'))
-    .sort((a, b) => {
-      if (a === 'tokens.css') return -1;
-      if (b === 'tokens.css') return 1;
-      return a.localeCompare(b);
-    });
+  const cssFiles = listCssParts(sharedDir);
   if (cssFiles.length === 0) return;
 
   const distDir = path.join(cwd, 'dist');

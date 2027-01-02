@@ -16,9 +16,9 @@ Works: 6 (2 styles, 4 feature components) | Native services: 1
 
 ### liquid-glass (Liquid Glass v0.1.0)
 - Kind: `style` | Prefix: `glass` | License: `MIT` | Tier: `official`
-- Platforms: react (experimental), vue (experimental), angular (experimental), react-native (experimental)
-- Origin: Optical glass style with specular inner highlights, SVG refraction lenses, and graded solid fallbacks.
-- Components (62): Button, Input, Checkbox, Switch, Select, Combobox, DropdownMenu, Popover, Tooltip, Dialog, Tabs, Toast, Textarea, RadioGroup, Slider, NumberInput, PinInput, ToggleGroup, DatePicker, FileUpload, Badge, Card, Avatar, Alert, Progress, Spinner, Skeleton, EmptyState, Separator, AlertDialog, Sheet, ContextMenu, HoverCard, CommandPalette, Accordion, Breadcrumb, Pagination, Stepper, Table, Toolbar, NavigationBar, TabBar, SearchField, List, Sidebar, ScrollEdge, Chip, SwipeActions, PageControl, PullToRefresh, Notification, Fab, Tip, EditMenu, ListIndex, WheelPicker, WheelDatePicker, MessageList, MessageBar, ReorderList, ColorWell, ActionSheet
+- Platforms: react (experimental)
+- Origin: Port of Glisse by Kelvin Zhang (MIT): a Liquid Glass look for the web, with glass that bends, frosts and lights what is behind it.
+- Components (23): Button, Checkbox, Combobox, ContextMenu, Dialog, Glass, Input, Menu, Modal, Progress, RadioGroup, ScrollArea, SearchField, SegmentedControl, Select, Sheet, Sidebar, Slider, Spinner, Stepper, Switch, TabBar, Toolbar
 - Manifest: `styles/liquid-glass/manifest.json`
 
 ### sculpted-solid (Sculpted Solid v0.1.0)

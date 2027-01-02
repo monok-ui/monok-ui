@@ -1,0 +1,62 @@
+/* Where colours are forced, as in Windows' high contrast, backgrounds are
+   taken away and with them the tick, the dot and the bar's fill: the box and
+   the buttons are the browser's own again, and the bar is drawn in the
+   system's colours. */
+@media (forced-colors: active) {
+  .mk-glass-checkbox,
+  .mk-glass-radio input {
+    appearance: auto;
+    -webkit-appearance: auto;
+    background: none;
+    box-shadow: none;
+  }
+
+  .mk-glass-progress {
+    border: 1px solid CanvasText;
+    forced-color-adjust: none;
+    background: Canvas;
+  }
+
+  /* The lit option is told from the rest by the system's own colours, and
+     the list from the page by an edge. */
+  .mk-glass-combobox-card {
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+
+  .mk-glass-combobox-option[data-active] {
+    forced-color-adjust: none;
+    color: HighlightText;
+    background: Highlight;
+  }
+
+  .mk-glass-progress-fill {
+    background: Highlight;
+  }
+
+  /* A switch, a slider and a row of segments or tabs say what they're set to
+     with fills and shadows, which the system's colours would take away. They
+     keep their own, inside an edge of the system's. */
+  .mk-glass-switch,
+  .mk-glass-slider,
+  .mk-glass-segmented,
+  .mk-glass-tab-bar {
+    forced-color-adjust: none;
+  }
+
+  .mk-glass-switch,
+  .mk-glass-segmented,
+  .mk-glass-tab-bar {
+    outline: 1px solid ButtonText;
+  }
+
+  .mk-glass-switch:focus-visible {
+    outline: 2px solid Highlight;
+  }
+
+  /* What's inside them is left as drawn too, so its focus ring is named here. */
+  .mk-glass-tab:focus-visible,
+  .mk-glass-slider:has(input:focus-visible) .mk-glass-slider-thumb {
+    outline-color: Highlight;
+  }
+}

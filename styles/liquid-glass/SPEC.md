@@ -1,113 +1,69 @@
 # Liquid Glass specification
 
-What this style has to look and move like: Liquid Glass as in iOS 27. Lengths are points, which are CSS pixels. A spring is written as response in seconds and damping ratio.
-
-None of these values has been checked by us against a device or the iOS 27 simulator yet. Until that is done, components in this pack stay `experimental`.
-
-## Rules
-
-1. Glass is for what floats above the content: buttons, bars, menus, popovers, dialogs, sheets and toasts.
-2. Content is never glass. Cards, tables, lists, fields and text lie on plain surfaces and fills.
-3. The thumb of a switch or slider is solid at rest. It turns into clear glass while held.
-4. Glass has no color of its own. Only the most important action is tinted, by its background and not its label.
-5. Glass does not lie on glass. A control inside a glass panel uses a fill.
-6. Nested corners are concentric: the inner radius is the outer one minus the gap.
-7. Text on glass has at least 4.5:1 contrast over any background.
+A port of [Glisse](https://github.com/0kzh/glisse), commit `f892d1a5e4c8db9450472cf3b0c45573a2686f0c` (after 1.0.4). Look, motion and behavior are those of Glisse, except for what is listed under "Where we differ". To take over a later fix, compare with that commit.
 
 ## Material
 
-Glass is described by its shorter side `s`. It changes from small (a button) to large (a menu) between 64 and 160.
-
-| | Regular | Clear |
-| --- | --- | --- |
-| Bend at the edge | `min(s / 2, 60)` inward | `min(0.65 s, 60)` inward |
-| Width of the bent band | `min(s / 4, 20)` | `min(0.36 s, 20)` |
-| Blur | 5, softer towards the middle of large glass | 0.75 |
-| Tone in light | luma to 0.52..1 (small) or 0.82..1 (large) | luma to 0.125..1.08 |
-| Tone in dark | luma to 0.11..0.42 (small) or 0.10..0.24 (large) | the same as light |
-| Chroma | 0.9 (small) or 0.4 (large) in light, 0.5 or 0.3 in dark | 1.06 |
-| Shadow | 8 down, radius 4 to 24, opacity 0.012 to 0.12 in light and 0.18 in dark | none |
-
-The bend is strongest at the edge and follows a quarter circle: `1 - sqrt((2 - t) t)`, where `t` goes from 0 at the edge to 1 at the end of the band.
-
-The edge has a hairline from the left and right that darkens what is under it, and a highlight along the top and bottom that brightens it. The highlight is 1 wide with a soft glow of 8.
-
-Clear glass is only for photos and video. Over bright content it needs 35% black behind it.
-
-**Where we differ:** iOS lets more of the page's light and dark through: 0.40..1.03 in light, and 0.125..0.6 (small) or 0.35 (large) in dark. It then turns the text, or the whole glass, light or dark to match. CSS cannot see the page, so our glass keeps to the tones on which the text has 4.5:1. Its colors are weaker too (iOS: 1.2 in light, 1.3 in dark), because green looks much lighter than its luma. Large glass is blurred by 16 for the same reason.
-
-## Motion
-
-| What | Spring |
-| --- | --- |
-| Pressed glass grows by 16 (small) to 4 (large) | 0.26, 0.625 |
-| It swings back | 0.40, 0.375 to 0.36, 0.60 |
-| A thumb lifts into a lens | 0.27, 0.625 |
-| A thumb goes down | 0.50, 0.70 |
-| A selection glides to another place | 0.40, 0.85 |
-| A menu or dialog opens, and closes | 0.35, 0.75 and 0.36, 0.90 |
-| A sheet slides in | 0.50, 0.90 |
-
-- Held glass lights up in 0.1 s and fades in 0.5 s.
-- A label fades to 60% while pressed.
-- A menu grows out of its button. Other popups are nearly full size at once, because people point at them or type while they open.
-- With reduced motion, things only fade.
-
-CSS cannot follow a finger. `enableGlassMotion()` from `./motion` does that part on the web:
-
-- Pulled glass leans and stretches towards the finger, and lights up under it. A mouse gets half as much as a finger.
-- A switch turns once its thumb is pulled 25. A selection is dragged from item to item and is let go over one.
-- A slider pulled past an end gets longer, moves along and gets thinner, by at most 12.
-- A menu grows out of its button's own shape and goes back into it.
-- Past its limits, everything gives by `12 (1 - 1 / (0.55 d / 12 + 1))`.
-
-**Where we differ:** pieces of glass that come close do not melt together, because `backdrop-filter` draws each on its own.
+- Glass bends what is behind it at its rim, frosts it, and has a lit edge. Plain glass blurs by 2, `regular` by 16, `clear` by 0.5.
+- Content marked `data-mk-glass-backdrop` bends in every browser. Over anything else only Chromium bends the live page. Glass larger than 80,000 square pixels only frosts.
+- The bending is a `filter` on the marked content and replaces one of its own. Put your own filter on an element inside it.
+- Glass on glass is a faint layer on the glass under it, without a blur of its own.
+- The thumb of a switch or slider is white at rest and lifts into a clear lens while held. So does the selection of a tab bar or segmented control.
 
 ## Sizes
 
-| Control | Touch | Mouse |
-| --- | --- | --- |
-| Button | 44 high, 16 at the sides | 36, 16 |
-| Switch | 63 x 28, thumb 37 x 24, lens 58 x 38.33 | 54 x 24 |
-| Slider | 34 high, track 6, thumb 37 x 24, lens 57.35 x 37.2 | thumb 32 x 21 |
-| Segmented control | 40 high, inset 2 | 36 |
-| Menu | 250 wide, rows 42, padding 10, text 17, radius 32 | 200, 34, 6, 15, 22 |
-| Dialog | up to 400 wide, radius 32. An alert is up to 320 | the same |
-| Navigation bar, toolbar | 44 high, icons 22, large title 34/41 | 36, 20, the same |
-| Tab bar | 62 high, icons 28, labels 10 | 48, 22, 10 |
-| Search field | 44 high, text 17 | 36, 15 |
-| Swipe action | 50, 12 apart | the same |
-| Wheel | rows 40, 216 high, 24 degrees a row | rows 36 |
-| Message | radius 18, 7 x 13 inside, at most 70% wide | the same |
-| List row | 52 high, card radius 26 | 48 |
+| Part | Size |
+| --- | --- |
+| Controls | `sm` 28, `md` 32, `lg` 40. By default 40, and 32 for a stepper and a segmented control |
+| Switch | 62 x 26 |
+| Slider | 40 high, track 6 |
+| Menu | 200 wide, rows 32, radius 20 |
+| Dialog, Modal, Sheet | 300, 520 and 580 wide, radius 26, 16 and 36 |
+| Sidebar | 240 wide, 50 with icons only. Below 768 of its own container it lies over the content |
 
-## Type
+## Motion
 
-Body 17/22, Callout 16/21, Subhead 15/20, Footnote 13/18, Caption 12/16. Headline is Body in semibold. Titles are 20/25, 22/28, 28/34 and 34/41. The font is the system's: Apple's own may not be shipped.
+Springs are written as stiffness and damping.
+
+| What | Spring |
+| --- | --- |
+| Press with a mouse grows by 6, with a finger by 15 | 417.6, 29.2 and 515, 27.3 |
+| A thumb lifts | 2000, 80 |
+| A menu opens, and closes | 600, 46 and 121, 15.4 |
+| A combobox list | 1296, 72 |
+| A dialog opens, and closes | 520, 42 and 900, 60 |
+| A sheet settles, and is let go of | 380, 39 and 380, 31 |
+
+First openings and first lifts are drawn once while the page is idle, unseen, so that the first real one does not stutter.
 
 ## Color
 
-The colors are settled. New components use them as they are.
+The colors are the original ones of Glisse. **The project owner decided to keep them where they are below 4.5:1**, so this style is an exception in `scripts/verify-token-contrast.ts`. Calculated from the color values, not measured on pixels:
 
-System blue `#0088FF` (dark `#0091FF`), green `#34C759` (`#30D158`), red `#FF383C` (`#FF4245`), orange `#FF8D28` (`#FF9230`).
+| Text | Light | Dark |
+| --- | --- | --- |
+| White on a filled button (`#0088ff`, `#0091ff`) | 3.52 | 3.23 |
+| White on a destructive glass button, over a white and a black page | 3.16 | 4.50 |
+| Destructive menu row on a surface | 3.42 | 4.95 |
+| Muted text on a plain page | 3.44 | 5.95 |
 
-**Where we differ:** white text on that blue has 3.5:1 contrast, so filled buttons use a deeper blue. The same holds for red and green behind white text.
+To change them, set `--mk-glass-fill` and `--mk-glass-destructive`.
 
 ## Settings to respect
 
-- `prefers-reduced-transparency`: opaque surfaces with a border.
-- `prefers-contrast: more`: opaque surfaces, darker borders and text.
-- `prefers-reduced-motion`: no growth, no lean, no morph, no dragging of selections.
-- `forced-colors`: system colors.
-- No `backdrop-filter`: opaque surfaces.
+- `prefers-reduced-transparency`, `prefers-contrast: more` and browsers without `backdrop-filter`: solid surfaces. More contrast adds an outline.
+- `prefers-reduced-motion`: springs jump to their end.
+- `forced-colors`: system colors for what tells a state.
 
-Mini-programs only know reduced motion and a missing `backdrop-filter`.
+## Where we differ
 
-## What each platform can do
-
-| Platform | Refraction |
-| --- | --- |
-| Chromium | Real, of the live page |
-| Safari and Firefox | Blur, tone, edge light and motion, without the bend |
-| React Native | Blur, tone, edge light and motion, without the bend. Blur needs a library that the app chooses. Panels lie 92% (light) or 90% (dark) opaque over it, because the tone of the page cannot be mapped there |
-| Mini-programs | Blur, tone, edge light and motion. A page cannot read what is behind an element |
+| Glisse | Here | Why |
+| --- | --- | --- |
+| Inserts its stylesheet on import | The app imports `styles.css` | Rule for every work |
+| Variables on `:root` | On the outermost `.mk-glass` | Works must not style the page |
+| Hand-drawn icons | Lucide | Rule for every work |
+| `showModal()` | The dialog is rendered at the end of `<body>` and held by the shared `OverlayManager` | A browser makes everything outside a native modal dialog inert, so a popup of another work opened from it could not be used |
+| A dialog inherits from the place it is written in | It inherits from `<body>`, except for `data-theme` and the text direction. Set the font on `<body>` | Follows from the above |
+| The closed `<dialog>` stays in the page | It is there only while it is open, or drawn ahead | Follows from the above |
+| Tabs, segments and switch run from the left | They follow the text direction | Right-to-left layout |
+| Fixed English text | Props | Rule for every work |

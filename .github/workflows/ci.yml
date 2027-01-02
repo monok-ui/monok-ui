@@ -79,11 +79,6 @@ jobs:
       - name: Test the components
         run: pnpm run test:browser
 
-      - name: Test the components in Liquid Glass
-        env:
-          MONOK_DESIGN: glass
-        run: pnpm run test:browser
-
   install:
     name: Install into empty apps from a local npm registry
     runs-on: ubuntu-latest

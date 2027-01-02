@@ -1,9 +1,63 @@
-@layer monok.components {
-  @media (hover: none) {
-    .mk-glass-context-menu-area:not([data-disabled]) {
-      -webkit-touch-callout: none;
-      -webkit-user-select: none;
-      user-select: none;
-    }
+/* A context menu's area (see context-menu.tsx). A finger held on it opens
+   the menu, not the system's callout or a selection. */
+@media (pointer: coarse) {
+  .mk-glass-context-menu {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
   }
+}
+
+/* Its card is a menu's, over the page at the point it was asked for: a
+   popover, with none of what a browser draws one with. */
+.mk-glass-menu-card.mk-glass-context-menu-card {
+  position: fixed;
+  inset: auto;
+  z-index: 20;
+  width: max-content;
+  min-width: 200px;
+  max-width: min(320px, 100vw - 16px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+  outline: none;
+}
+
+/* Its glass grows from the corner on the point, and what it lists with it. */
+.mk-glass-context-menu-card .mk-glass-menu-surface {
+  right: auto;
+  left: 0;
+}
+
+.mk-glass-context-menu-card[data-x="end"] .mk-glass-menu-surface {
+  right: 0;
+  left: auto;
+}
+
+.mk-glass-context-menu-card[data-y="end"] .mk-glass-menu-surface {
+  top: auto;
+  bottom: 0;
+}
+
+.mk-glass-context-menu-card .mk-glass-menu-content {
+  transform-origin: 0 0;
+}
+
+.mk-glass-context-menu-card[data-x="end"] .mk-glass-menu-content {
+  transform-origin: 100% 0;
+}
+
+.mk-glass-context-menu-card[data-y="end"] .mk-glass-menu-content {
+  transform-origin: 0 100%;
+}
+
+.mk-glass-context-menu-card[data-x="end"][data-y="end"] .mk-glass-menu-content {
+  transform-origin: 100% 100%;
+}
+
+.mk-glass-context-menu-card[data-phase="ahead"] {
+  top: 0;
+  left: 0;
 }
