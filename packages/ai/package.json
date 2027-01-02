@@ -1,0 +1,70 @@
+{
+  "name": "@monok-ui/ai",
+  "version": "0.2.0",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "LICENSE-THIRD-PARTY"
+  ],
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./markdown": {
+      "types": "./dist/markdown.d.ts",
+      "import": "./dist/markdown.js"
+    },
+    "./highlight": {
+      "types": "./dist/highlight.d.ts",
+      "import": "./dist/highlight.js"
+    },
+    "./dom": {
+      "types": "./dist/dom/index.d.ts",
+      "import": "./dist/dom/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.neutral.json"
+  },
+  "dependencies": {
+    "@monok-ui/adapters": "workspace:*",
+    "@monok-ui/core": "workspace:*",
+    "@monok-ui/dom": "workspace:*",
+    "@shikijs/core": "^4.8.3",
+    "@shikijs/engine-javascript": "^4.8.3",
+    "@shikijs/langs": "^4.8.3",
+    "marked": "^18.4.5"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "typescript": "~5.8.3"
+  },
+  "description": "Look-free rules for AI chat: streaming Markdown, code highlighting, reasoning, tool calls and the composer.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monok-ui/monok-ui.git",
+    "directory": "packages/ai"
+  },
+  "homepage": "https://monok-ui.github.io",
+  "bugs": "https://github.com/monok-ui/monok-ui/issues",
+  "publishConfig": {
+    "access": "public"
+  }
+}

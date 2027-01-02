@@ -28,6 +28,7 @@ Overlays from every work share a single `OverlayManager` stored on `document` un
 | `@monok-ui/core` | Zero-DOM (`lib: ["ES2022"]`) state machines, kernel, and interruptible Presence |
 | `@monok-ui/dom` | Document-stored `OverlayManager`, DOM normalization, keyboard/focus helpers, positioning |
 | `@monok-ui/adapters` | Framework glue (`./react`, `./vue`, `./angular`, `./react-native`) |
+| `@monok-ui/ai` | Rules for AI chat without a look: streaming Markdown, code colors, reasoning, composer (zero-DOM), `./dom` for following the end, `./react` hooks. Knows no model SDK |
 | `@monok-ui/tokens` | Token compiler and WCAG 2.1 contrast helpers |
 | `@monok-ui/build` | `monok-build` CLI (compiles TS, Angular `ngc`, and CSS with `withoutDir`) |
 | `@monok-ui/registry-schema` | Schema v2 types, validators, and bundled copy of `registry/` |

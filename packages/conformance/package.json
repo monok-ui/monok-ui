@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@monok-ui/adapters": "workspace:*",
+    "@monok-ui/ai": "workspace:*",
     "@monok-ui/core": "workspace:*",
     "@monok-ui/cozy-island": "workspace:*",
     "@monok-ui/dom": "workspace:*",
