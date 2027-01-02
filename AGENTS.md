@@ -6,6 +6,18 @@ Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and the [architecture notes in
 
 **Every change follows [monok-change](.agents/skills/monok-change/SKILL.md)**: what to read first, which records change along with the code, which checks to run, and how to write the commit message.
 
+## Hard rule: do not waste tokens
+
+1. Show the look to the project owner first. Details and tests come after it is approved.
+2. Run only the checks that cover the change, and never repeat one that passed. Run everything at most once, before the push.
+3. Of pages of one kind, look at 3 to 5. What a test covers is not tried again by hand.
+4. A problem that no user meets and that does not stop a release goes into `docs/KNOWN_ISSUES.md`. Do not investigate it unasked.
+5. Search before you read, read only the part you need, and print only results and errors.
+6. For repetitive work, make one sample and hand the rest to the cheaper model the project owner named.
+7. Ask before going beyond this.
+
+Always keep: build and type check before a push, and a look at a file before it is overwritten or deleted.
+
 ## Architectural invariants
 
 - **Inward dependency flow only**: `Market → works → optional tools`. A *work* is either a **style** (a set of components designed together) or a **feature component** (one component for one situation). Works never import each other, have no common base component, and run without a Monok provider. Core packages must never know which works or styles exist; do not add closed global unions for component names or design language IDs in `@monok-ui/core` or `@monok-ui/tokens`.
