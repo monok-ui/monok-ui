@@ -48,7 +48,8 @@ export function createFollowScroll(scroller: HTMLElement, content: HTMLElement):
 
   const place = (top: number) => {
     // `instant` also wins over `scroll-behavior: smooth` of the page.
-    scroller.scrollTo({ top, behavior: 'instant' });
+    if (typeof scroller.scrollTo === 'function') scroller.scrollTo({ top, behavior: 'instant' });
+    else scroller.scrollTop = top;
     last = scroller.scrollTop;
   };
 
@@ -131,7 +132,9 @@ export function createFollowScroll(scroller: HTMLElement, content: HTMLElement):
     pressed = false;
   };
 
-  const sizes = new win.ResizeObserver(() => {
+  // An app that tests its pages without a browser has neither this nor `scrollTo`.
+  const Observer = win.ResizeObserver as typeof ResizeObserver | undefined;
+  const sizes = Observer && new Observer(() => {
     const first = !measured;
     measured = true;
     if (following) follow(first ? 'instant' : 'smooth');
@@ -143,9 +146,9 @@ export function createFollowScroll(scroller: HTMLElement, content: HTMLElement):
   doc.addEventListener('pointerdown', onPress, true);
   doc.addEventListener('pointerup', onRelease, true);
   doc.addEventListener('pointercancel', onRelease, true);
-  sizes.observe(content);
+  sizes?.observe(content);
   // A composer that grows takes room from the conversation.
-  sizes.observe(scroller);
+  sizes?.observe(scroller);
 
   return {
     isAtEnd: () => atEnd,
@@ -160,7 +163,7 @@ export function createFollowScroll(scroller: HTMLElement, content: HTMLElement):
     stop: letGo,
     destroy() {
       rest();
-      sizes.disconnect();
+      sizes?.disconnect();
       listeners.clear();
       scroller.removeEventListener('scroll', onScroll);
       scroller.removeEventListener('wheel', onWheel);

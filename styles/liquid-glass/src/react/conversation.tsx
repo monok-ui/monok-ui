@@ -53,6 +53,7 @@ export const Conversation: ForwardRefExoticComponent<ConversationProps & RefAttr
     }
     const measure = () => setCovered(element.offsetHeight);
     measure();
+    if (typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(measure);
     observer.observe(element);
     return () => observer.disconnect();
