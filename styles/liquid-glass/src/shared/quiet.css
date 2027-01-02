@@ -1,0 +1,64 @@
+/* A small button beside text. */
+.mk-glass-quiet {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  color: var(--mk-glass-muted);
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease;
+}
+
+.mk-glass-quiet > svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mk-glass-quiet:hover {
+    color: var(--mk-glass-foreground);
+    background: var(--mk-glass-hover);
+  }
+}
+
+.mk-glass-quiet:is(:active, [aria-pressed="true"]) {
+  color: var(--mk-glass-foreground);
+  background: var(--mk-glass-selection);
+}
+
+.mk-glass-quiet:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.mk-glass-quiet:focus-visible {
+  outline: 2px solid var(--mk-glass-ring);
+  outline-offset: 1px;
+}
+
+@media (pointer: coarse) {
+  .mk-glass-quiet {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* Said, not shown. */
+.mk-glass-unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

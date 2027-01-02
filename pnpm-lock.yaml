@@ -422,6 +422,12 @@ importers:
 
   styles/cozy-island:
     dependencies:
+      '@monok-ui/adapters':
+        specifier: workspace:*
+        version: link:../../packages/adapters
+      '@monok-ui/ai':
+        specifier: workspace:*
+        version: link:../../packages/ai
       '@monok-ui/dom':
         specifier: workspace:*
         version: link:../../packages/dom
@@ -450,6 +456,9 @@ importers:
       '@monok-ui/adapters':
         specifier: workspace:*
         version: link:../../packages/adapters
+      '@monok-ui/ai':
+        specifier: workspace:*
+        version: link:../../packages/ai
       '@monok-ui/dom':
         specifier: workspace:*
         version: link:../../packages/dom

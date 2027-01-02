@@ -1,0 +1,193 @@
+.mk-glass-composer.mk-glass-glass {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  border-radius: 24px;
+  color: var(--mk-glass-foreground);
+  font-size: 15px;
+  cursor: text;
+  --mk-glass-rim-shine: var(--mk-glass-field-shine);
+  --mk-glass-rim-lit: along;
+}
+
+.mk-glass-composer.mk-glass-glass[data-rim] {
+  box-shadow:
+    0 0 0 0.5px var(--mk-glass-field-outline),
+    0 1px 3px var(--mk-glass-drop),
+    0 10px 30px -10px var(--mk-glass-shadow);
+}
+
+.mk-glass-composer > textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6px 10px 8px;
+  border: 0;
+  outline: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  line-height: 22px;
+  resize: none;
+  scrollbar-width: thin;
+}
+
+.mk-glass-composer > textarea::placeholder {
+  color: var(--mk-glass-placeholder);
+}
+
+/* iOS zooms into a field with smaller type. */
+@media (pointer: coarse) {
+  .mk-glass-composer > textarea {
+    font-size: 16px;
+  }
+}
+
+.mk-glass-composer-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: default;
+}
+
+.mk-glass-composer-gap {
+  flex: 1;
+}
+
+.mk-glass-composer-foot > .mk-glass-button[data-icon="only"] > svg {
+  width: 18px;
+  height: 18px;
+}
+
+.mk-glass-composer-send > svg[fill="currentColor"] {
+  scale: 0.72;
+}
+
+.mk-glass-composer-send.mk-glass-button[aria-disabled] {
+  color: var(--mk-glass-muted);
+  background-color: var(--mk-glass-within);
+  cursor: default;
+}
+
+.mk-glass-composer-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 2px 2px 6px;
+  list-style: none;
+  cursor: default;
+}
+
+.mk-glass-composer-file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 220px;
+  padding: 5px 6px;
+  border-radius: 14px;
+  background: var(--mk-glass-within);
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.mk-glass-composer-file > :is(img, svg) {
+  flex: none;
+  box-sizing: border-box;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.mk-glass-composer-file > svg {
+  padding: 8px;
+  color: var(--mk-glass-muted);
+  background: var(--mk-glass-within);
+}
+
+.mk-glass-composer-file > span {
+  display: grid;
+  min-width: 0;
+}
+
+.mk-glass-composer-file b {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mk-glass-composer-file small {
+  color: var(--mk-glass-muted);
+  font-size: 12px;
+}
+
+.mk-glass-composer-file > button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--mk-glass-muted);
+  background: none;
+  cursor: pointer;
+}
+
+.mk-glass-composer-file > button:hover {
+  color: var(--mk-glass-foreground);
+  background: var(--mk-glass-hover);
+}
+
+.mk-glass-composer-file > button:focus-visible {
+  outline: 2px solid var(--mk-glass-ring);
+}
+
+.mk-glass-composer-file > button > svg {
+  width: 14px;
+  height: 14px;
+}
+
+.mk-glass-composer-note > p {
+  margin: 0;
+  padding: 0 10px 8px;
+  color: var(--mk-glass-destructive);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.mk-glass-composer-drop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  color: var(--mk-glass-fill);
+  background: var(--mk-glass-surface);
+  box-shadow: inset 0 0 0 2px var(--mk-glass-fill);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.mk-glass-composer[data-disabled] > textarea {
+  opacity: 0.45;
+}
+
+/* The whole pane shows that it's being typed in, and only to the keyboard as a ring. */
+.mk-glass-composer:has(> textarea:focus-visible) {
+  outline: 1.5px solid color-mix(in srgb, var(--mk-glass-fill) 55%, transparent);
+  outline-offset: 0;
+}
+
+@media (forced-colors: active) {
+  .mk-glass-composer.mk-glass-glass {
+    border: 1px solid CanvasText;
+  }
+}

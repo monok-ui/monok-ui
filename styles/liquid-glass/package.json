@@ -33,6 +33,7 @@
   },
   "dependencies": {
     "@monok-ui/adapters": "workspace:*",
+    "@monok-ui/ai": "workspace:*",
     "@monok-ui/dom": "workspace:*",
     "lucide-react": "^1.98.0"
   },

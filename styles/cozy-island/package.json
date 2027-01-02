@@ -33,6 +33,8 @@
     "typecheck": "monok-build --typecheck"
   },
   "dependencies": {
+    "@monok-ui/adapters": "workspace:*",
+    "@monok-ui/ai": "workspace:*",
     "@monok-ui/dom": "workspace:*",
     "dayjs": "^1.11.23",
     "lucide-react": "^1.98.0"

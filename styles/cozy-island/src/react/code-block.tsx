@@ -1,5 +1,7 @@
 'use client';
 
+import type { CodeLine, CodeTokenKind } from '@monok-ui/ai/highlight';
+import { useHighlight } from '@monok-ui/ai/react';
 import React, { useEffect, useRef, useState } from 'react';
 import { useMessages } from './internal/messages.js';
 import type { Messages } from '../shared/messages.js';
@@ -162,11 +164,43 @@ const highlightShell = (code: string): React.ReactNode[] => {
     return renderTokens(code, tokens);
 };
 
+const KIND_COLORS: Record<CodeTokenKind, string | undefined> = {
+    plain: undefined,
+    keyword: COLORS.keyword,
+    string: COLORS.string,
+    'string-expression': COLORS.string,
+    constant: COLORS.component,
+    comment: COLORS.comment,
+    function: COLORS.func,
+    parameter: COLORS.prop,
+    punctuation: COLORS.operator,
+    link: COLORS.func,
+};
+
+// A line that did not change is not drawn again while the code is still being written.
+const Line = React.memo(({ tokens }: { tokens: CodeLine }) => (
+    <span>
+        {tokens.map((token, i) =>
+            KIND_COLORS[token.kind] ? (
+                <span key={i} style={{ color: KIND_COLORS[token.kind] }}>
+                    {token.text}
+                </span>
+            ) : (
+                token.text
+            )
+        )}
+        {'\n'}
+    </span>
+));
+Line.displayName = 'CodeBlockLine';
+
 export interface CodeBlockProps {
     /** Replaces built-in text of this component. */
     messages?: Partial<Messages>;
-    /** JSX / TypeScript source code to highlight. */
+    /** Source code to highlight. It may still be growing when `language` is set. */
     code: string;
+    /** What the code is written in, such as `python`. Shown above it. Without it, the code is read as JSX, TypeScript or shell. */
+    language?: string;
     /** Custom styles for the pre element. */
     style?: React.CSSProperties;
     /** Custom class name for the pre element. */
@@ -208,8 +242,9 @@ const copyText = async (text: string) => {
 
 export const CodeBlock: React.FC<CodeBlockProps> = ({
     messages,
-    code, style, className, copyable = true, onCopy }) => {
+    code, language, style, className, copyable = true, onCopy }) => {
     const t = useMessages(messages);
+    const lines = useHighlight(language === undefined ? '' : code, language ?? '');
     const [copyStatus, setCopyStatus] = useState<CopyStatus>('idle');
     const resetTimer = useRef<number | undefined>(undefined);
 
@@ -245,11 +280,21 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
     return (
         // Code reads from left to right in every language.
         <div dir="ltr" className="mk-island mk-island-code-block-wrapper" style={wrapperStyle}>
+            {language === undefined ? null : <span className="mk-island-code-block-language">{language || t.code}</span>}
             <pre
-                style={{ ...codeBlockStyle, ...(copyButtonSpacing ? { paddingInlineEnd: 96 } : null), ...preStyle }}
+                {...(language === undefined ? null : { tabIndex: 0, role: 'region', 'aria-label': language || t.code })}
+                style={{
+                    ...codeBlockStyle,
+                    ...(language === undefined ? (copyButtonSpacing ? { paddingInlineEnd: 96 } : null) : { paddingBlockStart: 52 }),
+                    ...preStyle,
+                }}
                 className={className}
             >
-                {SHELL_COMMAND.test(code) ? highlightShell(code) : highlightJSX(code)}
+                {language !== undefined
+                    ? lines.map((tokens, i) => <Line key={i} tokens={tokens} />)
+                    : SHELL_COMMAND.test(code)
+                      ? highlightShell(code)
+                      : highlightJSX(code)}
             </pre>
             {copyable && (
                 <button

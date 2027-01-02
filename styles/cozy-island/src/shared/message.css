@@ -1,0 +1,231 @@
+/* A small round button next to text, used by the parts of a conversation */
+.mk-island-round-button {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--mk-island-text-caption);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--mk-island-motion-duration-fast), color var(--mk-island-motion-duration-fast), transform var(--mk-island-motion-duration-fast) var(--mk-island-motion-ease);
+}
+.mk-island-round-button:hover:not(:disabled) {
+  background: var(--mk-island-action-subtle);
+  color: var(--mk-island-text-strong);
+}
+.mk-island-round-button:active:not(:disabled) {
+  transform: scale(0.9);
+}
+.mk-island-round-button[aria-pressed='true'] {
+  background: var(--mk-island-bg-menu);
+  color: var(--mk-island-text-strong);
+}
+.mk-island-round-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.mk-island-round-button:focus-visible {
+  outline: 2px solid var(--mk-island-focus-yellow);
+  outline-offset: 1px;
+}
+@media (pointer: coarse) {
+  .mk-island-round-button {
+    width: 40px;
+    height: 40px;
+  }
+}
+/* Said, not shown */
+.mk-island-unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* Message */
+.mk-island-message {
+  display: flex;
+  gap: var(--mk-island-spacing-md);
+  min-width: 0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.mk-island-message-avatar {
+  flex: none;
+}
+.mk-island-message-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mk-island-spacing-sm);
+  min-width: 0;
+}
+.mk-island-message-paper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mk-island-spacing-md);
+  min-width: 0;
+  max-width: 100%;
+  color: var(--mk-island-text-body);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+/* Letter paper, whose first corner is the one that points at the writer */
+.mk-island-message-assistant .mk-island-message-paper {
+  padding: 16px 22px 18px;
+  border: 2px solid var(--mk-island-border-subtle);
+  border-radius: 8px 24px 24px 24px;
+  background: var(--mk-island-bg-elevated);
+  box-shadow: 0 4px 0 0 var(--mk-island-border-subtle);
+}
+.mk-island-message-assistant:has(.mk-island-markdown, .mk-island-message-paper > * + *) .mk-island-message-paper {
+  width: 100%;
+}
+.mk-island-message-user {
+  flex-direction: row-reverse;
+}
+.mk-island-message-user > .mk-island-message-body {
+  align-items: flex-end;
+}
+/* A yellow note */
+.mk-island-message-user .mk-island-message-paper {
+  max-width: min(85%, 560px);
+  padding: 9px 18px 10px;
+  border-radius: 24px 8px 24px 24px;
+  background: var(--mk-island-bg-menu);
+  color: var(--mk-island-text-strong);
+  font-weight: 600;
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+}
+[dir='rtl'] .mk-island-message-assistant .mk-island-message-paper {
+  border-radius: 24px 8px 24px 24px;
+}
+[dir='rtl'] .mk-island-message-user .mk-island-message-paper {
+  border-radius: 8px 24px 24px 24px;
+}
+.mk-island-message-editor {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid var(--mk-island-focus-yellow);
+  border-radius: 24px;
+  background: var(--mk-island-bg-elevated);
+}
+.mk-island-message-field {
+  display: block;
+  width: 100%;
+  padding: 0 4px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--mk-island-text-input);
+  font-size: inherit;
+  font-weight: 600;
+  line-height: inherit;
+  resize: none;
+}
+.mk-island-message-editor-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--mk-island-spacing-sm);
+  margin-top: 10px;
+}
+/* Three pebbles that hop in turn */
+.mk-island-message-pending {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+}
+.mk-island-message-pending > i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--mk-island-accent);
+  animation: mk-island-message-hop 1.2s var(--mk-island-motion-ease) infinite;
+}
+.mk-island-message-pending > i:nth-of-type(2) {
+  background: var(--mk-island-focus-yellow);
+  animation-delay: 0.14s;
+}
+.mk-island-message-pending > i:nth-of-type(3) {
+  background: var(--mk-island-solid-orange);
+  animation-delay: 0.28s;
+}
+@keyframes mk-island-message-hop {
+  0%,
+  55%,
+  100% {
+    transform: translateY(0) scale(1.08, 0.92);
+  }
+  25% {
+    transform: translateY(-8px) scale(0.96, 1.06);
+  }
+}
+.mk-island-message-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mk-island-spacing-sm);
+  padding: 8px 10px 8px 14px;
+  border: 2px solid var(--mk-island-notification-error-border);
+  border-radius: 20px;
+  background: var(--mk-island-notification-error);
+  font-size: var(--mk-island-font-size-base);
+  font-weight: 600;
+}
+.mk-island-message-error > span {
+  unicode-bidi: plaintext;
+}
+.mk-island-message-error > svg {
+  flex: none;
+}
+.mk-island-message-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  transition: opacity var(--mk-island-motion-duration-fast);
+}
+/* With a mouse they wait until they are wanted. They keep their room, so nothing moves. */
+@media (hover: hover) and (pointer: fine) {
+  .mk-island-message:not(:hover, :focus-within) > .mk-island-message-body > .mk-island-message-foot:not([data-visible]) {
+    opacity: 0;
+  }
+  /* In a conversation they fit between two messages. */
+  .mk-island-conversation-content > .mk-island-message > .mk-island-message-body > .mk-island-message-foot:not([data-visible]) {
+    margin-block: -4px -28px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-island-message-pending > i {
+    animation-name: mk-island-message-glow;
+  }
+  .mk-island-round-button:active:not(:disabled) {
+    transform: none;
+  }
+}
+@keyframes mk-island-message-glow {
+  25% {
+    opacity: 0.35;
+  }
+}
+@media (forced-colors: active) {
+  .mk-island-message-user .mk-island-message-paper {
+    border: 2px solid CanvasText;
+  }
+  .mk-island-message-pending > i {
+    background: CanvasText;
+  }
+}

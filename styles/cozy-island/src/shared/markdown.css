@@ -1,0 +1,199 @@
+/* Markdown */
+.mk-island-markdown {
+  min-width: 0;
+  color: var(--mk-island-text-body);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+/* Weighs no more than the distances below, which come after it. */
+.mk-island-markdown :where(p, ul, ol, blockquote, h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+}
+/* Each paragraph runs the way its own language does. */
+.mk-island-markdown :where(p, li, th, td, [data-depth]) {
+  unicode-bidi: plaintext;
+}
+.mk-island-markdown > * + *,
+.mk-island-markdown :is(li, blockquote, li > div) > * + :not(span) {
+  margin-top: var(--mk-island-spacing-md);
+}
+.mk-island-markdown > .mk-island-code-block-wrapper,
+.mk-island-markdown li .mk-island-code-block-wrapper {
+  margin-bottom: 0;
+}
+.mk-island-markdown > .mk-island-code-block-wrapper:first-child {
+  margin-top: 0;
+}
+.mk-island-markdown [data-depth] {
+  color: var(--mk-island-text-strong);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.mk-island-markdown [data-depth='1'] {
+  font-size: 22px;
+}
+.mk-island-markdown [data-depth='2'] {
+  font-size: 19px;
+}
+.mk-island-markdown [data-depth='3'] {
+  font-size: 17px;
+}
+/* A stroke of a marker under the large headings. */
+.mk-island-markdown :is([data-depth='1'], [data-depth='2']) {
+  width: fit-content;
+  padding-inline: 2px 10px;
+  background: linear-gradient(var(--mk-island-menu-marker), var(--mk-island-menu-marker)) 0 88% / 100% 0.42em no-repeat;
+}
+.mk-island-markdown > * + [data-depth] {
+  margin-top: 22px;
+}
+.mk-island-markdown strong {
+  color: var(--mk-island-text-strong);
+  font-weight: 800;
+}
+.mk-island-markdown a:not(.mk-island-markdown-citation) {
+  border-radius: 4px;
+  color: var(--mk-island-accent);
+  font-weight: 700;
+  text-decoration: underline wavy 1px;
+  text-underline-offset: 4px;
+}
+.mk-island-markdown a:not(.mk-island-markdown-citation):hover {
+  color: var(--mk-island-accent-active);
+}
+.mk-island-markdown :is(a, .mk-island-markdown-table):focus-visible {
+  outline: 2px solid var(--mk-island-focus-yellow);
+  outline-offset: 2px;
+}
+.mk-island-markdown :is(ul, ol) {
+  padding-inline-start: 24px;
+}
+.mk-island-markdown li + li,
+.mk-island-markdown li > :is(ul, ol):not(span) {
+  margin-top: var(--mk-island-spacing-xs);
+}
+.mk-island-markdown li::marker {
+  color: var(--mk-island-accent);
+  font-weight: 800;
+}
+.mk-island-markdown li[data-task] {
+  display: flex;
+  gap: var(--mk-island-spacing-sm);
+  margin-inline-start: -24px;
+  list-style: none;
+}
+.mk-island-markdown li[data-task] > div {
+  min-width: 0;
+}
+.mk-island-markdown-task {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  border: 2px solid var(--mk-island-border-control);
+  border-radius: 7px;
+  background: var(--mk-island-bg-elevated);
+  color: var(--mk-island-text-on-accent);
+}
+.mk-island-markdown-task[data-done] {
+  border-color: var(--mk-island-switch-checked-border);
+  background: var(--mk-island-switch-checked-border);
+}
+.mk-island-markdown blockquote {
+  padding: 10px 16px;
+  border: 2px dashed var(--mk-island-border-strong);
+  border-radius: var(--mk-island-border-radius-sm);
+  background: var(--mk-island-bg-inset);
+}
+.mk-island-markdown :not(pre) > code {
+  padding: 2px 7px;
+  border-radius: 8px;
+  background: var(--mk-island-action-subtle);
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+  font-size: 0.875em;
+}
+.mk-island-markdown hr {
+  height: 0;
+  margin-block: 20px;
+  border: 0;
+  border-top: 3px dotted var(--mk-island-border-strong);
+}
+.mk-island-markdown img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 6px solid var(--mk-island-image-paper);
+  border-radius: var(--mk-island-border-radius-sm);
+  box-shadow: var(--mk-island-shadow-base);
+}
+.mk-island-markdown-table {
+  overflow-x: auto;
+  border: 2px solid var(--mk-island-border-subtle);
+  border-radius: var(--mk-island-border-radius-base);
+}
+.mk-island-markdown-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--mk-island-font-size-base);
+  line-height: 1.5;
+}
+.mk-island-markdown-table :is(th, td) {
+  min-width: 72px;
+  padding: 9px 16px;
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: normal;
+}
+.mk-island-markdown-table [data-align='center'] {
+  text-align: center;
+}
+.mk-island-markdown-table [data-align='right'] {
+  text-align: end;
+}
+.mk-island-markdown-table th {
+  background: var(--mk-island-table-header);
+  color: var(--mk-island-text-strong);
+  font-weight: 800;
+}
+.mk-island-markdown-table tbody tr:nth-child(even) {
+  background: var(--mk-island-table-stripe);
+}
+/* A round sticker with the number of the source. */
+.mk-island-markdown-citation {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  margin-inline: 2px;
+  padding-inline: 5px;
+  border-radius: 10px;
+  background: var(--mk-island-bg-menu);
+  color: var(--mk-island-text-on-highlight);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+  vertical-align: 1px;
+  transition: transform var(--mk-island-motion-duration-fast) var(--mk-island-motion-ease);
+}
+:is([data-theme='dark'], [data-theme='dark'] *).mk-island-markdown-citation {
+  color: var(--mk-island-text-strong);
+}
+a.mk-island-markdown-citation:hover {
+  transform: rotate(-8deg) scale(1.12);
+}
+@media (prefers-reduced-motion: reduce) {
+  a.mk-island-markdown-citation:hover {
+    transform: none;
+  }
+}
+@media (forced-colors: active) {
+  .mk-island-markdown-citation {
+    border: 1px solid currentColor;
+  }
+}

@@ -1,0 +1,22 @@
+/* What opens and closes below its heading */
+.mk-island-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.3s var(--mk-island-motion-ease), visibility 0s 0.3s;
+}
+.mk-island-fold[data-open] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.mk-island-fold > div {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-island-fold {
+    transition: none;
+  }
+}

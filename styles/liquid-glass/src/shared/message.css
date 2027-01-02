@@ -1,0 +1,183 @@
+.mk-glass-message {
+  display: flex;
+  gap: 12px;
+  min-width: 0;
+  color: var(--mk-glass-foreground);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.mk-glass-message-avatar {
+  flex: none;
+}
+
+.mk-glass-message-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mk-glass-message-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mk-glass-message[data-from="user"] {
+  flex-direction: row-reverse;
+}
+
+.mk-glass-message[data-from="user"] > .mk-glass-message-body {
+  align-items: flex-end;
+}
+
+.mk-glass-message[data-from="user"] .mk-glass-message-content {
+  max-width: min(85%, 560px);
+  padding: 9px 16px;
+  border-radius: 21px;
+  background: var(--mk-glass-bubble);
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+}
+
+.mk-glass-message-editor {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border-radius: 21px;
+  background: var(--mk-glass-bubble);
+}
+
+.mk-glass-message-editor:focus-within {
+  box-shadow: inset 0 0 0 1.5px var(--mk-glass-fill);
+}
+
+.mk-glass-message-editor textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 4px;
+  border: 0;
+  outline: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  resize: none;
+}
+
+.mk-glass-message-editor > div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* Three drops that swell in turn. */
+.mk-glass-message-pending {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+}
+
+.mk-glass-message-pending > i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mk-glass-muted);
+  animation: mk-glass-message-drop 1.3s ease-in-out infinite;
+}
+
+.mk-glass-message-pending > i:nth-of-type(2) { animation-delay: 160ms; }
+.mk-glass-message-pending > i:nth-of-type(3) { animation-delay: 320ms; }
+
+@keyframes mk-glass-message-drop {
+  0%,
+  65%,
+  100% {
+    opacity: 0.35;
+    scale: 0.8;
+  }
+
+  30% {
+    opacity: 1;
+    scale: 1.15;
+  }
+}
+
+.mk-glass-message-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--mk-glass-destructive);
+  font-size: 14px;
+}
+
+.mk-glass-message-error > span {
+  unicode-bidi: plaintext;
+}
+
+.mk-glass-message-error > svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.mk-glass-message-error > .mk-glass-button {
+  margin-inline-start: 4px;
+}
+
+.mk-glass-message-error > .mk-glass-button > svg {
+  width: 14px;
+  height: 14px;
+}
+
+.mk-glass-message-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  margin-inline: -6px;
+  transition: opacity 160ms ease;
+}
+
+/* With a mouse they wait until they're wanted. They keep their room, so nothing moves. */
+@media (hover: hover) and (pointer: fine) {
+  .mk-glass-message:not(:hover, :focus-within) > .mk-glass-message-body > .mk-glass-message-foot:not([data-visible]) {
+    opacity: 0;
+  }
+
+  /* In a conversation they fit between two messages. */
+  .mk-glass-conversation-content > .mk-glass-message > .mk-glass-message-body > .mk-glass-message-foot:not([data-visible]) {
+    margin-block: -6px -28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-glass-message-pending > i {
+    animation-name: mk-glass-message-glow;
+  }
+}
+
+@keyframes mk-glass-message-glow {
+  30% {
+    opacity: 0.35;
+  }
+}
+
+@media (forced-colors: active) {
+  .mk-glass-message[data-from="user"] .mk-glass-message-content,
+  .mk-glass-message-editor {
+    border: 1px solid CanvasText;
+  }
+
+  .mk-glass-message-pending > i {
+    background: CanvasText;
+  }
+}

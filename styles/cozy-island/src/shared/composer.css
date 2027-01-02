@@ -1,0 +1,200 @@
+/* Composer */
+.mk-island-composer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 2px solid var(--mk-island-border-subtle);
+  border-radius: 28px;
+  background: var(--mk-island-bg-elevated);
+  box-shadow: 0 5px 0 0 var(--mk-island-shadow-input);
+  cursor: text;
+  transition: border-color var(--mk-island-motion-duration-base) var(--mk-island-motion-ease), box-shadow var(--mk-island-motion-duration-base) var(--mk-island-motion-ease);
+}
+.mk-island-composer:focus-within {
+  border-color: var(--mk-island-focus-yellow);
+  box-shadow: 0 5px 0 0 var(--mk-island-focus-border);
+}
+.mk-island-composer-disabled {
+  background: var(--mk-island-bg-disabled);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.mk-island-composer-field {
+  display: block;
+  width: 100%;
+  padding: 6px 12px 8px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--mk-island-text-input);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 24px;
+  resize: none;
+  scrollbar-width: thin;
+}
+.mk-island-composer-field::placeholder {
+  color: var(--mk-island-text-placeholder);
+  font-weight: 500;
+}
+.mk-island-composer-field:disabled {
+  cursor: not-allowed;
+}
+/* iOS zooms into a field with smaller type. */
+@media (pointer: coarse) {
+  .mk-island-composer-field {
+    font-size: 16px;
+  }
+}
+.mk-island-composer-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--mk-island-spacing-sm);
+  cursor: default;
+}
+.mk-island-composer-gap {
+  flex: 1;
+}
+.mk-island-round-button.mk-island-composer-attach {
+  width: 38px;
+  height: 38px;
+  border: 2px dashed var(--mk-island-border-strong);
+}
+/* Stands on an edge of its own and sinks when it is pressed. */
+.mk-island-composer-send {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 38px;
+  margin-bottom: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 19px;
+  background: var(--mk-island-accent);
+  box-shadow: 0 4px 0 0 var(--mk-island-progress-base);
+  color: var(--mk-island-text-on-accent);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--mk-island-motion-duration-fast) var(--mk-island-motion-ease), box-shadow var(--mk-island-motion-duration-fast) var(--mk-island-motion-ease), background-color var(--mk-island-motion-duration-base);
+}
+.mk-island-composer-stop {
+  background: var(--mk-island-error-color);
+  box-shadow: 0 4px 0 0 var(--mk-island-error-color-active);
+}
+.mk-island-composer-send:hover:not([aria-disabled]) {
+  transform: translateY(-1px);
+}
+.mk-island-composer-send:active:not([aria-disabled]) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 0 var(--mk-island-progress-base);
+}
+.mk-island-composer-stop:active:not([aria-disabled]) {
+  box-shadow: 0 1px 0 0 var(--mk-island-error-color-active);
+}
+.mk-island-composer-send[aria-disabled] {
+  background: var(--mk-island-bg-disabled);
+  box-shadow: 0 4px 0 0 var(--mk-island-shadow-input);
+  color: var(--mk-island-text-color-disabled);
+  cursor: not-allowed;
+}
+.mk-island-composer-send:focus-visible {
+  outline: 2px solid var(--mk-island-focus-yellow);
+  outline-offset: 3px;
+}
+.mk-island-composer-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 4px 4px 8px;
+  list-style: none;
+  cursor: default;
+}
+.mk-island-composer-file {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--mk-island-spacing-sm);
+  max-width: 220px;
+  padding: 6px 14px 6px 6px;
+  border-radius: var(--mk-island-border-radius-sm);
+  background: var(--mk-island-bg-color-secondary);
+  font-size: 13px;
+  line-height: 1.3;
+}
+.mk-island-composer-picture {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--mk-island-bg-elevated);
+  object-fit: cover;
+}
+.mk-island-composer-file-text {
+  display: grid;
+  min-width: 0;
+}
+.mk-island-composer-file-text > b {
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mk-island-composer-file-text > small {
+  color: var(--mk-island-text-caption);
+  font-size: 12px;
+}
+.mk-island-composer-remove {
+  position: absolute;
+  top: -7px;
+  inset-inline-end: -7px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 2px solid var(--mk-island-bg-elevated);
+  border-radius: 50%;
+  background: var(--mk-island-action-filled);
+  color: var(--mk-island-text-on-solid);
+  cursor: pointer;
+}
+.mk-island-composer-remove:hover {
+  background: var(--mk-island-error-color);
+}
+.mk-island-composer-remove:focus-visible {
+  outline: 2px solid var(--mk-island-focus-yellow);
+}
+.mk-island-composer-note > p {
+  margin: 0;
+  padding: 0 12px 8px;
+  color: var(--mk-island-status-error);
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.mk-island-composer-drop {
+  position: absolute;
+  inset: 4px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  border: 3px dashed var(--mk-island-accent);
+  border-radius: 22px;
+  background: var(--mk-island-upload-cover);
+  color: var(--mk-island-accent-active);
+  font-weight: 800;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-island-composer-send:hover:not([aria-disabled]) {
+    transform: none;
+  }
+}

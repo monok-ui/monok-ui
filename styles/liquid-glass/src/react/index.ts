@@ -1,6 +1,18 @@
 "use client";
 
 export { Button, type ButtonProps } from "./button.js";
+export { CodeBlock, type CodeBlockLabels, type CodeBlockProps } from "./code-block.js";
+export { Composer, type ComposerLabels, type ComposerProps } from "./composer.js";
+export { Conversation, type ConversationLabels, type ConversationProps } from "./conversation.js";
+export { Markdown, type MarkdownCode, type MarkdownLabels, type MarkdownProps, type MarkdownSource } from "./markdown.js";
+export { Disclosure, type DisclosureProps } from "./disclosure.js";
+export { MessageActions, type AnswerBranch, type Feedback, type MessageActionsLabels, type MessageActionsProps } from "./message-actions.js";
+export { Reasoning, type ReasoningLabels, type ReasoningProps } from "./reasoning.js";
+export { Sources, type SourceItem, type SourcesLabels, type SourcesProps } from "./sources.js";
+export { Suggestions, type Suggestion, type SuggestionsLabels, type SuggestionsProps } from "./suggestions.js";
+export { ToolCall, type ToolCallLabels, type ToolCallProps } from "./tool-call.js";
+export { Tooltip, type TooltipProps } from "./tooltip.js";
+export { Message, type MessageLabels, type MessageProps } from "./message.js";
 export { Checkbox, type CheckboxProps } from "./checkbox.js";
 export { Combobox, type ComboboxItem, type ComboboxProps } from "./combobox.js";
 export { ContextMenu, type ContextMenuProps } from "./context-menu.js";

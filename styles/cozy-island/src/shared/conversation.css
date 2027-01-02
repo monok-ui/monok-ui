@@ -1,0 +1,98 @@
+/* Conversation */
+.mk-island-conversation {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  container-type: inline-size;
+  --mk-island-conversation-width: 760px;
+}
+.mk-island-conversation-frame {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.mk-island-conversation-view {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  outline: 0;
+  scrollbar-color: var(--mk-island-border-strong) transparent;
+  scrollbar-width: thin;
+}
+.mk-island-conversation-view:focus-visible {
+  outline: 2px solid var(--mk-island-focus-yellow);
+  outline-offset: -2px;
+}
+.mk-island-conversation-content {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+  max-width: calc(var(--mk-island-conversation-width) + 40px);
+  margin-inline: auto;
+  padding: 24px 20px 36px;
+}
+.mk-island-conversation-foot {
+  width: 100%;
+  max-width: calc(var(--mk-island-conversation-width) + 24px);
+  margin-inline: auto;
+  padding: 4px 12px max(16px, env(safe-area-inset-bottom));
+}
+/* It hops up from behind the composer. */
+.mk-island-conversation-end {
+  position: absolute;
+  inset-block-end: 12px;
+  inset-inline: 0;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-inline: auto;
+  padding: 0;
+  border: 2px solid var(--mk-island-border-subtle);
+  border-radius: 50%;
+  background: var(--mk-island-bg-elevated);
+  box-shadow: 0 4px 0 0 var(--mk-island-border-strong);
+  color: var(--mk-island-text-body);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(24px) scale(0.8);
+  transition: opacity var(--mk-island-motion-duration-fast), transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow var(--mk-island-motion-duration-fast), visibility 0s 0.2s;
+}
+.mk-island-conversation-end[data-shown] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+.mk-island-conversation-end[data-shown]:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 0 var(--mk-island-border-strong);
+}
+.mk-island-conversation-end:focus-visible {
+  outline: 2px solid var(--mk-island-focus-yellow);
+  outline-offset: 2px;
+}
+@container (max-width: 480px) {
+  .mk-island-conversation-content {
+    gap: 24px;
+    padding-inline: 12px;
+  }
+  .mk-island-conversation-foot {
+    padding-inline: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-island-conversation-end {
+    transform: none;
+    transition-duration: 0.15s, 0s, 0s, 0s;
+  }
+}
