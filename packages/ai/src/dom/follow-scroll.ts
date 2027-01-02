@@ -19,6 +19,8 @@ const FRAME = 1000 / 60;
 const DAMPING = 0.7;
 const STIFFNESS = 0.05;
 const MASS = 1.25;
+/** With frames further apart than this, in ms, a spring falls behind a growing answer, and nobody sees it move anyway. */
+const SLOW = 100;
 
 export function createFollowScroll(scroller: HTMLElement, content: HTMLElement): FollowScroll {
   const doc = scroller.ownerDocument;
@@ -83,12 +85,18 @@ export function createFollowScroll(scroller: HTMLElement, content: HTMLElement):
       return;
     }
     if (!selecting()) {
-      const frames = tick ? Math.min(4, (now - tick) / FRAME) : 1;
-      velocity = (DAMPING * velocity + STIFFNESS * distance) / MASS;
-      carried += velocity * frames;
-      const before = scroller.scrollTop;
-      place(Math.min(end(), before + carried));
-      if (scroller.scrollTop !== before) carried = 0;
+      const passed = tick ? now - tick : FRAME;
+      if (passed > SLOW) {
+        velocity = 0;
+        carried = 0;
+        place(end());
+      } else {
+        velocity = (DAMPING * velocity + STIFFNESS * distance) / MASS;
+        carried += velocity * Math.min(4, passed / FRAME);
+        const before = scroller.scrollTop;
+        place(Math.min(end(), before + carried));
+        if (scroller.scrollTop !== before) carried = 0;
+      }
     }
     tick = now;
     frame = win.requestAnimationFrame(step);

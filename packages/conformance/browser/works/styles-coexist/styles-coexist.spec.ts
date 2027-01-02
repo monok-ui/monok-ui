@@ -25,10 +25,13 @@ async function readStyle(page: Page, selector: string) {
   }, { sel: selector, props: SNAP_PROPS });
 }
 
+// The first page after the server starts compiles everything, and WebKit draws its first frame late.
+test.describe.configure({ timeout: 60_000 });
+
 // Liquid Glass draws a first press ahead on a hidden copy of the button, so its class alone finds two.
 test('both styles render with identical computed styles as when loaded alone', async ({ page }) => {
   await page.goto('?only=glass');
-  await expect(page.getByTestId('glass-button')).toBeVisible();
+  await expect(page.getByTestId('glass-button')).toBeVisible({ timeout: 25_000 });
   const glassAlone = {
     button: await readStyle(page, '.mk-glass-button'),
     tabsList: await readStyle(page, '.mk-glass-segmented'),
@@ -36,7 +39,7 @@ test('both styles render with identical computed styles as when loaded alone', a
   };
 
   await page.goto('?only=island');
-  await expect(page.getByTestId('island-button')).toBeVisible();
+  await expect(page.getByTestId('island-button')).toBeVisible({ timeout: 10_000 });
   const islandAlone = {
     button: await readStyle(page, '.mk-island-button'),
     tabsList: await readStyle(page, '.mk-island-tabs'),
@@ -44,7 +47,7 @@ test('both styles render with identical computed styles as when loaded alone', a
   };
 
   await page.goto('');
-  await expect(page.getByTestId('glass-button')).toBeVisible();
+  await expect(page.getByTestId('glass-button')).toBeVisible({ timeout: 10_000 });
   await expect(page.getByTestId('island-button')).toBeVisible();
 
   expect(await readStyle(page, '.mk-glass-button')).toEqual(glassAlone.button);

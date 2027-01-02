@@ -1,11 +1,14 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect as within3s, test, type Page } from '@playwright/test';
+
+/** A machine without a graphics card, as in CI, draws a few frames a second in WebKit. What takes 1 s elsewhere takes 5 s there. */
+const expect = within3s.configure({ timeout: 10_000 });
 
 /** What only a browser can tell: scrolling, focus, input methods, the clipboard and the size of things. */
 for (const style of ['glass', 'island'] as const) {
   test.describe(style, () => {
     // The first page after the server starts compiles everything, and a whole answer is written in some tests.
-    test.describe.configure({ timeout: 40_000 });
+    test.describe.configure({ timeout: 60_000 });
     const problems: string[] = [];
     const field = (page: Page) => page.getByRole('textbox', { name: 'Message', exact: true });
     const log = (page: Page) => page.getByRole('log');
@@ -34,7 +37,7 @@ for (const style of ['glass', 'island'] as const) {
       const stop = page.getByRole('button', { name: 'Stop' });
       await expect(stop).toBeVisible();
       // The answer gets to its code after about 2 s in Chrome and 3 s in WebKit.
-      await expect(page.getByRole('group', { name: 'ts' })).toBeVisible({ timeout: 8_000 });
+      await expect(page.getByRole('group', { name: 'ts' })).toBeVisible({ timeout: 15_000 });
       await expect.poll(() => left(page)).toBeLessThan(40);
 
       await log(page).hover();
@@ -47,7 +50,7 @@ for (const style of ['glass', 'island'] as const) {
       expect(await log(page).evaluate((el) => el.scrollTop)).toBe(top);
 
       await back.click();
-      await expect(stop).toBeHidden({ timeout: 12_000 });
+      await expect(stop).toBeHidden({ timeout: 20_000 });
       await expect.poll(() => left(page)).toBeLessThan(2);
       await expect(back).toBeHidden();
     });
@@ -71,7 +74,7 @@ for (const style of ['glass', 'island'] as const) {
       const reasoning = page.getByRole('button', { name: /^Thought/ });
       await expect(reasoning).toHaveAttribute('aria-expanded', 'false', { timeout: 10_000 });
       // What is folded away is out of reach for Tab.
-      await expect(page.getByRole('button', { name: /sources/ })).toBeVisible({ timeout: 12_000 });
+      await expect(page.getByRole('button', { name: /sources/ })).toBeVisible({ timeout: 20_000 });
       await reasoning.focus();
       await page.keyboard.press('Tab');
       await expect(call).toBeFocused();

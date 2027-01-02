@@ -165,6 +165,15 @@ describe('following the end', () => {
     expect(follow.isAtEnd()).toBe(true);
   });
 
+  it('keeps up when the computer draws only a few frames', () => {
+    for (let i = 0; i < 20; i += 1) {
+      grow(120);
+      clock += 400;
+      for (const callback of frames.splice(0)) callback(clock);
+    }
+    expect(box.height - box.view - box.top).toBeLessThan(125);
+  });
+
   it('lets go when the reader scrolls up, and follows again near the end', () => {
     moveTo(300);
     grow(200);
