@@ -1,1 +1,76 @@
-/* disclosure */
+.mk-glass-disclosure {
+  min-width: 0;
+  border-bottom: 0.5px solid var(--mk-glass-separator);
+  color: var(--mk-glass-foreground);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.mk-glass-disclosure-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding-block: 10px;
+  padding-inline: 0;
+  border: 0;
+  border-radius: 8px;
+  color: inherit;
+  background: none;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mk-glass-disclosure-trigger:focus-visible {
+  outline: 2px solid var(--mk-glass-ring);
+  outline-offset: 2px;
+}
+
+.mk-glass-disclosure-trigger[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.mk-glass-disclosure-title {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mk-glass-disclosure-chevron {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--mk-glass-muted);
+  transition: transform 200ms var(--mk-glass-ease);
+}
+
+.mk-glass-disclosure-trigger[aria-expanded="true"] > .mk-glass-disclosure-chevron {
+  transform: rotate(180deg);
+}
+
+.mk-glass-disclosure-content {
+  padding-block: 0 12px;
+  color: var(--mk-glass-foreground);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-glass-disclosure-chevron {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .mk-glass-disclosure {
+    border-bottom-color: CanvasText;
+  }
+}

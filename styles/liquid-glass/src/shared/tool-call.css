@@ -1,1 +1,219 @@
-/* tool-call */
+.mk-glass-tool-call {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  color: var(--mk-glass-foreground);
+  background: var(--mk-glass-paper);
+  box-shadow: inset 0 0 0 0.5px var(--mk-glass-separator);
+  font-size: 14px;
+}
+
+.mk-glass-tool-call:focus-visible {
+  outline: 2px solid var(--mk-glass-ring);
+  outline-offset: 2px;
+}
+
+.mk-glass-tool-call:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.mk-glass-tool-call-head {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  text-align: start;
+}
+
+button.mk-glass-tool-call-head {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button.mk-glass-tool-call-head:hover {
+    background: var(--mk-glass-hover);
+  }
+}
+
+button.mk-glass-tool-call-head:focus-visible {
+  outline: 2px solid var(--mk-glass-ring);
+  outline-offset: -2px;
+}
+
+.mk-glass-tool-call-lead {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  color: var(--mk-glass-muted);
+}
+
+.mk-glass-tool-call-lead > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.mk-glass-tool-call-title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.mk-glass-tool-call-name {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+
+.mk-glass-tool-call-state {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  color: var(--mk-glass-muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.mk-glass-tool-call-state > svg {
+  width: 15px;
+  height: 15px;
+}
+
+.mk-glass-tool-call-state[data-status="done"] > svg {
+  color: var(--mk-glass-on);
+}
+
+.mk-glass-tool-call-state[data-status="error"] > svg {
+  color: var(--mk-glass-destructive);
+}
+
+.mk-glass-tool-call-state[data-status="denied"] > svg {
+  color: var(--mk-glass-muted);
+}
+
+.mk-glass-tool-call-state[data-status="approval"] > svg {
+  color: var(--mk-glass-fill);
+}
+
+.mk-glass-tool-call-spinner {
+  --mk-glass-spinner-size: 14px;
+}
+
+.mk-glass-tool-call-chevron {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  color: var(--mk-glass-muted);
+  transition: transform 200ms var(--mk-glass-ease);
+}
+
+button.mk-glass-tool-call-head[aria-expanded="true"] > .mk-glass-tool-call-chevron {
+  transform: rotate(180deg);
+}
+
+.mk-glass-tool-call-section {
+  border-top: 0.5px solid var(--mk-glass-separator);
+}
+
+/* No second sheet around a CodeBlock placed inside a tool call. */
+.mk-glass-tool-call .mk-glass-code {
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.mk-glass-tool-call .mk-glass-code pre {
+  max-height: 260px;
+  overflow: auto;
+  border-radius: 0;
+}
+
+.mk-glass-tool-call-output {
+  padding: 8px 14px 12px;
+}
+
+.mk-glass-tool-call-output-label {
+  margin-block-end: 6px;
+  color: var(--mk-glass-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.mk-glass-tool-call-custom {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mk-glass-tool-call-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 0.5px solid var(--mk-glass-separator);
+  color: var(--mk-glass-destructive);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.mk-glass-tool-call-error > svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-block-start: 2px;
+}
+
+.mk-glass-tool-call-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 0.5px solid var(--mk-glass-separator);
+}
+
+@media (pointer: coarse) {
+  .mk-glass-tool-call-head {
+    min-height: 44px;
+  }
+
+  .mk-glass-tool-call-actions > .mk-glass-button {
+    min-height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-glass-tool-call-chevron {
+    transition: none;
+  }
+
+  .mk-glass-tool-call-spinner > span {
+    animation: none;
+    opacity: 0.35;
+  }
+}
+
+@media (forced-colors: active) {
+  .mk-glass-tool-call {
+    border: 1px solid CanvasText;
+  }
+
+  .mk-glass-tool-call-section,
+  .mk-glass-tool-call-error,
+  .mk-glass-tool-call-actions {
+    border-top-color: CanvasText;
+  }
+
+  .mk-glass-tool-call .mk-glass-code {
+    border: 0;
+  }
+}

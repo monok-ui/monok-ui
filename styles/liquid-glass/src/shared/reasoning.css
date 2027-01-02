@@ -1,1 +1,124 @@
-/* reasoning */
+.mk-glass-reasoning {
+  min-width: 0;
+  color: var(--mk-glass-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.mk-glass-reasoning-trigger,
+.mk-glass-reasoning-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-height: 28px;
+  padding: 2px 0;
+  border: 0;
+  border-radius: 6px;
+  color: var(--mk-glass-muted);
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  text-align: start;
+}
+
+.mk-glass-reasoning-trigger {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mk-glass-reasoning-trigger:hover {
+  color: var(--mk-glass-foreground);
+}
+
+.mk-glass-reasoning-trigger:focus-visible {
+  outline: 2px solid var(--mk-glass-ring);
+  outline-offset: 2px;
+}
+
+.mk-glass-reasoning-icon,
+.mk-glass-reasoning-chevron {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+
+.mk-glass-reasoning-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mk-glass-reasoning-chevron {
+  transition: transform 200ms var(--mk-glass-ease);
+}
+
+.mk-glass-reasoning-trigger[aria-expanded="true"] > .mk-glass-reasoning-chevron {
+  transform: rotate(180deg);
+}
+
+.mk-glass-reasoning[data-streaming] .mk-glass-reasoning-label {
+  color: transparent;
+  background-image: linear-gradient(
+    90deg,
+    var(--mk-glass-muted) 0%,
+    var(--mk-glass-muted) 35%,
+    var(--mk-glass-foreground) 50%,
+    var(--mk-glass-muted) 65%,
+    var(--mk-glass-muted) 100%
+  );
+  background-size: 220% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: mk-glass-reasoning-shine 2s linear infinite;
+}
+
+@keyframes mk-glass-reasoning-shine {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.mk-glass-reasoning-content {
+  margin-block-start: 6px;
+  margin-inline-start: 7px;
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid var(--mk-glass-separator);
+  color: var(--mk-glass-muted);
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (pointer: coarse) {
+  .mk-glass-reasoning-trigger {
+    min-height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-glass-reasoning-chevron {
+    transition: none;
+  }
+
+  .mk-glass-reasoning[data-streaming] .mk-glass-reasoning-label {
+    color: var(--mk-glass-muted);
+    background-image: none;
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .mk-glass-reasoning[data-streaming] .mk-glass-reasoning-label {
+    color: CanvasText;
+    background-image: none;
+  }
+
+  .mk-glass-reasoning-content {
+    border-inline-start-color: CanvasText;
+  }
+}

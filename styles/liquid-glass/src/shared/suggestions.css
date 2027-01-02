@@ -1,1 +1,135 @@
-/* suggestions */
+.mk-glass-suggestions {
+  min-width: 0;
+  color: var(--mk-glass-foreground);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.mk-glass-suggestions-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mk-glass-suggestions[data-layout="list"] > .mk-glass-suggestions-list {
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mk-glass-suggestions-item {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.mk-glass-suggestions[data-layout="list"] .mk-glass-suggestions-item {
+  width: 100%;
+}
+
+.mk-glass-suggestions-button {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 36px;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 18px;
+  color: var(--mk-glass-foreground);
+  background: var(--mk-glass-paper);
+  box-shadow: inset 0 0 0 0.5px var(--mk-glass-separator);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  overflow-wrap: anywhere;
+  transition: background-color 160ms ease;
+}
+
+.mk-glass-suggestions-button[data-described] {
+  align-items: flex-start;
+  padding: 10px 14px;
+  border-radius: 16px;
+}
+
+.mk-glass-suggestions[data-layout="list"] .mk-glass-suggestions-button {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mk-glass-suggestions-button:not([aria-disabled="true"]):hover {
+    background: var(--mk-glass-hover);
+  }
+}
+
+.mk-glass-suggestions-button:focus-visible {
+  outline: 2px solid var(--mk-glass-ring);
+  outline-offset: 2px;
+}
+
+.mk-glass-suggestions-button[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.mk-glass-suggestions-icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  color: var(--mk-glass-muted);
+}
+
+.mk-glass-suggestions-icon > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.mk-glass-suggestions-text {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mk-glass-suggestions-label {
+  font-weight: 500;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.mk-glass-suggestions-description {
+  color: var(--mk-glass-muted);
+  font-size: 12px;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.mk-glass-suggestions-arrow {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--mk-glass-muted);
+}
+
+.mk-glass-suggestions-arrow:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-glass-suggestions-button {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .mk-glass-suggestions-button {
+    border: 1px solid ButtonText;
+  }
+}
