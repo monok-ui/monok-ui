@@ -64,6 +64,7 @@ button.mk-glass-tool-call-head:focus-visible {
 .mk-glass-tool-call-title {
   flex: 1;
   min-width: 0;
+  unicode-bidi: plaintext;
   font-weight: 500;
   overflow-wrap: anywhere;
 }
@@ -163,6 +164,11 @@ button.mk-glass-tool-call-head[aria-expanded="true"] > .mk-glass-tool-call-chevr
   font-size: 13px;
   line-height: 1.45;
   overflow-wrap: anywhere;
+}
+
+.mk-glass-tool-call-error > span {
+  min-width: 0;
+  unicode-bidi: plaintext;
 }
 
 .mk-glass-tool-call-error > svg {

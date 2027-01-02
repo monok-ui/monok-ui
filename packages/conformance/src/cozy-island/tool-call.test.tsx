@@ -60,8 +60,8 @@ describe('ToolCall', () => {
             <ToolCall name="search" status="running" input={{ q: 'island' }} output="Found 2" open={true} onOpenChange={onOpenChange} />
         );
         expect(trigger).toHaveAttribute('aria-expanded', 'true');
-        expect(screen.getByRole('region', { name: 'json' })).toHaveTextContent('"q": "island"');
-        expect(screen.getByRole('region', { name: 'Code' })).toHaveTextContent('Found 2');
+        expect(screen.getByRole('group', { name: 'json' })).toHaveTextContent('"q": "island"');
+        expect(screen.getByRole('group', { name: 'Code' })).toHaveTextContent('Found 2');
     });
 
     it('keeps approval heading plain, shows input and buttons, guards double clicks for 500ms, and moves focus when buttons disappear', () => {
@@ -79,7 +79,7 @@ describe('ToolCall', () => {
         );
 
         expect(screen.getByRole('status')).toHaveTextContent('delete_file: Needs your approval');
-        expect(screen.getByRole('region', { name: 'json' })).toHaveTextContent('notes.md');
+        expect(screen.getByRole('group', { name: 'json' })).toHaveTextContent('notes.md');
         expect(screen.queryByRole('button', { name: /delete_file/ })).not.toBeInTheDocument();
 
         const allow = screen.getByRole('button', { name: 'Allow' });

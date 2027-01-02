@@ -92,6 +92,9 @@ button.mk-island-reasoning-head:focus-visible {
   unicode-bidi: plaintext;
 }
 .mk-island-reasoning-body > .mk-island-markdown {
+  color: var(--mk-island-text-caption);
+  font-size: 14px;
+  line-height: 1.6;
   white-space: normal;
 }
 @media (pointer: coarse) {

@@ -3,7 +3,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
-import { MessageActions, type MessageActionsLabels } from "../../../../styles/liquid-glass/src/react/index.js";
+import { MessageActions } from "../../../../styles/liquid-glass/src/react/index.js";
 
 const originalClipboard = navigator.clipboard;
 
@@ -56,6 +56,8 @@ test("branch hides with one answer, rests at ends with aria-disabled, and moves 
   rerender(<MessageActions branch={{ index: 0, count: 2, onChange }} />);
   const prev = screen.getByRole("button", { name: "Previous answer" });
   const next = screen.getByRole("button", { name: "Next answer" });
+  // From right to left "1 / 2" would read as "2 / 1".
+  expect(screen.getByText("1 / 2").getAttribute("dir")).toBe("ltr");
   expect(prev.getAttribute("aria-disabled")).toBe("true");
   expect(prev.hasAttribute("disabled")).toBe(false);
   expect(next.hasAttribute("aria-disabled")).toBe(false);
@@ -162,8 +164,7 @@ test("renders custom labels and works on the server", () => {
       text="Copy me"
       onRegenerate={() => {}}
       branch={{ index: 0, count: 2, onChange: () => {} }}
-      // MESSAGES is typed `as const` in shared/messages.ts (outside edit scope), so custom strings need a cast here.
-      labels={{ copy: "Duplicate", regenerate: "Redo", answerOf: (i: number, n: number) => `Draft ${i}/${n}` } as unknown as Partial<MessageActionsLabels>}
+      labels={{ copy: "Duplicate", regenerate: "Redo", answerOf: (i: number, n: number) => `Draft ${i}/${n}` }}
     />,
   );
   expect(html).toContain("Duplicate");

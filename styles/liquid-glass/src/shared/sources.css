@@ -42,6 +42,7 @@
 
 .mk-glass-sources-label {
   min-width: 0;
+  unicode-bidi: plaintext;
   overflow-wrap: anywhere;
 }
 
@@ -142,6 +143,7 @@ a.mk-glass-sources-card:focus-visible {
   font-size: 13px;
   font-weight: 500;
   line-height: 1.35;
+  unicode-bidi: plaintext;
 }
 
 .mk-glass-sources-host {
@@ -159,6 +161,7 @@ a.mk-glass-sources-card:focus-visible {
   color: var(--mk-glass-muted);
   font-size: 12px;
   line-height: 1.4;
+  unicode-bidi: plaintext;
 }
 
 @media (pointer: coarse) {

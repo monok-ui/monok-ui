@@ -165,32 +165,19 @@
 }
 /* A round sticker with the number of the source. */
 .mk-island-markdown-citation {
-  display: inline-grid;
-  place-items: center;
-  min-width: 20px;
-  height: 20px;
-  margin-inline: 2px;
-  padding-inline: 5px;
+  margin-inline: 1px;
+  padding: 3px 7px;
   border-radius: 10px;
   background: var(--mk-island-bg-menu);
-  color: var(--mk-island-text-on-highlight);
+  color: var(--mk-island-text-strong);
   font-size: 11px;
   font-weight: 800;
-  line-height: 1;
   text-decoration: none;
   vertical-align: 1px;
-  transition: transform var(--mk-island-motion-duration-fast) var(--mk-island-motion-ease);
-}
-:is([data-theme='dark'], [data-theme='dark'] *).mk-island-markdown-citation {
-  color: var(--mk-island-text-strong);
+  transition: background-color var(--mk-island-motion-duration-fast);
 }
 a.mk-island-markdown-citation:hover {
-  transform: rotate(-8deg) scale(1.12);
-}
-@media (prefers-reduced-motion: reduce) {
-  a.mk-island-markdown-citation:hover {
-    transform: none;
-  }
+  background: var(--mk-island-bg-menu-hover);
 }
 @media (forced-colors: active) {
   .mk-island-markdown-citation {

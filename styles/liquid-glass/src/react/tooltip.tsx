@@ -114,7 +114,8 @@ export function Tooltip({ title, children, placement = "top", delay = 300, class
     if (!anchor || !tip) return;
 
     const aRect = anchor.getBoundingClientRect();
-    const tRect = tip.getBoundingClientRect();
+    // As it's laid out, not as it's drawn: it grows as it comes in.
+    const tRect = { width: tip.offsetWidth, height: tip.offsetHeight };
     const vh = window.innerHeight;
     const vw = window.innerWidth;
     const above = aRect.top - GAP - EDGE;

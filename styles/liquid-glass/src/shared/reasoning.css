@@ -46,6 +46,7 @@
 
 .mk-glass-reasoning-label {
   min-width: 0;
+  unicode-bidi: plaintext;
   overflow-wrap: anywhere;
 }
 
@@ -91,7 +92,15 @@
   font-size: 14px;
   line-height: 1.55;
   white-space: pre-wrap;
+  unicode-bidi: plaintext;
   overflow-wrap: anywhere;
+}
+
+.mk-glass-reasoning-content > .mk-glass-markdown {
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  white-space: normal;
 }
 
 @media (pointer: coarse) {

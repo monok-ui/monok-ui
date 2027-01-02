@@ -1,6 +1,7 @@
 .mk-glass-tooltip {
   position: fixed;
-  z-index: 50;
+  /* As high as a dialog: what opened last is on top. */
+  z-index: 60;
   box-sizing: border-box;
   max-width: 240px;
   padding: 5px 10px;

@@ -96,7 +96,7 @@ export const MessageActions: ForwardRefExoticComponent<MessageActionsProps & Ref
               }}
             />
           </Tooltip>
-          <span className="mk-glass-message-actions-count" aria-hidden>
+          <span className="mk-glass-message-actions-count" dir="ltr" aria-hidden>
             {branch.index + 1} / {branch.count}
           </span>
           <Tooltip title={label.nextAnswer}>

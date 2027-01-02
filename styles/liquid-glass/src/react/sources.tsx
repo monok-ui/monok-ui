@@ -9,7 +9,7 @@ import { useControllable } from "./internal/controllable.js";
 import { cx } from "./internal/cx.js";
 import { Fold } from "./internal/fold.js";
 
-export type SourcesLabels = Pick<typeof MESSAGES, "sources" | "source">;
+export type SourcesLabels = Pick<typeof MESSAGES, "sources">;
 
 export interface SourceItem {
   /** The number the text points at it with. */
@@ -64,30 +64,30 @@ export const Sources: ForwardRefExoticComponent<SourcesProps & RefAttributes<HTM
       <Fold id={panelId} open={open} className="mk-glass-sources-body">
         <div className="mk-glass-sources-grid-wrap">
           <ul className="mk-glass-sources-list">
-            {sources.map((item) => {
+            {sources.map((item, i) => {
               const href = item.url ? safeUrl(item.url) : null;
-              const host = item.url ? hostOf(item.url) : "";
-              const displayTitle = item.title ?? (host || item.id);
+              // An address that is not safe is not shown either.
+              const host = href ? hostOf(href) : "";
+              const displayTitle = item.title || host || item.id;
               const content = (
                 <>
                   <span className="mk-glass-sources-badge">{item.icon ?? <span className="mk-glass-sources-id">{item.id}</span>}</span>
                   <span className="mk-glass-sources-text">
                     <span className="mk-glass-sources-title">{displayTitle}</span>
-                    {host ? <span className="mk-glass-sources-host">{host}</span> : null}
+                    {host && item.title ? <span className="mk-glass-sources-host">{host}</span> : null}
                     {item.description ? <span className="mk-glass-sources-description">{item.description}</span> : null}
                   </span>
                 </>
               );
 
               return (
-                <li key={item.id} className="mk-glass-sources-item">
+                <li key={`${item.id}-${i}`} className="mk-glass-sources-item">
                   {href ? (
                     <a
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mk-glass-sources-card"
-                      aria-label={label.source(item.id, item.title ?? (host || undefined))}
                     >
                       {content}
                     </a>

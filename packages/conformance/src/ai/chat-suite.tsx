@@ -10,6 +10,11 @@ export interface ChatComponents {
   Conversation: ComponentType<any>;
   Markdown: ComponentType<any>;
   Message: ComponentType<any>;
+  MessageActions: ComponentType<any>;
+  Reasoning: ComponentType<any>;
+  Sources: ComponentType<any>;
+  Suggestions: ComponentType<any>;
+  ToolCall: ComponentType<any>;
 }
 
 const file = (name: string, type: string, size = 3) => new File(['x'.repeat(size)], name, { type });
@@ -17,8 +22,78 @@ const field = () => screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Me
 const picker = (container: HTMLElement) => container.querySelector<HTMLInputElement>('input[type="file"]')!;
 
 /** What both styles have to do the same, whatever they look like. */
-export function describeChat({ Composer, Conversation, Markdown, Message }: ChatComponents): void {
-  afterEach(() => void vi.restoreAllMocks());
+export function describeChat({ Composer, Conversation, Markdown, Message, MessageActions, Reasoning, Sources, Suggestions, ToolCall }: ChatComponents): void {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  describe('the parts of an answer', () => {
+    it('never shows an address that is not safe, and no host twice', () => {
+      render(<Sources defaultOpen sources={[{ id: '1', url: 'javascript:alert(1)' }, { id: '2', url: 'https://www.example.com/a' }, { id: '2', title: 'Same number' }]} />);
+      expect(document.body.textContent).not.toContain('javascript');
+      expect(screen.getAllByText('example.com')).toHaveLength(1);
+      expect(screen.getAllByRole('link')).toHaveLength(1);
+      expect(screen.getByText('Same number')).toBeTruthy();
+    });
+
+    it('shows what a tool would do before it is allowed, and keeps the focus afterwards', () => {
+      const onApprove = vi.fn();
+      const props = { name: 'remove', input: { path: '/notes' }, onApprove, onDeny: () => {} };
+      const { rerender } = render(<ToolCall {...props} status="approval" open={false} />);
+      expect(screen.queryByRole('button', { name: /remove/ })).toBeNull();
+      expect(screen.getByText(/\/notes/).closest('[data-open], [aria-hidden]')).toBeNull();
+      const allow = screen.getByRole('button', { name: 'Allow' });
+      allow.focus();
+      fireEvent.click(allow);
+      fireEvent.click(allow);
+      expect(onApprove).toHaveBeenCalledOnce();
+      rerender(<ToolCall {...props} status="running" open={false} />);
+      expect(document.activeElement).toBe(screen.getByRole('button', { name: /remove/ }));
+    });
+
+    it('says what a tool does wrong, and nothing while it works', () => {
+      const { rerender, container } = render(<ToolCall name="look" status="running" />);
+      const said = () => Array.from(container.querySelectorAll('[role="status"]'), (node) => node.textContent).join('');
+      expect(said()).toBe('');
+      rerender(<ToolCall name="look" status="error" error="No signal" />);
+      expect(said()).toContain('look');
+      expect(said()).toContain('Failed');
+      expect(screen.getByText('No signal')).toBeTruthy();
+    });
+
+    it('opens reasoning while the model thinks and folds it afterwards', () => {
+      vi.useFakeTimers();
+      const { rerender } = render(<Reasoning streaming>Hm</Reasoning>);
+      expect(screen.getByRole('button', { name: 'Thinking' }).getAttribute('aria-expanded')).toBe('true');
+      act(() => void vi.advanceTimersByTime(3000));
+      rerender(<Reasoning>Hm</Reasoning>);
+      act(() => void vi.advanceTimersByTime(2000));
+      expect(screen.getByRole('button', { name: 'Thought for 3 seconds' }).getAttribute('aria-expanded')).toBe('false');
+    });
+
+    it('rests what changes the conversation, and still copies and rates', () => {
+      const onRegenerate = vi.fn();
+      const onChange = vi.fn();
+      const onFeedbackChange = vi.fn();
+      render(<MessageActions disabled text="a" onRegenerate={onRegenerate} onFeedbackChange={onFeedbackChange} branch={{ index: 1, count: 3, onChange }} />);
+      for (const name of ['Write it again', 'Previous answer', 'Next answer']) fireEvent.click(screen.getByRole('button', { name }));
+      expect(onRegenerate).not.toHaveBeenCalled();
+      expect(onChange).not.toHaveBeenCalled();
+      fireEvent.click(screen.getByRole('button', { name: 'Good answer' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Good answer' }));
+      expect(onFeedbackChange.mock.calls).toEqual([['up'], [null]]);
+      expect(screen.getByText('Answer 2 of 3')).toBeTruthy();
+    });
+
+    it('hands over the text of a suggestion', () => {
+      const onSelect = vi.fn();
+      render(<Suggestions items={['One', { label: 'Two', value: 'Tell me about two' }]} onSelect={onSelect} />);
+      fireEvent.click(screen.getByRole('button', { name: 'One' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Two' }));
+      expect(onSelect.mock.calls).toEqual([['One'], ['Tell me about two']]);
+    });
+  });
 
   describe('Composer', () => {
     it('sends with Enter and starts empty again', async () => {
@@ -239,7 +314,7 @@ export function describeChat({ Composer, Conversation, Markdown, Message }: Chat
       expect(screen.getByRole('heading', { level: 4 }).textContent).toBe('Two');
       expect(screen.getByLabelText('Done')).toBeTruthy();
       expect(screen.getByLabelText('Not done')).toBeTruthy();
-      expect(screen.getByRole('region', { name: 'Table' }).tabIndex).toBe(0);
+      expect(screen.getByRole('group', { name: 'Table' }).tabIndex).toBe(0);
       rerender(<Markdown text="###### Six" headingLevel={5} />);
       expect(screen.getByRole('heading', { level: 6 }).textContent).toBe('Six');
     });

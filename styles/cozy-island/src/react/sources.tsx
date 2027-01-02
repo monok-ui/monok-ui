@@ -72,7 +72,7 @@ export const Sources = React.forwardRef<HTMLDivElement, SourcesProps>(
                                                 {source.icon}
                                             </span>
                                         ) : (
-                                            <span className="mk-island-sources-badge" aria-hidden>
+                                            <span className="mk-island-sources-badge">
                                                 {source.id}
                                             </span>
                                         )}

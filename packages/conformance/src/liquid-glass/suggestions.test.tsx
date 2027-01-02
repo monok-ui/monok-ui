@@ -3,7 +3,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, expect, test, vi } from "vitest";
 
-import { Suggestions, type SuggestionsLabels } from "../../../../styles/liquid-glass/src/react/index.js";
+import { Suggestions } from "../../../../styles/liquid-glass/src/react/index.js";
 
 afterEach(cleanup);
 
@@ -35,9 +35,8 @@ test("renders a named group of buttons and selects value or label", () => {
 
 test("supports list layout and ignores presses while disabled without losing focus", () => {
   const onSelect = vi.fn();
-  // MESSAGES is typed `as const` in shared/messages.ts (outside edit scope), so custom strings need a cast here.
   const { rerender } = render(
-    <Suggestions layout="list" items={["One", "Two"]} onSelect={onSelect} labels={{ suggestions: "Prompts" } as unknown as Partial<SuggestionsLabels>} />,
+    <Suggestions layout="list" items={["One", "Two"]} onSelect={onSelect} labels={{ suggestions: "Prompts" }} />,
   );
   const group = screen.getByRole("group", { name: "Prompts" });
   expect(group.getAttribute("data-layout")).toBe("list");

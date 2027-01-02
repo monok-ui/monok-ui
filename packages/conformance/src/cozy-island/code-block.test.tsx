@@ -76,6 +76,13 @@ describe('CodeBlock', () => {
         expect(comment?.getAttribute('style')).toContain('italic');
     });
 
+    it('names its language and colors it once that is loaded', async () => {
+        render(<CodeBlock language="python" code={'def tide():\n    return 3'} />);
+        const pre = screen.getByRole('group', { name: 'python' });
+        expect(pre.textContent).toBe('def tide():\n    return 3\n');
+        await waitFor(() => expect(screen.getByText('def')).toHaveStyle({ color: '#d4a0e0' }));
+    });
+
     it('does not crash on empty code', () => {
         const { container } = render(<CodeBlock code="" />);
         expect(container.querySelector('pre')).toBeInTheDocument();

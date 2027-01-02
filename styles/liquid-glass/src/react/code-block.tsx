@@ -60,7 +60,7 @@ export const CodeBlock: ForwardRefExoticComponent<CodeBlockProps & RefAttributes
         <span role="status" className="mk-glass-unseen">{said}</span>
       </div>
       {/* Code reads from left to right in every language, and the keyboard can scroll it. */}
-      <pre dir="ltr" tabIndex={0} role="region" aria-label={typeof title === "string" ? title : language || text.code}>
+      <pre dir="ltr" tabIndex={0} role="group" aria-label={typeof title === "string" ? title : language || text.code}>
         <code>{lines.map((tokens, i) => <Line key={i} tokens={tokens} />)}</code>
       </pre>
     </div>

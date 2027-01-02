@@ -47,14 +47,14 @@
 }
 .mk-island-sources-fold > div {
   container-type: inline-size;
-  padding: 4px 2px 6px;
 }
 .mk-island-sources-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   margin: 0;
-  padding: 0;
+  /* Room for the edge, the lift and the ring of a sheet. */
+  padding: 4px 4px 7px;
   list-style: none;
 }
 @container (min-width: 480px) {

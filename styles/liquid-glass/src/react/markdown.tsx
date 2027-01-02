@@ -57,7 +57,8 @@ function inline(nodes: readonly MarkdownInline[], view: View): ReactNode[] {
   return nodes.map((node, i) => {
     switch (node.type) {
       case "text":
-        return node.text;
+        // The number of a source stays on the line of the word before it.
+        return nodes[i + 1]?.type === "citation" ? node.text.replace(/ $/, "\u00a0") : node.text;
       case "strong":
       case "em":
       case "del":
@@ -122,7 +123,7 @@ function block(node: MarkdownNode, key: number, view: View): ReactNode {
       return <blockquote key={key}>{node.children.map((child, i) => block(child, i, view))}</blockquote>;
     case "table":
       return (
-        <div key={key} className="mk-glass-markdown-table" tabIndex={0} role="region" aria-label={view.labels?.table ?? MESSAGES.table}>
+        <div key={key} className="mk-glass-markdown-table" tabIndex={0} role="group" aria-label={view.labels?.table ?? MESSAGES.table}>
           <table>
             <thead>
               <tr>{node.header.map((cell, i) => <th key={i} scope="col" data-align={node.align[i] ?? undefined}>{inline(cell, view)}</th>)}</tr>

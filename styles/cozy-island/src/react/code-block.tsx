@@ -282,7 +282,7 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
         <div dir="ltr" className="mk-island mk-island-code-block-wrapper" style={wrapperStyle}>
             {language === undefined ? null : <span className="mk-island-code-block-language">{language || t.code}</span>}
             <pre
-                {...(language === undefined ? null : { tabIndex: 0, role: 'region', 'aria-label': language || t.code })}
+                {...(language === undefined ? null : { tabIndex: 0, role: 'group', 'aria-label': language || t.code })}
                 style={{
                     ...codeBlockStyle,
                     ...(language === undefined ? (copyButtonSpacing ? { paddingInlineEnd: 96 } : null) : { paddingBlockStart: 52 }),

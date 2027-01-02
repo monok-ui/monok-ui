@@ -99,6 +99,7 @@
 
 .mk-glass-suggestions-label {
   font-weight: 500;
+  unicode-bidi: plaintext;
   white-space: normal;
   overflow-wrap: anywhere;
 }
@@ -107,6 +108,7 @@
   color: var(--mk-glass-muted);
   font-size: 12px;
   line-height: 1.35;
+  unicode-bidi: plaintext;
   white-space: normal;
   overflow-wrap: anywhere;
 }

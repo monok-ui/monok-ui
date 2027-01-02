@@ -79,4 +79,4 @@ export const MESSAGES = {
   sources: (count: number) => `${count} ${count === 1 ? "source" : "sources"}`,
   /** Suggestions: `labels` */
   suggestions: "Suggestions",
-} as const;
+};
