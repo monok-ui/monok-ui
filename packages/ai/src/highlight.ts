@@ -1,5 +1,4 @@
-import { createCssVariablesTheme, createHighlighterCore, type GrammarState, type HighlighterCore, type LanguageInput } from '@shikijs/core';
-import { createJavaScriptRegexEngine } from '@shikijs/engine-javascript';
+import type { GrammarState, HighlighterCore, LanguageInput } from '@shikijs/core';
 
 /** What a piece of code is. A style gives each kind a color. */
 export type CodeTokenKind = 'plain' | 'keyword' | 'string' | 'string-expression' | 'constant' | 'comment' | 'function' | 'parameter' | 'punctuation' | 'link';
@@ -73,14 +72,25 @@ export const plainLines = (code: string): readonly CodeLine[] => code.split('\n'
 let shared: Promise<HighlighterCore> | undefined;
 const loaded = new Map<LanguageName, Promise<HighlighterCore | null>>();
 
+/** A page without code does not load any of this. */
+async function start(): Promise<HighlighterCore> {
+  try {
+    const [core, engine] = await Promise.all([import('@shikijs/core'), import('@shikijs/engine-javascript')]);
+    return await core.createHighlighterCore({
+      themes: [core.createCssVariablesTheme({ name: THEME, variablePrefix: '--', fontStyle: false })],
+      langs: [],
+      engine: engine.createJavaScriptRegexEngine({ forgiving: true }),
+    });
+  } catch (error) {
+    shared = undefined;
+    throw error;
+  }
+}
+
 function load(language: LanguageName): Promise<HighlighterCore | null> {
   let ready = loaded.get(language);
   if (!ready) {
-    shared ??= createHighlighterCore({
-      themes: [createCssVariablesTheme({ name: THEME, variablePrefix: '--', fontStyle: false })],
-      langs: [],
-      engine: createJavaScriptRegexEngine({ forgiving: true }),
-    });
+    shared ??= start();
     ready = shared.then(async (core) => {
       await core.loadLanguage(LANGUAGES[language]());
       return core;

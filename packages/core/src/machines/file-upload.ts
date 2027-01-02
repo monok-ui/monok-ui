@@ -46,7 +46,7 @@ export type FileUploadEvent =
 
 export type FileUploadMachine = Machine<FileUploadSnapshot, FileUploadEvent, FileUploadProps>;
 
-function matchesAccept(file: FileDescriptor, accept: string[] | undefined): boolean {
+function matchesAccept(file: Omit<FileDescriptor, 'id'>, accept: string[] | undefined): boolean {
   if (!accept || accept.length === 0) return true;
   const nameLower = file.name.toLowerCase();
   const typeLower = file.type.toLowerCase();
@@ -59,6 +59,19 @@ function matchesAccept(file: FileDescriptor, accept: string[] | undefined): bool
     }
     return typeLower === pattern;
   });
+}
+
+/** Why a file is turned away, or null when it is welcome. `count` is how many there are already. */
+export function rejectionOf(
+  file: Omit<FileDescriptor, 'id'>,
+  count: number,
+  rules: Pick<FileUploadProps, 'accept' | 'maxSizeBytes' | 'maxFiles'>
+): RejectedFile['reason'] | null {
+  if (!matchesAccept(file, rules.accept)) return 'type';
+  if (!Number.isFinite(file.size) || file.size < 0) return 'size';
+  if (rules.maxSizeBytes !== undefined && file.size > rules.maxSizeBytes) return 'size';
+  if (rules.maxFiles !== undefined && count >= rules.maxFiles) return 'count';
+  return null;
 }
 
 export function createFileUploadMachine(initialProps: FileUploadProps = {}): FileUploadMachine {
@@ -96,20 +109,9 @@ export function createFileUploadMachine(initialProps: FileUploadProps = {}): Fil
 
           for (const file of event.files) {
             if (existingIds.has(file.id)) continue;
-            if (!matchesAccept(file, props.accept)) {
-              rejected.push({ name: file.name, reason: 'type' });
-              continue;
-            }
-            if (!Number.isFinite(file.size) || file.size < 0) {
-              rejected.push({ name: file.name, reason: 'size' });
-              continue;
-            }
-            if (props.maxSizeBytes !== undefined && file.size > props.maxSizeBytes) {
-              rejected.push({ name: file.name, reason: 'size' });
-              continue;
-            }
-            if (props.maxFiles !== undefined && count >= props.maxFiles) {
-              rejected.push({ name: file.name, reason: 'count' });
+            const reason = rejectionOf(file, count, props);
+            if (reason) {
+              rejected.push({ name: file.name, reason });
               continue;
             }
             existingIds.add(file.id);

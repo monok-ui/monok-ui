@@ -8,6 +8,8 @@ import { createCodeHighlighter, plainLines, type CodeHighlighter, type CodeLine 
 import { createMarkdownStream, type MarkdownBlock, type MarkdownOptions, type MarkdownStream } from '../markdown.js';
 import { createReasoningMachine, type ReasoningProps, type ReasoningSnapshot } from '../reasoning.js';
 
+export * from './composer.js';
+
 /** The blocks of a text that grows. Blocks that did not change are the same objects, so `memo` can skip them. */
 export function useMarkdown(text: string, { streaming = false, transformUrl }: MarkdownOptions & { streaming?: boolean } = {}): readonly MarkdownBlock[] {
   const latest = useRef(transformUrl);
@@ -80,8 +82,11 @@ export interface FollowScrollHandle {
   stop: () => void;
 }
 
-/** Keeps a conversation at its end. Put `scrollerRef` on what scrolls and `contentRef` on the one element inside it. */
-export function useFollowScroll(): FollowScrollHandle {
+/**
+ * Keeps a conversation at its end. Put `scrollerRef` on what scrolls and `contentRef` on the one element inside it.
+ * `own` is a selector for the messages of the reader: a new one at the end is always scrolled to.
+ */
+export function useFollowScroll(own?: string): FollowScrollHandle {
   const [scroller, scrollerRef] = useState<HTMLElement | null>(null);
   const [content, contentRef] = useState<HTMLElement | null>(null);
   const [follow, setFollow] = useState<FollowScroll | null>(null);
@@ -98,5 +103,14 @@ export function useFollowScroll(): FollowScrollHandle {
   const atEnd = useSyncExternalStore(subscribe, () => follow?.isAtEnd() ?? true, () => true);
   const scrollToEnd = useCallback((behavior?: 'smooth' | 'instant') => follow?.scrollToEnd(behavior), [follow]);
   const stop = useCallback(() => follow?.stop(), [follow]);
+  const lastOwn = useRef<Element | null>(null);
+  useEffect(() => {
+    if (!own || !content) return;
+    const last = Array.from(content.querySelectorAll(own)).at(-1) ?? null;
+    const before = lastOwn.current;
+    lastOwn.current = last;
+    // Older messages that are loaded above leave the last one as it is.
+    if (last && last !== before && before) follow?.scrollToEnd();
+  });
   return { scrollerRef, contentRef, atEnd, scrollToEnd, stop };
 }
