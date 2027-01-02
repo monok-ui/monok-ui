@@ -1,1 +1,214 @@
 /* tool-call */
+.mk-island-tool-call {
+  --mk-island-tool-call-band: var(--mk-island-solid-teal);
+  --mk-island-tool-call-tint: var(--mk-island-tint-teal);
+  --mk-island-tool-call-ink: var(--mk-island-ink-teal);
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 2px solid var(--mk-island-border-subtle);
+  border-radius: 18px;
+  background: var(--mk-island-bg-elevated);
+}
+.mk-island-tool-call:focus-visible {
+  outline: 2px solid var(--mk-island-focus-yellow);
+  outline-offset: 2px;
+}
+.mk-island-tool-call[data-status='done'] {
+  --mk-island-tool-call-band: var(--mk-island-solid-green);
+  --mk-island-tool-call-tint: var(--mk-island-tint-green);
+  --mk-island-tool-call-ink: var(--mk-island-ink-green);
+}
+.mk-island-tool-call[data-status='error'] {
+  --mk-island-tool-call-band: var(--mk-island-solid-red);
+  --mk-island-tool-call-tint: var(--mk-island-tint-red);
+  --mk-island-tool-call-ink: var(--mk-island-ink-red);
+}
+.mk-island-tool-call[data-status='approval'] {
+  --mk-island-tool-call-band: var(--mk-island-solid-yellow);
+  --mk-island-tool-call-tint: var(--mk-island-tint-yellow);
+  --mk-island-tool-call-ink: var(--mk-island-ink-yellow);
+}
+.mk-island-tool-call[data-status='denied'] {
+  --mk-island-tool-call-band: var(--mk-island-solid-brown);
+  --mk-island-tool-call-tint: var(--mk-island-tint-brown);
+  --mk-island-tool-call-ink: var(--mk-island-ink-brown);
+}
+.mk-island-tool-call::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 8px;
+  background: var(--mk-island-tool-call-band);
+}
+.mk-island-tool-call-ticket {
+  min-width: 0;
+  margin-inline-start: 8px;
+  border-inline-start: 2px dotted var(--mk-island-border-strong);
+}
+.mk-island-tool-call-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mk-island-spacing-sm);
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--mk-island-text-color);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: start;
+}
+button.mk-island-tool-call-head {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button.mk-island-tool-call-head:hover {
+  background: var(--mk-island-action-faint);
+}
+button.mk-island-tool-call-head:focus-visible {
+  outline: 2px solid var(--mk-island-focus-yellow);
+  outline-offset: -2px;
+}
+.mk-island-tool-call-icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  color: var(--mk-island-text-caption);
+}
+.mk-island-tool-call-name {
+  flex: 1 1 120px;
+  min-width: 0;
+  color: var(--mk-island-text-strong);
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+.mk-island-tool-call-mono {
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+  font-size: 13px;
+}
+.mk-island-tool-call-status {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--mk-island-tool-call-tint);
+  color: var(--mk-island-tool-call-ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.mk-island-tool-call-status > span {
+  color: inherit;
+}
+.mk-island-tool-call-spin {
+  flex: none;
+  color: inherit;
+  animation: mk-island-tool-call-spin 0.9s linear infinite;
+}
+@keyframes mk-island-tool-call-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.mk-island-tool-call-chevron {
+  flex: none;
+  color: var(--mk-island-text-caption);
+  transition: transform var(--mk-island-motion-duration-base) var(--mk-island-motion-ease);
+}
+.mk-island-tool-call[data-open] .mk-island-tool-call-chevron {
+  transform: rotate(180deg);
+}
+.mk-island-tool-call-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mk-island-spacing-md);
+  min-width: 0;
+  padding: 0 14px 14px;
+}
+.mk-island-tool-call-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.mk-island-tool-call-section-label {
+  color: var(--mk-island-text-label);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.mk-island-tool-call-section > .mk-island-code-block-wrapper {
+  margin: 0;
+}
+.mk-island-tool-call-result {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mk-island-tool-call-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mk-island-spacing-sm);
+}
+.mk-island-tool-call-error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--mk-island-spacing-sm);
+  margin: 0 14px 14px;
+  padding: 10px 12px;
+  border: 2px solid var(--mk-island-notification-error-border);
+  border-radius: 14px;
+  background: var(--mk-island-tint-red);
+  color: var(--mk-island-ink-red);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.mk-island-tool-call-error > svg {
+  flex: none;
+  margin-top: 2px;
+  color: inherit;
+}
+.mk-island-tool-call-error > span {
+  min-width: 0;
+  color: inherit;
+  unicode-bidi: plaintext;
+}
+@media (pointer: coarse) {
+  .mk-island-tool-call-actions .mk-island-button-small {
+    min-height: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-island-tool-call-chevron {
+    transition: none;
+  }
+  .mk-island-tool-call-spin {
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .mk-island-tool-call {
+    border-color: CanvasText;
+  }
+  .mk-island-tool-call::before {
+    background: Highlight;
+  }
+  .mk-island-tool-call-status {
+    border: 1px solid CanvasText;
+    color: CanvasText;
+  }
+  .mk-island-tool-call-error {
+    border-color: CanvasText;
+    color: CanvasText;
+  }
+}

@@ -1,1 +1,48 @@
 /* message-actions */
+.mk-island-message-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+.mk-island-message-actions-branch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.mk-island-message-actions-count {
+  padding-inline: 4px;
+  color: var(--mk-island-text-caption);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.mk-island-message-actions .mk-island-round-button.mk-island-message-actions-copied {
+  color: var(--mk-island-ink-green);
+}
+.mk-island-message-actions .mk-island-round-button.mk-island-message-actions-failed {
+  color: var(--mk-island-ink-red);
+}
+.mk-island-message-actions .mk-island-round-button[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.mk-island-message-actions .mk-island-round-button[aria-disabled='true']:hover,
+.mk-island-message-actions .mk-island-round-button[aria-disabled='true']:active {
+  background: transparent;
+  color: var(--mk-island-text-caption);
+  transform: none;
+}
+@media (forced-colors: active) {
+  .mk-island-message-actions .mk-island-round-button[aria-pressed='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+    color: HighlightText;
+    background: Highlight;
+  }
+  .mk-island-message-actions .mk-island-round-button[aria-disabled='true'] {
+    color: GrayText;
+  }
+}

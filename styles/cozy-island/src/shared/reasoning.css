@@ -1,1 +1,119 @@
 /* reasoning */
+.mk-island-reasoning {
+  min-width: 0;
+  border: 2px dashed var(--mk-island-border-strong);
+  border-radius: 18px;
+  background: var(--mk-island-bg-inset);
+  transition: border-color var(--mk-island-motion-duration-base) var(--mk-island-motion-ease);
+}
+.mk-island-reasoning[data-streaming] {
+  border-color: var(--mk-island-focus-yellow);
+}
+.mk-island-reasoning-head {
+  display: flex;
+  align-items: center;
+  gap: var(--mk-island-spacing-sm);
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--mk-island-text-color);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: start;
+}
+button.mk-island-reasoning-head {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button.mk-island-reasoning-head:hover {
+  background: var(--mk-island-action-faint);
+}
+button.mk-island-reasoning-head:focus-visible {
+  outline: 2px solid var(--mk-island-focus-yellow);
+  outline-offset: -2px;
+}
+.mk-island-reasoning-bulb {
+  flex: none;
+  color: var(--mk-island-focus-yellow);
+  transform-origin: 50% 80%;
+}
+.mk-island-reasoning-label {
+  flex: 1;
+  min-width: 0;
+  color: var(--mk-island-text-color);
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+.mk-island-reasoning-chevron {
+  flex: none;
+  color: var(--mk-island-text-caption);
+  transition: transform var(--mk-island-motion-duration-base) var(--mk-island-motion-ease);
+}
+.mk-island-reasoning[data-open] .mk-island-reasoning-chevron {
+  transform: rotate(180deg);
+}
+.mk-island-reasoning[data-streaming] .mk-island-reasoning-bulb {
+  animation: mk-island-reasoning-rock 1.6s var(--mk-island-motion-ease) infinite;
+}
+.mk-island-reasoning[data-streaming] .mk-island-reasoning-label {
+  animation: mk-island-reasoning-pulse 1.6s var(--mk-island-motion-ease) infinite;
+}
+@keyframes mk-island-reasoning-rock {
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+@keyframes mk-island-reasoning-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+.mk-island-reasoning-body {
+  padding: 0 14px 12px;
+  color: var(--mk-island-text-caption);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+.mk-island-reasoning-body > .mk-island-markdown {
+  white-space: normal;
+}
+@media (pointer: coarse) {
+  .mk-island-reasoning-head {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-island-reasoning-chevron,
+  .mk-island-reasoning {
+    transition: none;
+  }
+  .mk-island-reasoning[data-streaming] .mk-island-reasoning-bulb,
+  .mk-island-reasoning[data-streaming] .mk-island-reasoning-label {
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .mk-island-reasoning {
+    border-color: CanvasText;
+  }
+  .mk-island-reasoning[data-streaming] {
+    border-color: Highlight;
+  }
+}
