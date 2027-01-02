@@ -17,12 +17,15 @@ export type ComposerLabels = Pick<
 >;
 
 export interface ComposerProps extends Omit<HTMLAttributes<HTMLDivElement>, "defaultValue" | "children">, ComposerOptions {
+  /** Shown while the field is empty. */
   placeholder?: string;
+  /** Takes the focus when it appears. */
   autoFocus?: boolean;
   /** At the near end of its foot, after the button that attaches: a model to choose, a switch. */
   tools?: ReactNode;
   /** At the far end of its foot, before the button that sends. */
   trailing?: ReactNode;
+  /** Replaces built-in text of this component. */
   labels?: Partial<ComposerLabels>;
 }
 

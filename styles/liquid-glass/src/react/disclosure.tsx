@@ -10,10 +10,15 @@ import { Fold } from "./internal/fold.js";
 export interface DisclosureProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   /** What is always there, and opens the rest. */
   title: ReactNode;
+  /** What is folded away. */
   children?: ReactNode;
+  /** Whether it is open, when controlled. */
   open?: boolean;
+  /** Whether it is open at first. */
   defaultOpen?: boolean;
+  /** Called with the new state when the reader opens or closes it. */
   onOpenChange?: (open: boolean) => void;
+  /** It can be reached, but not opened or closed. */
   disabled?: boolean;
 }
 

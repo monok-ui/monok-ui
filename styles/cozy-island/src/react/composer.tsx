@@ -11,7 +11,9 @@ import { useMessages } from './internal/messages.js';
 import { RoundButton } from './internal/round-button.js';
 
 export interface ComposerProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'children'>, ComposerOptions {
+    /** Shown while the field is empty. */
     placeholder?: string;
+    /** Takes the focus when it appears. */
     autoFocus?: boolean;
     /** At the start of its foot, after the button that attaches: a model to choose, a switch. */
     tools?: React.ReactNode;

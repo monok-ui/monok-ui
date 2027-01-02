@@ -12,11 +12,14 @@ import { cx } from "./internal/cx.js";
 export interface MarkdownSource {
   /** The number the text points at it with: `1` for `[1]`. */
   id: string;
+  /** Its name, for the link. */
   title?: string;
+  /** Where the link leads. */
   url?: string;
 }
 
 export interface MarkdownCode {
+  /** The code itself. */
   text: string;
   /** As written after the fence, in lower case. Empty with none. */
   language: string;
@@ -44,6 +47,7 @@ export interface MarkdownProps extends Omit<HTMLAttributes<HTMLDivElement>, "chi
   transformUrl?: (url: string, kind: "link" | "image") => string | null;
   /** The level its largest heading has on the page. */
   headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
+  /** Replaces built-in text of this component. */
   labels?: Partial<MarkdownLabels>;
 }
 

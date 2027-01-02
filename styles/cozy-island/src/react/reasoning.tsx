@@ -14,8 +14,11 @@ export interface ReasoningProps extends Omit<React.HTMLAttributes<HTMLDivElement
     children?: React.ReactNode;
     /** It is thinking right now. */
     streaming?: boolean;
+    /** Whether it is open, when controlled. */
     open?: boolean;
+    /** Whether it is open at first. Without it, that depends on `streaming`. */
     defaultOpen?: boolean;
+    /** Called with the new state when it opens or closes, also when it closes by itself. */
     onOpenChange?: (open: boolean) => void;
     /** Opens while it thinks and closes afterwards, until the reader opens or closes it. Default true. */
     auto?: boolean;

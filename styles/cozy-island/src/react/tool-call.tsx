@@ -25,18 +25,25 @@ export interface ToolCallProps extends Omit<React.HTMLAttributes<HTMLDivElement>
     name: string;
     /** In place of the name, for readers: `Look up the weather`. */
     title?: React.ReactNode;
+    /** Where the call is. `approval` asks the reader, `error` shows what went wrong. */
     status: ToolCallStatus;
+    /** What the tool gets. Text is shown as it is, anything else as JSON. */
     input?: unknown;
+    /** What the tool gave back, shown the same way. */
     output?: unknown;
     /** What went wrong. Shown with the status `error`, also while it is closed. */
     error?: React.ReactNode;
+    /** In place of the wrench. */
     icon?: React.ReactNode;
     /** Ask the reader with the status `approval`. Both are needed for the buttons to show. */
     onApprove?: () => void;
+    /** Called when the reader does not allow it. */
     onDeny?: () => void;
     /** Whether its input and result are shown. Closed by default. With `approval` the input is always shown: nobody should allow what they cannot see. */
     open?: boolean;
+    /** Whether it is open at first. */
     defaultOpen?: boolean;
+    /** Called with the new state when the reader opens or closes it. */
     onOpenChange?: (open: boolean) => void;
     /** Shows the result its own way, in place of `output`. */
     children?: React.ReactNode;

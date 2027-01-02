@@ -7,19 +7,24 @@ import { classNames } from './internal/class-names.js';
 import { useMessages } from './internal/messages.js';
 
 export interface Suggestion {
+    /** What is shown, and sent when there is no `value`. */
     label: string;
     /** What is sent, when it is more than the label. */
     value?: string;
+    /** A line below the label. */
     description?: string;
+    /** Before the label. */
     icon?: React.ReactNode;
 }
 
 export interface SuggestionsProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onSelect' | 'children'> {
+    /** Texts, or objects when there is more to show. */
     items: readonly (string | Suggestion)[];
     /** Gets the `value`, or the label without one. */
     onSelect: (value: string) => void;
     /** `wrap` (default) sets them side by side, `list` one below the other. */
     layout?: 'wrap' | 'list';
+    /** The buttons stay in reach for the keyboard, but do nothing. */
     disabled?: boolean;
     /** Replaces built-in text of this component. */
     messages?: Partial<Messages>;

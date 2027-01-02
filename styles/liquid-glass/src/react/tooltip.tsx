@@ -29,7 +29,9 @@ export interface TooltipProps {
   placement?: "top" | "bottom";
   /** How long the pointer rests before it shows, in ms. 300 by default; the keyboard's focus shows it at once. */
   delay?: number;
+  /** A class for the tooltip. */
   className?: string;
+  /** Styles for the tooltip. */
   style?: CSSProperties;
 }
 

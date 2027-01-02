@@ -12,6 +12,7 @@ import { QuietButton } from "./internal/quiet.js";
 export type MessageLabels = Pick<typeof MESSAGES, "you" | "assistant" | "writing" | "failed" | "retry" | "edit" | "editMessage" | "cancel" | "send">;
 
 export interface MessageProps extends HTMLAttributes<HTMLElement> {
+  /** Who wrote it. */
   from: "user" | "assistant";
   /** What it says: text, a Markdown, a Reasoning, a ToolCall, or several. */
   children?: ReactNode;
@@ -27,11 +28,13 @@ export interface MessageProps extends HTMLAttributes<HTMLElement> {
   onRetry?: () => void;
   /** Below it, such as MessageActions. Shown on hover and on focus, and always with `actionsVisible` or a finger. */
   actions?: ReactNode;
+  /** Shows the actions all the time. */
   actionsVisible?: boolean;
   /** Its text as it's edited. Needed with `onEdit`, unless it holds nothing but text. */
   text?: string;
   /** Shows a button to edit it, and gets the new text. */
   onEdit?: (text: string) => void;
+  /** Replaces built-in text of this component. */
   labels?: Partial<MessageLabels>;
 }
 

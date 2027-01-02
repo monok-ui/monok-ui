@@ -30,11 +30,15 @@ export interface ComposerMessage {
 export interface ComposerOptions {
   /** The text, when controlled. */
   value?: string;
+  /** The text at first. */
   defaultValue?: string;
+  /** Called with the text when it changes. */
   onValueChange?: (text: string) => void;
   /** The attached files, when controlled. */
   files?: readonly File[];
+  /** The attached files at first. */
   defaultFiles?: readonly File[];
+  /** Called with all files when one is added or removed. */
   onFilesChange?: (files: File[]) => void;
   /** Gets the message. Text and files are cleared before. */
   onSend?: (message: ComposerMessage) => void;
@@ -42,6 +46,7 @@ export interface ComposerOptions {
   onStop?: () => void;
   /** An answer is being written. The next message can be typed, but not sent. */
   busy?: boolean;
+  /** Nothing can be typed, attached or sent. */
   disabled?: boolean;
   /** `enter` (default) sends with Enter, `mod-enter` with Ctrl or Command and Enter. */
   submitKey?: SubmitKey;
@@ -49,6 +54,7 @@ export interface ComposerOptions {
   attachable?: boolean;
   /** Which files, as in `accept` of a file input: `image/*,.pdf`. */
   accept?: string;
+  /** How many files a message can have. */
   maxFiles?: number;
   /** In bytes, for each file. */
   maxFileSize?: number;

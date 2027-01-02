@@ -10,6 +10,7 @@ import { useMessages } from './internal/messages.js';
 import { RoundButton } from './internal/round-button.js';
 
 export interface MessageProps extends React.HTMLAttributes<HTMLElement> {
+    /** Who wrote it. */
     from: 'user' | 'assistant';
     /** What it says: text, a Markdown, a Reasoning, a ToolCall, or several. */
     children?: React.ReactNode;
@@ -25,6 +26,7 @@ export interface MessageProps extends React.HTMLAttributes<HTMLElement> {
     onRetry?: () => void;
     /** Below it, such as MessageActions. Shown on hover and focus, and always with `actionsVisible` or a finger. */
     actions?: React.ReactNode;
+    /** Shows the actions all the time. */
     actionsVisible?: boolean;
     /** Its text when it is edited. Needed with `onEdit`, unless it holds nothing but text. */
     text?: string;

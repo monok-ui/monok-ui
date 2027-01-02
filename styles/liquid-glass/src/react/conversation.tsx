@@ -19,6 +19,7 @@ export interface ConversationProps extends HTMLAttributes<HTMLDivElement> {
   footer?: ReactNode;
   /** An answer is being written: screen readers wait for the end of it before they read it out. */
   busy?: boolean;
+  /** Replaces built-in text of this component. */
   labels?: Partial<ConversationLabels>;
 }
 

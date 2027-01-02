@@ -13,11 +13,14 @@ import { useMessages } from './internal/messages.js';
 export interface MarkdownSource {
     /** The number the text points at it with: `1` for `[1]`. */
     id: string;
+    /** Its name, for the link. */
     title?: string;
+    /** Where the link leads. */
     url?: string;
 }
 
 export interface MarkdownCode {
+    /** The code itself. */
     text: string;
     /** As written after the fence, in lower case. Empty without one. */
     language: string;

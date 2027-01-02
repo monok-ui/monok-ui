@@ -12,6 +12,7 @@ import { QuietButton } from "./internal/quiet.js";
 export type CodeBlockLabels = Pick<typeof MESSAGES, "code" | "copy" | "copied" | "copyFailed">;
 
 export interface CodeBlockProps extends Omit<HTMLAttributes<HTMLDivElement>, "title" | "children" | "onCopy"> {
+  /** The code. It may still be growing. */
   code: string;
   /** What it's written in, such as `ts` or `python`. One that isn't known is shown without colours. */
   language?: string;
@@ -19,9 +20,11 @@ export interface CodeBlockProps extends Omit<HTMLAttributes<HTMLDivElement>, "ti
   title?: ReactNode;
   /** More buttons, before the one that copies. */
   actions?: ReactNode;
+  /** Shows the button that copies it. Default true. */
   copyable?: boolean;
   /** Called once it's copied. */
   onCopy?: (code: string) => void;
+  /** Replaces built-in text of this component. */
   labels?: Partial<CodeBlockLabels>;
 }
 

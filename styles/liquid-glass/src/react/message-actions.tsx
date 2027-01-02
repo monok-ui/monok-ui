@@ -21,18 +21,22 @@ export type Feedback = "up" | "down";
 export interface AnswerBranch {
   /** Which answer is shown, from 0. */
   index: number;
+  /** How many answers there are. */
   count: number;
+  /** Called with the answer to show. */
   onChange: (index: number) => void;
 }
 
 export interface MessageActionsProps extends Omit<HTMLAttributes<HTMLDivElement>, "onCopy"> {
   /** Shows a button that copies this text. */
   text?: string;
+  /** Called once the text is copied. */
   onCopy?: (text: string) => void;
   /** Shows a button that asks for another answer. */
   onRegenerate?: () => void;
   /** What the reader thinks of it, when controlled. */
   feedback?: Feedback | null;
+  /** What the reader thinks of it at first. This alone shows the two buttons, too. */
   defaultFeedback?: Feedback | null;
   /** Shows two buttons to rate it. Pressing the chosen one again takes it back (null). */
   onFeedbackChange?: (feedback: Feedback | null) => void;
@@ -42,6 +46,7 @@ export interface MessageActionsProps extends Omit<HTMLAttributes<HTMLDivElement>
   disabled?: boolean;
   /** More buttons, after the others. */
   children?: ReactNode;
+  /** Replaces built-in text of this component. */
   labels?: Partial<MessageActionsLabels>;
 }
 
