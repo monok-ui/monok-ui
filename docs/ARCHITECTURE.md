@@ -36,6 +36,21 @@ Overlays from every work share a single `OverlayManager` stored on `document` un
 | `@monok-ui/mcp` | Stdio MCP server exposing `search_components`, `get_component_manifest`, `plan_install`, `validate_manifest`, and `compare_styles` |
 | `@monok-ui/conformance` | Unit, mechanical, and Playwright browser test suites |
 
+## State machines
+
+Which item a menu highlights next has nothing to do with a framework, so it lives in `core` as a machine. What a key press means in a browser lives in `dom`. A bug fixed there is fixed on every platform. Works may use machines, but do not have to.
+
+`createStoreMachine` from `@monok-ui/core/kernel` takes `initialState`, `initialProps` and a pure `reduce(state, event, props, effects)`. `useMachine` from `@monok-ui/adapters` connects it to React and Vue, `createMachineSignal` to Angular.
+
+| Method | What it does |
+| --- | --- |
+| `send(event)` | Handles an event |
+| `getSnapshot()`, `subscribe(listener)` | Read the state, and hear of every change |
+| `replaceProps(props)`, `patchProps(props)` | Replace all props, or change some |
+| `destroy()` | Stops timers and listeners |
+
+See [DEFENSIVE_PATTERNS.md](./DEFENSIVE_PATTERNS.md) for the rules that prevent bugs.
+
 ## Native layer (`native/`)
 
 Shared pure Swift (`native/ios/`) and Kotlin (`native/android/`) modules (`MonokNativeCore`) provide data-driven OS services and system presenters, bridged to React Native by `@monok-ui/rn-native` (`native/bridges/rn-native/`). Visual works never bundle copies of `MonokNativeCore`; they declare optional capabilities and degrade gracefully when absent. See [NATIVE_ARCHITECTURE.md](./NATIVE_ARCHITECTURE.md).
