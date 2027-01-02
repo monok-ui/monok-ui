@@ -10,13 +10,13 @@ Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and the [architecture notes in
 
 1. Show the look to the project owner first. Details and tests follow approval.
 2. Run only checks that cover the change, and repeat none that passed. Run everything at most once, before the push.
-3. Of pages of one kind, look at 3 to 5. What a test covers is not tried again by hand.
-4. Record a problem that no user meets and that stops no release in `docs/KNOWN_ISSUES.md`. Do not investigate it unasked.
+3. Of similar pages, look at 3 to 5. Do not repeat by hand what a test covers.
+4. Record problems that no user meets and that stop no release in `docs/KNOWN_ISSUES.md`. Investigate only when asked.
 5. Search first, read only what you need, print only results and errors.
-6. For repetitive work, make one sample and give the rest to the cheaper model the owner named.
+6. For repetitive work, make one sample; the cheaper model the owner named does the rest.
 7. Ask before going beyond this.
 
-Always build and type check before a push, and look at a file before overwriting or deleting it.
+Always build and type check before a push, and look before overwriting or deleting a file.
 
 ## Architectural invariants
 
