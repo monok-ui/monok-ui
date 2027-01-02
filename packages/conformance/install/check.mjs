@@ -316,26 +316,6 @@ export default function App() {
     },
     build: 'npx expo export --platform android --platform ios',
   },
-  'cozy-island-react-native': {
-    add: ['cozy-island/button'],
-    from: 'expo-app',
-    dependencies: { 'react-native-svg': '15.11.2' },
-    files: {
-      'App.js': `import React from 'react';
-import { View } from 'react-native';
-import { Button } from '@monok-ui/cozy-island/react-native/button';
-
-export default function App() {
-  return (
-    <View style={{ flex: 1, justifyContent: 'center', padding: 16 }}>
-      <Button type="primary">Save</Button>
-    </View>
-  );
-}
-`,
-    },
-    build: 'npx expo export --platform android --platform ios',
-  },
 };
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };

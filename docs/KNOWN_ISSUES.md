@@ -13,7 +13,7 @@ Skipped until the components are redesigned. The tests stay in the repository, a
 | Pictures of old and new components | Looks that changed in the move | No command (script deleted after migration) |
 | Documentation site | Pages and examples that no longer build | `pnpm run verify` in the `monok-ui.github.io` repository |
 
-Browser projects run per work (`browser/works/<name>/`), plus style coexistence. Liquid Glass and Cozy Island have unit tests; feature components have web, Angular, Vue and React Native browser tests. The install trial covers Cozy Island (React and React Native), PlayerCard (React, Vue, Angular, React Native) and the MCP server. Nothing ships for Vue, Angular and React Native styles right now.
+Browser projects run per work (`browser/works/<name>/`), plus style coexistence. Liquid Glass and Cozy Island have unit tests; feature components have web, Angular, Vue and React Native browser tests. The install trial covers Cozy Island (React), PlayerCard (React, Vue, Angular, React Native) and the MCP server. Nothing ships for Vue, Angular and React Native styles right now.
 
 Before a browser run, check that the port in `MONOK_TEST_PORT` and the next one are free. If another program uses the port, every test fails with `Download is starting`.
 
