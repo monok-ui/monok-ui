@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { composerAction, createReasoningMachine, formatToolValue, hostOf, isSubmitKey, stepBranch } from '@monok-ui/ai';
 import { createFollowScroll, pastedFiles } from '@monok-ui/ai/dom';
-import { createCodeHighlighter } from '@monok-ui/ai/highlight';
+import { createCodeHighlighter, plainLines } from '@monok-ui/ai/highlight';
 
 describe('reasoning', () => {
   beforeEach(() => void vi.useFakeTimers());
@@ -88,6 +88,13 @@ describe('code', () => {
 
   it('gives none for a language it does not know', async () => {
     expect(await createCodeHighlighter('constructor')).toBeNull();
+  });
+
+  it('breaks a line once at the line end of Windows', async () => {
+    const text = (lines: ReturnType<typeof plainLines>) => lines.map((line) => line.map((token) => token.text).join(''));
+    const code = 'const a = 1;\r\n\r\nconst b = 2;';
+    expect(text(plainLines(code))).toEqual(['const a = 1;', '', 'const b = 2;']);
+    expect(text((await createCodeHighlighter('ts'))!.update(code))).toEqual(['const a = 1;', '', 'const b = 2;']);
   });
 });
 

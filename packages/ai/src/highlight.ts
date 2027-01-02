@@ -66,8 +66,11 @@ const languageOf = (name: string): LanguageName | null => {
 
 const plain = (line: string): CodeLine => (line ? [{ text: line, kind: 'plain' }] : []);
 
+/** A browser also breaks a line at the `\r` of a file from Windows, so a blank line would be drawn three times. */
+const linesOf = (code: string): string[] => code.split(/\r\n?|\n/);
+
 /** The lines of a code without colors, for the time before its language is loaded. */
-export const plainLines = (code: string): readonly CodeLine[] => code.split('\n').map(plain);
+export const plainLines = (code: string): readonly CodeLine[] => linesOf(code).map(plain);
 
 let shared: Promise<HighlighterCore> | undefined;
 const loaded = new Map<LanguageName, Promise<HighlighterCore | null>>();
@@ -120,7 +123,7 @@ export async function createCodeHighlighter(name: string): Promise<CodeHighlight
 
   return {
     update(code) {
-      const sources = code.split('\n');
+      const sources = linesOf(code);
       let same = 0;
       while (same < lines.length && same < sources.length && lines[same]!.source === sources[same]) same += 1;
       if (same === lines.length && same === sources.length) return result;
