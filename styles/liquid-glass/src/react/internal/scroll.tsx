@@ -140,11 +140,18 @@ export function ScrollEdges({ view, bar = false, foot = false }: { view: RefObje
     // view is for its own: the browser draws it, and each follows the other.
     // How far the view goes for each px the scroller does, measured when either is sized: nothing is laid out during a scroll.
     let by = 1;
+    // Where the view last put the scroller. The scroller tells of that a frame later, when a view
+    // that is moved on every frame is further along already: it must not be pulled back.
+    let put = NaN;
     const follow = () => {
       const to = element.scrollTop / by;
-      if (Math.abs(scroller.scrollTop - to) >= 1) scroller.scrollTop = to;
+      if (Math.abs(scroller.scrollTop - to) < 1) return;
+      scroller.scrollTop = to;
+      put = scroller.scrollTop;
     };
     const lead = () => {
+      if (scroller.scrollTop === put) return;
+      put = NaN;
       const to = scroller.scrollTop * by;
       if (Math.abs(element.scrollTop - to) > by + 0.5) element.scrollTop = to;
     };

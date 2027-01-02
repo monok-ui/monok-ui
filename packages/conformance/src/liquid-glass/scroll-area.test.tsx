@@ -61,3 +61,23 @@ test("with a foot it softens under what lies over its bottom too, as deep as it'
   expect(area.style.getPropertyValue("--mk-glass-edge-bottom-size")).toBe("");
   expect(area.querySelectorAll(".mk-glass-scroll-edge").length).toBe(1);
 });
+
+test("its scroller doesn't pull back a view that is moved on every frame", () => {
+  const view = createRef<HTMLDivElement>();
+  const { container } = render(<ScrollArea ref={view}>Text</ScrollArea>);
+  const scroller = container.querySelector<HTMLElement>(".mk-glass-scroller")!;
+  view.current!.scrollTop = 40;
+  fireEvent.scroll(view.current!);
+  expect(scroller.scrollTop).toBe(40);
+  // The view has gone on by the time the scroller tells of the 40.
+  view.current!.scrollTop = 80;
+  fireEvent.scroll(scroller);
+  expect(view.current!.scrollTop).toBe(80);
+  // Dragged by hand, it still leads.
+  scroller.scrollTop = 10;
+  fireEvent.scroll(scroller);
+  expect(view.current!.scrollTop).toBe(10);
+  scroller.scrollTop = 40;
+  fireEvent.scroll(scroller);
+  expect(view.current!.scrollTop).toBe(40);
+});
