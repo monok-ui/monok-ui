@@ -21,7 +21,7 @@ Before a browser run, check that the port in `MONOK_TEST_PORT` and the next one 
 
 Cozy Island and Liquid Glass are shown in their own examples on React; feature components are shown on all four platforms. Pages and examples are checked by `pnpm run verify` in `monok-ui-docs`.
 
-- **Only Liquid Glass has library pages of its own** (`/liquid-glass/`). Its components are also still in the Market, and each page there and here shows one example.
+- **Each component page shows one example**, in Cozy Island and in Liquid Glass.
 
 
 ## 3. Left open in the code
@@ -43,8 +43,7 @@ Cozy Island and Liquid Glass are shown in their own examples on React; feature c
 In the order that makes sense today:
 
 1. New design of all components, style by style.
-2. New look for the Market and library pages for Cozy Island on the documentation site.
-3. A React Native style work and device checklist in [NATIVE_ARCHITECTURE.md](./NATIVE_ARCHITECTURE.md#device-checklist), and a Gradle build in CI.
-4. Publishing to npm. Nothing is published yet.
-5. Low-code builder with live preview, and translations of built-in text.
-6. uni-app x and Web Components, if they are wanted again. The [architecture note](../.agents/notes/implemented/architecture/2027-01-02-independent-styles-and-feature-components.md) says what was found out.
+2. A React Native style work and device checklist in [NATIVE_ARCHITECTURE.md](./NATIVE_ARCHITECTURE.md#device-checklist), and a Gradle build in CI.
+3. Publishing to npm. Nothing is published yet.
+4. Low-code builder with live preview, and translations of built-in text.
+5. uni-app x and Web Components, if they are wanted again. The [architecture note](../.agents/notes/implemented/architecture/2027-01-02-independent-styles-and-feature-components.md) says what was found out.
