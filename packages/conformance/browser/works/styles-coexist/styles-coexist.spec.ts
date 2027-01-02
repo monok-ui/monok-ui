@@ -47,24 +47,26 @@ test('both styles render with identical computed styles as when loaded alone', a
 
 test('with both dialogs open, Escape closes only the top dialog', async ({ page }) => {
   await page.goto('');
+  // Only the open one: while the page is idle, Liquid Glass draws an empty dialog ahead that nobody sees.
+  const glassCard = page.locator('.mk-glass-dialog[open] > .mk-glass-dialog-card');
   await page.getByRole('button', { name: 'Open Glass' }).click();
-  await expect(page.locator('.mk-glass-dialog-card')).toBeVisible();
+  await expect(glassCard).toBeVisible();
 
   // Open Sculpted Solid dialog on top of Liquid Glass dialog
   await page.getByRole('button', { name: 'Open Solid on top' }).click();
   await expect(page.locator('.mk-solid-dialog-content')).toBeVisible();
-  await expect(page.locator('.mk-glass-dialog-card')).toBeVisible();
+  await expect(glassCard).toBeVisible();
 
   // Both dialogs keep their own distinct styles when open together
-  expect(await page.locator('.mk-glass-dialog-card').evaluate((el) => getComputedStyle(el).backdropFilter)).not.toBe('none');
+  expect(await glassCard.evaluate((el) => getComputedStyle(el).backdropFilter)).not.toBe('none');
   expect(await page.locator('.mk-solid-dialog-content').evaluate((el) => getComputedStyle(el).backdropFilter)).toBe('none');
 
   // First Escape closes only Sculpted Solid (top)
   await page.keyboard.press('Escape');
   await expect(page.locator('.mk-solid-dialog-content')).toBeHidden();
-  await expect(page.locator('.mk-glass-dialog-card')).toBeVisible();
+  await expect(glassCard).toBeVisible();
 
   // Second Escape closes Liquid Glass
   await page.keyboard.press('Escape');
-  await expect(page.locator('.mk-glass-dialog-card')).toBeHidden();
+  await expect(glassCard).toBeHidden();
 });
