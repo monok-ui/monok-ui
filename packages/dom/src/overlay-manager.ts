@@ -44,13 +44,26 @@ const FOCUSABLE_SELECTOR = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(', ');
 
+/** Whether the element can take the focus as far as its looks go. A browser refuses it to what is not shown. */
+function isShown(el: HTMLElement): boolean {
+  if (el.checkVisibility) return el.checkVisibility({ visibilityProperty: true });
+  const view = el.ownerDocument.defaultView;
+  if (!view) return true;
+  if (view.getComputedStyle(el).visibility === 'hidden') return false;
+  for (let node: HTMLElement | null = el; node; node = node.parentElement) {
+    if (view.getComputedStyle(node).display === 'none') return false;
+  }
+  return true;
+}
+
 function getFocusableElements(container: HTMLElement): HTMLElement[] {
   return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
     (el) =>
       !el.hasAttribute('disabled') &&
       el.getAttribute('aria-hidden') !== 'true' &&
       el.getAttribute('tabindex') !== '-1' &&
-      !el.closest('[hidden], [inert]')
+      !el.closest('[hidden], [inert]') &&
+      isShown(el)
   );
 }
 
