@@ -61,9 +61,9 @@ export interface DesignPackModeTokens {
 }
 
 export interface DesignPackTokenDefinition {
-  /** Short CSS namespace identifier, e.g. `"solid"`, `"editorial"`, `"glass"`. */
+  /** Short CSS namespace identifier, e.g. `"glass"`. */
   designId: string;
-  /** Package/display name, e.g. `"Sculpted Solid"`. */
+  /** Package/display name, e.g. `"Liquid Glass"`. */
   name: string;
   /** Default preset key within `presets`. */
   defaultPreset: string;

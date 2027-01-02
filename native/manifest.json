@@ -14,11 +14,11 @@
       "Presenting simple data-driven OS ActionSheet menus with fixed string/action options and no arbitrary child trees"
     ],
     "avoidWhen": [
-      "Rendering arbitrary custom child trees inside sheets or dialogs (use platform-owned @monok/solid-sheet or @monok/glass-sheet)",
+      "Rendering arbitrary custom child trees inside sheets or dialogs (use a work's own Sheet or Dialog component)",
       "Assuming production readiness before completing live Tahoe Xcode / Android SDK native build verification"
     ],
     "composition": [
-      "Inject optionally into @monok/solid-button, @monok/solid-switch, or @community/flight-card so apps work cleanly even when native modules are omitted"
+      "Inject optionally into a work's buttons and switches, or a feature component, so apps work cleanly even when native modules are omitted"
     ]
   },
   "implementations": [

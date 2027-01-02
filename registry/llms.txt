@@ -4,7 +4,7 @@
 > Scope note: Charts / data visualization engines, rich-text (WYSIWYG) editors, whole pages, and templates are out of scope.
 
 Generated: 2027-01-02T00:00:00.000Z
-Works: 7 (3 styles, 4 feature components) | Native services: 1
+Works: 6 (2 styles, 4 feature components) | Native services: 1
 
 ## AI Discovery & Installation
 
@@ -27,13 +27,6 @@ Works: 7 (3 styles, 4 feature components) | Native services: 1
 - Origin: Port of Glisse by Kelvin Zhang (MIT): a Liquid Glass look for the web, with glass that bends, frosts and lights what is behind it.
 - Components (23): Button, Checkbox, Combobox, ContextMenu, Dialog, Glass, Input, Menu, Modal, Progress, RadioGroup, ScrollArea, SearchField, SegmentedControl, Select, Sheet, Sidebar, Slider, Spinner, Stepper, Switch, TabBar, Toolbar
 - Manifest: `styles/liquid-glass/manifest.json`
-
-### sculpted-solid (Sculpted Solid v0.1.0)
-- Kind: `style` | Prefix: `solid` | License: `MIT` | Tier: `official`
-- Platforms: react (experimental), vue (experimental), angular (experimental), react-native (experimental)
-- Origin: Zero-blur solid tonal style with inset hairlines, sheen, and top rim highlights.
-- Components (62): Button, Input, Checkbox, Switch, Select, Combobox, DropdownMenu, Popover, Tooltip, Dialog, Tabs, Toast, Textarea, RadioGroup, Slider, NumberInput, PinInput, ToggleGroup, DatePicker, FileUpload, Badge, Card, Avatar, Alert, Progress, Spinner, Skeleton, EmptyState, Separator, AlertDialog, Sheet, ContextMenu, HoverCard, CommandPalette, Accordion, Breadcrumb, Pagination, Stepper, Table, Toolbar, NavigationBar, TabBar, SearchField, List, Sidebar, ScrollEdge, Chip, SwipeActions, PageControl, PullToRefresh, Notification, Fab, Tip, EditMenu, ListIndex, WheelPicker, WheelDatePicker, MessageList, MessageBar, ReorderList, ColorWell, ActionSheet
-- Manifest: `styles/sculpted-solid/manifest.json`
 
 ## Feature Components
 

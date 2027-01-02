@@ -13,9 +13,6 @@
 styles/
   cozy-island/          @monok-ui/cozy-island (prefix: island, 43 components, React only)
   liquid-glass/         @monok-ui/liquid-glass (prefix: glass, 23 components, React only)
-  sculpted-solid/       @monok-ui/sculpted-solid (prefix: solid, 62 components)
-  nocturne/             unfinished source material (no package.json or manifest.json)
-  editorial/            unfinished source material (no package.json or manifest.json)
 components/
   glow-tile/            @monok-ui/glow-tile (feature component)
   player-card/          @monok-ui/player-card (feature component)
@@ -38,7 +35,7 @@ native/
   manifest.json         @monok/native-services manifest
 registry/               Generated index.json (schema v2), llms.txt, verifications/
 skills/                 Official Agent Skills (monok-use, monok-author)
-examples/apps/          expo-rn-starter (React Native / Expo example)
+examples/apps/          expo-rn-starter (Expo example using @monok-ui/player-card)
 ```
 
 ## Quick start
@@ -52,7 +49,7 @@ export function Example() {
 }
 ```
 
-See [docs/INTEGRATION.md](./docs/INTEGRATION.md) for React, Vue, Angular, and React Native examples.
+See [docs/INTEGRATION.md](./docs/INTEGRATION.md) for usage on the platforms each work supports.
 
 ## Commands
 

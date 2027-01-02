@@ -42,9 +42,9 @@ describe('@monok-ui/mcp', () => {
     const store = new RegistryStore(registryDir);
     const { styles } = store.compareStyles();
     const ids = styles.map((s) => s.id).sort();
-    expect(ids).toEqual(['cozy-island', 'liquid-glass', 'sculpted-solid']);
+    expect(ids).toEqual(['cozy-island', 'liquid-glass']);
     const counts = Object.fromEntries(styles.map((s) => [s.id, s.componentCount]));
-    expect(counts).toEqual({ 'cozy-island': 43, 'liquid-glass': 23, 'sculpted-solid': 62 });
+    expect(counts).toEqual({ 'cozy-island': 43, 'liquid-glass': 23 });
   });
 
   it('plans package installs for style/component, feature component, and file copy for native-services', () => {
@@ -78,7 +78,7 @@ describe('@monok-ui/mcp', () => {
     expect(llms).toContain('## Styles');
     expect(llms).toContain('## Feature Components');
     expect(llms).toContain('liquid-glass');
-    expect(llms).toContain('sculpted-solid');
+    expect(llms).toContain('cozy-island');
     expect(llms).toContain('player-card');
     expect(fs.existsSync(path.join(registryDir, 'llms.txt'))).toBe(true);
   });

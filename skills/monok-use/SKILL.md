@@ -30,14 +30,13 @@ monok status
 monok stats
 ```
 
-- Bare ambiguous names (e.g., `monok add button`) list matching styles so you pick explicitly (`liquid-glass/button` or `sculpted-solid/button`).
+- Bare ambiguous names (e.g., `monok add button`) list matching styles so you pick explicitly (`liquid-glass/button` or `cozy-island/button`).
 - All UI works install strictly via your package manager with `--ignore-scripts`. Source copying applies only to `@monok/native-services`.
 - Check [`registry/llms.txt`](../../registry/llms.txt) for a concise registry overview.
 
 ## Composition rules
 
-- Liquid Glass and Cozy Island are for React only. For Vue, Angular and React Native use `sculpted-solid`.
+- Liquid Glass and Cozy Island are for React only. For Vue, Angular and React Native, only the four feature components (`glow-tile`, `player-card`, `track-list`, `waveform`) and native services are available.
 - Works are independent: import per-component subpaths (e.g., `@monok-ui/liquid-glass/react/button`) and `@monok-ui/liquid-glass/styles.css`.
-- Components work on the web without a provider and follow `prefers-color-scheme`; wrap a subtree in `Theme` (`mode`, `preset`, `messages`) to override defaults.
-- On React Native, wrap the app root in `Theme` from the style package so overlays can mount portals.
+- Styles follow `data-theme="light"` or `data-theme="dark"` on an ancestor and the system setting without one; Cozy Island also has `ThemeProvider` and `messages` on components or the provider.
 - Keep charts and rich-text editors from third-party libraries cleanly composed inside Monok containers.

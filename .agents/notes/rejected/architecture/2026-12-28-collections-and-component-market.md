@@ -60,7 +60,7 @@ Source, styles, examples, tests, description and pictures of a component are in 
 
 ### 8. Order of work
 
-1. Take [Nocturne](../../../../styles/nocturne/SPEC.md) through the whole path, ending inside an app that uses another library.
+1. Take Nocturne (since removed) through the whole path, ending inside an app that uses another library.
 2. Build the market page in the documentation site: search, filters by purpose, collection and platform, and a picture and live preview of each component.
 3. Clean up the registry. Remove helper functions and duplicates, and drop styles from names. Every removal is listed with its reason and confirmed first.
 4. Move to one folder per component.

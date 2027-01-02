@@ -1199,7 +1199,7 @@ export function runVerifyWorks(rootDir: string = process.cwd()): CheckResult {
       const hasPkg = fs.existsSync(pkgPath);
 
       if (!hasManifest && !hasPkg) {
-        // Unfinished source material (e.g. styles/nocturne, styles/editorial).
+        // Folders with neither package.json nor manifest.json are not works.
         continue;
       }
 

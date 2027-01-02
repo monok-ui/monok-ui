@@ -1,22 +1,17 @@
 {
-  "name": "monok-expo-rn-starter",
+  "name": "expo-rn-starter",
   "version": "0.1.0",
   "private": true,
-  "license": "MIT",
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
-    "start": "expo start",
-    "ios": "expo run:ios",
-    "android": "expo run:android",
-    "monok:doctor": "monok doctor"
+    "start": "expo start"
   },
   "dependencies": {
-    "@monok-ui/sculpted-solid": "^0.1.0",
+    "@monok-ui/player-card": "^0.1.0",
     "expo": "~53.0.0",
+    "lucide-react-native": "^1.98.0",
     "react": "19.0.0",
-    "react-native": "0.79.0"
-  },
-  "optionalDependencies": {
-    "@monok-ui/rn-native": "^0.2.0"
+    "react-native": "0.79.6",
+    "react-native-svg": "15.11.2"
   }
 }

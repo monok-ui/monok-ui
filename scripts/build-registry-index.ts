@@ -55,7 +55,7 @@ for (const container of ['styles', 'components'] as const) {
     const hasManifest = fs.existsSync(manifestFile);
 
     if (!hasPkg && !hasManifest) {
-      // Unfinished source material (e.g. styles/nocturne, styles/editorial).
+      // Folders with neither package.json nor manifest.json are not works.
       continue;
     }
     if (hasPkg !== hasManifest) {

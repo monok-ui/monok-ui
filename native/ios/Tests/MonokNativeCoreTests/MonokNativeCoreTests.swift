@@ -167,7 +167,7 @@ final class MonokNativeCoreTests: XCTestCase {
         let valid = ShareRequest(
             presentationId: "sh-1",
             title: "Monok UI",
-            text: "Check out Sculpted Solid",
+            text: "Check out Liquid Glass",
             url: "https://monok.ui/marketplace"
         )
         XCTAssertTrue(valid.hasValidPayload)

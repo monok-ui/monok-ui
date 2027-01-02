@@ -351,7 +351,7 @@ export function validateManifest(
   if (typeof input['id'] !== 'string' || !SCOPED_ID_REGEX.test(input['id'])) {
     errors.push({
       path: 'id',
-      message: 'Must be a scoped lowercase identifier (e.g. "@monok/solid-button" or "@community/my-card").',
+      message: 'Must be a scoped lowercase identifier (e.g. "@monok/button" or "@community/my-card").',
     });
   }
   if (!isNonEmptyString(input['name'])) {

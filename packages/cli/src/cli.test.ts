@@ -38,7 +38,6 @@ describe('@monok-ui/cli', () => {
     for (const file of [
       'styles/cozy-island/manifest.json',
       'styles/liquid-glass/manifest.json',
-      'styles/sculpted-solid/manifest.json',
       'components/player-card/manifest.json',
       'native/manifest.json',
     ]) {
@@ -51,7 +50,7 @@ describe('@monok-ui/cli', () => {
     expect(inspectComponent('liquid-glass', { registryDir }).resolved.id).toBe('liquid-glass');
     expect(inspectComponent('liquid-glass/button', { registryDir }).resolved.id).toBe('liquid-glass/button');
     expect(inspectComponent('player-card', { registryDir }).resolved.id).toBe('player-card');
-    expect(() => inspectComponent('button', { registryDir })).toThrow(/liquid-glass\/button.*sculpted-solid\/button/);
+    expect(() => inspectComponent('button', { registryDir })).toThrow(/cozy-island\/button.*liquid-glass\/button/);
   });
 
   it('installs works as npm packages and copies files only for native-services', () => {
@@ -92,21 +91,21 @@ describe('@monok-ui/cli', () => {
   });
 
   it('searches, computes stats, initializes projects, and rejects unsafe install specs', () => {
-    const results = searchRegistry({ query: 'toast', registryDir });
-    expect(results.items.some((i) => i.id === 'sculpted-solid/toast')).toBe(true);
+    const results = searchRegistry({ query: 'select', registryDir });
+    expect(results.items.some((i) => i.id === 'cozy-island/select')).toBe(true);
 
     const stats = getRegistryStats({ registryDir });
-    expect(stats.totalStyles).toBe(3);
+    expect(stats.totalStyles).toBe(2);
     expect(stats.totalFeatureComponents).toBe(4);
     expect(stats.totalNativeServices).toBe(1);
 
     const initDir = makeTempDir('monok-cli-init-');
-    const init = initProject({ framework: 'vue', platform: 'web', cwd: initDir });
+    const init = initProject({ framework: 'react', platform: 'web', cwd: initDir });
     expect(fs.existsSync(init.configPath)).toBe(true);
-    expect(detectFramework(initDir)).toBe('vue');
+    expect(detectFramework(initDir)).toBe('react');
 
-    const plan = planAdd('sculpted-solid/select', { cwd: initDir, registryDir });
-    expect(plan.packages).toEqual({ '@monok-ui/sculpted-solid': '^0.1.0' });
+    const plan = planAdd('cozy-island/select', { cwd: initDir, registryDir });
+    expect(plan.packages).toEqual({ '@monok-ui/cozy-island': '^0.1.0' });
     expect(() => getInstallCommand(initDir, { 'a & calc': '^1.0.0' })).toThrow(/Refusing/);
   });
 
@@ -114,7 +113,7 @@ describe('@monok-ui/cli', () => {
     const link = path.join(makeTempDir('monok-cli-link-'), 'linked');
     // A junction needs no extra rights on Windows. Other systems ignore the type.
     fs.symlinkSync(path.resolve(here, '../dist'), link, 'junction');
-    const answer = execFileSync(process.execPath, [path.join(link, 'bin.js'), 'search', 'toast'], { encoding: 'utf8' });
-    expect(answer).toContain('sculpted-solid/toast');
+    const answer = execFileSync(process.execPath, [path.join(link, 'bin.js'), 'search', 'select'], { encoding: 'utf8' });
+    expect(answer).toContain('cozy-island/select');
   });
 });

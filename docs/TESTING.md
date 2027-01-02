@@ -35,7 +35,7 @@ Every manifest gives a level for each platform.
 | Level | Meaning |
 | --- | --- |
 | `experimental` | Default until the browser tests pass on that platform |
-| `preview` | The browser tests pass there. `ACCEPTED_WORKS` in `scripts/verify-registry-exports.ts` lists these works |
+| `preview` | The browser tests pass there. No work is in `ACCEPTED_WORKS` in `scripts/verify-registry-exports.ts` right now |
 | `stable` | Also checked on real devices and with screen readers, see [NATIVE_ARCHITECTURE.md](./NATIVE_ARCHITECTURE.md#device-checklist). The evidence is in `registry/verifications/` |
 | `deprecated` | Kept for a while, with a replacement named |
 

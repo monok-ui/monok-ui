@@ -19,7 +19,7 @@ body:
     id: priority-components
     attributes:
       label: Priority Components or Native Services Needed
-      description: List the specific components (e.g., a button or sheet of Sculpted Solid) or shared native services (Haptics, ActionSheet, DatePicker) you need on this target.
+      description: List the specific components (e.g., a button of Liquid Glass or Cozy Island) or shared native services (Haptics, ActionSheet, DatePicker) you need on this target.
     validations:
       required: true
   - type: textarea

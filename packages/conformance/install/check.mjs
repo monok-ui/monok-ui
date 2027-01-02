@@ -8,7 +8,7 @@ import { chromium } from '@playwright/test';
 
 /**
  * Publishes every package to a registry on this computer, then installs components into empty apps
- * the way a user would: `npx @monok-ui/cli add sculpted-solid/select`. Each app is built and used in a browser.
+ * the way a user would: `npx @monok-ui/cli add cozy-island/select`. Each app is built and used in a browser.
  * Nothing leaves this computer. Run `pnpm run build` first.
  * Usage: node install/check.mjs [react,vue,...]
  */
@@ -89,19 +89,14 @@ const tsconfig = (extra) =>
   });
 const page = (body) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>App</title></head><body>${body}</body></html>`;
 
-/** Opens the select, picks an option, and makes sure the stylesheet arrived. */
-async function useSelect(tab) {
-  const select = tab.getByRole('combobox', { name: 'Role' });
-  await select.click();
+/** Opens the Cozy Island select, picks an option, and makes sure the stylesheet arrived. */
+async function useCozySelect(tab) {
+  const trigger = tab.getByRole('combobox', { name: 'Role' });
+  await trigger.click();
   await tab.getByRole('option', { name: 'Admin' }).click();
   await tab.getByText('Picked admin').waitFor();
-  const radius = await select.evaluate((element) => {
-    for (let node = element; node; node = node.parentElement) {
-      if (getComputedStyle(node).borderTopLeftRadius !== '0px') return true;
-    }
-    return false;
-  });
-  if (!radius) throw new Error('The select has no styles');
+  const radius = await trigger.evaluate((element) => getComputedStyle(element).borderTopLeftRadius);
+  if (radius === '0px') throw new Error('The select has no styles');
 }
 
 async function usePlayerCard(tab) {
@@ -116,7 +111,7 @@ const playerCover = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 
 const apps = {
   react: {
-    add: ['sculpted-solid/select'],
+    add: ['cozy-island/select'],
     dependencies: { react: '^19.0.0', 'react-dom': '^19.0.0' },
     devDependencies: { ...vite, '@types/react': '^19.0.0', '@types/react-dom': '^19.0.0' },
     files: {
@@ -124,15 +119,15 @@ const apps = {
       'tsconfig.json': tsconfig({ jsx: 'react-jsx' }),
       'src/main.tsx': `import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Select } from '@monok-ui/sculpted-solid/react/select';
-import '@monok-ui/sculpted-solid/styles.css';
+import { Select } from '@monok-ui/cozy-island/react/select';
+import '@monok-ui/cozy-island/styles.css';
 
-const roles = ${roles};
+const roles = ${roles}.map((r) => ({ key: r.value, label: r.label }));
 function App() {
   const [role, setRole] = useState('viewer');
   return (
     <>
-      <Select label="Role" items={roles} value={role} onValueChange={setRole} />
+      <Select aria-label="Role" options={roles} value={role} onChange={setRole} />
       <p>Picked {role}</p>
     </>
   );
@@ -142,103 +137,8 @@ createRoot(document.getElementById('root')!).render(<App />);
     },
     build: 'npx tsc && npx vite build',
     output: 'dist',
-    use: useSelect,
+    use: useCozySelect,
   },
-  vue: {
-    add: ['sculpted-solid/select'],
-    dependencies: { vue: '^3.5.0' },
-    devDependencies: { ...vite, '@vitejs/plugin-vue': '^6.0.0', 'vue-tsc': '^3.0.0' },
-    files: {
-      'index.html': page('<div id="app"></div><script type="module" src="/src/main.ts"></script>'),
-      'vite.config.mjs': "import vue from '@vitejs/plugin-vue';\nexport default { plugins: [vue()] };\n",
-      'tsconfig.json': tsconfig({}),
-      'src/main.ts': `import { createApp } from 'vue';
-import '@monok-ui/sculpted-solid/styles.css';
-import App from './App.vue';
-
-createApp(App).mount('#app');
-`,
-      'src/App.vue': `<script setup lang="ts">
-import { ref } from 'vue';
-import { Select } from '@monok-ui/sculpted-solid/vue/select';
-
-const role = ref('viewer');
-const roles = ${roles};
-</script>
-
-<template>
-  <Select v-model="role" label="Role" :items="roles" />
-  <p>Picked {{ role }}</p>
-</template>
-`,
-    },
-    build: 'npx vue-tsc && npx vite build',
-    output: 'dist',
-    use: useSelect,
-  },
-  angular: {
-    add: ['sculpted-solid/select'],
-    dependencies: Object.fromEntries(
-      ['common', 'compiler', 'core', 'forms', 'platform-browser'].map((name) => [`@angular/${name}`, '^19.2.0']).concat([['rxjs', '^7.8.0'], ['tslib', '^2.8.0'], ['zone.js', '~0.15.0']])
-    ),
-    devDependencies: { '@angular/build': '^19.2.0', '@angular/cli': '^19.2.0', '@angular/compiler-cli': '^19.2.0', typescript: '~5.8.3' },
-    files: {
-      'angular.json': JSON.stringify({
-        version: 1,
-        cli: { analytics: false },
-        projects: {
-          app: {
-            projectType: 'application',
-            root: '',
-            sourceRoot: 'src',
-            architect: {
-              build: {
-                builder: '@angular/build:application',
-                options: {
-                  outputPath: 'dist',
-                  index: 'src/index.html',
-                  browser: 'src/main.ts',
-                  polyfills: ['zone.js'],
-                  tsConfig: 'tsconfig.json',
-                  styles: ['node_modules/@monok-ui/sculpted-solid/dist/styles.css'],
-                },
-              },
-            },
-          },
-        },
-      }),
-      'tsconfig.json': JSON.stringify({
-        compilerOptions: { target: 'ES2022', module: 'ES2022', moduleResolution: 'Bundler', lib: ['ES2022', 'DOM'], strict: true, experimentalDecorators: true, importHelpers: true, types: [] },
-        angularCompilerOptions: { strictTemplates: true },
-        files: ['src/main.ts'],
-      }),
-      'src/index.html': page('<app-root></app-root>').replace('<head>', '<head><base href="/">'),
-      'src/main.ts': `import { Component, signal } from '@angular/core';
-import { bootstrapApplication } from '@angular/platform-browser';
-import { Select } from '@monok-ui/sculpted-solid/angular/select';
-
-@Component({
-  selector: 'app-root',
-  standalone: true,
-  imports: [Select],
-  template: \`
-    <mk-solid-select label="Role" [items]="roles" [value]="role()" (valueChange)="role.set($event)" />
-    <p>Picked {{ role() }}</p>
-  \`,
-})
-class App {
-  readonly role = signal('viewer');
-  readonly roles = ${roles};
-}
-bootstrapApplication(App);
-`,
-    },
-    build: 'npx ng build',
-    output: 'dist/browser',
-    use: useSelect,
-  },
-  // The app with all twelve components that also runs on a phone. Here it only has to install and bundle.
-  'react-native': { add: ['sculpted-solid/select'], from: 'native-app', build: 'npx expo export --platform android --platform ios' },
   'player-card-react': {
     add: ['player-card'],
     dependencies: { react: '^19.0.0', 'react-dom': '^19.0.0' },
@@ -387,7 +287,7 @@ bootstrapApplication(App);
   },
   'player-card-react-native': {
     add: ['player-card'],
-    from: 'native-app',
+    from: 'expo-app',
     dependencies: { 'react-native-svg': '15.11.2' },
     files: {
       'App.js': `import React, { useState } from 'react';
@@ -409,6 +309,26 @@ export default function App() {
         onSeek={setPosition}
         peaks={${playerPeaks}}
       />
+    </View>
+  );
+}
+`,
+    },
+    build: 'npx expo export --platform android --platform ios',
+  },
+  'cozy-island-react-native': {
+    add: ['cozy-island/button'],
+    from: 'expo-app',
+    dependencies: { 'react-native-svg': '15.11.2' },
+    files: {
+      'App.js': `import React from 'react';
+import { View } from 'react-native';
+import { Button } from '@monok-ui/cozy-island/react-native/button';
+
+export default function App() {
+  return (
+    <View style={{ flex: 1, justifyContent: 'center', padding: 16 }}>
+      <Button type="primary">Save</Button>
     </View>
   );
 }
@@ -483,7 +403,7 @@ async function checkMcp(registry) {
   const call = { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'search_components', arguments: { query: 'select' } } };
   writeFileSync(path.join(app, 'request.json'), `${JSON.stringify(call)}\n`);
   const answer = await run('npx --yes @monok-ui/mcp < request.json', app, { npm_config_cache: path.join(work, 'cache', 'mcp') });
-  if (!answer.includes('sculpted-solid/select')) throw new Error(`Unexpected answer: ${answer.slice(0, 500)}`);
+  if (!answer.includes('cozy-island/select')) throw new Error(`Unexpected answer: ${answer.slice(0, 500)}`);
 }
 
 const started = Date.now();
