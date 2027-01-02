@@ -9,9 +9,7 @@ const rnSvgWeb = req.resolve('react-native-svg/lib/module/ReactNativeSVG.web.js'
   paths: [path('../../../components/player-card')],
 });
 
-const stylePkg = '@monok-ui/sculpted-solid';
-
-/** Serves one harness per platform against the Sculpted Solid style work package. */
+/** Serves the per-work harnesses in browser/works. */
 export default {
   root: path('.'),
   cacheDir: path('../node_modules/.cache/vite-browser'),
@@ -26,11 +24,6 @@ export default {
   },
   resolve: {
     alias: {
-      '@monok-style/react': `${stylePkg}/react`,
-      '@monok-style/vue': `${stylePkg}/vue`,
-      '@monok-style/angular': `${stylePkg}/angular`,
-      '@monok-style/react-native': `${stylePkg}/react-native`,
-      '@monok-style/styles.css': `${stylePkg}/styles.css`,
       'react-native': 'react-native-web',
       'react-native-svg': rnSvgWeb,
     },

@@ -9,12 +9,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../.
 const STYLES = {
   'cozy-island': { components: 52, entries: 52, native: false, firstRule: '.mk-island' },
   'liquid-glass': { components: 35, entries: 35, native: false, firstRule: '.mk-glass' },
-  // 62 react + 62 vue + 62 angular + 61 react-native (hover-card web-only)
-  'sculpted-solid': { components: 62, entries: 247, native: true, firstRule: '@layer monok.tokens' },
 } as const;
 
 describe('independent style works', () => {
-  for (const folder of ['cozy-island', 'liquid-glass', 'sculpted-solid'] as const) {
+  for (const folder of ['cozy-island', 'liquid-glass'] as const) {
     const expected = STYLES[folder];
     describe(folder, () => {
       const workDir = path.join(ROOT, 'styles', folder);
@@ -40,7 +38,8 @@ describe('independent style works', () => {
 
       it('keeps frameworks and react-native-svg as optional peer dependencies', () => {
         expect(pkg.dependencies?.['react-native-svg']).toBeUndefined();
-        expect(pkg.peerDependencies?.['react-native-svg'] !== undefined).toBe(expected.native);
+        expect(expected.native).toBe(false);
+        expect(pkg.peerDependencies?.['react-native-svg']).toBeUndefined();
         for (const name of Object.keys(pkg.peerDependencies ?? {})) {
           expect(pkg.peerDependenciesMeta?.[name]?.optional, name).toBe(true);
         }

@@ -13,20 +13,20 @@ import {
 
 const validManifest: MonokManifest = {
   schemaVersion: '1',
-  id: '@monok/solid-button',
-  name: 'Sculpted Solid Button',
+  id: '@monok/sample-button',
+  name: 'Sample Button',
   version: '0.1.0',
   kind: 'component',
   license: 'MIT',
   author: 'Monok UI Core Team',
   repository: 'https://github.com/monok-ui/monok-ui',
   behaviorContract: { id: '@monok/button', version: '1.0.0' },
-  designPack: '@monok/sculpted-solid',
+  designPack: '@monok/sample-style',
   ai: {
-    summary: 'Sculpted solid action button with async pending and completion feedback.',
+    summary: 'Sample action button with async pending and completion feedback.',
     useWhen: ['Primary form submission', 'Async save or payment actions'],
     avoidWhen: ['In-page navigation links without router integration'],
-    composition: ['Pair with @monok/solid-sheet footer actions'],
+    composition: ['Pair with @monok/sample-sheet footer actions'],
   },
   implementations: [
     {
@@ -36,7 +36,7 @@ const validManifest: MonokManifest = {
       maturity: 'preview',
       files: [
         {
-          source: 'sources/solid-button/react-web/SolidButton.tsx',
+          source: 'sources/sample-button/react-web/SampleButton.tsx',
           target: 'src/components/monok/SolidButton.tsx',
           sha256: 'a'.repeat(64),
         },
@@ -113,7 +113,7 @@ describe('@monok-ui/registry-schema', () => {
   it('validates VerificationRecord, MonokProjectConfig, MonokLockfile, and RegistryIndex', () => {
     const vr = validateVerificationRecord({
       schemaVersion: '1',
-      artifactId: '@monok/solid-button',
+      artifactId: '@monok/sample-button',
       version: '0.1.0',
       integrity: `sha256-${'b'.repeat(64)}`,
       target: { framework: 'react', platform: 'web' },
@@ -138,8 +138,8 @@ describe('@monok-ui/registry-schema', () => {
     const lock = validateLockfile({
       schemaVersion: '1',
       entries: {
-        '@monok/solid-button': {
-          id: '@monok/solid-button',
+        '@monok/sample-button': {
+          id: '@monok/sample-button',
           implementationId: 'react-web',
           version: '0.1.0',
           installedAt: '2026-12-26T00:00:00.000Z',
@@ -167,7 +167,7 @@ describe('@monok-ui/registry-schema', () => {
           version: '0.1.0',
           license: 'MIT',
           category: 'media',
-          origin: 'Inspired by Nocturne',
+          origin: 'Inspired by sample',
           platforms: { react: 'preview' },
           manifestPath: 'components/player-card/manifest.json',
           verification: { highestTier: 'official', records: [] },
@@ -210,7 +210,7 @@ describe('@monok-ui/registry-schema', () => {
       version: '0.1.0',
       license: 'MIT',
       category: 'media',
-      origin: 'Inspired by Nocturne',
+      origin: 'Inspired by sample',
       platforms: { react: 'preview', 'react-native': 'experimental' },
       dependencies: { 'lucide-react': '^1.98.0' },
       components: [

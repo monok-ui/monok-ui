@@ -507,7 +507,6 @@ export function createMenuControl(config: {
     const styles = win ? win.getComputedStyle(menu) : null;
     const easing =
       styles?.getPropertyValue('--mk-glass-spring-glide').trim() ||
-      styles?.getPropertyValue('--mk-solid-ease-sheet').trim() ||
       SUBMENU_FALLBACK_EASING;
     menu.style.overflow = 'hidden';
     const anim = menu.animate([{ height: `${fromHeight}px` }, { height: `${toHeight}px` }], {

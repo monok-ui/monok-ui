@@ -4,13 +4,16 @@ Install any work with your package manager or `monok add <style|style/component|
 
 ```sh
 monok add liquid-glass/button
+monok add cozy-island/select
 monok add player-card
 monok add native-services --framework swift --platform ios
 ```
 
-Frameworks and `react-native-svg` are optional peer dependencies. Import per-component subpaths when you want smaller bundles (especially on React Native / Metro).
+Frameworks and `react-native-svg` are optional peer dependencies. Import per-component subpaths when you want smaller bundles.
 
 ## React
+
+Liquid Glass and Cozy Island target **React only**. Feature components (`player-card`, `waveform`, `track-list`, `glow-tile`) also ship **Vue, Angular and React Native** builds; native services ship for **React Native**.
 
 ```tsx
 import { Button } from '@monok-ui/liquid-glass/react/button';
@@ -21,65 +24,44 @@ export function SaveButton() {
 }
 ```
 
-Liquid Glass and Cozy Island exist for React only. The other platforms below use Sculpted Solid.
-
-## Vue
+## Vue, Angular and React Native with feature components
 
 ```vue
 <script setup lang="ts">
-import { Button } from '@monok-ui/sculpted-solid/vue/button';
-import '@monok-ui/sculpted-solid/styles.css';
-
-const save = () => Promise.resolve();
+import { PlayerCard } from '@monok-ui/player-card/vue';
+import '@monok-ui/player-card/styles.css';
 </script>
 
 <template>
-  <Button :action="save">Save</Button>
+  <PlayerCard title="Track" :duration="100" />
 </template>
 ```
 
-## Angular
-
 ```ts
 import { Component } from '@angular/core';
-import { Button } from '@monok-ui/sculpted-solid/angular/button';
+import { PlayerCard } from '@monok-ui/player-card/angular';
 
 @Component({
-  selector: 'app-save',
+  selector: 'app-player',
   standalone: true,
-  imports: [Button],
-  template: '<mk-solid-button [action]="save">Save</mk-solid-button>',
+  imports: [PlayerCard],
+  template: '<mk-player-card title="Track" [duration]="100" />',
 })
-export class SaveComponent {
-  save = () => Promise.resolve();
-}
+export class PlayerComponent {}
 ```
 
-Include `node_modules/@monok-ui/sculpted-solid/dist/styles.css` in your Angular `styles` array.
+Include `node_modules/@monok-ui/player-card/dist/styles.css` in your Angular `styles` array.
 
-## React Native (`>= 0.79`)
+On React Native, import the feature component's `/react-native` entry (and `/styles.css` is not used there):
 
 ```tsx
-import { Theme } from '@monok-ui/sculpted-solid/react-native';
-import { Button } from '@monok-ui/sculpted-solid/react-native/button';
-import { Switch } from '@monok-ui/sculpted-solid/react-native/switch';
-
-export function App() {
-  return (
-    <Theme>
-      <Switch label="Haptic feedback" defaultChecked />
-      <Button onPress={() => {}}>Continue</Button>
-    </Theme>
-  );
-}
+import { PlayerCard } from '@monok-ui/player-card/react-native';
 ```
 
-See [examples/apps/expo-rn-starter](../examples/apps/expo-rn-starter/README.md) for a minimal Expo starter.
+See [examples/apps/expo-rn-starter](../examples/apps/expo-rn-starter/README.md) for a minimal Expo example.
 
 ## Light, dark and text
 
-- On the web, components work without a provider and follow `prefers-color-scheme`.
-- **Liquid Glass**: `data-theme="light"` or `data-theme="dark"` on any ancestor overrides it. English text is replaced through props.
+- **Liquid Glass**: follows `data-theme="light"` or `data-theme="dark"` on any ancestor, and the system setting without one. English text is replaced through props.
 - **Cozy Island**: the same `data-theme`, or `ThemeProvider` to switch and remember it. `messages` on a component or on `ThemeProvider` replaces text. The app loads the font Nunito itself.
-- **Sculpted Solid**: wrap a subtree in `Theme` (`mode`, `preset`, `messages`) to override color mode, preset, or English UI text.
-- Multiple styles and feature components can render on the same page; their CSS prefixes and Angular tags are isolated and overlays share one `OverlayManager`.
+- Multiple works can render on the same page; their CSS prefixes and Angular tags are isolated and overlays share one `OverlayManager`.

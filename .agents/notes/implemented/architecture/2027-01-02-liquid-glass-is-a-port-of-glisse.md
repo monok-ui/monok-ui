@@ -6,7 +6,7 @@ It applies the [model of independent works](./2027-01-02-independent-styles-and-
 
 ## Problem
 
-The first Liquid Glass had 62 components on four platforms, all built on the same parts as Sculpted Solid. Its glass was mostly CSS. [Glisse](https://github.com/0kzh/glisse) (MIT, React) draws the material much closer to the original: the rim bends what is behind it in every browser, thumbs and selections lift into lenses, and menus grow out of their button.
+The first Liquid Glass had 62 components on four platforms, built on shared parts and CSS skins. Its glass was mostly CSS. [Glisse](https://github.com/0kzh/glisse) (MIT, React) draws the material much closer to the original: the rim bends what is behind it in every browser, thumbs and selections lift into lenses, and menus grow out of their button.
 
 ## Decision
 
@@ -25,5 +25,5 @@ The first Liquid Glass had 62 components on four platforms, all built on the sam
 
 ## Consequences
 
-- Examples, the install trial and the shared browser suite use Sculpted Solid where a platform other than React is needed.
+- Only Liquid Glass and Cozy Island remain as style works, both React only. Feature components cover Vue, Angular and React Native in the browser tests and install trial.
 - The tests of Glisse came along and run in `packages/conformance/src/liquid-glass`.

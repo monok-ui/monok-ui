@@ -2,7 +2,7 @@
 
 Monok UI is a 100% MIT-licensed, open-source component marketplace and runtime ecosystem targeting **React**, **Vue**, **Angular**, and **React Native**, backed by **AI Skills & MCP** discovery and authoring. **uni-app** and **Web Components** are put off; **HarmonyOS** is not a target.
 
-Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and the [architecture notes in force](.agents/notes/implemented/architecture/2027-01-02-independent-styles-and-feature-components.md) before changing `packages/` or defining new protocols. Read [docs/DEFENSIVE_PATTERNS.md](docs/DEFENSIVE_PATTERNS.md) before modifying state machines, controlled props, overlays, or native bridges.
+Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and the [architecture notes in force](.agents/notes/implemented/architecture/) before changing `packages/` or defining new protocols. Read [docs/DEFENSIVE_PATTERNS.md](docs/DEFENSIVE_PATTERNS.md) before modifying state machines, controlled props, overlays, or native bridges.
 
 **Every change follows [monok-change](.agents/skills/monok-change/SKILL.md)**: what to read first, which records change along with the code, which checks to run, and how to write the commit message.
 
@@ -37,8 +37,7 @@ Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and the [architecture notes in
 - **Controlled props & async safety**: Derive effective controlled values during render (never lag one frame behind in `useEffect`). Guard async actions and timers with operation sequence IDs and named cancellable timers.
 - **Interruptible Presence**: Model `open`, `present`, `phase` (`closed | entering | open | exiting`), and `transitionId` so `entering ↔ exiting` reversals never unmount freshly reopened overlays.
 - **SSR & Hydration safety**: Zero top-level `window`/`document` reads, deterministic IDs only (never `Math.random()`), and `'use client'` on React client entrypoints.
-- **Original colors**: A style ported from another library keeps the colors of that library, text included. Do not darken or replace them to reach a contrast ratio. There is no default style; Sculpted Solid's zero-blur solid tonal layering, inset hairlines, sheen, and top rim highlights belong to Sculpted Solid's own spec.
-
+- **Original colors**: A style ported from another library keeps the colors of that library, text included. Do not darken or replace them to reach a contrast ratio. There is no default style. 
 ## Commands
 
 ```sh

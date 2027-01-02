@@ -8,9 +8,9 @@ describe('Wave 23: Angular MkSortableDataTableComponent & search-rank', () => {
       scoreSearchMatch('button-group', 'button')
     );
     expect(scoreSearchMatch('button-group', 'button')).toBeGreaterThan(
-      scoreSearchMatch('solid-button', 'button')
+      scoreSearchMatch('sample-button', 'button')
     );
-    expect(scoreSearchMatch('solid-button', 'button')).toBeGreaterThan(
+    expect(scoreSearchMatch('sample-button', 'button')).toBeGreaterThan(
       scoreSearchMatch('mybutton', 'button')
     );
     expect(scoreSearchMatch('combobox', 'cb')).toBeGreaterThan(0);
@@ -19,13 +19,13 @@ describe('Wave 23: Angular MkSortableDataTableComponent & search-rank', () => {
     const ranked = rankByQuery(
       [
         { id: '1', name: 'mybutton' },
-        { id: '2', name: 'solid-button' },
+        { id: '2', name: 'sample-button' },
         { id: '3', name: 'button' },
         { id: '4', name: 'switch' },
       ],
       'button',
       (item) => item.name
     );
-    expect(ranked.map((r) => r.name)).toEqual(['button', 'solid-button', 'mybutton']);
+    expect(ranked.map((r) => r.name)).toEqual(['button', 'sample-button', 'mybutton']);
   });
 });

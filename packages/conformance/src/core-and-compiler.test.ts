@@ -11,77 +11,48 @@ import {
 } from '@monok-ui/core';
 import {
   compileDesignPackTokens,
-  contrastRatio,
   type DesignPackTokenDefinition,
 } from '@monok-ui/tokens';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '../../..');
-const solidPack = JSON.parse(
-  fs.readFileSync(path.join(repoRoot, 'styles/sculpted-solid/tokens.json'), 'utf8')
-) as DesignPackTokenDefinition;
-
-describe('Token compiler, style isolation & WCAG AA Contrast', () => {
-  it('compiles 3 targets (Web CSS, RN TS, Native JSON) with scoped --mk-solid-* vars and zero backdrop-filter', () => {
-    const compiled = compileDesignPackTokens(solidPack);
-    expect(compiled.webCss).toContain('@layer monok.tokens');
-    expect(compiled.webCss).toContain('[data-mk-design="solid"][data-mk-preset="crisp"][data-mk-mode="light"]');
-    expect(compiled.webCss).toContain('--mk-solid-action-background:');
-    expect(compiled.webCss).not.toContain('backdrop-filter');
-
-    expect(compiled.rnTs).toContain('resolveDesignPackTokens');
-    expect(JSON.parse(compiled.nativeJson).designId).toBe('solid');
-  });
-
-  it('keeps built Sculpted Solid & Liquid Glass CSS isolated without global variable collisions', () => {
-    const solidCss = fs.readFileSync(
-      path.join(repoRoot, 'styles/sculpted-solid/dist/styles.css'),
-      'utf8'
-    );
-    const glassCss = fs.readFileSync(
-      path.join(repoRoot, 'styles/liquid-glass/dist/styles.css'),
-      'utf8'
-    );
-
-    expect(solidCss).toContain('.mk-solid');
-    expect(solidCss).toContain('--mk-solid-action-top');
-    expect(solidCss).not.toContain('backdrop-filter');
-
-    expect(glassCss).toContain('.mk-glass');
-    expect(glassCss).toContain('--mk-glass-fill');
-    expect(glassCss).not.toMatch(/--mk-solid-|\.mk-solid/);
-    expect(solidCss).not.toMatch(/--mk-glass-|\.mk-glass/);
-  });
-
-  it('meets >= 4.5:1 WCAG AA contrast across the action & success surfaces of Sculpted Solid', () => {
-    // Liquid Glass keeps the original colors of Glisse, see its SPEC.md.
-    const packs: DesignPackTokenDefinition[] = [solidPack];
-
-    for (const pack of packs) {
-      for (const [presetName, modes] of Object.entries(pack.presets)) {
-        for (const mode of ['light', 'dark'] as const) {
-          const c = modes[mode].colors;
-          const fg = c.actionForeground!;
-          for (const bgKey of ['actionBackground', 'actionTop', 'actionBottom'] as const) {
-            const bg = c[bgKey];
-            if (bg) {
-              expect(
-                contrastRatio(fg, bg),
-                `${pack.designId}/${presetName}/${mode} ${bgKey}(${bg}) vs ${fg}`
-              ).toBeGreaterThanOrEqual(4.5);
-            }
-          }
-          if (c.successBackground && c.successForeground) {
-            expect(
-              contrastRatio(c.successForeground, c.successBackground),
-              `${pack.designId}/${presetName}/${mode} success`
-            ).toBeGreaterThanOrEqual(4.5);
-          }
-        }
-      }
-    }
-  });
-});
+const samplePack: DesignPackTokenDefinition = {
+  designId: 'sample',
+  name: 'Sample',
+  defaultPreset: 'plain',
+  presets: {
+    plain: {
+      light: {
+        colors: { canvas: '#FFFFFF', fgPrimary: '#111111', actionBackground: '#111111', actionForeground: '#FFFFFF' },
+        radii: { button: 4 },
+        spacing: { sm: 8 },
+        typography: { fontSans: 'sans-serif', sizes: { sm: 14 } },
+        elevations: { card: 'none' },
+        motion: {
+          fast: {
+            cssEasing: 'ease-out',
+            durationMs: 120,
+            rn: { damping: 20, stiffness: 200, mass: 1 },
+          },
+        },
+      },
+      dark: {
+        colors: { canvas: '#111111', fgPrimary: '#FFFFFF' },
+        radii: { button: 4 },
+        spacing: { sm: 8 },
+        typography: { fontSans: 'sans-serif', sizes: { sm: 14 } },
+        elevations: { card: 'none' },
+        motion: {
+          fast: {
+            cssEasing: 'ease-out',
+            durationMs: 120,
+            rn: { damping: 20, stiffness: 200, mass: 1 },
+          },
+        },
+      },
+    },
+  },
+};
 
 describe('@monok-ui/core zero-DOM state machines & P0 regressions', () => {
   it('P0 #1: replaceProps clears removed/omitted props cleanly instead of leaving stale values stuck', () => {

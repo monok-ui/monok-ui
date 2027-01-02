@@ -4,7 +4,7 @@ Nothing is published to npm yet. This file starts with the first release. Before
 
 ## Unreleased
 
-- Three styles: Sculpted Solid with 62 components for React, Vue, Angular and React Native, Liquid Glass with 35 components for React, and Cozy Island with 52 components for React.
+- Two styles, both for React: Liquid Glass with 35 components and Cozy Island with 52 components. Sculpted Solid, Nocturne and Editorial are removed.
 - Cozy Island is new, a port of animal-island-ui: warm paper colors, round shapes and playful motion.
 - Components for AI chat in Liquid Glass and Cozy Island: Conversation, Message, MessageActions, Markdown, Reasoning, ToolCall, Sources, Suggestions and Composer. They work with any model and any SDK.
 - Liquid Glass also has CodeBlock, Disclosure and Tooltip. CodeBlock of Cozy Island takes a `language`.

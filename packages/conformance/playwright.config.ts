@@ -6,13 +6,6 @@ import { defineConfig, devices } from '@playwright/test';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const worksDir = path.join(here, 'browser/works');
 
-/** Web platforms run the same acceptance suite. React Native has no keyboard model, so it has its own. */
-const suites = {
-  react: /(components|tab-bars)\.spec\.ts/,
-  vue: /(components|tab-bars)\.spec\.ts/,
-  angular: /(components|tab-bars)\.spec\.ts/,
-  'react-native': /native[\w-]*\.spec\.ts/,
-};
 /** Set `MONOK_TEST_PORT` to run the suite in two checkouts at once. */
 const port = Number(process.env.MONOK_TEST_PORT ?? 4188);
 const origin = `http://127.0.0.1:${port}`;
@@ -25,7 +18,6 @@ const engine = process.env.ENGINE ?? 'chromium';
 const desktop = { chromium: 'Desktop Chrome', firefox: 'Desktop Firefox', webkit: 'Desktop Safari' }[engine];
 if (!desktop) throw new Error(`Unknown ENGINE "${engine}". Use chromium, firefox or webkit.`);
 const onChromium = engine === 'chromium';
-const tested = Object.entries(suites).filter(([name]) => onChromium || name !== 'react-native');
 
 /** Auto-discovers per-work test folders under `browser/works/<name>/` so parallel agents avoid shared config edits. */
 function discoverWorkProjects() {
@@ -45,6 +37,13 @@ function discoverWorkProjects() {
           name: `works-${entry.name}-${platform}`,
           testMatch: `works/${entry.name}/${webSpec}`,
           use: { baseURL: `${origin}/works/${entry.name}/${platform}.html` },
+        });
+      }
+      for (const file of files.filter((f) => f.endsWith('.html') && !/^(react|vue|angular|react-native)\.html$/.test(f))) {
+        projects.push({
+          name: `works-${entry.name}-${file.replace(/\.html$/, '')}`,
+          testMatch: `works/${entry.name}/${webSpec}`,
+          use: { baseURL: `${origin}/works/${entry.name}/${file}` },
         });
       }
     }
@@ -73,19 +72,11 @@ export default defineConfig({
     channel: process.env.CI || !onChromium ? undefined : 'chrome',
     viewport: { width: 1000, height: 700 },
   },
-  projects: [
-    ...tested.map(([name, testMatch]) => ({
-      name,
-      testMatch,
-      testIgnore: /works[\\/]/,
-      use: { baseURL: `${origin}/${name}/` },
-    })),
-    ...discoverWorkProjects(),
-  ],
+  projects: discoverWorkProjects(),
   webServer: [
     {
       command: 'pnpm exec vite --config browser/vite.config.mjs',
-      url: `${origin}/react/`,
+      url: `${origin}/works/player-card/react.html`,
       reuseExistingServer: !process.env.CI,
     },
   ],

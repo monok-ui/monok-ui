@@ -97,7 +97,7 @@ if (runs('angular')) {
     angularCompilerOptions: { strictTemplates: true },
     include: ['*.ts'],
   });
-  jobs.push(run('Angular', `${bin('packages/angular/node_modules/.bin/ngc')} -p tsconfig.json`, angular.folder));
+  jobs.push(run('Angular', `${bin('node_modules/.bin/ngc')} -p tsconfig.json`, angular.folder));
 }
 if (runs('react-native')) {
   const native = take('react-native.tsx');

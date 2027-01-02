@@ -1,72 +1,27 @@
-import * as React from 'react';
-import { SafeAreaView, StyleSheet, Text, View } from 'react-native';
-import { Theme } from '@monok-ui/sculpted-solid/react-native';
-import { Button } from '@monok-ui/sculpted-solid/react-native/button';
-import { Switch } from '@monok-ui/sculpted-solid/react-native/switch';
+import { useState } from 'react';
+import { Text, View } from 'react-native';
+import { PlayerCard } from '@monok-ui/player-card/react-native';
 
 /**
- * Minimal Expo / React Native starter consuming `@monok-ui/sculpted-solid/react-native`.
- * `@monok-ui/rn-native` is optional — when omitted (e.g. Expo Go), haptics and
- * system presenters fall back to JS implementations without crashing.
+ * Minimal Expo / React Native starter consuming `@monok-ui/player-card/react-native`.
  */
-export default function App(): React.ReactElement {
-  const [hapticsEnabled, setHapticsEnabled] = React.useState(true);
-
+export default function App() {
+  const [playing, setPlaying] = useState(false);
+  const [position, setPosition] = useState(20);
   return (
-    <Theme>
-      <SafeAreaView style={styles.canvas}>
-        <View style={styles.card}>
-          <Text style={styles.title}>Monok UI · Expo Starter</Text>
-          <Text style={styles.subtitle}>Sculpted Solid · Optional native bridge</Text>
-
-          <View style={styles.row}>
-            <Text style={styles.label}>Haptic feedback</Text>
-            <Switch
-              checked={hapticsEnabled}
-              onCheckedChange={setHapticsEnabled}
-              aria-label="Toggle haptic feedback"
-            />
-          </View>
-
-          <Button onPress={() => {}}>Continue</Button>
-        </View>
-      </SafeAreaView>
-    </Theme>
+    <View style={{ flex: 1, justifyContent: 'center', padding: 24, backgroundColor: '#0C0B0E' }}>
+      <Text style={{ color: '#FFFFFF', fontSize: 18, marginBottom: 16 }}>Monok UI · PlayerCard</Text>
+      <PlayerCard
+        title="Night Drive"
+        subtitle="Studio"
+        cover={<View style={{ flex: 1, backgroundColor: '#2F56D9' }} />}
+        playing={playing}
+        onPlayingChange={setPlaying}
+        position={position}
+        duration={100}
+        onSeek={setPosition}
+        peaks={[0.2, 0.5, 0.8, 0.4, 0.9, 0.6, 0.3]}
+      />
+    </View>
   );
 }
-
-const styles = StyleSheet.create({
-  canvas: {
-    flex: 1,
-    justifyContent: 'center',
-    padding: 20,
-    backgroundColor: '#F2F3F7',
-  },
-  card: {
-    gap: 16,
-    padding: 20,
-    borderRadius: 20,
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: '#E2E5EC',
-  },
-  title: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: '#111318',
-  },
-  subtitle: {
-    fontSize: 13,
-    color: '#5D6472',
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  label: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#111318',
-  },
-});

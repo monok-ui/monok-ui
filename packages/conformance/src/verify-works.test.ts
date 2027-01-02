@@ -37,8 +37,8 @@ describe('scripts/verify-works.ts', () => {
   it('skips unfinished source-material folders with neither package.json nor manifest.json, and flags incomplete ones', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'monok-verify-works-incomplete-'));
     tempDirs.push(dir);
-    fs.mkdirSync(path.join(dir, 'styles/nocturne'), { recursive: true });
-    fs.writeFileSync(path.join(dir, 'styles/nocturne/README.md'), 'source material\n', 'utf8');
+    fs.mkdirSync(path.join(dir, 'styles/notes-only'), { recursive: true });
+    fs.writeFileSync(path.join(dir, 'styles/notes-only/README.md'), 'source material\n', 'utf8');
     expect(runVerifyWorks(dir).passed).toBe(true);
 
     fs.mkdirSync(path.join(dir, 'styles/only-pkg'), { recursive: true });
@@ -276,7 +276,7 @@ describe('scripts/verify-works.ts', () => {
         import { PlayerCard } from '@monok-ui/player-card/react';
         import { helper } from '../../../components/player-card/src/helper.js';
         import { Button } from '@monok-ui/react/button';
-        import '@monok-ui/design-sculpted-solid/index.css';
+        import '@monok-ui/design-legacy/index.css';
         export { PlayerCard, helper, Button };
       `,
       'styles/glass/src/styles.css': `
@@ -289,7 +289,7 @@ describe('scripts/verify-works.ts', () => {
     expect(msgs).toContain('Cross-work import "@monok-ui/player-card/react"');
     expect(msgs).toContain('leaves the work folder');
     expect(msgs).toContain('Forbidden import "@monok-ui/react/button"');
-    expect(msgs).toContain('Forbidden import "@monok-ui/design-sculpted-solid/index.css"');
+    expect(msgs).toContain('Forbidden import "@monok-ui/design-legacy/index.css"');
   });
 
   it('rejects hand-drawn icons and empty monok-graphic reasons', () => {

@@ -2,10 +2,10 @@
 
 Monok UI has one unified Market containing two kinds of **work**:
 
-- **Style** (`styles/<id>/`): a set of components designed together (e.g., `styles/liquid-glass`, `styles/sculpted-solid`).
+- **Style** (`styles/<id>/`): a set of components designed together (e.g., `styles/liquid-glass`, `styles/cozy-island`).
 - **Feature component** (`components/<id>/`): one standalone component for one situation (e.g., `components/player-card`, `components/glow-tile`, `components/track-list`, `components/waveform`).
 
-Unfinished source material in `styles/` (such as `styles/nocturne` and `styles/editorial`) has neither `package.json` nor `manifest.json`; the registry and verification gates skip it. Having only one of the two files is an error.
+Every work folder has both `package.json` and `manifest.json`. Having only one of the two files is an error; folders with neither are skipped.
 
 ## Package layout
 
@@ -15,14 +15,12 @@ styles/<id>/  (or components/<id>/)
   manifest.json         schemaVersion "2" WorkManifest
   SPEC.md               Visual design, accessibility, and fallback contract
   README.md             Usage and API overview
-  tsconfig.json         Builds react, vue, react-native, shared
-  tsconfig.angular.json Builds angular with ngc (TypeScript ~5.8.3)
+  tsconfig.json         Builds the platforms the work ships
+  tsconfig.angular.json Builds angular with ngc, if the work has Angular (TypeScript ~5.8.3)
   src/
     react/              index.ts + one file per component ('use client')
-    vue/                index.ts + per-component subpath entries
-    angular/            index.ts + per-component subpath entries (<mk-<prefix>-*>)
-    react-native/       index.ts + per-component subpath entries (RN >= 0.79)
-    shared/             tokens.css, messages.ts, one CSS file per component.
+    vue/, angular/, react-native/  Platform folders only for platforms the work ships
+    shared/             styles.css, tokens.css, one CSS file per component.
                         When order matters, styles.css lists the parts as @import
 ```
 

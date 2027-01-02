@@ -36,7 +36,7 @@ function categoryEntries(tokens: DesignPackModeTokens): Array<[TokenCategory, Re
 /**
  * Pure zero-DOM token parity & delta comparator for any two open Design Packs.
  * Helps marketplace authors verify semantic token completeness when porting a component
- * across design languages (e.g. Sculpted Solid -> Editorial / Liquid Glass) without
+ * across design languages without
  * enumerating closed design-language unions.
  */
 export function diffDesignPackTokens(
