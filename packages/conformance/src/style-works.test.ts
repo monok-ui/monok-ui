@@ -7,8 +7,8 @@ import { validateWorkManifest } from '../../registry-schema/src/index.js';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 
 const STYLES = {
-  'cozy-island': { components: 43, entries: 43, native: false, firstRule: '.mk-island' },
-  'liquid-glass': { components: 23, entries: 23, native: false, firstRule: '.mk-glass' },
+  'cozy-island': { components: 52, entries: 52, native: false, firstRule: '.mk-island' },
+  'liquid-glass': { components: 35, entries: 35, native: false, firstRule: '.mk-glass' },
   // 62 react + 62 vue + 62 angular + 61 react-native (hover-card web-only)
   'sculpted-solid': { components: 62, entries: 247, native: true, firstRule: '@layer monok.tokens' },
 } as const;

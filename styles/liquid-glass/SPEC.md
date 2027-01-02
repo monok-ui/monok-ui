@@ -46,6 +46,16 @@ The colors are the original ones of Glisse, text included. To change them, set `
 - `prefers-reduced-motion`: springs jump to their end.
 - `forced-colors`: system colors for what tells a state.
 
+## AI chat, Disclosure and Tooltip
+
+Not part of Glisse. Designed here, the chat with the behavior of [prompt-kit](https://github.com/ibelick/prompt-kit), commit `5a9496635cc0e1bf7679fe2a9e35d9b36b99c08a`.
+
+- Only what floats is glass: the composer, its buttons, the button to the end and a tooltip. Text, code and tool calls lie on the page or on paper (`--mk-glass-paper`), so they stay readable over anything.
+- The conversation passes behind the composer and softens there, as under a toolbar.
+- An answer is plain text across the page, a question a grey bubble.
+- Text is 15 px and at most 760 px wide (`--mk-glass-conversation-width`).
+- The colors of code are `--mk-glass-code-*`.
+
 ## Where we differ
 
 | Glisse | Here | Why |

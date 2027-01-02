@@ -40,7 +40,8 @@ All were seen in WebKit, and all are older than the current packages.
 - **No machine-readable description of props.** The architecture plan asked for one per component, generated from the source, and the low-code builder needs it. The manifests list only names, texts for AI and imports. The documentation site has a script that reads props from the source and could be a start.
 - **9 `as unknown` casts** are in the two styles.
 - **Liquid Glass and Cozy Island are React only.** Vue, Angular and React Native follow after the project owner has approved the look on React.
-- **Liquid Glass has no toast, tooltip, popover, table, tabs with panels, date picker** and other parts that Glisse does not have.
+- **Liquid Glass has no toast, popover, table, tabs with panels, date picker** and other parts that Glisse does not have.
+- **The AI chat components were not tried with a real screen reader, in Firefox or on a phone.**
 - **A Menu of Liquid Glass opens in place**, so an ancestor with `overflow: hidden` cuts it off. ContextMenu and Combobox open at the end of the page.
 - **The issue forms set labels that do not exist on GitHub**: `triage`, `request/component`, `request/style` and `request/platform`. GitHub leaves them out without a warning.
 - **The AI texts of `native/manifest.json` name components that do not exist**, such as `@monok/solid-button`.

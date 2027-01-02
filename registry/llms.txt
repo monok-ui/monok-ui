@@ -18,14 +18,14 @@ Works: 7 (3 styles, 4 feature components) | Native services: 1
 - Kind: `style` | Prefix: `island` | License: `MIT` | Tier: `official`
 - Platforms: react (experimental)
 - Origin: Port of animal-island-ui by guokaigdg (MIT): warm paper colors, round shapes and playful motion.
-- Components (43): Avatar, BackTop, Background, Badge, Button, Calendar, Card, Carousel, Checkbox, CodeBlock, Collapse, CountUp, Countdown, Cursor, DatePicker, Divider, Drawer, Footer, Form, Image, Input, Loading, Modal, NoData, Notification, Pagination, Progress, Radio, Rate, Scrollbar, Select, Skeleton, Switch, Table, Tabs, Tag, Time, TimePicker, Title, Tooltip, Typewriter, Upload, UptimeBar
+- Components (52): Avatar, BackTop, Background, Badge, Button, Calendar, Card, Carousel, Checkbox, CodeBlock, Collapse, Composer, Conversation, CountUp, Countdown, Cursor, DatePicker, Divider, Drawer, Footer, Form, Image, Input, Loading, Markdown, Message, MessageActions, Modal, NoData, Notification, Pagination, Progress, Radio, Rate, Reasoning, Scrollbar, Select, Skeleton, Sources, Suggestions, Switch, Table, Tabs, Tag, Time, TimePicker, Title, ToolCall, Tooltip, Typewriter, Upload, UptimeBar
 - Manifest: `styles/cozy-island/manifest.json`
 
 ### liquid-glass (Liquid Glass v0.1.0)
 - Kind: `style` | Prefix: `glass` | License: `MIT` | Tier: `official`
 - Platforms: react (experimental)
 - Origin: Port of Glisse by Kelvin Zhang (MIT): a Liquid Glass look for the web, with glass that bends, frosts and lights what is behind it.
-- Components (23): Button, Checkbox, Combobox, ContextMenu, Dialog, Glass, Input, Menu, Modal, Progress, RadioGroup, ScrollArea, SearchField, SegmentedControl, Select, Sheet, Sidebar, Slider, Spinner, Stepper, Switch, TabBar, Toolbar
+- Components (35): Button, Checkbox, CodeBlock, Combobox, Composer, ContextMenu, Conversation, Dialog, Disclosure, Glass, Input, Markdown, Menu, Message, MessageActions, Modal, Progress, RadioGroup, Reasoning, ScrollArea, SearchField, SegmentedControl, Select, Sheet, Sidebar, Slider, Sources, Spinner, Stepper, Suggestions, Switch, TabBar, ToolCall, Toolbar, Tooltip
 - Manifest: `styles/liquid-glass/manifest.json`
 
 ### sculpted-solid (Sculpted Solid v0.1.0)

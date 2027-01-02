@@ -33,11 +33,21 @@ A port of [animal-island-ui](https://github.com/guokaigdg/animal-island-ui), com
 
 With `prefers-reduced-motion`, the larger movements stop: dialogs, drawers, notifications, carousel, countdown, count-up, loading and waves.
 
+## AI chat
+
+Not part of animal-island-ui. Designed here, with the behavior of [prompt-kit](https://github.com/ibelick/prompt-kit), commit `5a9496635cc0e1bf7679fe2a9e35d9b36b99c08a`.
+
+- An answer is a sheet of letter paper, a question a yellow note. The corner that points at the writer is the small one.
+- The composer is a pad of paper on a solid edge. Its button sinks when pressed, and turns red while it stops an answer.
+- Reasoning is scrap paper with a dashed edge, a tool call a luggage ticket with a band in the color of its state. The state is always a word as well.
+- Sources are yellow stickers. Pictures in an answer are links unless `images` is set.
+- Text is 15 px and at most 760 px wide (`--mk-island-conversation-width`).
+
 ## Where we differ
 
 | animal-island-ui | Here | Why |
 | --- | --- | --- |
-| 44 components | 43. Chart is left out | Monok UI has no charts |
+| 44 components | 43 of them, and 9 for AI chat. Chart is left out | Monok UI has no charts |
 | Brings Nunito and Noto Sans SC | Asks for them by name only | They are not MIT |
 | Colorful icons drawn for it | Lucide, in one color | Rule for every work |
 | Chinese text | English, replaceable through `messages` | Rule for every work |

@@ -255,9 +255,9 @@
     {
       "name": "CodeBlock",
       "ai": {
-        "summary": "A left-to-right preformatted code block with built-in syntax highlighting for JSX/TypeScript or shell commands and an optional copy button. Shows copy feedback for two seconds and calls onCopy after copying succeeds.",
+        "summary": "A left-to-right code block with colors and an optional copy button. With language it knows 27 languages and the code may still be growing. Without it, JSX, TypeScript and shell commands are recognized. Shows copy feedback for two seconds and calls onCopy after copying succeeds.",
         "useWhen": [
-          "Displaying JSX, TypeScript, or CLI command snippets with a copy action",
+          "Displaying code or CLI commands with a copy action",
           "Showing short read-only examples inside documentation or settings cards"
         ],
         "avoidWhen": [
@@ -300,6 +300,58 @@
           "package": "@monok-ui/cozy-island",
           "export": "Collapse",
           "subpath": "./react/collapse",
+          "styles": "@monok-ui/cozy-island/styles.css"
+        }
+      }
+    },
+    {
+      "name": "Composer",
+      "ai": {
+        "summary": "The field where a chat message is written. Grows with the text, takes files that are chosen, dropped or pasted, and has one button that sends and, while an answer is written, stops it. Enter does not send while an input method picks a word.",
+        "useWhen": [
+          "Writing a message to an AI assistant or in a chat",
+          "Sending text together with files, with limits for kind, size and number"
+        ],
+        "avoidWhen": [
+          "A plain text field in a form (use cozy-island/input)",
+          "Editing rich text"
+        ],
+        "composition": [
+          "Place in the footer of cozy-island/conversation",
+          "Put a model picker or switches into tools"
+        ]
+      },
+      "imports": {
+        "react": {
+          "package": "@monok-ui/cozy-island",
+          "export": "Composer",
+          "subpath": "./react/composer",
+          "styles": "@monok-ui/cozy-island/styles.css"
+        }
+      }
+    },
+    {
+      "name": "Conversation",
+      "ai": {
+        "summary": "A scrolling log of chat messages that stays at its end while an answer grows, lets go as soon as the reader scrolls up, and then shows a button that leads back. Fills the height it is given.",
+        "useWhen": [
+          "Showing a chat with an AI assistant whose answers are streamed",
+          "Any log that should follow its end without fighting the reader"
+        ],
+        "avoidWhen": [
+          "A static list or a feed that is read from the top",
+          "A whole chat page with navigation, which the app builds itself"
+        ],
+        "composition": [
+          "Fill with cozy-island/message",
+          "Pass cozy-island/composer as footer"
+        ]
+      },
+      "imports": {
+        "react": {
+          "package": "@monok-ui/cozy-island",
+          "export": "Conversation",
+          "subpath": "./react/conversation",
           "styles": "@monok-ui/cozy-island/styles.css"
         }
       }
@@ -593,6 +645,81 @@
       }
     },
     {
+      "name": "Markdown",
+      "ai": {
+        "summary": "Shows the Markdown text of a model while it is still being written. Half-written marks never flash up, finished blocks are not drawn again, unsafe addresses are dropped, HTML is shown as text and pictures are links unless images is set. [1] points at a source.",
+        "useWhen": [
+          "Rendering the streamed answer of a language model",
+          "Showing Markdown that is not trusted"
+        ],
+        "avoidWhen": [
+          "Content that needs its own HTML",
+          "Editing Markdown"
+        ],
+        "composition": [
+          "Place inside cozy-island/message or cozy-island/reasoning",
+          "Use the same ids in cozy-island/sources"
+        ]
+      },
+      "imports": {
+        "react": {
+          "package": "@monok-ui/cozy-island",
+          "export": "Markdown",
+          "subpath": "./react/markdown",
+          "styles": "@monok-ui/cozy-island/styles.css"
+        }
+      }
+    },
+    {
+      "name": "Message",
+      "ai": {
+        "summary": "One turn of a chat, from the user or the assistant. Shows that an answer is on its way, or what went wrong with a button to try again, and lets the user edit a message that was sent.",
+        "useWhen": [
+          "Each question and answer in a conversation with an AI assistant",
+          "Showing a failed answer with a retry"
+        ],
+        "avoidWhen": [
+          "System notices outside of a conversation"
+        ],
+        "composition": [
+          "Place inside cozy-island/conversation",
+          "Pass cozy-island/message-actions as actions"
+        ]
+      },
+      "imports": {
+        "react": {
+          "package": "@monok-ui/cozy-island",
+          "export": "Message",
+          "subpath": "./react/message",
+          "styles": "@monok-ui/cozy-island/styles.css"
+        }
+      }
+    },
+    {
+      "name": "MessageActions",
+      "ai": {
+        "summary": "The row of small buttons below an answer: copy, write it again, rate it, and step through several answers to one question. Each shows only when its props are there.",
+        "useWhen": [
+          "Copying, regenerating or rating an answer",
+          "Switching between versions of an answer"
+        ],
+        "avoidWhen": [
+          "The main actions of a page (use cozy-island/button)"
+        ],
+        "composition": [
+          "Pass as actions to cozy-island/message"
+        ]
+      },
+      "imports": {
+        "react": {
+          "package": "@monok-ui/cozy-island",
+          "export": "MessageActions",
+          "subpath": "./react/message-actions",
+          "styles": "@monok-ui/cozy-island/styles.css"
+        }
+      }
+    },
+    {
       "name": "Modal",
       "ai": {
         "summary": "A dialog over the page with a hand-cut or a rounded outline, a title, a footer with Cancel and OK or your own buttons, and body text that can be typed out letter by letter. Escape and a click on the backdrop close it.",
@@ -777,6 +904,29 @@
       }
     },
     {
+      "name": "Reasoning",
+      "ai": {
+        "summary": "What a model thought before it answered. Opens while it thinks, measures how long it took, and folds away afterwards unless the reader opened or closed it.",
+        "useWhen": [
+          "Showing the reasoning or thinking text of a model"
+        ],
+        "avoidWhen": [
+          "General folding content (use cozy-island/collapse)"
+        ],
+        "composition": [
+          "Place above the cozy-island/markdown of an answer"
+        ]
+      },
+      "imports": {
+        "react": {
+          "package": "@monok-ui/cozy-island",
+          "export": "Reasoning",
+          "subpath": "./react/reasoning",
+          "styles": "@monok-ui/cozy-island/styles.css"
+        }
+      }
+    },
+    {
       "name": "Scrollbar",
       "ai": {
         "summary": "A keyboard-focusable scroll container that styles native scrollbars while keeping scrolling, inertia, keyboard, and touch behavior intact. Supports vertical, horizontal, or both scroll directions, custom thumb color and size, and an optional track background.",
@@ -851,6 +1001,53 @@
           "package": "@monok-ui/cozy-island",
           "export": "Skeleton",
           "subpath": "./react/skeleton",
+          "styles": "@monok-ui/cozy-island/styles.css"
+        }
+      }
+    },
+    {
+      "name": "Sources",
+      "ai": {
+        "summary": "A folding list of what an answer is based on. Entries with a safe address are links. Loads no pictures from other sites by itself.",
+        "useWhen": [
+          "Listing the web pages or documents an answer cites"
+        ],
+        "avoidWhen": [
+          "Links in running text (use cozy-island/markdown)"
+        ],
+        "composition": [
+          "Place below the cozy-island/markdown that points at the same ids"
+        ]
+      },
+      "imports": {
+        "react": {
+          "package": "@monok-ui/cozy-island",
+          "export": "Sources",
+          "subpath": "./react/sources",
+          "styles": "@monok-ui/cozy-island/styles.css"
+        }
+      }
+    },
+    {
+      "name": "Suggestions",
+      "ai": {
+        "summary": "Questions to start or go on with, as buttons that hand over their text when pressed. Side by side or as a list.",
+        "useWhen": [
+          "Offering first questions in an empty chat",
+          "Offering follow-up questions after an answer"
+        ],
+        "avoidWhen": [
+          "Choosing a value that stays selected (use cozy-island/radio)"
+        ],
+        "composition": [
+          "Send the picked text, or put it into cozy-island/composer"
+        ]
+      },
+      "imports": {
+        "react": {
+          "package": "@monok-ui/cozy-island",
+          "export": "Suggestions",
+          "subpath": "./react/suggestions",
           "styles": "@monok-ui/cozy-island/styles.css"
         }
       }
@@ -1034,6 +1231,30 @@
           "package": "@monok-ui/cozy-island",
           "export": "Title",
           "subpath": "./react/title",
+          "styles": "@monok-ui/cozy-island/styles.css"
+        }
+      }
+    },
+    {
+      "name": "ToolCall",
+      "ai": {
+        "summary": "One call of a tool by an AI agent: what it does, its input and its result. Asks the reader to allow or deny it, and then always shows the input. Shows what went wrong without being opened.",
+        "useWhen": [
+          "Showing what an agent runs, with its input and output",
+          "Asking for approval before an agent acts"
+        ],
+        "avoidWhen": [
+          "Progress of an upload or download (use cozy-island/progress)"
+        ],
+        "composition": [
+          "Place inside cozy-island/message before the answer"
+        ]
+      },
+      "imports": {
+        "react": {
+          "package": "@monok-ui/cozy-island",
+          "export": "ToolCall",
+          "subpath": "./react/tool-call",
           "styles": "@monok-ui/cozy-island/styles.css"
         }
       }

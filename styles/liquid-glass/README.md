@@ -1,6 +1,6 @@
 # `@monok-ui/liquid-glass`
 
-Liquid Glass style for Monok UI (`prefix: glass`, MIT, 23 components) for **React**. The glass bends, frosts and lights what is behind it. It is a port of [Glisse](https://github.com/0kzh/glisse) by Kelvin Zhang, see [LICENSE-THIRD-PARTY](./LICENSE-THIRD-PARTY). Look and behavior are in [SPEC.md](./SPEC.md).
+Liquid Glass style for Monok UI (`prefix: glass`, MIT, 35 components) for **React**. The glass bends, frosts and lights what is behind it. It is a port of [Glisse](https://github.com/0kzh/glisse) by Kelvin Zhang, see [LICENSE-THIRD-PARTY](./LICENSE-THIRD-PARTY). Look and behavior are in [SPEC.md](./SPEC.md).
 
 ## Install
 
@@ -25,6 +25,19 @@ export function SaveButton() {
 - **Pictures behind glass**: mark them with `data-mk-glass-backdrop`, so that they bend in every browser. Without the mark only Chromium bends the page, and the others frost it.
 - **No bending**: `data-mk-glass-refraction="off"` on any ancestor.
 - **Text**: every built-in English text has a prop, such as `closeLabel` or `clearLabel`.
+
+## AI chat
+
+`Conversation`, `Message`, `Markdown`, `Reasoning`, `ToolCall`, `Sources`, `MessageActions`, `Suggestions` and `Composer` take plain props and know no model SDK.
+
+```tsx
+<Conversation busy={busy} footer={<Composer busy={busy} onSend={({ text }) => ask(text)} onStop={stop} />}>
+  <Message from="user">{question}</Message>
+  <Message from="assistant" pending={!answer}>{answer && <Markdown text={answer} streaming={busy} />}</Message>
+</Conversation>
+```
+
+Pass the whole text so far to `Markdown`, not the last piece. `Conversation` fills the height it is given.
 
 ## Build & check
 

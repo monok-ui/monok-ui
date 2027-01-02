@@ -1,6 +1,6 @@
 # `@monok-ui/cozy-island`
 
-Cozy Island style for Monok UI (`prefix: island`, MIT, 43 components) for **React**: warm paper colors, round shapes and playful motion. It is a port of [animal-island-ui](https://github.com/guokaigdg/animal-island-ui) by guokaigdg, see [LICENSE-THIRD-PARTY](./LICENSE-THIRD-PARTY). Look and behavior are in [SPEC.md](./SPEC.md).
+Cozy Island style for Monok UI (`prefix: island`, MIT, 52 components) for **React**: warm paper colors, round shapes and playful motion. It is a port of [animal-island-ui](https://github.com/guokaigdg/animal-island-ui) by guokaigdg, see [LICENSE-THIRD-PARTY](./LICENSE-THIRD-PARTY). Look and behavior are in [SPEC.md](./SPEC.md).
 
 ## Install
 
@@ -25,6 +25,19 @@ export function SaveButton() {
 - **`ThemeProvider`** is there when you want to switch and remember the theme, change colors with `tokens`, or replace text for a whole part of the page. `ThemeScript` sets the theme before the first paint.
 - **Theme variables** (`--mk-island-*`) are set on the outermost `.mk-island`. Put that class on your `<body>` to change them in one place.
 - **Text**: `messages` on a component or on `ThemeProvider` replaces the built-in English text.
+
+## AI chat
+
+`Conversation`, `Message`, `Markdown`, `Reasoning`, `ToolCall`, `Sources`, `MessageActions`, `Suggestions` and `Composer` take plain props and know no model SDK.
+
+```tsx
+<Conversation busy={busy} footer={<Composer busy={busy} onSend={({ text }) => ask(text)} onStop={stop} />}>
+  <Message from="user">{question}</Message>
+  <Message from="assistant" pending={!answer}>{answer && <Markdown text={answer} streaming={busy} />}</Message>
+</Conversation>
+```
+
+Pass the whole text so far to `Markdown`, not the last piece. `Conversation` fills the height it is given.
 
 ## Build & check
 
